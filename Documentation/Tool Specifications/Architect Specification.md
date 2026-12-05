@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.12 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.13 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -138,6 +138,12 @@ Coverage, OpenConflictBlocked, Provenance
 *Recovery provenance: [transfer-016-c](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-016-c). Source qualifications retained; no implementation certification follows.*
 
 For a controlled transition architecture, terminal record d = (kind, stage, owner, resume_condition, evidence). A single undifferentiated terminal set D can conflate OPEN at selection with OPEN after execution; retain stage and ownership where material.
+
+### Bounded declared hierarchy review
+
+For a selected rooted hierarchy, provide a nonempty basis identity, a mapping from each unit ID to its immediate parent (None for the single root), and a mapping from unit IDs to evidence-bearing HierarchyReview records. A review contains the same basis, one nonblank declared job identity, a disposition (RETAIN, IMPROVE, MOVE, MERGE, SPLIT, REMOVE, INVESTIGATE), evidence reference, and a tri-state parent-alignment judgment (True, False or None; the root requires None). The inventory-complete flag is a host declaration, default False. Unit identities are supplied rather than inferred from filenames. New-unit creation remains a separate proposed transformation, not the disposition of an existing unit.
+
+The bounded output includes the root, each unit's review, parent, local and subtree review coverage, local residuals and findings, aggregate expected and reviewed counts, open units and finding units. Missing review, basis drift, INVESTIGATE or unknown nonroot alignment makes local review OPEN. Declared misalignment and proposed structural changes are findings rather than completed repairs. Report OPEN unless every declared unit has a completed review and inventory completeness is declared. Otherwise report REVIEWED_WITH_FINDINGS or REVIEWED_IN_DECLARATIONS; neither establishes semantic closure. Semantic adequacy stays OPEN. The supplied evidence is not authenticated and the host owns actual inventory discovery and semantic review.
 
 ## 4. Mathematical foundations
 
@@ -469,6 +475,16 @@ The six scope tools below are projections of this same kernel. They are not inde
 
 For state z ∈ Z, admissible actions A_(K,J)(z), outcome relation T_(K,J)(z,a) ⊆ Z ⊔ D (disjoint union), and policy σ mapping states or histories to admissible actions, distinguish control from outcome. The flow is z → enabled actions → selected a → episode execution → an admitted outcome in T(z,a) → successor or typed terminal → applicable reentry. Selecting an action does not determine its environment or native execution outcome. This is a candidate architecture model for systems whose transitions matter, not a requirement that Architect itself own controller execution. See §3 for terminal records and §6 for policy sufficiency.
 
+### Declared hierarchy coverage
+
+Let U be a finite nonempty set of unit IDs with one root r, and p: U minus {r} -> U the immediate-parent function. Require every unit reachable from r by child edges. Let C(u) be the immediate children of u and L(u) be 1 exactly when its same-basis review is present, well-formed, non-investigative, and its required parent alignment has a definite verdict. Then in reverse parent-before-child order define
+
+- N(u) = 1 + sum over v in C(u) of N(v).
+- R(u) = L(u) + sum over v in C(u) of R(v).
+- S(u) = L(u) AND the conjunction of S(v) over v in C(u).
+
+Review completion on the declared basis equals inventory_declared_complete AND S(r). A negative alignment verdict can complete the review of a unit while recording a finding. Findings, evidence licensing, admissible transformation and semantic closure remain distinct.
+
 ## 6. Mathematical justification
 
 Preservation and gain are separate obligations. Mere restructuring, relabeling or file-count reduction does not establish gain. Without a licensed total comparison, retain nondominated/incomparable alternatives.
@@ -550,6 +566,10 @@ Uncertified generator coverage cannot support global optimality: preserved.
 
 Let q: Hist → Z represent admitted histories and let A_K,J(h) be their licensed continuation-action sets. If q(h₁)=q(h₂) but A_K,J(h₁)≠A_K,J(h₂), then the representation does not determine the full licensed action set. This alone does not rule out a valid memoryless policy: for a deterministic policy at state z it suffices for action admissibility to choose from the intersection of A_K,J(h) over histories h with q(h)=z, provided that intersection is nonempty. Further outcome and protected-continuation obligations require their own preservation checks. A history-sensitive alternative is σ: Hist → A. To establish StateSufficient_K(Z) for the full protected continuation semantics, prove that q preserves every result-relevant distinction (including provenance, evidence and failure memory where material). Neither a state notation nor a common available action proves Markov sufficiency. The distinction refines the historical memoryless-policy warning; full qualification remains OPEN.
 
+### Hierarchy coverage justification
+
+Every nonroot unit has exactly one parent. Reachability from the sole root therefore excludes disconnected cyclic components and supplies a tree. A reverse parent-before-child traversal visits children before their parent. Induction on subtree height establishes that N(u) counts every declared descendant exactly once (including u), R(u) counts precisely the locally reviewed descendants, and S(u) holds exactly when all declared descendants are locally reviewed. In particular, one missing descendant prevents every ancestor's subtree review from completing. No claim about actual inventory completeness or judgment correctness follows from these recurrences.
+
 ## 7. Algorithms and complexity
 
 1. Recover and freeze goal, success conditions, protected constraints, authority and comparison basis.
@@ -560,7 +580,7 @@ Let q: Hist → Z represent admitted histories and let A_K,J(h) be their license
 6. Compare alternatives against the same job and protected observations, including downstream continuations; retain OPEN and conflict where evidence is incomplete.
 7. Return the supported frontier, minimal actionable changes, dependencies, tradeoffs, coverage and provenance. Actual mutation is separately authorized.
 
-Complexity bounds for graph and semantic analysis, and for exploring the transformation frontier, remain to be established.
+The declared hierarchy audit validates the parent map, traverses the rooted tree iteratively, and aggregates coverage in reverse traversal order. It uses O(n) auxiliary space and O(n + sum of d(u) log d(u)) structural work for n declared units and child counts d(u), excluding evidence preparation and string comparison costs. Semantic analysis and transformation-frontier exploration complexity remain open.
 
 ## 8. Execution architecture
 
@@ -699,6 +719,10 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 
 For absolute from-imports, an exact package directory in the selected source basis licenses lookup of named member modules in addition to a known package initializer. An unknown member of an implicit namespace package remains unresolved. These are possible static references, not proof of actual binding. A Markdown link to a directory inferred from a selected file path yields a typed MARKDOWN_DIRECTORY_LINK reference to that directory; directory targets are not additional maintained file nodes. A missing target remains unresolved. Neither extension is a complete Python import resolver or Markdown parser.
 
+The general analyzer wrapper now treats a None value in any required output as unavailable rather than an established empty result. The null-field diagnostic retains an explicit CONFLICT or BLOCKED boundary where supplied; otherwise it returns OPEN. When UNIT_JOB_PURITY is protected, authorized exceptions must belong to the frozen ExpectedUnitIds inventory when supplied (invalid contract BLOCKED before the callback). Without an expected inventory, exceptions outside the reported units leave the result OPEN. Explicit known-empty outputs and legitimate exceptions retain their prior bounded meaning.
+
+The independent native audit_hierarchy(basis=..., parents=..., reviews=..., inventory_complete=False) and HierarchyReview record realize declared hierarchical coverage. This operation does not replace run_architecture_analysis or call any other tool. Goal recovery, semantic analysis, actual source inventory, proposal generation and external execution remain host or optional provider responsibilities. Knowledge Web Explorer retains navigation/link integrity, Verify retains independent claim verification, and Raise the Ceiling retains general improvement comparison.
+
 ## 11. Verification and evidence
 
 **Scanner regression receipt.** On CPython 3.13.5 in ordinary ChatGPT Python, the prior Architect and its existing eight test methods were recovered from the current GitHub source by exact Git blob verification. The two observed scanner defects were reproduced and repaired. All twelve Architect test methods passed, including four added cases for namespace member imports, regular package initializers and members, directory links versus missing targets, and direct module symbol imports. Twenty-five other tests from the earlier portable package also passed (37 mixed-snapshot tests total); this is not verification of the latest complete repository. The actual ownership audit on the pre-repair source basis reported ten scoped declared owners and an open release lifecycle responsibility; the procedure in the root README assigns that responsibility. Full native architecture and semantic qualification remain OPEN.
@@ -788,12 +812,18 @@ For the represented directed graph, path witnesses must consist of actual declar
 
 For a frozen unit inventory U, declared job set J(u) and explicitly authorized exception subset E of U, the bounded declaration gate now resolves only if every unit is represented, supplied evidence is present and every u in U\\E has exactly one declared primary job. A missing or empty assignment is OPEN, not evidence of an authorized zero-job unit. Multiple distinct jobs are a conditional purity violation; duplicate identical IDs are one declared job. An exception waives this constraint only. The direct native `audit_declared_unit_jobs(expected_units, unit_jobs, evidence, exceptions=())` uses the same declaration guard as the general architecture analyzer, returns explicit inventory or assignment residuals, and leaves semantic adequacy OPEN. This provides a useful standalone computation without requiring a host semantic analyzer for this bounded job. It does not validate the evidence's authority or establish whether a job is genuinely necessary. A controlled regression reproduced the earlier false relative closure on an empty assignment, while a known single assignment and a multiple-job negative control preserved their results. All 36 two-unit/exception combinations matched an independent inventory oracle. Native Root Cause discriminated the missing guard within the two supplied hypotheses; Repair admitted the corrected source on its three observed predicates. The full scoped 74-test suite passed.
 
+### Bounded hierarchy and closure refinement
+
+Pinned source basis: [Personal-Tools commit 71ab7f0](https://github.com/thytabakman-jpg/Personal-Tools/commit/71ab7f0b0488783db3a55e8558a67e6aab05d1e0). Ordinary local Python execution reproduced two false RELATIVE_CLOSE outcomes (all required fields null and an exception outside the frozen inventory). The candidate returns OPEN and BLOCKED respectively. The 15 original Architect methods passed; all 25 candidate methods passed, including a 32-case independent descendant-coverage oracle, invalid tree and stale review cases, explicit boundary preservation and a 5,000-unit deep tree. The complete v1.9 portable runtime's 50 Python blobs matched its manifest and the pinned source tree; the full suite passed 156/156 before and 166/166 after replacing only Architect and its tests. Candidate code/test blob identities: 653d5036f540f665e4188530162742f1390ca630 and dc6ca72681a94285465fc643982b5a723e31e4ed.
+
+The actual ICC controller coordinated four read-only host adapters over native baseline probes, the hierarchy audit, focused regression tests and Raise the Ceiling. Its bounded plan-assessment obligations returned COMPLETE_RELATIVE. The self-review considered nine declared units, seven reviewed and two OPEN (semantic autonomy and historical synthesis); actual completeness was not declared. The native strict-successor comparison used three binary observed coordinates (null guard, invalid exception guard, missing-descendant coverage), changing from (0,0,0) to (1,1,1) with the focused suite protected; the bounded upgrade was admitted as GAIN. Autonomous semantic analysis and full historical synthesis remained CONTINUATION_ADMISSION_OPEN. The host supplied judgments, ranking and evidence admission; neither tool independently established semantic adequacy or global maximality. No GitHub Actions, Codex or Work Mode execution was used.
+
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>
 
 ### Established scope and current limitations
 
-Static graph diagnostics alone do not establish causal dependencies or full successor adequacy; full configured qualification remains OPEN.
+Static graph diagnostics alone do not establish causal dependencies or full successor adequacy; declared hierarchy coverage does not establish semantic correctness, actual inventory completeness, preserving transformation adequacy or cross-level interaction truth. Full configured qualification remains OPEN.
 
 These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
 

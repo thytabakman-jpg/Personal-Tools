@@ -186,3 +186,130 @@ class UnitJobEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_declared_unit_jobs(expected_units=("a",), unit_jobs={"a":("one",)},
                 evidence="fixture", exceptions=("b",))
+
+
+class ArchitectureClosureRegressionTests(unittest.TestCase):
+    def test_each_null_output_blocks_false_closure(self):
+        from Tools.architect import REQUIRED_OUTPUTS, run_architecture_analysis
+        for key in REQUIRED_OUTPUTS:
+            with self.subTest(key=key):
+                row = dict.fromkeys(REQUIRED_OUTPUTS, [])
+                row[key] = None
+                result = run_architecture_analysis({}, {}, analyze_architecture=lambda *_: row)
+                self.assertEqual(result["status"], "OPEN")
+                self.assertEqual(result["blocker"], "ARCHITECTURE_OUTPUT_NULL:" + key)
+
+    def test_known_empty_output_and_explicit_boundaries(self):
+        from Tools.architect import REQUIRED_OUTPUTS, run_architecture_analysis
+        for boundary, expected in (([], "RELATIVE_CLOSE"), (["OPEN"], "OPEN"),
+                                   (["BLOCKED"], "BLOCKED"), (["CONFLICT"], "CONFLICT")):
+            row = dict.fromkeys(REQUIRED_OUTPUTS, [])
+            row["OpenConflictBlocked"] = boundary
+            self.assertEqual(run_architecture_analysis({}, {}, analyze_architecture=lambda *_: row)["status"], expected)
+            if expected in ("BLOCKED", "CONFLICT"):
+                row["Coverage"] = None
+                self.assertEqual(run_architecture_analysis({}, {}, analyze_architecture=lambda *_: row)["status"], expected)
+
+    def test_exception_outside_frozen_inventory_blocks_before_analyzer(self):
+        from Tools.architect import UNIT_JOB_PURITY, run_architecture_analysis
+        def forbidden(*_):
+            self.fail("Invalid contract reached analyzer")
+        result = run_architecture_analysis({}, {"ExpectedUnitIds": ["a"], "UnitJobExceptions": ["b"]},
+            analyze_architecture=forbidden, protected_constraints=[UNIT_JOB_PURITY])
+        self.assertEqual(result["status"], "BLOCKED")
+
+    def test_unknown_inventory_waiver_must_refer_to_reported_unit(self):
+        from Tools.architect import REQUIRED_OUTPUTS, UNIT_JOB_PURITY, run_architecture_analysis
+        row = dict.fromkeys(REQUIRED_OUTPUTS, [])
+        row.update(UnitJobState={"a": "job"}, UnitJobEvidence="fixture")
+        result = run_architecture_analysis({}, {"UnitJobExceptions": ["b"]},
+            analyze_architecture=lambda *_: row, protected_constraints=[UNIT_JOB_PURITY])
+        self.assertEqual(result["status"], "OPEN")
+        self.assertEqual(result["blocker"], "ARCHITECTURE_UNIT_JOB_EXCEPTIONS_OUTSIDE_INVENTORY")
+        row["UnitJobState"] = {"a": []}
+        result = run_architecture_analysis({}, {"ExpectedUnitIds": ["a"], "UnitJobExceptions": ["a"]},
+            analyze_architecture=lambda *_: row, protected_constraints=[UNIT_JOB_PURITY])
+        self.assertEqual(result["status"], "RELATIVE_CLOSE")
+
+
+class HierarchyAuditTests(unittest.TestCase):
+    def review(self, alignment=True, disposition="RETAIN", basis="b1"):
+        from Tools.architect import HierarchyReview
+        return HierarchyReview(basis, "job", disposition, "observed evidence", alignment)
+
+    def test_missing_grandchild_propagates_to_ancestors(self):
+        from Tools.architect import audit_hierarchy
+        parents = {"root": None, "folder": "root", "file": "folder"}
+        result = audit_hierarchy(basis="b1", parents=parents,
+            reviews={"root": self.review(None), "folder": self.review()}, inventory_complete=True)
+        self.assertEqual(result["status"], "OPEN")
+        self.assertEqual(result["open_units"], ("file",))
+        self.assertFalse(result["units"]["root"]["subtree_review_complete"])
+        self.assertFalse(result["units"]["folder"]["subtree_review_complete"])
+        self.assertTrue(result["units"]["root"]["local_review_complete"])
+        self.assertEqual(result["coverage"]["reviewed"], 2)
+
+    def test_full_review_not_semantic_closure(self):
+        from Tools.architect import audit_hierarchy
+        parents = {"r": None, "a": "r", "b": "a"}
+        reviews = {"r": self.review(None), "a": self.review(False, "MOVE"), "b": self.review()}
+        result = audit_hierarchy(basis="b1", parents=parents, reviews=reviews, inventory_complete=True)
+        self.assertEqual(result["status"], "REVIEWED_WITH_FINDINGS")
+        self.assertEqual(result["finding_units"], ("a",))
+        self.assertIn("PARENT_MISALIGNMENT_DECLARED", result["units"]["a"]["findings"])
+        self.assertEqual(result["semantic_adequacy"], "OPEN")
+        self.assertEqual(audit_hierarchy(basis="b1", parents=parents, reviews=reviews)["status"], "OPEN")
+        reviews["a"] = self.review()
+        self.assertEqual(audit_hierarchy(basis="b1", parents=parents, reviews=reviews, inventory_complete=True)["status"], "REVIEWED_IN_DECLARATIONS")
+
+    def test_unknown_alignment_and_basis_drift_and_investigation(self):
+        from Tools.architect import audit_hierarchy
+        parents = {"r": None, "a": "r", "b": "r", "c": "r"}
+        reviews = {"r": self.review(None), "a": self.review(None),
+                   "b": self.review(basis="stale"), "c": self.review(disposition="INVESTIGATE")}
+        result = audit_hierarchy(basis="b1", parents=parents, reviews=reviews, inventory_complete=True)
+        self.assertEqual(result["open_units"], ("a", "b", "c"))
+        self.assertEqual(result["coverage"]["reviewed"], 1)
+        self.assertFalse(result["finding_units"])
+
+    def test_invalid_hierarchy_and_reviews(self):
+        from Tools.architect import audit_hierarchy, HierarchyReview
+        for parents in ({}, {"a": None, "b": None}, {"r": None, "x": "missing"},
+                        {"r": None, "a": "b", "b": "a"}, {"r": None, "a": "a"}):
+            with self.subTest(parents=parents), self.assertRaises(ValueError):
+                audit_hierarchy(basis="b1", parents=parents, reviews={})
+        for reviews in ({"unknown": self.review()}, {"r": self.review()},
+                        {"r": HierarchyReview("b1", "job", "RETAIN", "")},
+                        {"r": HierarchyReview("b1", "job", "CREATE", "ref")}):
+            with self.subTest(reviews=reviews), self.assertRaises(ValueError):
+                audit_hierarchy(basis="b1", parents={"r": None}, reviews=reviews)
+
+    def test_exhaustive_coverage_against_independent_descendant_oracle(self):
+        from Tools.architect import audit_hierarchy
+        from itertools import product
+        nodes = ("r", "a", "b", "c", "d")
+        parents = {"r": None, "a": "r", "b": "r", "c": "a", "d": "c"}
+        def descends(unit, ancestor):
+            while unit is not None:
+                if unit == ancestor:
+                    return True
+                unit = parents[unit]
+            return False
+        for flags in product((False, True), repeat=len(nodes)):
+            observed = {n for n, flag in zip(nodes, flags) if flag}
+            reviews = {n: self.review(None if n == "r" else True) for n in observed}
+            result = audit_hierarchy(basis="b1", parents=parents, reviews=reviews, inventory_complete=True)
+            for n in nodes:
+                descendants = {u for u in nodes if descends(u, n)}
+                row = result["units"][n]
+                self.assertEqual(row["subtree_units"], len(descendants))
+                self.assertEqual(row["subtree_reviewed"], len(descendants & observed))
+                self.assertEqual(row["subtree_review_complete"], descendants <= observed)
+            self.assertEqual(result["coverage"]["review_complete_on_declared_basis"], all(flags))
+
+    def test_deep_hierarchy_is_iterative(self):
+        from Tools.architect import audit_hierarchy
+        parents = {str(i): None if i == 0 else str(i-1) for i in range(5000)}
+        result = audit_hierarchy(basis="b1", parents=parents, reviews={"0": self.review(None)})
+        self.assertEqual(result["units"]["0"]["subtree_units"], 5000)
+        self.assertEqual(result["coverage"]["reviewed"], 1)

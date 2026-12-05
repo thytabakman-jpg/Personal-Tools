@@ -3,13 +3,13 @@
 # 1. Module identity: Module docstring
 # 2. Imports and dependencies: Imports at module start
 # 3. Constants and configuration: REQUIRED_OUTPUTS, UNIT_JOB_PURITY
-# 4. Types and data structures: Architecture/contract mappings, OwnershipClaim and declared result fields
+# 4. Types and data structures: Architecture/contract mappings, OwnershipClaim, HierarchyReview and declared result fields
 # 5. Input admission and normalization: _normalized_jobs, _unit_ids; entry validation
 # 6. Mathematical primitives: declared_dependency_paths, cyclic_components
 # 7. Derived operations and algorithms: static_source_relationships; protected-constraint diagnostics
 # 8. Execution and orchestration: run_architecture_analysis; semantic analyzer callback
 # 9. Result construction and validation: _unit_job_failure, _protected_constraint_failure, _architecture_status; entry-point results
-# 10. Public interfaces: run_architecture_analysis, audit_declared_ownership and public graph diagnostics
+# 10. Public interfaces: run_architecture_analysis, audit_declared_ownership, audit_hierarchy and public graph diagnostics
 
 """Native contract-relative architecture-analysis semantic core."""
 from __future__ import annotations
@@ -388,6 +388,8 @@ def _unit_job_failure(result, exceptions, expected_units):
         return {"status":"OPEN","blocker":"ARCHITECTURE_UNIT_JOB_EXCEPTIONS_UNAUTHORIZED:"+",".join(sorted(reported_exceptions-exceptions)),"result":result}
     if any(not isinstance(uid,str) or not uid.strip() for uid in unit_jobs):
         return {"status":"OPEN","blocker":"ARCHITECTURE_UNIT_JOB_IDS_INVALID","result":result}
+    if expected_units is None and exceptions - set(unit_jobs):
+        return {"status":"OPEN","blocker":"ARCHITECTURE_UNIT_JOB_EXCEPTIONS_OUTSIDE_INVENTORY","result":result}
     if expected_units is not None:
         observed=set(unit_jobs)
         if observed!=expected_units or len(observed)!=len(unit_jobs):
@@ -507,6 +509,8 @@ def run_architecture_analysis(
             exceptions=_unit_ids(contract.get("UnitJobExceptions",()))
             if "ExpectedUnitIds" in contract:
                 expected_units=_unit_ids(contract["ExpectedUnitIds"])
+                if not exceptions <= expected_units:
+                    raise ValueError("ARCHITECTURE_UNIT_JOB_EXCEPTIONS_OUTSIDE_INVENTORY")
         except ValueError:
             return {"status":"BLOCKED","blocker":"ARCHITECTURE_UNIT_JOB_CONTRACT_INVALID","result":None}
 
@@ -523,6 +527,15 @@ def run_architecture_analysis(
             "result":result,
         }
 
+    # Null output is unavailable, not an empty established result. Preserve
+    # an explicit conflict/blocker if the analyzer supplies one.
+    null_fields=tuple(k for k in REQUIRED_OUTPUTS if result[k] is None)
+    if null_fields:
+        status=_architecture_status(result)
+        return {"status":status if status in {"CONFLICT", "BLOCKED"} else "OPEN",
+                "blocker":"ARCHITECTURE_OUTPUT_NULL:"+",".join(null_fields),
+                "result":result}
+
     native_preserved=set()
 
     if UNIT_JOB_PURITY in protected:
@@ -537,3 +550,110 @@ def run_architecture_analysis(
         return failure
 
     return {"status":_architecture_status(result),"result":result}
+
+# VI. Declared hierarchy review and bottom-up coverage.
+@dataclass(frozen=True)
+class HierarchyReview:
+    """Host-supplied review of an existing unit on the specified basis."""
+    basis: str
+    job: str
+    disposition: str
+    evidence: str
+    parent_alignment: bool | None = None
+
+
+HIERARCHY_DISPOSITIONS = frozenset({
+    "RETAIN", "IMPROVE", "MOVE", "MERGE", "SPLIT", "REMOVE", "INVESTIGATE",
+})
+
+
+def audit_hierarchy(*, basis, parents, reviews, inventory_complete=False):
+    """Account for a declared rooted hierarchy; never infer semantic closure.
+
+    Parents map every unit to its immediate parent (None for the sole root).
+    Reviews contain evidence-bearing host judgments, not verified facts.
+    An unresolved review propagates to every ancestor's subtree coverage.
+    Inventory completeness is an explicit host declaration, not a discovery.
+    No filesystem writes, transformation execution or dependency inference.
+    """
+    def text(value):
+        return type(value) is str and bool(value.strip())
+
+    if not text(basis) or type(inventory_complete) is not bool:
+        raise ValueError("ARCHITECTURE_HIERARCHY_BASIS_REQUIRED")
+    if not isinstance(parents, Mapping) or not parents or not isinstance(reviews, Mapping):
+        raise ValueError("ARCHITECTURE_HIERARCHY_MAPPING_REQUIRED")
+    parents, reviews = dict(parents), dict(reviews)
+    if not all(text(u) for u in parents) or not all(text(u) for u in reviews):
+        raise ValueError("ARCHITECTURE_HIERARCHY_UNIT_ID_INVALID")
+    roots = [u for u, p in parents.items() if p is None]
+    if len(roots) != 1:
+        raise ValueError("ARCHITECTURE_HIERARCHY_SINGLE_ROOT_REQUIRED")
+    root = roots[0]
+    children = {u: [] for u in parents}
+    for u, p in parents.items():
+        if p is not None:
+            if not text(p) or p not in parents:
+                raise ValueError("ARCHITECTURE_HIERARCHY_PARENT_UNKNOWN")
+            children[p].append(u)
+    # A single-parent graph with one root is a tree iff all nodes are reachable.
+    order = [root]
+    for u in order:
+        order.extend(sorted(children[u]))
+    if len(order) != len(parents):
+        raise ValueError("ARCHITECTURE_HIERARCHY_DISCONNECTED_OR_CYCLIC")
+    if set(reviews) - set(parents):
+        raise ValueError("ARCHITECTURE_HIERARCHY_REVIEW_OUTSIDE_INVENTORY")
+
+    units = {}
+    for u in reversed(order):
+        review = reviews.get(u)
+        reasons = []
+        findings = []
+        if review is None:
+            reasons.append("REVIEW_MISSING")
+        else:
+            if (type(review) is not HierarchyReview
+                    or not all(text(v) for v in (review.basis, review.job, review.evidence))
+                    or not text(review.disposition)
+                    or review.disposition not in HIERARCHY_DISPOSITIONS
+                    or (review.parent_alignment is not None and type(review.parent_alignment) is not bool)
+                    or (u == root and review.parent_alignment is not None)):
+                raise ValueError("ARCHITECTURE_HIERARCHY_REVIEW_INVALID")
+            if review.basis != basis:
+                reasons.append("REVIEW_BASIS_MISMATCH")
+            else:
+                if review.disposition == "INVESTIGATE":
+                    reasons.append("INVESTIGATION_REQUIRED")
+                elif review.disposition != "RETAIN":
+                    findings.append("STRUCTURAL_CHANGE_PROPOSED")
+                if u != root:
+                    if review.parent_alignment is None:
+                        reasons.append("PARENT_ALIGNMENT_OPEN")
+                    elif review.parent_alignment is False:
+                        findings.append("PARENT_MISALIGNMENT_DECLARED")
+        # A parent review cannot hide an unresolved descendant.
+        local_open = bool(reasons)
+        units[u] = {
+            "parent": parents[u], "review": review,
+            "open_reasons": tuple(reasons), "findings": tuple(findings),
+            "local_review_complete": not local_open,
+            "subtree_review_complete": not local_open and all(
+                units[c]["subtree_review_complete"] for c in children[u]),
+            "subtree_units": 1 + sum(units[c]["subtree_units"] for c in children[u]),
+            "subtree_reviewed": int(not local_open) + sum(
+                units[c]["subtree_reviewed"] for c in children[u]),
+        }
+    complete = inventory_complete and units[root]["subtree_review_complete"]
+    findings = tuple(u for u in order if units[u]["findings"])
+    return {
+        "status": ("OPEN" if not complete else "REVIEWED_WITH_FINDINGS" if findings
+                   else "REVIEWED_IN_DECLARATIONS"),
+        "basis": basis, "root": root, "units": {u: units[u] for u in order},
+        "coverage": {"expected": len(parents), "reviewed": units[root]["subtree_reviewed"],
+                     "inventory_declared_complete": inventory_complete,
+                     "review_complete_on_declared_basis": complete},
+        "open_units": tuple(u for u in order if units[u]["open_reasons"]),
+        "finding_units": findings, "semantic_adequacy": "OPEN",
+        "scope": "DECLARED_HIERARCHY_REVIEW_ONLY",
+    }
