@@ -29,6 +29,7 @@ class State:
     required: tuple
     discharged: tuple = ()  # (obligation, evidence) pairs
     findings: tuple = ()
+    introduced: tuple = ()  # (new obligation, admission evidence)
 
     @property
     def remaining(self):
@@ -40,6 +41,7 @@ class Delta:
     proved: tuple = ()  # (obligation, evidence) pairs, host-admitted
     reopened: tuple = ()  # (obligation, evidence) pairs
     findings: tuple = ()  # distinct, grounded state information
+    introduced: tuple = ()  # newly necessary obligations, host-admitted
 
 
 @dataclass(frozen=True)
@@ -84,39 +86,57 @@ def _key(arguments):
     return json.dumps(arguments, sort_keys=True, allow_nan=False, separators=(",", ":"))
 
 
-def _advance(state, delta):
+def _advance(state, delta, admit_obligation=None):
     if not isinstance(delta, Delta):
         raise ValueError("DELTA_REQUIRED")
-    if any(type(items) is not tuple for items in (delta.proved, delta.reopened, delta.findings)):
+    if any(type(items) is not tuple for items in (delta.proved, delta.reopened, delta.findings, delta.introduced)):
         raise ValueError("DELTA_TUPLES_REQUIRED")
-    if any(type(pair) is not tuple or len(pair) != 2 for pair in (*delta.proved, *delta.reopened)):
+    if any(type(pair) is not tuple or len(pair) != 2 for pair in (*delta.proved, *delta.reopened, *delta.introduced)):
         raise ValueError("DELTA_PAIRS_REQUIRED")
     proved, reopened = dict(delta.proved), dict(delta.reopened)
     if (len(proved) != len(delta.proved) or len(reopened) != len(delta.reopened)
             or proved.keys() & reopened.keys()):
         raise ValueError("AMBIGUOUS_DELTA")
+    introduced = dict(delta.introduced)
+    if (len(introduced) != len(delta.introduced)
+            or not all(_text(k) and _text(v) for k, v in delta.introduced)
+            or introduced.keys() & set(state.required)):
+        raise ValueError("INVALID_NEW_OBLIGATION")
     done = dict(state.discharged)
     if (not proved.keys() <= set(state.remaining) or not reopened.keys() <= done.keys()
             or not all(_text(x) for x in (*proved.values(), *reopened.values(), *delta.findings))):
         raise ValueError("UNSUPPORTED_STATE_DELTA")
+    # Preserve the governing goal; only additional goal-relative work is licensed.
+    # No new obligation can be discharged in the same transition.
+    if introduced and (admit_obligation is None or any(
+            admit_obligation(state, key, evidence) is not True
+            for key, evidence in delta.introduced)):
+        raise ValueError("NEW_OBLIGATION_NOT_ADMITTED")
     for obligation in reopened:
         del done[obligation]
     done.update(proved)
     findings = tuple(sorted(set(state.findings) | set(delta.findings) | set(reopened.values())))
-    return State(state.goal, state.required, tuple(sorted(done.items())), findings)
+    return State(state.goal, state.required + tuple(introduced),
+                 tuple(sorted(done.items())), findings,
+                 state.introduced + delta.introduced)
 
 
-def run(goal, required, *, discover, propose, consume, verify, max_calls=12):
+def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
+        admit_obligation=None):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
     consume(state, receipt) -> evidence-admitted Delta; verify(state, receipts) -> bool.
+    admit_obligation(state, obligation, evidence) -> exactly True to expand
+    the required inventory without changing the goal; absent means no expansion.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
     if (not _text(goal) or not required or not all(_text(x) for x in required)
             or len(set(required)) != len(required) or type(max_calls) is not int or max_calls < 0):
         raise ValueError("GOAL_UNIQUE_OBLIGATIONS_AND_BUDGET_REQUIRED")
+    if admit_obligation is not None and not callable(admit_obligation):
+        raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
     state, receipts, skipped, seen = State(goal, required), [], [], set()
 
     def result(status, reason):
@@ -161,7 +181,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12):
                 receipt = Receipt(cap.name, cap.version, args, True, error=type(exc).__name__ + ": " + str(exc))
             receipts.append(receipt)
             if not receipt.error:
-                new_state = _advance(state, consume(state, receipt))
+                new_state = _advance(state, consume(state, receipt), admit_obligation)
                 receipts[-1] = Receipt(cap.name, cap.version, args, True, outcome, admitted_change=new_state != state)
                 state = new_state
         except Exception as exc:

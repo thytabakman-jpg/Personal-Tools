@@ -39,7 +39,7 @@ For proposed tool identities and unresolved overlaps, consult the [responsibilit
 
 ## Optional controller
 
-[ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. [Implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py) are in source. The initial bounded candidate passed 90 tests; the current v1.10 scoped suite includes ICC and passed 167 tests. Full historical and semantic qualification and automatic host integration remain OPEN.
+[ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. [Implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py) are in source. The initial bounded candidate passed 90 tests; published v1.10 passed 167 tests. Source revision ICC 1.2 adds optional goal-relative obligation admission; 174 scoped tests passed locally on CPython 3.13.5, including seven new controller tests. See [historical mathematical recovery disposition](../ICC/ICC%20Specification.md#historical-mathematical-recovery-disposition). Portable distribution refresh is a separate obligation; v1.10 remains the prior verified release until a successor is verified. Full historical and semantic qualification and automatic host integration remain OPEN.
 
 ## Current status
 

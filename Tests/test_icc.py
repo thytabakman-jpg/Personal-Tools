@@ -122,3 +122,98 @@ class ICCTest(unittest.TestCase):
         self.assertEqual(result.status, 'COMPLETE_RELATIVE')
         self.assertEqual(result.receipts[0].outcome, arguments)
         self.assertEqual(result.state.findings, ('abc',))
+
+
+class DynamicObligationTest(unittest.TestCase):
+    def _run(self, introduced=(('dependency', 'source inventory exposes a dependency'),),
+             admit=lambda s, k, e: True, max_calls=12, proved=None):
+        caps = [Capability('inventory', '1', 'inventory', lambda: 'observed'),
+                Capability('dependency', '1', 'dependency', lambda: 'verified')]
+        def consume(s, r):
+            if r.name == 'inventory':
+                return Delta(proved=proved if proved is not None else (('inventory', 'observed'),),
+                             introduced=introduced)
+            return Delta(proved=(('dependency', r.outcome),))
+        return run('verified inventory and its necessary dependencies', ('inventory',),
+                   discover=lambda s: caps,
+                   propose=lambda s, c, rs: [Action(k, {}) for k in s.remaining],
+                   consume=consume, verify=lambda s, rs: True,
+                   max_calls=max_calls, admit_obligation=admit)
+
+    def test_new_work_continues_before_closure(self):
+        r = self._run()
+        self.assertEqual(r.status, 'COMPLETE_RELATIVE')
+        self.assertEqual([x.name for x in r.receipts], ['inventory', 'dependency'])
+        self.assertEqual(r.state.required, ('inventory', 'dependency'))
+        self.assertEqual(r.state.introduced, (('dependency', 'source inventory exposes a dependency'),))
+        self.assertEqual(r.state.goal, 'verified inventory and its necessary dependencies')
+
+    def test_budget_keeps_new_work_open(self):
+        r = self._run(max_calls=1)
+        self.assertEqual(r.status, 'BUDGET')
+        self.assertEqual(r.state.remaining, ('dependency',))
+
+    def test_unlicensed_discovery_does_not_change_state(self):
+        for callback in (None, lambda s,k,e: False, lambda s,k,e: 1):
+            with self.subTest(callback=callback):
+                r = self._run(admit=callback)
+                self.assertEqual(r.status, 'BLOCKED')
+                self.assertEqual(r.state.required, ('inventory',))
+                self.assertEqual(r.state.discharged, ())
+                self.assertEqual(len(r.receipts), 1)
+                self.assertFalse(r.receipts[0].admitted_change)
+
+    def test_invalid_introduced_obligations_block(self):
+        for items in ((('inventory', 'already exists'),),
+                      (('dependency', 'first'), ('dependency', 'duplicate')),
+                      (('dependency', ''),), (('', 'evidence'),),
+                      [('dependency', 'not a tuple')]):
+            with self.subTest(items=items):
+                r = self._run(introduced=items)
+                self.assertEqual(r.status, 'BLOCKED')
+                self.assertEqual(r.state.introduced, ())
+
+    def test_cannot_add_and_discharge_same_obligation(self):
+        r = self._run(proved=(('inventory', 'observed'), ('dependency', 'unverified')))
+        self.assertEqual(r.status, 'BLOCKED')
+        self.assertEqual(r.state.discharged, ())
+
+    def test_admission_error_preserves_receipt(self):
+        def fail(s,k,e):
+            raise RuntimeError('admission unavailable')
+        r = self._run(admit=fail)
+        self.assertEqual(r.status, 'BLOCKED')
+        self.assertEqual(len(r.receipts), 1)
+        self.assertEqual(r.state.introduced, ())
+
+    def test_architect_discovery_requires_verified_followup(self):
+        from Tools.architect import OwnershipClaim, audit_declared_ownership
+        from Tools.verify import Witness, verify
+        basis = 'declared ownership example'
+        jobs = ('navigation', 'verification')
+        claim = OwnershipClaim('navigation', basis, 'Explorer', 'OWNER', 'declared job')
+        new_claim = OwnershipClaim('verification', basis, 'Verify', 'OWNER', 'verified declaration')
+        def audit(initial):
+            return audit_declared_ownership(basis=basis, obligations=jobs,
+                                            claims=[claim] if initial else [claim, new_claim])
+        caps = [Capability('audit', '1', 'ownership audit', lambda: audit(True)),
+                Capability('resolve', '1', 'ownership recheck', lambda: audit(False))]
+        def consume(s, r):
+            if r.name == 'audit' and r.outcome['obligations']['verification']['status'] == 'OWNER_OPEN':
+                return Delta(proved=(('inventory', 'actual audit identified open ownership'),),
+                             introduced=(('ownership', 'verification owner remains open'),))
+            if r.name == 'resolve' and r.outcome['status'] == 'RESOLVED_IN_DECLARATIONS':
+                return Delta(proved=(('ownership', 'actual recheck resolved declarations'),))
+            return Delta()
+        def independent(s, receipts):
+            evidence = [Witness('inventory', basis, 'actual initial audit', 'PASS')]
+            if any(r.name == 'resolve' and r.outcome['status'] == 'RESOLVED_IN_DECLARATIONS' for r in receipts):
+                evidence.append(Witness('ownership', basis, 'actual follow-up audit', 'PASS'))
+            return verify(basis, s.required, evidence)['status'] == 'PASS_RELATIVE'
+        r = run('account for declared ownership', ('inventory',),
+                discover=lambda s: caps,
+                propose=lambda s,c,rs: [Action('audit' if k == 'inventory' else 'resolve', {}) for k in s.remaining],
+                consume=consume, verify=independent,
+                admit_obligation=lambda s,k,e: k == 'ownership' and e == 'verification owner remains open')
+        self.assertEqual(r.status, 'COMPLETE_RELATIVE')
+        self.assertEqual([x.name for x in r.receipts], ['audit', 'resolve'])
