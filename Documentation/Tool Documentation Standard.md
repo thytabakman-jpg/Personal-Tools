@@ -222,6 +222,18 @@ This section governs repository maintenance after a material change, not runtime
 
 A refresh is successful relative to its declared scope when changed obligations have a justified realization/disposition, affected consumers and references are addressed, evidence claims are current, and the distribution disposition is explicit. A local passing test, updated diagram or successful commit alone is not proof of system-wide correctness.
 
+## Cross-repository consumer contracts
+
+This extends the existing change-triggered system refresh; it is not a mandatory runtime dependency. Personal-Tools and Local-File-Renamer remain independently executable. Personal-Tools owns general reasoning contracts and their canonical mathematical test cases when admitted; Local-File-Renamer owns its local evidence preparation, Windows naming policy, filesystem and journal transactions, installed release and connection authority.
+
+For each proposed shared operation, compare actual implementation and semantics before declaring equivalence. Record an admitted operation's canonical specification path and pinned commit/blob, producer and consumer, mapping of inputs and outputs, protected differences, failure cases, shared fixture identity and consumer-specific qualification. Keep the record with the governing tool specification or its existing dependency documentation; no separate mandatory controller, runtime registry or duplication of semantic authority is introduced. A Go implementation may consume the same contract as a Python implementation without importing Python or retrieving source during execution. Copying an algorithm without verifying its mathematics, policies and tests does not establish equivalence.
+
+Start with Name's admitted candidate selection, not the entire filename pipeline. Name receives host-grounded candidates and fit values, returns selected/open/blocked/conflict, and has no authority to infer evidence or mutate files. File Sorter retains its title rendering, extension, Windows reserved-name/path and collision validation, journal and apply gates. Unicode normalization/case-fold versions, code-point lengths and platform path semantics must be tested explicitly. Until an actual cross-language fixture and an application integration witness pass, classify this relationship as PROPOSED, not active.
+
+On a changed canonical contract, identify the affected consumer by its pinned source basis. Update only its affected adapter or implementation, synchronize the shared fixtures by verified identity and execute both focused suites. Keep language-specific regression tests in their owning repositories. A mismatch, unknown dependency, unqualified product build or incompatible contract blocks promotion of that consumer, not independent use of an unchanged tool. Apply the portable ZIP procedure only when its scoped runtime inputs change; apply File Sorter's Windows release qualification independently only when its product inputs change. A documentation-only update is not a new runtime release.
+
+Reference: [Local-File-Renamer](https://github.com/thytabakman-jpg/Local-File-Renamer) owns the local installation, updater and connection implementation. The existing application is not a Personal-Tools runtime service and the portable tools are not a filesystem mutation service.
+
 ## Development order
 1. Establish a bounded contract from existing specifications, research and protected obligations; permit recursive development before full research recovery, while preserving explicit unresolved obligations.
 2. Identify genuinely common operations and interface contracts from actual consumers; retain independent tool ownership and direct calls.
