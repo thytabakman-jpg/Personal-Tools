@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.6 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.7 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -52,6 +52,10 @@ flowchart TD
     INP["Tools/integrity.py"]
     CON["Consolidate specification"]
     CONP["Tools/consolidate.py"]
+    NAM["Name specification"]
+    NAMP["Tools/name.py"]
+    NAM -->|specifies| NAMP
+    T -->|tests| NAMP
     REP["Repair specification"]
     REPP["Tools/repair.py"]
     T["Tests: one module per implementation"]
@@ -101,7 +105,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 |---|---|---|
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
-| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, ten tool specifications and this web. |
+| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, eleven tool specifications and this web. |
 | [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Aligned thirteen-section tool/Core outlines, ten executable responsibilities, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
 | [Documentation/Knowledge Web.md](Knowledge%20Web.md) | Cross-file architecture, dependency and change-impact index | Navigates to all maintained files; derives relationships from actual source and specifications; owns no tool semantics. |
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
@@ -138,9 +142,12 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/repair.py](../Tools/repair.py) | Bounded predicate-based repair evaluation | Standard library only; tested by test_repair.py. |
 | [Tests/test_repair.py](../Tests/test_repair.py) | Bounded repair contract tests | Four tests passed in ordinary Python; broader semantic qualification OPEN. |
 
+| [Name Specification.md](Tool%20Specifications/Name%20Specification.md) | Evidence-relative identity-first naming contract | Specifies name.py; optional semantic providers, external mutation separate. |
+| [Tools/name.py](../Tools/name.py) | Bounded name selection | Standard library only; tested by test_name.py. |
+| [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
 
-Inventory: 39 tracked files including this web (38 prior files plus one integration test module). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+Inventory: 42 tracked files including this web (39 prior files plus Name specification, implementation and test). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -158,10 +165,11 @@ flowchart LR
     RC["root_cause.py: standalone"]
     IN["integrity.py: standalone"]
     CON["consolidate.py: standalone"]
+    NAM["name.py: standalone"]
     REP["repair.py: standalone"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate and Repair have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Eleven focused test modules import their respective implementation modules; the integration module imports all nine in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Twelve focused test modules import their respective implementation modules; the existing integration module imports the nine pre-Name in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
@@ -211,4 +219,4 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Use Architect's static-source relationship and cycle helpers as optional analysis aids; their output is not proof of causality. Do not add runtime machinery solely to maintain this document.
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
-Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The 28-test receipt is historical. The current recorded v1.4 scoped runtime receipt reports 74 passing tests; see the [current status](README.md#current-status). This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The 28-test receipt is historical. The current recorded v1.4 scoped runtime receipt reports 74 passing tests; Name source integration adds ten tests (84/84 total locally) pending portable release; see the [current status](README.md#current-status). This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
