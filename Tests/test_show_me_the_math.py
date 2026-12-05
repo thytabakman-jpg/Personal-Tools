@@ -42,6 +42,17 @@ class DiscoveryTests(unittest.TestCase):
         r = sm.discover_finite(candidates, (0,1), {0:0,1:2}, evaluate)
         self.assertEqual((r.status, r.candidate), ('VERIFIED', (2,)))
 
+    def test_evaluator_cannot_replace_frozen_observations(self):
+        observations = {0: 0, 1: 1}
+        def evaluate(p, x):
+            observations[1] = 2
+            return p[0] * x
+        r = sm.discover_finite(((1,), (2,)), (0, 1), observations, evaluate)
+        self.assertEqual((r.status, r.candidate, r.remaining),
+                         ('VERIFIED', (1,), ((1,),)))
+        self.assertEqual(dict(r.observed), {0: 0, 1: 1})
+        self.assertEqual(observations[1], 2)
+
     def test_validation_and_error_propagation(self):
         for bad in ({False:1}, {0:True}, {7:1}):
             with self.assertRaises(ValueError):

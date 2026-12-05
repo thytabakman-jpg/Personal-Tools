@@ -429,6 +429,8 @@ The campaign and subsequent MT audit distinguish a validated plan from an execut
 
 The legacy System Center records multiple historical generations and seven definition-level closures. Its generated view is not a source of mathematical authority and does not establish runtime availability, evidence completeness or global maximality. The Goal display run and Sigma/router recovery are examples of projection and target-identity discrimination; they are not proofs of a universal discovery algorithm.
 
+A bounded evidence-invariance regression changes the caller's observation mapping from inside an evaluator whose numeric return remains deterministic. The verifier must still filter, verify and report against the values admitted at invocation start. This witnesses preservation of the finite evidence basis, not trust in arbitrary evaluator code.
+
 No full runtime qualification, performance benchmark, formal proof of unrestricted discovery completeness or release qualification is asserted by this document.
 
 ### 11.3 Bounded mathematical discovery experiment

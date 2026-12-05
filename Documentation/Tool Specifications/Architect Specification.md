@@ -687,7 +687,7 @@ Local implementation: [Tools/architect.py](../../Tools/architect.py); local test
 
 Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a candidate. Initial acyclic-graph smoke check does not certify the full tool. The distinct Take-5 finite evaluator supports bounded intervention evidence and preserving-gain comparisons; its presence upstream does not make those functions available locally.
 
-`declared_dependency_paths`, `cyclic_components` and `static_source_relationships` realize bounded graph diagnostics; `run_architecture_analysis` orchestrates declared contract-relative analysis. Richer intervention and causal claims require separate evidence.
+`declared_dependency_paths`, `cyclic_components` and `static_source_relationships` realize bounded graph diagnostics; `run_architecture_analysis` orchestrates declared contract-relative analysis. Each reachable node's adjacency is read once per path-analysis call and reused across roots, so a one-shot adjacency iterable and a reusable collection representing the same edges yield the same path witnesses. Richer intervention and causal claims require separate evidence.
 
 ## 11. Verification and evidence
 

@@ -406,6 +406,9 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
         raise ValueError('domain must be nonempty')
     if not callable(evaluate) or not isinstance(observations, Mapping):
         raise ValueError('trusted evaluator and observation mapping required')
+    # Validate and evaluate against one evidence snapshot. A caller-visible
+    # mapping must not be re-read after the evaluator has started.
+    observations = dict(observations)
     if any(type(x) is not int or type(y) is not int or x not in points
            for x, y in observations.items()):
         raise ValueError('observations must be exact integers within the domain')

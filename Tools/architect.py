@@ -63,12 +63,17 @@ def declared_dependency_paths(dependencies, *, roots=None):
     if not selected <= dependencies.keys():
         raise ValueError("ARCHITECTURE_PATH_ROOT_NOT_DECLARED")
     paths = {}
+    adjacency = {}
     for start in sorted(selected):
         witnesses = {start: [start]}
         pending = deque([start])
         while pending:
             node = pending.popleft()
-            for target in sorted(set(dependencies[node])):
+            # Read each reachable adjacency once. A one-shot iterable is a
+            # description of edges, not a different graph for each root.
+            if node not in adjacency:
+                adjacency[node] = tuple(sorted(set(dependencies[node])))
+            for target in adjacency[node]:
                 if target not in dependencies or target in witnesses:
                     continue
                 witnesses[target] = witnesses[node] + [target]
