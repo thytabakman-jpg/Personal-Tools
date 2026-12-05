@@ -1,33 +1,47 @@
 # Personal Tools
 
 ## Goal
-Make personal reasoning and analysis tools genuinely executable in ordinary ChatGPT Python, without requiring GitHub Actions, Codex, Work Mode, network access, or a personal computer for bounded, compatible tasks.
+
+Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.
+
+Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
+
+## Architecture and operating principles
+
+- One distinct governing job per tool family. Shared operations and overlapping applicability do not imply shared semantic authority.
+- Each tool accepts its own admitted inputs; they may come from the user, host, another tool, or another valid provider. No named tool, controller, sequence or recursive cycle is a universal prerequisite.
+- Select no tool, one tool or a combination as the task warrants. A combination is an invocation decision, not a permanent architecture. Respect any genuinely necessary, operation-specific mathematical prerequisites and existing configured-execution gates.
+- Distinguish semantic ownership, evidence provision, review, code reuse, runtime dependence and mutation authority. A provider does not inherit the receiving tool's governing job.
+- Core owns only demonstrated common contracts meeting its admission criteria; do not centralize tool-specific semantics or create speculative abstractions.
+- GitHub is the source authority. Ordinary ChatGPT Python is the bounded execution environment. No Work Mode, Codex, GitHub Actions, external network or personal computer is required for compatible runtime tasks.
 
 ## Structure
-- [Core](Documentation/Core.md): shared functionality, initially one Python module.
-- [Tools](Tools/): independently callable modules; a tool may import another tool directly when necessary.
-- [Documentation](Documentation/): purpose, mathematical and semantic contract, inputs, outputs, dependencies and migration status.
-- [Tests](Tests/): executable verification.
 
-## Initial scope
-GOAL, Architect, MultiObject, PD/PDAudit and Show Me The Math are initial tool families. Show Me The Math has bounded exact mathematical discovery and a separate provisional structural checker. Their existing native reference candidates derive from public Take-5 code; PD and PDAudit share one module with separate entry points. These candidates are evidence for greenfield design, not a requirement to preserve old code. Full configured execution, semantic adapters and mandatory prerequisites are not yet certified. This is not a replacement authority for Take-5. No existing tool is retired or represented as fully migrated.
+| Location | Responsibility |
+|---|---|
+| [Documentation index](Documentation/README.md) | Navigation, current status, outstanding development obligations and release evidence |
+| [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.md) | Documentation, responsibility boundaries and verification standards |
+| [Knowledge Web](Documentation/Knowledge%20Web.md) | Typed relationships, file registry and change impacts |
+| [Tool Specifications](Documentation/Tool%20Specifications/) | Individual governing tool contracts |
+| [Core specification](Documentation/Core.md) and [Core](Core/) | Admitted shared contracts and realizations |
+| [Tools](Tools/) | Independently callable implementations |
+| [Tests](Tests/) | Independent verification of tools and selected compositions |
 
-The additional independent candidate families are Raise the Ceiling, Root Cause and Integrity. Consolidate and Repair now expose bounded exact consolidation and predicate-based candidate repair operations. Full semantic synthesis, source recovery and system qualification remain OPEN. PD/PDAudit remains present but is excluded from the recursive-development pass.
+## Select a tool
 
-## Design standard
-The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.md) establishes the aligned thirteen-section tool and Core specification outlines, ten Python responsibilities, information ownership and verification sequence.
+Use the [tool boundary and selection map](Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. Do not invoke a second tool simply because it is listed as a potential collaborator.
 
 ## Development and use
-1. Develop recursively from the existing architecture: establish a bounded, explicitly specified and tested execution baseline, use it to improve the mathematics and specifications, then extend and reverify. Full recovery is not a prerequisite for a narrower justified implementation; it remains required for full qualification.
-2. Rewrite or simplify freely when protected functionality is demonstrably preserved or a change is explicitly authorized.
-3. Keep shared behavior in one owner; do not create speculative abstractions. Keep development machinery out of the ordinary execution package.
-4. Run focused tests from the repository root with `python -m unittest discover -s Tests -v`. Python 3.10+ is the initial target; the initial native modules use only standard-library imports and each other. Show Me The Math's predecessor reference defaults to Python 3.12+; compatibility with the 3.10+ target remains open.
-5. Validate each tool against representative real tasks in ordinary ChatGPT, including missing-input and failure cases. Distinguish core execution from full configured execution; do not fabricate provider evidence or bypass gates.
-6. Distribute only verified versions to the ChatGPT Library, with version and provenance. Verify fresh-chat retrieval and execution before claiming portability. Use GitHub for source maintenance, not routine execution.
-7. Keep external file access in a separately authorized local service. No GitHub Actions or external execution workflows are introduced; the ChatGPT synchronization task is governed below.
+
+1. Develop recursively when beneficial, using existing tools as optional aids; establish bounded contracts, implement and verify them, then extend. Full recovery is not a prerequisite for justified bounded development.
+2. Preserve protected functionality or obtain authority for a changed job. Keep source provenance and unresolved mathematical distinctions explicit.
+3. Apply the [documentation standard](Documentation/Tool%20Documentation%20Standard.md), including unique semantic ownership, implementation correspondence and independent tests. Keep development machinery out of the runtime package.
+4. Use the appropriate scoped suite in ordinary Python. Python 3.10+ is the initial target; predecessor SMTM defaults to 3.12+, and cross-version compatibility remains open. Validate representative real tasks and failure cases; do not bypass configured gates or invent evidence.
+5. Distribute only verified runtime versions via the procedure below. Keep external file access in a separately authorized service. No external execution workflows are introduced.
 
 ## Status
-Historical integrated receipt (source commit c15a1f7f9c32f9168c354f2b162d6e20fbd5b483): recursive bootstrap: all nine in-scope tool families have callable bounded operations. On CPython 3.13.5, all 28 in-scope unit and cross-tool tests passed, including the actual declared import graph and a deliberately damaged inventory. PD/PDAudit is deferred; full semantic qualification and fresh-chat retrieval remain OPEN. See [migration status](Documentation/README.md).
+
+Ten tool families have source implementations; nine are in the current portable scope. PD/PDAudit remains present but deferred from recursive development and portable qualification. The latest recorded runtime release is Personal Tools v1.4, with 74 scoped passing tests on CPython 3.13.5; full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 
@@ -45,7 +59,6 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 ```
 
 The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
-
 
 ## Portable release synchronization
 

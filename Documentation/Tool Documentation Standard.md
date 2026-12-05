@@ -21,6 +21,16 @@ For a declared set R of specification obligations, maintain a coverage map from 
 
 Compare the three outlines together: the tool specification owns its local semantic obligations; the Core specification owns only admitted common contracts; the executable file realizes obligations without becoming a second semantic authority. Check actual cross-object interactions, missing realizations, competing ownership and whether the combined outputs satisfy the governing job. A local improvement or passing checklist does not establish system-wide improvement.
 
+## Collective tool boundaries and optional composition
+
+A tool family owns one primary semantic job, not every operation that might contribute to that job. Define its input frame, distinctive judgment, output contract, authority boundary, non-goals and unresolved cases in §§1–3 and 9. Audit these jointly across the tool inventory, not just file-by-file. Distinguish a genuinely competing judgment from shared primitives, overlapping applicability, local specialization and evidence provision.
+
+For each material obligation identify one accountable semantic owner on the declared basis; other actors may supply evidence, implement admitted reusable primitives or independently review the result. Ownership is claim-relative: Architect owns architecture-specific comparison; Raise the Ceiling owns general strict-improvement evaluation on a declared basis. Neither is a mandatory provider for the other. Repair owns defect correction, Consolidate owns redundancy/synthesis, Integrity owns support certification, Root Cause owns causal discrimination, Multi-Object owns cross-object relation reconciliation, Goal owns governing target recovery, SMTM owns mathematical discovery/formalization/verification, and PD/PDAudit owns result-sensitive distinctions and its scoped audit. The detailed contracts remain in the individual specifications. An overlap is OPEN if equivalent duties or conflicting authority cannot be resolved from the contracts.
+
+Choose independently callable tools from task needs. A valid frozen goal, observation, mathematical structure, candidate, or certificate may come directly from the host or user or from any admissible provider. No tool-to-tool relationship is a mandatory workflow merely because it is documented. A necessary prerequisite must name the affected operation, required input or invariant, why it is necessary, and the accepted evidence or alternative provider paths. Preserve existing explicitly configured gates; do not silently substitute a bounded invocation for full configured execution. Distinguish semantic interoperability from actual runtime imports. Do not introduce a controller or a fixed sequence as a default.
+
+Test independent invocation on admitted inputs and failure paths, and selected composition separately. Verify that optional collaborators are not required when sufficient alternative inputs are provided. Keep an actual import, including conditional imports, documented and justified; evaluate any proposed Core move against the existing admission rule. Do not equate single-owner declarations or absence of cycles with proof of semantic separation.
+
 ## Tool specification outline
 
 ### 1. Identity and intentional architecture

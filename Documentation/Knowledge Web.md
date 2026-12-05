@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.5 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.6 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -167,6 +167,8 @@ For ordinary execution, load the selected module and its applicable transitive l
 
 ## 6. Semantic and intended relationships
 
+All conceptual collaborations below are optional unless an operation-specific prerequisite is explicitly established. A valid input can come from any admitted provider. See the [collective tool boundary rule](Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition) and [selection map](README.md#tool-selection-and-boundaries). This web records relationships; it neither prescribes a tool sequence nor assigns competing semantic ownership.
+
 | Relationship | Meaning | Realization boundary |
 |---|---|---|
 | GOAL → Architect | GOAL supplies the governing target and success conditions against which Architect evaluates structure. | Documented conceptual composition; no direct Python import or integrated controller in this repository. |
@@ -209,4 +211,4 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Use Architect's static-source relationship and cycle helpers as optional analysis aids; their output is not proof of causality. Do not add runtime machinery solely to maintain this document.
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
-Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The current 28 scoped tests, including both integration tests, passed on CPython 3.13.5. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The 28-test receipt is historical. The current recorded v1.4 scoped runtime receipt reports 74 passing tests; see the [current status](README.md#current-status). This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
