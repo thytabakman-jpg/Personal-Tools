@@ -45,6 +45,13 @@ class Delta:
 
 
 @dataclass(frozen=True)
+class CompletionReview:
+    status: str
+    evidence: str
+    delta: Delta = Delta()
+
+
+@dataclass(frozen=True)
 class Receipt:
     name: str
     version: str
@@ -62,6 +69,7 @@ class Result:
     receipts: tuple
     skipped: tuple
     reason: str
+    reviews: tuple = ()
 
 
 def _text(x):
@@ -122,13 +130,15 @@ def _advance(state, delta, admit_obligation=None):
 
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
-        admit_obligation=None):
+        admit_obligation=None, challenge=None):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
     consume(state, receipt) -> evidence-admitted Delta; verify(state, receipts) -> bool.
     admit_obligation(state, obligation, evidence) -> exactly True to expand
     the required inventory without changing the goal; absent means no expansion.
+    challenge(state, receipts) -> CompletionReview, independently checks
+    closure and may introduce or reopen necessary work, never prove it.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
@@ -137,14 +147,30 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
         raise ValueError("GOAL_UNIQUE_OBLIGATIONS_AND_BUDGET_REQUIRED")
     if admit_obligation is not None and not callable(admit_obligation):
         raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
-    state, receipts, skipped, seen = State(goal, required), [], [], set()
+    if challenge is not None and not callable(challenge):
+        raise ValueError("INVALID_COMPLETION_CHALLENGE_CALLBACK")
+    state, receipts, skipped, seen, reviews = State(goal, required), [], [], set(), []
 
     def result(status, reason):
-        return Result(status, state, tuple(receipts), tuple(skipped), reason)
+        return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews))
 
     while True:
         try:
-            if not state.remaining and verify(state, tuple(receipts)) is True:
+            review = None
+            changed = False
+            if challenge is not None:
+                review = challenge(state, tuple(receipts))
+                if (type(review) is not CompletionReview or not _text(review.evidence)
+                        or review.status not in {"PASS_RELATIVE", "OPEN", "BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}
+                        or type(review.delta) is not Delta or review.delta.proved != ()):
+                    raise ValueError("INVALID_COMPLETION_REVIEW")
+                new_state = _advance(state, review.delta, admit_obligation)
+                changed = new_state != state
+                reviews.append((state, review))
+                state = new_state
+            if (not state.remaining and not changed
+                    and (review is None or review.status == "PASS_RELATIVE")
+                    and verify(state, tuple(receipts)) is True):
                 return result("COMPLETE_RELATIVE", "All declared obligations and host verification satisfied")
             if len(receipts) >= max_calls:
                 return result("BUDGET", "Call limit reached; closure not established")
@@ -171,6 +197,8 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                 selected = cap, args, key
                 break
             if selected is None:
+                if review is not None and not changed and review.status in {"BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}:
+                    return result(review.status, review.evidence)
                 return result("OPEN", "No new admitted action proposed; closure not established")
             cap, args, key = selected
             seen.add(key)

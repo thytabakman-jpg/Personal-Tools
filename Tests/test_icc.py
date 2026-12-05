@@ -217,3 +217,50 @@ class DynamicObligationTest(unittest.TestCase):
                 admit_obligation=lambda s,k,e: k == 'ownership' and e == 'verification owner remains open')
         self.assertEqual(r.status, 'COMPLETE_RELATIVE')
         self.assertEqual([x.name for x in r.receipts], ['audit', 'resolve'])
+
+
+from ICC.icc import CompletionReview
+class CompletionChallengeTest(unittest.TestCase):
+    def execute(self, challenge, max_calls=12, admit=lambda s,k,e: True):
+        caps=[Capability(k,'1',k,lambda: 'observed') for k in ('initial','hidden')]
+        return run('verified task',('initial',), discover=lambda s:caps,
+                   propose=lambda s,c,r:[Action(k,{}) for k in s.remaining],
+                   consume=lambda s,r:Delta(proved=((r.name,r.outcome),)),
+                   verify=lambda s,r:True, challenge=challenge,
+                   admit_obligation=admit,max_calls=max_calls)
+    def test_hidden_work_at_apparent_completion(self):
+        from Tools.verify import Residual, Witness, verify_completion
+        def challenge(s,rs):
+            hidden='hidden' in dict(s.discharged)
+            rows=[Residual('hidden','RESOLVED',('verified',)) if hidden else Residual('hidden','OPEN',('discovery',),('inspect',))]
+            w=[Witness(k,'b','independent fixture','PASS') for k in ('inventory','residual:hidden')]
+            report=verify_completion('b',('hidden',),rows,w,goal_satisfied=not s.remaining)
+            delta=Delta(introduced=(('hidden','review found necessary work'),)) if not s.remaining and 'hidden' not in s.required else Delta()
+            return CompletionReview(report['status'],'actual Verify result',delta)
+        r=self.execute(challenge)
+        self.assertEqual(r.status,'COMPLETE_RELATIVE')
+        self.assertEqual([x.name for x in r.receipts],['initial','hidden'])
+        self.assertEqual(len(r.reviews),3)
+    def test_boundary_and_open_are_not_complete(self):
+        for label in ('OPEN','BLOCKED','CONFLICT','BOUNDARY_RELATIVE'):
+            r=self.execute(lambda s,rs:CompletionReview(label,'review evidence'))
+            self.assertEqual(r.status,label)
+            self.assertEqual(len(r.receipts),1)
+    def test_review_cannot_prove_work(self):
+        r=self.execute(lambda s,rs:CompletionReview('PASS_RELATIVE','claim',Delta(proved=(('initial','claim'),))))
+        self.assertEqual(r.status,'BLOCKED')
+        self.assertEqual(r.state.remaining,('initial',))
+    def test_review_discovery_requires_admission(self):
+        r=self.execute(lambda s,rs:CompletionReview('OPEN','review',Delta(introduced=(('hidden','necessary'),))),admit=None)
+        self.assertEqual(r.status,'BLOCKED')
+        self.assertEqual(r.state.required,('initial',))
+    def test_budget_preserves_discovered_work(self):
+        def review(s,rs):
+            return CompletionReview('OPEN','review',Delta(introduced=(('hidden','necessary'),)) if not s.remaining else Delta())
+        r=self.execute(review,max_calls=1)
+        self.assertEqual(r.status,'BUDGET')
+        self.assertEqual(r.state.remaining,('hidden',))
+    def test_invalid_review_fails_closed(self):
+        r=self.execute(lambda s,rs:True)
+        self.assertEqual(r.status,'BLOCKED')
+        self.assertFalse(r.receipts)

@@ -175,7 +175,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Reconcile specification](Tool%20Specifications/Reconcile%20Specification.md) | Produce a coherent attributed state candidate from admitted prior and incoming assertions. | [Implementation](../Tools/reconcile.py); [tests](../Tests/test_reconcile.py); no inter-tool import. |
 | [Tools/reconcile.py](../Tools/reconcile.py) | Bounded Reconcile realization | Standard library only. |
 | [Tests/test_reconcile.py](../Tests/test_reconcile.py) | Independent Reconcile tests | Imports its own implementation. |
-| [Verify specification](Tool%20Specifications/Verify%20Specification.md) | Assess claim-relative witness conjunction and declared hierarchical closure. | [Implementation](../Tools/verify.py); [tests](../Tests/test_verify.py); no inter-tool import. |
+| [Verify specification](Tool%20Specifications/Verify%20Specification.md) | Assess claim-relative witness conjunction, declared hierarchical closure and completion residual coverage. | [Implementation](../Tools/verify.py); [tests](../Tests/test_verify.py); no inter-tool import. |
 | [Knowledge Web Explorer specification](Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md) | Arbitrary-entry navigation, typed reference closure and candidate repairs on a frozen corpus. | [Implementation](../Tools/knowledge_web_explorer.py); [focused tests](../Tests/test_knowledge_web_explorer.py); standard library only. |
 | [Navigation composition test](../Tests/test_navigation_integration.py) | Actual ICC audit/candidate/Verify composition and source-preservation witness. | Test-only imports of ICC, Explorer and Verify; no new production import edge. |
 | [Tools/verify.py](../Tools/verify.py) | Bounded Verify realization | Standard library only. |
@@ -187,9 +187,9 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
 
-| [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction and qualification. |
+| [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge and qualification. |
 | [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
-| [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name, Architect and Verify for native composed cases; 17 controller tests in the 174-test source suite. |
+| [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name, Architect and Verify for native composed cases; 23 controller tests in the 187-test source suite. |
 
 | [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; no push trigger or runtime dependency. |
 | [Tests/test_name_shared.py](../Tests/test_name_shared.py) | Shared Name contract verification fixtures | Tests the Name implementation; no production dependency. |
@@ -424,3 +424,7 @@ The historical candidate rows above retain their original research context; this
 ### ICC mathematical recovery refresh
 
 ICC 1.2 changes only its optional controller contract and implementation plus focused/composition tests and these derived documentation claims. See [recovery dispositions](../ICC/ICC%20Specification.md#historical-mathematical-recovery-disposition). Goal, Architect, Transfer, Question, Observe, Reconcile, Verify, Raise the Ceiling and other independent implementations and contracts are unchanged; no new import or mandatory tool sequence. Existing fixed-inventory callers need no callback; opt-in callers use current state.required for closure. Native regression and composition suite: 174 passed. Unknown external or dynamic consumers remain OPEN; portable release refresh is required because two scoped source blobs changed. Historical source retirement is not authorized by this change.
+
+### ICC118 completion enforcement refresh
+
+ICC 1.3 owns continuation and optional independent completion challenge; Verify 1.2 owns claim-relative residual and coverage verification. Both implementations remain independently callable with no new production import edge. Update ICC and Verify specifications, implementations, focused tests (including composed challenge), this map and documentation index; root version and portable receipt follow verified distribution refresh. Goal, Architect, Transfer, Question, Observe, Reconcile, Core and other scoped tools retain their governing jobs and unchanged code. Host-supplied witness truth, independent coverage adequacy, live action discovery, external authority and unknown dynamic consumers remain OPEN. Native 187-test suite passes. Do not infer complete historical recovery or retire sources.

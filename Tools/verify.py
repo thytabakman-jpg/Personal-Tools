@@ -60,3 +60,65 @@ def verify_hierarchy(basis, parents, gates, constraints, admitted_deltas, realiz
     required.append('fixed-point')
     result=verify(basis,required,witnesses)
     return {'status':'GLOBAL_CLOSED_RELATIVE' if not issues and result['status']=='PASS_RELATIVE' else 'OPEN','issues':issues,'required':required,'witness_result':result,'basis':basis}
+
+
+@dataclass(frozen=True)
+class Residual:
+    id: str
+    disposition: str
+    evidence: tuple = ()
+    actions: tuple = ()
+    boundary_class: str = ''
+    reopen: tuple = ()
+    dependencies: tuple = ()
+
+
+BOUNDARIES = frozenset({'EXTERNAL_CONTROL', 'USER_AUTHORITY', 'EVIDENCE_EXHAUSTED',
+                        'HISTORICAL_EVIDENCE_EXHAUSTED', 'CONFLICT_TERMINAL'})
+
+
+def verify_completion(basis, expected, residuals, witnesses, *, goal_satisfied):
+    """Independently supplied inventory and residual witnesses; never equate a boundary with success.
+
+    Witness IDs are 'inventory' and 'residual:' + residual ID on the same basis.
+    The host owns coverage, action discovery, evidence truth and goal satisfaction.
+    """
+    def text(x): return type(x) is str and bool(x.strip())
+    def texts(xs): return type(xs) is tuple and all(text(x) for x in xs)
+    if isinstance(expected, (str, bytes)) or type(goal_satisfied) is not bool:
+        raise ValueError('invalid completion frame')
+    ids = tuple(expected)
+    if not all(text(x) for x in ids) or len(set(ids)) != len(ids):
+        raise ValueError('invalid residual inventory')
+    rows = {}
+    for r in residuals:
+        if (type(r) is not Residual or r.id not in ids or r.id in rows
+                or r.disposition not in {'RESOLVED', 'OPEN', 'BLOCKED', 'CONFLICT'}
+                or not all(texts(v) for v in (r.evidence, r.actions, r.reopen, r.dependencies))
+                or r.boundary_class not in BOUNDARIES | {''}):
+            raise ValueError('invalid residual')
+        rows[r.id] = r
+    coverage = verify(basis, ('inventory',) + tuple('residual:' + i for i in ids), witnesses)
+    dispositions = {}
+    for i in ids:
+        r = rows.get(i)
+        covered = coverage['obligations']['residual:' + i] == 'PASS'
+        if r is None or not covered or not r.evidence or r.actions:
+            dispositions[i] = 'LIVE_OR_UNCERTIFIED'
+        elif r.disposition == 'RESOLVED' and not r.boundary_class:
+            dispositions[i] = 'RESOLVED'
+        elif r.disposition != 'RESOLVED' and r.boundary_class in BOUNDARIES and r.reopen and r.dependencies:
+            dispositions[i] = 'CERTIFIED_BOUNDARY'
+        else:
+            dispositions[i] = 'LIVE_OR_UNCERTIFIED'
+    labels = set(dispositions.values())
+    if coverage['status'] == 'CONFLICT' or any(rows[i].disposition == 'CONFLICT' for i in rows if dispositions[i] == 'LIVE_OR_UNCERTIFIED'):
+        status = 'CONFLICT'
+    elif coverage['status'] != 'PASS_RELATIVE' or 'LIVE_OR_UNCERTIFIED' in labels:
+        status = 'OPEN'
+    elif 'CERTIFIED_BOUNDARY' in labels:
+        status = 'BOUNDARY_RELATIVE'
+    else:
+        status = 'PASS_RELATIVE' if goal_satisfied else 'OPEN'
+    return {'status': status, 'goal_satisfied': goal_satisfied, 'residuals': dispositions,
+            'coverage': coverage, 'basis': basis, 'records': rows}
