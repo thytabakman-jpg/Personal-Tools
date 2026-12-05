@@ -10,16 +10,16 @@ The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relati
 | [Core](Core.md) | Candidate shared execution constants |
 | [GOAL](Tool%20Specifications/Goal%20Specification.md) | First standalone synthesis candidate; native port not fully qualified; recovery OPEN |
 | [Architect](Tool%20Specifications/Architect%20Specification.md) | First standalone synthesis candidate; semantic analyzer and full qualification OPEN |
-| [MultiObject](Tool%20Specifications/Multi-Object%20Specification.md) | Native core port; semantic provider and configured wrapper integration pending |
+| [MultiObject](Tool%20Specifications/Multi-Object%20Specification.md) | Bounded native reference algebra; identity and arity gates qualified; general provider and configured integration OPEN |
 | [PD/PDAudit](Tool%20Specifications/PD%20Specification.md) | Combined native reference candidate; audit integrity and full configured qualification pending |
-| [Show Me The Math](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Bootstrap recovery/verification refinement; bounded discovery evidence only; full qualification OPEN |
+| [Show Me The Math](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Bounded discovery and typed graph checks verified; full mathematical qualification OPEN |
 | [Raise the Ceiling](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Bounded exact strict-successor frontier candidate; full qualification OPEN |
 | [Root Cause](Tool%20Specifications/Root%20Cause%20Specification.md) | Bounded evidence-relative diagnostic candidate; causal evidence and qualification OPEN |
 | [Integrity](Tool%20Specifications/Integrity%20Specification.md) | Bounded directional support-certificate candidate; full qualification OPEN |
 | [Consolidate](Tool%20Specifications/Consolidate%20Specification.md) | Bounded exact consolidation executable; semantic synthesis OPEN |
 | [Repair](Tool%20Specifications/Repair%20Specification.md) | Bounded candidate repair executable; full mathematical qualification OPEN |
 
-Develop incrementally from the ideal specification, not the old implementation. Compare each tool against its actual source specifications and protected behavior. A smoke test or a successful import does not establish full tool equivalence. No automatic Actions workflows; qualification occurs in ordinary ChatGPT. No verified Library release yet.
+Develop incrementally from the ideal specification, not the old implementation. Compare each tool against its actual source specifications and protected behavior. A smoke test or a successful import does not establish full tool equivalence. No automatic Actions workflows; qualification occurs in ordinary ChatGPT. A bounded portable Library release is verified; see the latest synchronization receipt below. Full semantic and fresh-chat qualification remain OPEN.
 
 ## Phase 1 — information recovery and transfer
 
@@ -115,3 +115,20 @@ On 2026-12-05 the manual synchronization used the root README procedure. Source 
 The generated distribution is **Personal Tools v1.1.zip**, 53,274 bytes; SHA-256 `901c7f2b3c38d5c8b19c559924b80ed688c76f7e5f59b52e3ceaa93de2a98c64`. It was uploaded to the persistent Library, re-listed, materialized by the returned persistent backing identity, and independently compared to the generated candidate (identical SHA-256). The retrieved archive's twenty-one Python blobs matched its manifest, and another clean-process run of all 57 tests passed. The prior and current manifest comparison and this retrieval test were repeated during the protocol retrospective. GitHub main was unchanged at the original run's final check. A new-conversation discovery witness has not been established. No obsolete archives were retired. Status: RUNTIME_PUBLISHED_FRESH_CHAT_OPEN. No full semantic qualification is implied.
 
 The nightly task was created and the manual invocation was accepted. A subsequent automation detail lookup returned NOT_FOUND; the latest schedule status was not independently re-established by that lookup. This is distinct from runtime publication evidence. The updated synchronization protocol records the incremental method and avoids unnecessary releases caused solely by receipt/documentation commits.
+
+
+### Governing-goal execution and portable release refinement
+
+On 2026-12-05 the approved goal was executed through the native bounded Goal, Architect and SMTM operations and the remaining active tool families. Native Goal recovered the user-approved governing goal as CLOSED_RELATIVE on the supplied single-candidate frame; its newly implemented route-specific parent coverage check returned COVERED_IN_DECLARATIONS for the six declared dimensions (mathematics, architecture, implementation, recursive use, verification, availability), with semantic sufficiency OPEN. Native Architect checked the ten in-scope production modules: two distinct internal reference edges and no declared cycle. Core was not expanded: no new shared operation was justified by the verified contracts. PD/PDAudit remained outside the development scope.
+
+- [First refinement commit 69f7042](https://github.com/thytabakman-jpg/Personal-Tools/commit/69f7042480e0d2b2177853eefc908ef5971570e5): SMTM typed declaration checks, Goal parent-route coverage, Architect independent graph verification. Five Python files changed, sixteen reused, three authoritative specifications revised. All 62 scoped tests passed.
+- [Second refinement commit 2399840](https://github.com/thytabakman-jpg/Personal-Tools/commit/2399840774828e72777334065e9a31bc5a5f3c0b): Integrity typed support and dependency admission; Multi-Object finding-ID consistency and higher-order support arity; independent finite verification of six tools. Eight Python files changed, thirteen reused from v1.2, six authoritative specifications revised. All 70 scoped tests passed on CPython 3.13.5. The 13 newly added methods include independent bounded oracles with 23,371 enumerated graph, composition, certificate, predicate, grouping, frontier and hypothesis cases. No claim that these finite cases prove general semantic completeness.
+
+| Release | Pinned source commit | Test methods | Bytes | SHA-256 |
+|---|---|---:|---:|---|
+| Personal Tools v1.2.zip | 69f7042480e0d2b2177853eefc908ef5971570e5 | 62 | 55,744 | c743266b7e5a21745b446f09ea75128137035ecb7d4d629c74d522515aebf554 |
+| Personal Tools v1.3.zip | 2399840774828e72777334065e9a31bc5a5f3c0b | 70 | 59,280 | f2c6f033d43478b9e93544d459dc5a5ad67b4eaa540d23d0bc4ab1c8cbe1ba1b |
+
+Both release candidates contain exactly the 21 scoped Python files, generated README and manifest. All source blobs matched their pinned GitHub tree identities. Both archives were independently extracted and the full suites passed. They were published to the Library, independently listed and retrieved by persistent backing identities. Retrieved archive digests and all included source hashes matched; isolated clean-process runs again passed 62/62 and 70/70. The v1.3 Library entry is `libfile_9cf35a4a352c819184123b32e104c164` (backing file `file_00000000460081f59a0f1601d0a2f691`, path `/Personal Tools v1.3.zip`). The native Goal coverage operation returned GAP with missing verification dimension on a deliberately incomplete route; native Integrity returned PASS with the joint two-route certificate in its admitted test frame. These are actual bounded entry-point results.
+
+Status: **RUNTIME_PUBLISHED_FRESH_CHAT_OPEN**. Preserve earlier archives pending the required independent fresh-conversation discovery witness; no deletion was performed. The source commit of v1.3 is the current implementation basis. Receipt-only documentation changes do not require another runtime release. The governing goal remains OPEN: historical recovery and source retirement, coherent synthesis of competing models, evidence-backed semantic generation, general formalization, independent full qualification, and cross-conversation discovery are not discharged by the bounded verification receipts. No Work Mode, Codex or GitHub Actions execution was used.
