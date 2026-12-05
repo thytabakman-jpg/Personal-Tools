@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -199,6 +199,53 @@ MO_ConfiguredAdequacy =
  EndToEndTrace,
  DCCState,
  FTW/HF1/HF2 contracts>.
+
+### Recovered historical display: Multi-Object
+
+*Source: [System Center historical display](https://github.com/thytabakman-jpg/Reaserch/blob/b78f2847ce77c3e43f7a28acb09a92a6a4b1ba57/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#87-multi_object_momt). Historical status and competing kernel preserved.*
+
+The FULL-SPECTRUM family label is not itself a distinct peer identity:
+
+$$
+\boxed{
+\color{red}{
+\textsf{MULTI\_OBJECT\_MOMT}
+}
+}
+$$
+
+The current Multi-Object semantic kernel is recovered:
+
+$$
+\boxed{
+\color{green}{
+MO^{2}_{core}
+=
+\left\langle
+G^{MO}_{rel},
+C^{MO}_{rel}
+\right\rangle
+}
+}
+$$
+
+G_rel^MO owns configured relation generation over frozen objects. C_rel^MO owns lower-order synthesis, pair/joint reconciliation, reducibility/accounting challenge, higher-order residual typing, and preservation of CONFLICT, OPEN, and incomparability.
+
+Open coordinates:
+
+$$
+\color{red}{
+\{
+\textsf{global minimality},
+\textsf{universal pair-enumeration necessity},
+\textsf{complete generator adequacy},
+\textsf{generic runtime},
+\textsf{future-domain holdout}
+\}
+}
+$$
+
+Source Projects/Tool and System Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md
 
 ## 6. Mathematical justification
 
