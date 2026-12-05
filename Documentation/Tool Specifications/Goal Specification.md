@@ -50,10 +50,10 @@ INTENTIONAL OBJECT TYPING
 ```
 
 Authoritative typing basis:
-[INTENTIONAL_OBJECT_ONTOLOGY.md](../../../../Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md)
+[INTENTIONAL_OBJECT_ONTOLOGY.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md)
 
 Historical prerequisite decision recovered and promoted into current semantics:
-[IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md](IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md)
+[IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md)
 
 ## 2. Success conditions and invariants
 
@@ -268,7 +268,7 @@ TYPE_i
 -> ARCHITECT_i^36
 ```
 
-The [GOAL–Architect meta-recursion contract](GOAL_ARCHITECT_META_RECURSION_CONTRACT_001_2026-10-02.yaml) governs controller-owned ascent, reconciliation and same-level pairing. No pair is valid without the same-level TypeReceipt.
+The [GOAL–Architect meta-recursion contract](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_ARCHITECT_META_RECURSION_CONTRACT_001_2026-10-02.yaml) governs controller-owned ascent, reconciliation and same-level pairing. No pair is valid without the same-level TypeReceipt.
 
 #### 8A. Typed nested-goal decomposition (branching extension)
 
@@ -295,14 +295,14 @@ For a parent p with child set C(p), let F_p be its declared composition rule ove
 ##### Operational sources and authority
 
 Operational contract:
-[GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md](GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md)
+[GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md)
 
 Structural runtime:
-[Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_nested_hierarchy.py](../../../../Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_nested_hierarchy.py) (checks topology, typing, and witness presence; does not prove semantic sufficiency).
+[Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_nested_hierarchy.py](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_nested_hierarchy.py) (checks topology, typing, and witness presence; does not prove semantic sufficiency).
 
-The existing single-chain [Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_architect_meta_recursion.py](../../../../Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_architect_meta_recursion.py) remains valid for a selected ancestor path. Branching reconciliation is an additional sibling-set check, not a replacement for same-level TypeReceipts or for the GOAL/Architect controller.
+The existing single-chain [Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_architect_meta_recursion.py](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_architect_meta_recursion.py) remains valid for a selected ancestor path. Branching reconciliation is an additional sibling-set check, not a replacement for same-level TypeReceipts or for the GOAL/Architect controller.
 
-This operational clarification cannot auto-mutate canonical goals. Any substantive parentage, wording, target, scope, constitutive, or success-condition change still follows [GOAL_CHANGE_POLICY.md](../../../../Research%20Operations/Repository%20Responsibilities/GOAL_CHANGE_POLICY.md).
+This operational clarification cannot auto-mutate canonical goals. Any substantive parentage, wording, target, scope, constitutive, or success-condition change still follows [GOAL_CHANGE_POLICY.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Research%20Operations/Repository%20Responsibilities/GOAL_CHANGE_POLICY.md).
 
 ## 9. Composition and dependencies
 
