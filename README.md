@@ -47,7 +47,7 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 ## Status
 
-Eleven tool families have source implementations; ten are in the portable scope. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Fifteen tools have source implementations; fourteen are eligible for the portable scope, with four new bounded tools awaiting release synchronization. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 

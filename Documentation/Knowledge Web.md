@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.11 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.12 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -148,6 +148,18 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_repair.py](../Tests/test_repair.py) | Bounded repair contract tests | Four tests passed in ordinary Python; broader semantic qualification OPEN. |
 
 | [Name Specification.md](Tool%20Specifications/Name%20Specification.md) | Evidence-relative identity-first naming contract | Specifies name.py; optional semantic providers, external mutation separate. |
+| [Question specification](Tool%20Specifications/Question%20Specification.md) | Evaluate worthwhile questions against evidence-grounded benefits and burden. | [Implementation](../Tools/question.py); [tests](../Tests/test_question.py); no inter-tool import. |
+| [Tools/question.py](../Tools/question.py) | Bounded Question realization | Standard library only. |
+| [Tests/test_question.py](../Tests/test_question.py) | Independent Question tests | Imports its own implementation. |
+| [Observe specification](Tool%20Specifications/Observe%20Specification.md) | Capture observations on isolated copies of a frozen target before reconciliation. | [Implementation](../Tools/observe.py); [tests](../Tests/test_observe.py); no inter-tool import. |
+| [Tools/observe.py](../Tools/observe.py) | Bounded Observe realization | Standard library only. |
+| [Tests/test_observe.py](../Tests/test_observe.py) | Independent Observe tests | Imports its own implementation. |
+| [Requirements specification](Tool%20Specifications/Requirements%20Specification.md) | Recover attributed requirements and preferences on declared coordinates. | [Implementation](../Tools/requirements.py); [tests](../Tests/test_requirements.py); no inter-tool import. |
+| [Tools/requirements.py](../Tools/requirements.py) | Bounded Requirements realization | Standard library only. |
+| [Tests/test_requirements.py](../Tests/test_requirements.py) | Independent Requirements tests | Imports its own implementation. |
+| [Currentness specification](Tool%20Specifications/Currentness%20Specification.md) | Assess whether a built object's identified generation and content remain current on an admitted basis. | [Implementation](../Tools/currentness.py); [tests](../Tests/test_currentness.py); no inter-tool import. |
+| [Tools/currentness.py](../Tools/currentness.py) | Bounded Currentness realization | Standard library only. |
+| [Tests/test_currentness.py](../Tests/test_currentness.py) | Independent Currentness tests | Imports its own implementation. |
 | [Tools/name.py](../Tools/name.py) | Bounded name selection | Standard library only; tested by test_name.py. |
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
@@ -366,3 +378,7 @@ The proposed new Verify job evaluates whether the available evidence licenses a 
 Source anchors: [Discriminator](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/discriminator.py), [Reconciler](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/reconcile.py), [RecursiveCompiler](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/recursive_compiler.py), [HistoricalReconstruction](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/historical_reconstruction.py), [ProofCore](https://github.com/thytabakman-jpg/Reaserch/blob/main/Shared%20Tool%20System/Tool%20Design%20and%20Evolution/Tool%20Lineage/PROOFCORE_FULL_TOOL_001_2026-09-26.md), [learning operators](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/learning_operator_tools.py), [MTA](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/mta.py), [TransferCore vNext](https://github.com/thytabakman-jpg/Reaserch/blob/9f0ac1a1e9375c465a9f2f512725c84734979836/Projects/Project%20and%20Information%20Management/Project%20Anatomy/TRANSFERCORE_VNEXT_CANDIDATE.md), [Desired Jane](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/desired_jane.py), [LambdaMath](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/lambda_math.py). These are source-level comparisons; no native Architect run or new runtime test is claimed for this pass.
 
 **Refresh disposition:** this is a documentation-only proposal refinement. Existing source authority, executable interfaces, portable membership and tests are unchanged. No release is triggered by this change alone. Next development work is to recover and qualify source mathematics in the existing specifications and stage candidate specifications independently, preserving source provenance and testing each bounded implementation before distribution. The previous OPEN verification receipt remains historical and is not superseded by a declaration of global closure.
+
+### 9.5 Bounded development batch 1
+
+Goal native recovery CLOSED_RELATIVE; Architect declared ownership RESOLVED_IN_DECLARATIONS for eleven candidate jobs, zero cycles in the proposed independent-module graph, semantic adequacy OPEN. Source Goal and Architect blobs matched the frozen main tree. Four candidates implemented: Question, Observe, Requirements, Currentness. Their specifications and independent tests now govern bounded scope; all four are standard-library-only. 94 baseline tests and 17 new tests passed (111 total). Existing source modules and tests unchanged. Seven independent candidates remain to develop: Search, Solve, Prose, Project Manager, Reconcile, Verify, Transfer. Full semantic recovery and qualification remain OPEN. Portable synchronization pending; no change to controller or Core required.
