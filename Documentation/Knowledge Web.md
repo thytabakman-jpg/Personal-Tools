@@ -131,12 +131,13 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Tool Specifications/Integrity Specification.md](Tool%20Specifications/Integrity%20Specification.md) | Directional support certificates and dependent reachability contract | Specifies integrity.py; references test_integrity.py. |
 | [Tools/integrity.py](../Tools/integrity.py) | Directional support certificates and dependent reachability bounded candidate | Standard library only; imported by test_integrity.py. |
 | [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; execution not yet recorded. |
-
-Inventory: 32 tracked files including this web (23 before this expansion plus nine new files). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 | [Consolidate Specification.md](Tool%20Specifications/Consolidate%20Specification.md) | Redundancy removal, synthesis and preservation accounting | Specifies future consolidate.py; conceptual collaboration with Repair, Architect and Goal. |
 | [Tools/consolidate.py](../Tools/consolidate.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
 | [Repair Specification.md](Tool%20Specifications/Repair%20Specification.md) | Defect correction and independent verification | Specifies future repair.py; conceptual collaboration with Consolidate and other analysis tools. |
 | [Tools/repair.py](../Tools/repair.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
+
+Inventory: 36 tracked files including this web (32 existing plus four Consolidate and Repair files). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+
 
 
 ## 5. Actual runtime dependency graph
