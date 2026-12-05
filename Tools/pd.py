@@ -1,3 +1,16 @@
+# Governing specification: Documentation/Tool Specifications/PD Specification.md
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Module identity: Module docstring
+# 2. Imports and dependencies: Imports at module start
+# 3. Constants and configuration: No separate configuration block; parameters belong to entry points
+# 4. Types and data structures: Case/representation mappings and _InvalidEquivalence
+# 5. Input admission and normalization: _callable, _fixed_partition and public entry admission
+# 6. Mathematical primitives: _fixed_partition, _minimal_sensitive_sets
+# 7. Derived operations and algorithms: result_partition, minimal_sensitive_sets; pair/support reduction
+# 8. Execution and orchestration: run_pd, run_pd_audit
+# 9. Result construction and validation: Result dictionaries and invalid-frame/error branches
+# 10. Public interfaces: result_partition, minimal_sensitive_sets, run_pd, run_pd_audit
+
 """Reference candidate: native fixed-frame PD and PDAudit cores.
 
 PD identifies result-changing distinctions relative to an admitted case set,

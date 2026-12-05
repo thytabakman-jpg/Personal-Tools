@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.1 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -79,7 +79,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
 | [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, five tool specifications and this web. |
-| [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Specification outlines, code/test organization, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
+| [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Aligned thirteen-section tool/Core outlines, ten executable responsibilities, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
 | [Documentation/Knowledge Web.md](Knowledge%20Web.md) | Cross-file architecture, dependency and change-impact index | Navigates to all maintained files; derives relationships from actual source and specifications; owns no tool semantics. |
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
 | [Core/core.py](../Core/core.py) | Profile identities and recurrence-engine selection | Implements Core.md; supplies FULL_INVOCATION_PROFILE to goal.py; imported by test_core.py. Does not implement recurrence itself. |
@@ -137,7 +137,7 @@ The arrows in this table describe the stated relationship, not necessarily the r
 | Change begins in | Re-examine |
 |---|---|
 | Repository goal | Documentation standard, all specifications, implementation boundaries and verification criteria. |
-| Documentation standard | All governed documentation, source ownership, paths, tests and this web. |
+| Documentation standard | All governed documentation, executable responsibility maps, mathematical-to-code correspondence, source ownership, paths, tests where affected, and this web. |
 | Any tool specification | Its implementation, its tests, and any affected semantic or runtime consumers in sections 5–6. |
 | Core/core.py | Core.md, test_core.py, goal.py and test_goal.py if the imported constant or its meaning changes. |
 | Tools/goal.py | Goal specification, test_goal.py and documented GOAL–Architect interface if the contract changes. |

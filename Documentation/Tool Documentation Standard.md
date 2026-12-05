@@ -1,59 +1,163 @@
 # Tool Documentation Standard
 
-Version: 1.1 | Status: adopted initial organizational standard.
+Version: 2 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
-Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Core has its own nine-section standard.
+Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
 
-## Standard nine-section outline
+## Tool specification outline
 
 ### 1. Identity, purpose and scope
 
-Stable identity, problem, goal, intended scope and non-goals.
+Stable identity, problem, goal, applicability and non-goals.
 
-### 2. Success contract and protected behaviour
+### 2. Success conditions and invariants
 
-Success predicates, invariants and protected capabilities; distinguish relative success from full goal achievement.
+Success predicates, invariants, protected capabilities and claim-relative closure.
 
-### 3. Definitions and mathematical foundations
+### 3. Inputs, outputs and state
 
-Objects, definitions, types, formal relations, assumptions, derivations and proofs.
+Admitted inputs, domains, codomains, outputs, state and failure dispositions.
 
-### 4. Inputs, outputs and execution contract
+### 4. Mathematical foundations
 
-Required inputs, admission, outputs and result schema; distinguish semantic host work from Python computation.
+Definitions, notation, assumptions, types and axioms.
 
-### 5. Methodology and algorithm
+### 5. Mathematical model
 
-Operational sequence, decision rules, coverage, termination and reentry.
+Equations, operators, relations, transformations and their semantic interpretation.
 
-### 6. Implementation and dependencies
+### 6. Mathematical justification
 
-Code structure, ownership, interfaces and actual dependencies; distinguish candidate implementation from proven functionality.
+Derivations, theorems, proofs, counterexamples and limits of formal claims.
 
-### 7. Verification, counterexamples and benchmarks
+### 7. Algorithms and complexity
 
-Tests, counterexamples, benchmarks, real execution witnesses and coverage limits.
+Computational methods, decision rules, complexity, resource bounds and efficiency.
 
-### 8. Alternative designs, limitations and open questions
+### 8. Execution architecture
 
-Compare candidate designs against the same goal and constraints; record unresolved limitations and discriminators.
+Control flow, geometry, coverage, recurrence, termination, host boundaries and execution profiles.
 
-### 9. Research and references
+### 9. Composition and dependencies
 
-Relevant predecessor and external knowledge, exact source provenance, and relationships to other tool families.
+Semantic interfaces, tool and Core dependencies, provider contracts and ownership.
 
-## Core outline
+### 10. Implementation correspondence
 
-1. Purpose, boundaries and admission rules
-2. Shared definitions and data contracts
-3. Shared mathematical foundations
-4. Shared computational primitives
-5. Shared execution and composition contracts
-6. Shared validation and failure semantics
-7. Implementation and dependency ownership
-8. Verification and performance
-9. Open design questions and references
+Map mathematical or operational obligations to actual functions or explicitly unrealized capabilities; distinguish candidate code from intended behaviour.
+
+### 11. Verification and evidence
+
+Observed execution, scoped verification, examples, benchmarks and remaining qualification requirements.
+
+### 12. Alternatives and open questions
+
+Competing designs, limitations, research questions and material discriminators.
+
+### 13. Sources and provenance
+
+Exact source authority, lineage and historical research; link to authoritative owners.
+
+## Executable tool outline
+
+### 1. Module identity
+
+Module docstring and governing specification reference.
+
+### 2. Imports and dependencies
+
+Actual internal and external imports.
+
+### 3. Constants and configuration
+
+Constants, parameters and configuration.
+
+### 4. Types and data structures
+
+Types, records and provider protocols.
+
+### 5. Input admission and normalization
+
+Validation and normalization of inputs.
+
+### 6. Mathematical primitives
+
+Fundamental tool-specific operations.
+
+### 7. Derived operations and algorithms
+
+Composition of primitives and computational methods.
+
+### 8. Execution and orchestration
+
+Control flow, iteration, providers, budget and termination.
+
+### 9. Result construction and validation
+
+Output construction, validation, status and failure reporting.
+
+### 10. Public interfaces
+
+Independently callable functions and optional command-line entry points.
+
+## Core specification outline
+
+### 1. Identity, purpose and scope
+
+Purpose, scope and boundaries of shared functionality.
+
+### 2. Admission and ownership criteria
+
+Require at least two actual consumers with equivalent semantics, independent ownership, verifiable contracts and demonstrable benefit; record rejected or provisional candidates.
+
+### 3. Shared data contracts
+
+Common inputs, outputs, types, state and status/failure semantics where reconciled.
+
+### 4. Shared mathematical foundations
+
+Shared definitions, assumptions and notation.
+
+### 5. Shared mathematical model
+
+Admitted common mathematical operators, equations and relations.
+
+### 6. Shared mathematical justification
+
+Shared proofs, derivations, validity conditions and counterexamples.
+
+### 7. Shared algorithms and complexity
+
+Reusable methods, complexity and resource bounds.
+
+### 8. Shared execution architecture
+
+Common execution mechanisms, profiles, controls and runtime boundaries.
+
+### 9. Composition and interoperability
+
+Composition interfaces, semantic dependencies and interoperability; direct tool-to-tool calls remain valid.
+
+### 10. Implementation and consumer mapping
+
+Map shared contracts to actual Core functions and named consumers; separate admitted and provisional functionality.
+
+### 11. Verification and evidence
+
+Scoped evidence of correctness, integration and performance; distinguish existing evidence from obligations.
+
+### 12. Alternatives and open questions
+
+Unresolved commonality, candidate abstractions, limitations and alternatives.
+
+### 13. Sources and provenance
+
+Exact research sources, authority and lineage.
+
+## Cross-outline correspondence
+
+One mathematical authority, corresponding executable realizations. Trace each executable obligation to the governing specification or admitted Core contract and each intended executable operation to its implementation or explicit OPEN/unrealized status. Definitions, mathematical models, justification, algorithms, execution requirements and observed evidence are distinct. Core owns only admitted shared contracts; tool specifications link to them and state local specialization rather than duplicate their authoritative definitions. Preserve the distinction between host semantic work and computation; do not infer impossibility from missing formalization. Use numbered Markdown sections with matching contents; use subsections where appropriate. Unknown material obligations are explicitly OPEN, and genuinely inapplicable categories may be identified as such without filler. Keep source references and section cross-references current when reorganizing.
 
 ## Heading and information rules
 Use fixed numbered H2 sections in the specifications, with meaningful H3/H4 subdivisions as needed. Empty research categories are not evidence of a defect; mark material unknowns explicitly. Assign each claim or operation one authoritative owner and link rather than duplicate. Separate mathematics from algorithm, algorithm from implementation, and intended behaviour from verified behaviour. Preserve unique facts, qualifications, evidence and counterexamples during reorganization. Git history retains earlier drafts; avoid process-log accumulation in current specifications.
@@ -63,7 +167,7 @@ Use fixed numbered H2 sections in the specifications, with meaningful H3/H4 subd
 Each maintained document, implementation and test has one stable repository path. Do not include revision numbers, dates, or draft/final labels in active filenames. Record document versions in the document metadata and advance them for substantive revisions: whole numbers for major revisions, decimal increments for minor revisions. A path-only rename or correction to a reference does not require a substantive specification version change. Update the authoritative file in place; do not retain redundant active copies of earlier versions. Git commits preserve prior content and provenance. References to current repository files use their stable paths; references to specific historical revisions use commit-pinned links and retain the historical path. When a path genuinely changes, update all affected current references in the same commit and verify that no redundant files or broken local links remain. Distributable releases or standalone exported artifacts may include version numbers in their filenames; these are distinct from the maintained repository source.
 
 ## Python and testing structure
-Use module docstrings, imports, types/definitions, input validation, mathematical operations, execution logic, output validation and public entry points as appropriate. This is a responsibility standard, not a requirement for empty sections or fixed execution order. Use standard-library functionality when sufficient. Shared operations belong in Core only after admission; a tool-specific operation stays with that tool. Tests independently witness the specification, including negative cases. Never equate import success or declared Boolean flags with verified behaviour.
+Use the ten executable responsibilities above as applicable. Maintain a short module-level responsibility map and meaningful section comments where useful. The map may identify non-contiguous regions or a function fulfilling multiple responsibilities; Python definition and dependency order takes precedence. Do not introduce empty blocks or change runtime behaviour merely to fit the outline. Integrate failure handling where it arises. Use standard-library functionality when sufficient. Shared operations belong in Core only after admission; a tool-specific operation stays with that tool. Tests independently witness the specification, including negative cases. Never equate import success or declared Boolean flags with verified behaviour.
 
 ## Development order
 1. Recover the ideal specification from research evidence and alternatives.

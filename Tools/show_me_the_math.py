@@ -1,3 +1,16 @@
+# Governing specification: Documentation/Tool Specifications/Show Me The Math Specification.md
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Module identity: Module docstring
+# 2. Imports and dependencies: Imports at module start
+# 3. Constants and configuration: Kind/obligation constants, surface constants and self-package configuration
+# 4. Types and data structures: Assessment, DiscoveryResult, package/environment mappings
+# 5. Input admission and normalization: _integers, _candidates, _predict and structural admission checks
+# 6. Mathematical primitives: _deps, load_bearing_closure, evaluate_polynomial
+# 7. Derived operations and algorithms: Structural diagnostics, polynomial_candidates, minimax_query, discover_finite
+# 8. Execution and orchestration: discover_finite, discover_polynomial, structural assessment; self-test path
+# 9. Result construction and validation: Assessment/DiscoveryResult, assess, surface projections and output statuses
+# 10. Public interfaces: show_me_the_math, assess, discover_finite, discover_polynomial, minimax_query and public helpers
+
 """Bounded mathematical discovery and predecessor structural diagnostics.
 
 The legacy assessment reports structural checks only, not mathematical validity,

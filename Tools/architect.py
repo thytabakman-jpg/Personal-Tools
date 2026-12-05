@@ -1,3 +1,16 @@
+# Governing specification: Documentation/Tool Specifications/Architect Specification.md
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Module identity: Module docstring
+# 2. Imports and dependencies: Imports at module start
+# 3. Constants and configuration: REQUIRED_OUTPUTS, UNIT_JOB_PURITY
+# 4. Types and data structures: Architecture/contract mappings and declared result fields
+# 5. Input admission and normalization: _normalized_jobs, _unit_ids; entry validation
+# 6. Mathematical primitives: declared_dependency_paths, cyclic_components
+# 7. Derived operations and algorithms: static_source_relationships; protected-constraint diagnostics
+# 8. Execution and orchestration: run_architecture_analysis; semantic analyzer callback
+# 9. Result construction and validation: _unit_job_failure, _protected_constraint_failure, _architecture_status; entry-point results
+# 10. Public interfaces: run_architecture_analysis and public graph diagnostics
+
 """Native contract-relative architecture-analysis semantic core."""
 from __future__ import annotations
 from typing import Any, Callable, Mapping, Iterable

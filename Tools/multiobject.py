@@ -1,3 +1,16 @@
+# Governing specification: Documentation/Tool Specifications/Multi-Object Specification.md
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Module identity: Module docstring
+# 2. Imports and dependencies: Imports at module start; conditional Architect imports in provider
+# 3. Constants and configuration: Route, reconciliation, residual and provider constants
+# 4. Types and data structures: FrozenObject and result/state records; MultiObjectProvider
+# 5. Input admission and normalization: _validate_objects, _provider_gap, _validate_route
+# 6. Mathematical primitives: Provider relation generation and reconciliation operations
+# 7. Derived operations and algorithms: Pair combinations, synthesis, reducibility and triggered views
+# 8. Execution and orchestration: run_multiobject; DeclaredReferenceProvider
+# 9. Result construction and validation: _empty_state, _open, _terminal_from_state and validated results
+# 10. Public interfaces: run_multiobject; DeclaredReferenceProvider
+
 """Native MultiObject v0.2 orchestration core.
 
 This runtime owns the recovered control semantics of MultiObject:

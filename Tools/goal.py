@@ -1,3 +1,16 @@
+# Governing specification: Documentation/Tool Specifications/Goal Specification.md
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Module identity: Module docstring
+# 2. Imports and dependencies: Imports at module start
+# 3. Constants and configuration: TERMINAL, MT gate and profile status constants
+# 4. Types and data structures: GoalObject, GoalCandidate, GoalRecoveryResult, GoalMTReceipt
+# 5. Input admission and normalization: _text_sequence, _valid_mt_preflight, _admissible
+# 6. Mathematical primitives: _sequence_signature, _candidate_signature
+# 7. Derived operations and algorithms: Candidate admission, conflict and distinct-goal recovery in recover_goal
+# 8. Execution and orchestration: recover_goal and recover_goal_configured; configured receipt gate
+# 9. Result construction and validation: GoalRecoveryResult and return branches in both entry points
+# 10. Public interfaces: recover_goal, recover_goal_configured
+
 """Native GOAL semantic core.
 
 GOAL recovers the governing goal from candidate control evidence.  It keeps the
