@@ -23,6 +23,10 @@ Select by the judgment or result needed, not by a prescribed sequence. A tool ma
 | [PD/PDAudit](Tool%20Specifications/PD%20Specification.md) | Recover result equivalence classes and distinguishing supports; audit scoped coverage | Not universal mathematical verification; research-programme versus standalone-tool identity remains open |
 | [Core](Core.md) | Own admitted common operations and contracts | Not an independent reasoning tool, router or default dependency |
 
+## Optional controller
+
+[ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. [Implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py) are in source. The bounded candidate passed 90 tests in the ordinary Python runtime; full historical and semantic qualification, automatic host integration and portable successor publication remain OPEN.
+
 ## Current status
 
 - Ten in-scope tool families have bounded callable implementations. Name is integrated in source and portable v1.5. PD/PDAudit is maintained in source but excluded from the current portable and recursive-development scope.
