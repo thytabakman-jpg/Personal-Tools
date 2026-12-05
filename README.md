@@ -47,11 +47,11 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 ## Status
 
-Twenty-three tools have source implementations; twenty-two are in the verified v1.11 portable scope. Knowledge Web Explorer and extended Verify are integrated in source and portable distribution. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Twenty-three tools have source implementations; twenty-two are in the verified v1.12 portable scope. Knowledge Web Explorer and extended Verify are integrated in source and portable distribution. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 
-No installation, external package or central controller is required for the current native functions. ICC is optional and separately callable from `ICC.icc.run`; its host callbacks and read-only scope are documented in the [ICC specification](ICC/ICC%20Specification.md). Run from the repository/package root. For the current scope (excluding PD/PDAudit), run:
+No installation, external package or central controller is required for the current native functions. For complex ICC tasks with material completion uncertainty, use the current optional independent completion challenge (`CompletionReview`, `challenge=...`) and Verify's `verify_completion` to check residual coverage, licensed routes and genuine boundaries. Admit or reopen necessary work before closure. Do not equate exhausted proposals or a certified boundary with successful completion. Use actual host evidence and the current verified runtime; ICC is not required for direct independent tools. ICC is optional and separately callable from `ICC.icc.run`; its host callbacks and read-only scope are documented in the [ICC specification](ICC/ICC%20Specification.md). Run from the repository/package root. For the current scope (excluding PD/PDAudit), run:
 
 ```python
 import unittest
