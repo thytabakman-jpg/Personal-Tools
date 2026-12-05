@@ -1,6 +1,6 @@
 # ICC Specification
 
-Version: 1.0 | Status: bounded native bootstrap; full semantic and historical qualification OPEN.
+Version: 1.1 | Status: bounded native bootstrap; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -14,7 +14,7 @@ Completion requires every declared obligation discharged by nonempty host-admitt
 
 ## 3. Inputs, outputs and state
 
-State contains immutable goal, a nonempty unique tuple of obligation IDs, discharged (obligation, evidence) pairs and distinct findings. Capability declares identity, version, job, callable and read-only classification. Action is a capability name and JSON-object arguments. Discovery supplies a finite current repertoire. Proposal supplies a finite ordered list of candidate actions. Consume translates an actual successful receipt into a Delta of newly proved or reopened obligations and findings; verify independently evaluates closure. Receipts record identity/version, normalized actual arguments, attempted execution, observed outcome/error and admitted state change. Result contains state, receipts, skipped actions and COMPLETE_RELATIVE, OPEN, BUDGET or BLOCKED disposition. Call limit is a nonnegative integer (default 12).
+State contains immutable goal, a nonempty unique tuple of obligation IDs, discharged (obligation, evidence) pairs and distinct findings. Capability declares identity, version, job, callable and read-only classification. Action is a capability name and JSON-object arguments: plain dictionaries with string keys, plain lists, strings, booleans, integers, finite floats or null, recursively. Top-level argument names must be nonempty. Tuples and non-string nested keys are rejected rather than silently coerced. Discovery supplies a finite current repertoire. Proposal supplies a finite ordered list of candidate actions. Consume translates an actual successful receipt into a Delta of newly proved or reopened obligations and findings. All three collections must be tuples; proof and reopening entries must be two-element tuples. A string is not a collection of findings; malformed structures are rejected before state update. verify independently evaluates closure. Receipts record identity/version, normalized actual arguments, attempted execution, observed outcome/error and admitted state change. Result contains state, receipts, skipped actions and COMPLETE_RELATIVE, OPEN, BUDGET or BLOCKED disposition. Call limit is a nonnegative integer (default 12).
 
 ## 4. Mathematical foundations
 
@@ -47,6 +47,8 @@ ICC imports only the Python standard library. No specialized tool or Core is man
 ## 11. Verification and evidence
 
 Native Architect from verified v1.5 audited 14 proposed ownership obligations and five unit jobs: RESOLVED_IN_DECLARATIONS; proposed implementation graph had zero cyclic components. Semantic adequacy and inventory completeness remain OPEN. Six controller tests in [test_icc.py](../Tests/test_icc.py) executed together with the existing 84 portable tests: 90 passed. Native Name and Architect cycle check complete two declared obligations in two calls; a one-call baseline stops with the second obligation open. Dynamic repertoire after a failed route, no-gain repeat rejection, unavailable/non-read-only action handling, invalid evidence, reopening and completion guard are exercised. This is a bounded comparison against a first-result stopping baseline, not a matched general ChatGPT superiority experiment. Controller and test blob identities: b5a6f4bbd627a7b47ae89e08391458d6b45881ae and e04c04aa00eb5f081eff7babbb46d920d9976e37. No external workflow or Windows operation used.
+
+Self-improvement revision 1.1: four new regression methods cover nested non-string keys, tuple arguments, malformed delta structures and exact admitted JSON value/whole-finding preservation. The full scoped suite passed 94/94 on CPython 3.13.5. Candidate code and test blob identities: `8ab027dc37a6007b45a0bb332237104c0491f94b` and `b266d7f743b9d507e176413f0cf3f72da4676ec7`. Invalid arguments block before invocation; invalid deltas retain the actual receipt without changing state. The earlier six-test evidence remains historical. No broader autonomy or optimization claim follows.
 
 ## 12. Limitations, alternatives and open questions
 
