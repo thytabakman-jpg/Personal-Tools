@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -253,6 +253,109 @@ AA_K(A)
 
 Admissibility requires typed A, typed K, explicit authority boundary, preservation basis, and
 typed OPEN/BLOCKED/CONFLICT for underdetermined result-sensitive coordinates.
+
+### Recovered historical display: Architect
+
+*Source: [historical System Center](https://github.com/thytabakman-jpg/Reaserch/blob/e71b2d9646711dd80a34d382bdb7ba1f555b07f8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#88-architecture). Original colour/status and competing generation displays retained as historical claims, not current certification.*
+
+Canonical object ARCHITECTURE-ANALYSIS has current FullMath:
+
+$$
+\color{green}{
+FullMath(Architect)
+=
+\langle
+N_{AA},W_{AA},G_{AA},P_{AA},L_{AA}
+\rangle
+}
+$$
+
+#### Architecture carrier and contract
+
+Architecture carrier:
+
+$$
+\color{green}{
+A
+=
+\langle
+N,P,L,owner,type,\Sigma,U,T,O
+\rangle
+}
+$$
+
+Contract:
+
+$$
+\color{green}{
+K
+=
+\langle
+J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,\Beta_K,Auth_K,Cov_K
+\rangle
+}
+$$
+
+#### Protected behavior and continuation equivalence
+
+Protected behavior:
+
+$$
+\color{green}{
+Beh_K(A,c)
+=
+Proj_{P_K}(Traces(A,c))
+}
+$$
+
+Continuation-sensitive equivalence:
+
+$$
+\color{green}{
+A\sim_K A'
+\iff
+\text{no admitted protected observation or continuation distinguishes }A,A'
+}
+$$
+
+#### Strict improvement and nondominated successors
+
+Strict same-job improvement:
+
+$$
+\color{green}{
+A'\succ_K A
+\iff
+Adm_K(A,A')
+\land
+Preserve_K(A,A')
+\land
+Gain_K(A,A')
+\land
+\neg GoalDrift_K(A,A')
+}
+$$
+
+Nondominated successor frontier:
+
+$$
+\boxed{
+\color{green}{
+Succ_K(A)
+=
+ND_{\succ_K}
+\left\{
+A':
+\exists\mu\in M_K(A),\
+A'=\mu(A),\
+Adm_K(A,\mu),\
+Preserve_K(A,A')
+\right\}
+}
+}
+$$
+
+Source Projects/Tool and System Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md
 
 ## 6. Mathematical justification
 

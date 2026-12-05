@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.2 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -194,6 +194,84 @@ Dominance is componentwise Pareto dominance.
 No scalar score is canonical.
 
 The live candidate frontier is the nondominated set.
+
+### Recovered historical display: Root Cause
+
+*Source: [historical System Center](https://github.com/thytabakman-jpg/Reaserch/blob/e71b2d9646711dd80a34d382bdb7ba1f555b07f8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#89-root_cause). Original colour/status and competing generation displays retained as historical claims, not current certification.*
+
+The registered semantic object is DIAGNOSIS / Root Cause.
+
+The parent FullMath remains open:
+
+$$
+\boxed{
+\color{red}{
+FullMath(ROOT\_CAUSE)
+}
+}
+$$
+
+Recovered diagnostic object:
+
+$$
+\boxed{
+\color{green}{
+D
+=
+\langle
+F,O,E,L,M,R,X,T,C
+\rangle
+}
+}
+$$
+
+The coordinates are exact failure, observation boundary, evidence, localization, mechanism, live rivals, discriminators, intervention test, and confidence/closure state.
+
+A root generator is admitted only after the proposed generator predicts removal of the failure across the declared recurrence class and materially stronger live rivals have been discriminated against.
+
+The exact general root-selection functional remains open:
+
+$$
+\boxed{
+\color{red}{
+\rho_{\mathrm{root}}
+}
+}
+$$
+
+Source Projects/Mathematics and Formal Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md
+
+**Generation 002 refinement (CTIR V6) — Diagnosis / Root Cause.**
+
+#### Diagnosis / Root Cause
+
+[
+\color{green}{
+Root_{\rho,K}(Z)
+=
+\rho_K(Caus_K(Z))
+}
+]
+
+with
+
+[
+\color{green}{
+\rho_K:\mathcal P(CausalCandidate)\to\mathcal P(CausalCandidate),
+\qquad
+\rho_K(C)\subseteq C
+}
+]
+
+The root criterion is an explicit input coordinate. No universal root criterion is required.
+
+[
+\color{green}{
+FullMath(Diagnosis)=\langle N_D,W_D,G_D,P_D,L_D\rangle
+}
+]
+
+**Return to Generation 001.**
 
 ## 6. Mathematical justification
 

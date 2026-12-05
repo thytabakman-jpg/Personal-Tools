@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.2 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -79,6 +79,76 @@ Frontier_K(x)
 ND_{succ_K}(Succ_K(x)).
 
 No total scalar order is assumed.
+
+### Recovered historical display: Raise the Ceiling
+
+*Source: [historical System Center](https://github.com/thytabakman-jpg/Reaserch/blob/e71b2d9646711dd80a34d382bdb7ba1f555b07f8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#815-rtc_raise_ceiling). Original colour/status and competing generation displays retained as historical claims, not current certification.*
+
+$$
+\color{green}{
+RTCState
+=
+\langle
+ResultFrontier,
+SearchCoverage,
+ProtectionState,
+EvidenceBasis,
+OPEN,
+Frame
+\rangle
+}
+$$
+
+$$
+\color{green}{
+FREEZE
+\rightarrow
+TYPE
+\rightarrow
+LOCALIZE
+\rightarrow
+DISCOVER/SELECT
+\rightarrow
+GENERATE
+\rightarrow
+CHALLENGE
+\rightarrow
+UPDATE
+\rightarrow
+RECOMPUTE
+\rightarrow
+RESELECT
+}
+$$
+
+**Generation 002 refinement (CTIR V6) — RTC.**
+
+#### RTC
+
+[
+\color{green}{
+Succ_K(x)
+=
+\{x':
+Adm_K(x,x')\land Preserve_K(x,x')\land StrictGain_K(x,x')\}
+}
+]
+
+[
+\color{green}{
+Frontier_K(x)
+=
+ND_{\succ_K}(Succ_K(x))
+}
+]
+
+[
+\color{green}{
+FullMath(RTC)=\langle N_R,W_R,G_R,P_R,L_R\rangle
+}
+]
+
+**Return to Generation 001.**
 
 ## 6. Mathematical justification
 

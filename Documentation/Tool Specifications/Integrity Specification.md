@@ -1,6 +1,6 @@
 # Integrity Specification
 
-Version: 1.1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.2 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -109,6 +109,121 @@ Ghost_{J,K,t}(x)
 iff
 Active_{J,t}(x)
 and Status(x,REVERSE_GROUNDING)=FAIL.
+
+### Recovered historical display: Integrity
+
+*Source: [historical System Center](https://github.com/thytabakman-jpg/Reaserch/blob/e71b2d9646711dd80a34d382bdb7ba1f555b07f8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#811-orphan_ghost_conflict). Original colour/status and competing generation displays retained as historical claims, not current certification.*
+
+The parent canonical FullMath remains partial:
+
+$$
+\boxed{
+\color{red}{
+FullMath(ORPHAN\_GHOST)
+}
+}
+$$
+
+Recovered directional support mathematics:
+
+$$
+\color{green}{
+Orphan_J(a)
+\iff
+Required_J(a)
+\land
+RealizationSet_J(a)\text{ has no adequate member}
+}
+$$
+
+$$
+\color{green}{
+Ghost_J(b)
+\iff
+Active_J(b)
+\land
+SupportSet_J(b)\text{ has no adequate member}
+}
+$$
+
+Dependency-sensitive reopening:
+
+$$
+\color{green}{
+ReopenSet_J(x)
+=
+\{x\}
+\cup
+Dep^{+}_J(x)
+}
+$$
+
+restricted by result sensitivity.
+
+Directional factorization:
+
+$$
+\color{green}{
+Orphan
+=
+Defect(x,FORWARD\_REALIZATION)
+}
+$$
+
+$$
+\color{green}{
+Ghost
+=
+Defect(x,REVERSE\_GROUNDING)
+}
+$$
+
+Failure claims remain basis-relative because route/domain completeness determines whether absence of support is FAIL or OPEN.
+
+Source Projects/Tool and System Research/ImprovementCore/tool-ecosystem/ORPHAN_GHOST_MTA_RECURSIVE_RUN_002_2026-09-24.md
+
+**Generation 002 refinement (CTIR V6) — Orphan / Ghost.**
+
+#### Orphan / Ghost
+
+[
+\color{green}{
+AdeqSupport_{J,K,t}(x,d)
+\iff
+\exists F\subseteq Routes_{J,K,t}(x,d)
+[
+Compat_J(F)
+\land
+\bigcup_{r\in F}Sat(r)=Q_{J,t}(x,d)
+\land
+TerminalValid(F)
+]
+}
+]
+
+[
+\color{green}{
+Orphan(x)
+\iff
+Required(x)
+\land
+Status(x,FORWARD\_REALIZATION)=FAIL
+}
+]
+
+[
+\color{green}{
+Ghost(x)
+\iff
+Active(x)
+\land
+Status(x,REVERSE\_GROUNDING)=FAIL
+}
+]
+
+Coverage uncertainty yields OPEN. It does not make the classifier undefined.
+
+**Return to Generation 001.**
 
 ## 6. Mathematical justification
 
