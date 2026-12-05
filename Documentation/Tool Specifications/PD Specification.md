@@ -44,19 +44,19 @@ For finite admitted domain A, result map rho and equivalence approx, define resu
 
 The canonical full mathematical identity remains open:
 
-$
+$$
 \boxed{
 \color{red}{
 FullMath(PD)
 }
 }
-$
+$$
 
 Canonical status PARTIAL_FULLMATH_OPEN.
 
 Recovered lower-level mathematics includes ordered interaction sensitivity. For methods H_i,H_j on case C:
 
-$
+$$
 \color{green}{
 D_{i\rightarrow j}(C)
 =
@@ -64,17 +64,17 @@ H_j(H_i(C))
 \setminus
 H_j(C)
 }
-$
+$$
 
 and semantic-role equality does not itself establish vulnerability recurrence:
 
-$
+$$
 \color{green}{
 RoleEq(x,y)
 \not\Rightarrow
 VRec(x,y).
 }
-$
+$$
 
 Thus the parent remains red while supported internal relations are green.
 
@@ -86,19 +86,19 @@ Source Projects/Mathematics and Formal Methods/PD/protocol/PROTOCOL.md
 
 The canonical full mathematical identity remains open:
 
-$
+$$
 \boxed{
 \color{red}{
 FullMath(PDAudit)
 }
 }
-$
+$$
 
 Canonical status PARTIAL_FULLMATH_OPEN.
 
 The current audit experiment fixes independent baselines, immutable raw outputs, normalization after execution, ordered interaction tests, and zero-yield accounting.
 
-$
+$$
 \color{green}{
 D_{i\rightarrow j}(C)
 =
@@ -106,7 +106,7 @@ H_j(H_i(C))
 \setminus
 H_j(C).
 }
-$
+$$
 
 No equation in the current canonical source closes every native PDAudit coordinate, so the parent stays red rather than being promoted from procedural detail.
 
