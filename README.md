@@ -47,7 +47,7 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 ## Status
 
-Twenty-three tools have source implementations; twenty-two are in the verified v1.9 portable scope. Knowledge Web Explorer and extended Verify are integrated in source and portable distribution. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Twenty-three tools have source implementations; twenty-two are in the verified v1.10 portable scope. Knowledge Web Explorer and extended Verify are integrated in source and portable distribution. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 
