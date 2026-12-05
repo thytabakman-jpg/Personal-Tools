@@ -1,35 +1,41 @@
 # Multi-Object Specification
 
-Version: 1 | Status: consolidated design specification; implementation qualification OPEN.
+Version: 1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
-1. [Purpose and boundary](#1-purpose-and-boundary)
-2. [Inputs and frozen objects](#2-inputs-and-frozen-objects)
-3. [Mathematical contract](#3-mathematical-contract)
-4. [Method and adaptive coverage](#4-method-and-adaptive-coverage)
-5. [Outputs and completion](#5-outputs-and-completion)
-6. [Protected requirements](#6-protected-requirements)
-7. [Implementation and verification](#7-implementation-and-verification)
-8. [Source authority](#8-source-authority)
+1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
+2. [Success contract and protected behaviour](#2-success-contract-and-protected-behaviour)
+3. [Definitions and mathematical foundations](#3-definitions-and-mathematical-foundations)
+4. [Inputs, outputs and execution contract](#4-inputs-outputs-and-execution-contract)
+5. [Methodology and algorithm](#5-methodology-and-algorithm)
+6. [Implementation and dependencies](#6-implementation-and-dependencies)
+7. [Verification, counterexamples and benchmarks](#7-verification-counterexamples-and-benchmarks)
+8. [Alternative designs, limitations and open questions](#8-alternative-designs-limitations-and-open-questions)
+9. [Research and references](#9-research-and-references)
 
-## 1. Purpose and boundary
+## 1. Identity, purpose and scope
 
 Discover and test relationships and interactions among at least three distinct objects that isolated analysis cannot guarantee. Recover pairwise, shared, asymmetric, bridging, higher-order, conflicting and emergent structure; distinguish relations explained by lower-order composition from genuinely joint findings. Preserve frozen object identity, independent evidence routes, reducibility challenge and typed uncertainty.
 
 The tool does not merely compare documents in sequence, equate textual novelty with emergent relations, modify source objects, or assume all relations are discovered by a finite run. Domain-specific relation generation is an explicit semantic provider responsibility.
 
-## 2. Inputs and frozen objects
+## 2. Success contract and protected behaviour
 
-Supply an explicit set of distinct objects, evidence basis, relation vocabulary, scope and required domain provider. Freeze each object before route execution:
+### Success and completion
 
-```text
-F(X_i) = <identity,type,scope,target,primitives,dependencies,role,outputs,OPEN>
-X = <X_1,...,X_n>, n >= 3
-```
+Closure is relative to object packets, evidence, vocabulary, relation generator, search basis and coverage. A missing or invalid provider or missing route isolation cannot be reported as successful domain execution. Global completeness, generator adequacy and future-domain holdout remain separate obligations.
 
-An unresolved material coordinate remains OPEN, not silently repaired during relationship search. Reject insufficient, duplicate or invalid frozen objects. Supply previous recurrence signature only when reentering a genuinely comparable state.
+### Protected requirements
 
-## 3. Mathematical contract
+- Frozen object identity; all required pair routes; pair isolation; independent full-joint route.
+- Lower-order synthesis, typed reconciliation and explicit reducibility challenge.
+- Higher-order residual typing, conflict/OPEN/incomparability preservation and gated expansion.
+- Material-delta reentry; configured adequacy boundary; full tool identity.
+- Pairwise findings are not global closure; joint difference is not proven higher-order residual.
+- Route agreement does not certify generator adequacy; finite zero yield does not certify completeness.
+- No claim of global minimality from the basis-relative two-role factorization.
+
+## 3. Definitions and mathematical foundations
 
 ```text
 R_ij = PD(X_i,X_j), for every unordered pair i < j
@@ -54,7 +60,26 @@ MO_core^2 = <G_rel^MO, C_rel^MO>
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
 
-## 4. Method and adaptive coverage
+## 4. Inputs, outputs and execution contract
+
+### Inputs and admission
+
+Supply an explicit set of distinct objects, evidence basis, relation vocabulary, scope and required domain provider. Freeze each object before route execution:
+
+```text
+F(X_i) = <identity,type,scope,target,primitives,dependencies,role,outputs,OPEN>
+X = <X_1,...,X_n>, n >= 3
+```
+
+An unresolved material coordinate remains OPEN, not silently repaired during relationship search. Reject insufficient, duplicate or invalid frozen objects. Supply previous recurrence signature only when reentering a genuinely comparable state.
+
+### Outputs
+
+Return structured frozen state, independent joint result, pair results, synthesis, residual judgments, triggered requests/results, reconciliation, evidence, blocker, material delta and recurrence signature.
+
+Reconciliation types: CONVERGENT, PAIRWISE_ONLY, JOINT_ONLY, REFINEMENT, CONFLICT, OPEN. Native residual types include PAIRWISE_RECOVERABLE, ZERO_RELATIVE_RESIDUAL, EXPLAINED_RESIDUAL, HIGHER_ORDER_RESIDUAL, OPEN_REDUCIBILITY, CONFLICT, OPEN.
+
+## 5. Methodology and algorithm
 
 1. Freeze and validate all objects and identify unresolved coordinates.
 2. Execute an independent full-joint route, isolated from same-cycle pair results.
@@ -67,33 +92,21 @@ Generation owns isolated pair, full-joint and triggered views; composition owns 
 
 Configured Take-5 identity is N/W/G/P/L with D36_C (six scopes × six mode faces), FULL_CONFIGURED_HF2_V1, HF002, required wrapper, closure and reentry. Native arity/direction/view geometry remains distinct from configured coverage; universal all-pairs necessity is an unresolved theorem, but complete unordered pair coverage remains a current protocol requirement.
 
-## 5. Outputs and completion
-
-Return structured frozen state, independent joint result, pair results, synthesis, residual judgments, triggered requests/results, reconciliation, evidence, blocker, material delta and recurrence signature.
-
-Reconciliation types: CONVERGENT, PAIRWISE_ONLY, JOINT_ONLY, REFINEMENT, CONFLICT, OPEN. Native residual types include PAIRWISE_RECOVERABLE, ZERO_RELATIVE_RESIDUAL, EXPLAINED_RESIDUAL, HIGHER_ORDER_RESIDUAL, OPEN_REDUCIBILITY, CONFLICT, OPEN.
-
-Closure is relative to object packets, evidence, vocabulary, relation generator, search basis and coverage. A missing or invalid provider or missing route isolation cannot be reported as successful domain execution. Global completeness, generator adequacy and future-domain holdout remain separate obligations.
-
-## 6. Protected requirements
-
-- Frozen object identity; all required pair routes; pair isolation; independent full-joint route.
-- Lower-order synthesis, typed reconciliation and explicit reducibility challenge.
-- Higher-order residual typing, conflict/OPEN/incomparability preservation and gated expansion.
-- Material-delta reentry; configured adequacy boundary; full tool identity.
-- Pairwise findings are not global closure; joint difference is not proven higher-order residual.
-- Route agreement does not certify generator adequacy; finite zero yield does not certify completeness.
-- No claim of global minimality from the basis-relative two-role factorization.
-
-## 7. Implementation and verification
+## 6. Implementation and dependencies
 
 Local implementation: [Tools/multiobject.py](../Tools/multiobject.py); local tests: [Tests/test_multiobject.py](../Tests/test_multiobject.py); uses the Python standard library and local Architect cycle detection where required.
 
 Entry point: `run_multiobject(objects, provider, previous_signature=None)`. Provider protocol: joint, pair, synthesize_pairs, challenge_reducibility, triggered_views, analyze_view, reconcile. Provider outputs carry actual route identity, support, findings, status and isolation evidence. FrozenObject and MultiObjectResult are the local typed records.
 
+## 7. Verification, counterexamples and benchmarks
+
 Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate native orchestration port; initial entry-point availability check is not a full execution certificate. Required qualification includes invalid objects, missing provider, route isolation failures, full pair counts, joint-only vs explained residuals, conflict preservation, adaptive views, recurrence and actual domain provider evidence. Full configured wrapper and real-task qualification remain OPEN. No code or tests changed.
 
-## 8. Source authority
+## 8. Alternative designs, limitations and open questions
+
+Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §7 for the current qualification boundary.
+
+## 9. Research and references
 
 - [Take-5 MultiObject native core](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/multiobject.py)
 - [Take-5 FullMath 001](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md)
