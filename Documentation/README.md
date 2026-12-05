@@ -21,8 +21,47 @@ Develop incrementally from the ideal specification, not the old implementation. 
 
 ## Phase 1 — information recovery and transfer
 
-Status: **OPEN — partial recovery and partial source retirement.** Recovery precedes synthesis: preserve overlapping or competing passages under their appropriate numbered specification sections, with pinned provenance; do not adopt them as reconciled contracts. Remove source material only after exact destination verification and dependency review.
+Status: **OPEN — substantial recovery; source retirement and exhaustive discovery incomplete.** Recovery precedes synthesis: preserve overlapping or competing passages under their appropriate numbered specification sections, with pinned provenance; do not adopt them as reconciled contracts. Remove source material only after exact destination verification and dependency review.
 
-The first recovery batches inserted 42 source passages across seven existing specifications. Six historical standalone displays were retired from the mixed legacy System Center Mathematics document, retaining historical pointers and unrelated material. The other 36 passages remain in their source locations pending dependency/authority checks; in particular, the legacy CTIR packs reference source blob hashes, and the GOAL/Architect/Multi-Object source documents have registry and old-system consumers. Do not treat recovered material as fully transferred while those dependencies remain. SMTM already contains substantial earlier recovery; its coverage is not certified complete. Take-3 and Take-4 now redirect to their relocated experiment records in Reaserch; review those records there. Take-2 archive pointers and Take-5 active integration remain distinct from standalone mathematical ownership. A complete cross-repository content inventory and source-retirement verification remain OPEN.
+### Verified recovery inventory
 
-Recovery and retirement witnesses: [initial Personal-Tools recovery](https://github.com/thytabakman-jpg/Personal-Tools/commit/434e795b87b197a8e230f2f706a4dca2736fb970), [PD fidelity correction](https://github.com/thytabakman-jpg/Personal-Tools/commit/f86a2a9dadb593cdb0513e15a985bca54fb2ee35), [historical displays](https://github.com/thytabakman-jpg/Personal-Tools/commit/f2412b4ff40fc65f44d54f50fcae7d698247745c), [legacy PD retirement](https://github.com/thytabakman-jpg/Reaserch/commit/e71b2d9646711dd80a34d382bdb7ba1f555b07f8), [legacy four-display retirement](https://github.com/thytabakman-jpg/Reaserch/commit/a8f0c83e0036eebbaeef01c2b79010a86160f629).
+| Existing specification | Labelled recovered passages |
+|---|---:|
+| GOAL | 21 |
+| Architect | 15 |
+| Multi-Object | 46 |
+| PD/PDAudit | 57 |
+| Integrity | 4 |
+| Raise the Ceiling | 38 |
+| Root Cause | 22 |
+| Core | 8 |
+| Show Me The Math | Substantial earlier recovery; not counted in this batch |
+| Total | 211 |
+
+All nine specification documents retain thirteen numbered sections. No Python implementation or test was changed in these recovery batches. The total is a passage count, not a count of unique claims or complete source coverage.
+
+### Verified source retirement
+
+32 recovered passages have been retired from their previous maintained locations: 7 standalone displays in the legacy System Center Mathematics compilation (PD/PDAudit, Architect, Root Cause, Integrity, RTC, and Multi-Object); 3 each from the legacy Orphan/Ghost and RTC Full Math documents; 11 from the legacy RTC adaptive-frontier candidate; and 8 from the Take-2 Goal and Multi-Object archived FullMath documents. Historical commit-pinned pointers and unrelated context remain.
+
+### Remaining blockers and scope
+
+- The remaining 179 labelled recovered passages are not certified retired. Multiple source files remain inputs to the old tool registry, PD runtime manifest, mathematical atlas, and CTIR evidence validation. In particular, the legacy `validate_portable_full_spectrum_20.py` computes hashes of the local evidence file bytes and compares them against pinned expected hashes. Editing the local files can invalidate those contracts. Some historic records already exhibit source drift; this pass does not certify or repair the old system. Source retirement for these dependencies requires a separately verified redirection or explicit disposition; do not mutate ICCs, combined tools, or Is-Ought project material as a workaround.
+- PD's formal core, formal inventory, formal result register and holdout protocol remain referenced by active project and mathematical-atlas adapters. The source files retain their original content until retirement can be verified without changing those other projects' authority or runtime behavior.
+- Reaserch is private while Personal-Tools is public. Transfer only explicitly authorized standalone tool knowledge; do not export unrelated private project or personal information.
+- Take-3 and Take-4 redirect to relocated experiment records in Reaserch. The identified Take-4 autonomous goal reconstruction concerns ICC itself and is out of scope. The rest of the relocated experiments still require content screening.
+- Take-5's active configured integration, historical source-specific execution evidence, and ICC combination material remain in their old homes. Show Me The Math's earlier recovery is substantial but not certified exhaustive. Core's eight recovered shared-contract candidates are not admitted shared primitives.
+- Complete content screening of the five predecessor repositories remains OPEN; file-tree inspection is not full-content coverage. No claim of Phase 1 completion, absence of duplicates, or source-system validation is warranted.
+
+### Commit receipts
+
+- [First recovery batch](https://github.com/thytabakman-jpg/Personal-Tools/commit/434e795b87b197a8e230f2f706a4dca2736fb970)
+- [First legacy retirement](https://github.com/thytabakman-jpg/Reaserch/commit/e336e77a88a6c083506e1d77fc9b06c0521fabd3)
+- [PD retirement](https://github.com/thytabakman-jpg/Reaserch/commit/e71b2d9646711dd80a34d382bdb7ba1f555b07f8) and [four historical displays](https://github.com/thytabakman-jpg/Reaserch/commit/a8f0c83e0036eebbaeef01c2b79010a86160f629)
+- [RTC recovery](https://github.com/thytabakman-jpg/Personal-Tools/commit/e34b8181108a7a752812f4effb33f9208465a7df) and [retirement](https://github.com/thytabakman-jpg/Reaserch/commit/b78f2847ce77c3e43f7a28acb09a92a6a4b1ba57)
+- [Multi-Object display retirement](https://github.com/thytabakman-jpg/Reaserch/commit/1ded5516a06cb6b25deb68798d3722ede5867863)
+- [Take-2 Goal retirement](https://github.com/thytabakman-jpg/Take-2/commit/6aa9cf63c03bcd9b44b40cb7be532d6e157cbce4) and [Multi-Object retirement](https://github.com/thytabakman-jpg/Take-2/commit/48fd90e0970d6f7b2ec19e738e7aa93905fac747)
+- [PD formal recovery](https://github.com/thytabakman-jpg/Personal-Tools/commit/e004c808d6290d7b494877d882a315e9eee50903)
+- [Core candidate recovery](https://github.com/thytabakman-jpg/Personal-Tools/commit/be2deaa91ecb5a607fa7362579f1a341fa14edcc)
+- [Scope, relation search, PD and ceiling research](https://github.com/thytabakman-jpg/Personal-Tools/commit/c6f563a53a1660a4c9a1eb631e5b16a442ca374e)
+- [Recovered source reference repair](https://github.com/thytabakman-jpg/Personal-Tools/commit/8f6c9c66cc880d734019b1bd631a5d62b03709bc)
