@@ -378,7 +378,7 @@ SuccessSignature records:
 - newly opened jobs;
 - continuation or stop basis.
 
-FailureSignature is defined by [RTC_FAILURE_RESELECTION_CONTRACT.md](RTC_FAILURE_RESELECTION_CONTRACT.md).
+FailureSignature is defined by [RTC_FAILURE_RESELECTION_CONTRACT.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/RTC_FAILURE_RESELECTION_CONTRACT.md).
 
 The core adaptive loop is:
 
@@ -661,7 +661,7 @@ A failed or OPEN ceiling candidate is not terminal merely because it does not su
 When its failure can change the reachable successor space, generator choice, evidence
 requirement, dependency location, or closure status, emit the candidate contract in:
 
-[RTC_FAILURE_RESELECTION_CONTRACT.md](RTC_FAILURE_RESELECTION_CONTRACT.md)
+[RTC_FAILURE_RESELECTION_CONTRACT.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/RTC_FAILURE_RESELECTION_CONTRACT.md)
 
 The required transition is:
 
