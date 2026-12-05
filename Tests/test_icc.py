@@ -82,3 +82,43 @@ class ICCTest(unittest.TestCase):
                      consume=consume, verify=lambda s,r: len(r) == 3)
         self.assertEqual(result.status, 'COMPLETE_RELATIVE')
         self.assertEqual(dict(result.state.discharged)['a'], 'revised')
+
+    def test_reject_nested_non_string_keys_without_execution(self):
+        self._invalid_arguments({'nested': {1: 'value'}})
+        self._invalid_arguments({'nested': [{True: 'value'}]})
+
+    def test_reject_tuple_arguments_without_execution(self):
+        self._invalid_arguments({'nested': (1, 2)})
+        self._invalid_arguments({'nested': [(1, 2)]})
+
+    def _invalid_arguments(self, arguments):
+        cap = Capability('read', '1', 'read', lambda **kw: self.fail('invalid input executed'))
+        result = run('goal', ['a'], discover=lambda s: [cap],
+                     propose=lambda s,c,r: [Action('read', arguments)],
+                     consume=lambda s,r: Delta(), verify=lambda s,r: True)
+        self.assertEqual(result.status, 'BLOCKED')
+        self.assertFalse(result.receipts)
+
+    def test_reject_malformed_delta_structures(self):
+        cap = Capability('read', '1', 'read', lambda: 'evidence')
+        for delta in (Delta(findings='abc'), Delta(proved=[('a', 'evidence')]),
+                      Delta(proved=(['a', 'evidence'],)), Delta(reopened='abc')):
+            with self.subTest(delta=delta):
+                result = run('goal', ['a'], discover=lambda s: [cap],
+                             propose=lambda s,c,r: [Action('read', {})],
+                             consume=lambda s,r: delta, verify=lambda s,r: True)
+                self.assertEqual(result.status, 'BLOCKED')
+                self.assertEqual(len(result.receipts), 1)
+                self.assertEqual(result.state.remaining, ('a',))
+                self.assertEqual(result.state.findings, ())
+
+    def test_exact_json_values_and_whole_findings(self):
+        arguments = {'nested': [{'1': [1, True, None, 'x', 1.25]}]}
+        cap = Capability('read', '1', 'read', lambda **kw: kw)
+        result = run('goal', ['a'], discover=lambda s: [cap],
+                     propose=lambda s,c,r: [Action('read', arguments)],
+                     consume=lambda s,r: Delta(proved=(('a', 'evidence'),), findings=('abc',)),
+                     verify=lambda s,r: r[0].outcome == arguments)
+        self.assertEqual(result.status, 'COMPLETE_RELATIVE')
+        self.assertEqual(result.receipts[0].outcome, arguments)
+        self.assertEqual(result.state.findings, ('abc',))
