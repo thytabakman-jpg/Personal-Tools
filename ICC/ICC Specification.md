@@ -91,6 +91,14 @@ The historical implementation pins its YAML contract hash, deep-copies adapter r
 
 Recovery provenance: [transfer-042](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#transfer-042), [transfer-046](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#transfer-046), [transfer-048](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#transfer-048). Exact original legacy sources remain unchanged and were verified against staged snapshots. The comparison is specification-level and source-level, not a native historical-equivalence test.
 
+<a id="recovered-formal-ledger-handoff"></a>
+
+### Recovered formal ledger handoff and interface separation
+
+The historical formal-status ledger handoff distinguishes changes in requirements, status (including RESOLVED to STALE), execution evidence, OPEN reasons, evidence basis and representation. A material delta is a candidate reentry input; classify the earliest justified affected obligation or typed boundary using admitted dependency evidence. The manager coordinates relevant-ledger availability, rework on completion-sensitive blockers, next iterations and preservation of negative/no-gain evidence; it does not own ledger mathematics or replace independent verification. The old HF-001/ImproveCore division is historical research, not a mandatory new controller or operational cutover. [Source](https://github.com/thytabakman-jpg/Reaserch/blob/265eae1aec377b437d764d079711bba142d71ee4/Shared%20Tool%20System/Mathematics%20and%20Capabilities/FORMAL_STATUS_LEDGER_CONTRACT.md#L47-L69).
+
+The historical MIA record (O,I,R,P,L,V) separates the mathematical object, versioned interface, smallest load-bearing component's reconstruction status, rendering projection, lineage/currentness and validation/acceptance state. A change in one coordinate does not silently redefine another. Use this as a candidate protection when coordinating formal artifacts; the mathematical object and its interface remain with their actual owners. It neither establishes a universally necessary six-field runtime schema nor admits the legacy interface architecture. [Source](https://github.com/thytabakman-jpg/Reaserch/blob/c78c3ce0db4bf479c599f895fa3aa094d9fff47a/Shared%20Tool%20System/Mathematics%20and%20Capabilities/Mathematical%20Interface%20Architecture/CANONICAL_MODEL.md#L7-L24).
+
 ## 13. Sources and provenance
 
 - [Agreed ICC System Development Plan, pinned source](https://github.com/thytabakman-jpg/ICC-System/commit/cf62e4289cfef9834826a4b03fb3d841cf5441ee), especially sections 3–10 and their historical research anchors.
