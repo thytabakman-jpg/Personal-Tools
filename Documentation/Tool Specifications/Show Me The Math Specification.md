@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+Version: 4.1 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
 
 ## Contents
 
@@ -183,6 +183,28 @@ $$
 p\sim_K p'\iff \forall c\in C_K,\ B(p,c)=_K B(p',c).
 $$
 
+### 5.8 Claim-indexed recursive display
+
+The historical recursive display operator is distinct from the portability predicate in §5.3. It governs what is visibly expanded, rather than whether the target can execute. For a claim basis K and mathematical object v, let m_K(v) be its recovered mathematical expression, r_K(v) indicate that its mathematical role is fully recovered for K, and D_K(v) be its supported load-bearing mathematical constituents. On a finite acyclic dependency structure, define
+
+$$
+h_K(v)=\begin{cases}
+m_K(v),&r_K(v)=1,\\
+\operatorname{OPEN}(\operatorname{name}(v)),&r_K(v)=0,
+\end{cases}
+$$
+
+$$
+\operatorname{SHOW}_K(v)=\begin{cases}
+h_K(v),&D_K(v)=\varnothing,\\
+(h_K(v),(\operatorname{SHOW}_K(u))_{u\in D_K(v)}),&D_K(v)\ne\varnothing.
+\end{cases}
+$$
+
+The OPEN marker corresponds to the historical red unresolved leaf, not necessarily a disproven mathematical claim. Expand recovered as well as unresolved composites; a green name alone is not a valid terminal. Preserve the original mathematical form when known, bind the current referent and its version before expansion, and expose missing or conflicting identities rather than silently selecting one. The original recursion is recovered from the Legacy Research System Center; notation is normalized to avoid collision with the portability region Δ.
+
+For shared or cyclic dependency graphs, a finite graph projection with explicit back-references and justified recursive semantics replaces unrestricted tree unfolding. This extension is a candidate design, not a verified renderer. Unsupported cycles or incomplete dependency declarations retain their residuals. Definition closure is distinct from universal result resolution: a mathematically complete partial operator can legitimately return OPEN on an admitted input. Self-containment, runtime portability and automatic host invocation are distinct claims.
+
 ## 6. Mathematical justification
 
 ### 6.1 Finite elimination theorem
@@ -337,7 +359,7 @@ Open research: root and obligation completeness; semantic validation for arbitra
 
 ## 13. Sources and provenance
 
-The following immutable source revisions preserve the original mathematics, historical records and architecture alternatives. The relevant findings are synthesized in the sections above; complete historical campaign content and the mathematical specifications of other tools remain at their original owners. No historical source is deleted or retired by this revision.
+The following immutable source revisions preserve the original mathematics, historical records and architecture alternatives. The relevant findings are synthesized in the sections above; complete historical campaign content and the mathematical specifications of other tools remain at their original owners. Personal-Tools owns general SMTM mathematics; source-system-specific integration and independent historical evidence remain distinct. Retired general definitions remain recoverable at their pinned historical commits.
 
 - [Recovery anchor and appended portability/self-hosting audits](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/integration/CURRENT_SHOW_ME_THE_MATH.md): relevant to §§2–5 and 7–8: exact-use closure, compact display, external host boundary.
 - [Portable mathematical object contract](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/architecture/PORTABLE_MATHEMATICAL_OBJECT_CONTRACT_001_2026-09-26.md): §§3–5: generic carrier and kind-indexed obligations.
@@ -361,6 +383,8 @@ The following immutable source revisions preserve the original mathematics, hist
 - [Personal-Tools specification v1](https://github.com/thytabakman-jpg/Personal-Tools/blob/f5645ba6a3d957a1b944bf9dc72bf86dc9cc8ebc/Documentation/Show%20Me%20The%20Math%20Specification%20v1.md): prior greenfield specification, preserved in Git history.
 - [PD specification](PD%20Specification.md), [Goal specification](Goal%20Specification.md), [Architect specification](Architect%20Specification.md), [Multi-Object specification](Multi-Object%20Specification.md): separate target definitions and optional collaborators.
 - [Core](../Core.md) and [Tool Documentation Standard](../Tool%20Documentation%20Standard.md): responsibility and admission standards.
+
+- [Legacy recursive display equation (migration basis)](https://github.com/thytabakman-jpg/Reaserch/blob/4a957e8f140df06e4e7701aa7d543fcc4e97deb8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md): §5.8; the mathematical projection is not a portability proof. [Take-5 recovery anchor at migration basis](https://github.com/thytabakman-jpg/Take-5/blob/6dcb4f62007e361dba70dbb1eaddf00531dfd841/integration/CURRENT_SHOW_ME_THE_MATH.md): §§2–5, 11.
 
 ### External mathematical research
 
