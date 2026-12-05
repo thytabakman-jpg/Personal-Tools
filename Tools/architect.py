@@ -221,15 +221,19 @@ def static_source_relationships(sources):
             definitions={}
             visible_lines=[]
             for lineno,line in enumerate(body.splitlines(),1):
-                fence_match=re.match(r'^\s{0,3}([\x60~]{3,})',line)
-                if fence_match and len(set(fence_match.group(1)))==1:
-                    marker=fence_match.group(1)
-                    if fence is None:
-                        fence=marker
-                    elif marker[0]==fence[0] and len(marker)>=len(fence):
-                        fence=None
+                fence_match=re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$',line)
+                if fence is not None:
+                    if fence_match:
+                        marker, suffix = fence_match.groups()
+                        if marker[0] == fence[0] and len(marker) >= len(fence) and not suffix.strip(' \t'):
+                            fence = None
                     continue
-                if fence is not None or line.startswith(('    ','\t')):
+                if fence_match:
+                    marker, suffix = fence_match.groups()
+                    if marker[0] != '`' or '`' not in suffix:
+                        fence = marker
+                        continue
+                if line.startswith(('    ','\t')):
                     continue
                 visible=re.sub(r'(\x60+).*?\1','',line)
                 definition=re.match(r'^ {0,3}\[([^\]\n]+)\]:\s*(<[^>\n]+>|[^\s()\n]+)(?:\s+.*)?$',visible)
