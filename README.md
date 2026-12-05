@@ -25,6 +25,7 @@ Success is evidenced independently for each tool and for any explicitly selected
 | [Tool Specifications](Documentation/Tool%20Specifications/) | Individual governing tool contracts |
 | [Core specification](Documentation/Core.md) and [Core](Core/) | Admitted shared contracts and realizations |
 | [Tools](Tools/) | Independently callable implementations |
+| [ICC](ICC/) | Optional repertoire-independent controller; [specification](ICC/ICC%20Specification.md) and [Python implementation](ICC/icc.py) |
 | [Tests](Tests/) | Independent verification of tools and selected compositions |
 
 <a id="initial-scope"></a>
@@ -48,7 +49,7 @@ Eleven tool families have source implementations; ten are in the portable scope.
 
 ## Bounded execution and integration
 
-No installation, external package or central controller is required for the current native functions. Run from the repository/package root. For the current scope (excluding PD/PDAudit), run:
+No installation, external package or central controller is required for the current native functions. ICC is optional and separately callable from `ICC.icc.run`; its host callbacks and read-only scope are documented in the [ICC specification](ICC/ICC%20Specification.md). Run from the repository/package root. For the current scope (excluding PD/PDAudit), run:
 
 ```python
 import unittest
@@ -65,14 +66,14 @@ The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution
 
 ## Portable release synchronization
 
-Version: 1.1 | Governing source: this section on live main. The [first synchronization receipt](Documentation/README.md#first-portable-release-synchronization-receipt) records the actual tested method.
+Version: 1.2 | Governing source: this section on live main. The [first synchronization receipt](Documentation/README.md#first-portable-release-synchronization-receipt) records the actual tested method.
 
 This section owns repository-to-Library distribution. The ChatGPT maintenance consumer executes it under user authorization; the documentation standard governs verification, each specification owns its tool contract, and the [documentation index](Documentation/README.md) owns release evidence. Core and native reasoning tools do not own retrieval, publishing or Library mutation. GitHub main is authoritative; a ZIP is a verified distribution, not a competing research repository. Nightly **Synchronize Personal Tools** (approximately 02:00 America/Toronto) and the manual command **Synchronize Personal Tools** invoke this same live section. No GitHub Actions, Codex, Work Mode or personal computer is required or authorized for this procedure.
 
 ### 1. Freeze the source and discover the active distribution
 
 - Read the live main branch head using [branch metadata](https://api.github.com/repos/thytabakman-jpg/Personal-Tools/branches/main). Freeze its full commit SHA H and enumerate its [Git tree](https://api.github.com/repos/thytabakman-jpg/Personal-Tools/git/trees/main?recursive=1) using H rather than main for the actual request. Reject a truncated inventory; enumerate subtrees if necessary. Use the connected GitHub tools, not a public web-search result or cached file list.
-- Runtime scope is every tracked Python file under Core/, Tools/ and Tests/, excluding Tools/pd.py and Tests/test_pd.py until PD/PDAudit is separately authorized. Derive the inventory dynamically; do not hard-code the first release's count. Include the generated runtime README and manifest; exclude caches, temporary files, research archives and development-only machinery.
+- Runtime scope is every tracked Python file under Core/, Tools/, ICC/ and Tests/, excluding Tools/pd.py and Tests/test_pd.py until PD/PDAudit is separately authorized. Derive the inventory dynamically; do not hard-code the first release's count. Include the generated runtime README and manifest; exclude caches, temporary files, research archives and development-only machinery.
 - List the ChatGPT Library root (follow pagination until the relevant inventory is complete). Find Personal Tools versioned ZIPs by their actual Library metadata, not just name or modification time; materialize the exact backing file ID of the best verified prior runtime. Inspect the ZIP member list and manifest. A same-name skeleton, a filename suffix such as (1), an attachment in this chat, or a generated-file notice is not proof of a usable persistent release.
 - Validate all archived Python bytes against their manifest and the historical pinned Git tree. Reject missing, duplicate, unexpected or unsafe archive paths and malformed manifests. Preserve the last usable release if validation fails; recover verified files independently from GitHub instead. Never send stale Library bytes back to GitHub.
 
@@ -117,7 +118,7 @@ Use the exact verified prior bytes and check the full final path/hash inventory,
 
 Run the complete scoped unit and integration suite in a new ordinary ChatGPT Python process rooted in the clean candidate directory: `python -m unittest discover -s Tests -v`. With PD/PDAudit absent from the scoped distribution, this command discovers every included test. Record actual Python version, test count, failures/errors, exit status and source inventory. Do not count test definitions as test execution. Do not claim semantic qualification beyond the tests. If a test fails, keep the current release and report the defect; no unverified publication.
 
-Use the stable name Personal Tools vX.Y.zip (initial v1; minor increment for compatible improvements; major increment for a breaking change). Keep only scoped source, tests, generated README and manifest; avoid nesting them in an extra directory. The README includes exact invocation/import instructions, native interfaces, links to pinned specifications and this live protocol, and scope limits. Maintain the existing manifest keys artifact, source_repository, source_commit, python, scope, python_files_git_blob_sha1, generated_readme_sha256, test_methods_passed, qualification, previous_release and source_verification. Include a concise record of prior source basis and test results, not old source copies. Compute SHA-256 of the generated archive externally; a ZIP cannot contain its own final digest without self-reference. Verify the ZIP has exactly the expected member set and no unsafe paths; extract to a different clean directory, recheck hashes and rerun all tests. Validate an actual native entry point, not a narrative substitute.
+Use the stable name Personal Tools vX.Y.zip (initial v1; minor increment for compatible improvements; major increment for a breaking change). Keep only scoped source, tests, generated README and manifest; avoid nesting them in an extra directory. The README includes exact invocation/import instructions, native interfaces, links to pinned specifications and this live protocol, and scope limits. For ICC include its optional invocation interface and link to the pinned ICC specification; controller availability is not automatic host activation. Maintain the existing manifest keys artifact, source_repository, source_commit, python, scope, python_files_git_blob_sha1, generated_readme_sha256, test_methods_passed, qualification, previous_release and source_verification. Include a concise record of prior source basis and test results, not old source copies. Compute SHA-256 of the generated archive externally; a ZIP cannot contain its own final digest without self-reference. Verify the ZIP has exactly the expected member set and no unsafe paths; extract to a different clean directory, recheck hashes and rerun all tests. Validate an actual native entry point, not a narrative substitute.
 
 ### 4. Publish once and verify persistent retrieval
 
