@@ -3,16 +3,17 @@
 # 1. Module identity: Module docstring
 # 2. Imports and dependencies: Imports at module start
 # 3. Constants and configuration: REQUIRED_OUTPUTS, UNIT_JOB_PURITY
-# 4. Types and data structures: Architecture/contract mappings and declared result fields
+# 4. Types and data structures: Architecture/contract mappings, OwnershipClaim and declared result fields
 # 5. Input admission and normalization: _normalized_jobs, _unit_ids; entry validation
 # 6. Mathematical primitives: declared_dependency_paths, cyclic_components
 # 7. Derived operations and algorithms: static_source_relationships; protected-constraint diagnostics
 # 8. Execution and orchestration: run_architecture_analysis; semantic analyzer callback
 # 9. Result construction and validation: _unit_job_failure, _protected_constraint_failure, _architecture_status; entry-point results
-# 10. Public interfaces: run_architecture_analysis and public graph diagnostics
+# 10. Public interfaces: run_architecture_analysis, audit_declared_ownership and public graph diagnostics
 
 """Native contract-relative architecture-analysis semantic core."""
 from __future__ import annotations
+from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Iterable
 
 # I. Architecture contract and input normalization.
@@ -46,6 +47,78 @@ def _unit_ids(value:Any)->set[str]:
     ):
         raise ValueError("UNIT_ID_COLLECTION_REQUIRED")
     return set(value)
+
+
+@dataclass(frozen=True, order=True)
+class OwnershipClaim:
+    """One declared role, with an identifier for its source or evidence."""
+
+    obligation: str
+    basis: str
+    actor: str
+    role: str
+    evidence: str
+
+
+def audit_declared_ownership(*, basis, obligations, claims):
+    """Audit declared roles for obligations requiring one accountable owner.
+
+    This checks scoped declarations, not the truth of evidence, actual
+    assignments, completeness of the obligation inventory, or architecture
+    closure. Providing input and reviewing it do not imply ownership.
+    """
+    def text(value):
+        return type(value) is str and bool(value.strip())
+
+    if not text(basis):
+        raise ValueError("ARCHITECTURE_OWNERSHIP_BASIS_REQUIRED")
+    if isinstance(obligations, (str, bytes)):
+        raise ValueError("ARCHITECTURE_OWNERSHIP_OBLIGATION_COLLECTION_REQUIRED")
+    obligations = tuple(obligations)
+    if (not obligations or not all(text(job) for job in obligations)
+            or len(set(obligations)) != len(obligations)):
+        raise ValueError("ARCHITECTURE_UNIQUE_OWNERSHIP_OBLIGATIONS_REQUIRED")
+
+    covered = {job: set() for job in sorted(obligations)}
+    ignored = set()
+    for claim in claims:
+        if (type(claim) is not OwnershipClaim
+                or not all(text(value) for value in (
+                    claim.obligation, claim.basis, claim.actor, claim.role, claim.evidence))
+                or claim.role not in {"OWNER", "PROVIDER", "REVIEWER"}):
+            raise ValueError("ARCHITECTURE_OWNERSHIP_CLAIM_INVALID")
+        if claim.basis != basis:
+            ignored.add(("BASIS_MISMATCH", claim))
+        elif claim.obligation not in covered:
+            ignored.add(("OUTSIDE_DECLARED_SCOPE", claim))
+        else:
+            covered[claim.obligation].add(claim)
+
+    dispositions = {}
+    for job, job_claims in covered.items():
+        owners = tuple(sorted({claim.actor for claim in job_claims if claim.role == "OWNER"}))
+        if not owners:
+            status = "OWNER_OPEN"
+        elif len(owners) == 1:
+            status = "DECLARED_OWNER"
+        else:
+            status = "CONFLICTING_OWNER_DECLARATIONS"
+        dispositions[job] = {
+            "status": status,
+            "owner_ids": owners,
+            "claims": tuple(sorted(job_claims)),
+        }
+
+    labels = {r["status"] for r in dispositions.values()}
+    if "CONFLICTING_OWNER_DECLARATIONS" in labels:
+        outcome = "CONFLICT"
+    elif "OWNER_OPEN" in labels:
+        outcome = "OPEN"
+    else:
+        outcome = "RESOLVED_IN_DECLARATIONS"
+    return {"status": outcome, "basis": basis, "obligations": dispositions,
+            "ignored_claims": tuple(sorted(ignored)),
+            "authority_status": "OPEN", "inventory_completeness": "OPEN"}
 
 
 # II. Schema-neutral graph diagnostics.

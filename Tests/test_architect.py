@@ -1,4 +1,6 @@
 import unittest
+from itertools import combinations
+from Tools.architect import OwnershipClaim, audit_declared_ownership
 from Tools.architect import cyclic_components, declared_dependency_paths, static_source_relationships
 
 class ArchitectTests(unittest.TestCase):
@@ -33,3 +35,63 @@ class ArchitectTests(unittest.TestCase):
             "tool.md": "",
         })
         self.assertEqual([r["line"] for r in result["references"]], [2])
+
+
+class OwnershipAuditTests(unittest.TestCase):
+    def claim(self, job, actor, role, ref="record", basis="v2"):
+        return OwnershipClaim(job, basis, actor, role, ref)
+
+    def test_roles_drift_and_distinct_conflicts(self):
+        claims = [
+            self.claim("comparison", "spec", "OWNER"),
+            self.claim("comparison", "spec", "OWNER", ref="second record"),
+            self.claim("comparison", "tester", "REVIEWER"),
+            self.claim("fixtures", "tester", "PROVIDER"),
+            self.claim("fixtures", "old", "OWNER", basis="v1"),
+            self.claim("coverage", "producer", "OWNER"),
+            self.claim("coverage", "analyzer", "OWNER"),
+            self.claim("unselected", "other", "OWNER"),
+        ]
+        r = audit_declared_ownership(basis="v2", obligations=("coverage", "fixtures", "comparison"),
+                                     claims=iter(claims))
+        self.assertEqual(r["status"], "CONFLICT")
+        self.assertEqual(r["obligations"]["comparison"]["owner_ids"], ("spec",))
+        self.assertEqual(len(r["obligations"]["comparison"]["claims"]), 3)
+        self.assertEqual(r["obligations"]["fixtures"]["status"], "OWNER_OPEN")
+        self.assertEqual(r["obligations"]["coverage"]["owner_ids"], ("analyzer", "producer"))
+        self.assertEqual(tuple(reason for reason, _ in r["ignored_claims"]),
+                         ("BASIS_MISMATCH", "OUTSIDE_DECLARED_SCOPE"))
+        self.assertEqual(r["authority_status"], "OPEN")
+        self.assertEqual(r["inventory_completeness"], "OPEN")
+
+    def test_subset_oracle(self):
+        duties = ("contract", "coverage")
+        fixtures = (
+            self.claim("contract", "A", "OWNER"),
+            self.claim("contract", "A", "OWNER", ref="second evidence"),
+            self.claim("coverage", "A", "PROVIDER"),
+            self.claim("coverage", "B", "OWNER"),
+            self.claim("coverage", "C", "OWNER"),
+            self.claim("coverage", "D", "OWNER", basis="v1"),
+        )
+        for n in range(len(fixtures) + 1):
+            for rows in combinations(fixtures, n):
+                expected = {
+                    "contract": int(fixtures[0] in rows or fixtures[1] in rows),
+                    "coverage": int(fixtures[3] in rows) + int(fixtures[4] in rows),
+                }
+                r = audit_declared_ownership(basis="v2", obligations=reversed(duties),
+                                             claims=reversed(rows))
+                count = max(expected.values())
+                expected_status = ("CONFLICT" if count > 1 else "OPEN" if 0 in expected.values()
+                                   else "RESOLVED_IN_DECLARATIONS")
+                self.assertEqual(r["status"], expected_status, rows)
+                for k in duties:
+                    self.assertEqual(len(r["obligations"][k]["owner_ids"]), expected[k])
+
+    def test_obligation_and_claim_admission(self):
+        with self.assertRaisesRegex(ValueError, "UNIQUE_OWNERSHIP_OBLIGATIONS_REQUIRED"):
+            audit_declared_ownership(basis="v2", obligations=(), claims=())
+        with self.assertRaisesRegex(ValueError, "OWNERSHIP_CLAIM_INVALID"):
+            audit_declared_ownership(basis="v2", obligations=("x",),
+                                      claims=(self.claim("x", "Someone", "UNKNOWN_ROLE"),))

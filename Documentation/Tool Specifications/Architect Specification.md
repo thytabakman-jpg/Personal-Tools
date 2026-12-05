@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.7 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.8 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -667,6 +667,8 @@ The same-level frozen Goal contract supplies the comparison basis when applicabl
 
 The [historical ownership audit](https://github.com/thytabakman-jpg/Reaserch/blob/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_DIAGNOSIS_OWNERSHIP_ORPHAN_AUDIT_001_2026-09-24.md), §2, distinguishes ownership of the architecture ontology, defect/localization semantics, admission, interaction, protected equivalence and successor relation from the source system's search/orchestration responsibilities. Recover that distinction without adopting a mandatory controller: Architect owns the meaning and validity conditions of its returned judgments; suppliers may furnish observations, candidate transformations and domain semantics. Each provider identifies its evidence, scope and coverage limitations. Candidate-generator completeness, comparison-basis adequacy, protected-observation completeness, and interface-semantic attribution are independent open obligations, not settled by possession of a provider callback. Unknown ownership must remain explicit; do not turn a semantic dependency into a transfer of authority.
 
+Separately record accountability for the evaluation contract, completeness of transformation candidates, coverage of protected observations, meaning of specific interfaces and holdout evidence. A contributor or reviewer of any of those inputs is not automatically its owner. Where exactly one accountable owner is required, an empty set of matching ownership claims is unresolved and multiple distinct owner claims conflict. Several sources corroborating the same actor do not create a conflict. Do not run this single-owner check on a legitimately shared responsibility without first separating the accountability being checked from shared contribution.
+
 ### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 3. Composition rule
 
 *Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “3. Composition rule”. Predecessor model or evidence; not synthesized or adopted.*
@@ -689,15 +691,17 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 
 `declared_dependency_paths`, `cyclic_components` and `static_source_relationships` realize bounded graph diagnostics; `run_architecture_analysis` orchestrates declared contract-relative analysis. Each reachable node's adjacency is read once per path-analysis call and reused across roots, so a one-shot adjacency iterable and a reusable collection representing the same edges yield the same path witnesses. For bounded Markdown inventories, a fenced block closes only on a bare matching marker of at least its opening length, apart from up to three leading spaces and trailing horizontal whitespace. Apparent links inside the block are not references; a backtick opener with backticks in its info string is not a fence. This does not make the scanner a complete Markdown parser. Richer intervention and causal claims require separate evidence.
 
+`audit_declared_ownership(basis=..., obligations=..., claims=...)` is an optional independent diagnostic. `OwnershipClaim` identifies the obligation, basis, actor, role and evidence reference. The call scopes rows to the declared obligations and basis, preserves excluded claims with reasons, and counts distinct OWNER actors separately from PROVIDER and REVIEWER. The input expects obligations with exactly one accountable owner. `RESOLVED_IN_DECLARATIONS` is only agreement within the supplied declarations: the authority of a claim, the true ownership and whether the obligation list is complete stay outside the check. No configured analyzer, repository mutation or assignment is implied.
+
 ## 11. Verification and evidence
 
-**Bounded execution receipt (CPython 3.13.5).** Three existing graph tests passed. The cross-tool test extracts the actual in-scope local import graph, checks its acyclicity and Goal-to-Core path, and passes the frozen graph to Multi-Object. No general semantic analyzer or intervention qualification is implied. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+**Bounded execution receipt (CPython 3.13.5).** Three existing graph tests passed. The cross-tool test extracts the actual in-scope local import graph, checks its acyclicity and Goal-to-Core path, and passes the frozen graph to Multi-Object. No general semantic analyzer or intervention qualification is implied. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt. The independent ownership test includes observer-only, out-of-scope, outdated-basis and conflicting declarations, plus a finite subset oracle.
 
 ### Standalone bootstrap acceptance obligations (not executed)
 
 Use one synthetic architecture and its frozen goal to distinguish: a declared link from a witnessed intervention dependency; missing evidence from a violated obligation; local gains with adverse joint effect; a preserving rearrangement without strict gain; two incomparable improving alternatives; incomplete generation from a proved empty frontier; document unit-job purity from parent-purpose coverage; and authorization to recommend from authorization to mutate. Check same-level Goal handoffs for version and scope, and verify that a change in the frozen goal invalidates comparisons made on the old basis. No controller or Core change is implied.
 
-Qualification remains OPEN for semantic analyzer binding, typed state/transition evaluation, dependency intervention witnesses, nonseparable interactions, candidate generation, preservation, nondominated successors, configured coverage, cross-level integration and real-task verification. Code and tests are unchanged.
+Qualification remains OPEN for semantic analyzer binding, typed state/transition evaluation, dependency intervention witnesses, nonseparable interactions, candidate generation, preservation, nondominated successors, configured coverage, cross-level integration and real-task verification. The declared ownership audit does not close those broader qualifications.
 
 ### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Reconstruction target
 
