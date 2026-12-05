@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.12 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.13 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -160,6 +160,27 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Currentness specification](Tool%20Specifications/Currentness%20Specification.md) | Assess whether a built object's identified generation and content remain current on an admitted basis. | [Implementation](../Tools/currentness.py); [tests](../Tests/test_currentness.py); no inter-tool import. |
 | [Tools/currentness.py](../Tools/currentness.py) | Bounded Currentness realization | Standard library only. |
 | [Tests/test_currentness.py](../Tests/test_currentness.py) | Independent Currentness tests | Imports its own implementation. |
+| [Search specification](Tool%20Specifications/Search%20Specification.md) | Retrieve relevant evidence from a declared corpus. | [Implementation](../Tools/search.py); [tests](../Tests/test_search.py); no inter-tool import. |
+| [Tools/search.py](../Tools/search.py) | Bounded Search realization | Standard library only. |
+| [Tests/test_search.py](../Tests/test_search.py) | Independent Search tests | Imports its own implementation. |
+| [Solve specification](Tool%20Specifications/Solve%20Specification.md) | Evaluate problem-solution alternatives against required effects and protections. | [Implementation](../Tools/solve.py); [tests](../Tests/test_solve.py); no inter-tool import. |
+| [Tools/solve.py](../Tools/solve.py) | Bounded Solve realization | Standard library only. |
+| [Tests/test_solve.py](../Tests/test_solve.py) | Independent Solve tests | Imports its own implementation. |
+| [Prose specification](Tool%20Specifications/Prose%20Specification.md) | Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. | [Implementation](../Tools/prose.py); [tests](../Tests/test_prose.py); no inter-tool import. |
+| [Tools/prose.py](../Tools/prose.py) | Bounded Prose realization | Standard library only. |
+| [Tests/test_prose.py](../Tests/test_prose.py) | Independent Prose tests | Imports its own implementation. |
+| [Project Manager specification](Tool%20Specifications/Project%20Manager%20Specification.md) | Identify the observer-only executable work frontier of a declared project. | [Implementation](../Tools/project_manager.py); [tests](../Tests/test_project_manager.py); no inter-tool import. |
+| [Tools/project_manager.py](../Tools/project_manager.py) | Bounded Project Manager realization | Standard library only. |
+| [Tests/test_project_manager.py](../Tests/test_project_manager.py) | Independent Project Manager tests | Imports its own implementation. |
+| [Reconcile specification](Tool%20Specifications/Reconcile%20Specification.md) | Produce a coherent attributed state candidate from admitted prior and incoming assertions. | [Implementation](../Tools/reconcile.py); [tests](../Tests/test_reconcile.py); no inter-tool import. |
+| [Tools/reconcile.py](../Tools/reconcile.py) | Bounded Reconcile realization | Standard library only. |
+| [Tests/test_reconcile.py](../Tests/test_reconcile.py) | Independent Reconcile tests | Imports its own implementation. |
+| [Verify specification](Tool%20Specifications/Verify%20Specification.md) | Assess a claim-relative conjunction of independently supplied obligation witnesses. | [Implementation](../Tools/verify.py); [tests](../Tests/test_verify.py); no inter-tool import. |
+| [Tools/verify.py](../Tools/verify.py) | Bounded Verify realization | Standard library only. |
+| [Tests/test_verify.py](../Tests/test_verify.py) | Independent Verify tests | Imports its own implementation. |
+| [Transfer specification](Tool%20Specifications/Transfer%20Specification.md) | Evaluate a proposed knowledge transfer for target-relative applicability, license, effect and preservation. | [Implementation](../Tools/transfer.py); [tests](../Tests/test_transfer.py); no inter-tool import. |
+| [Tools/transfer.py](../Tools/transfer.py) | Bounded Transfer realization | Standard library only. |
+| [Tests/test_transfer.py](../Tests/test_transfer.py) | Independent Transfer tests | Imports its own implementation. |
 | [Tools/name.py](../Tools/name.py) | Bounded name selection | Standard library only; tested by test_name.py. |
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
@@ -382,3 +403,7 @@ Source anchors: [Discriminator](https://github.com/thytabakman-jpg/Take-5/blob/m
 ### 9.5 Bounded development batch 1
 
 Goal native recovery CLOSED_RELATIVE; Architect declared ownership RESOLVED_IN_DECLARATIONS for eleven candidate jobs, zero cycles in the proposed independent-module graph, semantic adequacy OPEN. Source Goal and Architect blobs matched the frozen main tree. Four candidates implemented: Question, Observe, Requirements, Currentness. Their specifications and independent tests now govern bounded scope; all four are standard-library-only. 94 baseline tests and 17 new tests passed (111 total). Existing source modules and tests unchanged. Seven independent candidates remain to develop: Search, Solve, Prose, Project Manager, Reconcile, Verify, Transfer. Full semantic recovery and qualification remain OPEN. Portable synchronization pending; no change to controller or Core required.
+
+### 9.6 Bounded development batch 2
+
+All eleven proposed independent jobs now have native modules, governing specifications and focused tests. The seven additional modules are Search, Solve, Prose, Project Manager, Reconcile, Verify and Transfer. All are standard-library-only with no cross-tool imports or mandatory ICC. 94 baseline and 42 added tests passed (136 total). The historical proposed inventory in §9.4 is now realized at bounded initial scope, not full historical equivalence. PD/PDAudit remains deferred. Existing tools, Core and ICC source unchanged in both batches. Their broader mathematical integration, further semantic qualification and persistent distribution refresh remain separate work. No new tool invokes an external mutation or authorizes one.

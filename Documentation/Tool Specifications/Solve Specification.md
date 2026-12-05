@@ -1,0 +1,42 @@
+# Solve Specification
+
+Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+
+## 1. Identity and intentional architecture
+Evaluate problem-solution alternatives against required effects and protections. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
+
+## 2. Success and governing conditions
+Return a result justified relative to the admitted input contract or a typed unresolved disposition. Preserve required evidence and protections; a proposed or classified action is not an executed action.
+
+## 3. Inputs, outputs and state
+Required and protected sets, Candidate rows with cost and Receipt rows; selected, verified, pending and rejected IDs.
+
+## 4. Mathematical foundations
+Finite declared input frame. Domain evidence, interpretation and authority are separately supplied by admitted providers.
+
+## 5. Mathematical model
+Proposal coverage uses subset inclusion. A verified receipt covering both required sets and no admitted verified violation permits relative verification; verified violation rejects. Among verified candidates choose minimum declared nonnegative integer cost, preserving ties.
+
+## 6. Mathematical justification
+Finite set inclusion and minimum comparison; no proposal alone can satisfy the receipt gate. Work scales with candidate, receipt and effect-set inventory.
+
+## 7. Algorithms and complexity
+Apply the finite algorithm in sections 5 and 6. Reject malformed inputs where checked; unsupported semantics remain outside the bounded contract.
+
+## 8. Execution architecture
+Standard library only. Independently callable in ordinary Python; no fixed sequence or required controller.
+
+## 9. Composition, dependencies and responsibility boundaries
+Host supplies trusted verification receipts, effect semantics and cost. No solution generation or action execution; authenticity, independent source validation, richer causal evidence and conflicting receipt analysis remain OPEN. Optional providers may supply valid inputs; they do not acquire semantic ownership.
+
+## 10. Implementation correspondence
+[Implementation](../../Tools/solve.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
+
+## 11. Verification and evidence
+[Focused tests](../../Tests/test_solve.py): 3 passed in the 136-test ordinary Python suite. Coverage: proposal only, receipt-backed choice, violation. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
+
+## 12. Limitations, alternatives and open questions
+Host supplies trusted verification receipts, effect semantics and cost. No solution generation or action execution; authenticity, independent source validation, richer causal evidence and conflicting receipt analysis remain OPEN. Additional adversarial input validation, historical recovery and comparative real-task evidence remain OPEN.
+
+## 13. Sources and provenance
+[Predecessor evidence](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/solution_to_my_problem.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not proof of historical equivalence.
