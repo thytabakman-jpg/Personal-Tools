@@ -4,6 +4,8 @@
 
 This README is the current navigation and status index, not a second tool specification or historical research archive. The [root README](../README.md) owns the system goal and execution/distribution procedure; the [Tool Documentation Standard](Tool%20Documentation%20Standard.md) owns cross-tool boundary rules and information architecture; the [Knowledge Web](Knowledge%20Web.md) owns typed relationship and file navigation. Individual specifications own exact semantics, evidence obligations and implementation correspondence.
 
+Host-side operations: [GitHub Maintenance](../Maintenance/README.md) (separate from the portable reasoning tools).
+
 ## Tool selection and boundaries
 
 Select by the judgment or result needed, not by a prescribed sequence. A tool may receive equivalent admissible evidence from any valid provider. The following summaries index the authoritative §§1 and 9 of each linked specification; overlap in domain or method is not authority to replace another tool.

@@ -108,6 +108,9 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 
 | File | Responsibility | Primary relationships |
 |---|---|---|
+| [Maintenance/README.md](../Maintenance/README.md) | Host operational policy, evidence and execution boundaries | Governs the maintenance adapter; outside runtime distribution. |
+| [Maintenance/github_maintenance.py](../Maintenance/github_maintenance.py) | Pure branch eligibility and bounded public-runner workflow generation | Governed by maintenance README; no runtime imports. |
+| [Maintenance/test_github_maintenance.py](../Maintenance/test_github_maintenance.py) | Focused adapter regression tests | Verifies maintenance adapter outside portable scope. |
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
 | [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, current tool specifications and this web. |
