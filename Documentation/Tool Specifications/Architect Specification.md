@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.8 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.9 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -693,7 +693,11 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 
 `audit_declared_ownership(basis=..., obligations=..., claims=...)` is an optional independent diagnostic. `OwnershipClaim` identifies the obligation, basis, actor, role and evidence reference. The call scopes rows to the declared obligations and basis, preserves excluded claims with reasons, and counts distinct OWNER actors separately from PROVIDER and REVIEWER. The input expects obligations with exactly one accountable owner. `RESOLVED_IN_DECLARATIONS` is only agreement within the supplied declarations: the authority of a claim, the true ownership and whether the obligation list is complete stay outside the check. No configured analyzer, repository mutation or assignment is implied.
 
+For absolute from-imports, an exact package directory in the selected source basis licenses lookup of named member modules in addition to a known package initializer. An unknown member of an implicit namespace package remains unresolved. These are possible static references, not proof of actual binding. A Markdown link to a directory inferred from a selected file path yields a typed MARKDOWN_DIRECTORY_LINK reference to that directory; directory targets are not additional maintained file nodes. A missing target remains unresolved. Neither extension is a complete Python import resolver or Markdown parser.
+
 ## 11. Verification and evidence
+
+**Scanner regression receipt.** On CPython 3.13.5 in ordinary ChatGPT Python, the prior Architect and its existing eight test methods were recovered from the current GitHub source by exact Git blob verification. The two observed scanner defects were reproduced and repaired. All twelve Architect test methods passed, including four added cases for namespace member imports, regular package initializers and members, directory links versus missing targets, and direct module symbol imports. Twenty-five other tests from the earlier portable package also passed (37 mixed-snapshot tests total); this is not verification of the latest complete repository. The actual ownership audit on the pre-repair source basis reported ten scoped declared owners and an open release lifecycle responsibility; the procedure in the root README assigns that responsibility. Full native architecture and semantic qualification remain OPEN.
 
 **Bounded execution receipt (CPython 3.13.5).** Three existing graph tests passed. The cross-tool test extracts the actual in-scope local import graph, checks its acyclicity and Goal-to-Core path, and passes the frozen graph to Multi-Object. No general semantic analyzer or intervention qualification is implied. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt. The independent ownership test includes observer-only, out-of-scope, outdated-basis and conflicting declarations, plus a finite subset oracle.
 

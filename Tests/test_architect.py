@@ -95,3 +95,41 @@ class OwnershipAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "OWNERSHIP_CLAIM_INVALID"):
             audit_declared_ownership(basis="v2", obligations=("x",),
                                       claims=(self.claim("x", "Someone", "UNKNOWN_ROLE"),))
+
+
+class ReferenceScannerRegressionTests(unittest.TestCase):
+    def test_namespace_members(self):
+        result = static_source_relationships({
+            'Tests/test_math.py': 'from Tools import show_me_the_math as sm, missing\n',
+            'Tools/show_me_the_math.py': '',
+        })
+        self.assertEqual([(x['target'], x['token']) for x in result['references']],
+                         [('Tools/show_me_the_math.py', 'Tools.show_me_the_math')])
+        self.assertEqual([x['token'] for x in result['unresolved']], ['Tools.missing'])
+
+    def test_regular_package_and_member(self):
+        result = static_source_relationships({
+            'pkg/__init__.py': '', 'pkg/child.py': '',
+            'caller.py': 'from pkg import child, symbol\n',
+        })
+        self.assertEqual({x['target'] for x in result['references']},
+                         {'pkg/__init__.py', 'pkg/child.py'})
+        self.assertFalse(result['unresolved'])
+
+    def test_directory_links_and_unknown_targets(self):
+        result = static_source_relationships({
+            'README.md': '[Tools](Tools/) [file](Tools/example.py) [missing](Missing/)\n',
+            'Tools/example.py': '',
+        })
+        self.assertEqual({(x['target'], x['kind']) for x in result['references']},
+                         {('Tools', 'MARKDOWN_DIRECTORY_LINK'),
+                          ('Tools/example.py', 'MARKDOWN_RELATIVE_LINK')})
+        self.assertEqual([x['token'] for x in result['unresolved']], ['Missing/'])
+
+    def test_direct_module_symbol_import(self):
+        result = static_source_relationships({
+            'Tools/multiobject.py': 'from Tools.architect import cyclic_components\n',
+            'Tools/architect.py': '',
+        })
+        self.assertEqual([x['target'] for x in result['references']], ['Tools/architect.py'])
+        self.assertFalse(result['unresolved'])

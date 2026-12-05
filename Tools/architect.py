@@ -222,6 +222,12 @@ def static_source_relationships(sources):
     from urllib.parse import unquote, urlsplit
 
     paths=set(sources)
+    directories={'.'}
+    for path in paths:
+        parent=posixpath.dirname(path)
+        while parent and parent not in directories:
+            directories.add(parent)
+            parent=posixpath.dirname(parent)
     modules={}
     for path in paths:
         if path.endswith('.py'):
@@ -254,8 +260,12 @@ def static_source_relationships(sources):
         if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
             return
         target=posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(url.path)))
-        record(path,line,token,{target} & paths,kind,
-               'MARKDOWN_TARGET_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_MARKDOWN_TARGET')
+        if target in directories and target not in paths:
+            record(path,line,token,{target},'MARKDOWN_DIRECTORY_LINK',
+                   'MARKDOWN_TARGET_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_MARKDOWN_TARGET')
+        else:
+            record(path,line,token,{target} & paths,kind,
+                   'MARKDOWN_TARGET_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_MARKDOWN_TARGET')
 
     def label_key(value):
         return ' '.join(value.split()).casefold()
@@ -271,7 +281,23 @@ def static_source_relationships(sources):
                 if isinstance(node,ast.Import):
                     names=[alias.name for alias in node.names]
                 elif isinstance(node,ast.ImportFrom) and node.level==0 and node.module:
-                    names=[node.module]
+                    # A from-import may name a package member module rather than
+                    # a symbol defined in the base module. Only exact known
+                    # package paths license the additional member lookup.
+                    package_dir=node.module.replace('.','/')
+                    if package_dir in directories:
+                        names=[node.module] if node.module in modules else []
+                        for alias in node.names:
+                            member=node.module+'.'+alias.name
+                            targets=modules.get(member,set())
+                            if targets:
+                                record(path,node.lineno,member,targets,'PYTHON_IMPORT_NAME_MATCH',
+                                       'IMPORT_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_IMPORT_NAME')
+                            elif node.module not in modules:
+                                record(path,node.lineno,member,set(),'PYTHON_IMPORT_NAME_MATCH',
+                                       'IMPORT_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_IMPORT_NAME')
+                    else:
+                        names=[node.module]
                 elif isinstance(node,ast.ImportFrom) and node.level:
                     package=path.split('/')[:-1]
                     up=node.level-1

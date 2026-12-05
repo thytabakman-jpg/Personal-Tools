@@ -1,6 +1,6 @@
 # Tool Documentation Standard
 
-Version: 3.1 | Status: adopted integrated organizational standard.
+Version: 3.2 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
@@ -205,3 +205,8 @@ A prior source document may be cited at its historical commit without retaining 
 3. Design or rewrite the smallest adequate bounded implementation; execute, test, apply it to subsequent recovery and synthesis, and repeat. Expand the claim only after corresponding mathematical and empirical verification.
 4. Test mathematical behaviour, missing-input and counterexample boundaries, then ordinary ChatGPT execution.
 5. Release to Library only after verified qualification. No automatic GitHub workflows.
+
+
+## Native invocation and release evidence
+
+For an explicit request to run a Personal-Tools tool, invoke its actual admitted Python function in ordinary ChatGPT Python; preserve the source basis, supplied inputs, returned result, and unresolved evidence. A semantic application, repository inspection, or hypothetical invocation is not a native execution receipt. Distinguish those activities and do not claim invocation if the source, runtime or inputs are unavailable. The root README owns the release synchronization procedure; the documentation index owns release evidence. Versioned distribution must remain separate from authoritative source, and replacement and retirement require confirmed preservation and successor availability. No additional runtime controller or Core publishing function is admitted by this rule.

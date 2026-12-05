@@ -27,7 +27,7 @@ The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.
 7. Keep external file access in a separately authorized local service. No automatic workflows are introduced.
 
 ## Status
-Recursive bootstrap: all nine in-scope tool families have callable bounded operations. On CPython 3.13.5, all 28 in-scope unit and cross-tool tests passed, including the actual declared import graph and a deliberately damaged inventory. PD/PDAudit is deferred; full semantic qualification and fresh-chat retrieval remain OPEN. See [migration status](Documentation/README.md).
+Historical integrated receipt (source commit c15a1f7f9c32f9168c354f2b162d6e20fbd5b483): recursive bootstrap: all nine in-scope tool families have callable bounded operations. On CPython 3.13.5, all 28 in-scope unit and cross-tool tests passed, including the actual declared import graph and a deliberately damaged inventory. PD/PDAudit is deferred; full semantic qualification and fresh-chat retrieval remain OPEN. See [migration status](Documentation/README.md).
 
 ## Bounded execution and integration
 
@@ -45,3 +45,16 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 ```
 
 The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
+
+
+## Portable release synchronization
+
+This section owns the repository-to-Library release procedure. The ChatGPT maintenance consumer is accountable for executing it under user authorization; the documentation standard governs verification conditions, each specification owns its tool contract, and [the documentation index](Documentation/README.md) records scoped release and verification evidence. Core and the native tool modules do not own publishing, retrieval or Library mutation.
+
+1. Freeze the authoritative GitHub main commit and enumerate its complete tree. Compare the available Library package manifest with its scoped source blobs. Never overwrite newer GitHub source from an older ZIP; reconcile any genuinely new local work before publication.
+2. Retrieve the exact current source into ordinary ChatGPT Python. Verify Git blob identities, execute the complete in-scope unit and integration suite in a clean directory, and record the commit, environment, scope, failures and counts. PD/PDAudit remains excluded from this development scope.
+3. Build a versioned ZIP containing the admitted runtime and tests, invocation instructions and a manifest binding every included source file to the verified commit. Extract and retest the archive. Publish to the Library only after these checks pass; verify the actual persistent file and fresh-chat retrieval and invocation before claiming synchronization or full portability.
+4. Keep one active verified runtime release and retire older Library copies only after confirming preservation of unique content, actual successor availability, and authority for deletion. Exact duplicate candidates require matching bytes. Keep Git history and research evidence intact; no historical rewrite is required to retire a distribution copy. No duplicate source archive belongs in the main tree merely to distribute it.
+5. A request to run a tool requires an actual invocation of its available Python entry point in ordinary ChatGPT Python, with a recorded source basis, inputs, output and limitations. Semantic work in ChatGPT and GitHub inspection remain useful but are not native execution. If the runtime or required evidence is unavailable, report the blocker rather than substituting a narrative.
+
+The synchronization procedure is established; automated nightly scheduling, a current full-suite receipt and a verified successor Library release remain OPEN. The existing older ZIP remains usable only on its own source basis. No GitHub Actions or Work Mode dependency is introduced.
