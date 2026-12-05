@@ -1,6 +1,6 @@
 # Consolidate Specification
 
-Version: 1.1 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.2 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -73,6 +73,8 @@ Let U be the source units and V a candidate representation's units. A unit inclu
 
 Candidate information preservation relation P_K(u,V) holds when the admitted target representations jointly preserve all protected contributions of u on basis K. Require ∀u∈U: P_K(u,V) or a justified alternative disposition with its evidence. A many-to-one map is valid for redundant occurrences; one-to-many is valid for decomposition. Preserve relation edges via mapped endpoints or a reviewed, justified disposition. Define the admissible set A_K of candidates meeting protections and authority; seek nondominated gain over the declared objective dimensions. Distinguish current content, historical witness, and explicitly authorized loss; the last is not preservation. This is a candidate formalization, not a complete semantic decision procedure.
 
+**Bounded exact text certificate.** For source snapshot \(B\) and candidate snapshot \(A\), each supplied witness \((s,i,j,t,p,q)\) names admitted IDs and nonempty, in-range, half-open text intervals with \(B[s][i:j] = A[t][p:q]\). For each source, the source intervals must partition \([0,|B[s]|)\): each code point appears exactly once, including whitespace. An empty text has the empty partition, not evidence that an empty file's identity survived. A target interval can witness multiple source occurrences or a source can split across targets. This proves exact text coverage only. Equal text at a different authority, context, or relationship may still be an invalid migration. New target material is not adjudicated by this certificate.
+
 ## 6. Mathematical justification
 
 If u and v are equivalent under every protected context and all provenance and dependencies survive, replacing two representations by one preserves the declared information obligations. Counterexample: identical text with distinct referents, dates or authority may not be interchangeable. Partial overlap does not establish subsumption. A local gain does not prove global minimality or absence of unobserved loss. Formalize and challenge equivalence and decomposition witnesses further before native qualification.
@@ -93,7 +95,11 @@ Goal supplies target/protection clarification; Architect supplies structure and 
 
 Standard-library Python 3.10+; [Tools/consolidate.py](../../Tools/consolidate.py) exposes `run_consolidate(units, edges=())`, `Unit` and `Edge`. For a finite admitted unit sequence, group by the exact tuple (text, declared interpretation key, ordered qualifications). Each group without incident declared edges selects its first member and unions provenance in first-occurrence order; every original unit and its survivor mapping is retained. Groups with incident edges remain intact because quotienting may change protected relationships. All declared edges retain their original endpoints. The result is a proposal, not authorization or a semantic equivalence verdict. Hash grouping is expected linear in the total representation and provenance size; unobserved relations, subsumption, semantic synthesis and source retirement remain OPEN.
 
+The separate pure function `verify_exact_coverage(before, after, witnesses)` checks explicit `ExactSpanWitness` records; it does not generate or select target spans. It reports invalid positions, text mismatches, gaps and overlaps. It snapshots both ID-to-text mappings before inspecting witnesses and binds its receipt to their SHA-256 digests (sorted ID/text pairs encoded as ASCII-escaped compact JSON). The digests pin the supplied text, not repository identity or provenance authority. Valid spans and interval partitions are checked independently. Cost includes linear snapshot serialization, the total length of compared slices, and sorting the witnesses per source. The receipt leaves semantic and dependency status OPEN and is not a publication or retirement gate.
+
 ## 11. Verification and evidence
+
+The bounded certificate has executable checks for omissions, overlaps, stale/malformed target evidence, Unicode offsets and multiple source occurrences sharing a single exact target representation. An exhaustive small interval oracle checks the partition condition independently by counting witnesses per position.
 
 **Bounded execution receipt (CPython 3.13.5).** Three focused tests and cross-tool execution passed: three observed import occurrences become two unique inventory edges with original provenance retained. This is an inventory transformation, not deletion of necessary source imports. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
@@ -106,5 +112,5 @@ OPEN: complete research recovery, formal information equivalence, partial-order 
 ## 13. Sources and provenance
 
 - [Compile Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Compile%20Prompt.md), especially §§4–10: decompile, layer, deduplicate, synthesize, architect, dependency and preservation verification.
-- [Decompiler](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_decompiler.mjs), [dependency analysis](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_dependencies.mjs), [preservation verifier](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_verify.mjs): historical implementation evidence to inspect, not required runtime dependencies.
+- [Decompiler](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_decompiler.mjs), [dependency analysis](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_dependencies.mjs), [preservation verifier](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_verify.mjs): historical implementation evidence for the distinct source-partition, dependency-audit and review gates, not required runtime dependencies. The native exact certificate uses Python code-point offsets, checks exact slices only and is not an interoperable verifier of JavaScript UTF-16 receipts.
 - [Repair Specification](Repair%20Specification.md), [documentation standard](../Tool%20Documentation%20Standard.md).
