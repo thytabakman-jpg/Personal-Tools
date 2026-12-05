@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.1 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.2 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -44,6 +44,12 @@ flowchart TD
     PP["Tools/pd.py"]
     H["Show Me The Math specification"]
     HP["Tools/show_me_the_math.py"]
+    RCE["Raise the Ceiling specification"]
+    RCP["Tools/raise_the_ceiling.py"]
+    RCS["Root Cause specification"]
+    RSP["Tools/root_cause.py"]
+    INS["Integrity specification"]
+    INP["Tools/integrity.py"]
     T["Tests: one module per implementation"]
     R -->|governs purpose| S
     R -->|navigation| I
@@ -60,6 +66,15 @@ flowchart TD
     M -->|specifies| MP
     P -->|specifies| PP
     H -->|specifies| HP
+    S -->|governance| RCE
+    RCE -->|specifies| RCP
+    T -->|tests| RCP
+    S -->|governance| RCS
+    RCS -->|specifies| RSP
+    T -->|tests| RSP
+    S -->|governance| INS
+    INS -->|specifies| INP
+    T -->|tests| INP
     GP -->|imports profile constant| CS
     MP -->|conditional cycle helper import| AP
     T -->|tests| CS
@@ -70,7 +85,7 @@ flowchart TD
     T -->|tests| HP
 ```
 
-The diagram is a grouped overview. Section 4 resolves every individual file, including the six test modules and the repository configuration.
+The diagram is a grouped overview. Section 4 resolves every individual file, including the nine test modules and the repository configuration.
 
 ## 4. Complete file registry and primary connections
 
@@ -78,7 +93,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 |---|---|---|
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
-| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, five tool specifications and this web. |
+| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, eight tool specifications and this web. |
 | [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Aligned thirteen-section tool/Core outlines, ten executable responsibilities, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
 | [Documentation/Knowledge Web.md](Knowledge%20Web.md) | Cross-file architecture, dependency and change-impact index | Navigates to all maintained files; derives relationships from actual source and specifications; owns no tool semantics. |
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
@@ -99,8 +114,17 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Tool Specifications/Show Me The Math Specification.md](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Mathematical discovery, formalization and verification methodology | Specifies show_me_the_math.py and its dedicated tests; applies conceptually to other tool specifications without owning their mathematics. |
 | [Tools/show_me_the_math.py](../Tools/show_me_the_math.py) | Bounded exact discovery and separate predecessor structural diagnostics | Implements part of SMTM specification; imported by test_show_me_the_math.py; no local runtime imports. |
 | [Tests/test_show_me_the_math.py](../Tests/test_show_me_the_math.py) | Bounded discovery and minimax checks, polynomial oracle and negative cases | Imports show_me_the_math from Tools; partial evidence for the SMTM specification. |
+| [Documentation/Tool Specifications/Raise the Ceiling Specification.md](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Strict same-frame successor frontier contract | Specifies raise_the_ceiling.py; references test_raise_the_ceiling.py. |
+| [Tools/raise_the_ceiling.py](../Tools/raise_the_ceiling.py) | Strict same-frame successor frontier bounded candidate | Standard library only; imported by test_raise_the_ceiling.py. |
+| [Tests/test_raise_the_ceiling.py](../Tests/test_raise_the_ceiling.py) | Focused positive and negative contract cases | Tests raise_the_ceiling.py; execution not yet recorded. |
+| [Documentation/Tool Specifications/Root Cause Specification.md](Tool%20Specifications/Root%20Cause%20Specification.md) | Evidence-relative causal discrimination contract | Specifies root_cause.py; references test_root_cause.py. |
+| [Tools/root_cause.py](../Tools/root_cause.py) | Evidence-relative causal discrimination bounded candidate | Standard library only; imported by test_root_cause.py. |
+| [Tests/test_root_cause.py](../Tests/test_root_cause.py) | Focused positive and negative contract cases | Tests root_cause.py; execution not yet recorded. |
+| [Documentation/Tool Specifications/Integrity Specification.md](Tool%20Specifications/Integrity%20Specification.md) | Directional support certificates and dependent reachability contract | Specifies integrity.py; references test_integrity.py. |
+| [Tools/integrity.py](../Tools/integrity.py) | Directional support certificates and dependent reachability bounded candidate | Standard library only; imported by test_integrity.py. |
+| [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; execution not yet recorded. |
 
-Inventory: 22 pre-existing tracked files plus this web, for 23 files. Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+Inventory: 32 tracked files including this web (23 before this expansion plus nine new files). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 
 ## 5. Actual runtime dependency graph
 
@@ -112,9 +136,12 @@ flowchart LR
     M["multiobject.py"] -->|cyclic_components: conditional| A["architect.py"]
     P["pd.py: run_pd_audit"] -->|internal call| D["pd.py: run_pd"]
     H["show_me_the_math.py: standalone"]
+    RCE["raise_the_ceiling.py: standalone"]
+    RC["root_cause.py: standalone"]
+    IN["integrity.py: standalone"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD and SMTM have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. All six tests import their respective implementation modules. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause and Integrity have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. All nine tests import their respective implementation modules. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
@@ -145,6 +172,9 @@ The arrows in this table describe the stated relationship, not necessarily the r
 | Tools/multiobject.py | Multi-Object specification, test_multiobject.py, and any affected Architect/PD conceptual interfaces. |
 | Tools/pd.py | PD specification, test_pd.py, both PD and PDAudit operations; reconsider MultiObject's intended mathematics when relevant. |
 | Tools/show_me_the_math.py | SMTM specification and test_show_me_the_math.py; reconsider affected methodological contracts, not unrelated implementations by default. |
+| Tools/raise_the_ceiling.py | Raise the Ceiling specification and test_raise_the_ceiling.py; no local runtime consumers currently declared. |
+| Tools/root_cause.py | Root Cause specification and test_root_cause.py; no local runtime consumers currently declared. |
+| Tools/integrity.py | Integrity specification and test_integrity.py; no local runtime consumers currently declared. |
 | Any test module | Its tested implementation and specification; update coverage claims if the evidence changes. |
 | Any path, import or cross-file contract | Documentation index, affected local links, consumers and this web. |
 
@@ -159,4 +189,4 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Use Architect's static-source relationship and cycle helpers as optional analysis aids; their output is not proof of causality. Do not add runtime machinery solely to maintain this document.
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
-Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; test execution is not yet recorded. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.

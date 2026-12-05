@@ -1,0 +1,71 @@
+# Raise the Ceiling Specification
+
+Version: 1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+
+## Contents
+
+1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
+2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
+4. [Mathematical foundations](#4-mathematical-foundations)
+5. [Mathematical model](#5-mathematical-model)
+6. [Mathematical justification](#6-mathematical-justification)
+7. [Algorithms and complexity](#7-algorithms-and-complexity)
+8. [Execution architecture](#8-execution-architecture)
+9. [Composition and dependencies](#9-composition-and-dependencies)
+10. [Implementation correspondence](#10-implementation-correspondence)
+11. [Verification and evidence](#11-verification-and-evidence)
+12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+13. [Sources and provenance](#13-sources-and-provenance)
+
+## 1. Identity, purpose and scope
+
+Raise the Ceiling (RTC; legacy nucleus Strengthen) seeks strict improvements for the same job while preserving protected behaviour. It is not an arbitrary expansion of content or an outer controller. The initial independent operation evaluates supplied finite successor candidates.
+
+## 2. Success conditions and invariants
+
+Freeze the job/frame, gain dimensions and protections. Admit a successor only with a strict improvement and evidence for every protected obligation. Preserve incomparable improvements and unresolved candidates. Absence of a demonstrated improvement is not global maximality. Both success and failure can change the future search frontier.
+
+## 3. Inputs, outputs and state
+
+Inputs: non-empty frame identifier, baseline objective vector, explicit protection identifiers, and finite named candidates with frame, objective vector and protection verdicts (True/False/None). Coordinates are maximized; exact rational values are admitted. Output: accepted nondominated candidate IDs, all admissible strict gains, rejected candidates with reasons, unresolved candidates, and a basis-relative status. Evidence generation and semantic interpretation are host responsibilities.
+
+## 4. Mathematical foundations
+
+Let K be a frozen frame, x the baseline, q: X -> Q^d a vector of comparable gain measures, P the finite protected-obligation set, and v(y,p) in {true,false,unknown} the supplied evidence verdict. Higher objective values are preferable. This candidate uses Pareto order; it does not assume every historical improvement objective is reducible to this order.
+
+## 5. Mathematical model
+
+Define y ≻ x iff q_i(y) >= q_i(x) for every i and q_j(y) > q_j(x) for some j. Admissible strict successors S_K(x) = {y: frame(y)=K, y≻x, and every p in P has v(y,p)=true}. Frontier_K(x)=ND(S_K(x)), where ND retains candidates not strictly dominated by any other admissible candidate. Missing relevant evidence produces OPEN, not a pass. The legacy RTC state additionally includes result frontier, search coverage, protection state, evidence basis, OPEN and frame. Its full adaptive recurrence freezes, localizes, generates, challenges, updates, recomputes and reselects after material change.
+
+## 6. Mathematical justification
+
+Pareto strict dominance is irreflexive and transitive on equal-dimensional vectors. Removing dominated candidates from a finite set retains all maximal elements, including distinct candidates with equal objective vectors. A protection failure excludes a candidate regardless of gain. These are conditional results over the admitted finite frame; the semantic validity and completeness of measures and evidence require independent witnesses.
+
+## 7. Algorithms and complexity
+
+Validate inputs and normalize exact rational vectors; classify each supplied candidate by frame, gain and protection verdict; compare admitted candidates pairwise to retain the nondominated frontier. For n candidates, d dimensions and p protections, bounded work is O(n(d+p)+n²d) excluding rational arithmetic bit complexity. No unbounded generation is attempted.
+
+## 8. Execution architecture
+
+One synchronous independent invocation over a frozen candidate set. A caller can supply a new baseline and new candidates for another invocation; adaptive generator selection, success/failure signatures, re-entry and independently certified coverage remain OPEN. No legacy wrappers, controller or automatic workflow is introduced.
+
+## 9. Composition and dependencies
+
+No local module dependency. Python standard library only. Candidate generation, evidence licensing, same-job semantics and objective design remain host inputs; no combined tools are invoked.
+
+## 10. Implementation correspondence
+
+[raise_the_ceiling.py](../../Tools/raise_the_ceiling.py) implements strict_dominates and run_raise_the_ceiling. The code maps the finite successor and nondominated-frontier equations to exact comparisons and per-candidate dispositions. It does not validate the truth of a supplied preservation verdict or discover the objective vector.
+
+## 11. Verification and evidence
+
+[test_raise_the_ceiling.py](../../Tests/test_raise_the_ceiling.py) supplies tests for strict gains, incomparable frontier members, protection failure, missing evidence and frame drift. Tests are supplied; execution and real-task qualification are not yet recorded. Independent oracle, adaptive recurrence and historical protected-behaviour equivalence remain OPEN.
+
+## 12. Alternatives and open questions
+
+Investigate alternative gain orders (including task-specific strict improvement relations), evidence-bearing preservation contracts, search coverage, generator selection and fixed-point termination. Finite candidate absence cannot establish global maximality. Legacy configured recurrence is not imported into this independent candidate.
+
+## 13. Sources and provenance
+
+Legacy [RTC CTIR](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/portable-20/ctir/rtc-raise-ceiling_CTIR_001_2026-09-26.json) (blob 45a991c86a1c7f9beecd022f35c233bf00f0993c) defines the protected same-job strict-successor frontier and adaptive search. The exact rational Pareto specialization is a new bounded implementation decision. Source retirement and full historical evidence reconciliation remain OPEN. [Documentation standard](../Tool%20Documentation%20Standard.md).
