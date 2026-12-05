@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.1 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+Version: 4.2 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
 
 ## Contents
 
@@ -205,6 +205,14 @@ The OPEN marker corresponds to the historical red unresolved leaf, not necessari
 
 For shared or cyclic dependency graphs, a finite graph projection with explicit back-references and justified recursive semantics replaces unrestricted tree unfolding. This extension is a candidate design, not a verified renderer. Unsupported cycles or incomplete dependency declarations retain their residuals. Definition closure is distinct from universal result resolution: a mathematically complete partial operator can legitimately return OPEN on an admitted input. Self-containment, runtime portability and automatic host invocation are distinct claims.
 
+### 5.9 Recovered interface and presentation contract
+
+The historical repository resolver accepted the exact normalized command “show me the math” (case-insensitive; non-alphanumeric runs become spaces). The separate earlier package contract also recognized “show the math”, “show me the full math”, “show me the full math equation”, “give me the actual math”, and “show me the actual math” as substrings after case and whitespace normalization. These are historical recognition alternatives, not a requirement to intercept every occurrence in conversation. Recognize actual request intent; preserve explicit target and claim scope. Missing target binding is OPEN (historical TARGET_BINDING_OPEN), not an invented referent. Repository route admission was ROUTING_CONTRACT_RESOLVED, not execution or completion. Resolve current identity, version and mathematical basis before projection; stale or conflicting authority blocks a current claim. A changed target, basis, canonical definition, newly recovered child or newly available evidence reopens the affected result.
+
+Preserve the original mathematical form where known; define unfamiliar/local symbols and their domains to the extent required for independent interpretation. Expand each supported load-bearing composite, including unresolved composites, until actual mathematical leaves or explicit typed unresolved leaves are reached. Attach epistemic status to the smallest independently status-bearing mathematical occurrence (including repeated symbols used under different claims); pure structural syntax is neutral. Rendering changes across surfaces preserve mathematical meaning, hierarchy and status. Where a governing capture requirement applies, preserve newly emitted mathematics with provenance; capture is a distinct responsibility, not evidence of mathematical validity.
+
+Historical interface metadata distinguished phrase recognition, current referent binding, mathematical recovery, status classification, rendering and capture from actual runtime realization. Its portability route was activated only for a machine-executability or portability claim; the relevant effective compilation/runtime witness was required, not mere mathematical self-containment. The old Tool Conductor dependency belongs to that source system, not the standalone Personal-Tools design. Universal native-host interception, a generic recursive renderer for every formal object, and rendering fidelity across all surfaces were explicitly open; these historical limitations do not certify their present resolution.
+
 ## 6. Mathematical justification
 
 ### 6.1 Finite elimination theorem
@@ -385,6 +393,8 @@ The following immutable source revisions preserve the original mathematics, hist
 - [Core](../Core.md) and [Tool Documentation Standard](../Tool%20Documentation%20Standard.md): responsibility and admission standards.
 
 - [Legacy recursive display equation (migration basis)](https://github.com/thytabakman-jpg/Reaserch/blob/4a957e8f140df06e4e7701aa7d543fcc4e97deb8/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md): §5.8; the mathematical projection is not a portability proof. [Take-5 recovery anchor at migration basis](https://github.com/thytabakman-jpg/Take-5/blob/6dcb4f62007e361dba70dbb1eaddf00531dfd841/integration/CURRENT_SHOW_ME_THE_MATH.md): §§2–5, 11.
+
+- [Legacy interface contract, project copy](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/SHOW_ME_THE_MATH_INTERFACE_CURRENT.yaml) and [shared copy](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Shared%20Tool%20System/Controllers%20and%20Runtime/ImprovementCore/tool-ecosystem/SHOW_ME_THE_MATH_INTERFACE_CURRENT.yaml): §5.9; historical recognition, presentation, portability and open coordinates. [Legacy resolver](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/show_me_the_math_interface.py) and [earlier package contract](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Take-5%20Runtime%20Snapshot/runtime/show_me_the_math_contract.py): historical matching and admission behaviour. No new runtime implementation or validation is claimed.
 
 ### External mathematical research
 
