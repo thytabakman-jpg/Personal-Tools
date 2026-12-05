@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.13 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.14 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -407,3 +407,7 @@ Goal native recovery CLOSED_RELATIVE; Architect declared ownership RESOLVED_IN_D
 ### 9.6 Bounded development batch 2
 
 All eleven proposed independent jobs now have native modules, governing specifications and focused tests. The seven additional modules are Search, Solve, Prose, Project Manager, Reconcile, Verify and Transfer. All are standard-library-only with no cross-tool imports or mandatory ICC. 94 baseline and 42 added tests passed (136 total). The historical proposed inventory in §9.4 is now realized at bounded initial scope, not full historical equivalence. PD/PDAudit remains deferred. Existing tools, Core and ICC source unchanged in both batches. Their broader mathematical integration, further semantic qualification and persistent distribution refresh remain separate work. No new tool invokes an external mutation or authorizes one.
+
+### 9.7 Portable refresh disposition
+
+All eleven new independently callable tools are available in the verified v1.8 portable distribution. See the [release receipt](README.md#personal-tools-v18-portable-release-receipt). All 47 scoped Python identities and 136 tests verified after persistent Library retrieval. Fresh-chat discovery, full semantic qualification, historical research integration into both existing and new tools, and retirement of prior releases remain OPEN. No new runtime import edges were introduced.
