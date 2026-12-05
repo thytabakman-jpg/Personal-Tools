@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.9 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.10 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -266,7 +266,7 @@ The following candidates are retained from the cross-repository inventory and pr
 | Compile / RecursiveCompiler | Assemble or validate hierarchical products with local/global closure distinguished. | Historical implementation validates closure, not necessarily assembly; compare against Consolidate and Repair before expansion. |
 | Reconcile / Reconciler | Integrate admitted results with conflicts and revisions explicit. | Compare Multi-Object reconciliation and Consolidate synthesis; no automatic external mutation. |
 | Prose / Prose | Assess prose against protected meaning and reader-facing constraints. | Historical tool is an evaluator; rewriting is an unapproved expanded job, not existing functionality. |
-| Transfer / TRC and transfer research | Recover candidate transfer obligations, source/destination relations and provenance. | Meaning and ownership of TRC require lineage review; no inferred equivalence to TransferCore or automatic move. |
+| Transfer / TransferCore and transfer research | Recover candidate transfer obligations, source/destination relations and provenance. | TRC is Tool Run Closure, not TransferCore; transfer identity and ownership remain OPEN. |
 | File Sorter / Folder Refinery | Organize file locations with preservation, collision and authority safeguards. | External application; compare portable reasoning reuse without mandating external execution. |
 | Project Manager | Maintain evidenced project state, frontier and safe handoffs. | Historical native run is observer-only; actual state mutation requires independent authority. |
 | MTA, MT, LambdaMath | Recover structural models, transformation/semantic contracts and entry-state candidates respectively. | Compare Architect, Goal and SMTM; preserve distinct historical jobs until equivalence is established. |
@@ -278,3 +278,68 @@ The following candidates are retained from the cross-repository inventory and pr
 Historical evidence: [Take-5 configured registry](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/tool_run_registry.py), [Take-5 recovery ledger](https://github.com/thytabakman-jpg/Take-5/blob/main/FUNCTIONALITY_RECOVERY_LEDGER.md), [legacy transfer staging](https://github.com/thytabakman-jpg/Reaserch/blob/main/Tool%20Research%20Transfer%20v1.md), [Take-2 search interface](https://github.com/thytabakman-jpg/Take-2/blob/main/SEARCH_INTERFACE.md). Source inventory is a bounded candidate collection, not an exhaustive semantic census. No candidate additions, removals, renames or integrations are authorized by this map.
 
 Refresh this projection only when a material ownership, job, scope, status or boundary changes; use the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh). Unaffected rows remain untouched. No runtime code reads this map as a prerequisite.
+
+### 9.1 First responsibility resolution pass
+
+Basis: repository commit `2b480d72c2d167fa85cbd6f05b8f1238971fa374`, current standalone contracts, Take-5 named registry and selected predecessor source contracts. The following are recommended design dispositions, not implemented tools, approved job changes or proof of historical equivalence. Retain all eleven existing tools pending separate evidence and approval. Classify information by its intended result, transformation by its produced changed object, and control by work/state coordination; actual writes remain independently authorized.
+
+**Independent development candidates (seven):**
+
+| Candidate | Accountable job, input and output | Success and boundary |
+|---|---|---|
+| Question | Given unresolved questions, evidence and cost constraints, evaluate a worthwhile question frontier. | Evidenced value and burden comparison; preserve ties and blocked questions. Does not execute inquiry or redefine Goal. |
+| Observe | Given a frozen target and independent observation routes, produce attributed observations and an explicit reconciliation record. | Preserve target identity, independent observation and unknowns. Does not optimize the target or itself establish bias. |
+| Currentness | Given identified object, built basis and latest admitted basis, determine currentness and affected update obligations. | Evidence-relative current/patch/replace/superseded/open disposition. Does not perform repair or release. |
+| Search | Given an inquiry and declared corpus/access basis, discover and retrieve relevant material with provenance and coverage limits. | Relevant evidence, search trace and unresolved scope; no truth claim from retrieval. Repository indexing and connector access are separate utilities/providers. |
+| Solve | Given a problem, required effects, protections and candidate actions, evaluate solution alternatives. | Evidence-supported effect and preservation assessment; not merely correction of an existing defect, and no claim of execution from a proposal. |
+| Prose | Given text, intended meaning and reader-facing contract, evaluate prose acceptance. | Preserve semantic commitments and earned claim strength; identify defects. Existing predecessor is an evaluator, not a writer; generation/rewrite expansion remains OPEN. |
+| Project Manager | Given project identity, authority, obligations, dependencies and state, evaluate a work frontier and safe state handoffs. | Evidence-bearing state/priority disposition without false closure. Separate control job from ICC execution coordination; observer-only predecessor does not authorize mutation. |
+
+**Boundaries and integration decisions:**
+
+| Overlap | Recommended disposition |
+|---|---|
+| Goal / LambdaMath / Desired Jane | Goal owns governing-target recovery. LambdaMath reconstructs entry-state equivalence classes including non-goal coordinates; Desired Jane recovers role requirements. Recover relevant goal/constraint mathematics into Goal; retain broader requirement and state reconstruction as OPEN rather than declaring equivalence. |
+| Architect / MTA / MT | Architect owns structural evaluation and same-job structural alternatives, not every reconstruction or change. MTA's structural hypothesis/model reconstruction and MT's transformation semantics are candidate supporting research. Distinct model reconstruction remains OPEN. |
+| Root Cause / Diagnosis / Discriminator | Diagnosis and C17 are relevant to the existing Root Cause diagnostic job; preserve distinction between failure mechanism and established recurrent root. Generic predicate filtering does not establish causal sufficiency; compare independent demand and Core admission before extracting a separate operation. |
+| Integrity / OrphanScan / Ghost / ConsequenceClosure | Orphan and Ghost already belong to Integrity's directional support job. ConsequenceClosure may concern changed effects rather than mere grounding; examine with Repair and Currentness. Do not expand Integrity into general verification. |
+| Multi-Object / Reconciler | Multi-Object owns relation discovery and scoped reconciliation for multiple objects. General reconciliation of admitted state/results may differ; compare Consolidate, control-state reconciliation and independent general use. No compulsory shared implementation. |
+| PD/PDAudit / Bias Perturbation / Observe | PD and PDAudit already share a semantic home. Bias Perturbation tests result changes under semantically irrelevant perturbations, not merely independent observation. Recover its sensitivity mathematics as candidate PD research without reopening the deferred runtime scope; distinct bias-audit admission remains OPEN. |
+| Raise the Ceiling / Solve / Architect / Repair | General strict same-job gain belongs to Raise the Ceiling; structural improvement to Architect; correction to Repair; general required-effect solution selection to Solve candidate. Domain-specific comparison does not require a call to Raise the Ceiling. |
+| Consolidate / Decompiler / Compile / RecursiveCompiler | Consolidate owns lossless redundancy reduction and synthesis. Recover relevant decompiler and preservation operations there. RecursiveCompiler verifies hierarchical closure, which is not itself assembly or consolidation. Independent Compile job and closure ownership remain OPEN; distinguish workflow from tool. |
+| Show Me The Math / ProofCore / HistoricalReconstruction | SMTM owns mathematical discovery and verification, not all historical equivalence or execution fidelity. ProofCore classifies full-tool proof obligations; HistoricalReconstruction compares predecessor behavior. Preserve distinct claim types; independent verification ownership remains OPEN. |
+| Transfer / TransferCore / TRC | Correct historical identity: Take-5 TRC is Tool Run Closure, not TransferCore. Recover TRC in controller/local closure context, without making it a mandatory wrapper. TransferCore and C37–C43 concern distinct transfer questions; proposed Transfer job, authorization and placement remain OPEN. |
+| ICC / ImprovementCore / ICC128 / HF001 / HF002 / ToolConductor / DelegatedExecutor / ZeroRequest | Controller, local recurrence, delegation and intake research are candidates for ICC or external intake providers. No wholesale legacy wrapper migration, no fixed repertoire and no mandatory recurrence for independent tools. |
+| ASSERT / SemanticResolutionPipeline / CapabilityFoundry / EmergentAdmission | Composed evidence/closure workflow, semantic pipeline, capability proposal/admission guards respectively. Preserve stage order where applicable and distinguish proposal from authorization. Compare ICC and specialized owners; no independent promotion on name alone. |
+| File Sorter / Folder Refinery / Knowledge Web Explorer | External file/graph applications and reusable analysis operations; maintain separate execution boundaries and refresh only actual shared source consumers. No dependency on these applications for portable tools. |
+| Naming | Connect (Multi-Object), Differentiate (PD/PDAudit), Question, Observe, Currentness, Search and Solve are provisional labels. Existing stable paths and call interfaces remain unchanged. Name selection and rename execution are separate. |
+
+### 9.2 Atomic capability and learning-operator disposition index
+
+Every C01–C49 identity from the [Take-5 registry](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/tool_run_registry.py) receives an initial recovery destination or explicit OPEN boundary below. The ranges account for registry identities, not complete semantics or admitted shared operations. Source-to-destination equivalence, preservation witnesses and implementation are later work.
+
+| Candidate recovery destination | Registry IDs and responsibility |
+|---|---|
+| Goal | C01 task/object typing; C05 target/job freeze. |
+| Currentness / identity boundary OPEN | C02 referent continuity; C03 history supersession; C04 source result freeze. Source freeze also constrains any transfer or comparison. |
+| Architect | C06 external dependence; C07 hidden dependency; C08 dependency spine; C09 layer/control mapping; C26–C31 architectural improvement by scope; C36 affected architecture recomputation. |
+| PD/PDAudit (deferred) | C10 representation attack; C11 result sensitivity; C12 invariant localization. Compare evidence and applicability before integration. |
+| Integrity / verification boundary OPEN | C13 attribution separation; C14 hostile review; C40 existing coverage; C44 regression verification; C45 holdout; C47 relative closure. These are not automatically Integrity's directional support judgment; each tool owns local verification and control owns run closure. |
+| Raise the Ceiling / Solve | C15 novelty comparator; C21 successor generation; C22 improvement frontier; C33 strict gain; C35 incomparable successors; C48 raise ceiling. Novelty alone is not improvement; Solve owns proposed problem effect only if admitted. |
+| Currentness / Architect | C16 change frontier; compare impact of changed basis against structural change. |
+| Root Cause | C17 failure diagnosis; C18 root cause escalation; C20 rival reconstruction in causal context; C46 ablation with causal evidence. General rival reconstruction remains OPEN. |
+| Search | C19 recursive discovery; C49 corpus navigation. Recurrence is not compulsory; corpus access remains provider-bound. |
+| Transfer boundary OPEN | C23 source-target relation; C37 provenance; C38 transfer license; C39 target effect; C41 downstream rescue; C42 transfer disposition; C43 consequence handoff. Separate evidence, authority and execution. |
+| Repair | C24 defect repair; C34 regression check as repair-local obligation. |
+| Consolidate | C25 behavior compression with protected equivalence; no unlicensed lossy compression. |
+| ICC | C32 leverage routing; no forced invocation or fixed tool dependencies. |
+
+The eleven [learning operators](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/learning_tool_bridge.py) are separately preserved for research: L-D6 and L-D8 (grounded state composition), L-KOLB (experiential learning), L-DIKW (data-to-action model), L-PP (prediction-error revision), L-BAYES (belief update), L-ACTIVE-INFERENCE (policy selection), L-ACTOR-CRITIC (reward-driven updates), L-RATE-DISTORTION (fidelity-constrained compression), L-OODA (feedback action), L-FUNCTIONAL-STACK (coupled layer updates). Compare controller and domain-tool uses, with rate-distortion compared to Consolidate only under its protected-preservation criterion. Keep all eleven as OPEN mathematical/learning research; no mandatory Core or ICC dependency, no assumption that distinct learning models are interchangeable.
+
+### 9.3 Bounded verification and remaining decisions
+
+Native Architect `audit_declared_ownership` executed using source blob `4de60231f1b4f4606b3f00dfc8af2726f001ca0b` (verified against the frozen main tree and materialized v1.6 archive). The supplied proposal contained 28 obligations: 20 had one declared owner, 8 had no owner, zero had competing owner declarations. Six optional provider declarations were separately distinguished. Result OPEN; authority and inventory completeness OPEN. All 15 focused Architect regression tests passed. This checks supplied declarations, not semantic validity, historical equivalence, complete corpus coverage or implementation of a proposed tool.
+
+Eight remaining owner decisions: general discrimination primitive; general reconciliation; hierarchical closure; historical equivalence/full identity proof; learning policy; structural model reconstruction; transfer authorization and placement; user requirement recovery. Do not create files for these solely to eliminate OPEN. Resolve each with source-level obligation comparison and independent use cases. Seven independent candidates are recommended for staged specification work, not yet admitted. The proposed inventory remains extensible and no runtime consumer reads this map.
+
+This pass corrects the TRC label using the [Take-5 source map](https://github.com/thytabakman-jpg/Take-5/blob/main/projects/tool-system/SOURCE_MAP.md); learning obligations are from the bridge above. The 49 capability destinations are a finite registry disposition check; the broader legacy corpus and full behavioral witnesses remain OPEN. No historical source or runtime file was modified.
