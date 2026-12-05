@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.7 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.8 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -213,56 +213,7 @@ runtime equivalence, future-domain holdout or global minimality.
 
 *Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “5. Protected behavior identity P_MO”. Historical candidate or predecessor contract; no synthesis or current promotion.*
 
-Current protected behaviors include at least:
-
-```
-P_MO_specific =
-{
- MO_FROZEN_OBJECT_IDENTITY,
- MO_REQUIRED_PAIR_COVERAGE,
- MO_PAIR_ROUTE_ISOLATION,
- MO_INDEPENDENT_FULL_JOINT_ROUTE,
- MO_LOWER_ORDER_SYNTHESIS,
- MO_TYPED_RECONCILIATION,
- MO_REDUCIBILITY_CHALLENGE,
- MO_HIGHER_ORDER_RESIDUAL_TYPING,
- MO_OPEN_CONFLICT_INCOMPARABILITY_PRESERVATION,
- MO_GATED_VIEW_EXPANSION,
- MO_MATERIAL_DELTA_REENTRY,
- MO_CONFIGURED_ADEQUACY_BOUNDARY,
- MO_FULL_TOOL_IDENTITY
-}.
-```
-
-Protected non-collapses include:
-
-```
-pairwise_findings != global_relation_closure
-```
-
-```
-joint_difference != justified_higher_order_residual
-```
-
-```
-route_agreement != generator_family_adequacy
-```
-
-```
-finite_zero_yield != global_completeness
-```
-
-```
-two_role_factorization != global_minimality_proof
-```
-
-```
-native_semantics != configured_search/wrapper_adequacy
-```
-
-The 2026-09-26 ProofCore receipt supports semantic preservation of the two-role
-factorization relative to existing validation 001-004. It does not close generic
-runtime equivalence, future-domain holdout or global minimality.
+Identical substantive historical section is maintained once at [Take-2 parallel source](#recovered-take-2-model-5-protected-behavior-identity-p_mo); this heading and independent provenance remain for traceability.
 
 ### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — Protected configured obligations
 
@@ -310,6 +261,12 @@ BUDGET_EXHAUSTED_WITH_LIVE_FRONTIER.
 Closure is relative to frozen object packets, semantic basis, relation vocabulary, views, capability/generator basis, evidence, and search bounds.
 
 Finite zero yield does not establish global relation completeness.
+
+### Protected job provenance
+
+*Recovery provenance: [transfer-007](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-007). Source qualifications retained; no implementation certification follows.*
+
+The protected requirements above subsume the recovered frozen-job list: frozen identity, mandatory lower-order coverage, isolated pair and independent joint routes, higher-order residual/reducibility judgment, OPEN/CONFLICT/incomparability, triggered direction/order/hierarchy and configured generator/consumer adequacy. No separate competing job is introduced.
 
 ## 3. Inputs, outputs and state
 
@@ -1316,6 +1273,24 @@ S_2 = PD({R_ij}).
 
 S_2 searches the relation set itself for common generators, shared dependencies, bridge objects, asymmetries, conflicts, duplicate manifestations, and other second-order structure.
 
+### Interaction of search views
+
+*Recovery provenance: [transfer-011](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-011). Source qualifications retained; no implementation certification follows.*
+
+Let V be the active family of arity, direction, bridge, hierarchy, representation, order, time, transfer and other admitted views. Treat each v as an object with typed carrier, relation claims, prerequisites, protected behaviour and OPEN coordinates. Apply the relation engine itself to the views: R^V_ij = MO(v_i,v_j); J^V = MO(⟨v_1,…,v_m⟩). Candidate residual H_V = Rel_K(V) − Cl_pair(Rel_2(V)); the earlier projection Δ_V = Find(V) − Cl_view(⋃_{v∈V} Find({v})) remains a distinct useful view. The full construction provides a discovery route for investigating closure rather than assuming it. The subtraction requires a common typed relation space and admitted equivalence/accounting semantics; residual closure and equivalence are OPEN.
+
+### Nondominated candidate improvement
+
+*Recovery provenance: [transfer-013](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-013). Source qualifications retained; no implementation certification follows.*
+
+For variants P, candidate frontier Front^MO_(J,E) = ND_(≼_(J,E))({P : Preserve_J(P) ∧ EvidenceAdmitted(P)}). Distinct tradeoffs in detection, discrimination and search burden may be incomparable without an admitted exchange rate. Retain plural nondominated candidates; global maximality is OPEN. This specializes rather than duplicates the general ceiling-search responsibility.
+
+### Order-sensitive modifiers
+
+*Recovery provenance: [transfer-014](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-014). Source qualifications retained; no implementation certification follows.*
+
+For compatible modifiers a,b and state M, NonComm_J(a,b;M) holds when both compositions are defined and Norm_J((a∘b)(M)) is not equivalent under J to Norm_J((b∘a)(M)), with a material protected difference. A witness licenses targeted order expansion. Bounded absence of a witness is NO_NONCOMMUTATION_WITNESS_UNDER_BASIS, not a commutativity theorem.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -1461,6 +1436,12 @@ bridge weakening,
 level reassignment.
 
 Incomparable surviving relation graphs are preserved.
+
+### Basis-relative minimality challenge
+
+*Recovery provenance: [transfer-012](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-012). Source qualifications retained; no implementation certification follows.*
+
+For the historical coordinate set C={F,P,S,J,R,Q} (freeze, pairwise, pair synthesis, joint, reducibility, reconcile), write C_{−c}=C∖{c}. Let Φ_J(C;B) be the protected observable signature on test basis B: licensed pair and n-ary discovery, residual/reducibility discrimination, conflict/no-relation/OPEN preservation, independent-route reconciliation, authority and provenance. A candidate Minimal_B(C) iff ∀c∈C, Φ_J(C_{−c};B) is not equivalent under J to Φ_J(C;B). This tests removal of a coordinate, not unique global minimality. Pair synthesis may be reconstructed from the isolated pair ledger by reconciliation; freeze may be an admissible-input contract rather than an intrinsic engine operation. Both are explicit rival factorizations to test against the existing two-role candidate.
 
 ## 7. Algorithms and complexity
 
@@ -1681,6 +1662,12 @@ Validation established the distinction
 
 discovery-order sensitivity != normalized-result order sensitivity.
 
+### Search-action selection without unsupported expectations
+
+*Recovery provenance: [transfer-013-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-013-b). Source qualifications retained; no implementation certification follows.*
+
+For an admissible action a at state M_t, use typed D_J(a|M_t) = (live unresolved coordinates addressed, rival hypotheses separated, uncovered view/arity cells reached, support/minimality tests enabled, closure obligations discharged, known burden class). Compare nondominated actions under a declared order that treats burden in the appropriate direction; do not manufacture probabilities or scalar expected gain. Expected utility is an alternative only with an admitted probability/utility model. This is a derived candidate decision rule; computational search bounds remain to be qualified.
+
 ## 8. Execution architecture
 
 7. Reconcile the routes into typed findings and preserve conflict, incomparability and OPEN. Feed material discoveries to appropriate consequence/reentry owners.
@@ -1828,6 +1815,12 @@ BASIS_RELATIVE_RELATION_CLOSURE is relative to the declared object packets, sema
 basis, relation vocabulary, views, capability/generator basis, evidence, and search
 bounds. It is not global relation completeness.
 
+### Historical strict-gain disposition
+
+*Recovery provenance: [transfer-008](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-008). Source qualifications retained; no implementation certification follows.*
+
+The four-role to two-role candidate received STRICT GAIN CANDIDATE PASS relative to its historical semantic witness basis, on reduced representational redundancy, cleaner semantic versus configured search separation, and preservation of the tested protected behaviours. This is complementary to the existing ProofCore evidence in §2, not a global minimality, holdout or runtime certificate.
+
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>
 
@@ -1870,16 +1863,7 @@ These OPEN coordinates remain visible and cannot be promoted by a runtime pass.
 
 *Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “9. Portability and external boundary”. Historical candidate or predecessor contract; no synthesis or current promotion.*
 
-Still OPEN:
-- global minimality of `MO_core^2`;
-- universal necessity/sufficiency of complete pair enumeration;
-- complete relation-generator-family adequacy;
-- future-domain independent holdout;
-- arbitrary unstructured-object semantic packet generation;
-- self-contained domain relation generation without a supplied provider;
-- universal external-host interception.
-
-These OPEN coordinates remain visible and cannot be promoted by a runtime pass.
+Identical substantive historical section is maintained once at [Take-2 parallel source](#recovered-take-2-model-9-portability-and-external-boundary); this heading and independent provenance remain for traceability.
 
 ### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — OPEN
 

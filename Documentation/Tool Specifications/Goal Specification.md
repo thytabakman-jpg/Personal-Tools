@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.6 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.7 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -309,6 +309,12 @@ Goal-like targets and bounded operational tasks can supply prioritized frontier 
 A control object can still become urgent, but its urgency is derived from violation,
 blocking, regression, dependency leverage, or risk rather than from pretending it is a
 peer terminal objective.
+
+### Recovery closure: material OPEN coordinates
+
+*Recovery provenance: [transfer-006](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-006). Source qualifications retained; no implementation certification follows.*
+
+The typing receipt, typed target, determinate completion predicate, protected invariants and constitutive meaning, scope, authority, reopen conditions and recovery evidence are required for a closure claim. Merely naming a material unresolved coordinate OPEN does not discharge it: withhold closure of that coordinate and every dependent claim. Relative closure of the resolved portion is distinct from full goal recovery, hierarchical closure and actual achievement. This qualifies the older historical wording permitting explicitly OPEN coordinates; it does not retroactively certify that historical procedure. Type first, recover the goal second.
 
 ## 3. Inputs, outputs and state
 
@@ -821,6 +827,12 @@ To prevent another Canonical G0 bundle, distinguish at least:
 
 Do not collapse all seven into "goal."
 
+### Goal decomposition relation vocabulary
+
+*Recovery provenance: [transfer-009-c](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-009-c). Source qualifications retained; no implementation certification follows.*
+
+The primary containment relation is DECOMPOSES_INTO (parent to child). Other typed links are CONTRIBUTES_TO (child to requirement or goal), COVERS (child or retained-parent work to constitutive dimension), INHERITS (ancestor constraint to descendant applicability), DEPENDS_ON (not necessarily nesting), SHARES_RESOURCE_WITH (lateral coordination), EVIDENCES (proof of satisfaction), REALIZES_VIA (mechanism), and OPTIMIZES (quality criterion, not automatically a goal). The graph view distinguishes their semantics rather than representing all as containment.
+
 ## 5. Mathematical model
 
 Native Take-5 model:
@@ -1117,6 +1129,12 @@ GOAL_K(Y | P1) ~=_(goal,K) GOAL_K(Y | P2).
 
 A material procedure-dependent change is GOAL_LEAKAGE unless P1/P2 produce new admitted evidence that changes Y.
 
+### Branching goal model: formal refinements
+
+*Recovery provenance: [transfer-009](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-009); [transfer-009-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-009-b); [transfer-009-d](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-009-d); [transfer-010-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-010-b). Source qualifications retained; no implementation certification follows.*
+
+Use the existing branching contract in §8A as the single substantive home for topology, six reconciliation obligations and the typed-box view. In notation, G = (V,E_p,E_x), with goal-node set V, rooted acyclic single-primary-parent edges E_p, and typed lateral edges E_x. At node g retain target, S_g (success), D_g (constitutive requirements), K_g (applicable inherited constraints), version/freeze/authority, evidence and unresolved coordinates. FIT includes constitutive requirements and admissible realization, not just wording; CONTRIBUTION is not entailed by compatibility; INHERITANCE permits only authorized scoped exceptions. For an AND decomposition, a candidate implication is K_p ∧ S_c1 ∧ … ∧ S_cn ⇒ S_p, conditional on parent-retained obligations; for each certified OR route i the corresponding implication is K_p ∧ S_ci ⇒ S_p, with that route individually covering unretained dimensions. Mixed routes use an explicit formula. A mode may remain OPEN. These are proof obligations, not tautologies. The existing §8 contract preserves sibling conflict, ancestor propagation, alternative achievement, leaf status and semantic-witness requirements. Edge/composition dispositions are PASS, OPEN, BLOCKED or CONFLICT; PASS is not proof merely because a receipt exists.
+
 ## 6. Mathematical justification
 
 For nonconstitutive procedures P1 and P2, goal recovery remains equivalent relative to the same admitted basis. A material change caused by method alone is goal leakage.
@@ -1326,6 +1344,12 @@ Native admission and reconciliation map to `recover_goal`; the configured receip
 Use synthetic cases that distinguish the user's desired outcome from the object's function; an authorized redesign from an incompatible protected purpose; a method as an incidental proposal from a method that is itself the capability target; ambiguous alternatives from contradictory evidence; an OR route with missing coverage from a valid alternative; and recovery closure from actual achievement. Test the frozen goal against at least two nonconstitutive methods. The historical [superseded recovered mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_CURRENT_RECOVERED_MATH_001_2026-09-26.md) explicitly preserves observer nonmutation, procedure independence, and the distinction between GOAL and Goal Spine. The old eight-letter success conjunction remains historical with undefined coordinate expansions; no new definition is inferred from the labels. Current standalone qualification is OPEN.
 
 Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certification. Required qualification includes valid single/multiple supporting candidates, plural goals, conflicting candidate IDs, malformed evidence, genuine MT receipt, typing, procedure independence, hierarchy/sibling checks and real-task host integration. Tests and implementation are unchanged in this documentation revision.
+
+### Branching goal regression obligations
+
+*Recovery provenance: [transfer-010](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-010). Source qualifications retained; no implementation certification follows.*
+
+Test a three-level branching tree with multiple children; missing siblings/dimensions; conflicting child constraints with ancestor propagation; all child successes without composition evidence; OR versus AND; rejection of untyped control/mechanism nodes; a lateral edge that is not a second parent; proposal-only mutation absent authorization; and preservation of the earlier single-path GOAL/Architect procedure where that procedure is used. These are historical acceptance conditions, not a new observed test result. The independent design does not require the predecessor's approval-token mechanism.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

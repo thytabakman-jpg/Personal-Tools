@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.5 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.6 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -132,6 +132,12 @@ ArchClass, Violations, LocalizationFamilies, DependencyState,
 InteractionState, TransformationFrontier, SuccessorFrontier,
 Coverage, OpenConflictBlocked, Provenance
 ```
+
+### Typed terminal state
+
+*Recovery provenance: [transfer-016-c](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-016-c). Source qualifications retained; no implementation certification follows.*
+
+For a controlled transition architecture, terminal record d = (kind, stage, owner, resume_condition, evidence). A single undifferentiated terminal set D can conflate OPEN at selection with OPEN after execution; retain stage and ownership where material.
 
 ## 4. Mathematical foundations
 
@@ -469,6 +475,12 @@ with evidence and provenance for admissibility, preservation, and gain.
 
 The six scope tools below are projections of this same kernel. They are not independent primitives.
 
+### Controlled transition architecture
+
+*Recovery provenance: [transfer-016](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-016). Source qualifications retained; no implementation certification follows.*
+
+For state z ∈ Z, admissible actions A_(K,J)(z), outcome relation T_(K,J)(z,a) ⊆ Z ⊔ D (disjoint union), and policy σ mapping states or histories to admissible actions, distinguish control from outcome. The flow is z → enabled actions → selected a → episode execution → an admitted outcome in T(z,a) → successor or typed terminal → applicable reentry. Selecting an action does not determine its environment or native execution outcome. This is a candidate architecture model for systems whose transitions matter, not a requirement that Architect itself own controller execution. See §3 for terminal records and §6 for policy sufficiency.
+
 ## 6. Mathematical justification
 
 Preservation and gain are separate obligations. Mere restructuring, relabeling or file-count reduction does not establish gain. Without a licensed total comparison, retain nondominated/incomparable alternatives.
@@ -543,6 +555,12 @@ A localizer does not imply root cause: preserved.
 An unlicensed scalar score does not select a unique architecture: preserved.
 A representation-only rewrite does not create a strict successor: preserved.
 Uncertified generator coverage cannot support global optimality: preserved.
+
+### State sufficiency and policy memory
+
+*Recovery provenance: [transfer-016-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-016-b). Source qualifications retained; no implementation certification follows.*
+
+A memoryless policy σ: Z → A is insufficient when two admitted histories represented by the same z have different licensed continuation actions due to provenance, evidence, failure memory or protected continuation obligations. A history-sensitive alternative is σ: Hist → A; alternatively prove StateSufficient_K(Z) by showing the represented state preserves all continuation-relevant distinctions on the declared basis. A proof or counterexample for that basis remains required; do not infer Markov sufficiency from the existence of state notation.
 
 ## 7. Algorithms and complexity
 
