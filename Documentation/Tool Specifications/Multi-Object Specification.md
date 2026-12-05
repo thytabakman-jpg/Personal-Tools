@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -24,6 +24,62 @@ Discover and test relationships and interactions among at least three distinct o
 
 The tool does not merely compare documents in sequence, equate textual novelty with emergent relations, modify source objects, or assume all relations are discovered by a finite run. Domain-specific relation generation is an explicit semantic provider responsibility.
 
+### Recovered Take-2 model: 1. Governing identity
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “1. Governing identity”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+For protected job J and basis K:
+
+```
+FullMath_(J,K)(MultiObject)
+=
+<N_MO,W_MO,G_MO,P_MO,L_MO>.
+```
+
+This package recovers the current MultiObject identity before any Take-5 native
+runtime realization. It specializes:
+
+architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md
+
+The current identity is the adaptive multidirectional Multi-Object Connector v0.2
+with the 2026-09-26 semantic factorization/currentness update.
+
+The connector's protected job is:
+
+discover and test relation/interaction information that isolated-object analysis
+cannot guarantee, while preserving frozen object identity, independent lower-order
+and full-joint routes, reducibility challenge, typed reconciliation, OPEN/CONFLICT/
+incomparability, and applicable direction/order/hierarchy/view extensions.
+
+### Recovered Take-5 model: 1. Governing identity
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “1. Governing identity”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+For protected job J and basis K:
+
+```
+FullMath_(J,K)(MultiObject)
+=
+<N_MO,W_MO,G_MO,P_MO,L_MO>.
+```
+
+This package records the recovered MultiObject identity that governed the later
+Take-5 native orchestration implementation. It specializes:
+
+architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md
+
+The current identity is the adaptive multidirectional Multi-Object Connector v0.2
+with the 2026-09-26 semantic factorization/currentness update.
+
+The connector's protected job is:
+
+discover and test relation/interaction information that isolated-object analysis
+cannot guarantee, while preserving frozen object identity, independent lower-order
+and full-joint routes, reducibility challenge, typed reconciliation, OPEN/CONFLICT/
+incomparability, and applicable direction/order/hierarchy/view extensions.
+
+Reading order: §2 defines the relation-discovery and reconciliation kernel; §§3–4 define execution and search coverage; §5 states the protected distinctions; §§6–10 establish authority, runtime boundaries and the scope of closure. The two-role factorization is a semantic responsibility decomposition, not a waiver of route or coverage obligations.
+
 ## 2. Success conditions and invariants
 
 ### Success and completion
@@ -39,6 +95,116 @@ Closure is relative to object packets, evidence, vocabulary, relation generator,
 - Pairwise findings are not global closure; joint difference is not proven higher-order residual.
 - Route agreement does not certify generator adequacy; finite zero yield does not certify completeness.
 - No claim of global minimality from the basis-relative two-role factorization.
+
+### Recovered Take-2 model: 5. Protected behavior identity P_MO
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “5. Protected behavior identity P_MO”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Current protected behaviors include at least:
+
+```
+P_MO_specific =
+{
+ MO_FROZEN_OBJECT_IDENTITY,
+ MO_REQUIRED_PAIR_COVERAGE,
+ MO_PAIR_ROUTE_ISOLATION,
+ MO_INDEPENDENT_FULL_JOINT_ROUTE,
+ MO_LOWER_ORDER_SYNTHESIS,
+ MO_TYPED_RECONCILIATION,
+ MO_REDUCIBILITY_CHALLENGE,
+ MO_HIGHER_ORDER_RESIDUAL_TYPING,
+ MO_OPEN_CONFLICT_INCOMPARABILITY_PRESERVATION,
+ MO_GATED_VIEW_EXPANSION,
+ MO_MATERIAL_DELTA_REENTRY,
+ MO_CONFIGURED_ADEQUACY_BOUNDARY,
+ MO_FULL_TOOL_IDENTITY
+}.
+```
+
+Protected non-collapses include:
+
+```
+pairwise_findings != global_relation_closure
+```
+
+```
+joint_difference != justified_higher_order_residual
+```
+
+```
+route_agreement != generator_family_adequacy
+```
+
+```
+finite_zero_yield != global_completeness
+```
+
+```
+two_role_factorization != global_minimality_proof
+```
+
+```
+native_semantics != configured_search/wrapper_adequacy
+```
+
+The 2026-09-26 ProofCore receipt supports semantic preservation of the two-role
+factorization relative to existing validation 001-004. It does not close generic
+runtime equivalence, future-domain holdout or global minimality.
+
+### Recovered Take-5 model: 5. Protected behavior identity P_MO
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “5. Protected behavior identity P_MO”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Current protected behaviors include at least:
+
+```
+P_MO_specific =
+{
+ MO_FROZEN_OBJECT_IDENTITY,
+ MO_REQUIRED_PAIR_COVERAGE,
+ MO_PAIR_ROUTE_ISOLATION,
+ MO_INDEPENDENT_FULL_JOINT_ROUTE,
+ MO_LOWER_ORDER_SYNTHESIS,
+ MO_TYPED_RECONCILIATION,
+ MO_REDUCIBILITY_CHALLENGE,
+ MO_HIGHER_ORDER_RESIDUAL_TYPING,
+ MO_OPEN_CONFLICT_INCOMPARABILITY_PRESERVATION,
+ MO_GATED_VIEW_EXPANSION,
+ MO_MATERIAL_DELTA_REENTRY,
+ MO_CONFIGURED_ADEQUACY_BOUNDARY,
+ MO_FULL_TOOL_IDENTITY
+}.
+```
+
+Protected non-collapses include:
+
+```
+pairwise_findings != global_relation_closure
+```
+
+```
+joint_difference != justified_higher_order_residual
+```
+
+```
+route_agreement != generator_family_adequacy
+```
+
+```
+finite_zero_yield != global_completeness
+```
+
+```
+two_role_factorization != global_minimality_proof
+```
+
+```
+native_semantics != configured_search/wrapper_adequacy
+```
+
+The 2026-09-26 ProofCore receipt supports semantic preservation of the two-role
+factorization relative to existing validation 001-004. It does not close generic
+runtime equivalence, future-domain holdout or global minimality.
 
 ## 3. Inputs, outputs and state
 
@@ -247,6 +413,428 @@ $$
 
 Source Projects/Tool and System Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md
 
+### Recovered Take-2 model: 2. Native semantics N_MO
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “2. Native semantics N_MO”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+```
+N_MO
+=
+<Type_MO,Dom_MO,Cod_MO,State_MO,Graph_MO,Adm_MO,Obs_MO>.
+```
+
+#### Type
+
+```
+Type_MO = AdaptiveTypedMultiObjectRelationDiscovery
+```
+
+#### Domain
+
+```
+X=<X_1,...,X_n>, n>=3.
+```
+
+Each member has a frozen semantic packet:
+
+```
+F(X_i)
+=
+<identity,type,scope,target,primitives,dependencies,role,outputs,OPEN>.
+```
+
+The object set is:
+
+```
+F(X)={F(X_1),...,F(X_n)}.
+```
+
+No relation search may silently repair unresolved identity/type/scope coordinates.
+A material unresolved coordinate remains OPEN.
+
+#### Pairwise relation layer
+
+For every unordered pair under the current protocol:
+
+```
+R_ij = PD(X_i,X_j)
+```
+
+and
+
+```
+R_2(X)={R_ij:1<=i<j<=n},
+|R_2(X)|=binom(n,2)=n(n-1)/2.
+```
+
+Pair routes are isolated until the required pair analyses finish.
+
+#### Pair synthesis
+
+```
+S_2 = PD({R_ij}).
+```
+
+The synthesis searches the relation ledger for shared generators, common
+dependencies, bridge objects, asymmetries, conflicts and second-order structure.
+
+#### Independent full-joint route
+
+```
+J_n = PD(<X_1,...,X_n>).
+```
+
+The joint route remains isolated from same-cycle pair findings until
+reconciliation.
+
+#### Typed relation universe
+
+```
+Rel_K(X)
+=
+{<S,r,e>:
+ emptyset != S subseteq X,
+ r in V_R,
+ e licenses r(S)}.
+```
+
+Pairwise projection:
+
+```
+Rel_2(X)
+=
+{q in Rel_K(X): |S_q|=2}.
+```
+
+Higher-order residual:
+
+```
+H_n
+=
+Rel_K(X) - Cl_pair(Rel_2(X)).
+```
+
+For the three-object specialization:
+
+```
+Delta_3
+=
+J_3 - Closure(R_AB union R_AC union R_BC).
+```
+
+Subtraction is semantic rather than textual. A higher-order candidate requires
+licensed-composition/reducibility challenge and, where applicable, member-removal
+challenge.
+
+#### Current semantic factorization
+
+The strongest 2026-09-26 basis-relative factorization is:
+
+```
+MO_core^2
+=
+<G_rel^MO,C_rel^MO>.
+```
+
+`G_rel^MO` owns configured relation generation over frozen objects, including:
+- required isolated pair routes under the current protocol;
+- an independent full-joint route;
+- triggered intermediate-arity/view expansions.
+
+`C_rel^MO` owns:
+- lower-order synthesis;
+- pair/joint reconciliation;
+- explicit reducibility/accounting challenge;
+- higher-order residual typing;
+- CONFLICT/OPEN/incomparability preservation.
+
+The former four-role representation
+
+```
+<G_pair,G_joint,C_reconcile,J_residual>
+```
+
+is reconstructible in those two roles relative to the recovered witness basis.
+Global minimality of the two-role factorization remains OPEN.
+
+#### Configured adequacy outside the two-role semantic kernel
+
+```
+MO_ConfiguredAdequacy
+=
+<GeneratorAdequacy,
+ RouteIsolation,
+ CoverageBasis,
+ ConsumptionAdequacy,
+ EndToEndTrace,
+ DCCState,
+ FTW/HF1/HF2 contracts>.
+```
+
+These coordinates remain configured obligations when result-sensitive. They are
+not erased by the two-role factorization.
+
+#### Reconciliation codomain
+
+Material findings admit typed dispositions including:
+
+```
+{CONVERGENT,
+ PAIRWISE_ONLY,
+ JOINT_ONLY,
+ REFINEMENT,
+ CONFLICT,
+ OPEN}.
+```
+
+Residual/reduction states also include:
+
+```
+{ZERO_RELATIVE_RESIDUAL,
+ EXPLAINED_RESIDUAL,
+ HIGHER_ORDER_RESIDUAL,
+ CONFLICT,
+ OPEN}.
+```
+
+#### Gated extensions
+
+The current adaptive relation-search frame can vary:
+- ARITY;
+- DIRECTION;
+- BRIDGE_ORIENTATION;
+- HIERARCHY;
+- REPRESENTATION;
+- ORDER;
+- TIME_STATE;
+- TRANSFER_NEIGHBORHOOD.
+
+All pairs and the full joint route remain current configured requirements.
+Intermediate arity and factorial order expansion are triggered only by material
+discriminators.
+
+#### Adaptive state
+
+Let `M_n` contain frozen object packets, typed relation graph, pair/joint/subset
+findings, higher-order candidates, search coverage, view provenance, protected
+findings, OPEN coordinates and evidence basis.
+
+A verified material successor re-enters only on material semantic delta.
+
+Cycle budget is not convergence.
+
+### Recovered Take-5 model: 2. Native semantics N_MO
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “2. Native semantics N_MO”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+```
+N_MO
+=
+<Type_MO,Dom_MO,Cod_MO,State_MO,Graph_MO,Adm_MO,Obs_MO>.
+```
+
+#### Type
+
+```
+Type_MO = AdaptiveTypedMultiObjectRelationDiscovery
+```
+
+#### Domain
+
+```
+X=<X_1,...,X_n>, n>=3.
+```
+
+Each member has a frozen semantic packet:
+
+```
+F(X_i)
+=
+<identity,type,scope,target,primitives,dependencies,role,outputs,OPEN>.
+```
+
+The object set is:
+
+```
+F(X)={F(X_1),...,F(X_n)}.
+```
+
+Index membership is distinct from semantic equality of packet contents. The indexed sequence X governs the pair-route count; object identities and supports must remain distinguishable. No relation search may silently repair unresolved identity/type/scope coordinates.
+A material unresolved coordinate remains OPEN.
+
+#### Pairwise relation layer
+
+For every unordered pair under the current protocol:
+
+```
+R_ij = PD(X_i,X_j)
+```
+
+and
+
+```
+I_2(X)={(i,j):1<=i<j<=n},
+R_2(X)=((i,j),R_ij) indexed by I_2(X),
+|I_2(X)|=binom(n,2)=n(n-1)/2.
+```
+
+The cardinality counts required indexed routes, not distinct semantic outcomes or the number of findings: different routes may yield identical results or no licensed relation. Pair routes are isolated until the required pair analyses finish. Route identity, support and evidence remain attached even when their findings agree.
+
+#### Pair synthesis
+
+```
+S_2 = PD({R_ij}).
+```
+
+The synthesis searches the relation ledger for shared generators, common
+dependencies, bridge objects, asymmetries, conflicts and second-order structure.
+
+#### Independent full-joint route
+
+```
+J_n = PD(<X_1,...,X_n>).
+```
+
+The joint route remains isolated from same-cycle pair findings until
+reconciliation.
+
+#### Typed relation universe
+
+```
+Rel_K(X)
+=
+{<S,r,e>:
+ emptyset != S subseteq X,
+ r in V_R,
+ e licenses r(S)}.
+```
+
+Here S is the support of a typed finding, V_R is the admitted relation vocabulary, and e is its evidence. The displayed universe is ideal relative to K; executed routes expose only the findings warranted on their observed basis. A finding may have singleton support even when discovered by a pair or joint route.
+
+Pairwise projection:
+
+```
+Rel_2(X)
+=
+{q in Rel_K(X): |S_q|=2}.
+```
+
+Pair-relative candidate residual:
+
+```
+Rel_ge3(X)={q in Rel_K(X): |S_q|>=3}.
+H_n^candidate=Rel_ge3(X) - Cl_pair(Rel_2(X)).
+```
+
+Cl_pair denotes the consequences licensed by the declared pair-composition basis, compared semantically, not by string equality. This is a candidate frontier: absence from an observed pair ledger does not establish absence from its ideal closure. Singleton findings and pair findings outside the observed ledger are not higher-order solely because they are newly observed in the joint route.
+
+For the three-object specialization:
+
+```
+Delta_3
+=
+J_3 - Closure(R_AB union R_AC union R_BC).
+```
+
+Subtraction is semantic rather than textual. Delta_3 is a candidate difference; a genuine three-object residual additionally needs a three-member support and warranted non-reducibility under the declared proper-subpackage composition basis. More generally, compare a candidate supported on S against licensed consequences of admitted proper subpackages of S, including relevant singleton and intermediate-arity evidence. A higher-order candidate requires licensed-composition/reducibility challenge and, where applicable, member-removal challenge. An incomplete challenge remains OPEN; joint-only provenance is not an irreducibility proof.
+
+#### Current semantic factorization
+
+The strongest 2026-09-26 basis-relative factorization is:
+
+```
+MO_core^2
+=
+<G_rel^MO,C_rel^MO>.
+```
+
+`G_rel^MO` owns configured relation generation over frozen objects, including:
+- required isolated pair routes under the current protocol;
+- an independent full-joint route;
+- triggered intermediate-arity/view expansions.
+
+`C_rel^MO` owns:
+- lower-order synthesis;
+- pair/joint reconciliation;
+- explicit reducibility/accounting challenge;
+- higher-order residual typing;
+- CONFLICT/OPEN/incomparability preservation.
+
+The former four-role representation
+
+```
+<G_pair,G_joint,C_reconcile,J_residual>
+```
+
+is reconstructible in those two roles relative to the recovered witness basis.
+Global minimality of the two-role factorization remains OPEN.
+
+#### Configured adequacy outside the two-role semantic kernel
+
+```
+MO_ConfiguredAdequacy
+=
+<GeneratorAdequacy,
+ RouteIsolation,
+ CoverageBasis,
+ ConsumptionAdequacy,
+ EndToEndTrace,
+ DCCState,
+ FTW/HF1/HF2 contracts>.
+```
+
+These coordinates remain configured obligations when result-sensitive. They are
+not erased by the two-role factorization.
+
+#### Reconciliation codomain
+
+Material findings admit typed dispositions including:
+
+```
+{CONVERGENT,
+ PAIRWISE_ONLY,
+ JOINT_ONLY,
+ REFINEMENT,
+ CONFLICT,
+ OPEN}.
+```
+
+Residual/reduction states also include:
+
+```
+{ZERO_RELATIVE_RESIDUAL,
+ EXPLAINED_RESIDUAL,
+ HIGHER_ORDER_RESIDUAL,
+ CONFLICT,
+ OPEN}.
+```
+
+#### Gated extensions
+
+The current adaptive relation-search frame can vary:
+- ARITY;
+- DIRECTION;
+- BRIDGE_ORIENTATION;
+- HIERARCHY;
+- REPRESENTATION;
+- ORDER;
+- TIME_STATE;
+- TRANSFER_NEIGHBORHOOD.
+
+All pairs and the full joint route remain current configured requirements.
+Intermediate arity and factorial order expansion are triggered only by material
+discriminators.
+
+#### Adaptive state
+
+Let `M_n` contain frozen object packets, typed relation graph, pair/joint/subset
+findings, higher-order candidates, search coverage, view provenance, protected
+findings, OPEN coordinates and evidence basis.
+
+A verified material successor re-enters only on material semantic delta.
+
+Cycle budget is not convergence. The absence of newly observed findings is relative to the frozen input, actual coverage and the licensed generators. Reentry uses the material semantic signature and is not triggered by an identifier-only or formatting change.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -390,6 +978,36 @@ Design alternatives remain open to evidence-led comparison. Recover the ideal co
 - generator-family adequacy;
 - minimality of G_rel/C_rel decomposition;
 - runtime implementation/current binding.
+
+### Recovered Take-2 model: 9. Portability and external boundary
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “9. Portability and external boundary”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Still OPEN:
+- global minimality of `MO_core^2`;
+- universal necessity/sufficiency of complete pair enumeration;
+- complete relation-generator-family adequacy;
+- future-domain independent holdout;
+- arbitrary unstructured-object semantic packet generation;
+- self-contained domain relation generation without a supplied provider;
+- universal external-host interception.
+
+These OPEN coordinates remain visible and cannot be promoted by a runtime pass.
+
+### Recovered Take-5 model: 9. Portability and external boundary
+
+*Source: [MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/MULTIOBJECT_FULL_TOOL_MATH_001_2026-09-27.md), original section “9. Portability and external boundary”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Still OPEN:
+- global minimality of `MO_core^2`;
+- universal necessity/sufficiency of complete pair enumeration;
+- complete relation-generator-family adequacy;
+- future-domain independent holdout;
+- arbitrary unstructured-object semantic packet generation;
+- self-contained domain relation generation without a supplied provider;
+- universal external-host interception.
+
+These OPEN coordinates remain visible and cannot be promoted by a runtime pass.
 
 ## 13. Sources and provenance
 
