@@ -77,3 +77,29 @@ class GoalCandidateCoverageTests(unittest.TestCase):
     def test_rejects_bare_text_expected_ids(self):
         with self.assertRaisesRegex(ValueError, "CANDIDATE_ID_COLLECTION_REQUIRED"):
             recover_goal([self.row("a")], expected_candidate_ids="a")
+
+
+class ParentCoverageTests(unittest.TestCase):
+    def test_or_routes_do_not_borrow_each_others_coverage(self):
+        from Tools.goal import audit_parent_coverage
+        basis = dict(required=("product", "verification"), retained=(),
+                     child_coverage={"build": ("product",), "test": ("verification",)})
+        self.assertEqual(audit_parent_coverage(**basis, routes=[("build",), ("test",)]),
+                         {"status": "GAP", "missing_by_route": (("verification",), ("product",)), "sufficiency": "OPEN"})
+        self.assertEqual(audit_parent_coverage(**basis, routes=[("build", "test")])["status"], "COVERED_IN_DECLARATIONS")
+        basis["retained"] = ("verification",)
+        self.assertEqual(audit_parent_coverage(**basis, routes=[("build",)])["sufficiency"], "OPEN")
+        with self.assertRaises(ValueError):
+            audit_parent_coverage(**basis, routes=[("unknown",)])
+
+    def test_all_two_dimension_routes_against_oracle(self):
+        from Tools.goal import audit_parent_coverage
+        dimensions = ("a", "b")
+        subsets = [tuple(d for d, f in zip(dimensions, flags) if f) for flags in product((False, True), repeat=2)]
+        for retained, x, y in product(subsets, repeat=3):
+            for routes in (((),), (("x",), ("y",)), (("x", "y"),)):
+                r = audit_parent_coverage(required=dimensions, retained=retained, child_coverage={"x":x,"y":y}, routes=routes)
+                oracle = tuple(tuple(d for d in dimensions if d not in retained and
+                    not ("x" in route and d in x) and not ("y" in route and d in y)) for route in routes)
+                self.assertEqual(r["missing_by_route"], oracle)
+                self.assertEqual(r["status"], "GAP" if any(oracle) else "COVERED_IN_DECLARATIONS")

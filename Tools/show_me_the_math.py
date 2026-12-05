@@ -89,6 +89,7 @@ class Assessment:
     unsatisfied_obligations: tuple[str,...]
     realizer_errors: tuple[str,...]
     equivalence_errors: tuple[str,...]
+    definition_errors: tuple[str,...] = ()
 
     @property
     def complete(self)->bool:
@@ -99,25 +100,47 @@ class Assessment:
         return {**asdict(self), "complete": self.complete}
 
 
-def _deps(package:Mapping[str,Any], symbol:str)->tuple[str,...]:
-    definitions=package.get("definitions",{})
-    row=definitions.get(symbol,{}) if isinstance(definitions,Mapping) else {}
-    if not isinstance(row,Mapping):
-        return ()
-    return tuple(str(x) for x in row.get("dependencies",()))
+def _symbol_sequence(value):
+    return isinstance(value, (list, tuple)) and all(
+        isinstance(x, str) and bool(x.strip()) for x in value)
 
 
-def load_bearing_closure(package:Mapping[str,Any])->tuple[str,...]:
-    roots=tuple(str(x) for x in package.get("load_bearing_symbols",()))
-    seen=set()
-    frontier=list(roots)
+def _declared_graph(package):
+    """Return finite reachable symbols and declaration errors, not semantic proof."""
+    roots = package.get("load_bearing_symbols", ())
+    definitions = package.get("definitions", {})
+    errors = set()
+    if not _symbol_sequence(roots):
+        errors.add("ROOTS_INVALID")
+        roots = ()
+    if not isinstance(definitions, Mapping):
+        errors.add("DEFINITIONS_INVALID")
+        definitions = {}
+    seen, frontier = set(), list(roots)
     while frontier:
-        symbol=frontier.pop()
+        symbol = frontier.pop()
         if symbol in seen:
             continue
         seen.add(symbol)
-        frontier.extend(_deps(package,symbol))
-    return tuple(sorted(seen))
+        if symbol not in definitions:
+            continue
+        row = definitions[symbol]
+        if not isinstance(row, Mapping):
+            errors.add("DEFINITION_INVALID:" + symbol)
+            continue
+        deps = row.get("dependencies")
+        if not _symbol_sequence(deps):
+            errors.add("DEPENDENCIES_INVALID:" + symbol)
+            continue
+        frontier.extend(deps)
+    return tuple(sorted(seen)), tuple(sorted(errors))
+
+
+def load_bearing_closure(package:Mapping[str,Any])->tuple[str,...]:
+    symbols, errors = _declared_graph(package)
+    if errors:
+        raise ValueError(";".join(errors))
+    return symbols
 
 
 def _primitive_available(environment:Mapping[str,Any], name:str, spec:Mapping[str,Any])->bool:
@@ -174,7 +197,8 @@ def assess(package:Mapping[str,Any], environment:Mapping[str,Any])->Assessment:
     primitives=package.get("runtime_primitives",{})
     unresolved=[]
     unavailable=[]
-    for symbol in load_bearing_closure(package):
+    symbols, definition_errors = _declared_graph(package)
+    for symbol in symbols:
         if isinstance(definitions,Mapping) and symbol in definitions:
             continue
         spec=primitives.get(symbol) if isinstance(primitives,Mapping) else None
@@ -195,7 +219,7 @@ def assess(package:Mapping[str,Any], environment:Mapping[str,Any])->Assessment:
 
     complete=not (
         missing or unresolved or unavailable or obligations
-        or realizer_errors or equivalence_errors
+        or realizer_errors or equivalence_errors or definition_errors
     )
     return Assessment(
         structural_complete=complete,
@@ -206,6 +230,7 @@ def assess(package:Mapping[str,Any], environment:Mapping[str,Any])->Assessment:
         unsatisfied_obligations=tuple(sorted(set(obligations))),
         realizer_errors=tuple(sorted(set(realizer_errors))),
         equivalence_errors=tuple(sorted(set(equivalence_errors))),
+        definition_errors=definition_errors,
     )
 
 
@@ -232,6 +257,7 @@ def surface_components(
         assessment.missing_fields
         or assessment.unresolved_symbols
         or assessment.unavailable_primitives
+        or assessment.definition_errors
     )
     obligation_closed=not assessment.unsatisfied_obligations
     realizer_available=not assessment.realizer_errors

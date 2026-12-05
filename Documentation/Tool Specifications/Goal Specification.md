@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.9 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.10 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1351,6 +1351,10 @@ Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certif
 *Recovery provenance: [transfer-010](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-010). Source qualifications retained; no implementation certification follows.*
 
 Test a three-level branching tree with multiple children; missing siblings/dimensions; conflicting child constraints with ancestor propagation; all child successes without composition evidence; OR versus AND; rejection of untyped control/mechanism nodes; a lateral edge that is not a second parent; proposal-only mutation absent authorization; and preservation of the earlier single-path GOAL/Architect procedure where that procedure is used. These are historical acceptance conditions, not a new observed test result. The independent design does not require the predecessor's approval-token mechanism.
+
+### Bounded parent-coverage realization
+
+For required dimensions D, retained dimensions R ⊆ D, and declared child contributions C_i ⊆ D, let each route Q be a conjunction of child IDs; the set of routes represents alternatives. Compute M_Q = D ∖ (R ∪ ⋃_{i∈Q} C_i). Declared coverage holds iff every M_Q is empty. Combining alternative routes before checking conceals gaps: separate product-only and verification-only alternatives cannot each satisfy a product-and-verification parent. The native `audit_parent_coverage` returns gaps by route and leaves sufficiency OPEN; supplied contributions and route sufficiency are not established by set membership. This realizes the coverage component of §8A, not full hierarchical closure. Tests enumerated 192 two-dimension cases; the integrated 62-test suite passed.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

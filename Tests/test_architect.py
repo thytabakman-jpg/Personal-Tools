@@ -133,3 +133,25 @@ class ReferenceScannerRegressionTests(unittest.TestCase):
         })
         self.assertEqual([x['target'] for x in result['references']], ['Tools/architect.py'])
         self.assertFalse(result['unresolved'])
+
+
+class ExhaustiveGraphTests(unittest.TestCase):
+    def test_three_node_graphs_against_distance_oracle(self):
+        from itertools import product
+        nodes = ("a", "b", "c")
+        for edges in product((False, True), repeat=9):
+            graph = {n: [m for j,m in enumerate(nodes) if edges[3*i+j]] for i,n in enumerate(nodes)}
+            dist = [[1 if edges[3*i+j] else 99 for j in range(3)] for i in range(3)]
+            for k in range(3):
+                for i in range(3):
+                    for j in range(3):
+                        dist[i][j] = min(dist[i][j], dist[i][k]+dist[k][j])
+            paths = declared_dependency_paths(graph)
+            for i,n in enumerate(nodes):
+                self.assertEqual(set(paths[n]), {m for j,m in enumerate(nodes) if i != j and dist[i][j] < 99})
+                for m, path in paths[n].items():
+                    self.assertEqual(len(path)-1, dist[i][nodes.index(m)])
+                    self.assertTrue(all(b in graph[a] for a,b in zip(path,path[1:])))
+            expected = {frozenset(m for j,m in enumerate(nodes) if dist[i][j] < 99 and dist[j][i] < 99)
+                        for i in range(3) if dist[i][i] < 99}
+            self.assertEqual({frozenset(c) for c in cyclic_components(graph)}, expected)

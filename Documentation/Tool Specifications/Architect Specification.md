@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.9 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.10 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -775,6 +775,10 @@ execution:
 - generic runtime;
 - broad empirical validation;
 - universal host interception.
+
+### Bounded graph-verification refinement
+
+For the represented directed graph, path witnesses must consist of actual declared edges, have minimum edge count, and exist exactly for reachable distinct nodes. Cyclic components must equal strongly connected classes with a nonzero-length return path. Independent all-pairs distance and mutual-reachability calculations agreed with native graph functions on all 512 directed three-node graphs, including loops. The integrated 62-test suite passed. These are finite structural results only, not evidence of causal dependency, global architecture optimality or semantic preservation.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.6 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.7 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -498,6 +498,10 @@ Independently enumerated every directed graph on three labelled vertices (2^9 = 
 Negative controls on the native legacy assessment: SELF_PACKAGE gives STRUCTURAL_PASS and surface_value returns None. Replacing its root definition with None gives STRUCTURAL_PASS; replacing its root list with an empty list also gives STRUCTURAL_PASS. In both cases complete is False. The latter observations expose declaration-validation gaps, not a false full certification. Empty roots can be legitimate for some claims; the nonempty self-package's declared root set cannot be removed without a claim-relative coverage witness. Do not mechanically reject all empty roots. The malformed definition needs typed admission diagnostics in any successor checker. No change to the predecessor code or its certification boundary is made by this mathematical refinement.
 
 Disposition: finite conjunction discrimination, finite graph reachability and bounded native self-application witnessed; complete root/obligation coverage, sound semantic evidence admission, actual provider/realizer/protected-equivalence verification, general candidate-language development, Python 3.10 execution and independent fresh-chat qualification remain OPEN. The full ideal self-application is not certified.
+
+### Native declaration-validation refinement
+
+The reachable dependency graph now validates roots and dependency sequences as finite lists or tuples of nonblank strings, and reachable definition rows as mappings with explicit dependency sequences. Malformed declarations produce structural failure and explicit definition errors; direct closure rejects them. Empty roots remain admissible as declarations, not proof of complete coverage. Cycles terminate under finite reachability but require separate semantic justification. The structural indicator incorporates these errors, while full certification remains OPEN. The updated native module passed the integrated 62-test suite; all 4,096 three-node graph/root combinations agreed with an independent reachability oracle.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

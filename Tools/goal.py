@@ -262,3 +262,40 @@ def recover_goal_configured(
         *tuple(x for x in mt_receipt.evidence if isinstance(x,str) and x.strip()),
     )
     return replace(result,evidence=tuple(dict.fromkeys(result.evidence+mt_evidence)))
+
+
+def audit_parent_coverage(*, required, retained, child_coverage, routes):
+    """Check declared parent dimensions on each sufficient composition route.
+
+    Routes encode alternatives; children within a route are conjunctive.
+    Coverage is a necessary inventory condition, not a sufficiency proof.
+    An empty route is allowed if the parent retains all its obligations.
+    """
+    def ids(value):
+        if not isinstance(value, (tuple, list, set, frozenset)) or any(
+                not isinstance(x, str) or not x.strip() for x in value):
+            raise ValueError("GOAL_DIMENSION_OR_CHILD_IDS_REQUIRED")
+        return frozenset(value)
+
+    from collections.abc import Mapping
+    required, retained = ids(required), ids(retained)
+    if not required or not retained <= required or not isinstance(child_coverage, Mapping):
+        raise ValueError("GOAL_PARENT_COVERAGE_BASIS_INVALID")
+    children = {}
+    for child, dimensions in child_coverage.items():
+        if not isinstance(child, str) or not child.strip():
+            raise ValueError("GOAL_CHILD_ID_REQUIRED")
+        children[child] = ids(dimensions)
+        if not children[child] <= required:
+            raise ValueError("GOAL_UNKNOWN_PARENT_DIMENSION")
+    if not isinstance(routes, (tuple, list)) or not routes:
+        raise ValueError("GOAL_COMPOSITION_ROUTES_REQUIRED")
+    missing = []
+    for route in routes:
+        route = ids(route)
+        if not route <= children.keys():
+            raise ValueError("GOAL_UNKNOWN_ROUTE_CHILD")
+        covered = retained.union(*(children[child] for child in route))
+        missing.append(tuple(sorted(required - covered)))
+    return {"status": "GAP" if any(missing) else "COVERED_IN_DECLARATIONS",
+            "missing_by_route": tuple(missing), "sufficiency": "OPEN"}

@@ -74,3 +74,38 @@ class DiscoveryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class StructuralAdmissionTests(unittest.TestCase):
+    def test_malformed_declarations_do_not_pass(self):
+        from copy import deepcopy
+        for bad in (None, "abc", {"dependencies": "abc"}, {"dependencies": [1]}, {}):
+            p = deepcopy(sm.SELF_PACKAGE)
+            p["definitions"]["SHOW_ME_THE_MATH"] = bad
+            result = sm.assess(p, sm.SELF_ENVIRONMENT)
+            self.assertFalse(result.structural_complete)
+            self.assertFalse(result.complete)
+            self.assertTrue(result.definition_errors)
+            with self.assertRaises(ValueError):
+                sm.load_bearing_closure(p)
+        for roots in (None, "abc", [1]):
+            p = deepcopy(sm.SELF_PACKAGE)
+            p["load_bearing_symbols"] = roots
+            self.assertIn("ROOTS_INVALID", sm.assess(p, sm.SELF_ENVIRONMENT).definition_errors)
+        self.assertIsNone(sm.surface_value(sm.SELF_PACKAGE, sm.SELF_ENVIRONMENT))
+
+    def test_graph_closure_against_independent_oracle(self):
+        from itertools import product
+        nodes = ("a", "b", "c")
+        for edges in product((False, True), repeat=9):
+            reach = [[i == j or edges[3*i+j] for j in range(3)] for i in range(3)]
+            for k in range(3):
+                for i in range(3):
+                    for j in range(3):
+                        reach[i][j] = reach[i][j] or (reach[i][k] and reach[k][j])
+            definitions = {n: {"dependencies": [m for j,m in enumerate(nodes) if edges[3*i+j]]}
+                           for i,n in enumerate(nodes)}
+            for roots in product((False, True), repeat=3):
+                expected = tuple(n for j,n in enumerate(nodes) if any(roots[i] and reach[i][j] for i in range(3)))
+                self.assertEqual(sm.load_bearing_closure({"definitions": definitions,
+                    "load_bearing_symbols": [n for i,n in enumerate(nodes) if roots[i]]}), expected)
