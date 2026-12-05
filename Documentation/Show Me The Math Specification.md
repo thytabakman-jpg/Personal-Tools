@@ -329,8 +329,8 @@ The following immutable source revisions preserve the original mathematics, hist
 - [Predecessor portable Python implementation](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/runtime/show_me_the_math_portable.py): source blob f61c0930f2af984aad1352ae6df7f57af01edcaf.
 - [Predecessor self-hosting regression](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/tests/test_show_me_the_math_self_hosting.py): historical execution evidence.
 - [Personal-Tools specification v1](https://github.com/thytabakman-jpg/Personal-Tools/blob/f5645ba6a3d957a1b944bf9dc72bf86dc9cc8ebc/Documentation/Show%20Me%20The%20Math%20Specification%20v1.md): prior greenfield specification, preserved in Git history.
-- [PD specification](PD%20Specification%20v1.md), [Goal specification](Goal%20Specification%20v1.md), [Architect specification](Architect%20Specification%20v1.md), [Multi-Object specification](Multi-Object%20Specification%20v1.md): separate target definitions and optional collaborators.
-- [Core](Core.md) and [Tool Documentation Standard](Tool%20Documentation%20Standard%20v1.md): responsibility and admission standards.
+- [PD specification](PD%20Specification.md), [Goal specification](Goal%20Specification.md), [Architect specification](Architect%20Specification.md), [Multi-Object specification](Multi-Object%20Specification.md): separate target definitions and optional collaborators.
+- [Core](Core.md) and [Tool Documentation Standard](Tool%20Documentation%20Standard.md): responsibility and admission standards.
 
 ### External mathematical research
 

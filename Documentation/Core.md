@@ -1,6 +1,6 @@
 # Core
 
-Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
+Version: 1 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
 
 ## Contents
 1. [Purpose, boundaries and admission rules](#1-purpose-boundaries-and-admission-rules)
@@ -47,4 +47,4 @@ Existing [test_core.py](../Tests/test_core.py) checks recurrence identity select
 
 ## 9. Open design questions and references
 
-Determine whether a separate Core module is ultimately necessary, which common contracts are justified, and how full configured capabilities can execute in a bounded ordinary Python session. See the individual specifications and the [Tool Documentation Standard](Tool%20Documentation%20Standard%20v1.md).
+Determine whether a separate Core module is ultimately necessary, which common contracts are justified, and how full configured capabilities can execute in a bounded ordinary Python session. See the individual specifications and the [Tool Documentation Standard](Tool%20Documentation%20Standard.md).

@@ -3,7 +3,7 @@
 The legacy assessment reports structural checks only, not mathematical validity,
 actual provider availability or protected equivalence. Discovery verification is
 limited to the explicit finite domain and trusted observations.
-See Documentation/Show Me The Math Specification v3.1.md for the ideal design.
+See Documentation/Show Me The Math Specification.md for the ideal design.
 
 Standalone portable realization of SHOW_ME_THE_MATH.
 

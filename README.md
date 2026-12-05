@@ -13,7 +13,7 @@ Make personal reasoning and analysis tools genuinely executable in ordinary Chat
 GOAL, Architect, MultiObject, PD/PDAudit and Show Me The Math are initial tool families. Show Me The Math has bounded exact mathematical discovery and a separate provisional structural checker. Their existing native reference candidates derive from public Take-5 code; PD and PDAudit share one module with separate entry points. These candidates are evidence for greenfield design, not a requirement to preserve old code. Full configured execution, semantic adapters and mandatory prerequisites are not yet certified. This is not a replacement authority for Take-5. No existing tool is retired or represented as fully migrated.
 
 ## Design standard
-The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard%20v1.md) establishes the nine-section specification and Core outlines, information ownership, Python organization and verification sequence.
+The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.md) establishes the nine-section specification and Core outlines, information ownership, Python organization and verification sequence.
 
 ## Development and use
 1. Recover each tool's intended capabilities, mathematics, actual dependencies and success conditions before migration.
