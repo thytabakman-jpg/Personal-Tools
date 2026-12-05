@@ -1,6 +1,6 @@
 # PD and PDAudit Specification
 
-Version: 2.2 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
+Version: 2.3 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents
 
@@ -373,6 +373,31 @@ When future audit behavior depends on what information can be obtained, the acqu
 ## 4. Mathematical foundations
 
 The model assumes a finite admitted case domain A, result map rho, equivalence approx and representation lambda with coordinate index set I. Equivalence is validated over observed result values. Coverage maps are separate from the fixed-frame quotient.
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-03 — Necessity / sufficiency typing
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-03 — Necessity / sufficiency typing”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-CHAR-001 characterization regime
+- FM-CHAR-002 structural family \(G_{\mathcal M,\tau}\)
+- FM-SUFF-001 comparison regime
+- FM-SUFF-002 regime-relative model-expansion ED
+
+Job
+
+Prevent unindexed necessity/sufficiency claims and state exactly which object/class/regime is quantified over.
+
+Current relation hypotheses
+
+- FM-CHAR-001 is the most abstract current typing layer.
+- FM-SUFF-001/002 are a model-theoretic specialization suited to definability comparisons.
+- FM-CHAR-002 is a research-program placeholder for substantive structural conditions, not itself a theorem.
+
+Audit status: OPEN.
+
+---
 
 ## 5. Mathematical model
 
@@ -1393,6 +1418,123 @@ Use role similarity as evidence for the richer recurrence analysis, which must d
 
 Treat role comparison as a derived macro over existing audit operations unless a case demonstrates behavior that those operations cannot reproduce.
 
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-01 — Definition of extension determinacy
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-01 — Definition of extension determinacy”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-ED-001 realization/projection semantics
+- FM-ED-002 compatible-classification semantics
+- FM-ED-003 task/output-set semantics
+- FM-ED-004 frame/permitted-extension semantics
+- FM-ED-005 expansion/target-invariance semantics
+
+Shared apparent job
+
+Represent when fixed classificatory content determines exactly one complete target extension while excluding vacuous success.
+
+Current relation hypotheses
+
+1. FM-ED-001 → FM-ED-002  
+   Candidate relation: REVISION / ABSTRACTION.
+   `Comp(D,f)` was introduced partly so the target classification set can be specified directly without committing every architecture to an explicit \(\Omega(D,f)\).
+
+2. FM-ED-002 ↔ FM-ED-003  
+   Candidate relation: SAME TARGET AT DIFFERENT TASK/REPRESENTATION LEVELS.
+   `Comp(D,f)` is definition-instance centered; `Out_\tau(\delta_d,b)` is task/background centered and adds the explicit representation bridge \(d\rightsquigarrow_\tau\delta_d\).
+
+3. FM-ED-003 → FM-ED-004  
+   Candidate relation: ABSTRACTION.
+   \(\Phi_b\) appears able to represent the permitted extensions produced by `Out`, but this map has not yet been formally proved.
+
+4. FM-ED-005  
+   Candidate relation: MODEL-THEORETIC SPECIALIZATION / ALTERNATIVE REPRESENTATION.
+   Exact comparison remains blocked by incomplete source reconstruction.
+
+Audit status: OPEN.
+
+Required audit
+
+- define explicit translations among \(V\), \(Comp\), \(\operatorname{Out}\), \(\Phi\), and target projections of expansion spaces;
+- prove equivalence where claimed;
+- determine which formulation is minimal for the formal core and which remain supporting representations;
+- preserve the definition-to-model bridge separately from the constitutive ED equation.
+
+---
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-05 — Application versus supplementation
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-05 — Application versus supplementation”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-ATTR-001 target-conservative application
+- FM-ATTR-002 classificatory supplementation
+- FM-ATTR-003 licensing predicate
+
+Job
+
+Determine whether later machinery merely exposes already-fixed classificatory content or adds new classificatory content, and therefore where determinacy is attributable.
+
+Current relation hypotheses
+
+- \(V_\alpha=V\) and \(Comp_\alpha=Comp\) perform the same job under two ED representations.
+- the repaired `Comp` formulation is a candidate successor because it avoids requiring explicit \(\Omega\) in every architecture;
+- \(D\oplus\kappa\) formalizes supplementation by target-space change;
+- FM-ATTR-003 is potentially a more general licensing calculus, but its exact definitions are not yet recovered.
+
+Audit status: OPEN and high priority for G2A.
+
+---
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-07 — PDAudit output semantics
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-07 — PDAudit output semantics”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-PDA-100 PDAudit 1.0
+- FM-PDA-110A stored PDAudit 1.1
+- FM-PDA-110B latest conversation PDAudit 1.1
+- FM-PDA-111 representation map
+
+Job
+
+Represent all target-relevant results, preserve unresolved variation, and localize result-sensitive coordinates without treating coordinate-local minimality as invariant.
+
+Critical comparison
+
+110A returns
+
+\[
+\mathcal R_T,\ \mathrm{Fib}_\rho,\ \Delta_\rho,\ \{\langle\lambda,\operatorname{MinSens}_\lambda\rangle\},\ \kappa_A,\ \kappa_\Lambda.
+\]
+
+110B returns
+
+\[
+\mathcal R_T,\ \mathcal P_\rho,\ \{\langle\lambda,\operatorname{MinSens}_\lambda\rangle\},\ \kappa_A,\ \kappa_\Lambda
+\]
+
+and explicitly types
+
+\[
+F=
+\langle C,T,B,\Gamma_0,A,\approx_T,\Pi,\gamma,\Lambda\rangle.
+\]
+
+Open questions
+
+1. Is \(\mathcal P_\rho\) merely the fiber partition represented extensionally, making it information-equivalent to \(\mathrm{Fib}_\rho\) once paired with \(\mathcal R_T\)?
+2. Is \(\Delta_\rho\) derivable from the fiber partition and therefore redundant in the return object, or does keeping it explicit serve an independent audit job?
+3. Do \(C,T,B,\Gamma_0,\Pi,\gamma\) belong in the formal frame definition, or are some audit-instance metadata?
+4. Does the newer frame solve target/bearer/partition/aggregation typing without overloading the compact static audit?
+
+Audit status: ACTIVE PRIORITY. No version is marked LOCKED.
+
+---
+
 ## 6. Mathematical justification
 
 A support is minimal by inclusion, not necessarily cardinality. An empty support witnesses representation collapse. These follow from the definitions in §5; an independent general correctness proof and oracle comparison remain qualification obligations, not established results.
@@ -1708,6 +1850,189 @@ ED(D_2,f_2)\land\neg PresentedAcyclic(D_2).
 
 ---
 
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-02 — Constitutive decomposition of ED
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-02 — Constitutive decomposition of ED”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-ED-004 EX
+- FM-ED-004 UN
+- theorem \(ED\iff EX\land UN\)
+- FM-ED-006 quantifier-order control
+
+Job
+
+Expose the direct failure modes of ED and prevent quantifier misreading.
+
+Current verdict
+
+The EX/UN biconditional is a constitutive decomposition of ED under the frame semantics. It is not yet treated as an explanatory/mechanism theorem.
+
+Audit status: STABLE CANDIDATE; relation to other ED representations still needs translation proof.
+
+---
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-04 — Explicit-definability / architecture-reduction results
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-04 — Explicit-definability / architecture-reduction results”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-SUFF-003 finite explicit compilation
+- FM-SUFF-004 classical FO projective Beth collapse
+- FM-SUFF-005 finite-model Beth separation
+- FM-SUFF-006 LFP expressive extension
+- FM-RED-001 expressive vs compilational target reduction
+
+Job
+
+Determine when target-determining specifications collapse to explicit criteria, and distinguish expressive equivalence from stronger architecture-preserving compilation.
+
+Current verdict
+
+These are not rival equations. They are regime-indexed results with materially different semantics.
+
+Audit status: SOURCES RECOVERED; integration into current G2S/G2C architecture still OPEN.
+
+---
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-06 — Negative witnesses against global necessities
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-06 — Negative witnesses against global necessities”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-CEX-001 W1 internal-uniqueness witness
+- FM-CEX-002 historical W2
+- FM-CEX-003 repaired W2
+
+Job
+
+Defeat proposed global necessary conditions for ED.
+
+Current verdict
+
+- W1 and W2 attack different necessity candidates and are COMPLEMENTARY.
+- FM-CEX-003 is a presentation-strength REVISION of FM-CEX-002, not a correction of a logical invalidity.
+- no witness licenses a broader conclusion than the exact property it falsifies.
+
+Audit status: largely stable; exact role in current indexed-necessity program remains to be reclassified.
+
+---
+
+### Recovered predecessor material: FM-PROT-006 — Continuation-relative behavioral quotient
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md). Historical result; not independently qualified.*
+
+Let R be a space of audit representations/states. Let C be a declared family of
+well-typed admissible continuations or testers and let AI return the audit-information
+observation relevant to the comparison.
+
+Define
+
+r ~=_C r'
+
+iff
+
+for every K in C,
+AI(K[r]) ~= AI(K[r']).
+
+Assuming the observation-equivalence relation is itself an equivalence relation,
+~=_C is an equivalence relation.
+
+The quotient R/~=_C is therefore the coarsest partition that identifies exactly the
+states behaviorally indistinguishable under the declared continuation/observation
+regime.
+
+Any proposed exact semantic compression s:R->S for that same regime must be constant on
+~=_C classes. If s is also behaviorally complete, its induced partition equals the
+~=_C partition up to isomorphism of class labels.
+
+This is a continuation-relative semantics result, not an absolute minimality theorem.
+Changing C or AI can change the quotient.
+
+### Recovered predecessor material: FM-PROT-007 — External acquisition environment is necessary when future behavior separates it
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md). Historical result; not independently qualified.*
+
+Let internal audit state be sigma and external acquisition environment be e.
+Suppose two worlds w1=(sigma,e1) and w2=(sigma,e2) share the same internal state.
+
+If there exists an admitted future query/continuation K such that
+
+AI(K[w1]) != AI(K[w2]),
+
+then no exact future-sensitive audit semantics can factor through sigma alone.
+
+Proof:
+
+A semantics depending only on sigma assigns the same semantic state to w1 and w2, but
+the admitted continuation distinguishes them observationally.
+
+Therefore a future-sensitive semantics must retain enough environment information to
+separate behaviorally distinct acquisition futures. Literal storage of the full
+environment is not required; any quotient preserving the relevant future distinctions
+is sufficient.
+
+This resolves the current acquisition-representation question conditionally: explicit
+environmental information is necessary exactly where future source availability changes
+admissible behavior independently of internal state.
+
+### Recovered predecessor material: FM-PROT-008 — Relative closure certificate
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md). Historical result; not independently qualified.*
+
+Fix a declared continuation/test basis C and a task-relative observable-information
+preorder <=_I.
+
+An audit state r is C-closed when no admitted continuation produces a strict increase
+or protected change in the relevant audit information:
+
+for every K in C,
+not ( AI(r) <_I AI(K[r]) )
+
+and no K changes a protected terminal control verdict.
+
+A finite or otherwise exhaustively checkable CLOSED continuation basis can therefore
+support a relative closure certificate after every member is tested under the declared
+regime.
+
+When C is OPEN, clean passes over a tested subset C0 establish only C0-relative
+closure. They do not establish global completeness.
+
+This formalizes the distinction between bounded convergence and universal audit
+completeness.
+
+### Recovered predecessor material: FM-PROT-009 — DETECT, TYPE, and ROUTE do not collapse in general
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md). Historical result; not independently qualified.*
+
+The successor runtime contains three pre-audit semantic jobs:
+
+DETECT -> TYPE -> ROUTE.
+
+They are behaviorally distinct in general.
+
+1. DETECT does not determine TYPE:
+   two cases can both require semantic audit while one is a naming/referent problem and
+   the other is a source/provenance problem.
+
+2. TYPE does not determine ROUTE:
+   two cases of the same problem type can require different methods or compositions
+   because available evidence, protected capabilities, authority, cost, or regression
+   obligations differ.
+
+3. ROUTE does not determine DETECT:
+   the same audit family can be reached from materially different trigger patterns.
+
+Therefore none of the adjacent jobs can be eliminated without extra sufficiency
+conditions establishing that its output is a function of the retained neighboring job
+over the admitted runtime domain.
+
+This is a non-collapse result, not a proof that the current concrete DETECT/TYPE/ROUTE
+representations are minimal.
+
 ## 7. Algorithms and complexity
 
 Freeze case sequence; snapshot result values; validate reflexivity, symmetry and transitivity of result equivalence over observed values. Partition cases; snapshot each representation; compare differing-result pairs; reduce supports by inclusion rather than enumerate the full coordinate powerset. Detect empty-support collapse separately. PDAudit calls PD once and adds supplied coverage evaluations. Reevaluate when the frame changes; the full configured recurrence remains unqualified.
@@ -1893,6 +2218,32 @@ A proposed simplification loses a demonstrated finding, distinction, order effec
 After two full D_n cycles, any stage that repeatedly produces ZERO INCREMENTAL YIELD and does not act as a necessary control becomes a deletion candidate.
 
 The protocol itself is therefore subject to the same reduction program.
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-08 — Dynamic audit-operation mathematics
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-08 — Dynamic audit-operation mathematics”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-PROT-001 epistemic sequence
+- FM-PROT-002 semantic signature
+- FM-PROT-003 equivalence
+- FM-PROT-004 specialization
+- FM-PROT-005 composition
+
+Job
+
+Recover mathematical semantics of the successful historical audit protocol.
+
+Current verdict
+
+The semantic-signature representation is richer than the older linear sequence but does not supersede the sequence's historical/epistemic job. These are likely COMPLEMENTARY levels.
+
+Equivalence/specialization/composition remain candidate relations rather than established full theory.
+
+Audit status: OPEN.
+
+---
 
 ## 8. Execution architecture
 
@@ -2224,6 +2575,30 @@ Status: PARTIAL.
 Exact theorem statement and reduction: NOT YET RECOVERED.
 
 ##### FM-HIST-005 — Recursive complementarity / non-submodularity
+
+### Recovered predecessor material: FORMAL_RESULT_REGISTER — Cluster FR-10 — Historical theorem backlog
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_RESULT_REGISTER.md), “Cluster FR-10 — Historical theorem backlog”. Predecessor model or evidence; not synthesized or adopted.*
+
+Members
+
+- FM-HIST-001 stable-claim antitonicity
+- FM-HIST-002 result-completeness closure
+- FM-HIST-003 false-closure/nonidentifiability
+- FM-HIST-004 restricted Set-Cover hardness
+- FM-HIST-005 recursive complementarity/non-submodularity
+
+Job
+
+Preserve previously derived mathematical results whose exact statements are not currently in the canonical corpus.
+
+Current verdict
+
+No adjudication permitted yet. Exact statement + assumptions + proof/counterexample must be recovered first.
+
+Audit status: BLOCKED ON RECOVERY.
+
+---
 
 ## 13. Sources and provenance
 

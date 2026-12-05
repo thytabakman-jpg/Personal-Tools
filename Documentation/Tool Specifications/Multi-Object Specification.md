@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.4 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.5 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -222,6 +222,19 @@ The semantic two-role kernel does not absorb:
 
 These remain required configured obligations when result-sensitive.
 
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Governing constraints
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Governing constraints”. Predecessor model or evidence; not synthesized or adopted.*
+
+1. Freeze object identity, type, scope, target, authority, primitives, dependencies, inferential role, and relevant outputs before relation discovery becomes result-sensitive.
+2. Preserve OPEN coordinates when unresolved alternatives can change a result.
+3. Do not infer a relation merely from lexical similarity, analogy, co-occurrence, or usefulness.
+4. "No licensed relation" is a valid result.
+5. Pairwise results do not establish global or higher-order results unless a local-to-global decomposition has independently been established.
+6. Joint analysis does not replace pairwise analysis. The two routes are independently informative and must be reconciled.
+7. Raw branch outputs remain separate until the declared synthesis barrier.
+8. Order/permutation expansion is gated by demonstrated order sensitivity rather than run automatically.
+
 ## 3. Inputs, outputs and state
 
 ### Inputs and admission
@@ -241,9 +254,131 @@ Return structured frozen state, independent joint result, pair results, synthesi
 
 Reconciliation types: CONVERGENT, PAIRWISE_ONLY, JOINT_ONLY, REFINEMENT, CONFLICT, OPEN. Native residual types include PAIRWISE_RECOVERABLE, ZERO_RELATIVE_RESIDUAL, EXPLAINED_RESIDUAL, HIGHER_ORDER_RESIDUAL, OPEN_REDUCIBILITY, CONFLICT, OPEN.
 
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Input
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Input”. Predecessor model or evidence; not synthesized or adopted.*
+
+Let
+
+\[
+X=\langle X_1,\ldots,X_n\rangle,\qquad n\ge 3.
+\]
+
+For the three-object specialization:
+
+\[
+X=\langle A,B,C\rangle.
+\]
+
+Each object receives a frozen semantic packet:
+
+| Field | Requirement |
+|---|---|
+| identity | exact referent |
+| type | semantic/functional type |
+| scope | in-scope domain |
+| target | what the object bears on |
+| primitives | load-bearing terms/relations |
+| dependencies | known upstream requirements |
+| role | inferential/analytic/practical role |
+| outputs | result objects relevant to the run |
+| OPEN coordinates | unresolved alternatives that can change results |
+
+Use the repository semantic preflight when any field is load-bearing and unresolved.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 7 — Closure and output
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 7 — Closure and output”. Predecessor model or evidence; not synthesized or adopted.*
+
+The connector output is:
+
+\[
+PD_n(X)=
+\operatorname{Close}
+\left(
+\operatorname{Reconcile}
+\left[
+\operatorname{Synthesize}(R_2(X)),
+J_n
+\right]
+\right),
+\]
+
+with the order branch appended only when Stage 6 triggers.
+
+Required output sections:
+
+1. frozen object packets;
+2. pairwise relation ledger;
+3. pair-synthesis findings;
+4. joint findings;
+5. irreducibility classifications;
+6. reconciliation map;
+7. order-sensitivity status;
+8. OPEN coordinates;
+9. candidate transfers or implications;
+10. zero-yield stages.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Discovery reporting and provenance contract
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Discovery reporting and provenance contract”. Predecessor model or evidence; not synthesized or adopted.*
+
+**Output is finding-first, not a count of tool passes.** For each distinct material candidate, and separately for each material negative result, report four noninterchangeable answers.
+
+1. **Project delta — what was learned.** State the exact relation, counterexample, failure, or useful non-result compared with the pre-run evidence basis. Identify the frozen objects, types, assumptions and whether this is new, corroborated, equivalent to a recorded claim, contradictory, or a strict extension. A repeated result links to its prior finding identity instead of acquiring a new discovery number.
+2. **Establishment — what the run warrants.** Identify observation, conjecture, tested bounded case, scoped proof, scoped counterexample, or independent verification, with its exact source/proof/test locator and limits. A proof produced during this run is not automatically a historically novel theorem.
+3. **Predecessor — what was already known.** Record relevant inherited mathematics and the closest identified equivalent results, including cross-field formulations; distinguish an actual literature/equivalence search from a recalled analogy or an unperformed search. If not investigated, mark `NOT_AUDITED`, not novel.
+4. **Original residual — what the complete combination adds.** Identify any substantive non-equivalent result obtained by combining inherited ingredients, along with exact comparison evidence and remaining rival/equivalence doubts. Classify as inherited, uninvestigated, supported candidate, or historically supported claim relative to documented search scope. Never infer that no earlier human knew it from search silence.
+
+**For every finding, preserve:** stable claim/finding identity or explicit pending assignment; parent report and exact source link; type/assumption/quantifier scope; relation to the original research question; proof/test status; historical-originality status; new-to-project status; beneficiaries; failed/negative routes; remaining OPEN conditions; and the actual execution mode and receipts (native full engine, scoped executable test, structured semantic analysis, or unexecuted proposal). Source content, registry registration, mathematical proof, and historical priority are independent authorities.
+
+**Intake:** First compare exact definitions and claims with the relevant owning research-object ledger, question-first knowledge owner and existing off-goal register. For material off-goal candidates, update the legitimate discovery register by evidence, without creating competing theorem authority. If no new candidate was established, say `NO NEW MATERIAL CANDIDATE` with the inspected scope. A document title, an output category or an observer pass never substitutes for claim-level identification and provenance. Retain the original report as historical evidence rather than rewriting earlier outcomes.
+
+**Release check:** report actual discovered/failed results first, then methods and coverage; include independent pair/joint provenance, conflicting evidence and zero-yield branches. Do not count a registry entry, report filename, theorem label or proof as a historically original contribution, or describe runtime execution absent an actual native receipt.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — v0.2 output additions
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “v0.2 output additions”. Predecessor model or evidence; not synthesized or adopted.*
+
+In addition to v0.1 outputs report:
+- directional/asymmetry ledger;
+- forward/backward reconciliation;
+- hierarchical up/down reconciliation;
+- intermediate-arity trigger ledger;
+- view-provenance map;
+- counterfactual/rival survival map;
+- recursive cycle ancestry;
+- semantic-delta ledger;
+- search-coverage statement;
+- RTC v2 gain/failure record when selected;
+- by-products.
+
 ## 4. Mathematical foundations
 
 Frozen objects, relation vocabulary, admissible evidence, arity and composition basis govern the relation universe. PD is a licensed relation-discovery primitive in the mathematical model, not a claim of a native PD import. See §§3 and 5.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Relation vocabulary
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Relation vocabulary”. Predecessor model or evidence; not synthesized or adopted.*
+
+Candidate relations are typed rather than recorded as generic "connections".
+
+Initial relation classes:
+
+- SAME_GENERATOR
+- SHARED_DEPENDENCY
+- SUPPORTS
+- CONSTRAINS
+- CONTRADICTS
+- TRANSFERS_TO
+- COMPOSES_WITH
+- FILLS_GAP_IN
+- SUPERSEDES
+- ANALOGOUS_ONLY
+- NO_LICENSED_RELATION
+- OPEN
+
+A run may introduce a new relation type only when its semantics, directionality, arity, evidence basis, and failure conditions are made explicit.
 
 ## 5. Mathematical model
 
@@ -865,6 +1000,78 @@ G_rel^MO owns configured relation generation over frozen objects, including the 
 
 C_rel^MO owns lower-order synthesis, pair/joint reconciliation, explicit reducibility/accounting challenge, higher-order residual typing, and CONFLICT/OPEN/incomparability preservation.
 
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 1 — Independent pairwise layer
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 1 — Independent pairwise layer”. Predecessor model or evidence; not synthesized or adopted.*
+
+For every unordered pair:
+
+\[
+R_{ij}=PD(X_i,X_j).
+\]
+
+For three objects:
+
+\[
+R_2(X)=\{R_{AB},R_{AC},R_{BC}\}.
+\]
+
+Each pair run records:
+
+1. candidate relation;
+2. relation type;
+3. directionality;
+4. exact relata;
+5. grounds;
+6. dependency path;
+7. result sensitivity;
+8. confidence/closure state;
+9. countertest that would defeat or weaken the relation.
+
+Pair runs are isolated from one another until all are complete.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 2 — Pair-synthesis layer
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 2 — Pair-synthesis layer”. Predecessor model or evidence; not synthesized or adopted.*
+
+After the isolation barrier, synthesize the pair outputs:
+
+\[
+S_2=PD(R_{AB},R_{AC},R_{BC}).
+\]
+
+Search specifically for second-order patterns, including:
+
+- one object recurring as a common generator;
+- one dependency recurring across distinct pairs;
+- incompatible roles assigned to the same primitive;
+- bridge objects;
+- relation-type asymmetries;
+- pairwise conflicts;
+- patterns visible only across the set of pair outputs.
+
+A second-order finding must cite the pair findings that generate it.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 3 — Joint n-ary layer
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 3 — Joint n-ary layer”. Predecessor model or evidence; not synthesized or adopted.*
+
+Independently analyze the tuple as one structured object:
+
+\[
+J_n=PD(\langle X_1,\ldots,X_n\rangle).
+\]
+
+For the three-object case:
+
+\[
+J_3=PD(\langle A,B,C\rangle).
+\]
+
+The joint run specifically searches for relations whose content or effect depends on simultaneous participation of three or more members.
+
+Do not feed Stage 1 or Stage 2 discoveries into this run before completion. This preserves an independent route.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -943,6 +1150,59 @@ JOINT_ONLY becomes observational difference rather than justified higher-order r
 
 All protected behavior therefore survives the two-role compression provided these internal obligations remain explicit.
 
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 4 — Irreducibility test
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 4 — Irreducibility test”. Predecessor model or evidence; not synthesized or adopted.*
+
+For each candidate higher-order finding \(h\in J_n\), test whether it is recoverable from lower-arity findings plus licensed composition rules.
+
+For three objects define:
+
+\[
+\Delta_3
+=
+J_3-
+\operatorname{Closure}(R_{AB}\cup R_{AC}\cup R_{BC}).
+\]
+
+The subtraction is semantic, not textual.
+
+Classify each joint finding:
+
+- PAIRWISE_RECOVERABLE
+- HIGHER_ORDER_CANDIDATE
+- OPEN_REDUCIBILITY
+- DUPLICATE
+- CONFLICT
+
+A HIGHER_ORDER_CANDIDATE must pass a member-removal test: removing at least one required member destroys or materially changes the finding, and no licensed pairwise composition reconstructs it.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage G — counterfactual and rival challenge
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage G — counterfactual and rival challenge”. Predecessor model or evidence; not synthesized or adopted.*
+
+For material relation candidates, use applicable tests:
+- remove member;
+- replace member with typed rival;
+- merge/split object or relation;
+- reverse direction;
+- change admissible representation;
+- weaken bridge premise;
+- change level assignment.
+
+Preserve incomparable surviving reconstructions rather than forcing one relation graph.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — By-products
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “By-products”. Predecessor model or evidence; not synthesized or adopted.*
+
+- Zero-yield views remain recorded because they constrain where additional search is
+  unlikely to help under the frozen basis.
+- A relation can be discovery-view-sensitive while terminally recoverable from another
+  view; provenance records both facts.
+- The connector now treats relation discovery as adaptive typed graph search rather than
+  a fixed sequence of pairwise comparisons.
+
 ## 7. Algorithms and complexity
 
 1. Freeze and validate all objects and identify unresolved coordinates.
@@ -953,6 +1213,172 @@ All protected behavior therefore survives the two-role compression provided thes
 6. Trigger additional views only where a material discriminator warrants them: intermediate arity, direction, bridge orientation, hierarchy, representation, order, time/state or transfer neighbourhood.
 
 Required unordered pair count is n(n-1)/2; this is a route-count bound, not a time bound for the provider. Full execution complexity depends on provider costs and triggered views.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 0 — Freeze and type
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 0 — Freeze and type”. Predecessor model or evidence; not synthesized or adopted.*
+
+Construct semantic packets for all objects independently.
+
+Do not begin connection search until result-sensitive ambiguities are either resolved or marked OPEN.
+
+Output:
+
+\[
+F(X)=\{F(X_1),\ldots,F(X_n)\}.
+\]
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 5 — Reconciliation
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 5 — Reconciliation”. Predecessor model or evidence; not synthesized or adopted.*
+
+Compare the pairwise-synthesis route with the joint route:
+
+\[
+Q=PD(S_2,J_n).
+\]
+
+For every material finding classify:
+
+- CONVERGENT
+- PAIRWISE_ONLY
+- JOINT_ONLY
+- REFINEMENT
+- CONFLICT
+- OPEN
+
+Then ask:
+
+1. What does pairwise decomposition expose that the joint run misses?
+2. What does the joint run expose that pairwise decomposition cannot recover?
+3. Do the routes disagree because of object typing, scope, admissibility, representation, or a genuine substantive conflict?
+4. Does either route silently rely on an unlicensed bridge?
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage 6 — Order-sensitivity gate
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage 6 — Order-sensitivity gate”. Predecessor model or evidence; not synthesized or adopted.*
+
+Do not automatically run all \(n!\) permutations.
+
+First test whether admission or analysis order can change:
+
+- admissible search space;
+- available primitives;
+- dependency activation;
+- interpretation;
+- result class;
+- permitted action.
+
+If no material order sensitivity is demonstrated, record ORDER_INVARIANT_RELATIVE_TO_TEST and stop.
+
+If triggered, run only discriminating sequences first. Expand toward the full permutation set only while incremental yield remains material.
+
+For a sequence \(\pi\), record:
+
+\[
+O_\pi=PD(X_{\pi(1)}\rightarrow\cdots\rightarrow X_{\pi(n)}).
+\]
+
+Compare normalized results across sequences rather than raw wording.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Generalization
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Generalization”. Predecessor model or evidence; not synthesized or adopted.*
+
+For \(n>3\), the minimum implementation retains:
+
+1. all pairwise runs;
+2. pair synthesis;
+3. one full joint run;
+4. arity/reducibility testing;
+5. reconciliation;
+6. gated order testing.
+
+Higher-order subset runs of size \(3,\ldots,n-1\) are added only when the irreducibility or reconciliation stages identify a discriminating need. This prevents combinatorial explosion while retaining a path to diagnose intermediate-arity structure.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage A — semantic-delta preflight
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage A — semantic-delta preflight”. Predecessor model or evidence; not synthesized or adopted.*
+
+Before each relation-search cycle, freeze the current object/relation state and identify
+load-bearing primitives introduced since the prior baseline. Newly introduced primitives
+that can change relation typing, admissibility, reducibility, or closure must be typed or
+preserved OPEN before they become premises in the next cycle.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage C — multidirectional relation sweep
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage C — multidirectional relation sweep”. Predecessor model or evidence; not synthesized or adopted.*
+
+For each candidate directional relation, test both orientations independently.
+
+Record:
+- source and target;
+- relation type;
+- reverse relation status;
+- asymmetry grounds;
+- bridge/dependency path;
+- countertest;
+- OPEN coordinates.
+
+Do not infer a reverse relation merely because the forward relation is licensed.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage D — forward/backward bridge sweep
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage D — forward/backward bridge sweep”. Predecessor model or evidence; not synthesized or adopted.*
+
+Forward route:
+object/result -> consequences -> dependent objects/relations -> candidate joint effects.
+
+Backward route:
+candidate joint effect -> necessary support/bridge premises -> contributing
+objects/relations -> source basis.
+
+Reconcile the two routes. Classify:
+- BIDIRECTIONALLY_RECOVERED;
+- FORWARD_ONLY;
+- BACKWARD_ONLY;
+- REFINEMENT;
+- CONFLICT;
+- OPEN.
+
+Forward-only or backward-only findings trigger a hidden-bridge, scope, representation, or
+evidence check before promotion.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage E — hierarchical up/down sweep
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage E — hierarchical up/down sweep”. Predecessor model or evidence; not synthesized or adopted.*
+
+Declare the levels relevant to the frozen task. Candidate levels include component,
+object, pair/interface, cluster/subsystem, whole tuple/system, and cross-layer relation.
+
+Bottom-up:
+members -> local relations -> composed structure -> whole-system candidate.
+
+Top-down:
+whole-system candidate -> required substructures/interfaces -> member-level constraints.
+
+Test whether:
+- local relations compose;
+- global structure decomposes;
+- a relation changes type across levels;
+- an interface relation is mistaken for a member property;
+- a whole-system property is falsely attributed to every member.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage F — targeted intermediate-arity search
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage F — targeted intermediate-arity search”. Predecessor model or evidence; not synthesized or adopted.*
+
+All pairs and the full joint route remain mandatory.
+
+Run subsets of arity 3..n-1 only when a discriminating trigger exists, including:
+- a joint finding fails pairwise reduction;
+- member removal localizes a smaller necessary subset;
+- pair synthesis predicts a cluster;
+- hierarchical analysis exposes a subsystem;
+- forward/backward reconciliation identifies a missing bridge set;
+- order sensitivity is localized to a subset.
+
+This preserves higher-order discovery without routine combinatorial explosion.
 
 ## 8. Execution architecture
 
@@ -979,6 +1405,60 @@ Material delta: ZERO after typing.
 
 <a id="round-5-gated-modifier-tests"></a>
 
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage B — multi-view search frame
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage B — multi-view search frame”. Predecessor model or evidence; not synthesized or adopted.*
+
+The connector searches across distinct axes. These axes are not aliases.
+
+1. ARITY: pairwise, intermediate subset when triggered, full joint.
+2. DIRECTION: Xi -> Xj and Xj -> Xi for directional relation types.
+3. BRIDGE ORIENTATION: forward consequence search and backward support/dependency search.
+4. HIERARCHY: bottom-up composition and top-down decomposition across declared levels.
+5. REPRESENTATION: current representation plus discriminating rival/counterfactual views.
+6. ORDER: discriminating sequence contrasts; factorial expansion only when triggered.
+7. TIME/STATE: recursive analysis over verified successor relation states.
+8. TRANSFER NEIGHBORHOOD: bounded inbound/outbound target discovery when TransferCore is selected.
+
+A finding receives a view-provenance record identifying which axes exposed it and which
+independent views recovered or challenged it.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage H — adaptive successor-state cycle
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage H — adaptive successor-state cycle”. Predecessor model or evidence; not synthesized or adopted.*
+
+Let M_n contain:
+- frozen object packets;
+- typed relation graph;
+- pair/joint/subset findings;
+- higher-order candidates;
+- search coverage;
+- view provenance;
+- protected findings;
+- OPEN coordinates;
+- evidence basis.
+
+After reconciliation and independent challenge:
+
+SUCCESS:
+verified material relation-state successor
+-> SuccessSignature
+-> freeze M_n+1
+-> semantic-delta gate
+-> recompute live relation frontier and useful search views
+-> reselect capabilities
+-> continue only on material delta.
+
+FAILURE/OPEN:
+failed material candidate
+-> FailureSignature
+-> update relation-search state
+-> invalidate same-basis failed route where appropriate
+-> recompute frontier/jobs
+-> reselect another view/capability, acquire evidence, escalate, or preserve OPEN.
+
+Cycle budget does not establish convergence.
+
 ## 9. Composition and dependencies
 
 The provider owns domain-specific relation generation, isolated routes and reconciliation evidence. Architect's cycle helper is reused conditionally; PD is a conceptual mathematical relationship, not a current runtime import. See the Knowledge Web and §10.
@@ -1000,6 +1480,25 @@ The [operating connector reporting contract](../../../Mathematics%20and%20Formal
 ## 11. Verification and evidence
 
 Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate native orchestration port; initial entry-point availability check is not a full execution certificate. Required qualification includes invalid objects, missing provider, route isolation failures, full pair counts, joint-only vs explained residuals, conflict preservation, adaptive views, recurrence and actual domain provider evidence. Full configured wrapper and real-task qualification remain OPEN. No code or tests changed.
+
+### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage J — verification and closure
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md), “Stage J — verification and closure”. Predecessor model or evidence; not synthesized or adopted.*
+
+Run an independent hostile/A16-style verification on material synthesized findings.
+
+Terminal statuses:
+- BASIS_RELATIVE_RELATION_CLOSURE;
+- OPEN;
+- EXTERNAL_BLOCK;
+- INCOMPARABLE_RELATION_GRAPHS;
+- ESCALATE_HF001;
+- TRANSFER_HANDOFF;
+- BUDGET_EXHAUSTED_WITH_LIVE_FRONTIER.
+
+BASIS_RELATIVE_RELATION_CLOSURE is relative to the declared object packets, semantic
+basis, relation vocabulary, views, capability/generator basis, evidence, and search
+bounds. It is not global relation completeness.
 
 ## 12. Alternatives and open questions
 

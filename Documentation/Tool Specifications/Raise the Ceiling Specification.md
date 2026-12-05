@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.3 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -126,6 +126,89 @@ and is not inferred from finite search.
 *Source: [RTC_ADAPTIVE_FRONTIER_SEARCH_V2_CANDIDATE_2026-09-23.md](https://github.com/thytabakman-jpg/Reaserch/blob/a8f0c83e0036eebbaeef01c2b79010a86160f629/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/RTC_ADAPTIVE_FRONTIER_SEARCH_V2_CANDIDATE_2026-09-23.md), section “Test mode”. Historical candidate; not adopted or reconciled.*
 
 Read-only unless separate authority explicitly permits target mutation.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 2A. Candidate-spine validation gate
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “2A. Candidate-spine validation gate”. Predecessor model or evidence; not synthesized or adopted.*
+
+A spine is not validated merely because it is useful, familiar, or already supports
+strong results. Before a spine is treated as the preservation constraint for a
+ceiling pass, identify it as a candidate load-bearing dependency structure and test it.
+
+The candidate-spine gate is:
+
+1. identify the project goal and the exact result or research job the spine is meant
+   to preserve;
+2. extract the smallest currently supported load-bearing dependency structure;
+3. run destructive tests by removing, replacing, or weakening candidate nodes and
+   links;
+4. compare materially plausible alternative spines when the evidence permits more
+   than one;
+5. distinguish invariant research jobs from current notation, implementation,
+   historical path dependence, and convenient presentation order;
+6. mark the surviving spine PROVISIONAL unless the evidence supports a stronger
+   status;
+7. allow later ceiling work to reopen and revise the spine when a stronger result,
+   counterexample, hidden selector, or dependency discovery changes what is
+   load-bearing.
+
+A spine need not be a linear chain. The 2026-09-21 G0 spine-growth run showed that a
+candidate linear picture can resolve into a branching dependency graph with upstream
+architecture, semantic, and provenance controls plus distinct downstream
+characterization and construction side architectures.
+
+Operationally:
+
+\[
+\text{goal}
+\rightarrow
+\text{candidate spine}
+\rightarrow
+\text{challenge}
+\rightarrow
+\text{provisional validation}
+\rightarrow
+\text{ceiling raise}
+\rightarrow
+\text{retest spine}
+\]
+
+This gate remains subordinate to the canonical priority control. A spine discovery
+does not create a priority tier, and a ceiling opportunity does not outrank a
+higher-leverage admissible move selected by the controlling priority relation.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 3. Non-counting rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “3. Non-counting rule”. Predecessor model or evidence; not synthesized or adopted.*
+
+A move does not count as ceiling raising merely because it adds:
+
+- another named audit;
+- another application;
+- another domain example;
+- another source;
+- another distinction;
+- another notation system;
+- another formalism with no stronger consequence;
+- another validation case that does not change the supported claim class.
+
+Such additions can still be useful evidence or protocol inputs. They do not by
+themselves raise the theoretical ceiling.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 11. Stop and reopen rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “11. Stop and reopen rule”. Predecessor model or evidence; not synthesized or adopted.*
+
+Stop a local ceiling-raising branch when:
+
+- no admissible stronger successor survives hostile testing;
+- the next stronger claim requires unresolved evidence or a blocked dependency;
+- candidate successors become incomparable and current controls cannot discriminate;
+- the next move leaves the stable spine and becomes a new-program candidate.
+
+Reopen when new evidence, a new representation, a stronger proof method, a resolved
+continuation basis, or a validation result makes a stronger spine-preserving successor
+admissible.
 
 ## 3. Inputs, outputs and state
 
@@ -259,9 +342,85 @@ Use RTC_FAILURE_RESELECTION_CONTRACT.md.
 Changed-basis retry is permitted only when the recorded invalidation basis materially
 changes.
 
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 12. Required output for a ceiling pass
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “12. Required output for a ceiling pass”. Predecessor model or evidence; not synthesized or adopted.*
+
+A ceiling pass reports:
+
+1. current strongest result;
+2. current limiting assumptions or blockers;
+3. strongest admissible successor candidate;
+4. why it is strictly stronger on the same spine;
+5. test performed;
+6. result;
+7. surviving next ceiling frontier.
+
+The pass does not count as successful merely because new material was produced.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 19. RTC v2 current adaptive state model
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “19. RTC v2 current adaptive state model”. Predecessor model or evidence; not synthesized or adopted.*
+
+The current RTC state is:
+
+RTCState = <ResultFrontier, SearchCoverage, ProtectionState, EvidenceBasis, OPEN, Frame>.
+
+Two typed transition records control iteration.
+
+SuccessSignature records:
+- accepted successor;
+- gain coordinate;
+- protected-result status;
+- frontier delta;
+- search-state delta;
+- capability/generator consequences;
+- newly opened jobs;
+- continuation or stop basis.
+
+FailureSignature is defined by [RTC_FAILURE_RESELECTION_CONTRACT.md](RTC_FAILURE_RESELECTION_CONTRACT.md).
+
+The core adaptive loop is:
+
+FREEZE
+-> TYPE
+-> LOCALIZE
+-> DISCOVER/SELECT
+-> GENERATE
+-> CHALLENGE
+-> survivor: SuccessSignature -> FREEZE SUCCESSOR -> UPDATE RESULT/SEARCH STATE
+   -> RECOMPUTE -> RESELECT
+-> reject/open: FailureSignature -> UPDATE SEARCH STATE -> RECOMPUTE -> RESELECT
+-> external: HANDOFF + REOPEN CONDITION
+-> no live route: BASIS-RELATIVE CLOSURE.
+
+A successful generator is not automatically reused. A failed generator is not
+automatically abandoned globally. In both cases the changed state controls reselection.
+
 ## 4. Mathematical foundations
 
 Let K be a frozen frame, x the baseline, q: X -> Q^d a vector of comparable gain measures, P the finite protected-obligation set, and v(y,p) in {true,false,unknown} the supplied evidence verdict. Higher objective values are preferable. This candidate uses Pareto order; it does not assume every historical improvement objective is reducible to this order.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 4. Ceiling-raising dimensions
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “4. Ceiling-raising dimensions”. Predecessor model or evidence; not synthesized or adopted.*
+
+A move is a ceiling candidate when it strengthens at least one of the following
+without weakening a protected earlier result unless that earlier result is explicitly
+superseded:
+
+1. theorem strength;
+2. characterization strength;
+3. reduction strength;
+4. minimality strength;
+5. assumption reduction;
+6. scope/generalization across a wider declared class;
+7. explanatory unification;
+8. discriminating power between rival architectures;
+9. preservation guarantees;
+10. validation strength for the same central claim.
+
+These dimensions are not assigned unsupported cardinal weights.
 
 ## 5. Mathematical model
 
@@ -374,6 +533,28 @@ successor space.
 
 The second cannot be inferred from the first without a valid CoverageCertificate.
 
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 6. Strength relation
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “6. Strength relation”. Predecessor model or evidence; not synthesized or adopted.*
+
+A candidate result (R') is a strict ceiling raise over (R) only when the project
+can state why (R') is stronger on the same research spine.
+
+Permitted grounds include:
+
+- (R') entails (R) under the same or weaker assumptions and adds a new consequence;
+- (R') preserves the same consequence under strictly weaker assumptions;
+- (R') extends the result to a wider explicitly typed class without changing the
+  central object;
+- (R') converts a one-way result into a necessary-and-sufficient characterization;
+- (R') replaces an existence claim with a constructive method;
+- (R') replaces a representation claim with a behavior-preserving equivalence,
+  separation, reduction, or minimality result;
+- (R') supplies a stronger validation status for the same central claim.
+
+When two results strengthen different incomparable dimensions, preserve both as
+admissible ceiling branches rather than inventing a total ordering.
+
 ## 6. Mathematical justification
 
 Pareto strict dominance is irreflexive and transitive on equal-dimensional vectors. Removing dominated candidates from a finite set retains all maximal elements, including distinct candidates with equal objective vectors. A protection failure excludes a candidate regardless of gain. These are conditional results over the admitted finite frame; the semantic validity and completeness of measures and evidence require independent witnesses.
@@ -402,6 +583,34 @@ Pareto strict dominance is irreflexive and transitive on equal-dimensional vecto
 - Search coverage makes relative closure auditable.
 - Branch-aware search avoids silently discarding incomparable improvements.
 
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 18. Search completeness, result maximality, and coverage certificates
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “18. Search completeness, result maximality, and coverage certificates”. Predecessor model or evidence; not synthesized or adopted.*
+
+RTC v2 treats these as different claims.
+
+SEARCH COMPLETENESS requires evidence that every admitted route within a declared frame, evidence basis, detector, capability registry, generator package set and search bound has been covered or validly excluded. Merely finding no demonstrated live route is weaker: label that outcome basis-relative closure, not search completeness.
+
+RESULT MAXIMALITY is stronger: no admissible stronger successor exists in the relevant
+successor space.
+
+Search completeness under a bounded generator basis does not entail result maximality in the full admissible successor space.
+
+Ordinary RTC terminal output therefore reports basis-relative closure. Stronger
+maximality language requires an independently justified CoverageCertificate.
+
+A CoverageCertificate records:
+- the successor space or typed class over which maximality is claimed;
+- the generator-completeness relation connecting available generators to that space;
+- the exploration coverage actually established;
+- assumptions and evidence supporting completeness;
+- unresolved or excluded regions;
+- challenger and verification basis;
+- invalidation and reopen conditions.
+
+No CoverageCertificate is manufactured merely because all currently known generators
+failed or because a cycle budget ended.
+
 ## 7. Algorithms and complexity
 
 Validate inputs and normalize exact rational vectors; classify each supplied candidate by frame, gain and protection verdict; compare admitted candidates pairwise to retain the nondominated frontier. For n candidates, d dimensions and p protections, bounded work is O(n(d+p)+n²d) excluding rational arithmetic bit complexity. No unbounded generation is attempted.
@@ -425,6 +634,64 @@ Preserve non-dominated generator packages.
 A previous success is evidence about a generator, not automatic priority.
 A previous failure is evidence about a generator only under its recorded basis.
 
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 5. Recursive ceiling rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “5. Recursive ceiling rule”. Predecessor model or evidence; not synthesized or adopted.*
+
+For a currently supported maximal result (R_n) within the declared comparison basis on the active spine (or each incomparable maximal branch where no unique strongest result is established):
+
+1. identify exactly what (R_n) establishes;
+2. identify its assumptions, indices, scope, and unresolved coordinates;
+3. generate admissible stronger successors (R_{n+1});
+4. reject successors that merely add content without strengthening the spine;
+5. test each surviving successor for information loss, hidden selectors, scope drift,
+   unsupported generalization, and loss of prior demonstrated behavior;
+6. promote only a successor that is genuinely stronger under an explicit comparison
+   relation;
+7. treat the promoted result as the next baseline and repeat.
+
+No result is treated as the final ceiling merely because it is publishable, novel,
+or stronger than the immediately preceding result.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 16. Failure-to-reselection control
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “16. Failure-to-reselection control”. Predecessor model or evidence; not synthesized or adopted.*
+
+A failed or OPEN ceiling candidate is not terminal merely because it does not survive.
+When its failure can change the reachable successor space, generator choice, evidence
+requirement, dependency location, or closure status, emit the candidate contract in:
+
+[RTC_FAILURE_RESELECTION_CONTRACT.md](RTC_FAILURE_RESELECTION_CONTRACT.md)
+
+The required transition is:
+
+candidate failure
+-> typed FailureSignature
+-> search-state update
+-> frontier/job recomputation
+-> state-relative capability reselection
+-> materially different generator or changed-basis retry
+-> new candidate/challenge.
+
+A generator or package invalidated on a recorded basis is not retried until that basis
+materially changes.
+
+The following remain distinct:
+- candidate rejection;
+- generator exhaustion relative to a basis;
+- external/evidence block;
+- no live demonstrated route under the current basis;
+- relative closure;
+- global ceiling.
+
+Finite failure of salient candidates never licenses global-ceiling language by itself.
+
+Challenge-only use remains valid. The adaptive loop is required only when the selected
+job is ceiling raising and a failure changes or can change subsequent search.
+
+Terminal reporting uses basis-relative closure unless stronger coverage is independently
+established.
+
 ## 8. Execution architecture
 
 One synchronous independent invocation over a frozen candidate set. A caller can supply a new baseline and new candidates for another invocation; adaptive generator selection, success/failure signatures, re-entry and independently certified coverage remain OPEN. No legacy wrappers, controller or automatic workflow is introduced.
@@ -437,6 +704,68 @@ RTC may self-apply during bounded architecture testing. Once the live blocker be
 comparative empirical performance, self-application terminates and routes to validation.
 Further internal redesign without a new material defect does not count as a ceiling
 raise.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 17. Success-to-reentry control
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “17. Success-to-reentry control”. Predecessor model or evidence; not synthesized or adopted.*
+
+A verified ceiling successor is not merely an endpoint. When a surviving successor
+materially changes the strongest result, live frontier, admissible successor space,
+dependency structure, or useful capability set, freeze that verified successor as the
+new object and rerun the ceiling operation.
+
+The success transition is:
+
+verified successor R_n+1
+-> freeze R_n+1 as the new baseline
+-> recompute spine and live frontier
+-> rediscover useful jobs
+-> reselect the state-relative capability/generator package
+-> generate and challenge a strictly stronger same-spine successor
+-> repeat while material delta survives.
+
+This is complementary to section 16. Failure changes the search policy through a
+FailureSignature. Success changes the object being searched.
+
+A successful successor does not license repetition of the same generator by inertia.
+The new state must justify the generator/package again. Capability selection is
+recomputed because a successful raise can expose a different next job.
+
+A new success cycle requires a material delta such as:
+- stronger supported proposition;
+- weaker assumptions for a preserved result;
+- wider typed scope;
+- new constructive consequence;
+- changed dependency/frontier location;
+- changed admissible successor space;
+- changed useful capability package.
+
+Rewording, duplicate representation, or content accumulation does not open another
+cycle.
+
+The bidirectional adaptive loop is therefore:
+
+FREEZE
+-> TYPE
+-> LOCALIZE
+-> DISCOVER JOBS
+-> SELECT/COMPOSE CAPABILITIES
+-> GENERATE
+-> CHALLENGE
+-> survivor: ACCEPT -> FREEZE SUCCESSOR -> RECOMPUTE -> RESELECT -> CONTINUE
+-> reject/open: FAILURE SIGNATURE -> UPDATE SEARCH STATE -> RECOMPUTE -> RESELECT
+-> external: HANDOFF + REOPEN CONDITION
+-> no live route: BASIS-RELATIVE CLOSURE.
+
+Terminal verification must distinguish:
+- no material delta under the declared detector/capability/evidence basis;
+- cycle-budget exhaustion;
+- external/evidence block;
+- incomparable live branches;
+- global ceiling.
+
+Only the first four are ordinary local stopping states. None by itself certifies a
+global ceiling.
 
 ## 9. Composition and dependencies
 
@@ -464,6 +793,23 @@ No local module dependency. Python standard library only. Candidate generation, 
 ## 12. Alternatives and open questions
 
 Investigate alternative gain orders (including task-specific strict improvement relations), evidence-bearing preservation contracts, search coverage, generator selection and fixed-point termination. Finite candidate absence cannot establish global maximality. Legacy configured recurrence is not imported into this independent candidate.
+
+### Recovered predecessor material: CEILING_RAISING_PROTOCOL — 20. Current-version and supersession rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/CEILING_RAISING_PROTOCOL.md), “20. Current-version and supersession rule”. Predecessor model or evidence; not synthesized or adopted.*
+
+Sections 16-19 define the current adaptive RTC v2 behavior and supersede any earlier
+reading of this protocol under which Raise-the-Ceiling:
+- merely generated and challenged one candidate;
+- repeated the same generator after success by inertia;
+- treated candidate failure as ceiling evidence without a typed search-state update;
+- treated finite search exhaustion as result maximality;
+- treated cycle-budget exhaustion as convergence.
+
+Historical fixtures and IC versions may preserve older RTC behavior for comparison.
+Current toolkit activation must resolve RTC through this protocol and the current
+PracticalCore capability registry rather than reconstructing old behavior from a
+historical IC file.
 
 ## 13. Sources and provenance
 

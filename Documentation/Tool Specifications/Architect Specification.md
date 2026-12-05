@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -357,6 +357,46 @@ $$
 
 Source Projects/Tool and System Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md
 
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 1. Shared Architecture Analysis kernel
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “1. Shared Architecture Analysis kernel”. Predecessor model or evidence; not synthesized or adopted.*
+
+For architecture object
+
+```text
+A = <N,P,L,owner,type,Sigma,U,T,O>
+```
+
+and contract
+
+```text
+K = <J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,Beta_K,Auth_K,Cov_K>,
+```
+
+Architecture Analysis returns
+
+```text
+AA_K(A) =
+<ArchClass,
+ Violations,
+ LocalizationFamilies,
+ DependencyState,
+ InteractionState,
+ TransformationFrontier,
+ SuccessorFrontier,
+ Coverage,
+ OpenConflictBlocked,
+ Provenance>.
+```
+
+Architecture Improvement is the successor-search projection:
+
+AI_K(A) = Succ_K(A)
+
+with evidence and provenance for admissibility, preservation, and gain.
+
+The six scope tools below are projections of this same kernel. They are not independent primitives.
+
 ## 6. Mathematical justification
 
 Preservation and gain are separate obligations. Mere restructuring, relabeling or file-count reduction does not establish gain. Without a licensed total comparison, retain nondominated/incomparable alternatives.
@@ -407,6 +447,31 @@ Local relative closure requires:
 
 Global architecture optimality is not inferred. An empty witnessed successor frontier is compatible with SEARCH_OPEN; it establishes no further admitted improvement only within a demonstrably searched and adequately evidenced basis.
 
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 4. Scope interaction test
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “4. Scope interaction test”. Predecessor model or evidence; not synthesized or adopted.*
+
+A multi-scope package is irreducible when
+
+JointOutcome_K(S)
+is not reconstructible from admitted proper-subscope outcomes under the declared reconciliation semantics.
+
+This licenses interaction-gated expansion:
+1. each scope singly;
+2. ordered scope pairs where dependencies cross scopes;
+3. triples/higher only after noncommutation, nonseparability, changed OPEN state, or protected-result change.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Counterexample checks
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/validation/ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26.md), “Counterexample checks”. Predecessor model or evidence; not synthesized or adopted.*
+
+A local component improvement with adverse interaction does not imply system improvement: preserved.
+A raw graph link does not imply protected dependency: preserved.
+A localizer does not imply root cause: preserved.
+An unlicensed scalar score does not select a unique architecture: preserved.
+A representation-only rewrite does not create a strict successor: preserved.
+Uncertified generator coverage cannot support global optimality: preserved.
+
 ## 7. Algorithms and complexity
 
 1. Recover and freeze goal, success conditions, protected constraints, authority and comparison basis.
@@ -425,9 +490,113 @@ Complexity bounds for graph and semantic analysis, and for exploring the transfo
 
 Take-5 configured D36_C (six scopes × six mode faces) and Reaserch directed source-to-target scope coverage are distinct. The latter is not established by a 36-cell checklist or static graph alone. The Reaserch CURRENT_FULL hierarchy contract pairs same-level GOAL and Architect and ascends to a governing anchor. The controller owns ascent/reentry; configured same-capability HF002 recurrence is a distinct obligation.
 
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 2. Six scope projections
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “2. Six scope projections”. Predecessor model or evidence; not synthesized or adopted.*
+
+Let SCOPE = {SYSTEM, SUBSYSTEM, COMPONENT, INTERFACE, BOUNDARY_DECOMPOSITION, CROSS_LAYER}.
+
+For scope s,
+
+AA_K^s(A) = Project_s(AA_K(A))
+
+only when the scope projection preserves the contract-relevant architecture semantics and does not erase result-sensitive cross-scope dependencies.
+
+##### AAS-1 SYSTEM
+
+Target:
+the complete governed architecture as one system.
+
+Primary questions:
+- Are global components, state transitions, ownership, dependencies, and obligations coherent?
+- Do local designs jointly preserve protected system behavior?
+- Are there system-level interactions invisible locally?
+
+Distinctive output:
+global violation, dependency, interaction, and successor frontier.
+
+##### AAS-2 SUBSYSTEM
+
+Target:
+a declared enclosed subset X of components plus its induced external interaction surface.
+
+Primary questions:
+- Is the internal organization of X coherent?
+- Which external dependencies constrain X?
+- Does X preserve its contract when considered as a subsystem?
+
+Distinctive output:
+subsystem-local architecture state with explicit environmental dependence.
+
+##### AAS-3 COMPONENT
+
+Target:
+one typed component n together with owned ports, local state/behavior, and required obligations.
+
+Primary questions:
+- Is the component internally coherent?
+- Which of its properties are result-sensitive?
+- Which local transformations preserve required external behavior?
+
+Distinctive output:
+component successor frontier without falsely inferring system-level gain.
+
+##### AAS-4 INTERFACE
+
+Target:
+a typed handoff between components/subsystems, including ports, contracts, data/control semantics, authority, temporal assumptions, and failure states.
+
+Primary questions:
+- Are producer and consumer semantics compatible?
+- Are handoff assumptions explicit and preserved?
+- Can OPEN/BLOCKED/CONFLICT states cross the interface without being erased?
+
+Distinctive output:
+interface-compatibility and handoff defect frontier.
+
+##### AAS-5 BOUNDARY_DECOMPOSITION
+
+Target:
+ownership/enclosure boundaries and alternative decompositions of the same protected job.
+
+Primary questions:
+- Is the current decomposition justified?
+- Are responsibilities duplicated, orphaned, or split at the wrong boundary?
+- Does moving a boundary change protected behavior, authority, provenance, or runtime truth?
+
+Distinctive output:
+boundary/decomposition alternatives and nonseparability evidence.
+
+##### AAS-6 CROSS_LAYER
+
+Target:
+relations across semantic, capability, package, controller, runtime, evidence/persistence, and authority layers.
+
+Primary questions:
+- Does an invariant represented in one layer survive transport into dependent layers?
+- Are semantic identity and runtime realization being collapsed?
+- Are current pointers, authority, execution claims, and persisted state synchronized?
+
+Distinctive output:
+cross-layer transport violations, missing bridges, and propagation successor frontier.
+
 ## 9. Composition and dependencies
 
 The same-level frozen Goal contract supplies the comparison basis when applicable. The host supplies a semantic analyzer; Multi-Object conditionally reuses the cycle helper. No direct GOAL runtime import or qualified hierarchical controller is established.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 3. Composition rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “3. Composition rule”. Predecessor model or evidence; not synthesized or adopted.*
+
+The six projections are composable only through typed scope handoffs.
+
+For scopes s_i and s_j,
+
+AA^{s_j} o_H AA^{s_i}
+
+is defined only when a handoff H preserves the architecture identity, protected observations, provenance, OPEN/BLOCKED state, and relevant external dependencies.
+
+No assumption of commutation is made.
 
 ## 10. Implementation correspondence
 
@@ -441,9 +610,94 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 
 Qualification remains OPEN for semantic analyzer binding, typed state/transition evaluation, dependency intervention witnesses, nonseparable interactions, candidate generation, preservation, nondominated successors, configured coverage, cross-level integration and real-task verification. Code and tests are unchanged.
 
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Reconstruction target
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/validation/ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26.md), “Reconstruction target”. Predecessor model or evidence; not synthesized or adopted.*
+
+FullMath(Architect)=<N_AA,W_AA,G_AA,P_AA,L_AA>.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Coordinate check
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/validation/ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26.md), “Coordinate check”. Predecessor model or evidence; not synthesized or adopted.*
+
+N_AA:
+PASS. Typed domain, contract, protected behavior, equivalence, violation, support, dependency,
+interaction, transformation, preservation, gain, successor and output relations are explicit.
+
+W_AA:
+PASS. Current FTW execution graph is imported with observer entry, DCC, Tool Run Closure,
+HF-001, HF-002, local/global closure distinction and authority boundary.
+
+G_AA:
+PASS. Six-scope directed 6x6 geometry, modes, arity, representation and coverage OPEN are explicit.
+
+P_AA:
+PASS. Protected witnesses A1-A12, destructive ablations, closure and nonclaims are explicit.
+
+L_AA:
+PASS. Identity, lineage, semantic currentness, runtime boundary, execution truth, authority,
+persistence surfaces and OPEN coordinates are explicit.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Regression against maximized 2026-09-24 semantics
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/validation/ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26.md), “Regression against maximized 2026-09-24 semantics”. Predecessor model or evidence; not synthesized or adopted.*
+
+Preserved:
+- contract-relative architecture judgment;
+- typed dynamic architecture object;
+- derived boundaries/interfaces;
+- continuation-sensitive equivalence;
+- violation semantics;
+- noncausal localization;
+- result-sensitive dependency;
+- interaction/nonseparability;
+- admissible transformations;
+- preservation and same-job successor relation;
+- nondominated frontier;
+- SEARCH_OPEN under uncertified coverage.
+
+Added without changing the substantive job:
+- current FTW/DCC/TRC/HF1/HF2 execution identity;
+- explicit 6x6 geometry identity;
+- protected witness/ablation identity;
+- currentness/runtime/execution-truth identity.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26 — Verdict
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/validation/ARCHITECTURE_ANALYSIS_FULL_MATH_PROOFCORE_001_2026-09-26.md), “Verdict”. Predecessor model or evidence; not synthesized or adopted.*
+
+No known protected architecture-analysis behavior is lost by the FullMath reconstruction.
+
+ProofCore disposition:
+PASS_RELATIVE.
+
+Remaining OPEN coordinates are explicitly typed and do not prevent current configured semantic
+execution:
+- global minimality;
+- generator/obligation/context/continuation completeness;
+- generic runtime;
+- broad empirical validation;
+- universal host interception.
+
 ## 12. Alternatives and open questions
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
+
+### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 5. Architectural consequence
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “5. Architectural consequence”. Predecessor model or evidence; not synthesized or adopted.*
+
+Architecture Analysis is therefore:
+
+```text
+one semantic nucleus
++ six scope projections
++ typed scope composition
++ interaction-sensitive reconciliation
++ recursive search/control.
+```
+
+The six-scope family is a dimensioned ToolSpec family, not six unrelated named tools.
 
 ## 13. Sources and provenance
 
