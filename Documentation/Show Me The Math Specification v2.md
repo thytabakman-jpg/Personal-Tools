@@ -1,0 +1,218 @@
+# Show Me The Math Specification
+
+Version: 2 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+
+## Contents
+
+1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
+2. [Success contract and protected behaviour](#2-success-contract-and-protected-behaviour)
+3. [Definitions and mathematical foundations](#3-definitions-and-mathematical-foundations)
+4. [Inputs, outputs and execution contract](#4-inputs-outputs-and-execution-contract)
+5. [Methodology and algorithm](#5-methodology-and-algorithm)
+6. [Implementation and dependencies](#6-implementation-and-dependencies)
+7. [Verification, counterexamples and benchmarks](#7-verification-counterexamples-and-benchmarks)
+8. [Alternative designs, limitations and open questions](#8-alternative-designs-limitations-and-open-questions)
+9. [Research and references](#9-research-and-references)
+
+## 1. Identity, purpose and scope
+
+Show Me The Math (SMTM) discovers, reconstructs, develops, expresses and verifies the mathematical structure needed to preserve the intended behaviour of a target object. It produces mathematics that an independent consumer can understand, evaluate and, where required and feasible, realize without hidden conversation or repository knowledge.
+
+The target may be a relation, equation, algorithm, data schema, tool, request contract or system. It may have an existing mathematical representation, a partly formalized description or only a stated purpose and evidence. The target's intended job governs the mathematical obligations. Recover existing mathematics when present; construct candidate mathematics when absent; distinguish the two. Do not equate a currently unformalized operation with a provably unformalizable operation.
+
+The predecessor treated the phrase as a request contract. Personal-Tools gives the capability its own independently callable tool family. A request to display only an equation remains a supported projection, not the whole job. PD is a useful reference example, not a mandatory dependency. The mathematical structure of GOAL, Architect, PD and other targets belongs to their respective specifications; SMTM owns the method for discovering and validating it.
+
+## 2. Success contract and protected behaviour
+
+### 2.1 Claim-relative success
+
+Freeze the target identity, purpose, protected behaviour, comparison basis, environment and requested output before selecting an approach. Distinguish:
+
+- **Mathematical specification completeness:** definitions, semantic interpretation and claim-relevant mathematical obligations are closed relative to the declared basis.
+- **Executable portability:** a supplied realization can be instantiated in the declared fresh environment and verified against protected behaviour.
+- **Relative progress:** an evidenced improvement, with remaining obligations and the conditions for reopening explicitly recorded.
+
+The full reconstructive portability contract requires both specification completeness and verified realization/equivalence. Neither a compact equation, a structural checklist, a source link, a familiar name, a passing unrelated test nor a successful import establishes full completion.
+
+### 2.2 Evidence and preservation
+
+Each material assertion has a claim, scope, basis, evidence and disposition. A proven result, a verified finite observation, a recovered historical assertion and a proposed formalization are distinct evidence classes. Evidence from one class does not silently establish another. Current/canonical claims additionally require an identified, consistent authority and version; historical claims retain their historical basis.
+
+Keep the target's protected behaviour and assumptions invariant when evaluating alternatives unless the user authorizes a changed goal. Preserve meaningful residuals, counterexamples and negative results. Missing evidence defaults to OPEN. Inconsistent evidence is CONFLICT; disproven claims are FAILED; missing execution prerequisites are BLOCKED. A justified non-applicability witness may discharge an obligation only relative to its declared kind and scope.
+
+A GREEN projection requires all obligations of that exact claim to be verified or validly discharged. Otherwise render RED and identify residuals. For local mathematical subclaims, GREEN may describe a verified definition or theorem without establishing global portability; attach the claim scope. Never promote an entire package from the colour of a component.
+
+## 3. Definitions and mathematical foundations
+
+### 3.1 Target, contract and package
+
+Let X denote a target, K its frozen contract (purpose, assumptions, protected observations, admissible contexts, comparison and evidence basis), P a candidate package, and E an intended execution environment. Define the assessment instance z = (X,K,P,E). The generic package carrier is:
+
+    P = (identity, kind, signature, definitions, roots, primitives,
+         obligations, protected_behaviour, equivalence_evidence,
+         realizer, environment_contract).
+
+A signature describes the relevant typed domains and codomains, not merely a name. Definitions carry mathematical meaning and declared dependencies; primitives carry types, semantics and provider contracts. Realizers are separate from mathematical definitions. Provenance identifies sources without making them runtime dependencies.
+
+The predecessor's FullMath and RunSpec are tool-specific coordinates within the generic carrier, not required coordinates of every mathematical object. For a target whose behaviour is stateless, persistence may be discharged with a witness. A request contract needs recognition, evaluation and projection; it does not automatically need a configured controller. A tool may require initialization, execution, persistence, composition or other obligations according to its actual contract. Relation, equation and schema kinds require their relevant typed domains, interpretation and validation. Unknown kinds remain OPEN until their obligations are established.
+
+### 3.2 Recursive definition closure
+
+Let R be the complete set of load-bearing root symbols for the requested claim; D(s) denotes immediate dependencies of symbol s. On a finite declared universe U, define
+
+$$
+F(S)=R\cup\bigcup_{s\in S}D(s),\qquad L=\mu S.F(S).
+$$
+
+The closure L is exactly the set reachable from R in the directed dependency graph. With a visited set and a worklist, every reachable vertex is processed once; on a finite graph, time is O(|V_L|+|E_L|) before deterministic output sorting, and auxiliary space is O(|V_L|+|E_L|) including stored graph data. This establishes termination and reachability for declared finite dependencies, not completeness of the declarations.
+
+Define definition closure Δ as the set of instances z where every load-bearing symbol in L is supplied with a well-formed, semantically determinate definition, or is an explicitly typed primitive with a verified applicable provider contract; the roots and dependency declarations adequately cover the exact claim. For abstract specification claims, distinguish the availability of a mathematical interpretation from availability of a concrete executable provider.
+
+Merely finding a symbol key in a dictionary does not establish a definition. A cyclic graph is not automatically invalid: recursive definitions need a well-founded, guarded or otherwise justified fixed-point semantics as applicable. Cycles without that justification remain OPEN. Unspecified roots, undeclared free symbols, inconsistent axioms and ambiguous interpretations require independent evidence checks.
+
+### 3.3 Kind-indexed obligations
+
+Let Req(kind(X),K) be the required obligations for the target kind and claim. For each obligation o, let V(o,z) mean verified satisfaction and N(o,z) mean justified non-applicability. Then
+
+$$
+\Omega=\{z:\forall o\in Req(kind(X),K),\ V(o,z)\lor N(o,z)\}.
+$$
+
+The requirement set itself is a claim that needs coverage evidence. Labels, arbitrary witness strings or caller-provided Booleans are not independent verification. Define mathematical specification completeness as z in Δ ∩ Ω for the mathematical claim with its obligation basis, including well-formedness, semantic validity and applicable proofs. The executable claim extends the basis to runtime obligations.
+
+### 3.4 Effective realization and protected equivalence
+
+Let Φ contain instances for which the package supplies an effective realizer, its explicitly declared providers are actually available, and instantiation in E is witnessed. Record import, initialization and execution separately; distinguish execution of a self-test from execution of target behaviour.
+
+Let B_K(X,c) denote the protected observations or relations of X in admissible context c. Define the ideal equivalence predicate by
+
+$$
+X'\equiv_K X\iff \forall c\in C_K,\ B_K(X',c)=_K B_K(X,c),
+$$
+
+where C_K and the comparison relation =_K are defined by the target contract. For nondeterministic or probabilistic behaviour, define the protected relation or distribution and its allowed comparison explicitly rather than assume scalar equality. Let Ξ contain instances where X' = Instantiate(P,E) is established to be equivalent to X under K. Proof, exhaustive finite verification, and bounded empirical testing carry different scopes; the last alone cannot discharge an unbounded universal claim.
+
+The historical characteristic equation is preserved as the compact full-portability projection:
+
+$$
+\boxed{\Sigma=\mathbf 1_{\Delta\cap\Omega\cap\Phi\cap\Xi}}
+$$
+
+The glyphs name the characteristic map and its four regions, not unexplained free variables. At instance z, Σ(z)=1 exactly when z belongs to all four regions. This is an ideal mathematical predicate, not a promise of a total computable decision procedure. A structural check estimates a weaker property. An evaluator returns a verified positive only when it possesses adequate evidence for membership; failure to establish membership is not proof of non-membership.
+
+### 3.5 Discovery and selection
+
+The closure predicate evaluates a proposed package; it is not a discovery algorithm. For frozen K and evidence H, define an admissible candidate set A(K,H) of packages satisfying typed input constraints and known protected requirements. A candidate-generation operation proposes elements of A, tests them against evidence and counterexamples, and revises them. Record candidate origin, assumptions, supported behaviour, residuals and computational cost.
+
+If K licenses a comparison, retain candidates that improve a demonstrated criterion without violating protected requirements; otherwise keep incomparable or nondominated candidates. Candidate generation, evidence admission, semantic validation and selection are distinct operations. No universal search space, total objective, complete candidate generator or proof decision procedure is assumed. Define mathematical discovery algorithms for particular classes and test their coverage before making wider claims.
+
+## 4. Inputs, outputs and execution contract
+
+### 4.1 Inputs
+
+- Target identity and description, purpose, required behaviour, and requested claim/output scope.
+- Available evidence and existing mathematics, including explicit version/basis for current claims; source provenance.
+- Candidate packages or a bounded generation domain where available; typed symbols, constraints, assumptions and obligations.
+- Intended environment, admissible primitives and observable equivalence criteria; computation budget or termination constraints.
+
+Incomplete input permits a partial result with explicit missing information; it never licenses invented definitions or proof.
+
+### 4.2 Output
+
+Return the target and claim basis, actual equations/relations/state or algorithm, recursively expanded load-bearing definitions, candidate provenance, typed external primitives, obligation/evidence ledger, counterexamples, unresolved residuals, and result scope. For executable claims include the realizer identity, actual environment and execution/equivalence witnesses. Distinguish the ideal predicate, observed evidence and structural checks.
+
+Supported projections: full reconstructive package by default for a portability request; focused mathematical subobject for a narrow request; equation-only display when explicitly requested. The compact Σ equation is appropriate for displaying SMTM itself; display the target's own actual equation when another target is requested. Do not substitute 1, 1=1, a tool name or a colour label for the required mathematical structure. A compact projection never establishes reconstructive completeness by itself.
+
+### 4.3 Execution boundary
+
+Ordinary ChatGPT can supply semantic research, candidate generation and interpretation. Standard-library Python can evaluate precisely represented bounded contracts, calculate results, check declared dependencies and execute supported verification routines. These boundaries describe current capabilities, not permanent impossibility. A host that does not load or invoke this tool cannot be forced to recognize a phrase by its Python file. Fresh execution assumes the explicitly declared runtime and inputs, not a literal machine without an interpreter.
+
+## 5. Methodology and algorithm
+
+1. Freeze target and success contract; separate existing mathematical recovery from new formalization. Use GOAL or Architect when their expertise is useful, without mandatory invocation.
+2. Discover candidate types, variables, relations, constraints, transformations and observations from evidence. Form competing representations when the target is underdetermined.
+3. Formalize each candidate: declare signatures, roots, definitions, dependencies, assumptions, primitives and kind-specific obligations. Expand the reachable dependency graph; identify missing definitions, cycles and coverage gaps.
+4. Verify mathematical interpretation, consistency and claim-relevant proofs or counterexamples. For executable claims actually instantiate the realizer, check its providers and execute scoped behavioural comparisons.
+5. Compare surviving alternatives against K, distinguish evidence classes and record unresolved obligations. Iterate when a material correction or discriminator is available and the declared resource budget permits.
+6. Project the selected verified mathematics and residual frontier at the requested level. Preserve provenance and the conditions for reentry.
+
+For finite graph closure, stop when the worklist is empty. Discovery or proof search may be unbounded in general; impose a declared stopping condition and return OPEN or relative progress if exhausted. Termination of structural graph traversal does not prove termination of mathematical discovery.
+
+## 6. Implementation and dependencies
+
+### 6.1 Responsibility architecture
+
+Use one substantive specification, one independently callable Python module and one dedicated test module when implemented. Internally distinguish discovery, formalization, verification and presentation; these are functions/responsibilities rather than separate files, controllers or services. The same typed package supplies deterministic views; do not maintain two independently authoritative mathematical representations. Source histories and shared research stay with their respective owners.
+
+[Tools/show_me_the_math.py](../Tools/show_me_the_math.py) is the current predecessor reference candidate, not a certified realization of this specification. It exposes load_bearing_closure, assess and show_me_the_math, uses standard-library Python and has no Core or other tool imports. It computes declared graph reachability and structural field checks; it does not autonomously discover equations, establish root completeness, validate definitions, inspect actual provider flags, or execute the equivalence tests named in the package. Its legacy GREEN/complete values refer only to structural checks and must not be consumed as verified mathematics or portable equivalence. Its default Python 3.12 requirement differs from the repository's 3.10+ target; resolve and test before qualification.
+
+### 6.2 Replacement design
+
+Separate structural admission and evidence-qualified verification in the result contract. Implement schema validation, finite dependency diagnostics and actual bounded verification before exposing any certification result. Represent claims that have no evaluator as OPEN; do not silently promote them. Permit host-assisted candidate generation and optional specialized search/proof procedures while preserving a standalone computational core. Support Python 3.10+ unless a demonstrated requirement justifies a different target. Do not run untrusted supplied programs without an authorized execution boundary.
+
+Keep tool-specific functionality within the module. A shared graph primitive may be admitted to Core only after comparing actual consumers (including Architect) for identical semantics, independent verification and a demonstrable benefit. No controller, external API, network access, automatic GitHub workflow or extra module is required by this specification. The ordinary-runtime goal governs selection of implementation mechanisms.
+
+## 7. Verification, counterexamples and benchmarks
+
+### 7.1 Required qualification tests (not yet executed in this repository)
+
+Create the dedicated test module Tests/test_show_me_the_math.py when implementing the replacement. Verify:
+
+- Finite graph reachability against an independent oracle; transitive/dangling dependencies, duplicate edges, self-loops, deep graphs, empty and incomplete roots, invalid types and missing definitions.
+- Semantically invalid definitions despite graph closure, justified recursive definitions versus unjustified cycles, inconsistent assumptions, unknown kinds, unverified obligations and invalid non-applicability witnesses.
+- Fabricated provider flags, absent or wrong realizers, failed initialization, missing or named-but-unexecuted equivalence checks, failing behavioural comparison, and empirical evidence misrepresented as universal proof.
+- Currentness and provenance conflict, deterministic projection, equation-only output versus full package, no hidden context or repository dependency, and compatible Python versions.
+- Candidate generation and selection on a bounded domain with known answers, counterexample-driven refinement, incomplete evidence, budget exhaustion, incomparable alternatives and repeatable results.
+- Self-application and fresh-environment execution; representative PD, GOAL, Architect and MultiObject targets with separately defined protected observations and negative controls.
+
+For each test identify the exact claim, input, oracle, actual result and scope. Benchmark graph size and reachable density, verification workload, candidate count, memory and time; do not invent numerical acceptance thresholds before a baseline and task budget exist.
+
+### 7.2 Historical evidence and known failure modes
+
+Take-5 reported successful fresh-environment execution of its single portable module and hidden-dependency negative tests, with historical validation runs 36256766753 and 36256766706 (see recovery anchor). Those witnesses concern the predecessor and do not establish semantic completeness or qualification of Personal-Tools v2. The previous self-package uses declared evidence fields; a successful structural self-assessment cannot independently prove the contract it describes.
+
+The campaign and subsequent MT audit distinguish a validated plan from an executed semantic tool, traversal from execution, a portable self-test from a campaign-specific run, a written report from a report derived from actual runtime output, a commit from validated runtime evidence, and relative artifact completion from execution truth. Preserve these distinctions in results rather than require the predecessor's campaign machinery.
+
+The legacy System Center records multiple historical generations and seven definition-level closures. Its generated view is not a source of mathematical authority and does not establish runtime availability, evidence completeness or global maximality. The Goal display run and Sigma/router recovery are examples of projection and target-identity discrimination; they are not proofs of a universal discovery algorithm.
+
+No new runtime test, performance benchmark, formal proof of discovery completeness or release qualification is asserted by this document.
+
+## 8. Alternative designs, limitations and open questions
+
+Compare these approaches on identical target contracts:
+
+- Structural checking: inexpensive, deterministic and independently useful, but insufficient for mathematical discovery or certification.
+- Typed symbolic representation with executable or proof-backed obligations: makes definitions and witnesses explicit; requires a justified representation, evaluator and coverage discipline.
+- Bounded candidate search with counterexamples: useful where the search domain and test oracle can be formalized; limited by the search basis and budget.
+- Host-assisted mathematical research plus independently executable verification: supports open-ended targets now; its host-dependent steps remain distinct from executable computation.
+
+The proposed greenfield architecture is the last approach with progressively formalized discovery and verification, not a claim that host reasoning is inherently necessary. Use the simplest effective representation for each target. The predecessor CTIR and typed functional-system IR are alternatives and research evidence; adopting either requires a demonstrated preservation/efficiency gain. A canonical semantic source with deterministic projections is preferred over independent duplicate authorities.
+
+Open research: root and obligation completeness; semantic validation for arbitrary representations; admissible recursive definitions; proof and counterexample generation; candidate-space construction and termination; protected equivalence for partial, stochastic or interactive behaviour; sound evidence admission; and the limits of general automated formalization. Distinguish a counterexample or impossibility theorem with stated assumptions from a missing implementation or unresolved research question.
+
+## 9. Research and references
+
+The following immutable source revisions preserve the original mathematics, historical records and architecture alternatives. The relevant findings are synthesized in the sections above; complete historical campaign content and the mathematical specifications of other tools remain at their original owners. No historical source is deleted or retired by this revision.
+
+- [Recovery anchor and appended portability/self-hosting audits](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/integration/CURRENT_SHOW_ME_THE_MATH.md): §§2–5: exact-use closure, compact display, external host boundary.
+- [Portable mathematical object contract](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/architecture/PORTABLE_MATHEMATICAL_OBJECT_CONTRACT_001_2026-09-26.md): §§3–4: generic carrier and kind-indexed obligations.
+- [Mathematical colouring](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/integration/CURRENT_MATHEMATICAL_COLORING.md): §§2–4: exact-use evidence, identity/currentness and fail-closed presentation; shared historical renderer not imported.
+- [Full tool mathematical identity contract](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md): §3: predecessor tool-specific package specialization, not a mandatory new architecture.
+- [Goal/problem/solution display run](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/artifacts/show-math/GOAL_PROBLEM_SOLUTION_RUN_001_2026-09-26.md): §4: equation-only projection and display-versus-portability distinction.
+- [Sigma/router recovery](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/artifacts/show-math/SIGMA_ROUTER_EQUATION_RECOVERY_001_2026-09-27.md): §7: example of distinguishing similar symbols and recovering a target equation without promoting unrelated candidates.
+- [Full-system campaign](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/artifacts/full-system-campaign/FULL_SYSTEM_SHOW_ME_THE_MATH_CAMPAIGN_REPORT_001_2026-09-26.md): §7: separation of configured, host-bound and native evidence.
+- [Campaign audit](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/artifacts/full-system-campaign/MT_AUDIT_PRIOR_CAMPAIGN_SUMMARY_003_2026-09-26.md): §7: plan, execution, report and runtime witness distinctions.
+- [Legacy campaign audit copy](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/System-Wide%20Experiments/System%20Campaigns%20and%20Audits/Take-5%20Campaign%20Records/artifacts/Take-5%20Full%20System%20Campaign/MT_AUDIT_PRIOR_CAMPAIGN_SUMMARY_003_2026-09-26.md): Content identical to Take-5 audit at the reviewed heads; provenance retained, no second authority.
+- [Consolidated execution records](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Tool%20and%20System%20Research/ImprovementCore/runs/Show%20Me%20the%20Math%20ImprovementCore%20Execution%20Records%20v1.md): §7: five original reports/reconciliation records; historical claims retained at source.
+- [Consolidated System Center mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md): §§3,7: three historical generations, recursion, residuals and examples of other tools; not the generic tool definition.
+- [System Center 003](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/SHOW_ME_THE_MATH_SYSTEM_CENTER_003_2026-09-26.md): §7: generated, non-authoritative CTIR view; seven definition closures do not establish runtime closure.
+- [Role Core IR 001](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/ROLE_CORE_CANONICAL_TRANSLATION_IR_001_2026-09-26.md): Historical design superseded by 002; preserve original provenance.
+- [Role Core IR 002](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/ROLE_CORE_CANONICAL_TRANSLATION_IR_002_2026-09-26.md): §§3,6: one canonical semantic representation and deterministic projections; candidate, not adopted universal IR.
+- [Typed functional system IR candidate](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/TYPED_FUNCTIONAL_SYSTEM_IR_CANDIDATE_001_2026-09-26.md): §8: alternative typed algebra and compilation architecture; not a dependency.
+- [Recovered PD/Sigma pair](https://github.com/thytabakman-jpg/Reaserch/blob/53c7582d70da655665c22519f0d83b83e728a8f0/Shared%20Tool%20System/Mathematics%20and%20Capabilities/Core%20System%20Mathematics/architecture-v2/RECOVERED_MATH_PAIR_CHEAP36_SIGMA_001_2026-09-27.md): §3: characteristic equation; PD mathematics remains owned by PD.
+
+- [Predecessor portable Python implementation](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/runtime/show_me_the_math_portable.py): source blob f61c0930f2af984aad1352ae6df7f57af01edcaf.
+- [Predecessor self-hosting regression](https://github.com/thytabakman-jpg/Take-5/blob/c6ad461d1e0ca51a495d7e6aea7d19cc37d61c6a/tests/test_show_me_the_math_self_hosting.py): historical execution evidence.
+- [Personal-Tools specification v1](https://github.com/thytabakman-jpg/Personal-Tools/blob/f5645ba6a3d957a1b944bf9dc72bf86dc9cc8ebc/Documentation/Show%20Me%20The%20Math%20Specification%20v1.md): prior greenfield specification, preserved in Git history.
+- [PD specification](PD%20Specification%20v1.md), [Goal specification](Goal%20Specification%20v1.md), [Architect specification](Architect%20Specification%20v1.md), [Multi-Object specification](Multi-Object%20Specification%20v1.md): separate target definitions and optional collaborators.
+- [Core](Core.md) and [Tool Documentation Standard](Tool%20Documentation%20Standard%20v1.md): responsibility and admission standards.
