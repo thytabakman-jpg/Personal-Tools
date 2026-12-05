@@ -1,19 +1,46 @@
 # Governing specification: Documentation/Tool Specifications/Raise the Ceiling Specification.md
 # Executable responsibility map (logical sections; source order may differ):
 # 1. Module identity: Docstring
-# 2. Imports and dependencies: Standard library Fraction and Mapping
-# 3. Constants and configuration: Explicit frame and protections
-# 4. Types and data structures: Candidate mappings and exact rational vectors
+# 2. Imports and dependencies: Standard library Fraction, Mapping and dataclasses
+# 3. Constants and configuration: Explicit comparison basis, continuation admission and protections
+# 4. Types and data structures: ComparisonBasis, candidate mappings and exact rational vectors
 # 5. Input admission and normalization: _vector and run_raise_the_ceiling
 # 6. Mathematical primitives: strict_dominates
 # 7. Derived operations and algorithms: Finite nondominated frontier
 # 8. Execution and orchestration: run_raise_the_ceiling
 # 9. Result construction and validation: Typed candidate dispositions and result dictionary
-# 10. Public interfaces: strict_dominates, run_raise_the_ceiling
+# 10. Public interfaces: ComparisonBasis, strict_dominates, run_raise_the_ceiling
 
 """Bounded same-frame strict successor and Pareto frontier evaluation."""
+from dataclasses import dataclass, fields
 from fractions import Fraction
 from collections.abc import Mapping
+
+@dataclass(frozen=True)
+class ComparisonBasis:
+    """Identity of the declared comparison coordinates, not their proof."""
+
+    contract: str
+    evidence: str
+    jobs: str
+    population: str
+    continuations: str
+    protected_observations: str
+
+
+def _valid_id(value):
+    return type(value) is str and bool(value.strip())
+
+
+def _continuation_admission(evidence):
+    if not isinstance(evidence, Mapping):
+        raise ValueError("CONTINUATION_ADMISSION_MAPPING_REQUIRED")
+    verdicts = dict(evidence)
+    if any(not _valid_id(key) or (value is not None and type(value) is not bool)
+           for key, value in verdicts.items()):
+        raise ValueError("INVALID_CONTINUATION_ADMISSION")
+    return verdicts
+
 
 def _vector(values):
     result = tuple(Fraction(v) if type(v) in (int, str, Fraction) else
@@ -31,24 +58,49 @@ def strict_dominates(left, right):
         raise ValueError("OBJECTIVE_DIMENSION_MISMATCH")
     return all(x >= y for x, y in zip(a, b)) and any(x > y for x, y in zip(a, b))
 
-def run_raise_the_ceiling(*, frame, baseline, protections, candidates):
-    if not isinstance(frame, str) or not frame:
+def run_raise_the_ceiling(*, frame, baseline, protections, candidates,
+                          continuation_admission=None):
+    """Compare finite successors on a shared basis and declared admissibility.
+
+    A structured basis requires explicit supplied tri-state admission evidence;
+    its absence cannot silently license a candidate. An opaque legacy frame
+    may opt in; otherwise only its prior bounded comparison is performed.
+    """
+    structured = type(frame) is ComparisonBasis
+    if structured:
+        if any(not _valid_id(getattr(frame, coordinate.name)) for coordinate in fields(frame)):
+            raise ValueError("COMPARISON_BASIS_COORDINATE_REQUIRED")
+    elif not isinstance(frame, str) or not frame:
         raise ValueError("FRAME_REQUIRED")
+    gated = structured or continuation_admission is not None
+    licenses = {} if continuation_admission is None else _continuation_admission(continuation_admission)
     base = _vector(baseline)
     required = frozenset(protections)
     accepted, rejected, unresolved = {}, {}, {}
     seen = set()
+    generated, licensed = [], []
     for candidate in candidates:
         key = candidate["id"]
         if not isinstance(key, str) or not key or key in seen:
             raise ValueError("UNIQUE_CANDIDATE_ID_REQUIRED")
         seen.add(key)
+        generated.append(key)
         if candidate.get("frame") is None:
             unresolved[key] = "FRAME_UNKNOWN"
             continue
-        if candidate["frame"] != frame:
+        candidate_frame = candidate["frame"]
+        if (structured and type(candidate_frame) is not ComparisonBasis) or candidate_frame != frame:
             rejected[key] = "FRAME_DRIFT"
             continue
+        if gated:
+            license_verdict = licenses.get(key)
+            if license_verdict is False:
+                rejected[key] = "CONTINUATION_NOT_ADMITTED"
+                continue
+            if license_verdict is not True:
+                unresolved[key] = "CONTINUATION_ADMISSION_OPEN"
+                continue
+            licensed.append(key)
         if candidate.get("objectives") is None:
             unresolved[key] = "OBJECTIVES_UNKNOWN"
             continue
@@ -72,5 +124,7 @@ def run_raise_the_ceiling(*, frame, baseline, protections, candidates):
                                 for other in accepted.values()))
     return {"status": "GAIN" if frontier else "OPEN" if unresolved else "NO_GAIN_IN_SUPPLIED_SET",
             "frontier": frontier, "admissible": tuple(accepted),
+            "generated_candidates": tuple(generated),
+            "licensed_continuations": tuple(licensed) if gated else None,
             "rejected": rejected, "unresolved": unresolved,
             "global_maximality": "OPEN"}

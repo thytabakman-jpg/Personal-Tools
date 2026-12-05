@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.7 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -619,6 +619,12 @@ Permitted grounds include:
 When two results strengthen different incomparable dimensions, preserve both as
 admissible ceiling branches rather than inventing a total ordering.
 
+### Finite comparison with declared admission
+
+A comparison basis can name six distinct coordinates: contract, evidence, jobs, population, allowed continuations, and protected observations. Equality of a structured basis requires every coordinate to match. Matching declared identifiers does not establish the truth or adequacy of the underlying evidence or the equivalence of separately named bases.
+
+Being generated is not being admissible. With explicit admission, a generated row proceeds to objective and protection checks only if it matches the basis and has a positive continuation verdict. A negative verdict rejects the row; missing or indeterminate admission leaves it open. The strict Pareto frontier is taken over those rows that also preserve the protections and strictly improve the baseline. Generated rows can describe search effort but cannot gain or dominate merely by appearing in the input. A finite frontier does not certify global maximality.
+
 ## 6. Mathematical justification
 
 Pareto strict dominance is irreflexive and transitive on equal-dimensional vectors. Removing dominated candidates from a finite set retains all maximal elements, including distinct candidates with equal objective vectors. A protection failure excludes a candidate regardless of gain. These are conditional results over the admitted finite frame; the semantic validity and completeness of measures and evidence require independent witnesses.
@@ -838,13 +844,13 @@ No local module dependency. Python standard library only. Candidate generation, 
 
 ## 10. Implementation correspondence
 
-[raise_the_ceiling.py](../../Tools/raise_the_ceiling.py) implements strict_dominates and run_raise_the_ceiling. The code maps the finite successor and nondominated-frontier equations to exact comparisons and per-candidate dispositions. It does not validate the truth of a supplied preservation verdict or discover the objective vector.
+[raise_the_ceiling.py](../../Tools/raise_the_ceiling.py) implements strict_dominates and run_raise_the_ceiling. The code maps the finite successor and nondominated-frontier equations to exact comparisons and per-candidate dispositions. It does not validate the truth of a supplied preservation verdict or discover the objective vector. `ComparisonBasis` activates the explicit continuation gate; an opaque string frame can opt in with `continuation_admission` and otherwise retains the earlier bounded path. The gate accepts a candidate-ID mapping of True, False or None, evaluated after the basis match and before scoring. `generated_candidates` enumerates supplied row IDs; `licensed_continuations` contains those with a positive same-basis verdict (None when the gate was not applied), independently from strict gain or protected behaviour. These are supplied verdicts, not runtime certification of a generator or its authority.
 
 ## 11. Verification and evidence
 
 **Bounded execution receipt (CPython 3.13.5).** Both existing frontier tests passed. The cross-tool test uses a verified repair check and before/after coverage counts to identify a strict same-frame gain. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
-[test_raise_the_ceiling.py](../../Tests/test_raise_the_ceiling.py) supplies tests for strict gains, incomparable frontier members, protection failure, missing evidence and frame drift. Tests are supplied; execution and real-task qualification are not yet recorded. Independent oracle, adaptive recurrence and historical protected-behaviour equivalence remain OPEN.
+[test_raise_the_ceiling.py](../../Tests/test_raise_the_ceiling.py) supplies tests for strict gains, incomparable frontier members, protection failure, missing evidence and frame drift. The scoped tests distinguish all six kinds of basis drift, denied and missing admission, preservation failure and absence of strict gain. A finite skyline oracle compares admitted Pareto frontiers across combinations of continuation verdicts. Adaptive recurrence, full adequate evidence and historical protected-behaviour equivalence remain OPEN.
 
 ### Recovered candidate: RTC_ADAPTIVE_FRONTIER_SEARCH_V2_CANDIDATE_2026-09-23 — Required validation before promotion
 

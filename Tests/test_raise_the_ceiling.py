@@ -1,4 +1,7 @@
 import unittest
+from dataclasses import fields, replace
+from itertools import product
+from Tools.raise_the_ceiling import ComparisonBasis
 from Tools.raise_the_ceiling import run_raise_the_ceiling, strict_dominates
 
 class RaiseTheCeilingTests(unittest.TestCase):
@@ -20,3 +23,64 @@ class RaiseTheCeilingTests(unittest.TestCase):
         self.assertFalse(strict_dominates([1,1],[1,1]))
         r=run_raise_the_ceiling(frame="job",baseline=[1],protections=[],candidates=[])
         self.assertEqual(r["status"],"NO_GAIN_IN_SUPPLIED_SET")
+
+
+class ComparisonBasisTests(unittest.TestCase):
+    basis = ComparisonBasis("contract", "snapshot", "job", "scope", "routes", "output")
+
+    def run_rows(self, rows, verdicts=None):
+        return run_raise_the_ceiling(frame=self.basis, baseline=(0, 0),
+            protections=("accuracy",), candidates=rows, continuation_admission=verdicts)
+
+    def candidate(self, key, score, *, frame=None, protection=True):
+        return {"id": key, "frame": self.basis if frame is None else frame,
+                "objectives": score, "protection": {"accuracy": protection}}
+
+    def test_each_basis_coordinate_matters(self):
+        for c in fields(self.basis):
+            result = self.run_rows(
+                [self.candidate("x", (9, 9), frame=replace(self.basis, **{c.name: "changed"}))],
+                {"x": True})
+            self.assertEqual(result["rejected"], {"x": "FRAME_DRIFT"})
+            self.assertEqual(result["licensed_continuations"], ())
+
+    def test_generation_license_and_valid_improvements_are_separate(self):
+        rows = [self.candidate("good", (1, 1)), self.candidate("denied", (99, 99)),
+                self.candidate("unknown", object()), self.candidate("loses", (2, 2), protection=False),
+                self.candidate("no-gain", (0, 0))]
+        result = self.run_rows(rows, {"good": True, "denied": False, "loses": True, "no-gain": True})
+        self.assertEqual(result["generated_candidates"], ("good", "denied", "unknown", "loses", "no-gain"))
+        self.assertEqual(result["licensed_continuations"], ("good", "loses", "no-gain"))
+        self.assertEqual(result["frontier"], ("good",))
+        self.assertEqual(result["admissible"], ("good",))
+        self.assertEqual(result["unresolved"], {"unknown": "CONTINUATION_ADMISSION_OPEN"})
+        self.assertEqual(result["rejected"]["denied"], "CONTINUATION_NOT_ADMITTED")
+        self.assertEqual(result["rejected"]["loses"], "PROTECTION_FAILURE")
+
+    def test_structured_basis_cannot_silently_skip_gate(self):
+        result = self.run_rows([self.candidate("x", (9, 9))])
+        self.assertEqual(result["status"], "OPEN")
+        self.assertEqual(result["frontier"], ())
+        self.assertEqual(result["unresolved"], {"x": "CONTINUATION_ADMISSION_OPEN"})
+        with self.assertRaisesRegex(ValueError, "INVALID_CONTINUATION_ADMISSION"):
+            self.run_rows([], {"x": 1})
+
+    def test_skyline_matches_enumeration_of_sorted_admitted_points(self):
+        # Independent 2D skyline oracle: process descending x, keeping rows
+        # with maximal y for that x only when y exceeds every larger x group.
+        points = {"a": (4, 1), "b": (2, 4), "c": (2, 4), "d": (1, 3), "e": (1, 5)}
+        rows = [self.candidate(k, point) for k, point in points.items()]
+        for values in product((False, None, True), repeat=len(points)):
+            permits = dict(zip(points, values))
+            active = {k: c for k, c in points.items() if permits[k] is True}
+            highest = -1
+            expected = set()
+            for x in sorted({c[0] for c in active.values()}, reverse=True):
+                group = {k: y for k, (px, y) in active.items() if px == x}
+                limit = max(group.values())
+                if limit > highest:
+                    expected.update(k for k, y in group.items() if y == limit)
+                    highest = limit
+            actual = self.run_rows(rows, permits)
+            self.assertEqual(set(actual["frontier"]), expected, permits)
+            self.assertEqual(actual["global_maximality"], "OPEN")
