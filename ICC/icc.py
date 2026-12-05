@@ -69,12 +69,28 @@ def _text(x):
 def _key(arguments):
     if not isinstance(arguments, dict) or not all(_text(k) for k in arguments):
         raise ValueError("JSON_OBJECT_ARGUMENTS_REQUIRED")
+    def validate(value):
+        if value is None or type(value) in (str, bool, int, float):
+            return
+        if type(value) is list:
+            for item in value:
+                validate(item)
+        elif type(value) is dict and all(type(k) is str for k in value):
+            for item in value.values():
+                validate(item)
+        else:
+            raise ValueError("NON_JSON_ARGUMENT_VALUE")
+    validate(arguments)
     return json.dumps(arguments, sort_keys=True, allow_nan=False, separators=(",", ":"))
 
 
 def _advance(state, delta):
     if not isinstance(delta, Delta):
         raise ValueError("DELTA_REQUIRED")
+    if any(type(items) is not tuple for items in (delta.proved, delta.reopened, delta.findings)):
+        raise ValueError("DELTA_TUPLES_REQUIRED")
+    if any(type(pair) is not tuple or len(pair) != 2 for pair in (*delta.proved, *delta.reopened)):
+        raise ValueError("DELTA_PAIRS_REQUIRED")
     proved, reopened = dict(delta.proved), dict(delta.reopened)
     if (len(proved) != len(delta.proved) or len(reopened) != len(delta.reopened)
             or proved.keys() & reopened.keys()):
