@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.7 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.8 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -56,6 +56,11 @@ flowchart TD
     NAMP["Tools/name.py"]
     NAM -->|specifies| NAMP
     T -->|tests| NAMP
+    ICCS["ICC specification"]
+    ICCP["ICC/icc.py"]
+    ICCS -->|specifies| ICCP
+    S -->|governance| ICCS
+    T -->|tests| ICCP
     REP["Repair specification"]
     REPP["Tools/repair.py"]
     T["Tests: one module per implementation"]
@@ -97,7 +102,7 @@ flowchart TD
     REP -->|specifies future realization| REPP
 ```
 
-The diagram is a grouped overview. Section 4 resolves every individual file, including the twelve test modules and the repository configuration.
+The diagram is a grouped overview. Section 4 resolves every individual file, including the thirteen test modules and the repository configuration.
 
 ## 4. Complete file registry and primary connections
 
@@ -147,7 +152,11 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
 
-Inventory: 42 tracked files including this web (39 prior files plus Name specification, implementation and test). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+| [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface and qualification. |
+| [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
+| [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name and Architect for native composed cases; six tests passed. |
+
+Inventory: 45 tracked files including this web (42 prior files plus ICC specification, implementation and test). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -167,9 +176,10 @@ flowchart LR
     CON["consolidate.py: standalone"]
     NAM["name.py: standalone"]
     REP["repair.py: standalone"]
+    ICCP["icc.py: standalone controller"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Twelve focused test modules import their respective implementation modules; the existing integration module imports the nine pre-Name in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Thirteen focused test modules import their respective implementation modules; the existing integration module imports the nine pre-Name in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
@@ -179,7 +189,7 @@ All conceptual collaborations below are optional unless an operation-specific pr
 
 | Relationship | Meaning | Realization boundary |
 |---|---|---|
-| GOAL → Architect | GOAL supplies the governing target and success conditions against which Architect evaluates structure. | Documented conceptual composition; no direct Python import or integrated controller in this repository. |
+| GOAL → Architect | GOAL supplies the governing target and success conditions against which Architect evaluates structure. | Documented conceptual composition; no direct Python import; ICC is an optional host-bound coordinator, not a mandatory dependency. |
 | Architect → MultiObject | Architect provides static relationships and cycle analysis that can support multi-object analysis. | Cycle helper reuse exists; a general integrated architecture/interaction analysis is not established. |
 | PD → PDAudit | PDAudit extends PD's result with coverage and audit controls. | Direct call inside pd.py; full audit qualification remains open. |
 | PD ↔ MultiObject | MultiObject's intended joint/pair mathematics invokes the PD concept. | Specification-level relationship; current multiobject.py does not import pd.py. |
@@ -188,6 +198,8 @@ All conceptual collaborations below are optional unless an operation-specific pr
 | Architect ↔ SMTM | Both include dependency-graph reasoning, but over distinct contracts. | Possible common primitive for investigation; no existing shared implementation or established semantic equivalence. |
 
 The arrows in this table describe the stated relationship, not necessarily the runtime dependency direction in section 5. Host-provided semantic evidence, analyzers, providers and configured prerequisites are explicit execution boundaries, not missing local imports to silently invent.
+
+| ICC → available capabilities | Optional host-discovered execution and result consumption. | Runtime callable binding supplied by host, not a fixed import edge. |
 
 ## 7. Change-impact guide
 
