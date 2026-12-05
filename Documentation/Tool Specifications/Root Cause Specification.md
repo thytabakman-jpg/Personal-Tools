@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -554,9 +554,11 @@ The historical self-application proposes DR_K=(H,Mset,E,I,Comp,Caus,F,Fbar,ρ,Ro
 
 Contradiction elimination is sound relative to correct deterministic predictions and evidence. A missing prediction does not falsify a hypothesis. Observational agreement alone does not establish causal attribution; verdicts from intervention/counterfactual evidence and an explicit root criterion are independent inputs. The implementation cannot certify those inputs' truth. Post-repair disconfirmation changes the evidence frame and requires recomputation.
 
+For mutually competing hypotheses in a declared finite frame, agreement is not discrimination. If a reported test is licensed for attribution, its actual observed value must match the candidate's prediction and differ from a named rival's prediction, with both cited values bound to the reported test. A report of compensation or observation alone never enters the attribution witness set. Finding an attribution contrast for each declared rival narrows a specific answer on that frame only: the licence, validity of the experiment, predictions and completeness of the model family still require independent evidence. With no declared rival or an uncovered rival, this optional test cannot qualify the candidate.
+
 ## 7. Algorithms and complexity
 
-Freeze frame and evidence, compare each hypothesis against each admitted observation, separate mismatches and missing predictions, then classify causal and root-criterion evidence. For n hypotheses and m observations, expected O(nm) mapping lookups/equality comparisons and O(nm) worst-case output evidence storage. Hypothesis generation and causal inference costs are separate.
+Freeze frame and evidence, compare each hypothesis against each admitted observation, separate mismatches and missing predictions, then classify causal and root-criterion evidence. For n hypotheses and m observations, expected O(nm) mapping lookups/equality comparisons and O(nm) worst-case output evidence storage. Hypothesis generation and causal inference costs are separate. Optional witness checking takes O(w) expected map comparisons for w reports, then at most O(n²) candidate–rival checks; these counts exclude the cost of comparing values and storing the supplied receipts.
 
 ### Recovered source passage: Smaller-generator challenge
 
@@ -664,13 +666,13 @@ Containment scopes (SYSTEM/SUBSYSTEM/COMPONENT), relational scopes (INTERFACE/BO
 
 ## 10. Implementation correspondence
 
-[root_cause.py](../../Tools/root_cause.py) implements run_root_cause with contradiction and missing-prediction discrimination, causal/root gate and set-valued disposition. The general causal relation, model-family uncertainty and root criterion are not independently inferred by the code.
+[root_cause.py](../../Tools/root_cause.py) implements run_root_cause with contradiction and missing-prediction discrimination, causal/root gate and set-valued disposition. The general causal relation, model-family uncertainty and root criterion are not independently inferred by the code. The optional `contrast_witnesses` argument checks supplied `ContrastWitness` records on the exact (failure, contrast, recurrence, root criterion) frame, including a cited observation value and rival prediction. Each still-eligible candidate needs a matching licensed attribution contrast against every other declared hypothesis and at least one rival; this is in addition to the existing causal, criterion, and coverage checks. Binding and consistency can be checked; the authority and truth of the experiment cannot. Omitting the argument preserves the prior host-verdict mode, explicitly labelled in the output. No experiment, authority assignment, or repair is executed by this entry point.
 
 ## 11. Verification and evidence
 
 **Bounded execution receipt (CPython 3.13.5).** Both existing tests passed. The cross-tool test discriminates a deliberately omitted dependency-inventory row from a no-omission hypothesis on a known intervention fixture; no independent causal discovery is claimed. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
-[test_root_cause.py](../../Tests/test_root_cause.py) supplies tests for unique conditional root, observational agreement without causal evidence, live unknown rival, plural roots and incomplete domain. Tests supplied, not yet recorded as executed. Historical equivalence and actual intervention qualification remain OPEN.
+[test_root_cause.py](../../Tests/test_root_cause.py) supplies tests for unique conditional root, observational agreement without causal evidence, live unknown rival, plural roots and incomplete domain. The optional contrast tests include a compensating intervention, drift in the observation or diagnostic frame, identical predictions and an omitted rival. The finite witness gate is tested separately from execution validity. Historical equivalence and actual intervention qualification remain OPEN.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

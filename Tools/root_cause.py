@@ -3,30 +3,88 @@
 # 1. Module identity: Docstring
 # 2. Imports and dependencies: Standard library Mapping
 # 3. Constants and configuration: Explicit diagnostic frame
-# 4. Types and data structures: Hypothesis and observation mappings
+# 4. Types and data structures: Hypothesis, observation mappings and ContrastWitness
 # 5. Input admission and normalization: Frame and verdict validation
 # 6. Mathematical primitives: Prediction comparison
 # 7. Derived operations and algorithms: Survivor and root candidate calculation
 # 8. Execution and orchestration: run_root_cause
 # 9. Result construction and validation: Result dictionary and evidence dispositions
-# 10. Public interfaces: run_root_cause
+# 10. Public interfaces: ContrastWitness and run_root_cause
 
 """Bounded evidence-relative root discrimination; not autonomous causal inference."""
 from collections.abc import Mapping
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ContrastWitness:
+    """A supplied experimental claim, not an attestation that it was executed."""
+
+    frame: tuple[str, str, str, str]
+    hypothesis: str
+    rival: str
+    observation: str
+    observed: object
+    rival_prediction: object
+    role: str
+    evidence: str
+    licensed: bool | None = None
 
 def _tristate(value):
     if value is not None and type(value) is not bool:
         raise ValueError("TRISTATE_VERDICT_REQUIRED")
     return value
 
+
+def _contrast_results(frame, observations, predictions_by_id, witnesses):
+    matched, audit = set(), []
+    for w in witnesses:
+        if (type(w) is not ContrastWitness or type(w.frame) is not tuple or len(w.frame) != 4
+                or any(type(x) is not str or not x.strip() for x in (
+                    *w.frame, w.hypothesis, w.rival, w.observation, w.evidence, w.role))
+                or w.role not in {"ATTRIBUTION", "COMPENSATION", "OBSERVATION_ONLY"}):
+            raise ValueError("INVALID_CONTRAST_WITNESS")
+        licensed = _tristate(w.licensed)
+        h, r, k = w.hypothesis, w.rival, w.observation
+        if w.frame != frame:
+            disposition = "FRAME_DRIFT"
+        elif h == r or h not in predictions_by_id or r not in predictions_by_id:
+            disposition = "CONTRAST_OUTSIDE_HYPOTHESES"
+        elif w.role != "ATTRIBUTION":
+            disposition = "NONATTRIBUTION_EVIDENCE"
+        elif licensed is not True:
+            disposition = "UNLICENSED" if licensed is False else "LICENSE_OPEN"
+        elif k not in observations or k not in predictions_by_id[h] or k not in predictions_by_id[r]:
+            disposition = "MISSING_CONTRAST_PREDICTION_OR_OBSERVATION"
+        else:
+            actual, predicted, alternative = observations[k], predictions_by_id[h][k], predictions_by_id[r][k]
+            if w.observed != actual or w.rival_prediction != alternative:
+                disposition = "WITNESS_VALUES_DRIFTED"
+            elif predicted != actual or alternative == actual:
+                disposition = "DOES_NOT_DISCRIMINATE"
+            else:
+                disposition = "MATCHED_DECLARED_CONTRAST"
+                matched.add((h,r))
+        audit.append((w,disposition))
+    return matched, tuple(audit)
+
 def run_root_cause(*, failure, contrast, recurrence, root_criterion,
-                   observations, hypotheses, coverage=None):
+                   observations, hypotheses, coverage=None, contrast_witnesses=None):
+    """Evaluate finite hypotheses, optionally requiring witnessed rival contrasts.
+
+    Omit contrast_witnesses for the original host-verdict path. Supplying it
+    (even empty) requires a licensed, matching attribution contrast against
+    every other declared hypothesis. Global causal assurance stays open.
+    """
+    frame = (failure,contrast,recurrence,root_criterion)
     if any(not isinstance(x,str) or not x for x in
-           (failure, contrast, recurrence, root_criterion)):
+           frame):
         raise ValueError("EXPLICIT_DIAGNOSTIC_FRAME_REQUIRED")
     if not isinstance(observations, Mapping) or not observations:
         raise ValueError("ADMITTED_OBSERVATIONS_REQUIRED")
+    observations = dict(observations)
     _tristate(coverage)
+    predictions_by_id = {}
     surviving, qualified, rejected, unresolved, excluded = [], [], {}, {}, {}
     seen = set()
     for h in hypotheses:
@@ -37,6 +95,8 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
         predictions = h.get("predictions", {})
         if not isinstance(predictions,Mapping):
             raise ValueError("PREDICTION_MAPPING_REQUIRED")
+        predictions = dict(predictions)
+        predictions_by_id[key] = predictions
         causal = _tristate(h.get("causal"))
         root = _tristate(h.get("root"))
         mismatch = tuple(k for k,v in observations.items()
@@ -52,6 +112,19 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
             unresolved[key] = {"missing_predictions": missing, "causal":causal, "root":root}
         else:
             qualified.append(key)
+    audit = ()
+    if contrast_witnesses is not None:
+        matched, audit = _contrast_results(frame,observations,predictions_by_id,contrast_witnesses)
+        witnessed = []
+        for key in qualified:
+            rivals = tuple(other for other in predictions_by_id if other != key)
+            missing = tuple(other for other in rivals if (key,other) not in matched)
+            if missing or not rivals:
+                unresolved[key] = {"missing_licensed_contrasts": missing,
+                                   "no_declared_rival": not rivals}
+            else:
+                witnessed.append(key)
+        qualified = witnessed
     if len(qualified)>1:
         status = "PLURAL"
     elif len(qualified)==1 and len(surviving)==1 and coverage is True:
@@ -63,4 +136,6 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
     return {"status":status, "surviving":tuple(surviving),
             "qualified_roots":tuple(qualified), "contradicted":rejected,
             "excluded_from_roots":excluded, "unresolved":unresolved,
-            "hypothesis_coverage":coverage}
+            "hypothesis_coverage":coverage,
+            "contrast_basis":"HOST_VERDICTS_ONLY" if contrast_witnesses is None else "DECLARED_RIVAL_CONTRASTS",
+            "contrast_witnesses":audit, "causal_assurance":"OPEN"}
