@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -90,6 +90,14 @@ This package specializes the current
 
 GOAL is a governing-goal recovery operator. It does not manufacture goal
 candidates from arbitrary prose and it does not authorize object mutation.
+
+### Recovered historical model: GOAL_FULL_MATH_RECOVERY_002_2026-09-26 — 1. Recovered job
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_FULL_MATH_RECOVERY_002_2026-09-26.md), “1. Recovered job”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Recover the actual target and the exact success/completion condition for the current task independently of a proposed plan, preferred answer, downstream architecture, or tool sequence.
+
+GOAL does not own the support architecture for an already-typed goal. That is Goal Spine.
 
 ## 2. Success conditions and invariants
 
@@ -587,6 +595,111 @@ Obs_GOAL
  evidence>
 ```
 
+### Recovered historical model: GOAL_FULL_MATH_RECOVERY_002_2026-09-26 — 2. Historical goal contracts recovered from prior work
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_FULL_MATH_RECOVERY_002_2026-09-26.md), “2. Historical goal contracts recovered from prior work”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+#### G0 goal contract
+
+G0 = <T,C,P,Gamma>
+
+T = target.
+C = completion criteria.
+P = protected meaning/result.
+Gamma = reopening conditions.
+
+Interpretation:
+A goal is not just a sentence. It binds a target to completion criteria, protected meaning, and the conditions that reopen an apparent completion.
+
+#### FT task contract
+
+FT = <J*,O,M,C,Sigma>
+
+J* = user/governing goal.
+O = object set / target boundary.
+M = requested mode.
+C = completion gate.
+Sigma = supersession/reopening condition.
+
+Related distinctions recovered:
+
+Executed(a) != Advances_FT(a) != Completes_FT(S).
+
+A completed action is not automatically progress, and progress is not automatically completion.
+
+Typed effect candidate:
+
+TE(Delta) in {DIRECT, BLOCKER_REMOVAL, SUPPORT, META_ONLY, NONE}.
+
+The exact historical implementation of this effect classifier is not treated as current primitive GOAL mathematics unless the current job requires it.
+
+#### Historical unified success witness
+
+G* = <F,M,V,P,R,D,L,A>
+
+Success(G*) iff F and M and V and P and R and D and L and A.
+
+The eight letter expansions remain unrecovered from the available historical evidence.
+
+Therefore their conjunction is preserved, but no semantic names are invented for F,M,V,P,R,D,L,A.
+
+### Recovered historical model: GOAL_FULL_MATH_RECOVERY_002_2026-09-26 — 3. Current FullMath identity
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_FULL_MATH_RECOVERY_002_2026-09-26.md), “3. Current FullMath identity”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+For protected job J and basis K:
+
+FullMath_GOAL = <N_GOAL,W_GOAL,G_GOAL,P_GOAL,L_GOAL>.
+
+#### Native semantics N_GOAL
+
+Type:
+goal-recovery / completion-contract reconstruction relation with set-valued OPEN output when evidence underdetermines the goal.
+
+Input:
+
+Y = <X,S,J0,K,E,A,B>
+
+X = target/referent or candidate target.
+S = current reconciled state.
+J0 = supplied/requested objective language, possibly incomplete.
+K = representation/evidence/admission basis.
+E = admitted evidence.
+A = authority constraints.
+B = OPEN/BLOCKED/CONFLICT state.
+
+Output:
+
+GOAL_K(Y)
+=
+<GT,Succ,Inv,Scope,Auth,Reopen,Open,Witness>
+
+GT = versioned GoalTrace / recovered target identity.
+Succ = success/completion predicate.
+Inv = protected invariants.
+Scope = object/task boundary.
+Auth = authority/mutation boundary.
+Reopen = conditions that invalidate apparent completion.
+Open = unresolved goal coordinates/discriminators.
+Witness = evidence linking the reconstruction to request/state.
+
+Admissibility:
+- current referent/state sufficiently identified or explicitly plural;
+- evidence/provenance basis typed;
+- unresolved alternatives remain OPEN/plural;
+- no plan/tool is allowed to define the goal merely by being available.
+
+Protected observable:
+whether two candidate goal reconstructions change success, protected meaning, scope, authority, reopening, or justified continuation.
+
+#### Procedure-independence law
+
+For downstream procedures P1,P2 not constitutive of the target:
+
+GOAL_K(Y | P1) ~=_(goal,K) GOAL_K(Y | P2).
+
+A material procedure-dependent change is GOAL_LEAKAGE unless P1/P2 produce new admitted evidence that changes Y.
+
 ## 6. Mathematical justification
 
 For nonconstitutive procedures P1 and P2, goal recovery remains equivalent relative to the same admitted basis. A material change caused by method alone is goal leakage.
@@ -606,6 +719,30 @@ GOAL_K(Y | P1) ~=_(goal,K) GOAL_K(Y | P2).
 ```
 
 A material procedure-dependent change is GOAL_LEAKAGE unless new admitted evidence changes Y.
+
+### Recovered historical model: GOAL_FULL_MATH_RECOVERY_002_2026-09-26 — 6. Protected behavior/proof identity P_GOAL
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_FULL_MATH_RECOVERY_002_2026-09-26.md), “6. Protected behavior/proof identity P_GOAL”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Protected witnesses:
+G1 recover target before architecture/plan selection.
+G2 distinguish target from method.
+G3 distinguish success from milestone/executed action.
+G4 bind goal to current/versioned referent.
+G5 preserve protected meaning/invariants.
+G6 preserve authority boundaries.
+G7 preserve reopening/supersession conditions.
+G8 preserve unresolved goal ambiguity as OPEN/plural.
+G9 procedure choice does not silently rewrite the goal.
+G10 observer bootstrap follows ASSERT and is nonmutating.
+G11 material goal change invalidates dependent work.
+G12 one successful action does not imply Completes_FT.
+
+Closure:
+relative GOAL closure requires a typed target, completion predicate, protected invariants, scope, authority, reopen conditions, and no unresolved coordinate capable of changing the protected goal contract unless that coordinate is explicitly OPEN.
+
+Counterexample family:
+same requested words with different target identity/scope/completion/reopen conditions can require different continuations.
 
 ## 7. Algorithms and complexity
 
@@ -727,6 +864,18 @@ The following stronger claims remain OPEN:
 
 These OPEN coordinates do not change the native GOAL admission law. They prevent
 promotion to a stronger universal-autonomy or host-integration claim.
+
+### Recovered historical model: GOAL_FULL_MATH_RECOVERY_002_2026-09-26 — 8. Full reconstruction verdict
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_FULL_MATH_RECOVERY_002_2026-09-26.md), “8. Full reconstruction verdict”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Current GOAL semantic object is reconstructible under the Full Tool Mathematical Identity Contract.
+
+The historical G* symbol expansions are not recovered.
+
+Thus:
+CURRENT GOAL FULLMATH = RECOVERED RELATIVE TO DECLARED OPEN COORDINATES.
+ALL HISTORICAL GOAL NOTATION = NOT FULLY RECOVERED.
 
 ## 13. Sources and provenance
 
