@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.14 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.15 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -99,10 +99,10 @@ flowchart TD
     S -->|governance| CON
     S -->|governance| REP
     CON -->|specifies| CONP
-    REP -->|specifies future realization| REPP
+    REP -->|specifies| REPP
 ```
 
-The diagram is a grouped overview. Section 4 resolves every individual file, including the thirteen test modules and the repository configuration.
+The diagram is a grouped overview. Section 4 resolves every individual file, including all current test modules and the repository configuration. The overview is illustrative; the registry is the complete file inventory.
 
 ## 4. Complete file registry and primary connections
 
@@ -136,10 +136,10 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_raise_the_ceiling.py](../Tests/test_raise_the_ceiling.py) | Focused positive and negative contract cases | Tests raise_the_ceiling.py; scoped tests passed in the bounded bootstrap. |
 | [Documentation/Tool Specifications/Root Cause Specification.md](Tool%20Specifications/Root%20Cause%20Specification.md) | Evidence-relative causal discrimination contract | Specifies root_cause.py; references test_root_cause.py. |
 | [Tools/root_cause.py](../Tools/root_cause.py) | Evidence-relative causal discrimination bounded candidate | Standard library only; imported by test_root_cause.py. |
-| [Tests/test_root_cause.py](../Tests/test_root_cause.py) | Focused positive and negative contract cases | Tests root_cause.py; execution not yet recorded. |
+| [Tests/test_root_cause.py](../Tests/test_root_cause.py) | Focused positive and negative contract cases | Tests root_cause.py; included in the verified v1.10 suite. |
 | [Documentation/Tool Specifications/Integrity Specification.md](Tool%20Specifications/Integrity%20Specification.md) | Directional support certificates and dependent reachability contract | Specifies integrity.py; references test_integrity.py. |
 | [Tools/integrity.py](../Tools/integrity.py) | Directional support certificates and dependent reachability bounded candidate | Standard library only; imported by test_integrity.py. |
-| [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; execution not yet recorded. |
+| [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; included in the verified v1.10 suite. |
 | [Consolidate Specification.md](Tool%20Specifications/Consolidate%20Specification.md) | Redundancy removal, synthesis and preservation accounting | Specifies bounded consolidate.py; conceptual collaboration with Repair, Architect and Goal. |
 | [Tools/consolidate.py](../Tools/consolidate.py) | Bounded exact grouping and preservation mapping | Standard library only; tested by test_consolidate.py. |
 | [Tests/test_consolidate.py](../Tests/test_consolidate.py) | Bounded consolidation contract tests | Three tests passed in ordinary Python; broader semantic qualification OPEN. |
@@ -191,7 +191,10 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
 | [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name and Architect for native composed cases; six tests passed. |
 
-Inventory: 45 tracked files including this web (42 prior files plus ICC specification, implementation and test). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+| [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; no push trigger or runtime dependency. |
+| [Tests/test_name_shared.py](../Tests/test_name_shared.py) | Shared Name contract verification fixtures | Tests the Name implementation; no production dependency. |
+
+Inventory: 84 tracked files, including this web, at pinned main `e95363037c14054db932381eb6fc1ddfd7d60b9e`; eight directories are organizational groupings. The portable scope includes 51 Python files; the two PD/PDAudit Python files are tracked but excluded from that scope. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -214,7 +217,7 @@ flowchart LR
     ICCP["icc.py: standalone controller"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Thirteen focused test modules import their respective implementation modules; the existing integration module imports the nine pre-Name in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges detected again in the v1.10 scoped static source analysis; the deferred PD module is outside the current execution scope. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. The current portable inventory contains 27 test modules, including the dedicated integration, navigation composition and shared Name contract tests. PD/PDAudit's test module remains outside the portable scope. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
@@ -416,4 +419,4 @@ All eleven new independently callable tools are available in the verified v1.8 p
 
 ## Navigation recovery disposition
 
-The historical candidate rows above retain their original research context; this current disposition supersedes their OPEN placement for the bounded navigation and hierarchical closure jobs only. Compile Dependency's reference indexing, path checking and explicit mapped candidate repairs enter Knowledge Web Explorer; RecursiveCompiler's hierarchical closure enters Verify. General defect correction stays with Repair, structural judgment with Architect, optional coordination with ICC. Legacy renderer, inventory rewriting, cross-repository/code/configuration scanning, advanced parsing, typed semantic prerequisite recovery, cache rechecks and configured historical closure remain separate or OPEN. No new Core abstraction, production dependency or compulsory workflow. A change to Explorer affects its specification, implementation, focused test, navigation composition test, documentation index and this map; Verify changes affect its specification, implementation, focused and composition tests. All unrelated runtime modules remain unchanged. Root scope and portable distribution need refresh. Prior source is retained pending fidelity and dependency review. 156 candidate tests passed; persistent v1.9 retrieval and test execution verified. See [release receipt](README.md#personal-tools-v19-portable-release-receipt).
+The historical candidate rows above retain their original research context; this current disposition supersedes their OPEN placement for the bounded navigation and hierarchical closure jobs only. Compile Dependency's reference indexing, path checking and explicit mapped candidate repairs enter Knowledge Web Explorer; RecursiveCompiler's hierarchical closure enters Verify. General defect correction stays with Repair, structural judgment with Architect, optional coordination with ICC. Legacy renderer, inventory rewriting, cross-repository/code/configuration scanning, advanced parsing, typed semantic prerequisite recovery, cache rechecks and configured historical closure remain separate or OPEN. No new Core abstraction, production dependency or compulsory workflow. A change to Explorer affects its specification, implementation, focused test, navigation composition test, documentation index and this map; Verify changes affect its specification, implementation, focused and composition tests. All unrelated runtime modules remain unchanged. At the time of navigation recovery, root scope and portable distribution required refresh. That refresh was completed in v1.9 and superseded by verified v1.10. Prior source is retained pending fidelity and dependency review. 156 candidate tests passed in the v1.9 scope. See [release receipt](README.md#personal-tools-v19-portable-release-receipt).
