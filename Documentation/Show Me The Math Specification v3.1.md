@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 3 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+Version: 3.1 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
 
 ## Contents
 
@@ -216,7 +216,7 @@ For finite graph closure, stop when the worklist is empty. Discovery or proof se
 
 Use one substantive specification, one independently callable Python module and one dedicated test module when implemented. Internally distinguish discovery, formalization, verification and presentation; these are functions/responsibilities rather than separate files, controllers or services. The same typed package supplies deterministic views; do not maintain two independently authoritative mathematical representations. Source histories and shared research stay with their respective owners.
 
-[Tools/show_me_the_math.py](../Tools/show_me_the_math.py) is the current predecessor reference candidate, not a certified realization of this specification. It exposes load_bearing_closure, assess and show_me_the_math, uses standard-library Python and has no Core or other tool imports. It computes declared graph reachability and structural field checks; it does not autonomously discover equations, establish root completeness, validate definitions, inspect actual provider flags, or execute the equivalence tests named in the package. Its legacy GREEN/complete values refer only to structural checks and must not be consumed as verified mathematics or portable equivalence. Its default Python 3.12 requirement differs from the repository's 3.10+ target; resolve and test before qualification.
+[Tools/show_me_the_math.py](../Tools/show_me_the_math.py) is the current predecessor reference candidate, not a certified realization of this specification. It exposes load_bearing_closure, assess and show_me_the_math, uses standard-library Python and has no Core or other tool imports. Its legacy assessment computes declared graph reachability and structural field checks; it does not establish root completeness, validate definitions, independently check providers, or execute the equivalence tests named in the package. The separate bounded discovery API implements exact finite-domain mathematical search. The earlier GREEN/complete values referred only to structural checks. The updated legacy API reports STRUCTURAL_PASS or STRUCTURAL_FAIL, with structural_complete separate from complete (always false for this checker); surface_value returns None because the ideal characteristic membership is unverified. structural_surface_value exposes the legacy Boolean indicator. Its default Python 3.12 requirement differs from the repository's 3.10+ target; resolve and test before qualification.
 
 ### 6.2 Replacement design
 
@@ -224,11 +224,24 @@ Separate structural admission and evidence-qualified verification in the result 
 
 Keep tool-specific functionality within the module. A shared graph primitive may be admitted to Core only after comparing actual consumers (including Architect) for identical semantics, independent verification and a demonstrable benefit. No controller, external API, network access, automatic GitHub workflow or extra module is required by this specification. The ordinary-runtime goal governs selection of implementation mechanisms.
 
+### 6.3 Implemented bounded discovery API
+
+The module now supplies discovery independently of the legacy structural assessment:
+
+- discover_finite(candidates, domain, observations, evaluate, initial_contexts=(), max_proposals=None): finite integer-tuple candidate language, integer contexts and exact integer observations; trusted deterministic evaluator. Returns status, witness, remaining candidates, domain, admitted observations, counterexamples, proposal count and reason.
+- polynomial_candidates(max_degree, coefficients, max_candidates=100000): deterministic bounded integer polynomial grammar, ordered by sparsity, coefficient magnitude and tuple order. Coefficients include zero so lower-degree polynomials are represented. Count and storage guards reject oversized requests; the default is a resource policy, not a mathematical limit.
+- evaluate_polynomial: exact Horner evaluation; discover_polynomial combines the grammar and finite verifier.
+- minimax_query: selects the permitted query minimizing the largest exact-outcome bucket, with input-order tie-breaking; returns None when no query separates candidates.
+
+VERIFIED means agreement with all supplied observations covering the declared finite domain, not unrestricted mathematical equivalence, independent validation of the target observations or recovery of a unique mechanism. All equivalent surviving candidates are returned. OPEN represents missing observations or exhausted proposal budget; EXHAUSTED means no consistent candidate in the declared space. Malformed input or evaluator errors raise exceptions rather than being treated as disproof. Do not execute untrusted evaluators. Candidate generation is bounded; the proposal budget does not bound all filtering or evaluator cost. No automatic grammar expansion is implemented.
+
+The new discovery functions use standard-library Python 3.10-compatible syntax. The predecessor self-test retains its own 3.12 requirement. Neither API depends on GitHub or another tool at runtime.
+
 ## 7. Verification, counterexamples and benchmarks
 
 ### 7.1 Required qualification tests (not yet executed in this repository)
 
-Create the dedicated test module Tests/test_show_me_the_math.py when implementing the replacement. Verify:
+The dedicated test module Tests/test_show_me_the_math.py now covers the bounded discovery API. Remaining full qualification requires the following tests:
 
 - Finite graph reachability against an independent oracle; transitive/dangling dependencies, duplicate edges, self-loops, deep graphs, empty and incomplete roots, invalid types and missing definitions.
 - Semantically invalid definitions despite graph closure, justified recursive definitions versus unjustified cycles, inconsistent assumptions, unknown kinds, unverified obligations and invalid non-applicability witnesses.
@@ -247,7 +260,7 @@ The campaign and subsequent MT audit distinguish a validated plan from an execut
 
 The legacy System Center records multiple historical generations and seven definition-level closures. Its generated view is not a source of mathematical authority and does not establish runtime availability, evidence completeness or global maximality. The Goal display run and Sigma/router recovery are examples of projection and target-identity discrimination; they are not proofs of a universal discovery algorithm.
 
-No new runtime test, performance benchmark, formal proof of discovery completeness or release qualification is asserted by this document.
+No full runtime qualification, performance benchmark, formal proof of unrestricted discovery completeness or release qualification is asserted by this document.
 
 ### 7.3 Bounded mathematical discovery experiment
 
@@ -274,6 +287,10 @@ Observed results:
 | Target x²+1, zero proposal budget | OPEN |
 
 Distinct quadratic polynomials cannot agree at three distinct points unless their difference is the zero polynomial; this explains identifiability of coefficients in the experiment. The verifier nevertheless checks all seven declared points. No runtime benchmark or general discovery-completeness claim follows. Minimax query selection, proof generation, automatic grammar expansion and open-ended semantic recovery were not tested. Retain this experiment as a reproducible acceptance case for the next implementation, including an additional deliberately underdetermined one-point observation case.
+
+### 7.4 Implementation test evidence
+
+The five dedicated discovery tests passed in a local CPython 3.13.5 environment, running the identical new discovery-function source and test source separately from the unchanged predecessor body. They cover all 125 quadratic targets against an independent direct polynomial oracle, candidate exhaustion, zero proposal budget, partial observations, nonidentifiability, generic discovery, minimax selection, input validation and evaluator error propagation. The full combined module, legacy status changes, existing repository test suite, Python 3.10 compatibility and fresh-chat distribution have not been executed in this test environment; qualification remains OPEN. The bounded verification result does not certify full portability.
 
 ## 8. Alternative designs, limitations and open questions
 

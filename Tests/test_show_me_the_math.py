@@ -1,0 +1,65 @@
+import unittest
+from Tools import show_me_the_math as sm
+
+
+class DiscoveryTests(unittest.TestCase):
+    domain = tuple(range(-3, 4))
+    coeffs = tuple(range(-2, 3))
+
+    def discover(self, f, **kwargs):
+        return sm.discover_polynomial({x: f(x) for x in self.domain}, self.domain,
+                                      max_degree=2, coefficients=self.coeffs,
+                                      initial_contexts=(0,), **kwargs)
+
+    def test_all_125_targets_against_independent_polynomial_oracle(self):
+        from itertools import product
+        worst = 0
+        for a, b, c in product(self.coeffs, repeat=3):
+            r = self.discover(lambda x: a+b*x+c*x*x)
+            self.assertEqual((r.status, r.candidate), ('VERIFIED', (a,b,c)))
+            self.assertEqual(r.remaining, ((a,b,c),))
+            worst = max(worst, len(r.counterexamples))
+        self.assertLessEqual(worst, 2)
+
+    def test_outside_family_and_budget(self):
+        r = self.discover(lambda x: x**3)
+        self.assertEqual((r.status, r.remaining), ('EXHAUSTED', ()))
+        self.assertEqual(self.discover(lambda x: x*x+1, max_proposals=0).status, 'OPEN')
+
+    def test_partial_observations_and_nonidentifiability(self):
+        r = sm.discover_polynomial({0:1}, self.domain, max_degree=2, coefficients=self.coeffs)
+        self.assertEqual((r.status, len(r.remaining), r.candidate), ('OPEN', 25, None))
+        r = sm.discover_polynomial({0:1}, (0,), max_degree=2, coefficients=self.coeffs)
+        self.assertEqual((r.status, len(r.remaining)), ('VERIFIED', 25))
+        r = sm.discover_polynomial({0:99}, self.domain, max_degree=2, coefficients=self.coeffs)
+        self.assertEqual(r.status, 'EXHAUSTED')
+
+    def test_generic_and_minimax(self):
+        candidates = ((0,), (1,), (2,))
+        def evaluate(p, x): return p[0]*x
+        self.assertEqual(sm.minimax_query(candidates, (0,1,2), evaluate), (1,1))
+        self.assertIsNone(sm.minimax_query(candidates, (0,), evaluate))
+        r = sm.discover_finite(candidates, (0,1), {0:0,1:2}, evaluate)
+        self.assertEqual((r.status, r.candidate), ('VERIFIED', (2,)))
+
+    def test_validation_and_error_propagation(self):
+        for bad in ({False:1}, {0:True}, {7:1}):
+            with self.assertRaises(ValueError):
+                sm.discover_finite(((0,),), (0,), bad, sm.evaluate_polynomial)
+        with self.assertRaises(ValueError):
+            sm.discover_finite(((0,),), (), {}, sm.evaluate_polynomial)
+        with self.assertRaises(ValueError):
+            sm.polynomial_candidates(100, self.coeffs)
+        with self.assertRaises(ValueError):
+            sm.polynomial_candidates(2, self.coeffs, max_candidates=124)
+        with self.assertRaises(ValueError):
+            sm.discover_finite(((0,),), (0,), {0:0}, lambda p,x: False)
+        with self.assertRaises(RuntimeError):
+            def fail(p,x): raise RuntimeError('not evidence')
+            sm.discover_finite(((0,),), (0,), {0:0}, fail)
+        with self.assertRaises(ValueError):
+            self.discover(lambda x:x, max_proposals=-1)
+
+
+if __name__ == '__main__':
+    unittest.main()

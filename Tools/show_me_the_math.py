@@ -1,8 +1,9 @@
-"""Provisional predecessor reference for SHOW_ME_THE_MATH.
+"""Bounded mathematical discovery and predecessor structural diagnostics.
 
-Structural assessment only: GREEN does not independently prove mathematical
-validity, actual provider availability or protected equivalence.
-See Documentation/Show Me The Math Specification v3.md for the ideal design.
+The legacy assessment reports structural checks only, not mathematical validity,
+actual provider availability or protected equivalence. Discovery verification is
+limited to the explicit finite domain and trusted observations.
+See Documentation/Show Me The Math Specification v3.1.md for the ideal design.
 
 Standalone portable realization of SHOW_ME_THE_MATH.
 
@@ -67,7 +68,7 @@ NOT_APPLICABLE="NOT_APPLICABLE"
 
 @dataclass(frozen=True)
 class Assessment:
-    complete: bool
+    structural_complete: bool
     status: str
     missing_fields: tuple[str,...]
     unresolved_symbols: tuple[str,...]
@@ -76,8 +77,13 @@ class Assessment:
     realizer_errors: tuple[str,...]
     equivalence_errors: tuple[str,...]
 
+    @property
+    def complete(self)->bool:
+        """The legacy checker cannot establish full completion."""
+        return False
+
     def payload(self)->dict[str,Any]:
-        return asdict(self)
+        return {**asdict(self), "complete": self.complete}
 
 
 def _deps(package:Mapping[str,Any], symbol:str)->tuple[str,...]:
@@ -179,8 +185,8 @@ def assess(package:Mapping[str,Any], environment:Mapping[str,Any])->Assessment:
         or realizer_errors or equivalence_errors
     )
     return Assessment(
-        complete=complete,
-        status="GREEN" if complete else "RED",
+        structural_complete=complete,
+        status="STRUCTURAL_PASS" if complete else "STRUCTURAL_FAIL",
         missing_fields=tuple(sorted(missing)),
         unresolved_symbols=tuple(sorted(set(unresolved))),
         unavailable_primitives=tuple(sorted(set(unavailable))),
@@ -207,6 +213,7 @@ def surface_components(
     package:Mapping[str,Any],
     environment:Mapping[str,Any],
 )->dict[str,bool]:
+    # Legacy declaration checks only; not verified characteristic regions.
     assessment=assess(package,environment)
     definition_closed=not (
         assessment.missing_fields
@@ -224,8 +231,13 @@ def surface_components(
     }
 
 
-def surface_value(package:Mapping[str,Any], environment:Mapping[str,Any])->int:
+def structural_surface_value(package:Mapping[str,Any], environment:Mapping[str,Any])->int:
     return int(all(surface_components(package,environment).values()))
+
+
+def surface_value(package:Mapping[str,Any], environment:Mapping[str,Any])->None:
+    """Full characteristic membership cannot be decided by declarations alone."""
+    return None
 
 
 def show_me_the_math(package:Mapping[str,Any], environment:Mapping[str,Any])->dict[str,Any]:
@@ -233,6 +245,8 @@ def show_me_the_math(package:Mapping[str,Any], environment:Mapping[str,Any])->di
     return {
         "status":result.status,
         "complete":result.complete,
+        "structural_complete":result.structural_complete,
+        "verification_scope":"STRUCTURAL_DECLARATIONS_ONLY",
         "math":{
             "surface":SURFACE_EQUATION,
             "load_bearing_closure":"LB(P,X)=mu S.(Roots(P,X) union Union_{s in S} Dependencies_P(s))",
@@ -314,7 +328,7 @@ def self_assess()->Assessment:
 
 def _self_test()->int:
     result=self_assess()
-    if not result.complete:
+    if not result.structural_complete:
         print(json.dumps(result.payload(),indent=2,sort_keys=True))
         return 1
 
@@ -323,11 +337,167 @@ def _self_test()->int:
     defs["SHOW_ME_THE_MATH"]={"dependencies":["HIDDEN_UNKNOWN"]}
     broken["definitions"]=defs
     negative=assess(broken,SELF_ENVIRONMENT)
-    if negative.complete or "HIDDEN_UNKNOWN" not in negative.unresolved_symbols:
+    if negative.structural_complete or "HIDDEN_UNKNOWN" not in negative.unresolved_symbols:
         return 2
 
     print(json.dumps(show_me_the_math(SELF_PACKAGE,SELF_ENVIRONMENT),indent=2,sort_keys=True))
     return 0
+
+
+# Bounded discovery: exact integer observations and immutable integer tuples.
+@dataclass(frozen=True)
+class DiscoveryResult:
+    status: str
+    candidate: tuple[int, ...] | None
+    remaining: tuple[tuple[int, ...], ...]
+    domain: tuple[int, ...]
+    observed: tuple[tuple[int, int], ...]
+    counterexamples: tuple[tuple[int, int], ...]
+    proposals: int
+    reason: str
+
+
+def _integers(values, label):
+    if not isinstance(values, (tuple, list)) or any(type(v) is not int for v in values):
+        raise ValueError(f'{label}: expected a finite list or tuple of integers')
+    return tuple(dict.fromkeys(values))
+
+
+def _candidates(values):
+    if not isinstance(values, (tuple, list)):
+        raise ValueError('candidates: expected a finite list or tuple')
+    if any(not isinstance(p, tuple) or any(type(v) is not int for v in p) for p in values):
+        raise ValueError('candidates: expected integer tuples')
+    return tuple(dict.fromkeys(values))
+
+
+def _predict(evaluate, p, x):
+    y = evaluate(p, x)
+    if type(y) is not int:
+        raise ValueError('evaluation must return an exact integer')
+    return y
+
+
+def discover_finite(candidates, domain, observations, evaluate, *, initial_contexts=(), max_proposals=None):
+    """Find one finite-domain witness; never certify unseen observations.
+
+    The finite candidate language and ordered domain are explicit. The caller
+    supplies trusted exact observations and a trusted deterministic evaluator.
+    No supplied code strings are evaluated. VERIFIED means agreement with the
+    entire supplied finite domain, not recovery of a unique mechanism.
+    Invalid inputs and evaluator errors propagate rather than exclude candidates.
+    """
+    space = _candidates(candidates)
+    points = _integers(domain, 'domain')
+    if not points:
+        raise ValueError('domain must be nonempty')
+    if not callable(evaluate) or not isinstance(observations, Mapping):
+        raise ValueError('trusted evaluator and observation mapping required')
+    if any(type(x) is not int or type(y) is not int or x not in points
+           for x, y in observations.items()):
+        raise ValueError('observations must be exact integers within the domain')
+    initial = _integers(initial_contexts, 'initial_contexts')
+    if any(x not in observations for x in initial):
+        raise ValueError('initial contexts require observations')
+    if max_proposals is not None and (type(max_proposals) is not int or max_proposals < 0):
+        raise ValueError('max_proposals must be a nonnegative integer or None')
+    used = {x: observations[x] for x in initial}
+    counterexamples = []
+    proposals = 0
+
+    def result(status, reason, candidate=None):
+        return DiscoveryResult(status, candidate, space, points, tuple(used.items()),
+                               tuple(counterexamples), proposals, reason)
+
+    def filter_space(space, evidence):
+        return tuple(p for p in space if all(_predict(evaluate, p, x) == y
+                                             for x, y in evidence.items()))
+
+    space = filter_space(space, used)
+    # Incomplete observations can eliminate candidates but cannot verify the domain.
+    if any(x not in observations for x in points):
+        used.update(observations)
+        space = filter_space(space, used)
+        return result('OPEN' if space else 'EXHAUSTED',
+                      'MISSING_DOMAIN_OBSERVATIONS' if space else 'NO_CONSISTENT_CANDIDATE')
+    while space:
+        if max_proposals is not None and proposals >= max_proposals:
+            return result('OPEN', 'PROPOSAL_BUDGET_EXHAUSTED')
+        p = space[0]
+        proposals += 1
+        for x in points:
+            if _predict(evaluate, p, x) != observations[x]:
+                y = observations[x]
+                used[x] = y
+                counterexamples.append((x, y))
+                smaller = filter_space(space, {x: y})
+                if p in smaller:
+                    raise ValueError('inconsistent evaluator: counterexample did not reject candidate')
+                space = smaller
+                break
+        else:
+            used.update((x, observations[x]) for x in points)
+            space = filter_space(space, used)
+            if p not in space:
+                raise ValueError('inconsistent evaluator: verified candidate no longer agrees')
+            return result('VERIFIED', 'EXHAUSTIVE_FINITE_DOMAIN_AGREEMENT', p)
+    return result('EXHAUSTED', 'NO_CONSISTENT_CANDIDATE')
+
+
+def evaluate_polynomial(coefficients, x):
+    """Exact integer Horner evaluation; coefficient order is constant first."""
+    if type(x) is not int or not isinstance(coefficients, tuple) or any(type(c) is not int for c in coefficients):
+        raise ValueError('integer coefficient tuple and integer input required')
+    y = 0
+    for c in reversed(coefficients):
+        y = y * x + c
+    return y
+
+
+def polynomial_candidates(max_degree, coefficients, *, max_candidates=100_000):
+    """Generate a finite coefficient-box language, rejecting oversized requests."""
+    from itertools import product
+    if type(max_degree) is not int or max_degree < 0:
+        raise ValueError('max_degree must be a nonnegative integer')
+    if type(max_candidates) is not int or max_candidates < 1:
+        raise ValueError('max_candidates must be a positive integer')
+    coeffs = _integers(coefficients, 'coefficients')
+    if not coeffs or 0 not in coeffs:
+        raise ValueError('coefficient set must contain zero')
+    # Bound tuple width as well as candidate count, before exponentiation/allocation.
+    if max_degree + 1 > max_candidates or (len(coeffs) > 1 and
+            max_degree + 1 >= max_candidates.bit_length() and len(coeffs) >= 2):
+        raise ValueError('candidate budget exceeded')
+    count = len(coeffs) ** (max_degree + 1)
+    if count > max_candidates or count * (max_degree + 1) > max_candidates * 16:
+        raise ValueError('candidate budget exceeded')
+    return tuple(sorted(product(coeffs, repeat=max_degree + 1),
+                        key=lambda p: (sum(c != 0 for c in p), sum(map(abs, p)), p)))
+
+
+def discover_polynomial(observations, domain, *, max_degree, coefficients,
+                        initial_contexts=(), max_candidates=100_000, max_proposals=None):
+    """Discover a polynomial in a declared finite language and finite domain."""
+    candidates = polynomial_candidates(max_degree, coefficients, max_candidates=max_candidates)
+    return discover_finite(candidates, domain, observations, evaluate_polynomial,
+                           initial_contexts=initial_contexts, max_proposals=max_proposals)
+
+
+def minimax_query(candidates, queries, evaluate):
+    """Return (query, largest bucket); None if no query splits the space."""
+    from collections import Counter
+    space = _candidates(candidates)
+    points = _integers(queries, 'queries')
+    if not callable(evaluate):
+        raise ValueError('trusted evaluator required')
+    best = None
+    for x in points:
+        if len(space) < 2:
+            break
+        worst = max(Counter(_predict(evaluate, p, x) for p in space).values())
+        if worst < len(space) and (best is None or worst < best[1]):
+            best = (x, worst)
+    return best
 
 
 if __name__=="__main__":
