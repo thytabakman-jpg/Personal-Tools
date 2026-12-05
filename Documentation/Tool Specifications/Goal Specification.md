@@ -1330,6 +1330,18 @@ than a strict goal hierarchy.
 
 A recovered goal is an output, not an obligation to invoke Architect or a controller. Any admissible user/host/provider evidence may support recovery; any consumer may use the resulting contract. Goal does not select tools, prescribe methods, evaluate organization, certify achievement or own a subsequent execution. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
+<a id="reconciled-cross-stage-goal-control"></a>
+
+### Reconciled cross-stage goal control
+
+Keep TypeValidity separate from RecoverySupport: admissible shape is not evidence of the actual goal, and evidence of a candidate cannot silently redefine the typing rules. Candidate-generation completeness is a distinct independent obligation even when every expected ID in a declared frame is checked. The existing bounded inventory implementation does not supply that independent completeness certificate.
+
+Recovering a candidate and authorizing it as active are distinct. In the historical configured pipeline, Activate(Recover(x)) can preserve competing candidates before authorization; Recover(Activate(x)) can merely reconstruct the preselected state, hiding alternatives. Do not presume these operations commute. If a permitted activation remains plural, associate each active goal g with its own applicable support structure S_g; do not merge their spines without a separate equivalence or composition witness. Goal Spine is a distinct semantic responsibility.
+
+A candidate cross-stage carrier preserves the goal frontier, typed coordinates, authority, active goal(s), spine family, completion predicate, coverage, OPEN/conflict and provenance. Its identity trace retains bearer, target, interpretation, satisfaction relation, authority, provenance and version. Every downstream object refers to that same trace or an explicitly licensed successor trace, avoiding drift through locally valid handoffs. This is a candidate representation for optional composition, not a new tool, mandatory stage order or automatic activation.
+
+Recovery provenance: [transfer-026](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-026), [transfer-027](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-027), [transfer-028](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-028), [transfer-029](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-029), [transfer-030](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-030), [transfer-031](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-031). Existing finite inventory evidence: [bounded Goal implementation](https://github.com/thytabakman-jpg/Personal-Tools/commit/d31bd4395e5d7c3bac45b3e497d49506f83435b9). General generation coverage and cross-stage semantic qualification remain OPEN.
+
 ## 10. Implementation correspondence
 
 Local implementation: [Tools/goal.py](../../Tools/goal.py); shared constants: [Core/core.py](../../Core/core.py); local tests: [Tests/test_goal.py](../../Tests/test_goal.py).

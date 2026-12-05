@@ -625,6 +625,14 @@ A comparison basis can name six distinct coordinates: contract, evidence, jobs, 
 
 Being generated is not being admissible. With explicit admission, a generated row proceeds to objective and protection checks only if it matches the basis and has a positive continuation verdict. A negative verdict rejects the row; missing or indeterminate admission leaves it open. The strict Pareto frontier is taken over those rows that also preserve the protections and strictly improve the baseline. Generated rows can describe search effort but cannot gain or dominate merely by appearing in the input. A finite frontier does not certify global maximality.
 
+<a id="reconciled-continuation-basis-provenance"></a>
+
+### Continuation-basis recovery provenance
+
+The finite comparison above reconciles the historical six-coordinate basis B=(K,E,J,L,H,P), with semantic contract, environment/evidence, jobs, population, admitted continuations/interventions and protected observations. Index equivalence, specialization, maximality and genericity by this basis; a matching identifier is not semantic proof. For a candidate c, H_adm(c,K,E) is the licensed subset of H_gen(c,K,E), the generated/reachable continuation family. Behavioral equivalence concerns the admitted family; search-power comparison can examine the generated family separately. The bounded explicit admission gate realizes only declared verdict and identifier checks.
+
+Recovery provenance: [transfer-034](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-034), [transfer-035](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-035); [existing bounded implementation and tests](https://github.com/thytabakman-jpg/Personal-Tools/commit/395f33517a6e5e364340628bf651d7f9a559d82e). No historical maximality or specialization claim is promoted.
+
 ## 6. Mathematical justification
 
 Pareto strict dominance is irreflexive and transitive on equal-dimensional vectors. Removing dominated candidates from a finite set retains all maximal elements, including distinct candidates with equal objective vectors. A protection failure excludes a candidate regardless of gain. These are conditional results over the admitted finite frame; the semantic validity and completeness of measures and evidence require independent witnesses.

@@ -706,6 +706,16 @@ Investigate probabilistic predictions, causal identifiability, intervention and 
 - infinite-frontier fairness/termination;
 - whether a richer causal formalism is needed for cyclic generators.
 
+<a id="reconciled-diagnostic-ownership-and-holdouts"></a>
+
+### Reconciled diagnostic ownership and holdouts
+
+The historical ownership audit left causal-semantics authority, contrast selection, root-criterion selection and intervention execution truth OPEN_OWNER; model-family coverage, hypothesis-coverage certification, contrast-generation adequacy and root-criterion adequacy were ORPHAN_OWNER on that audit's represented basis. Missing attribution is not proof that an owner does not exist. Preserve OPEN_OWNER, ORPHAN_OWNER, CONFLICT_OWNER and SHARED_INTERFACE as distinct dispositions. These are historical findings, not a fresh census of current owners.
+
+The current contrast checks already separate compensation, observation, attribution and declared-rival coverage. For further qualification, compare rival causal roles on identical surviving observations; vary the causal model, contrast or root criterion while holding evidence fixed; test real compensating interventions where causal attribution is false; trace responsibility and provenance for every material input; challenge closure with an unresolved owner or discriminator; use independent holdouts before promotion. Test search exhaustion is not proof of discriminator nonexistence. Bounded test fairness, model-family licensing, observational/interventional equivalence, semantic adequacy and actual intervention truth remain OPEN. A successful repair and an executed historical audit are neither causal identification nor current deployment evidence.
+
+Recovery provenance: [transfer-021](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-021), [transfer-022](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-022), [transfer-023](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-023). Existing bounded contrast evidence: [implementation and tests](https://github.com/thytabakman-jpg/Personal-Tools/commit/f41da4a1b99b57eab46c06de0403240bf1306e39).
+
 ## 13. Sources and provenance
 
 Legacy [Diagnosis/Root Cause CTIR](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/portable-20/ctir/root-cause_CTIR_001_2026-09-26.json) (blob e5e5f2adc5e6c54f9b83f78f131d266abca56744) defines survival, causation and root selection separately, explicit contrast and model uncertainty. The finite deterministic evidence gate is a new specialization. Source retirement and full research recovery remain OPEN. [Documentation standard](../Tool%20Documentation%20Standard.md).
