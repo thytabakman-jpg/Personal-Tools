@@ -283,6 +283,18 @@ Coverage uncertainty yields OPEN. It does not make the classifier undefined.
 
 **Return to Generation 001.**
 
+<a id="recovered-completeness-and-resolution-boundaries"></a>
+
+### Recovered completeness and resolution boundaries
+
+Historical candidate refinement to the support model; independent semantic qualification and implementation remain OPEN. A complete route catalogue is not a complete obligation basis. Distinguish candidate coverage (every relevant object inspected) from obligation coverage (all required properties and relations represented). For a job J, the inspection universe may be extended from observed objects to Observed ∪ Expected_J, where an independently admitted expectation generator supplies required but uninstantiated objects. A missing expected object can therefore be detected even when no produced artifact is individually orphaned. The generator's coverage remains a separate obligation.
+
+Where delivery is required, define Consumers_J(x) and PropagatedTo_J(x,c). Complete propagation on the admitted consumer basis requires a PASS for every required consumer c; an unverified consumer basis leaves broader completeness OPEN. Receipt of a result is not itself proof of its support.
+
+Where J requires unique authoritative resolution, multiple valid paths are permissible if their resolutions are equivalent under J. Two supported incompatible resolutions constitute a conflict on that basis, not a mere path-count anomaly. Unknown equivalence remains OPEN. Require independent evidence of resolution equivalence and of the relevant path domain before claiming confluence.
+
+Recovery provenance: [transfer-036](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-036), [transfer-037](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-037), [transfer-038](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-038); the pinned entries preserve the original report, line ranges, and source blob. This integrates the distinct candidate semantics, not the historical OrphanScan runtime or a completeness certificate.
+
 ## 6. Mathematical justification
 
 Finite enumeration by ascending cardinality, excluding supersets of prior certificates, yields every inclusion-minimal adequate compatible family. Two routes can jointly cover obligations even when neither does alone. No adequate known family does not imply failure if an unknown route could matter or the domain is incomplete. Reachability computes the dependency cone relative to the admitted graph, not undiscovered edges.

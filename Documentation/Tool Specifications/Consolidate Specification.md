@@ -75,6 +75,14 @@ Candidate information preservation relation P_K(u,V) holds when the admitted tar
 
 **Bounded exact text certificate.** For source snapshot \(B\) and candidate snapshot \(A\), each supplied witness \((s,i,j,t,p,q)\) names admitted IDs and nonempty, in-range, half-open text intervals with \(B[s][i:j] = A[t][p:q]\). For each source, the source intervals must partition \([0,|B[s]|)\): each code point appears exactly once, including whitespace. An empty text has the empty partition, not evidence that an empty file's identity survived. A target interval can witness multiple source occurrences or a source can split across targets. This proves exact text coverage only. Equal text at a different authority, context, or relationship may still be an invalid migration. New target material is not adjudicated by this certificate.
 
+<a id="recovered-compact-representation-boundary"></a>
+
+### Recovered compact representation boundary
+
+A compact representation can be admitted for a protected job only if it preserves every required coordinate directly, or deterministically rehydrates every required coordinate from a pinned authoritative base before result-sensitive use. Otherwise it remains a non-authoritative summary. Exact reconstruction is evidence of textual identity, not evidence that semantic context, provenance, relationships or authority were preserved; those remain independently assessed. The exact-delta operation in [Repair](Repair%20Specification.md#7-algorithms-and-complexity) is a bounded reconstruction mechanism, not a general semantic certificate.
+
+Recovery provenance: [transfer-024](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-024); historical candidate, not native qualification.
+
 ## 6. Mathematical justification
 
 If u and v are equivalent under every protected context and all provenance and dependencies survive, replacing two representations by one preserves the declared information obligations. Counterexample: identical text with distinct referents, dates or authority may not be interchangeable. Partial overlap does not establish subsumption. A local gain does not prove global minimality or absence of unobserved loss. Formalize and challenge equivalence and decomposition witnesses further before native qualification.

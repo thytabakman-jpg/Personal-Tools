@@ -83,6 +83,14 @@ Freeze scope, decompose claims, identify load-bearing terms, detect equivocation
 
 **Exact delta candidate.** For text with admitted edits, write the source as unchanged runs alternating with old text spans. Copy each unchanged run exactly, replacing only the selected spans. Each edit starts at a zero-based Unicode code-point offset and declares the exact old and new text; either one may be empty, but not both equal. Separate neighbouring edits by at least one unchanged code point, or express a touching group as one edit. With exact UTF-8 snapshot digests and exact old-span checks, the candidate can be reconstructed from the admitted base. Swapping the old and new spans at their target offsets reconstructs the base, because the unchanged runs occur in the same order. Exact rehydration says nothing about a protected claim's semantics, authority, or independence of its evidence. Sorting the edits is O(m log m); copying and hashing are linear in the admitted text and edit material.
 
+<a id="recovered-constrained-repair-production"></a>
+
+### Recovered constrained repair production
+
+When repairing an accepted baseline rather than creating a new artifact, retain the distinction between baseline, supported defect set, representation-sensitive dependency closure, preservation ledger, delta specification, constrained patch, non-regression assessment, independent quality assurance and validation. These are evidence obligations, not a compulsory sequence of named tools. Reopen impacted obligations when the actual change exposes an additional dependency. The existing exact-text delta operation supports only the bounded patch/reconstruction portion; semantic preservation, dependency coverage and independent validation require separate evidence.
+
+Recovery provenance: [transfer-025](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-025); historical candidate map, not evidence that the full pipeline is implemented.
+
 ## 8. Execution architecture
 
 Candidate cycle: admit and freeze; preflight; gather evidence; select applicable analyses; propose repair; verify candidate independently; implement authorized change; verify published result and reopen on regression. Preserve the predecessor Repair protocol's prerequisite and blocker distinctions without importing its configured controller or pretending host analysis is native execution. Stop only relative to declared coverage and protected obligations.
