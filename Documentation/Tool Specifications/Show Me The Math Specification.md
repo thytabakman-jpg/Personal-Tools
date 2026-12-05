@@ -1,24 +1,55 @@
 # Show Me The Math Specification
 
-Version: 4.3 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.4 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Show Me The Math (SMTM), mathematical discovery, reconstruction, development and verification.
+
+### 1.2 Purpose and problem
+
+Make load-bearing mathematics explicit and independently evaluable, rather than treating a displayed equation or a familiar name as sufficient.
+
+### 1.3 Governing goal and goal type
+
+A target object with protected intended behaviour; recover or construct and verify its claim-relevant mathematical structure on the declared basis and output scope; distinguish mathematical completeness, portability and evidenced progress. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+User-requested output (including equation-only projection) and target object's intended job are distinct; the latter governs mathematical obligations while the former governs requested delivery.
+
+### 1.5 Roles and responsibilities
+
+Own mathematical discovery/formalization and verification method; target-specific mathematics belongs to the target's specification; host-dependent discovery and actual computational verification are distinct (§9).
+
+### 1.6 Scope and applicability
+
+Targets may be relations, equations, algorithms, tools, requests or systems; claims are relative to scope, evidence, environment and protected behaviour.
+
+### 1.7 Non-goals and ownership boundaries
+
+Not automatic proof from syntax, a substitute for target ownership, or a guarantee every semantic operation is already formalized.
+
+### Contract detail and recovered foundations
 
 Show Me The Math (SMTM) discovers, reconstructs, develops, expresses and verifies the mathematical structure needed to preserve the intended behaviour of a target object. It produces mathematics that an independent consumer can understand, evaluate and, where required and feasible, realize without hidden conversation or repository knowledge.
 
@@ -30,9 +61,37 @@ The predecessor treated the phrase as a request contract. Personal-Tools gives t
 
 SMTM may be applied before the final architecture or implementation of another tool exists. Distinguish recovery of existing equations and definitions, reconstruction from evidence, candidate invention, and independent verification. A source-backed historical formula is recovered but not automatically correct or sufficient for the new purpose; a newly invented equation must be identified as new. The target's Goal contract determines the required mathematical behaviour; Architect can challenge representation and decomposition without becoming a mandatory dependency. In self-application the same distinction holds: a description of the discovery algorithm is not a witness that the algorithm solves an unrestricted discovery problem.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
 
-### 2.1 Claim-relative success
+### 2.1 Success criteria
+
+Claim-relative completeness, verified portability where required, or bounded progress with explicit residuals.
+
+### 2.2 Completion and reopening criteria
+
+Reopen on changes to target, protected behaviour, claim, evidence or environment; GREEN only for the exact verified/discharged claim.
+
+### 2.3 Constraints
+
+Typed assumptions, evidence class, admissible primitives, authority/version and requested claim scope.
+
+### 2.4 Invariants
+
+Preserve target behaviour, assumptions, counterexamples, negative evidence and distinction between recovered and newly proposed mathematics.
+
+### 2.5 Optimization objectives
+
+Improve explicitness, independent evaluability and realization efficiency without weakening protected semantics; no single scalar order adopted.
+
+### 2.6 Authority and gates
+
+Claim promotion needs the exact verification/discharge witness; changed goal requires authorization.
+
+### Contract detail and recovered requirements
+
+<a id="21-claim-relative-success"></a>
+#### Claim-relative success
 
 Freeze the target identity, purpose, protected behaviour, comparison basis, environment and requested output before selecting an approach. Distinguish:
 
@@ -42,7 +101,8 @@ Freeze the target identity, purpose, protected behaviour, comparison basis, envi
 
 The full reconstructive portability contract requires both specification completeness and verified realization/equivalence. Neither a compact equation, a structural checklist, a source link, a familiar name, a passing unrelated test nor a successful import establishes full completion.
 
-### 2.2 Evidence and preservation
+<a id="22-evidence-and-preservation"></a>
+#### Evidence and preservation
 
 Each material assertion has a claim, scope, basis, evidence and disposition. A proven result, a verified finite observation, a recovered historical assertion and a proposed formalization are distinct evidence classes. Evidence from one class does not silently establish another. Current/canonical claims additionally require an identified, consistent authority and version; historical claims retain their historical basis.
 
@@ -276,7 +336,8 @@ Ordinary ChatGPT can supply semantic research, candidate generation and interpre
 
 For finite graph closure, stop when the worklist is empty. Discovery or proof search may be unbounded in general; impose a declared stopping condition and return OPEN or relative progress if exhausted. Termination of structural graph traversal does not prove termination of mathematical discovery.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 Use one substantive specification, one independently callable Python module and one dedicated test module when implemented. Internally distinguish discovery, formalization, verification and presentation; these are functions/responsibilities rather than separate files, controllers or services. The same typed package supplies deterministic views; do not maintain two independently authoritative mathematical representations. Source histories and shared research stay with their respective owners.
 
@@ -368,7 +429,16 @@ Distinct quadratic polynomials cannot agree at three distinct points unless thei
 
 The five dedicated discovery tests passed in a local CPython 3.13.5 environment, running the identical new discovery-function source and test source separately from the unchanged predecessor body. They cover all 125 quadratic targets against an independent direct polynomial oracle, candidate exhaustion, zero proposal budget, partial observations, nonidentifiability, generic discovery, minimax selection, input validation and evaluator error propagation. The full combined module, legacy status changes, existing repository test suite, Python 3.10 compatibility and fresh-chat distribution have not been executed in this test environment; qualification remains OPEN. The bounded verification result does not certify full portability.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Open-ended semantic discovery may require host work; bounded checking is not full discovery or portability qualification.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Compare these approaches on identical target contracts:
 

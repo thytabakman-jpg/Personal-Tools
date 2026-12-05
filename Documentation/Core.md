@@ -1,11 +1,11 @@
 # Core
 
-Version: 2.1 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
+Version: 2.2 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Admission and ownership criteria](#2-admission-and-ownership-criteria)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success, admission and governing conditions](#2-success-admission-and-governing-conditions)
 3. [Shared data contracts](#3-shared-data-contracts)
 4. [Shared mathematical foundations](#4-shared-mathematical-foundations)
 5. [Shared mathematical model](#5-shared-mathematical-model)
@@ -15,14 +15,72 @@ Version: 2.1 | Status: greenfield design; existing execution constants are provi
 9. [Composition and interoperability](#9-composition-and-interoperability)
 10. [Implementation and consumer mapping](#10-implementation-and-consumer-mapping)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Core, the shared-contract and reusable-operation authority.
+
+### 1.2 Purpose and problem
+
+Reduce actual duplication or inconsistency without centralizing tool-specific semantics or speculative abstractions.
+
+### 1.3 Governing goal and goal type
+
+The set of genuinely shared obligations; admit and realize independently verifiable common contracts for actual consumers, with demonstrable benefit and protected consumer semantics. Standing mandate; bounded admission/realization targets are capability targets.
+
+### 1.4 User and task goal alignment
+
+The repository’s ordinary-runtime goal constrains implementation; consumer-specific goals remain owned by their tools.
+
+### 1.5 Roles and responsibilities
+
+Own admitted common contracts only; tools retain local semantics and may call each other directly; host obligations remain separately declared.
+
+### 1.6 Scope and applicability
+
+Actual equivalent semantics across at least two consumers under the existing admission rule; provisional candidates are not admitted operations.
+
+### 1.7 Non-goals and ownership boundaries
+
+Not a mandatory router, speculative abstraction layer, or substitute for independent tools.
+
+### Contract detail and recovered foundations
 
 Own functionality genuinely common to multiple tools. A tool may call another tool directly instead of routing through Core. Do not move tool-specific mathematics into Core or create abstractions for speculative future use.
 
-## 2. Admission and ownership criteria
+## 2. Success, admission and governing conditions
+<a id="2-admission-and-ownership-criteria"></a>
+
+### 2.1 Success criteria
+
+Each admitted shared operation has justified consumer equivalence, benefit and independent verification; no fabricated common contract.
+
+### 2.2 Completion and reopening criteria
+
+Reopen admission if consumers diverge, benefit disappears or evidence changes; implementation and integration verification remain separate.
+
+### 2.3 Constraints
+
+At least two actual consumers, equivalent semantics, independent ownership, verifiable contract and demonstrated benefit.
+
+### 2.4 Invariants
+
+Preserve independent usability, consumer-specific semantics, ownership and direct-call permission.
+
+### 2.5 Optimization objectives
+
+Reduce demonstrated duplication/inconsistency and resource cost where compatible; avoid unnecessary abstraction.
+
+### 2.6 Authority and gates
+
+Admission is a gate, not an achievement claim; provisional candidates remain distinct and shared authority is not inferred from imports.
+
+### Contract detail and recovered requirements
 
 Own functionality genuinely common to multiple tools. Admit an operation only when at least two actual consumers need the same semantics, the operation has no tool-specific ownership, sharing reduces duplication or inconsistency, and its contract can be verified independently. A tool may call another tool directly instead of routing through Core. Do not move tool-specific mathematics into Core or create abstractions for speculative future use.
 
@@ -151,7 +209,16 @@ Current source exposes `recurrence_engine_for` and profile constants; the only o
 
 Existing [test_core.py](../Tests/test_core.py) checks recurrence identity selection. It is not evidence that recurrence executes. For every admitted primitive, establish contract tests, consumer integration tests, failure tests and relevant performance bounds. No full qualification is asserted.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+No shared mathematical model is yet admitted; current profile constants are provisional and actual recurrence is not implemented.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Determine whether a separate Core module is ultimately necessary, which common contracts are justified, and how full configured capabilities can execute in a bounded ordinary Python session. See the individual specifications and the [Tool Documentation Standard](Tool%20Documentation%20Standard.md).
 

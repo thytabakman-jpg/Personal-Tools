@@ -1,24 +1,55 @@
 # Architect Specification
 
-Version: 2.4 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.5 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Architect (Architecture Analysis; improvement is a strict-successor projection).
+
+### 1.2 Purpose and problem
+
+Identify organizational defects and preserving improvements relative to a frozen job.
+
+### 1.3 Governing goal and goal type
+
+The target architecture; establish supported structural judgments and compare admissible successors for the declared contract and observations; success is evidence-qualified diagnosis and a justified candidate frontier or faithful unresolved disposition. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's requested analysis is distinct from the target object's governing job. Freeze both where material; an authorized redesign is not same-job improvement.
+
+### 1.5 Roles and responsibilities
+
+Own architecture representation and judgment semantics, preservation and comparison; providers may supply observations and candidate transformations; mutation authority stays external (§9).
+
+### 1.6 Scope and applicability
+
+Applicable to documents and systems under an adequate representation, scope and comparison basis; static and dynamic claims require different witnesses.
+
+### 1.7 Non-goals and ownership boundaries
+
+Does not set the governing goal, replace causal Root Cause analysis or authorize changes.
+
+### Contract detail and recovered foundations
 
 Evaluate and improve the organization of an object or system relative to its actual governing job and protected requirements. Recover the purpose, boundaries, responsibilities and relationships of its components; identify structural defects and their smallest evidenced supports; discover and compare admissible alternative architectures that preserve the same job while improving its performance or organization. Architecture Improvement is the strict-successor projection of Architect.
 
@@ -40,7 +71,34 @@ component scoring, or scalar optimization.
 
 Architecture Improvement is the strict-successor projection of this same configured tool. The native mathematical object in §3 owns evaluation and comparison. The wrapper (§4), search geometry (§5), preservation and closure tests (§6), and lineage (§7–8) govern the scope and strength of that evaluation. Section 9 owns only Architect's level-bound contribution to the separately governed GOAL–Architect composition.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+Supported defect/localization judgments and recommendations with preservation and gain evidence on the declared basis.
+
+### 2.2 Completion and reopening criteria
+
+Reassess material contract changes or new dependencies; finite search does not establish unrestricted closure (§8, §11).
+
+### 2.3 Constraints
+
+Admitted transformations, evidence scope and authority; avoid goal drift and unlicensed scalar comparisons.
+
+### 2.4 Invariants
+
+Frozen job, protected behaviour, continuation-sensitive distinctions, and OPEN/conflict evidence.
+
+### 2.5 Optimization objectives
+
+Strict evidenced gain within the preserving admissible set; retain incomparable successors.
+
+### 2.6 Authority and gates
+
+Recommendations are not mutation approval; no claim beyond the available analyzer and witnesses.
+
+### Contract detail and recovered requirements
 
 ### Success and completion
 
@@ -594,7 +652,8 @@ Primary questions:
 Distinctive output:
 cross-layer transport violations, missing bridges, and propagation successor frontier.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 The same-level frozen Goal contract supplies the comparison basis when applicable. The host supplies a semantic analyzer; Multi-Object conditionally reuses the cycle helper. No direct GOAL runtime import or qualified hierarchical controller is established.
 
@@ -701,7 +760,16 @@ execution:
 - broad empirical validation;
 - universal host interception.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Static graph diagnostics alone do not establish causal dependencies or full successor adequacy; full configured qualification remains OPEN.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
 

@@ -1,24 +1,55 @@
 # Multi-Object Specification
 
-Version: 2.6 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.7 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Multi-Object, relation and interaction discovery across distinct objects.
+
+### 1.2 Purpose and problem
+
+Recover shared and higher-order structure that isolated or pairwise analysis cannot guarantee.
+
+### 1.3 Governing goal and goal type
+
+A declared packet of at least three distinct objects; discover and test evidenced relations, reducibility and residual interactions on the admitted vocabulary and search basis; success is scoped reconciliation with faithful uncertainty. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's question selects relevant relation scope; each object's own identity, role and purpose remain independently frozen.
+
+### 1.5 Roles and responsibilities
+
+Own route orchestration and relation/reconciliation contracts; domain-specific relation generation and isolation evidence belong to the provider (§9).
+
+### 1.6 Scope and applicability
+
+At least three admitted distinct objects, specified evidence, vocabulary and search basis; finite coverage is relative.
+
+### 1.7 Non-goals and ownership boundaries
+
+Does not mutate source objects, equate novelty with emergence or certify exhaustive relations from a finite run.
+
+### Contract detail and recovered foundations
 
 Discover and test relationships and interactions among at least three distinct objects that isolated analysis cannot guarantee. Recover pairwise, shared, asymmetric, bridging, higher-order, conflicting and emergent structure; distinguish relations explained by lower-order composition from genuinely joint findings. Preserve frozen object identity, independent evidence routes, reducibility challenge and typed uncertainty.
 
@@ -80,7 +111,34 @@ incomparability, and applicable direction/order/hierarchy/view extensions.
 
 Reading order: §2 defines the relation-discovery and reconciliation kernel; §§3–4 define execution and search coverage; §5 states the protected distinctions; §§6–10 establish authority, runtime boundaries and the scope of closure. The two-role factorization is a semantic responsibility decomposition, not a waiver of route or coverage obligations.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+All required pair and independent joint routes evidenced, lower-order synthesis reconciled, candidate residuals challenged and uncertainty retained.
+
+### 2.2 Completion and reopening criteria
+
+Reenter on material object or evidence changes; missing routes/provider evidence block the corresponding execution claim.
+
+### 2.3 Constraints
+
+Route isolation, admissible evidence and declared composition basis; preserve distinct objects and typed unknowns.
+
+### 2.4 Invariants
+
+Frozen object identity, independent routes, reducibility challenges and distinction between joint difference and genuine residual.
+
+### 2.5 Optimization objectives
+
+Improve supported coverage and reconciliation without sacrificing isolation; no universal ranking or maximality claim adopted.
+
+### 2.6 Authority and gates
+
+Expansion and full configured claims require their own gates; no source mutation authority.
+
+### Contract detail and recovered requirements
 
 ### Success and completion
 
@@ -1720,7 +1778,8 @@ Cycle budget != convergence.
 
 Reentry requires a material delta.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 The provider owns domain-specific relation generation, isolated routes and reconciliation evidence. Architect's cycle helper is reused conditionally; PD is a conceptual mathematical relationship, not a current runtime import. See the Knowledge Web and §10.
 
@@ -1769,7 +1828,16 @@ BASIS_RELATIVE_RELATION_CLOSURE is relative to the declared object packets, sema
 basis, relation vocabulary, views, capability/generator basis, evidence, and search
 bounds. It is not global relation completeness.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Provider adequacy, full coverage and configured qualification remain OPEN; finite zero yield is not completeness.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
 

@@ -1,24 +1,55 @@
 # PD and PDAudit Specification
 
-Version: 2.4 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
+Version: 2.5 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+PD (result-sensitivity analysis) with PDAudit as the coverage-aware extension.
+
+### 1.2 Purpose and problem
+
+Distinguish result-changing coordinates from representation variation and expose representation collapse.
+
+### 1.3 Governing goal and goal type
+
+An admitted case domain and result/representation maps; recover quotient classes, fibers and inclusion-minimal distinguishing supports under the declared equivalence; PDAudit additionally reports scoped coverage evidence. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's question determines the result map and scope; a representation's intrinsic semantics cannot be inferred from the user's preferred conclusion.
+
+### 1.5 Roles and responsibilities
+
+Own quotient and sensitivity calculations; PDAudit adds audit controls; host supplies semantic cases, result meaning and coverage witnesses (§9).
+
+### 1.6 Scope and applicability
+
+Fixed admitted domain, valid equivalence and named representation maps; expanded-domain discovery is a separate claim.
+
+### 1.7 Non-goals and ownership boundaries
+
+Does not certify universal sensitivity or coverage from a fixed case frame; normalization and governance are distinct operations.
+
+### Contract detail and recovered foundations
 
 PD identifies result-changing distinctions relative to a fixed, admitted case domain, result map and result equivalence. PDAudit extends the same evaluation with case/representation coverage and audit controls. Maintain one intellectual home and one module with two public operations. PD alone is useful as a mathematical primitive; the current PDAudit necessarily calls PD. No claim that all possible historical variants are equivalent.
 
@@ -170,7 +201,34 @@ It is not the preferred current umbrella name.
 
 Historical filenames and citations containing this title remain unchanged for provenance integrity.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+Correct quotient/fibers, minimal supports and representation collapse, with audit-specific coverage where claimed.
+
+### 2.2 Completion and reopening criteria
+
+Recompute on changed frame, maps or equivalence; missing/invalid frames preserve OPEN; coverage qualification is separate.
+
+### 2.3 Constraints
+
+Admitted cases, valid equivalence and explicit audit evidence.
+
+### 2.4 Invariants
+
+Preserve raw results, frame-relative semantics and zero-yield evidence.
+
+### 2.5 Optimization objectives
+
+Inclusion-minimal supports are a mathematical property, not a global optimization of the user's task; efficiency gains must preserve the result.
+
+### 2.6 Authority and gates
+
+Audit controls and evidence license only the scoped claims they witness; no separate mutation authority.
+
+### Contract detail and recovered requirements
 
 Recover the quotient result classes, fibers, minimal result-sensitive coordinate supports and representation collapse on the declared domain. Preserve OPEN for missing frame or invalid equivalence. Keep raw evaluation distinct from normalization and governance, retain zero-incremental-yield evidence, and do not imply global coverage from a fixed frame. Audit evidence must actually witness its claims.
 
@@ -2827,7 +2885,8 @@ for mathematical closure of the operator.
 
 Freeze the declared frame; PDAudit calls PD once and adds supplied coverage evaluations. Reevaluate on a changed frame. Full configured recurrence remains unqualified.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 PD and PDAudit share a module and base calculation. The host supplies semantic cases, result meaning, admissibility and optional audit providers. Other tool consumers remain candidates for investigation; no shared Core primitive is assumed.
 
@@ -3181,7 +3240,16 @@ Result: PASS 276/276.
 
 This is regression evidence, not a proof; Theorem 5 supplies the proof.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Current candidate has optional coverage fields and mutable containers; audit enforcement and full qualification remain OPEN.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Investigate whether audit controls can be enforced rather than declared as Boolean flags. The existing candidate returns mutable result containers and optional coverage fields; flags are not independent proof. Examine host/provider boundaries, resource bounds for quadratic pair comparison, fixed-frame versus expanded-frame discovery, and whether other tools legitimately reuse PD. Preserve both entry points unless later evidence warrants a change.
 

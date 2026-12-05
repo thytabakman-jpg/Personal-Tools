@@ -1,24 +1,55 @@
 # Root Cause Specification
 
-Version: 1.3 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Root Cause (legacy Diagnosis), evidence-relative diagnostic analysis.
+
+### 1.2 Purpose and problem
+
+Identify generators of recurring failure rather than merely describing symptoms.
+
+### 1.3 Governing goal and goal type
+
+A specified recurring failure and rival generator hypotheses; discriminate them relative to admitted observations, contrast, recurrence and root criterion; success is an evidenced root determination or faithful non-closure. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's desired repair is distinct from the failure generator and diagnostic target; do not infer causation from repair preference.
+
+### 1.5 Roles and responsibilities
+
+Own diagnostic hypothesis discrimination and disposition semantics; host supplies causal/observation evidence, root criterion and interventions; repair execution is external (§9).
+
+### 1.6 Scope and applicability
+
+Specified failure, recurrence, contrast, observations and explicit hypotheses; causal claims require applicable evidence.
+
+### 1.7 Non-goals and ownership boundaries
+
+Does not execute repairs or infer a unique root from mere survival of a hypothesis.
+
+### Contract detail and recovered foundations
 
 Root Cause (legacy Diagnosis / RootCause) identifies intervention-testable generators of a specified recurring failure, rather than merely describing a symptom. The initial standalone kernel discriminates explicitly supplied hypotheses using admitted observations and separate causal/root evidence. Repair execution is outside scope.
 
@@ -47,7 +78,34 @@ explanation. It is a typed, evidence-bounded model of an observed failure that d
 what happened, where it happened, what generated it, what merely enabled it, and what evidence
 would discriminate live rivals.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+Evidence-licensed root-qualified hypotheses or explicit surviving, rejected and unresolved alternatives.
+
+### 2.2 Completion and reopening criteria
+
+Reopen on contradictory observations or changed failure/criterion; incomplete hypothesis domain prevents a unique root claim.
+
+### 2.3 Constraints
+
+Admitted observations, declared root criterion and separately licensed causal/root evidence.
+
+### 2.4 Invariants
+
+Preserve rival hypotheses, failure identity, causal vs predictive evidence and unknowns.
+
+### 2.5 Optimization objectives
+
+Better discrimination and fewer unresolved rivals only when supported by evidence; no invented uniqueness or ranking.
+
+### 2.6 Authority and gates
+
+Intervention licensing is external; diagnosis is not authorization to repair.
+
+### Contract detail and recovered requirements
 
 Freeze the failure, contrast, recurrence and observation boundary. Keep rejected and live rival hypotheses, distinguish survival from causation and repair efficacy from attribution, preserve unknowns and require a declared root criterion. Never promote a unique root while an undiscriminated live rival or incomplete hypothesis domain remains. Reopen on contradictory post-repair observations.
 
@@ -569,7 +627,8 @@ Repair success does not retroactively prove the original diagnosis. New evidence
 
 One synchronous diagnostic pass. A host can add discriminators, intervention observations and revised causal evidence and rerun. Full legacy diagnostic recurrence, scope geometry, causal-model uncertainty analysis and post-repair re-entry enforcement remain OPEN. No repair or controller is called.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 No local module imports. Semantic identification of failure, observation admission, candidate generation, model semantics, evidence validity, intervention licensing and root criterion remain host responsibilities.
 
@@ -581,7 +640,16 @@ No local module imports. Semantic identification of failure, observation admissi
 
 [test_root_cause.py](../../Tests/test_root_cause.py) supplies tests for unique conditional root, observational agreement without causal evidence, live unknown rival, plural roots and incomplete domain. Tests supplied, not yet recorded as executed. Historical equivalence and actual intervention qualification remain OPEN.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Native candidate discriminates supplied hypotheses; causal identification, counterfactual and full qualification remain OPEN.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Investigate probabilistic predictions, causal identifiability, intervention and counterfactual formalization, model uncertainty, contrast-sensitive rootness, ranking without false uniqueness and post-repair falsification. The root criterion is parameterized rather than assumed universal.
 

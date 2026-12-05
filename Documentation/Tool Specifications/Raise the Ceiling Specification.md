@@ -1,24 +1,55 @@
 # Raise the Ceiling Specification
 
-Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Raise the Ceiling (RTC; legacy Strengthen), same-job strict improvement.
+
+### 1.2 Purpose and problem
+
+Find genuine improvements without replacing the governing job or sacrificing protected behaviour.
+
+### 1.3 Governing goal and goal type
+
+A frozen baseline and successor candidates; identify admissible strict improvements and nondominated candidates on declared gain dimensions and protection basis; success is a justified relative frontier, including unresolved candidates. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's improvement request determines the frame; preserve the object's job unless an authorized goal change is separately identified.
+
+### 1.5 Roles and responsibilities
+
+Own strict-improvement and frontier evaluation; host supplies candidate generation, evidence and objective semantics (§9).
+
+### 1.6 Scope and applicability
+
+Initial independent operation is finite and exact-rational with declared maximized coordinates; other orderings remain research candidates.
+
+### 1.7 Non-goals and ownership boundaries
+
+Not arbitrary expansion, a global maximizer, goal redefinition or an outer controller.
+
+### Contract detail and recovered foundations
 
 Raise the Ceiling (RTC; legacy nucleus Strengthen) seeks strict improvements for the same job while preserving protected behaviour. It is not an arbitrary expansion of content or an outer controller. The initial independent operation evaluates supplied finite successor candidates.
 
@@ -42,7 +73,34 @@ Convert a failed or OPEN ceiling candidate into typed information capable of cha
 Search upward over a branch-aware frontier of admissible results while using both
 successful and failed challenges to update the search policy.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+Strict gain and evidenced protection for every admitted successor; preserve incomparable and unresolved alternatives.
+
+### 2.2 Completion and reopening criteria
+
+Reopen when candidate domain, frame, protections or evidence change; empty finite frontier does not prove global maximality.
+
+### 2.3 Constraints
+
+Same-job frame, declared objective semantics and all protected obligations.
+
+### 2.4 Invariants
+
+Preserve protected behaviour, incomparable outcomes and unknown protection verdicts.
+
+### 2.5 Optimization objectives
+
+Strict improvement and nondominance on the declared dimensions; no unlicensed aggregation.
+
+### 2.6 Authority and gates
+
+Admission requires evidence of protection; evaluation does not authorize transformation.
+
+### Contract detail and recovered requirements
 
 Freeze the job/frame, gain dimensions and protections. Admit a successor only with a strict improvement and evidence for every protected obligation. Preserve incomparable improvements and unresolved candidates. Absence of a demonstrated improvement is not global maximality. Both success and failure can change the future search frontier.
 
@@ -767,7 +825,8 @@ Terminal verification must distinguish:
 Only the first four are ordinary local stopping states. None by itself certifies a
 global ceiling.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 No local module dependency. Python standard library only. Candidate generation, evidence licensing, same-job semantics and objective design remain host inputs; no combined tools are invoked.
 
@@ -790,7 +849,16 @@ No local module dependency. Python standard library only. Candidate generation, 
 5 A16 regression.
 6 verify unique incremental behavior beyond plain ImprovementCore.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Finite candidate evaluation only; generator, search coverage and global maximality qualification remain OPEN.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Investigate alternative gain orders (including task-specific strict improvement relations), evidence-bearing preservation contracts, search coverage, generator selection and fixed-point termination. Finite candidate absence cannot establish global maximality. Legacy configured recurrence is not imported into this independent candidate.
 

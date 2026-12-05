@@ -1,19 +1,35 @@
 # Tool Documentation Standard
 
-Version: 2.1 | Status: adopted integrated organizational standard.
+Version: 3.0 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
 
+## Intentional and cross-object design contract
+
+The standard is a continuing governance responsibility, not a tool or an achievement goal. Its purpose is to make independently usable, mathematically rigorous and verifiable tools possible without duplicated authority or unnecessary architecture. The bounded success target for a documentation revision is a coherent, source-preserving and traceable set of specifications, implementation maps and verification obligations on the declared repository basis; document conformance does not certify implementation.
+
+Apply the distinctions in [Goal §4–5](Tool%20Specifications/Goal%20Specification.md#4-mathematical-foundations), [Architect §5–9](Tool%20Specifications/Architect%20Specification.md#5-mathematical-model), [Multi-Object §5](Tool%20Specifications/Multi-Object%20Specification.md#5-mathematical-model) and [PD §5](Tool%20Specifications/PD%20Specification.md#5-mathematical-model) as design principles, not mandatory runtime imports. These references identify the source contracts and their qualification boundaries; this standard does not independently adopt historical configured wrappers.
+
+- Identity is what the object is; purpose is why it exists; a goal is an indexed target with a satisfaction relation; a role is its contribution to another object; a responsibility is an owned or assigned obligation. Scope delimits applicability. Non-goals mark intentional exclusions; limitations record actual or established conditional capability bounds; an unqualified or unformalized operation is not a demonstrated impossibility.
+- For each material goal record the bearer X, target T, scope/interpretation I and satisfaction relation Sigma (explicitly or in equivalent clear prose). Distinguish standing function, bounded invocation target and capability-development target. Classify intentional/control objects before inferring hierarchy, lifecycle or priority. Record the user's goal, the examined object's intrinsic job and the assigned task separately where they differ; reconcile only on a licensed basis. Do not impose a joint goal simply because a tool is available.
+- Distinguish target satisfaction, evidence of satisfaction, administrative completion, reopening, constraints, invariants, optimization objectives and authority/gates. A constraint limits admissible conduct; an invariant is preserved across the specified changes; an optimization objective orders admissible alternatives. Identity-constitutive requirements remain within the goal, not external constraints. Distinguish evidence, method, resource/environment, delivery and governance constraints where material.
+- A fixed section heading does not establish a causal dependency, goal hierarchy or ownership. Specify actual typed relationships; separate goal fit, contribution, coverage, sufficiency/composition and interactions when decomposing a parent obligation. A child's success alone is not sufficient evidence of parent success.
+- Apply a result-sensitivity test: retain a distinction if varying it can change meaning, admissibility, evaluation, ownership, implementation or evidence requirements. Use concise subsections for material distinctions; merge prose or cross-reference where equivalent, and identify material unknowns as OPEN. Do not introduce placeholders, duplicated authoritative definitions, or required fields merely to fill a template.
+
+For a declared set R of specification obligations, maintain a coverage map from every obligation to local tool realization L, admitted Core realization C, declared host responsibility H, or explicit unresolved disposition U. For the sets of obligations accounted for by each disposition, require R = L ∪ C ∪ H ∪ U. These sets may overlap where joint responsibility or partial realization is recorded; U includes unresolved residuals. The equation is a proposed accounting invariant, not proof of coverage or correctness. Identify a unique semantic owner and the contributing realizations, evidence and interfaces per material obligation. Full qualification additionally requires no unresolved claim-relevant residuals and independently verified sufficiency of the combined realizations for the requested claim.
+
+Compare the three outlines together: the tool specification owns its local semantic obligations; the Core specification owns only admitted common contracts; the executable file realizes obligations without becoming a second semantic authority. Check actual cross-object interactions, missing realizations, competing ownership and whether the combined outputs satisfy the governing job. A local improvement or passing checklist does not establish system-wide improvement.
+
 ## Tool specification outline
 
-### 1. Identity, purpose and scope
+### 1. Identity and intentional architecture
 
-Stable identity, problem, goal, applicability and non-goals.
+1.1 Identity and definition; 1.2 purpose and problem; 1.3 governing goal and goal type (X, T, I, Sigma); 1.4 user and task goal alignment; 1.5 roles and responsibilities; 1.6 scope and applicability; 1.7 non-goals and ownership boundaries. Distinguish tool function from invocation and capability-development targets. Use concise subsections and cross-references to detailed contracts.
 
-### 2. Success conditions and invariants
+### 2. Success and governing conditions
 
-Success predicates, invariants, protected capabilities and claim-relative closure.
+2.1 Success criteria; 2.2 completion and reopening criteria; 2.3 constraints; 2.4 invariants and protected capabilities; 2.5 optimization objectives; 2.6 authority and gates. Preserve claim-relative closure and separate success evidence from the success predicate.
 
 ### 3. Inputs, outputs and state
 
@@ -39,9 +55,9 @@ Computational methods, decision rules, complexity, resource bounds and efficienc
 
 Control flow, geometry, coverage, recurrence, termination, host boundaries and execution profiles.
 
-### 9. Composition and dependencies
+### 9. Composition, dependencies and responsibility boundaries
 
-Semantic interfaces, tool and Core dependencies, provider contracts and ownership.
+Typed semantic interfaces, actual runtime versus intended tool/Core dependencies, provider contracts, shared contributions and unique authoritative ownership. Record handoff prerequisites, failure semantics and material interactions.
 
 ### 10. Implementation correspondence
 
@@ -51,9 +67,9 @@ Map mathematical or operational obligations to actual functions or explicitly un
 
 Observed execution, scoped verification, examples, benchmarks and remaining qualification requirements.
 
-### 12. Alternatives and open questions
+### 12. Limitations, alternatives and open questions
 
-Competing designs, limitations, research questions and material discriminators.
+Distinguish established limitations, present realization gaps, unresolved research questions, competing designs and material discriminators. Link evidence and scope; do not claim impossibility from absent implementation.
 
 ### 13. Sources and provenance
 
@@ -61,9 +77,9 @@ Exact source authority, lineage and historical research; link to authoritative o
 
 ## Executable tool outline
 
-### 1. Module identity
+### 1. Module identity and governing contract
 
-Module docstring and governing specification reference.
+Module docstring, governing specification reference and concise responsibility map. Trace actual obligations; do not duplicate specification prose.
 
 ### 2. Imports and dependencies
 
@@ -103,13 +119,13 @@ Independently callable functions and optional command-line entry points.
 
 ## Core specification outline
 
-### 1. Identity, purpose and scope
+### 1. Identity and intentional architecture
 
-Purpose, scope and boundaries of shared functionality.
+Apply 1.1–1.7 from the tool specification to Core's distinct standing mandate and bounded admission/realization targets, consumer alignment, roles, ownership, scope and non-goals.
 
-### 2. Admission and ownership criteria
+### 2. Success, admission and governing conditions
 
-Require at least two actual consumers with equivalent semantics, independent ownership, verifiable contracts and demonstrable benefit; record rejected or provisional candidates.
+Apply 2.1–2.6 to Core. Require at least two actual consumers with equivalent semantics, independent ownership, verifiable contracts and demonstrable benefit; record rejected or provisional candidates. Admission is a gate, not evidence of implementation or consumer integration.
 
 ### 3. Shared data contracts
 
@@ -147,9 +163,9 @@ Map shared contracts to actual Core functions and named consumers; separate admi
 
 Scoped evidence of correctness, integration and performance; distinguish existing evidence from obligations.
 
-### 12. Alternatives and open questions
+### 12. Limitations, alternatives and open questions
 
-Unresolved commonality, candidate abstractions, limitations and alternatives.
+Unresolved commonality, candidate abstractions, evidenced limitations and alternatives; keep non-goals and current implementation gaps distinct.
 
 ### 13. Sources and provenance
 
@@ -157,10 +173,10 @@ Exact research sources, authority and lineage.
 
 ## Cross-outline correspondence
 
-One mathematical authority, corresponding executable realizations. Trace each executable obligation to the governing specification or admitted Core contract and each intended executable operation to its implementation or explicit OPEN/unrealized status. Definitions, mathematical models, justification, algorithms, execution requirements and observed evidence are distinct. Core owns only admitted shared contracts; tool specifications link to them and state local specialization rather than duplicate their authoritative definitions. Preserve the distinction between host semantic work and computation; do not infer impossibility from missing formalization. Use numbered Markdown sections with matching contents; use subsections where appropriate. Unknown material obligations are explicitly OPEN, and genuinely inapplicable categories may be identified as such without filler. Keep source references and section cross-references current when reorganizing.
+One mathematical authority, corresponding executable realizations. Trace each executable obligation to the governing specification or admitted Core contract and each intended executable operation to its implementation or explicit OPEN/unrealized status. Definitions, mathematical models, justification, algorithms, execution requirements and observed evidence are distinct. Core owns only admitted shared contracts; tool specifications link to them and state local specialization rather than duplicate their authoritative definitions. Preserve the distinction between host semantic work and computation; do not infer impossibility from missing formalization. Use numbered Markdown sections with matching contents; use subsections where appropriate. Unknown material obligations are explicitly OPEN, and genuinely inapplicable categories may be identified as such without filler. Keep source references and section cross-references current when reorganizing; preserve old heading anchors where external links may exist. Trace executable responsibilities without changing code merely to conform to a documentation heading.
 
 ## Heading and information rules
-Use fixed numbered H2 sections in the specifications, with meaningful H3/H4 subdivisions as needed. Empty research categories are not evidence of a defect; mark material unknowns explicitly. Assign each claim or operation one authoritative owner and link rather than duplicate. Separate mathematics from algorithm, algorithm from implementation, and intended behaviour from verified behaviour. Preserve unique facts, qualifications, evidence and counterexamples during reorganization. Git history retains earlier drafts; avoid process-log accumulation in current specifications.
+Use fixed numbered H2 sections in the specifications, with the intentional and governing subsections in §§1–2 and meaningful H3/H4 subdivisions as needed. Existing detailed research can remain under supporting headings; cross-reference rather than copy authoritative definitions. Empty research categories are not evidence of a defect; mark material unknowns explicitly. Assign each claim or operation one authoritative owner and link rather than duplicate. Separate mathematics from algorithm, algorithm from implementation, and intended behaviour from verified behaviour. Preserve unique facts, qualifications, evidence and counterexamples during reorganization. Git history retains earlier drafts; avoid process-log accumulation in current specifications.
 
 ## Repository filenames and version control
 

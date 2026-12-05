@@ -1,28 +1,86 @@
 # Integrity Specification
 
-Version: 1.2 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.3 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+Integrity (legacy Orphan/Ghost), a directional support audit.
+
+### 1.2 Purpose and problem
+
+Detect absent required realizations and ungrounded active realizations without mistaking references for support.
+
+### 1.3 Governing goal and goal type
+
+A declared object/job and obligation set; evaluate forward realization or reverse grounding on the admitted support basis; success is a valid support certificate, established defect or faithful OPEN/conflict disposition. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+The user's audit question defines direction and scope; obligations are grounded in the object's governing job rather than inferred from labels.
+
+### 1.5 Roles and responsibilities
+
+Own directional support/certificate evaluation; host supplies obligations, terminal validity and route-completeness evidence; repair is external (§9).
+
+### 1.6 Scope and applicability
+
+Named compatible routes, obligations and tri-state validity/completeness under a bounded search basis.
+
+### 1.7 Non-goals and ownership boundaries
+
+Not general architecture analysis, automatic repair or proof from link existence.
+
+### Contract detail and recovered foundations
 
 Integrity (legacy Orphan/Ghost, OrphanScan, Ghost) audits the adequacy of required realizations and grounding of active realizations relative to a job, basis and time. It is a directional support audit, not a generic architecture replacement. Forward-realization defects are legacy orphans; reverse-grounding defects are legacy ghosts.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+Inclusion-minimal compatible support certificates or an evidence-licensed failure/OPEN/conflict outcome, with affected dependents where supported.
+
+### 2.2 Completion and reopening criteria
+
+Reassess on changed routes, obligation or terminal evidence; incomplete search is not established failure.
+
+### 2.3 Constraints
+
+Declared direction, route compatibility, obligation coverage and validity evidence.
+
+### 2.4 Invariants
+
+Preserve forward/reverse distinction, alternate certificates and uncertainty.
+
+### 2.5 Optimization objectives
+
+Certificate inclusion-minimality is a scoped property; efficient search must preserve completeness claims and alternatives.
+
+### 2.6 Authority and gates
+
+No editing authority; PASS/FAIL claims require the corresponding evidence.
+
+### Contract detail and recovered requirements
 
 Keep the two directions explicit. Adequate support may require several compatible terminal-grounded routes jointly covering obligations. Return inclusion-minimal certificates, preserve redundant alternatives, distinguish proven failure from incomplete search, classify supported conflict separately, and identify affected result-sensitive dependents. Do not infer validity from a reference's existence.
 
@@ -248,7 +306,8 @@ or changes Q, compatibility, authority, correspondence or admitted route basis i
 
 Dependent results are recomputed through the result-sensitive dependency cone.
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 Only standard library imports; no other tool dependency. Independent host evidence is required for completeness and terminal validity. The tool reports support evidence and dependent candidates without editing or repairing objects.
 
@@ -260,7 +319,16 @@ Only standard library imports; no other tool dependency. Independent host eviden
 
 [test_integrity.py](../../Tests/test_integrity.py) supplies tests for joint support, incompatible routes, incomplete domain, unknown terminal status, both directional failure labels and transitive reopening. Tests supplied, not yet recorded as executed. Evidence licensing, conflict, coverage and full qualification remain OPEN.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+General obligation discovery and complete route evidence remain host-dependent; bounded candidate not fully qualified.
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Investigate hypergraph compatibility, efficient minimal cover enumeration, alternative redundant certificates, obligation generation, explicit supported-conflict semantics and result-sensitive graph validation. Preserve the distinction between unknown completeness and actual absence.
 

@@ -1,24 +1,55 @@
 # Goal Specification
 
-Version: 2.5 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.6 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
-1. [Identity, purpose and scope](#1-identity-purpose-and-scope)
-2. [Success conditions and invariants](#2-success-conditions-and-invariants)
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
 3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
 4. [Mathematical foundations](#4-mathematical-foundations)
 5. [Mathematical model](#5-mathematical-model)
 6. [Mathematical justification](#6-mathematical-justification)
 7. [Algorithms and complexity](#7-algorithms-and-complexity)
 8. [Execution architecture](#8-execution-architecture)
-9. [Composition and dependencies](#9-composition-and-dependencies)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
 10. [Implementation correspondence](#10-implementation-correspondence)
 11. [Verification and evidence](#11-verification-and-evidence)
-12. [Alternatives and open questions](#12-alternatives-and-open-questions)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 
-## 1. Identity, purpose and scope
+## 1. Identity and intentional architecture
+<a id="1-identity-purpose-and-scope"></a>
+
+### 1.1 Identity and definition
+
+GOAL, the governing-goal recovery and formalization tool.
+
+### 1.2 Purpose and problem
+
+Prevent solution-first reasoning and ambiguity about what is being pursued.
+
+### 1.3 Governing goal and goal type
+
+The goal-bearing evidence and candidates; recover the actual governing target and a typed, evidence-grounded contract for the declared task and authority basis; success is relative, justified recovery or a faithful OPEN/CONFLICT result when recovery is not determinate. Standing tool function; developing and validating the capability is a capability target, while a specific invocation has a bounded task target.
+
+### 1.4 User and task goal alignment
+
+Separate the user’s desired outcome from the examined object's intrinsic job; alignment is evaluated on a declared common outcome domain, not assumed (§5).
+
+### 1.5 Roles and responsibilities
+
+Own semantic goal recovery and its result contract; the host supplies evidence and candidates, Architect evaluates organization, and a controller (if present) owns ascent/reentry (§9).
+
+### 1.6 Scope and applicability
+
+Typed goal-like material or sufficiently decomposed composites; distinguish the independent and historical configured profiles.
+
+### 1.7 Non-goals and ownership boundaries
+
+Choosing methods, authorizing mutation, proving target achievement and automatically requiring a controller are outside this job.
+
+### Contract detail and recovered foundations
 
 Recover the actual governing target and its success conditions independently of any proposed solution, available tool, plan or current architecture. Distinguish what is being accomplished from how, why, under what constraints and by what evidence accomplishment is established. A goal may be a deliverable, epistemic or capability target, or another separately typed goal-bearing object. Do not confuse a standing mandate, gate or maintenance obligation with an achievement goal.
 
@@ -141,7 +172,34 @@ Some are completion criteria.
 
 Therefore GOAL cannot be defined merely by any one existing label class.
 
-## 2. Success conditions and invariants
+## 2. Success and governing conditions
+<a id="2-success-conditions-and-invariants"></a>
+
+### 2.1 Success criteria
+
+A justified goal contract or faithful unresolved alternatives on the declared basis; do not conflate recovery with satisfaction of the recovered goal.
+
+### 2.2 Completion and reopening criteria
+
+Reopen when material goal, scope, authority or evidence changes; hierarchical/configured closure has additional claim-specific obligations (§8, §11).
+
+### 2.3 Constraints
+
+Grounded admission, valid typing, procedure independence for nonconstitutive methods and separately declared path/evidence constraints.
+
+### 2.4 Invariants
+
+Preserve goal identity, candidate plurality, authority, evidence and the distinction between recovery and actual achievement.
+
+### 2.5 Optimization objectives
+
+No invented ranking of rival goals; better recovery means stronger justified coverage and clarity without changing the target; no universal scalar order adopted.
+
+### 2.6 Authority and gates
+
+Recovery does not authorize activation or mutation; configured receipt requirements apply only to the corresponding configured claim.
+
+### Contract detail and recovered requirements
 
 ### Success and completion
 
@@ -1230,7 +1288,8 @@ The existing single-chain [Shared Tool System/Controllers and Runtime/Runtime Im
 
 This operational clarification cannot auto-mutate canonical goals. Any substantive parentage, wording, target, scope, constitutive, or success-condition change still follows [GOAL_CHANGE_POLICY.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Research%20Operations/Repository%20Responsibilities/GOAL_CHANGE_POLICY.md).
 
-## 9. Composition and dependencies
+## 9. Composition, dependencies and responsibility boundaries
+<a id="9-composition-and-dependencies"></a>
 
 Architect consumes the recovered contract. The host extracts evidence and generates candidates; configured execution additionally depends on the robust-MT preflight. The current module imports the shared execution profile constant from Core; the controller owns hierarchy ascent and reentry. See §§3 and 8.
 
@@ -1268,7 +1327,16 @@ Use synthetic cases that distinguish the user's desired outcome from the object'
 
 Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certification. Required qualification includes valid single/multiple supporting candidates, plural goals, conflicting candidate IDs, malformed evidence, genuine MT receipt, typing, procedure independence, hierarchy/sibling checks and real-task host integration. Tests and implementation are unchanged in this documentation revision.
 
-## 12. Alternatives and open questions
+## 12. Limitations, alternatives and open questions
+<a id="12-alternatives-and-open-questions"></a>
+
+### Established scope and current limitations
+
+Current native candidate receives structured inputs; full semantic recovery, typing and hierarchical verification remain OPEN (§10–11).
+
+These are claim-relative and current-realization boundaries; unqualified or unrealized functionality is not thereby proven impossible. See §§10–11 for implementation and evidence. 
+
+### Detailed alternatives and open obligations
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
 
