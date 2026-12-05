@@ -1,6 +1,6 @@
 # Core
 
-Version: 2 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
+Version: 2.1 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
 
 ## Contents
 
@@ -26,19 +26,102 @@ Own functionality genuinely common to multiple tools. A tool may call another to
 
 Own functionality genuinely common to multiple tools. Admit an operation only when at least two actual consumers need the same semantics, the operation has no tool-specific ownership, sharing reduces duplication or inconsistency, and its contract can be verified independently. A tool may call another tool directly instead of routing through Core. Do not move tool-specific mathematics into Core or create abstractions for speculative future use.
 
+### Recovered shared-contract candidate: 8 Recovery criterion
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “8 Recovery criterion”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+Recovered_(J,K)(T)
+
+requires N_T, W_T, G_T, P_T, L_T and all claim-relevant RunSpec coordinates to be
+reconstructible, with unresolved coordinates explicitly typed OPEN/BLOCKED.
+
+This is semantic/configured recovery. It is not yet the stronger portability claim.
+
+### Recovered shared-contract candidate: 10 Hidden-dependency rule
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “10 Hidden-dependency rule”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+For the portability job, a load-bearing symbol is RED/OPEN whenever:
+- its definition is absent;
+- its dependencies are absent;
+- it is only named;
+- its meaning depends on conversation memory;
+- its meaning depends on an unbundled repository artifact;
+- an external primitive lacks a typed contract or availability assumption;
+- initialization/runtime/persistence needed for protected behavior is missing.
+
 ## 3. Shared data contracts
 
 No universal data model is adopted yet. Define shared types, names and input/output contracts only after comparing the actual tool specifications. Distinguish identity, scope, evidence and status where their semantics demonstrably agree.
 
 Keep missing evidence, conflicts, invalid input and execution failures distinguishable. Do not assert a shared status vocabulary until the tool-specific semantics have been reconciled. Never substitute a fabricated host witness for an actual execution.
 
+### Recovered shared-contract candidate: 2 Native semantics
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “2 Native semantics”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+N_T
+=
+<Type_T,Dom_T,Cod_T,State_T,Graph_T,Adm_T,Obs_T>.
+
+### Recovered shared-contract candidate: 6 Lineage/currentness/reality identity
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “6 Lineage/currentness/reality identity”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+L_T
+=
+<Identity_T,Version_T,Lineage_T,Authority_T,Currentness_T,Runtime_T,
+ExecutionTruth_T,Persistence_T,CanonicalRefs_T,Open_T>.
+
+Recency is not authority.
+Repository storage is not runtime execution evidence.
+Persistence is a mathematical coordinate when it changes protected behavior.
+
 ## 4. Shared mathematical foundations
 
 No shared mathematical theorem or operator is admitted solely because it existed in a predecessor. Recover common foundations from independently developed tool contracts; record assumptions, proofs, counterexamples and actual consumers.
 
+### Recovered shared-contract candidate: 1 Governing identity
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “1 Governing identity”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+For protected job J and basis K:
+
+FullMath_(J,K)(T)
+=
+<N_T,W_T,G_T,P_T,L_T>.
+
+A named tool is not mathematically recovered merely because one equation, one role,
+or one runtime file is known.
+
+### Recovered shared-contract candidate: 4 Geometry identity
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “4 Geometry identity”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+G_T
+=
+<Scope_T,Mode_T,Order_T,Arity_T,Representation_T,Scale_T,Coverage_T>.
+
+Geometry is load-bearing whenever changing it changes protected discovery, routing,
+evidence, reachable continuations, or output.
+
 ## 5. Shared mathematical model
 
 No shared mathematical model has yet met the admission criteria. The current profile identifiers are provisional execution configuration, not a proven common mathematical operator.
+
+### Recovered shared-contract candidate: 5 Protected behavior identity
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “5 Protected behavior identity”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+P_T
+=
+<Protected_T,Witness_T,Regression_T,Closure_T,Counterexample_T>.
+
+For every protected p:
+
+Recover(CanonicalToolIdentity(T),p)=PASS
+
+is required for full recovery relative to the declared job.
 
 ## 6. Shared mathematical justification
 
@@ -71,6 +154,19 @@ Existing [test_core.py](../Tests/test_core.py) checks recurrence identity select
 ## 12. Alternatives and open questions
 
 Determine whether a separate Core module is ultimately necessary, which common contracts are justified, and how full configured capabilities can execute in a bounded ordinary Python session. See the individual specifications and the [Tool Documentation Standard](Tool%20Documentation%20Standard.md).
+
+### Recovered shared-contract candidate: 14 Nonclaims
+
+*Source: [Take-5 Full Tool Mathematical Identity](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md), section “14 Nonclaims”. Candidate for comparison only. The old configured-system contract is not imported, and no shared primitive is admitted by recovery alone.*
+
+This contract does not claim:
+- literal LaTeX is directly executable;
+- every external primitive can be eliminated;
+- universal host interception;
+- universal termination;
+- every current Take-5 tool already passes ShowMathComplete.
+
+It defines the target and fail-closed test.
 
 ## 13. Sources and provenance
 
