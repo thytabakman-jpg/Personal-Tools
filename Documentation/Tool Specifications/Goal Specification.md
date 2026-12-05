@@ -1500,6 +1500,14 @@ This survives the current destructive and cross-type tests.
 Verdict:
 BEST CURRENT CANDIDATE.
 
+<a id="recovered-root-goal-reattachment-and-refocus"></a>
+
+### Recovered root goal reattachment and refocus
+
+A local finding r on target x is not root-goal progress merely because x has become clearer. For the protected governing goal J*, require a typed, licensed bridge B from r to a result-sensitive consequence under J*'s completion contract before claiming root progress. When a deliberately goal-decoupled observation pass is used, freeze its observation delta on the stabilized representation, then restore the same protected J* and completion contract. Compare subsequent goal-directed deltas with that observation baseline. These are conditional handoff refinements of the existing goal identity and activation contract; they do not require Observe or any fixed sequence.
+
+Historical research provenance: [capability 1](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-1), [capability 2](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-2). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
+
 ## 13. Sources and provenance
 
 - [Take-5 native GOAL](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/goal.py)

@@ -38,5 +38,13 @@ Host must supply and independently validate every gate; no target discovery, mat
 ## 12. Limitations, alternatives and open questions
 Host must supply and independently validate every gate; no target discovery, material integration, source retirement or execution. Already-covered disposition does not license deletion; legacy TransferCore identity and broader lifecycle remain OPEN. Additional adversarial input validation, historical recovery and comparative real-task evidence remain OPEN.
 
+<a id="recovered-preservation-and-reflection-bridge"></a>
+
+### Recovered preservation and reflection bridge
+
+For a proposed typed representation map α:X→Y and corresponding predicates Q on X and R on Y, preservation is ∀x(Q(x)⇒R(α(x))); reflection is ∀x(R(α(x))⇒Q(x)); an exact bridge for that coordinate requires both. Record the domain, directions, assumptions, preserved/reflected/lost/OPEN coordinates and evidence. A transfer gate cannot infer reflection from preservation, nor infer equivalence across all properties from a single coordinate. Domain theorem authority remains with its source, and the target retains its own applicability and license obligations. This extends the meaning of the existing transfer evidence; no map construction or proof engine is asserted.
+
+Historical research provenance: [capability 5](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-5). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
+
 ## 13. Sources and provenance
 [Predecessor evidence](https://github.com/thytabakman-jpg/Reaserch/blob/9f0ac1a1e9375c465a9f2f512725c84734979836/Projects/Project%20and%20Information%20Management/Project%20Anatomy/TRANSFERCORE_VNEXT_CANDIDATE.md); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not proof of historical equivalence.

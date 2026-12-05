@@ -915,6 +915,14 @@ Current toolkit activation must resolve RTC through this protocol and the curren
 PracticalCore capability registry rather than reconstructing old behavior from a
 historical IC file.
 
+<a id="recovered-basis-relative-marginal-yield"></a>
+
+### Recovered basis relative marginal yield
+
+For repeated observation or search passes, distinguish MATERIAL_STRUCTURAL_GAIN, MEANINGFUL_REFINEMENT and NO_NEW_MATERIAL_GAIN on the frozen result-sensitive basis. Repetition without new material coordinates across materially varied orders or representations may provide basis-relative evidence of saturation; remaining proof, validation and comparison obligations do not disappear. This is a candidate coverage signal rather than proof of maximality or a universal stopping rule. It refines the existing separation of result frontier and search coverage. Matched variation and a declared marginal-gain comparison are required; no automatic threshold is admitted.
+
+Historical research provenance: [capability 3](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-3). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
+
 ## 13. Sources and provenance
 
 Legacy [RTC CTIR](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/portable-20/ctir/rtc-raise-ceiling_CTIR_001_2026-09-26.json) (blob 45a991c86a1c7f9beecd022f35c233bf00f0993c) defines the protected same-job strict-successor frontier and adaptive search. The exact rational Pareto specialization is a new bounded implementation decision. Source retirement and full historical evidence reconciliation remain OPEN. [Documentation standard](../Tool%20Documentation%20Standard.md).

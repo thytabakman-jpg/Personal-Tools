@@ -1660,6 +1660,14 @@ Identical substantive historical section is maintained once at [Take-2 parallel 
 - generic runtime realization;
 - future-domain independent holdout.
 
+<a id="recovered-order-and-trajectory-comparisons"></a>
+
+### Recovered order and trajectory comparisons
+
+For order-sensitivity, hold target, repertoire and initial evidence fixed and compare attributed reconciled deltas under distinct admitted application orders π and ρ. Non-equivalent resulting deltas witness order sensitivity on that basis; equal sampled outputs do not prove universal commutation. Separate this conditional perturbation test from mandatory exhaustive permutation search. For trajectories T1,…,Tk from a common pinned ancestor, compare result-sensitive observations and classify supported relations as convergence, refinement, incomparability, conflict or representation variants. Require evidence for each relation; do not identify convergence with literal identity or treat absence of a comparable ordering as contradiction. Reconcile may consume the supported comparison without owning the relation discovery. The current order-interaction model supplies the general home; these are specific comparison recipes, not a separate tool.
+
+Historical research provenance: [capability 9](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-9), [capability 13](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-13). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
+
 ## 13. Sources and provenance
 
 - [Take-5 MultiObject native core](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/multiobject.py)

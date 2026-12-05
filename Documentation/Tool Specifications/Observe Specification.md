@@ -38,5 +38,13 @@ No claim of actual causal independence, impartiality, complete coverage, or sand
 ## 12. Limitations, alternatives and open questions
 No claim of actual causal independence, impartiality, complete coverage, or sandboxing; trusted providers own observation semantics. Reserved reconciliation error label and custom copying behavior require future hardening. Further historical recovery, comparative evaluation and broader input validation remain open.
 
+<a id="recovered-goal-decoupled-observation"></a>
+
+### Recovered goal decoupled observation
+
+For a frozen typed target X and admitted observer family B, consider attributed observations Obs_b(X) under each observer's own inspection job, before conditioning selection on an external desired solution, proof, publication or optimization. Reconcile only after the declared isolated observations, and record the change relative to the existing represented structure. For nonconstitutive downstream goals J1 and J2, goal-decoupling is a candidate test: compare Obs*_K(X|J1) and Obs*_K(X|J2) under an explicitly matched observation basis K. Freeze the admitted observation delta before subsequent goal-conditioned selection when the representation is result-sensitive. The existing copied-callback implementation supplies data isolation only, not semantic impartiality or an exhaustive observer repertoire. Whether varied goal-decoupled sweeps outperform matched goal-directed ones requires prospective comparative evidence.
+
+Historical research provenance: [capability 7](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-7). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
+
 ## 13. Sources and provenance
 [Take-5 predecessor](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/gdos.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not a claim of exact historical equivalence.
