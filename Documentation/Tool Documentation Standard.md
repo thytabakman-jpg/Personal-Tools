@@ -1,6 +1,6 @@
 # Tool Documentation Standard
 
-Version: 2 | Status: adopted integrated organizational standard.
+Version: 2.1 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
@@ -168,6 +168,20 @@ Each maintained document, implementation and test has one stable repository path
 
 ## Python and testing structure
 Use the ten executable responsibilities above as applicable. Maintain a short module-level responsibility map and meaningful section comments where useful. The map may identify non-contiguous regions or a function fulfilling multiple responsibilities; Python definition and dependency order takes precedence. Do not introduce empty blocks or change runtime behaviour merely to fit the outline. Integrate failure handling where it arises. Use standard-library functionality when sufficient. Shared operations belong in Core only after admission; a tool-specific operation stays with that tool. Tests independently witness the specification, including negative cases. Never equate import success or declared Boolean flags with verified behaviour.
+
+## Cross-repository information ownership and migration
+
+Personal-Tools is the sole maintained home for the general-purpose specifications, mathematics, implementation and independent qualification of its tool families. Legacy Reaserch and Take-2 through Take-5 are discovery sources, not parallel homes for this same information. Project-specific applications, independent historical evidence and old-system-specific integration requirements may remain in their appropriate repositories.
+
+Migration is transfer, not indefinite duplication:
+
+1. Identify the semantic owner of each source claim, equation, proof, counterexample, algorithm, or implementation obligation. Separate general tool knowledge from source-system-specific material.
+2. Integrate unique general knowledge into the appropriate existing specification sections, preserving assumptions, variants, evidence and precise commit-pinned provenance. Treat competing models as alternatives until equivalence, superiority or scope-dependent applicability is established. Do not manufacture a winner or erase a distinct valid alternative.
+3. Verify destination coverage and fidelity before removing migrated content from the source. Preserve the prior source commit as historical evidence; no history rewriting is necessary.
+4. Check inbound references, executable dependencies, registries, manifests and verification gates. Delete a source file when its remaining purpose is exhausted; otherwise remove only the migrated material and use a concise canonical reference where a consumer needs it. Update affected references and consumers. Preserve unrelated material and explicitly record any temporary dependency blockers.
+5. Re-read the destination and source after the commits; confirm that the transferred knowledge has one maintained owner and the source repositories retain their necessary independent functionality. A copied or linked item without source retirement is not a completed migration.
+
+A prior source document may be cited at its historical commit without retaining a duplicate on its current branch. Respect repository visibility and access boundaries; do not publish private material to a public destination without explicit authorization. No project-specific content or unrelated tool family is retired merely because a filename mentions one of these tools.
 
 ## Development order
 1. Recover the ideal specification from research evidence and alternatives.
