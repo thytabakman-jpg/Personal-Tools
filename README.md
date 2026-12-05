@@ -44,7 +44,7 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 
 ## Status
 
-Eleven tool families have source implementations; ten are in the portable scope. Name is integrated in source and awaits portable synchronization. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Eleven tool families have source implementations; ten are in the portable scope. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 
