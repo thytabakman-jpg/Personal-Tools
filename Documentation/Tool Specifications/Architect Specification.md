@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.4 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -23,6 +23,10 @@ Version: 2.3 | Status: greenfield design specification; implementation qualifica
 Evaluate and improve the organization of an object or system relative to its actual governing job and protected requirements. Recover the purpose, boundaries, responsibilities and relationships of its components; identify structural defects and their smallest evidenced supports; discover and compare admissible alternative architectures that preserve the same job while improving its performance or organization. Architecture Improvement is the strict-successor projection of Architect.
 
 Architect is neither generic criticism nor a graph inventory nor a mandate to make changes. It does not define the governing goal, assume every link is causal, invent scalar scores, or authorize mutation without an explicit downstream authority boundary. Its registered Take-5 identity is Architecture; the Reaserch mathematical identity is ARCHITECTURE-ANALYSIS / Architect.
+
+### Standalone synthesis candidate
+
+Architect has one semantic job across scopes: evaluate and improve how the parts of an object realize its governing purpose while preserving protected behaviour. Separate the architecture representation, defect analysis, transformation generation, admissibility/preservation, comparison, and evidence-qualified recommendation. These responsibilities may be independently callable without claiming that they are independent mathematical primitives. A supplied frozen job suffices for independent analysis; Goal can recover the job when it is not supplied. The old wrapper, geometry, recursion and lineage coordinates describe historical configured identities, not mandatory runtime dependencies. Do not discard their protected behaviours merely because their old orchestration is not adopted.
 
 ### Recovered source passage: 1. Frozen job
 
@@ -82,6 +86,8 @@ K = <J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,Beta_K,Auth_K,Cov_K>
 
 A includes components, ports, typed links/hyperedges, ownership, types, state, inputs/actions, transitions and observations. K identifies job, protected observations, obligations, contexts, continuations, admissibility, comparison basis, authority and coverage. Incomplete representations are admitted only with explicit limits on the claims they license.
 
+The carrier need not have a populated transition model for every static target. A static document, file hierarchy or schema may have a typed non-applicability witness for dynamic obligations; a changing system requires enough state/transition/observation semantics to license its claims. Do not confuse an omitted coordinate with a proven non-applicable one. The [bounded implementation crosswalk](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/projects/tool-system/current-tools/architecture/MATHEMATICS.md) confirms declared graph diagnostics and finite intervention evidence are distinct coverage levels, not substitutes for the full carrier.
+
 ### Recovered source passage: 2. FullMath identity
 
 *Source: [ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md), original section “2. FullMath identity”. Historical model; not reconciled or adopted by this recovery pass.*
@@ -116,6 +122,14 @@ A' succ_K A iff an admissible mu maps A to A'
   and not GoalDrift_K(A,A').
 Succ_K(A) = nondominated admissible strict successors.
 ```
+
+### Candidate reconciliation of successor mathematics
+
+Let M_K(A) be the generated and evaluated transformations, and define the strict-successor candidate set C_K(A) by the four separately witnessed conditions in the preceding equation. Nondominance is evaluated **within C_K(A)** on a licensed candidate-to-candidate comparison basis. If D_K(b,c) denotes established strict dominance of b over c, the observed nondominated set is {c in C_K(A) : no b in C_K(A) has established D_K(b,c)}. An unresolved comparison remains OPEN, so this set is not a certified global Pareto frontier. A proof of a true maximal frontier requires suitable comparison semantics and coverage; e.g., a finite strict partial order on a complete candidate set guarantees a maximal element when nonempty. A cyclic or unsupported comparison cannot be silently used as a ranking. The historical System Center display below lists admitted preserving candidates without explicit gain/exclusion-of-drift in its displayed comprehension; interpret it as a candidate pool unless the comparison and filter explicitly recover those missing conditions. Preserve the historical display as evidence, not as a competing governing rule.
+
+### Recovered conditional unit-job obligation
+
+The general architecture portion of the [historical unit-job mathematics](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/PROSE_ARCHITECTURE_READER_LOAD_MATHEMATICS_004_2026-09-30.md) defines a document-unit constraint, distinct from prose realization. Let U be the units in the declared scope, Jobs(u) the evidenced set of primary jobs for unit u, and X the explicitly licensed exception set. When unit-job purity is a protected contractual requirement, require |Jobs(u)| <= 1 for every u in U outside X. A missing or inadequately evidenced job assignment is OPEN, not a successful empty set. Even a single-job unit can be unnecessary or fail its assigned job; purity alone establishes neither contribution nor coverage. Multiple jobs are not intrinsically defects when the governing contract permits their combination. The original combined-tool application, examples and unrelated prose semantics remain with their source.
 
 ### Recovered source passage: 3. Native semantics N_AA
 
@@ -584,6 +598,10 @@ cross-layer transport violations, missing bridges, and propagation successor fro
 
 The same-level frozen Goal contract supplies the comparison basis when applicable. The host supplies a semantic analyzer; Multi-Object conditionally reuses the cycle helper. No direct GOAL runtime import or qualified hierarchical controller is established.
 
+### Ownership boundary and provider contracts
+
+The [historical ownership audit](https://github.com/thytabakman-jpg/Reaserch/blob/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_DIAGNOSIS_OWNERSHIP_ORPHAN_AUDIT_001_2026-09-24.md), §2, distinguishes ownership of the architecture ontology, defect/localization semantics, admission, interaction, protected equivalence and successor relation from the source system's search/orchestration responsibilities. Recover that distinction without adopting a mandatory controller: Architect owns the meaning and validity conditions of its returned judgments; suppliers may furnish observations, candidate transformations and domain semantics. Each provider identifies its evidence, scope and coverage limitations. Candidate-generator completeness, comparison-basis adequacy, protected-observation completeness, and interface-semantic attribution are independent open obligations, not settled by possession of a provider callback. Unknown ownership must remain explicit; do not turn a semantic dependency into a transfer of authority.
+
 ### Recovered predecessor material: ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24 — 3. Composition rule
 
 *Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_SIX_SCOPE_FAMILY_001_2026-09-24.md), “3. Composition rule”. Predecessor model or evidence; not synthesized or adopted.*
@@ -607,6 +625,10 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 `declared_dependency_paths`, `cyclic_components` and `static_source_relationships` realize bounded graph diagnostics; `run_architecture_analysis` orchestrates declared contract-relative analysis. Richer intervention and causal claims require separate evidence.
 
 ## 11. Verification and evidence
+
+### Standalone bootstrap acceptance obligations (not executed)
+
+Use one synthetic architecture and its frozen goal to distinguish: a declared link from a witnessed intervention dependency; missing evidence from a violated obligation; local gains with adverse joint effect; a preserving rearrangement without strict gain; two incomparable improving alternatives; incomplete generation from a proved empty frontier; document unit-job purity from parent-purpose coverage; and authorization to recommend from authorization to mutate. Check same-level Goal handoffs for version and scope, and verify that a change in the frozen goal invalidates comparisons made on the old basis. No controller or Core change is implied.
 
 Qualification remains OPEN for semantic analyzer binding, typed state/transition evaluation, dependency intervention witnesses, nonseparable interactions, candidate generation, preservation, nondominated successors, configured coverage, cross-level integration and real-task verification. Code and tests are unchanged.
 

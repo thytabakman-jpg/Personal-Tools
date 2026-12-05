@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.2 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+Version: 4.3 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -25,6 +25,10 @@ Show Me The Math (SMTM) discovers, reconstructs, develops, expresses and verifie
 The target may be a relation, equation, algorithm, data schema, tool, request contract or system. It may have an existing mathematical representation, a partly formalized description or only a stated purpose and evidence. The target's intended job governs the mathematical obligations. Recover existing mathematics when present; construct candidate mathematics when absent; distinguish the two. Do not equate a currently unformalized operation with a provably unformalizable operation.
 
 The predecessor treated the phrase as a request contract. Personal-Tools gives the capability its own independently callable tool family. A request to display only an equation remains a supported projection, not the whole job. PD is a useful reference example, not a mandatory dependency. The mathematical structure of GOAL, Architect, PD and other targets belongs to their respective specifications; SMTM owns the method for discovering and validating it.
+
+### Bootstrap use
+
+SMTM may be applied before the final architecture or implementation of another tool exists. Distinguish recovery of existing equations and definitions, reconstruction from evidence, candidate invention, and independent verification. A source-backed historical formula is recovered but not automatically correct or sufficient for the new purpose; a newly invented equation must be identified as new. The target's Goal contract determines the required mathematical behaviour; Architect can challenge representation and decomposition without becoming a mandatory dependency. In self-application the same distinction holds: a description of the discovery algorithm is not a witness that the algorithm solves an unrestricted discovery problem.
 
 ## 2. Success conditions and invariants
 
@@ -207,11 +211,19 @@ For shared or cyclic dependency graphs, a finite graph projection with explicit 
 
 ### 5.9 Recovered interface and presentation contract
 
+The recovery workflow below adds source-coverage obligations to mathematical discovery. It does not change the historical interface, which is retained in this section.
+
 The historical repository resolver accepted the exact normalized command “show me the math” (case-insensitive; non-alphanumeric runs become spaces). The separate earlier package contract also recognized “show the math”, “show me the full math”, “show me the full math equation”, “give me the actual math”, and “show me the actual math” as substrings after case and whitespace normalization. These are historical recognition alternatives, not a requirement to intercept every occurrence in conversation. Recognize actual request intent; preserve explicit target and claim scope. Missing target binding is OPEN (historical TARGET_BINDING_OPEN), not an invented referent. Repository route admission was ROUTING_CONTRACT_RESOLVED, not execution or completion. Resolve current identity, version and mathematical basis before projection; stale or conflicting authority blocks a current claim. A changed target, basis, canonical definition, newly recovered child or newly available evidence reopens the affected result.
 
 Preserve the original mathematical form where known; define unfamiliar/local symbols and their domains to the extent required for independent interpretation. Expand each supported load-bearing composite, including unresolved composites, until actual mathematical leaves or explicit typed unresolved leaves are reached. Attach epistemic status to the smallest independently status-bearing mathematical occurrence (including repeated symbols used under different claims); pure structural syntax is neutral. Rendering changes across surfaces preserve mathematical meaning, hierarchy and status. Where a governing capture requirement applies, preserve newly emitted mathematics with provenance; capture is a distinct responsibility, not evidence of mathematical validity.
 
 Historical interface metadata distinguished phrase recognition, current referent binding, mathematical recovery, status classification, rendering and capture from actual runtime realization. Its portability route was activated only for a machine-executability or portability claim; the relevant effective compilation/runtime witness was required, not mere mathematical self-containment. The old Tool Conductor dependency belongs to that source system, not the standalone Personal-Tools design. Universal native-host interception, a generic recursive renderer for every formal object, and rendering fidelity across all surfaces were explicitly open; these historical limitations do not certify their present resolution.
+
+### 5.10 Evidence recovery and reconciliation candidate
+
+For an explicitly enumerated source universe S, define a reviewed subset R of S. For each reviewed source, record a scope decision and a finite set of extracted material claims C_s with exact source revision and location. A destination trace is a relation M from source claims to destination claims, retained source-specific records or explicit unresolved dispositions. Each material general claim needs a fidelity witness for its mapping; variants with different assumptions or outputs remain separate until a proved equivalence or a justified scope decision. A filename match is not a reviewed source; a citation is not a transferred claim; a destination mapping is not verification of the source mathematics. Relative recovery closure requires all declared S reviewed and every material claim disposition justified. Global discovery beyond S remains OPEN unless S is independently shown exhaustive. Source retirement requires a separate dependency and fidelity witness; do not erase evidence needed by independent consumers. This is a new bounded recovery model supporting specification synthesis rather than a new mathematical definition of portability.
+
+For candidate comparison distinguish VERIFIED, REFUTED and OPEN. Unknown admissibility or an unexecuted verification is not refutation; a failure of an observation test eliminates a candidate only if the observation and its comparison semantics are sound. The finite version-space theorem in §6.1 assumes total sound decisions; a practical partial evaluator preserves undecided candidates and may return OPEN. If all verified candidates are requested, maintain disjoint verified, rejected and unverified sets with provenance and stop only at a declared coverage or budget boundary; exhausting the unverified set with verified candidates is successful enumeration, not no-solution EXHAUSTED.
 
 ## 6. Mathematical justification
 
@@ -298,6 +310,10 @@ The new discovery functions use standard-library Python 3.10-compatible syntax. 
 `load_bearing_closure` realizes declared finite reachability; `discover_finite` realizes bounded evidence filtering; `minimax_query` realizes the finite minimax rule. The ideal full-portability predicate has no qualified total evaluator.
 
 ## 11. Verification and evidence
+
+### Standalone bootstrap acceptance obligations (not executed)
+
+Apply SMTM to Goal and Architect using the same protocol: pin the source authority; recover the actual mathematical objects, not names; compare competing expressions under explicitly matched assumptions; locate undefined symbols and counterexamples; show a bounded verification witness; return what remains OPEN. Include a pair of mathematically equivalent expressions, a similarly named inequivalent model, an unknown provider, an incomplete source universe and a source whose retirement would break an evidence dependency. Test whether an independent reader can reconstruct the stated bounded operator from the package. The [Take-5 recovery anchor](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/integration/CURRENT_SHOW_ME_THE_MATH.md) verifies only its predecessor's declared structural/isolated-process behaviour; it explicitly records that named equivalence tests were not executed by the generic checker. Its general mathematics already redirects to this specification; historical integration evidence is not a second standalone authority.
 
 ### 11.1 Required qualification tests (not yet executed in this repository)
 

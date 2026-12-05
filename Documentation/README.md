@@ -8,11 +8,11 @@ The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relati
 | Component | Status |
 |---|---|
 | [Core](Core.md) | Candidate shared execution constants |
-| [GOAL](Tool%20Specifications/Goal%20Specification.md) | Native core port; configured MT and semantic provider integration pending |
-| [Architect](Tool%20Specifications/Architect%20Specification.md) | Native core port; semantic analyzer and configured wrapper integration pending |
+| [GOAL](Tool%20Specifications/Goal%20Specification.md) | First standalone synthesis candidate; native port not fully qualified; recovery OPEN |
+| [Architect](Tool%20Specifications/Architect%20Specification.md) | First standalone synthesis candidate; semantic analyzer and full qualification OPEN |
 | [MultiObject](Tool%20Specifications/Multi-Object%20Specification.md) | Native core port; semantic provider and configured wrapper integration pending |
 | [PD/PDAudit](Tool%20Specifications/PD%20Specification.md) | Combined native reference candidate; audit integrity and full configured qualification pending |
-| [Show Me The Math](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Bounded exact discovery implemented; five focused discovery tests passed separately; full qualification pending |
+| [Show Me The Math](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Bootstrap recovery/verification refinement; bounded discovery evidence only; full qualification OPEN |
 | [Raise the Ceiling](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Bounded exact strict-successor frontier candidate; full qualification OPEN |
 | [Root Cause](Tool%20Specifications/Root%20Cause%20Specification.md) | Bounded evidence-relative diagnostic candidate; causal evidence and qualification OPEN |
 | [Integrity](Tool%20Specifications/Integrity%20Specification.md) | Bounded directional support-certificate candidate; full qualification OPEN |
@@ -78,3 +78,15 @@ A supplementary recovery pass added 61 labelled passages: 26 PD, 17 GOAL and 18 
 4. Reassess each numbered section for recovery, synthesis, research or implementation gaps. Leave justified alternatives and OPEN questions explicit. Keep filenames and all thirteen sections stable.
 5. Compare the independent specifications jointly only after local synthesis. Defer Core development until common operations have demonstrated equivalent semantics and actual consumers. Keep Core extensible for future independent tools: no closed enumeration of tool identities, no mandatory central routing, no speculative universal abstractions. New tools may operate independently and reuse admitted common operations through documented interfaces.
 6. No Python implementation changes until specification synthesis and the remaining mathematical obligations are addressed. Do not confuse provisional legacy execution evidence with independently verified native behavior.
+
+## Foundational-tool bootstrap priority
+
+The active development scope is Goal, Show Me The Math and Architect. PD and other tool synthesis, new Core design and Python changes are deferred. Begin with targeted recovery, then reconcile the three independent specifications, compare their interfaces, and verify their bounded mathematical obligations before authorizing implementation changes. They may be applied semantically as candidate methods without claiming that the current native ports executed them. No mandatory shared controller or cyclic runtime dependency is introduced.
+
+### First bounded recovery and synthesis batch
+
+- Goal v2.5: reconciled four exact duplicate Take-2/Take-5 passage bodies into one body each with both provenance pointers; distinguished semantic goal from recovery contract; added an explicitly provisional user-intent/object-purpose joint-satisfaction model; integrated source-backed nested-goal refinements (route-wise OR coverage, leaf status, scoped inheritance and ancestor propagation).
+- Architect v2.4: clarified standalone semantic responsibilities, the difference between an admitted preserving transformation and a strict successor, coverage-relative nondominance, a conditional document unit-job constraint, and historical provider/ownership obligations. Source-specific prose and controller material was not imported as a dependency.
+- Show Me The Math v4.3: distinguished recovered versus newly constructed mathematics, added a bounded source-claim reconciliation model, and repaired the interpretation of partial verification and all-solution search. Added independent bootstrap acceptance obligations to all three specifications; these are specifications, not execution receipts.
+
+Screened the key named source contracts and selected adjacent candidates from Reaserch and Take-5; cross-repository file trees and broad searches identify additional candidates but do not certify exhaustive content coverage. Source-specific active contracts, combined-tool records and independent evidence were retained; no additional cross-repository retirement is certified in this batch. The pre-batch historical inventory of 272 labelled recovered passages and 57 verified retirements remains a historical count, not a post-deduplication inventory. Remaining recovery, source retirement, semantic/math proof, independent implementation and qualification obligations are OPEN. No other tool specification, Core, Python file or test was changed. Current files retain stable names and all thirteen standard sections.
