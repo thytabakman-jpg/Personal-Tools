@@ -114,7 +114,7 @@ A GREEN projection requires all obligations of that exact claim to be verified o
 
 *Recovery provenance: [transfer-005](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-005). Source qualifications retained; no implementation certification follows.*
 
-The historical display instruction is subsumed by the recursive and interface contracts in §5.8–5.9: resolve the current referent, display its actual mathematics, expand every supported load-bearing composite even when its name is green, descend through known blockers to unresolved leaves, bind unfamiliar symbols and domains, and separate interpretive self-containment from executable realization. The historical classification was an interface/rendering projection rather than a new primitive; that is lineage evidence, not a restriction on the greenfield tool's identity. Exact literal cross-chat trigger enforcement was not established. Claim-relative colour follows the status projection below.
+The recovered behavioural obligations are maintained in [recursive display](#58-claim-indexed-recursive-display) and the [interface contract](#59-recovered-interface-and-presentation-contract), including expansion through supported blockers. The historical classification was an interface/rendering projection rather than a new primitive; that is lineage evidence, not a restriction on the greenfield tool's identity. Exact literal cross-chat trigger enforcement was not established. Claim-relative colour follows the status projection below.
 
 ## 3. Inputs, outputs and state
 

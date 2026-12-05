@@ -245,7 +245,7 @@ Finite zero yield does not establish global relation completeness.
 
 *Recovery provenance: [transfer-007](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-007). Source qualifications retained; no implementation certification follows.*
 
-The protected requirements above subsume the recovered frozen-job list: frozen identity, mandatory lower-order coverage, isolated pair and independent joint routes, higher-order residual/reducibility judgment, OPEN/CONFLICT/incomparability, triggered direction/order/hierarchy and configured generator/consumer adequacy. No separate competing job is introduced.
+The recovered frozen-job list is substantively represented in the [protected requirements](#protected-requirements) above; this source adds independent provenance, not a competing job.
 
 ## 3. Inputs, outputs and state
 
@@ -1052,7 +1052,7 @@ S_2 searches the relation set itself for common generators, shared dependencies,
 
 *Recovery provenance: [transfer-011](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-011). Source qualifications retained; no implementation certification follows.*
 
-Let V be the active family of arity, direction, bridge, hierarchy, representation, order, time, transfer and other admitted views. Treat each v as an object with typed carrier, relation claims, prerequisites, protected behaviour and OPEN coordinates. Apply the relation engine itself to the views: R^V_ij = MO(v_i,v_j); J^V = MO(⟨v_1,…,v_m⟩). Candidate residual H_V = Rel_K(V) − Cl_pair(Rel_2(V)); the earlier projection Δ_V = Find(V) − Cl_view(⋃_{v∈V} Find({v})) remains a distinct useful view. The full construction provides a discovery route for investigating closure rather than assuming it. The subtraction requires a common typed relation space and admitted equivalence/accounting semantics; residual closure and equivalence are OPEN.
+Let V be the active family of arity, direction, bridge, hierarchy, representation, order, time, transfer and other admitted views. Treat each v as an object with typed carrier, relation claims, prerequisites, protected behaviour and OPEN coordinates. Apply the relation engine itself to the views: R^V_ij = MO(v_i,v_j); J^V = MO(⟨v_1,…,v_m⟩). Candidate residual H_V = Rel_K(V) − Cl_pair(Rel_2(V)); the earlier projection Δ_V = Find(V) − Cl_view(⋃_{v∈V} Find({v})) remains a distinct useful view. The full construction provides a discovery route for investigating closure rather than assuming it. The subtraction requires a common typed relation space and admitted equivalence/accounting semantics. H_V is a pair-relative candidate difference, not a certificate of irreducibility; apply the support-size and proper-subpackage tests in the relation model before making a higher-order claim. Residual closure and equivalence are OPEN.
 
 ### Nondominated candidate improvement
 
