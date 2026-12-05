@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.11 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.12 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -661,7 +661,7 @@ cross-layer transport violations, missing bridges, and propagation successor fro
 ## 9. Composition, dependencies and responsibility boundaries
 <a id="9-composition-and-dependencies"></a>
 
-The same-level frozen Goal contract supplies the comparison basis when applicable. The host supplies a semantic analyzer; Multi-Object conditionally reuses the cycle helper. No direct GOAL runtime import or qualified hierarchical controller is established.
+A valid same-level frozen goal contract supplies the comparison basis; Goal is one possible provider. The host supplies a semantic analyzer; Multi-Object conditionally reuses the cycle helper. No direct GOAL runtime import or qualified hierarchical controller is established.
 
 ### Ownership boundary and provider contracts
 
@@ -682,6 +682,10 @@ AA^{s_j} o_H AA^{s_i}
 is defined only when a handoff H preserves the architecture identity, protected observations, provenance, OPEN/BLOCKED state, and relevant external dependencies.
 
 No assumption of commutation is made.
+
+### Collective ownership and optional composition
+
+Own organization-specific diagnosis and preserving structural alternatives, including local architecture-specific comparison. General strict-successor evaluation may be supplied by Raise the Ceiling or another admissible provider but is not a universal dependency. Accept a valid frozen goal directly from any admissible source; Goal is optional. Structural diagnosis is not causal identification, correction, redundancy synthesis or support certification. Evidence from those judgments may inform analysis without transferring their authority. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

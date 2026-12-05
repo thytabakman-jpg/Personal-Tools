@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.10 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.11 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1306,7 +1306,7 @@ This operational clarification cannot auto-mutate canonical goals. Any substanti
 ## 9. Composition, dependencies and responsibility boundaries
 <a id="9-composition-and-dependencies"></a>
 
-Architect consumes the recovered contract. The host extracts evidence and generates candidates; configured execution additionally depends on the robust-MT preflight. The current module imports the shared execution profile constant from Core; the controller owns hierarchy ascent and reentry. See §§3 and 8.
+Architect may consume the recovered contract when architecture analysis is selected. The host extracts evidence and generates candidates; configured execution additionally depends on the robust-MT preflight. The current module imports the shared execution profile constant from Core; the controller owns hierarchy ascent and reentry. See §§3 and 8.
 
 ### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 8. Architecture rule
 
@@ -1325,6 +1325,10 @@ A project can contain:
 
 A project-level representation may therefore be a typed graph with several views rather
 than a strict goal hierarchy.
+
+### Collective ownership and optional composition
+
+A recovered goal is an output, not an obligation to invoke Architect or a controller. Any admissible user/host/provider evidence may support recovery; any consumer may use the resulting contract. Goal does not select tools, prescribe methods, evaluate organization, certify achievement or own a subsequent execution. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

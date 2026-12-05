@@ -1,6 +1,6 @@
 # Integrity Specification
 
-Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -310,6 +310,10 @@ Dependent results are recomputed through the result-sensitive dependency cone.
 <a id="9-composition-and-dependencies"></a>
 
 Only standard library imports; no other tool dependency. Independent host evidence is required for completeness and terminal validity. The tool reports support evidence and dependent candidates without editing or repairing objects.
+
+### Collective ownership and optional composition
+
+Own directional support and grounding certification; identify missing realization or ungrounded active elements on the declared basis. This differs from Architect's organizational judgment, Root Cause's causal judgment and Repair's correction. Accept obligations and evidence directly from any admissible provider; no prior or subsequent tool invocation is mandated. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

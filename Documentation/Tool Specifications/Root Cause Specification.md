@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.7 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.8 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -663,6 +663,10 @@ No local module imports. Semantic identification of failure, observation admissi
 *Recovery provenance: [transfer-015-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-015-b). Source qualifications retained; no implementation certification follows.*
 
 Containment scopes (SYSTEM/SUBSYSTEM/COMPONENT), relational scopes (INTERFACE/BOUNDARY_DECOMPOSITION), and cross-layer transport have different semantics. Compose only via typed handoffs preserving protected diagnostic meaning; noncommutation and cross-scope causal interaction can license expansion. Architect may provide structure as evidence but does not own causal selection.
+
+### Collective ownership and optional composition
+
+Own causal discrimination of failure generators. Structural location, an integrity gap, redundancy or a failed predicate may be supplied as observations but do not by themselves establish a causal root. Accept admissible hypotheses and evidence directly; no prior Architect, Integrity or Repair invocation is required. Defect correction and mutation remain outside causal judgment. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

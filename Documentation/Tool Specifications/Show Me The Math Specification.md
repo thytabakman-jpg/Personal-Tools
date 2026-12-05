@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.7 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.8 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -389,6 +389,10 @@ Use one substantive specification, one independently callable Python module and 
 Keep tool-specific functionality within the module. A shared graph primitive may be admitted to Core only after comparing actual consumers (including Architect) for identical semantics, independent verification and a demonstrable benefit. No controller, external API, network access, automatic GitHub workflow or extra module is required by this specification. The ordinary-runtime goal governs selection of implementation mechanisms.
 
 GOAL and Architect may assist semantic recovery when useful; neither is a mandatory import. See §7.3.
+
+### Collective ownership and optional composition
+
+Own discovery, formalization and verification of mathematical structure. A target tool owns its domain judgment and the authoritative mathematics specific to that judgment; mathematical findings may be delivered as evidence to it. PD's specialized equivalence/sensitivity judgment and Multi-Object's relation reconciliation are distinct. No tool is required simply because its mathematics is under examination. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

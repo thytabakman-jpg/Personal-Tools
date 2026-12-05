@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.9 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.10 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -841,6 +841,10 @@ global ceiling.
 <a id="9-composition-and-dependencies"></a>
 
 No local module dependency. Python standard library only. Candidate generation, evidence licensing, same-job semantics and objective design remain host inputs; no combined tools are invoked.
+
+### Collective ownership and optional composition
+
+Own general comparison of admissible strict successors on the declared gain and protection basis. Target-specific diagnosis, objective semantics and preservation evidence may be supplied by any admissible provider; Architect retains architecture-specific judgment, Repair retains defect correction, and Consolidate retains synthesis. No mandatory use of Raise the Ceiling by other tools or mandatory use of them by Raise the Ceiling. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

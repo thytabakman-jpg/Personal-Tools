@@ -1,6 +1,6 @@
 # Repair Specification
 
-Version: 1.3 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.4 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -90,6 +90,10 @@ Candidate cycle: admit and freeze; preflight; gather evidence; select applicable
 ## 9. Composition, dependencies and responsibility boundaries
 
 Goal clarifies target; Architect examines structure; Show Me The Math exposes formal obligations; PD may supply logical audit when separately developed; Root Cause supplies causal discrimination when relevant; Raise the Ceiling compares improvement candidates; Consolidate removes redundant representations when required. No mandatory runtime imports or fixed tool chain are admitted yet. Core ownership requires demonstrated commonality.
+
+### Collective ownership and optional composition
+
+Own correction of an evidenced defect relative to protected behaviour; evaluating a local repair candidate is part of that job. A defect, cause, candidate or predicate may be supplied by the user, host or any admissible provider. Do not equate local correction with global improvement, causal identification, architectural redesign or redundancy synthesis. No named tool is a required preparatory stage. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

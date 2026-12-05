@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.10 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.11 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1552,6 +1552,10 @@ The provider owns domain-specific relation generation, isolated routes and recon
 RTC v2 acts on a verified connector state and searches same-task strict-strength successors with preservation.
 
 It does not replace relation discovery and cannot turn finite search exhaustion into global completeness.
+
+### Collective ownership and optional composition
+
+Own relation and higher-order interaction discovery/reconciliation across distinct admitted objects. Architect owns organization-specific assessment of a system; PD owns result-equivalence and distinguishing support. Accept admissible relation evidence directly. The conditional cycle-helper import is code reuse, not a requirement to invoke Architect's semantic analysis; its necessity and Core eligibility remain subject to the shared-contract admission rule. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 

@@ -1,6 +1,6 @@
 # Consolidate Specification
 
-Version: 1.3 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.4 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -90,6 +90,10 @@ Independent bounded operation over supplied information. Maintain frozen snapsho
 ## 9. Composition, dependencies and responsibility boundaries
 
 Goal supplies target/protection clarification; Architect supplies structure and ownership analysis; Multi-Object can inspect interactions; Show Me The Math can expose formal structures; Repair addresses defects beyond redundancy; Raise the Ceiling can evaluate supported improvements. These are optional semantic collaborators, not realized imports. Core only receives independently demonstrated common operations. Repository mutation is a separate authorized consumer responsibility.
+
+### Collective ownership and optional composition
+
+Own redundancy disposition and information synthesis with preservation accounting. Organization and defect checks may inform a consolidation without transferring Architect's general organizational judgment or Repair's defect-correction authority. An admissible corpus, protection basis and equivalence evidence may be provided directly. No prescribed tool sequence or reduction in file count is a necessary goal. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
 ## 10. Implementation correspondence
 
