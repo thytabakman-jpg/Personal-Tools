@@ -3,10 +3,10 @@
 # 1. Module identity: Module docstring
 # 2. Imports and dependencies: Imports at module start
 # 3. Constants and configuration: TERMINAL, MT gate and profile status constants
-# 4. Types and data structures: GoalObject, GoalCandidate, GoalRecoveryResult, GoalMTReceipt
+# 4. Types and data structures: GoalObject, GoalCandidate, GoalCandidateCoverage, GoalRecoveryResult, GoalMTReceipt
 # 5. Input admission and normalization: _text_sequence, _valid_mt_preflight, _admissible
 # 6. Mathematical primitives: _sequence_signature, _candidate_signature
-# 7. Derived operations and algorithms: Candidate admission, conflict and distinct-goal recovery in recover_goal
+# 7. Derived operations and algorithms: Finite candidate-frame coverage, admission, conflict and distinct-goal recovery
 # 8. Execution and orchestration: recover_goal and recover_goal_configured; configured receipt gate
 # 9. Result construction and validation: GoalRecoveryResult and return branches in both entry points
 # 10. Public interfaces: recover_goal, recover_goal_configured
@@ -23,7 +23,7 @@ explicit environment input.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable
 from Core.core import FULL_INVOCATION_PROFILE
 
@@ -55,6 +55,15 @@ class GoalCandidate:
 
 
 @dataclass(frozen=True)
+class GoalCandidateCoverage:
+    """Observed candidate IDs compared with an optional declared finite frame."""
+
+    status:str
+    missing_ids:tuple[str,...]=()
+    unexpected_ids:tuple[str,...]=()
+
+
+@dataclass(frozen=True)
 class GoalRecoveryResult:
     status:str
     active_goal:GoalObject|None
@@ -64,6 +73,7 @@ class GoalRecoveryResult:
     rejected_candidate_ids:tuple[str,...]
     blocker:str|None
     evidence:tuple[str,...]
+    coverage:GoalCandidateCoverage=GoalCandidateCoverage("UNDECLARED")
 
 
 @dataclass(frozen=True)
@@ -130,7 +140,27 @@ def _admissible(candidate:GoalCandidate)->bool:
     )
 
 
-def recover_goal(candidates:Iterable[GoalCandidate])->GoalRecoveryResult:
+def _candidate_coverage(observed, expected)->GoalCandidateCoverage:
+    if expected is None:
+        return GoalCandidateCoverage("UNDECLARED")
+    if isinstance(expected,(str,bytes)):
+        raise ValueError("GOAL_EXPECTED_CANDIDATE_ID_COLLECTION_REQUIRED")
+    declared=tuple(expected)
+    if any(not isinstance(key,str) or not key.strip() for key in declared):
+        raise ValueError("GOAL_EXPECTED_CANDIDATE_ID_REQUIRED")
+    basis=set(declared)
+    missing=tuple(sorted(basis-observed))
+    unexpected=tuple(sorted(observed-basis))
+    return GoalCandidateCoverage(
+        "MISMATCH" if missing or unexpected else "MATCHED_DECLARED_SET",
+        missing,unexpected,
+    )
+
+
+def recover_goal(
+    candidates:Iterable[GoalCandidate], *,
+    expected_candidate_ids:Iterable[str]|None=None,
+)->GoalRecoveryResult:
     """Recover one governing goal or preserve typed non-closure.
 
     Admission corresponds to the current Goal-Math predicate:
@@ -138,20 +168,23 @@ def recover_goal(candidates:Iterable[GoalCandidate])->GoalRecoveryResult:
 
     Distinct admissible GoalObject values are never silently ranked.  Multiple
     evidence-bearing candidates may support the same GoalObject; their constraint
-    sets and evidence remain separately preserved.
+    sets and evidence remain separately preserved. An optional declared ID set
+    is an inventory check, not evidence of semantic generation completeness.
     """
     rows=tuple(candidates)
-    seen={}
     for candidate in rows:
         if not isinstance(candidate,GoalCandidate):
             raise TypeError("GOAL_CANDIDATE_REQUIRED")
         if not isinstance(candidate.candidate_id,str):
             raise TypeError("GOAL_CANDIDATE_ID_STRING_REQUIRED")
+    coverage=_candidate_coverage({c.candidate_id for c in rows},expected_candidate_ids)
+    seen={}
+    for candidate in rows:
         prior=seen.get(candidate.candidate_id)
         if prior is not None and _candidate_signature(prior)!=_candidate_signature(candidate):
             return GoalRecoveryResult(
                 "CONFLICT",None,(),(),(),(),
-                f"GOAL_CANDIDATE_ID_CONFLICT:{candidate.candidate_id}",(),
+                f"GOAL_CANDIDATE_ID_CONFLICT:{candidate.candidate_id}",(),coverage,
             )
         seen[candidate.candidate_id]=candidate
 
@@ -159,11 +192,21 @@ def recover_goal(candidates:Iterable[GoalCandidate])->GoalRecoveryResult:
     admitted=tuple(c for c in unique if _admissible(c))
     rejected=tuple(c for c in unique if not _admissible(c))
 
+    if coverage.status=="MISMATCH":
+        return GoalRecoveryResult(
+            "OPEN",None,(),(),
+            tuple(c.candidate_id for c in admitted),
+            tuple(c.candidate_id for c in rejected),
+            "GOAL_CANDIDATE_FRAME_MISMATCH",
+            tuple(dict.fromkeys(ev for c in admitted for ev in c.evidence)),
+            coverage,
+        )
+
     if not admitted:
         return GoalRecoveryResult(
             "OPEN",None,(),(),
             (),tuple(c.candidate_id for c in rejected),
-            "NO_ADMISSIBLE_GOVERNING_GOAL",(),
+            "NO_ADMISSIBLE_GOVERNING_GOAL",(),coverage,
         )
 
     by_goal={}
@@ -179,6 +222,7 @@ def recover_goal(candidates:Iterable[GoalCandidate])->GoalRecoveryResult:
             tuple(dict.fromkeys(
                 ev for c in admitted for ev in c.evidence
             )),
+            coverage,
         )
 
     goal, supporters=next(iter(by_goal.items()))
@@ -191,12 +235,14 @@ def recover_goal(candidates:Iterable[GoalCandidate])->GoalRecoveryResult:
         tuple(c.candidate_id for c in rejected),
         None,
         tuple(dict.fromkeys(ev for c in supporters for ev in c.evidence)),
+        coverage,
     )
 
 
 def recover_goal_configured(
     candidates:Iterable[GoalCandidate],
-    mt_receipt:GoalMTReceipt|None,
+    mt_receipt:GoalMTReceipt|None, *,
+    expected_candidate_ids:Iterable[str]|None=None,
 )->GoalRecoveryResult:
     """Configured GOAL boundary with the robust-MT-before-GOAL prerequisite.
 
@@ -207,21 +253,12 @@ def recover_goal_configured(
     if not _valid_mt_preflight(mt_receipt):
         return GoalRecoveryResult(
             "OPEN",None,(),(),(),(),
-            "MT_PREREQUISITE_REQUIRED",(),
+            "MT_PREREQUISITE_REQUIRED",(),GoalCandidateCoverage("NOT_EVALUATED"),
         )
 
-    result=recover_goal(candidates)
+    result=recover_goal(candidates,expected_candidate_ids=expected_candidate_ids)
     mt_evidence=(
         f"MT_PREFLIGHT:{str(mt_receipt.status).upper()}",
         *tuple(x for x in mt_receipt.evidence if isinstance(x,str) and x.strip()),
     )
-    return GoalRecoveryResult(
-        result.status,
-        result.active_goal,
-        result.active_candidate_ids,
-        result.constraint_sets,
-        result.admitted_candidate_ids,
-        result.rejected_candidate_ids,
-        result.blocker,
-        tuple(dict.fromkeys(result.evidence+mt_evidence)),
-    )
+    return replace(result,evidence=tuple(dict.fromkeys(result.evidence+mt_evidence)))

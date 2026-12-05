@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.8 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.9 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1330,19 +1330,21 @@ than a strict goal hierarchy.
 
 Local implementation: [Tools/goal.py](../../Tools/goal.py); shared constants: [Core/core.py](../../Core/core.py); local tests: [Tests/test_goal.py](../../Tests/test_goal.py).
 
-Entry points: `recover_goal(candidates)` and `recover_goal_configured(candidates, mt_receipt)`. Stateless native candidate recovery; no network dependency. Current port is a candidate with adapted imports. Original native blob: `0d3df4ace948ad179da5079e56e553271b44e32b`.
+Entry points: `recover_goal(candidates, *, expected_candidate_ids=None)` and `recover_goal_configured(candidates, mt_receipt, *, expected_candidate_ids=None)`. Stateless native candidate recovery; no network dependency. Current port is a candidate with adapted imports. Original native blob: `0d3df4ace948ad179da5079e56e553271b44e32b`.
 
 Native admission and reconciliation map to `recover_goal`; the configured receipt gate maps to `recover_goal_configured`. Rich typed recovery, host extraction and hierarchical closure are not qualified native realizations.
 
+**Finite candidate inventory.** Let D be the supplied set of expected candidate IDs and O the IDs of the frozen input rows, including rows that later fail admission. The bounded receipt is `MATCHED_DECLARED_SET` iff both set differences `D - O` and `O - D` are empty. Otherwise the result is OPEN with both difference sets and no selected goal; conflicting content under a repeated ID retains its typed CONFLICT. With no D, inventory coverage is UNDECLARED and the bounded native calculation remains relative to supplied evidence. On a configured call blocked at MT, coverage is NOT_EVALUATED. This compares declared identities, not search completeness, authority or evidential support. For example, a fully inventoried ill-typed or unsupported row remains inadmissible, and an admissible candidate alone does not show that an omitted rival was examined. The caller owns the scope and justification of D; neither a match nor CLOSED_RELATIVE proves that all possible goals were generated.
+
 ## 11. Verification and evidence
 
-**Bounded execution receipt (CPython 3.13.5).** Two existing Goal tests passed; the cross-tool test also executes a host-supplied goal candidate and checks relative closure and the recovered contract. No claim of autonomous prose extraction or configured MT execution. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+**Bounded execution receipt (CPython 3.13.5).** Two existing Goal tests passed; the cross-tool test also executes a host-supplied goal candidate and checks relative closure and the recovered contract. No claim of autonomous prose extraction or configured MT execution. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt. The bounded inventory also has tests that compare all small declared and observed ID sets, isolate typing and grounding from coverage, and check that an MT prerequisite or candidate-ID conflict cannot be bypassed. The MT witness fixture illustrates interface behaviour, not proof of an actual configured run.
 
 ### Standalone bootstrap acceptance obligations (not executed)
 
 Use synthetic cases that distinguish the user's desired outcome from the object's function; an authorized redesign from an incompatible protected purpose; a method as an incidental proposal from a method that is itself the capability target; ambiguous alternatives from contradictory evidence; an OR route with missing coverage from a valid alternative; and recovery closure from actual achievement. Test the frozen goal against at least two nonconstitutive methods. The historical [superseded recovered mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_CURRENT_RECOVERED_MATH_001_2026-09-26.md) explicitly preserves observer nonmutation, procedure independence, and the distinction between GOAL and Goal Spine. The old eight-letter success conjunction remains historical with undefined coordinate expansions; no new definition is inferred from the labels. Current standalone qualification is OPEN.
 
-Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certification. Required qualification includes valid single/multiple supporting candidates, plural goals, conflicting candidate IDs, malformed evidence, genuine MT receipt, typing, procedure independence, hierarchy/sibling checks and real-task host integration. Tests and implementation are unchanged in this documentation revision.
+Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certification. Required qualification includes valid single/multiple supporting candidates, plural goals, conflicting candidate IDs, malformed evidence, genuine MT receipt, typing, procedure independence, hierarchy/sibling checks and real-task host integration. The bounded inventory closes only the finite declared-ID check; richer generation and authority remain OPEN.
 
 ### Branching goal regression obligations
 
