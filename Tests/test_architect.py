@@ -155,3 +155,34 @@ class ExhaustiveGraphTests(unittest.TestCase):
             expected = {frozenset(m for j,m in enumerate(nodes) if dist[i][j] < 99 and dist[j][i] < 99)
                         for i in range(3) if dist[i][i] < 99}
             self.assertEqual({frozenset(c) for c in cyclic_components(graph)}, expected)
+
+
+class UnitJobEvidenceTests(unittest.TestCase):
+    def test_unknown_assignment_cannot_close_wrapper(self):
+        from Tools.architect import REQUIRED_OUTPUTS, UNIT_JOB_PURITY, run_architecture_analysis
+        for jobs in (None, [], "", "   "):
+            row = {k: [] for k in REQUIRED_OUTPUTS}
+            row.update(UnitJobState={"a": jobs}, UnitJobEvidence="fixture")
+            r = run_architecture_analysis({}, {"ExpectedUnitIds": ["a"]},
+                analyze_architecture=lambda a,c: row, protected_constraints=[UNIT_JOB_PURITY])
+            self.assertEqual(r["status"], "OPEN")
+            self.assertEqual(r["unresolved_units"], ("a",))
+
+    def test_standalone_inventory_audit(self):
+        from Tools.architect import audit_declared_unit_jobs
+        from itertools import product
+        jobs = ((), ("one",), ("one", "two"))
+        for a,b in product(jobs, repeat=2):
+            for exceptions in ((), ("a",), ("b",), ("a", "b")):
+                expected = all(len(v)==1 or k in exceptions for k,v in {"a":a,"b":b}.items())
+                r = audit_declared_unit_jobs(expected_units=("a","b"),
+                    unit_jobs={"a":a,"b":b}, evidence="fixture", exceptions=exceptions)
+                self.assertEqual(r["status"], "RESOLVED_IN_DECLARATIONS" if expected else "OPEN")
+                self.assertEqual(r["semantic_adequacy"], "OPEN")
+        self.assertEqual(audit_declared_unit_jobs(expected_units=("a","b"), unit_jobs={"a":("one",)},
+            evidence="fixture")["blocker"], "ARCHITECTURE_UNIT_JOB_INVENTORY_MISMATCH")
+        self.assertEqual(audit_declared_unit_jobs(expected_units=("a",), unit_jobs={"a":("one",)},
+            evidence=None)["status"], "OPEN")
+        with self.assertRaises(ValueError):
+            audit_declared_unit_jobs(expected_units=("a",), unit_jobs={"a":("one",)},
+                evidence="fixture", exceptions=("b",))

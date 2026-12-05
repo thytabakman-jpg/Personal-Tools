@@ -101,3 +101,28 @@ class ExhaustiveFrontierTests(unittest.TestCase):
                 {"id":str(i), "frame":"job", "objectives":p} for i,(p,f) in enumerate(zip(points,flags)) if f])
             self.assertEqual(set(r["frontier"]), expected)
             self.assertEqual(r["global_maximality"], "OPEN")
+
+
+class NormalizedFrontierTests(unittest.TestCase):
+    def test_all_dimensions_and_tied_ids_preserve_input_order(self):
+        from fractions import Fraction
+        from random import Random
+        rng = Random(502)
+        for dims in (1, 2, 3, 5):
+            for _ in range(100):
+                points = [tuple(Fraction(rng.randrange(5), 3) for _ in range(dims)) for _ in range(15)]
+                # Include exact ties and shuffled distinct identities.
+                points += points[:3]
+                ids = [str(i) for i in range(len(points))]
+                eligible = [(i,p) for i,p in zip(ids, points) if any(x > 0 for x in p)]
+                expected = tuple(i for i,p in eligible if not any(
+                    all(x >= y for x,y in zip(q,p)) and any(x>y for x,y in zip(q,p)) for _,q in eligible))
+                r = run_raise_the_ceiling(frame="test", baseline=(0,)*dims, protections=(),
+                    candidates=[{"id":i,"frame":"test","objectives":p} for i,p in zip(ids,points)])
+                self.assertEqual(r["frontier"], expected)
+                self.assertEqual(r["global_maximality"], "OPEN")
+
+    def test_protection_ids_are_not_character_sequences(self):
+        for bad in ("accuracy", {"accuracy": True}, [" "], [1]):
+            with self.assertRaisesRegex(ValueError, "PROTECTION_ID_COLLECTION_REQUIRED"):
+                run_raise_the_ceiling(frame="test", baseline=[0], protections=bad, candidates=[])

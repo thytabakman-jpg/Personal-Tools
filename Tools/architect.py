@@ -30,7 +30,7 @@ def _normalized_jobs(value:Any)->tuple[str,...]:
     if value is None:
         return ()
     if isinstance(value,str):
-        return (value,) if value else ()
+        return (value,) if value.strip() else ()
     if isinstance(value, Mapping):
         raise ValueError("UNIT_JOB_IDENTITIES_REQUIRED")
     try:
@@ -39,7 +39,9 @@ def _normalized_jobs(value:Any)->tuple[str,...]:
         raise ValueError("UNIT_JOB_IDENTITIES_REQUIRED") from exc
     if any(not isinstance(job,str) for job in jobs):
         raise ValueError("UNIT_JOB_IDENTITIES_REQUIRED")
-    return tuple(dict.fromkeys(job for job in jobs if job))
+    if any(not job.strip() for job in jobs):
+        raise ValueError("UNIT_JOB_IDENTITIES_REQUIRED")
+    return tuple(dict.fromkeys(jobs))
 
 def _unit_ids(value:Any)->set[str]:
     if not isinstance(value,(list,tuple,set,frozenset)) or any(
@@ -393,6 +395,7 @@ def _unit_job_failure(result, exceptions, expected_units):
                     "missing_units":tuple(sorted(expected_units-observed)),
                     "unexpected_units":tuple(sorted(observed-expected_units))}
     bad=[]
+    unknown=[]
     for unit_id,raw_jobs in unit_jobs.items():
         uid=str(unit_id)
         if uid in exceptions:
@@ -401,15 +404,40 @@ def _unit_job_failure(result, exceptions, expected_units):
             jobs=_normalized_jobs(raw_jobs)
         except ValueError:
             return {"status":"OPEN","blocker":"ARCHITECTURE_UNIT_JOB_IDENTITIES_INVALID:"+uid,"result":result}
-        if len(jobs)>1:
+        if not jobs:
+            unknown.append(uid)
+        elif len(jobs)>1:
             bad.append(uid+"="+"/".join(jobs))
     if bad:
         return {
             "status":"OPEN",
             "blocker":"ARCHITECTURE_UNIT_JOB_PURITY_VIOLATION:"+",".join(bad),
+            "unresolved_units":tuple(sorted(unknown)),
             "result":result,
         }
+    if unknown:
+        return {"status":"OPEN",
+                "blocker":"ARCHITECTURE_UNIT_JOB_ASSIGNMENT_OPEN",
+                "unresolved_units":tuple(sorted(unknown)), "result":result}
     return None
+
+
+def audit_declared_unit_jobs(*, expected_units, unit_jobs, evidence, exceptions=()):
+    """Audit a frozen unit inventory against conditional unit-job purity.
+
+    Evidence is supplied, not authenticated. An empty assignment is OPEN;
+    authorized exception IDs waive this constraint only, not other obligations.
+    """
+    expected = _unit_ids(expected_units)
+    exempt = _unit_ids(exceptions)
+    if not exempt <= expected:
+        raise ValueError("ARCHITECTURE_UNIT_JOB_EXCEPTIONS_OUTSIDE_INVENTORY")
+    result = {"UnitJobState": unit_jobs, "UnitJobEvidence": evidence}
+    failure = _unit_job_failure(result, exempt, expected)
+    if failure is not None:
+        return {**failure, "scope": "DECLARED_UNIT_JOBS_ONLY", "semantic_adequacy": "OPEN"}
+    return {"status": "RESOLVED_IN_DECLARATIONS", "result": result,
+            "scope": "DECLARED_UNIT_JOBS_ONLY", "semantic_adequacy": "OPEN"}
 
 
 def _protected_constraint_failure(result, remaining):

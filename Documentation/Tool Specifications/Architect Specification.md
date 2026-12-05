@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.10 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.11 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -779,6 +779,10 @@ execution:
 ### Bounded graph-verification refinement
 
 For the represented directed graph, path witnesses must consist of actual declared edges, have minimum edge count, and exist exactly for reachable distinct nodes. Cyclic components must equal strongly connected classes with a nonzero-length return path. Independent all-pairs distance and mutual-reachability calculations agreed with native graph functions on all 512 directed three-node graphs, including loops. The integrated 62-test suite passed. These are finite structural results only, not evidence of causal dependency, global architecture optimality or semantic preservation.
+
+### Native unit-job admission and direct audit
+
+For a frozen unit inventory U, declared job set J(u) and explicitly authorized exception subset E of U, the bounded declaration gate now resolves only if every unit is represented, supplied evidence is present and every u in U\\E has exactly one declared primary job. A missing or empty assignment is OPEN, not evidence of an authorized zero-job unit. Multiple distinct jobs are a conditional purity violation; duplicate identical IDs are one declared job. An exception waives this constraint only. The direct native `audit_declared_unit_jobs(expected_units, unit_jobs, evidence, exceptions=())` uses the same declaration guard as the general architecture analyzer, returns explicit inventory or assignment residuals, and leaves semantic adequacy OPEN. This provides a useful standalone computation without requiring a host semantic analyzer for this bounded job. It does not validate the evidence's authority or establish whether a job is genuinely necessary. A controlled regression reproduced the earlier false relative closure on an empty assignment, while a known single assignment and a multiple-job negative control preserved their results. All 36 two-unit/exception combinations matched an independent inventory oracle. Native Root Cause discriminated the missing guard within the two supplied hypotheses; Repair admitted the corrected source on its three observed predicates. The full scoped 74-test suite passed.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

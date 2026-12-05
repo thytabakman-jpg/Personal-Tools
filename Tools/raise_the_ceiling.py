@@ -54,9 +54,35 @@ def _invalid_number():
 
 def strict_dominates(left, right):
     a, b = _vector(left), _vector(right)
+    return _dominates_normalized(a, b)
+
+
+def _dominates_normalized(a, b):
     if len(a) != len(b):
         raise ValueError("OBJECTIVE_DIMENSION_MISMATCH")
-    return all(x >= y for x, y in zip(a, b)) and any(x > y for x, y in zip(a, b))
+    return all(x >= y for x, y in zip(a, b)) and a != b
+
+
+def _frontier(accepted, dimensions):
+    if not accepted:
+        return ()
+    # Compare objective vectors, not candidate identities. Equal-vector
+    # candidates remain distinct in the returned input-order frontier.
+    vectors = set(accepted.values())
+    if dimensions == 1:
+        maximal = {max(vectors)}
+    elif dimensions == 2:
+        maximal = set()
+        highest = None
+        for score in sorted(vectors, reverse=True):
+            if highest is None or score[1] > highest:
+                maximal.add(score)
+                highest = score[1]
+    else:
+        maximal = {v for v in vectors if not any(
+            _dominates_normalized(w, v) for w in vectors)}
+    return tuple(key for key, score in accepted.items() if score in maximal)
+
 
 def run_raise_the_ceiling(*, frame, baseline, protections, candidates,
                           continuation_admission=None):
@@ -75,6 +101,11 @@ def run_raise_the_ceiling(*, frame, baseline, protections, candidates,
     gated = structured or continuation_admission is not None
     licenses = {} if continuation_admission is None else _continuation_admission(continuation_admission)
     base = _vector(baseline)
+    if isinstance(protections, (str, bytes, Mapping)):
+        raise ValueError("PROTECTION_ID_COLLECTION_REQUIRED")
+    protections = tuple(protections)
+    if any(not _valid_id(p) for p in protections):
+        raise ValueError("PROTECTION_ID_COLLECTION_REQUIRED")
     required = frozenset(protections)
     accepted, rejected, unresolved = {}, {}, {}
     seen = set()
@@ -105,7 +136,7 @@ def run_raise_the_ceiling(*, frame, baseline, protections, candidates,
             unresolved[key] = "OBJECTIVES_UNKNOWN"
             continue
         score = _vector(candidate["objectives"])
-        if not strict_dominates(score, base):
+        if not _dominates_normalized(score, base):
             rejected[key] = "NO_STRICT_PARETO_GAIN"
             continue
         evidence = candidate.get("protection", {})
@@ -119,9 +150,7 @@ def run_raise_the_ceiling(*, frame, baseline, protections, candidates,
             unresolved[key] = "PROTECTION_EVIDENCE_OPEN"
         else:
             accepted[key] = score
-    frontier = tuple(k for k, score in accepted.items()
-                     if not any(strict_dominates(other, score)
-                                for other in accepted.values()))
+    frontier = _frontier(accepted, len(base))
     return {"status": "GAIN" if frontier else "OPEN" if unresolved else "NO_GAIN_IN_SUPPLIED_SET",
             "frontier": frontier, "admissible": tuple(accepted),
             "generated_candidates": tuple(generated),

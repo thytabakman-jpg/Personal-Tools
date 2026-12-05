@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.8 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.9 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -866,6 +866,12 @@ No local module dependency. Python standard library only. Candidate generation, 
 ### Independent finite frontier qualification
 
 For a finite admitted two-dimensional set, partition by first objective x. At each x retain candidates having the greatest second objective y at that x only if y strictly exceeds the second objectives of all larger x levels; ties at the same maximal vector retain every candidate identity. This skyline characterization follows directly from strict Pareto dominance. Tested the actual finite-frontier implementation over all 2^9 = 512 subsets of the integer grid {0,1,2}² against this separate oracle, with baseline (0,0); all agreed. Combined with the earlier continuation and protection tests, this remains a bounded comparison result; generator coverage, semantic gain and global maximality are OPEN.
+
+### Exact frontier acceleration and recursive verification
+
+After same-frame, protection and strict-gain admission, normalize each objective vector once to exact rational values. Let N be the admitted candidate count and M the number of distinct vectors. Equal vectors cannot strictly dominate each other; retain every tied candidate ID and its original order. One-dimensional maximality is the largest coordinate. In two dimensions, sort distinct vectors lexicographically descending. A vector (x,y) is maximal exactly when y strictly exceeds the greatest y of every preceding vector (with the first vector admitted). Proof: an earlier vector has x' >= x, and if y' >= y, distinctness supplies at least one strict inequality; a later distinct vector cannot dominate the current one because its x is smaller or its equal x has a smaller y. Thus the sorted sweep preserves the entire strict Pareto frontier. The two-dimensional frontier computation uses O(M log M + N) vector-level work; the one-dimensional case O(N + M); higher-dimensional fallback compares distinct normalized vectors in O(M²d + N) for d coordinates, ignoring rational bit complexity and input admission. No scalar weighting or candidate deletion is introduced. Bare text, mappings and nonblank-ID violations are rejected as protection collections rather than silently interpreted as characters or invalid identifiers.
+
+Native Show Me The Math recovered the old antichain dominance-call count n²+n on n=1..8; the count follows because all n candidates pass the baseline and no one of the n admitted candidates dominates any of the n tested candidates. The new sorted frontier avoids those n² repeated comparisons and normalization. The old and new outputs were exactly equal on a 500-candidate two-dimensional antichain. Three runs per implementation in CPython 3.13.5 gave median 0.812317 s versus 0.003868 s (approximately 210x for this workload, not a general timing guarantee). An independent pairwise oracle matched 400 seeded finite cases across 1, 2, 3 and 5 dimensions including exact fractions and tied candidate identities. The existing complete 512-subset two-dimensional oracle also passed. The full scoped 74-test suite passed. Candidate generation, semantic preservation evidence and global maximality remain OPEN.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>
