@@ -27,26 +27,26 @@ Status: **OPEN — substantial recovery; source retirement and exhaustive discov
 
 | Existing specification | Labelled recovered passages |
 |---|---:|
-| GOAL | 21 |
+| GOAL | 38 |
 | Architect | 15 |
-| Multi-Object | 46 |
-| PD/PDAudit | 57 |
+| Multi-Object | 64 |
+| PD/PDAudit | 83 |
 | Integrity | 4 |
 | Raise the Ceiling | 38 |
 | Root Cause | 22 |
 | Core | 8 |
 | Show Me The Math | Substantial earlier recovery; not counted in this batch |
-| Total | 211 |
+| Total | 272 |
 
 All nine specification documents retain thirteen numbered sections. No Python implementation or test was changed in these recovery batches. The total is a passage count, not a count of unique claims or complete source coverage.
 
 ### Verified source retirement
 
-32 recovered passages have been retired from their previous maintained locations: 7 standalone displays in the legacy System Center Mathematics compilation (PD/PDAudit, Architect, Root Cause, Integrity, RTC, and Multi-Object); 3 each from the legacy Orphan/Ghost and RTC Full Math documents; 11 from the legacy RTC adaptive-frontier candidate; and 8 from the Take-2 Goal and Multi-Object archived FullMath documents. Historical commit-pinned pointers and unrelated context remain.
+57 recovered passages have been retired from their previous maintained locations: 7 standalone displays in the legacy System Center Mathematics compilation (PD/PDAudit, Architect, Root Cause, Integrity, RTC, and Multi-Object); 3 each from the legacy Orphan/Ghost and RTC Full Math documents; 11 from the legacy RTC adaptive-frontier candidate; 8 from the Take-2 Goal and Multi-Object archived FullMath documents; and 25 from the two DIFFERENTIATE mathematical closure research passes. Historical commit-pinned pointers and unrelated context remain.
 
 ### Remaining blockers and scope
 
-- The remaining 179 labelled recovered passages are not certified retired. Multiple source files remain inputs to the old tool registry, PD runtime manifest, mathematical atlas, and CTIR evidence validation. In particular, the legacy `validate_portable_full_spectrum_20.py` computes hashes of the local evidence file bytes and compares them against pinned expected hashes. Editing the local files can invalidate those contracts. Some historic records already exhibit source drift; this pass does not certify or repair the old system. Source retirement for these dependencies requires a separately verified redirection or explicit disposition; do not mutate ICCs, combined tools, or Is-Ought project material as a workaround.
+- The remaining 215 labelled recovered passages are not certified retired. Multiple source files remain inputs to the old tool registry, PD runtime manifest, mathematical atlas, and CTIR evidence validation. In particular, the legacy `validate_portable_full_spectrum_20.py` computes hashes of the local evidence file bytes and compares them against pinned expected hashes. Editing the local files can invalidate those contracts. Some historic records already exhibit source drift; this pass does not certify or repair the old system. Source retirement for these dependencies requires a separately verified redirection or explicit disposition; do not mutate ICCs, combined tools, or Is-Ought project material as a workaround.
 - PD's formal core, formal inventory, formal result register and holdout protocol remain referenced by active project and mathematical-atlas adapters. The source files retain their original content until retirement can be verified without changing those other projects' authority or runtime behavior.
 - Reaserch is private while Personal-Tools is public. Transfer only explicitly authorized standalone tool knowledge; do not export unrelated private project or personal information.
 - Take-3 and Take-4 redirect to relocated experiment records in Reaserch. The identified Take-4 autonomous goal reconstruction concerns ICC itself and is out of scope. The rest of the relocated experiments still require content screening.
@@ -65,3 +65,16 @@ All nine specification documents retain thirteen numbered sections. No Python im
 - [Core candidate recovery](https://github.com/thytabakman-jpg/Personal-Tools/commit/be2deaa91ecb5a607fa7362579f1a341fa14edcc)
 - [Scope, relation search, PD and ceiling research](https://github.com/thytabakman-jpg/Personal-Tools/commit/c6f563a53a1660a4c9a1eb631e5b16a442ca374e)
 - [Recovered source reference repair](https://github.com/thytabakman-jpg/Personal-Tools/commit/8f6c9c66cc880d734019b1bd631a5d62b03709bc)
+
+### Targeted foundations recovery before synthesis
+
+A supplementary recovery pass added 61 labelled passages: 26 PD, 17 GOAL and 18 Multi-Object. PD's umbrella research programme, fixed-frame DIFFERENTIATE/PD operator, ED, faithful determination, PDAudit and dynamic audit theory are distinct historical referents; the eventual standalone tool identity and boundaries remain a synthesis decision. The two DIFFERENTIATE research passes preserve cross-result support hypergraphs, local sensitivity versus global determination, transversal/factorization results, representation morphisms, complexity, and historical negative tests. GOAL recovers intentional-object ontology, candidate semantic decomposition, rival definitions, neighboring concepts and constraint taxonomy. Multi-Object recovers canonical frozen object/typed relation mathematics, arity, direction, hierarchy, quotient/factorization, continuation/intervention equivalence and scoped closure. The 25 DIFFERENTIATE passages were verified and retired from the two legacy science documents; remaining source retirement obligations remain OPEN. [Recovery commit](https://github.com/thytabakman-jpg/Personal-Tools/commit/f11faab2f03e8d9fb3dbc1e112e9a0be39ca8984) and [legacy retirement](https://github.com/thytabakman-jpg/Reaserch/commit/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1).
+
+### Agreed synthesis sequence (not yet executed)
+
+1. Prioritize targeted recovery of missing identity, purpose and mathematical foundations; do not manufacture missing research or silently redefine PD.
+2. Establish each independent tool's identity, purpose, scope and success conditions before adjudicating its mathematical or operational models. PD identity is an explicit initial gate.
+3. Adapt the information-level stages of the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md): decompile, layer, distinguish duplicates from substantive variants, synthesize, architect, verify preservation and dependency mappings. Use Repair and Show Me The Math where applicable; a conceptual plan is not native execution certification.
+4. Reassess each numbered section for recovery, synthesis, research or implementation gaps. Leave justified alternatives and OPEN questions explicit. Keep filenames and all thirteen sections stable.
+5. Compare the independent specifications jointly only after local synthesis. Defer Core development until common operations have demonstrated equivalent semantics and actual consumers. Keep Core extensible for future independent tools: no closed enumeration of tool identities, no mandatory central routing, no speculative universal abstractions. New tools may operate independently and reuse admitted common operations through documented interfaces.
+6. No Python implementation changes until specification synthesis and the remaining mathematical obligations are addressed. Do not confuse provisional legacy execution evidence with independently verified native behavior.
