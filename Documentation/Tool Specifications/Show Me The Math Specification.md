@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.4 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.5 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -110,6 +110,12 @@ Keep the target's protected behaviour and assumptions invariant when evaluating 
 
 A GREEN projection requires all obligations of that exact claim to be verified or validly discharged. Otherwise render RED and identify residuals. For local mathematical subclaims, GREEN may describe a verified definition or theorem without establishing global portability; attach the claim scope. Never promote an entire package from the colour of a component.
 
+### Historical display obligations and scope
+
+*Recovery provenance: [transfer-005](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-005). Source qualifications retained; no implementation certification follows.*
+
+The historical display instruction is subsumed by the recursive and interface contracts in §5.8–5.9: resolve the current referent, display its actual mathematics, expand every supported load-bearing composite even when its name is green, descend through known blockers to unresolved leaves, bind unfamiliar symbols and domains, and separate interpretive self-containment from executable realization. The historical classification was an interface/rendering projection rather than a new primitive; that is lineage evidence, not a restriction on the greenfield tool's identity. Exact literal cross-chat trigger enforcement was not established. Claim-relative colour follows the status projection below.
+
 ## 3. Inputs, outputs and state
 
 ### 3.1 Inputs
@@ -127,6 +133,12 @@ Return the target and claim basis, actual equations/relations/state or algorithm
 
 Supported projections: full reconstructive package by default for a portability request; focused mathematical subobject for a narrow request; equation-only display when explicitly requested. The compact Σ equation is appropriate for displaying SMTM itself; display the target's own actual equation when another target is requested. Do not substitute 1, 1=1, a tool name or a colour label for the required mathematical structure. A compact projection never establishes reconstructive completeness by itself.
 
+### Claim-indexed formal status record
+
+*Recovery provenance: [transfer-017](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-017); [transfer-018-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-018-b). Source qualifications retained; no implementation certification follows.*
+
+For object x and claim/job J, a candidate record is S_J(x) = (C_J(x), Req_J(x), W_J(x), E_J(x), F_J(x), X_J(x), O_J(x), I_J(x), B_J(x)). These fields respectively record component statuses, required load-bearing components, derived whole status, evidence, freshness/currentness, execution truth, OPEN/blocking reasons, invalidation triggers and last verified basis. Recovery and execution are distinct: candidate execution statuses are FULL_MATCH, OVERRIDE_MATCH, MISMATCH_BLOCKED, OPEN_UNRESOLVED_PROFILE and NOT_EXECUTED. X_J affects whole status only when execution truth is load-bearing for J. No old wrapper or status adapter is required by this record; possible Core ownership remains to be resolved before a common implementation is adopted.
+
 ## 4. Mathematical foundations
 
 ### 4.1 Target, contract and package
@@ -140,6 +152,12 @@ Let X denote a target, K its frozen contract (purpose, assumptions, protected ob
 A signature describes the relevant typed domains and codomains, not merely a name. Definitions carry mathematical meaning and declared dependencies; primitives carry types, semantics and provider contracts. Realizers are separate from mathematical definitions. Provenance identifies sources without making them runtime dependencies.
 
 The predecessor's FullMath and RunSpec are tool-specific coordinates within the generic carrier, not required coordinates of every mathematical object. For a target whose behaviour is stateless, persistence may be discharged with a witness. A request contract needs recognition, evaluation and projection; it does not automatically need a configured controller. A tool may require initialization, execution, persistence, composition or other obligations according to its actual contract. Relation, equation and schema kinds require their relevant typed domains, interpretation and validation. Unknown kinds remain OPEN until their obligations are established.
+
+### Status algebra
+
+*Recovery provenance: [transfer-017-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-017-b). Source qualifications retained; no implementation certification follows.*
+
+For each load-bearing component c, C_J(x,c) is one of RESOLVED, UNRESOLVED, PARTIAL, AMBIGUOUS, CONFLICT, ONLY_NAMED, STALE or OPEN. Unknown/unrecovered status does not default to RESOLVED. The tags are a recovered candidate vocabulary, not proof of their exhaustiveness or mutually exclusive operational meaning across every domain; any implementation must define the status assignment rule and evidence.
 
 ## 5. Mathematical model
 
@@ -285,6 +303,14 @@ For an explicitly enumerated source universe S, define a reviewed subset R of S.
 
 For candidate comparison distinguish VERIFIED, REFUTED and OPEN. Unknown admissibility or an unexecuted verification is not refutation; a failure of an observation test eliminates a candidate only if the observation and its comparison semantics are sound. The finite version-space theorem in §6.1 assumes total sound decisions; a practical partial evaluator preserves undecided candidates and may return OPEN. If all verified candidates are requested, maintain disjoint verified, rejected and unverified sets with provenance and stop only at a declared coverage or budget boundary; exhausting the unverified set with verified candidates is successful enumeration, not no-solution EXHAUSTED.
 
+### Claim-relative whole status, explanation and colour
+
+*Recovery provenance: [transfer-017-c](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-017-c); [transfer-017-d](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-017-d); [transfer-019](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-019); [transfer-020](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-020). Source qualifications retained; no implementation certification follows.*
+
+W_J(x)=RESOLVED iff Req_J(x) is resolved, every c∈Req_J(x) has C_J(x,c)=RESOLVED, every explicitly required nonmathematical condition is verified, and no live contradiction, OPEN blocker or stale witness can alter J. Otherwise W_J(x) is not RESOLVED. This is a candidate ledger realization of the protected claim-relative colour contract, not independent evidence that the requirement set is complete. Colour_J(x,c)=GREEN iff C_J(x,c)=RESOLVED, and Colour_J(x)=GREEN iff W_J(x)=RESOLVED; otherwise RED. Colour is derived from status, not authored independently. Blocking_J(x)={c∈Req_J(x): C_J(x,c)≠RESOLVED}. The explanation projection is Explain_J(x)=(W_J(x), Blocking_J(x), O_J(x), E_J(x), Next_J(x)); Next_J is a supported recovery/discriminator action when known. For a materially referenced unresolved object, expose blockers or the unresolved requirement set. The projection is derived and non-authoritative.
+
+For rendered occurrence o, distinguish Occ_J(o)=(Referent, Role, SemanticValue, RecoveryStatus). SemanticValue may be a status-algebra element or another typed value. RecoveryStatus records whether the occurrence's meaning and role are recovered for the exact claim. Colour_J(o)=GREEN iff RecoveryStatus_J(o)=RESOLVED; otherwise RED for status-bearing occurrences. Pure structural syntax remains neutral as in §5.9. For an object occurrence derive recovery status from C_J/W_J; for a status literal derive it from the definition and assignment of the literal, not the value denoted. Thus in a verified assignment Status_J(x)=OPEN, x may be red while the literal OPEN is green. No status word has an intrinsic colour. This refines, not replaces, component and whole-object projection.
+
 ## 6. Mathematical justification
 
 ### 6.1 Finite elimination theorem
@@ -335,6 +361,12 @@ Ordinary ChatGPT can supply semantic research, candidate generation and interpre
 ### 8.2 Stopping and reentry
 
 For finite graph closure, stop when the worklist is empty. Discovery or proof search may be unbounded in general; impose a declared stopping condition and return OPEN or relative progress if exhausted. Termination of structural graph traversal does not prove termination of mathematical discovery.
+
+### Invalidation and re-verification
+
+*Recovery provenance: [transfer-018](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-018). Source qualifications retained; no implementation certification follows.*
+
+The candidate trigger set I_J can include changes to object identity, version/current-selector, requirements, mathematical evidence, representation, wrapper/profile, execution receipts, authority/admissibility, dependency/architecture, accepted contradiction or supersession. A materially affected coordinate becomes STALE before emission, successor admission or completion is claimed and requires re-verification against the current basis before RESOLVED is restored. This specializes the existing reopen condition; it is a claim-status rule, not an instruction to import the predecessor's controller. Common ownership with other tools is an open design question.
 
 ## 9. Composition, dependencies and responsibility boundaries
 <a id="9-composition-and-dependencies"></a>

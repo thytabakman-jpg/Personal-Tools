@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -329,6 +329,12 @@ Every consequential diagnosis records:
 - repair_target_if_licensed
 - reopen_conditions
 
+### Scoped diagnostic output
+
+*Recovery provenance: [transfer-015-c](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-015-c). Source qualifications retained; no implementation certification follows.*
+
+A scoped analysis can return survivor hypotheses/models, discriminating evidence/test frontier, typed causal-role state, root-criterion-indexed causal frontier, scope-local and cross-scope dependencies, determinacy tag, coverage, OPEN/BLOCKED, provenance and next discriminator. This extends the declared finite evidence-gate output where a wider causal provider is admitted; it is not a claim that the current implementation generates these fields independently.
+
 ## 4. Mathematical foundations
 
 Let K denote the diagnostic frame and H a finite declared rival set. E is a mapping from evidence coordinates to observed values. Each h has a partial prediction map p_h; causal and root-criterion evidence are separate three-valued verdicts. Prediction equality is exact for the supplied values; probabilistic and causal models require richer contracts.
@@ -376,6 +382,12 @@ Therefore the root criterion is native semantics, not presentation wording.
 10. external blocker: required evidence/action lies outside current authority/tool boundary.
 
 These types are not interchangeable.
+
+### Independent selection obligations
+
+*Recovery provenance: [transfer-003](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-003). Source qualifications retained; no implementation certification follows.*
+
+The existing survival/causation/root-selector model in §5 separates four decisions: hypothesis/model survival (compatibility is not causation; a singleton is not completeness); contrast selection (F,Fbar); role selection (Cause, RepairLever, Preventer, Compensator can differ, since an intervention may compensate for the actual cause); and declared root criterion ρ (earliest ancestor, minimal sufficient cause, upstream manipulable factor, first violated invariant can select different objects). MinRepair(F) and MinCause(F) are distinct. Preserve observational/interventional equivalence, model uncertainty, dynamically generated hypotheses, negative-search memory, blocked tests and closure challenges; the four distinctions are not a complete diagnostic algorithm.
 
 ## 5. Mathematical model
 
@@ -532,6 +544,12 @@ No universal rho is required.
 
 When rho does not discriminate all surviving candidates, the result is set-valued.
 
+### Candidate typed diagnostic signature and closure qualification
+
+*Recovery provenance: [transfer-003-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-003-b). Source qualifications retained; no implementation certification follows.*
+
+The historical self-application proposes DR_K=(H,Mset,E,I,Comp,Caus,F,Fbar,ρ,Roles,Φ,Z,Close_K), without a minimality theorem. H/Mset/E/I/Comp maintain hypotheses/models/evidence/tests/compatibility; Caus,F,Fbar,ρ license causal interpretation and criterion-relative selection; Roles/Φ separate causal results and determinacy from repair selection; Z/Close_K govern recursive search and relative closure. This is a candidate elaboration of the existing state and root-selector model, not an incompatible replacement. Closure requires model coverage known or explicitly OPEN, admitted discriminator accounting, blocked-test preservation, declared semantics/contrast/criterion, no material continuation-induced result changes and causal/repair separation. An explicitly OPEN material coverage coordinate is not proof of full closure. The original investigation declined DIAGNOSIS_SELF_STABLE and DIAGNOSIS_RELATIVE_CLOSURE; those historical non-certifications remain in force for that run.
+
 ## 6. Mathematical justification
 
 Contradiction elimination is sound relative to correct deterministic predictions and evidence. A missing prediction does not falsify a hypothesis. Observational agreement alone does not establish causal attribution; verdicts from intervention/counterfactual evidence and an explicit root criterion are independent inputs. The implementation cannot certify those inputs' truth. Post-repair disconfirmation changes the evidence frame and requires recomputation.
@@ -627,10 +645,22 @@ Repair success does not retroactively prove the original diagnosis. New evidence
 
 One synchronous diagnostic pass. A host can add discriminators, intervention observations and revised causal evidence and rerun. Full legacy diagnostic recurrence, scope geometry, causal-model uncertainty analysis and post-repair re-entry enforcement remain OPEN. No repair or controller is called.
 
+### Six-scope diagnostic projections
+
+*Recovery provenance: [transfer-015](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-015). Source qualifications retained; no implementation certification follows.*
+
+Let SCOPE={SYSTEM,SUBSYSTEM,COMPONENT,INTERFACE,BOUNDARY_DECOMPOSITION,CROSS_LAYER}. DR_K^s is an admissible scope projection only if it preserves relevant hypothesis/model coverage, contrast, causal-role distinctions, provenance, OPEN/BLOCKED and cross-scope dependencies. SYSTEM preserves overdetermination, interaction and common causes across subsystems; SUBSYSTEM retains external causal inputs and system constraints; COMPONENT distinguishes local elimination from system root determination; INTERFACE admits producer/consumer defects, contract mismatch, timing/order, transport corruption and compensation rivals; BOUNDARY_DECOMPOSITION admits alternative decompositions and shared causal sets rather than assuming the represented boundary is causal; CROSS_LAYER keeps layer-specific causal roles and rejects semantic causation inferred merely from runtime correlation. These are diagnostic scope families, not mandatory six serial executions or verified independent runtime capabilities.
+
 ## 9. Composition, dependencies and responsibility boundaries
 <a id="9-composition-and-dependencies"></a>
 
 No local module imports. Semantic identification of failure, observation admission, candidate generation, model semantics, evidence validity, intervention licensing and root criterion remain host responsibilities.
+
+### Scope composition
+
+*Recovery provenance: [transfer-015-b](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-015-b). Source qualifications retained; no implementation certification follows.*
+
+Containment scopes (SYSTEM/SUBSYSTEM/COMPONENT), relational scopes (INTERFACE/BOUNDARY_DECOMPOSITION), and cross-layer transport have different semantics. Compose only via typed handoffs preserving protected diagnostic meaning; noncommutation and cross-scope causal interaction can license expansion. Architect may provide structure as evidence but does not own causal selection.
 
 ## 10. Implementation correspondence
 

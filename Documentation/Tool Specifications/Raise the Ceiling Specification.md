@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -267,6 +267,12 @@ Stop a local ceiling-raising branch when:
 Reopen when new evidence, a new representation, a stronger proof method, a resolved
 continuation basis, or a validation result makes a stronger spine-preserving successor
 admissible.
+
+### Definition closure versus search maximality
+
+*Recovery provenance: [transfer-004](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-004). Source qualifications retained; no implementation certification follows.*
+
+The existing basis-relative closure and independent CoverageCertificate requirements in §2 and §6 subsume the recovered ordinary search-closure and maximality distinction. Lack of a proof of global result maximality does not by itself establish missing mathematics in the RTC definition. The historical source records DefinitionClosed(RTC)=PASS on its own basis; this is a historical disposition, not certification of the greenfield specification, implementation, global maximality or open generator-adequacy questions.
 
 ## 3. Inputs, outputs and state
 
