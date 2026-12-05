@@ -1,6 +1,6 @@
 # PD and PDAudit Specification
 
-Version: 2.1 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
+Version: 2.2 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents
 
@@ -26,9 +26,349 @@ PD identifies result-changing distinctions relative to a fixed, admitted case do
 
 Recover the quotient result classes, fibers, minimal result-sensitive coordinate supports and representation collapse on the declared domain. Preserve OPEN for missing frame or invalid equivalence. Keep raw evaluation distinct from normalization and governance, retain zero-incremental-yield evidence, and do not imply global coverage from a fixed frame. Audit evidence must actually witness its claims.
 
+### Recovered PD source: FORMAL_CORE — 5. Licensed source closure and anti-supplementation
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “5. Licensed source closure and anti-supplementation”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Recovered source-closure state:
+
+\[
+E_0=
+\langle
+B,\Gamma_B,f,t,\tau
+\rangle.
+\]
+
+A transformation is licensed relative to bearer/source \(B\) when
+
+\[
+\boxed{
+L_B(E,E')
+\iff
+\operatorname{Cert}_B(E,E')
+\land
+\operatorname{Pres}_B(E,E').
+}
+\]
+
+The preservation condition is
+
+\[
+\boxed{
+\operatorname{Proj}_{V_B\cup\{\tau\}}
+\operatorname{Mod}(E')
+=
+\operatorname{Proj}_{V_B\cup\{\tau\}}
+\operatorname{Mod}(E).
+}
+\]
+
+Recovered certificate families are
+
+\[
+N,D,F,R,C,
+\]
+
+where \(N\) is semantic/notational normalization, \(D\) deductive consequence, \(F\) factual instantiation, \(R\) source/index resolution, and \(C\) uniform compilation/execution without adding a cutoff, selector, priority rule, or premise.
+
+Licensed closure is
+
+\[
+\boxed{
+Cl_L(E_0)
+=
+\left\{
+E_n:
+E_0L_BE_1\cdots L_BE_n
+\right\}.
+}
+\]
+
+The recovered target-preservation result is
+
+\[
+\boxed{
+E'\in Cl_L(E_0)
+\Rightarrow
+Comp_\tau(E')=Comp_\tau(E_0).
+}
+\]
+
+Therefore
+
+\[
+\boxed{
+|Comp_\tau(E_0)|>1
+\land
+|Comp_\tau(E_M)|=1
+\Rightarrow
+E_M\notin Cl_L(E_0).
+}
+\]
+
+A later mechanism \(M\) can make an augmented system determinate, but the resulting determinacy is attributable to \(B+M\), not retroactively to \(B\).
+
+The internal formal criterion for every admissible \(\operatorname{Cert}_B\) certificate remains open. The preservation and anti-retroactive-attribution results above do not depend on closing that taxonomy.
+
+### Recovered PD source: FORMAL_INVENTORY — C. Application, supplementation, licensing, and attribution
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “C. Application, supplementation, licensing, and attribution”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-ATTR-001 — Target-conservative application
+
+Job: formalize application that exposes fixed classificatory content without changing the permitted target extensions.
+
+Sources:
+- `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_and_Hostile_Audit_v1.0.md`
+- repaired `v1.1`
+
+Status: RECOVERED
+
+Earlier notation
+
+\[
+V_\alpha(D,f)=V(D,f).
+\]
+
+Repaired compatible-classification notation
+
+\[
+Comp_\alpha(D,f)=Comp(D,f).
+\]
+
+Open comparison: same job with changed ED representation.
+
+---
+
+##### FM-ATTR-002 — Classificatory supplementation
+
+Job: represent added classificatory content that changes the target possibilities.
+
+Sources: same family as FM-ATTR-001.
+Status: RECOVERED
+
+Augmented specification
+
+\[
+D\oplus\kappa.
+\]
+
+Earlier strict-narrowing form
+
+\[
+V(D\oplus\kappa,f)\subsetneq V(D,f).
+\]
+
+Repaired target-affecting form
+
+\[
+Comp(D\oplus\kappa,f)\neq Comp(D,f).
+\]
+
+Critical rescue pattern
+
+\[
+|Comp(D,f)|>1
+\]
+
+and
+
+\[
+|Comp(D\oplus\kappa,f)|=1,
+\]
+
+so
+
+\[
+ED(D\oplus\kappa,f)
+\]
+
+can hold while
+
+\[
+\neg ED(D,f).
+\]
+
+---
+
+##### FM-ATTR-003 — Licensing predicate
+
+Job: distinguish a licensed extension/closure step from supplementation.
+
+Source: recovered 2026-09-21 PD conversation state; exact persistent source still to be pinned down.
+Status: PARTIAL
+
+Recovered form
+
+\[
+L_B(E,E')
+\iff
+Cert_B(E,E')\land Pres_B(E,E').
+\]
+
+Recovered consequence: when \(|Comp_\tau(E_0)|>1\) and later machinery yields a singleton, determinacy is attributable to \(B+M\), not automatically to \(B\).
+
+Open task: recover exact definitions of \(Cert_B\), \(Pres_B\), and compatible-target closure.
+
+---
+
+### Recovered PD source: PROTOCOL — Governing success test
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Governing success test”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+The protocol earns its complexity only when a run or comparison does at least one of the following:
+
+1. identifies a real defect that changes a research result, representation, inference, or permitted action;
+2. preserves a real distinction that a simpler architecture would lose;
+3. demonstrates that an existing audit operation or method is redundant and can be removed or subsumed.
+
+A run that produces none of these is recorded as ZERO INCREMENTAL YIELD.
+
+Repeated zero-yield stages are candidates for deletion from the protocol.
+
+### Recovered PD source: PROTOCOL — Phase L — Evidence-sensitive analytic action eligibility
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase L — Evidence-sensitive analytic action eligibility”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Separate:
+
+1. INTERNAL CASE — the analytic grounds that make an action, retirement, repair, or replacement a live candidate;
+2. EXTERNAL DEPENDENCE CHECK — evidence about users, downstream systems, compatibility obligations, environment, or other facts that can defeat the action;
+3. ANALYTIC ELIGIBILITY — the audit result after those grounds and dependencies are evaluated;
+4. GOVERNANCE AUTHORIZATION — a separate external authority decision, not conferred by the audit.
+
+Do not infer:
+
+\[
+\text{internally obsolete}
+\Rightarrow
+\text{licensed to remove}.
+\]
+
+When external dependence is result-sensitive and has not been checked, use the candidate analytic eligibility range:
+
+\[
+\mathcal L_a
+=
+\{\mathrm{ELIGIBLE},\mathrm{BLOCKED},\mathrm{OPEN}\}.
+\]
+
+OPEN prevents missing external evidence from silently becoming permission. ELIGIBLE does not itself authorize intervention.
+
 ## 3. Inputs, outputs and state
 
 PD takes cases, rho, approx, named representation callables and optional explicit empty-domain allowance. Returns status, result classes, fibers, minimal sensitive sets, differing-result pairs, collapse and OPEN residue. PDAudit takes the same frame plus optional kappa_cases and kappa_representations providers; returns base results and additional audit fields. Semantic case generation, result meaning and admissibility remain host inputs. Missing coverage callbacks do not establish coverage.
+
+### Recovered PD source: PROTOCOL — Mandatory mathematical object-integrity preflight
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Mandatory mathematical object-integrity preflight”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+For any target containing load-bearing mathematics, formal notation, theorem claims,
+equations, operators, quantified semantic objects, or mathematical representations, the
+following gate is mandatory before PD or PDAudit may treat those objects as stable inputs:
+
+[MATHEMATICAL_OBJECT_INTEGRITY_GATE_001_2026-10-06.yaml](https://github.com/thytabakman-jpg/Reaserch/blob/main/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MATHEMATICAL_OBJECT_INTEGRITY_GATE_001_2026-10-06.yaml)
+
+This promotes the function-first lesson from working research into a protocol invariant.
+
+Required order:
+
+[
+oxed{
+	ext{symbol/object census}
+ightarrow
+	ext{type}
+ightarrow
+	ext{domain/codomain}
+ightarrow
+	ext{identity/equivalence}
+ightarrow
+	ext{quantifier domain}
+ightarrow
+	ext{composition legality}
+ightarrow
+	ext{representation/witness audit}
+ightarrow
+	ext{PD/PDAudit}
+}
+\]
+
+PD/PDAudit may inspect an uncertified object to diagnose the integrity defect, but they
+must not use that object as a stable primitive for downstream determinacy, sensitivity,
+factorization, proof, optimization, or closure claims.
+
+A mathematical PD/PDAudit result is nonterminal when any load-bearing object has status
+OPEN, BLOCKED, or CONFLICT in the integrity ledger.
+
+Any material mathematical discovery invalidates integrity certification for that new
+object and its affected dependency cone. Recursive PD, PDAudit, HF2, or other mathematical
+continuation must recertify the affected cone before using the new object as a premise.
+
+The historical failure pattern this prevents is:
+
+[
+	ext{symbol/word}
+ightarrow
+	ext{operate on it}
+ightarrow
+	ext{discover later what object it was}.
+]
+
+The required replacement is:
+
+[
+oxed{
+	ext{type}
+ightarrow
+	ext{object}
+ightarrow
+	ext{domain/codomain}
+ightarrow
+	ext{identity/equivalence}
+ightarrow
+	ext{operation}
+}
+\]
+
+No PD/PDAudit mathematical closure is valid without a receipt bound to the exact target
+identity/version.
+
+### Recovered PD source: PROTOCOL — Mandatory mathematical prerequisite-integrity preflight
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Mandatory mathematical prerequisite-integrity preflight”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+After Mathematical Object Integrity passes and before mathematical PD/PDAudit may close, run:
+
+[MATHEMATICAL_PREREQUISITE_INTEGRITY_GATE_001_2026-10-06.yaml](https://github.com/thytabakman-jpg/Reaserch/blob/main/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MATHEMATICAL_PREREQUISITE_INTEGRITY_GATE_001_2026-10-06.yaml)
+
+Required scope:
+
+- hidden assumptions and proof prerequisites;
+- finite/infinite and formula/theory scope;
+- existence, uniqueness, choice, and degenerate cases;
+- representation and information-loss use;
+- proof-to-prose exactness;
+- source/novelty boundary when originality is claimed.
+
+A PASS Object Integrity receipt is necessary but no longer sufficient for mathematical closure.
+
+### Recovered PD source: PROTOCOL — Phase J — External acquisition separation
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase J — External acquisition separation”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+When the audit identifies a discriminating question that cannot be resolved from the currently available evidence, do not treat the answer as another inference step.
+
+Record separately:
+
+1. QUERY — the discriminating information request;
+2. ACQUIRE — the externally obtained evidence packet and provenance;
+3. INTEGRATE — the admissible state revisions licensed by the new evidence.
+
+Acquisition can return no result, one result, conflicting results, or evidence admitting several interpretations.
+
+Receipt of evidence does not itself authorize one integration.
+
+When future audit behavior depends on what information can be obtained, the acquisition environment must be represented inside the declared admissible continuation basis. Acquisition is a load-bearing semantic job; the literal \(\Xi\) tuple is not yet established as its uniquely minimal representation.
 
 ## 4. Mathematical foundations
 
@@ -112,15 +452,1447 @@ No equation in the current canonical source closes every native PDAudit coordina
 
 Source Projects/Mathematics and Formal Methods/PD/protocol/PROTOCOL.md
 
+### Recovered PD source: FORMAL_CORE — 1. Extension determinacy
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “1. Extension determinacy”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+For
+
+\[
+F=\langle K,S,\Phi\rangle
+\]
+
+with
+
+\[
+\Phi_b\subseteq\mathcal P(S_b),
+\]
+
+define local determinacy by
+
+\[
+LD_F(b)\iff |\Phi_b|=1
+\]
+
+and global extension determinacy by
+
+\[
+ED(F)\iff \forall b\in K\;|\Phi_b|=1.
+\]
+
+Existence and uniqueness components are
+
+\[
+EX(F)\iff \forall b\in K\;\Phi_b\neq\varnothing
+\]
+
+and
+
+\[
+UN(F)\iff \forall b\in K\;|\Phi_b|\le 1.
+\]
+
+Therefore
+
+\[
+\boxed{
+ED(F)\iff EX(F)\land UN(F)
+}
+\]
+
+under this frame semantics.
+
+##### 1.1 Typed instantiations
+
+The abstract permitted-extension set \(\Phi_b\) can be instantiated by richer semantic representations.
+
+Definition-instance form
+
+\[
+\Phi_f=Comp(D,f).
+\]
+
+Task / semantic-representation form
+
+\[
+\Phi_b=\operatorname{Out}_\tau(\delta_d,b).
+\]
+
+Internal-realization form
+
+\[
+\Phi_f=\pi_D[\Omega(D,f)].
+\]
+
+Model-expansion form
+
+\[
+\Phi_M
+=
+\{
+P^N\cap S_M:
+N\in\operatorname{Exp}_a(M)
+\}.
+\]
+
+These are typed instantiations of the same constitutive target property when the displayed identifications are justified. They are not treated as interchangeable without the required bridge.
+
+The definition-to-model bridge remains separate from ED itself:
+
+\[
+d\rightsquigarrow_\tau\delta_d.
+\]
+
+It licenses transfer from a theorem about the semantic representation to a claim about the definition only when representation fidelity and anti-supplementation conditions are independently established.
+
+Quantifier order is task-relative:
+
+\[
+\forall b\;\exists!E_b
+\]
+
+and does not entail one extension shared across all backgrounds.
+
+### Recovered PD source: FORMAL_CORE — 2. Characterization regime
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “2. Characterization regime”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+A characterization regime can be represented as
+
+\[
+t=\langle X_t,\sigma_t,\approx_t,\mathfrak C_t\rangle
+\]
+
+with
+
+\[
+\sigma_t:X_t\to\mathcal F_{ED}.
+\]
+
+For a condition \(c\), sufficiency and necessity are regime-relative:
+
+\[
+\forall x\in X_t\,
+[
+\llbracket c\rrbracket_t(x)
+\to
+ED(\sigma_t(x))
+]
+\]
+
+and
+
+\[
+\forall x\in X_t\,
+[
+ED(\sigma_t(x))
+\to
+\llbracket c\rrbracket_t(x)
+].
+\]
+
+No unindexed substantive necessity or sufficiency theorem is inferred from these schemas alone.
+
+### Recovered PD source: FORMAL_CORE — 3. PDAudit 1.0
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “3. PDAudit 1.0”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Historical compact form:
+
+\[
+\operatorname{PDAudit}_{1.0}(C)
+=
+\left\langle
+\rho[A],
+\min_{\subseteq}
+\left\{
+J\subseteq I:
+\exists a,a'\in A\,
+(a_{-J}=a'_{-J}\land\rho(a)\neq\rho(a'))
+\right\},
+\kappa_A
+\right\rangle.
+\]
+
+This remains useful as a compact static audit over an already supplied admissible specification space. It does not by itself reconstruct the correct target, bearer, corpus, partition, aggregation rule, or representation family.
+
+### Recovered PD source: FORMAL_CORE — 4. PDAudit 1.1 — repaired fixed-frame form
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “4. PDAudit 1.1 — repaired fixed-frame form”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+A fixed audit frame is
+
+\[
+\boxed{
+F=
+\left\langle
+C,T,B,\Gamma_0,A,\rho,\approx_T,\Pi,\gamma,\Lambda
+\right\rangle
+}
+\]
+
+where
+
+\[
+\rho:A\to Y
+\]
+
+is the explicit complete audit-result map for the fixed frame and \(\approx_T\) is the target-relative equivalence relation on result values.
+
+The target-relevant result classes are
+
+\[
+\boxed{
+\mathcal R_T
+=
+\rho[A]/\!\approx_T
+}
+\]
+
+and the labelled result fibers are
+
+\[
+\boxed{
+\operatorname{Fib}_\rho(r)
+=
+\left\{
+a\in A:
+[\rho(a)]_{\approx_T}=r
+\right\},
+\qquad r\in\mathcal R_T.
+}
+\]
+
+For every admissible coordinate representation
+
+\[
+\lambda:A\to\prod_{i\in I_\lambda}X_i,
+\]
+
+define the sensitive-coordinate family
+
+\[
+\boxed{
+\operatorname{Sens}_\lambda
+=
+\left\{
+J\subseteq I_\lambda:
+\exists a,a'\in A
+\left[
+\lambda(a)_{-J}
+=
+\lambda(a')_{-J}
+\land
+\rho(a)\not\approx_T\rho(a')
+\right]
+\right\}.
+}
+\]
+
+Then
+
+\[
+\boxed{
+\operatorname{MinSens}_\lambda
+=
+\min_{\subseteq}\operatorname{Sens}_\lambda.
+}
+\]
+
+The repaired fixed-frame audit returns
+
+\[
+\boxed{
+\operatorname{PDAudit}_{1.1}(F)
+=
+\left\langle
+\mathcal R_T,
+\operatorname{Fib}_\rho,
+\left\{
+\left\langle
+\lambda,
+\operatorname{MinSens}_\lambda
+\right\rangle:
+\lambda\in\Lambda
+\right\},
+\kappa_A,
+\kappa_\Lambda
+\right\rangle.
+}
+\]
+
+The result-changing pair relation remains derived operational data:
+
+\[
+\Delta_\rho
+=
+\left\{
+(a,a')\in A^2:
+\rho(a)\not\approx_T\rho(a')
+\right\}.
+\]
+
+It is recoverable from the fiber partition and is therefore not required as a primitive component of the minimal return object.
+
+Two cases must remain distinct.
+
+No result-changing variation exists under the fixed frame:
+
+\[
+\operatorname{MinSens}_\lambda=\varnothing.
+\]
+
+The coordinate representation itself collapses result-changing specifications:
+
+\[
+\varnothing\in\operatorname{MinSens}_\lambda.
+\]
+
+The second is a representation defect, not a stopping condition.
+
+PDAudit 1.1 is explicitly fixed-frame. When multiple values of \(T\), \(B\), \(\Pi\), \(\gamma\), or another frame coordinate remain admissible and result-sensitive, they must not be silently selected. Audit each admissible frame or represent that variation explicitly at an outer level.
+
+### Recovered PD source: FORMAL_INVENTORY — A. Extension-determinacy semantics
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “A. Extension-determinacy semantics”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-ED-001 — Realization / target-projection semantics
+
+Job: define ED while separating target uniqueness from internal semantic uniqueness.
+
+Source: `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_and_Hostile_Audit_v1.0.md`
+Library ID: `libfile_f6ceab8dadc4819180c722dd15918681`
+Status: RECOVERED / HISTORICAL ACTIVE LINEAGE
+
+\[
+\omega\in\Omega(D,f)
+\]
+
+\[
+\pi_D(\omega):S_D\to\mathbf B
+\]
+
+\[
+V(D,f)=\{\pi_D(\omega):\omega\in\Omega(D,f)\}
+\subseteq \mathbf B^{S_D}
+\]
+
+\[
+ED(D,f)
+\iff
+\Omega(D,f)\neq\varnothing
+\land
+|V(D,f)|=1
+\]
+
+Equivalent pointwise form
+
+\[
+ED(D,f)
+\iff
+\Omega(D,f)\neq\varnothing
+\land
+\forall s\in S_D\
+\left|
+\{\pi_D(\omega)(s):\omega\in\Omega(D,f)\}
+\right|=1
+\]
+
+Supporting outcome set
+
+\[
+O_{D,f}(s)=\{v(s):v\in V(D,f)\}.
+\]
+
+Open comparison: relation to FM-ED-002, FM-ED-003, and FM-ED-004.
+
+---
+
+##### FM-ED-002 — Compatible-classification semantics
+
+Job: define ED directly at the target-classification level without requiring a universal internal-realization ontology.
+
+Sources:
+- `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_v1.1_Foundation_Repaired.md`
+- `Adjudicative_Adequacy_Paper_1_Formal_to_Prose_Equivalence_Audit_v1.0.md`
+
+Library IDs:
+- `libfile_18ecea89c8a88191ae41e45efe1ac471`
+- `libfile_4a5c9c9c10508191b7e400e05f394bec`
+
+Status: RECOVERED / HISTORICAL REPAIR
+
+\[
+Comp(D,f)
+=
+\{
+v\in\mathbf B^{S_D}:
+\exists\omega\in\Omega(D,f)\,
+TargetCompat(\omega,v;D,f)
+\}
+\]
+
+with the explicit qualification that some architectures can specify \(Comp(D,f)\) directly.
+
+For admitted instances
+
+\[
+\boxed{
+ED(D,f)\iff |Comp(D,f)|=1
+}
+\]
+
+and therefore
+
+\[
+|Comp(D,f)|=0\Rightarrow\neg ED(D,f)
+\]
+
+\[
+|Comp(D,f)|>1\Rightarrow\neg ED(D,f).
+\]
+
+Open comparison: whether this is the preferred definition-level abstraction and FM-ED-001 is supporting semantic machinery.
+
+---
+
+##### FM-ED-003 — Task / output-set semantics
+
+Job: make the definition task independently fixed and distinguish a definition from its semantic representation.
+
+Source: `Pasted markdown(20260920-021802).md`
+Library ID: `libfile_d266947b09888191ab4a9a562c364f3a`
+Status: RECOVERED / LATER HISTORICAL DEVELOPMENT
+
+\[
+\tau=(K,S),\qquad K\neq\varnothing
+\]
+
+\[
+d\rightsquigarrow_\tau\delta_d
+\]
+
+\[
+\boxed{
+ED_\tau(\delta_d)
+\iff
+\forall b\in K\;
+|\operatorname{Out}_\tau(\delta_d,b)|=1
+}
+\]
+
+Interpretive job of the bridge
+
+\[
+d\rightsquigarrow_\tau\delta_d
+\]
+
+is to license exporting a formal result about \(\delta_d\) back to the actual definition \(d\).
+
+Open comparison: whether \(\operatorname{Out}_\tau\) is an instance of \(\Phi_b\), \(Comp(D,f)\), or a distinct task-level abstraction.
+
+---
+
+##### FM-ED-004 — Current frame / permitted-extension semantics
+
+Job: give a minimal abstract ED core independent of a particular semantic realization model.
+
+Source: `/PD/WORKING/THEORY/FORMAL_CORE.md`
+Status: CURRENT-CANDIDATE
+
+For
+
+\[
+F=\langle K,S,\Phi\rangle
+\]
+
+with
+
+\[
+\Phi_b\subseteq\mathcal P(S_b),
+\]
+
+define
+
+\[
+LD_F(b)\iff |\Phi_b|=1
+\]
+
+and
+
+\[
+ED(F)\iff\forall b\in K\;|\Phi_b|=1.
+\]
+
+Existence and uniqueness
+
+\[
+EX(F)\iff\forall b\in K\;\Phi_b\neq\varnothing
+\]
+
+\[
+UN(F)\iff\forall b\in K\;|\Phi_b|\le 1.
+\]
+
+Therefore
+
+\[
+\boxed{
+ED(F)\iff EX(F)\land UN(F)
+}
+\]
+
+Open comparison: exact abstraction map from FM-ED-001 through FM-ED-003.
+
+---
+
+##### FM-ED-005 — Expansion / target-invariance semantics
+
+Job: represent target determination model-theoretically as existence of expansions plus invariance of the target projection.
+
+Source: recovered prior PD/ED conversation state; exact source document still to be pinned down.
+Status: PARTIAL
+
+Recovered form
+
+\[
+TD_a(M)
+\iff
+\operatorname{Exp}_a(M)\neq\varnothing
+\land
+\forall N_1,N_2
+\bigl(
+P^{N_1}\cap S_M=P^{N_2}\cap S_M
+\bigr)
+\]
+
+\[
+ED(a)\iff\forall M\in K\,TD_a(M).
+\]
+
+Recovered interpretation: equivalent to a coverage/existence condition plus fiberwise target invariance.
+
+Open task: recover the exact controlling source and surrounding definitions before any promotion.
+
+---
+
+##### FM-ED-006 — Quantifier-order control
+
+Job: prevent collapse of task-relative unique extensions into one extension shared across all backgrounds.
+
+Source: recovered prior PD/ED conversation state.
+Status: RECOVERED CONCEPTUAL CONTROL / SOURCE PINNING OPEN
+
+Intended
+
+\[
+\forall b\;\exists! E\subseteq S_b
+\]
+
+not
+
+\[
+\exists E\;\forall b.
+\]
+
+---
+
+### Recovered PD source: FORMAL_INVENTORY — B. Characterization, necessity, sufficiency, and mechanism
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “B. Characterization, necessity, sufficiency, and mechanism”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-CHAR-001 — Characterization regime
+
+Job: type necessity and sufficiency relative to an explicit regime.
+
+Source: `/PD/WORKING/THEORY/FORMAL_CORE.md`
+Status: CURRENT-CANDIDATE
+
+\[
+t=
+\langle
+X_t,\sigma_t,\approx_t,\mathfrak C_t
+\rangle
+\]
+
+\[
+\sigma_t:X_t\to\mathcal F_{ED}.
+\]
+
+Sufficiency of condition \(c\)
+
+\[
+\forall x\in X_t
+[
+\llbracket c\rrbracket_t(x)
+\to
+ED(\sigma_t(x))
+]
+\]
+
+Necessity
+
+\[
+\forall x\in X_t
+[
+ED(\sigma_t(x))
+\to
+\llbracket c\rrbracket_t(x)
+].
+\]
+
+---
+
+##### FM-CHAR-002 — Structural mechanism family
+
+Job: distinguish a substantive explanatory/mechanism theorem from the constitutive ED normal form.
+
+Source: `Pasted markdown(20260920-021802).md`
+Status: RECOVERED / OPEN PROGRAM
+
+For independently specified structural family
+
+\[
+\mathcal M
+\]
+
+and task \(\tau\), candidate structural conditions are represented by
+
+\[
+G_{\mathcal M,\tau}.
+\]
+
+Research question: determine when such conditions are sufficient, necessary, or jointly necessary and sufficient for ED.
+
+Control: no universal representation-independent lower-level iff is presumed.
+
+---
+
+##### FM-SUFF-001 — Comparison regime
+
+Job: compare sufficient architectures only within an explicit language/model/transformation regime.
+
+Source: `Adjudicative_Adequacy_Sufficiency_Paper_Control_Record_v0.1.md`
+Library ID: `libfile_f10b8a27c3a48191867d47751ac32471`
+Status: RECOVERED / HISTORICAL
+
+\[
+\mathcal R=
+(\mathcal L,K,\sigma,\alpha,P,\mathcal T).
+\]
+
+Here \(\mathcal L\) is the logic, \(K\) admitted base structures, \(\sigma\) protected/base vocabulary, \(\alpha\) auxiliary vocabulary, \(P\) target predicate, and \(\mathcal T\) permitted comparison transformations.
+
+---
+
+##### FM-SUFF-002 — Regime-relative target determination
+
+Job: define target uniqueness over model expansions inside FM-SUFF-001.
+
+Source: same as FM-SUFF-001.
+Status: RECOVERED / HISTORICAL
+
+\[
+ED_{\mathcal R}(T,P)
+\]
+
+iff for every \(M\in K\)
+
+1. at least one expansion \(N=(M,P^N,\alpha^N)\) satisfies \(T\), and
+2. for any two satisfying expansions \(N_1,N_2\) of the same \(M\),
+
+\[
+P^{N_1}=P^{N_2}.
+\]
+
+---
+
+##### FM-SUFF-003 — Finite explicit target compilation
+
+Job: show that in the bounded explicit finite regime, ED specifications compile to explicit factual-vocabulary formulas.
+
+Source: `Adjudicative_Adequacy_Sufficiency_Paper_Control_Record_v0.1.md`
+Status: RECOVERED PROJECT DERIVATION / NON-NOVEL
+
+For target variable \(P_s\)
+
+\[
+\varphi_s(F)=
+\bigvee_{i\in I}
+\exists A\,
+\exists(P\setminus\{P_s\})
+\left(
+T_i(F,P,A)\land P_s
+\right).
+\]
+
+Under ED, throughout the admitted finite factual domain,
+
+\[
+P_s\leftrightarrow\varphi_s(F).
+\]
+
+---
+
+##### FM-SUFF-004 — Classical first-order projective Beth collapse
+
+Job: establish expressive implicit-to-explicit collapse under unrestricted classical first-order semantics.
+
+Source: `Adjudicative_Adequacy_Sufficiency_Paper_Control_Record_v0.1.md`
+Status: LITERATURE RESULT
+
+If fixing the \(\sigma\)-reduct fixes \(P\), projective Beth yields a first-order \(\sigma\)-formula \(\varphi\) such that
+
+\[
+T\models
+\forall\bar x
+\left(
+P(\bar x)\leftrightarrow\varphi(\bar x)
+\right).
+\]
+
+ED still separately requires existence.
+
+---
+
+##### FM-SUFF-005 — Finite-model Beth separation
+
+Job: show that exact-one target determination in finite-model semantics does not guarantee uniform first-order explicit definability.
+
+Source: `Adjudicative_Adequacy_Sufficiency_Paper_Control_Record_v0.1.md`
+Status: LITERATURE RESULT
+
+Recovered result: over unbounded finite structures, there are first-order specifications with exactly one target relation on each admitted finite base structure but no uniform first-order base-vocabulary formula defining that target over all such structures.
+
+Concrete witness family: unique alternating unary predicate on finite linear orders, not uniformly FO-definable in the order language.
+
+---
+
+##### FM-SUFF-006 — LFP expressive extension
+
+Job: distinguish recursive/fixed-point expressive power from ordinary FO explicit rule form on finite structures.
+
+Source: `Adjudicative_Adequacy_Sufficiency_Paper_Control_Record_v0.1.md`
+Status: LITERATURE RESULT
+
+Recovered result: LFP expresses recursive properties such as reachability not uniformly FO-definable on finite graphs; on ordered finite structures FO(LFP) captures PTIME.
+
+A separate retained caution is that moving to LFP does not automatically restore a universal Beth-collapse theorem.
+
+---
+
+##### FM-RED-001 — Expressive versus compilational target reduction
+
+Job: prevent “can represent the same target” from being mistaken for “same architecture/procedure.”
+
+Source: `Well_Defined_Classification_and_Explicit_Criteria_Argumentative_Core_Draft_v0.3.md`
+Library ID: `libfile_16b79795600c81918c3596125189871b`
+Status: RECOVERED
+
+Expressive target reduction asks whether every target relation fixed by form \(A\) can be represented explicitly by form \(B\) in the declared regime.
+
+Compilational target reduction additionally requires a uniform transformation preserving factual domain, target scope, source-primitive meanings, and classificatory content, without solving the classifications first and re-encoding them.
+
+---
+
+### Recovered PD source: FORMAL_INVENTORY — E. PDAudit mathematics
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “E. PDAudit mathematics”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-PDA-100 — PDAudit 1.0
+
+Job: preserve all currently admissible results and localize result-sensitive coordinates in a supplied specification space.
+
+Source: `/PD/WORKING/THEORY/FORMAL_CORE.md`
+Status: CURRENT-CANDIDATE / HISTORICAL VERSION
+
+\[
+\operatorname{PDAudit}_{1.0}(C)
+=
+\left\langle
+\rho[A],
+\min_{\subseteq}
+\left\{
+J\subseteq I:
+\exists a,a'\in A\,
+(a_{-J}=a'_{-J}\land\rho(a)\neq\rho(a'))
+\right\},
+\kappa_A
+\right\rangle.
+\]
+
+---
+
+##### FM-PDA-110A — Stored PDAudit 1.1 package
+
+Job: separate target-relevant result classes from coordinate-relative sensitivity and track openness of substantive and representation spaces.
+
+Source: `/PD/WORKING/THEORY/FORMAL_CORE.md`
+Status: CURRENT-CANDIDATE
+
+\[
+\operatorname{PDAudit}_{1.1}(F)
+=
+\left\langle
+\mathcal R_T,
+\mathrm{Fib}_\rho,
+\Delta_\rho,
+\{
+\langle\lambda,\operatorname{MinSens}_\lambda\rangle:
+\lambda\in\Lambda
+\},
+\kappa_A,
+\kappa_\Lambda
+\right\rangle.
+\]
+
+\[
+\mathcal R_T=\rho[A]/\!\approx_T
+\]
+
+\[
+\mathrm{Fib}_\rho(r)
+=
+\{a\in A:[\rho(a)]_{\approx_T}=r\}
+\]
+
+\[
+\Delta_\rho
+=
+\{(a,a')\in A^2:
+\rho(a)\not\approx_T\rho(a')\}.
+\]
+
+---
+
+##### FM-PDA-110B — Latest conversation PDAudit 1.1 frame
+
+Job: type the full audit frame and return the target-result partition plus coordinate-relative minimal sensitivity.
+
+Source: current 2026-09-21 conversation
+Status: CURRENT-CANDIDATE / NOT YET CANONICALIZED
+
+Frame
+
+\[
+F=
+\left\langle
+C,T,B,\Gamma_0,A,\approx_T,\Pi,\gamma,\Lambda
+\right\rangle.
+\]
+
+Audit output
+
+\[
+\operatorname{PDAudit}_{1.1}(F)
+=
+\left\langle
+\mathcal R_T,
+\mathcal P_\rho,
+\{
+\langle\lambda,\operatorname{MinSens}_\lambda\rangle:
+\lambda\in\Lambda
+\},
+\kappa_A,
+\kappa_\Lambda
+\right\rangle.
+\]
+
+\[
+\mathcal R_T
+=
+\rho[A]/\!\approx_T
+\]
+
+\[
+\mathcal P_\rho
+=
+\left\{
+\left\{
+a\in A:
+[\rho(a)]_{\approx_T}=r
+\right\}
+:
+r\in\mathcal R_T
+\right\}.
+\]
+
+For
+
+\[
+\lambda:A\to\prod_{i\in I_\lambda}X_i,
+\]
+
+\[
+\operatorname{MinSens}_\lambda
+=
+\min_{\subseteq}
+\left\{
+J\subseteq I_\lambda:
+\exists a,a'\in A
+\left[
+\lambda(a)_{-J}
+=
+\lambda(a')_{-J}
+\land
+\rho(a)\not\approx_T\rho(a')
+\right]
+\right\}.
+\]
+
+\[
+\kappa_A,\kappa_\Lambda
+\in
+\{\mathrm{OPEN},\mathrm{CLOSED}\}.
+\]
+
+Open comparison: exact relation between \(\mathcal P_\rho\) and \(\mathrm{Fib}_\rho\), whether \(\Delta_\rho\) is redundant/derivable or should remain explicit, and whether the expanded frame coordinates belong in the formal definition or in the audit-instance specification.
+
+---
+
+##### FM-PDA-111 — Representation map
+
+Job: make MinSens explicitly relative to a coordinate representation.
+
+Source: PDAudit 1.1 lineage.
+Status: CURRENT-CANDIDATE
+
+\[
+\lambda:A\to\prod_{i\in I_\lambda}X_i.
+\]
+
+This blocks treating coordinate-relative minimality as representation invariant without proof.
+
+---
+
+### Recovered PD source: PROTOCOL — Phase K — Semantic-role recurrence test
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase K — Semantic-role recurrence test”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+When a previously problematic architecture, selector, bridge, committee, criterion, or other functional element appears to disappear, search for later elements that reproduce its semantic job under a different name or representation.
+
+Compare at least:
+
+- functional role;
+- dependency position;
+- information-flow or compatibility role;
+- failure mode;
+- lifecycle and retirement conditions.
+
+Name inequality is not evidence of role inequality.
+
+Role similarity is not itself a vulnerability-recurrence verdict:
+
+\[
+RoleEq(x,y)
+\not\Rightarrow
+VRec(x,y).
+\]
+
+Use role similarity as evidence for the richer recurrence analysis, which must distinguish at least same-generator recurrence, relocation, deeper-defect exposure, repair-generated vulnerability, and unrelated new failure.
+
+Treat role comparison as a derived macro over existing audit operations unless a case demonstrates behavior that those operations cannot reproduce.
+
 ## 6. Mathematical justification
 
 A support is minimal by inclusion, not necessarily cardinality. An empty support witnesses representation collapse. These follow from the definitions in §5; an independent general correctness proof and oracle comparison remain qualification obligations, not established results.
+
+### Recovered PD source: FORMAL_CORE — 6. Restricted historical audit results
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “6. Restricted historical audit results”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+These results are retained only under the assumptions of their original fixed-corpus / fixed-target style submodels unless separately rederived.
+
+##### 6.1 Result-completeness closure
+
+Audit-world space:
+
+\[
+\Omega_C
+=
+\{
+\langle F,a\rangle:
+F\in\mathfrak F_C,\;
+a\in A_F
+\}.
+\]
+
+Recovered recursive closure form:
+
+\[
+Cl_{\mathcal Q,\Gamma}(X_0)
+=
+\operatorname{lfp}E_{\mathcal Q,\Gamma}.
+\]
+
+For a set of audit worlds \(X\),
+
+\[
+R(X)
+=
+\{
+\bar\rho(\omega):
+\omega\in X
+\}.
+\]
+
+Result completeness of attack family \(\mathcal Q\) relative to the supplied completeness basis \(\Omega_C^\ast\) is
+
+\[
+\boxed{
+RC(\mathcal Q)
+\iff
+R(Cl_{\mathcal Q}(X_0))
+=
+R(\Omega_C^\ast).
+}
+\]
+
+Hence
+
+\[
+\boxed{
+RC(\mathcal Q)
+\land
+|R(Cl_{\mathcal Q}(X_0))|=1
+\Rightarrow
+|R(\Omega_C^\ast)|=1.
+}
+\]
+
+This is a relative closure theorem. It does not certify that \(\Omega_C^\ast\) is globally exhaustive.
+
+##### 6.2 False-closure / nonidentifiability
+
+Let the currently discovered set \(D\subsetneq\Omega_C^\ast\) yield only result \(r\).
+
+Two full completions can be observationally identical on \(D\):
+
+\[
+\Omega_1=D\cup U_1,
+\qquad
+\Omega_2=D\cup U_2,
+\]
+
+with every undiscovered world in \(\Omega_1\) yielding \(r\), while at least one undiscovered world in \(\Omega_2\) yields
+
+\[
+r'\neq r.
+\]
+
+The observed state
+
+\[
+\langle D,\rho|_D\rangle
+\]
+
+is identical in both cases. Therefore a procedure restricted to the current evidence cannot distinguish genuine global result closure from false closure.
+
+Thus
+
+\[
+|R(D)|=1
+\]
+
+does not by itself imply global result closure.
+
+##### 6.3 Minimum result-complete attack basis
+
+Restricted finite nonrecursive decision problem:
+
+choose
+
+\[
+\mathcal B\subseteq\mathcal Q,
+\qquad
+|\mathcal B|\le k,
+\]
+
+such that
+
+\[
+\boxed{
+R(Cl_{\mathcal B}(X_0))
+=
+R(Cl_{\mathcal Q}(X_0)).
+}
+\]
+
+In the restriction where each attack \(q_i\) reveals a fixed result set \(R_i\), let
+
+\[
+U=\bigcup_iR_i.
+\]
+
+Selecting at most \(k\) attacks whose revealed-result union equals \(U\) is exactly Set Cover. Membership in NP follows by explicit union comparison. Therefore this restricted minimum result-complete attack-basis decision problem is NP-complete.
+
+##### 6.4 Stable-claim antitonicity
+
+The historical formula recovered is
+
+\[
+X\subseteq Y
+\Rightarrow
+S(Y)\subseteq S(X).
+\]
+
+The exact original definition of \(S(X)\) has not yet been recovered. The formula is retained as a historical result schema and is not generalized beyond that provenance.
+
+##### 6.5 Recursive complementarity / non-submodularity
+
+Historical utility form:
+
+\[
+g(\mathcal B)
+=
+|R(Cl_{\mathcal B}(X_0))|.
+\]
+
+The historical exact counterexample has not been fully recovered.
+
+A new explicit witness establishing the same mathematical job is:
+
+\[
+X_0=\{\omega_0\},
+\]
+
+\[
+\rho(\omega_0)=\rho(\omega_1)=r_0,
+\qquad
+\rho(\omega_2)=r_1.
+\]
+
+Let attack \(p\) add \(\omega_1\) from \(\omega_0\), and let attack \(q\) add \(\omega_2\) only when \(\omega_1\) is present.
+
+Then
+
+\[
+g(\varnothing)=1,
+\]
+
+\[
+g(\{p\})=1,
+\]
+
+\[
+g(\{q\})=1,
+\]
+
+and
+
+\[
+g(\{p,q\})=2.
+\]
+
+Therefore the marginal gain of \(q\) is
+
+\[
+g(\{q\})-g(\varnothing)=0
+\]
+
+but
+
+\[
+g(\{p,q\})-g(\{p\})=1.
+\]
+
+This violates diminishing returns. Hence recursive result-yield utility can be monotone without being submodular.
+
+This is an audited reconstruction of the result, not a claim that the exact historical witness has been recovered.
+
+### Recovered PD source: FORMAL_INVENTORY — D. Counterexamples and negative results
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “D. Counterexamples and negative results”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-CEX-001 — W1 target uniqueness without unique internal realization
+
+Job: refute global necessity of unique complete internal realization.
+
+Sources:
+- `Adjudicative_Adequacy_Paper_1_Step_3_Publication_Standard_Counterexample_Proofs.md`
+- `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_and_Hostile_Audit_v1.0.md`
+
+Status: RECOVERED
+
+Core conclusion
+
+\[
+ED(D_1)\land\neg UniqueRealization(D_1).
+\]
+
+Equivalent structural lesson
+
+\[
+|\Omega(D,f)|>1
+\]
+
+can coexist with
+
+\[
+|Comp(D,f)|=1.
+\]
+
+Exact force: unique target extension does not entail unique complete internal realization.
+
+---
+
+##### FM-CEX-002 — W2 historical two-node presented cycle
+
+Job: refute global necessity of presented target-dependency acyclicity.
+
+Source: `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_and_Hostile_Audit_v1.0.md`
+Status: RECOVERED / HISTORICAL WITNESS
+
+Two-variable simultaneous Boolean constraints yield a unique target valuation while the presented dependency graph contains a cycle/self-loop.
+
+Conclusion
+
+\[
+ED(D_2)
+\land
+\neg PresentedAcyclic(D_2).
+\]
+
+Status relation: later repaired by FM-CEX-003 for presentation strength, not logical invalidity.
+
+---
+
+##### FM-CEX-003 — W2 repaired three-node cycle
+
+Job: provide a cleaner no-self-loop counterexample to presented target-dependency acyclicity.
+
+Source: `Adjudicative_Adequacy_Paper_1_Maximal_Formal_Backbone_v1.1_Foundation_Repaired.md`
+Status: RECOVERED / REPAIRED WITNESS
+
+\[
+p\leftrightarrow(q\land r)
+\]
+
+\[
+q\leftrightarrow(p\land r)
+\]
+
+\[
+r\leftrightarrow(p\land\neg q).
+\]
+
+Unique classical target valuation
+
+\[
+(p,q,r)=(0,0,0).
+\]
+
+Thus
+
+\[
+Comp(D_2,f_2)=\{(0,0,0)\}
+\]
+
+and
+
+\[
+ED(D_2,f_2).
+\]
+
+The dependency graph is cyclic with no self-loop, hence
+
+\[
+\neg PresentedAcyclic(D_2).
+\]
+
+Therefore
+
+\[
+ED(D_2,f_2)\land\neg PresentedAcyclic(D_2).
+\]
+
+---
 
 ## 7. Algorithms and complexity
 
 Freeze case sequence; snapshot result values; validate reflexivity, symmetry and transitivity of result equivalence over observed values. Partition cases; snapshot each representation; compare differing-result pairs; reduce supports by inclusion rather than enumerate the full coordinate powerset. Detect empty-support collapse separately. PDAudit calls PD once and adds supplied coverage evaluations. Reevaluate when the frame changes; the full configured recurrence remains unqualified.
 
 Pair comparison may be quadratic in case count; representation and equivalence-provider costs, validation and support reduction require separate accounting. No measured performance bound is asserted.
+
+### Recovered PD source: FORMAL_INVENTORY — F. Dynamic protocol semantics
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “F. Dynamic protocol semantics”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-PROT-001 — Historical epistemic sequence
+
+Job: represent the old recursive audit as a sequence of epistemic states.
+
+Source: `/PD/WORKING/PROTOCOL/AUDIT_METHODS.md`
+Status: RECOVERED HISTORICAL METHOD OBJECT
+
+\[
+E_0\to E_1\to\cdots\to E_n.
+\]
+
+---
+
+##### FM-PROT-002 — Operation semantic signature
+
+Job: compare heterogeneous historical audit operations by typed semantic function.
+
+Source: `/PD/WORKING/PROTOCOL/PROTOCOL_CURRENT_STATE.md`
+Status: CURRENT-CANDIDATE
+
+\[
+\sigma(o)
+=
+\langle
+D_o,
+P_o,
+I_o,
+\Delta_o,
+R_o,
+L_o,
+C_o
+\rangle.
+\]
+
+---
+
+##### FM-PROT-003 — Operation equivalence candidate
+
+Job: identify operations that are the same up to admissible renaming.
+
+Source: same as FM-PROT-002.
+Status: CANDIDATE
+
+\[
+o\equiv o'
+\iff
+\sigma(o)\cong\sigma(o').
+\]
+
+---
+
+##### FM-PROT-004 — Operation specialization candidate
+
+Job: represent one audit operation as a restriction of another while preserving transformation/output/license/downstream consequence.
+
+Source: same protocol lineage.
+Status: CANDIDATE
+
+\[
+o\preceq o'.
+\]
+
+Exact formal conditions remain to be completed.
+
+---
+
+##### FM-PROT-005 — Operation composition candidate
+
+Job: determine when a sequence of operations performs the same audit job as one operation.
+
+Source: same protocol lineage.
+Status: CANDIDATE
+
+\[
+o\equiv o_k\circ\cdots\circ o_1.
+\]
+
+Exact admissible-input and preservation conditions remain to be completed.
+
+---
+
+### Recovered PD source: PROTOCOL — Phase B — Normalize findings
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase B — Normalize findings”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Raw outputs remain immutable.
+
+A separate normalization pass maps raw findings into the common finding ledger.
+
+Do not rewrite raw audit output to make methods look more similar.
+
+Finding relation labels:
+
+- SAME
+- REFINEMENT
+- NOVEL
+- CONFLICT
+- PROVENANCE_ONLY
+- IRRELEVANT_TO_CURRENT_THEORY
+
+### Recovered PD source: PROTOCOL — Phase D — Chat–document delta
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase D — Chat–document delta”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+For each normalized C0 finding, test its relation to D0.
+
+Allowed statuses:
+
+- ALREADY_ENTAILED
+- COMPATIBLE_BUT_ABSENT
+- CONTRADICTED
+- CHANGES_ARCHITECTURE
+- PROVENANCE_ONLY
+- UNSUPPORTED
+
+Only COMPATIBLE_BUT_ABSENT, CONTRADICTED, and CHANGES_ARCHITECTURE findings enter the challenge packet.
+
+### Recovered PD source: PROTOCOL — Phase E — Challenge D0
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase E — Challenge D0”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Construct a challenge packet G_C from surviving chat-derived findings.
+
+Each challenge finding is tested against D0 without editing D0.
+
+Required result:
+
+- survives;
+- fails;
+- duplicates existing content;
+- reveals a defect in D0;
+- reveals only missing provenance.
+
+### Recovered PD source: PROTOCOL — Phase F — Ordered interaction experiments
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase F — Ordered interaction experiments”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Only after independent baselines.
+
+Priority sequences:
+
+1. H1 -> H4
+2. H4 -> H1
+3. H2 -> H4
+4. H1 -> H4 -> H1
+
+For an ordered pair define incremental interaction yield:
+
+\[
+D_{i\rightarrow j}(C)
+=
+H_j(H_i(C))
+\setminus
+H_j(C)
+\]
+
+A claimed order effect requires a normalized finding that is absent from the independent H_j baseline and appears after H_i.
+
+### Recovered PD source: PROTOCOL — Phase I — Reduction
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase I — Reduction”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+A method or operation can be merged or removed only when all demonstrated behavior it contributes is recoverable elsewhere.
+
+Reduction failure criterion:
+
+A proposed simplification loses a demonstrated finding, distinction, order effect, provenance dependency, epistemic or analytic-eligibility output, control behavior, or sensitivity structure.
+
+### Recovered PD source: PROTOCOL — Stop / simplify rule
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Stop / simplify rule”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+After two full D_n cycles, any stage that repeatedly produces ZERO INCREMENTAL YIELD and does not act as a necessary control becomes a deletion candidate.
+
+The protocol itself is therefore subject to the same reduction program.
 
 ## 8. Execution architecture
 
@@ -140,9 +1912,318 @@ Candidate [Tools/pd.py](../../Tools/pd.py) combines the existing Take-5 native c
 
 Initial [test_pd.py](../../Tests/test_pd.py) covers minimal support, representation collapse, missing cases, invalid equivalence and reuse of PD by PDAudit. Add independent oracle comparisons against brute-force finite supports, mutable-provider and arity tests, malformed inputs, actual coverage evidence, immutable raw results, normalization separation, analytic eligibility and zero-yield accounting, plus configured and fresh-chat execution. Initial tests are not yet a certificate.
 
+### Recovered PD source: PROTOCOL — Phase A — Independent D0 baselines
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase A — Independent D0 baselines”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Run each H1–H4 in an isolated context containing only:
+
+- D0;
+- that method's packet;
+- the common target statement.
+
+Do not expose a run to another run's output.
+
+Run each method twice:
+
+- H1-D0-R1
+- H1-D0-R2
+- H2-D0-R1
+- H2-D0-R2
+- H3-D0-R1
+- H3-D0-R2
+- H4-D0-R1
+- H4-D0-R2
+
+The duplicate runs test execution variance.
+
+##### Native and controlled modes
+
+H1 and H2 run in native mode.
+
+H3 and H4 require two distinctions:
+
+NATIVE mode:
+The method constructs the admissible space/frame it needs from D0.
+
+CONTROLLED mode:
+H3 and H4 receive the same explicitly frozen target and admissible specification space so operator differences can be separated from input-construction differences.
+
+Do not compare H3 and H4 as operators until a controlled-mode comparison exists.
+
+### Recovered PD source: PROTOCOL — Phase C — Independent C0 baselines
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase C — Independent C0 baselines”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+After the exact C0 transcript is materialized and hashed, repeat H1–H4 independently on C0.
+
+Use the same isolation rule and duplicate-run rule.
+
+### Recovered PD source: PROTOCOL — Phase G — Promotion
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase G — Promotion”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Validated repairs produce D1.
+
+D0 remains immutable evidence.
+
+Promotion requires:
+
+- defect or omission identified;
+- grounds recorded;
+- proposed change recorded;
+- expected effect recorded;
+- non-regression obligations recorded.
+
+### Recovered PD source: PROTOCOL — Phase H — Regression rerun
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Phase H — Regression rerun”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Run the same baseline suite on D1.
+
+A successful repair cycle must show no loss of previously supported findings or distinctions, and at least one material improvement from the following:
+
+- the targeted defect disappears;
+- chat–document delta shrinks;
+- an unnecessary operation becomes demonstrably redundant;
+- representation-sensitive ambiguity is preserved more accurately.
+
+### Recovered PD source: PROTOCOL — Critical validity rule
+
+*Source: [protocol/PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/PROTOCOL.md), section “Critical validity rule”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+A run executed in a context that has already seen another audit's findings is not an independent baseline.
+
+Label it PILOT or ORDERED-COMPOSITION, never INDEPENDENT.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 1. Purpose
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “1. Purpose”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Test PD prospectively or pseudo-prospectively without allowing later outcomes to shape the frozen PD findings.
+
+The primary target is incremental detection capacity relative to comparator methods, not merely a high raw hit rate.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 2. Case-admission gate
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “2. Case-admission gate”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+A candidate case is eligible only when all required conditions hold.
+
+For software/system-architecture cases:
+
+1. the target is a real software or technical system, not a documentation/template repository;
+2. the case contains project-specific architecture evidence before the cutoff;
+3. there is enough pre-cutoff material to reconstruct a meaningful architecture state;
+4. for a historical holdout, there is enough post-cutoff history to evaluate at least some frozen findings; for a prospective holdout, a preregistered observation window, outcome criteria and acquisition plan make later evaluation feasible without requiring outcomes to exist at admission;
+5. the cutoff can be enforced using immutable commits, releases, dated artifacts, or equivalent records;
+6. the PD and comparator analysts do not inspect the post-cutoff outcome record before their outputs are frozen; any historical outcome-availability screening is conducted using non-outcome metadata or by a separate curator whose exposure is recorded and not communicated to the analysts;
+7. the case was not deliberately chosen because a known later failure conveniently fits a PD claim.
+
+A case failing the gate is rejected before scoring. Record every screened case, its admission decision and grounds before reveal; do not remove cases after outcomes are known. A pseudo-prospective run cannot claim model-blinding merely because external retrieval was restricted.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 3. Pre-registration
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “3. Pre-registration”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Before analysis, freeze:
+
+- case identifier;
+- case-selection rule;
+- cutoff date/version;
+- admissible pre-cutoff source set;
+- comparator method(s);
+- scoring rule, including the unit of finding, duplicate/overlap normalization, severity criteria, treatment of unscorable claims and adjudication procedure;
+- equivalent source access and declared analysis budgets for PD and comparators;
+- any known prior exposure to the case or its outcomes;
+- what counts as direct, partial, unsupported, and contradicted evidence;
+- stopping rule for the pre-cutoff analysis.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 4. Blind analysis phase
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “4. Blind analysis phase”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Use only pre-cutoff evidence.
+
+Produce two separate outputs:
+
+1. PD output;
+2. comparator output.
+
+The PD output records at least:
+
+- current architecture alternatives;
+- hidden or weakly grounded selectors;
+- representation-sensitive requirements;
+- missing distinctions;
+- discriminating information requests;
+- robust versus vulnerable decisions;
+- predicted failure or revision frontiers;
+- epistemic/action licenses and their grounds.
+
+Do not rewrite the PD output after reveal.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 5. Freeze
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “5. Freeze”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Before reveal:
+
+1. serialize both outputs;
+2. compute cryptographic hashes of both serialized outputs and retain their immutable copies; if this is unavailable, label the run an unverified freeze rather than an independently validated holdout;
+3. record the exact pre-cutoff snapshot identity;
+4. record the time/date of freeze;
+5. record any unavailable evidence.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 6. Reveal and scoring
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “6. Reveal and scoring”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Only after freeze, inspect post-cutoff evidence.
+
+For each frozen claim assign:
+
+- 2 = direct confirmation;
+- 1 = partial confirmation;
+- 0 = evaluable but not demonstrated;
+- -1 = contradiction.
+
+Do not score mere plausibility as confirmation. Record unevaluable claims separately as UNSCORABLE, not zero, and publish their count and grounds. Preserve frozen claim wording; matching and scoring occur in a separate ledger. Where possible use independent adjudicators blinded to method identity and record disagreements. If unavailable, identify the assessment as same-context or non-blinded.
+
+Also record:
+
+- false positives;
+- missed later architecture changes;
+- findings already produced by comparators;
+- genuinely incremental PD findings;
+- findings that cannot be evaluated from the available future record.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 7. Incremental-yield target
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “7. Incremental-yield target”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+The central validation quantity is not raw PD score.
+
+A first working object is:
+
+\[
+\Delta_{PD}
+=
+\operatorname{Confirmed}(PD)
+\setminus
+\operatorname{Confirmed}(Comparators)
+\]
+
+with overlap judged at the level of substantive finding, not wording. Define Confirmed as the deduplicated findings receiving direct confirmation; report partial confirmation separately. Comparators denotes the union of their confirmed findings on the same case and evidence basis. An incremental finding does not by itself establish net superiority; assess missed findings, contradictions, unscorable claims and costs as well.
+
+Where useful also record:
+
+- precision-like confirmed / scorable findings;
+- contradiction rate;
+- unsupported rate;
+- comparator overlap;
+- severity/materiality of incremental findings.
+
+No single aggregate metric is yet canonical.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 8. Acquisition-sensitive scoring
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “8. Acquisition-sensitive scoring”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+When a PD finding claims that a decision depends on missing external information, score separately:
+
+1. whether the missing information was genuinely external to the frozen internal state;
+2. whether later acquisition changed the admissible architecture space or action license;
+3. whether PD identified the correct discriminator before reveal.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 9. Semantic-role recurrence scoring
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “9. Semantic-role recurrence scoring”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+When PD predicts recurrence under a renamed abstraction, the match requires more than name similarity.
+
+Record whether the later element preserves materially the same:
+
+- system role;
+- dependency position;
+- failure mode;
+- lifecycle/retirement problem;
+- information-flow or compatibility function.
+
+A mere lexical rename is not enough.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 10. Validation classes
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “10. Validation classes”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Classify evidence as:
+
+- FORMATIVE APPLICATION — case helps generate or repair PD;
+- TOOL-BLINDED HISTORICAL PILOT — future data hidden during the active run, but public-history contamination cannot be ruled out;
+- MODEL-BLINDED HISTORICAL HOLDOUT — model access to future outcome is credibly excluded;
+- PROSPECTIVE HOLDOUT — PD output frozen before the future outcome exists;
+- REPLICATION — previously specified protocol rerun on new cases.
+
+Do not collapse these evidence classes.
+
+### Recovered PD source: HOLDOUT_VALIDATION_PROTOCOL — 11. Stop and escalation rules
+
+*Source: [protocol/HOLDOUT_VALIDATION_PROTOCOL.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/HOLDOUT_VALIDATION_PROTOCOL.md), section “11. Stop and escalation rules”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+Stop or reject the case when:
+
+- the cutoff cannot be enforced;
+- outcome leakage is discovered before freeze;
+- the historical case lacks enough future evidence to score material claims, or the preregistered prospective observation window has ended without enough evidence; a prospective case awaiting its scheduled reveal remains OPEN rather than rejected solely because the future outcomes do not yet exist;
+- scoring categories have to be changed after seeing the future;
+- the case-selection rule was outcome-driven.
+
+Protocol changes learned from one pilot apply only to later cases unless the earlier case is explicitly rescored under a predeclared retrospective rule.
+
 ## 12. Alternatives and open questions
 
 Investigate whether audit controls can be enforced rather than declared as Boolean flags. The existing candidate returns mutable result containers and optional coverage fields; flags are not independent proof. Examine host/provider boundaries, resource bounds for quadratic pair comparison, fixed-frame versus expanded-frame discovery, and whether other tools legitimately reuse PD. Preserve both entry points unless later evidence warrants a change.
+
+### Recovered PD source: FORMAL_CORE — 7. Current limitations
+
+*Source: [theory/FORMAL_CORE.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_CORE.md), section “7. Current limitations”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+The current formal core does not establish
+
+- that any represented admissible space is globally exhaustive;
+- that a fixed target, bearer, partition, aggregation rule, or representation family is uniquely correct when alternatives remain admissible;
+- that the certificate taxonomy in Section 5 is complete;
+- that every historical theorem has been recovered with its original proof and notation;
+- that the dynamic historical PD protocol has already been reduced to one final operator basis;
+- that formal target determinacy alone establishes task-relative fidelity of a real definition.
+
+These remain explicit open dependencies.
+
+### Recovered PD source: FORMAL_INVENTORY — H. Historical formal results whose exact theorem statements still need recovery
+
+*Source: [theory/FORMAL_INVENTORY.md](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/theory/FORMAL_INVENTORY.md), section “H. Historical formal results whose exact theorem statements still need recovery”. Predecessor material; not reconciled or independently qualified in Personal-Tools.*
+
+##### FM-HIST-001 — Stable-claim antitonicity
+Job: historical theorem/result.
+Status: PARTIAL.
+Exact theorem statement: NOT YET RECOVERED.
+
+##### FM-HIST-002 — Result-completeness closure
+Job: historical closure theorem/result.
+Status: PARTIAL.
+Exact theorem statement: NOT YET RECOVERED.
+
+##### FM-HIST-003 — False-closure / nonidentifiability
+Job: historical negative result.
+Status: PARTIAL.
+Exact theorem statement: NOT YET RECOVERED.
+
+##### FM-HIST-004 — Restricted Set-Cover hardness
+Job: complexity result for minimal result-complete attack bases.
+Status: PARTIAL.
+Exact theorem statement and reduction: NOT YET RECOVERED.
+
+##### FM-HIST-005 — Recursive complementarity / non-submodularity
 
 ## 13. Sources and provenance
 
