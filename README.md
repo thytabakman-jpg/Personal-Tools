@@ -10,7 +10,7 @@ Make personal reasoning and analysis tools genuinely executable in ordinary Chat
 - [Tests](Tests/): executable verification.
 
 ## Initial scope
-GOAL, Architect, MultiObject, PD/PDAudit and Show Me The Math are initial tool families. Show Me The Math has a consolidated greenfield specification and a provisional structural-checking reference implementation. Their existing native reference candidates derive from public Take-5 code; PD and PDAudit share one module with separate entry points. These candidates are evidence for greenfield design, not a requirement to preserve old code. Full configured execution, semantic adapters and mandatory prerequisites are not yet certified. This is not a replacement authority for Take-5. No existing tool is retired or represented as fully migrated.
+GOAL, Architect, MultiObject, PD/PDAudit and Show Me The Math are initial tool families. Show Me The Math has a consolidated greenfield specification with bounded discovery mathematics and a provisional structural-checking reference implementation. Their existing native reference candidates derive from public Take-5 code; PD and PDAudit share one module with separate entry points. These candidates are evidence for greenfield design, not a requirement to preserve old code. Full configured execution, semantic adapters and mandatory prerequisites are not yet certified. This is not a replacement authority for Take-5. No existing tool is retired or represented as fully migrated.
 
 ## Design standard
 The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard%20v1.md) establishes the nine-section specification and Core outlines, information ownership, Python organization and verification sequence.

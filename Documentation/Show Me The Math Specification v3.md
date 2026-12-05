@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 2 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
+Version: 3 | Status: governing greenfield specification for Personal-Tools; implementation qualification OPEN.
 
 ## Contents
 
@@ -100,11 +100,83 @@ $$
 
 The glyphs name the characteristic map and its four regions, not unexplained free variables. At instance z, Σ(z)=1 exactly when z belongs to all four regions. This is an ideal mathematical predicate, not a promise of a total computable decision procedure. A structural check estimates a weaker property. An evaluator returns a verified positive only when it possesses adequate evidence for membership; failure to establish membership is not proof of non-membership.
 
-### 3.5 Discovery and selection
+### 3.5 Discovery as a constrained inverse problem
 
-The closure predicate evaluates a proposed package; it is not a discovery algorithm. For frozen K and evidence H, define an admissible candidate set A(K,H) of packages satisfying typed input constraints and known protected requirements. A candidate-generation operation proposes elements of A, tests them against evidence and counterexamples, and revises them. Record candidate origin, assumptions, supported behaviour, residuals and computational cost.
+The closure predicate evaluates a proposed package; it is not itself a discovery algorithm. For target X and frozen contract K, introduce a typed candidate language G and an interpretation function eval. G defines candidate expressions, algorithms, relations or other packages whose type signatures match the target. G is a research choice, not a claim about all possible mathematics. A grammar may be generated or expanded using evidence; record each grammar version and its coverage limitations.
 
-If K licenses a comparison, retain candidates that improve a demonstrated criterion without violating protected requirements; otherwise keep incomparable or nondominated candidates. Candidate generation, evidence admission, semantic validation and selection are distinct operations. No universal search space, total objective, complete candidate generator or proof decision procedure is assumed. Define mathematical discovery algorithms for particular classes and test their coverage before making wider claims.
+For an admissible context c and candidate p, let B(p,c) denote its interpreted protected behaviour. Let A_K(p) encode admitted type, structural, mathematical and preservation constraints. Given a finite evidence set H of pairs (c,y) with a declared comparison relation M_K, define the version space:
+
+$$
+V(G,K,H)=\{p\in G:A_K(p)\land\forall(c,y)\in H,\ M_K(B(p,c),y)\}.
+$$
+
+This is a mathematical model of discovery by constraint elimination. Evidence can also consist of formulas, proofs, invariants or negative observations, represented by additional admitted predicates. For incomplete or uncertain evidence use explicit admissible outcome sets or a justified likelihood model; do not treat noisy observations as exact equations.
+
+The ideal solution set is
+
+$$
+S(G,K,X)=\{p\in G:A_K(p)\land\forall c\in C_K,\ B(p,c)=_K B_K(X,c)\}.
+$$
+
+If H consists only of sound observations of X, and M_K does not exclude a genuinely equivalent candidate, then S is contained in V. Observations narrow a candidate space; they do not generally prove that the space contains the true structure or that a surviving candidate is correct.
+
+### 3.6 Counterexample-guided discovery
+
+For a fixed finite G, construct V_0 from admitted initial evidence. At step t choose a candidate p_t in V_t. A verification procedure returns one of:
+
+- VERIFIED: a sound proof or exhaustive finite witness of the declared correctness predicate;
+- COUNTEREXAMPLE(c,y): an admissible observation of X that the candidate fails;
+- OPEN: verification inconclusive, missing or out of budget.
+
+For a sound counterexample update
+
+$$
+V_{t+1}=\{p\in V_t:M_K(B(p,c),y)\}.
+$$
+
+A verified candidate enters the solution frontier. If seeking all solutions rather than one witness, retain verified candidates in a separate solution set and continue over unverified candidates; retain their provenance. When V is empty and no verified candidate exists, report EXHAUSTED relative to G, not impossible in all mathematics. OPEN leaves unrefuted candidates available for reentry. A budget or time limit is not evidence of nonexistence.
+
+**Finite elimination theorem.** Assume G is finite, the admission and evidence tests terminate and are sound, and a total verifier supplies either a sound verification witness or an admissible counterexample rejecting the proposed candidate. Each rejected candidate is removed, no valid solution is removed, and cardinality of V strictly decreases on each rejection. Thus the loop terminates after at most |V_0| candidate proposals, returning a verified solution or EXHAUSTED. Proof: induction on the update proves S is contained in every V_t; a counterexample excludes p_t, so |V_{t+1}| < |V_t|. A finite nonnegative decreasing cardinality cannot decrease indefinitely. With an incomplete verifier or bounded resources, termination is still enforceable by a budget, but the outcome may be OPEN. The theorem does not establish total verification for unrestricted candidate programs.
+
+A simple finite-domain implementation may use exhaustive evaluation. If |G|=N, |C_K|=M and each behavioural evaluation costs at most T, naive exhaustive candidate validation costs O(NMT) before generation and bookkeeping. Incremental evidence filtering can reuse evaluations; an optional cached candidate-context matrix costs O(NM) space and makes partitions and repeated tests cheaper. Choose caching only where repeated access justifies its memory cost. Enumerating a grammar can grow exponentially in expression size; bound size, constants and operators explicitly.
+
+### 3.7 Choosing the most informative observation
+
+For deterministic, exactly comparable outcomes in a finite version space V and a permitted query q, partition candidates by predicted outcome:
+
+$$
+V_{q,y}=\{p\in V:B(p,q)=y\}.
+$$
+
+If there is an accessible, trustworthy target-observation oracle, a defensible minimax query is
+
+$$
+q^*\in\arg\min_{q\in Q}\max_{y:V_{q,y}\ne\varnothing}|V_{q,y}|.
+$$
+
+This minimizes the largest surviving candidate set under the assumption that the true outcome is represented in V. It does not require a probability prior. If an observed outcome is absent from all partitions, the current space is exhausted under that evidence. If query costs differ, choose a declared budget-constrained comparison rather than silently assume equal costs. If a justified probability distribution is available, expected entropy reduction is an alternative, not a requirement. A query whose partitions do not split V provides no exact candidate discrimination.
+
+Computing all partitions directly for Q queries costs O(|Q||V|T) plus grouping; the gain can be compared with simply testing the first counterexample. Query selection is optional, not an additional mandatory tool.
+
+### 3.8 Identifiability and the proper stopping boundary
+
+Define observational equivalence over all admitted contexts by
+
+$$
+p\sim_K p'\iff \forall c\in C_K,\ B(p,c)=_K B(p',c).
+$$
+
+When =_K is an equivalence relation, so is sim_K. Recovery of protected behaviour identifies an equivalence class, not necessarily a unique expression or implementation. Distinct candidates with identical protected observations cannot be distinguished by querying those observations, even with an unlimited number of them. Proof: each permitted observation yields the same outcome for both, so any adaptive query transcript is identical for both (for a randomized query policy, fix its random seed). Extra observations, a justified structural requirement or a stronger authority source are required to distinguish internal mechanisms. A simplicity preference selects a representative; it does not prove that representative is the original mechanism.
+
+For a finite class, if each pair of distinct observational equivalence classes admits a separating query and the permitted query set can be searched, repeated separating queries can identify a single equivalence class in at most k-1 informative steps when the target belongs to the initial k classes. This bound concerns classes, not syntactic expressions or the cost of finding a query.
+
+Keep three claims separate: a candidate fits observed evidence; it is verified against the full declared contract; it uniquely recovers the original mathematical identity. The second need not imply the third. Keep all verified incomparable candidates when K does not license selection.
+
+### 3.9 Mathematical formalizability versus computability
+
+The inverse problem and its correctness predicate can be defined mathematically even when no total decision algorithm exists. For arbitrary Turing-complete programs, a total verifier deciding universal behavioural equivalence would solve the halting problem: given a machine M and input w, construct P that simulates M(w) and returns 0 if that simulation halts, and compare P with the program Z that always returns 0. P and Z compute the same partial function on a nonempty input domain exactly when M(w) halts. A total decision procedure for their equivalence would therefore decide halting, a contradiction. This limitation assumes unbounded Turing-complete execution and termination-sensitive equivalence; finite decidable fragments do not inherit it automatically. Rice's theorem gives a broader limit for nontrivial extensional semantic properties of partial computable functions.
+
+Do not infer that discovery, reasoning or other existing tool behaviours are intrinsically nonmathematical. Mathematical specification, decidability, practical computability, available evidence and successful execution are separate questions. Use bounded search, decidable fragments, sound proof checking, or partial verification with OPEN results where appropriate. Grammar expansion, invention of a new representation, recovery of an unstated target goal and semantic interpretation remain distinct research tasks; the finite elimination theorem cannot certify them.
 
 ## 4. Inputs, outputs and execution contract
 
@@ -130,10 +202,10 @@ Ordinary ChatGPT can supply semantic research, candidate generation and interpre
 ## 5. Methodology and algorithm
 
 1. Freeze target and success contract; separate existing mathematical recovery from new formalization. Use GOAL or Architect when their expertise is useful, without mandatory invocation.
-2. Discover candidate types, variables, relations, constraints, transformations and observations from evidence. Form competing representations when the target is underdetermined.
+2. Discover candidate types, variables, relations, constraints, transformations and observations from evidence. Declare a typed candidate language, its bounds and comparison basis; construct the initial version space. Form competing representations when the target is underdetermined.
 3. Formalize each candidate: declare signatures, roots, definitions, dependencies, assumptions, primitives and kind-specific obligations. Expand the reachable dependency graph; identify missing definitions, cycles and coverage gaps.
 4. Verify mathematical interpretation, consistency and claim-relevant proofs or counterexamples. For executable claims actually instantiate the realizer, check its providers and execute scoped behavioural comparisons.
-5. Compare surviving alternatives against K, distinguish evidence classes and record unresolved obligations. Iterate when a material correction or discriminator is available and the declared resource budget permits.
+5. Apply counterexample-guided elimination with a sound verifier or explicit OPEN disposition. Use a permitted discriminating observation when it provides useful information at acceptable cost. Compare verified alternatives against K, retaining observationally equivalent or incomparable candidates as appropriate. Iterate within the declared resource budget. Return EXHAUSTED only relative to a fully searched declared space.
 6. Project the selected verified mathematics and residual frontier at the requested level. Preserve provenance and the conditions for reentry.
 
 For finite graph closure, stop when the worklist is empty. Discovery or proof search may be unbounded in general; impose a declared stopping condition and return OPEN or relative progress if exhausted. Termination of structural graph traversal does not prove termination of mathematical discovery.
@@ -177,6 +249,32 @@ The legacy System Center records multiple historical generations and seven defin
 
 No new runtime test, performance benchmark, formal proof of discovery completeness or release qualification is asserted by this document.
 
+### 7.3 Bounded mathematical discovery experiment
+
+A transient standard-library Python experiment, executed in the ChatGPT Python environment during the v3 research, tested the finite elimination law independently of the current repository implementation. It used exact integer arithmetic; no external APIs, libraries or network were needed. This is a reproducible algorithm witness, not a test of the repository module.
+
+Candidate family: p(x)=a+bx+cx² with a,b,c in {-2,-1,0,1,2}; 125 candidates. Domain: the seven integers from -3 to 3. Initial evidence: target output at x=0. Candidates are ordered by number of nonzero coefficients, then sum of absolute coefficients, then lexicographic coefficient tuple. On each proposal, check the seven domain points in ascending order and filter the surviving space by the first counterexample. A candidate passing all seven points is verified only for that domain. The following minimal reference pseudocode specifies the experiment:
+
+    V = [p for p in G if p(0) == target(0)]
+    repeat up to budget:
+        if V empty: return EXHAUSTED
+        p = first(V)
+        bad = first x in D with p(x) != target(x), or NONE
+        if bad is NONE: return VERIFIED(p)
+        V = [q for q in V if q(bad) == target(bad)]
+    return EXHAUSTED if V empty else OPEN
+
+Observed results:
+
+| Case | Result |
+|---|---|
+| Target x²+1 | VERIFIED (1,0,1); first candidate (1,0,0) fails at -3; 25 surviving candidates reduced to 1 |
+| Each of all 125 in-family targets | 125/125 verified with exact original coefficient tuple; at most 2 rejection/filter steps per target |
+| Target x³ | EXHAUSTED within the declared quadratic family; 25 candidates reduced to 0 at -3 |
+| Target x²+1, zero proposal budget | OPEN |
+
+Distinct quadratic polynomials cannot agree at three distinct points unless their difference is the zero polynomial; this explains identifiability of coefficients in the experiment. The verifier nevertheless checks all seven declared points. No runtime benchmark or general discovery-completeness claim follows. Minimax query selection, proof generation, automatic grammar expansion and open-ended semantic recovery were not tested. Retain this experiment as a reproducible acceptance case for the next implementation, including an additional deliberately underdetermined one-point observation case.
+
 ## 8. Alternative designs, limitations and open questions
 
 Compare these approaches on identical target contracts:
@@ -186,7 +284,7 @@ Compare these approaches on identical target contracts:
 - Bounded candidate search with counterexamples: useful where the search domain and test oracle can be formalized; limited by the search basis and budget.
 - Host-assisted mathematical research plus independently executable verification: supports open-ended targets now; its host-dependent steps remain distinct from executable computation.
 
-The proposed greenfield architecture is the last approach with progressively formalized discovery and verification, not a claim that host reasoning is inherently necessary. Use the simplest effective representation for each target. The predecessor CTIR and typed functional-system IR are alternatives and research evidence; adopting either requires a demonstrated preservation/efficiency gain. A canonical semantic source with deterministic projections is preferred over independent duplicate authorities.
+The proposed greenfield architecture is the last approach with bounded typed candidate generation, exact version-space filtering and independently witnessed verification as the initial computable discovery method. Extend the supported candidate languages only when evidence justifies the new scope. Host reasoning is not assumed inherently necessary. Use the simplest effective representation for each target. The predecessor CTIR and typed functional-system IR are alternatives and research evidence; adopting either requires a demonstrated preservation/efficiency gain. A canonical semantic source with deterministic projections is preferred over independent duplicate authorities.
 
 Open research: root and obligation completeness; semantic validation for arbitrary representations; admissible recursive definitions; proof and counterexample generation; candidate-space construction and termination; protected equivalence for partial, stochastic or interactive behaviour; sound evidence admission; and the limits of general automated formalization. Distinguish a counterexample or impossibility theorem with stated assumptions from a missing implementation or unresolved research question.
 
@@ -216,3 +314,11 @@ The following immutable source revisions preserve the original mathematics, hist
 - [Personal-Tools specification v1](https://github.com/thytabakman-jpg/Personal-Tools/blob/f5645ba6a3d957a1b944bf9dc72bf86dc9cc8ebc/Documentation/Show%20Me%20The%20Math%20Specification%20v1.md): prior greenfield specification, preserved in Git history.
 - [PD specification](PD%20Specification%20v1.md), [Goal specification](Goal%20Specification%20v1.md), [Architect specification](Architect%20Specification%20v1.md), [Multi-Object specification](Multi-Object%20Specification%20v1.md): separate target definitions and optional collaborators.
 - [Core](Core.md) and [Tool Documentation Standard](Tool%20Documentation%20Standard%20v1.md): responsibility and admission standards.
+
+### External mathematical research
+
+- Rajeev Alur et al. (2013), [Syntax-guided synthesis](https://dspace.mit.edu/entities/publication/bf74e326-5c4c-4a29-867a-cb0bd67fcc9f): grammar-constrained candidates and logical correctness specification; supports §3.5.
+- Armando Solar-Lezama, [Counterexample Guided Inductive Synthesis, lecture 10](https://people.csail.mit.edu/asolar/SynthesisCourse/old_htms/Lecture10.htm): counterexample refinement; supports §3.6.
+- Abate et al. (2018), [Counterexample Guided Inductive Synthesis Modulo Theories](https://www.repository.cam.ac.uk/items/e0f2aa2a-af2b-4b9b-9429-6ff0a99a3559): theory-assisted synthesis as a future alternative, not a dependency.
+- [Introduction to Theoretical Computer Science: Universality and uncomputability](https://introtcs.org/public/lec_08_uncomputability.html): halting and Rice's theorem; supports the explicit limitation in §3.9.
+- [Personal-Tools specification v2](https://github.com/thytabakman-jpg/Personal-Tools/blob/1f74667dc37b3dc4749264886f27bf3c9e013709/Documentation/Show%20Me%20The%20Math%20Specification%20v2.md): prior consolidated specification.

@@ -2,7 +2,7 @@
 
 Structural assessment only: GREEN does not independently prove mathematical
 validity, actual provider availability or protected equivalence.
-See Documentation/Show Me The Math Specification v2.md for the ideal design.
+See Documentation/Show Me The Math Specification v3.md for the ideal design.
 
 Standalone portable realization of SHOW_ME_THE_MATH.
 
