@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -55,6 +55,42 @@ Authoritative typing basis:
 Historical prerequisite decision recovered and promoted into current semantics:
 [IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md)
 
+### Recovered Take-2 model: 1 Governing identity
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “1 Governing identity”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+For protected job J and basis K:
+
+```
+FullMath_(J,K)(GOAL)
+=
+<N_GOAL,W_GOAL,G_GOAL,P_GOAL,L_GOAL>
+```
+
+This package specializes the current
+`architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md`.
+
+GOAL is a governing-goal recovery operator. It does not manufacture goal
+candidates from arbitrary prose and it does not authorize object mutation.
+
+### Recovered Take-5 model: 1 Governing identity
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “1 Governing identity”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+For protected job J and basis K:
+
+```
+FullMath_(J,K)(GOAL)
+=
+<N_GOAL,W_GOAL,G_GOAL,P_GOAL,L_GOAL>
+```
+
+This package specializes the current
+`architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md`.
+
+GOAL is a governing-goal recovery operator. It does not manufacture goal
+candidates from arbitrary prose and it does not authorize object mutation.
+
 ## 2. Success conditions and invariants
 
 ### Success and completion
@@ -85,6 +121,84 @@ GOAL must preserve:
 - local milestone != completion;
 - child success != parent completion;
 - hierarchy position != ontology.
+
+### Recovered Take-2 model: 5 Protected behavior identity P_GOAL
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “5 Protected behavior identity P_GOAL”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Tool-specific protected behaviors:
+
+```
+P_GOAL_specific =
+{
+ GOAL_EVIDENCE_GROUNDED_ADMISSION,
+ GOAL_CONSTRAINT_SEPARATION,
+ GOAL_OBJECT_X_T_I_SIGMA,
+ GOAL_PLURALITY_FAIL_OPEN,
+ GOAL_FULL_TOOL_IDENTITY
+}
+```
+
+Common configured protections are inherited from the canonical tool manifest:
+wrapper, closure, reentry, OPEN preservation, PTI, HF002 recurrence, and the full
+configured invocation profile.
+
+Protected result distinctions include:
+
+```
+goal != protected_constraints
+```
+
+```
+plural_admissible_goals != one_selected_goal
+```
+
+```
+missing_grounding != rejection_as_false
+```
+
+```
+native_program_recovered != arbitrary_prose_candidate_generation_recovered
+```
+
+### Recovered Take-5 model: 5 Protected behavior identity P_GOAL
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “5 Protected behavior identity P_GOAL”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Tool-specific protected behaviors:
+
+```
+P_GOAL_specific =
+{
+ GOAL_EVIDENCE_GROUNDED_ADMISSION,
+ GOAL_CONSTRAINT_SEPARATION,
+ GOAL_OBJECT_X_T_I_SIGMA,
+ GOAL_PLURALITY_FAIL_OPEN,
+ GOAL_FULL_TOOL_IDENTITY
+}
+```
+
+Common configured protections are inherited from the canonical tool manifest:
+wrapper, closure, reentry, OPEN preservation, PTI, HF002 recurrence, and the full
+configured invocation profile.
+
+Protected result distinctions include:
+
+```
+goal != protected_constraints
+```
+
+```
+plural_admissible_goals != one_selected_goal
+```
+
+```
+missing_grounding != rejection_as_false
+```
+
+```
+native_program_recovered != arbitrary_prose_candidate_generation_recovered
+```
 
 ## 3. Inputs, outputs and state
 
@@ -219,6 +333,260 @@ where:
 
 Interpretation of the carrier: GT identifies the intended target and its version; Succ evaluates candidate outcomes against that target and Scope, preserving Inv. Witness supports recovery of the contract; evidence for actual satisfaction of Succ is a separate downstream obligation. Auth bounds permitted actions; Reopen specifies when the frozen basis ceases to license the same contract; Open records unresolved coordinates rather than supplying their values. A recovered contract alone authorizes neither activation nor mutation nor an achievement verdict.
 
+### Recovered Take-2 model: 2 Native semantics N_GOAL
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “2 Native semantics N_GOAL”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+```
+N_GOAL
+=
+<Type_GOAL,Dom_GOAL,Cod_GOAL,State_GOAL,Graph_GOAL,Adm_GOAL,Obs_GOAL>
+```
+
+#### Type
+
+```
+Type_GOAL = GoverningGoalRecovery
+```
+
+#### Domain
+
+A candidate carries:
+
+```
+c
+=
+<CandidateID,G,Constraints,Evidence,Grounded,AuthorityTyped,DeterminateEnough>
+```
+
+with:
+
+```
+G=<X,T,I,Sigma>
+```
+
+Protected constraints remain outside the four-coordinate goal object.
+
+#### Codomain
+
+```
+Cod_GOAL
+=
+GoalRecoveryResult
+```
+
+with terminal semantic status in:
+
+```
+{CLOSED_RELATIVE, OPEN, CONFLICT}
+```
+
+#### State
+
+The native core is deterministic and has no hidden mutable state:
+
+```
+State_GOAL = supplied candidate tuple
+```
+
+Cross-run/controller state is owned by the configured wrapper/controller, not by
+`runtime/goal.py`.
+
+#### Admission
+
+```
+Admissible_GOAL(c)
+iff
+CandidateID(c) != empty
+and Evidence(c) != empty
+and Grounded(c)
+and AuthorityTyped(c)
+and DeterminateEnough(c)
+and X(c),T(c),I(c),Sigma(c) are nonempty.
+```
+
+This is the executable specialization of the recovered Goal-Math predicate:
+
+```
+Goal(E)
+=
+ND{g : Grounded(g,E) and AuthorityTyped(g) and DeterminateEnough_J(g)}
+```
+
+No scalar ranking is introduced by the runtime.
+
+#### Native transition graph
+
+Let `A` be the admitted candidate set after exact candidate-ID conflict checks.
+
+```
+|A| = 0
+=> OPEN(NO_ADMISSIBLE_GOVERNING_GOAL)
+```
+
+Group admitted candidates by exact `G=<X,T,I,Sigma>`.
+
+```
+|Goals(A)| = 1
+=> CLOSED_RELATIVE(active_goal)
+```
+
+```
+|Goals(A)| > 1
+=> OPEN(PLURAL_GOVERNING_GOALS)
+```
+
+Reusing one `CandidateID` for materially different candidate semantics gives:
+
+```
+CONFLICT(GOAL_CANDIDATE_ID_CONFLICT)
+```
+
+Multiple evidence-bearing candidates may support one goal. Their constraint sets
+and evidence remain separately observable rather than being silently collapsed.
+
+#### Observables
+
+```
+Obs_GOAL
+=
+<status,
+ active_goal,
+ active_candidate_ids,
+ constraint_sets,
+ admitted_candidate_ids,
+ rejected_candidate_ids,
+ blocker,
+ evidence>
+```
+
+### Recovered Take-5 model: 2 Native semantics N_GOAL
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “2 Native semantics N_GOAL”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+```
+N_GOAL
+=
+<Type_GOAL,Dom_GOAL,Cod_GOAL,State_GOAL,Graph_GOAL,Adm_GOAL,Obs_GOAL>
+```
+
+#### Type
+
+```
+Type_GOAL = GoverningGoalRecovery
+```
+
+#### Domain
+
+A candidate carries:
+
+```
+c
+=
+<CandidateID,G,Constraints,Evidence,Grounded,AuthorityTyped,DeterminateEnough>
+```
+
+with:
+
+```
+G=<X,T,I,Sigma>
+```
+
+Protected constraints remain outside the four-coordinate goal object.
+
+#### Codomain
+
+```
+Cod_GOAL
+=
+GoalRecoveryResult
+```
+
+with terminal semantic status in:
+
+```
+{CLOSED_RELATIVE, OPEN, CONFLICT}
+```
+
+#### State
+
+The native core is deterministic and has no hidden mutable state:
+
+```
+State_GOAL = supplied candidate tuple
+```
+
+Cross-run/controller state is owned by the configured wrapper/controller, not by
+`runtime/goal.py`.
+
+#### Admission
+
+```
+Admissible_GOAL(c)
+iff
+CandidateID(c) != empty
+and Evidence(c) != empty
+and Grounded(c)
+and AuthorityTyped(c)
+and DeterminateEnough(c)
+and X(c),T(c),I(c),Sigma(c) are nonempty.
+```
+
+This is the executable specialization of the recovered Goal-Math predicate:
+
+```
+Goal(E)
+=
+ND{g : Grounded(g,E) and AuthorityTyped(g) and DeterminateEnough_J(g)}
+```
+
+No scalar ranking is introduced by the runtime.
+
+#### Native transition graph
+
+Let `A` be the admitted candidate set after exact candidate-ID conflict checks.
+
+```
+|A| = 0
+=> OPEN(NO_ADMISSIBLE_GOVERNING_GOAL)
+```
+
+Group admitted candidates by exact `G=<X,T,I,Sigma>`.
+
+```
+|Goals(A)| = 1
+=> CLOSED_RELATIVE(active_goal)
+```
+
+```
+|Goals(A)| > 1
+=> OPEN(PLURAL_GOVERNING_GOALS)
+```
+
+Reusing one `CandidateID` for materially different candidate semantics gives:
+
+```
+CONFLICT(GOAL_CANDIDATE_ID_CONFLICT)
+```
+
+Multiple evidence-bearing candidates may support one goal. Their constraint sets
+and evidence remain separately observable rather than being silently collapsed.
+
+#### Observables
+
+```
+Obs_GOAL
+=
+<status,
+ active_goal,
+ active_candidate_ids,
+ constraint_sets,
+ admitted_candidate_ids,
+ rejected_candidate_ids,
+ blocker,
+ evidence>
+```
+
 ## 6. Mathematical justification
 
 For nonconstitutive procedures P1 and P2, goal recovery remains equivalent relative to the same admitted basis. A material change caused by method alone is goal leakage.
@@ -323,6 +691,42 @@ Existing smoke checks target no-candidate OPEN and missing-MT OPEN; not a certif
 ## 12. Alternatives and open questions
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
+
+### Recovered Take-2 model: 8 Portability and external boundary
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “8 Portability and external boundary”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Repository-native program recovery is closed relative to the supplied-candidate
+interface.
+
+The following stronger claims remain OPEN:
+
+- automatic generation of adequate goal candidates from arbitrary unstructured prose;
+- global completeness of all possible candidate-goal generators;
+- universal interception by an unrelated ChatGPT host;
+- global proof that Q20 is the unique minimal goal-question formalization;
+- universal termination when candidate generation is externally recursive.
+
+These OPEN coordinates do not change the native GOAL admission law. They prevent
+promotion to a stronger universal-autonomy or host-integration claim.
+
+### Recovered Take-5 model: 8 Portability and external boundary
+
+*Source: [GOAL_FULL_TOOL_MATH_001_2026-09-27.md](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md), original section “8 Portability and external boundary”. Historical candidate or predecessor contract; no synthesis or current promotion.*
+
+Repository-native program recovery is closed relative to the supplied-candidate
+interface.
+
+The following stronger claims remain OPEN:
+
+- automatic generation of adequate goal candidates from arbitrary unstructured prose;
+- global completeness of all possible candidate-goal generators;
+- universal interception by an unrelated ChatGPT host;
+- global proof that Q20 is the unique minimal goal-question formalization;
+- universal termination when candidate generation is externally recursive.
+
+These OPEN coordinates do not change the native GOAL admission law. They prevent
+promotion to a stronger universal-autonomy or host-integration claim.
 
 ## 13. Sources and provenance
 
