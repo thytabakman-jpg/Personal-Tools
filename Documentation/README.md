@@ -16,8 +16,8 @@ The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relati
 | [Raise the Ceiling](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Bounded exact strict-successor frontier candidate; full qualification OPEN |
 | [Root Cause](Tool%20Specifications/Root%20Cause%20Specification.md) | Bounded evidence-relative diagnostic candidate; causal evidence and qualification OPEN |
 | [Integrity](Tool%20Specifications/Integrity%20Specification.md) | Bounded directional support-certificate candidate; full qualification OPEN |
-| [Consolidate](Tool%20Specifications/Consolidate%20Specification.md) | Initial research specification; semantic synthesis and implementation OPEN |
-| [Repair](Tool%20Specifications/Repair%20Specification.md) | Initial research specification; mathematical qualification and implementation OPEN |
+| [Consolidate](Tool%20Specifications/Consolidate%20Specification.md) | Bounded exact consolidation executable; semantic synthesis OPEN |
+| [Repair](Tool%20Specifications/Repair%20Specification.md) | Bounded candidate repair executable; full mathematical qualification OPEN |
 
 Develop incrementally from the ideal specification, not the old implementation. Compare each tool against its actual source specifications and protected behavior. A smoke test or a successful import does not establish full tool equivalence. No automatic Actions workflows; qualification occurs in ordinary ChatGPT. No verified Library release yet.
 
@@ -79,11 +79,11 @@ A supplementary recovery pass added 61 labelled passages: 26 PD, 17 GOAL and 18 
 3. Adapt the information-level stages of the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md): decompile, layer, distinguish duplicates from substantive variants, synthesize, architect, verify preservation and dependency mappings. Use Repair and Show Me The Math where applicable; a conceptual plan is not native execution certification.
 4. Reassess each numbered section for recovery, synthesis, research or implementation gaps. Leave justified alternatives and OPEN questions explicit. Keep filenames and all thirteen sections stable.
 5. Compare the independent specifications jointly only after local synthesis. Defer Core development until common operations have demonstrated equivalent semantics and actual consumers. Keep Core extensible for future independent tools: no closed enumeration of tool identities, no mandatory central routing, no speculative universal abstractions. New tools may operate independently and reuse admitted common operations through documented interfaces.
-6. No Python implementation changes until specification synthesis and the remaining mathematical obligations are addressed. Do not confuse provisional legacy execution evidence with independently verified native behavior.
+6. Historical initial sequencing (superseded by recursive development): no Python implementation changes until specification synthesis and the remaining mathematical obligations are addressed. Do not confuse provisional legacy execution evidence with independently verified native behavior.
 
 ## Foundational-tool bootstrap priority
 
-The active development scope is Goal, Show Me The Math and Architect. PD and other tool synthesis, new Core design and Python changes are deferred. Begin with targeted recovery, then reconcile the three independent specifications, compare their interfaces, and verify their bounded mathematical obligations before authorizing implementation changes. They may be applied semantically as candidate methods without claiming that the current native ports executed them. No mandatory shared controller or cyclic runtime dependency is introduced.
+Historical first bootstrap scope: Goal, Show Me The Math and Architect. PD and other tool synthesis, new Core design and Python changes were deferred. Begin with targeted recovery, then reconcile the three independent specifications, compare their interfaces, and verify their bounded mathematical obligations before authorizing implementation changes. They may be applied semantically as candidate methods without claiming that the current native ports executed them. No mandatory shared controller or cyclic runtime dependency is introduced.
 
 ### First bounded recovery and synthesis batch
 
@@ -92,3 +92,9 @@ The active development scope is Goal, Show Me The Math and Architect. PD and oth
 - Show Me The Math v4.3: distinguished recovered versus newly constructed mathematics, added a bounded source-claim reconciliation model, and repaired the interpretation of partial verification and all-solution search. Added independent bootstrap acceptance obligations to all three specifications; these are specifications, not execution receipts.
 
 Screened the key named source contracts and selected adjacent candidates from Reaserch and Take-5; cross-repository file trees and broad searches identify additional candidates but do not certify exhaustive content coverage. Source-specific active contracts, combined-tool records and independent evidence were retained; no additional cross-repository retirement is certified in this batch. The pre-batch historical inventory of 272 labelled recovered passages and 57 verified retirements remains a historical count, not a post-deduplication inventory. Remaining recovery, source retirement, semantic/math proof, independent implementation and qualification obligations are OPEN. No other tool specification, Core, Python file or test was changed. Current files retain stable names and all thirteen standard sections.
+
+## Recursive executable bootstrap
+
+The user authorized parallel bounded implementation and recursive improvement, replacing the earlier all-research-before-code gate. The existing thirteen-section specifications and stable file architecture remain governing. PD/PDAudit is deferred; the other nine families, including Integrity, are in scope. No new controller, mandatory tool chain, or speculative Core operation is admitted. The initial two existing cross-module import relationships remain unchanged.
+
+Consolidate now provides exact representation grouping with context and qualifications, immutable source records, provenance union, a complete survivor map and conservative retention of relationship-bearing groups. Repair now executes supplied tri-state predicates on original text and proposed replacements, identifies supported defects, rejects regression or protection failures, and retains unresolved or blocked checks. Neither claims general semantic judgment or external mutation. Three Consolidate and four Repair tests passed in ordinary Python on the exact source blobs in this change. Existing implementations have not been requalified by this batch; repository-wide execution, real-task tests, semantic provider adequacy, recovery, transfer retirement and portable release remain OPEN. See the individual specifications for the bounded contracts.

@@ -1,6 +1,6 @@
 # Consolidate Specification
 
-Version: 1.0 | Status: initial greenfield research specification; recovery, semantic synthesis and implementation OPEN. No native execution claimed.
+Version: 1.1 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -91,13 +91,11 @@ Goal supplies target/protection clarification; Architect supplies structure and 
 
 ## 10. Implementation correspondence
 
-Standard-library Python 3.10+ is the implementation target. No external API, network, GitHub Actions or mandatory controller at invocation. The specification owns the intended semantics; implementation is deferred until the research contract is reconciled and verified.
-
-Planned module: [Tools/consolidate.py](../../Tools/consolidate.py). The file is a documented implementation boundary only; there is no callable consolidation engine yet. Exact grouping, source accounting and semantic-provider contracts need qualification before implementation.
+Standard-library Python 3.10+; [Tools/consolidate.py](../../Tools/consolidate.py) exposes `run_consolidate(units, edges=())`, `Unit` and `Edge`. For a finite admitted unit sequence, group by the exact tuple (text, declared interpretation key, ordered qualifications). Each group without incident declared edges selects its first member and unions provenance in first-occurrence order; every original unit and its survivor mapping is retained. Groups with incident edges remain intact because quotienting may change protected relationships. All declared edges retain their original endpoints. The result is a proposal, not authorization or a semantic equivalence verdict. Hash grouping is expected linear in the total representation and provenance size; unobserved relations, subsumption, semantic synthesis and source retirement remain OPEN.
 
 ## 11. Verification and evidence
 
-No native results claimed. Required tests: identical content with distinct contexts, equivalent content with independent provenance, asymmetric subsumption, partial overlap, contradiction, protected qualifications, one-to-many mapping, invalid dependency removal and preservation of unresolved units. Verify all source spans and functional relationships; assess real document cases against independent review.
+Three focused tests in [Tests/test_consolidate.py](../../Tests/test_consolidate.py) passed on the exact bounded implementation in ordinary Python: preservation map and provenance, context/qualification/edge distinctions, and invalid input. Full qualification is OPEN. Required tests: identical content with distinct contexts, equivalent content with independent provenance, asymmetric subsumption, partial overlap, contradiction, protected qualifications, one-to-many mapping, invalid dependency removal and preservation of unresolved units. Verify all source spans and functional relationships; assess real document cases against independent review.
 
 ## 12. Limitations, alternatives and open questions
 

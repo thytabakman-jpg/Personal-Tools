@@ -1,6 +1,6 @@
 # Repair Specification
 
-Version: 1.0 | Status: initial greenfield research specification; recovery, semantic synthesis and implementation OPEN. No native execution claimed.
+Version: 1.1 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -91,13 +91,11 @@ Goal clarifies target; Architect examines structure; Show Me The Math exposes fo
 
 ## 10. Implementation correspondence
 
-Standard-library Python 3.10+ is the implementation target. No external API, network, GitHub Actions or mandatory controller at invocation. The specification owns the intended semantics; implementation is deferred until the research contract is reconciled and verified.
-
-Planned module: [Tools/repair.py](../../Tools/repair.py). The file is a documented implementation boundary only, not a callable repair engine. Develop explicit defect, transformation and verification interfaces before implementation.
+Standard-library Python 3.10+; [Tools/repair.py](../../Tools/repair.py) exposes `run_repair(original, candidates, requirements, protections=())`. The host supplies immutable text, named replacement candidates, deterministic predicate functions returning True, False or None, and protected predicate IDs. Evaluate every declared predicate on each state; exceptions become BLOCKED. Defects are baseline FAILs. A candidate is a verified gain in the declared predicate frame only if it resolves at least one baseline FAIL, no baseline PASS becomes FAIL, every protected predicate passes before and after, and no required result is OPEN or BLOCKED. Retain all such candidates, including partial repairs with remaining nonprotected defects; return the evidence and do not mutate the source. Predicate correctness, independence, complete obligation discovery, semantic generation and global minimality remain OPEN. Evaluation cost is the sum of predicate costs across the baseline and supplied candidates.
 
 ## 11. Verification and evidence
 
-No native results claimed. Test distinct claims versus equivocation; invalid mathematical prerequisites; unsupported assertion; missing evidence versus contradiction; a fix with downstream regression; contradictory evidence; incomplete verification; authorized scope; preservation of provenance; an idempotent no-defect case. Evaluate realistic documents and independent witnesses before qualification.
+Four focused tests in [Tests/test_repair.py](../../Tests/test_repair.py) passed on the exact bounded implementation in ordinary Python: gain versus regression, unknown/exception, no defect and invalid protection, partial gain and prior protection failure. Full qualification is OPEN. Test distinct claims versus equivocation; invalid mathematical prerequisites; unsupported assertion; missing evidence versus contradiction; a fix with downstream regression; contradictory evidence; incomplete verification; authorized scope; preservation of provenance; an idempotent no-defect case. Evaluate realistic documents and independent witnesses before qualification.
 
 ## 12. Limitations, alternatives and open questions
 

@@ -1,6 +1,6 @@
 # Tool Documentation Standard
 
-Version: 3.0 | Status: adopted integrated organizational standard.
+Version: 3.1 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
@@ -200,8 +200,8 @@ Migration is transfer, not indefinite duplication:
 A prior source document may be cited at its historical commit without retaining a duplicate on its current branch. Respect repository visibility and access boundaries; do not publish private material to a public destination without explicit authorization. No project-specific content or unrelated tool family is retired merely because a filename mentions one of these tools.
 
 ## Development order
-1. Recover the ideal specification from research evidence and alternatives.
-2. Identify genuinely common operations and interface contracts.
-3. Design or rewrite the smallest adequate implementation.
+1. Establish a bounded contract from existing specifications, research and protected obligations; permit recursive development before full research recovery, while preserving explicit unresolved obligations.
+2. Identify genuinely common operations and interface contracts from actual consumers; retain independent tool ownership and direct calls.
+3. Design or rewrite the smallest adequate bounded implementation; execute, test, apply it to subsequent recovery and synthesis, and repeat. Expand the claim only after corresponding mathematical and empirical verification.
 4. Test mathematical behaviour, missing-input and counterexample boundaries, then ordinary ChatGPT execution.
 5. Release to Library only after verified qualification. No automatic GitHub workflows.

@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.3 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.4 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -51,9 +51,9 @@ flowchart TD
     INS["Integrity specification"]
     INP["Tools/integrity.py"]
     CON["Consolidate specification"]
-    CONP["Tools/consolidate.py (boundary)"]
+    CONP["Tools/consolidate.py"]
     REP["Repair specification"]
-    REPP["Tools/repair.py (boundary)"]
+    REPP["Tools/repair.py"]
     T["Tests: one module per implementation"]
     R -->|governs purpose| S
     R -->|navigation| I
@@ -89,11 +89,11 @@ flowchart TD
     T -->|tests| HP
     S -->|governance| CON
     S -->|governance| REP
-    CON -->|specifies future realization| CONP
+    CON -->|specifies| CONP
     REP -->|specifies future realization| REPP
 ```
 
-The diagram is a grouped overview. Section 4 resolves every individual file, including the nine test modules and the repository configuration.
+The diagram is a grouped overview. Section 4 resolves every individual file, including the eleven test modules and the repository configuration.
 
 ## 4. Complete file registry and primary connections
 
@@ -131,12 +131,14 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Tool Specifications/Integrity Specification.md](Tool%20Specifications/Integrity%20Specification.md) | Directional support certificates and dependent reachability contract | Specifies integrity.py; references test_integrity.py. |
 | [Tools/integrity.py](../Tools/integrity.py) | Directional support certificates and dependent reachability bounded candidate | Standard library only; imported by test_integrity.py. |
 | [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; execution not yet recorded. |
-| [Consolidate Specification.md](Tool%20Specifications/Consolidate%20Specification.md) | Redundancy removal, synthesis and preservation accounting | Specifies future consolidate.py; conceptual collaboration with Repair, Architect and Goal. |
-| [Tools/consolidate.py](../Tools/consolidate.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
-| [Repair Specification.md](Tool%20Specifications/Repair%20Specification.md) | Defect correction and independent verification | Specifies future repair.py; conceptual collaboration with Consolidate and other analysis tools. |
-| [Tools/repair.py](../Tools/repair.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
+| [Consolidate Specification.md](Tool%20Specifications/Consolidate%20Specification.md) | Redundancy removal, synthesis and preservation accounting | Specifies bounded consolidate.py; conceptual collaboration with Repair, Architect and Goal. |
+| [Tools/consolidate.py](../Tools/consolidate.py) | Bounded exact grouping and preservation mapping | Standard library only; tested by test_consolidate.py. |
+| [Tests/test_consolidate.py](../Tests/test_consolidate.py) | Bounded consolidation contract tests | Three tests passed in ordinary Python; broader semantic qualification OPEN. |
+| [Repair Specification.md](Tool%20Specifications/Repair%20Specification.md) | Defect correction and independent verification | Specifies bounded repair.py; conceptual collaboration with Consolidate and other analysis tools. |
+| [Tools/repair.py](../Tools/repair.py) | Bounded predicate-based repair evaluation | Standard library only; tested by test_repair.py. |
+| [Tests/test_repair.py](../Tests/test_repair.py) | Bounded repair contract tests | Four tests passed in ordinary Python; broader semantic qualification OPEN. |
 
-Inventory: 36 tracked files including this web (32 existing plus four Consolidate and Repair files). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+Inventory: 38 tracked files including this web (36 prior files plus two focused test modules). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -153,9 +155,11 @@ flowchart LR
     RCE["raise_the_ceiling.py: standalone"]
     RC["root_cause.py: standalone"]
     IN["integrity.py: standalone"]
+    CON["consolidate.py: standalone"]
+    REP["repair.py: standalone"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause and Integrity have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. All nine tests import their respective implementation modules. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate and Repair have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. All eleven test modules import their respective implementation modules. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
