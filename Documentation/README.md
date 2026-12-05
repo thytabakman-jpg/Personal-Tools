@@ -8,10 +8,10 @@ The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relati
 | Component | Status |
 |---|---|
 | [Core](Core.md) | Candidate shared execution constants |
-| [GOAL](Goal%20Specification.md) | Native core port; configured MT and semantic provider integration pending |
-| [Architect](Architect%20Specification.md) | Native core port; semantic analyzer and configured wrapper integration pending |
-| [MultiObject](Multi-Object%20Specification.md) | Native core port; semantic provider and configured wrapper integration pending |
-| [PD/PDAudit](PD%20Specification.md) | Combined native reference candidate; audit integrity and full configured qualification pending |
-| [Show Me The Math](Show%20Me%20The%20Math%20Specification.md) | Bounded exact discovery implemented; five focused discovery tests passed separately; full qualification pending |
+| [GOAL](Tool%20Specifications/Goal%20Specification.md) | Native core port; configured MT and semantic provider integration pending |
+| [Architect](Tool%20Specifications/Architect%20Specification.md) | Native core port; semantic analyzer and configured wrapper integration pending |
+| [MultiObject](Tool%20Specifications/Multi-Object%20Specification.md) | Native core port; semantic provider and configured wrapper integration pending |
+| [PD/PDAudit](Tool%20Specifications/PD%20Specification.md) | Combined native reference candidate; audit integrity and full configured qualification pending |
+| [Show Me The Math](Tool%20Specifications/Show%20Me%20The%20Math%20Specification.md) | Bounded exact discovery implemented; five focused discovery tests passed separately; full qualification pending |
 
 Develop incrementally from the ideal specification, not the old implementation. Compare each tool against its actual source specifications and protected behavior. A smoke test or a successful import does not establish full tool equivalence. No automatic Actions workflows; qualification occurs in ordinary ChatGPT. No verified Library release yet.

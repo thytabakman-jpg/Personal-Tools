@@ -88,7 +88,7 @@ Take-5 full configured identity includes native semantics, wrapper, geometry, pr
 
 ## 6. Implementation and dependencies
 
-Local implementation: [Tools/goal.py](../Tools/goal.py); shared constants: [Core/core.py](../Core/core.py); local tests: [Tests/test_goal.py](../Tests/test_goal.py).
+Local implementation: [Tools/goal.py](../../Tools/goal.py); shared constants: [Core/core.py](../../Core/core.py); local tests: [Tests/test_goal.py](../../Tests/test_goal.py).
 
 Entry points: `recover_goal(candidates)` and `recover_goal_configured(candidates, mt_receipt)`. Stateless native candidate recovery; no network dependency. Current port is a candidate with adapted imports. Original native blob: `0d3df4ace948ad179da5079e56e553271b44e32b`.
 

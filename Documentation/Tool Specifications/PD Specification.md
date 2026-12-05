@@ -35,11 +35,11 @@ Freeze case sequence; snapshot result values; validate reflexivity, symmetry and
 
 ## 6. Implementation and dependencies
 
-Candidate [Tools/pd.py](../Tools/pd.py) combines the existing Take-5 native cores in one standard-library module with independent run_pd and run_pd_audit entry points. The audit function reuses PD directly without a second import or duplicate implementation. Other helper operations remain local until a genuine shared consumer is demonstrated. This is reference material for redesign, not a final implementation.
+Candidate [Tools/pd.py](../../Tools/pd.py) combines the existing Take-5 native cores in one standard-library module with independent run_pd and run_pd_audit entry points. The audit function reuses PD directly without a second import or duplicate implementation. Other helper operations remain local until a genuine shared consumer is demonstrated. This is reference material for redesign, not a final implementation.
 
 ## 7. Verification, counterexamples and benchmarks
 
-Initial [test_pd.py](../Tests/test_pd.py) covers minimal support, representation collapse, missing cases, invalid equivalence and reuse of PD by PDAudit. Add independent oracle comparisons against brute-force finite supports, mutable-provider and arity tests, malformed inputs, actual coverage evidence, immutable raw results, normalization separation, analytic eligibility and zero-yield accounting, plus configured and fresh-chat execution. Initial tests are not yet a certificate.
+Initial [test_pd.py](../../Tests/test_pd.py) covers minimal support, representation collapse, missing cases, invalid equivalence and reuse of PD by PDAudit. Add independent oracle comparisons against brute-force finite supports, mutable-provider and arity tests, malformed inputs, actual coverage evidence, immutable raw results, normalization separation, analytic eligibility and zero-yield accounting, plus configured and fresh-chat execution. Initial tests are not yet a certificate.
 
 ## 8. Alternative designs, limitations and open questions
 

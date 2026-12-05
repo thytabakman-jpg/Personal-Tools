@@ -105,7 +105,7 @@ Take-5 configured D36_C (six scopes × six mode faces) and Reaserch directed sou
 
 ## 6. Implementation and dependencies
 
-Local implementation: [Tools/architect.py](../Tools/architect.py); local tests: [Tests/test_architect.py](../Tests/test_architect.py). Entry point: `run_architecture_analysis(architecture, contract, analyze_architecture=..., protected_constraints=...)`. Semantic analyzer required. Native core uses the Python standard library. Deterministic declared graph paths, strongly connected components and bounded static source relationship extraction identify possible channels, not proven causal dependencies.
+Local implementation: [Tools/architect.py](../../Tools/architect.py); local tests: [Tests/test_architect.py](../../Tests/test_architect.py). Entry point: `run_architecture_analysis(architecture, contract, analyze_architecture=..., protected_constraints=...)`. Semantic analyzer required. Native core uses the Python standard library. Deterministic declared graph paths, strongly connected components and bounded static source relationship extraction identify possible channels, not proven causal dependencies.
 
 Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a candidate. Initial acyclic-graph smoke check does not certify the full tool. The distinct Take-5 finite evaluator supports bounded intervention evidence and preserving-gain comparisons; its presence upstream does not make those functions available locally.
 

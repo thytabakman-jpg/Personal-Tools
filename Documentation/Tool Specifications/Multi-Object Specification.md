@@ -94,7 +94,7 @@ Configured Take-5 identity is N/W/G/P/L with D36_C (six scopes × six mode faces
 
 ## 6. Implementation and dependencies
 
-Local implementation: [Tools/multiobject.py](../Tools/multiobject.py); local tests: [Tests/test_multiobject.py](../Tests/test_multiobject.py); uses the Python standard library and local Architect cycle detection where required.
+Local implementation: [Tools/multiobject.py](../../Tools/multiobject.py); local tests: [Tests/test_multiobject.py](../../Tests/test_multiobject.py); uses the Python standard library and local Architect cycle detection where required.
 
 Entry point: `run_multiobject(objects, provider, previous_signature=None)`. Provider protocol: joint, pair, synthesize_pairs, challenge_reducibility, triggered_views, analyze_view, reconcile. Provider outputs carry actual route identity, support, findings, status and isolation evidence. FrozenObject and MultiObjectResult are the local typed records.
 
