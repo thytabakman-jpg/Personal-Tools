@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.4 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.5 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -93,7 +93,7 @@ flowchart TD
     REP -->|specifies future realization| REPP
 ```
 
-The diagram is a grouped overview. Section 4 resolves every individual file, including the eleven test modules and the repository configuration.
+The diagram is a grouped overview. Section 4 resolves every individual file, including the twelve test modules and the repository configuration.
 
 ## 4. Complete file registry and primary connections
 
@@ -124,7 +124,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_show_me_the_math.py](../Tests/test_show_me_the_math.py) | Bounded discovery and minimax checks, polynomial oracle and negative cases | Imports show_me_the_math from Tools; partial evidence for the SMTM specification. |
 | [Documentation/Tool Specifications/Raise the Ceiling Specification.md](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Strict same-frame successor frontier contract | Specifies raise_the_ceiling.py; references test_raise_the_ceiling.py. |
 | [Tools/raise_the_ceiling.py](../Tools/raise_the_ceiling.py) | Strict same-frame successor frontier bounded candidate | Standard library only; imported by test_raise_the_ceiling.py. |
-| [Tests/test_raise_the_ceiling.py](../Tests/test_raise_the_ceiling.py) | Focused positive and negative contract cases | Tests raise_the_ceiling.py; execution not yet recorded. |
+| [Tests/test_raise_the_ceiling.py](../Tests/test_raise_the_ceiling.py) | Focused positive and negative contract cases | Tests raise_the_ceiling.py; scoped tests passed in the bounded bootstrap. |
 | [Documentation/Tool Specifications/Root Cause Specification.md](Tool%20Specifications/Root%20Cause%20Specification.md) | Evidence-relative causal discrimination contract | Specifies root_cause.py; references test_root_cause.py. |
 | [Tools/root_cause.py](../Tools/root_cause.py) | Evidence-relative causal discrimination bounded candidate | Standard library only; imported by test_root_cause.py. |
 | [Tests/test_root_cause.py](../Tests/test_root_cause.py) | Focused positive and negative contract cases | Tests root_cause.py; execution not yet recorded. |
@@ -138,7 +138,9 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/repair.py](../Tools/repair.py) | Bounded predicate-based repair evaluation | Standard library only; tested by test_repair.py. |
 | [Tests/test_repair.py](../Tests/test_repair.py) | Bounded repair contract tests | Four tests passed in ordinary Python; broader semantic qualification OPEN. |
 
-Inventory: 38 tracked files including this web (36 prior files plus two focused test modules). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+| [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
+
+Inventory: 39 tracked files including this web (38 prior files plus one integration test module). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -159,7 +161,7 @@ flowchart LR
     REP["repair.py: standalone"]
 ```
 
-These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate and Repair have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. All eleven test modules import their respective implementation modules. The graph excludes standard-library imports, which are not repository file nodes.
+These are the two cross-file production Python import edges observed in the initial source inventory. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate and Repair have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. Eleven focused test modules import their respective implementation modules; the integration module imports all nine in-scope tools. The graph excludes standard-library imports, which are not repository file nodes.
 
 For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
@@ -207,4 +209,4 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Use Architect's static-source relationship and cycle helpers as optional analysis aids; their output is not proof of causality. Do not add runtime machinery solely to maintain this document.
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
-Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; test execution is not yet recorded. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The current 28 scoped tests, including both integration tests, passed on CPython 3.13.5. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.

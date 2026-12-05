@@ -27,4 +27,21 @@ The [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.
 7. Keep external file access in a separately authorized local service. No automatic workflows are introduced.
 
 ## Status
-Recursive bootstrap: nine in-scope tool families have callable bounded operations. Consolidate and Repair's seven focused tests passed in ordinary Python on the exact committed source; the complete suite and integrated portability qualification remain OPEN. See [migration status](Documentation/README.md).
+Recursive bootstrap: all nine in-scope tool families have callable bounded operations. On CPython 3.13.5, all 28 in-scope unit and cross-tool tests passed, including the actual declared import graph and a deliberately damaged inventory. PD/PDAudit is deferred; full semantic qualification and fresh-chat retrieval remain OPEN. See [migration status](Documentation/README.md).
+
+## Bounded execution and integration
+
+No installation, external package or central controller is required for the current native functions. Run from the repository/package root. For the current scope (excluding PD/PDAudit), run:
+
+```python
+import unittest
+suite = unittest.TestSuite()
+loader = unittest.TestLoader()
+from pathlib import Path
+for path in sorted(Path("Tests").glob("test_*.py")):
+    if path.name != "test_pd.py":
+        suite.addTests(loader.discover("Tests", pattern=path.name))
+assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+```
+
+The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.

@@ -842,6 +842,8 @@ No local module dependency. Python standard library only. Candidate generation, 
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Both existing frontier tests passed. The cross-tool test uses a verified repair check and before/after coverage counts to identify a strict same-frame gain. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 [test_raise_the_ceiling.py](../../Tests/test_raise_the_ceiling.py) supplies tests for strict gains, incomparable frontier members, protection failure, missing evidence and frame drift. Tests are supplied; execution and real-task qualification are not yet recorded. Independent oracle, adaptive recurrence and historical protected-behaviour equivalence remain OPEN.
 
 ### Recovered candidate: RTC_ADAPTIVE_FRONTIER_SEARCH_V2_CANDIDATE_2026-09-23 — Required validation before promotion

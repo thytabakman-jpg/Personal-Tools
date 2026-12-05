@@ -1569,6 +1569,8 @@ The [operating connector reporting contract](https://github.com/thytabakman-jpg/
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** The existing import test and cross-tool execution passed. The declared-reference provider processed ten actual Python modules, 45 unordered pair routes and two joint reference findings, both reconstructed from pair facts. Smaller subsets were also exercised. This is declared-reference scope, not a general relation provider. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate native orchestration port; initial entry-point availability check is not a full execution certificate. Required qualification includes invalid objects, missing provider, route isolation failures, full pair counts, joint-only vs explained residuals, conflict preservation, adaptive views, recurrence and actual domain provider evidence. Full configured wrapper and real-task qualification remain OPEN. No code or tests changed.
 
 ### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage J — verification and closure

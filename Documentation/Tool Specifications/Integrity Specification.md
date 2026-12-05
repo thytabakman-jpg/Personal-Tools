@@ -317,6 +317,8 @@ Only standard library imports; no other tool dependency. Independent host eviden
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Both existing certificate tests passed. The cross-tool test constructs a support certificate for restoration of all observed declared dependency-inventory edges; completeness is relative to those extracted edges. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 [test_integrity.py](../../Tests/test_integrity.py) supplies tests for joint support, incompatible routes, incomplete domain, unknown terminal status, both directional failure labels and transitive reopening. Tests supplied, not yet recorded as executed. Evidence licensing, conflict, coverage and full qualification remain OPEN.
 
 ## 12. Limitations, alternatives and open questions

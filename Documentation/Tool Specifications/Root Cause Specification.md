@@ -668,6 +668,8 @@ Containment scopes (SYSTEM/SUBSYSTEM/COMPONENT), relational scopes (INTERFACE/BO
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Both existing tests passed. The cross-tool test discriminates a deliberately omitted dependency-inventory row from a no-omission hypothesis on a known intervention fixture; no independent causal discovery is claimed. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 [test_root_cause.py](../../Tests/test_root_cause.py) supplies tests for unique conditional root, observational agreement without causal evidence, live unknown rival, plural roots and incomplete domain. Tests supplied, not yet recorded as executed. Historical equivalence and actual intervention qualification remain OPEN.
 
 ## 12. Limitations, alternatives and open questions

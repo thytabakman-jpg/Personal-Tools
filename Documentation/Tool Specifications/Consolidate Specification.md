@@ -95,6 +95,8 @@ Standard-library Python 3.10+; [Tools/consolidate.py](../../Tools/consolidate.py
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Three focused tests and cross-tool execution passed: three observed import occurrences become two unique inventory edges with original provenance retained. This is an inventory transformation, not deletion of necessary source imports. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 Three focused tests in [Tests/test_consolidate.py](../../Tests/test_consolidate.py) passed on the exact bounded implementation in ordinary Python: preservation map and provenance, context/qualification/edge distinctions, and invalid input. Full qualification is OPEN. Required tests: identical content with distinct contexts, equivalent content with independent provenance, asymmetric subsumption, partial overlap, contradiction, protected qualifications, one-to-many mapping, invalid dependency removal and preservation of unresolved units. Verify all source spans and functional relationships; assess real document cases against independent review.
 
 ## 12. Limitations, alternatives and open questions

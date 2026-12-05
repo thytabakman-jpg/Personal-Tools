@@ -1,3 +1,15 @@
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Identity: module docstring and governing specification
+# 2. Imports: standard library dataclasses
+# 3. Configuration: explicit interpretation keys; no global settings
+# 4. Types: Unit and Edge
+# 5. Admission: _text, _sequence and run_consolidate input validation
+# 6. Primitives: exact representation key and provenance union
+# 7. Algorithms: grouping, mapping and incident-edge protection
+# 8. Orchestration: run_consolidate
+# 9. Result: survivor map, source records and scoped dispositions
+# 10. Public interfaces: Unit, Edge, run_consolidate
+
 """Bounded exact consolidation; see Consolidate Specification §§3–8.
 
 The host supplies frozen units, explicit interpretation keys and provenance.

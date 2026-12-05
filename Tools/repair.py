@@ -1,3 +1,15 @@
+# Executable responsibility map (logical sections; source order may differ):
+# 1. Identity: module docstring and governing specification
+# 2. Imports: standard library Mapping
+# 3. Configuration: explicit requirements and protections
+# 4. Types: text candidates, predicate mappings and result records
+# 5. Admission: _checks and run_repair input validation
+# 6. Primitives: _evaluate tri-state predicate execution
+# 7. Algorithms: defect, regression, protection and gain comparison
+# 8. Orchestration: run_repair
+# 9. Result: baseline checks, candidate assessments and scoped dispositions
+# 10. Public interface: run_repair
+
 """Bounded candidate repair evaluation; see Repair Specification §§3–8.
 
 Checks execute on immutable text. The host owns their semantics and coverage,

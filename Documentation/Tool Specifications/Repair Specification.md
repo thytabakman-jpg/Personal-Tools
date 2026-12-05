@@ -95,6 +95,8 @@ Standard-library Python 3.10+; [Tools/repair.py](../../Tools/repair.py) exposes 
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Four focused tests and cross-tool execution passed: the intentionally damaged reference inventory is restored, a candidate losing protected rows is rejected, and results feed the ceiling and integrity evaluations. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 Four focused tests in [Tests/test_repair.py](../../Tests/test_repair.py) passed on the exact bounded implementation in ordinary Python: gain versus regression, unknown/exception, no defect and invalid protection, partial gain and prior protection failure. Full qualification is OPEN. Test distinct claims versus equivocation; invalid mathematical prerequisites; unsupported assertion; missing evidence versus contradiction; a fix with downstream regression; contradictory evidence; incomplete verification; authorized scope; preservation of provenance; an idempotent no-defect case. Evaluate realistic documents and independent witnesses before qualification.
 
 ## 12. Limitations, alternatives and open questions

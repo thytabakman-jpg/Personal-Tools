@@ -691,6 +691,8 @@ Original Take-5 blob: `b1efe1d729e592f1b97d9b5be13ec558e3e045d1`. The port is a 
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Three existing graph tests passed. The cross-tool test extracts the actual in-scope local import graph, checks its acyclicity and Goal-to-Core path, and passes the frozen graph to Multi-Object. No general semantic analyzer or intervention qualification is implied. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 ### Standalone bootstrap acceptance obligations (not executed)
 
 Use one synthetic architecture and its frozen goal to distinguish: a declared link from a witnessed intervention dependency; missing evidence from a violated obligation; local gains with adverse joint effect; a preserving rearrangement without strict gain; two incomparable improving alternatives; incomplete generation from a proved empty frontier; document unit-job purity from parent-purpose coverage; and authorization to recommend from authorization to mutate. Check same-level Goal handoffs for version and scope, and verify that a change in the frozen goal invalidates comparisons made on the old basis. No controller or Core change is implied.

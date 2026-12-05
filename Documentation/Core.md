@@ -207,6 +207,8 @@ Current source exposes `recurrence_engine_for` and profile constants; the only o
 
 ## 11. Verification and evidence
 
+The existing Core recurrence-identity selection test passed on CPython 3.13.5; Goal's import and execution of the shared profile constant also passed in the scoped test run. No recurrence engine execution or additional Core operation is admitted. See [integrated bounded execution receipt](README.md#integrated-bounded-execution-receipt).
+
 Existing [test_core.py](../Tests/test_core.py) checks recurrence identity selection. It is not evidence that recurrence executes. For every admitted primitive, establish contract tests, consumer integration tests, failure tests and relevant performance bounds. No full qualification is asserted.
 
 ## 12. Limitations, alternatives and open questions

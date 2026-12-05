@@ -1336,6 +1336,8 @@ Native admission and reconciliation map to `recover_goal`; the configured receip
 
 ## 11. Verification and evidence
 
+**Bounded execution receipt (CPython 3.13.5).** Two existing Goal tests passed; the cross-tool test also executes a host-supplied goal candidate and checks relative closure and the recovered contract. No claim of autonomous prose extraction or configured MT execution. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
+
 ### Standalone bootstrap acceptance obligations (not executed)
 
 Use synthetic cases that distinguish the user's desired outcome from the object's function; an authorized redesign from an incompatible protected purpose; a method as an incidental proposal from a method that is itself the capability target; ambiguous alternatives from contradictory evidence; an OR route with missing coverage from a valid alternative; and recovery closure from actual achievement. Test the frozen goal against at least two nonconstitutive methods. The historical [superseded recovered mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/e01a5b8d277eedf7dffb71df7f9f8f9b8b20ecf1/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_CURRENT_RECOVERED_MATH_001_2026-09-26.md) explicitly preserves observer nonmutation, procedure independence, and the distinction between GOAL and Goal Spine. The old eight-letter success conjunction remains historical with undefined coordinate expansions; no new definition is inferred from the labels. Current standalone qualification is OPEN.
