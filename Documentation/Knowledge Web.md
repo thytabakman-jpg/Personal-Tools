@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.2 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.3 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -50,6 +50,10 @@ flowchart TD
     RSP["Tools/root_cause.py"]
     INS["Integrity specification"]
     INP["Tools/integrity.py"]
+    CON["Consolidate specification"]
+    CONP["Tools/consolidate.py (boundary)"]
+    REP["Repair specification"]
+    REPP["Tools/repair.py (boundary)"]
     T["Tests: one module per implementation"]
     R -->|governs purpose| S
     R -->|navigation| I
@@ -83,6 +87,10 @@ flowchart TD
     T -->|tests| MP
     T -->|tests| PP
     T -->|tests| HP
+    S -->|governance| CON
+    S -->|governance| REP
+    CON -->|specifies future realization| CONP
+    REP -->|specifies future realization| REPP
 ```
 
 The diagram is a grouped overview. Section 4 resolves every individual file, including the nine test modules and the repository configuration.
@@ -93,7 +101,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 |---|---|---|
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
-| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, eight tool specifications and this web. |
+| [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, ten tool specifications and this web. |
 | [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Aligned thirteen-section tool/Core outlines, ten executable responsibilities, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
 | [Documentation/Knowledge Web.md](Knowledge%20Web.md) | Cross-file architecture, dependency and change-impact index | Navigates to all maintained files; derives relationships from actual source and specifications; owns no tool semantics. |
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
@@ -125,6 +133,11 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_integrity.py](../Tests/test_integrity.py) | Focused positive and negative contract cases | Tests integrity.py; execution not yet recorded. |
 
 Inventory: 32 tracked files including this web (23 before this expansion plus nine new files). Directories are organizational groupings, not additional file nodes. External source citations remain in the relevant specifications rather than being duplicated here.
+| [Consolidate Specification.md](Tool%20Specifications/Consolidate%20Specification.md) | Redundancy removal, synthesis and preservation accounting | Specifies future consolidate.py; conceptual collaboration with Repair, Architect and Goal. |
+| [Tools/consolidate.py](../Tools/consolidate.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
+| [Repair Specification.md](Tool%20Specifications/Repair%20Specification.md) | Defect correction and independent verification | Specifies future repair.py; conceptual collaboration with Consolidate and other analysis tools. |
+| [Tools/repair.py](../Tools/repair.py) | Reserved implementation boundary | No public executable entry point or runtime dependencies; tests pending implementation. |
+
 
 ## 5. Actual runtime dependency graph
 

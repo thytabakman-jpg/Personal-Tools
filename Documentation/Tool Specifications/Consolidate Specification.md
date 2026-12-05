@@ -1,0 +1,110 @@
+# Consolidate Specification
+
+Version: 1.0 | Status: initial greenfield research specification; recovery, semantic synthesis and implementation OPEN. No native execution claimed.
+
+## Contents
+
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
+3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
+4. [Mathematical foundations](#4-mathematical-foundations)
+5. [Mathematical model](#5-mathematical-model)
+6. [Mathematical justification](#6-mathematical-justification)
+7. [Algorithms and complexity](#7-algorithms-and-complexity)
+8. [Execution architecture](#8-execution-architecture)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
+10. [Implementation correspondence](#10-implementation-correspondence)
+11. [Verification and evidence](#11-verification-and-evidence)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
+13. [Sources and provenance](#13-sources-and-provenance)
+
+## 1. Identity and intentional architecture
+
+### 1.1 Identity and definition
+A tool for reducing redundant representations and synthesizing complementary information while preserving distinct meaning and necessary relationships.
+
+### 1.2 Purpose and problem
+Multiple occurrences of a claim, or overlapping documents, can obscure unique knowledge, authority and dependencies. Consolidation improves information density and coherent ownership, not merely file count.
+
+### 1.3 Governing goal and goal type
+For bearer X (an admitted corpus), target T (a more coherent, less redundant representation), interpretation I (declared information, evidence, dependency and ownership basis), and satisfaction relation Sigma, return a justified improved candidate or a faithful unresolved disposition. This is the standing function; each invocation freezes a bounded target.
+
+### 1.4 User and task goal alignment
+A single-document synthesis and a multi-file consolidation share a semantic preservation job but have different dependency and mutation obligations.
+
+### 1.5 Roles and responsibilities
+Own unit comparison, redundancy disposition, synthesis and preservation accounting. The consumer supplies the target and mutation authority.
+
+### 1.6 Scope and applicability
+Text, structured claims and documents with admitted source spans and relationships. Other formats require an explicit representation contract.
+
+### 1.7 Non-goals and ownership boundaries
+Do not treat similarity as equivalence, archival history as current authority, or successful consolidation as a truth proof. Do not delete distinct protected information without separate authority.
+
+## 2. Success and governing conditions
+
+### 2.1 Success criteria
+At least one meaningful gain in redundancy, organization or accessibility, with no loss of protected content, attribution, qualifications, evidence or functional relationships.
+
+### 2.2 Completion and reopening criteria
+All admitted source units and material dependencies have verified dispositions relative to the frozen scope; changed inputs reopen affected comparisons. Unresolved material is retained, not silently excluded.
+
+### 2.3 Constraints
+Preserve unique propositions, definitions, quantifiers, logical relations, counterexamples, historical distinctions and provenance.
+
+### 2.4 Invariants and protected capabilities
+Every source unit has a surviving representation, justified historical-only witness or explicitly authorized distinct-information removal. Preserve applicable link/anchor behaviour.
+
+### 2.5 Optimization objectives
+Reduce redundant representations and unnecessary independent files, minimize navigation burden, improve coherent ownership without scalarizing incomparable gains arbitrarily.
+
+### 2.6 Authority and gates
+Separate candidate generation from authorized publication; GO only with supported gain and preserved obligations; otherwise TWEAK, NO-GO or OPEN.
+
+## 3. Inputs, outputs and state
+
+Input: frozen corpus, source unit IDs and spans, context/claim basis, source and target dependencies, intended scope, protection and mutation constraints. Output: consolidated representation, source-to-survivor map, dispositions, unresolved comparisons, dependency changes and scoped verification evidence. State includes classification and comparison frontier, candidate transformations, provenance and rejected edits.
+
+## 4. Mathematical foundations
+
+Let U be the source units and V a candidate representation's units. A unit includes content, contextual interpretation, qualifications, evidence/attribution and relevant relationships. Distinguish equivalence, directional subsumption, partial overlap, contradiction and independence. Semantic comparison requires an admitted relation/witness; exact textual equality is only a candidate when context differs. Under a declared semantics, u subsumed by v means v preserves every protected contribution of u. Unknown comparison stays OPEN.
+
+## 5. Mathematical model
+
+Candidate information preservation relation P_K(u,V) holds when the admitted target representations jointly preserve all protected contributions of u on basis K. Require ∀u∈U: P_K(u,V) or a justified alternative disposition with its evidence. A many-to-one map is valid for redundant occurrences; one-to-many is valid for decomposition. Preserve relation edges via mapped endpoints or a reviewed, justified disposition. Define the admissible set A_K of candidates meeting protections and authority; seek nondominated gain over the declared objective dimensions. Distinguish current content, historical witness, and explicitly authorized loss; the last is not preservation. This is a candidate formalization, not a complete semantic decision procedure.
+
+## 6. Mathematical justification
+
+If u and v are equivalent under every protected context and all provenance and dependencies survive, replacing two representations by one preserves the declared information obligations. Counterexample: identical text with distinct referents, dates or authority may not be interchangeable. Partial overlap does not establish subsumption. A local gain does not prove global minimality or absence of unobserved loss. Formalize and challenge equivalence and decomposition witnesses further before native qualification.
+
+## 7. Algorithms and complexity
+
+Candidate workflow: freeze and decompose; classify; group exact matches; screen semantic candidates; compare within and across classes; combine supported material; reconcile conflicts without forcing resolution; map dependencies; verify preservation. Exact grouping by a digest can be linear in text length with hash-table assumptions; pairwise semantic candidate comparison can require O(n²) comparisons. Provider cost and search completeness remain open. Unclassified understood content goes to Other, unresolved classification remains distinct.
+
+## 8. Execution architecture
+
+Independent bounded operation over supplied information. Maintain frozen snapshot, candidate and source-to-survivor mapping. For material edits evaluate protected obligations before acceptance; verify after publication when external mutation is separately authorized. Historical Compile's eleven-stage procedure is evidence for workflow design, not a mandatory native controller. Preserve immutable history when retiring redundant files.
+
+## 9. Composition, dependencies and responsibility boundaries
+
+Goal supplies target/protection clarification; Architect supplies structure and ownership analysis; Multi-Object can inspect interactions; Show Me The Math can expose formal structures; Repair addresses defects beyond redundancy; Raise the Ceiling can evaluate supported improvements. These are optional semantic collaborators, not realized imports. Core only receives independently demonstrated common operations. Repository mutation is a separate authorized consumer responsibility.
+
+## 10. Implementation correspondence
+
+Standard-library Python 3.10+ is the implementation target. No external API, network, GitHub Actions or mandatory controller at invocation. The specification owns the intended semantics; implementation is deferred until the research contract is reconciled and verified.
+
+Planned module: [Tools/consolidate.py](../../Tools/consolidate.py). The file is a documented implementation boundary only; there is no callable consolidation engine yet. Exact grouping, source accounting and semantic-provider contracts need qualification before implementation.
+
+## 11. Verification and evidence
+
+No native results claimed. Required tests: identical content with distinct contexts, equivalent content with independent provenance, asymmetric subsumption, partial overlap, contradiction, protected qualifications, one-to-many mapping, invalid dependency removal and preservation of unresolved units. Verify all source spans and functional relationships; assess real document cases against independent review.
+
+## 12. Limitations, alternatives and open questions
+
+OPEN: complete research recovery, formal information equivalence, partial-order comparison and witness contracts, algorithm selection, performance, representation limits, dependency coverage and native verification. Full semantic equality is not presumed computable from text alone; this is a limitation of current evidence, not a theorem of impossibility.
+
+## 13. Sources and provenance
+
+- [Compile Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Compile%20Prompt.md), especially §§4–10: decompile, layer, deduplicate, synthesize, architect, dependency and preservation verification.
+- [Decompiler](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_decompiler.mjs), [dependency analysis](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_dependencies.mjs), [preservation verifier](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/runtime/compile_verify.mjs): historical implementation evidence to inspect, not required runtime dependencies.
+- [Repair Specification](Repair%20Specification.md), [documentation standard](../Tool%20Documentation%20Standard.md).

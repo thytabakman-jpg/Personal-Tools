@@ -1,0 +1,110 @@
+# Repair Specification
+
+Version: 1.0 | Status: initial greenfield research specification; recovery, semantic synthesis and implementation OPEN. No native execution claimed.
+
+## Contents
+
+1. [Identity and intentional architecture](#1-identity-and-intentional-architecture)
+2. [Success and governing conditions](#2-success-and-governing-conditions)
+3. [Inputs, outputs and state](#3-inputs-outputs-and-state)
+4. [Mathematical foundations](#4-mathematical-foundations)
+5. [Mathematical model](#5-mathematical-model)
+6. [Mathematical justification](#6-mathematical-justification)
+7. [Algorithms and complexity](#7-algorithms-and-complexity)
+8. [Execution architecture](#8-execution-architecture)
+9. [Composition, dependencies and responsibility boundaries](#9-composition-dependencies-and-responsibility-boundaries)
+10. [Implementation correspondence](#10-implementation-correspondence)
+11. [Verification and evidence](#11-verification-and-evidence)
+12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
+13. [Sources and provenance](#13-sources-and-provenance)
+
+## 1. Identity and intentional architecture
+
+### 1.1 Identity and definition
+A tool for identifying and correcting defects relative to an object's purpose and protected obligations, with independent verification of repairs.
+
+### 1.2 Purpose and problem
+A document or other representation can contain structural, semantic, mathematical, evidentiary and functional defects even after consolidation.
+
+### 1.3 Governing goal and goal type
+For bearer X (admitted target), target T (corrected protected behaviour), interpretation I (declared governing contract and evidence), and satisfaction relation Sigma, produce a verified repair or accurately scoped unresolved disposition. Standing function is distinct from an invocation or capability-development goal.
+
+### 1.4 User and task goal alignment
+Freeze the actual purpose and requested scope before finding defects; do not optimize a surrogate target.
+
+### 1.5 Roles and responsibilities
+Own defect localization, repair-candidate evaluation, protection accounting and verification routing. Evidence suppliers and mutation authority remain separate.
+
+### 1.6 Scope and applicability
+Initially documents and formal reasoning objects with declared obligations, evidence and representations; later domains need typed contracts.
+
+### 1.7 Non-goals and ownership boundaries
+No fabricated defect, causality, evidence, tool execution or global correctness from bounded tests. Consolidation owns redundancy and synthesis; Repair owns defect correction, not arbitrary rewriting.
+
+## 2. Success and governing conditions
+
+### 2.1 Success criteria
+A proposed change resolves a verified defect on its declared basis and preserves every applicable protected requirement.
+
+### 2.2 Completion and reopening criteria
+Verify applicable defect obligations and dependent effects; keep unresolved defects explicit. Changed basis or failed regression reopens the affected scope.
+
+### 2.3 Constraints
+Preserve meaning, distinct evidence, qualifications, logical relationships, ownership and scope except where correction is justified and authorized.
+
+### 2.4 Invariants and protected capabilities
+Keep defect evidence, candidate mapping, validation and unresolved status distinguishable. A successful tool call is not semantic repair proof.
+
+### 2.5 Optimization objectives
+Prefer minimal sufficient repairs with demonstrable benefit; compare rival repairs without arbitrary tradeoffs.
+
+### 2.6 Authority and gates
+Admit candidate edits only with applicable evidence and authorized mutation. Blocked independent checks do not license dependent repair claims.
+
+## 3. Inputs, outputs and state
+
+Input: frozen object and identity, governing requirements, protected observations, evidence, scope, admissible transformations, dependencies and authorization. Output: localized defect set, competing explanations where relevant, proposed and accepted repairs, verification witnesses, regressions, OPEN/BLOCKED reasons and reopen conditions. State retains negative evidence and tested candidates.
+
+## 4. Mathematical foundations
+
+Let X be the target representation and R the declared requirements. For each r∈R define an evidence-relative tri-state evaluation E_K(X,r) in {PASS, FAIL, OPEN}. A defect is a supported FAIL, not absence of evidence alone. Distinguish semantic defects, invalid inference, scope and attribution failures, mathematical type/domain/prerequisite errors, structural/ownership defects and broken functional relationships. Diagnosis and causal attribution differ from observed repair efficacy.
+
+## 5. Mathematical model
+
+Let A_K(X) be admissible candidate transformations f. A protected repair candidate Y=f(X) must pass admission and evidence requirements. For selected defect set D, require verified resolution for the claimed d∈D and preservation of every protected requirement not authorized for change. Compare the before/after protected observations under their declared equivalence. Accept strict verified gain without material regression; keep unknown effects OPEN. Defect and regression evaluation are claim-relative, not global truth predicates. A proposed minimality test compares admissible proper reductions of a repair; incompletely explored alternatives preclude global minimality claims.
+
+## 6. Mathematical justification
+
+A verified local correction does not prove global consistency: downstream obligations can fail despite local success. Distinguish missing witness from falsity, necessary from sufficient conditions, and changed wording from a changed proposition. A preserved proof structure does not validate premises. If a required protected predicate is unknown on either state, no claim of verified preservation follows merely from equality of status tags. Derive stronger sufficient conditions and challenge them with counterexamples during research.
+
+## 7. Algorithms and complexity
+
+Freeze scope, decompose claims, identify load-bearing terms, detect equivocation and type errors, inspect quantifiers, modality, domains, referents, assumptions, inference, source support, temporal and historical status. Localize supported defects, compare alternatives and test consequences. Reevaluate affected obligations after each accepted repair. Exact structural checks may be computable; semantic judgments require a declared provider or independently justified decision procedure. Complexity depends on obligations, candidate generation and dependency closure.
+
+## 8. Execution architecture
+
+Candidate cycle: admit and freeze; preflight; gather evidence; select applicable analyses; propose repair; verify candidate independently; implement authorized change; verify published result and reopen on regression. Preserve the predecessor Repair protocol's prerequisite and blocker distinctions without importing its configured controller or pretending host analysis is native execution. Stop only relative to declared coverage and protected obligations.
+
+## 9. Composition, dependencies and responsibility boundaries
+
+Goal clarifies target; Architect examines structure; Show Me The Math exposes formal obligations; PD may supply logical audit when separately developed; Root Cause supplies causal discrimination when relevant; Raise the Ceiling compares improvement candidates; Consolidate removes redundant representations when required. No mandatory runtime imports or fixed tool chain are admitted yet. Core ownership requires demonstrated commonality.
+
+## 10. Implementation correspondence
+
+Standard-library Python 3.10+ is the implementation target. No external API, network, GitHub Actions or mandatory controller at invocation. The specification owns the intended semantics; implementation is deferred until the research contract is reconciled and verified.
+
+Planned module: [Tools/repair.py](../../Tools/repair.py). The file is a documented implementation boundary only, not a callable repair engine. Develop explicit defect, transformation and verification interfaces before implementation.
+
+## 11. Verification and evidence
+
+No native results claimed. Test distinct claims versus equivocation; invalid mathematical prerequisites; unsupported assertion; missing evidence versus contradiction; a fix with downstream regression; contradictory evidence; incomplete verification; authorized scope; preservation of provenance; an idempotent no-defect case. Evaluate realistic documents and independent witnesses before qualification.
+
+## 12. Limitations, alternatives and open questions
+
+OPEN: complete recovery and synthesis of predecessor research, formal semantic defect classification, proof and provider interfaces, candidate generation, independence of verification, coverage and termination, and supported performance. Existing predecessor protocols are evidence, not an assertion that every required operation is currently formalized.
+
+## 13. Sources and provenance
+
+- [Repair Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Repair%20Prompt.md): stages S01–S08, semantic preflight, tool admission, per-defect repair and independent verification.
+- [Compile Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Compile%20Prompt.md): bounded decomposition, comparison, dependency and preservation capabilities relevant to some repair tasks.
+- [Consolidate Specification](Consolidate%20Specification.md), [documentation standard](../Tool%20Documentation%20Standard.md).

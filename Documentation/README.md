@@ -16,6 +16,8 @@ The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relati
 | [Raise the Ceiling](Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md) | Bounded exact strict-successor frontier candidate; full qualification OPEN |
 | [Root Cause](Tool%20Specifications/Root%20Cause%20Specification.md) | Bounded evidence-relative diagnostic candidate; causal evidence and qualification OPEN |
 | [Integrity](Tool%20Specifications/Integrity%20Specification.md) | Bounded directional support-certificate candidate; full qualification OPEN |
+| [Consolidate](Tool%20Specifications/Consolidate%20Specification.md) | Initial research specification; semantic synthesis and implementation OPEN |
+| [Repair](Tool%20Specifications/Repair%20Specification.md) | Initial research specification; mathematical qualification and implementation OPEN |
 
 Develop incrementally from the ideal specification, not the old implementation. Compare each tool against its actual source specifications and protected behavior. A smoke test or a successful import does not establish full tool equivalence. No automatic Actions workflows; qualification occurs in ordinary ChatGPT. No verified Library release yet.
 
