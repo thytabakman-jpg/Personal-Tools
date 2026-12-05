@@ -2,6 +2,9 @@
 
 The [Tool Documentation Standard](Tool%20Documentation%20Standard.md) governs the fixed nine-section outlines. Each tool document owns its purpose, contract, dependency map, provenance, limitations and verification status. Keep implementation and tests in their corresponding folders.
 
+
+The [Knowledge Web](Knowledge%20Web.md) maps every maintained file, typed relationships, runtime dependencies and change impacts across the repository.
+
 | Component | Status |
 |---|---|
 | [Core](Core.md) | Candidate shared execution constants |
