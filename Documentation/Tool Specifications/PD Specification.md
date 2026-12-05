@@ -1,6 +1,6 @@
 # PD and PDAudit Specification
 
-Version: 2.3 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
+Version: 2.4 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents
 
@@ -21,6 +21,154 @@ Version: 2.3 | Status: initial greenfield design; combined native reference cand
 ## 1. Identity, purpose and scope
 
 PD identifies result-changing distinctions relative to a fixed, admitted case domain, result map and result equivalence. PDAudit extends the same evaluation with case/representation coverage and audit controls. Maintain one intellectual home and one module with two public operations. PD alone is useful as a mathematical primitive; the current PDAudit necessarily calls PD. No claim that all possible historical variants are equivalent.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 1. Frozen job
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “1. Frozen job”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Solve the mathematics of the DIFFERENTIATE operator before using it as a reference operator for the rest of the operator basis.
+
+The target is not causal attribution. It is contrastive, target-relative localization of which represented differences distinguish materially different result classes, plus the stronger question of which coordinate sets globally determine the result class.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 1. Closure decision
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “1. Closure decision”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Pass 001 left six items OPEN. This pass separates operator mathematics from computational,
+representation-family, and historical-protocol questions and closes the mathematics that
+belongs to DIFFERENTIATE itself.
+
+The fixed-frame deterministic operator is now characterized by the cross-result support
+hypergraph H_lambda. Its local contrasts, global determining sets, representation
+adequacy, and coordinate-isomorphism invariants follow from that object.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 6. COMPARE / DISCRIMINATE reduction
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “6. COMPARE / DISCRIMINATE reduction”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+The candidate COMPARE/DISCRIMINATE operator was:
+
+Disc_K(A) = {d : exists a,b in A, d(a) not≈ d(b), and d admissible}.
+
+This contains two jobs:
+
+1. candidate discriminator GENERATION;
+2. result-sensitive discrimination/localization.
+
+When the discriminator family D is supplied, define representation
+
+lambda_D(a) = (d(a))_{d in D}.
+
+Then DIFFERENTIATE on lambda_D returns exactly which discriminator supports separate
+material result classes and which subsets globally determine them.
+
+Therefore:
+
+THEOREM 8 — DISCRIMINATION REDUCTION
+COMPARE/DISCRIMINATE is not an additional core operator when its job is to localize
+which supplied discriminators distinguish target result classes. It reduces to
+DIFFERENTIATE after discriminator generation.
+
+The operation that invents new discriminators belongs in G, not O.
+
+A generic comparison whose requested output is an ordering, distance, relation graph, or
+other non-result-sensitivity object does not reduce to DIFFERENTIATE merely because it
+compares things. That belongs to another typed operator.
+
+Disposition: remove COMPARE/DISCRIMINATE as a separate core-operator candidate in the
+specific sense proposed by TOOL_LAYER_AND_CORE_OPERATOR_AUDIT_001.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 7. Historical PDAudit reconstruction
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “7. Historical PDAudit reconstruction”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+PDAudit 1.1 fixed-frame return:
+<R_T, Fib_rho, {<lambda,MinSens_lambda>:lambda in Lambda}, kappa_A,kappa_Lambda>.
+
+DIFFERENTIATE supplies R_T/Fib_q and, for every admitted lambda, H_lambda and MinSens.
+The frame/control layer supplies kappa_A and kappa_Lambda and preserves OPEN frame
+coordinates.
+
+Therefore the fixed-frame PDAudit 1.1 mathematical behavior is reconstructed by:
+
+K(frame/admission/equivalence/representation family)
++ O(DIFFERENTIATE)
++ C(OPEN/admission/provenance as applicable).
+
+The dynamic historical audit system is not reducible to O alone because it also performs
+discovery, representation generation, recursion, challenge, state update, and routing.
+That is expected under the K,S,O,G,M,C,R architecture and is not an incompleteness in
+DIFFERENTIATE.
+
+Thus the operator reconstructs the mathematical fixed-frame PDAudit core without claiming
+to reconstruct the whole historical tool as one primitive.
+
+### Recovered foundation: NAMING — Current terminology
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/NAMING.md), section “Current terminology”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### PD
+
+PD is the internal placeholder name for the umbrella research program.
+
+Current program structure includes at least two related but nonidentical research objects:
+
+1. formal determinacy / faithful determination;
+2. dynamic audit / protocol theory.
+
+PD may also appear as a historical label in source artifacts. A historical occurrence does not by itself establish that PD is the name of one formal predicate.
+
+#### ED
+
+ED is current mathematical shorthand for extension determinacy in a fixed formal frame.
+
+\[
+ED(F)
+\iff
+\forall b\in K\;|\Phi_b|=1.
+\]
+
+Equivalently:
+
+\[
+ED(F)\iff EX(F)\land UN(F).
+\]
+
+ED is not the current name of the whole research program.
+
+#### Faithful determination
+
+Faithful determination is broader than bare ED.
+
+Bare extension uniqueness does not by itself establish:
+
+- source fidelity;
+- licensing;
+- attribution;
+- successful definition under a declared task;
+- absence of supplementation.
+
+Do not silently substitute ED for faithful determination.
+
+#### PDAudit
+
+PDAudit names the fixed-frame result/sensitivity audit family and its historical versions.
+
+PDAudit is part of the PD program. It is not synonymous with ED.
+
+#### Dynamic PD audit / protocol theory
+
+The dynamic audit project studies how inquiry discovers, preserves, transforms, tests, and reports result-relevant variation across changing targets, representations, alternatives, grounds, and audit histories.
+
+It is related to fixed-frame ED and PDAudit but is not identical to either.
+
+#### Adjudicative Adequacy
+
+"Adjudicative Adequacy" is retained as a historical project/paper title and provenance label.
+
+It is not the preferred current umbrella name.
+
+Historical filenames and citations containing this title remain unchanged for provenance integrity.
 
 ## 2. Success conditions and invariants
 
@@ -255,6 +403,22 @@ When external dependence is result-sensitive and has not been checked, use the c
 
 OPEN prevents missing external evidence from silently becoming permission. ELIGIBLE does not itself authorize intervention.
 
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 9. Causal-language prohibition
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “9. Causal-language prohibition”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+The definitions are observational/contrastive.
+
+From
+
+D in H_lambda
+
+one may infer that an admitted pair with different result classes differs only on coordinates in D.
+
+One may not infer, without an intervention/causal model, that changing D causes the result change.
+
+Accordingly "result-sensitive" is safe only when explicitly defined contrastively. "Causal determinant" is not licensed by DIFFERENTIATE alone.
+
 ## 3. Inputs, outputs and state
 
 PD takes cases, rho, approx, named representation callables and optional explicit empty-domain allowance. Returns status, result classes, fibers, minimal sensitive sets, differing-result pairs, collapse and OPEN residue. PDAudit takes the same frame plus optional kappa_cases and kappa_representations providers; returns base results and additional audit fields. Semantic case generation, result meaning and admissibility remain host inputs. Missing coverage callbacks do not establish coverage.
@@ -370,6 +534,25 @@ Receipt of evidence does not itself authorize one integration.
 
 When future audit behavior depends on what information can be obtained, the acquisition environment must be represented inside the declared admissible continuation basis. Acquisition is a load-bearing semantic job; the literal \(\Xi\) tuple is not yet established as its uniquely minimal representation.
 
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 10. Repaired operator return
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “10. Repaired operator return”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For one admitted representation lambda define
+
+Differentiate_K(D) =
+<Q,
+ Fib_q,
+ H_lambda,
+ MinSens_lambda/status,
+ Det_lambda or its symbolic predicate,
+ MinDet_lambda/status,
+ kappa_lambda>.
+
+For a family Lambda of admitted representations, return the indexed family and preserve representation-level OPEN states.
+
+Computational materialization of H_lambda or MinDet_lambda is not required when infinite or intractable; symbolic predicates/certificates are valid representations of the mathematical object.
+
 ## 4. Mathematical foundations
 
 The model assumes a finite admitted case domain A, result map rho, equivalence approx and representation lambda with coordinate index set I. Equivalence is validated over observed result values. Coverage maps are separate from the fixed-frame quotient.
@@ -398,6 +581,193 @@ Current relation hypotheses
 Audit status: OPEN.
 
 ---
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 2. Typed object
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “2. Typed object”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Fix
+
+D = <A,Y,rho,~_T,lambda>
+
+where A is the admitted case set, rho:A->Y, ~_T is the target-relative result equivalence, and
+
+lambda:A->Product_{i in I} Z_i
+
+is an admitted coordinate representation.
+
+Let
+
+Q = rho[A]/~_T
+
+and let
+
+q:A->Q
+
+be the quotient result map.
+
+For a,b in A define the coordinate difference support
+
+Delta_lambda(a,b) = { i in I : lambda_i(a) != lambda_i(b) }.
+
+Define the cross-result support family
+
+H_lambda = { Delta_lambda(a,b) : q(a) != q(b) }.
+
+H_lambda is a hypergraph on I, allowing the empty edge.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 5. MinSens is local contrast, not global determination
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “5. MinSens is local contrast, not global determination”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+This is the main mathematical correction.
+
+MinSens_lambda answers:
+
+"What are the smallest represented difference-supports actually witnessed between some pair of materially different result classes?"
+
+It does NOT answer:
+
+"What smallest coordinate set is sufficient to determine the result class for every admitted case?"
+
+Define S subseteq I to be result-determining when
+
+lambda_S(a)=lambda_S(b) => q(a)=q(b)
+
+for all a,b in A.
+
+THEOREM 5 — TRANSVERSAL CHARACTERIZATION
+
+S is result-determining
+iff
+for every D in H_lambda, S intersection D != emptyset.
+
+Proof:
+lambda_S(a)=lambda_S(b) iff S intersection Delta_lambda(a,b)=emptyset.
+Therefore S fails to determine q exactly when some cross-result pair has a difference support disjoint from S.
+
+Hence the globally determining coordinate sets are exactly the hitting sets / transversals of H_lambda.
+
+Define
+
+Det_lambda = {S subseteq I : for all D in H_lambda, S intersection D != emptyset}
+
+and
+
+MinDet_lambda = Min_subseteq(Det_lambda).
+
+Then MinDet_lambda is the family of minimal global coordinate bases through which q factors.
+
+This yields a duality:
+
+MinSens_lambda = minimal cross-result difference edges.
+MinDet_lambda = minimal transversals of the cross-result difference hypergraph.
+
+The two are not interchangeable.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 7. Partition formulation
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “7. Partition formulation”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Let ker(q) be the equivalence relation
+
+a ~_q b iff q(a)=q(b).
+
+For S subseteq I let ker(lambda_S) be
+
+a ~_S b iff lambda_S(a)=lambda_S(b).
+
+Then
+
+S in Det_lambda
+iff
+ker(lambda_S) subseteq ker(q).
+
+So result determination is exactly partition refinement: the coordinate partition induced by S must refine the result partition.
+
+Representation adequacy of the full lambda is the special case S=I.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 2. Infinite-coordinate existence
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “2. Infinite-coordinate existence”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Let H be the cross-result support family on coordinate set I.
+
+MinSens exists exactly when H has inclusion-minimal members. No stronger unconditional
+claim is possible.
+
+MinDet is the set of inclusion-minimal transversals of H.
+
+THEOREM 7 — FINITE-EDGE TRANSVERSAL EXISTENCE
+If I is finite and emptyset notin H, then MinDet is nonempty.
+
+Proof: I itself hits every nonempty edge. The finite poset of hitting sets therefore has
+an inclusion-minimal member.
+
+For infinite I, minimal transversals need not exist without extra conditions. This is not
+a defect in the operator; it is a legitimate OPEN/NO_MINIMUM state. The operator returns
+the determining-set predicate Det even when MinDet has no member.
+
+Thus the exact semantics are total at the predicate level and partial only at the
+minimal-basis projection.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 4. Representation morphisms
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “4. Representation morphisms”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+A representation morphism from lambda on I to mu on J is result-faithful when there is a
+map h:lambda[A]->mu[A] with mu=h o lambda and equality of mu-values does not identify
+different q-classes beyond the declared comparison.
+
+Three levels must be distinguished.
+
+#### 4.1 Coordinate isomorphism
+Coordinate bijection plus coordinatewise injective relabeling preserves support
+hypergraphs up to vertex renaming. Therefore MinSens and MinDet are invariant up to that
+renaming.
+
+#### 4.2 Information refinement
+If ker(lambda) subseteq ker(mu), lambda is at least as informative as mu. Result adequacy
+is monotone toward refinement:
+if q factors through mu, then q factors through lambda.
+
+The converse fails.
+
+#### 4.3 Arbitrary recoding
+An arbitrary adequate representation can merge, split, or entangle coordinates while
+preserving q. Coordinate-minimal supports are not invariant under such recodings.
+
+Therefore the strongest general invariant across arbitrary adequate representations is
+the q-fiber/result partition itself plus adequacy/factorization facts, not MinSens or
+MinDet cardinality/shape.
+
+This closes the representation-invariance question by proving the boundary rather than
+inventing a stronger false invariant.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 5. Plural/set-valued results
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “5. Plural/set-valued results”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Let R:A->P_+(Y) or more generally let each a carry a nonempty admissible result set.
+The operator requires a declared material result comparison relation ≡_R on result
+objects. Define
+
+q_R(a) = [R(a)]_{≡_R}.
+
+Then all deterministic theorems apply verbatim to q_R.
+
+If the task instead asks about overlap, dominance, possibility, necessity, or another
+non-equivalence relation between plural result sets, that relation defines a different
+contrast predicate C(a,b). Define
+
+H_C = {Delta_lambda(a,b): C(a,b)}.
+
+The upward-closure and transversal mathematics still holds for any symmetric declared
+contrast predicate C. Factorization through a quotient requires C to arise from
+inequivalence under an equivalence relation.
+
+Thus plural outputs do not break DIFFERENTIATE. They require the frame to type what
+counts as a material contrast.
 
 ## 5. Mathematical model
 
@@ -1535,6 +1905,122 @@ Audit status: ACTIVE PRIORITY. No version is marked LOCKED.
 
 ---
 
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 3. Existing MinSens rewritten exactly
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “3. Existing MinSens rewritten exactly”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+The old definition was
+
+Sens_lambda =
+{J subseteq I : exists a,b [
+lambda(a)_{-J}=lambda(b)_{-J} and q(a)!=q(b)
+]}.
+
+But
+
+lambda(a)_{-J}=lambda(b)_{-J}
+iff
+Delta_lambda(a,b) subseteq J.
+
+Therefore
+
+THEOREM 1 — UPWARD-CLOSURE CHARACTERIZATION
+
+Sens_lambda = upward_closure(H_lambda)
+            = {J subseteq I : exists D in H_lambda with D subseteq J}.
+
+Proof: direct substitution of the equivalence above.
+
+COROLLARY 1
+
+Sens_lambda is upward closed under subset inclusion.
+
+COROLLARY 2 — MINIMAL-SUPPORT CHARACTERIZATION
+
+Whenever inclusion-minimal elements exist,
+
+MinSens_lambda = Min_subseteq(H_lambda).
+
+Thus MinSens is exactly the clutter of inclusion-minimal coordinate-difference supports among cross-result pairs. It is not an unexplained minimization object.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 4. Three mathematically distinct states previously compressed
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “4. Three mathematically distinct states previously compressed”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+THEOREM 2 — NO RESULT VARIATION
+
+H_lambda = emptyset iff |Q| <= 1.
+
+So MinSens=emptyset can mean there is no material result variation at all.
+
+THEOREM 3 — REPRESENTATION COLLISION
+
+emptyset in H_lambda
+iff
+exists a,b [lambda(a)=lambda(b) and q(a)!=q(b)].
+
+Equivalently,
+
+emptyset notin H_lambda
+iff
+q factors uniquely through lambda[A].
+
+That is, there exists a unique map q_bar:lambda[A]->Q such that
+
+q = q_bar o lambda.
+
+Proof: the standard quotient/factor-through condition. q_bar(lambda(a))=q(a) is well-defined exactly when equal represented values never carry different result classes.
+
+Consequently an empty edge is not a "zero-coordinate sensitivity." It is a demonstrated failure of lambda to carry enough information to represent the target result.
+
+THEOREM 4 — MINIMUM EXISTENCE
+
+If I is finite and H_lambda is nonempty, MinSens_lambda is nonempty.
+
+More generally, MinSens exists exactly to the extent that H_lambda has inclusion-minimal members. A sufficient condition is that (H_lambda, proper-subset) is well-founded.
+
+For infinite coordinate systems, H_lambda can be nonempty while having no minimal edge. Therefore an implementation must distinguish:
+
+NO_RESULT_VARIATION,
+REPRESENTATION_COLLISION,
+MINIMA_FOUND,
+NO_MINIMAL_SUPPORT / OPEN.
+
+It cannot encode all four as an empty MinSens set.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 10. Final mathematical specification
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “10. Final mathematical specification”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For fixed frame K and admitted representation lambda, DIFFERENTIATE is characterized by
+
+q:A->Q,
+Delta_lambda(a,b)={i:lambda_i(a)!=lambda_i(b)},
+H_lambda={Delta_lambda(a,b):q(a)!=q(b)}.
+
+Derived:
+
+Sens_lambda = upward_closure(H_lambda),
+MinSens_lambda = Min_subseteq(H_lambda) when minima exist,
+
+Det_lambda = {S subseteq I: for all D in H_lambda, S intersection D != emptyset},
+MinDet_lambda = Min_subseteq(Det_lambda) when minima exist.
+
+Equivalent global determination condition:
+
+S in Det_lambda
+iff q factors through lambda_S
+iff ker(lambda_S) subseteq ker(q)
+iff S hits every D in H_lambda.
+
+Adequacy:
+
+lambda adequate for q
+iff emptyset notin H_lambda
+iff q factors through lambda.
+
+This is the mathematical kernel.
+
 ## 6. Mathematical justification
 
 A support is minimal by inclusion, not necessarily cardinality. An empty support witnesses representation collapse. These follow from the definitions in §5; an independent general correctness proof and oracle comparison remain qualification obligations, not established results.
@@ -2033,6 +2519,77 @@ over the admitted runtime domain.
 This is a non-collapse result, not a proof that the current concrete DETECT/TYPE/ROUTE
 representations are minimal.
 
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 6. Factorization theorem for coordinate subsets
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “6. Factorization theorem for coordinate subsets”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+THEOREM 6
+
+For S subseteq I, the following are equivalent:
+
+1. S is result-determining.
+2. q factors through lambda_S.
+3. every fiber of lambda_S is contained in one q-fiber.
+4. S hits every edge of H_lambda.
+
+Thus DIFFERENTIATE connects four equivalent views:
+
+coordinate view,
+factorization view,
+fiber/partition view,
+hypergraph-transversal view.
+
+This is the strongest clean characterization obtained in this pass.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 8. Structural laws
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “8. Structural laws”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+LAW 1 — UPWARD MONOTONICITY OF LOCAL SENSITIVITY
+
+J in Sens_lambda and J subseteq J'
+implies J' in Sens_lambda.
+
+LAW 2 — UPWARD MONOTONICITY OF DETERMINATION
+
+S in Det_lambda and S subseteq S'
+implies S' in Det_lambda.
+
+LAW 3 — ANTICHAIN PROPERTY
+
+MinSens_lambda and MinDet_lambda are antichains under subset inclusion whenever defined.
+
+LAW 4 — RESULT-CLASS INVARIANCE
+
+Q and the q-fibers do not depend on lambda. Coordinate localization does.
+
+LAW 5 — COORDINATE-ISOMORPHISM INVARIANCE
+
+If lambda' is obtained from lambda by a coordinate bijection plus injective relabeling within each coordinate, the induced bijection sends H_lambda to H_lambda', MinSens_lambda to MinSens_lambda', and MinDet_lambda to MinDet_lambda'.
+
+General representation changes need not preserve either minimal family. Therefore representation invariance must not be asserted beyond an explicit representation morphism.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 12. Multi-view comparison result
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “12. Multi-view comparison result”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Coordinate deletion view:
+best for reading the historical definition.
+
+Difference-support hypergraph view:
+best for local minimal contrasts and algorithmic structure.
+
+Fiber/partition view:
+best for semantic adequacy and representation collision.
+
+Transversal view:
+best for global determining bases.
+
+Factorization view:
+best for the theorem-level statement and connection to the wider PD program.
+
+These are mathematically equivalent where stated, but they expose different jobs. No single view can be deleted from exposition until the intended downstream use is fixed.
+
 ## 7. Algorithms and complexity
 
 Freeze case sequence; snapshot result values; validate reflexivity, symmetry and transitivity of result equivalence over observed values. Partition cases; snapshot each representation; compare differing-result pairs; reduce supports by inclusion rather than enumerate the full coordinate powerset. Detect empty-support collapse separately. PDAudit calls PD once and adds supplied coverage evaluations. Reevaluate when the frame changes; the full configured recurrence remains unqualified.
@@ -2244,6 +2801,27 @@ Equivalence/specialization/composition remain candidate relations rather than es
 Audit status: OPEN.
 
 ---
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 3. Computational complexity
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “3. Computational complexity”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For an explicitly supplied finite hypergraph H:
+
+- membership J in Sens is polynomial by checking whether some D in H satisfies D subseteq J;
+- checking S in Det is polynomial by checking S intersects every D in H;
+- checking a supplied S is inclusion-minimal determining is polynomial by Det(S) plus
+  failure of Det(S\{i}) for every i in S;
+- finding a determining set of size <= k is HITTING SET and is NP-complete;
+- enumerating all MinDet is therefore an output-sensitive transversal-enumeration problem.
+
+These are complexity properties of a finite explicit-input implementation, not new
+semantic assumptions.
+
+MinSens is directly obtained by deleting nonminimal edges from explicit H. Complexity can
+be higher when A/q/lambda are accessed only through oracles because H itself must then be
+discovered. Access-model complexity remains implementation-relative and is not required
+for mathematical closure of the operator.
 
 ## 8. Execution architecture
 
@@ -2531,6 +3109,78 @@ Stop or reject the case when:
 
 Protocol changes learned from one pilot apply only to later cases unless the earlier case is explicitly rescored under a predeclared retrospective rule.
 
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 11. Raise-the-Ceiling result
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “11. Raise-the-Ceiling result”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Previous ceiling:
+a definition of Sens and MinSens.
+
+New ceiling:
+an exact characterization theorem connecting the existing MinSens object to a cross-result hypergraph, plus a new necessary-and-sufficient characterization of global result-determining coordinate sets as hypergraph transversals / factorization bases / partition refinements.
+
+Strict gain:
+- explains what MinSens mathematically is;
+- separates local contrast from global determination;
+- supplies exact existence/failure states;
+- supplies necessary-and-sufficient conditions;
+- exposes representation collision as factorization failure;
+- yields representation-invariance conditions;
+- blocks causal overinterpretation.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 8. Hostile tests
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “8. Hostile tests”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### H1 empty result variation
+|Q|=1 gives H=emptyset. Sens=emptyset. The empty coordinate set determines q.
+PASS.
+
+#### H2 representation collision
+Same lambda value with different q gives emptyset in H. No hitting set exists because no
+set intersects the empty edge. q does not factor through lambda.
+PASS.
+
+#### H3 incomparable local minima
+H contains {a,b} and {c}. MinSens preserves both.
+PASS.
+
+#### H4 global/local separation
+H={{a,b},{c}} gives MinSens={{a,b},{c}} but MinDet={{a,c},{b,c}}.
+Therefore local minimal differences and global minimal determining bases are demonstrably
+different.
+PASS.
+
+#### H5 refinement monotonicity
+An adequate coarse representation remains adequate after adding information. Removing
+information can create collision.
+PASS.
+
+#### H6 arbitrary recoding
+Replacing two coordinates by one injective joint code preserves q but changes coordinate
+support geometry. Hence unrestricted MinSens invariance is false.
+PASS.
+
+#### H7 plural-result contrast
+Quotienting result sets by a declared equivalence restores the same theorem schema.
+PASS.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 9. Exhaustive finite regression
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “9. Exhaustive finite regression”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+An exhaustive machine check was run over every binary result labeling of the full Boolean
+cube in dimensions 1, 2, and 3: 276 result maps total.
+
+For every map, minimal transversals of H_lambda exactly equaled the directly computed
+minimal coordinate subsets S satisfying
+
+lambda_S(a)=lambda_S(b) => q(a)=q(b).
+
+Result: PASS 276/276.
+
+This is regression evidence, not a proof; Theorem 5 supplies the proof.
+
 ## 12. Alternatives and open questions
 
 Investigate whether audit controls can be enforced rather than declared as Boolean flags. The existing candidate returns mutable result containers and optional coverage fields; flags are not independent proof. Examine host/provider boundaries, resource bounds for quadratic pair comparison, fixed-frame versus expanded-frame discovery, and whether other tools legitimately reuse PD. Preserve both entry points unless later evidence warrants a change.
@@ -2599,6 +3249,52 @@ No adjudication permitted yet. Exact statement + assumptions + proof/counterexam
 Audit status: BLOCKED ON RECOVERY.
 
 ---
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001 — 13. Remaining OPEN mathematics
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_001.md), section “13. Remaining OPEN mathematics”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+1. Infinite-coordinate existence/compactness conditions for MinDet.
+2. Computational complexity of finite MinSens/MinDet under different access models to A and q.
+3. Morphisms between non-isomorphic admitted representations and the strongest invariant recoverable across them.
+4. Extension from deterministic q to set-valued/plural result correspondences.
+5. Whether COMPARE/DISCRIMINATE reduces exactly to DIFFERENTIATE using this hypergraph formulation.
+6. Whether this operator plus generators/controls reconstructs historical PDAudit behavior without loss.
+
+Disposition: ACCEPT_AS_DIFFERENTIATE_MATH_BASELINE_CANDIDATE.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 11. What remains outside operator-math closure
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “11. What remains outside operator-math closure”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+These are live research/runtime questions, not holes in the operator definition:
+
+- global exhaustiveness of A or Lambda;
+- discovery of the correct target/equivalence/frame;
+- empirical utility of DIFFERENTIATE inside configured tools;
+- efficient oracle algorithms for enormous/implicit A;
+- full historical dynamic PDAudit reduction;
+- completeness/minimality of the entire operator basis.
+
+They belong to K/G/M/C/S/R, computational implementation, or whole-system theory.
+
+### Recovered foundation: DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002 — 12. Closure status
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/operators-and-composition/mathematics/DIFFERENTIATE_SENSITIVITY_DETERMINACY_PASS_002.md), section “12. Closure status”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+DIFFERENTIATE fixed-frame mathematical core:
+CLOSED RELATIVE TO DECLARED SEMANTICS.
+
+The word CLOSED does not mean global mathematical exhaustiveness. It means every
+identified operator-local proof obligation from Pass 001 has either:
+(a) been proved,
+(b) been given exact existence/failure conditions,
+(c) been reduced to the operator,
+or
+(d) been typed outside the operator boundary with grounds.
+
+Next operator selection can now proceed from the revised operator frontier, not the
+obsolete 12-operator list.
 
 ## 13. Sources and provenance
 

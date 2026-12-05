@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.4 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -98,6 +98,55 @@ candidates from arbitrary prose and it does not authorize object mutation.
 Recover the actual target and the exact success/completion condition for the current task independently of a proposed plan, preferred answer, downstream architecture, or tool sequence.
 
 GOAL does not own the support architecture for an already-typed goal. That is Goal Spine.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 2A. Goal umbrella contract
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “2A. Goal umbrella contract”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+`ARCHITECTURAL_TERMS.yaml` treats `goal` as a controlled human-facing umbrella term.
+
+For subtype-sensitive operations, the umbrella resolves through this ontology:
+
+`goal -> intentional_object_type`.
+
+A bare use of `goal` is permitted when the statement applies across the relevant
+intentional/control types or when context has already frozen one unique typed
+referent. Lifecycle, completion, priority, dependency, and permitted-action rules may
+not be inferred from the bare word, a G0/G1/G2 label, parent/child placement, or
+membership in `GOALS.yaml`.
+
+When the subtype materially matters and cannot be resolved, preserve
+`TERM_TYPE_OPEN` rather than silently selecting ordinary goal semantics.
+
+The portfolio-wide derived resolution surface remains
+`INTENTION_ARCHITECTURE_REGISTRY.yaml`. Existing canonical goal wording remains unchanged unless `GOAL_CHANGE_POLICY.md` separately authorizes a substantive mutation. Operational type correction is governed by this ontology and may supersede stale classification when the target meaning is preserved.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A — 3. Usage audit
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/goal/research-web/target-identity-and-typing/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A.md), section “3. Usage audit”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Repository usage currently applies "goal" to several different kinds of object:
+
+1. strategic research target;
+2. research question;
+3. production/deliverable objective;
+4. publication track;
+5. maintenance objective;
+6. generated-project container;
+7. infrastructure objective;
+8. benchmark/control item;
+9. parent label in a goal graph;
+10. shorthand for "what counts as done."
+
+These uses are not extensionally identical.
+
+Some are genuine goals of different kinds.
+Some are questions that specify information sought.
+Some are controls or containers.
+Some are means or constraints.
+Some are completion criteria.
+
+Therefore GOAL cannot be defined merely by any one existing label class.
 
 ## 2. Success conditions and invariants
 
@@ -208,6 +257,42 @@ missing_grounding != rejection_as_false
 native_program_recovered != arbitrary_prose_candidate_generation_recovered
 ```
 
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 7. Goal-eligibility test
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “7. Goal-eligibility test”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For a current entry x, ask:
+
+1. Is there a target state attributable to x?
+2. Is there a satisfaction condition under which x can meaningfully become achieved,
+   determined, or operational while retaining its identity?
+3. Is x primarily a condition on other work rather than a target state?
+4. Is x expected to remain active indefinitely?
+5. Does x mix target, method, constraint, artifact, and maintenance semantics in one
+   statement?
+6. Does changing x require a different state machine from its current siblings?
+7. Does its present parent relation describe dependency, control, preservation,
+   production, or merely historical grouping?
+
+Answers 3-5 trigger control/standing/composite review rather than automatic treatment as
+an ordinary goal.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 9. Priority rule
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “9. Priority rule”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Priority operates over actionable candidates/frontiers, not over every intentional or
+control object as peers.
+
+Constraints, invariants, and gates normally filter or license candidate moves.
+Maintenance and routing objects generate work when their trigger conditions fire.
+Standing mandates define continuing responsibility.
+Goal-like targets and bounded operational tasks can supply prioritized frontier items.
+
+A control object can still become urgent, but its urgency is derived from violation,
+blocking, regression, dependency leverage, or risk rather than from pretending it is a
+peer terminal objective.
+
 ## 3. Inputs, outputs and state
 
 ### Inputs and admission
@@ -291,6 +376,433 @@ Fail closed when:
 ## 4. Mathematical foundations
 
 The native model uses the four-coordinate goal G, typed candidates, evidence, authority and distinct constraint sets. The richer typed result uses GT, Succ, Inv, Scope, Auth, Reopen, Open, Witness and TypeReceipt as defined in §5. Neither model treats constraints or methods as goal coordinates.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 2. Governing principle
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “2. Governing principle”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Entity typing precedes relation typing and hierarchy interpretation.
+
+For each registered intentional/control object x, record a candidate type
+
+  kappa_I(x) -> K_I
+
+before inferring what parent, dependency, priority, completion, or spine semantics apply.
+
+G0/G1/G2 remains a positional or historical label unless a separate typed relation
+establishes stronger semantics.
+
+Operational typing may be corrected without rewriting a goal's ID, wording, target, scope, or user intent.
+
+A typing correction changes which lifecycle/control semantics apply. It is not a substantive goal rewrite when the protected intentional content remains invariant.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 3. Primary intentional/control types
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “3. Primary intentional/control types”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### DELIVERABLE_OBJECTIVE
+
+A satisfiable target whose achievement centrally consists in an artifact or product
+existing at a declared quality/completion threshold.
+
+Normal lifecycle:
+OPEN -> IN_PROGRESS -> ACHIEVED, with later regression/reopen possible.
+
+#### EPISTEMIC_TARGET
+
+A question, proposition family, characterization problem, or evidential determination
+whose success consists in establishing the strongest licensed answer under a declared
+scope.
+
+Normal lifecycle:
+OPEN -> PARTIAL / BLOCKED -> BOUNDED_RESULT or DETERMINED -> REOPENED when evidence or
+scope changes.
+
+#### CAPABILITY_TARGET
+
+A target ability, method, protocol, process, or reusable competence to be developed and
+validated.
+
+Normal lifecycle:
+UNAVAILABLE / FORMATIVE -> OPERATIONAL -> VALIDATED, with regression/revision possible.
+
+#### OPERATIONAL_TASK
+
+A bounded action or transformation whose completion advances another intentional
+object. Examples include reconstruct, compare, verify, close a source gap, or execute a
+declared analysis.
+
+Normal lifecycle:
+PENDING -> ACTIVE -> COMPLETE / BLOCKED / SUPERSEDED.
+
+#### VALIDATION_TASK
+
+A bounded test of an object, claim, method, result, or capability against a declared
+basis. It is separated from the target being validated.
+
+Normal lifecycle:
+UNRUN -> RUNNING -> PASSED / FAILED / OPEN / INCONCLUSIVE.
+
+#### CONSTRAINT
+
+A condition admissible work, evidence, inference, artifact, or successor must satisfy.
+Constraints are evaluated, not "achieved" in the ordinary goal sense.
+
+Normal semantics:
+candidate/process/result -> SATISFIES / VIOLATES / NOT_APPLICABLE / OPEN.
+
+#### INVARIANT
+
+A property, distinction, protected result, or identity condition that must remain true
+across specified changes or operations.
+
+Normal semantics:
+HOLDS -> PRESERVED or REGRESSED; explicit reopen or authorized revision can change the
+protected basis.
+
+#### GATE
+
+A condition whose satisfaction licenses progression, promotion, release, publication,
+activation, or another state transition.
+
+Normal semantics:
+CLOSED / OPEN / PASSED / FAILED / PENDING_EVIDENCE.
+
+#### STANDING_MANDATE
+
+An indefinitely continuing responsibility or program function that does not normally
+terminate by becoming "achieved."
+
+Normal lifecycle:
+ACTIVE -> PAUSED / RETIRED / SUPERSEDED.
+
+#### MAINTENANCE_OBLIGATION
+
+A continuing duty to keep a state, artifact, benchmark, registry, or capability within
+declared bounds.
+
+Normal semantics:
+SATISFIED -> DRIFT / VIOLATED -> REPAIRED. Completion is not terminal.
+
+#### ROUTING_WATCH
+
+A continuing detection, routing, or transfer responsibility.
+
+Normal semantics:
+ACTIVE with individual detected items receiving separate dispositions. The watch itself
+normally closes only by retirement or supersession.
+
+#### COMPOSITE
+
+A single current statement that materially combines two or more primary types whose
+different semantics affect completion, priority, dependency, or mutation.
+
+COMPOSITE is a diagnosis, not a preferred final design. A composite can remain intact
+when the combination is genuinely load-bearing, but migration must make its internal
+typed roles explicit.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 4. Goal compatibility
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “4. Goal compatibility”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+The audit uses a separate goal-compatibility field.
+
+GOAL_LIKE:
+- DELIVERABLE_OBJECTIVE
+- EPISTEMIC_TARGET
+- CAPABILITY_TARGET
+- bounded OPERATIONAL_TASK when the task itself is an intended completed state
+
+CONTROL_LIKE:
+- CONSTRAINT
+- INVARIANT
+- GATE
+- VALIDATION_TASK when it is functioning primarily as a test control
+
+STANDING:
+- STANDING_MANDATE
+- MAINTENANCE_OBLIGATION
+- ROUTING_WATCH
+
+COMPOSITE:
+- statements spanning materially different lifecycle semantics.
+
+Goal compatibility is analytical metadata only. It does not remove an object from
+GOALS.yaml or alter canonical authority without GOAL_CHANGE_POLICY.md approval.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 5. Secondary roles
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “5. Secondary roles”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+An object can have secondary roles without becoming several authoritative objects.
+
+Initial secondary-role vocabulary:
+- deliverable
+- research_question
+- construction
+- comparison
+- source_closure
+- validation
+- publication_readiness
+- quality_control
+- methodological_constraint
+- scope_constraint
+- preservation
+- benchmark
+- production
+- routing
+- maintenance
+- transfer
+- synthesis
+- application
+
+A secondary role never overrides the primary lifecycle semantics.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 6. Typed relation vocabulary
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “6. Typed relation vocabulary”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Parent/child is not assumed to express the actual load-bearing relation.
+
+Candidate intentional/control relations include:
+
+- REQUIRES
+- CONTRIBUTES_TO
+- PRODUCES
+- CONSTRAINS
+- GOVERNED_BY
+- PROTECTED_BY
+- VALIDATES
+- TESTS
+- ENABLES
+- GATES
+- MAINTAINS
+- PRESERVES
+- ROUTES_TO
+- INSTANTIATES
+- APPLIES_TO
+- DERIVES_FROM
+- COMPOSES_WITH
+- MUTUALLY_CONSTRAINS
+
+Hierarchy can coexist with these relations but does not substitute for them.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A — 2. Recovered prior work
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/goal/research-web/target-identity-and-typing/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A.md), section “2. Recovered prior work”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Existing repository work already establishes several durable distinctions.
+
+From PD_GOAL_ARCHITECTURE_PDAUDIT_2026-09-21:
+- goal identity asks what research object or success condition is being pursued;
+- program architecture is distinct from goal identity;
+- current state is distinct from goal identity;
+- priority control is distinct from goal identity;
+- a candidate goal must have a research object, success condition, and failure state
+  not already fully captured elsewhere.
+
+From GOAL_SPINE_AUDIT_PROTOCOL:
+- the formal audit object is O_g = <T_g, S_g, I_g, Omega_g, C_g, A_g>;
+- T_g is the goal target;
+- S_g is the dependency spine;
+- I_g contains indices needed to interpret the target;
+- Omega_g contains unresolved result-sensitive coordinates;
+- C_g is the success/completion condition;
+- A_g contains authority/provenance/mutation constraints.
+
+Therefore the protocol already treats the spine, unresolved coordinates, and authority
+metadata as analytically separable from the goal target.
+
+From PD_G0_GOAL_SPINE_HM001_AUDIT_2026-09-22:
+- goal != dependency spine != spine-growth process != ceiling/audit method.
+
+From PROGRAM_ARCHITECTURE_CANDIDATE:
+- goal identity answers what is being pursued;
+- program architecture answers how goals relate and what must be preserved;
+- current state answers where work stands;
+- priority control answers what runs next.
+
+The missing step is a minimal concept of goal that explains these distinctions.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A — 4. Candidate semantic decomposition
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/goal/research-web/target-identity-and-typing/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_A.md), section “4. Candidate semantic decomposition”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For portfolio-control purposes, a goal requires enough information to answer four
+questions:
+
+1. OBJECT: what bearer, project object, state, result, artifact, capability, or
+   relation is being pursued?
+2. TARGET: what change, property, result, or state concerning that object is intended?
+3. INDEX: under what scope/task/domain/population/regime is that target interpreted?
+4. SATISFACTION: what would make the target count as achieved rather than merely
+   progressed toward, attempted, or approximated?
+
+Candidate operational representation:
+
+G = <X, T, I, Sigma>
+
+where:
+
+- X is the object/bearer of pursuit;
+- T is the intended target condition or transformation;
+- I is the interpretation/scope index;
+- Sigma is the satisfaction relation or achievement criterion.
+
+This tuple is an audit representation, not a claim that every natural-language goal
+must literally expose four separate clauses.
+
+A project goal is an action-guiding control object because it makes some indexed
+states/results count as success and thereby constrains rational move selection.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B — 7. Goal versus neighboring objects
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/validation-and-applications/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B.md), section “7. Goal versus neighboring objects”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### Goal versus target
+
+TARGET is the desired property/change/state.
+
+GOAL is the control object that fixes the target relative to an object and indices and
+makes achievement evaluable.
+
+A target can therefore be a component of a goal without being the entire goal.
+
+#### Goal versus research question
+
+A research question specifies an information gap.
+
+An epistemic goal specifies the state in which that information gap is resolved to the
+required standard.
+
+Question:
+"What epistemic grounds, if any, are available...?"
+
+Goal:
+"Establish the strongest warranted answer to what epistemic grounds, if any, are
+available..."
+
+The question can remain open while the goal remains active.
+
+#### Goal versus success condition
+
+The success condition Sigma evaluates whether the goal has been achieved.
+
+It is part of an operational goal representation but is not identical to the target.
+
+This distinction matters when the target is intensional and the evidence required to
+certify it can change.
+
+#### Goal versus completion condition
+
+Completion can include administrative, evidential, publication, handoff, or closure
+requirements that are not constitutive of the substantive target.
+
+Therefore:
+
+goal success != project/workstream closure in general.
+
+#### Goal versus constraint
+
+A constraint restricts admissible realizations, paths, evidence, representations, or
+operations.
+
+Some apparent constraints are actually goal-internal indices or success predicates.
+
+Operational classification test:
+
+1. Hold the intended object and target fixed.
+2. Vary the candidate condition.
+3. Ask whether a state violating that condition can still instantiate the same target.
+4. If yes, the condition is external to goal identity and functions as a constraint,
+   method, quality rule, delivery rule, or governance rule.
+5. If no because the condition changes what counts as target success, it belongs
+   inside X/T/I/Sigma rather than in the external constraint set.
+
+#### Goal versus deliverable
+
+A deliverable is an artifact to be produced.
+
+It can be:
+- a means for communicating a substantive goal;
+- evidence that a goal was achieved;
+- or a distinct production goal in its own right.
+
+"Produce a paper" is therefore not automatically the substantive research goal.
+
+#### Goal versus project identity
+
+A project can preserve identity through a bundle of:
+- one or more goals;
+- protected constraints/invariants;
+- fixed cases;
+- provenance;
+- audience or publication commitments.
+
+Project identity is therefore broader than a single goal.
+
+#### Goal versus spine
+
+The spine is the load-bearing dependency structure required to achieve or establish
+the goal.
+
+Goal identity determines what the spine is relative to.
+
+The spine does not define the goal merely by being necessary for it.
+
+#### Goal versus ceiling
+
+A ceiling is an ordering or frontier over admissible same-goal successors.
+
+Ceiling raising presupposes a sufficiently stable goal identity because "gain" is
+goal-relative.
+
+A purported ceiling raise that changes X/T/I/Sigma is candidate goal change or project
+change, not automatically improvement of the same goal.
+
+#### Goal versus priority
+
+Priority selects which admissible move/goal to pursue next.
+
+It does not alter the identity of the goals being compared.
+
+#### Goal versus result/state
+
+The result is the current attained epistemic or constructed state relative to the
+goal.
+
+The same goal can survive many successive results.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B — 8. Constraint taxonomy
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/validation-and-applications/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B.md), section “8. Constraint taxonomy”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+To prevent another Canonical G0 bundle, distinguish at least:
+
+1. IDENTITY CONDITIONS
+   Conditions without which the success state is a different goal.
+   These belong inside X/T/I/Sigma.
+
+2. PATH / METHOD CONSTRAINTS
+   Restrictions on how the target may be pursued.
+
+3. EVIDENCE / WARRANT CONSTRAINTS
+   Standards for what licenses a claim that Sigma is satisfied.
+
+4. REPRESENTATION / DELIVERY CONSTRAINTS
+   Required artifact, format, audience, or interface conditions.
+
+5. GOVERNANCE CONSTRAINTS
+   Mutation, approval, ownership, provenance, and authority rules.
+
+6. RESOURCE / ENVIRONMENT CONSTRAINTS
+   External limits such as source access, time, tools, or data.
+
+7. PROJECT-IDENTITY INVARIANTS
+   Fixed-case or historical commitments that preserve the current project's identity
+   even when the abstract substantive goal could be pursued another way.
+
+Do not collapse all seven into "goal."
 
 ## 5. Mathematical model
 
@@ -744,6 +1256,44 @@ relative GOAL closure requires a typed target, completion predicate, protected i
 Counterexample family:
 same requested words with different target identity/scope/completion/reopen conditions can require different continuations.
 
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B — 9. Result-sensitivity tests
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/validation-and-applications/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B.md), section “9. Result-sensitivity tests”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### Change wording but preserve X/T/I/Sigma
+
+Same goal, new representation.
+
+#### Change method/path while preserving X/T/I/Sigma
+
+Same goal under a changed constraint set, unless the method is itself target-defining.
+
+#### Change artifact format while preserving substantive X/T/I/Sigma
+
+Same substantive goal; potentially different dissemination/production goal.
+
+#### Change scope/index I in a result-sensitive way
+
+Goal identity changes or becomes a different indexed instance.
+
+#### Change satisfaction criterion Sigma
+
+Goal identity changes when the new criterion changes which admissible states count as
+achievement.
+
+#### Change current answer/result while preserving target
+
+Same goal, new state of progress.
+
+#### Change priority
+
+Same goal.
+
+#### Change ceiling dimension
+
+Potentially same goal if the dimension is genuinely same-goal and preserves
+X/T/I/Sigma; otherwise this is hidden goal drift.
+
 ## 7. Algorithms and complexity
 
 1. Establish the object, scope, sources and authority; type the intentional material.
@@ -752,6 +1302,24 @@ same requested words with different target identity/scope/completion/reopen cond
 4. Freeze the goal contract before architecture evaluation or transformation.
 
 Complexity bounds for native candidate admission and reconciliation, including evidence representation costs, remain to be established.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 10. Goal-spine rule
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “10. Goal-spine rule”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Before constructing or reusing a goal spine:
+
+1. freeze the authoritative current entry;
+2. type the entry under this ontology;
+3. determine whether goal-spine semantics are appropriate;
+4. when the object is primarily a constraint, invariant, gate, maintenance obligation,
+   validation task, routing/watch function, or standing mandate, use the corresponding
+   control semantics rather than forcing a target-achievement spine;
+5. preserve existing IDs and authority until any reclassification is separately
+   approved.
+
+A composite entry requires an internal typed decomposition before claims of spine
+completeness or minimality.
 
 ## 8. Execution architecture
 
@@ -812,6 +1380,24 @@ This operational clarification cannot auto-mutate canonical goals. Any substanti
 ## 9. Composition and dependencies
 
 Architect consumes the recovered contract. The host extracts evidence and generates candidates; configured execution additionally depends on the robust-MT preflight. The current module imports the shared execution profile constant from Core; the controller owns hierarchy ascent and reentry. See §§3 and 8.
+
+### Recovered foundation: INTENTIONAL_OBJECT_ONTOLOGY — 8. Architecture rule
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md), section “8. Architecture rule”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+A project's intention architecture is not presumed to be one tree.
+
+A project can contain:
+- goal-like target hierarchies;
+- orthogonal control objects;
+- standing mandates;
+- maintenance rails;
+- validation relations;
+- production/deliverable relations;
+- cross-project routing relations.
+
+A project-level representation may therefore be a typed graph with several views rather
+than a strict goal hierarchy.
 
 ## 10. Implementation correspondence
 
@@ -876,6 +1462,86 @@ The historical G* symbol expansions are not recovered.
 Thus:
 CURRENT GOAL FULLMATH = RECOVERED RELATIVE TO DECLARED OPEN COORDINATES.
 ALL HISTORICAL GOAL NOTATION = NOT FULLY RECOVERED.
+
+### Recovered foundation: T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B — 6. Rival-definition audit
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/research-web/validation-and-applications/mathematics/T20_09_GOAL_CONCEPT_PDAUDIT_2026-09-22_EVIDENCE_B.md), section “6. Rival-definition audit”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+#### Rival A: "A goal is what counts as done."
+
+Strength:
+Captures the need for a completion criterion.
+
+Failure:
+Collapses the target with completion/closure and fits poorly for open-ended,
+maintenance, comparative, and epistemic goals. It also encourages publication,
+source-closure, or external-review conditions to be inserted into a substantive
+research goal merely because they are required before the project is considered done.
+
+Verdict:
+REJECT AS DEFINITION.
+Retain as a heuristic question about Sigma.
+
+#### Rival B: "A goal is a desired outcome."
+
+Strength:
+Captures direction.
+
+Failure:
+Too weak. It leaves object, scope, and achievement discrimination implicit and permits
+goal drift.
+
+Verdict:
+UNDER-SPECIFIED.
+
+#### Rival C: "A goal is a research question."
+
+Strength:
+Fits epistemic research goals.
+
+Failure:
+Excludes production, construction, validation, maintenance, transfer, and
+infrastructure goals. It also confuses a question with the state in which the project
+has established an answer.
+
+Verdict:
+TYPE-SPECIFIC, NOT GENERAL.
+
+#### Rival D: "A goal is target plus all constraints."
+
+Strength:
+Makes execution requirements explicit.
+
+Failure:
+Conflates what is being pursued with restrictions on permissible paths, evidence,
+governance, representation, or delivery. Changing a path constraint would then
+silently create a new goal even when the pursued end state is unchanged.
+
+Verdict:
+OVER-BUNDLED.
+
+#### Rival E: "A goal is an authoritative target statement."
+
+Strength:
+Matches governance.
+
+Failure:
+Authority tells us which statement controls, not what makes the semantic object a
+goal. It also lacks explicit success discrimination.
+
+Verdict:
+GOVERNANCE DESCRIPTION, NOT SEMANTIC DEFINITION.
+
+#### Rival F: indexed object + target + satisfaction relation
+
+A goal is an action-guiding specification of an indexed target concerning an object of
+pursuit, with a satisfaction relation sufficient to distinguish achievement from
+non-achievement.
+
+This survives the current destructive and cross-type tests.
+
+Verdict:
+BEST CURRENT CANDIDATE.
 
 ## 13. Sources and provenance
 

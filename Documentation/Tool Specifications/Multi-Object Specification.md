@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.5 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.6 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -235,6 +235,24 @@ These remain required configured obligations when result-sensitive.
 7. Raw branch outputs remain separate until the declared synthesis barrier.
 8. Order/permutation expansion is gated by demonstrated order sensitivity rather than run automatically.
 
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 18 Closure
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “18 Closure”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Current terminal statuses include
+
+BASIS_RELATIVE_RELATION_CLOSURE
+OPEN
+EXTERNAL_BLOCK
+INCOMPARABLE_RELATION_GRAPHS
+ESCALATE_HF001
+TRANSFER_HANDOFF
+BUDGET_EXHAUSTED_WITH_LIVE_FRONTIER.
+
+Closure is relative to frozen object packets, semantic basis, relation vocabulary, views, capability/generator basis, evidence, and search bounds.
+
+Finite zero yield does not establish global relation completeness.
+
 ## 3. Inputs, outputs and state
 
 ### Inputs and admission
@@ -353,6 +371,14 @@ In addition to v0.1 outputs report:
 - RTC v2 gain/failure record when selected;
 - by-products.
 
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 6 Reconciliation
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “6 Reconciliation”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Q = PD(S_2,J_n).
+
+Material findings receive CONVERGENT, PAIRWISE_ONLY, JOINT_ONLY, REFINEMENT, CONFLICT, or OPEN.
+
 ## 4. Mathematical foundations
 
 Frozen objects, relation vocabulary, admissible evidence, arity and composition basis govern the relation universe. PD is a licensed relation-discovery primitive in the mathematical model, not a claim of a native PD import. See §§3 and 5.
@@ -379,6 +405,144 @@ Initial relation classes:
 - OPEN
 
 A run may introduce a new relation type only when its semantics, directionality, arity, evidence basis, and failure conditions are made explicit.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 1 Input and frozen objects
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “1 Input and frozen objects”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+X=<X_1,...,X_n>, n>=3.
+
+Each object receives a frozen semantic packet F(X_i) containing identity, type, scope, target, primitives, dependencies, role, outputs, and result-sensitive OPEN coordinates.
+
+F(X)={F(X_1),...,F(X_n)}.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 4 Independent joint route
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “4 Independent joint route”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+J_n = PD(<X_1,...,X_n>).
+
+The joint route is independent of same-cycle pair findings until reconciliation.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 5 Typed relation universe and higher-order residual
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “5 Typed relation universe and higher-order residual”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For object set X,
+
+Rel_K(X)
+=
+{<S,r,e>:
+ emptyset != S subseteq X,
+ r in V_R,
+ e licenses r(S)}.
+
+Pairwise projection:
+
+Rel_2(X)={q in Rel_K(X): |S_q|=2}.
+
+Higher-order residual:
+
+H_n = Rel_K(X) - Cl_pair(Rel_2(X)).
+
+For the original three-object presentation:
+
+Delta_3 = J_3 - Closure(R_AB union R_AC union R_BC).
+
+Subtraction is semantic, not textual.
+
+A higher-order candidate requires member-removal and licensed-composition challenge.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 7 Direction/asymmetry
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “7 Direction/asymmetry”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For directional relation candidates, test independently
+
+X_i -> X_j
+
+and
+
+X_j -> X_i.
+
+Forward licensing does not license the reverse edge.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 9 Hierarchy
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “9 Hierarchy”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Bottom-up:
+members -> local relations -> composed subsystem -> whole-system candidate.
+
+Top-down:
+whole-system candidate -> required substructures/interfaces -> member constraints.
+
+The analysis tests composition, decomposition, cross-level type change, interface/member confusion, and invalid attribution of global properties to members.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 12 Multi-view search state
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “12 Multi-view search state”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+The search frame spans distinct axes:
+ARITY
+DIRECTION
+BRIDGE ORIENTATION
+HIERARCHY
+REPRESENTATION
+ORDER
+TIME/STATE
+TRANSFER NEIGHBORHOOD.
+
+View provenance records which axes exposed, recovered, challenged, or failed to recover each finding.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 14 Factorization / quotient view
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “14 Factorization / quotient view”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For relation state R and admissible factor basis B, a factorization candidate is
+
+(B',epsilon,alpha,tensor)
+
+such that
+
+R approx_K tensor_alpha(B',epsilon).
+
+A quotient/residual expression
+
+epsilon = R /_alpha B'
+
+is licensed only by an explicit AccountingRule.
+
+Factor frontier:
+
+Fact_K(R)
+=
+ND_preorderK {
+(B',epsilon,alpha,tensor):
+R approx_K tensor_alpha(B',epsilon)
+}.
+
+Reconstruction invariant:
+
+protected source approx_K licensed_composition(admitted factors,residual).
+
+Without AccountingRule and ReconstructionCheck, factorization is not admitted.
+
+Residual statuses include ZERO_RELATIVE_RESIDUAL, EXPLAINED_RESIDUAL, HIGHER_ORDER_RESIDUAL, CONFLICT, OPEN.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 17 Continuation/intervention equivalence unification
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “17 Continuation/intervention equivalence unification”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For histories, states, or configurations Y, admitted continuation/intervention family H, and protected target-relative observables P,
+
+y_1 equiv_(H,P) y_2
+
+iff every admitted h in H yields equivalent protected observable behavior while preserving OPEN/CONFLICT/BLOCKED distinctions.
+
+This schema connects Multi-Object work to state quotients, configured-tool behavioral classes, specialization equivalence, and potentially historical-version equivalence.
+
+Its universal congruence/minimal sufficient-H theory remains OPEN.
 
 ## 5. Mathematical model
 
@@ -1072,6 +1236,28 @@ The joint run specifically searches for relations whose content or effect depend
 
 Do not feed Stage 1 or Stage 2 discoveries into this run before completion. This preserves an independent route.
 
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 2 Pairwise relation layer
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “2 Pairwise relation layer”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For every unordered pair
+
+R_ij = PD(X_i,X_j).
+
+R_2(X)={R_ij:1<=i<j<=n}.
+
+|R_2(X)| = binom(n,2)=n(n-1)/2.
+
+Pair branches remain isolated until all required pair analyses are complete.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 3 Pair synthesis
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “3 Pair synthesis”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+S_2 = PD({R_ij}).
+
+S_2 searches the relation set itself for common generators, shared dependencies, bridge objects, asymmetries, conflicts, duplicate manifestations, and other second-order structure.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -1202,6 +1388,21 @@ Preserve incomparable surviving reconstructions rather than forcing one relation
   view; provenance records both facts.
 - The connector now treats relation discovery as adaptive typed graph search rather than
   a fixed sequence of pairwise comparisons.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 13 Counterfactual/rival challenge
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “13 Counterfactual/rival challenge”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Material relation candidates can be challenged by
+member removal,
+typed replacement,
+merge/split,
+direction reversal,
+representation change,
+bridge weakening,
+level reassignment.
+
+Incomparable surviving relation graphs are preserved.
 
 ## 7. Algorithms and complexity
 
@@ -1380,6 +1581,48 @@ Run subsets of arity 3..n-1 only when a discriminating trigger exists, including
 
 This preserves higher-order discovery without routine combinatorial explosion.
 
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 8 Forward/backward bridge search
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “8 Forward/backward bridge search”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Forward:
+object/result -> consequences -> dependent relations -> candidate joint effects.
+
+Backward:
+candidate joint effect -> required support/bridge premises -> contributing objects/relations.
+
+Reconciliation statuses include BIDIRECTIONALLY_RECOVERED, FORWARD_ONLY, BACKWARD_ONLY, REFINEMENT, CONFLICT, OPEN.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 10 Intermediate arity
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “10 Intermediate arity”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+All pairs and the full joint route are mandatory.
+
+Subsets S with
+
+3 <= |S| < n
+
+are searched only after a discriminating trigger such as failed pairwise reduction, member-removal localization, cluster prediction, hierarchical subsystem discovery, missing bridge set, or localized order sensitivity.
+
+The connector therefore does not automatically execute all 2^n-1 nonempty subsets.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 11 Order
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “11 Order”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+For permutation pi,
+
+O_pi = PD(X_pi(1) -> ... -> X_pi(n)).
+
+Potential full expansion has n! orders.
+
+V0.2 gates factorial expansion behind demonstrated material order sensitivity.
+
+Validation established the distinction
+
+discovery-order sensitivity != normalized-result order sensitivity.
+
 ## 8. Execution architecture
 
 7. Reconcile the routes into typed findings and preserve conflict, incomparability and OPEN. Feed material discoveries to appropriate consequence/reentry owners.
@@ -1459,9 +1702,35 @@ failed material candidate
 
 Cycle budget does not establish convergence.
 
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 15 Adaptive recursive state
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “15 Adaptive recursive state”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+Let M_n contain frozen object packets, typed relation graph, pair/joint/subset findings, higher-order candidates, search coverage, view provenance, protected findings, OPEN coordinates, and evidence basis.
+
+Verified material success:
+
+M_n -> SuccessSignature -> freeze M_(n+1) -> semantic-delta gate -> recompute frontier/views -> reselect.
+
+Material failure/OPEN:
+
+M_n -> FailureSignature -> update search state -> invalidate same-basis failed route where licensed -> recompute/reselect/acquire/escalate/preserve OPEN.
+
+Cycle budget != convergence.
+
+Reentry requires a material delta.
+
 ## 9. Composition and dependencies
 
 The provider owns domain-specific relation generation, isolated routes and reconciliation evidence. Architect's cycle helper is reused conditionally; PD is a conceptual mathematical relationship, not a current runtime import. See the Knowledge Web and §10.
+
+### Recovered foundation: MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24 — 16 RTC interaction
+
+*Source: [original research](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md), section “16 RTC interaction”. Source-relative account retained for later synthesis; no promotion or independent verification is implied.*
+
+RTC v2 acts on a verified connector state and searches same-task strict-strength successors with preservation.
+
+It does not replace relation discovery and cannot turn finite search exhaustion into global completeness.
 
 ## 10. Implementation correspondence
 
