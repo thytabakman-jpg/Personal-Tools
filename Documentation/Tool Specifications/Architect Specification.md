@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -23,6 +23,18 @@ Version: 2 | Status: greenfield design specification; implementation qualificati
 Evaluate and improve the organization of an object or system relative to its actual governing job and protected requirements. Recover the purpose, boundaries, responsibilities and relationships of its components; identify structural defects and their smallest evidenced supports; discover and compare admissible alternative architectures that preserve the same job while improving its performance or organization. Architecture Improvement is the strict-successor projection of Architect.
 
 Architect is neither generic criticism nor a graph inventory nor a mandate to make changes. It does not define the governing goal, assume every link is causal, invent scalar scores, or authorize mutation without an explicit downstream authority boundary. Its registered Take-5 identity is Architecture; the Reaserch mathematical identity is ARCHITECTURE-ANALYSIS / Architect.
+
+### Recovered source passage: 1. Frozen job
+
+*Source: [ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md), original section “1. Frozen job”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Given a represented system architecture A and explicit protected contract K, recover the
+result-relevant architecture state, identify contract-relative architecture violations and their
+structural support/dependency/interaction state, and characterize the admissible same-job preserving
+successor frontier without collapsing architecture into generic diagnosis, graph inspection,
+component scoring, or scalar optimization.
+
+Architecture Improvement is the strict-successor projection of this same configured tool. The native mathematical object in §3 owns evaluation and comparison. The wrapper (§4), search geometry (§5), preservation and closure tests (§6), and lineage (§7–8) govern the scope and strength of that evaluation. Section 9 owns only Architect's level-bound contribution to the separately governed GOAL–Architect composition.
 
 ## 2. Success conditions and invariants
 
@@ -70,6 +82,16 @@ K = <J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,Beta_K,Auth_K,Cov_K>
 
 A includes components, ports, typed links/hyperedges, ownership, types, state, inputs/actions, transitions and observations. K identifies job, protected observations, obligations, contexts, continuations, admissibility, comparison basis, authority and coverage. Incomplete representations are admitted only with explicit limits on the claims they license.
 
+### Recovered source passage: 2. FullMath identity
+
+*Source: [ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md), original section “2. FullMath identity”. Historical model; not reconciled or adopted by this recovery pass.*
+
+```text
+FullMath(Architect)
+=
+<N_AA,W_AA,G_AA,P_AA,L_AA>.
+```
+
 ## 5. Mathematical model
 
 ```text
@@ -95,11 +117,192 @@ A' succ_K A iff an admissible mu maps A to A'
 Succ_K(A) = nondominated admissible strict successors.
 ```
 
+### Recovered source passage: 3. Native semantics N_AA
+
+*Source: [ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md), original section “3. Native semantics N_AA”. Historical model; not reconciled or adopted by this recovery pass.*
+
+#### Architecture and contract
+
+Type:
+configured set-valued architecture-analysis relation.
+
+Admitted architecture carrier:
+
+```text
+A =
+<N,P,L,owner,type,Sigma,U,T,O>
+```
+
+where N are components, P ports, L typed links/hyperedges, owner assigns ports to components,
+type carries declared types, Sigma is architecture state, U admissible exogenous inputs/actions,
+T the transition relation, and O the observation family.
+
+Contract:
+
+```text
+K =
+<J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,Beta_K,Auth_K,Cov_K>.
+```
+
+J is the frozen job; P_K the protected observations; Q_K the obligations; Ctx_K the admitted contexts; Cont_K the admitted continuations; Adm_K the transformation-admission predicate; Beta_K the comparison basis; Auth_K the authority boundary; Cov_K the declared coverage basis. A context or continuation must carry sufficient evidence for the particular comparison. A declared observation family is not proof that all result-sensitive observations are represented.
+
+#### Protected behavior and equivalence
+
+Protected behavior:
+
+Beh_K(A,c)
+=
+Proj_(P_K)(Traces(A,c)).
+
+Continuation-sensitive equivalence:
+
+A ~=_K A'
+iff admitted protected observations/continuations do not distinguish A and A'.
+
+Here c ranges over Ctx_K; Traces(A,c) denotes the admitted behavior generated by A in that context, and Proj_(P_K) retains the contract-protected coordinates. Comparisons include the applicable Cont_K continuations. The equivalence claim is relative to the admitted observations and comparison semantics, not necessarily identity of internal structure. An unobserved or incomparable protected coordinate remains OPEN rather than being counted as equal.
+
+#### Violations, localization, dependencies and interactions
+
+For q in Q_K:
+
+Violation_K(A,q)
+iff failure of q is established for A under its declared scope/evidence semantics.
+
+Distinguish SATISFIED, VIOLATED and OPEN verdicts (and BLOCKED or CONFLICT where applicable). Lack of a satisfaction witness alone is not a violation witness. A genuinely required but missing evidence artifact can itself be a violated obligation if the contract explicitly requires its presence.
+
+Localization support:
+
+Support_K(A,q,S)
+
+when admitted variation of represented substructure S can change the q-verdict while declared
+outside coordinates remain fixed.
+
+Candidate minimal support family:
+
+MinSupp_K(A,q)
+=
+Min_subseteq {S : Support_K(A,q,S)}.
+
+Minimal means inclusion-minimal among admitted witnessed supports, not necessarily smallest cardinality or a unique causal explanation. A bounded search can establish observed minimal supports without establishing that all supports have been found.
+
+Result-sensitive dependency:
+
+Dep_K(x,y;r)
+
+when an admitted variation/intervention at x can alter protected behavior of y or protected result r.
+
+Interaction remains relational unless the outcome algebra licenses decomposition:
+
+Interaction_K(S)
+iff JointOutcome_K(S) is not reconstructible from admitted proper-subpackage outcomes under the
+declared composition semantics.
+
+#### Admissible transformations and strict successors
+
+Let M_K(A) generate candidate architecture transformations mu:A->A_mu.
+Admission and preservation are distinct:
+
+Adm_K(A,mu)=PASS
+
+and
+
+Preserve_K(A,A')
+iff all contract-required preservation coordinates hold.
+
+Strict same-job architecture improvement:
+
+A' succ_K A
+iff
+(exists mu in M_K(A): A'=mu(A) and Adm_K(A,mu)=PASS)
+and Preserve_K(A,A')
+and Gain_K(A,A')
+and not GoalDrift_K(A,A').
+
+Gain_K is an evidenced strict improvement under Beta_K on the frozen job. A comparison requires the stated criteria, direction, applicable observations and evidence; trade-offs are retained unless the comparison basis licenses their resolution. Exclusion of goal drift is itself a required positive preservation finding, not the absence of a reported drift.
+
+When Beta_K does not license total aggregation, return the nondominated successor frontier:
+
+Succ_K(A)
+=
+ND_(succ_K)
+{A' : A' succ_K A}.
+
+ND denotes candidates not strictly dominated by another admitted candidate under the declared comparison relation. This frontier is relative to the candidates generated and actually evaluated. When comparison or generator coverage is unresolved, retain those limits and do not infer that a missing dominating witness proves global optimality.
+
+Admissible preserving candidates that do not establish strict gain or exclusion of goal drift
+remain in the transformation/coverage analysis as appropriate; they do not count as strict successors.
+
+#### Configured output and admission
+
+Configured output:
+
+```text
+AA_K(A)
+=
+<ArchClass,
+ Violations,
+ LocalizationFamilies,
+ DependencyState,
+ InteractionState,
+ TransformationFrontier,
+ SuccessorFrontier,
+ Coverage,
+ OpenConflictBlocked,
+ Provenance>.
+```
+
+Admissibility requires typed A, typed K, explicit authority boundary, preservation basis, and
+typed OPEN/BLOCKED/CONFLICT for underdetermined result-sensitive coordinates.
+
 ## 6. Mathematical justification
 
 Preservation and gain are separate obligations. Mere restructuring, relabeling or file-count reduction does not establish gain. Without a licensed total comparison, retain nondominated/incomparable alternatives.
 
 Proof of strict-successor adequacy for unrestricted architectures remains OPEN; graph adjacency alone is not a causal witness.
+
+### Recovered source passage: 6. Protected behavior/proof identity P_AA
+
+*Source: [ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ARCHITECTURE_ANALYSIS_FULL_MATH_002_2026-09-26.md), original section “6. Protected behavior/proof identity P_AA”. Historical model; not reconciled or adopted by this recovery pass.*
+
+#### Protected witnesses
+
+A1 architecture judgments are contract-relative, not intrinsic.
+A2 representation-only changes do not count as substantive architecture improvement.
+A3 architecture localization does not silently imply causal/root-cause semantics.
+A4 represented links are possible channels; result-sensitive dependencies require their own witness.
+A5 componentwise gains do not imply system gain when interaction/nonseparability remains.
+A6 no universal scalar "best architecture" is presumed; nondominance is retained when aggregation
+   is unlicensed.
+A7 transformation generation and transformation admissibility remain distinct.
+A8 same-job preservation blocks goal drift.
+A9 continuation-sensitive equivalence protects downstream distinguishability.
+A10 SEARCH_OPEN is returned when transformation/coverage completeness is uncertified.
+A11 OPEN/BLOCKED/CONFLICT and authority boundaries survive execution.
+A12 current full execution includes FTW/DCC/TRC/HF1/HF2 and the current directed scope geometry.
+
+#### Destructive ablations
+- remove typed architecture representation -> no architecture target domain;
+- remove K-relative obligations -> no architecture-specific violation semantics;
+- remove localization -> violated obligations cannot be structurally supported;
+- remove dependency recovery -> raw links are overread as load-bearing dependencies;
+- remove interaction test -> local gains can be mistaken for system gains;
+- remove admissibility/preservation -> successor can change the job or violate authority;
+- remove partial-order/nondominance -> unsupported scalar winner is manufactured;
+- remove continuation-sensitive equivalence -> representation changes can hide downstream difference;
+- remove wrapper/reentry -> changed authoritative state can be treated as terminal prematurely.
+
+#### Local relative closure
+
+Local relative closure requires:
+- architecture state and contract are typed;
+- no live admitted architecture-specific discriminator remains under the declared basis;
+- DCC/TRC are terminal or typed boundary;
+- HF-001 does not require upstream return;
+- HF2Applicability is resolved and required same-capability continuation is exhausted;
+- every retained OPEN has discriminator/resume condition;
+- execution truth matches the claim.
+
+Global architecture optimality is not inferred. An empty witnessed successor frontier is compatible with SEARCH_OPEN; it establishes no further admitted improvement only within a demonstrably searched and adequately evidenced basis.
 
 ## 7. Algorithms and complexity
 

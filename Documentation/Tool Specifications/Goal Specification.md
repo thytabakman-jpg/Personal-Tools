@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -24,6 +24,37 @@ Recover the actual governing target and its success conditions independently of 
 
 GOAL recovers and formalizes; it does not authorize mutation, choose a method, prove goal achievement, or silently promote a local milestone to global completion. Architect consumes the recovered contract to evaluate organization and improvement.
 
+### Recovered source passage: 1. Root correction
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “1. Root correction”. Historical model; not reconciled or adopted by this recovery pass.*
+
+GOAL no longer accepts an untyped prose statement as a coherent goal object.
+
+The historical direct edge
+
+```text
+CANDIDATE PROSE -> GOAL
+```
+
+is RETIRED.
+
+The current entry path is:
+
+```text
+INTENTIONAL OBJECT TYPING
+-> GOAL only for GOAL_LIKE content or the goal-bearing coordinates of an explicitly typed COMPOSITE
+-> AUTHORITY / ACTIVATION
+-> GOAL SPINE where applicable
+-> COMPLETION MONITORING
+-> ARCHITECTURE
+```
+
+Authoritative typing basis:
+[INTENTIONAL_OBJECT_ONTOLOGY.md](../../../../Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md)
+
+Historical prerequisite decision recovered and promoted into current semantics:
+[IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md](IC_GOAL_PREREQUISITE_ARCHITECTURE_DECISION_001_2026-09-24.md)
+
 ## 2. Success conditions and invariants
 
 ### Success and completion
@@ -40,6 +71,21 @@ Relative closure is not proof of actual goal accomplishment. Full hierarchical c
 - No unauthorized goal revision, mutation, invented evidence, or inference from hierarchy labels alone.
 - No promotion of native-core success to full configured execution.
 
+### Recovered source passage: 5. Protected distinctions
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “5. Protected distinctions”. Historical model; not reconciled or adopted by this recovery pass.*
+
+GOAL must preserve:
+- target != method;
+- target != mechanism;
+- target != success evidence;
+- target != constraint;
+- target != optimization objective;
+- target != deliverable unless the deliverable itself is the typed target;
+- local milestone != completion;
+- child success != parent completion;
+- hierarchy position != ontology.
+
 ## 3. Inputs, outputs and state
 
 ### Inputs and admission
@@ -51,6 +97,74 @@ The Take-5 native interface takes GoalCandidate records: candidate_id, GoalObjec
 ### Outputs
 
 Return goal status, active goal (if determined), admitted/rejected candidate IDs, active candidate IDs, distinct constraint sets, evidence and blocker. The richer intended result also exposes typed goal trace, success criteria, invariants, scope, authority, reopening conditions and unresolved coordinates. Report what remains unverified and the evidence needed to resolve it.
+
+### Recovered source passage: 2. Entry typing
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “2. Entry typing”. Historical model; not reconciled or adopted by this recovery pass.*
+
+For candidate intentional material X, type each materially distinct clause/object before goal recovery.
+
+```text
+kappa_I(x) in {
+  DELIVERABLE_OBJECTIVE,
+  EPISTEMIC_TARGET,
+  CAPABILITY_TARGET,
+  OPERATIONAL_TASK,
+  VALIDATION_TASK,
+  CONSTRAINT,
+  INVARIANT,
+  GATE,
+  STANDING_MANDATE,
+  MAINTENANCE_OBLIGATION,
+  ROUTING_WATCH,
+  COMPOSITE
+}
+```
+
+A bare G0/G1/G2 label, GOALS.yaml membership, hierarchy position, document heading, or use of the word "goal" never supplies ontology.
+
+Goal compatibility is a separate classification from primary type. Under the authoritative ontology, GOAL_LIKE includes DELIVERABLE_OBJECTIVE, EPISTEMIC_TARGET, CAPABILITY_TARGET, and a bounded OPERATIONAL_TASK when its completed state is itself intended. VALIDATION_TASK functioning as test control, constraints, invariants, gates and standing responsibilities retain their own control semantics. A capability target can itself concern a method; procedure independence protects that target rather than excluding it.
+
+When typing is result-sensitive and unresolved, return TYPE_OPEN.
+
+### Recovered source passage: 3. Composite rule
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “3. Composite rule”. Historical model; not reconciled or adopted by this recovery pass.*
+
+A COMPOSITE may not pass into ordinary GOAL recovery as one undifferentiated target.
+
+Decompose enough to distinguish at minimum:
+- target / desired state;
+- constitutive dimensions;
+- constraints;
+- success evidence;
+- supporting states;
+- optimization objectives;
+- mechanisms;
+- control/standing obligations where present.
+
+Only goal-bearing coordinates enter ordinary GOAL recovery. The associated constraints, evidence and other typed attachments remain part of the recovered contract or its supporting record without becoming achievement targets.
+
+### Recovered source passage: 7. Entry admissibility
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “7. Entry admissibility”. Historical model; not reconciled or adopted by this recovery pass.*
+
+#### Admission requirements
+
+Admission establishes permission to attempt recovery, not that recovery is complete. GOAL entry passes only when:
+- a TypeReceipt exists;
+- GOAL_LIKE content is identified, or a COMPOSITE has sufficient typed decomposition;
+- non-goal controls remain outside ordinary achievement semantics;
+- unresolved alternatives remain plural/OPEN;
+- no mechanism or available tool defines the target by availability.
+
+#### Rejection conditions
+
+Fail closed when:
+- candidate prose is passed directly without typing;
+- a constraint, invariant, gate, validation task, standing mandate, maintenance obligation, or routing watch is silently treated as an achievement goal;
+- G0/G1/G2 position is used as ontology;
+- a mixed statement is accepted as one goal because it is convenient.
 
 ## 4. Mathematical foundations
 
@@ -79,6 +193,32 @@ GOAL_K(Y) = <GT, Succ, Inv, Scope, Auth, Reopen, Open, Witness, TypeReceipt>
 
 GT is the versioned goal trace; Succ the success predicate; Inv protected invariants/constitutive meaning; Scope the target boundary; Auth the authority boundary; Reopen supersession conditions; Open unresolved coordinates; Witness supporting evidence; TypeReceipt the typing witness.
 
+### Recovered source passage: 4. GOAL job
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “4. GOAL job”. Historical model; not reconciled or adopted by this recovery pass.*
+
+After typing, GOAL recovers the actual governing target and exact success/completion contract independently of a proposed plan, mechanism, preferred answer, architecture, artifact, or available tool.
+
+For basis K:
+
+```text
+GOAL_K(Y) =
+<GT, Succ, Inv, Scope, Auth, Reopen, Open, Witness, TypeReceipt>
+```
+
+where:
+- GT = versioned goal trace;
+- Succ = success/completion predicate;
+- Inv = protected invariants / constitutive meaning;
+- Scope = target boundary;
+- Auth = authority/mutation boundary;
+- Reopen = reopen/supersession conditions;
+- Open = unresolved goal coordinates;
+- Witness = evidence for recovery;
+- TypeReceipt = intentional-object typing receipt that licensed GOAL entry.
+
+Interpretation of the carrier: GT identifies the intended target and its version; Succ evaluates candidate outcomes against that target and Scope, preserving Inv. Witness supports recovery of the contract; evidence for actual satisfaction of Succ is a separate downstream obligation. Auth bounds permitted actions; Reopen specifies when the frozen basis ceases to license the same contract; Open records unresolved coordinates rather than supplying their values. A recovered contract alone authorizes neither activation nor mutation nor an achievement verdict.
+
 ## 6. Mathematical justification
 
 For nonconstitutive procedures P1 and P2, goal recovery remains equivalent relative to the same admitted basis. A material change caused by method alone is goal leakage.
@@ -86,6 +226,18 @@ For nonconstitutive procedures P1 and P2, goal recovery remains equivalent relat
 These are distinct source contracts. The second is a target requirement for future integration, not an assertion that the current native port implements it.
 
 Formal proof of procedure independence and hierarchical sufficiency beyond the stated basis remains OPEN.
+
+### Recovered source passage: 6. Procedure independence
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “6. Procedure independence”. Historical model; not reconciled or adopted by this recovery pass.*
+
+For downstream procedures P1 and P2 that are not constitutive of the target:
+
+```text
+GOAL_K(Y | P1) ~=_(goal,K) GOAL_K(Y | P2).
+```
+
+A material procedure-dependent change is GOAL_LEAKAGE unless new admitted evidence changes Y.
 
 ## 7. Algorithms and complexity
 
@@ -103,6 +255,54 @@ Complexity bounds for native candidate admission and reconciliation, including e
 7. Reconcile local and governing contracts. Changed upstream goals invalidate affected downstream analysis. The controller owns ascent and reentry; GOAL owns goal recovery.
 
 Take-5 full configured identity includes native semantics, wrapper, geometry, protected behaviours and lineage (N,W,G,P,L); its configured geometry D36_C is six scopes by six mode faces, not 36 distinct native GOAL operators. Its recurrence is HF002 under FULL_CONFIGURED_HF2_V1, with closure, reentry and protected transition requirements. The Reaserch directed source-scope by target-scope surface is distinct; the cross-repository integration is unqualified.
+
+### Recovered source passage: 8. Hierarchical recursion
+
+*Source: [GOAL_TYPED_CURRENT_003_2026-10-07.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_TYPED_CURRENT_003_2026-10-07.md), original section “8. Hierarchical recursion”. Historical model; not reconciled or adopted by this recovery pass.*
+
+At each represented level:
+
+```text
+TYPE_i
+-> GOAL_i^36
+-> ARCHITECT_i^36
+```
+
+The [GOAL–Architect meta-recursion contract](GOAL_ARCHITECT_META_RECURSION_CONTRACT_001_2026-10-02.yaml) governs controller-owned ascent, reconciliation and same-level pairing. No pair is valid without the same-level TypeReceipt.
+
+#### 8A. Typed nested-goal decomposition (branching extension)
+
+A goal hierarchy may branch into sibling subgoals recursively, not merely form one local-to-governing-anchor chain. The readable *nested box* view is restricted to separately typed GOAL_LIKE nodes or goal-bearing coordinates of decomposed COMPOSITEs. Constraints, evidence, optimizations, mechanisms, and control obligations remain typed attachments, not nested goal nodes by default.
+
+The primary decomposition relation is a rooted, acyclic tree (at most one primary parent per node). Lateral support, shared constraints, and dependencies are independent typed cross-links; position never supplies ontology.
+
+##### Parent-child checks
+
+Every primary child edge requires distinct recorded evaluations of:
+- FIT: child compatible with frozen parent identity and applicable constraints;
+- CONTRIBUTION: child has a warranted route to an identified parent requirement;
+- INHERITANCE: scoped parent/ancestor constraints remain protected.
+
+##### Sibling and composition checks
+
+Every parent with multiple or materially subordinate children requires:
+- COVERAGE of required parent dimensions, with explicit parent-retained obligations;
+- a warranted COMPOSITION rule (AND, OR, or specified formula) linking child outcomes to parent success;
+- SIBLING interaction review for collision and resource/assumption conflicts.
+
+For a parent p with child set C(p), let F_p be its declared composition rule over child outcomes, and let R_p denote the parent-retained requirements. A sufficient completion witness establishes that F_p together with R_p and applicable inherited constraints entails Succ_p on the admitted basis. AND/OR over child statuses is not itself such a witness. Child success does not imply parent completion; even all child success does not imply parent completion absent a verified sufficiency/composition argument. Do not synthesize child goals merely to fill levels. Mark unknown fit, contribution, coverage, or composition OPEN rather than certifying completion.
+
+##### Operational sources and authority
+
+Operational contract:
+[GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md](GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md)
+
+Structural runtime:
+[Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_nested_hierarchy.py](../../../../Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_nested_hierarchy.py) (checks topology, typing, and witness presence; does not prove semantic sufficiency).
+
+The existing single-chain [Shared Tool System/Controllers and Runtime/Runtime Implementations/Reaserch Runtime/runtime/goal_architect_meta_recursion.py](../../../../Shared%20Tool%20System/Controllers%20and%20Runtime/Runtime%20Implementations/Reaserch%20Runtime/runtime/goal_architect_meta_recursion.py) remains valid for a selected ancestor path. Branching reconciliation is an additional sibling-set check, not a replacement for same-level TypeReceipts or for the GOAL/Architect controller.
+
+This operational clarification cannot auto-mutate canonical goals. Any substantive parentage, wording, target, scope, constitutive, or success-condition change still follows [GOAL_CHANGE_POLICY.md](../../../../Research%20Operations/Repository%20Responsibilities/GOAL_CHANGE_POLICY.md).
 
 ## 9. Composition and dependencies
 

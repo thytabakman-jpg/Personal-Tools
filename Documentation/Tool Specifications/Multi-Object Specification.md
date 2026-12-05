@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.1 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -86,11 +86,197 @@ The recovered basis-relative two-role factorization is:
 MO_core^2 = <G_rel^MO, C_rel^MO>
 ```
 
+### Recovered source passage: Prior kernel candidate
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Prior kernel candidate”. Historical model; not reconciled or adopted by this recovery pass.*
+
+MO_core=
+<G_pair,
+ G_joint,
+ C_reconcile,
+ J_residual>.
+
+Open:
+1. pair synthesis independent factor?
+2. pair/joint separate factors or one arity-search family?
+3. residual judgment separate from reconciliation?
+4. flat vs interaction-aware coverage?
+5. modifier tests vs higher-order residual?
+
+<a id="round-1-pair-synthesis"></a>
+
+### Recovered source passage: Round 1 — Pair synthesis
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Round 1 — Pair synthesis”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Pair synthesis operates on the completed pair ledger to find common generators, shared dependencies, asymmetries, bridge objects and conflicts.
+
+This is not a third independent evidence route.
+It is a transformation over the lower-order relation result.
+
+When C_reconcile is typed as reconciliation/synthesis rather than mere equality comparison, pair synthesis is reconstructible as the lower-order synthesis phase of C_reconcile.
+
+Ablation witness:
+removing synthesis behavior loses cross-pair common structure.
+Representation witness:
+that behavior can remain inside C_reconcile without requiring a separate kernel coordinate.
+
+Disposition:
+PAIR_SYNTHESIS = CONFIGURED PHASE OF RECONCILIATION, not independent primitive factor.
+
+Material delta: YES.
+
+<a id="round-2-pair-and-joint-generators"></a>
+
+### Recovered source passage: Round 2 — Pair and joint generators
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Round 2 — Pair and joint generators”. Historical model; not reconciled or adopted by this recovery pass.*
+
+G_pair and G_joint differ by:
+- arity/support;
+- information barrier;
+- coverage obligation.
+
+They need not be different mathematical generator families.
+
+Define:
+
+G_rel(X;SupportClass,Isolation,GeneratorConfig).
+
+Required current configurations include:
+
+G_rel(X;PAIR,isolated,...)
+and
+G_rel(X;FULL_JOINT,isolated_from_pair_findings,...).
+
+The protected distinction remains in the configuration and execution barrier.
+
+Therefore:
+separate pair/joint ROUTES remain mandatory,
+but separate pair/joint GENERATOR PRIMITIVES are not required.
+
+Candidate compression:
+
+G_rel^MO =
+configured relation-generation family with mandatory pair and independent joint routes.
+
+Material delta: YES.
+
+<a id="round-3-residual-judgment"></a>
+
+### Recovered source passage: Candidate compressed kernel
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Candidate compressed kernel”. Historical model; not reconciled or adopted by this recovery pass.*
+
+MO_core^2 =
+<G_rel^MO,
+ C_rel^MO>.
+
+Where:
+
+G_rel^MO
+owns:
+- frozen-object relation generation;
+- mandatory isolated pair routes under current protocol;
+- independent full-joint route;
+- triggered intermediate-arity/view generation.
+
+C_rel^MO
+owns:
+- lower-order synthesis;
+- pair/joint reconciliation;
+- explicit reducibility/accounting challenge;
+- higher-order residual typing;
+- conflict/OPEN/incomparability preservation.
+
+Configured adequacy remains outside the semantic two-role kernel:
+
+MO_ConfiguredAdequacy =
+<GeneratorAdequacy,
+ RouteIsolation,
+ CoverageBasis,
+ ConsumptionAdequacy,
+ EndToEndTrace,
+ DCCState,
+ FTW/HF1/HF2 contracts>.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
 
 Reducibility requires a licensed composition witness; global minimality and universal all-pairs necessity remain OPEN.
+
+### Recovered source passage: Round 3 — Residual judgment
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Round 3 — Residual judgment”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Higher-order residual asks whether a joint relation is reconstructible from admitted lower-order relations under an explicit composition/accounting rule.
+
+Typed reconciliation already must return:
+CONVERGENT,
+PAIRWISE_ONLY,
+JOINT_ONLY,
+REFINEMENT,
+CONFLICT,
+OPEN
+and evaluate reducibility/composition where a higher-order claim is made.
+
+Therefore J_residual can be represented as a required judgment mode of C_reconcile:
+
+C_rel =
+TypedReconcile +
+ReducibilityChallenge.
+
+Ablating reducibility challenge from C_rel destroys the ability to distinguish genuinely higher-order structure from unreconstructed lower-order structure.
+
+But preserving that judgment inside C_rel preserves the protected behavior.
+
+Disposition:
+J_residual is load-bearing behavior but not a separate kernel factor.
+
+Material delta: YES.
+
+<a id="round-4-coverage"></a>
+
+### Recovered source passage: Round 5 — Gated modifier tests
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Round 5 — Gated modifier tests”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Direction,
+bridge orientation,
+hierarchy,
+order,
+representation,
+time/state,
+transfer neighborhood
+are higher-order modifiers/search views selected when result-sensitive.
+
+They enrich G_rel inputs or C_rel challenge modes.
+
+No evidence requires them as universal kernel coordinates.
+
+Material delta: ZERO.
+
+### Recovered source passage: Ablation
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Ablation”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Remove G_rel pair route:
+cannot establish lower-order relation basis or pair closure.
+
+Remove G_rel joint route:
+cannot discover joint-only structure independently.
+
+Remove route isolation:
+pair findings can contaminate the purported independent joint witness.
+
+Remove C_rel synthesis/reconciliation:
+cannot compare lower-order and joint structure.
+
+Remove C_rel reducibility challenge:
+JOINT_ONLY becomes observational difference rather than justified higher-order residual.
+
+All protected behavior therefore survives the two-role compression provided these internal obligations remain explicit.
 
 ## 7. Algorithms and complexity
 
@@ -109,6 +295,24 @@ Required unordered pair count is n(n-1)/2; this is a route-count bound, not a ti
 8. Reenter only on material semantic delta under the applicable configured contract; finite budget or zero yield is not proof of convergence/completeness.
 
 Configured Take-5 identity is N/W/G/P/L with D36_C (six scopes × six mode faces), FULL_CONFIGURED_HF2_V1, HF002, required wrapper, closure and reentry. Native arity/direction/view geometry remains distinct from configured coverage; universal all-pairs necessity is an unresolved theorem, but complete unordered pair coverage remains a current protocol requirement.
+
+### Recovered source passage: Round 4 — Coverage
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Round 4 — Coverage”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Flat pair enumeration, sparse/adaptive pair basis, intermediate arity, order expansion and view expansion concern the search/coverage policy over G_rel.
+
+They do not create a new semantic kernel role.
+
+Current protocol still protects all unordered pairs plus full joint route because sparse omission preservation has not been proved.
+
+Disposition:
+COVERAGE = CONFIGURED SEARCH OBLIGATION.
+Universal all-pairs necessity remains OPEN.
+
+Material delta: ZERO after typing.
+
+<a id="round-5-gated-modifier-tests"></a>
 
 ## 9. Composition and dependencies
 
@@ -129,6 +333,16 @@ Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate nati
 ## 12. Alternatives and open questions
 
 Design alternatives remain open to evidence-led comparison. Recover the ideal contract before selecting a new implementation. Evaluate simpler designs against the same protected behaviours, preserve distinct source contracts, and record real unresolved obligations rather than manufacturing completeness. The existing port is reference material, not an architectural constraint. See §11 for the current qualification boundary.
+
+### Recovered source passage: Remaining OPEN
+
+*Source: [MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md), original section “Remaining OPEN”. Historical model; not reconciled or adopted by this recovery pass.*
+
+- empirical/holdout test of the two-role representation against existing validation cases;
+- universal necessity of all-pairs enumeration;
+- generator-family adequacy;
+- minimality of G_rel/C_rel decomposition;
+- runtime implementation/current binding.
 
 ## 13. Sources and provenance
 

@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -30,6 +30,23 @@ Freeze the job/frame, gain dimensions and protections. Admit a successor only wi
 
 Inputs: non-empty frame identifier, baseline objective vector, explicit protection identifiers, and finite named candidates with frame, objective vector and protection verdicts (True/False/None). Coordinates are maximized; exact rational values are admitted. Output: accepted nondominated candidate IDs, all admissible strict gains, rejected candidates with reasons, unresolved candidates, and a basis-relative status. Evidence generation and semantic interpretation are host responsibilities.
 
+### Recovered source passage: State
+
+*Source: [RTC_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/RTC_FULL_MATH_001_2026-09-26.md), original section “State”. Historical model; not reconciled or adopted by this recovery pass.*
+
+RTCState
+=
+<ResultFrontier,SearchCoverage,ProtectionState,EvidenceBasis,OPEN,Frame>.
+
+### Recovered source passage: Transition records
+
+*Source: [RTC_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/RTC_FULL_MATH_001_2026-09-26.md), original section “Transition records”. Historical model; not reconciled or adopted by this recovery pass.*
+
+SuccessSignature records accepted successor, gain coordinate, protection status, frontier/search deltas,
+capability consequences and continuation basis.
+
+FailureSignature records failed candidate/generator, failure type, evidence basis, search-state delta and reselection consequences.
+
 ## 4. Mathematical foundations
 
 Let K be a frozen frame, x the baseline, q: X -> Q^d a vector of comparable gain measures, P the finite protected-obligation set, and v(y,p) in {true,false,unknown} the supplied evidence verdict. Higher objective values are preferable. This candidate uses Pareto order; it does not assume every historical improvement objective is reducible to this order.
@@ -37,6 +54,31 @@ Let K be a frozen frame, x the baseline, q: X -> Q^d a vector of comparable gain
 ## 5. Mathematical model
 
 Define y ≻ x iff q_i(y) >= q_i(x) for every i and q_j(y) > q_j(x) for some j. Admissible strict successors S_K(x) = {y: frame(y)=K, y≻x, and every p in P has v(y,p)=true}. Frontier_K(x)=ND(S_K(x)), where ND retains candidates not strictly dominated by any other admissible candidate. Missing relevant evidence produces OPEN, not a pass. The legacy RTC state additionally includes result frontier, search coverage, protection state, evidence basis, OPEN and frame. Its full adaptive recurrence freezes, localizes, generates, challenges, updates, recomputes and reselects after material change.
+
+### Recovered source passage: Native successor relation
+
+*Source: [RTC_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/RTC_FULL_MATH_001_2026-09-26.md), original section “Native successor relation”. Historical model; not reconciled or adopted by this recovery pass.*
+
+For state x and job/basis K, let Gen_K(x) be currently admitted candidate generators.
+
+Admissible strict successors:
+
+Succ_K(x)
+=
+{x' :
+ exists g in Gen_K(x),
+ x'=g(x),
+ Adm_K(x,x')=PASS,
+ Preserve_K(x,x')=PASS,
+ StrictGain_K(x,x')=PASS}.
+
+Return the nondominated frontier:
+
+Frontier_K(x)
+=
+ND_{succ_K}(Succ_K(x)).
+
+No total scalar order is assumed.
 
 ## 6. Mathematical justification
 

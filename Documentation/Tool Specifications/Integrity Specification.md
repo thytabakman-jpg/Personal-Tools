@@ -1,6 +1,6 @@
 # Integrity Specification
 
-Version: 1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.1 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -38,6 +38,78 @@ Let O be finite obligations, R admitted candidate routes, cover(r) subset O, ter
 
 Adeq(F) iff F is valid and union_{r in F} cover(r) contains O. Cert= inclusion-minimal adequate families. PASS if Cert is nonempty; FAIL if none exists and the route domain and relevant validity are complete; otherwise OPEN. Orphan_J(a) iff a is required and forward realization fails. Ghost_J(b) iff b is active and reverse grounding fails. Invocation asserts the relevant required/active status as host input. ReopenSet_J(x)={x} union D⁺(x), using supplied result-sensitive adjacency, for an established defect; potential dependents of unresolved support are likewise reported as candidates, not proven causal impacts.
 
+### Recovered source passage: State-relative support model
+
+*Source: [ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md), original section “State-relative support model”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Direction:
+
+d in {FORWARD_REALIZATION,REVERSE_GROUNDING}.
+
+Protected obligation set:
+
+Q_{J,t}(x,d).
+
+Admitted support routes:
+
+Routes_{J,K,t}(x,d).
+
+For route r:
+
+Sat(r) subseteq Q_{J,t}(x,d).
+
+Adequate support:
+
+AdeqSupport_{J,K,t}(x,d)
+
+iff
+
+exists F subseteq Routes_{J,K,t}(x,d)
+[
+ Compat_J(F)
+ and
+ union_{r in F} Sat(r)=Q_{J,t}(x,d)
+ and
+ TerminalValid_{J,K,t}(F)
+].
+
+Support certificates are the inclusion-minimal compatible adequate covers:
+
+SupportCert_{J,K,t}(x,d)
+=
+Min_subseteq
+{F : F witnesses AdeqSupport_{J,K,t}(x,d)}.
+
+### Recovered source passage: Status
+
+*Source: [ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md), original section “Status”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Status_{J,K,t}(x,d)
+=
+PASS
+when adequate support is witnessed;
+
+FAIL
+when absence of adequate support is certified relative to a licensed complete route/obligation domain;
+
+OPEN
+otherwise;
+
+CONFLICT
+when incompatible supported resolutions survive and J requires reconciliation.
+
+Then:
+
+Orphan_{J,K,t}(x)
+iff
+Required_{J,t}(x)
+and Status(x,FORWARD_REALIZATION)=FAIL.
+
+Ghost_{J,K,t}(x)
+iff
+Active_{J,t}(x)
+and Status(x,REVERSE_GROUNDING)=FAIL.
+
 ## 6. Mathematical justification
 
 Finite enumeration by ascending cardinality, excluding supersets of prior certificates, yields every inclusion-minimal adequate compatible family. Two routes can jointly cover obligations even when neither does alone. No adequate known family does not imply failure if an unknown route could matter or the domain is incomplete. Reachability computes the dependency cone relative to the admitted graph, not undiscovered edges.
@@ -49,6 +121,17 @@ Normalize and validate routes, reject unknown incompatibility IDs, enumerate com
 ## 8. Execution architecture
 
 Independent synchronous bounded directional invocation. The host freezes job, basis, time, obligation and route meaning, terminal validity, compatibility and result-sensitive edges. Invoke separately for each required or active object. Full support discovery, arbitrary compatibility, supported conflict and iterative re-entry are OPEN; no legacy closure or controller imported.
+
+### Recovered source passage: Reopen rule
+
+*Source: [ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/ORPHAN_GHOST_FULL_MATH_001_2026-09-26.md), original section “Reopen rule”. Historical model; not reconciled or adopted by this recovery pass.*
+
+Reopen_J(x,delta)
+
+iff delta invalidates every surviving adequate certificate for x
+or changes Q, compatibility, authority, correspondence or admitted route basis in a result-sensitive way.
+
+Dependent results are recomputed through the result-sensitive dependency cone.
 
 ## 9. Composition and dependencies
 
