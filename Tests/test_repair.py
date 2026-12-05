@@ -1,4 +1,7 @@
 import unittest
+from dataclasses import replace
+from itertools import product
+from Tools.repair import TextEdit, make_text_patch, rehydrate_text_patch
 from Tools.repair import run_repair
 
 
@@ -30,3 +33,60 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(r['accepted'], ('a',))
         self.assertEqual(r['assessments']['a']['checks']['b'][0], 'FAIL')
         self.assertEqual(run_repair('', {'a': 'a'}, checks, ['a'])['accepted'], ())
+
+
+class RepairTextPatchTests(unittest.TestCase):
+    def test_unicode_insert_delete_and_inverse(self):
+        original = "🌱abc"
+        patch = make_text_patch(original, [TextEdit(4, "", "!"), TextEdit(0, "🌱", "")])
+        candidate, inverse = rehydrate_text_patch(original, patch)
+        self.assertEqual(candidate, "abc!")
+        self.assertEqual(rehydrate_text_patch(candidate, inverse), (original, patch))
+        self.assertEqual(original, "🌱abc")
+
+    def test_stale_and_wrong_snapshots_and_spans_are_rejected(self):
+        original = "abc"
+        patch = make_text_patch(original, [TextEdit(1, "b", "B")])
+        with self.assertRaisesRegex(ValueError, "STALE_BASE"):
+            rehydrate_text_patch("xbc", patch)
+        with self.assertRaisesRegex(ValueError, "TARGET_MISMATCH"):
+            rehydrate_text_patch(original, replace(patch, after_sha256=patch.before_sha256))
+        with self.assertRaisesRegex(ValueError, "SOURCE_SPAN_MISMATCH"):
+            make_text_patch(original, [TextEdit(1, "B", "d")])
+        with self.assertRaisesRegex(ValueError, "SPANS_NOT_SEPARATED"):
+            make_text_patch(original, [TextEdit(0, "ab", "A"), TextEdit(1, "b", "B")])
+        with self.assertRaisesRegex(ValueError, "SPANS_NOT_SEPARATED"):
+            make_text_patch(original, [TextEdit(0, "a", "A"), TextEdit(1, "", "!")])
+
+    def test_exact_patch_still_requires_nonregression(self):
+        original = "keep;wrong"
+        patch = make_text_patch(original, [TextEdit(0, "keep;wrong", "right")])
+        candidate, _ = rehydrate_text_patch(original, patch)
+        result = run_repair(original, {"local": candidate},
+                            {"fixed": lambda text: "right" in text,
+                             "protected": lambda text: "keep" in text},
+                            protections=("protected",))
+        self.assertEqual(result["assessments"]["local"]["status"], "REJECTED")
+        self.assertEqual(result["accepted"], ())
+
+    def test_round_trips_match_descending_splice_reference(self):
+        original = "abcdefg"
+        options = ("unchanged", "insert", "delete", "replace")
+        for modes in product(options, repeat=3):
+            edits = []
+            for i, mode in zip((0, 3, 6), modes):
+                if mode == "insert":
+                    edits.append(TextEdit(i, "", "🧪!"))
+                elif mode == "delete":
+                    edits.append(TextEdit(i, original[i], ""))
+                elif mode == "replace":
+                    edits.append(TextEdit(i, original[i], "XY"))
+            if not edits:
+                continue
+            expected = original
+            for e in reversed(edits):
+                expected = expected[:e.start] + e.new + expected[e.start + len(e.old):]
+            patch = make_text_patch(original, reversed(edits))
+            candidate, inverse = rehydrate_text_patch(original, patch)
+            self.assertEqual(candidate, expected, modes)
+            self.assertEqual(rehydrate_text_patch(candidate, inverse), (original, patch), modes)

@@ -1,14 +1,14 @@
 # Executable responsibility map (logical sections; source order may differ):
 # 1. Identity: module docstring and governing specification
-# 2. Imports: standard library Mapping
+# 2. Imports: standard library Mapping, dataclasses and hashlib
 # 3. Configuration: explicit requirements and protections
-# 4. Types: text candidates, predicate mappings and result records
+# 4. Types: text patches, text candidates, predicate mappings and result records
 # 5. Admission: _checks and run_repair input validation
 # 6. Primitives: _evaluate tri-state predicate execution
 # 7. Algorithms: defect, regression, protection and gain comparison
 # 8. Orchestration: run_repair
 # 9. Result: baseline checks, candidate assessments and scoped dispositions
-# 10. Public interface: run_repair
+# 10. Public interfaces: make_text_patch, rehydrate_text_patch, run_repair
 
 """Bounded candidate repair evaluation; see Repair Specification §§3–8.
 
@@ -16,6 +16,84 @@ Checks execute on immutable text. The host owns their semantics and coverage,
 proposes candidates and authorizes any external mutation. No automatic edits.
 """
 from collections.abc import Mapping
+from dataclasses import dataclass
+from hashlib import sha256
+
+
+@dataclass(frozen=True)
+class TextEdit:
+    start: int
+    old: str
+    new: str
+
+
+@dataclass(frozen=True)
+class TextPatch:
+    before_sha256: str
+    after_sha256: str
+    edits: tuple[TextEdit, ...]
+
+
+def _text_digest(text):
+    if type(text) is not str:
+        raise ValueError("REPAIR_PATCH_TEXT_REQUIRED")
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def _edits(edits):
+    rows = tuple(edits)
+    if not rows or any(
+        type(edit) is not TextEdit or type(edit.start) is not int or edit.start < 0
+        or type(edit.old) is not str or type(edit.new) is not str or edit.old == edit.new
+        for edit in rows
+    ):
+        raise ValueError("REPAIR_PATCH_INVALID_EDITS")
+    return tuple(sorted(rows, key=lambda edit: edit.start))
+
+
+def _apply_text_edits(original, edits):
+    before_cursor = after_cursor = 0
+    pieces, inverse = [], []
+    for edit in edits:
+        end = edit.start + len(edit.old)
+        if end > len(original) or original[edit.start:end] != edit.old:
+            raise ValueError("REPAIR_PATCH_SOURCE_SPAN_MISMATCH")
+        # A nonempty unchanged gap between edits preserves an unambiguous
+        # order when several old or new segments have zero length.
+        if inverse and edit.start <= before_cursor:
+            raise ValueError("REPAIR_PATCH_SPANS_NOT_SEPARATED")
+        unchanged = original[before_cursor:edit.start]
+        after_cursor += len(unchanged)
+        pieces.extend((unchanged, edit.new))
+        inverse.append(TextEdit(after_cursor, edit.new, edit.old))
+        after_cursor += len(edit.new)
+        before_cursor = end
+    pieces.append(original[before_cursor:])
+    return "".join(pieces), tuple(inverse)
+
+
+def make_text_patch(original, edits):
+    """Freeze proposed exact edits against a Unicode text snapshot."""
+    before = _text_digest(original)
+    admitted = _edits(edits)
+    candidate, _ = _apply_text_edits(original, admitted)
+    return TextPatch(before, _text_digest(candidate), admitted)
+
+
+def rehydrate_text_patch(original, patch):
+    """Purely return the exact proposed text and its inverse patch.
+
+    No file write, defect inference, permission or predicate verification is
+    implied by successful reconstruction.
+    """
+    if type(patch) is not TextPatch or type(patch.edits) is not tuple:
+        raise ValueError("REPAIR_PATCH_REQUIRED")
+    if _text_digest(original) != patch.before_sha256:
+        raise ValueError("REPAIR_PATCH_STALE_BASE")
+    candidate, inverse = _apply_text_edits(original, _edits(patch.edits))
+    if _text_digest(candidate) != patch.after_sha256:
+        raise ValueError("REPAIR_PATCH_TARGET_MISMATCH")
+    return candidate, TextPatch(patch.after_sha256, patch.before_sha256, inverse)
 
 
 def _checks(rows):
