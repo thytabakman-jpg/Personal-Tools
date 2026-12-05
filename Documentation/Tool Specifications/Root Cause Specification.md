@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.2 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.3 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -38,6 +38,15 @@ smallest stable upstream generator g such that:
 
 Rootness is therefore claim-relative and recurrence-relative.
 
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Purpose
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Purpose”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+A diagnosis is not a problem list, a root-cause slogan, a repair proposal, or a post-hoc
+explanation. It is a typed, evidence-bounded model of an observed failure that distinguishes
+what happened, where it happened, what generated it, what merely enabled it, and what evidence
+would discriminate live rivals.
+
 ## 2. Success conditions and invariants
 
 Freeze the failure, contrast, recurrence and observation boundary. Keep rejected and live rival hypotheses, distinguish survival from causation and repair efficacy from attribution, preserve unknowns and require a declared root criterion. Never promote a unique root while an undiscriminated live rival or incomplete hypothesis domain remains. Reopen on contradictory post-repair observations.
@@ -73,6 +82,43 @@ Close_RC,K(R_t)=PASS iff:
 7. resource exhaustion is not being mislabeled as closure.
 
 Otherwise return OPEN/BLOCKED/CONFLICT/RETURN_REENTER/RESOURCE_STOP as appropriate.
+
+### Recovered historical model: DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26 — 6. Closure
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26.md), “6. Closure”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Close_K(Z_t)=PASS only relative to declared hypothesis/model coverage, causal semantics, contrast,
+root criterion, admitted continuation basis and blocked/open tests.
+
+Global causal completeness is not claimed.
+
+DefinitionClosed(Diagnosis/RootCause)=PASS.
+
+The former red general rho leaf is resolved by correct parameterization.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Anti-patterns
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Anti-patterns”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+- naming a pattern as a root cause without a causal mechanism;
+- compressing multiple failures because they share vocabulary;
+- declaring "external" because internal evidence is absent;
+- treating missing logs as evidence of where execution failed;
+- diagnosing from repository architecture when the symptom is connector latency;
+- using a repair proposal as evidence for the diagnosis that motivated it;
+- declaring diagnosis complete because a control file or validator now exists;
+- treating recurrence after repair only as a new defect rather than evidence against the prior diagnosis;
+- allowing a diagnostic protocol to mutate the target it is diagnosing;
+- assuming that two different instructions conflict without checking scope and precedence, or that an established conflict caused the observed failure without a discriminating test.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Closure rule
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Closure rule”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Diagnostic closure is relative to the frozen failure, recurrence class, observation boundary,
+evidence basis, and rival set. Global causal completeness is never inferred from finite search.
+A material new observation, recurrence after licensed repair, failed selective intervention, or
+new rival reopens diagnosis.
 
 ## 3. Inputs, outputs and state
 
@@ -138,6 +184,93 @@ OWNERSHIP_CONFIGURATION
 REPRESENTATION_TRANSITION
 ROOT_GENERATOR.
 
+### Recovered historical model: DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26 — 1. State
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26.md), “1. State”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Let
+
+Z_t
+=
+<H_t,M_t,E_t,I_t,F,Fbar,rho,Roles_t,Phi_t,N_t,B_t>
+
+where:
+
+H_t = live hypotheses;
+M_t = live causal-model family;
+E_t = evidence;
+I_t = admissible tests/interventions;
+F = explanandum;
+Fbar = contrast;
+rho = explicit root criterion;
+Roles_t = typed causal/repair roles;
+Phi_t = set-valued causal/root output;
+N_t = continuation-relevant negative/search memory;
+B_t = OPEN/BLOCKED/CONFLICT boundary state.
+
+### Recovered historical model: DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26 — 4. Determinacy output
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26.md), “4. Determinacy output”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Phi_t
+=
+<Root_{rho,K}(Z_t),DetState_t>
+
+where
+
+DetState_t
+in
+{UNIQUE,SET_VALUED,UNDERDETERMINED,OPEN,BLOCKED}.
+
+Set-valued output is a successful mathematical result, not algorithmic failure.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Diagnostic object
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Diagnostic object”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+For target failure F under observation boundary O and evidence E, a diagnosis packet is:
+
+D = <F, O, E, L, M, R, X, T, C>
+
+F = exact observed failure and reproduction condition.
+O = observation boundary: what can and cannot currently be observed.
+E = evidence, with source and time/baseline identity.
+L = failure localization across layers/interfaces.
+M = mechanism or causal path sufficient to generate F.
+R = live rival diagnoses.
+X = discriminators: observations/tests whose outcomes differ across rivals.
+T = intervention test: what change would be expected to alter F under each rival.
+C = confidence/closure state, explicitly relative to O and E.
+
+A root cause is admitted only when removing or changing the proposed generator is expected to
+remove the failure across the declared recurrence class and materially stronger live rivals
+have been discriminated against. "Common description" and "upstream location" are not enough.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Required diagnosis packet
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Required diagnosis packet”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Every consequential diagnosis records:
+- diagnosis_id
+- frozen_failure
+- baseline_or_time_window
+- observation_boundary
+- evidence_ledger
+- layer_map
+- recurrence_class
+- candidate_mechanisms
+- discriminators
+- tests_run
+- counterfactual_challenge
+- intervention_probe
+- surviving_rivals
+- instruction_conflict_check (sources, applicability, precedence, activation, contradiction status, causal discriminator)
+- disposition
+- confidence_basis
+- open_coordinates
+- repair_target_if_licensed
+- reopen_conditions
+
 ## 4. Mathematical foundations
 
 Let K denote the diagnostic frame and H a finite declared rival set. E is a mapping from evidence coordinates to observed values. Each h has a partial prediction map p_h; causal and root-criterion evidence are separate three-valued verdicts. Prediction equality is exact for the supplied values; probabilistic and causal models require richer contracts.
@@ -168,6 +301,23 @@ or
 changes the protected result.
 
 Therefore the root criterion is native semantics, not presentation wording.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Required distinctions
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Required distinctions”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+1. symptom: directly observed undesired behavior;
+2. failure: a frozen symptom plus conditions/baseline sufficient to identify the event;
+3. proximate mechanism: immediate process producing the failure;
+4. enabling condition: necessary/relevant condition that does not itself generate the failure;
+5. contributing factor: changes likelihood/cost/severity without being sufficient;
+6. root generator: smallest supported causal mechanism explaining the declared recurrence class;
+7. observability gap: missing evidence that prevents discrimination;
+8. control gap: a required control is absent or bypassable;
+9. repair target: the intervention point selected after diagnosis;
+10. external blocker: required evidence/action lies outside current authority/tool boundary.
+
+These types are not interchangeable.
 
 ## 5. Mathematical model
 
@@ -273,6 +423,57 @@ FullMath(Diagnosis)=\langle N_D,W_D,G_D,P_D,L_D\rangle
 
 **Return to Generation 001.**
 
+### Recovered historical model: DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26 — 2. Survivor and causal relations
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26.md), “2. Survivor and causal relations”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Fixed-frame survivor set:
+
+Surv_K(E)
+=
+{h in H_t : Comp_K(h,E)}.
+
+Causal support is distinct:
+
+Caus_K(Z_t)
+=
+{c :
+ exists M in M_t
+ such that
+ SupportedCause_K(c;F,Fbar,M,E_t,I_t)
+}.
+
+Compatibility or repair efficacy does not imply membership in Caus_K.
+
+### Recovered historical model: DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26 — 3. Root criterion is an input, not a missing universal operator
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/DIAGNOSIS_ROOT_CAUSE_FULL_MATH_001_2026-09-26.md), “3. Root criterion is an input, not a missing universal operator”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+Type the root criterion as a set-valued selector:
+
+rho_K
+:
+P(CausalCandidate)
+->
+P(CausalCandidate)
+
+with
+
+rho_K(C) subseteq C.
+
+Then
+
+Root_{rho,K}(Z_t)
+=
+rho_K(Caus_K(Z_t)).
+
+Different lawful rho values can encode earliest ancestor, deepest mechanism, minimal sufficient causal set,
+policy-relevant source, manipulable upstream factor, or another explicitly declared root criterion.
+
+No universal rho is required.
+
+When rho does not discriminate all surviving candidates, the result is set-valued.
+
 ## 6. Mathematical justification
 
 Contradiction elimination is sound relative to correct deterministic predictions and evidence. A missing prediction does not falsify a hypothesis. Observational agreement alone does not establish causal attribution; verdicts from intervention/counterfactual evidence and an explicit root criterion are independent inputs. The implementation cannot certify those inputs' truth. Post-repair disconfirmation changes the evidence frame and requires recomputation.
@@ -292,6 +493,77 @@ attacks the candidate with a smaller-generator challenge.
 
 Local closure requires that no currently admitted rival strictly dominates the candidate
 after this reapplication.
+
+### Recovered historical model: DIAGNOSIS_PROTOCOL — Protocol
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/PD/protocol/DIAGNOSIS_PROTOCOL.md), “Protocol”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+#### D0 Freeze the diagnostic question
+Record exact failure, affected object, baseline/time window, recurrence class, success condition,
+authority, and protected results. Do not begin with "what is the root cause?"
+
+#### D1 Reproduce or establish the observation
+Seek a direct reproduction. When reproduction is unavailable, freeze the strongest observation
+and mark REPRODUCTION_OPEN. Separate user-perceived behavior from instrumented behavior.
+
+#### D2 Build the evidence ledger
+For every datum record source, observation layer, timestamp/baseline, direct vs inferred status,
+and which diagnoses it supports or contradicts. Missing telemetry is evidence about observability,
+not evidence for an external cause.
+
+#### D3 Localize before explaining
+Map the path from initiating event to failure across host, connector, API/service, repository,
+workflow/runtime, specialized control, generated state, and user-visible result. Mark the earliest
+observed divergence and the last known-correct state. Do not collapse layers.
+
+**Optional bounded prior-case lookup after D0–D3:** If a repeated failure, former intervention or comparable historical mechanism is relevant, query the [Root Cause research knowledge](../../../Tool%20and%20System%20Research/ImprovementCore/research/consolidations/ROOT_CAUSE_ROLLING_DISCOVERY_KNOWLEDGE.md) by the **independently observed** failure signature. Retrieve original evidence, conditions, failed approaches, rivals, tests, counterexamples, negative routes and OPEN statuses; retain source revision/access, and do not treat a matching historical report as a D4 diagnosis or bypass D5–D8 discrimination. An unavailable original (including private G11/G12), stale case or no match remains typed as such. This is an evidence input to the **current** Diagnosis authority, not a parallel causal decision engine.
+
+#### D4 Generate rival mechanisms
+Produce at least three materially distinct rivals when evidence permits, including:
+- local/internal mechanism;
+- interface/interaction mechanism;
+- external/substrate mechanism;
+plus a representation-error rival when the current decomposition itself can be wrong.
+Do not privilege the previous diagnosis.
+
+Mandatory instruction-conflict rival: inspect applicable instructions, protocols, configuration, state selectors, routing rules, and executable consumers for incompatible obligations, competing authority claims, stale or duplicated controls, and mutually impossible completion conditions. Trace each candidate conflict to its exact source, applicability, precedence, activation path, and observed behavior. Distinguish an actual jointly active contradiction from a merely apparent conflict resolved by scope or precedence. Record `NO_CONFLICT_EVIDENCED`, `CONFLICT_CANDIDATE`, `CONFLICT_CONFIRMED`, or `CONFLICT_CHECK_BLOCKED`, with evidence; absence of access is not a negative finding. A confirmed contradiction is a root generator only after D5–D8 causal discrimination, not by its existence alone.
+
+#### D5 Derive discriminators
+For each rival state at least one observation/test that would be expected to differ from another
+live rival. For instruction-conflict candidates, test both competing directives against the same frozen input and actual authority/consumer path; use a selective precedence or removal probe where safely authorized, and check whether the original failure disappears without breaking protected behavior. Prefer tests with high information gain and low mutation risk. A diagnosis without a
+discriminator remains a hypothesis.
+
+#### D6 Run bounded discrimination
+Execute available non-destructive tests first. Update rivals by evidence. Preserve multiple live
+rivals when evidence does not select among them. Do not convert tool unavailability into causal
+certainty.
+
+#### D7 Causal and counterfactual challenge
+Ask:
+- Would this mechanism generate the exact failure?
+- Does it explain recurrence and non-failures?
+- What would happen if the proposed cause were removed while other conditions remained?
+- Can a downstream symptom masquerade as the cause?
+- Is the mechanism merely a restatement of the failure?
+Use A03, A06, A09, A11, A12, A13 and Multi-Object Connector where material.
+
+#### D8 Intervention probe
+Before broad repair, prefer a reversible intervention whose expected result differs across rivals.
+A successful repair can support a diagnosis only when the intervention is selective enough to
+discriminate mechanisms. "Changed something and failure disappeared" is insufficient by itself.
+
+#### D9 Diagnose, then plan
+Emit one of:
+- DIAGNOSED: mechanism sufficiently discriminated for the declared scope;
+- PLURAL_DIAGNOSIS: multiple mechanisms jointly supported;
+- DIAGNOSIS_OPEN: rivals remain;
+- OBSERVABILITY_BLOCKED: decisive discriminator unavailable;
+- NOT_REPRODUCED: current evidence does not establish the failure.
+Only after this disposition select a repair target.
+
+#### D10 Post-repair falsification
+Reproduce the original failure test, test protected non-failures, and rerun the strongest rival.
+Repair success does not retroactively prove the original diagnosis. New evidence can reopen D0-D9.
 
 ## 8. Execution architecture
 
