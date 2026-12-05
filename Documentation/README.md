@@ -23,6 +23,8 @@ Select by the judgment or result needed, not by a prescribed sequence. A tool ma
 | [PD/PDAudit](Tool%20Specifications/PD%20Specification.md) | Recover result equivalence classes and distinguishing supports; audit scoped coverage | Not universal mathematical verification; research-programme versus standalone-tool identity remains open |
 | [Core](Core.md) | Own admitted common operations and contracts | Not an independent reasoning tool, router or default dependency |
 
+For proposed tool identities and unresolved overlaps, consult the [responsibility map](Knowledge%20Web.md#9-tool-responsibility-map-and-candidate-dispositions). Maintain it using the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh); candidate rows do not change the current tool inventory.
+
 ## Optional controller
 
 [ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. [Implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py) are in source. The bounded candidate passed 90 tests in the ordinary Python runtime; full historical and semantic qualification, automatic host integration and independent fresh-chat invocation remain OPEN. Portable v1.7 is verified in persistent Library retrieval.

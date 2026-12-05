@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.8 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.9 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -232,3 +232,49 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
 Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. Expansion evidence: three new specifications, three standard-library-only modules and three test modules; historical initial test execution was not recorded. The 28-test receipt is historical. The v1.4 scoped runtime receipt reports 74 passing tests; v1.5 includes Name and verifies 84/84 tests after persistent retrieval; see the [current status](README.md#current-status). This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+
+## 9. Tool responsibility map and candidate dispositions
+
+This is a derived navigation and design projection, not a second governing specification or a fixed repertoire. Current ownership is linked to the authoritative [selection map](README.md#tool-selection-and-boundaries) and individual specifications. Proposed names, integrations and placements below are OPEN: they are hypotheses for comparison, not admissions, renames, deletions, job changes or claims of executable availability. A tool may perform many integrated operations for one governing job. Classify by the job and output, not by whether the implementation writes to disk. Generating a candidate transformation and committing a mutation are different responsibilities; external mutation requires separate authority.
+
+| Classification | Current admitted or maintained identity | Governing job / protected obligation | Boundary |
+|---|---|---|---|
+| Information | Goal | Recover the intended target and satisfaction contract; preserve ambiguity and evidence. | No method selection or achievement certification. |
+| Information | Architect | Evaluate organization relative to a job; preserve job and structural obligations in alternatives. | No causal conclusion or mutation authorization. |
+| Information | Root Cause | Discriminate causal generators of failure; retain unsupported alternatives. | No repair execution. |
+| Information | Integrity | Assess required realization and reverse grounding; retain OPEN support. | No automatic correction or proof from links. |
+| Information | Multi-Object | Recover pairwise and higher-order interactions on a declared basis; preserve independent routes. | No source mutation; current scope at least three objects. |
+| Information | PD/PDAudit (deferred) | Evaluate result sensitivity and scoped coverage. | No universal coverage inference; excluded from current portable scope. |
+| Information | Show Me The Math | Discover, formalize and verify mathematical structures. | Target owns domain mathematics; verification is evidence-relative. |
+| Information | Raise the Ceiling | Evaluate strict same-job gain and nondominated candidates. | No mandatory outer optimization or mutation. |
+| Transformation candidate | Repair | Produce a verified correction preserving obligations. | No unrestricted optimization; external mutation separately authorized. |
+| Transformation candidate | Consolidate | Reduce redundancy and synthesize complementary material without loss. | No deletion of distinct protected content or truth certification. |
+| Transformation candidate | Name | Select an identity-first label under declared constraints. | Native result is a name recommendation, not a rename operation. |
+| Control (separate) | ICC | Coordinate host-admitted capabilities toward verified goal obligations. | Optional; no fixed repertoire, specialized semantic ownership or unauthorized writes. |
+
+The following candidates are retained from the cross-repository inventory and preliminary architecture discussion. Their source contracts govern historical meaning; candidate destinations are not yet authoritative. Resolve overlap at the level of obligations, inputs, outputs and success conditions before deciding whether an independent tool, integrated operation, Core contract, external utility or workflow is appropriate.
+
+| Candidate label / source | Proposed job and obligations | Boundary / disposition to investigate |
+|---|---|---|
+| Connect / Multi-Object | Discover supported relations and irreducible joint effects. | Possible rename of existing Multi-Object; preserve its current scope unless separately changed. |
+| Differentiate / PD, PDAudit | Identify result-changing distinctions and audit coverage. | Possible rename; PD research versus tool and portable exclusion remain OPEN. |
+| Discriminate / Discriminator | Filter rival possibilities against explicit evidence/predicate; preserve plural and empty results. | Compare general predicate operation against specialized diagnostic and selection obligations. |
+| Observe / GDOS | Capture independent observations on a frozen target before intervention. | Bias Perturbation tests irrelevant variations against result invariance; distinct job may warrant independent placement, not automatic absorption. |
+| Currentness / CurrentnessAudit | Resolve identity and determine staleness, updates and affected consumers. | Distinct from repair; compare shared lineage/currentness contracts. |
+| Question / QuestionWorthAsking | Identify valuable unresolved questions with evidence and cost constraints. | No forced single winner or automatic inquiry execution. |
+| Search / Repository Search, Discovery | Locate relevant information and record coverage, provenance and unresolved scope. | Repository access/indexing separate from semantic discovery; compare general and external utilities. |
+| Compile / RecursiveCompiler | Assemble or validate hierarchical products with local/global closure distinguished. | Historical implementation validates closure, not necessarily assembly; compare against Consolidate and Repair before expansion. |
+| Reconcile / Reconciler | Integrate admitted results with conflicts and revisions explicit. | Compare Multi-Object reconciliation and Consolidate synthesis; no automatic external mutation. |
+| Prose / Prose | Assess prose against protected meaning and reader-facing constraints. | Historical tool is an evaluator; rewriting is an unapproved expanded job, not existing functionality. |
+| Transfer / TRC and transfer research | Recover candidate transfer obligations, source/destination relations and provenance. | Meaning and ownership of TRC require lineage review; no inferred equivalence to TransferCore or automatic move. |
+| File Sorter / Folder Refinery | Organize file locations with preservation, collision and authority safeguards. | External application; compare portable reasoning reuse without mandating external execution. |
+| Project Manager | Maintain evidenced project state, frontier and safe handoffs. | Historical native run is observer-only; actual state mutation requires independent authority. |
+| MTA, MT, LambdaMath | Recover structural models, transformation/semantic contracts and entry-state candidates respectively. | Compare Architect, Goal and SMTM; preserve distinct historical jobs until equivalence is established. |
+| Solution to My Problem | Evaluate candidate solutions against actual problem and protected effects. | Compare Repair and Raise the Ceiling; do not reduce general problem solving to defect correction without evidence. |
+| Historical Reconstruction, ProofCore | Compare predecessor behavior and evaluate claim-relative reconstruction obligations. | Historical reconstruction and ProofCore proof obligations may differ from mathematical formalization or regression verification; ProofCore not runtime-promoted. |
+| Capability Foundry, ASSERT, Semantic Resolution Pipeline | Generate capability proposals, verify compound results, or compose semantic resolution stages. | Compare specialized tools, workflow and ICC; no self-authorization or compulsory composition. |
+| Desired Jane, learning operators, C01–C49 | Recover user requirements, learning and atomic capability contracts. | Individual disposition OPEN; no assumption that every registered capability is an independent tool or already recovered. |
+
+Historical evidence: [Take-5 configured registry](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/tool_run_registry.py), [Take-5 recovery ledger](https://github.com/thytabakman-jpg/Take-5/blob/main/FUNCTIONALITY_RECOVERY_LEDGER.md), [legacy transfer staging](https://github.com/thytabakman-jpg/Reaserch/blob/main/Tool%20Research%20Transfer%20v1.md), [Take-2 search interface](https://github.com/thytabakman-jpg/Take-2/blob/main/SEARCH_INTERFACE.md). Source inventory is a bounded candidate collection, not an exhaustive semantic census. No candidate additions, removals, renames or integrations are authorized by this map.
+
+Refresh this projection only when a material ownership, job, scope, status or boundary changes; use the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh). Unaffected rows remain untouched. No runtime code reads this map as a prerequisite.

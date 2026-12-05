@@ -43,6 +43,8 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 4. Use the appropriate scoped suite in ordinary Python. Python 3.10+ is the initial target; predecessor SMTM defaults to 3.12+, and cross-version compatibility remains open. Validate representative real tasks and failure cases; do not bypass configured gates or invent evidence.
 5. Distribute only verified runtime versions via the procedure below. Keep external file access in a separately authorized service. No external execution workflows are introduced.
 
+Every material repository change invokes the [change-triggered system refresh](Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [responsibility map](Documentation/Knowledge%20Web.md#9-tool-responsibility-map-and-candidate-dispositions) is a derived architectural index, not a runtime prerequisite or fixed tool list.
+
 ## Status
 
 Eleven tool families have source implementations; ten are in the portable scope. Name is included in the verified persistent portable release. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
