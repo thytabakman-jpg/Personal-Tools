@@ -1508,6 +1508,16 @@ A local finding r on target x is not root-goal progress merely because x has bec
 
 Historical research provenance: [capability 1](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-1), [capability 2](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-2). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
 
+<a id="reconciled-nested-goal-validator-residuals"></a>
+
+### Reconciled nested goal validator residuals
+
+The predecessor nested hierarchy validator checks one rooted parent tree, subject-bound GOAL_LIKE or COMPOSITE_DECOMPOSED typing receipts, one child-fit/contribution/inheritance receipt per edge, one composition/sibling receipt per internal parent, AND/OR/FORMULA/OPEN composition, retained dimensions and typed cross-links. A declared PASS requires a nonempty witness; OPEN composition cannot PASS, and each OR alternative independently needs a witness and full parent coverage. Unresolved descendant statuses propagate bottom-up; change impact projects ancestors, descendants and incident typed lateral links without authorizing changes. Declared success is pending semantic review, not proof of entailment.
+
+Current audit_parent_coverage generalizes conjunctive groups inside alternate routes and checks every route independently; retain it rather than regress to the predecessor's single-child OR model. Architect already checks declared rooted topology and propagates unresolved review coverage. Residual research: bind same-node typing and exact edge/internal-parent receipt inventories; distinguish fit, contribution, inheritance and sibling compatibility; verify typed formula and route witnesses, cross-link kinds and conservative change-impact propagation. Negative fixtures include unbound or control-like typing, unwitnessed PASS, omitted/duplicated edge or composition receipts, missing OR witnesses and OPEN mode marked PASS. Preserve original tests as predecessor evidence, not tests executed against the new implementation. A combined validator is conditional on actual job needs; no mandatory tool or controller.
+
+Recovery provenance: [transfer-047](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#transfer-047), [transfer-049](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#transfer-049). Exact original legacy sources remain unchanged and were verified against staged snapshots. The comparison is specification-level and source-level, not a native historical-equivalence test.
+
 ## 13. Sources and provenance
 
 - [Take-5 native GOAL](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/goal.py)
