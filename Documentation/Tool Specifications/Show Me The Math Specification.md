@@ -1,6 +1,6 @@
 # Show Me The Math Specification
 
-Version: 4.5 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.6 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -331,6 +331,19 @@ The inverse problem and its correctness predicate can be defined mathematically 
 
 Do not infer that discovery, reasoning or other existing tool behaviours are intrinsically nonmathematical. Mathematical specification, decidability, practical computability, available evidence and successful execution are separate questions. Use bounded search, decidable fragments, sound proof checking, or partial verification with OPEN results where appropriate. Grammar expansion, invention of a new representation, recovery of an unstated target goal and semantic interpretation remain distinct research tasks; the finite elimination theorem cannot certify them.
 
+### 6.4 Self-application: discriminating the four-region predicate
+
+The ideal full-portability predicate in §5.3 is a conjunction, not an independently established decision procedure. To test its Boolean structure independently of the truth of any region membership, index the four regions by I = {0,1,2,3} in the order Δ, Ω, Φ, Ξ. Encode a hypothetical membership vector by x = Σ(i∈I) 2^i b_i, with b_i in {0,1}. The finite hypothesis language is the 16 sub-conjunctions indexed by subsets A of I (bit mask a):
+
+    g_a(x) = 1 if (x & a) = a, and 0 otherwise.
+    f(x) = 1 if x = 15, and 0 otherwise.
+
+This is a new derived finite discrimination problem, not a recovered historical definition or a proof of the actual region memberships. The target f agrees with g_15 on all 16 contexts. For each i, the single-missing-region context x_i = 15 - 2^i gives g_a(x_i)=0 exactly when i belongs to A. Consequently the four negative controls {7,11,13,14} identify the full conjunction uniquely in this language. Each is necessary: omitting x_i leaves the conjunction of I without i indistinguishable from the full conjunction at every other context. The all-positive context 15 discriminates no candidate. More generally, for an arbitrary Boolean function on four inputs, omitting any one context leaves an alternative differing only there; four controls do not establish equivalence over that larger language.
+
+For partial evidence H, distinguish candidate identification (|V|=1, conditional on the declared candidate language and sound evidence) from full-domain verification (all contexts observed, or a sound proof with an adequately established basis). The current finite verifier deliberately returns OPEN with a singleton surviving set when domain observations are missing. This is not a contradiction. A proof that the conjunction is correct as a Boolean function cannot discharge any of the four membership obligations for an actual target. In particular, self-application must not use the tool's own declaration of correctness as a witness for its correctness.
+
+For the minimax calculation, the size of the positive bucket at context x is 2^popcount(x), because each subset of the set bits is a candidate; the negative bucket has size 16 minus that count. The smallest possible largest bucket is 8, achieved by any context with exactly three set bits. This establishes an optimal first query within this finite hypothesis language and equal-cost query model, not a general global search optimum.
+
 ## 7. Algorithms and complexity
 
 ### 7.1 Finite graph closure
@@ -464,6 +477,27 @@ Distinct quadratic polynomials cannot agree at three distinct points unless thei
 ### 11.4 Implementation test evidence
 
 The five dedicated discovery tests passed in a local CPython 3.13.5 environment, running the identical new discovery-function source and test source separately from the unchanged predecessor body. They cover all 125 quadratic targets against an independent direct polynomial oracle, candidate exhaustion, zero proposal budget, partial observations, nonidentifiability, generic discovery, minimax selection, input validation and evaluator error propagation. The full combined module, legacy status changes, existing repository test suite, Python 3.10 compatibility and fresh-chat distribution have not been executed in this test environment; qualification remains OPEN. The bounded verification result does not certify full portability.
+
+### 11.5 Native self-application receipt (CPython 3.13.5)
+
+Source basis: [native implementation blob 9052abf8234a23f6df32870049aa0477e90c5203](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/show_me_the_math.py), independently matched by Git blob SHA-1 to the retrieved Personal Tools v1.1 ZIP; test module blob 823894e5bbaeef2920777bc37972817469984f07. Executed in ordinary ChatGPT Python after extraction; the full existing suite passed 57/57. No GitHub Actions or Work Mode was used.
+
+Use discover_finite with candidates tuple((a,) for a in range(16)), domain tuple(range(16)), evaluator lambda p,x: int((x & p[0]) == p[0]), and independent target observations {x: int(x == 15) for x in range(16)}. Observed results:
+
+| Evidence | Native result | Surviving masks |
+|---|---|---|
+| All 16 contexts | VERIFIED; 16 proposals, 15 counterexamples | 15 |
+| Four single-missing-region controls | OPEN (incomplete domain) | 15 |
+| Controls 7, 11, 13 only | OPEN | 14, 15 |
+| All-positive context only | OPEN | 0 through 15 |
+
+minimax_query returned (7,8), matching §6.4. These witnesses test the finite discovery and discrimination mathematics on SMTM's own Boolean projection, not the semantic truth of Δ, Ω, Φ or Ξ.
+
+Independently enumerated every directed graph on three labelled vertices (2^9 = 512, including loops) and every root subset (2^3 = 8). Compared load_bearing_closure against a separate reflexive Floyd–Warshall reachability oracle: 4096/4096 exact agreements. This is an exhaustive finite reachability witness, not evidence that arbitrary declared roots or definitions are semantically adequate.
+
+Negative controls on the native legacy assessment: SELF_PACKAGE gives STRUCTURAL_PASS and surface_value returns None. Replacing its root definition with None gives STRUCTURAL_PASS; replacing its root list with an empty list also gives STRUCTURAL_PASS. In both cases complete is False. The latter observations expose declaration-validation gaps, not a false full certification. Empty roots can be legitimate for some claims; the nonempty self-package's declared root set cannot be removed without a claim-relative coverage witness. Do not mechanically reject all empty roots. The malformed definition needs typed admission diagnostics in any successor checker. No change to the predecessor code or its certification boundary is made by this mathematical refinement.
+
+Disposition: finite conjunction discrimination, finite graph reachability and bounded native self-application witnessed; complete root/obligation coverage, sound semantic evidence admission, actual provider/realizer/protected-equivalence verification, general candidate-language development, Python 3.10 execution and independent fresh-chat qualification remain OPEN. The full ideal self-application is not certified.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>
