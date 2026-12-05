@@ -723,6 +723,17 @@ The general analyzer wrapper now treats a None value in any required output as u
 
 The independent native audit_hierarchy(basis=..., parents=..., reviews=..., inventory_complete=False) and HierarchyReview record realize declared hierarchical coverage. This operation does not replace run_architecture_analysis or call any other tool. Goal recovery, semantic analysis, actual source inventory, proposal generation and external execution remain host or optional provider responsibilities. Knowledge Web Explorer retains navigation/link integrity, Verify retains independent claim verification, and Raise the Ceiling retains general improvement comparison.
 
+### Initial profile traceability (partial)
+
+The [role-specific obligation profiles](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles) assign Information, Transformation candidate and Formal mathematics to Architect. The following rows ground a first bounded crosswalk in actual code and tests; all unlisted profile obligations and the full historical mathematical inventory remain OPEN. These witnesses do not establish full transformation generation, strict-successor semantics or semantic adequacy.
+
+| Obligation | Authoritative section | Implementation | Witness | Disposition |
+|---|---|---|---|---|
+| Architect/I01 | §3, bounded declared hierarchy review | `Tools/architect.py:audit_hierarchy` | `Tests/test_architect.py:test_invalid_hierarchy_and_reviews` | VERIFIED_RELATIVE for declared input validation; evidence authenticity OPEN |
+| Architect/I04 | §§3,11, hierarchy coverage | `audit_hierarchy` | `test_missing_grandchild_propagates_to_ancestors`; `test_exhaustive_coverage_against_independent_descendant_oracle` | VERIFIED_RELATIVE for bounded declared hierarchy coverage |
+| Architect/F02 | §5, contract-relative mathematical model | `audit_hierarchy` realizes the bounded tree-coverage relation only | `test_full_review_not_semantic_closure` | OPEN for the full formal architecture carrier |
+| Architect/T02 | §5, protected equivalence and strict successor | Full preservation across continuations remains unrealized in the bounded hierarchy checker | `test_full_review_not_semantic_closure` is a nonclaim witness, not a preservation proof | OPEN |
+
 ## 11. Verification and evidence
 
 **Scanner regression receipt.** On CPython 3.13.5 in ordinary ChatGPT Python, the prior Architect and its existing eight test methods were recovered from the current GitHub source by exact Git blob verification. The two observed scanner defects were reproduced and repaired. All twelve Architect test methods passed, including four added cases for namespace member imports, regular package initializers and members, directory links versus missing targets, and direct module symbol imports. Twenty-five other tests from the earlier portable package also passed (37 mixed-snapshot tests total); this is not verification of the latest complete repository. The actual ownership audit on the pre-repair source basis reported ten scoped declared owners and an open release lifecycle responsibility; the procedure in the root README assigns that responsibility. Full native architecture and semantic qualification remain OPEN.

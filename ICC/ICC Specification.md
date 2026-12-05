@@ -44,6 +44,18 @@ ICC imports only the Python standard library. No specialized tool or Core is man
 
 [icc.py](icc.py) realizes records (Capability, Action, State, Delta, CompletionReview, Receipt, Result), admission (_text, _key and run), state updates (_advance), ordered selection, actual invocation, error accounting and termination (run). Local realization: declared-state accounting, bounded selection and continuation. Host realization: semantic proposal, trusted binding, evidence admission and verification. Core realization: none required. OPEN: independent semantic discovery, general productive-policy mathematics, autonomous semantic obligation generation, durable resume, external authorization and live connector execution. The module follows the ten logical executable responsibilities, combining small related functions rather than adding empty scaffolding.
 
+### Initial controller profile traceability (partial)
+
+ICC's Control and Formal mathematics profiles are governed by the [documentation standard](../Documentation/Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). These are bounded realized coordinates, not an exhaustive matrix or proof of host evidence truth. Other profile and historical obligations remain OPEN pending individual reconciliation.
+
+| Obligation | Authoritative section | Implementation | Witness | Disposition |
+|---|---|---|---|---|
+| ICC/C01 | §§3,5, state and obligation transition | `ICC/icc.py:State, Delta, _advance` | `Tests/test_icc.py:test_cannot_add_and_discharge_same_obligation`; `test_unlicensed_discovery_does_not_change_state` | VERIFIED_RELATIVE |
+| ICC/C02 | §7, host-ranked selection | `run`, supplied discover/propose callbacks | `test_native_adaptive_two_tools`; `test_dynamic_repertoire_and_failed_route` | VERIFIED_RELATIVE for host-ranked bounded selection; optimized autonomous ranking OPEN |
+| ICC/C03 | §8, continuation and budget | `run` | `test_budget_preserves_discovered_work` | VERIFIED_RELATIVE for bounded call accounting |
+| ICC/C04 | §2, read-only authority | `Capability, run` | `test_false_completion_and_mutation_denied` | VERIFIED_RELATIVE for declared read-only admission |
+| ICC/C05 | §11, independent completion challenge | `CompletionReview, run, _advance` | `test_hidden_work_at_apparent_completion`; `test_review_cannot_prove_work` | VERIFIED_RELATIVE for declared completion review; independent witness truth OPEN |
+
 ## 11. Verification and evidence
 
 Native Architect from verified v1.5 audited 14 proposed ownership obligations and five unit jobs: RESOLVED_IN_DECLARATIONS; proposed implementation graph had zero cyclic components. Semantic adequacy and inventory completeness remain OPEN. Six controller tests in [test_icc.py](../Tests/test_icc.py) executed together with the existing 84 portable tests: 90 passed. Native Name and Architect cycle check complete two declared obligations in two calls; a one-call baseline stops with the second obligation open. Dynamic repertoire after a failed route, no-gain repeat rejection, unavailable/non-read-only action handling, invalid evidence, reopening and completion guard are exercised. This is a bounded comparison against a first-result stopping baseline, not a matched general ChatGPT superiority experiment. Controller and test blob identities: b5a6f4bbd627a7b47ae89e08391458d6b45881ae and e04c04aa00eb5f081eff7babbb46d920d9976e37. No external workflow or Windows operation used.

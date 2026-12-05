@@ -1,6 +1,6 @@
 # Tool Documentation Standard
 
-Version: 3.3 | Status: adopted integrated organizational standard.
+Version: 3.4 | Status: adopted integrated organizational standard.
 
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
@@ -180,6 +180,90 @@ Unresolved commonality, candidate abstractions, evidenced limitations and altern
 ### 13. Sources and provenance
 
 Exact research sources, authority and lineage.
+
+## Role-specific obligation profiles
+
+Retain the thirteen numbered specification sections, ten executable responsibilities, thirteen Core sections and thirteen ICC sections. Profiles add mandatory information coordinates inside their existing authoritative sections; they neither compress the outlines nor replace a governing tool job. A profile is a cumulative coverage obligation, not a new tool family, dependency, invocation order or exclusive taxonomy. Apply every profile whose job or protected operation requires it. All reasoning tools in the current repertoire consume or produce evidence-bearing information, including those evaluating transformation candidates. The formal profile identifies additional load-bearing formal obligations, not an exemption from mathematical rigor for other tools. Section numbers below refer to the existing specification outline, including the corresponding Core and ICC sections.
+
+| Profile | Stable obligation suffix | Required home and information |
+|---|---|---|
+| Information | I01 | §3: Evidence admission, provenance and adequacy criteria |
+| Information | I02 | §5: Inference rules, result attribution and warranted strength |
+| Information | I03 | §9: Uncertainty/conflict handoff and provider responsibility |
+| Information | I04 | §11: Evidence coverage, missing evidence and negative cases |
+| Transformation candidate | T01 | §7: Candidate generation, admission and rejection |
+| Transformation candidate | T02 | §5: Preservation, protected effects and exclusion of goal drift |
+| Transformation candidate | T03 | §2: Gain, correction or other job-specific acceptance criterion |
+| Transformation candidate | T04 | §9: External mutation authority, reversibility or justified non-applicability |
+| Formal mathematics | F01 | §4: Definitions, assumptions, types and admissible domain |
+| Formal mathematics | F02 | §5: Exact formal relation, interpretation and domain of validity |
+| Formal mathematics | F03 | §6: Derivation, proof, counterexamples and conditional claims |
+| Formal mathematics | F04 | §12: Generalization bounds and unresolved mathematical alternatives |
+| Verification | V01 | §3: Witness admission, independence requirements and claim basis |
+| Verification | V02 | §11: Falsification, negative cases and independent verification evidence |
+| Verification | V03 | §2: Coverage and closure predicates, distinct from evidence of closure |
+| Verification | V04 | §5: Stale, missing and contradictory evidence semantics |
+| Control | C01 | §3: State representation and transition contract |
+| Control | C02 | §7: Selection policy and decision criteria |
+| Control | C03 | §8: Continuation, termination and resource accounting |
+| Control | C04 | §2: Authority, execution gates and protected resource limits |
+| Control | C05 | §11: Independent completion review and reopening evidence |
+| Shared infrastructure | S01 | §2: Consumer equivalence, admission and demonstrable benefit |
+| Shared infrastructure | S02 | §10: Named actual consumers, mapping and compatibility evidence |
+| Shared infrastructure | S03 | §9: Version migration, divergence and interoperability |
+| Shared infrastructure | S04 | §11: Independent operation and reuse verification |
+
+### Current applicability register
+
+This is the initial governing applicability register for all 23 maintained tool families, ICC and Core. It assigns documentation obligations, not claims of implementation, mathematical completion or external authority. Reopen an assignment when the actual contract changes or further profiles become evidenced. Formal, verification and transformation profiles may also be relevant to a particular operation within a tool; record such additions in its specification. PD/PDAudit's deferred runtime status is unchanged.
+
+| Object | Required profiles |
+|---|---|
+| Goal | Information, Formal mathematics |
+| Architect | Information, Transformation candidate, Formal mathematics |
+| Raise the Ceiling | Information, Formal mathematics |
+| Root Cause | Information, Formal mathematics |
+| Repair | Information, Transformation candidate, Verification |
+| Consolidate | Information, Transformation candidate |
+| Integrity | Information, Formal mathematics, Verification |
+| Show Me The Math | Information, Formal mathematics |
+| Multi-Object | Information, Formal mathematics |
+| Name | Information, Transformation candidate |
+| PD/PDAudit | Information, Formal mathematics (deferred runtime) |
+| Question | Information |
+| Observe | Information |
+| Requirements | Information |
+| Currentness | Information, Verification |
+| Search | Information |
+| Solve | Information |
+| Prose | Information |
+| Project Manager | Information, Control (observer-only; execution authority is not admitted) |
+| Reconcile | Information, Transformation candidate |
+| Verify | Information, Formal mathematics, Verification |
+| Knowledge Web Explorer | Information, Verification; add Transformation candidate for its explicitly mapped link-repair operation |
+| Transfer | Information, Transformation candidate |
+| ICC | Control, Formal mathematics |
+| Core | Shared infrastructure, Formal mathematics |
+
+### Controller-specific specification outline
+
+ICC retains all thirteen existing specification sections and their existing anchors. The common outline remains the structural carrier; the control and formal profiles make controller-specific obligations mandatory within it. In particular §1 owns the standing controller job and non-goals; §2 owns goal-relative success, authority and resource gates; §3 owns capability, state, receipt and obligation admission; §§4–6 own control mathematics, transition/selection semantics and their justification; §7 owns selection algorithms; §8 owns invocation, continuation, termination and resource handling; §9 owns provider/host boundaries and independent tool interoperability; §10 owns implementation correspondence; §11 owns completion-challenge and reopening evidence; §12 owns limitations, open alternatives and policy-development questions; §13 owns provenance. An observer-only project frontier does not acquire execution authority from this profile.
+
+### Obligation-to-realization completeness matrix
+
+Each specification maintains its own matrix under §10 (Implementation correspondence or Implementation and consumer mapping). The matrix indexes authoritative content rather than duplicating it. Start with all existing section obligations, the profile IDs applicable to the object, and further tool-specific protected requirements discovered from its governing sources. Use stable IDs scoped to the object. A named heading or a passing suite alone is not a witness.
+
+| Obligation ID | Authoritative section/anchor | Python file and function/type, or explicit unrealized disposition | Test/witness path and exact test or evidence ID | Disposition and evidence basis |
+|---|---|---|---|---|
+| Object/I01 | §3, actual evidence admission subsection | Actual admission function or OPEN | Exact positive and negative witnesses, or OPEN | VERIFIED_RELATIVE / OPEN / justified NOT_APPLICABLE |
+
+Record every applicable obligation; do not silently omit inconvenient rows. A row may share a section or witness only when its distinct job is still traceable. Use VERIFIED_RELATIVE only on an admitted evidence basis; distinguish documented intent, realized behaviour and demonstrated behaviour. OPEN records the missing evidence, implementation or unresolved interpretation and next discriminator. NOT_APPLICABLE requires an explicit scope-based reason, never missing code alone. Candidate historical mathematics remains attributed and distinct from adopted contracts; do not promote it merely to fill a row. Cross-file links and old anchors remain valid. Under §11, retain the test evidence and negative cases; under §12, retain unresolved substantive work.
+
+For Python, retain the ten responsibilities. In responsibility 2 record actual imports and host/provider boundaries; in 5 record invalid, unknown and conflicting input paths; in 8 record execution failures and applicable termination; in 9 record result validation and typed failure dispositions. Trace these from the matrix to actual functions and tests, without requiring source reordering or invented functions. For Core, explicitly record each actual consumer and equivalence/admission evidence before moving a common operation there; provisional candidates stay separate. For ICC, trace capability admission, obligation lifecycle, selection policy, independent challenge and continuation; do not assume an automated proof of semantic completeness.
+
+### Review and closure gate
+
+For every material specification or implementation change, freeze the applicable profile and existing obligation inventory; compare prior and proposed homes, preserve unique content and anchor compatibility, and record each required obligation's disposition. Check the matrix independently against the owning specification, actual code and actual test or evidence; a missing row or unsupported disposition prevents a claim of full coverage. Use the existing change-triggered refresh for affected consumers and references. Use Architect to account for the declared organization and Raise the Ceiling to compare preserving alternatives when appropriate; use Verify for independently supplied closure witnesses and ICC when coordinating a multi-step review. These are applicable review aids, not mandatory runtime prerequisites. Do not certify semantic completeness from declared coverage. Existing specifications enter the new review as OPEN until their inventories and witnesses are individually reconciled. Bounded partial matrices may be useful when explicitly marked partial. No new code, shared Core primitive, or execution authority is implied by this documentation standard.
 
 ## Cross-outline correspondence
 

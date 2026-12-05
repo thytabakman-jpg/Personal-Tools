@@ -260,6 +260,10 @@ The arrows in this table describe the stated relationship, not necessarily the r
 
 Impact candidates are not automatic edit instructions. Check whether a changed operation or contract is actually used before expanding scope.
 
+### Outline obligation traceability
+
+The [role-specific profiles and completeness matrix](Tool%20Documentation%20Standard.md#role-specific-obligation-profiles) extend documentation governance, not runtime dependency or semantic ownership. The standard owns the profile register and review gate; each specification owns its actual obligation locations, implementation and evidence crosswalk; the documentation index owns review status. Architect and ICC provide partial first examples in their existing §10. The existing file registry, Python dependency edges, test ownership and stable file paths remain unchanged. Changes to this standard trigger review of affected specification obligations, not automatic rewriting of Python or duplication of authoritative semantics.
+
 ## 8. Maintenance and verification
 
 - Maintain this one stable path; increment the internal version for substantive changes. Git history preserves prior states.
