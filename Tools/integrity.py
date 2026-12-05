@@ -19,10 +19,29 @@ FORWARD_REALIZATION = "FORWARD_REALIZATION"
 REVERSE_GROUNDING = "REVERSE_GROUNDING"
 MAX_VALID_ROUTES = 16
 
+def _ids(values, error):
+    if isinstance(values, (str, bytes, Mapping)):
+        raise ValueError(error)
+    try:
+        values = tuple(values)
+    except TypeError as exc:
+        raise ValueError(error) from exc
+    if any(type(x) is not str or not x.strip() for x in values):
+        raise ValueError(error)
+    return frozenset(values)
+
+
 def reopen_set(object_id, dependents):
+    if type(object_id) is not str or not object_id.strip() or not isinstance(dependents, Mapping):
+        raise ValueError("DEPENDENT_MAPPING_REQUIRED")
+    graph = {}
+    for key, targets in dependents.items():
+        if type(key) is not str or not key.strip():
+            raise ValueError("DEPENDENT_ID_REQUIRED")
+        graph[key] = _ids(targets, "DEPENDENT_IDS_REQUIRED")
     seen, todo = {object_id}, [object_id]
     while todo:
-        for target in dependents.get(todo.pop(), ()):
+        for target in graph.get(todo.pop(), ()):
             if target not in seen:
                 seen.add(target)
                 todo.append(target)
@@ -50,7 +69,7 @@ def run_integrity(*, object_id, direction, job, basis, obligations, routes,
         raise ValueError("DIRECTION_REQUIRED")
     if completeness is not None and type(completeness) is not bool:
         raise ValueError("TRISTATE_COMPLETENESS_REQUIRED")
-    required=frozenset(obligations)
+    required=_ids(obligations, "OBLIGATION_IDS_REQUIRED")
     if not required:
         raise ValueError("NONEMPTY_OBLIGATIONS_REQUIRED")
     valid, unknown, seen = {}, [], set()
@@ -62,12 +81,14 @@ def run_integrity(*, object_id, direction, job, basis, obligations, routes,
         terminal=route.get("terminal_valid")
         if terminal is not None and type(terminal) is not bool:
             raise ValueError("TRISTATE_TERMINAL_VALIDITY_REQUIRED")
-        covered=frozenset(route["covers"])
+        covered=_ids(route["covers"], "COVERED_OBLIGATION_IDS_REQUIRED")
+        if not covered <= required:
+            raise ValueError("COVERAGE_OUTSIDE_DECLARED_OBLIGATIONS")
         if terminal is True:
             valid[key]=covered
         elif terminal is None:
             unknown.append(key)
-    pairs=tuple(frozenset(pair) for pair in incompatible)
+    pairs=tuple(_ids(pair, "INCOMPATIBLE_ROUTE_PAIR_REQUIRED") for pair in incompatible)
     if any(len(pair)!=2 or not pair <= seen for pair in pairs):
         raise ValueError("KNOWN_DISTINCT_ROUTE_PAIR_REQUIRED")
     if dependents is None:

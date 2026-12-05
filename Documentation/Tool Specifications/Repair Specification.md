@@ -1,6 +1,6 @@
 # Repair Specification
 
-Version: 1.2 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.3 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -102,6 +102,10 @@ Standard-library Python 3.10+; [Tools/repair.py](../../Tools/repair.py) exposes 
 **Bounded execution receipt (CPython 3.13.5).** Four focused tests and cross-tool execution passed: the intentionally damaged reference inventory is restored, a candidate losing protected rows is rejected, and results feed the ceiling and integrity evaluations. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt. Patch tests cover Unicode, insertion/deletion, stale snapshots and malformed target evidence; an independent right-to-left splice reference checks the forward result and inverse round trip.
 
 Four focused tests in [Tests/test_repair.py](../../Tests/test_repair.py) passed on the exact bounded implementation in ordinary Python: gain versus regression, unknown/exception, no defect and invalid protection, partial gain and prior protection failure. Full qualification is OPEN. Test distinct claims versus equivocation; invalid mathematical prerequisites; unsupported assertion; missing evidence versus contradiction; a fix with downstream regression; contradictory evidence; incomplete verification; authorized scope; preservation of provenance; an idempotent no-defect case. Evaluate realistic documents and independent witnesses before qualification.
+
+### Predicate-frame acceptance theorem and finite qualification
+
+When every declared requirement has a determinate Boolean verdict on both states, let P_X and P_Y be the sets of requirements passing before and after, and H the protected IDs. The native gain gate is equivalent to P_X being a proper subset of P_Y and H being a subset of P_X. The strict subset requires a resolved prior defect and excludes every regression; H then also remains a subset of P_Y. Unknown or blocked verdicts cannot license gain. Compared the actual candidate evaluator against this independent set-inclusion oracle for two predicates, four execution states per coordinate (true, false, unknown, exception), both before and after, and all protected subsets: 4^4 × 2^2 = 1,024 cases, all agreed. This does not certify predicate selection or their semantic truth.
 
 ## 12. Limitations, alternatives and open questions
 

@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.9 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.10 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1597,6 +1597,10 @@ bounds. It is not global relation completeness.
 *Recovery provenance: [transfer-008](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-008). Source qualifications retained; no implementation certification follows.*
 
 The four-role to two-role candidate received STRICT GAIN CANDIDATE PASS relative to its historical semantic witness basis, on reduced representational redundancy, cleaner semantic versus configured search separation, and preservation of the tested protected behaviours. This is complementary to the existing ProofCore evidence in §2, not a global minimality, holdout or runtime certificate.
+
+### Finding identity and arity qualification
+
+A finding ID can recur across independent route ledgers only as a consistent declared claim: equal support membership, relation type and grounds. Independent evidence may differ. If the same ID denotes different claims, one reconciliation row cannot cover both; the native operation preserves the ledgers and returns OPEN with the conflicting ID. This is a conservative identity check, not a general semantic equivalence decision. A HIGHER_ORDER_RESIDUAL judgment requires at least three supporting objects; insufficient arity returns OPEN before reconciliation. Arity alone cannot establish irreducibility. Both negative controls previously permitted CLOSED_RELATIVE and are now blocked. All 512 directed three-node graphs (including self-links) were independently enumerated; the declared-reference provider preserved every direct edge, executed all three pair routes and reconstructed every joint finding. This qualifies the finite reference algebra, not arbitrary semantic generation or provider authority.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

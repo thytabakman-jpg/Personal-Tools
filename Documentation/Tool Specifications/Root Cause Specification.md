@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.7 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -673,6 +673,10 @@ Containment scopes (SYSTEM/SUBSYSTEM/COMPONENT), relational scopes (INTERFACE/BO
 **Bounded execution receipt (CPython 3.13.5).** Both existing tests passed. The cross-tool test discriminates a deliberately omitted dependency-inventory row from a no-omission hypothesis on a known intervention fixture; no independent causal discovery is claimed. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
 [test_root_cause.py](../../Tests/test_root_cause.py) supplies tests for unique conditional root, observational agreement without causal evidence, live unknown rival, plural roots and incomplete domain. The optional contrast tests include a compensating intervention, drift in the observation or diagnostic frame, identical predictions and an omitted rival. The finite witness gate is tested separately from execution validity. Historical equivalence and actual intervention qualification remain OPEN.
+
+### Independent finite hypothesis qualification
+
+On the frozen observation value 1, a hypothesis with missing prediction survives without becoming qualified, a prediction 0 contradicts, and a prediction 1 qualifies only if both causal and root-criterion verdicts are true. Enumerated three prediction states and two independent tri-state gates per hypothesis, two hypotheses, and tri-state domain coverage: (3^3)^2 × 3 = 2,187 cases. Compared survivor IDs, qualified IDs and final disposition to an independent finite truth-table oracle; all agreed. The optional attribution contrast remains an additional licensed witness condition. The result does not establish the truth of causal or root evidence or completeness of hypothesis generation.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

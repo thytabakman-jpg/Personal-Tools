@@ -93,3 +93,26 @@ class ConsolidateTests(unittest.TestCase):
                 witnesses = [ExactSpanWitness("s", i, j, "t", i, j) for i, j in chosen]
                 actual = verify_exact_coverage({"s": text}, {"t": text}, witnesses)
                 self.assertEqual(actual["status"] == "EXACT_TEXT_COVERAGE_VERIFIED", expected, chosen)
+
+
+class ExactGroupingOracleTests(unittest.TestCase):
+    def test_every_three_unit_key_and_incident_edge_case(self):
+        from itertools import product
+        keys = tuple(product(("x", "y"), ("c", "d")))
+        ids = ("a", "b", "c")
+        possible = (("a", "b"), ("a", "c"), ("b", "c"))
+        for values in product(keys, repeat=3):
+            units = tuple(Unit(n, text, context, (n,)) for n,(text,context) in zip(ids,values))
+            for flags in product((False, True), repeat=3):
+                edges = tuple(Edge(a,b,"link") for (a,b),f in zip(possible,flags) if f)
+                incident = {n for e in edges for n in (e.source,e.target)}
+                expected = {}
+                for i,n in enumerate(ids):
+                    same = tuple(m for m,v in zip(ids,values) if v == values[i])
+                    expected[n] = n if incident.intersection(same) else same[0]
+                r = run_consolidate(units, edges)
+                self.assertEqual(r["source_map"], expected)
+                self.assertEqual(r["removed_count"], 3-len(set(expected.values())))
+                self.assertEqual(r["edges"], edges)
+                self.assertEqual({u.id:set(u.provenance) for u in r["units"]},
+                    {n:{m for m in ids if expected[m] == n} for n in set(expected.values())})

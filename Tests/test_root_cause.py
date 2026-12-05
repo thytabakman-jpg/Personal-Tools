@@ -81,3 +81,24 @@ class RootCauseContrastWitnessTests(unittest.TestCase):
         self.assertEqual(no_rival["status"], "OPEN")
         self.assertTrue(no_rival["unresolved"]["upstream"]["no_declared_rival"])
         self.assertEqual(self.run_case(None)["contrast_basis"], "HOST_VERDICTS_ONLY")
+
+
+class ExhaustiveRootOracleTests(unittest.TestCase):
+    def test_two_hypotheses_all_prediction_and_gate_states(self):
+        from itertools import product
+        from Tools.root_cause import run_root_cause
+        states = tuple(product(("missing",0,1),(False,None,True),(False,None,True)))
+        for a,b,coverage in product(states,states,(False,None,True)):
+            rows = []
+            for key,(prediction,causal,root) in zip(("a","b"),(a,b)):
+                rows.append({"id":key,"predictions":{} if prediction == "missing" else {"obs":prediction},
+                             "causal":causal,"root":root})
+            survivors = tuple(k for k,s in zip(("a","b"),(a,b)) if s[0] != 0)
+            qualified = tuple(k for k,s in zip(("a","b"),(a,b)) if s == (1,True,True))
+            status = ("PLURAL" if len(qualified) > 1 else "UNIQUE_ROOT_IN_FRAME"
+                      if len(qualified) == len(survivors) == 1 and coverage is True else
+                      "NO_SUPPORTED_ROOT_IN_FRAME" if not survivors and coverage is True else "OPEN")
+            r = run_root_cause(failure="f", contrast="c", recurrence="r", root_criterion="k",
+                               observations={"obs":1}, hypotheses=rows, coverage=coverage)
+            self.assertEqual((r["status"],r["surviving"],r["qualified_roots"]), (status,survivors,qualified))
+            self.assertEqual(r["causal_assurance"], "OPEN")

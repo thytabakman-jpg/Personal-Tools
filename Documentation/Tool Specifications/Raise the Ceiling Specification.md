@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.7 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.8 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -862,6 +862,10 @@ No local module dependency. Python standard library only. Candidate generation, 
 4 branch-explosion complexity/adversarial fixture.
 5 A16 regression.
 6 verify unique incremental behavior beyond plain ImprovementCore.
+
+### Independent finite frontier qualification
+
+For a finite admitted two-dimensional set, partition by first objective x. At each x retain candidates having the greatest second objective y at that x only if y strictly exceeds the second objectives of all larger x levels; ties at the same maximal vector retain every candidate identity. This skyline characterization follows directly from strict Pareto dominance. Tested the actual finite-frontier implementation over all 2^9 = 512 subsets of the integer grid {0,1,2}² against this separate oracle, with baseline (0,0); all agreed. Combined with the earlier continuation and protection tests, this remains a bounded comparison result; generator coverage, semantic gain and global maximality are OPEN.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

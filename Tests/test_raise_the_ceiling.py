@@ -84,3 +84,20 @@ class ComparisonBasisTests(unittest.TestCase):
             actual = self.run_rows(rows, permits)
             self.assertEqual(set(actual["frontier"]), expected, permits)
             self.assertEqual(actual["global_maximality"], "OPEN")
+
+
+class ExhaustiveFrontierTests(unittest.TestCase):
+    def test_all_subsets_of_nine_grid_points(self):
+        points = tuple(product(range(3), repeat=2))
+        for flags in product((False, True), repeat=9):
+            chosen = {str(i):p for i,(p,f) in enumerate(zip(points,flags)) if f and p != (0,0)}
+            expected = set()
+            for x in {p[0] for p in chosen.values()}:
+                level = {k:p[1] for k,p in chosen.items() if p[0] == x}
+                highest = max(level.values())
+                if all(p[1] < highest for p in chosen.values() if p[0] > x):
+                    expected.update(k for k,y in level.items() if y == highest)
+            r = run_raise_the_ceiling(frame="job", baseline=(0,0), protections=(), candidates=[
+                {"id":str(i), "frame":"job", "objectives":p} for i,(p,f) in enumerate(zip(points,flags)) if f])
+            self.assertEqual(set(r["frontier"]), expected)
+            self.assertEqual(r["global_maximality"], "OPEN")

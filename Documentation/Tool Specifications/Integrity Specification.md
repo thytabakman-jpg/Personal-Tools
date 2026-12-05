@@ -1,6 +1,6 @@
 # Integrity Specification
 
-Version: 1.3 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.4 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -320,6 +320,10 @@ Only standard library imports; no other tool dependency. Independent host eviden
 **Bounded execution receipt (CPython 3.13.5).** Both existing certificate tests passed. The cross-tool test constructs a support certificate for restoration of all observed declared dependency-inventory edges; completeness is relative to those extracted edges. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
 [test_integrity.py](../../Tests/test_integrity.py) supplies tests for joint support, incompatible routes, incomplete domain, unknown terminal status, both directional failure labels and transitive reopening. Tests supplied, not yet recorded as executed. Evidence licensing, conflict, coverage and full qualification remain OPEN.
+
+### Typed support and finite certificate qualification
+
+The admitted obligation universe and route coverage now require collections of nonblank string IDs, rather than treating bare text as a collection of characters. Coverage outside the obligation universe is rejected; incompatibility pairs are explicit known route IDs. The dependent graph is snapshotted with validated IDs and collections before computing reachability. This realizes the typed carrier in §4. Terminal validity and completeness remain supplied claims. Exhaustively compared the native certificate search with a separate powerset/minimality oracle for three route IDs, two obligations, every route coverage subset, every incompatibility graph and every tri-state terminal assignment (4^3 × 2^3 × 3^3 = 13,824 cases). All minimal families and complete-frame PASS/FAIL/OPEN decisions agreed. This establishes only the finite pairwise compatibility contract, not arbitrary higher-order support or source validity.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

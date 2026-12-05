@@ -1,6 +1,6 @@
 # Consolidate Specification
 
-Version: 1.2 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.3 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -104,6 +104,10 @@ The bounded certificate has executable checks for omissions, overlaps, stale/mal
 **Bounded execution receipt (CPython 3.13.5).** Three focused tests and cross-tool execution passed: three observed import occurrences become two unique inventory edges with original provenance retained. This is an inventory transformation, not deletion of necessary source imports. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
 Three focused tests in [Tests/test_consolidate.py](../../Tests/test_consolidate.py) passed on the exact bounded implementation in ordinary Python: preservation map and provenance, context/qualification/edge distinctions, and invalid input. Full qualification is OPEN. Required tests: identical content with distinct contexts, equivalent content with independent provenance, asymmetric subsumption, partial overlap, contradiction, protected qualifications, one-to-many mapping, invalid dependency removal and preservation of unresolved units. Verify all source spans and functional relationships; assess real document cases against independent review.
+
+### Exact grouping bound and finite qualification
+
+For the frozen exact representation partition, let G be its groups and B the groups containing any incident edge endpoint. Under the current conservative group-protection policy, the minimum survivor count is Σ_{g∈B}|g| + |G∖B|: each protected group stays intact and every unprotected nonempty group needs at least one representative. The native first-member proposal attains that bound with a complete source map, unioned provenance and unchanged edges. This is minimal only under the specified grouping/protection policy, not general semantic consolidation. Independently enumerated 4^3 possible three-unit key assignments and 2^3 possible directed-edge subsets on the three selected pairs, 512 cases; survivor mappings, counts, provenance and edge retention all agreed with the oracle.
 
 ## 12. Limitations, alternatives and open questions
 

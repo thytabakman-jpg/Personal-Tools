@@ -256,7 +256,8 @@ def _validate_route(
     for finding in route.findings:
         if not isinstance(finding,RelationFinding):
             return f"MULTIOBJECT_FINDING_REQUIRED:{route.route_id}"
-        if not finding.finding_id or finding.finding_id in seen:
+        if (type(finding.finding_id) is not str or not finding.finding_id.strip()
+                or finding.finding_id in seen):
             return f"MULTIOBJECT_FINDING_ID_INVALID:{route.route_id}"
         seen.add(finding.finding_id)
         if (not finding.support or len(set(finding.support))!=len(finding.support)
@@ -432,6 +433,11 @@ def run_multiobject(
         residual_by_id[residual.finding_id]=residual
 
     joint_ids={f.finding_id for f in joint.findings}
+    if any(residual_by_id.get(f.finding_id) is not None
+           and residual_by_id[f.finding_id].status == "HIGHER_ORDER_RESIDUAL"
+           and len(f.support) < 3 for f in joint.findings):
+        state=MultiObjectState(frozen,joint,tuple(pair_routes),synthesis,residuals,(),(),())
+        return _open(frozen,"MULTIOBJECT_HIGHER_ORDER_SUPPORT_INSUFFICIENT",state=state,evidence=evidence)
     if set(residual_by_id)!=joint_ids:
         state=MultiObjectState(frozen,joint,tuple(pair_routes),synthesis,residuals,(),(),())
         return _open(
@@ -518,6 +524,19 @@ def run_multiobject(
         view_results.append(route)
         route_ids.add(route.route_id)
         evidence.append(route.isolation_receipt)
+
+    # An ID may recur as the same claim with independent evidence, but one
+    # reconciliation row cannot account for two different claim identities.
+    identities = {}
+    for route in (joint, *pair_routes, synthesis, *view_results):
+        for finding in route.findings:
+            claim = (frozenset(finding.support), finding.relation_type, finding.grounds)
+            if finding.finding_id in identities and identities[finding.finding_id] != claim:
+                state=MultiObjectState(frozen,joint,tuple(pair_routes),synthesis,residuals,
+                                       view_requests,tuple(view_results),())
+                return _open(frozen,"MULTIOBJECT_FINDING_ID_CONFLICT:"+finding.finding_id,
+                             state=state,evidence=evidence)
+            identities[finding.finding_id] = claim
 
     try:
         reconciliation=tuple(provider.reconcile(

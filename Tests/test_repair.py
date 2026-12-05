@@ -90,3 +90,26 @@ class RepairTextPatchTests(unittest.TestCase):
             candidate, inverse = rehydrate_text_patch(original, patch)
             self.assertEqual(candidate, expected, modes)
             self.assertEqual(rehydrate_text_patch(candidate, inverse), (original, patch), modes)
+
+
+class RepairPredicateOracleTests(unittest.TestCase):
+    def test_every_two_predicate_before_after_and_protection_case(self):
+        keys = ("a", "b")
+        states = (False, True, None, "error")
+        for values in product(states, repeat=4):
+            before, after = dict(zip(keys, values[:2])), dict(zip(keys, values[2:]))
+            def predicate(key):
+                def check(text):
+                    value = (before if text == "before" else after)[key]
+                    if value == "error":
+                        raise RuntimeError("fixture")
+                    return value
+                return check
+            for flags in product((False, True), repeat=2):
+                protection = tuple(k for k,f in zip(keys, flags) if f)
+                known = all(type(v) is bool for v in values)
+                passed_before = {k for k in keys if before[k] is True}
+                passed_after = {k for k in keys if after[k] is True}
+                expected = known and passed_before < passed_after and set(protection) <= passed_before
+                r = run_repair("before", {"c":"after"}, {k:predicate(k) for k in keys}, protection)
+                self.assertEqual(bool(r["accepted"]), expected, (values, flags))
