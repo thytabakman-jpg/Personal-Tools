@@ -32,6 +32,21 @@ No semantic synonym matching, revision authority, automatic supersession, cross-
 ## 10. Implementation correspondence
 [Implementation](../../Tools/reconcile.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Reconcile/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_agree`, `test_missing` | OPEN — Attributed prior and incoming assertions are represented; independent source authentication and admission completeness remain open. |
+| Reconcile/I02 | [§5](#5-mathematical-model) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_agree` | OPEN — Equal-value reconciliation tested; semantic equivalence and revision inference are outside bounded scope. |
+| Reconcile/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_conflict` | OPEN — Distinct values remain conflicts; authority for supersession or semantic reconciliation remains open. |
+| Reconcile/I04 | [§11](#11-verification-and-evidence) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_missing` | OPEN — Declared missing coordinates stay open; complete assertion and dependency discovery remain open. |
+| Reconcile/T01 | [§7](#7-algorithms-and-complexity) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_agree`, `test_conflict` | OPEN — Finite coherent-state candidate or conflict returned; autonomous candidate generation and revision policy remain open. |
+| Reconcile/T02 | [§5](#5-mathematical-model) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_conflict` | OPEN — Conflicting values and attribution are preserved; semantic and cross-coordinate preservation need independent evidence. |
+| Reconcile/T03 | [§2](#2-success-and-governing-conditions) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_agree`, `test_missing` | OPEN — Agreement on a declared coordinate supports a candidate; actual target acceptance and completeness remain open. |
+| Reconcile/T04 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/reconcile.py`: `Assertion, reconcile` | `Tests/test_reconcile.py`: `test_conflict` | OPEN — No external commit or revision authority is granted; operation-specific reversal of external edits belongs to separately authorized execution. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_reconcile.py): 3 passed in the 136-test ordinary Python suite. Coverage: conflict, agreement, missing coordinate. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
 

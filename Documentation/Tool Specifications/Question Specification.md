@@ -32,6 +32,17 @@ No question generation, answer execution or invented ratings; score and evidence
 ## 10. Implementation correspondence
 [Native implementation](../../Tools/question.py) realizes the bounded model, not every historical configured obligation.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). Runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Question/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/question.py`: `Candidate, select` | `Tests/test_question.py`: `test_no_evidence`, `test_duplicate` | OPEN — Absent evidence remains OPEN and duplicate IDs are rejected; worth evidence authenticity remains host supplied. |
+| Question/I02 | [§5](#5-mathematical-model) | `Tools/question.py`: `Candidate, select` | `Tests/test_question.py`: `test_dominance` | OPEN — Four benefit and two burden coordinates support finite dominance; inherited equal weighting and utility validity remain open. |
+| Question/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/question.py`: `Candidate, select` | `Tests/test_question.py`: `test_tie` | OPEN — Equal maxima retain plural selection; evidence attribution and blocked question handoff require further review. |
+| Question/I04 | [§11](#11-verification-and-evidence) | `Tools/question.py`: `Candidate, select` | `Tests/test_question.py`: `test_no_evidence`, `test_tie` | OPEN — Missing and tied candidates tested; complete inquiry generation and semantic coverage are not established. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_question.py): 4 passed locally within the 111-test suite on verified v1.7 Python source plus this batch. Coverage: dominance, exact tie, absent evidence, duplicate ID. Source identity verified before publication. Full qualification remains OPEN.
 

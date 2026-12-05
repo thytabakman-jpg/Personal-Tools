@@ -32,6 +32,17 @@ Host supplies trusted verification receipts, effect semantics and cost. No solut
 ## 10. Implementation correspondence
 [Implementation](../../Tools/solve.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Solve/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/solve.py`: `Candidate, Receipt, solve` | `Tests/test_solve.py`: `test_proposal_only`, `test_verified` | OPEN — Candidate claims and independently supplied receipts are distinguished; source truth and full receipt admission remain open. |
+| Solve/I02 | [§5](#5-mathematical-model) | `Tools/solve.py`: `Candidate, Receipt, solve` | `Tests/test_solve.py`: `test_verified`, `test_violation` | OPEN — Required effects and protected effects gate selection; verified violations reject; causal effect evidence and cost validity remain open. |
+| Solve/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/solve.py`: `Candidate, Receipt, solve` | `Tests/test_solve.py`: `test_proposal_only` | OPEN — Proposal-only candidate remains pending; conflicting receipt interpretation and handoff remain open. |
+| Solve/I04 | [§11](#11-verification-and-evidence) | `Tools/solve.py`: `Candidate, Receipt, solve` | `Tests/test_solve.py`: `test_violation`, `test_proposal_only` | OPEN — Negative and pending cases tested; comprehensive candidate discovery and independent effect coverage remain open. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_solve.py): 3 passed in the 136-test ordinary Python suite. Coverage: proposal only, receipt-backed choice, violation. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
 

@@ -32,6 +32,17 @@ No rewriting, fact checking, semantic extraction, historic profile parity or rea
 ## 10. Implementation correspondence
 [Implementation](../../Tools/prose.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Prose/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_open`, `test_pass` | OPEN — Declared semantic witness gates and missing evidence are distinguished; evidence authenticity and independent reader assessment remain open. |
+| Prose/I02 | [§5](#5-mathematical-model) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_forbidden`, `test_order` | OPEN — Forbidden strings and ordered anchors are checked; semantic meaning and reader-load judgments remain supplied. |
+| Prose/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_open` | OPEN — Unprovided meaning, claim-strength and inflation gates remain open; explicit provider handoff and retained attribution need review. |
+| Prose/I04 | [§11](#11-verification-and-evidence) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_order`, `test_forbidden`, `test_open` | OPEN — Finite negative constraint tests executed; general semantic, reader-facing and historical profile coverage remains open. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_prose.py): 4 passed in the 136-test ordinary Python suite. Coverage: missing semantic evidence, forbidden span, anchor order, all gates. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
 

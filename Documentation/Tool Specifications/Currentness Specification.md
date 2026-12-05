@@ -32,6 +32,21 @@ Host supplies admitted identity, latest basis, delta and flags; no live retrieva
 ## 10. Implementation correspondence
 [Native implementation](../../Tools/currentness.py) realizes the bounded model, not every historical configured obligation.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). Runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Currentness/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_identity` | OPEN — Identity mismatch remains OPEN; actual current basis and evidence authenticity remain host supplied. |
+| Currentness/I02 | [§5](#5-mathematical-model) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_current`, `test_patch`, `test_replace` | OPEN — Declared current, patch and replacement dispositions tested; actual delta accuracy and preservation remain open. |
+| Currentness/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_missing_delta` | OPEN — Missing delta prevents CURRENT claim; conflicting supplied facts and provider handoff need resolution. |
+| Currentness/I04 | [§11](#11-verification-and-evidence) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_missing_delta`, `test_identity` | OPEN — Missing delta and mismatched identity covered; complete affected-consumer discovery remains open. |
+| Currentness/V01 | [§3](#3-inputs-outputs-and-state) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_identity` | OPEN — Basis identity check witnessed; independently sourced generation and preservation evidence remain required. |
+| Currentness/V02 | [§11](#11-verification-and-evidence) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_replace`, `test_missing_delta` | OPEN — Negative currentness cases tested; independently verified real update receipts remain open. |
+| Currentness/V03 | [§2](#2-success-and-governing-conditions) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_current` | OPEN — Equality in admitted no-delta frame witnessed; broader closure and full change-impact coverage remain open. |
+| Currentness/V04 | [§5](#5-mathematical-model) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_missing_delta`, `test_identity` | OPEN — Unknown delta and wrong identity remain OPEN; contradictory evidence handling needs independent review. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_currentness.py): 5 passed locally within the 111-test suite on verified v1.7 Python source plus this batch. Coverage: same basis, missing delta, patch, replace, identity mismatch. Source identity verified before publication. Full qualification remains OPEN.
 

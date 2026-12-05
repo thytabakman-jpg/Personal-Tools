@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.15 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.16 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -265,7 +265,7 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 
 ### Outline obligation traceability
 
-The [role-specific profiles and completeness matrix](Tool%20Documentation%20Standard.md#role-specific-obligation-profiles) extend documentation governance, not runtime dependency or semantic ownership. The standard owns the profile register and review gate; each specification owns its actual obligation locations, implementation and evidence crosswalk; the documentation index owns review status. Architect and ICC provide partial first examples in their existing §10. The existing file registry, Python dependency edges, test ownership and stable file paths remain unchanged. Changes to this standard trigger review of affected specification obligations, not automatic rewriting of Python or duplication of authoritative semantics.
+The [role-specific profiles and completeness matrix](Tool%20Documentation%20Standard.md#role-specific-obligation-profiles) extend documentation governance, not runtime dependency or semantic ownership. The standard owns the profile register and review gate; each specification owns its actual obligation locations, implementation and evidence crosswalk; the documentation index owns review status. All 25 registered object specifications now contain their declared profile obligation inventories in §10 (198 total IDs; 9 retained, 189 added); see the [rollout receipt](README.md#repository-wide-profile-rollout-receipt). Row-level semantic and evidence qualification remains OPEN. The existing file registry, Python dependency edges, test ownership and stable file paths remain unchanged. Changes to this standard trigger review of affected specification obligations, not automatic rewriting of Python or duplication of authoritative semantics.
 
 ## 8. Maintenance and verification
 

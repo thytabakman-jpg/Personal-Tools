@@ -205,6 +205,21 @@ Current implementation: [Core/core.py](../Core/core.py), standard library only. 
 
 Current source exposes `recurrence_engine_for` and profile constants; the only observed production Core import is GOAL's `FULL_INVOCATION_PROFILE`. Architect/Multi-Object cycle-helper reuse is a candidate for assessment, not an admitted Core operation.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Core/S01 | [§2](#2-success-admission-and-governing-conditions) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Profile-based recurrence selection has a bounded witness; equivalent semantics for two actual consumers and admission benefit remain to be established. |
+| Core/S02 | [§10](#10-implementation-and-consumer-mapping) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Selector identity is checked; record actual named consumers and confirm compatibility before treating this provisional operation as shared. |
+| Core/S03 | [§9](#9-composition-and-interoperability) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Versioned profile identities are represented; actual consumer migration, divergence and compatibility witnesses remain open. |
+| Core/S04 | [§11](#11-verification-and-evidence) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Independent focused selector test passed; operation execution and reuse across admitted consumers remain open. |
+| Core/F01 | [§4](#4-shared-mathematical-foundations) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Profile identifiers and selector form the current bounded domain; shared mathematical assumptions and admission remain provisional. |
+| Core/F02 | [§5](#5-shared-mathematical-model) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Selection of recurrence-engine identity is witnessed; actual recurrence semantics are not realized by this selector. |
+| Core/F03 | [§6](#6-shared-mathematical-justification) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Finite selector assertion is not a recurrence proof; shared derivations and counterexamples remain open. |
+| Core/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `Core/core.py`: `recurrence_engine_for` | `Tests/test_core.py`: `test_recurrence_identity` | OPEN — Selector is a narrow provisional implementation; generalized shared data and mathematical contracts remain open. |
+
 ## 11. Verification and evidence
 
 The existing Core recurrence-identity selection test passed on CPython 3.13.5; Goal's import and execution of the shared profile constant also passed in the scoped test run. No recurrence engine execution or additional Core operation is admitted. See [integrated bounded execution receipt](README.md#integrated-bounded-execution-receipt).

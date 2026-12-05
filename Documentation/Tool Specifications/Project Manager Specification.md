@@ -32,6 +32,22 @@ No task execution, scheduling, authentication of evidence/authority, cycle diagn
 ## 10. Implementation correspondence
 [Implementation](../../Tools/project_manager.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Project Manager/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_evidence` | OPEN — Completion without evidence stays open; independent evidence authenticity and project inventory discovery remain open. |
+| Project Manager/I02 | [§5](#5-mathematical-model) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_frontier` | OPEN — Declared dependency ordering determines ready frontier; actual work-state semantics remain supplied. |
+| Project Manager/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_authority`, `test_evidence` | OPEN — Authority and missing-completion-evidence blocks remain distinct; handoff and independent authority admission remain open. |
+| Project Manager/I04 | [§11](#11-verification-and-evidence) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_done`, `test_frontier` | OPEN — Finite done/ready cases tested; actual complete work and dependency inventory remain open. |
+| Project Manager/C01 | [§3](#3-inputs-outputs-and-state) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_frontier`, `test_done` | OPEN — Observer-only snapshot and frontier implemented; actual state transitions are outside the current tool contract. |
+| Project Manager/C02 | [§7](#7-algorithms-and-complexity) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_frontier` | OPEN — Ready frontier tested; scheduling and autonomous selection are outside scope; priority policy requires separate authority. |
+| Project Manager/C03 | [§8](#8-execution-architecture) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_evidence` | OPEN — Missing receipt prevents claimed closure; actual continuation, execution and resource consumption belong to the host. |
+| Project Manager/C04 | [§2](#2-success-and-governing-conditions) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_authority` | OPEN — Declared mutation authority is checked without execution; authentication and external write control remain separate. |
+| Project Manager/C05 | [§11](#11-verification-and-evidence) | `Tools/project_manager.py`: `Work, frontier` | `Tests/test_project_manager.py`: `test_evidence`, `test_done` | OPEN — Declared completion witness required; independent reopening and whole-inventory completion qualification remain open. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_project_manager.py): 4 passed in the 136-test ordinary Python suite. Coverage: dependency frontier, missing authority, missing completion evidence, completion. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
 

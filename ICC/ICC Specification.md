@@ -56,6 +56,19 @@ ICC's Control and Formal mathematics profiles are governed by the [documentation
 | ICC/C04 | §2, read-only authority | `Capability, run` | `test_false_completion_and_mutation_denied` | VERIFIED_RELATIVE for declared read-only admission |
 | ICC/C05 | §11, independent completion challenge | `CompletionReview, run, _advance` | `test_hidden_work_at_apparent_completion`; `test_review_cannot_prove_work` | VERIFIED_RELATIVE for declared completion review; independent witness truth OPEN |
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Documentation/Tool%20Documentation%20Standard.md#role-specific-obligation-profiles); runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; listed concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+The preceding initial traceability matrix already accounts for `ICC/C01`, `ICC/C02`, `ICC/C03`, `ICC/C04`, `ICC/C05`; retain those dispositions and bounded evidence.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| ICC/F01 | [§4](#4-mathematical-foundations) | `ICC/icc.py`: `run, State, Delta, CompletionReview` | `Tests/test_icc.py`: `test_reject_malformed_delta_structures`, `test_reject_nested_non_string_keys_without_execution` | OPEN — Typed obligation and JSON argument admission checked; full historical state/control carrier remains open. |
+| ICC/F02 | [§5](#5-mathematical-model) | `ICC/icc.py`: `run, State, Delta, CompletionReview` | `Tests/test_icc.py`: `test_new_work_continues_before_closure`, `test_reopening_and_completion_guard` | OPEN — Goal-relative obligation transitions and reopening tested; general control-policy semantics remain open. |
+| ICC/F03 | [§6](#6-mathematical-justification) | `ICC/icc.py`: `run, State, Delta, CompletionReview` | `Tests/test_icc.py`: `test_cannot_add_and_discharge_same_obligation`, `test_review_cannot_prove_work` | OPEN — Counterexamples enforce independent introduction and completion challenge; wider optimality and liveness proofs remain open. |
+| ICC/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `ICC/icc.py`: `run, State, Delta, CompletionReview` | `Tests/test_icc.py`: `test_budget_preserves_discovered_work`, `test_boundary_and_open_are_not_complete` | OPEN — Finite budget and residual boundary limits tested; autonomous discovery and general optimization remain open. |
+
 ## 11. Verification and evidence
 
 Native Architect from verified v1.5 audited 14 proposed ownership obligations and five unit jobs: RESOLVED_IN_DECLARATIONS; proposed implementation graph had zero cyclic components. Semantic adequacy and inventory completeness remain OPEN. Six controller tests in [test_icc.py](../Tests/test_icc.py) executed together with the existing 84 portable tests: 90 passed. Native Name and Architect cycle check complete two declared obligations in two calls; a one-call baseline stops with the second obligation open. Dynamic repertoire after a failed route, no-gain repeat rejection, unavailable/non-read-only action handling, invalid evidence, reopening and completion guard are exercised. This is a bounded comparison against a first-result stopping baseline, not a matched general ChatGPT superiority experiment. Controller and test blob identities: b5a6f4bbd627a7b47ae89e08391458d6b45881ae and e04c04aa00eb5f081eff7babbb46d920d9976e37. No external workflow or Windows operation used.

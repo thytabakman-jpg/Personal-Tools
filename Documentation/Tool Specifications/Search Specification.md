@@ -32,6 +32,17 @@ Host provides corpus and provenance. No live search, synonym expansion, semantic
 ## 10. Implementation correspondence
 [Implementation](../../Tools/search.py) realizes the bounded model. It is not a full historical configured tool reconstruction.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). Runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Search/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/search.py`: `Document, search` | `Tests/test_search.py`: `test_missing` | OPEN — Declared corpus and missing IDs tracked; corpus provenance authenticity and live retrieval remain outside scope. |
+| Search/I02 | [§5](#5-mathematical-model) | `Tools/search.py`: `Document, search` | `Tests/test_search.py`: `test_rank` | OPEN — Lexical overlap ordering tested; semantic relevance and synonym discovery remain open. |
+| Search/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/search.py`: `Document, search` | `Tests/test_search.py`: `test_missing` | OPEN — Missing document identities retained; host corpus provider and attribution boundaries remain open. |
+| Search/I04 | [§11](#11-verification-and-evidence) | `Tools/search.py`: `Document, search` | `Tests/test_search.py`: `test_no_match`, `test_missing` | OPEN — No-match distinguished from missing inventory; real corpus completeness and recall remain open. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_search.py): 3 passed in the 136-test ordinary Python suite. Coverage: rank, missing document, no match. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
 

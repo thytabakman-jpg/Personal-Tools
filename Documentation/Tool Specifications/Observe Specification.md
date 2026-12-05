@@ -32,6 +32,17 @@ No claim of actual causal independence, impartiality, complete coverage, or sand
 ## 10. Implementation correspondence
 [Native implementation](../../Tools/observe.py) realizes the bounded model, not every historical configured obligation.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). Runtime source `86ed784cd3ea390e8f5bfa496f394ea568920649`, scoped 187-test suite passed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; concrete test references identify bounded evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| Observe/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/observe.py`: `observe` | `Tests/test_observe.py`: `test_isolation` | OPEN — Trusted observer callbacks receive copies; source authenticity and independent causal observation remain open. |
+| Observe/I02 | [§5](#5-mathematical-model) | `Tools/observe.py`: `observe` | `Tests/test_observe.py`: `test_reconcile` | OPEN — Reconciliation is supplied by a callback; native capture does not establish inference truth. |
+| Observe/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/observe.py`: `observe` | `Tests/test_observe.py`: `test_failure` | OPEN — Failed observer leaves other attributed results intact; reserved error identity and callback conflict handling need review. |
+| Observe/I04 | [§11](#11-verification-and-evidence) | `Tools/observe.py`: `observe` | `Tests/test_observe.py`: `test_empty`, `test_failure` | OPEN — Empty/failing observation routes remain OPEN; actual observation coverage and copy-provider adequacy remain open. |
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_observe.py): 4 passed locally within the 111-test suite on verified v1.7 Python source plus this batch. Coverage: copy isolation, partial error, optional reconciliation, empty inventory. Source identity verified before publication. Full qualification remains OPEN.
 

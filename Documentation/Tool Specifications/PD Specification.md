@@ -2896,6 +2896,21 @@ Candidate [Tools/pd.py](../../Tools/pd.py) combines the existing Take-5 native c
 
 `result_partition` realizes fixed-frame partitioning, `minimal_sensitive_sets` realizes support reduction, and `run_pd` / `run_pd_audit` expose the two operations.
 
+### Profile obligation inventory reconciliation
+
+Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-specific-obligation-profiles). Deferred runtime: code and test locators are from pinned repository source; no execution or portable qualification of PD/PDAudit is claimed. This is a first complete inventory of the declared applicable profile IDs, not full semantic qualification. Every new row remains OPEN for the full obligation; concrete test references identify source-level candidate evidence and the stated next discriminator. Existing section and tool-specific obligation inventory, historical synthesis and semantic witness validation remain OPEN. Preserve all prior source and anchors.
+
+| Obligation ID | Authoritative section | Python implementation / candidate locator | Test evidence locator | Disposition and next discriminator |
+|---|---|---|---|---|
+| PD/PDAudit/I01 | [§3](#3-inputs-outputs-and-state) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_empty_domain_open`, `test_invalid_equivalence_open` | OPEN — Declared domain and equivalence admission have source-level test locators; provider authenticity and current execution remain deferred. |
+| PD/PDAudit/I02 | [§5](#5-mathematical-model) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_minimal_support`, `test_representation_collapse` | OPEN — Source test locators cover support and collapse; full result semantics remain open. |
+| PD/PDAudit/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_audit_preserves_base_result_and_coverage` | OPEN — Source test locator distinguishes base result and coverage; broader provider handoff remains open. |
+| PD/PDAudit/I04 | [§11](#11-verification-and-evidence) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_audit_missing_domain_open` | OPEN — Source test locator for missing domain; case and representation coverage beyond supplied frame remain open. |
+| PD/PDAudit/F01 | [§4](#4-mathematical-foundations) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_invalid_equivalence_open` | OPEN — Source test locator for equivalence validity; full historical assumptions remain unreconciled. |
+| PD/PDAudit/F02 | [§5](#5-mathematical-model) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_minimal_support` | OPEN — Finite quotient and support code/test located; wider sensitivity model remains open. |
+| PD/PDAudit/F03 | [§6](#6-mathematical-justification) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_representation_collapse` | OPEN — Source-level counterexample fixture located; general proof and historical equivalence remain open. |
+| PD/PDAudit/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `Tools/pd.py`: `run_pd, run_pd_audit, _fixed_partition, _minimal_sensitive_sets` | `Tests/test_pd.py`: `test_empty_domain_open`, `test_audit_preserves_base_result_and_coverage` | OPEN — Fixed-frame limits and audit coverage locators; open-domain discovery and deferred runtime qualification remain open. |
+
 ## 11. Verification and evidence
 
 Initial [test_pd.py](../../Tests/test_pd.py) covers minimal support, representation collapse, missing cases, invalid equivalence and reuse of PD by PDAudit. Add independent oracle comparisons against brute-force finite supports, mutable-provider and arity tests, malformed inputs, actual coverage evidence, immutable raw results, normalization separation, analytic eligibility and zero-yield accounting, plus configured and fresh-chat execution. Initial tests are not yet a certificate.
