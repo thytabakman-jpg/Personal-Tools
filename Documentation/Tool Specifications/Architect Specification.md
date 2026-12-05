@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.6 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.7 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -453,19 +453,7 @@ K = <J,P_K,Q_K,Ctx_K,Cont_K,Adm_K,Beta_K,Auth_K,Cov_K>,
 
 Architecture Analysis returns
 
-```text
-AA_K(A) =
-<ArchClass,
- Violations,
- LocalizationFamilies,
- DependencyState,
- InteractionState,
- TransformationFrontier,
- SuccessorFrontier,
- Coverage,
- OpenConflictBlocked,
- Provenance>.
-```
+The AA_K(A) kernel signature is displayed in the preceding native-semantics source in §5; the same signature governs this predecessor scope family.
 
 Architecture Improvement is the successor-search projection:
 

@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.7 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.8 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -874,10 +874,7 @@ After typing, GOAL recovers the actual governing target and exact success/comple
 
 For basis K:
 
-```text
-GOAL_K(Y) =
-<GT, Succ, Inv, Scope, Auth, Reopen, Open, Witness, TypeReceipt>
-```
+The recovered GOAL_K(Y) signature is displayed earlier in §5; this source supplies the field interpretation below.
 
 where:
 - GT = versioned goal trace;
