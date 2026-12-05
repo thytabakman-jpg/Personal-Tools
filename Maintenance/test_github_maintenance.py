@@ -43,6 +43,8 @@ class MaintenanceTests(unittest.TestCase):
         self.assertIn("branches: ['maintenance/cleanup-123']", s)
         self.assertIn('repair/test ' + 'b'*40, s)
         self.assertIn('--force-with-lease', s)
+        self.assertIn('base=$branch', s)
+        self.assertIn('base=$temp', s)
         self.assertIn('timeout-minutes: 5', s)
         for repo, branch, auth in ((self.r, 'main', True), (self.r, 'maintenance/cleanup-123', False),
                                   (self.r | {'private':True}, 'maintenance/cleanup-123', True)):

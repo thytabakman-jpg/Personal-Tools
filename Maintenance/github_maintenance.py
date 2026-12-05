@@ -95,6 +95,7 @@ jobs:
             encoded=$(jq -rn --arg b "$branch" '$b|@uri')
             [[ $(gh api "repos/$repo/branches/$encoded" --jq .protected) == false ]]
             [[ $(gh api --method GET "repos/$repo/pulls" -f state=open -f "head=${repo%/*}:$branch" --jq length) == 0 ]]
+            [[ $(gh api --method GET "repos/$repo/pulls" -f state=open -f "base=$branch" --jq length) == 0 ]]
             [[ $(gh api "repos/$repo/compare/$main...$actual" --jq .ahead_by) == 0 ]]
             [[ $(current "$default_ref") == "$main" ]]
             git push --force-with-lease="$ref:$actual" origin ":$ref"
@@ -104,6 +105,11 @@ jobs:
           BRANCHES
           ref='refs/heads/@TEMP@'
           [[ $(current "$ref") == "$GITHUB_SHA" ]]
+          temp='@TEMP@'
+          encoded=$(jq -rn --arg b "$temp" '$b|@uri')
+          [[ $(gh api "repos/$repo/branches/$encoded" --jq .protected) == false ]]
+          [[ $(gh api --method GET "repos/$repo/pulls" -f state=open -f "head=${repo%/*}:$temp" --jq length) == 0 ]]
+          [[ $(gh api --method GET "repos/$repo/pulls" -f state=open -f "base=$temp" --jq length) == 0 ]]
           [[ $(current "$default_ref") == "$main" ]]
           [[ $(gh api "repos/$repo/compare/$main...$GITHUB_SHA" --jq .ahead_by) == 1 ]]
           [[ $(gh api "repos/$repo/compare/$main...$GITHUB_SHA" --jq '[.files[].filename] == [".github/workflows/maintenance-cleanup.yml"]') == true ]]
