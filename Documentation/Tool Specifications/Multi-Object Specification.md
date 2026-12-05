@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.3 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.4 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -205,6 +205,22 @@ native_semantics != configured_search/wrapper_adequacy
 The 2026-09-26 ProofCore receipt supports semantic preservation of the two-role
 factorization relative to existing validation 001-004. It does not close generic
 runtime equivalence, future-domain holdout or global minimality.
+
+### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — Protected configured obligations
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md), “Protected configured obligations”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+The semantic two-role kernel does not absorb:
+- generator adequacy;
+- route isolation;
+- search/coverage basis;
+- consumer-path adequacy;
+- end-to-end trace;
+- DCC discovery closure;
+- FTW/HF1/HF2 configured continuation;
+- current all-pairs requirement pending contrary preservation proof.
+
+These remain required configured obligations when result-sensitive.
 
 ## 3. Inputs, outputs and state
 
@@ -835,6 +851,20 @@ A verified material successor re-enters only on material semantic delta.
 
 Cycle budget is not convergence. The absence of newly observed findings is relative to the frozen input, actual coverage and the licensed generators. Reentry uses the material semantic signature and is not triggered by an identifier-only or formatting change.
 
+### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — Current kernel
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md), “Current kernel”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+The current strongest basis-relative factorization is:
+
+MO_core^2 =
+<G_rel^MO,
+ C_rel^MO>.
+
+G_rel^MO owns configured relation generation over frozen objects, including the current required pair routes, an independent full-joint route, and triggered intermediate-arity/view expansions.
+
+C_rel^MO owns lower-order synthesis, pair/joint reconciliation, explicit reducibility/accounting challenge, higher-order residual typing, and CONFLICT/OPEN/incomparability preservation.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -961,6 +991,12 @@ Entry point: `run_multiobject(objects, provider, previous_signature=None)`. Prov
 
 `run_multiobject` realizes native orchestration; `MultiObjectProvider` and `DeclaredReferenceProvider` represent the provider interface and a bounded declared-reference realization, not arbitrary semantic discovery.
 
+### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — Report output and runtime distinction
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md), “Report output and runtime distinction”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+The [operating connector reporting contract](../../../Mathematics%20and%20Formal%20Methods/PD/protocol/MULTI_OBJECT_CONNECTOR_PROTOCOL.md#discovery-reporting-and-provenance-contract) now distinguishes project learning, established proof/test state, identified predecessor mathematics, original residual contribution and actual execution provenance. This is the report **semantic requirement**, not a verified native report-generator implementation. Within the 2026-09-26 snapshot, `Runtime: OPEN` forbade describing a semantic analysis or report from that stage as a completed native `CURRENT_FULL` Multi-Object execution without its own execution receipt. Later native execution still requires case-specific receipts and an admitted domain provider.
+
 ## 11. Verification and evidence
 
 Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate native orchestration port; initial entry-point availability check is not a full execution certificate. Required qualification includes invalid objects, missing provider, route isolation failures, full pair counts, joint-only vs explained residuals, conflict preservation, adaptive views, recurrence and actual domain provider evidence. Full configured wrapper and real-task qualification remain OPEN. No code or tests changed.
@@ -1008,6 +1044,16 @@ Still OPEN:
 - universal external-host interception.
 
 These OPEN coordinates remain visible and cannot be promoted by a runtime pass.
+
+### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — OPEN
+
+*Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md), “OPEN”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
+
+- global minimality of the two-role factorization;
+- universal necessity/sufficiency of complete pair enumeration;
+- complete generator-family adequacy;
+- generic runtime realization;
+- future-domain independent holdout.
 
 ## 13. Sources and provenance
 
