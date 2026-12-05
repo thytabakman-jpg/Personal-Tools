@@ -27,6 +27,9 @@ Success is evidenced independently for each tool and for any explicitly selected
 | [Tools](Tools/) | Independently callable implementations |
 | [Tests](Tests/) | Independent verification of tools and selected compositions |
 
+<a id="initial-scope"></a>
+<a id="design-standard"></a>
+
 ## Select a tool
 
 Use the [tool boundary and selection map](Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. Do not invoke a second tool simply because it is listed as a potential collaborator.
@@ -41,7 +44,7 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 
 ## Status
 
-Ten tool families have source implementations; nine are in the current portable scope. PD/PDAudit remains present but deferred from recursive development and portable qualification. The latest recorded runtime release is Personal Tools v1.4, with 74 scoped passing tests on CPython 3.13.5; full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Ten tool families have source implementations; nine are in the current portable scope. PD/PDAudit remains present but deferred from recursive development and portable qualification. Full semantic qualification and fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 
