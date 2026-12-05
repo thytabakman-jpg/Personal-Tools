@@ -1,6 +1,6 @@
 # PD and PDAudit Specification
 
-Version: 2 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
+Version: 2.1 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents
 
@@ -37,6 +37,80 @@ The model assumes a finite admitted case domain A, result map rho, equivalence a
 ## 5. Mathematical model
 
 For finite admitted domain A, result map rho and equivalence approx, define result classes A/~ via rho and fibers of the resulting quotient. For representation lambda with coordinate index set I, a pair with inequivalent results witnesses the support D(x,y) = {i in I : lambda(x)_i != lambda(y)_i}. MinSens_lambda is the inclusion-minimal such support family, relative to the fixed frame. The empty support identifies representation collapse (distinct result classes sharing representation). PDAudit_1.1 = <R_T, Fib_rho, {<lambda, MinSens_lambda>}, kappa_A, kappa_Lambda>. Coverage maps remain explicit and separate from the quotient calculation. No claim of universal sensitivity beyond admitted cases.
+
+### Recovered source passage: PD ordered interaction sensitivity
+
+*Source: [historical System Center §8.5](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#85-pd). Historical evidence, not a new qualification.*
+
+The canonical full mathematical identity remains open:
+
+$
+\boxed{
+\color{red}{
+FullMath(PD)
+}
+}
+$
+
+Canonical status PARTIAL_FULLMATH_OPEN.
+
+Recovered lower-level mathematics includes ordered interaction sensitivity. For methods H_i,H_j on case C:
+
+$
+\color{green}{
+D_{i\rightarrow j}(C)
+=
+H_j(H_i(C))
+\setminus
+H_j(C)
+}
+$
+
+and semantic-role equality does not itself establish vulnerability recurrence:
+
+$
+\color{green}{
+RoleEq(x,y)
+\not\Rightarrow
+VRec(x,y).
+}
+$
+
+Thus the parent remains red while supported internal relations are green.
+
+Source Projects/Mathematics and Formal Methods/PD/protocol/PROTOCOL.md
+
+### Recovered source passage: PDAudit ordered interaction sensitivity
+
+*Source: [historical System Center §8.6](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/Show%20Me%20the%20Math%20System%20Center%20Mathematics%20v1.md#86-pd_audit). Historical evidence, not a new qualification.*
+
+The canonical full mathematical identity remains open:
+
+$
+\boxed{
+\color{red}{
+FullMath(PDAudit)
+}
+}
+$
+
+Canonical status PARTIAL_FULLMATH_OPEN.
+
+The current audit experiment fixes independent baselines, immutable raw outputs, normalization after execution, ordered interaction tests, and zero-yield accounting.
+
+$
+\color{green}{
+D_{i\rightarrow j}(C)
+=
+H_j(H_i(C))
+\setminus
+H_j(C).
+}
+$
+
+No equation in the current canonical source closes every native PDAudit coordinate, so the parent stays red rather than being promoted from procedural detail.
+
+Source Projects/Mathematics and Formal Methods/PD/protocol/PROTOCOL.md
 
 ## 6. Mathematical justification
 
