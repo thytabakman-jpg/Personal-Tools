@@ -159,4 +159,4 @@ Impact candidates are not automatic edit instructions. Check whether a changed o
 - Use Architect's static-source relationship and cycle helpers as optional analysis aids; their output is not proof of causality. Do not add runtime machinery solely to maintain this document.
 - Keep status and proof detail with the relevant specification and documentation index; link rather than duplicate.
 
-Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, eight pre-existing Markdown files and .gitignore. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
+Initial evidence: complete recursive main-tree inventory (not truncated), inspection of all six production Python modules for imports and interfaces, six test modules, nine pre-existing Markdown files and .gitignore. This map records observed source relationships and documented intent. It is not a test run, a full causal dependency analysis, or a qualification of any tool.
