@@ -103,3 +103,22 @@ class ParentCoverageTests(unittest.TestCase):
                     not ("x" in route and d in x) and not ("y" in route and d in y)) for route in routes)
                 self.assertEqual(r["missing_by_route"], oracle)
                 self.assertEqual(r["status"], "GAP" if any(oracle) else "COVERED_IN_DECLARATIONS")
+
+
+class GoalProgressValidityTests(unittest.TestCase):
+    def test_invalid_coordinates_cannot_certify_progress(self):
+        from Tools.goal import audit_goal_progress
+        valid = GoalObject("tool", "deliver", "bounded", "verified")
+        frame = dict(outcomes=("delivery",), constraints=("preservation",),
+                     intermediates=(), witnessed=("delivery", "preservation"),
+                     claims_complete=True)
+        self.assertEqual(audit_goal_progress(governing=valid, current=valid, **frame)["status"], "PASS_RELATIVE")
+        for index in range(4):
+            for invalid in ("", "  ", None, 1, False, []):
+                coordinates = ["tool", "deliver", "bounded", "verified"]
+                coordinates[index] = invalid
+                malformed = GoalObject(*coordinates)
+                for governing, current in ((malformed, malformed), (valid, malformed), (malformed, valid)):
+                    with self.subTest(index=index, invalid=invalid, governing=governing, current=current):
+                        with self.assertRaisesRegex(ValueError, "INVALID_GOAL_PROGRESS_FRAME"):
+                            audit_goal_progress(governing=governing, current=current, **frame)
