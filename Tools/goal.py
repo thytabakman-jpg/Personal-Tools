@@ -312,7 +312,12 @@ def audit_goal_progress(*, governing, current, outcomes, constraints, intermedia
         if not _text_sequence(xs) or len(set(xs)) != len(xs):
             raise ValueError("INVALID_GOAL_PROGRESS_IDS")
         return set(xs)
-    if (type(governing) is not GoalObject or type(current) is not GoalObject
+    def valid_goal(value):
+        return type(value) is GoalObject and all(
+            isinstance(coordinate, str) and coordinate.strip()
+            for coordinate in (value.X, value.T, value.I, value.Sigma)
+        )
+    if (not valid_goal(governing) or not valid_goal(current)
             or type(claims_complete) is not bool):
         raise ValueError("INVALID_GOAL_PROGRESS_FRAME")
     o, c, i, w = map(ids, (outcomes, constraints, intermediates, witnessed))
