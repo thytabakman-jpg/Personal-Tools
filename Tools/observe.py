@@ -23,3 +23,41 @@ def observe(target, observers, reconcile=None):
     return {'status':'OPEN' if not rows or errors else 'CAPTURED_RELATIVE',
             'observations':captured,'errors':errors,'reconciled':combined,
             'independence':'COPY_ISOLATION_ONLY'}
+
+
+def select_coverage_sample(candidates, limit):
+    """Select admitted observation IDs by finite feature coverage, not truth.
+
+    Preserve the alphabetical baseline unless greedy coverage strictly improves.
+    The caller owns feature extraction, identity, evidence admission and validity.
+    """
+    from collections.abc import Mapping
+    if type(limit) is not int or limit < 0 or not isinstance(candidates, Mapping):
+        raise ValueError('invalid sample frame')
+    sets = {}
+    postings = {}
+    for identity, features in candidates.items():
+        if type(identity) is not str or not identity or isinstance(features, (str, bytes)):
+            raise ValueError('invalid candidate identity or features')
+        features = tuple(features)
+        if any(type(x) is not str or not x for x in features):
+            raise ValueError('invalid feature identity')
+        sets[identity] = set(features)
+        for x in sets[identity]:
+            postings.setdefault(x, []).append(identity)
+    ids = sorted(sets)
+    limit = min(limit, len(ids))
+    baseline = ids[:limit]
+    if not limit or limit == len(ids):
+        return baseline
+    baseline_covered = set().union(*(sets[i] for i in baseline))
+    gains = {i: len(sets[i]) for i in ids}
+    covered, chosen = set(), set()
+    for _ in range(limit):
+        best = min((i for i in ids if i not in chosen), key=lambda i: (-gains[i], i))
+        chosen.add(best)
+        for x in sets[best] - covered:
+            covered.add(x)
+            for i in postings[x]:
+                gains[i] -= 1
+    return sorted(chosen) if len(covered) > len(baseline_covered) else baseline
