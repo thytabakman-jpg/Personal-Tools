@@ -37,6 +37,21 @@ class ArchitectTests(unittest.TestCase):
         self.assertEqual([r["line"] for r in result["references"]], [2])
 
 
+    def test_explicit_math_is_not_reference_link(self):
+        source = "\n".join([
+            r"Math \(B[s][i:j] = A[t][p:q]\) [visible](tool.md)",
+            r"\[B[s][i:j]\] [real][ref]",
+            r"\(unmatched [still visible](tool.md)",
+            r"[missing][unknown]",
+            "[ref]: tool.md",
+        ])
+        result = static_source_relationships({"index.md": source, "tool.md": ""})
+        self.assertEqual([(r["line"], r["target"]) for r in result["references"]],
+                         [(1, "tool.md"), (2, "tool.md"), (3, "tool.md")])
+        self.assertEqual([(r["line"], r["token"]) for r in result["unresolved"]],
+                         [(4, "unknown")])
+
+
 class OwnershipAuditTests(unittest.TestCase):
     def claim(self, job, actor, role, ref="record", basis="v2"):
         return OwnershipClaim(job, basis, actor, role, ref)
