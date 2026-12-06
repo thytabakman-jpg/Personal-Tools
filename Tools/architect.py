@@ -303,14 +303,26 @@ def static_source_relationships(sources):
                 elif isinstance(node,ast.ImportFrom) and node.level:
                     package=path.split('/')[:-1]
                     up=node.level-1
-                    names=[node.module] if node.module else [alias.name for alias in node.names]
-                    for name in names:
-                        token='.'*node.level+name
-                        prefix=package[:len(package)-up] if up<len(package) else []
-                        base='/'.join(prefix+name.split('.'))
-                        targets={base+'.py',base+'/__init__.py'} & paths if prefix and name!='*' else set()
-                        record(path,node.lineno,token,targets,'PYTHON_RELATIVE_IMPORT_MATCH',
-                               'RELATIVE_IMPORT_OUTSIDE_SELECTED_BASIS','AMBIGUOUS_RELATIVE_IMPORT')
+                    prefix=package[:len(package)-up] if up<len(package) else []
+                    base='/'.join(prefix+(node.module.split('.') if node.module else []))
+                    token='.'*node.level+(node.module or '')
+                    kind='PYTHON_RELATIVE_IMPORT_MATCH'
+                    missing='RELATIVE_IMPORT_OUTSIDE_SELECTED_BASIS'
+                    ambiguous='AMBIGUOUS_RELATIVE_IMPORT'
+                    targets={base+'.py',base+'/__init__.py'} & paths if prefix else set()
+                    if prefix and base in directories:
+                        # Mirror absolute package-member lookup on the exact relative basis.
+                        if targets and (node.module or path not in targets):
+                            record(path,node.lineno,token,targets,kind,missing,ambiguous)
+                        for alias in node.names:
+                            name=alias.name
+                            member=base+'/'+name
+                            matches={member+'.py',member+'/__init__.py'} & paths if name!='*' else set()
+                            if matches or not targets:
+                                member_token=token+('.' if node.module else '')+name
+                                record(path,node.lineno,member_token,matches,kind,missing,ambiguous)
+                    else:
+                        record(path,node.lineno,token,targets,kind,missing,ambiguous)
                     continue
                 else:
                     continue

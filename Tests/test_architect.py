@@ -116,6 +116,43 @@ class ReferenceScannerRegressionTests(unittest.TestCase):
                          {'pkg/__init__.py', 'pkg/child.py'})
         self.assertFalse(result['unresolved'])
 
+    def test_relative_namespace_members(self):
+        result = static_source_relationships({
+            'pkg/caller.py': 'from .subpkg import child, missing\n',
+            'pkg/subpkg/child.py': '',
+        })
+        self.assertEqual([(x['target'], x['token']) for x in result['references']],
+                         [('pkg/subpkg/child.py', '.subpkg.child')])
+        self.assertEqual([x['token'] for x in result['unresolved']], ['.subpkg.missing'])
+
+    def test_relative_regular_package_and_member(self):
+        result = static_source_relationships({
+            'pkg/caller.py': 'from .subpkg import child, symbol\n',
+            'pkg/subpkg/__init__.py': '', 'pkg/subpkg/child.py': '',
+        })
+        self.assertEqual({x['target'] for x in result['references']},
+                         {'pkg/subpkg/__init__.py', 'pkg/subpkg/child.py'})
+        self.assertFalse(result['unresolved'])
+
+    def test_relative_package_symbol_and_initializer(self):
+        result = static_source_relationships({
+            'pkg/caller.py': 'from . import symbol\n',
+            'pkg/__init__.py': 'from . import child\n',
+            'pkg/child.py': '',
+        })
+        self.assertEqual({(x['source'], x['target']) for x in result['references']},
+                         {('pkg/caller.py', 'pkg/__init__.py'),
+                          ('pkg/__init__.py', 'pkg/child.py')})
+        self.assertFalse(result['unresolved'])
+
+    def test_relative_parent_and_direct_module(self):
+        result = static_source_relationships({
+            'pkg/sub/caller.py': 'from .. import sibling\nfrom ..sibling import symbol\n',
+            'pkg/sibling.py': '',
+        })
+        self.assertEqual([x['target'] for x in result['references']], ['pkg/sibling.py'] * 2)
+        self.assertFalse(result['unresolved'])
+
     def test_directory_links_and_unknown_targets(self):
         result = static_source_relationships({
             'README.md': '[Tools](Tools/) [file](Tools/example.py) [missing](Missing/)\n',
