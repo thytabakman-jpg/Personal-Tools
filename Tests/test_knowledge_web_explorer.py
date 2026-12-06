@@ -33,3 +33,30 @@ class TestKnowledgeWebExplorer(unittest.TestCase):
         src=dict(self.src); src['sub/a.md']='![home](../README.md)'; r=self.scan(src); self.assertIn('sub/a.md',r['unreachable']); self.assertIn('README.md',closure(r,['sub/a.md'])['distances'])
     def test_partial_inventory_no_rewrite(self):
         src=dict(self.src); src['sub/a.md']='[home](../old.md)'; r=propose_repairs('b',src,src,['README.md'],{'old.md':'README.md'},complete=False); self.assertFalse(r['edits'])
+
+    def test_authority_columns_match_directed_shortest_path_oracle(self):
+        from itertools import product
+        ids=('a.md','b.md','c.md')
+        for bits in product((False,True),repeat=9):
+            src={a:'\n'.join('[link]('+b+')' for j,b in enumerate(ids)
+                            if bits[3*i+j]) for i,a in enumerate(ids)}
+            for targets in (('a.md',),('c.md','a.md'),ids):
+                r=audit('frozen',ids,src,targets,complete=True)
+                # Independent Floyd-Warshall oracle; no reverse traversal.
+                d={(a,b):0 if a==b else 1 if bits[3*i+j] else 99
+                   for i,a in enumerate(ids) for j,b in enumerate(ids)}
+                for k in ids:
+                    for a in ids:
+                        for b in ids:
+                            d[a,b]=min(d[a,b],d[a,k]+d[k,b])
+                expected={a:{b:d[a,b] for b in targets if d[a,b]<99} for a in ids}
+                expected['.']={}
+                self.assertEqual(r['distances'],expected)
+                self.assertEqual(r['unreachable'],{a:sorted(set(targets)-ds.keys())
+                    for a,ds in expected.items() if set(targets)-ds.keys()})
+    def test_only_one_traversal_per_declared_authority(self):
+        from unittest.mock import patch
+        from Tools import knowledge_web_explorer as kwe
+        with patch.object(kwe,'_reachable',wraps=kwe._reachable) as traverse:
+            self.scan()
+            self.assertEqual(traverse.call_count,1)
