@@ -12,11 +12,11 @@ def recover(expected, evidence):
     if isinstance(expected,(str,bytes)):
         raise ValueError('invalid declared coordinates')
     keys=tuple(expected)
-    if not keys or len(set(keys))!=len(keys) or any(not isinstance(k,str) or not k.strip() for k in keys):
+    if not keys or any(not isinstance(k,str) or not k.strip() for k in keys) or len(set(keys))!=len(keys):
         raise ValueError('invalid declared coordinates')
     rows={k:[] for k in keys}
     for e in evidence:
-        if not isinstance(e,Evidence) or e.coordinate not in rows or e.polarity not in {'REQUIRE','PROHIBIT','PREFER','AVOID','UNKNOWN'} or not all(isinstance(v,str) and v.strip() for v in (e.source,e.statement)):
+        if not isinstance(e,Evidence) or not isinstance(e.coordinate,str) or e.coordinate not in rows or not isinstance(e.polarity,str) or e.polarity not in {'REQUIRE','PROHIBIT','PREFER','AVOID','UNKNOWN'} or not all(isinstance(v,str) and v.strip() for v in (e.source,e.statement)):
             raise ValueError('invalid evidence')
         rows[e.coordinate].append(e)
     result={}
