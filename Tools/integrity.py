@@ -48,6 +48,13 @@ def reopen_set(object_id, dependents):
     return frozenset(seen)
 
 def minimal_certificates(obligations, valid, incompatible):
+    # For nonempty obligations, an adequate family cannot contain a route
+    # that covers none of them and still be inclusion-minimal.
+    # A missing obligation in the union rules out every family at once.
+    if obligations:
+        valid = {key: covers for key, covers in valid.items() if obligations & covers}
+        if not obligations <= set().union(*valid.values()):
+            return ()
     certificates = []
     for size in range(1,len(valid)+1):
         for group in combinations(valid,size):
@@ -63,7 +70,7 @@ def minimal_certificates(obligations, valid, incompatible):
 
 def run_integrity(*, object_id, direction, job, basis, obligations, routes,
                   incompatible=(), completeness=None, dependents=None):
-    if any(not isinstance(x,str) or not x for x in (object_id,job,basis)):
+    if any(not isinstance(x,str) or not x.strip() for x in (object_id,job,basis)):
         raise ValueError("OBJECT_JOB_BASIS_REQUIRED")
     if direction not in (FORWARD_REALIZATION,REVERSE_GROUNDING):
         raise ValueError("DIRECTION_REQUIRED")
@@ -75,7 +82,7 @@ def run_integrity(*, object_id, direction, job, basis, obligations, routes,
     valid, unknown, seen = {}, [], set()
     for route in routes:
         key=route["id"]
-        if not isinstance(key,str) or not key or key in seen:
+        if not isinstance(key,str) or not key.strip() or key in seen:
             raise ValueError("UNIQUE_ROUTE_ID_REQUIRED")
         seen.add(key)
         terminal=route.get("terminal_valid")
