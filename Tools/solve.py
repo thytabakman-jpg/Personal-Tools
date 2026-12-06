@@ -18,7 +18,11 @@ class Receipt:
     verified: bool
 
 def solve(required, protected, candidates, receipts=()):
+    if isinstance(required,(str,bytes)) or isinstance(protected,(str,bytes)):
+        raise ValueError('invalid solution frame')
     required,protected=frozenset(required),frozenset(protected)
+    if any(not isinstance(x,str) or not x.strip() for x in required|protected):
+        raise ValueError('invalid solution frame')
     rows=tuple(candidates); ids={c.id for c in rows}
     if not required or len(ids)!=len(rows) or any(not c.id or type(c.cost) is not int or c.cost<0 for c in rows):
         raise ValueError('invalid solution frame')

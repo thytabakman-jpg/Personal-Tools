@@ -1,6 +1,6 @@
 # Currentness Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Assess whether a built object's identified generation and content remain current on an admitted basis. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -16,6 +16,8 @@ Finite declared inputs; evidence and semantics supplied by admitted host provide
 
 ## 5. Mathematical model
 Compare identity first. Incomplete or mismatching identity is OPEN. With no delta, CURRENT requires exact generation and content agreement. Admitted supersession, failed preservation or supported patchability yield SUPERSEDED, REPLACE or PATCH respectively.
+
+Delta and dependent inventories are explicit collections of nonblank strings; scalar text or bytes are rejected before classification, preserving multicharacter IDs and change descriptions.
 
 ## 6. Mathematical justification
 Equality is necessary for an unchanged-basis claim under this bounded model; unequal bases without a delta stay OPEN. Linear in supplied delta and dependent list.

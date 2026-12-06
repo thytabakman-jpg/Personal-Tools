@@ -9,6 +9,8 @@ class Evidence:
     statement: str
 
 def recover(expected, evidence):
+    if isinstance(expected,(str,bytes)):
+        raise ValueError('invalid declared coordinates')
     keys=tuple(expected)
     if not keys or len(set(keys))!=len(keys) or any(not isinstance(k,str) or not k.strip() for k in keys):
         raise ValueError('invalid declared coordinates')

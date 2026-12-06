@@ -9,3 +9,8 @@ class TestRequirements(unittest.TestCase):
         r=recover(['a'],[Evidence('a','PREFER','s','like')]); self.assertEqual(r['coordinates']['a']['polarities'],('PREFER',))
     def test_tension(self):
         r=recover(['a'],[Evidence('a','REQUIRE','s','yes'),Evidence('a','AVOID','t','no')]); self.assertEqual(r['coordinates']['a']['status'],'TENSION')
+    def test_rejects_scalar_coordinate_inventory(self):
+        for expected in ('ab', b'ab'):
+            with self.subTest(expected=expected), self.assertRaises(ValueError):
+                recover(expected, [Evidence(x,'REQUIRE','s','yes') for x in 'ab'])
+        self.assertEqual(recover(['ab'], [Evidence('ab','REQUIRE','s','yes')])['status'],'RECOVERED_RELATIVE')

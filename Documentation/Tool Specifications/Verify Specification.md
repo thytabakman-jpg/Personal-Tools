@@ -1,6 +1,6 @@
 # Verify Specification
 
-Version: 1.3 | Status: bounded native development including residual completion review; semantic and historical qualification OPEN.
+Version: 1.4 | Status: bounded native development including residual completion review; semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Assess a claim-relative conjunction of independently supplied obligation witnesses, including declared hierarchical global closure and residual completion evidence. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -16,6 +16,8 @@ Finite declared input frame. Domain evidence, interpretation and authority are s
 
 ## 5. Mathematical model
 Ignore stale-basis witnesses for current closure. PASS and FAIL conflict; otherwise fail, blocked, open or pass in that precedence. Aggregate passes only if every required obligation passes. Hierarchical closure requires exactly one root, present parents, no cycles, nonempty gates for each node, node-gate/edge/constraint and fixed-point witnesses, and exact agreement of admitted and realized delta identities (no extra deltas). Length-prefixed obligation IDs avoid delimiter collisions. Closure is GLOBAL_CLOSED_RELATIVE only if the structural conditions and all witnesses pass on the same basis. For completion review let R be declared residual IDs, W be same-basis inventory and residual witnesses. A residual is resolved only with a RESOLVED disposition, passing residual witness, evidence, no live candidate actions and no boundary class. An unresolved residual is a certified boundary only with passing witness, evidence, no live actions, an admitted boundary class, nonempty reopen conditions and dependency footprint. Boundary classes are external control, user authority, evidence exhausted, historical evidence exhausted and terminal conflict. Missing records or other cases are live or uncertified. PASS_RELATIVE requires parent-goal satisfaction, all W passing and all R resolved; BOUNDARY_RELATIVE requires all W passing and every residual resolved or certified, with at least one boundary. It explicitly does not establish parent-goal achievement. Conflicting evidence or an uncertified conflict yields CONFLICT; otherwise OPEN.
+
+The base verify operation requires a nonblank string basis and an explicit nonempty collection of unique nonblank string obligation IDs; scalar text and bytes are rejected, consistent with the completion inventory's scalar-input guard.
 
 ## 6. Mathematical justification
 Finite conjunctive obligation semantics; a local pass cannot certify the full declared frame. Linear grouping plus fixed-size status operations. Following each parent chain detects disconnected cycles; worst-case quadratic in hierarchy size. For residual review, conjunction over the finite inventory and witness ledger prevents omitted residuals, uncovered inventories, uncertified boundaries and remaining actions from establishing completion. This is relative to the host-declared basis; absence of supplied actions alone does not prove no route exists. The residual aggregation takes linear work in the admitted records and witnesses plus validation of their text collections. Host-declared witness truth, completeness and fixed-point sufficiency remain external.

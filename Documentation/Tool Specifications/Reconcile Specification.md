@@ -1,6 +1,6 @@
 # Reconcile Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Produce a coherent attributed state candidate from admitted prior and incoming assertions. Classification: Transformation candidate. The standing job is distinct from each bounded invocation and external action authority.
@@ -16,6 +16,8 @@ Finite declared input frame. Domain evidence, interpretation and authority are s
 
 ## 5. Mathematical model
 Group assertions by coordinate; unique observed string value yields a state entry, plural values conflict, absent values remain missing. No last-write-wins rule.
+
+Expected coordinate inventories are explicit collections of unique nonblank string IDs; scalar text or bytes and invalid IDs are rejected.
 
 ## 6. Mathematical justification
 Finite grouping preserves each assertion and exact distinct value; linear in admitted evidence apart from value hashing. Agreement alone is not truth.

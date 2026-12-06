@@ -5,6 +5,12 @@ class TestVerify(unittest.TestCase):
     def test_conflict(self): self.assertEqual(verify('b',['a'],[Witness('a','b','s','PASS'),Witness('a','b','t','FAIL')])['status'],'CONFLICT')
     def test_global(self): self.assertEqual(verify('b',['a','b'],[Witness('a','b','s','PASS')])['status'],'OPEN')
     def test_pass(self): self.assertEqual(verify('b',['a'],[Witness('a','b','s','PASS')])['status'],'PASS_RELATIVE')
+    def test_rejects_scalar_or_invalid_obligation_inventory(self):
+        for required in ('ab', b'ab', [''], [1]):
+            with self.subTest(required=required), self.assertRaises(ValueError):
+                verify('b', required, [Witness(x,'b','s','PASS') for x in 'ab'])
+        self.assertEqual(verify('b',['ab'],[Witness('ab','b','s','PASS')])['status'],'PASS_RELATIVE')
+
 
 from Tools.verify import verify_hierarchy
 class TestHierarchy(unittest.TestCase):

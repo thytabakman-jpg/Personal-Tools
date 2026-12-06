@@ -1,6 +1,6 @@
 # Requirements Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Recover attributed requirements and preferences on declared coordinates. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -16,6 +16,8 @@ Finite declared inputs; evidence and semantics supplied by admitted host provide
 
 ## 5. Mathematical model
 Polarity set P excludes UNKNOWN. REQUIRE and PROHIBIT conflict; PREFER and AVOID or hard/soft opposition is tension; empty P is OPEN. Aggregate conflict outranks unresolved tension or missing evidence.
+
+Expected coordinate inventories are explicit collections of nonblank string IDs; scalar text or bytes are rejected rather than interpreted as character or byte identifiers.
 
 ## 6. Mathematical justification
 Set membership detects explicit conflicts without silently preferring later evidence. Linear grouping plus fixed-size set tests. Evidence interpretation and authority/supersession are host responsibilities.

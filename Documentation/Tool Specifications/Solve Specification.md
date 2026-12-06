@@ -1,6 +1,6 @@
 # Solve Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate problem-solution alternatives against required effects and protections. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -16,6 +16,8 @@ Finite declared input frame. Domain evidence, interpretation and authority are s
 
 ## 5. Mathematical model
 Proposal coverage uses subset inclusion. A verified receipt covering both required sets and no admitted verified violation permits relative verification; verified violation rejects. Among verified candidates choose minimum declared nonnegative integer cost, preserving ties.
+
+Required and protected inventories are explicit collections of nonblank string IDs; scalar text and bytes are rejected rather than split into effects or protections.
 
 ## 6. Mathematical justification
 Finite set inclusion and minimum comparison; no proposal alone can satisfy the receipt gate. Work scales with candidate, receipt and effect-set inventory.

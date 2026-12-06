@@ -9,8 +9,10 @@ class Witness:
     status: str
 
 def verify(basis, required, witnesses):
+    if isinstance(required,(str,bytes)):
+        raise ValueError('invalid claim basis')
     ids=tuple(required)
-    if not basis.strip() or not ids or len(set(ids))!=len(ids): raise ValueError('invalid claim basis')
+    if not isinstance(basis,str) or not basis.strip() or not ids or any(not isinstance(i,str) or not i.strip() for i in ids) or len(set(ids))!=len(ids): raise ValueError('invalid claim basis')
     rows={i:[] for i in ids}; stale=[]
     for w in witnesses:
         if not isinstance(w,Witness) or w.obligation not in rows or not w.source.strip() or w.status not in {'PASS','FAIL','OPEN','BLOCKED'}: raise ValueError('invalid witness')

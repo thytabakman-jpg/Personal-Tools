@@ -11,9 +11,12 @@ class Basis:
 def assess(built, latest, *, delta=(), preserved=None, patchable=None, superseded=False, dependents=()):
     if not isinstance(built,Basis) or not isinstance(latest,Basis):
         raise ValueError('basis records required')
+    if isinstance(delta,(str,bytes)) or isinstance(dependents,(str,bytes)):
+        raise ValueError('invalid delta or dependent inventory')
     changes=tuple(delta)
-    if any(not isinstance(x,str) or not x.strip() for x in changes):
-        raise ValueError('invalid delta')
+    dependents=tuple(dependents)
+    if any(not isinstance(x,str) or not x.strip() for x in changes+dependents):
+        raise ValueError('invalid delta or dependent inventory')
     ready=all(isinstance(x,str) and x.strip() for b in (built,latest) for x in (b.identity,b.generation,b.content,b.evidence))
     if not ready or built.identity!=latest.identity:
         status='OPEN'
