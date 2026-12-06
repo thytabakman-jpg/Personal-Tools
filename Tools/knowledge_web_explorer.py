@@ -159,13 +159,19 @@ def audit(basis, files, sources, authorities, *, complete=False, folder_entries=
         edge(ref['source'],target,ref['relation'])
     missing_bodies = sorted(p for p in fileset if p.lower().endswith(('.md','.mdx')) and p not in sources)
     entries = sorted(forward)
-    unreachable, isolated, distances = {}, [], {}
+    # A forward path from an entry to an authority has exactly the same
+    # length as its reversed path. Compute the requested distance columns
+    # by authority rather than repeating a forward traversal for every entry.
+    distances = {entry: {} for entry in entries}
+    for authority in required:
+        for entry, distance in _reachable(authority, reverse).items():
+            distances[entry][authority] = distance
+    unreachable, isolated = {}, []
+    required_set = set(required)
     for entry in entries:
-        reached = _reachable(entry, forward)
-        missing = sorted(set(required)-reached.keys())
-        if missing: unreachable[entry]=missing
+        missing = sorted(required_set - distances[entry].keys())
+        if missing: unreachable[entry] = missing
         if not forward[entry] and not reverse[entry]: isolated.append(entry)
-        distances[entry]={t:reached[t] for t in required if t in reached}
     open_scope = not complete or bool(missing_bodies or gaps or any(r['kind']=='UNSUPPORTED' for r in unchecked))
     return dict(status='OPEN' if open_scope or defects or unreachable else 'PASS_RELATIVE', basis=basis, snapshot_sha256=hashlib.sha256(json.dumps([sorted(fileset), sources, sorted(required), sorted(routes.items())],sort_keys=True,ensure_ascii=True).encode()).hexdigest(),
                 scope='DECLARED_INVENTORY_AND_SUPPORTED_LINK_SYNTAX_ONLY', entries=entries, authorities=sorted(required), edges=edges, references=refs,
