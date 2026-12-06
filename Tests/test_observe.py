@@ -38,3 +38,23 @@ class TestCoverageSample(unittest.TestCase):
         from Tools.observe import select_coverage_sample
         for c,k in [({'':[]},1),({'a':['']},1),({'a':'abc'},1),({},-1),({},True)]:
             with self.assertRaises(ValueError): select_coverage_sample(c,k)
+
+    def test_exact_budget_recovers_missed_coverage_without_default_drift(self):
+        from Tools.observe import select_coverage_sample
+        c={'a':['w','y'],'b':['y','z'],'c':['w','x'],'d':[]}
+        self.assertEqual(select_coverage_sample(c,2),['a','b'])
+        self.assertEqual(select_coverage_sample(c,2,exact_budget=5),['a','b'])
+        self.assertEqual(select_coverage_sample(c,2,exact_budget=6),['b','c'])
+        with self.assertRaises(ValueError): select_coverage_sample(c,2,exact_budget=True)
+    def test_exact_mode_matches_independent_small_optimum(self):
+        from itertools import combinations
+        from Tools.observe import select_coverage_sample
+        ids='abcd'
+        for mask in range(4096):
+            c={i:[x for j,x in enumerate('xyz') if mask & (1<<(a*3+j))] for a,i in enumerate(ids)}
+            for k in (1,2,3):
+                def coverage(s): return len({x for i in s for x in c[i]})
+                got=select_coverage_sample(c,k,exact_budget=6)
+                self.assertEqual(coverage(got),max(coverage(s) for s in combinations(ids,k)))
+                if coverage(got)==coverage(select_coverage_sample(c,k)):
+                    self.assertEqual(got,select_coverage_sample(c,k))

@@ -126,3 +126,12 @@ class NormalizedFrontierTests(unittest.TestCase):
         for bad in ("accuracy", {"accuracy": True}, [" "], [1]):
             with self.assertRaisesRegex(ValueError, "PROTECTION_ID_COLLECTION_REQUIRED"):
                 run_raise_the_ceiling(frame="test", baseline=[0], protections=bad, candidates=[])
+
+    def test_three_dimensional_cube_frontier_exhaustive(self):
+        from Tools.raise_the_ceiling import _frontier
+        points=tuple(product(range(2),repeat=3))
+        for flags in product((False,True),repeat=len(points)):
+            rows={str(i):p for i,p in enumerate(points) if flags[i]}
+            rows.update({'tie-'+k:v for k,v in tuple(rows.items())})
+            expected=tuple(k for k,v in rows.items() if not any(w!=v and all(a>=b for a,b in zip(w,v)) for w in rows.values()))
+            self.assertEqual(_frontier(rows,3),expected)

@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.11 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.12 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -699,7 +699,7 @@ failed or because a cycle budget ended.
 
 ## 7. Algorithms and complexity
 
-Validate inputs and normalize exact rational vectors; classify each supplied candidate by frame, gain and protection verdict; compare admitted candidates pairwise to retain the nondominated frontier. For n candidates, d dimensions and p protections, bounded work is O(n(d+p)+n²d) excluding rational arithmetic bit complexity. No unbounded generation is attempted.
+Validate inputs and normalize exact rational vectors; classify each supplied candidate by frame, gain and protection verdict; compute the exact nondominated frontier by the dimension-specific algorithms below. For n candidates, d dimensions and p protections, bounded work is O(n(d+p)+n²d) excluding rational arithmetic bit complexity. No unbounded generation is attempted.
 
 <a id="explanatory-gain-through-compression"></a>
 
@@ -907,6 +907,8 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 6 verify unique incremental behavior beyond plain ImprovementCore.
 
 ### Independent finite frontier qualification
+
+For three or more dimensions, sort the M distinct admitted vectors in descending lexicographic order and retain a vector only if no previously retained vector dominates it. Later distinct vectors cannot dominate earlier vectors: at their first unequal coordinate the later vector is smaller. Every discarded earlier vector has a retained dominator, and strict dominance is transitive. Thus a candidate is dominated by an earlier vector iff it is dominated by an earlier retained vector; induction proves that the retained list is exactly the maximal set. All tied candidate identities are recovered in original input order. With F final distinct maximal vectors, the comparison bound is O(d M F) plus O(d M log M) sorting, excluding rational bit complexity. Worst-case quadratic dependence remains; output and evidence gates are unchanged. The Desktop backlog experiment on the preceding source tested 1,200 independent finite exact-rational frames and 24 paired median timing configurations against the production frontier and a pairwise oracle; all agreed, and this candidate was faster in every measured configuration. This is scoped performance evidence, not a universal speed guarantee. [Desktop receipt](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47694800405) (private host; access may be restricted).
 
 For a finite admitted two-dimensional set, partition by first objective x. At each x retain candidates having the greatest second objective y at that x only if y strictly exceeds the second objectives of all larger x levels; ties at the same maximal vector retain every candidate identity. This skyline characterization follows directly from strict Pareto dominance. Tested the actual finite-frontier implementation over all 2^9 = 512 subsets of the integer grid {0,1,2}² against this separate oracle, with baseline (0,0); all agreed. Combined with the earlier continuation and protection tests, this remains a bounded comparison result; generator coverage, semantic gain and global maximality are OPEN.
 

@@ -25,14 +25,17 @@ def observe(target, observers, reconcile=None):
             'independence':'COPY_ISOLATION_ONLY'}
 
 
-def select_coverage_sample(candidates, limit):
+def select_coverage_sample(candidates, limit, *, exact_budget=0):
     """Select admitted observation IDs by finite feature coverage, not truth.
 
-    Preserve the alphabetical baseline unless greedy coverage strictly improves.
+    Preserve the shared alphabetical/greedy rule by default. If explicitly
+    authorized by a positive exact_budget, enumerate feasible subsets when
+    their count fits the budget and replace the default only on strict gain.
     The caller owns feature extraction, identity, evidence admission and validity.
     """
     from collections.abc import Mapping
-    if type(limit) is not int or limit < 0 or not isinstance(candidates, Mapping):
+    if (type(limit) is not int or limit < 0 or not isinstance(candidates, Mapping)
+            or type(exact_budget) is not int or exact_budget < 0):
         raise ValueError('invalid sample frame')
     sets = {}
     postings = {}
@@ -60,4 +63,14 @@ def select_coverage_sample(candidates, limit):
             covered.add(x)
             for i in postings[x]:
                 gains[i] -= 1
-    return sorted(chosen) if len(covered) > len(baseline_covered) else baseline
+    selected = sorted(chosen) if len(covered) > len(baseline_covered) else baseline
+    best = max(len(covered), len(baseline_covered))
+    if exact_budget:
+        from math import comb
+        from itertools import combinations
+        if comb(len(ids), limit) <= exact_budget:
+            for sample in combinations(ids, limit):
+                score = len(set().union(*(sets[i] for i in sample)))
+                if score > best:
+                    selected, best = list(sample), score
+    return selected

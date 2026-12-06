@@ -79,8 +79,14 @@ def _frontier(accepted, dimensions):
                 maximal.add(score)
                 highest = score[1]
     else:
-        maximal = {v for v in vectors if not any(
-            _dominates_normalized(w, v) for w in vectors)}
+        # In descending lexicographic order, later distinct vectors cannot
+        # dominate earlier ones. Any earlier dominated vector has an earlier
+        # maximal dominator by transitivity, so retain only maximal witnesses.
+        skyline = []
+        for v in sorted(vectors, reverse=True):
+            if not any(all(a >= b for a, b in zip(w, v)) for w in skyline):
+                skyline.append(v)
+        maximal = set(skyline)
     return tuple(key for key, score in accepted.items() if score in maximal)
 
 

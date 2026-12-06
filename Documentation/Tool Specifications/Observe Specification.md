@@ -1,6 +1,6 @@
 # Observe Specification
 
-Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.3 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Capture observations on isolated copies of a frozen target before reconciliation. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -21,6 +21,8 @@ Deep-copy target, copy for each observer, snapshot each result, then reconcile o
 
 For a declared finite set of admitted observation candidates I, let F_i be each candidate's finite set of nonempty feature identities. For nonnegative integer budget k, use b=min(k,|I|) and C(S)=|∪_(i∈S) F_i| for S⊆I. The alphabetical baseline B comprises the first b distinct IDs in lexical order. The greedy candidate G starts at ∅ and repeatedly adds the unselected i maximizing |F_i \\ ∪_(j∈G) F_j|, breaking ties by lexical ID. Return sorted G only if C(G)>C(B); otherwise return B. Empty candidate sets, zero budget and empty feature sets are valid. Repeated features collapse by set identity; invalid identity/negative budget rejects. The finite explicit common domain is a map of distinct nonempty string IDs to finite nonempty-string feature collections and a nonnegative integer cap.
 
+The Python operation optionally accepts a nonnegative integer `exact_budget` (default 0). If positive and the number of size-b subsets does not exceed that budget, enumerate all subsets in lexical ID order. Start with the default selected sample and replace it only on strictly greater coverage; thus the default is retained on equal optimum, otherwise the first encountered optimum is retained. This yields an exact optimum on that finite coverage frame without changing default behaviour or the shared Go/Python contract. A budget below the combination count retains the existing baseline/greedy result; the budget limits enumerated subsets, not total feature-processing work. The desktop exhaustive four-candidate/four-feature experiment identified 768 nonoptimal selections across 196,608 cases, including `a={w,y}, b={y,z}, c={w,x}, d=∅`, b=2, where the default covers three features but {b,c} covers four. This demonstrates a strict opportunity; it does not establish semantic observation quality.
+
 This operation selects already admitted observations, not a destination, similarity threshold, source truth, file operation, or globally optimal sample. The host owns candidate identity, source admission, feature extraction, interpretation, and deduplication across different observation IDs. No implicit observation or external mutation occurs.
 
 ## 6. Mathematical justification
@@ -33,7 +35,7 @@ The returned sample has cardinality b and coverage max(C(G), C(B)), hence cannot
 ## 7. Algorithms and complexity
 The bounded algorithm is specified in sections 5 and 6; malformed inputs are rejected where checked. No claim of exhaustive semantic discovery.
 
-The native implementation `select_coverage_sample(candidates, limit)` maintains feature-to-candidate postings and uncovered marginal counts. Let m=|I| and L=Σ_i|F_i| after deduplication. Sorting IDs takes O(m log m); forming postings and decrementing each posting once takes O(L); b greedy maximum selections scan O(bm) candidates; storage O(m+L). Lexical tie-breaking and returned sorted IDs are stable within the admitted Unicode string domain. The Go consumer uses the same finite rule without a Python runtime dependency.
+The native implementation `select_coverage_sample(candidates, limit)` maintains feature-to-candidate postings and uncovered marginal counts. Let m=|I| and L=Σ_i|F_i| after deduplication. Sorting IDs takes O(m log m); forming postings and decrementing each posting once takes O(L); b greedy maximum selections scan O(bm) candidates; storage O(m+L). Lexical tie-breaking and returned sorted IDs are stable within the admitted Unicode string domain. The Go consumer uses the same default finite rule without a Python runtime dependency. The optional Python exact path is separate: if T=binomial(m,b) is admitted by the explicit budget, its additional union work is O(T(b+L)) as a conservative bound and it retains only the best current sample and coverage, not all subsets.
 
 ## 8. Execution architecture
 Standard library only. Direct callable in ordinary Python. No mandatory controller or Core dependency.
