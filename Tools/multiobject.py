@@ -246,12 +246,16 @@ def _validate_route(
         return f"MULTIOBJECT_ROUTE_ID_MISMATCH:{route.route_id}"
     if route.route_kind!=expected_kind:
         return f"MULTIOBJECT_ROUTE_KIND_MISMATCH:{route.route_id}"
-    if tuple(route.support)!=tuple(expected_support):
+    if (not isinstance(route.support,(tuple,list))
+            or any(not isinstance(v,str) for v in route.support)
+            or tuple(route.support)!=tuple(expected_support)):
         return f"MULTIOBJECT_ROUTE_SUPPORT_MISMATCH:{route.route_id}"
-    if route.status not in ROUTE_STATUSES:
+    if not isinstance(route.status,str) or route.status not in ROUTE_STATUSES:
         return f"MULTIOBJECT_ROUTE_STATUS_INVALID:{route.route_id}"
-    if not route.isolation_receipt:
+    if not isinstance(route.isolation_receipt,str) or not route.isolation_receipt.strip():
         return f"MULTIOBJECT_ISOLATION_RECEIPT_REQUIRED:{route.route_id}"
+    if not isinstance(route.findings,(tuple,list)):
+        return f"MULTIOBJECT_FINDINGS_INVALID:{route.route_id}"
     seen=set()
     for finding in route.findings:
         if not isinstance(finding,RelationFinding):
@@ -260,10 +264,12 @@ def _validate_route(
                 or finding.finding_id in seen):
             return f"MULTIOBJECT_FINDING_ID_INVALID:{route.route_id}"
         seen.add(finding.finding_id)
-        if (not finding.support or len(set(finding.support))!=len(finding.support)
+        if (not isinstance(finding.support,(tuple,list)) or not finding.support
+                or any(not isinstance(v,str) for v in finding.support)
+                or len(set(finding.support))!=len(finding.support)
                 or not set(finding.support)<=set(expected_support)):
             return f"MULTIOBJECT_FINDING_SUPPORT_INVALID:{finding.finding_id}"
-        if not finding.relation_type:
+        if not isinstance(finding.relation_type,str) or not finding.relation_type.strip():
             return f"MULTIOBJECT_RELATION_TYPE_REQUIRED:{finding.finding_id}"
     return None
 
