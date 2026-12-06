@@ -58,3 +58,30 @@ class ExhaustiveCertificateTests(unittest.TestCase):
                     actual = self.run_case(rows, incompatible=incompatible)
                     self.assertEqual(set(actual["certificates"]), expected)
                     self.assertEqual(actual["status"], "PASS" if expected else "OPEN" if None in verdicts else "FAIL")
+
+
+class CertificatePruningTests(unittest.TestCase):
+    def test_impossible_union_needs_no_subset_enumeration(self):
+        from unittest.mock import patch
+        from Tools import integrity
+        with patch.object(integrity,"combinations",side_effect=AssertionError("unnecessary enumeration")):
+            self.assertEqual(integrity.minimal_certificates({"a","b"},
+                {str(i):{"a"} for i in range(16)},()),())
+
+    def test_empty_support_never_enters_nonempty_minimal_certificate(self):
+        from Tools.integrity import minimal_certificates
+        valid={"unused":{"irrelevant"},"a":{"a"},"b":{"b"},"all":{"a","b"}}
+        self.assertEqual(minimal_certificates({"a","b"},valid,()),
+                         (frozenset({"all"}),frozenset({"a","b"})))
+        self.assertEqual(minimal_certificates(set(),valid,()),
+                         tuple(frozenset({k}) for k in valid))
+
+    def test_blank_identity_does_not_certify_support(self):
+        routes=[{"id":"r","covers":["a","b"],"terminal_valid":True}]
+        frame=dict(object_id="x",direction=FORWARD_REALIZATION,job="j",basis="b",
+                   obligations=["a","b"],routes=routes,completeness=True)
+        for field in ("object_id","job","basis"):
+            with self.assertRaisesRegex(ValueError,"OBJECT_JOB_BASIS_REQUIRED"):
+                run_integrity(**dict(frame,**{field:" "}))
+        with self.assertRaisesRegex(ValueError,"UNIQUE_ROUTE_ID_REQUIRED"):
+            run_integrity(**dict(frame,routes=[dict(routes[0],id=" ")]))
