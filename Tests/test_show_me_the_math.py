@@ -109,3 +109,30 @@ class StructuralAdmissionTests(unittest.TestCase):
                 expected = tuple(n for j,n in enumerate(nodes) if any(roots[i] and reach[i][j] for i in range(3)))
                 self.assertEqual(sm.load_bearing_closure({"definitions": definitions,
                     "load_bearing_symbols": [n for i,n in enumerate(nodes) if roots[i]]}), expected)
+
+
+class RealizerDeclarationTests(unittest.TestCase):
+    def test_invalid_minimum_version_is_structural_failure(self):
+        from copy import deepcopy
+        for bad in (None, "3.12", (), (3,), (3,12,1), (-1,0), (True,0), ("3",12), {}):
+            with self.subTest(version=bad):
+                p=deepcopy(sm.SELF_PACKAGE)
+                p["realizer"]["min_python"]=bad
+                r=sm.assess(p,sm.SELF_ENVIRONMENT)
+                self.assertFalse(r.structural_complete)
+                self.assertIn("REALIZER_MIN_PYTHON_INVALID",r.realizer_errors)
+        for valid in ((3,0),[3,0]):
+            p=deepcopy(sm.SELF_PACKAGE)
+            p["realizer"]["min_python"]=valid
+            self.assertTrue(sm.assess(p,sm.SELF_ENVIRONMENT).structural_complete)
+
+    def test_not_applicable_requires_nonempty_text_witness(self):
+        from copy import deepcopy
+        for witness in (None,False,0,[],{},1,"","  ","justified scope"):
+            with self.subTest(witness=witness):
+                p=deepcopy(sm.SELF_PACKAGE)
+                p["realizer"]["min_python"]=(3,0)
+                p["obligations"]["recognition"]={"status":sm.NOT_APPLICABLE,"witness":witness}
+                r=sm.assess(p,sm.SELF_ENVIRONMENT)
+                self.assertEqual(r.structural_complete,witness=="justified scope")
+                self.assertEqual("recognition" in r.unsatisfied_obligations,witness!="justified scope")
