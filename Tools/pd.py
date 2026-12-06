@@ -29,6 +29,9 @@ def _callable(value:Any,name:str)->Callable:
 class _InvalidEquivalence(ValueError):
     pass
 
+class _InvalidRepresentation(ValueError):
+    pass
+
 
 def _fixed_partition(cases,rho,approx):
     # Snapshot each result once, including providers that reuse mutable buffers.
@@ -76,7 +79,7 @@ def _minimal_sensitive_sets(cases,classes,representation):
         return ()
     width=len(values[0])
     if any(len(value)!=width for value in values):
-        raise ValueError("PD_REPRESENTATION_ARITY_DRIFT")
+        raise _InvalidRepresentation("PD_REPRESENTATION_ARITY_DRIFT")
 
     # A differing-result pair witnesses exactly the coordinates on which
     # its representations differ, and every superset of those coordinates.
@@ -121,10 +124,12 @@ def run_pd(
         groups,classes=_fixed_partition(cases,rho,approx)
     except _InvalidEquivalence as exc:
         return {"status":"OPEN","blocker":str(exc),"result":None}
-    minimal={
-        name:_minimal_sensitive_sets(cases,classes,fn)
-        for name,fn in reps.items()
-    }
+    minimal={}
+    for name,fn in reps.items():
+        try:
+            minimal[name]=_minimal_sensitive_sets(cases,classes,fn)
+        except _InvalidRepresentation as exc:
+            return {"status":"OPEN","blocker":str(exc)+":"+name,"result":None}
     delta=tuple(
         (left,cases[j])
         for i,left in enumerate(cases)
