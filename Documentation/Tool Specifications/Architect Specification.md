@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.14 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.15 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -887,6 +887,14 @@ The six-scope family is a dimensioned ToolSpec family, not six unrelated named t
 ### Reconciled ownership and concurrency research
 
 The historical ownership audit found OPEN_OWNER for evaluation-basis generation/validation, transformation-generator authority, protected-observation completeness and holdout-fixture ownership; ORPHAN_OWNER for the transformation-completeness certificate; SHARED_INTERFACE for interface meaning with per-interface attribution unresolved. The report found no ownership conflict on its then represented basis. These are historical findings, not a fresh ownership census. Architect owns architecture semantics; external evidence providers do not acquire that authority. Historical HF-001 recurrence and Improvement Core orchestration/persistence assignments do not impose a mandatory runtime dependency on standalone Architect. The bounded owner diagnostic does not establish completeness of candidate generation or observations.
+
+
+<a id="goal-relationship-diagnostics"></a>
+
+**Goal-relationship diagnostics (recovered candidate).** For an admitted parent obligation and its declared child responsibilities, distinguish: an orphan goal, where no child is assigned to carry a required parent job; a rogue goal, where a child responsibility conflicts with the parent; goal shadowing, where secondary work displaces a primary obligation; duplicated jobs, where apparently repeated content must be compared by local function (an abstract, introduction, contribution and conclusion may address different reader states); and a missing handoff, where an intermediate result has no usable connection to the next required task (for example, a conclusion moving to future research without a usable diagnostic). These are distinct candidate findings, not automatic defects inferred from names, ordering or similarity. Require evidence of assignment, conflict, priority/displacement, local contribution or the missing connection, respectively. The historical audit reported no rogue goal among its load-bearing blocks; that finding is not a general guarantee. Goal recovers the target; Architect evaluates these relationships against it. Native detection of the full diagnostic family remains OPEN.
+
+Recovery provenance: [TM17, original excerpt and source](https://github.com/thytabakman-jpg/Reaserch/blob/930175f4322ca202018298598ffa804dbeb040c4/Tool%20Research%20Transfer%20v1.md#batch-005-goal-diagnostics). Specification-level synthesis; not new native behaviour.
+
 
 **Concurrency candidate.** For two relevant distinct events in a legal configuration, distinguish witnessed causal precedence (in either direction), conflict (cannot co-occur), protected independence (both otherwise enabled orders legal and continuation-equivalent), and OPEN. A configuration is pairwise causally complete only if each co-occurring pair has evidenced order or independence; a legal configuration contains no conflict. Serialization safety additionally needs independent incomparable pairs. Unresolved pairs outside admitted configurations do not justify fabricated order or independence. Finite configurations permit finite critical-pair checks; the reachable global configuration space may still be infinite.
 

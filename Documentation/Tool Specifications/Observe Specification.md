@@ -1,6 +1,6 @@
 # Observe Specification
 
-Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Capture observations on isolated copies of a frozen target before reconciliation. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -71,7 +71,9 @@ No claim of actual causal independence, impartiality, complete coverage, or sand
 
 ### Recovered goal decoupled observation
 
-For a frozen typed target X and admitted observer family B, consider attributed observations Obs_b(X) under each observer's own inspection job, before conditioning selection on an external desired solution, proof, publication or optimization. Reconcile only after the declared isolated observations, and record the change relative to the existing represented structure. For nonconstitutive downstream goals J1 and J2, goal-decoupling is a candidate test: compare Obs*_K(X|J1) and Obs*_K(X|J2) under an explicitly matched observation basis K. Freeze the admitted observation delta before subsequent goal-conditioned selection when the representation is result-sensitive. The existing copied-callback implementation supplies data isolation only, not semantic impartiality or an exhaustive observer repertoire. Whether varied goal-decoupled sweeps outperform matched goal-directed ones requires prospective comparative evidence.
+For a frozen typed target X and admitted observer family B, consider attributed observations Obs_b(X) under each observer's own inspection job, before conditioning selection on an external desired solution, proof, publication or optimization. Reconcile only after the declared isolated observations, and record the change relative to the existing represented structure. For nonconstitutive downstream goals J1 and J2, goal-decoupling is a candidate test: compare Obs*_K(X|J1) and Obs*_K(X|J2) under an explicitly matched observation basis K. Freeze the admitted observation delta before subsequent goal-conditioned selection when the representation is result-sensitive. The existing copied-callback implementation supplies data isolation only, not semantic impartiality or an exhaustive observer repertoire. A fresh challenge can withhold the proposed defect list from an admitted observer, then compare its attributed observations independently against the frozen target and the earlier findings. A material promotion still requires applicable formal checks, independent comparison and the consumer's scope decision (historically, manuscript scope). In-text application of an analytical contract is semantic execution, not evidence that a separate native runner executed. Neither withholding a defect list nor copying data alone establishes independence or completeness. This is a recovered candidate protocol; automated impartiality and domain-specific promotion remain OPEN. Whether varied goal-decoupled sweeps outperform matched goal-directed ones requires prospective comparative evidence.
+
+Additional recovery provenance: [TM16, original excerpt and source](https://github.com/thytabakman-jpg/Reaserch/blob/930175f4322ca202018298598ffa804dbeb040c4/Tool%20Research%20Transfer%20v1.md#batch-005-observer-reuse). Specification-level synthesis; not new native behaviour.
 
 Historical research provenance: [capability 7](https://github.com/thytabakman-jpg/Reaserch/blob/7d40ecfecd84fa4bf86fcae5ec2709ae8dabe2c8/Tool%20Research%20Transfer%20v1.md#yaml-capability-7). The source excerpts preserve the original distinctions and exact source locations. These are bounded research refinements, not claims of implementation or complete qualification.
 
