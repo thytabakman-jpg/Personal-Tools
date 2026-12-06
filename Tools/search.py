@@ -10,14 +10,16 @@ class Document:
 
 def search(query, expected_ids, documents):
     tokens=lambda s:set(re.findall(r'\w+',s.casefold()))
+    if not isinstance(query, str) or isinstance(expected_ids, (str, bytes)):
+        raise ValueError('invalid query or corpus')
     q=tokens(query)
     ids=tuple(expected_ids)
     docs=tuple(documents)
-    if not q or len(set(ids))!=len(ids) or any(not isinstance(i,str) or not i.strip() for i in ids):
+    if not q or any(not isinstance(i,str) or not i.strip() for i in ids) or len(set(ids))!=len(ids):
         raise ValueError('invalid query or corpus')
     seen=set(); matches=[]
     for d in docs:
-        if not isinstance(d,Document) or d.id not in ids or d.id in seen or not isinstance(d.text,str) or not d.source.strip():
+        if not isinstance(d,Document) or not isinstance(d.id,str) or d.id not in ids or d.id in seen or not isinstance(d.text,str) or not isinstance(d.source,str) or not d.source.strip():
             raise ValueError('invalid document inventory')
         seen.add(d.id)
         hits=q & tokens(d.text)

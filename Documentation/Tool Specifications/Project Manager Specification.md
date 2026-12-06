@@ -1,6 +1,6 @@
 # Project Manager Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Identify the observer-only executable work frontier of a declared project. Classification: Control. The standing job is distinct from each bounded invocation and external action authority.
@@ -9,7 +9,7 @@ Identify the observer-only executable work frontier of a declared project. Class
 Return a result justified relative to the admitted input contract or a typed unresolved disposition. Preserve required evidence and protections; a proposed or classified action is not an executed action.
 
 ## 3. Inputs, outputs and state
-Work rows with dependencies, status, mutation flag, authority and completion evidence; ready, blocked and completed IDs.
+Work rows with dependencies, status, mutation flag, authority and completion evidence; ready, blocked and completed IDs. Admit distinct nonempty string work identities, string dependency identities in a finite collection (not scalar text), a Boolean mutation flag, and string authority and evidence. Freeze each dependency collection once before evaluating the frontier.
 
 ## 4. Mathematical foundations
 Finite declared input frame. Domain evidence, interpretation and authority are separately supplied by admitted providers.

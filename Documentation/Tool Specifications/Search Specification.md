@@ -1,6 +1,6 @@
 # Search Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Retrieve relevant evidence from a declared corpus. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -9,7 +9,7 @@ Retrieve relevant evidence from a declared corpus. Classification: Information. 
 Return a result justified relative to the admitted input contract or a typed unresolved disposition. Preserve required evidence and protections; a proposed or classified action is not an executed action.
 
 ## 3. Inputs, outputs and state
-Query, expected document IDs, attributed Document rows; ranked document/term matches, missing IDs and searched count.
+Query, expected document IDs, attributed Document rows; ranked document/term matches, missing IDs and searched count. Query and document provenance must be strings; the ID inventory must be a collection of distinct nonempty strings, not scalar text.
 
 ## 4. Mathematical foundations
 Finite declared input frame. Domain evidence, interpretation and authority are separately supplied by admitted providers.
