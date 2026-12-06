@@ -12,3 +12,12 @@ class TestQuestion(unittest.TestCase):
     def test_duplicate(self):
         a=Candidate('a','A?',(1,1,1,1),(0,0),('e',))
         with self.assertRaises(ValueError): select([a,a])
+
+    def test_scalar_or_mapping_evidence_remains_pending(self):
+        for evidence in ('e',{'e':True},None,1):
+            with self.subTest(evidence=evidence):
+                self.assertEqual(select([Candidate('a','A?',(1,1,1,1),(0,0),evidence)])['status'],'OPEN')
+    def test_invalid_identity_and_blocked_flag(self):
+        for identity,question,blocked in ((' ','A?',False),('a',' ',False),(1,'A?',False),('a','A?',0)):
+            with self.subTest(identity=identity,question=question,blocked=blocked), self.assertRaises(ValueError):
+                select([Candidate(identity,question,(1,1,1,1),(0,0),('e',),blocked)])
