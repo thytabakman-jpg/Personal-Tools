@@ -17,13 +17,15 @@ def select(candidates):
     ids = set()
     ready, pending = [], []
     for c in rows:
-        if not isinstance(c, Candidate) or not c.id or not c.text or c.id in ids:
+        if (not isinstance(c, Candidate) or not isinstance(c.id,str) or not c.id.strip()
+                or not isinstance(c.text,str) or not c.text.strip() or c.id in ids
+                or type(c.blocked) is not bool):
             raise ValueError('invalid or duplicate question')
         ids.add(c.id)
         b, k = tuple(map(Fraction, c.benefits)), tuple(map(Fraction, c.burdens))
         if len(b) != 4 or len(k) != 2 or any(not 0 <= x <= 1 for x in b+k):
             raise ValueError('invalid benefit or burden coordinates')
-        if c.blocked or not c.evidence or not all(isinstance(e,str) and e.strip() for e in c.evidence):
+        if c.blocked or not isinstance(c.evidence,(tuple,list)) or not c.evidence or not all(isinstance(e,str) and e.strip() for e in c.evidence):
             pending.append(c.id)
         else:
             ready.append((c.id,b,tuple(-x for x in k),sum(b)/(1+sum(k))))
