@@ -1,6 +1,6 @@
 # Raise the Ceiling Specification
 
-Version: 1.10 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.11 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -490,6 +490,14 @@ These dimensions are not assigned unsupported cardinal weights.
 
 Define y ≻ x iff q_i(y) >= q_i(x) for every i and q_j(y) > q_j(x) for some j. Admissible strict successors S_K(x) = {y: frame(y)=K, y≻x, and every p in P has v(y,p)=true}. Frontier_K(x)=ND(S_K(x)), where ND retains candidates not strictly dominated by any other admissible candidate. Missing relevant evidence produces OPEN, not a pass. The legacy RTC state additionally includes result frontier, search coverage, protection state, evidence basis, OPEN and frame. Its full adaptive recurrence freezes, localizes, generates, challenges, updates, recomputes and reselects after material change.
 
+<a id="cross-tool-functionality-transfer"></a>
+
+### Cross-tool functionality transfer as a candidate generator
+
+For a target tool T, let F_T be the functionality demonstrated by other tools or iterations, admitted on an explicit evidence basis. The historical Raise the Roof generator proposes C(T) = {f(T) : f ∈ F_T, TypeCompatible(f,T), PreserveCandidateJob(f,T)}. Candidate job compatibility is only a generation-stage filter. Apply the same §5 admissibility, protected-obligation and strict-gain checks to C(T), retaining the nondominated passing successors. Do not infer a scalar gain or proven preservation merely from the generator's eligibility. This specializes candidate generation, not the governing RTC job or a new mandatory tool. Historically classified as a K2 configured tool or K3 meta package (lineage unresolved), tool/capability-level STRENGTHEN with a cross-tool functionality transfer generator. Generator discovery, licensing and native implementation remain OPEN.
+
+Recovery provenance: [Raise the Roof correction](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#batch-005-roof-functionality). The historical formulation and its exact source are retained there.
+
 ### Recovered source passage: Native successor relation
 
 *Source: [RTC_FULL_MATH_001_2026-09-26.md](https://github.com/thytabakman-jpg/Reaserch/blob/56d742f2a5b0bfbf9b124a3492ebc5693c918883/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/RTC_FULL_MATH_001_2026-09-26.md), original section “Native successor relation”. Historical model; not reconciled or adopted by this recovery pass.*
@@ -692,6 +700,14 @@ failed or because a cycle budget ended.
 ## 7. Algorithms and complexity
 
 Validate inputs and normalize exact rational vectors; classify each supplied candidate by frame, gain and protection verdict; compare admitted candidates pairwise to retain the nondominated frontier. For n candidates, d dimensions and p protections, bounded work is O(n(d+p)+n²d) excluding rational arithmetic bit complexity. No unbounded generation is attempted.
+
+<a id="explanatory-gain-through-compression"></a>
+
+### Explanatory gain through functional compression
+
+A recovered research-method candidate alternates explanatory improvement and compression without requiring growth in the presented document. State how predecessors contribute to the actual research questions rather than listing names; independently challenge the proposed lineage for false descent; use the smallest supported set of function-specific carriers for the reader-facing result; then test whether the questions themselves provide a stronger explanatory structure. Distinguish theoretical knowledge retained in its authoritative knowledge system from prose added to the published artifact. Consolidate supplies preservation accounting; RTC compares evidenced explanatory gains on the frozen job, not word count. The historical case motivates the candidate but establishes neither universal improvement nor autonomous native generation. Qualification remains OPEN.
+
+Recovery provenance: [TM15](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#batch-005-roof-compression).
 
 ### Recovered candidate: RTC_FAILURE_RESELECTION_CONTRACT — Adaptive RTC loop
 
