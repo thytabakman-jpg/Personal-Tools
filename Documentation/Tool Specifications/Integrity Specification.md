@@ -1,6 +1,6 @@
 # Integrity Specification
 
-Version: 1.5 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -302,6 +302,10 @@ Finite enumeration by ascending cardinality, excluding supersets of prior certif
 ## 7. Algorithms and complexity
 
 Normalize and validate routes, reject unknown incompatibility IDs, enumerate combinations of terminal-valid routes up to the explicit route bound, test pairwise compatibility and union coverage, and retain minimal certificates. For n routes and m obligations, worst-case exponential O(2^n(n²+nm)) plus subset-comparison costs; use a hard candidate bound of at most 16 known valid routes. Reachability is O(V+E). Larger valid route sets yield OPEN without pretending exhaustive search.
+
+**Exact pruning in the bounded implementation.** For a nonempty obligation set O, discard routes r with cover(r) ∩ O = ∅: removing such a route from an adequate family preserves compatibility and coverage, so no inclusion-minimal certificate can contain it. If the union of the remaining route coverage does not contain O, no subset can be adequate and enumeration returns no certificates. Otherwise enumerate the remaining routes in their original order with the original minimality and incompatibility tests. The original 16-route admission bound and empty-obligation helper semantics are unchanged. Blank object, job, basis and route identifiers are rejected; they cannot certify support.
+
+Qualification: [exact source](https://github.com/thytabakman-jpg/Personal-Tools/commit/addf16843f8ee47a26427df82a1f29f0cd4d8b1b), [desktop receipt](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47708270435). All 261 regression tests and 20,780 exact ordered-output equivalence cases passed. Three 16/10-route fixtures measured median old/new elapsed times of 0.366 s/0.000020 s (impossible coverage), 0.330 s/0.000044 s (14 irrelevant routes), and 0.00268 s/0.00221 s (dense control). These are workload-specific observations, not universal speed guarantees. Scope remains bounded.
 
 ## 8. Execution architecture
 
