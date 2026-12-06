@@ -13,3 +13,19 @@ class TestCurrentness(unittest.TestCase):
                 assess(self.a,self.b,delta=delta,dependents=dependents,preserved=True,patchable=True)
         r=assess(self.a,self.b,delta=['ab'],dependents=['cd'],preserved=True,patchable=True)
         self.assertEqual((r['status'],r['delta'],r['dependents']),('PATCH',('ab',),('cd',)))
+
+    def test_dependency_basis_selectivity(self):
+        from Tools.currentness import assess_dependencies
+        other=Basis('other','1','x','receipt')
+        r=assess_dependencies({'affected':{'id':self.a},'unaffected':{'other':other},
+                               'mixed':{'id':self.a,'other':other}}, {'id':self.b,'other':other})
+        self.assertEqual([r[k]['status'] for k in ('affected','unaffected','mixed')],
+                         ['STALE','CURRENT','STALE'])
+        r=assess_dependencies({'unknown':{'other':other},'mixed':{'id':self.a,'other':other}}, {'id':self.b})
+        self.assertEqual(r['unknown']['status'],'OPEN')
+        self.assertEqual(r['mixed'],{'status':'STALE','stale':('id',),'missing':('other',)})
+
+    def test_dependency_basis_rejects_wrong_identity(self):
+        from Tools.currentness import assess_dependencies
+        with self.assertRaises(ValueError):
+            assess_dependencies({'consumer':{'id':self.a}}, {'wrong':self.b})

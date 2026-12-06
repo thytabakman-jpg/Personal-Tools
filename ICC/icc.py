@@ -3,7 +3,8 @@ Responsibilities: identity (docstring), imports, records/configuration, admissio
 (_text/_key), state update (_advance), orchestration (run), typed receipts/results.
 No specialized tool imports; callers supply trusted read-only bindings and policy.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from copy import deepcopy
 import json
 from typing import Callable
 
@@ -66,6 +67,16 @@ class Receipt:
     outcome: object = None
     error: str = ""
     admitted_change: bool = False
+    evidence_basis: str = ""
+
+
+@dataclass(frozen=True)
+class Transition:
+    source: str
+    index: int  # zero-based index into receipts or reviews
+    before: State
+    delta: Delta
+    after: State
 
 
 @dataclass(frozen=True)
@@ -76,6 +87,7 @@ class Result:
     skipped: tuple
     reason: str
     reviews: tuple = ()
+    transitions: tuple = ()
 
 
 def _text(x):
@@ -136,7 +148,8 @@ def _advance(state, delta, admit_obligation=None):
 
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
-        admit_obligation=None, challenge=None, review_action=None, guarded=False):
+        admit_obligation=None, challenge=None, review_action=None, guarded=False,
+        evidence_basis=None):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -145,6 +158,9 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
     the required inventory without changing the goal; absent means no expansion.
     challenge(state, receipts) -> CompletionReview, independently checks
     closure and may introduce or reopen necessary work, never prove it.
+    evidence_basis(state, capability, action, receipts) -> nonblank basis ID;
+    optional host-admitted relevant evidence identity, not an attempt counter.
+    Outcome snapshots must support independent deepcopy; callbacks receive copies.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
@@ -158,17 +174,24 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
     if (type(guarded) is not bool or (review_action is not None and not callable(review_action))
             or (guarded and (challenge is None or review_action is None))):
         raise ValueError("GUARDED_EXECUTION_REQUIRES_INDEPENDENT_REVIEWS")
+    if evidence_basis is not None and not callable(evidence_basis):
+        raise ValueError("INVALID_EVIDENCE_BASIS_CALLBACK")
     state, receipts, skipped, seen, reviews = State(goal, required), [], [], set(), []
+    transitions = []
+
+    def receipt_view():
+        return deepcopy(tuple(receipts))
 
     def result(status, reason):
-        return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews))
+        return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
+                      tuple(transitions))
 
     while True:
         try:
             review = None
             changed = False
             if challenge is not None:
-                review = challenge(state, tuple(receipts))
+                review = challenge(state, receipt_view())
                 if (type(review) is not CompletionReview or not _text(review.evidence)
                         or review.status not in {"PASS_RELATIVE", "OPEN", "BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}
                         or type(review.delta) is not Delta or review.delta.proved != ()):
@@ -176,10 +199,12 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                 new_state = _advance(state, review.delta, admit_obligation)
                 changed = new_state != state
                 reviews.append((state, review))
+                if changed:
+                    transitions.append(Transition("REVIEW", len(reviews)-1, state, review.delta, new_state))
                 state = new_state
             if (not state.remaining and not changed
                     and (review is None or review.status == "PASS_RELATIVE")
-                    and verify(state, tuple(receipts)) is True):
+                    and verify(state, receipt_view()) is True):
                 return result("COMPLETE_RELATIVE", "All declared obligations and host verification satisfied")
             if len(receipts) >= max_calls:
                 return result("BUDGET", "Call limit reached; closure not established")
@@ -191,7 +216,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
             if len(registry) != len(capabilities):
                 raise ValueError("DUPLICATE_CAPABILITY_IDENTITY")
             selected = None
-            for action in propose(state, capabilities, tuple(receipts)):
+            for action in propose(state, capabilities, receipt_view()):
                 if not isinstance(action, Action) or not _text(action.name):
                     raise ValueError("INVALID_ACTION")
                 cap = registry.get(action.name)
@@ -199,35 +224,48 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                     skipped.append((action.name, "UNAVAILABLE_OR_NOT_ADMITTED"))
                     continue
                 args = _key(action.arguments)
-                key = (state, cap.name, cap.version, args)
+                basis = "" if evidence_basis is None else evidence_basis(
+                    state, cap, Action(action.name, json.loads(args)), receipt_view())
+                if evidence_basis is not None and not _text(basis):
+                    raise ValueError("INVALID_EVIDENCE_BASIS")
+                key = (state, cap.name, cap.version, args, basis)
                 if key in seen:
                     skipped.append((action.name, "ALREADY_ATTEMPTED_ON_BASIS"))
                     continue
                 if review_action is not None:
-                    decision = review_action(state, cap, Action(action.name, json.loads(args)), tuple(receipts))
+                    decision = review_action(state, cap, Action(action.name, json.loads(args)), receipt_view())
                     if (type(decision) is not ActionReview or not _text(decision.evidence)
                             or decision.status not in {"ADMIT", "REJECT", "OPEN"}):
                         raise ValueError("INVALID_ACTION_REVIEW")
                     if decision.status != "ADMIT":
                         skipped.append((action.name, decision.status + ":" + decision.evidence))
                         continue
-                selected = cap, args, key
+                selected = cap, args, key, basis
                 break
             if selected is None:
                 if review is not None and not changed and review.status in {"BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}:
                     return result(review.status, review.evidence)
                 return result("OPEN", "No new admitted action proposed; closure not established")
-            cap, args, key = selected
+            cap, args, key, basis = selected
             seen.add(key)
             try:
                 outcome = cap.invoke(**json.loads(args))
-                receipt = Receipt(cap.name, cap.version, args, True, outcome)
             except Exception as exc:
-                receipt = Receipt(cap.name, cap.version, args, True, error=type(exc).__name__ + ": " + str(exc))
+                receipt = Receipt(cap.name, cap.version, args, True, error=type(exc).__name__ + ": " + str(exc), evidence_basis=basis)
+            else:
+                try:
+                    receipt = Receipt(cap.name, cap.version, args, True, deepcopy(outcome), evidence_basis=basis)
+                except Exception as exc:
+                    receipts.append(Receipt(cap.name, cap.version, args, True,
+                        error="OUTCOME_SNAPSHOT_FAILED: " + type(exc).__name__ + ": " + str(exc), evidence_basis=basis))
+                    return result("BLOCKED", "Executed outcome could not be preserved")
             receipts.append(receipt)
             if not receipt.error:
-                new_state = _advance(state, consume(state, receipt), admit_obligation)
-                receipts[-1] = Receipt(cap.name, cap.version, args, True, outcome, admitted_change=new_state != state)
+                delta = consume(state, deepcopy(receipt))
+                new_state = _advance(state, delta, admit_obligation)
+                receipts[-1] = replace(receipt, admitted_change=new_state != state)
+                if new_state != state:
+                    transitions.append(Transition("RECEIPT", len(receipts)-1, state, delta, new_state))
                 state = new_state
         except Exception as exc:
             return result("BLOCKED", type(exc).__name__ + ": " + str(exc))

@@ -31,3 +31,33 @@ def assess(built, latest, *, delta=(), preserved=None, patchable=None, supersede
     else:
         status='OPEN'
     return {'status':status,'built':built,'latest':latest,'delta':changes,'dependents':tuple(dependents)}
+
+
+def assess_dependencies(required, latest):
+    """Classify declared consumers by their exact dependency generation/content.
+
+    required maps consumer IDs to nonempty identity->Basis maps. latest maps
+    dependency identities to admitted current Basis records. Missing evidence
+    remains OPEN, not stale. No structural link alone proves dependency.
+    """
+    from collections.abc import Mapping
+    def valid(key, basis):
+        return (isinstance(key, str) and bool(key.strip()) and type(basis) is Basis
+                and basis.identity == key and all(isinstance(x, str) and x.strip()
+                    for x in (basis.generation, basis.content, basis.evidence)))
+    if not isinstance(required, Mapping) or not isinstance(latest, Mapping):
+        raise ValueError('dependency basis mappings required')
+    if any(not valid(key, basis) for key, basis in latest.items()):
+        raise ValueError('invalid latest dependency basis')
+    consumers = {}
+    for consumer, dependencies in required.items():
+        if (not isinstance(consumer, str) or not consumer.strip()
+                or not isinstance(dependencies, Mapping) or not dependencies
+                or any(not valid(key, basis) for key, basis in dependencies.items())):
+            raise ValueError('invalid consumer dependency inventory')
+        stale = tuple(sorted(key for key, basis in dependencies.items() if key in latest
+            and (basis.generation, basis.content) != (latest[key].generation, latest[key].content)))
+        missing = tuple(sorted(dependencies.keys() - latest.keys()))
+        consumers[consumer] = {'status': 'STALE' if stale else 'OPEN' if missing else 'CURRENT',
+                               'stale': stale, 'missing': missing}
+    return consumers

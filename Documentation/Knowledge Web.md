@@ -190,7 +190,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
 
-| [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge and qualification. |
+| [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge, isolated receipts, transition ledger, evidence-basis reentry and qualification. |
 | [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
 | [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name, Architect and Verify for native composed cases; 23 controller tests in the 187-test source suite. |
 
@@ -336,7 +336,7 @@ Basis: repository commit `2b480d72c2d167fa85cbd6f05b8f1238971fa374`, current sta
 |---|---|---|
 | Question | Given unresolved questions, evidence and cost constraints, evaluate a worthwhile question frontier. | Evidenced value and burden comparison; preserve ties and blocked questions. Does not execute inquiry or redefine Goal. |
 | Observe | Given a frozen target and independent observation routes, produce attributed observations and an explicit reconciliation record. | Preserve target identity, independent observation and unknowns. Does not optimize the target or itself establish bias. |
-| Currentness | Given identified object, built basis and latest admitted basis, determine currentness and affected update obligations. | Evidence-relative current/patch/replace/superseded/open disposition. Does not perform repair or release. |
+| Currentness | Given identified object, built basis and latest admitted basis, determine currentness and affected update obligations. | Evidence-relative current/patch/replace/superseded/open disposition; declared dependency maps additionally support stale/open/current classification. Does not perform repair or release. |
 | Search | Given an inquiry and declared corpus/access basis, discover and retrieve relevant material with provenance and coverage limits. | Relevant evidence, search trace and unresolved scope; no truth claim from retrieval. Repository indexing and connector access are separate utilities/providers. |
 | Solve | Given a problem, required effects, protections and candidate actions, evaluate solution alternatives. | Evidence-supported effect and preservation assessment; not merely correction of an existing defect, and no claim of execution from a proposal. |
 | Prose | Given text, intended meaning and reader-facing contract, evaluate prose acceptance. | Preserve semantic commitments and earned claim strength; identify defects. Existing predecessor is an evaluator, not a writer; generation/rewrite expansion remains OPEN. |

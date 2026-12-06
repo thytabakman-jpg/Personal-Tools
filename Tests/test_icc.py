@@ -264,3 +264,76 @@ class CompletionChallengeTest(unittest.TestCase):
         r=self.execute(lambda s,rs:True)
         self.assertEqual(r.status,'BLOCKED')
         self.assertFalse(r.receipts)
+
+
+class EvidenceReentryTests(unittest.TestCase):
+    def test_callback_and_provider_mutation_isolated(self):
+        from ICC.icc import CompletionReview, ActionReview
+        original = {'nested': [1]}
+        def challenge(s, rs):
+            if rs: rs[0].outcome['nested'].append(2)
+            return CompletionReview('PASS_RELATIVE', 'review')
+        def propose(s, cs, rs):
+            if rs: rs[0].outcome['nested'].append(3)
+            return [Action('first' if not rs else 'second', {})]
+        def review(s,c,a,rs):
+            if rs: rs[0].outcome['nested'].append(4)
+            return ActionReview('ADMIT','review')
+        def consume(s,r):
+            if r.name == 'first':
+                r.outcome['nested'].append(5)
+                return Delta(proved=(('a','proof'),))
+            original['nested'].append(6)
+            return Delta(proved=(('b','proof'),))
+        def verify(s,rs):
+            rs[0].outcome['nested'].append(7)
+            return True
+        r=run('goal',('a','b'),discover=lambda s:[Capability('first','1','first',lambda:original),
+            Capability('second','1','second',lambda:None)],propose=propose,consume=consume,
+            verify=verify,challenge=challenge,review_action=review,guarded=True)
+        self.assertEqual(r.status,'COMPLETE_RELATIVE')
+        self.assertEqual(r.receipts[0].outcome,{'nested':[1]})
+        self.assertEqual(original,{'nested':[1,6]})
+
+    def test_transition_retains_reopened_proof(self):
+        from ICC.icc import CompletionReview
+        def challenge(s,rs):
+            if len(rs)==1 and not s.remaining:
+                return CompletionReview('OPEN','conflict',Delta(reopened=(('a','contradiction'),)))
+            return CompletionReview('PASS_RELATIVE','review')
+        r=run('goal',('a',),discover=lambda s:[Capability('a','1','a',lambda **kw:None)],
+              propose=lambda s,c,rs:[Action('a',{'x':len(rs)})],
+              consume=lambda s,r:Delta(proved=(('a','proof '+r.arguments_json),)),
+              verify=lambda s,rs:True,challenge=challenge)
+        self.assertEqual(r.status,'COMPLETE_RELATIVE')
+        self.assertEqual([t.source for t in r.transitions],['RECEIPT','REVIEW','RECEIPT'])
+        self.assertEqual(r.transitions[1].before.discharged,r.transitions[0].after.discharged)
+        self.assertEqual(r.transitions[1].delta.reopened,(('a','contradiction'),))
+        self.assertEqual(r.transitions[1].after,r.transitions[2].before)
+
+    def test_reentry_on_new_basis_only(self):
+        calls=[]
+        def invoke():
+            calls.append(1)
+            return len(calls)
+        cap=Capability('a','1','a',invoke)
+        opts=dict(discover=lambda s:[cap],propose=lambda s,c,r:[Action('a',{})],
+                  consume=lambda s,r:Delta(),verify=lambda s,r:False)
+        r=run('goal',('a',),**opts,evidence_basis=lambda s,c,a,rs:'new' if rs else 'old')
+        self.assertEqual(r.status,'OPEN')
+        self.assertEqual([r.evidence_basis for r in r.receipts],['old','new'])
+        self.assertEqual(len(calls),2)
+        calls.clear()
+        self.assertEqual(len(run('goal',('a',),**opts).receipts),1)
+        bad=run('goal',('a',),**opts,evidence_basis=lambda *args:'')
+        self.assertEqual((bad.status,len(bad.receipts)),('BLOCKED',0))
+
+    def test_unsnapshotable_outcome_blocks_with_receipt(self):
+        class NoCopy:
+            def __deepcopy__(self,memo): raise TypeError('cannot snapshot')
+        r=run('goal',('a',),discover=lambda s:[Capability('a','1','a',NoCopy)],
+            propose=lambda s,c,rs:[Action('a',{})],consume=lambda s,r:self.fail('consumed'),
+            verify=lambda s,rs:True)
+        self.assertEqual(r.status,'BLOCKED')
+        self.assertTrue(r.receipts[0].executed)
+        self.assertIn('OUTCOME_SNAPSHOT_FAILED',r.receipts[0].error)

@@ -1,6 +1,6 @@
 # Currentness Specification
 
-Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Assess whether a built object's identified generation and content remain current on an admitted basis. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -18,6 +18,10 @@ Finite declared inputs; evidence and semantics supplied by admitted host provide
 Compare identity first. Incomplete or mismatching identity is OPEN. With no delta, CURRENT requires exact generation and content agreement. Admitted supersession, failed preservation or supported patchability yield SUPERSEDED, REPLACE or PATCH respectively.
 
 Delta and dependent inventories are explicit collections of nonblank strings; scalar text or bytes are rejected before classification, preserving multicharacter IDs and change descriptions.
+
+### Declared dependency currentness
+
+assess_dependencies(required, latest) compares each consumer's nonempty map of dependency IDs to admitted Basis records with a latest identity-to-Basis map. Each record must match its key and supply nonblank generation, content and evidence. For consumer c with declared dependency domain D_c, define S_c={d∈D_c∩dom(latest): (generation,content)_required ≠ (generation,content)_latest} and M_c=D_c minus dom(latest). Return STALE if S_c is nonempty; otherwise OPEN if M_c is nonempty; otherwise CURRENT. Retain both sets even when STALE. Evidence attributes the comparison but a changed attribution alone is not a generation/content change. The result classifies declared dependencies only; a structural link is not proof of dependency, and omitted consumers are not inferred current. The host determines reopening, repair and any transitive effects.
 
 ## 6. Mathematical justification
 Equality is necessary for an unchanged-basis claim under this bounded model; unequal bases without a delta stay OPEN. Linear in supplied delta and dependent list.
@@ -50,6 +54,10 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Currentness/V04 | [§5](#5-mathematical-model) | `Tools/currentness.py`: `Basis, assess` | `Tests/test_currentness.py`: `test_missing_delta`, `test_identity` | OPEN — Unknown delta and wrong identity remain OPEN; contradictory evidence handling needs independent review. |
 
 ## 11. Verification and evidence
+
+Revision 1.2: two added tests in Tests/test_currentness.py establish selective stale/current/open classification, preservation of missing evidence alongside stale dependencies, and rejection of mismatched identity. Both failed on the old implementation because the API was absent; candidate full scoped suite passed 227/227 (221 prior methods). Candidate implementation blob b285395ea096e22477efecfd9e63f7b572491c3d and test blob bfda77d134619f273b06e0171df50548aec6bd23. The dependency classifier is independent and adds no import of another tool. See [ICC bounded qualification](../../ICC/ICC%20Specification.md#11-verification-and-evidence); no automatic reopening or exhaustive dependency discovery established.
+
+
 [Focused tests](../../Tests/test_currentness.py): 5 passed locally within the 111-test suite on verified v1.7 Python source plus this batch. Coverage: same basis, missing delta, patch, replace, identity mismatch. Source identity verified before publication. Full qualification remains OPEN.
 
 ## 12. Limitations, alternatives and open questions
