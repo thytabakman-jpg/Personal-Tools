@@ -133,7 +133,6 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Repair/V02 | [§11](#11-verification-and-evidence) | `Tools/repair.py`: `make_text_patch, rehydrate_text_patch` | `Tests/test_repair.py`: `test_round_trips_match_descending_splice_reference` | OPEN — Independent splice reference checks exact round trips; semantic falsification coverage remains open. |
 | Repair/V03 | [§2](#2-success-and-governing-conditions) | `Tools/repair.py`: `run_repair` | `Tests/test_repair.py`: `test_partial_gain_and_prior_protection_failure` | OPEN — Partial gain distinguished from acceptance; complete defect inventory remains open. |
 | Repair/V04 | [§5](#5-mathematical-model) | `Tools/repair.py`: `rehydrate_text_patch` | `Tests/test_repair.py`: `test_stale_and_wrong_snapshots_and_spans_are_rejected` | OPEN — Stale snapshot rejected; conflicting semantic witnesses still require review. |
-
 | Repair/F-quotient | [§5](#task-relative-unsafe-merge-repair) | OPEN — restricted repair candidate not implemented | OPEN — domain and feasible-feature witnesses | OPEN — unrestricted theorem conditional; native and domain qualification remain open. |
 
 ## 11. Verification and evidence

@@ -70,7 +70,7 @@ The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution
 
 ## Portable release synchronization
 
-Version: 1.2 | Governing source: this section on live main. The [first synchronization receipt](Documentation/README.md#first-portable-release-synchronization-receipt) records the actual tested method.
+Version: 1.3 | Governing source: this section on live main. The [first synchronization receipt](Documentation/README.md#first-portable-release-synchronization-receipt) records the actual tested method.
 
 This section owns repository-to-Library distribution. The ChatGPT maintenance consumer executes it under user authorization; the documentation standard governs verification, each specification owns its tool contract, and the [documentation index](Documentation/README.md) owns release evidence. Core and native reasoning tools do not own retrieval, publishing or Library mutation. GitHub main is authoritative; a ZIP is a verified distribution, not a competing research repository. Nightly **Synchronize Personal Tools** (approximately 02:00 America/Toronto) and the manual command **Synchronize Personal Tools** invoke this same live section. No GitHub Actions, Codex, Work Mode or personal computer is required or authorized for this procedure.
 

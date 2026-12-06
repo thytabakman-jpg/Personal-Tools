@@ -127,7 +127,6 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Consolidate/T02 | [§5](#5-mathematical-model) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_exact_coverage_across_multiple_destinations_and_sources`, `test_does_not_double_count_or_accept_unadmitted_frames` | OPEN — Exact source coverage and no double counting tested; meaning preservation remains open. |
 | Consolidate/T03 | [§2](#2-success-and-governing-conditions) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_exact_and_provenance` | OPEN — Exact redundancy reduction with provenance checked; compare synthesis quality and semantic gain. |
 | Consolidate/T04 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_checks_exact_targets_and_binds_current_snapshot` | OPEN — Exact verification binds target snapshot; source retirement and external mutation remain separately authorized. |
-
 | Consolidate/F-quotient | [§5](#task-relative-compression-safety) | OPEN — conditional quotient application; no autonomous semantic provider | OPEN — prove admitted protected relation and test domain application | OPEN — shared theorem conditional; native and domain qualification remain open. |
 
 ## 11. Verification and evidence
