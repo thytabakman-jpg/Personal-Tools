@@ -14,3 +14,12 @@ class TestSolve(unittest.TestCase):
         candidate=Candidate('c',frozenset(['ab']),frozenset(),0)
         receipt=Receipt('c','s',frozenset(['ab']),frozenset(),frozenset(),True)
         self.assertEqual(solve(['ab'],[],[candidate],[receipt])['status'],'VERIFIED_RELATIVE')
+
+    def test_malformed_verified_receipt_cannot_certify(self):
+        from dataclasses import replace
+        from types import SimpleNamespace
+        good=Receipt('a','w',frozenset({'e'}),frozenset({'p'}),frozenset(),True)
+        for bad in (SimpleNamespace(**vars(good)),replace(good,source=1),replace(good,verified=1),
+                    replace(good,effects=['e']),replace(good,violations=''),replace(good,violations=frozenset({''}))):
+            with self.subTest(receipt=bad), self.assertRaisesRegex(ValueError,'invalid receipt'):
+                solve({'e'},{'p'},[self.c],[bad])
