@@ -349,6 +349,9 @@ def static_source_relationships(sources):
                 if line.startswith(('    ','\t')):
                     continue
                 visible=re.sub(r'(\x60+).*?\1','',line)
+                # Explicit same-line TeX math is not a Markdown link context.
+                # Leave unmatched delimiters visible rather than masking prose.
+                visible=re.sub(r'(?<!\\)\\\(.*?(?<!\\)\\\)|(?<!\\)\\\[.*?(?<!\\)\\\]','',visible)
                 definition=re.match(r'^ {0,3}\[([^\]\n]+)\]:\s*(<[^>\n]+>|[^\s()\n]+)(?:\s+.*)?$',visible)
                 if definition:
                     definitions.setdefault(label_key(definition.group(1)),set()).add(definition.group(2).strip('<>'))
