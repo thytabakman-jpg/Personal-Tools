@@ -1,6 +1,6 @@
 # Knowledge Web Explorer Specification
 
-Version: 1.0 | Status: bounded native development; historical and semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; historical and semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -28,7 +28,7 @@ Finite breadth-first traversal enumerates the reachable set with minimum unweigh
 
 ## 7. Algorithms and complexity
 
-Mask fenced code, comments and simple inline code while preserving offsets. Recognize bounded inline links, reference definitions and HTML href/src destinations; resolve POSIX relative/root paths and percent-encoding, simple ATX slugs and explicit anchors. Identify unsupported recognizable syntax as OPEN. Traverse each entry by BFS, O(|V|(|V|+|E|+|J|)) worst case plus scanning and sorting, with output proportional to reported reachability. Reverse discovery performs BFS per supplied seed. Candidate editing applies only reviewed redirects and repeats the full audit; a path absent from an incomplete inventory cannot license a rewrite.
+Mask fenced code, comments and simple inline code while preserving offsets. Recognize bounded inline links, reference definitions and HTML href/src destinations; resolve POSIX relative/root paths and percent-encoding, simple ATX slugs and explicit anchors. Identify unsupported recognizable syntax as OPEN. Construct the reverse of the supported forward navigation graph E union J once. For each requested authority a in A, BFS from a on that reverse graph gives d(v,a) because reversal is a length-preserving bijection between forward v-to-a paths and reversed a-to-v paths. Traversal is O(|A|(|V|+|E|+|J|)) worst case excluding neighbour sorting, scanning and output construction. Report construction has O(|V||A|) worst-case space/time before sorting missing-authority lists. The previous per-entry BFS bound was O(|V|(|V|+|E|+|J|)). This is a workload-dependent gain, not a guaranteed end-to-end speedup: [desktop receipt](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47708773363) records 263 tests, 3,172 exact serialized-output equivalence cases, and measured 3.06x / 2.77x / 0.98x for 1 / 3 / 150 authorities on 151 entries. Dense-authority overhead remains visible; no navigation or reference semantics changed. Reverse discovery performs BFS per supplied seed. Candidate editing applies only reviewed redirects and repeats the full audit; a path absent from an incomplete inventory cannot license a rewrite.
 
 ## 8. Execution architecture
 

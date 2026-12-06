@@ -1,6 +1,6 @@
 # Local AI Specification
 
-Version: 1.1 | Status: candidate; live desktop qualification OPEN.
+Version: 1.1 | Status: source integrated; controlled desktop transport qualification passed; actual model inference OPEN.
 
 ## Contents
 
@@ -133,7 +133,7 @@ This bounded matrix traces present obligations; it does not assert complete sema
 
 ## 11. Verification and evidence
 
-[Tests/test_local_ai.py](../../Tests/test_local_ai.py) contains controlled loopback transport and failure tests, including the CLI fixture, encoding and request-identity cases. The 12-test suite passed in an ordinary isolated Python runtime against the proposed Python blobs; no desktop engine was contacted. Qualification on actual installed models remains OPEN. Desktop qualification targets: (1) detect exact installed engine and model files without reading personal documents; (2) compare 3B/4B/9B models using fixed, independently labelled historical-lineage, test-error and file-classification tasks; (3) record accuracy, abstention, malformed outputs, latency and peak memory against deterministic and ChatGPT baselines; (4) retain only demonstrably useful models. No new weights until reuse is evaluated. The File Sorter source declares Qwen3.5-4B, Qwen3.5-9B and Qwen2.5-VL-3B profiles; declarations are not evidence that weights are installed. Do not infer a gain from mock tests.
+[Tests/test_local_ai.py](../../Tests/test_local_ai.py) contains controlled loopback transport and failure tests, including the CLI fixture, encoding and request-identity cases. The 12-test suite passed in an ordinary isolated Python runtime against the proposed Python blobs; no desktop engine was contacted. The [current-main desktop qualification](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47713577415) tested source 72b9572ee442453fd8f124f54e9bcfdd8a58a21b: 12 controlled transport tests and 275 full-suite tests passed. The inventory detected no engine or weights in inspected locations, two locations remain unknown, available RAM was 849715200 bytes at that moment, model hashes NOT_CHECKED and inference NOT_RUN. Qualification on actual installed models remains OPEN. Desktop qualification targets: (1) detect exact installed engine and model files without reading personal documents; (2) compare 3B/4B/9B models using fixed, independently labelled historical-lineage, test-error and file-classification tasks; (3) record accuracy, abstention, malformed outputs, latency and peak memory against deterministic and ChatGPT baselines; (4) retain only demonstrably useful models. No new weights until reuse is evaluated. The File Sorter source declares Qwen3.5-4B, Qwen3.5-9B and Qwen2.5-VL-3B profiles; declarations are not evidence that weights are installed. Do not infer a gain from mock tests.
 
 ## 12. Limitations, alternatives and open questions
 

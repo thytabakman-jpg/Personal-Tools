@@ -241,6 +241,7 @@ This is the initial governing applicability register for all 23 maintained tool 
 | Reconcile | Information, Transformation candidate |
 | Verify | Information, Formal mathematics, Verification |
 | Knowledge Web Explorer | Information, Verification; add Transformation candidate for its explicitly mapped link-repair operation |
+| Local AI | Information (advisory provider; independent verification and host execution remain external) |
 | Transfer | Information, Transformation candidate |
 | ICC | Control, Formal mathematics |
 | Core | Shared infrastructure, Formal mathematics |
