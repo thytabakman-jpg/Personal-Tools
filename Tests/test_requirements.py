@@ -14,3 +14,8 @@ class TestRequirements(unittest.TestCase):
             with self.subTest(expected=expected), self.assertRaises(ValueError):
                 recover(expected, [Evidence(x,'REQUIRE','s','yes') for x in 'ab'])
         self.assertEqual(recover(['ab'], [Evidence('ab','REQUIRE','s','yes')])['status'],'RECOVERED_RELATIVE')
+
+    def test_invalid_unhashable_fields_rejected(self):
+        for keys, evidence in (([[]],[]),(['a'],[Evidence([],'REQUIRE','s','yes')]),(['a'],[Evidence('a',[],'s','yes')])):
+            with self.subTest(keys=keys,evidence=evidence), self.assertRaises(ValueError):
+                recover(keys,evidence)
