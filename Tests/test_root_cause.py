@@ -102,3 +102,16 @@ class ExhaustiveRootOracleTests(unittest.TestCase):
                                observations={"obs":1}, hypotheses=rows, coverage=coverage)
             self.assertEqual((r["status"],r["surviving"],r["qualified_roots"]), (status,survivors,qualified))
             self.assertEqual(r["causal_assurance"], "OPEN")
+
+class ExplicitFrameAdmissionTests(unittest.TestCase):
+    def test_whitespace_frame_and_hypothesis_ids_rejected(self):
+        frame=dict(failure='f',contrast='c',recurrence='r',root_criterion='k',
+                   observations={'obs':1},hypotheses=[{'id':'h','predictions':{'obs':1},'causal':True,'root':True}],coverage=True)
+        self.assertEqual(run_root_cause(**frame)['status'],'UNIQUE_ROOT_IN_FRAME')
+        for field in ('failure','contrast','recurrence','root_criterion'):
+            for bad in (' ','\t','\n'):
+                with self.subTest(field=field,bad=bad), self.assertRaisesRegex(ValueError,'EXPLICIT_DIAGNOSTIC_FRAME_REQUIRED'):
+                    run_root_cause(**dict(frame,**{field:bad}))
+        for bad in (' ','\t','\n'):
+            with self.assertRaisesRegex(ValueError,'UNIQUE_HYPOTHESIS_ID_REQUIRED'):
+                run_root_cause(**dict(frame,hypotheses=[dict(frame['hypotheses'][0],id=bad)]))
