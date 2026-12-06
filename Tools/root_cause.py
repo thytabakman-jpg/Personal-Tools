@@ -77,7 +77,7 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
     every other declared hypothesis. Global causal assurance stays open.
     """
     frame = (failure,contrast,recurrence,root_criterion)
-    if any(not isinstance(x,str) or not x for x in
+    if any(not isinstance(x,str) or not x.strip() for x in
            frame):
         raise ValueError("EXPLICIT_DIAGNOSTIC_FRAME_REQUIRED")
     if not isinstance(observations, Mapping) or not observations:
@@ -89,7 +89,7 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
     seen = set()
     for h in hypotheses:
         key = h["id"]
-        if not isinstance(key,str) or not key or key in seen:
+        if not isinstance(key,str) or not key.strip() or key in seen:
             raise ValueError("UNIQUE_HYPOTHESIS_ID_REQUIRED")
         seen.add(key)
         predictions = h.get("predictions", {})
