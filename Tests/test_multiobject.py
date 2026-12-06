@@ -340,3 +340,34 @@ class EvidenceRuleProviderTests(unittest.TestCase):
         self.assertFalse(p.verify_finding(replace(f,grounds=('unsupported','POSITIVE'))))
         self.assertFalse(p.verify_finding(replace(f,evidence=f.evidence[:-1])))
         self.assertFalse(p.verify_finding(replace(f,support=('a','b'))))
+
+
+class MalformedRouteAdmissionTests(unittest.TestCase):
+    def test_invalid_provider_route_returns_typed_open(self):
+        from dataclasses import replace
+        from Tools.multiobject import FrozenObject, DeclaredReferenceProvider, RelationFinding
+        objects=tuple(FrozenObject(n,"node","graph","relations") for n in "abc")
+        class Provider(DeclaredReferenceProvider):
+            changes={}
+            def joint(self, objects, *, route_id):
+                return replace(super().joint(objects,route_id=route_id),**self.changes)
+        p=Provider(objects,{n.object_id:"fixture" for n in objects})
+        cases=[
+            ({"support":None},"ROUTE_SUPPORT_MISMATCH"),
+            ({"support":"abc"},"ROUTE_SUPPORT_MISMATCH"),
+            ({"status":[]},"ROUTE_STATUS_INVALID"),
+            ({"isolation_receipt":"  "},"ISOLATION_RECEIPT_REQUIRED"),
+            ({"isolation_receipt":1},"ISOLATION_RECEIPT_REQUIRED"),
+            ({"findings":None},"FINDINGS_INVALID"),
+            ({"findings":(RelationFinding("f",(["a"],),"R"),)},"FINDING_SUPPORT_INVALID"),
+            ({"findings":(RelationFinding("f","ab","R"),)},"FINDING_SUPPORT_INVALID"),
+            ({"findings":(RelationFinding("f",("a",),"  "),)},"RELATION_TYPE_REQUIRED"),
+        ]
+        for changes,reason in cases:
+            with self.subTest(changes=changes):
+                p.changes=changes
+                result=run_multiobject(objects,p)
+                self.assertEqual(result.status,"OPEN")
+                self.assertIn(reason,result.blocker)
+        p.changes={}
+        self.assertEqual(run_multiobject(objects,p).status,"CLOSED_RELATIVE")
