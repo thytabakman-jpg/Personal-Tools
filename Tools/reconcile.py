@@ -14,7 +14,7 @@ def reconcile(expected, prior, incoming):
     if not keys or any(not isinstance(k,str) or not k.strip() for k in keys) or len(set(keys))!=len(keys): raise ValueError('invalid coordinate inventory')
     rows={k:[] for k in keys}
     for a in tuple(prior)+tuple(incoming):
-        if not isinstance(a,Assertion) or a.coordinate not in rows or not all(isinstance(v,str) and v.strip() for v in (a.value,a.source)): raise ValueError('invalid assertion')
+        if not isinstance(a,Assertion) or not isinstance(a.coordinate,str) or a.coordinate not in rows or not all(isinstance(v,str) and v.strip() for v in (a.value,a.source)): raise ValueError('invalid assertion')
         rows[a.coordinate].append(a)
     state={}; conflicts={}; missing=[]
     for k,rs in rows.items():
