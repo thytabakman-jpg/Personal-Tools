@@ -108,6 +108,9 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 
 | File | Responsibility | Primary relationships |
 |---|---|---|
+| [Local AI specification](Tool%20Specifications/Local%20AI%20Specification.md) | Optional local proposal service and consumer handoff contract | Specifies local_ai.py; conceptual candidate routes, no authority transfer. |
+| [Tools/local_ai.py](../Tools/local_ai.py) | Explicit loopback proposal transport, host binding and synthetic benchmark | Standard library only; no production import edge to other tools. |
+| [Tests/test_local_ai.py](../Tests/test_local_ai.py) | Transport and native composition checks | Test-only Search, Repair, Verify and ICC imports; live model OPEN. |
 | [Maintenance/README.md](../Maintenance/README.md) | Host operational policy, evidence and execution boundaries | Governs the maintenance adapter; outside runtime distribution. |
 | [Maintenance/github_maintenance.py](../Maintenance/github_maintenance.py) | Pure branch eligibility and bounded public-runner workflow generation | Governed by maintenance README; no runtime imports. |
 | [Maintenance/test_github_maintenance.py](../Maintenance/test_github_maintenance.py) | Focused adapter regression tests | Verifies maintenance adapter outside portable scope. |
@@ -240,6 +243,7 @@ All conceptual collaborations below are optional unless an operation-specific pr
 
 The arrows in this table describe the stated relationship, not necessarily the runtime dependency direction in section 5. Host-provided semantic evidence, analyzers, providers and configured prerequisites are explicit execution boundaries, not missing local imports to silently invent.
 
+| Local AI → host-admitted consumers | Optional bounded proposals across tool families | Explicit host callable binding; no production dependency or proof authority. |
 | ICC → available capabilities | Optional host-discovered execution and result consumption. | Runtime callable binding supplied by host, not a fixed import edge. |
 
 ## 7. Change-impact guide
