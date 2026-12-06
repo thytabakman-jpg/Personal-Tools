@@ -1,6 +1,6 @@
 # Root Cause Specification
 
-Version: 1.8 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
+Version: 1.9 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents
 
@@ -181,6 +181,8 @@ new rival reopens diagnosis.
 ## 3. Inputs, outputs and state
 
 Inputs: explicit failure, contrast, recurrence class and root criterion identifiers; admitted observation mapping; named hypotheses with predicted observations and tri-state causal and root-criterion verdicts; tri-state hypothesis-coverage verdict. Output: surviving, contradicted, unresolved and root-qualified hypotheses, missing prediction evidence, and disposition. External semantic evidence and intervention tests must be supplied by the host.
+
+The failure, contrast, recurrence and root-criterion coordinates and every hypothesis ID must be nonblank strings; whitespace alone is not an explicit frame or identity. Reject such malformed coordinates before diagnostic closure, without treating invalid admission as a refuted hypothesis. [Qualified implementation](https://github.com/thytabakman-jpg/Personal-Tools/commit/15673fde9bab50de619eec75b261dfa6be53e9e7) rejected 15 previously false unique-root dispositions, preserved all 81 tested valid-frame dispositions and passed the 258-test regression suite ([receipt](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47707955948)). This does not establish causal assurance outside the supplied frame.
 
 ### Recovered source passage: State
 
