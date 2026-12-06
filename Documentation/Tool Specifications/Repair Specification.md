@@ -1,6 +1,6 @@
 # Repair Specification
 
-Version: 1.4 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.5 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -73,6 +73,12 @@ Let X be the target representation and R the declared requirements. For each r�
 
 Let A_K(X) be admissible candidate transformations f. A protected repair candidate Y=f(X) must pass admission and evidence requirements. For selected defect set D, require verified resolution for the claimed d∈D and preservation of every protected requirement not authorized for change. Compare the before/after protected observations under their declared equivalence. Accept strict verified gain without material regression; keep unknown effects OPEN. Defect and regression evaluation are claim-relative, not global truth predicates. A proposed minimality test compares admissible proper reductions of a repair; incompletely explored alternatives preclude global minimality claims.
 
+<a id="task-relative-unsafe-merge-repair"></a>
+
+### Conditional repair of an unsafe identification
+
+For a represented compression q on admitted X and a frozen protected equivalence ~_H, distinguish a coverage gap (no admitted meaning), ambiguity (admitted meanings split across protected classes) and an unsafe merge (q identifies two protected-distinct inputs). Only the last is directly a compression defect; do not infer the others from it. For the unsafe-merge case, the [shared task-relative mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/677400157c45d4699b2654f2bda3c01720b4deab/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/TASK_RELATIVE_SEMANTIC_DETERMINACY_AND_COMPRESSION_SAFETY.md#6-safe-repair-and-restriction-boundary) gives E′ = ker(q) ∩ ~_H: the coarsest safe equivalence refinement of ker(q) among unrestricted equivalences, idempotent under the same frozen job. It need not be realized by permitted categories, features, vocabulary or budgets. For a finite admitted feature family, each formerly unsafe pair must be separated by at least one selected feature; the resulting hitting-set condition is a feasibility test for that setup, not a universal optimal repair algorithm. Retain incomparable feasible alternatives or OPEN when the restricted representation cannot be qualified. Verify endpoint safety and all other protected obligations after repair. [Consolidate's application](Consolidate%20Specification.md#task-relative-compression-safety) owns compression evaluation; the shared source owns the general mathematical proof. Native discovery, restricted optimization and application semantics remain OPEN.
+
 ## 6. Mathematical justification
 
 A verified local correction does not prove global consistency: downstream obligations can fail despite local success. Distinguish missing witness from falsity, necessary from sufficient conditions, and changed wording from a changed proposition. A preserved proof structure does not validate premises. If a required protected predicate is unknown on either state, no claim of verified preservation follows merely from equality of status tags. Derive stronger sufficient conditions and challenge them with counterexamples during research.
@@ -127,6 +133,8 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Repair/V02 | [§11](#11-verification-and-evidence) | `Tools/repair.py`: `make_text_patch, rehydrate_text_patch` | `Tests/test_repair.py`: `test_round_trips_match_descending_splice_reference` | OPEN — Independent splice reference checks exact round trips; semantic falsification coverage remains open. |
 | Repair/V03 | [§2](#2-success-and-governing-conditions) | `Tools/repair.py`: `run_repair` | `Tests/test_repair.py`: `test_partial_gain_and_prior_protection_failure` | OPEN — Partial gain distinguished from acceptance; complete defect inventory remains open. |
 | Repair/V04 | [§5](#5-mathematical-model) | `Tools/repair.py`: `rehydrate_text_patch` | `Tests/test_repair.py`: `test_stale_and_wrong_snapshots_and_spans_are_rejected` | OPEN — Stale snapshot rejected; conflicting semantic witnesses still require review. |
+
+| Repair/F-quotient | [§5](#task-relative-unsafe-merge-repair) | OPEN — restricted repair candidate not implemented | OPEN — domain and feasible-feature witnesses | OPEN — unrestricted theorem conditional; native and domain qualification remain open. |
 
 ## 11. Verification and evidence
 

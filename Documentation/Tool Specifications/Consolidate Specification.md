@@ -1,6 +1,6 @@
 # Consolidate Specification
 
-Version: 1.4 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
+Version: 1.5 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents
 
@@ -73,6 +73,10 @@ Let U be the source units and V a candidate representation's units. A unit inclu
 
 Candidate information preservation relation P_K(u,V) holds when the admitted target representations jointly preserve all protected contributions of u on basis K. Require ∀u∈U: P_K(u,V) or a justified alternative disposition with its evidence. A many-to-one map is valid for redundant occurrences; one-to-many is valid for decomposition. Preserve relation edges via mapped endpoints or a reviewed, justified disposition. Define the admissible set A_K of candidates meeting protections and authority; seek nondominated gain over the declared objective dimensions. Distinguish current content, historical witness, and explicitly authorized loss; the last is not preservation. This is a candidate formalization, not a complete semantic decision procedure.
 
+<a id="task-relative-compression-safety"></a>
+
+**Task-relative semantic safety (candidate application).** When a consolidation can be represented as a total map q:X→Q of admitted states or interpretations, freeze the protected job H independently of the candidate. Use the [shared task-quotient mathematics](https://github.com/thytabakman-jpg/Reaserch/blob/677400157c45d4699b2654f2bda3c01720b4deab/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/TASK_RELATIVE_SEMANTIC_DETERMINACY_AND_COMPRESSION_SAFETY.md#3-e2--compression-safety), with its declared equivalence relation ~_H on X: safety requires ker(q) ⊆ ~_H, or equivalently that the protected quotient factors through q on its actual image. Equal text or a shared label does not establish that relation. A missing admitted interpretation is a coverage gap, not a determinate meaning: semantic determinacy additionally requires a nonempty meaning set lying in one protected class. For successive compression stages, verify the endpoint composition; individual earlier safety does not establish downstream safety. Preserve provenance, relevant dependencies and any other protected distinctions not represented by the declared equivalence. This is a conditional model for admitted quotient-like consolidation, not a replacement for general many-to-many synthesis or a claim of autonomous semantic classification. The cross-project mathematical owner remains the linked source; native qualification of this application remains OPEN.
+
 **Bounded exact text certificate.** For source snapshot \(B\) and candidate snapshot \(A\), each supplied witness \((s,i,j,t,p,q)\) names admitted IDs and nonempty, in-range, half-open text intervals with \(B[s][i:j] = A[t][p:q]\). For each source, the source intervals must partition \([0,|B[s]|)\): each code point appears exactly once, including whitespace. An empty text has the empty partition, not evidence that an empty file's identity survived. A target interval can witness multiple source occurrences or a source can split across targets. This proves exact text coverage only. Equal text at a different authority, context, or relationship may still be an invalid migration. New target material is not adjudicated by this certificate.
 
 <a id="recovered-compact-representation-boundary"></a>
@@ -123,6 +127,8 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Consolidate/T02 | [§5](#5-mathematical-model) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_exact_coverage_across_multiple_destinations_and_sources`, `test_does_not_double_count_or_accept_unadmitted_frames` | OPEN — Exact source coverage and no double counting tested; meaning preservation remains open. |
 | Consolidate/T03 | [§2](#2-success-and-governing-conditions) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_exact_and_provenance` | OPEN — Exact redundancy reduction with provenance checked; compare synthesis quality and semantic gain. |
 | Consolidate/T04 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/consolidate.py`: `run_consolidate, verify_exact_coverage` | `Tests/test_consolidate.py`: `test_checks_exact_targets_and_binds_current_snapshot` | OPEN — Exact verification binds target snapshot; source retirement and external mutation remain separately authorized. |
+
+| Consolidate/F-quotient | [§5](#task-relative-compression-safety) | OPEN — conditional quotient application; no autonomous semantic provider | OPEN — prove admitted protected relation and test domain application | OPEN — shared theorem conditional; native and domain qualification remain open. |
 
 ## 11. Verification and evidence
 
