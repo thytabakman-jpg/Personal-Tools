@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.11 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.12 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1342,6 +1342,10 @@ A candidate cross-stage carrier preserves the goal frontier, typed coordinates, 
 
 Recovery provenance: [transfer-026](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-026), [transfer-027](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-027), [transfer-028](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-028), [transfer-029](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-029), [transfer-030](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-030), [transfer-031](https://github.com/thytabakman-jpg/Reaserch/blob/8d1e8a4da4f0fdc35bb2d231a76935a33f684344/Tool%20Research%20Transfer%20v1.md#transfer-031). Existing finite inventory evidence: [bounded Goal implementation](https://github.com/thytabakman-jpg/Personal-Tools/commit/d31bd4395e5d7c3bac45b3e497d49506f83435b9). General generation coverage and cross-stage semantic qualification remain OPEN.
 
+### Goal retention during execution
+
+`audit_goal_progress(governing=..., current=..., outcomes=..., constraints=..., intermediates=..., witnessed=..., claims_complete=...)` checks the frozen GoalObject against the current declared governing object at material plan changes and before a completion claim. Let O, C and I be disjoint declared outcome, constraint and intermediate ID sets, with O nonempty; W is the independently witnessed subset of their union. Goal drift is a changed governing object; a genuine authorized revision starts a new basis rather than silently substituting the objective. Missing outcomes O−W and unverified constraints C−W remain visible. A completion claim with either nonempty is PREMATURE_COMPLETION; otherwise incomplete work is OPEN. PASS_RELATIVE requires both sets empty and unchanged goal. Witnessed intermediate work cannot discharge an outcome merely by being successful. Exact object equality is structural; the host owns semantic identity, coverage, evidence and authorization. Complexity is linear in declared IDs apart from sorted reporting. This is an independent diagnostic, not an obligatory controller or a substitute for recovery.
+
 ## 10. Implementation correspondence
 
 Local implementation: [Tools/goal.py](../../Tools/goal.py); shared constants: [Core/core.py](../../Core/core.py); local tests: [Tests/test_goal.py](../../Tests/test_goal.py).
@@ -1368,6 +1372,9 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Goal/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `Tools/goal.py`: `recover_goal_configured` | `Tests/test_goal.py`: `test_missing_mt_is_not_bypassed` | OPEN — Configured gate is preserved; historical and open-domain generalization remains open. |
 
 ## 11. Verification and evidence
+
+Guarded collaboration regression evidence: `Tests/test_integration.py:CollaborationRegressionTests` exercises objective substitution, intermediate-only closure, route dominance and unknown costs, stale outcome evidence, rejected planning actions and independent closure. Full scoped suite: 209/209 passed in ordinary local Python on the candidate derived from the 205-test v1.13 runtime; broader semantic qualification remains OPEN.
+
 
 **Bounded execution receipt (CPython 3.13.5).** Two existing Goal tests passed; the cross-tool test also executes a host-supplied goal candidate and checks relative closure and the recovered contract. No claim of autonomous prose extraction or configured MT execution. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt. The bounded inventory also has tests that compare all small declared and observed ID sets, isolate typing and grounding from coverage, and check that an MT prerequisite or candidate-ID conflict cannot be bypassed. The MT witness fixture illustrates interface behaviour, not proof of an actual configured run.
 

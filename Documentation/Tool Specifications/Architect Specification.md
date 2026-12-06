@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.13 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.14 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -707,6 +707,10 @@ No assumption of commutation is made.
 
 Own organization-specific diagnosis and preserving structural alternatives, including local architecture-specific comparison. General strict-successor evaluation may be supplied by Raise the Ceiling or another admissible provider but is not a universal dependency. Accept a valid frozen goal directly from any admissible source; Goal is optional. Structural diagnosis is not causal identification, correction, redundancy synthesis or support certification. Evidence from those judgments may inform analysis without transferring their authority. See the [collective boundary rule](../Tool%20Documentation%20Standard.md#collective-tool-boundaries-and-optional-composition).
 
+### Goal-relative economy of routes
+
+`RouteReview` and `audit_route_complexity(basis=..., required=..., chosen=..., routes=...)` compare declared routes against the same frozen goal/evidence basis. A route is admitted for comparison only when feasible, protected and covering every required obligation. Cost coordinates are nonnegative counts of avoidable or required user interventions, operations and added structures under a common counting scope; unknown is not zero. For admitted routes a and b, a strictly dominates b when all three costs of a are at most those of b and at least one is smaller. Return DOMINATED with the improving alternatives; INADMISSIBLE for a known infeasible or protection-violating choice; OPEN for missing admission or comparison evidence; otherwise UNDOMINATED_RELATIVE on the declared alternatives. No scalar weighting, universal optimality, or automatic destructive action is implied. Compare to a direct existing route where available before creating new systems or transferring work to the user. An apparently cheaper but unsafe route is not an alternative. Preserve incomparable tradeoffs for host judgment. Comparison is linear in route count for fixed cost dimension, plus obligation coverage checks. Host supplies semantic feasibility, cost estimates, coverage and evidence.
+
 ## 10. Implementation correspondence
 
 Local implementation: [Tools/architect.py](../../Tools/architect.py); local tests: [Tests/test_architect.py](../../Tests/test_architect.py). Entry point: `run_architecture_analysis(architecture, contract, analyze_architecture=..., protected_constraints=...)`. Semantic analyzer required. Native core uses the Python standard library. Deterministic declared graph paths, strongly connected components and bounded static source relationship extraction identify possible channels, not proven causal dependencies.
@@ -752,6 +756,9 @@ The preceding initial traceability matrix already accounts for `Architect/I01`, 
 | Architect/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `Tools/architect.py`: `run_architecture_analysis, audit_hierarchy` | `Tests/test_architect.py`: `test_deep_hierarchy_is_iterative` | OPEN — Deep finite traversal is witnessed; dynamic architecture and global frontier qualification remain open. |
 
 ## 11. Verification and evidence
+
+Guarded collaboration regression evidence: `Tests/test_integration.py:CollaborationRegressionTests` exercises objective substitution, intermediate-only closure, route dominance and unknown costs, stale outcome evidence, rejected planning actions and independent closure. Full scoped suite: 209/209 passed in ordinary local Python on the candidate derived from the 205-test v1.13 runtime; broader semantic qualification remains OPEN.
+
 
 **Scanner regression receipt.** On CPython 3.13.5 in ordinary ChatGPT Python, the prior Architect and its existing eight test methods were recovered from the current GitHub source by exact Git blob verification. The two observed scanner defects were reproduced and repaired. All twelve Architect test methods passed, including four added cases for namespace member imports, regular package initializers and members, directory links versus missing targets, and direct module symbol imports. Twenty-five other tests from the earlier portable package also passed (37 mixed-snapshot tests total); this is not verification of the latest complete repository. The actual ownership audit on the pre-repair source basis reported ten scoped declared owners and an open release lifecycle responsibility; the procedure in the root README assigns that responsibility. Full native architecture and semantic qualification remain OPEN.
 

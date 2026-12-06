@@ -657,3 +657,48 @@ def audit_hierarchy(*, basis, parents, reviews, inventory_complete=False):
         "finding_units": findings, "semantic_adequacy": "OPEN",
         "scope": "DECLARED_HIERARCHY_REVIEW_ONLY",
     }
+
+
+@dataclass(frozen=True)
+class RouteReview:
+    """Comparable host-declared route on one goal/evidence basis."""
+    id: str
+    basis: str
+    obligations: tuple[str, ...]
+    feasible: bool | None
+    protected: bool | None
+    costs: tuple[int | None, ...]  # user interventions, operations, added structures
+    evidence: str
+
+
+def audit_route_complexity(*, basis, required, chosen, routes):
+    """Reject strict Pareto dominance without inventing a scalar utility."""
+    def text(x): return type(x) is str and bool(x.strip())
+    def ids(x): return type(x) is tuple and all(text(v) for v in x) and len(set(x)) == len(x)
+    if not text(basis) or not ids(required) or not required or not text(chosen):
+        raise ValueError("INVALID_ROUTE_FRAME")
+    rows = {}
+    for r in routes:
+        if (type(r) is not RouteReview or not text(r.id) or r.id in rows
+                or r.basis != basis or not ids(r.obligations) or not text(r.evidence)
+                or any(v is not None and type(v) is not bool for v in (r.feasible, r.protected))
+                or type(r.costs) is not tuple or len(r.costs) != 3
+                or any(v is not None and (type(v) is not int or v < 0) for v in r.costs)):
+            raise ValueError("INVALID_ROUTE_REVIEW")
+        rows[r.id] = r
+    if chosen not in rows:
+        raise ValueError("CHOSEN_ROUTE_MISSING")
+    def admitted(r):
+        return r.feasible is True and r.protected is True and set(required) <= set(r.obligations)
+    def known(r): return None not in r.costs
+    selected = rows[chosen]
+    alternatives = tuple(r.id for r in rows.values() if r.id != chosen and admitted(r)
+                         and known(r) and known(selected)
+                         and all(a <= b for a, b in zip(r.costs, selected.costs))
+                         and r.costs != selected.costs)
+    unresolved = tuple(r.id for r in rows.values() if r.feasible is not False
+                       and r.protected is not False and (not admitted(r) or not known(r)))
+    status = ("INADMISSIBLE" if selected.feasible is False or selected.protected is False
+              else "OPEN" if not admitted(selected) else "DOMINATED" if alternatives
+              else "OPEN" if unresolved or not known(selected) else "UNDOMINATED_RELATIVE")
+    return {"status": status, "simpler_routes": alternatives, "unresolved_routes": unresolved}

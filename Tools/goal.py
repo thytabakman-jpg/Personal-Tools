@@ -299,3 +299,31 @@ def audit_parent_coverage(*, required, retained, child_coverage, routes):
         missing.append(tuple(sorted(required - covered)))
     return {"status": "GAP" if any(missing) else "COVERED_IN_DECLARATIONS",
             "missing_by_route": tuple(missing), "sufficiency": "OPEN"}
+
+
+def audit_goal_progress(*, governing, current, outcomes, constraints, intermediates,
+                        witnessed, claims_complete=False):
+    """Check a frozen goal and typed, host-declared outcome IDs on one basis.
+
+    Exact goal identity is structural, not an inference of semantic equivalence.
+    Witnessed IDs refer to independently established facts, not planned work.
+    """
+    def ids(xs):
+        if not _text_sequence(xs) or len(set(xs)) != len(xs):
+            raise ValueError("INVALID_GOAL_PROGRESS_IDS")
+        return set(xs)
+    if (type(governing) is not GoalObject or type(current) is not GoalObject
+            or type(claims_complete) is not bool):
+        raise ValueError("INVALID_GOAL_PROGRESS_FRAME")
+    o, c, i, w = map(ids, (outcomes, constraints, intermediates, witnessed))
+    if not o or o & c or o & i or c & i or not w <= o | c | i:
+        raise ValueError("INVALID_GOAL_PROGRESS_ROLES")
+    missing = tuple(sorted(o - w))
+    unmet = tuple(sorted(c - w))
+    drift = governing != current
+    return {"status": "DRIFT" if drift else "PREMATURE_COMPLETION"
+            if claims_complete and (missing or unmet) else "OPEN"
+            if missing or unmet else "PASS_RELATIVE",
+            "goal_changed": drift, "missing_outcomes": missing,
+            "unverified_constraints": unmet,
+            "intermediates_witnessed": tuple(sorted(i & w))}

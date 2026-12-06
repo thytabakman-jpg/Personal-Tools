@@ -77,7 +77,7 @@ BOUNDARIES = frozenset({'EXTERNAL_CONTROL', 'USER_AUTHORITY', 'EVIDENCE_EXHAUSTE
                         'HISTORICAL_EVIDENCE_EXHAUSTED', 'CONFLICT_TERMINAL'})
 
 
-def verify_completion(basis, expected, residuals, witnesses, *, goal_satisfied):
+def verify_completion(basis, expected, residuals, witnesses, *, goal_satisfied, expected_outcomes=None):
     """Independently supplied inventory and residual witnesses; never equate a boundary with success.
 
     Witness IDs are 'inventory' and 'residual:' + residual ID on the same basis.
@@ -98,7 +98,12 @@ def verify_completion(basis, expected, residuals, witnesses, *, goal_satisfied):
                 or r.boundary_class not in BOUNDARIES | {''}):
             raise ValueError('invalid residual')
         rows[r.id] = r
-    coverage = verify(basis, ('inventory',) + tuple('residual:' + i for i in ids), witnesses)
+    outcomes = () if expected_outcomes is None else tuple(expected_outcomes)
+    if expected_outcomes is not None and (isinstance(expected_outcomes, (str, bytes))
+            or not outcomes or not all(text(i) for i in outcomes) or len(set(outcomes)) != len(outcomes)):
+        raise ValueError('invalid outcome inventory')
+    coverage = verify(basis, ('inventory',) + tuple('residual:' + i for i in ids)
+                      + tuple('outcome:' + i for i in outcomes), witnesses)
     dispositions = {}
     for i in ids:
         r = rows.get(i)

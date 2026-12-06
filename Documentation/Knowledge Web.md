@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.16 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.17 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -243,6 +243,8 @@ The arrows in this table describe the stated relationship, not necessarily the r
 | ICC → available capabilities | Optional host-discovered execution and result consumption. | Runtime callable binding supplied by host, not a fixed import edge. |
 
 ## 7. Change-impact guide
+
+Guarded collaboration refinement: Goal owns structural goal retention and typed outcome/constraint/intermediate accounting; Architect owns admitted route dominance over user interventions, operations and added structures; Verify owns current-basis actual-outcome witnesses; ICC owns optional guarded review, selection, continuation and closure. The host may compose these providers; no production import or mandatory sequence is introduced. Existing `Tests/test_integration.py` covers the four bounded regression cases. Refresh their specifications and implementations, this map and the documentation index; preserve Core and all unrelated tool contracts. Portable distribution follows the root protocol.
 
 | Change begins in | Re-examine |
 |---|---|

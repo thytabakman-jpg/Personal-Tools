@@ -34,7 +34,7 @@ Success is evidenced independently for each tool and for any explicitly selected
 
 ## Select a tool
 
-Use the [tool boundary and selection map](Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. Do not invoke a second tool simply because it is listed as a potential collaborator.
+Use the [tool boundary and selection map](Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. For consequential multi-step execution, freeze the governing goal and distinguish actual outcomes, constraints and intermediate work; challenge route complexity and user burden before selecting actions; use guarded ICC where it fits, or equivalent direct checks, and require independent actual-outcome evidence before claiming completion. A plan is not execution, and a boundary is not success. Do not invoke a second tool simply because it is listed as a potential collaborator.
 
 ## Development and use
 

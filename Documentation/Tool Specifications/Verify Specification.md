@@ -1,6 +1,6 @@
 # Verify Specification
 
-Version: 1.2 | Status: bounded native development including residual completion review; semantic and historical qualification OPEN.
+Version: 1.3 | Status: bounded native development including residual completion review; semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Assess a claim-relative conjunction of independently supplied obligation witnesses, including declared hierarchical global closure and residual completion evidence. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -29,6 +29,10 @@ Standard library only. Independently callable in ordinary Python; no fixed seque
 ## 9. Composition, dependencies and responsibility boundaries
 Does not generate tests or prove witness truth, completeness, actual independence, mathematical validity or historical equivalence. Hierarchy and historical obligations must be supplied explicitly; broader ProofCore and recursive closure research remains OPEN. Optional providers may supply valid inputs; they do not acquire semantic ownership.
 
+### Outcome-specific closure evidence
+
+For material completion claims, supply `expected_outcomes` as a nonempty unique inventory of actual intended outcome IDs to `verify_completion`. In addition to inventory and residual evidence, require same-basis PASS for each `outcome:<id>` witness. A successful intermediate receipt or a true host goal_satisfied flag cannot replace missing outcome evidence. Stale witnesses remain excluded, conflicting witnesses retain conflict, and certified boundaries remain distinct from completion. Omission retains the earlier bounded interface. The host owns the truth, independence and completeness of the inventory and witnesses.
+
 ## 10. Implementation correspondence
 [Implementation](../../Tools/verify.py) realizes the bounded model via `verify`, `verify_hierarchy` and `verify_completion` with the `Residual` record. It is not a full historical configured tool reconstruction.
 
@@ -52,6 +56,9 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Verify/V04 | [§5](#5-mathematical-model) | `Tools/verify.py`: `Witness, verify, verify_hierarchy, Residual, verify_completion` | `Tests/test_verify.py`: `test_stale`, `test_conflict`, `test_uncertified_or_missing` | OPEN — Staleness, conflict and missing evidence dispositions checked; actual contradiction resolution remains open. |
 
 ## 11. Verification and evidence
+
+Guarded collaboration regression evidence: `Tests/test_integration.py:CollaborationRegressionTests` exercises objective substitution, intermediate-only closure, route dominance and unknown costs, stale outcome evidence, rejected planning actions and independent closure. Full scoped suite: 209/209 passed in ordinary local Python on the candidate derived from the 205-test v1.13 runtime; broader semantic qualification remains OPEN.
+
 [Focused tests](../../Tests/test_verify.py): 4 passed in the 136-test ordinary Python suite. Coverage: stale receipt, conflicting witnesses, missing global obligation, pass. Six further hierarchy tests cover global conjunction, cycles, missing parents, delta drift, unadmitted deltas and stale witnesses. The 156-test full candidate suite passed including actual [ICC navigation composition](../../Tests/test_navigation_integration.py). Full semantic qualification remains OPEN.
 
 Seven new residual verification tests cover parent-goal and inventory requirements, empty inventory, certified boundary distinct from success, live alternatives, incomplete records, stale/conflicting coverage and invalid residual identities. Six new ICC challenge tests include actual Verify composition. Full scoped 187-test suite passed locally (CPython 3.13.5). Verify source blob `3ec15acde206a54135577ed7d39ac32ea3a7805f` and focused test blob `5647da3d92efef3183bc05e54d5a94d65102085c`. The host provides the semantic basis; ICC owns actual continuation and independent closure gating, not Verify.

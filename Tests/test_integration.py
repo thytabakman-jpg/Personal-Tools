@@ -102,3 +102,67 @@ class IntegrationTests(unittest.TestCase):
                     'objectives': [len(expected)], 'protection': {'retain':
                     result['assessments']['restored']['checks']['retain'][0] == 'PASS'}}])
         self.assertEqual(ceiling['frontier'], ('restored',))
+
+
+class CollaborationRegressionTests(unittest.TestCase):
+    def test_goal_drift_and_intermediate_completion(self):
+        from Tools.goal import GoalObject, audit_goal_progress
+        goal = GoalObject('repository', 'one main branch', 'cleanup', 'verified branches')
+        frame = dict(governing=goal, current=goal, outcomes=('one-main',),
+                     constraints=('no-paid-runners',), intermediates=('workflow',),
+                     witnessed=('workflow', 'no-paid-runners'), claims_complete=True)
+        self.assertEqual(audit_goal_progress(**frame)['status'], 'PREMATURE_COMPLETION')
+        frame['current'] = GoalObject('repository', 'avoid paid runners', 'cleanup', 'verified branches')
+        self.assertEqual(audit_goal_progress(**frame)['status'], 'DRIFT')
+        frame.update(current=goal, witnessed=('one-main', 'no-paid-runners'))
+        self.assertEqual(audit_goal_progress(**frame)['status'], 'PASS_RELATIVE')
+        frame['constraints'] = ('one-main',)
+        with self.assertRaises(ValueError): audit_goal_progress(**frame)
+
+    def test_architect_rejects_avoidable_complexity(self):
+        from Tools.architect import RouteReview, audit_route_complexity
+        def route(id, costs, feasible=True, protected=True):
+            return RouteReview(id, 'snapshot', ('cleanup',), feasible, protected, costs, 'audited route')
+        routes = [route('archive', (2, 5, 3)), route('direct', (0, 2, 0)),
+                  route('unsafe', (0, 0, 0), protected=False)]
+        frame = dict(basis='snapshot', required=('cleanup',), chosen='archive', routes=routes)
+        result = audit_route_complexity(**frame)
+        self.assertEqual(result['status'], 'DOMINATED')
+        self.assertEqual(result['simpler_routes'], ('direct',))
+        frame['chosen'] = 'direct'
+        self.assertEqual(audit_route_complexity(**frame)['status'], 'UNDOMINATED_RELATIVE')
+        routes.append(route('unknown', (None, 0, 0)))
+        self.assertEqual(audit_route_complexity(**frame)['status'], 'OPEN')
+
+    def test_verify_requires_actual_outcome(self):
+        from Tools.verify import Witness, Residual, verify_completion
+        rows = (Residual('workflow', 'RESOLVED', ('receipt',)),)
+        witnesses = [Witness(i, 'snapshot', 'independent check', 'PASS')
+                     for i in ('inventory', 'residual:workflow')]
+        frame = dict(basis='snapshot', expected=('workflow',), residuals=rows,
+                     witnesses=witnesses, goal_satisfied=True, expected_outcomes=('one-main',))
+        self.assertEqual(verify_completion(**frame)['status'], 'OPEN')
+        witnesses.append(Witness('outcome:one-main', 'old', 'stale check', 'PASS'))
+        self.assertEqual(verify_completion(**frame)['status'], 'OPEN')
+        witnesses.append(Witness('outcome:one-main', 'snapshot', 'branch inventory', 'PASS'))
+        self.assertEqual(verify_completion(**frame)['status'], 'PASS_RELATIVE')
+
+    def test_icc_guarded_reselects_and_cannot_close_early(self):
+        from ICC.icc import Action, ActionReview, Capability, CompletionReview, Delta, run
+        called = []
+        caps = [Capability(n, '1', n, lambda n=n: called.append(n)) for n in ('plan', 'execute')]
+        def review(state, cap, action, receipts):
+            return ActionReview('REJECT' if cap.name == 'plan' else 'ADMIT', 'route review')
+        frame = dict(goal='one main', required=('cleanup',), discover=lambda s: caps,
+                     propose=lambda s,c,r: [Action(n, {}) for n in ('plan', 'execute')] if s.remaining else [],
+                     consume=lambda s,r: Delta(proved=(('cleanup', 'receipt'),)),
+                     verify=lambda s,r: True, guarded=True, review_action=review)
+        with self.assertRaises(ValueError): run(**frame)
+        result = run(**frame, challenge=lambda s,r: CompletionReview('OPEN', 'outcome not checked'))
+        self.assertEqual(result.status, 'OPEN')
+        self.assertEqual(called, ['execute'])
+        called.clear()
+        result = run(**frame, challenge=lambda s,r: CompletionReview(
+            'OPEN' if s.remaining else 'PASS_RELATIVE', 'independent branch inventory'))
+        self.assertEqual(result.status, 'COMPLETE_RELATIVE')
+        self.assertEqual(called, ['execute'])

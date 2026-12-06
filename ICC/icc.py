@@ -52,6 +52,12 @@ class CompletionReview:
 
 
 @dataclass(frozen=True)
+class ActionReview:
+    status: str  # ADMIT, REJECT or OPEN
+    evidence: str
+
+
+@dataclass(frozen=True)
 class Receipt:
     name: str
     version: str
@@ -130,7 +136,7 @@ def _advance(state, delta, admit_obligation=None):
 
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
-        admit_obligation=None, challenge=None):
+        admit_obligation=None, challenge=None, review_action=None, guarded=False):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -149,6 +155,9 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
         raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
     if challenge is not None and not callable(challenge):
         raise ValueError("INVALID_COMPLETION_CHALLENGE_CALLBACK")
+    if (type(guarded) is not bool or (review_action is not None and not callable(review_action))
+            or (guarded and (challenge is None or review_action is None))):
+        raise ValueError("GUARDED_EXECUTION_REQUIRES_INDEPENDENT_REVIEWS")
     state, receipts, skipped, seen, reviews = State(goal, required), [], [], set(), []
 
     def result(status, reason):
@@ -194,6 +203,14 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                 if key in seen:
                     skipped.append((action.name, "ALREADY_ATTEMPTED_ON_BASIS"))
                     continue
+                if review_action is not None:
+                    decision = review_action(state, cap, Action(action.name, json.loads(args)), tuple(receipts))
+                    if (type(decision) is not ActionReview or not _text(decision.evidence)
+                            or decision.status not in {"ADMIT", "REJECT", "OPEN"}):
+                        raise ValueError("INVALID_ACTION_REVIEW")
+                    if decision.status != "ADMIT":
+                        skipped.append((action.name, decision.status + ":" + decision.evidence))
+                        continue
                 selected = cap, args, key
                 break
             if selected is None:

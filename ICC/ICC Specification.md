@@ -1,6 +1,6 @@
 # ICC Specification
 
-Version: 1.3 | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
+Version: 1.4 | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -40,6 +40,10 @@ Import from ICC.icc in the ordinary Python runtime root. Call run(goal, required
 
 ICC imports only the Python standard library. No specialized tool or Core is mandatory. Goal may supply a governing target, Architect a structure judgment, Name a label, Integrity verification evidence, or the host supply equivalent admissible inputs. Specialized tool contracts remain their sole semantic authorities. File Sorter owns local application and filesystem execution; portable reasoning algorithms may be reused as pinned canonical-source snapshots if equivalence and packaging benefit are demonstrated. Migration engine owns Git history-preserving operations; a remote execution adapter needs authenticated access and the same protections, not another implementation of its semantics. ChatGPT owns semantic evidence, provider adaptation, authorization and final judgment. The root refresh protocol owns deployment. ICC does not replace the older Take-5 runtime or authorize migration of ICC-System.
 
+### Guarded execution for consequential multi-step tasks
+
+`run(..., guarded=True, review_action=..., challenge=...)` requires both callbacks before any execution. `review_action(state, capability, action, receipts)` returns an ActionReview(status, evidence): ADMIT, REJECT or OPEN. Before each proposed eligible action, the controller validates the review and skips non-admitted actions with their reasons, then continues through alternatives. Malformed reviews block. The normalized argument copy prevents review-time action mutation from changing the actual invocation. For guarded runs, successful closure requires the independent completion challenge and verifier on the unchanged state; no plan, exhausted proposal list, budget boundary or successful individual action substitutes for achieved outcomes. Review adapters may use Goal retention, Architect route economy and Verify outcome evidence, or equivalent evidence-grounded providers. The host retains semantic action generation, judgement, evidence and actual external authority; ICC cannot force ChatGPT to invoke it, discover missing routes autonomously or invoke external mutations. Direct independent tools and prior optional controller calls remain compatible. For real execution tasks, prioritize authorized feasible actions, not repetitive planning or avoidable user intervention. Skipped actions do not consume execution-call budget; proposals must be finite. No new mandatory production import or fixed repertoire.
+
 ## 10. Implementation correspondence
 
 [icc.py](icc.py) realizes records (Capability, Action, State, Delta, CompletionReview, Receipt, Result), admission (_text, _key and run), state updates (_advance), ordered selection, actual invocation, error accounting and termination (run). Local realization: declared-state accounting, bounded selection and continuation. Host realization: semantic proposal, trusted binding, evidence admission and verification. Core realization: none required. OPEN: independent semantic discovery, general productive-policy mathematics, autonomous semantic obligation generation, durable resume, external authorization and live connector execution. The module follows the ten logical executable responsibilities, combining small related functions rather than adding empty scaffolding.
@@ -70,6 +74,9 @@ The preceding initial traceability matrix already accounts for `ICC/C01`, `ICC/C
 | ICC/F04 | [§12](#12-limitations-alternatives-and-open-questions) | `ICC/icc.py`: `run, State, Delta, CompletionReview` | `Tests/test_icc.py`: `test_budget_preserves_discovered_work`, `test_boundary_and_open_are_not_complete` | OPEN — Finite budget and residual boundary limits tested; autonomous discovery and general optimization remain open. |
 
 ## 11. Verification and evidence
+
+Guarded collaboration regression evidence: `Tests/test_integration.py:CollaborationRegressionTests` exercises objective substitution, intermediate-only closure, route dominance and unknown costs, stale outcome evidence, rejected planning actions and independent closure. Full scoped suite: 209/209 passed in ordinary local Python on the candidate derived from the 205-test v1.13 runtime; broader semantic qualification remains OPEN.
+
 
 Native Architect from verified v1.5 audited 14 proposed ownership obligations and five unit jobs: RESOLVED_IN_DECLARATIONS; proposed implementation graph had zero cyclic components. Semantic adequacy and inventory completeness remain OPEN. Six controller tests in [test_icc.py](../Tests/test_icc.py) executed together with the existing 84 portable tests: 90 passed. Native Name and Architect cycle check complete two declared obligations in two calls; a one-call baseline stops with the second obligation open. Dynamic repertoire after a failed route, no-gain repeat rejection, unavailable/non-read-only action handling, invalid evidence, reopening and completion guard are exercised. This is a bounded comparison against a first-result stopping baseline, not a matched general ChatGPT superiority experiment. Controller and test blob identities: b5a6f4bbd627a7b47ae89e08391458d6b45881ae and e04c04aa00eb5f081eff7babbb46d920d9976e37. No external workflow or Windows operation used.
 
