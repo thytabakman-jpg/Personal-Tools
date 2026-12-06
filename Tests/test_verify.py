@@ -27,6 +27,24 @@ class TestHierarchy(unittest.TestCase):
     def test_delta_drift(self): self.assertIn('DELTA_MISSING_OR_DRIFT:d',self.check(admitted={'d':'a'},realized={'d':'b'})['issues'])
     def test_unadmitted_delta(self): self.assertIn('UNADMITTED_DELTA:d',self.check(realized={'d':'b'})['issues'])
     def test_missing_parent(self): self.assertIn('MISSING_PARENT:c',self.check({'r':None,'c':'x'})['issues'])
+    def test_parent_chain_classification_matches_independent_oracle(self):
+        from itertools import product
+        ids=tuple('abcde')
+        for values in product((None,'missing')+ids,repeat=len(ids)):
+            parents=dict(zip(ids,values))
+            expected=[] if values.count(None)==1 else ['EXACTLY_ONE_ROOT_REQUIRED']
+            for n,p in parents.items():
+                if p is not None and p not in parents: expected.append('MISSING_PARENT:'+n)
+                seen=set(); a=n
+                while a is not None and a in parents:
+                    if a in seen: expected.append('HIERARCHY_CYCLE:'+n); break
+                    seen.add(a); a=parents[a]
+            self.assertEqual(self.check(parents)['issues'],expected)
+    def test_long_chain_and_cycle(self):
+        parents={str(i):str(i-1) if i else None for i in range(3000)}
+        self.assertEqual(self.check(parents)['issues'],[])
+        parents['0']='2999'
+        self.assertEqual(self.check(parents)['issues'],['EXACTLY_ONE_ROOT_REQUIRED']+['HIERARCHY_CYCLE:'+n for n in parents])
     def test_stale_witness(self):
         required=self.check()['required']; self.assertEqual(self.check(witnesses=[Witness(i,'old','s','PASS') for i in required])['status'],'OPEN')
 

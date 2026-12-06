@@ -38,12 +38,19 @@ def verify_hierarchy(basis, parents, gates, constraints, admitted_deltas, realiz
     issues=[]
     roots=[n for n,p in parents.items() if p is None]
     if len(roots)!=1: issues.append('EXACTLY_ONE_ROOT_REQUIRED')
+    # A parent chain either terminates, reaches a known classification, or
+    # repeats a node in its current path. Every node in that path shares the
+    # same cycle-reachability result. Each node is classified at most once.
+    cyclic={}
+    for n in parents:
+        a=n; path=[]; seen=set()
+        while a is not None and a in parents and a not in cyclic and a not in seen:
+            path.append(a); seen.add(a); a=parents[a]
+        reaches_cycle=a in seen or cyclic.get(a,False)
+        for node in path: cyclic[node]=reaches_cycle
     for n,p in parents.items():
         if p is not None and p not in parents: issues.append('MISSING_PARENT:'+n)
-        seen=set(); a=n
-        while a is not None and a in parents:
-            if a in seen: issues.append('HIERARCHY_CYCLE:'+n); break
-            seen.add(a); a=parents[a]
+        if cyclic[n]: issues.append('HIERARCHY_CYCLE:'+n)
     if not isinstance(gates,dict) or set(gates)!=set(parents) or not isinstance(constraints,dict) or not set(constraints)<=set(parents):
         raise ValueError('node obligation inventory mismatch')
     required=[]
