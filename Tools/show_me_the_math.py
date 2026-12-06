@@ -168,7 +168,8 @@ def _obligation_closed(package:Mapping[str,Any])->tuple[str,...]:
         status=row.get("status")
         if status==SATISFIED:
             continue
-        if status==NOT_APPLICABLE and str(row.get("witness","")).strip():
+        witness=row.get("witness")
+        if status==NOT_APPLICABLE and isinstance(witness,str) and witness.strip():
             continue
         open_items.append(name)
     return tuple(open_items)
@@ -180,8 +181,11 @@ def _realizer_errors(package:Mapping[str,Any], environment:Mapping[str,Any])->tu
         return ("REALIZER_MISSING",)
     if row.get("kind")!="PYTHON_STDLIB_MODULE":
         return ("REALIZER_KIND_UNSUPPORTED",)
-    min_version=tuple(row.get("min_python",(3,12)))
-    if tuple(sys.version_info[:2]) < min_version:
+    min_version=row.get("min_python",(3,12))
+    if (not isinstance(min_version,(tuple,list)) or len(min_version)!=2
+            or any(type(part) is not int or part<0 for part in min_version)):
+        return ("REALIZER_MIN_PYTHON_INVALID",)
+    if tuple(sys.version_info[:2]) < tuple(min_version):
         return ("PYTHON_VERSION_TOO_OLD",)
     if not row.get("embedded"):
         return ("REALIZER_NOT_EMBEDDED",)
