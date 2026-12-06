@@ -38,3 +38,24 @@ class PDTests(unittest.TestCase):
 
     def test_audit_missing_domain_open(self):
         self.assertEqual(run_pd_audit((), **self.frame)["status"], "OPEN")
+
+
+class RepresentationAdmissionTests(unittest.TestCase):
+    def test_inconsistent_coordinate_frame_is_typed_open(self):
+        from Tools.pd import minimal_sensitive_sets
+        for cases in ((0,1),(1,0),(0,1,2)):
+            for invalid in (lambda x: (0,)*x,lambda x: (0,) if x==0 else (1,2)):
+                frame=dict(rho=lambda x:x,approx=lambda a,b:a==b,
+                           representations={"valid":lambda x:(x,),"drifting":invalid})
+                for operation in (run_pd,run_pd_audit):
+                    self.assertEqual(operation(cases,**frame),{"status":"OPEN",
+                        "blocker":"PD_REPRESENTATION_ARITY_DRIFT:drifting","result":None})
+                with self.assertRaisesRegex(ValueError,"PD_REPRESENTATION_ARITY_DRIFT"):
+                    minimal_sensitive_sets(cases,rho=frame["rho"],approx=frame["approx"],representation=invalid)
+
+    def test_provider_exception_is_not_mislabelled_as_frame_failure(self):
+        def provider(x):
+            raise ValueError("provider failed")
+        with self.assertRaisesRegex(ValueError,"provider failed"):
+            run_pd((0,1),rho=lambda x:x,approx=lambda a,b:a==b,
+                   representations={"provider":provider})
