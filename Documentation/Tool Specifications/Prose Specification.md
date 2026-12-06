@@ -1,6 +1,6 @@
 # Prose Specification
 
-Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -10,6 +10,8 @@ Return a result justified relative to the admitted input contract or a typed unr
 
 ## 3. Inputs, outputs and state
 Text, forbidden substrings, ordered anchors and attributed statuses for meaning, earned claim strength and no inflation; pass, fail or open with violations.
+
+Forbidden substrings and ordered anchors are explicit collections of nonempty strings, not scalar strings or bytes. An attributed semantic-evidence row identifies a known string gate, a string PASS/FAIL/OPEN status, and a nonblank source. Reject malformed inventories and unhashable/nontext gate or status fields with ValueError before returning a disposition; do not reinterpret a whole phrase as character-level constraints. This is an input-admission rule, not semantic authentication. [Qualified implementation](https://github.com/thytabakman-jpg/Personal-Tools/commit/15673fde9bab50de619eec75b261dfa6be53e9e7) passed 243 valid-frame equivalence cases, six malformed-input cases and the 258-test regression suite ([receipt](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47707955948)).
 
 ## 4. Mathematical foundations
 Finite declared input frame. Domain evidence, interpretation and authority are separately supplied by admitted providers.
