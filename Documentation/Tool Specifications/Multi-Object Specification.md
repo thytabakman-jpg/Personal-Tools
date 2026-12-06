@@ -1,6 +1,6 @@
 # Multi-Object Specification
 
-Version: 2.11 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.12 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -1066,6 +1066,24 @@ For variants P, candidate frontier Front^MO_(J,E) = ND_(≼_(J,E))({P : Preserve
 
 For compatible modifiers a,b and state M, NonComm_J(a,b;M) holds when both compositions are defined and Norm_J((a∘b)(M)) is not equivalent under J to Norm_J((b∘a)(M)), with a material protected difference. A witness licenses targeted order expansion. Bounded absence of a witness is NO_NONCOMMUTATION_WITNESS_UNDER_BASIS, not a commutativity theorem.
 
+### Finite projection algebra and exact relational order
+
+For ordered finite nonempty domains D_i, n >= 3, let U = product_i D_i and R ⊆ U be a complete declared extensional relation. The licensed composition is natural join of coordinate projections. Define C_k(R) = {x in U : π_S(x) in π_S(R) for all S ⊆ [n] with |S| = k}. Then R ⊆ C_(k+1)(R) ⊆ C_k(R), C_n(R) = R, and E_k = C_k(R) \ R. Define r(R) = min{k in [1,n] : C_k(R) = R}. This is the least maximum projection scope size, not causal order or minimum number of factors.
+
+For each forbidden x in U \ R, define M(x,y) = {i : x_i != y_i} for y in R. Let h(x) be the least size of a nonempty hitting set for the family {M(x,y) : y in R}. Then
+
+r(R) = max({1} ∪ {h(x) : x in U \ R}).
+
+This rank is relative to the declared domains and natural-join algebra; empty and universal relations have rank one under the nonempty-scope convention.
+
+### Evidence-backed semantic support algebra
+
+Let X be the frozen object set. A finite admitted ledger contains explicit signed literals (atom, polarity), facts with nonempty source-span evidence, and rules p_1,...,p_m -> q with m >= 1 and nonempty source-span evidence. Each ledger entry e has object support S(e) equal to the set of its cited source identities. A fact derives its literal with support S(e). A rule derives q with support S(e) ∪ S_1 ∪ ... ∪ S_m whenever each premise has a proof with support S_i. Positive and negative literals are distinct; opposite polarities produce a reported conflict, not unrestricted inference or negation by absence.
+
+For any literal p, M(p) = min_⊆{S ⊆ X : S derives p under the admitted ledger}, with min_⊆ denoting all inclusion-minimal supports. Retain one replayable witness per minimal support, preserving incomparable support alternatives. Pair routes admit only entries with evidence support inside the respective pair; pair synthesis closes over pair proofs and rules admitted by at least one required pair. The independent joint route closes over the full ledger. A joint literal/support finding is pairwise recoverable when the lower-order ledger derives the same literal with a subset of that support. A higher-order residual requires completed joint and lower-order closures and at least three supporting objects; otherwise retain OPEN_REDUCIBILITY. Conflicting polarities remain CONFLICT. A proof's source spans establish provenance, not the truth of the host's interpretation or validity of the admitted rule.
+
+These are two bounded realizations of the recovered generation/composition roles, not new universal kernel coordinates.
+
 ## 6. Mathematical justification
 
 Generation owns isolated pair, full-joint and triggered views; composition owns synthesis, reconciliation, reduction/accounting and residual typing. Global minimality of this factorization is OPEN. Configured adequacy (generator quality, isolation, coverage, consumption, trace, consequence closure and wrapper/recurrence) is not erased by factorization.
@@ -1217,6 +1235,14 @@ Incomparable surviving relation graphs are preserved.
 *Recovery provenance: [transfer-012](https://github.com/thytabakman-jpg/Reaserch/blob/9490fe17b00498a14452d3f720a3c48b83b5feca/Tool%20Research%20Transfer%20v1.md#transfer-012). Source qualifications retained; no implementation certification follows.*
 
 For the historical coordinate set C={F,P,S,J,R,Q} (freeze, pairwise, pair synthesis, joint, reducibility, reconcile), write C_{−c}=C∖{c}. Let Φ_J(C;B) be the protected observable signature on test basis B: licensed pair and n-ary discovery, residual/reducibility discrimination, conflict/no-relation/OPEN preservation, independent-route reconciliation, authority and provenance. A candidate Minimal_B(C) iff ∀c∈C, Φ_J(C_{−c};B) is not equivalent under J to Φ_J(C;B). This tests removal of a coordinate, not unique global minimality. Pair synthesis may be reconstructed from the isolated pair ledger by reconciliation; freeze may be an admissible-input contract rather than an intrinsic engine operation. Both are explicit rival factorizations to test against the existing two-role candidate.
+
+### Projection and support-algebra justification
+
+A forbidden x is excluded from C_k(R) iff some size-k coordinate scope distinguishes it from every allowed y, iff h(x) <= k: extend a smaller excluding scope without losing exclusion. Exact reconstruction thus holds iff every forbidden tuple is excluded. This proves the rank characterization above. Even parity on n binary coordinates has full proper projections and rank n; one forbidden tuple with h(x)=n establishes the lower bound matching the universal upper bound. For binary equality x_i=x_j, all pair projections other than (i,j) are full products. Omitting that pair from a fixed pair-only projection basis yields U instead of R. Thus each fixed pair can be essential in the worst case within this finite algebra. This is not a universal all-pairs necessity theorem for semantic discovery.
+
+For the signed rule ledger, support union is monotone under inclusion. A dominated premise support can be replaced by its smaller support without increasing any derived support. Consequently maintaining support antichains preserves all inclusion-minimal derivable supports at a completed fixed point. The finite literal and object sets bound the support universe; termination of an unbudgeted saturation follows from finite strict improvement of the upward closure of each antichain. Proof replay independently checks the conclusion against the named admitted facts and rules. The result is a theorem about the admitted finite ledger, not a theorem of general semantic truth.
+
+Source relationship: the [historical canonical mathematics, §§5, 10, 14, 15, 22](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/math/MULTI_OBJECT_V2_CANONICAL_MATHEMATICS_001_2026-09-24.md) and [basis-relative factorization](https://github.com/thytabakman-jpg/Reaserch/blob/88caa80e54fd2a876fd662dd997b4c97680de910/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_BASIS_FACTORIZATION_002_2026-09-26.md) motivate explicit composition, reducibility, gated intermediate-arity search and protected route independence. The finite rank and support derivations are additions relative to inspected sources. Historical priority outside the inspected basis remains OPEN; no historical source retirement follows.
 
 ## 7. Algorithms and complexity
 
@@ -1443,6 +1469,12 @@ discovery-order sensitivity != normalized-result order sensitivity.
 
 For an admissible action a at state M_t, use typed D_J(a|M_t) = (live unresolved coordinates addressed, rival hypotheses separated, uncovered view/arity cells reached, support/minimality tests enabled, closure obligations discharged, known burden class). Compare nondominated actions under a declared order that treats burden in the appropriate direction; do not manufacture probabilities or scalar expected gain. Expected utility is an alternative only with an admitted probability/utility model. This is a derived candidate decision rule; computational search bounds remain to be qualified.
 
+### Bounded adaptive algorithms
+
+The projection hierarchy enumerates levels and records exact residual counts and witnesses. The adaptive rank algorithm instead uses deterministic hitting-set decisions, branching on an unhit mismatch set: every successful extension must select at least one of its members. Maintain proved lower and upper bounds; an exhaustive negative decision increases the lower bound, whereas interrupted search leaves it unchanged. Reaching the universal upper bound n certifies exact rank without scanning remaining forbidden tuples; otherwise exactness requires checking all forbidden tuples. Budget exhaustion retains OPEN with certified bounds. General worst-case complexity remains exponential.
+
+The semantic provider saturates finite signed Horn rules using minimal-support antichains, records entry IDs and source-span coordinates plus source snapshot digests, and replays proofs against the admitted entries. Budget exhaustion preserves sound partial proofs but does not establish absence or minimality relative to the complete ledger. No universal efficiency guarantee follows; an antichain itself can be exponentially large. The work counters for the projection and rule algorithms count different abstract operations and are not elapsed-time or global-memory bounds.
+
 ## 8. Execution architecture
 
 7. Reconcile the routes into typed findings and preserve conflict, incomparability and OPEN. Feed material discoveries to appropriate consequence/reentry owners.
@@ -1565,6 +1597,14 @@ Entry point: `run_multiobject(objects, provider, previous_signature=None)`. Prov
 
 `run_multiobject` realizes native orchestration; `MultiObjectProvider` and `DeclaredReferenceProvider` represent the provider interface and a bounded declared-reference realization, not arbitrary semantic discovery.
 
+### Bounded native provider additions
+
+- `analyze_projection_hierarchy(domains, allowed, *, max_universe=100_000, max_work=2_000_000)` computes projection levels, residual counts and witnesses. `analyze_adaptive_projection_rank` with the same arguments returns exact rank or OPEN with proved bounds, a witness, forbidden-tuple accounting and a blocker.
+- `FiniteRelationProvider(objects, domains, allowed, *, complete, source_evidence, max_universe=100_000, max_work=2_000_000)` implements the existing seven-method provider interface for complete declared tables. It computes isolated pairs and full-joint routes, synthesizes pair projections without consuming the full rows, compares exact cardinalities, and gates adaptive rank expansion on a material discriminator.
+- `EvidenceRuleProvider(objects, sources, facts, rules, *, complete, max_work=200_000)` implements the same interface. `SemanticSource`, `SemanticSpan`, `SemanticLiteral`, `SemanticFact`, and `SemanticRule` carry the admitted ledger. Exact spans must match frozen source text; proof replay is available via `verify_finding`. All required pair routes and the independently computed joint route remain mandatory; route isolation here is dataflow separation over the same admitted evidence, not independent empirical generation. Pair synthesis uses pair proofs plus lower-order rules, not joint findings. Incomplete ledgers or exhausted budgets preserve OPEN; signed conflicts are retained. Host interpretation, rule validity and completeness attestation remain explicit external inputs.
+
+The existing `DeclaredReferenceProvider`, entry point and other interfaces are preserved. No new package dependency or Core/ICC runtime change is introduced. These bounded realizations do not independently generate unrestricted natural-language discoveries or qualify the full historical configured wrapper.
+
 ### Recovered historical model: MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26 — Report output and runtime distinction
 
 *Source: [original section](https://github.com/thytabakman-jpg/Reaserch/blob/1ded5516a06cb6b25deb68798d3722ede5867863/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/MULTIOBJECT_CURRENT_SEMANTIC_STATE_2026-09-26.md), “Report output and runtime distinction”. Historical semantics or candidate; not synthesized, adopted, or qualified.*
@@ -1591,6 +1631,10 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 **Bounded execution receipt (CPython 3.13.5).** The existing import test and cross-tool execution passed. The declared-reference provider processed ten actual Python modules, 45 unordered pair routes and two joint reference findings, both reconstructed from pair facts. Smaller subsets were also exercised. This is declared-reference scope, not a general relation provider. See [integrated tests](../../Tests/test_integration.py) and the [scope and evidence](../README.md#integrated-bounded-execution-receipt). Earlier unexecuted acceptance obligations below remain outstanding where not covered by this receipt.
 
 Original Take-5 blob: `42cb7658dd1b3f48b2d0331bd41184b759c3bd18`. Candidate native orchestration port; initial entry-point availability check is not a full execution certificate. Required qualification includes invalid objects, missing provider, route isolation failures, full pair counts, joint-only vs explained residuals, conflict preservation, adaptive views, recurrence and actual domain provider evidence. Full configured wrapper and real-task qualification remain OPEN. No code or tests changed.
+
+### Cumulative bounded verification receipt
+
+Original portable baseline v1.12: 187 passed methods. Cumulative improvement: 205/205 passed in ordinary local Python, no failures or errors, including all earlier regressions. Tests in `Tests/test_multiobject.py` exercise 256 binary ternary relations, 160 seeded larger/mixed-domain comparisons, parity and pair-basis omission witnesses, budget exhaustion, independent route orchestration and recurrence; 100 generated signed rule ledgers are compared against an independent exhaustive subset oracle, with conflict/no-explosion, incomplete-search, incomparable-support, proof-replay and malformed-evidence tests. The bounded execution also used admitted source evidence from GOAL, Architect and ICC; native proof replay passed. Actual native GOAL, Architect static analysis, Multi-Object, Show Me the Math, Raise the Ceiling and regression results were consumed by ICC, returning COMPLETE_RELATIVE for the declared verification job only. Updated tested blobs: `Tools/multiobject.py` 369c79eb75184a67bf4ba41e8e78fb62af69c184; `Tests/test_multiobject.py` 696efcfd59058791543f186f92096c59b9b7975f. The prior source and profile-obligation rows remain as qualified historical evidence; full profile obligations are not promoted from these tests.
 
 ### Recovered predecessor material: MULTI_OBJECT_CONNECTOR_PROTOCOL — Stage J — verification and closure
 
@@ -1623,6 +1667,10 @@ A finding ID can recur across independent route ledgers only as a consistent dec
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>
+
+### New bounded capability limits
+
+The projection provider assumes a complete declared relation and explicit finite domains. The semantic provider verifies derivability in a supplied signed rule ledger, not autonomous semantic extraction, the correctness of admitted interpretations, causal inference or independent generator adequacy. Both require qualified external evidence and explicit closure boundaries. Full general semantic provider qualification, global mathematical minimality, future-domain holdout, configured execution and fresh-conversation distribution remain OPEN. No claim of historical equivalence or global completeness follows.
 
 ### Established scope and current limitations
 

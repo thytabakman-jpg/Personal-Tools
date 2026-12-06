@@ -5,11 +5,11 @@
 # 3. Constants and configuration: Route, reconciliation, residual and provider constants
 # 4. Types and data structures: FrozenObject and result/state records; MultiObjectProvider
 # 5. Input admission and normalization: _validate_objects, _provider_gap, _validate_route
-# 6. Mathematical primitives: Provider relation generation and reconciliation operations
+# 6. Mathematical primitives: Provider relation generation, reconciliation and finite projection closure
 # 7. Derived operations and algorithms: Pair combinations, synthesis, reducibility and triggered views
 # 8. Execution and orchestration: run_multiobject; DeclaredReferenceProvider
 # 9. Result construction and validation: _empty_state, _open, _terminal_from_state and validated results
-# 10. Public interfaces: run_multiobject; DeclaredReferenceProvider
+# 10. Public interfaces: run_multiobject; DeclaredReferenceProvider; analyze_projection_hierarchy; analyze_adaptive_projection_rank; FiniteRelationProvider; EvidenceRuleProvider
 
 """Native MultiObject v0.2 orchestration core.
 
@@ -740,3 +740,595 @@ class DeclaredReferenceProvider:
             ReconciledFinding(r.finding_id,'CONVERGENT' if r.status=='PAIRWISE_RECOVERABLE' else 'OPEN',r.grounds)
             for r in residuals)
 
+
+
+@dataclass(frozen=True)
+class ProjectionLevel:
+    order: int
+    residual_count: int
+    witness: tuple[str, ...] | None
+    scopes_checked: int
+    scopes_total: int
+
+
+@dataclass(frozen=True)
+class ProjectionHierarchy:
+    """Exact relative rank, or a witnessed lower bound if budget is exhausted."""
+    status: str
+    minimum_order: int | None
+    lower_bound: int
+    levels: tuple[ProjectionLevel, ...]
+    universe_size: int
+    work: int
+    blocker: str | None = None
+
+
+def analyze_projection_hierarchy(domains, allowed, *, max_universe=100_000,
+                                 max_work=2_000_000):
+    """Least nonempty projection arity reconstructing a complete finite relation.
+
+    Coordinates are ordered, domain values are strings, and allowed tuples are
+    the complete extensional relation, not a sample. Composition is natural
+    join of projections. Scope counts refer to evaluated projections, not to
+    independent semantic routes. Work counts row projections (not wall time).
+    This does not replace the general provider or certify semantic adequacy.
+    """
+    from itertools import product
+    from math import comb, prod
+
+    if any(type(v) is not int or v < 0 for v in (max_universe, max_work)):
+        raise ValueError('NONNEGATIVE_INTEGER_BUDGET_REQUIRED')
+    domains, frozen_rows = _finite_relation(domains, allowed)
+    n = len(domains)
+    rows = set(frozen_rows)
+    universe = prod(map(len, domains))
+    if universe > max_universe:
+        return ProjectionHierarchy('OPEN', None, 1, (), universe, 0, 'UNIVERSE_BUDGET')
+    remaining = set(product(*domains)) - rows
+    levels = []
+    work = 0
+    lower_bound = 1
+    # C_(k+1) is contained in C_k, so eliminate false positives monotonically.
+    # For k=n the sole projection is the given relation itself.
+    for k in range(1, n + 1):
+        total = comb(n, k)
+        checked = 0
+        if k == n:
+            remaining.clear()
+        else:
+            for scope in combinations(range(n), k):
+                if not remaining:
+                    break
+                cost = len(rows) + len(remaining)
+                if work + cost > max_work:
+                    return ProjectionHierarchy('OPEN', None, lower_bound,
+                        tuple(levels), universe, work, 'PROJECTION_WORK_BUDGET')
+                project = lambda row: tuple(row[i] for i in scope)
+                projection = {project(row) for row in rows}
+                remaining = {row for row in remaining if project(row) in projection}
+                work += cost
+                checked += 1
+        # If no residual remains, skipped constraints cannot reintroduce it.
+        witness = min(remaining) if remaining else None
+        levels.append(ProjectionLevel(k, len(remaining), witness, checked, total))
+        if not remaining:
+            return ProjectionHierarchy('CLOSED_RELATIVE', k, k, tuple(levels), universe, work)
+        lower_bound = k + 1
+    raise AssertionError('full projection must reconstruct the relation')
+
+
+@dataclass(frozen=True)
+class AdaptiveProjectionRank:
+    """Bounds on least maximum projection arity; OPEN retains proven bounds."""
+    status: str
+    minimum_order: int | None
+    lower_bound: int
+    upper_bound: int
+    witness: tuple[str, ...] | None
+    forbidden_checked: int
+    forbidden_total: int
+    work: int
+    blocker: str | None = None
+
+
+def _finite_relation(domains, allowed):
+    """Validate and freeze a complete declared finite extensional relation."""
+    if not isinstance(domains, (tuple, list)) or len(domains) < 3:
+        raise ValueError('AT_LEAST_THREE_ORDERED_DOMAINS_REQUIRED')
+    if any(not isinstance(d, (tuple, list)) or not d or
+           any(type(x) is not str for x in d) or len(set(d)) != len(d) for d in domains):
+        raise ValueError('DISTINCT_STRING_DOMAIN_VALUES_REQUIRED')
+    domains = tuple(tuple(d) for d in domains)
+    if not isinstance(allowed, (tuple, list, set, frozenset)):
+        raise ValueError('FINITE_RELATION_REQUIRED')
+    sets = tuple(map(set, domains))
+    rows = set()
+    for row in allowed:
+        if (not isinstance(row, (tuple, list)) or len(row) != len(domains) or
+                any(type(x) is not str or x not in sets[i] for i, x in enumerate(row))):
+            raise ValueError('RELATION_ROW_OUTSIDE_DOMAIN')
+        rows.add(tuple(row))
+    return domains, tuple(sorted(rows))
+
+
+def analyze_adaptive_projection_rank(domains, allowed, *, max_universe=100_000,
+                                     max_work=2_000_000):
+    """Witness-directed rank by bounded hitting-set decision, not full subset enumeration.
+
+    Work units: coordinate comparisons constructing mismatch masks, and
+    mask inspections in search. Full-scope identity gives a safe upper bound.
+    No missing forbidden tuple is silently treated as checked. This is not a
+    universal semantic relation generator or a claim of polynomial complexity.
+    """
+    from itertools import product
+    from math import prod
+    if any(type(v) is not int or v < 0 for v in (max_universe, max_work)):
+        raise ValueError('NONNEGATIVE_INTEGER_BUDGET_REQUIRED')
+    domains, rows = _finite_relation(domains, allowed)
+    n = len(domains)
+    size = prod(map(len, domains))
+    total = size - len(rows)
+    lower, upper, checked, work, witness = 1, n, 0, 0, None
+    def outcome(status, blocker=None):
+        return AdaptiveProjectionRank(status, lower if status == 'CLOSED_RELATIVE' else None,
+                                      lower, upper, witness, checked, total, work, blocker)
+    if not total or not rows:
+        # All tuples or no tuples: unary projections suffice exactly.
+        upper = 1
+        checked = total
+        return outcome('CLOSED_RELATIVE')
+    if size > max_universe:
+        return outcome('OPEN', 'UNIVERSE_BUDGET')
+    class Budget(Exception):
+        pass
+    def charge(amount=1):
+        nonlocal work
+        if work + amount > max_work:
+            raise Budget
+        work += amount
+    def hit_possible(masks, limit):
+        # Iterative branching avoids recursion-depth dependence. A state is
+        # the coordinates already chosen. Branch on one unhit mismatch set.
+        stack = [0]
+        seen = set()
+        while stack:
+            selected = stack.pop()
+            charge()
+            if selected in seen:
+                continue
+            seen.add(selected)
+            unhit = None
+            for mask in masks:
+                charge()
+                if not selected & mask:
+                    unhit = mask
+                    break
+            if unhit is None:
+                return True
+            if selected.bit_count() == limit:
+                continue
+            while unhit:
+                bit = unhit & -unhit
+                unhit ^= bit
+                stack.append(selected | bit)
+        return False
+    rowset = set(rows)
+    try:
+        for row in product(*domains):
+            charge()  # budget universe scan as well as actual searches
+            if row in rowset:
+                continue
+            masks = set()
+            for good in rows:
+                charge(n)
+                masks.add(sum(1 << i for i in range(n) if row[i] != good[i]))
+            ordered = tuple(sorted(masks, key=lambda m: (m.bit_count(), m)))
+            # Ask only whether this row needs more than the largest already
+            # proved order. Failed decisions are rigorous lower witnesses.
+            while lower < n and not hit_possible(ordered, lower):
+                lower += 1
+                witness = row
+            checked += 1
+            if lower == n:
+                # Lower and universal upper meet; remaining rows cannot raise rank.
+                return outcome('CLOSED_RELATIVE')
+    except Budget:
+        return outcome('OPEN', 'ADAPTIVE_WORK_BUDGET')
+    upper = lower
+    return outcome('CLOSED_RELATIVE')
+
+
+class FiniteRelationProvider:
+    """Exact declared-table provider for the existing seven-method interface.
+
+    Joint and pair routes are dataflow-isolated computations from the same
+    immutable table, not independent sources of empirical/semantic evidence.
+    The caller explicitly attests table completeness and supplies provenance.
+    """
+    def __init__(self, objects, domains, allowed, *, complete, source_evidence,
+                 max_universe=100_000, max_work=2_000_000):
+        from hashlib import sha256
+        from math import prod
+        self.objects = tuple(objects)
+        if _validate_objects(self.objects):
+            raise ValueError('VALID_FROZEN_OBJECTS_REQUIRED')
+        if complete is not True or not isinstance(source_evidence, str) or not source_evidence.strip():
+            raise ValueError('COMPLETE_DECLARED_RELATION_AND_PROVENANCE_REQUIRED')
+        if any(type(v) is not int or v < 0 for v in (max_universe, max_work)):
+            raise ValueError('NONNEGATIVE_INTEGER_BUDGET_REQUIRED')
+        self.domains, self.rows = _finite_relation(domains, allowed)
+        self.ids = tuple(o.object_id for o in self.objects)
+        if len(self.ids) != len(self.domains):
+            raise ValueError('OBJECT_DOMAIN_ARITY_MISMATCH')
+        self.source_evidence = source_evidence
+        self.max_universe, self.max_work = max_universe, max_work
+        self.size = prod(map(len, self.domains))
+        self.digest = sha256(json.dumps([self.ids, self.domains, self.rows], separators=(',', ':')).encode()).hexdigest()
+
+    def _finding(self, key, support, kind, grounds):
+        return RelationFinding(key, tuple(support), kind, tuple(grounds),
+                               (self.source_evidence, 'table-sha256:'+self.digest))
+
+    def joint(self, objects, *, route_id):
+        if tuple(objects) != self.objects:
+            raise ValueError('FROZEN_OBJECTS_CHANGED')
+        f = self._finding('FINITE:JOINT', self.ids, 'COMPLETE_DECLARED_RELATION',
+                          (self.digest, str(len(self.rows))))
+        return RouteResult(route_id, 'FULL_JOINT', self.ids, (f,),
+                           isolation_receipt='direct-declared-table:'+self.digest)
+
+    def pair(self, left, right, *, route_id):
+        i, j = self.objects.index(left), self.objects.index(right)
+        support = (left.object_id, right.object_id)
+        if len(self.rows)*2 > self.max_work:
+            return RouteResult(route_id, 'PAIR', support, (), 'OPEN',
+                               'pair-projection-budget:'+self.digest)
+        data = sorted({(r[i], r[j]) for r in self.rows})
+        f = self._finding(route_id+':PROJECTION', support, 'DECLARED_PAIR_PROJECTION',
+                          (json.dumps(data, separators=(',', ':')),))
+        return RouteResult(route_id, 'PAIR', support, (f,),
+                           isolation_receipt='direct-pair-projection:'+self.digest+':'+str((i,j)))
+
+    def synthesize_pairs(self, pair_routes):
+        from itertools import product
+        from math import comb
+        # Only the admitted pair ledger determines the composed relation.
+        # Domain metadata is shared; joint findings and full table rows are not read here.
+        if (len(pair_routes) != comb(len(self.ids), 2) or
+                any(r.status != 'EXECUTED' or len(r.findings) != 1 for r in pair_routes) or
+                self.size > self.max_universe or
+                self.size * len(pair_routes) > self.max_work):
+            return RouteResult('FINITE:SYNTHESIS', 'PAIR_SYNTHESIS', self.ids, (), 'OPEN',
+                               'pair-ledger-or-join-budget:'+self.digest)
+        projections = [(tuple(self.ids.index(x) for x in r.support),
+                        {tuple(a) for a in json.loads(r.findings[0].grounds[0])}) for r in pair_routes]
+        count = sum(all(tuple(row[i] for i in scope) in allowed for scope, allowed in projections)
+                    for row in product(*self.domains))
+        f = self._finding('FINITE:PAIR_JOIN', self.ids, 'PAIR_PROJECTION_JOIN', (str(count),))
+        return RouteResult('FINITE:SYNTHESIS', 'PAIR_SYNTHESIS', self.ids, (f,),
+                           isolation_receipt='pair-ledger-natural-join:'+self.digest)
+
+    def challenge_reducibility(self, joint_route, pair_routes, pair_synthesis):
+        if pair_synthesis.status != 'EXECUTED':
+            status, grounds = 'OPEN_REDUCIBILITY', ('PAIR_JOIN_NOT_ESTABLISHED',)
+        else:
+            extra = int(pair_synthesis.findings[0].grounds[0]) - len(self.rows)
+            # R is contained in its pair join by construction, so exact counts suffice.
+            status = 'HIGHER_ORDER_RESIDUAL' if extra > 0 else 'PAIRWISE_RECOVERABLE' if extra == 0 else 'CONFLICT'
+            grounds = ('PAIR_JOIN_EXCESS:'+str(extra),)
+        return (ResidualJudgment(joint_route.findings[0].finding_id, status, grounds),)
+
+    def triggered_views(self, objects, joint_route, pair_routes, pair_synthesis, residuals):
+        if residuals[0].status not in ('HIGHER_ORDER_RESIDUAL', 'PAIRWISE_RECOVERABLE'):
+            return ()
+        return (ViewRequest('FINITE_RANK', 'ARITY', self.ids,
+                            'resolve minimum projection arity beyond binary classification'),)
+
+    def analyze_view(self, request, objects):
+        rank = analyze_adaptive_projection_rank(self.domains, self.rows,
+                                                max_universe=self.max_universe, max_work=self.max_work)
+        f = self._finding('FINITE:RANK', self.ids, 'PROJECTION_RANK',
+                          (json.dumps(asdict(rank), sort_keys=True, separators=(',', ':')),))
+        return RouteResult('VIEW:'+request.view_id, 'VIEW', self.ids, (f,),
+                           'EXECUTED' if rank.status == 'CLOSED_RELATIVE' else 'OPEN',
+                           'witness-directed-hitting-set:'+self.digest)
+
+    def reconcile(self, pair_routes, pair_synthesis, joint_route, residuals, view_results):
+        mapping = {'HIGHER_ORDER_RESIDUAL':'JOINT_ONLY', 'PAIRWISE_RECOVERABLE':'CONVERGENT',
+                   'OPEN_REDUCIBILITY':'OPEN', 'CONFLICT':'CONFLICT'}
+        result = [ReconciledFinding(residuals[0].finding_id, mapping[residuals[0].status], residuals[0].grounds)]
+        for route in (*pair_routes, pair_synthesis, *view_results):
+            for f in route.findings:
+                status = 'OPEN' if route.status == 'OPEN' else 'REFINEMENT'
+                if f.relation_type == 'PROJECTION_RANK':
+                    rank = json.loads(f.grounds[0])
+                    order = rank['minimum_order']
+                    if order is not None and ((order <= 2) != (residuals[0].status == 'PAIRWISE_RECOVERABLE')):
+                        status = 'CONFLICT'
+                result.append(ReconciledFinding(f.finding_id, status, f.grounds))
+        return tuple(result)
+
+
+@dataclass(frozen=True)
+class SemanticLiteral:
+    """A caller-defined proposition; negative is explicit, not negation by failure."""
+    atom: str
+    positive: bool = True
+
+
+@dataclass(frozen=True)
+class SemanticSource:
+    object_id: str
+    text: str
+
+
+@dataclass(frozen=True)
+class SemanticSpan:
+    object_id: str
+    start: int
+    end: int
+    quote: str
+
+
+@dataclass(frozen=True)
+class SemanticFact:
+    fact_id: str
+    literal: SemanticLiteral
+    evidence: tuple[SemanticSpan, ...]
+
+
+@dataclass(frozen=True)
+class SemanticRule:
+    rule_id: str
+    premises: tuple[SemanticLiteral, ...]
+    conclusion: SemanticLiteral
+    evidence: tuple[SemanticSpan, ...]
+
+
+class EvidenceRuleProvider:
+    """Finite explicit signed Horn ledger with source-checked proof provenance.
+
+    Text interpretation, atom identity, rule validity and domain completeness
+    are host admissions, not consequences of matching quotes. No implicit
+    negation, explosion, probabilistic or causal inference is licensed.
+    Pair/joint routes use independent computations over the same ledger.
+    """
+    def __init__(self, objects, sources, facts, rules, *, complete, max_work=200_000):
+        from hashlib import sha256
+        self.objects = tuple(objects)
+        if _validate_objects(self.objects):
+            raise ValueError('VALID_FROZEN_OBJECTS_REQUIRED')
+        if type(complete) is not bool or type(max_work) is not int or max_work < 0:
+            raise ValueError('EXPLICIT_COMPLETENESS_AND_NONNEGATIVE_BUDGET_REQUIRED')
+        self.complete, self.max_work = complete, max_work
+        self.ids = tuple(o.object_id for o in self.objects)
+        self._order = {x:i for i,x in enumerate(self.ids)}
+        sources = tuple(sources)
+        if (any(not isinstance(s, SemanticSource) or type(s.text) is not str
+                or type(s.object_id) is not str for s in sources)
+                or len(sources) != len(self.ids) or {s.object_id for s in sources} != set(self.ids)):
+            raise ValueError('ONE_SOURCE_PER_FROZEN_OBJECT_REQUIRED')
+        self._sources = {s.object_id:s.text for s in sources}
+        self._digests = {i:sha256(t.encode('utf-8')).hexdigest() for i,t in self._sources.items()}
+        self.facts, self.rules = tuple(facts), tuple(rules)
+        self._entries = {}
+        if any(not isinstance(f,SemanticFact) for f in self.facts) or any(not isinstance(r,SemanticRule) for r in self.rules):
+            raise ValueError('FACT_RULE_LEDGER_TYPE_MISMATCH')
+        for entry in (*self.facts, *self.rules):
+            if isinstance(entry, SemanticFact):
+                key, literals = entry.fact_id, (entry.literal,)
+            else:
+                if type(entry.premises) is not tuple or not entry.premises:
+                    raise ValueError('NONEMPTY_RULE_PREMISES_REQUIRED')
+                key, literals = entry.rule_id, (*entry.premises, entry.conclusion)
+            if type(key) is not str or not key.strip() or key in self._entries:
+                raise ValueError('UNIQUE_LEDGER_ID_REQUIRED')
+            if any(not isinstance(l, SemanticLiteral) or type(l.atom) is not str
+                   or not l.atom.strip() or type(l.positive) is not bool for l in literals):
+                raise ValueError('TYPED_LITERAL_REQUIRED')
+            if type(entry.evidence) is not tuple or not entry.evidence:
+                raise ValueError('NONEMPTY_SOURCE_EVIDENCE_REQUIRED')
+            for s in entry.evidence:
+                if (not isinstance(s, SemanticSpan) or type(s.object_id) is not str
+                        or s.object_id not in self._sources or type(s.start) is not int
+                        or type(s.end) is not int or type(s.quote) is not str
+                        or not s.quote.strip() or not 0 <= s.start < s.end <= len(self._sources[s.object_id])
+                        or self._sources[s.object_id][s.start:s.end] != s.quote):
+                    raise ValueError('INVALID_SOURCE_SPAN:'+key)
+            self._entries[key] = entry
+
+    def _support(self, entry):
+        return frozenset(s.object_id for s in entry.evidence)
+
+    def _ordered(self, support):
+        return tuple(sorted(support, key=self._order.__getitem__))
+
+    def _receipt(self, keys, scope):
+        from hashlib import sha256
+        data = [tuple((i,self._digests[i]) for i in self._ordered(scope)),
+                [asdict(self._entries[k]) for k in sorted(keys)]]
+        return sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+    def _close(self, seeds, rules):
+        """Maintain one proof witness per inclusion-minimal object support.
+
+        Returns a sound partial proof ledger on work exhaustion. The work limit
+        counts seed admissions, rule visits and premise-support combinations.
+        """
+        from itertools import product
+        known = {}  # literal -> {frozenset(object IDs): frozenset(entry IDs)}
+        work = 0
+        def charge():
+            nonlocal work
+            if work >= self.max_work:
+                return False
+            work += 1
+            return True
+        def admit(literal, support, proof):
+            row = known.setdefault(literal,{})
+            if any(old <= support for old in row):
+                return False
+            for old in tuple(row):
+                if support < old:
+                    del row[old]
+            row[support] = proof
+            return True
+        for literal,support,proof in seeds:
+            if not charge():
+                return known,False,work
+            admit(literal,support,proof)
+        changed = True
+        while changed:
+            changed = False
+            for rule in rules:
+                if not charge():
+                    return known,False,work
+                choices = [tuple(known.get(p,{}).items()) for p in rule.premises]
+                if not all(choices):
+                    continue
+                for witnesses in product(*choices):
+                    if not charge():
+                        return known,False,work
+                    support = self._support(rule).union(*(s for s,_ in witnesses))
+                    proof = frozenset((rule.rule_id,)).union(*(p for _,p in witnesses))
+                    changed |= admit(rule.conclusion,support,proof)
+        return known,True,work
+
+    def _finding(self, literal, support, proof):
+        ordered = self._ordered(support)
+        grounds = (literal.atom, 'POSITIVE' if literal.positive else 'NEGATIVE')
+        key = 'SEMANTIC:'+json.dumps([grounds,ordered],separators=(',',':'))
+        # Each proof entry has its own source coordinates and snapshot digest.
+        evidence = []
+        for entry_id in sorted(proof):
+            entry = self._entries[entry_id]
+            evidence.append('entry:'+entry_id)
+            evidence.extend('span:'+json.dumps([entry_id,s.object_id,s.start,s.end,
+                self._digests[s.object_id]],separators=(',',':')) for s in entry.evidence)
+        return RelationFinding(key,ordered,'DECLARED_SEMANTIC_LITERAL',grounds,tuple(evidence))
+
+    @staticmethod
+    def _literal(finding):
+        return SemanticLiteral(finding.grounds[0],finding.grounds[1]=='POSITIVE')
+
+    @staticmethod
+    def _proof(finding):
+        return frozenset(e[6:] for e in finding.evidence if e.startswith('entry:'))
+
+    def verify_finding(self, finding):
+        """Replay a proof against its named admitted entries; not a semantic truth test."""
+        try:
+            if not isinstance(finding, RelationFinding) or len(finding.grounds)!=2 or finding.grounds[1] not in ('POSITIVE','NEGATIVE'):
+                return False
+            literal=self._literal(finding)
+            proof=self._proof(finding)
+            if not proof or not proof<=self._entries.keys():
+                return False
+            entries=tuple(self._entries[k] for k in sorted(proof))
+            scope=frozenset().union(*(self._support(e) for e in entries))
+            if finding != self._finding(literal,scope,proof):
+                return False
+            known={e.literal for e in entries if isinstance(e,SemanticFact)}
+            rules=tuple(e for e in entries if isinstance(e,SemanticRule))
+            while True:
+                derived={r.conclusion for r in rules if set(r.premises)<=known}
+                if derived<=known:
+                    return literal in known
+                known|=derived
+        except (KeyError,TypeError,ValueError,AttributeError):
+            return False
+
+    def _route(self, route_id, kind, scope, seeds, rules, receipt, *, upstream_complete=True):
+        known, fixed_point, work = self._close(seeds,rules)
+        findings = tuple(self._finding(literal,support,proof)
+            for literal, supports in sorted(known.items(), key=lambda x:(x[0].atom,x[0].positive))
+            for support,proof in sorted(supports.items(), key=lambda x:self._ordered(x[0])))
+        status = 'EXECUTED' if fixed_point and upstream_complete and self.complete else 'OPEN'
+        if any(SemanticLiteral(l.atom,not l.positive) in known for l in known):
+            status = 'CONFLICT'
+        return RouteResult(route_id,kind,tuple(scope),findings,status,
+            receipt+':work='+str(work)+':fixed_point='+str(fixed_point)+':declared_complete='+str(self.complete))
+
+    def _raw_route(self, route_id, kind, scope):
+        admitted = frozenset(scope)
+        facts = tuple(f for f in self.facts if self._support(f)<=admitted)
+        rules = tuple(r for r in self.rules if self._support(r)<=admitted)
+        seeds = ((f.literal,self._support(f),frozenset((f.fact_id,))) for f in facts)
+        receipt = 'direct-admitted-ledger:'+self._receipt([f.fact_id for f in facts]+[r.rule_id for r in rules],admitted)
+        return self._route(route_id,kind,scope,seeds,rules,receipt)
+
+    def joint(self, objects, *, route_id):
+        if tuple(objects) != self.objects:
+            raise ValueError('FROZEN_OBJECTS_CHANGED')
+        return self._raw_route(route_id,'FULL_JOINT',self.ids)
+
+    def pair(self, left, right, *, route_id):
+        if left not in self.objects or right not in self.objects or left==right:
+            raise ValueError('FROZEN_PAIR_REQUIRED')
+        return self._raw_route(route_id,'PAIR',(left.object_id,right.object_id))
+
+    def synthesize_pairs(self, pair_routes):
+        from hashlib import sha256
+        # Consume only pair proofs, plus explicitly admitted lower-order rules.
+        # No joint findings or raw joint facts enter this computation.
+        scopes = tuple(frozenset(r.support) for r in pair_routes)
+        rules = tuple(r for r in self.rules if any(self._support(r)<=s for s in scopes))
+        seeds = ((self._literal(f),frozenset(f.support),self._proof(f))
+                 for r in pair_routes for f in r.findings)
+        receipt = 'pair-ledger-and-lower-order-rules:'+sha256(json.dumps(
+            [[asdict(r) for r in pair_routes],[asdict(r) for r in rules]],sort_keys=True).encode()).hexdigest()
+        complete = (set(scopes)=={frozenset(p) for p in combinations(self.ids,2)}
+                    and len(scopes)==len(set(scopes)) and all(r.status=='EXECUTED' for r in pair_routes))
+        return self._route('SEMANTIC:PAIR_CLOSURE','PAIR_SYNTHESIS',self.ids,seeds,rules,receipt,
+                           upstream_complete=complete)
+
+    def challenge_reducibility(self, joint_route, pair_routes, pair_synthesis):
+        lower = pair_synthesis.findings
+        universe = (*joint_route.findings,*lower,*(f for r in pair_routes for f in r.findings))
+        literals = {self._literal(f) for f in universe}
+        results = []
+        for f in joint_route.findings:
+            l = self._literal(f)
+            match = next((p for p in lower if self._literal(p)==l and set(p.support)<=set(f.support)),None)
+            if SemanticLiteral(l.atom,not l.positive) in literals:
+                status,grounds = 'CONFLICT',('opposite signed claims retained',)
+            elif match:
+                status,grounds = 'PAIRWISE_RECOVERABLE',('lower-order proof:'+match.finding_id,*match.evidence)
+            elif joint_route.status=='EXECUTED' and pair_synthesis.status=='EXECUTED' and len(f.support)>=3:
+                status,grounds = 'HIGHER_ORDER_RESIDUAL',('not recoverable on declared pair-rule basis; minimal joint support',*f.evidence)
+            else:
+                status,grounds = 'OPEN_REDUCIBILITY',('incomplete or insufficient support; no irreducibility claim',)
+            results.append(ResidualJudgment(f.finding_id,status,grounds))
+        return tuple(results)
+
+    def triggered_views(self, *args):
+        # Exact support antichains already encode admitted member-removal tests.
+        # No unlicensed semantic modifier or new source inference is supplied.
+        return ()
+
+    def analyze_view(self, *args):
+        raise ValueError('NO_ADMITTED_SEMANTIC_VIEW_TRIGGER')
+
+    def reconcile(self, pair_routes, pair_synthesis, joint_route, residuals, view_results):
+        joint = {f.finding_id:f for f in joint_route.findings}
+        lower = {f.finding_id:f for f in pair_synthesis.findings}
+        material = {f.finding_id:f for r in pair_routes for f in r.findings}
+        material.update(lower); material.update(joint)
+        literals = {self._literal(f) for f in material.values()}
+        residual = {r.finding_id:r for r in residuals}
+        rows=[]
+        for key,f in material.items():
+            l=self._literal(f)
+            if SemanticLiteral(l.atom,not l.positive) in literals:
+                status, grounds='CONFLICT',('both polarities explicitly supported',)
+            elif key in residual:
+                r=residual[key]
+                status={'PAIRWISE_RECOVERABLE':'CONVERGENT','HIGHER_ORDER_RESIDUAL':'JOINT_ONLY',
+                        'CONFLICT':'CONFLICT','OPEN_REDUCIBILITY':'OPEN'}[r.status]
+                grounds=r.grounds
+            elif any(self._literal(j)==l and set(j.support)<=set(f.support) for j in joint.values()):
+                status, grounds='REFINEMENT',('joint proof has equal or smaller support',)
+            else:
+                status,grounds='OPEN',('pair proof not recovered in joint route; inspect coverage',)
+            rows.append(ReconciledFinding(key,status,grounds))
+        return tuple(rows)
