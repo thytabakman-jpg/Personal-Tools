@@ -23,12 +23,21 @@ def solve(required, protected, candidates, receipts=()):
     required,protected=frozenset(required),frozenset(protected)
     if any(not isinstance(x,str) or not x.strip() for x in required|protected):
         raise ValueError('invalid solution frame')
-    rows=tuple(candidates); ids={c.id for c in rows}
-    if not required or len(ids)!=len(rows) or any(not c.id or type(c.cost) is not int or c.cost<0 for c in rows):
+    def labels(values):
+        return isinstance(values,(set,frozenset)) and all(isinstance(v,str) and v.strip() for v in values)
+    rows=tuple(candidates)
+    if (not required or any(not isinstance(c,Candidate) or not isinstance(c.id,str) or not c.id.strip()
+            or type(c.cost) is not int or c.cost<0 or not labels(c.effects) or not labels(c.preserves) for c in rows)):
+        raise ValueError('invalid solution frame')
+    ids={c.id for c in rows}
+    if len(ids)!=len(rows):
         raise ValueError('invalid solution frame')
     evidence={i:[] for i in ids}
     for r in receipts:
-        if r.candidate not in ids or not r.source.strip(): raise ValueError('invalid receipt')
+        if (not isinstance(r,Receipt) or not isinstance(r.candidate,str) or r.candidate not in ids
+                or not isinstance(r.source,str) or not r.source.strip() or type(r.verified) is not bool
+                or not all(labels(v) for v in (r.effects,r.preserves,r.violations))):
+            raise ValueError('invalid receipt')
         evidence[r.candidate].append(r)
     verified=[]; pending=[]; rejected=[]
     for c in rows:
