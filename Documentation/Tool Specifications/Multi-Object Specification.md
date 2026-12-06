@@ -1068,7 +1068,7 @@ For compatible modifiers a,b and state M, NonComm_J(a,b;M) holds when both compo
 
 ### Finite projection algebra and exact relational order
 
-For ordered finite nonempty domains D_i, n >= 3, let U = product_i D_i and R ⊆ U be a complete declared extensional relation. The licensed composition is natural join of coordinate projections. Define C_k(R) = {x in U : π_S(x) in π_S(R) for all S ⊆ [n] with |S| = k}. Then R ⊆ C_(k+1)(R) ⊆ C_k(R), C_n(R) = R, and E_k = C_k(R) \ R. Define r(R) = min{k in [1,n] : C_k(R) = R}. This is the least maximum projection scope size, not causal order or minimum number of factors.
+For ordered finite nonempty domains D_i, n >= 3 (the native finite provider admits distinct string labels within each domain), let U = product_i D_i and R ⊆ U be a complete declared extensional relation. The licensed composition is natural join of coordinate projections. Define C_k(R) = {x in U : π_S(x) in π_S(R) for all S ⊆ [n] with |S| = k}. Then R ⊆ C_(k+1)(R) ⊆ C_k(R), C_n(R) = R, and E_k = C_k(R) \ R. Define r(R) = min{k in [1,n] : C_k(R) = R}. This is the least maximum projection scope size, not causal order or minimum number of factors.
 
 For each forbidden x in U \ R, define M(x,y) = {i : x_i != y_i} for y in R. Let h(x) be the least size of a nonempty hitting set for the family {M(x,y) : y in R}. Then
 
