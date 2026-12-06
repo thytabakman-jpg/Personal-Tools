@@ -9,3 +9,7 @@ class TestReconcile(unittest.TestCase):
             with self.subTest(expected=expected), self.assertRaises(ValueError):
                 reconcile(expected, [], [])
         self.assertEqual(reconcile(['ab'], [Assertion('ab','x','s')], [])['state'],{'ab':'x'})
+
+    def test_unhashable_assertion_coordinate_rejected(self):
+        with self.assertRaisesRegex(ValueError,'invalid assertion'):
+            reconcile(['a'],[Assertion([],'x','s')],[])
