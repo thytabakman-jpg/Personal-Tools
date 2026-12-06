@@ -18,7 +18,7 @@ def assess(proposal):
     p=proposal
     if not isinstance(p,Proposal) or not all(isinstance(v,str) and v.strip() for v in (p.source,p.target,p.item,p.target_job,p.provenance)) or p.source==p.target: raise ValueError('invalid transfer identity')
     gates={'applicability':p.applicability,'license':p.license,'effect':p.effect,'existing':p.existing,'preservation':p.preservation}
-    if any(v not in {'PASS','FAIL','OPEN'} for v in gates.values()): raise ValueError('invalid gate')
+    if any(not isinstance(v,str) or v not in {'PASS','FAIL','OPEN'} for v in gates.values()): raise ValueError('invalid gate')
     # Existing PASS means already represented; FAIL means no equivalent owner found.
     if p.existing=='PASS': status='ALREADY_COVERED'
     elif 'FAIL' in (p.applicability,p.license,p.effect,p.preservation): status='REJECT'
