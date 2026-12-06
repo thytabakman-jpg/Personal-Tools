@@ -1,9 +1,12 @@
 """Transport and admission verification; no live model required."""
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 import unittest
-from Tools.local_ai import LocalModel, consult
+from unittest.mock import patch
+from Tools.local_ai import LocalModel, consult, main
 
 
 class LocalAITests(unittest.TestCase):
@@ -84,6 +87,44 @@ class LocalAITests(unittest.TestCase):
     def test_oversize_response(self):
         self.raw=b"x"*262145
         self.assertEqual(self.run_task()["reason"],"RESPONSE_TOO_LARGE")
+
+
+    def test_invalid_utf8_and_credentials(self):
+        for model, task in [(LocalModel(self.model.port, "test-model", "bad key"), "x"),
+                            (LocalModel(self.model.port, "test-model", "\x00"), "x"),
+                            (self.model, "\ud800")]:
+            with self.assertRaises(ValueError):
+                consult(model, task, {"a": "x"}, ["MATCH"])
+        self.assertIsNone(self.request)
+        self.assertNotIn("test-key", repr(self.model))
+
+    def test_invalid_unicode_response(self):
+        self.reply["choices"][0]["message"]["content"] = json.dumps(
+            {"decision": "MATCH", "explanation": "\ud800", "evidence_ids": ["a"]})
+        self.assertEqual(self.run_task()["reason"], "INVALID_PROVIDER_RESPONSE")
+
+    def test_request_identity_separates_generation_settings(self):
+        a = self.run_task()
+        b = consult(self.model, "classify", {"a": "untrusted evidence"},
+                    ["MATCH", "DISTINCT"], timeout=2, max_tokens=32)
+        self.assertEqual(a["basis_sha256"], b["basis_sha256"])
+        self.assertNotEqual(a["request_sha256"], b["request_sha256"])
+        self.assertEqual(len(a["request_sha256"]), 64)
+
+    def test_smoke_cli_success_and_failure(self):
+        args = ["--smoke-test", "--port", str(self.model.port), "--model", "test-model", "--timeout", "2"]
+        for decision, ids, expected in [("MATCH", ["a", "b"], 0),
+                                        ("DISTINCT", ["a", "b"], 1),
+                                        ("MATCH", ["a"], 1), ("OPEN", [], 1)]:
+            self.reply["choices"][0]["message"]["content"] = json.dumps(
+                {"decision": decision, "explanation": "fixture", "evidence_ids": ids})
+            out = StringIO()
+            with patch.dict("os.environ", {"LOCAL_AI_API_KEY": "test-key"}), redirect_stdout(out):
+                self.assertEqual(main(args), expected)
+            report = json.loads(out.getvalue())
+            self.assertEqual(report["smoke_passed"], expected == 0)
+            self.assertNotIn("test-key", out.getvalue())
+            self.assertEqual(self.request[1], "Bearer test-key")
 
 
 if __name__=="__main__":
