@@ -1,6 +1,16 @@
 name: Goal Frame Regression
 
 on:
+  push:
+    branches:
+      - "research/goal-reconceptualization-candidate-v1"
+    paths:
+      - "Tools/goal.py"
+      - "Tools/multiobject.py"
+      - "Core/core.py"
+      - "Tests/test_goal.py"
+      - "Tests/test_goal_frame.py"
+      - ".github/workflows/goal-frame-tests.yml"
   pull_request:
     paths:
       - "Tools/goal.py"
