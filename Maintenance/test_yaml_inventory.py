@@ -60,6 +60,9 @@ class YAMLInventoryTests(unittest.TestCase):
         self.assertEqual(report["summary"]["yaml_total_count"], 7)
         self.assertEqual(report["summary"]["yaml_tracked_count"], 6)
         self.assertEqual(report["summary"]["yaml_untracked_count"], 1)
+        self.assertEqual(report["summary"]["work_queue_count"], 7)
+        self.assertEqual(len({x["work_item_id"] for x in report["work_queue"]}), 7)
+        self.assertTrue(all(x["pipeline_state"] == "DISCOVERED" for x in report["work_queue"]))
         self.assertTrue(report["source"]["commit"])
 
     def test_tracked_only_excludes_untracked(self):
@@ -124,6 +127,7 @@ class YAMLInventoryTests(unittest.TestCase):
         outputs = write_reports(report, self.base / "reports")
         self.assertTrue(all(Path(path).is_file() for path in outputs.values()))
         self.assertTrue(all("v1.0" in Path(path).name for path in outputs.values()))
+        self.assertTrue(Path(outputs["work_queue"]).is_file())
         self.assertFalse((self.repo / "YAML Responsibility Inventory v1.0.json").exists())
 
     def test_output_inside_target_repository_is_rejected(self):

@@ -13,7 +13,8 @@ The scanner:
 - reads a local checkout and uses Git metadata when available;
 - performs no network access and does not call GitHub Actions;
 - does not parse or execute YAML, or modify the scanned repository;
-- writes versioned CSV, JSON and Markdown reports outside the target repository;
+- writes versioned CSV, JSON and Markdown reports plus an independent per-file work queue outside the target repository;
+- gives every file a stable work-item ID and separate UNASSESSED / NOT_STARTED progress states;
 - labels inferred categories and dependency matches as candidates, never verified authority or active use.
 
 Windows command:

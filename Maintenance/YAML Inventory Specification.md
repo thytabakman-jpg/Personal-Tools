@@ -28,7 +28,10 @@ Each YAML/YML path receives:
 - path-derived responsibility categories and a plainly labelled hypothesis;
 - owner and authority fields when present;
 - exact-path, URL-encoded-path and basename-only reference candidates;
-- candidate consumer paths and ambiguity indicators.
+- candidate consumer paths and ambiguity indicators;
+- a stable per-file work-item ID and separate assessment/conversion states.
+
+Every file enters the independent work queue as DISCOVERED, UNASSESSED and NOT_STARTED. The inventory does not execute workers or conversions; it gives later per-file pipelines stable work identities and separate progress records.
 
 The utility never treats a string such as status: active as proof of current use. Nested status values are kept distinct from root-level fields.
 
@@ -64,6 +67,7 @@ The default output directory is a sibling of the scanned repository. Five versio
 - YAML Dependency Candidates v1.0.csv
 - YAML Dynamic Consumer Signals v1.0.csv
 - YAML Responsibility Report v1.0.md
+- YAML Independent Work Queue v1.0.csv
 
 ## Windows invocation
 

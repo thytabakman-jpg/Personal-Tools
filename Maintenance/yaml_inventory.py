@@ -46,7 +46,8 @@ DYNAMIC = (
         re.I)),
 )
 CSV_FIELDS = (
-    "path", "tracked", "working_tree_state", "bytes", "working_tree_blob_sha",
+    "path", "work_item_id", "pipeline_state", "assessment_status", "conversion_status",
+    "tracked", "working_tree_state", "bytes", "working_tree_blob_sha",
     "primary_category", "role_tags", "responsibility_summary",
     "responsibility_hypothesis", "disposition_hint", "owner", "authority",
     "root_status_signals", "all_status_signals", "top_level_keys",
@@ -57,9 +58,12 @@ CSV_FIELDS = (
 
 
 def _git(root, *args):
-    return subprocess.run(["git", "-C", str(root), *args],
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          check=False)
+    command = ["git", "-C", str(root), *args]
+    try:
+        return subprocess.run(command, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, check=False)
+    except OSError as exc:
+        return subprocess.CompletedProcess(command, 127, b"", str(exc).encode())
 
 
 def _walk(root):
@@ -113,6 +117,11 @@ def _inventory(repo_path, tracked_only=False):
 
 def _blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def _work_item_id(root, relative):
+    identity = str(root) + "\0" + relative
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
 
 
 def _read_text(path, limit):
@@ -356,7 +365,9 @@ def scan_repository(repo_path, *, max_file_bytes=DEFAULT_MAX_FILE_BYTES,
         if not path.is_file():
             missing += 1
             records.append({
-                "path": relative, "tracked": is_tracked,
+                "path": relative, "work_item_id": _work_item_id(root, relative),
+                "pipeline_state": "DISCOVERED", "assessment_status": "UNASSESSED",
+                "conversion_status": "NOT_STARTED", "tracked": is_tracked,
                 "working_tree_state": "MISSING_FROM_WORKTREE", "bytes": None,
                 "working_tree_blob_sha": None, "primary_category": "unassessed_missing_file",
                 "role_tags": [], "responsibility_summary": "Tracked path is absent from the working tree.",
@@ -403,8 +414,11 @@ def scan_repository(repo_path, *, max_file_bytes=DEFAULT_MAX_FILE_BYTES,
         fields = data["metadata_fields"]
         category, tags, hypothesis, disposition, summary, historical = _classify(relative, fields)
         records.append({
-            "path": relative, "tracked": is_tracked, "working_tree_state": state,
-            "bytes": size, "working_tree_blob_sha": blob, "primary_category": category,
+            "path": relative, "work_item_id": _work_item_id(root, relative),
+            "pipeline_state": "DISCOVERED", "assessment_status": "UNASSESSED",
+            "conversion_status": "NOT_STARTED", "tracked": is_tracked,
+            "working_tree_state": state, "bytes": size,
+            "working_tree_blob_sha": blob, "primary_category": category,
             "role_tags": tags, "responsibility_summary": summary,
             "responsibility_hypothesis": hypothesis, "disposition_hint": disposition,
             "owner": fields.get("owner"), "authority": fields.get("authority"),
@@ -451,6 +465,7 @@ def scan_repository(repo_path, *, max_file_bytes=DEFAULT_MAX_FILE_BYTES,
         "yaml_missing_from_worktree_count": missing,
         "yaml_size_limited_count": too_large, "yaml_binary_count": binary,
         "yaml_read_error_count": read_errors,
+        "work_queue_count": len(records),
         "category_counts": dict(sorted(category_counts.items())),
         "top_level_counts": dict(sorted(folder_counts.items())),
         "root_status_signal_counts": dict(sorted(status_counts.items())),
@@ -468,7 +483,15 @@ def scan_repository(repo_path, *, max_file_bytes=DEFAULT_MAX_FILE_BYTES,
         "schema_version": VERSION, "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {"repository_path": str(root), **basis},
         "scan": {"max_file_bytes": max_file_bytes, "tracked_only": tracked_only, **ref_stats},
-        "summary": summary, "files": records, "dependency_candidates": dependencies,
+        "summary": summary, "files": records,
+        "work_queue": [{
+            "work_item_id": item["work_item_id"],
+            "path": item["path"],
+            "pipeline_state": item["pipeline_state"],
+            "assessment_status": item["assessment_status"],
+            "conversion_status": item["conversion_status"],
+        } for item in records],
+        "dependency_candidates": dependencies,
         "dynamic_yaml_consumer_signals": dynamic,
         "limitations": [
             "Deterministic inventory, not semantic certification.",
@@ -547,6 +570,7 @@ def _markdown(report):
         "- YAML Dependency Candidates v1.0.csv",
         "- YAML Dynamic Consumer Signals v1.0.csv",
         "- YAML Responsibility Report v1.0.md",
+        "- YAML Independent Work Queue v1.0.csv",
         "", "## Limitations", "",
     ])
     lines.extend(f"- {item}" for item in report["limitations"])
@@ -565,6 +589,7 @@ def write_reports(report, output_dir):
         "csv": destination / f"YAML Responsibility Inventory v{VERSION}.csv",
         "dependencies": destination / f"YAML Dependency Candidates v{VERSION}.csv",
         "dynamic": destination / f"YAML Dynamic Consumer Signals v{VERSION}.csv",
+        "work_queue": destination / f"YAML Independent Work Queue v{VERSION}.csv",
         "markdown": destination / f"YAML Responsibility Report v{VERSION}.md",
     }
     outputs["json"].write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
@@ -575,6 +600,8 @@ def write_reports(report, output_dir):
         "line", "snippet", "ambiguous_alias", "match_count"))
     _write_csv(outputs["dynamic"], report["dynamic_yaml_consumer_signals"], (
         "source_path", "signal", "line", "snippet"))
+    _write_csv(outputs["work_queue"], report["work_queue"], (
+        "work_item_id", "path", "pipeline_state", "assessment_status", "conversion_status"))
     outputs["markdown"].write_text(_markdown(report), encoding="utf-8")
     return {key: str(path) for key, path in outputs.items()}
 
