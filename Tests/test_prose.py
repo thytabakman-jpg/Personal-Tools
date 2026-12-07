@@ -76,7 +76,7 @@ class TestAuthorVoice(unittest.TestCase):
         self.assertEqual(academic["profile_status"], "PROVISIONAL")
         self.assertIn("central question or conceptual tension", " ".join(academic["explicit_preferences"]))
         self.assertIn("Assistant-generated drafts", " ".join(academic["sample_exclusions"]))
-        self.assertIn("speech fillers", " ".join(academic["sample_exclusions"]))
+        self.assertIn("speech fillers", " ".join(academic["sample_exclusions"]).lower())
         self.assertNotEqual(academic["explicit_preferences"], conversational["explicit_preferences"])
         self.assertIn("professional email", " ".join(email["sample_basis"]))
         with self.assertRaises(ValueError):
