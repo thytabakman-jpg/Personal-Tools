@@ -4,6 +4,7 @@ from dataclasses import replace
 from Tools.goal import (
     GoalAlignmentReceipt,
     GoalCandidate,
+    GoalMTReceipt,
     GoalFrame,
     GoalFrameCandidate,
     GoalFrameObject,
@@ -14,6 +15,7 @@ from Tools.goal import (
     GoalObject,
     recover_goal,
     recover_goal_frame,
+    recover_goal_frame_configured,
     to_multiobject_frozen_objects,
 )
 
@@ -315,6 +317,58 @@ class GoalSpineTopologyTests(unittest.TestCase):
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "OPEN")
         self.assertEqual(result.hierarchy_status, "OPEN")
+
+
+class GoalFrameConfiguredBoundaryTests(unittest.TestCase):
+    def test_invalid_mt_receipt_does_not_evaluate_frame(self):
+        from unittest.mock import patch
+        frame = make_frame(
+            (slot("root", focal=True, separation=()),),
+            (GoalFrameCandidate("root", candidate("root")),),
+        )
+        with patch("Tools.goal.recover_goal_frame",
+                   side_effect=AssertionError("GoalFrame must not run before MT")):
+            result = recover_goal_frame_configured(frame, None)
+        self.assertEqual(result.goal_recovery_status, "OPEN")
+        self.assertEqual(result.blockers, ("MT_PREREQUISITE_REQUIRED",))
+        self.assertEqual(result.mt_status, "NOT_EVALUATED")
+        self.assertEqual(result.relationship_status, "NOT_EVALUATED")
+
+    def test_valid_mt_receipt_preserves_open_residual_separately(self):
+        frame = make_frame(
+            (slot("root", focal=True, separation=()),),
+            (GoalFrameCandidate("root", candidate("root")),),
+        )
+        residuals = ["source verification", "scope review"]
+        receipt = GoalMTReceipt(status="OPEN", evidence=("MT executed",),
+                                 open_objects=residuals)
+        result = recover_goal_frame_configured(frame, receipt)
+        residuals.append("later item")
+        self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
+        self.assertEqual(result.mt_status, "OPEN")
+        self.assertIn("MT_PREFLIGHT:OPEN", result.mt_evidence)
+        self.assertEqual(result.mt_open_objects,
+                         ("source verification", "scope review"))
+
+    def test_valid_closed_mt_receipt_is_preserved(self):
+        frame = make_frame(
+            (slot("root", focal=True, separation=()),),
+            (GoalFrameCandidate("root", candidate("root")),),
+        )
+        receipt = GoalMTReceipt(status="CLOSED_RELATIVE",
+                                evidence=("MT closed relative",))
+        result = recover_goal_frame_configured(frame, receipt)
+        self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
+        self.assertEqual(result.mt_status, "CLOSED_RELATIVE")
+        self.assertIn("MT_PREFLIGHT:CLOSED_RELATIVE", result.mt_evidence)
+
+    def test_malformed_mt_residue_does_not_claim_configured_execution(self):
+        frame = make_frame((), ())
+        receipt = GoalMTReceipt(evidence=("MT executed",), open_objects=(" ",))
+        result = recover_goal_frame_configured(frame, receipt)
+        self.assertEqual(result.goal_recovery_status, "OPEN")
+        self.assertEqual(result.mt_status, "NOT_EVALUATED")
+        self.assertEqual(result.blockers, ("MT_PREREQUISITE_REQUIRED",))
 
 
 class GoalRelationshipAndAlignmentTests(unittest.TestCase):
