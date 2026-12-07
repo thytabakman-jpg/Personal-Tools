@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.14 | Status: additive native multi-root GoalFrame implementation and Python 3.12/3.13 repository regression qualification passed; full semantic, hierarchy and cross-domain qualification remain OPEN.
+Version: 2.15 | Status: additive native multi-root GoalFrame implementation and Python 3.12/3.13 repository regression qualification passed, including focal-slot and spine-edge evidence gates; full semantic, hierarchy and cross-domain qualification remain OPEN.
 
 ## Contents
 
@@ -1573,7 +1573,7 @@ The public data records are:
 | GoalFrame | Stable frame_id and version, slots, root candidates, spine nodes, relation objects and supplied relation claims, plus optional relationship and alignment receipts |
 | GoalSlot | slot_id, question_identity, authority_ref, required/focal flags, partition status, separation evidence, unresolved partition alternatives and optional expected candidate IDs |
 | GoalFrameCandidate | One existing GoalCandidate attributed to exactly one declared slot |
-| GoalSpineNode | One decomposed GoalCandidate, its slot, and its primary parent, which is either the slot root or another node in that same spine |
+| GoalSpineNode | One decomposed GoalCandidate, its slot, its primary parent (the slot root or a node in the same spine), and nonempty parent-edge evidence |
 | GoalFrameObject | A frozen relation-analysis object with the same identity/type/scope/target/primitives/dependencies/role/outputs/open-coordinate fields as Multi-Object FrozenObject |
 | GoalRelationClaim | A supplied relation type, ordered participant IDs, evidence references and direction flag |
 | GoalRelationshipReceipt | External provider identity, status, evidence, coverage basis, explicit completeness attestation and finding IDs |
@@ -1600,13 +1600,13 @@ Root candidates are grouped by slot and passed through the existing recover_goal
 - required slots determine frame goal-recovery status, while unresolved optional slots remain visible without blocking a narrower required frame;
 - an empty required-slot set returns NOT_REQUESTED, never CLOSED_RELATIVE by vacuous truth.
 
-GoalSlot.focal is supplied explicitly. active_goals contains recovered roots across slots; focal_goals contains recovered roots in declared focal slots. The backward-compatible active_goal scalar is populated only when exactly one focal slot is declared and that slot has a recovered root. Multiple focal slots, including a frame with one recovered and one unresolved focal slot, do not collapse to a scalar.
+GoalSlot.focal is supplied explicitly, and a focal slot must also be required. active_goals contains recovered roots across slots; focal_goals contains recovered roots in declared focal slots. The backward-compatible active_goal scalar is populated only when exactly one focal slot is declared and that slot has a recovered root. Multiple focal slots, including a frame with one recovered and one unresolved focal slot, do not collapse to a scalar.
 
 ### 14.4 Separate spine family and topology status
 
-A GoalFrame keeps each root's decomposed spine separate. A GoalSpineNode parent_id is either its own slot_id, denoting the recovered root, or another node ID within that same slot. A node cannot borrow a parent from another slot. Missing parents and cross-slot parents remain OPEN; duplicate node identities and cycles are CONFLICT.
+A GoalFrame keeps each root's decomposed spine separate. A GoalSpineNode parent_id is either its own slot_id, denoting the recovered root, or another node ID within that same slot. Every parent edge carries nonempty parent_evidence. A node cannot borrow a parent from another slot. Missing parents and cross-slot parents remain OPEN; duplicate node identities and cycles are CONFLICT.
 
-The native check returns TOPOLOGY_CLOSED_RELATIVE only for the declared single-primary-parent rooted acyclic topology. This is deliberately not full hierarchical closure. It does not prove child FIT, CONTRIBUTION, INHERITANCE, sibling compatibility, parent coverage, AND/OR/formula sufficiency, semantic witnesses, or actual achievement. Those remain governed by §8A, the applicable source contract, and Architect or other authorized semantic review. A root can remain recovered while its hierarchy status is OPEN or CONFLICT.
+The native check returns TOPOLOGY_CLOSED_RELATIVE only for the declared single-primary-parent rooted acyclic topology with a nonempty evidence reference on every parent edge. This checks that edge evidence is declared, not that its semantic interpretation is correct. This is deliberately not full hierarchical closure. It does not prove child FIT, CONTRIBUTION, INHERITANCE, sibling compatibility, parent coverage, AND/OR/formula sufficiency, semantic witnesses, or actual achievement. Those remain governed by §8A, the applicable source contract, and Architect or other authorized semantic review. A root can remain recovered while its hierarchy status is OPEN or CONFLICT.
 
 Cross-spine relations are not parent-child edges. They remain typed relation claims in the relation registry and are not used to merge spines.
 
@@ -1653,6 +1653,6 @@ Implementation correspondence:
 - Tests/test_goal_frame.py: multi-slot recovery, within-slot plurality, slot partition OPEN, required/optional slots, candidate inventory, focal projection, root/spine separation, topology, relation receipt independence, alignment gating, Multi-Object packet mapping and configured MT gate.
 - .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including the existing Multi-Object regression suite.
 
-An isolated local Python harness ran all 13 existing Goal regression cases and the 45 new GoalFrame cases: 58/58 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The actual repository CI run [47872575597](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47872575597) then passed on both Python 3.12 and 3.13. On each version, all 58 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed.
+An isolated local Python harness ran all 13 existing Goal regression cases and the 47 new GoalFrame cases: 60/60 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The actual repository CI run [47873692782](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782) passed on both Python 3.12 and 3.13. On each version, all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed.
 
 Full natural-language candidate generation, source-backed cross-domain partition adjudication, native GoalFrame-to-provider execution on real domain packets, full hierarchical sufficiency, independent mathematical proof, configured cross-repository geometry, and full Architect/Show Me the Math/RTC/ICC qualification remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
