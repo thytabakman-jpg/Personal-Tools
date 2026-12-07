@@ -540,7 +540,7 @@ A second independent Python reference-model pass was performed for this v1.2 rev
 - 19 hostile handoff and admission checks;
 - 9 minimal-support and lower-order closure checks.
 
-<badge>122/122 reference-model assertions passed</badge>
+**Result: 122/122 independent reference-model assertions passed.**
 
 ### 11.1 Cross-domain typed-position fixtures
 
