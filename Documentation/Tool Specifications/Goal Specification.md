@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.12 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.13 | Status: standalone synthesis candidate with an additive native multi-root GoalFrame implementation; full semantic, hierarchy, configured and cross-repository qualification remain OPEN.
 
 ## Contents
 
@@ -17,6 +17,7 @@ Version: 2.12 | Status: first standalone synthesis candidate; recovery, mathemat
 11. [Verification and evidence](#11-verification-and-evidence)
 12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
+14. [Multi-root GoalFrame extension and qualification](#14-multi-root-goalframe-extension-and-qualification)
 
 ## 1. Identity and intentional architecture
 <a id="1-identity-purpose-and-scope"></a>
@@ -327,6 +328,8 @@ The Take-5 native interface takes GoalCandidate records: candidate_id, GoalObjec
 ### Outputs
 
 Return goal status, active goal (if determined), admitted/rejected candidate IDs, active candidate IDs, distinct constraint sets, evidence and blocker. The richer intended result also exposes typed goal trace, success criteria, invariants, scope, authority, reopening conditions and unresolved coordinates. Report what remains unverified and the evidence needed to resolve it.
+
+For multiple independently governed root questions, the additive GoalFrame API supplies a frame identity/version, typed GoalSlots, slot-attributed root candidates, separate spine nodes, a frozen relation-object registry, supplied relation claims, and separate relationship/alignment receipts. The single-goal APIs remain unchanged. See §14.
 
 ### Recovered source passage: 2. Entry typing
 
@@ -1350,9 +1353,9 @@ Recovery provenance: [transfer-026](https://github.com/thytabakman-jpg/Reaserch/
 
 Local implementation: [Tools/goal.py](../../Tools/goal.py); shared constants: [Core/core.py](../../Core/core.py); local tests: [Tests/test_goal.py](../../Tests/test_goal.py).
 
-Entry points: `recover_goal(candidates, *, expected_candidate_ids=None)` and `recover_goal_configured(candidates, mt_receipt, *, expected_candidate_ids=None)`. Stateless native candidate recovery; no network dependency. Current port is a candidate with adapted imports. Original native blob: `0d3df4ace948ad179da5079e56e553271b44e32b`.
+Entry points: `recover_goal(candidates, *, expected_candidate_ids=None)`, `recover_goal_configured(candidates, mt_receipt, *, expected_candidate_ids=None)`, `recover_goal_frame(frame)`, `recover_goal_frame_configured(frame, mt_receipt)`, and `to_multiobject_frozen_objects(frame)`. The original single-goal APIs and MT gate remain unchanged. GoalFrame recovery is stateless and has no network dependency. The optional adapter imports Multi-Object lazily and only converts caller-declared frozen objects. Original single-goal native blob: `0d3df4ace948ad179da5079e56e553271b44e32b`.
 
-Native admission and reconciliation map to `recover_goal`; the configured receipt gate maps to `recover_goal_configured`. Rich typed recovery, host extraction and hierarchical closure are not qualified native realizations.
+Native single-goal admission and reconciliation map to `recover_goal`; its configured receipt gate maps to `recover_goal_configured`. Multi-root admission and per-slot recovery map to `recover_goal_frame`; its configured receipt gate maps to `recover_goal_frame_configured`. The adapter maps GoalFrameObject fields to the native Multi-Object FrozenObject shape. Host candidate generation, semantic typing, evidence interpretation, relation-provider execution, alignment adjudication and full hierarchy proof remain external responsibilities.
 
 **Finite candidate inventory.** Let D be the supplied set of expected candidate IDs and O the IDs of the frozen input rows, including rows that later fail admission. The bounded receipt is `MATCHED_DECLARED_SET` iff both set differences `D - O` and `O - D` are empty. Otherwise the result is OPEN with both difference sets and no selected goal; conflicting content under a repeated ID retains its typed CONFLICT. With no D, inventory coverage is UNDECLARED and the bounded native calculation remains relative to supplied evidence. On a configured call blocked at MT, coverage is NOT_EVALUATED. This compares declared identities, not search completeness, authority or evidential support. For example, a fully inventoried ill-typed or unsupported row remains inadmissible, and an admissible candidate alone does not show that an omitted rival was examined. The caller owns the scope and justification of D; neither a match nor CLOSED_RELATIVE proves that all possible goals were generated.
 
@@ -1549,3 +1552,107 @@ Recovery provenance: [transfer-047](https://github.com/thytabakman-jpg/Reaserch/
 - [GOAL–Architect meta-recursion](https://github.com/thytabakman-jpg/Reaserch/blob/88caa80e54fd2a876fd662dd997b4c97680de910/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_ARCHITECT_META_RECURSION_CONTRACT_001_2026-10-02.yaml) and [nested hierarchy](https://github.com/thytabakman-jpg/Reaserch/blob/88caa80e54fd2a876fd662dd997b4c97680de910/Projects/Tool%20and%20System%20Research/ImprovementCore/tool-ecosystem/GOAL_NESTED_BOX_ARCHITECTURE_001_2026-10-08.md)
 
 This specification owns the intended Personal-Tools design. It does not supersede historical source authorities or certify cross-repository equivalence. Independent proof, execution receipts, historical research and full configured integration remain separate.
+
+
+## 14. Multi-root GoalFrame extension and qualification
+
+### 14.1 Purpose and protected boundary
+
+GoalFrame is an additive native extension of the existing Goal tool. It represents several independently governed root-goal questions in one declared task frame without treating those roots as rival interpretations of one question.
+
+It does not replace GoalObject G=<X,T,I,Sigma>, change the meaning of X, create a second Goal tool, infer a focal goal from ordering, rank stakeholders, choose a method, authorize mutation, or claim that a recovered goal has been achieved. The existing recover_goal and recover_goal_configured entry points retain their prior contracts.
+
+A GoalFrame is a declared analysis boundary. It does not prove that the host discovered every materially relevant goal, object, source, partition, or relation.
+
+### 14.2 Input records
+
+The public data records are:
+
+| Record | Required meaning |
+|---|---|
+| GoalFrame | Stable frame_id and version, slots, root candidates, spine nodes, relation objects and supplied relation claims, plus optional relationship and alignment receipts |
+| GoalSlot | slot_id, question_identity, authority_ref, required/focal flags, partition status, separation evidence, unresolved partition alternatives and optional expected candidate IDs |
+| GoalFrameCandidate | One existing GoalCandidate attributed to exactly one declared slot |
+| GoalSpineNode | One decomposed GoalCandidate, its slot, and its primary parent, which is either the slot root or another node in that same spine |
+| GoalFrameObject | A frozen relation-analysis object with the same identity/type/scope/target/primitives/dependencies/role/outputs/open-coordinate fields as Multi-Object FrozenObject |
+| GoalRelationClaim | A supplied relation type, ordered participant IDs, evidence references and direction flag |
+| GoalRelationshipReceipt | External provider identity, status, evidence, coverage basis, explicit completeness attestation and finding IDs |
+| GoalAlignmentReceipt | Separate alignment status, evidence, basis and explicit completeness attestation |
+
+The new frame collections and evidence sequences are immutable tuples. Each frame has a nonempty identity and version. Each slot has a nonempty governing-question identity and authority reference. Existing GoalCandidate admission still requires a nonempty candidate ID, evidence, constraints sequence, groundedness, typed authority, determinacy and all four nonempty GoalObject coordinates.
+
+Goal does not generate candidate prose or decide the ontology of an arbitrary object. The host supplies already typed, evidence-bearing candidates and records the authority and separation basis. A non-person bearer remains possible where the existing ontology and evidence support it; this does not imply subjective intention.
+
+### 14.3 Slot partition and per-slot recovery
+
+A GoalSlot is one independently governed root-goal question, not one actor, person, organization, artifact, role, system, stage, metric, or time horizon.
+
+For a frame with more than one slot, each slot marked INDEPENDENT_SLOT requires a nonempty separation_basis. Missing separation evidence makes that slot PARTITION_OPEN. An explicitly PARTITION_OPEN slot must preserve at least one declared partition alternative. The native core does not autonomously decide a split/merge question from natural language.
+
+Root candidates are grouped by slot and passed through the existing recover_goal function independently. Therefore:
+
+- no admitted root candidate in a required slot leaves frame goal recovery OPEN;
+- one recovered GoalObject signature in a slot closes that slot relative to its declared evidence and candidate inventory;
+- multiple distinct admitted root signatures within the same slot remain OPEN / PLURAL_GOVERNING_GOALS;
+- a candidate ID reused across different slots is CONFLICT;
+- candidate ID inventory checks remain per-slot and do not certify candidate-generation completeness;
+- separate slots may coexist even when their bearer or GoalObject signature is the same;
+- required slots determine frame goal-recovery status, while unresolved optional slots remain visible without blocking a narrower required frame;
+- an empty required-slot set returns NOT_REQUESTED, never CLOSED_RELATIVE by vacuous truth.
+
+GoalSlot.focal is supplied explicitly. active_goals contains recovered roots across slots; focal_goals contains recovered roots in declared focal slots. The backward-compatible active_goal scalar is populated only when exactly one focal slot is declared and that slot has a recovered root. Multiple focal slots, including a frame with one recovered and one unresolved focal slot, do not collapse to a scalar.
+
+### 14.4 Separate spine family and topology status
+
+A GoalFrame keeps each root's decomposed spine separate. A GoalSpineNode parent_id is either its own slot_id, denoting the recovered root, or another node ID within that same slot. A node cannot borrow a parent from another slot. Missing parents and cross-slot parents remain OPEN; duplicate node identities and cycles are CONFLICT.
+
+The native check returns TOPOLOGY_CLOSED_RELATIVE only for the declared single-primary-parent rooted acyclic topology. This is deliberately not full hierarchical closure. It does not prove child FIT, CONTRIBUTION, INHERITANCE, sibling compatibility, parent coverage, AND/OR/formula sufficiency, semantic witnesses, or actual achievement. Those remain governed by §8A, the applicable source contract, and Architect or other authorized semantic review. A root can remain recovered while its hierarchy status is OPEN or CONFLICT.
+
+Cross-spine relations are not parent-child edges. They remain typed relation claims in the relation registry and are not used to merge spines.
+
+### 14.5 Multi-Object handoff
+
+GoalFrameObject is mapped field-for-field to the native Multi-Object FrozenObject type by to_multiobject_frozen_objects(frame). The adapter:
+
+- requires at least three genuinely declared distinct objects;
+- preserves object IDs, semantic types, scope, target, primitives, dependencies, role, outputs and OPEN coordinates;
+- does not invent or pad objects;
+- does not infer relation endpoints from Multi-Object support sets;
+- does not interpret arbitrary prose, create SemanticLiteral identities, generate rules, or attest provider completeness.
+
+GoalRelationClaim preserves participant IDs, order/direction and evidence references separately from Multi-Object finding support. The host/provider remains responsible for source spans, canonical atom identity, relation semantics, signed facts/rules, route isolation and the completeness basis. A two-object problem does not invoke Multi-Object merely to satisfy its minimum arity.
+
+The adapter is optional. Goal does not import or automatically run Multi-Object during root recovery. A native Multi-Object result is represented in Goal only through an explicit GoalRelationshipReceipt supplied by the host. Its complete flag and coverage basis are caller/provider attestations on a declared scope, not proof of global relation completeness.
+
+### 14.6 Independent status vector
+
+GoalFrameResult exposes separate statuses:
+
+| Status | Meaning |
+|---|---|
+| goal_recovery_status | Recovery of required governing roots |
+| relationship_status | Supplied relationship-analysis receipt, or NOT_REQUESTED/OPEN where appropriate |
+| alignment_status | Separate alignment assessment and its own receipt |
+| hierarchy_status | Declared spine topology only, or NOT_REQUESTED |
+
+Relationship analysis does not silently change goal recovery. A closed goal can coexist with OPEN, CONFLICT or EXTERNAL_BLOCK relationship analysis. Alignment has its own evidence and receipt. Setting relationship_required_for_alignment also makes alignment required; if relationship analysis is not CLOSED_RELATIVE, alignment remains OPEN, CONFLICT or EXTERNAL_BLOCK as appropriate. A closed relationship receipt alone does not establish alignment.
+
+The configured recover_goal_frame_configured wrapper preserves the existing robust-MT prerequisite. An invalid or absent MT receipt returns OPEN / MT_PREREQUISITE_REQUIRED without evaluating the frame. A valid MT receipt is carried separately as mt_status, mt_evidence and mt_open_objects. An OPEN MT receipt can coexist with CLOSED_RELATIVE goal recovery, exactly as in the existing configured single-goal contract. Independent recover_goal_frame calls do not claim configured execution.
+
+### 14.7 Complexity and failure behaviour
+
+Candidate grouping and per-slot reconciliation are linear in the supplied candidates apart from the existing sorted inventory-difference reporting. Spine parent validation and cycle detection are linear in the declared nodes and parent links. Relation-object adaptation is linear in the supplied object count.
+
+Malformed frame structure, undeclared slot references, invalid immutable sequences, duplicate slot IDs, invalid relation endpoints, and malformed receipts raise typed input errors. Evidential uncertainty, missing required candidates, incomplete partitions, missing spine parents, incomplete provider receipts and unresolved alignment return OPEN rather than invented closure. Structural candidate identity conflicts and spine identity/cycle conflicts remain CONFLICT in their respective status dimensions.
+
+### 14.8 Implementation and bounded verification
+
+Implementation correspondence:
+
+- Tools/goal.py: GoalSlot, GoalFrameCandidate, GoalSpineNode, GoalFrameObject, GoalRelationClaim, GoalRelationshipReceipt, GoalAlignmentReceipt, GoalFrame, GoalSlotResult, GoalFrameResult, recover_goal_frame, recover_goal_frame_configured and to_multiobject_frozen_objects.
+- Tests/test_goal_frame.py: multi-slot recovery, within-slot plurality, slot partition OPEN, required/optional slots, candidate inventory, focal projection, root/spine separation, topology, relation receipt independence, alignment gating, Multi-Object packet mapping and configured MT gate.
+- .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including the existing Multi-Object regression suite.
+
+An isolated local Python harness ran the 12 existing Goal regression cases and the 44 new GoalFrame cases: 56/56 passed. This local harness used a source-matched copy of the pre-existing Goal core and a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The repository CI run is pending at the time of this specification update.
+
+Full natural-language candidate generation, source-backed cross-domain partition adjudication, native GoalFrame-to-provider execution on real domain packets, full hierarchical sufficiency, independent mathematical proof, configured cross-repository geometry, and full Architect/Show Me the Math/RTC/ICC qualification remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
