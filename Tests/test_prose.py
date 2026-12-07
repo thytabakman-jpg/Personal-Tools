@@ -60,3 +60,87 @@ class TestCommunication(unittest.TestCase):
         self.assertEqual(profile_checks('We can improve Prose without expanding its scope.', rules=rules)['findings'], ())
         self.assertTrue(profile_checks('It is not necessary to expand Prose.', rules=rules)['findings'])
         self.assertTrue(profile_checks('No evidence supports that claim.', rules=rules, allowed_negative_spans=('that claim',))['findings'])
+
+
+
+from Tools.prose import voice_profile, voice_diagnostics, assess_voice
+
+
+class TestAuthorVoice(unittest.TestCase):
+    def test_genre_profiles_and_sample_provenance(self):
+        academic = voice_profile("academic")
+        conversational = voice_profile("CONVERSATIONAL")
+        email = voice_profile("email")
+        self.assertEqual(academic["profile_id"], "USER_AUTHORIAL_VOICE")
+        self.assertEqual(academic["profile_version"], "1.0")
+        self.assertIn("central question or conceptual tension", " ".join(academic["explicit_preferences"]))
+        self.assertIn("Assistant-generated drafts", " ".join(academic["sample_exclusions"]))
+        self.assertIn("speech fillers", " ".join(academic["sample_exclusions"]))
+        self.assertNotEqual(academic["explicit_preferences"], conversational["explicit_preferences"])
+        self.assertIn("professional email", " ".join(email["sample_basis"]))
+        with self.assertRaises(ValueError):
+            voice_profile("UNIVERSAL")
+
+    def test_diagnostics_are_descriptive_not_a_similarity_score(self):
+        text = (
+            "We need to define the question first. The evidence matters, although its implications depend on context.\n\n"
+            "Why does that distinction matter?"
+        )
+        result = voice_diagnostics(text)
+        self.assertEqual(result["status"], "DESCRIPTIVE_ONLY")
+        self.assertEqual(result["sentence_length_summary"]["count"], 3)
+        self.assertEqual(len(result["paragraph_word_counts"]), 2)
+        self.assertEqual(result["counts"]["questions"], 1)
+        self.assertEqual(result["connective_marker_counts"]["although"], 1)
+        self.assertNotIn("similarity_score", result)
+        self.assertEqual(len(result["candidate_sha256"]), 64)
+
+    def test_contextual_review_signals_and_canadian_spelling(self):
+        text = (
+            "No conclusion follows. The claim is not merely uncertain, but unsupported.\n\n"
+            "The behavior matters: its colour changes the analysis."
+        )
+        result = voice_diagnostics(text)
+        codes = [row[0] for row in result["review_signals"]]
+        self.assertIn("NEGATIVE_SENTENCE_OPENING_REVIEW", codes)
+        self.assertIn("NEGATIVE_FIRST_CONTRAST_REVIEW", codes)
+        self.assertIn("COLON_REVIEW", codes)
+        self.assertIn("behavior", [row[0] for row in result["american_spelling_candidates"]])
+        self.assertNotIn("color", [row[0] for row in result["american_spelling_candidates"]])
+
+    def test_voice_assessment_requires_complete_candidate_bound_evidence(self):
+        text = "The argument turns on a distinction worth examining."
+        diagnostic = voice_diagnostics(text, genre="ACADEMIC")
+        gates = ("voice_fidelity", "idea_progression", "register_fit", "claim_precision", "audience_fit")
+        evidence = [
+            (gate, "PASS", "independent semantic review", diagnostic["candidate_sha256"], "1.0")
+            for gate in gates
+        ]
+        result = assess_voice(text, semantic_evidence=evidence)
+        self.assertEqual(result["status"], "PASS_RELATIVE")
+        self.assertEqual(result["open"], ())
+        self.assertEqual(len(result["evidence"]), 5)
+        self.assertEqual(assess_voice(text)["status"], "OPEN")
+
+    def test_voice_assessment_fails_on_a_failed_gate(self):
+        text = "The argument turns on a distinction worth examining."
+        diagnostic = voice_diagnostics(text)
+        gates = ("voice_fidelity", "idea_progression", "register_fit", "claim_precision", "audience_fit")
+        evidence = [
+            (gate, "FAIL" if gate == "voice_fidelity" else "PASS", "review",
+             diagnostic["candidate_sha256"], "1.0")
+            for gate in gates
+        ]
+        self.assertEqual(assess_voice(text, semantic_evidence=evidence)["status"], "FAIL")
+
+    def test_stale_or_malformed_voice_evidence_is_rejected(self):
+        text = "The argument is clear."
+        diagnostic = voice_diagnostics(text)
+        base = ("voice_fidelity", "PASS", "review", diagnostic["candidate_sha256"], "1.0")
+        stale_hash = (base[0], base[1], base[2], "0" * 64, base[4])
+        stale_profile = (base[0], base[1], base[2], base[3], "0.9")
+        for row in (stale_hash, stale_profile, ("unknown", *base[1:]), (base[0], "MAYBE", *base[2:]), ("voice_fidelity", "PASS", "review")):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                assess_voice(text, semantic_evidence=[row])
+        with self.assertRaises(ValueError):
+            voice_diagnostics("  ")
