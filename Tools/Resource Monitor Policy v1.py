@@ -40,6 +40,14 @@ class PolicyState:
     cooldown_until: float | None = None
     last_evaluated_at: float | None = None
 
+    def __post_init__(self) -> None:
+        if type(self.schema_version) is not int or self.schema_version != 1:
+            raise ValueError("UNSUPPORTED_POLICY_STATE_SCHEMA")
+        for key in ("quiet_since", "cooldown_until", "last_evaluated_at"):
+            value = getattr(self, key)
+            if value is not None and (not _is_number(value) or float(value) < 0):
+                raise ValueError("INVALID_POLICY_STATE:" + key)
+
     def to_record(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,
@@ -50,7 +58,7 @@ class PolicyState:
 
     @classmethod
     def from_record(cls, record: Mapping[str, Any]) -> "PolicyState":
-        if not isinstance(record, Mapping) or record.get("schema_version") != 1:
+        if not isinstance(record, Mapping) or type(record.get("schema_version")) is not int or record.get("schema_version") != 1:
             raise ValueError("UNSUPPORTED_POLICY_STATE_SCHEMA")
         values = {}
         for key in ("quiet_since", "cooldown_until", "last_evaluated_at"):
@@ -168,12 +176,18 @@ def evaluate(snapshot: Mapping[str, Any], state: PolicyState, now: float,
     """Evaluate one snapshot and return a decision plus new immutable state."""
     if not isinstance(state, PolicyState):
         raise ValueError("POLICY_STATE_REQUIRED")
+    if type(server_running) is not bool or type(server_owned) is not bool:
+        raise ValueError("SERVER_OWNERSHIP_FLAGS_MUST_BE_BOOLEAN")
     if not _is_number(now) or float(now) < 0:
         raise ValueError("INVALID_MONOTONIC_TIME")
     now = float(now)
     if server_owned and not server_running:
         raise ValueError("OWNED_SERVER_NOT_RUNNING")
     schedule = choose_sampling_schedule(snapshot, server_running=server_running, config=config)
+
+    if not isinstance(snapshot, Mapping):
+        new_state = replace(state, quiet_since=None, last_evaluated_at=now)
+        return PolicyDecision("DEFER_TELEMETRY", ("INVALID_SNAPSHOT",), None, (), schedule), new_state
 
     if state.last_evaluated_at is not None and now < state.last_evaluated_at:
         new_state = replace(state, quiet_since=None, last_evaluated_at=now)
