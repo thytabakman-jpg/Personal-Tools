@@ -10,7 +10,7 @@ This document develops an additive successor candidate for the existing Goal too
 
 Proceed with an enhancement of Goal's existing semantic model.
 
-The best candidate is a **position-indexed goal frontier with separately preserved goal spines and typed cross-goal relationships**.
+The best candidate is a **position-indexed goal frontier with separately preserved goal spines, a typed multi-object frame, and an optional relation-analysis handoff**.
 
 The central distinction is:
 
@@ -219,7 +219,7 @@ Candidate fields:
 | `source_evidence` | Evidence supporting the question, attribution, and scope |
 | `required_for_frame` | Whether this slot is required for the declared frame's closure |
 
-The bearer, target, attribution mode, and authority remain distinct coordinates. Their exact relationship to the existing `G=<X,T,I,Sigma>` contract must be reconciled before any implementation change. This proposal does not silently reinterpret X or introduce a replacement ontology.
+The bearer, target, attribution mode, and authority remain distinct coordinates. A claim mode describes what kind of attribution is being made; it does not itself establish that the object is GOAL_LIKE. A role requirement, system invariant, gate, or maintenance obligation may remain a constraint/control object rather than becoming a goal slot. The existing intentional-object eligibility test remains prior to Goal recovery. Their exact relationship to the existing `G=<X,T,I,Sigma>` contract must be reconciled before any implementation change. This proposal does not silently reinterpret X or introduce a replacement ontology.
 
 ### 7.2 Goal candidates
 
@@ -368,7 +368,7 @@ Not every goal belongs in a common intersection. A resume's designed purpose may
 |---|---|---|---|
 | A. Run the existing single-goal function once per actor and aggregate externally | Minimal code change; preserves current native function | Host must invent and maintain slot identity; no native per-slot ambiguity; cross-slot provenance and relations can drift | Retain as a compatibility fallback, not the target architecture |
 | B. Add `slot_id` to GoalCandidate and return per-slot results | Smallest native extension; preserves four-coordinate GoalObject | Does not by itself provide a coherent frame, focal-goal projection, or cross-spine relations | Viable implementation increment |
-| C. Add GoalFrame / GoalFrameResult with slot-indexed recovery, separate spines, and typed cross-slot links | Integrates the existing specification's goal frontier, active goals, spine family, authority and provenance; distinguishes within-slot ambiguity from across-slot plurality | More extensive contract and regression work; host still owns candidate generation and relation evidence | **Preferred candidate** |
+| C. Add GoalFrame / GoalFrameResult with slot-indexed recovery, separate spines, and relation-ready object packets | Integrates the existing specification's goal frontier, active goals, spine family, authority and provenance; distinguishes within-slot ambiguity from across-slot plurality while leaving relation discovery to an optional consumer | More extensive contract and regression work; host still owns candidate generation and relation evidence | **Preferred candidate** |
 | D. Replace the four-coordinate GoalObject immediately with a new multi-actor tuple | Could expose bearer and target referent explicitly | Prematurely breaks existing semantics and may mis-map historical X values | Defer pending mathematical and historical reconciliation |
 | E. Create a separate Multi-Actor Goal tool | Superficially isolates new work | Duplicates Goal, splits authority, and creates competing recovery contracts | Reject |
 | F. Force all goals under one synthetic parent | One convenient tree | Confuses independent goals with decomposition and violates the ontology's multi-view architecture | Reject |
@@ -441,7 +441,7 @@ This is an analytical architecture review, not a native Architect receipt.
 
 ### 10.4 Show Me the Math
 
-The candidate has a typed finite domain, per-slot candidate sets, per-slot admission, a focal-slot selector, separate spines, typed cross-slot relations, and explicit OPEN states.
+The candidate has a typed finite domain, per-slot candidate sets, per-slot admission, an optional focal-goal selector, separate spines, relation-ready object packets, and explicit OPEN states. Relation discovery is a separate optional responsibility.
 
 The central mathematical correction is to partition candidates by slot before counting distinct recovered goals. The existing global count over all distinct GoalObjects is insufficient for a multi-slot frame.
 
@@ -480,6 +480,22 @@ Thirteen fixtures were exercised:
 | Multiple evidence-bearing candidates support same goal in one slot | One recovered goal; supporters retained | PASS |
 
 This validates the basic partitioning logic for the declared fixtures. It does not validate the semantic adequacy of slot assignment, prove candidate-generation completeness, test cross-slot relation semantics, or certify the repository implementation.
+
+### Diverse holdout fixture families (proposed, not yet executed)
+
+| Domain | Objects and possible goal distinctions | Important non-collapse |
+|---|---|---|
+| Personal or professional project | One person, several independently meaningful outcomes, a role, and deliverables | One bearer does not imply one goal; a measurable dimension is not automatically a separate goal |
+| Product or service design | Designer, product, users, provider, operating environment, and requirements | A designed purpose is not subjective intention; requirements may be constraints |
+| Software or engineered system | System, subsystems, operators, service users, interfaces, invariants, and maintenance duties | System objectives, subsystem objectives, invariants, and maintenance obligations retain distinct types |
+| Research programme | Research question, epistemic target, evidence base, methods, deliverables, and publication context | A method is not automatically a goal; an epistemic target differs from a deliverable |
+| Multi-stage service process | Organization, service recipient, process stages, handoffs, outputs, and gates | A stage is not automatically a goal; local completion does not establish whole-process success |
+| Education or training | Learner outcomes, instructor responsibilities, curriculum objects, assessment, and institutional requirements | Learner-state goals, teaching functions, artifacts, and assessment constraints are not interchangeable |
+| Negotiation or shared undertaking | Multiple parties, individual goals, shared outcomes, commitments, and conflicting constraints | Similar wording does not prove shared authority; a shared goal may have multiple bearers |
+| Time-horizon comparison | Near-term and long-term aims held by the same person or system | Horizon is a descriptor unless separate satisfaction and reopening conditions warrant distinct slots |
+| Non-agent purpose | Artifact, process, or system with an assigned function or designed purpose | Purpose/function attribution does not imply consciousness or personal intent |
+
+These are coverage targets for adversarial fixtures, not a proposed closed taxonomy of all possible frames.
 
 ## 12. Required regression and qualification programme
 
