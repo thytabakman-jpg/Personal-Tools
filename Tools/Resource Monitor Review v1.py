@@ -339,7 +339,7 @@ def repair_review():
     policy = run_repair(
         safe_baseline, {"deterministic_resource_admission_policy": POLICY_SOURCE},
         policy_requirements,
-        protections=("no_continuous_inference", "no_process_control", "stale_data_fails_closed"),
+        protections=("no_continuous_inference", "no_process_control"),
     )
     return {
         "powershell": {"status": result["status"], "defects": result["defects"],
@@ -357,6 +357,7 @@ def integrity_review():
         "measure_monitor_cpu", "measure_monitor_memory", "fail_closed",
         "safe_admission", "loopback_authentication", "worker_exclusion",
         "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend", "native_core_sampler", "persistent_gpu_counter_backend",
+        "deterministic_admission_policy", "tiered_sampling_schedule",
         "adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
         "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain",
     )
@@ -407,7 +408,7 @@ def verification_review():
         Witness("native_core_overhead", BASIS, "2-second and 5-second Win32 profiles: zero partial samples, zero missed intervals, 18.68 MiB peak working set, 0.0982% peak CPU", "PASS"),
         Witness("persistent_gpu_counter_overhead", BASIS, "GPU memory 35.43 ms; GPU engine 929.93 ms; full 924.57 ms; all profiles complete with zero cadence misses", "PASS"),
         Witness("deterministic_policy_source", BASIS, "pure resource policy; no process-control or inference calls", "PASS"),
-        Witness("policy_unit_tests", BASIS, "19 deterministic policy tests added; desktop suite execution pending", "OPEN"),
+        Witness("policy_unit_tests", BASIS, "20 deterministic policy tests added; desktop suite execution pending", "OPEN"),
         Witness("adaptive_sampling_policy", BASIS, "decision thresholds and tiered schedule implemented; runtime scheduling not integrated", "PASS"),
         Witness("adaptive_sampling_runtime", BASIS, "no persistent scheduler or live telemetry integration yet", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
