@@ -686,7 +686,7 @@ The implementation is additive and now exists on the research branch.
 
 Public entry points are recover_goal_frame(frame), recover_goal_frame_configured(frame, mt_receipt), and to_multiobject_frozen_objects(frame). They live in the existing Tools/goal.py module. This is not a separate tool and does not change the legacy single-goal function signatures.
 
-The research branch contains the implementation and tests. Goal Specification 2.16 records the native contract. Core and ICC remain unchanged; main remains unchanged pending merge of PR #3.
+The merged main branch contains the implementation, regression tests, Goal Specification 2.16 and public CI workflow. PR #3 merged at commit 755c6409. Core and ICC remain unchanged.
 
 ## 14. Open decisions
 
@@ -751,7 +751,7 @@ The following source files define the current baseline and the boundaries of thi
 - [Goal regression tests](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tests/test_goal.py)
 - [GoalFrame regression tests](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tests/test_goal_frame.py)
 - [GoalFrame public CI workflow](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/.github/workflows/goal-frame-tests.yml)
-- [Goal Frame Cross-Domain Qualification v1.5](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Goal%20Frame%20Cross-Domain%20Qualification%20v1.5.md)
+- [Goal Frame Cross-Domain Qualification v1.6](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Goal%20Frame%20Cross-Domain%20Qualification%20v1.5.md)
 - [Raise the Ceiling Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Raise%20the%20Ceiling%20Specification.md)
 - [Architect Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Architect%20Specification.md)
 - [Multi-Object Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Multi-Object%20Specification.md)
