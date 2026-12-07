@@ -25,6 +25,10 @@ def make_frame(slots, candidates, spine_nodes=(), **kwargs):
                      frame_id="fixture-frame", version="1", **kwargs)
 
 
+def spine(slot_id, parent_id, node_candidate, *, evidence=("parent edge source",)):
+    return GoalSpineNode(slot_id, parent_id, node_candidate, tuple(evidence))
+
+
 def candidate(cid, goal=None, *, evidence=None, constraints=()):
     return GoalCandidate(
         cid,
@@ -159,6 +163,11 @@ class GoalFrameRecoveryTests(unittest.TestCase):
         self.assertEqual(result.goal_recovery_status, "NOT_REQUESTED")
         self.assertEqual(result.status, "NOT_REQUESTED")
 
+    def test_focal_slot_must_be_required(self):
+        with self.assertRaisesRegex(ValueError, "FOCAL_SLOT_MUST_BE_REQUIRED"):
+            recover_goal_frame(make_frame(
+                (slot("focal", focal=True, required=False),), ()))
+
     def test_frame_identity_and_version_are_required(self):
         malformed = GoalFrame((), (), frame_id="", version="1")
         with self.assertRaisesRegex(ValueError, "FRAME_ID_REQUIRED"):
@@ -237,8 +246,8 @@ class GoalSpineTopologyTests(unittest.TestCase):
         frame = make_frame(
             (slot("root-slot", focal=True, separation=()),),
             (GoalFrameCandidate("root-slot", root),),
-            (GoalSpineNode("root-slot", "root-slot", child),
-             GoalSpineNode("root-slot", "child", grandchild)),
+            (spine("root-slot", "root-slot", child),
+             spine("root-slot", "child", grandchild)),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -250,7 +259,7 @@ class GoalSpineTopologyTests(unittest.TestCase):
         frame = make_frame(
             (slot("root", separation=()),),
             (GoalFrameCandidate("root", candidate("root")),),
-            (GoalSpineNode("root", "missing", candidate("child")),),
+            (spine("root", "missing", candidate("child")),),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -262,7 +271,7 @@ class GoalSpineTopologyTests(unittest.TestCase):
             (slot("a"), slot("b")),
             (GoalFrameCandidate("a", candidate("a")),
              GoalFrameCandidate("b", candidate("b"))),
-            (GoalSpineNode("a", "b", candidate("a-child")),),
+            (spine("a", "b", candidate("a-child")),),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -274,8 +283,8 @@ class GoalSpineTopologyTests(unittest.TestCase):
             (slot("a"), slot("b")),
             (GoalFrameCandidate("a", candidate("a")),
              GoalFrameCandidate("b", candidate("b"))),
-            (GoalSpineNode("a", "b-node", candidate("a-child")),
-             GoalSpineNode("b", "b", candidate("b-node"))),
+            (spine("a", "b-node", candidate("a-child")),
+             spine("b", "b", candidate("b-node"))),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -286,8 +295,8 @@ class GoalSpineTopologyTests(unittest.TestCase):
         frame = make_frame(
             (slot("root", separation=()),),
             (GoalFrameCandidate("root", candidate("root")),),
-            (GoalSpineNode("root", "b", candidate("a")),
-             GoalSpineNode("root", "a", candidate("b"))),
+            (spine("root", "b", candidate("a")),
+             spine("root", "a", candidate("b"))),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -301,7 +310,7 @@ class GoalSpineTopologyTests(unittest.TestCase):
         frame = make_frame(
             (slot("root", separation=()),),
             (GoalFrameCandidate("root", candidate("root")),),
-            (GoalSpineNode("root", "root", invalid),),
+            (spine("root", "root", invalid),),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
@@ -312,7 +321,7 @@ class GoalSpineTopologyTests(unittest.TestCase):
         parent = "root"
         for index in range(1000):
             node_id = f"node-{index}"
-            nodes.append(GoalSpineNode("root", parent, candidate(node_id)))
+            nodes.append(spine("root", parent, candidate(node_id)))
             parent = node_id
         frame = make_frame(
             (slot("root", separation=()),),
@@ -324,10 +333,19 @@ class GoalSpineTopologyTests(unittest.TestCase):
         self.assertEqual(result.hierarchy_status, "TOPOLOGY_CLOSED_RELATIVE")
         self.assertEqual(len(result.spine_nodes), 1000)
 
+    def test_parent_edge_evidence_is_required(self):
+        frame = make_frame(
+            (slot("root", separation=()),),
+            (GoalFrameCandidate("root", candidate("root")),),
+            (GoalSpineNode("root", "root", candidate("child"), ()),),
+        )
+        with self.assertRaisesRegex(ValueError, "SPINE_PARENT_EVIDENCE_REQUIRED"):
+            recover_goal_frame(frame)
+
     def test_spine_cannot_close_when_root_is_open(self):
         frame = make_frame(
             (slot("root", separation=()),), (),
-            (GoalSpineNode("root", "root", candidate("child")),),
+            (spine("root", "root", candidate("child")),),
         )
         result = recover_goal_frame(frame)
         self.assertEqual(result.goal_recovery_status, "OPEN")
