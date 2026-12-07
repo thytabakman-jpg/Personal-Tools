@@ -72,7 +72,7 @@ class TestAuthorVoice(unittest.TestCase):
         conversational = voice_profile("CONVERSATIONAL")
         email = voice_profile("email")
         self.assertEqual(academic["profile_id"], "USER_AUTHORIAL_VOICE")
-        self.assertEqual(academic["profile_version"], "1.0")
+        self.assertEqual(academic["profile_version"], "1.1")
         self.assertEqual(academic["profile_status"], "PROVISIONAL")
         self.assertIn("central question or conceptual tension", " ".join(academic["explicit_preferences"]))
         self.assertIn("Assistant-generated drafts", " ".join(academic["sample_exclusions"]))
@@ -115,7 +115,7 @@ class TestAuthorVoice(unittest.TestCase):
         diagnostic = voice_diagnostics(text, genre="ACADEMIC")
         gates = ("voice_fidelity", "idea_progression", "register_fit", "claim_precision", "audience_fit")
         evidence = [
-            (gate, "PASS", "independent semantic review", diagnostic["candidate_sha256"], "1.0")
+            (gate, "PASS", "independent semantic review", diagnostic["candidate_sha256"], "1.1")
             for gate in gates
         ]
         result = assess_voice(text, semantic_evidence=evidence)
@@ -140,7 +140,7 @@ class TestAuthorVoice(unittest.TestCase):
         diagnostic = voice_diagnostics(text)
         base = ("voice_fidelity", "PASS", "review", diagnostic["candidate_sha256"], "1.0")
         stale_hash = (base[0], base[1], base[2], "0" * 64, base[4])
-        stale_profile = (base[0], base[1], base[2], base[3], "0.9")
+        stale_profile = (base[0], base[1], base[2], base[3], "1.0")
         for row in (stale_hash, stale_profile, ("unknown", *base[1:]), (base[0], "MAYBE", *base[2:]), ("voice_fidelity", "PASS", "review")):
             with self.subTest(row=row), self.assertRaises(ValueError):
                 assess_voice(text, semantic_evidence=[row])
