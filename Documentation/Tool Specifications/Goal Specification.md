@@ -1657,7 +1657,7 @@ Implementation correspondence:
 - Tests/test_goal_frame_domains.py: six source-backed domain frames; native Multi-Object provider execution; optional applicant/student goals; separate research/system goals; Architect spine review; Show Me the Math structural negative control; bounded RTC comparison; optional read-only ICC composition.
 - .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including all Goal/GoalFrame tests and the existing Multi-Object regression suite.
 
-The earlier implementation qualification passed 61 Goal/GoalFrame tests and 22 Multi-Object regression tests on Python 3.12 and 3.13 in run [47875134300](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47875134300). The subsequent six-domain source-backed qualification and optional native tool composition are recorded in §15. Run [47883610674](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47883610674) passed 70 Goal/GoalFrame tests and 22 Multi-Object regression tests on each Python version.
+The earlier implementation qualification passed 61 Goal/GoalFrame tests and 22 Multi-Object regression tests on Python 3.12 and 3.13 in run [47875134300](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47875134300). The subsequent six-domain source-backed qualification and optional native tool composition are recorded in §15. Run [47885110263](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47885110263) passed 70 Goal/GoalFrame tests and 22 Multi-Object regression tests on each Python version.
 
 The six bounded source-backed domain packets and optional native tool composition now pass the declared tests. Full natural-language candidate generation, autonomous split/merge adjudication, semantic rule truth, global source completeness, full hierarchical sufficiency, independent mathematical proof, alignment truth, global RTC maximality and configured cross-repository geometry remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
 
@@ -1706,7 +1706,7 @@ Every source object appears in the union of joint-route finding support. The rel
 
 ### 15.5 Repository verification
 
-The source-backed domain suite is Tests/test_goal_frame_domains.py. The public Goal Frame Regression workflow runs all files matching test_goal*.py and the existing Multi-Object regression suite on Python 3.12 and 3.13. Run 47883610674 passed on both versions: 70 Goal/GoalFrame tests and 22 Multi-Object tests on each.
+The source-backed domain suite is Tests/test_goal_frame_domains.py. The public Goal Frame Regression workflow runs all files matching test_goal*.py and the existing Multi-Object regression suite on Python 3.12 and 3.13. Run 47885110263 passed on both versions: 70 Goal/GoalFrame tests and 22 Multi-Object tests on each.
 
 ### 15.6 Remaining limits
 
