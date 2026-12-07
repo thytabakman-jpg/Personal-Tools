@@ -686,7 +686,7 @@ The implementation is additive and now exists on the research branch.
 
 Public entry points are recover_goal_frame(frame), recover_goal_frame_configured(frame, mt_receipt), and to_multiobject_frozen_objects(frame). They live in the existing Tools/goal.py module. This is not a separate tool and does not change the legacy single-goal function signatures.
 
-The research branch contains the implementation and tests. Goal Specification 2.13 records the native contract. Core, ICC and the main branch remain unchanged pending CI and merge.
+The research branch contains the implementation and tests. Goal Specification 2.16 records the native contract. Core and ICC remain unchanged; main remains unchanged pending merge of PR #3.
 
 ## 14. Open decisions
 
@@ -733,7 +733,7 @@ The bounded GoalFrame implementation and its repository regression tests are com
 | Multi-Object | Specification, implementation and tests inspected; no native provider run for a real GoalFrame |
 | Independent reference-model checks | 122/122 bounded synthetic assertions passed |
 | Isolated local Python harness | 60/60 unit-level Goal/GoalFrame cases passed; reconstituted Goal contract and FrozenObject structural stand-in |
-| Repository CI | Run 47874545114 passed on Python 3.12 and 3.13; 61 Goal/GoalFrame and 22 Multi-Object tests passed on each |
+| Repository CI | Run 47875134300 passed on Python 3.12 and 3.13; 61 Goal/GoalFrame and 22 Multi-Object tests passed on each |
 | Pull request | PR #3 open, targeting main |
 | Core or ICC | Unchanged |
 | Main branch | Unchanged |
