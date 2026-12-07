@@ -10,6 +10,9 @@ on:
       - "Core/core.py"
       - "Tests/test_goal.py"
       - "Tests/test_goal_frame.py"
+      - "Documentation/Tool Specifications/Goal Specification.md"
+      - "Documentation/Goal Reconceptualization Candidate v*.md"
+      - "Documentation/Goal Frame Cross-Domain Qualification v*.md"
       - ".github/workflows/goal-frame-tests.yml"
   pull_request:
     paths:
@@ -18,6 +21,9 @@ on:
       - "Core/core.py"
       - "Tests/test_goal.py"
       - "Tests/test_goal_frame.py"
+      - "Documentation/Tool Specifications/Goal Specification.md"
+      - "Documentation/Goal Reconceptualization Candidate v*.md"
+      - "Documentation/Goal Frame Cross-Domain Qualification v*.md"
       - ".github/workflows/goal-frame-tests.yml"
   workflow_dispatch:
 
