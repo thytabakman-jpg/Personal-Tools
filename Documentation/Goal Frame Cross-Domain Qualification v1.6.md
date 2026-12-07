@@ -78,7 +78,7 @@ The independent reference model exercised 32 typed-position fixtures:
 | Cross-domain composite | 1 | Mixed goal-and-gate statement requiring decomposition |
 | **Total** | **32** | |
 
-The full fixture list and expected dispositions are recorded in Candidate v1.3 §11.1.
+The full fixture list and expected dispositions are recorded in Candidate v1.7 §11.1.
 
 Every INDEPENDENT_SLOT fixture assumes evidence of a distinct governing question, satisfaction condition and relevant authority/lifecycle boundary. The label is not assigned from object type or bearer identity alone.
 
