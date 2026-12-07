@@ -91,3 +91,14 @@ The PowerShell probe also exposes a persistent .NET PerformanceCounter backend. 
 ## 10. Evaluation boundary
 
 The native core sampler is not yet the complete resource monitor: it does not collect disk throughput or GPU engine utilization. Those metrics remain candidates for slower-tier sampling. The test compares collection overhead and reliability, not inference performance or project throughput. A successful probe does not authorize a persistent supervisor or production integration.
+
+
+## 11. Native core measurements
+
+The Desktop comparison run completed 290 regression tests with zero failures. The Python Win32 core sampler completed 30-second runs at two- and five-second start-to-start intervals with zero partial samples and zero missed intervals. At two seconds it averaged 11.712 ms per sample, peaked at 26.386 ms, used 18.672 MiB peak working set, and averaged 0.0521% CPU (0.0982% peak). At five seconds it averaged 40.529 ms per sample, peaked at 185.403 ms, used 18.68 MiB peak working set, and averaged 0.0128% CPU.
+
+The persistent .NET PerformanceCounter core profile averaged 44.03 ms per sample and used 92.23 MiB peak working set, but required 6.138 seconds to initialise. The original Get-Counter core profile averaged 1,205.5 ms per sample. These are observed profile measurements, not a controlled system-wide productivity experiment.
+
+## 12. Remaining GPU tier
+
+The next evaluation measures persistent .NET GPU Adapter Memory and GPU Engine counter handles separately and together. The intended architecture is a low-overhead native CPU/RAM/process fast path plus slower GPU telemetry, subject to complete counters, bounded startup cost, and verified recovery. No model inference is admitted by this experiment.
