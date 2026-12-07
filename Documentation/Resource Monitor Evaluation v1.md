@@ -57,6 +57,16 @@ These are sequential 30-second windows on an active desktop, not a controlled ca
 
 The provisional direction is a tiered monitor: cheap core telemetry at a moderate cadence, GPU-engine enumeration less frequently or when inference is active, and no AI inference for resource monitoring. The PowerShell process itself retains roughly 86–90 MiB, so a native Python/Win32 sampler is the next comparison candidate. The provisional Raise the Ceiling envelope is explicitly an engineering test threshold, not a user-approved production limit.
 
+## 6C. Native tool adjudication and next implementation
+
+The native tool pass used the measured profile vectors in Raise the Ceiling. Against the explicitly provisional engineering envelope (2 metrics, six samples per 30 seconds, mean CPU at or below 2%, peak working set at or below 100 MiB, and mean collection at or below 2,000 ms), the Pareto frontier was Core, CoreDisk, CoreGpuMemory and Full. CoreGpuEngine was dominated by CoreGpuMemory on the supplied vector. The envelope is a test frame, not a user-approved production policy.
+
+GOAL recovered the governing outcome. Its progress remains OPEN because adaptive policy qualification and demonstrated workload gain are incomplete; existing-job performance preservation is also unverified. Architect resolved the proposed ownership declarations but left route admissibility OPEN. Root Cause retained the RAM deferral and GPU-engine cost explanations as hypotheses rather than causal findings. Repair accepted the corrected fixed-cadence/profile candidate within its declared checks. Integrity and Verify remain OPEN for persistent control, recovery and productivity evidence. Project Manager identifies a native Python/Win32 sampler comparison as the next ready task.
+
+## 6D. Next candidate
+
+Build a dependency-free Python/Win32 core sampler using GlobalMemoryStatusEx, GetSystemTimes and current-process APIs. Compare it with the PowerShell Core profile for working set, CPU, sample latency and start-to-start cadence. Keep GPU-engine enumeration on a slower or on-demand path unless a separate native PDH adapter demonstrates a lower cost. Do not install a persistent supervisor or integrate production from these measurements alone.
+
 ## 7. Decision gates
 
 - Prefer the slowest sampling cadence that provides timely enough resource-state detection.
