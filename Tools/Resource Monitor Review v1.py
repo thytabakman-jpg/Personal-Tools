@@ -1,4 +1,4 @@
-"""Run native Personal Tools analysis against the isolated resource-monitor probe."""
+"""Run native Personal Tools analysis against measured resource-monitor profiles."""
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 import json
@@ -40,8 +40,8 @@ CONSTRAINTS = (
 )
 EVIDENCE = (
     "User requested AI self-monitoring of resource consumption",
-    "Desktop qualification report: available RAM remained below the 4096 MiB launch threshold",
-    "Two successful read-only desktop monitor measurement runs",
+    "Two desktop PowerShell overhead runs completed with 290 regression tests passing",
+    "Five metric-profile cost attribution completed at a corrected five-second cadence",
 )
 
 def goal_review():
@@ -54,8 +54,10 @@ def goal_review():
         outcomes=("monitor_overhead_measured", "adaptive_policy_qualified", "workload_gain_demonstrated"),
         constraints=("existing_jobs_preserved", "monitoring_uses_no_inference",
                      "queue_authority_preserved", "no_unowned_process_termination"),
-        intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed"),
-        witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed"),
+        intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
+                       "fixed_cadence_qualified", "metric_cost_attribution_completed"),
+        witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
+                   "fixed_cadence_qualified", "metric_cost_attribution_completed"),
         claims_complete=False,
     )
     return {"recovery": recovered, "progress": progress}
@@ -76,10 +78,11 @@ def architect_review():
                     for k, v in owners.items()),
     )
     required = ("observe_system", "measure_monitor_self", "deterministic_admission",
-                "no_inference_for_monitoring", "preserve_existing_jobs", "durable_observations")
+                "no_inference_for_monitoring", "preserve_existing_jobs", "durable_observations",
+                "adaptive_sampling")
     routes = (
-        RouteReview("adaptive_os_monitor", BASIS, required, None, None,
-                    (None, None, None), "Candidate; telemetry measured, but fixed cadence and persistent recovery not qualified"),
+        RouteReview("tiered_os_monitor", BASIS, required, None, None,
+                    (None, None, None), "Measured probe supports tiered sampling; persistent controller and productivity not qualified"),
         RouteReview("continuous_llm_monitor", BASIS, required, None, False,
                     (None, None, None), "Uses model inference to monitor resources; violates no-inference monitoring constraint"),
         RouteReview("fixed_scheduled_snapshot", BASIS,
@@ -87,7 +90,7 @@ def architect_review():
                     True, True, (0, 0, 1), "Simple snapshots; lacks self-accounting, durable history and adaptive control"),
     )
     route = audit_route_complexity(basis=BASIS, required=required,
-                                   chosen="adaptive_os_monitor", routes=routes)
+                                   chosen="tiered_os_monitor", routes=routes)
     dependencies = {
         "os_telemetry": (),
         "resource_policy": ("os_telemetry",),
@@ -127,53 +130,65 @@ def root_cause_review():
         observations=launch_observations, hypotheses=launch_hypotheses, coverage=None,
     )
     monitor_observations = {
-        "all_counter_profiles_complete": True,
-        "monitor_peak_cpu_at_or_below_3_pct": True,
-        "monitor_working_set_over_80_mib": True,
-        "sample_collection_over_1500_ms": True,
-        "system_load_varied_across_windows": True,
+        "all_five_profiles_complete": True,
+        "all_five_profiles_zero_partial_samples": True,
+        "all_five_profiles_zero_cadence_misses": True,
+        "all_five_profiles_start_spacing_within_30ms_of_5000": True,
+        "core_mean_sample_ms": 1205.5,
+        "gpu_engine_mean_sample_ms": 1695.02,
+        "full_mean_sample_ms": 1816.1,
+        "gpu_engine_incremental_ms_over_core": 489.52,
+        "gpu_engine_mean_cpu_pct": 1.6,
+        "monitor_peak_working_set_mib_max": 90.18,
         "model_server_present": False,
     }
     monitor_hypotheses = (
-        {"id": "sample_collection_cost_is_nontrivial", "predictions": dict(monitor_observations),
+        {"id": "gpu_engine_counter_adds_material_sample_cost", "predictions": dict(monitor_observations),
          "causal": None, "root": None},
-        {"id": "monitor_memory_is_below_80_mib", "predictions": {
-            **monitor_observations, "monitor_working_set_over_80_mib": False},
+        {"id": "core_sampler_under_500ms", "predictions": {
+            **monitor_observations, "core_mean_sample_ms": 400.0},
          "causal": None, "root": None},
-        {"id": "monitor_cpu_is_above_3_pct", "predictions": {
-            **monitor_observations, "monitor_peak_cpu_at_or_below_3_pct": False},
+        {"id": "monitor_peak_memory_under_80mib", "predictions": {
+            **monitor_observations, "monitor_peak_working_set_mib_max": 70.0},
          "causal": None, "root": None},
     )
     monitor = run_root_cause(
-        failure="Read-only PowerShell telemetry collection has a measurable per-sample duration and memory footprint",
-        contrast="Collection cost versus polling interval",
-        recurrence="Two independent 30/15/5-second profile runs",
-        root_criterion="Identify the metric or runtime component responsible for collection cost",
+        failure="Resource-monitor collection latency and memory overhead",
+        contrast="Core, disk, shared GPU memory, GPU engine and full metric profiles",
+        recurrence="One five-profile desktop cost-attribution run with six samples per profile",
+        root_criterion="Identify whether GPU-engine enumeration is the dominant incremental collection cost",
         observations=monitor_observations, hypotheses=monitor_hypotheses, coverage=None,
     )
-    return {"launch_deferral": launch, "monitor_overhead": monitor}
+    return {"launch_deferral": launch, "monitor_metric_cost": monitor}
 
 def ceiling_review():
     frame = ComparisonBasis(
-        "resource monitor sampling cadence", "two desktop measurement runs",
-        "same Windows performance counter set", "same desktop runner",
-        "no inference and no process control", 
-        "60-second profile windows; previous probe used post-sample sleep so actual cadence requires retest",
+        "resource monitor metric profiles", "desktop cost attribution run 47734069313",
+        "same Windows performance-counter host and 30-second profile windows",
+        "same self-hosted desktop runner", "no model inference and no process control",
+        "vector: metric count, samples per 30s, negative CPU basis points, negative peak MiB, negative mean sample ms; provisional envelope 2 metrics, 6 samples, 2% CPU, 100 MiB, 2000 ms",
     )
     protections = ("no_monitor_inference", "no_unowned_process_control")
     candidates = (
-        {"id": "adaptive_os_monitor", "frame": frame, "objectives": None,
+        {"id": "Core", "frame": frame, "objectives": (2, 6, 0, -87, -1206),
          "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "core_only_native_monitor", "frame": frame, "objectives": None,
+        {"id": "CoreDisk", "frame": frame, "objectives": (3, 6, 0, -89, -1107),
          "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "tiered_gpu_sampling", "frame": frame, "objectives": None,
+        {"id": "CoreGpuMemory", "frame": frame, "objectives": (3, 6, -20, -88, -1183),
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "CoreGpuEngine", "frame": frame, "objectives": (3, 6, -160, -90, -1695),
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "Full", "frame": frame, "objectives": (5, 6, -140, -90, -1816),
          "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
     )
-    return run_raise_the_ceiling(
-        frame=frame, baseline=(0, 0, 0), protections=protections,
+    result = run_raise_the_ceiling(
+        frame=frame, baseline=(2, 6, -200, -100, -2000), protections=protections,
         candidates=candidates,
         continuation_admission={c["id"]: True for c in candidates},
     )
+    result["baseline_scope"] = "PROVISIONAL_ENGINEERING_ENVELOPE_NOT_USER_APPROVED"
+    result["measurement_scope"] = "ONE_30_SECOND_PROFILE_PER_METRIC_SET; SYSTEM_LOAD_NOT_CONTROLLED"
+    return result
 
 def repair_review():
     safe_baseline = "while ($true) { Write-Output resource-sample; Start-Sleep -Seconds 1 }"
@@ -216,9 +231,9 @@ def integrity_review():
          "covers": ("observe_cpu", "observe_memory", "observe_disk", "observe_gpu",
                     "observe_workers", "measure_monitor_cpu", "measure_monitor_memory", "fail_closed"),
          "terminal_valid": True},
-        {"id": "fixed_cadence_and_metric_cost_retest",
+        {"id": "fixed_cadence_and_metric_cost_profiles",
          "covers": ("fixed_start_to_start_cadence", "metric_cost_attribution"),
-         "terminal_valid": None},
+         "terminal_valid": True},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
                     "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain"),
@@ -234,13 +249,14 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "sampling_cadence_accuracy", "adaptive_sampling_policy", "persistent_recovery",
-                "measured_workload_gain")
+                "sampling_cadence_accuracy", "metric_cost_attribution", "adaptive_sampling_policy",
+                "persistent_recovery", "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
         Witness("native_tool_review", BASIS, "native Personal Tools review execution", "PASS"),
         Witness("desktop_overhead_measurement", BASIS, "two successful read-only desktop probe runs; zero partial samples", "PASS"),
-        Witness("sampling_cadence_accuracy", BASIS, "fixed start-to-start correction added; retest pending", "OPEN"),
+        Witness("sampling_cadence_accuracy", BASIS, "six samples per 30 seconds; 5-second start spacing; zero missed intervals", "PASS"),
+        Witness("metric_cost_attribution", BASIS, "five counter profiles completed with zero partial samples", "PASS"),
         Witness("adaptive_sampling_policy", BASIS, "adaptive controller not implemented", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
         Witness("measured_workload_gain", BASIS, "no matched inference-on/off workload trial", "OPEN"),
@@ -252,9 +268,10 @@ def project_manager_review():
         Work("candidate_source", (), "DONE", evidence="pinned isolated review candidate"),
         Work("native_tool_review", ("candidate_source",), "DONE", evidence="ICC executed eight native tools"),
         Work("desktop_overhead_measurement", ("native_tool_review",), "DONE", evidence="two successful desktop probe runs"),
-        Work("sampling_cadence_retest", ("desktop_overhead_measurement",), "OPEN"),
-        Work("metric_cost_attribution", ("sampling_cadence_retest",), "OPEN"),
-        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution"), "OPEN"),
+        Work("sampling_cadence_retest", ("desktop_overhead_measurement",), "DONE", evidence="fixed 5-second start spacing and zero missed intervals"),
+        Work("metric_cost_attribution", ("sampling_cadence_retest",), "DONE", evidence="five complete metric profiles"),
+        Work("native_api_sampler_comparison", ("metric_cost_attribution",), "OPEN"),
+        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution", "native_api_sampler_comparison"), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
         Work("matched_productivity_comparison", ("local_ai_live_admission",), "OPEN"),
