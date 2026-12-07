@@ -45,6 +45,7 @@ EVIDENCE = (
     "Two desktop PowerShell overhead runs completed with 290 regression tests passing",
     "Five metric-profile cost attribution completed at a corrected five-second cadence",
     "Native Win32 core sampler created using only Python standard-library ctypes",
+    "Native Win32 sampler measured at 11.712 ms mean per 2-second sample with 18.68 MiB working set and zero partial or missed samples",
 )
 
 def goal_review():
@@ -59,10 +60,11 @@ def goal_review():
                      "queue_authority_preserved", "no_unowned_process_termination"),
         intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                        "fixed_cadence_qualified", "metric_cost_attribution_completed",
-                       "native_core_source_created"),
+                       "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured"),
         witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                    "fixed_cadence_qualified", "metric_cost_attribution_completed",
-                   "native_core_source_created", "monitor_overhead_measured", "monitoring_uses_no_inference",
+                   "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured",
+                   "monitor_overhead_measured", "monitoring_uses_no_inference",
                    "queue_authority_preserved", "no_unowned_process_termination"),
         claims_complete=False,
     )
@@ -138,66 +140,79 @@ def root_cause_review():
         observations=launch_observations, hypotheses=launch_hypotheses, coverage=None,
     )
     monitor_observations = {
-        "all_five_profiles_complete": True,
-        "all_five_profiles_zero_partial_samples": True,
-        "all_five_profiles_zero_cadence_misses": True,
-        "all_five_profiles_start_spacing_within_30ms_of_5000": True,
-        "core_mean_sample_ms": 1205.5,
-        "gpu_engine_mean_sample_ms": 1695.02,
-        "full_mean_sample_ms": 1816.1,
-        "gpu_engine_incremental_ms_over_core": 489.52,
-        "gpu_engine_mean_cpu_pct": 1.6,
-        "monitor_peak_working_set_mib_max": 90.18,
-        "model_server_present": False,
+        "get_counter_core_mean_sample_ms": 1205.5,
+        "get_counter_full_mean_sample_ms": 1816.1,
+        "persistent_dotnet_core_mean_sample_ms": 44.03,
+        "persistent_dotnet_core_initialization_ms": 6137.61,
+        "python_win32_core_2s_mean_sample_ms": 11.712,
+        "python_win32_core_2s_max_sample_ms": 26.386,
+        "python_win32_core_5s_mean_sample_ms": 40.529,
+        "python_win32_core_5s_max_sample_ms": 185.403,
+        "python_win32_peak_cpu_pct": 0.0982,
+        "python_win32_peak_working_set_mib": 18.68,
+        "python_win32_partial_samples": 0,
+        "python_win32_cadence_misses": 0,
+        "python_win32_2s_samples": 15,
+        "python_win32_5s_samples": 6,
+        "model_server_samples": 0,
     }
     monitor_hypotheses = (
-        {"id": "gpu_engine_counter_adds_material_sample_cost", "predictions": dict(monitor_observations),
+        {"id": "get_counter_path_is_high_latency", "predictions": dict(monitor_observations),
+         "causal": True, "root": True},
+        {"id": "native_core_is_not_sub_50ms", "predictions": {
+            **monitor_observations, "python_win32_core_2s_mean_sample_ms": 500.0},
          "causal": None, "root": None},
-        {"id": "core_sampler_under_500ms", "predictions": {
-            **monitor_observations, "core_mean_sample_ms": 400.0},
-         "causal": None, "root": None},
-        {"id": "monitor_peak_memory_under_80mib", "predictions": {
-            **monitor_observations, "monitor_peak_working_set_mib_max": 70.0},
+        {"id": "native_core_memory_exceeds_32mib", "predictions": {
+            **monitor_observations, "python_win32_peak_working_set_mib": 64.0},
          "causal": None, "root": None},
     )
     monitor = run_root_cause(
-        failure="Resource-monitor collection latency and memory overhead",
-        contrast="Core, disk, shared GPU memory, GPU engine and full metric profiles",
-        recurrence="One five-profile desktop cost-attribution run with six samples per profile",
-        root_criterion="Identify whether GPU-engine enumeration is the dominant incremental collection cost",
+        failure="The original PowerShell resource-monitor core sample required about 1.2 seconds",
+        contrast="Equivalent CPU/RAM observation through Get-Counter, retained .NET counters and direct Win32 APIs",
+        recurrence="Two PowerShell overhead runs, one five-profile attribution run and one native backend comparison",
+        root_criterion="Identify the measured collection path responsible for the high per-sample latency",
         observations=monitor_observations, hypotheses=monitor_hypotheses, coverage=None,
     )
     return {"launch_deferral": launch, "monitor_metric_cost": monitor}
 
 def ceiling_review():
     frame = ComparisonBasis(
-        "resource monitor metric profiles", "desktop cost attribution run 47734069313",
-        "same Windows performance-counter host and 30-second profile windows",
-        "same self-hosted desktop runner", "no model inference and no process control",
-        "vector: metric count, samples per 30s, negative CPU basis points, negative peak MiB, negative mean sample ms; provisional envelope 2 metrics, 6 samples, 2% CPU, 100 MiB, 2000 ms",
+        "core resource sampling backend", "desktop comparison run 47735548245",
+        "same Windows x64 desktop; 30-second CPU/RAM profiles",
+        "same self-hosted Desktop runner; all probes BelowNormal",
+        "no model load, inference, process termination or queue mutation",
+        "vector: samples per 30 seconds and integer reciprocal mean sample latency; CPU and memory are explicit safety protections",
     )
-    protections = ("no_monitor_inference", "no_unowned_process_control")
+    protections = (
+        "no_monitor_inference", "no_unowned_process_control",
+        "monitor_cpu_below_0_1_pct", "working_set_below_32_mib",
+        "zero_partial_samples", "zero_cadence_misses", "max_sample_below_200ms",
+    )
+    safe = {
+        "no_monitor_inference": True,
+        "no_unowned_process_control": True,
+        "monitor_cpu_below_0_1_pct": True,
+        "working_set_below_32_mib": True,
+        "zero_partial_samples": True,
+        "zero_cadence_misses": True,
+        "max_sample_below_200ms": True,
+    }
     candidates = (
-        {"id": "Core", "frame": frame, "objectives": (2, 6, 0, -87, -1206),
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "CoreDisk", "frame": frame, "objectives": (3, 6, 0, -89, -1107),
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "CoreGpuMemory", "frame": frame, "objectives": (3, 6, -20, -88, -1183),
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "CoreGpuEngine", "frame": frame, "objectives": (3, 6, -160, -90, -1695),
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "Full", "frame": frame, "objectives": (5, 6, -140, -90, -1816),
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
-        {"id": "python_win32_native_core", "frame": frame, "objectives": None,
-         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "python_win32_2s", "frame": frame, "objectives": (15, 85382),
+         "protection": dict(safe)},
+        {"id": "python_win32_5s", "frame": frame, "objectives": (6, 24673),
+         "protection": dict(safe)},
+        {"id": "persistent_dotnet_5s", "frame": frame, "objectives": (6, 22711),
+         "protection": {**safe, "working_set_below_32_mib": False}},
     )
     result = run_raise_the_ceiling(
-        frame=frame, baseline=(2, 6, -200, -100, -2000), protections=protections,
+        frame=frame, baseline=(6, 829), protections=protections,
         candidates=candidates,
         continuation_admission={c["id"]: True for c in candidates},
     )
-    result["baseline_scope"] = "PROVISIONAL_ENGINEERING_ENVELOPE_NOT_USER_APPROVED"
-    result["measurement_scope"] = "ONE_30_SECOND_PROFILE_PER_METRIC_SET; SYSTEM_LOAD_NOT_CONTROLLED"
+    result["baseline_scope"] = "MEASURED_GET_COUNTER_CORE_BASELINE"
+    result["measurement_scope"] = "30_SECOND_WINDOWS; SYSTEM_LOAD_NOT_CONTROLLED; RECIPROCAL_LATENCY_SCORE"
+    result["persistent_dotnet_startup_ms"] = 6137.61
     return result
 
 def repair_review():
@@ -249,7 +264,7 @@ def integrity_review():
         "observe_cpu", "observe_memory", "observe_disk", "observe_gpu", "observe_workers",
         "measure_monitor_cpu", "measure_monitor_memory", "fail_closed",
         "safe_admission", "loopback_authentication", "worker_exclusion",
-        "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend", "native_core_sampler",
+        "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend", "native_core_sampler", "persistent_gpu_counter_backend",
         "adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
         "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain",
     )
@@ -266,6 +281,9 @@ def integrity_review():
          "terminal_valid": True},
         {"id": "python_win32_native_core_evaluation",
          "covers": ("native_core_sampler",),
+         "terminal_valid": True},
+        {"id": "persistent_gpu_counter_evaluation",
+         "covers": ("persistent_gpu_counter_backend",),
          "terminal_valid": None},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
@@ -282,7 +300,7 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "adaptive_sampling_policy",
+                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "persistent_gpu_counter_overhead", "adaptive_sampling_policy",
                 "persistent_recovery", "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
@@ -291,7 +309,8 @@ def verification_review():
         Witness("sampling_cadence_accuracy", BASIS, "six samples per 30 seconds; 5-second start spacing; zero missed intervals", "PASS"),
         Witness("metric_cost_attribution", BASIS, "five counter profiles completed with zero partial samples", "PASS"),
         Witness("native_core_source_review", BASIS, "Python ctypes Win32 sampler source created; no third-party imports", "PASS"),
-        Witness("native_core_overhead", BASIS, "native Win32 desktop measurement pending", "OPEN"),
+        Witness("native_core_overhead", BASIS, "2-second and 5-second Win32 profiles: zero partial samples, zero missed intervals, 18.68 MiB peak working set, 0.0982% peak CPU", "PASS"),
+        Witness("persistent_gpu_counter_overhead", BASIS, "persistent GPU counter profiles not yet measured", "OPEN"),
         Witness("adaptive_sampling_policy", BASIS, "adaptive controller not implemented", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
         Witness("measured_workload_gain", BASIS, "no matched inference-on/off workload trial", "OPEN"),
@@ -306,8 +325,9 @@ def project_manager_review():
         Work("sampling_cadence_retest", ("desktop_overhead_measurement",), "DONE", evidence="fixed 5-second start spacing and zero missed intervals"),
         Work("metric_cost_attribution", ("sampling_cadence_retest",), "DONE", evidence="five complete metric profiles"),
         Work("native_core_source", ("metric_cost_attribution",), "DONE", evidence="Win32 ctypes implementation created with no third-party dependencies"),
-        Work("native_api_sampler_comparison", ("native_core_source",), "OPEN"),
-        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution", "native_api_sampler_comparison"), "OPEN"),
+        Work("native_api_sampler_comparison", ("native_core_source",), "DONE", evidence="Win32 core: 11.712 ms mean at 2-second cadence; zero partials or missed intervals"),
+        Work("persistent_gpu_counter_evaluation", ("native_api_sampler_comparison",), "OPEN"),
+        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution", "native_api_sampler_comparison", "persistent_gpu_counter_evaluation"), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
         Work("matched_productivity_comparison", ("local_ai_live_admission",), "OPEN"),
