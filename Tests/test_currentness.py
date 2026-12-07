@@ -29,3 +29,12 @@ class TestCurrentness(unittest.TestCase):
         from Tools.currentness import assess_dependencies
         with self.assertRaises(ValueError):
             assess_dependencies({'consumer':{'id':self.a}}, {'wrong':self.b})
+
+    def test_malformed_disposition_flags_fail_open(self):
+        for key in ('preserved','patchable','superseded'):
+            for value in (0, 1, 'true', [], {}):
+                with self.subTest(key=key,value=value):
+                    self.assertEqual(assess(self.a,self.a,**{key:value})['status'],'OPEN')
+        self.assertEqual(assess(self.a,self.a,superseded=None)['status'],'OPEN')
+        self.assertEqual(assess(self.a,self.a,preserved=None,patchable=None)['status'],'CURRENT')
+        self.assertEqual(assess(self.a,self.b,superseded=True)['status'],'SUPERSEDED')

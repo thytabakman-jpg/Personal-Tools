@@ -17,6 +17,8 @@ Finite declared inputs; evidence and semantics supplied by admitted host provide
 ## 5. Mathematical model
 Compare identity first. Incomplete or mismatching identity is OPEN. With no delta, CURRENT requires exact generation and content agreement. Admitted supersession, failed preservation or supported patchability yield SUPERSEDED, REPLACE or PATCH respectively.
 
+Disposition flags are typed: superseded must be a boolean; preserved and patchable must be booleans or None (unknown). Malformed flags result in OPEN rather than a positive classification, even when the two bases agree. This bounded check does not establish the truth of supplied flags.
+
 Delta and dependent inventories are explicit collections of nonblank strings; scalar text or bytes are rejected before classification, preserving multicharacter IDs and change descriptions.
 
 ### Declared dependency currentness

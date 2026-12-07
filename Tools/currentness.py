@@ -18,7 +18,9 @@ def assess(built, latest, *, delta=(), preserved=None, patchable=None, supersede
     if any(not isinstance(x,str) or not x.strip() for x in changes+dependents):
         raise ValueError('invalid delta or dependent inventory')
     ready=all(isinstance(x,str) and x.strip() for b in (built,latest) for x in (b.identity,b.generation,b.content,b.evidence))
-    if not ready or built.identity!=latest.identity:
+    flags_valid=(type(superseded) is bool and
+                 all(x is None or type(x) is bool for x in (preserved,patchable)))
+    if not ready or not flags_valid or built.identity!=latest.identity:
         status='OPEN'
     elif superseded is True:
         status='SUPERSEDED'
