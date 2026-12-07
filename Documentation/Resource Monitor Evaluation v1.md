@@ -36,6 +36,27 @@ On the existing self-hosted Windows Desktop runner, with process priority reduce
 
 Run the full existing Personal Tools test suite. Parse the PowerShell AST before execution. Do not load any model or alter existing jobs.
 
+
+## 6A. Measured metric-profile attribution
+
+The corrected probe was run on the Desktop runner at a true five-second start-to-start cadence, six samples per 30-second profile. All five profiles had zero partial samples and zero cadence misses.
+
+| Profile | Metrics | Mean collection | Mean CPU | Peak working set |
+|---|---:|---:|---:|---:|
+| Core | 2 | 1,205.50 ms | 0.0% | 86.23 MiB |
+| CoreDisk | 3 | 1,107.24 ms | 0.0% | 88.36 MiB |
+| CoreGpuMemory | 3 | 1,183.16 ms | 0.2% | 87.19 MiB |
+| CoreGpuEngine | 3 | 1,695.02 ms | 1.6% | 89.91 MiB |
+| Full | 5 | 1,816.10 ms | 1.4% | 90.18 MiB |
+
+All profiles achieved approximately 5,000 ms start spacing. The GPU Engine profile added about 490 ms per collection compared with Core and showed higher monitor CPU use. Disk and shared GPU-memory collection added little in this run. Full collection took about 610 ms longer than Core.
+
+These are sequential 30-second windows on an active desktop, not a controlled causal experiment. System CPU, GPU and available RAM changed between profiles. The per-process monitor measurements are useful; system-wide changes cannot be attributed to the probe. No llama-server process was present and no model was loaded.
+
+## 6B. Architectural implication
+
+The provisional direction is a tiered monitor: cheap core telemetry at a moderate cadence, GPU-engine enumeration less frequently or when inference is active, and no AI inference for resource monitoring. The PowerShell process itself retains roughly 86–90 MiB, so a native Python/Win32 sampler is the next comparison candidate. The provisional Raise the Ceiling envelope is explicitly an engineering test threshold, not a user-approved production limit.
+
 ## 7. Decision gates
 
 - Prefer the slowest sampling cadence that provides timely enough resource-state detection.
