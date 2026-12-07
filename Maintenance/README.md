@@ -1,10 +1,40 @@
-# GitHub Maintenance
-Version: 1 | Host-side operational adapter, not a reasoning tool or portable runtime dependency.
+# Repository Maintenance
 
-## Job and authority
+Version: 1.1 | Host-side utilities, separate from the portable reasoning runtime.
+
+## Local YAML Inventory
+
+[Specification](YAML%20Inventory%20Specification.md) · [Implementation](yaml_inventory.py) · [Tests](test_yaml_inventory.py)
+
+Create a read-only inventory of YAML/YML files, literal responsibility metadata, path-reference candidates and dynamic YAML-loader signals. This is the first step in the legacy Reaserch YAML responsibility and consolidation project.
+
+The scanner:
+- uses Python 3.10+ standard library only;
+- reads a local checkout and uses Git metadata when available;
+- performs no network access and does not call GitHub Actions;
+- does not parse or execute YAML, or modify the scanned repository;
+- writes versioned CSV, JSON and Markdown reports plus an independent per-file work queue outside the target repository;
+- gives every file a stable work-item ID and separate UNASSESSED / NOT_STARTED progress states;
+- labels inferred categories and dependency matches as candidates, never verified authority or active use.
+
+Windows command:
+
+~~~powershell
+py -3 "C:\path\to\Personal-Tools\Maintenance\yaml_inventory.py" --repo "C:\path\to\Reaserch" --output-dir "$env:USERPROFILE\Documents\Reaserch YAML Inventory" --expected-count 725
+~~~
+
+The expected count compares tracked paths with the captured 725-file Reaserch main baseline. Local commit and tree identity are included in the output.
+
+## GitHub Maintenance
+
+[Implementation](github_maintenance.py) and [focused tests](test_github_maintenance.py).
+
+### Job and authority
+
 Remove redundant branches and prevent recurrence without discarding unique work, bypassing protections, or spending private runner allowance. GitHub owns automatic merged-head deletion; the host owns live evidence, explicit authorization and choice of execution route; the adapter classifies evidence and renders a bounded workflow; the authorized executor owns mutation and verification. Personal Tools synchronization retains its existing independent authority.
 
-## Procedure
+### Procedure
+
 1. Enumerate owned repositories, following pagination. Read the full repository REST response, not the reduced repository summary: inspect delete_branch_on_merge, visibility, private, default_branch, archived and permissions. Offer settings links for false values; missing values are unknown. Enable automatic head deletion via authorized repository settings or administrative API (no runner needed). Verify by rereading REST metadata.
 2. Freeze the actual default branch SHA. Enumerate branches and all relevant open PRs, including PRs targeting a candidate branch as base. Exclude the default, protected, active or unknown branches. Compare candidate SHA to frozen default SHA: require ahead_by == 0. Content equality or a closed/squashed PR alone is not ancestry evidence. Retain nonintegrated work for separate reconciliation and verification.
 3. Use github_maintenance.py plan(repo, branches, public_runner_authorized=...) with full_name, default_branch, default_sha, visibility, private, delete_branch_on_merge; each branch record includes name, sha, protected, ahead_by, open_pr (true for either head or base use), default_sha. Unknown evidence blocks eligibility. A plan does not authorize deletion. Prefer direct authenticated API or local git with a lease, respecting protections. Private or paid runner execution requires separate task-specific permission; this adapter never generates such a workflow. Ordinary ChatGPT execution cannot directly use local credentials.
@@ -13,4 +43,5 @@ Remove redundant branches and prevent recurrence without discarding unique work,
 6. On residual unique work or uncertain ancestry, integrate separately with appropriate review and tests; no automated merge, force rewrite, or delete of unique commits.
 
 ## Verification and refresh
+
 Native Architect v1.12 archive: source 86ed784cd3ea390e8f5bfa496f394ea568920649; architect.py blob 653d5036f540f665e4188530162742f1390ca630 matches current source at c7c5bad08964c72e3169a74cb4d83a59999cd9c3. audit_declared_ownership returned RESOLVED_IN_DECLARATIONS, with authority and inventory completeness OPEN; cyclic_components returned no cycles for the declared ownership dependency graph. Six focused Python tests passed; generated YAML parsed and bash syntax passed. Live push-trigger qualification remains OPEN. Run python -m unittest discover -s Maintenance -v from the root. No runtime imports, Core, ICC or reasoning contract change; adapter and its tests are outside portable distribution. Existing cleanup workflow is preserved. The host must refresh actual capability and settings on each task; do not hard-code a repository inventory.

@@ -28,7 +28,7 @@ Success is evidenced independently for each tool and for any explicitly selected
 | [Tools](Tools/) | Independently callable implementations |
 | [ICC](ICC/) | Optional repertoire-independent controller; [specification](ICC/ICC%20Specification.md) and [Python implementation](ICC/icc.py) |
 | [Tests](Tests/) | Independent verification of tools and selected compositions |
-| [Maintenance](Maintenance/README.md) | Host-side GitHub maintenance adapter; separate from reasoning runtime |
+| [Maintenance](Maintenance/README.md) | Host-side local repository inventory and GitHub maintenance utilities; separate from reasoning runtime |
 
 <a id="initial-scope"></a>
 <a id="design-standard"></a>
