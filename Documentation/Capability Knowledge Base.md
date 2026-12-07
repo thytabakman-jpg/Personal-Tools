@@ -1,6 +1,6 @@
 # Capability Knowledge Base
 
-Version: 1.3 | Status: active baseline; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
+Version: 1.4 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
 
 ## 1. Purpose, authority and ownership
 
@@ -161,6 +161,7 @@ This is the maintained baseline inventory for the six system profiles and their 
 | CHATGPT-MULTI-WORKSTREAM-ORCHESTRATION | ChatGPT / active conversation | Rotate bounded source checks; refresh actual state | No general repair/completion proof; active host only | Exposed tools; authorized source reads; host checkpoint | Hosted tool budget; no Actions dispatch; avoid competing writers | CONTROLLED_TEST / VERIFIED_RELATIVE | §4.1: 20 source-state visits; 2026-12-07 19:36–19:38 UTC (receipt recording) | Two passes over ten declared workstreams; larger/repair-intensive loops, new host or access changes reopen |
 | CHATGPT-PROCESS-CHECKPOINT-REENTRY | Hosted Python / local JSON file | Persist and reload a pass checkpoint | No new-chat, persistent scheduler or ICC re-entry proof | Same accessible filesystem; validated schema and receipt matrix | Small local JSON; never store secrets; separate private receipt data | CONTROLLED_TEST / VERIFIED_RELATIVE | §4.1: first-pass checkpoint reopened in a new Python process, 2026-12-07 | Ten recorded visits restored; storage, host or invocation boundary change reopens |
 | CHATGPT-HOSTED-PYTHON | ChatGPT / hosted Python | Run bounded Python tests, hashes and ledger checks | Not direct Windows access; no network assumed | Available runtime; admitted source bytes | Hosted tool resources; runtime-specific; inputs authorized | DIRECT_OBSERVATION / VERIFIED_RELATIVE | §4.1 and §4.6: native Goal, 50 Plan tests, checkpoint and hash checks, 2026-12-07 | Exact modules and files exercised; environment or dependency change reopens |
+| HOSTED-MULTILINGUAL-STRUCTURED-EXTRACTION | ChatGPT / hosted container subprocesses | Extract and resolve a real embedded JSON question record from a large single-file HTML artifact through multiple language/parser routes | One question and two trials per method; startup-inclusive timings; no browser interaction, Windows, Actions or scaling qualification | Admitted local file bytes, installed interpreters/parsers, validated output schema | 8,206,902-byte input; zero Actions dispatch; private source text excluded from public evidence; dependency availability must be probed | CONTROLLED_TEST / VERIFIED_RELATIVE | §4.1: 22/24 trials, 11/12 methods, 2026-12-07 approx. 20:11–20:14 UTC | Exact source SHA and current host; data/schema/runtime/dependency/workload change reopens |
 | CHATGPT-LIBRARY-ARTIFACT-READ | ChatGPT / Library retrieval | Retrieve selected HTML file bytes and verify identity | Paginated listing is not exhaustive version discovery; syntax is not functionality | Accessible file IDs and versions; materialization | 8.21 MB and 163 KB sample files; access-bound, no external publication | CONTROLLED_TEST / VERIFIED_RELATIVE | §4.1: four retrieved HTML copies; 2026-12-07 | Two specified artifacts, repeated hashes and JS syntax; version or access change reopens |
 | CHATGPT-CHROMIUM-FILE-NAVIGATION | Hosted Chromium / local file URL | Attempt standalone browser navigation | Current attempt denied by administrator; runtime tests OPEN | Browser launch and policy-authorized navigation | No bypass of host policy; no external publication | DIRECT_OBSERVATION / VERIFIED_RELATIVE (failure boundary) | §4.1: ERR_BLOCKED_BY_ADMINISTRATOR on local file navigation, 2026-12-07 | Current host only; legitimate browser access or policy change reopens |
 | GITHUB-CONNECTOR-SOURCE-READ | GitHub / connected read API | Resolve current branch; read immutable commit/tree identity and pinned documentation | Source identity is not functional correctness or historical completeness | Authorized read connector; specific repository/path | No Actions dispatch; tool-call budget; private results stay private | DIRECT_OBSERVATION / VERIFIED_RELATIVE | §4.3 and §4.1: 16 ref/commit checks; knowledge-base v1.2 blob e79d93a0ee2933f9818f3f5c59883474cf79cb0c, 2026-12-07 | Eight accessible repos and current host; new session, permissions or branch change reopen |
@@ -235,6 +236,27 @@ This is the maintained baseline inventory for the six system profiles and their 
 **Baseline-session evidence, 2026-12-07:** the current host exposed GitHub connector read operations and Python-based file creation/inspection. The GitHub branch and file contents were read successfully. This does not demonstrate direct local-computer access or a completed external workload. No GitHub Actions workflow was invoked in this work.
 
 **Current disposition:** reasoning and connector/Python operations were directly observed. The earlier two-pass/three-workstream experiment is retained on its original evidence basis; the current two-pass/ten-workstream source-currentness experiment and same-environment Python-process checkpoint reload are VERIFIED_RELATIVE on their exact bounded frame. Broader correctness, repair-intensive cycles, larger pass counts, background autonomy, fresh-chat re-entry and direct desktop access remain OPEN.
+
+**Real-artifact workload: structured extraction and standalone educational visual, 2026-12-07 (HOSTED-MULTILINGUAL-STRUCTURED-EXTRACTION).** The useful deliverable was a standalone SVG teaching companion based on one actual Purple Book v19.1 question, without altering the source application. Input: 8,206,902 bytes, SHA-256 `d2b6e25a43912746c001377196602f6902a2ef37384589220f9ced74f279f501`. The task required extracting the exact question identity, resolved stem, four resolved choices, keyed answer and source explanation from embedded JSON and shared-text references. Twelve extraction implementations each ran twice in separate subprocesses. Each successful output matched the HTMLParser reference record exactly, with independently specified ID/key/answer checks. Source bytes were unchanged on final rehash. The resulting standalone SVG was XML-parsed, rendered with CairoSVG and visually reviewed; no app integration, browser interaction or learning-outcome test was conducted.
+
+| Method (same hosted container) | Passes | Observed milliseconds (two trials) |
+|---|---:|---|
+| PHP JSON / string boundaries | 2/2 | 36.7, 34.9 |
+| Node JavaScript / JSON | 2/2 | 72.6, 53.5 |
+| Ruby JSON | 2/2 | 119.8, 74.1 |
+| Ripgrep PCRE2 + Python JSON | 2/2 | 653.6, 640.5 |
+| Python memory mapping | 2/2 | 659.2, 654.6 |
+| Python string splitting | 2/2 | 713.4, 660.5 |
+| Python lxml XPath | 2/2 | 730.0, 706.2 |
+| Python standard HTMLParser | 2/2 | 632.9, 875.9 |
+| Python regex | 2/2 | 740.4, 777.0 |
+| BeautifulSoup html.parser | 2/2 | 897.4, 721.0 |
+| Perl JSON::PP | 2/2 | 916.0, 923.7 |
+| BeautifulSoup html5lib | 0/2 | unavailable tree builder; FeatureNotFound independently diagnosed |
+
+**Routing implications:** the current hosted container is not Python-only; installed Node, PHP, Ruby, Perl and shell utilities can perform bounded deterministic extraction. For this exact fixed-format source PHP and Node had lower startup-inclusive elapsed times than the tested Python implementations; parser-based extraction can be preferable when HTML attribute order/format may change, and boundary splitting is fragile outside the admitted schema. Probe interpreter/parser availability before selecting a route; treat missing dependencies as current availability failures rather than semantic impossibility. For a one-off task the entire measured spread is under a second per successful trial, so engineering/setup overhead may dominate. For bulk jobs batch records in a single process and benchmark end-to-end throughput, memory, correctness across varied records, and malformed inputs rather than multiplying one-question subprocess times. Use semantic reasoning for selecting a faithful pedagogical representation, deterministic tooling for exact source extraction and SVG checks, and independently verify runtime integration before deploying.
+
+**Evidence boundary:** 22/24 successful trials across 11/12 implementations, two trials per method, 2026-12-07. Timings include process startup, file read, extraction, decoding and serialization; exclude shared Library retrieval, orchestration, visual authoring and render verification. No CPU/RAM telemetry or independent comparison against desktop, hosted Actions, self-hosted Actions, ICC or Work was collected. These are implementation comparisons within one execution host, not twelve host comparisons or an end-to-end visual-generation speed ranking. No GitHub Actions was launched, and no live application or user desktop was modified. Private benchmark receipt: Capability Benchmark v1.json; public aggregate data retained here. Recheck on source/schema, host, dependency or workload change.
 
 ### 4.2 User's local computer
 
@@ -377,7 +399,7 @@ The [Plan Specification](Tool%20Specifications/Plan%20Specification.md) owns exa
 | Route | Strong fit | Material limitations and gates |
 |---|---|---|
 | ChatGPT reasoning | Goal interpretation, research synthesis, strategy design, ambiguity and question discovery | Model output is not execution evidence; current tool access varies |
-| ChatGPT hosted Python | Bounded computation, parsing, testing and generated artifacts in its own runtime | Not the user's PC; environment and network are restricted |
+| ChatGPT hosted Python/container | Bounded computation, parsing, testing and generated artifacts; select available subprocess runtimes based on measured workload fit (§4.1) | Not the user's PC; environment, dependencies and network are restricted; startup-inclusive microbenchmarks do not establish bulk throughput |
 | GitHub connector/API | Repository reads and supported branch/file/commit operations | Connector permissions and schemas apply; no Actions execution implied |
 | Direct local execution | Large local files, native Windows operations, local Git/Python/PowerShell | Requires an authorized desktop execution path and live machine access |
 | GitHub-hosted Actions runner | Configured repeatable workflow jobs on hosted compute | Explicit user permission required before any runner-minute use |
