@@ -1,6 +1,6 @@
 # ICC Specification
 
-Version: 1.5 | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
+Version: 1.6 (host methodology; native runtime 1.5 unchanged) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -53,6 +53,18 @@ ICC imports only the Python standard library. No specialized tool or Core is man
 ### Guarded execution for consequential multi-step tasks
 
 `run(..., guarded=True, review_action=..., challenge=...)` requires both callbacks before any execution. `review_action(state, capability, action, receipts)` returns an ActionReview(status, evidence): ADMIT, REJECT or OPEN. Before each proposed eligible action, the controller validates the review and skips non-admitted actions with their reasons, then continues through alternatives. Malformed reviews block. The normalized argument copy prevents review-time action mutation from changing the actual invocation. For guarded runs, successful closure requires the independent completion challenge and verifier on the unchanged state; no plan, exhausted proposal list, budget boundary or successful individual action substitutes for achieved outcomes. Review adapters may use Goal retention, Architect route economy and Verify outcome evidence, or equivalent evidence-grounded providers. The host retains semantic action generation, judgement, evidence and actual external authority; ICC cannot force ChatGPT to invoke it, discover missing routes autonomously or invoke external mutations. Direct independent tools and prior optional controller calls remain compatible. For real execution tasks, prioritize authorized feasible actions, not repetitive planning or avoidable user intervention. Skipped actions do not consume execution-call budget; proposals must be finite. No new mandatory production import or fixed repertoire.
+
+### Host-side cyclic supervision of active jobs
+
+For multiple independently progressing jobs serving an admitted governing goal, the host uses **cyclic supervision with completion-based termination**. This is a host execution methodology, not a new native controller, tool, scheduler or claim of background autonomy. Keep an ordered inventory of active jobs, their governing goals, authorities, dependencies, last verified checkpoints and current evidence.
+
+For each job in order: (1) inspect the live execution and prior receipt; (2) identify actual faults, missing obligations, stalled work or changed evidence; (3) if intervention is needed, perform the smallest authorized effective repair; (4) verify the repair by actual readback, execution result or an independent witness. A launched repair with pending evidence remains OPEN. Only then inspect the next job. Healthy progressing workers remain undisturbed. After the last job, return to the first, reconcile newly available evidence, and repeat. New or reopened work enters the appropriate existing job or an explicitly admitted new job. A completed job may leave the active rotation only after its goal-relative completion evidence is independently verified; material new evidence reopens it.
+
+A rotation count is an optional host work bound, not a completion criterion. A sequence of ten rotations can reveal results that did not exist on the first pass, but unchanged status polls are not progress or repair evidence. When no current intervention is licensed, use available capacity for other admitted independent work and avoid aggressive redundant polling. Preserve a checkpoint at any host execution boundary; distinguish OPEN or BLOCKED from COMPLETE_RELATIVE. Do not create another supervisor or delegate responsibility when the user specifically requires the host to perform the cycle. Durable continuation requires an actual authorized persistent execution mechanism; a synchronous native ICC call or a promise in chat does not provide one.
+
+Resource and authority gates remain binding throughout: no duplicated publisher, unsafe concurrent mutation, unauthorized destructive operation or metered resource consumption without required permission. Preserve original job scope and independently evaluate final outcomes against the governing goal. The rotation augments host-side proposal, evidence-basis reentry and guarded completion; it does not alter the native synchronous callback contract, attempt-key rules, call budget or proof admission.
+
+**Disposition:** host methodology admitted by the user; native ICC implementation and tests unchanged. No new persistent runtime or autonomous scheduling capability is asserted. Documentation-only refresh: existing runtime and distribution inputs unchanged; the authoritative specification is the home of the new host execution rule.
 
 ## 10. Implementation correspondence
 
