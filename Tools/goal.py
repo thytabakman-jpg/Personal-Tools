@@ -334,3 +334,439 @@ def audit_goal_progress(*, governing, current, outcomes, constraints, intermedia
             "goal_changed": drift, "missing_outcomes": missing,
             "unverified_constraints": unmet,
             "intermediates_witnessed": tuple(sorted(i & w))}
+
+
+# Multi-root GoalFrame extension. The original recover_goal API remains unchanged.
+from collections import defaultdict
+
+GOAL_SLOT_PARTITION_STATUSES=frozenset({"INDEPENDENT_SLOT","PARTITION_OPEN"})
+GOAL_RELATIONSHIP_STATUSES=frozenset({"CLOSED_RELATIVE","OPEN","CONFLICT","EXTERNAL_BLOCK"})
+GOAL_ALIGNMENT_STATUSES=frozenset({"CLOSED_RELATIVE","OPEN","CONFLICT","EXTERNAL_BLOCK"})
+
+@dataclass(frozen=True)
+class GoalSlot:
+    """One independently governed root-goal question, not an actor/object category."""
+    slot_id:str
+    question_identity:str
+    authority_ref:str
+    required:bool=True
+    focal:bool=False
+    partition_status:str="INDEPENDENT_SLOT"
+    separation_basis:tuple[str,...]=()
+    partition_alternatives:tuple[str,...]=()
+    expected_candidate_ids:tuple[str,...]|None=None
+
+@dataclass(frozen=True)
+class GoalFrameCandidate:
+    slot_id:str
+    candidate:GoalCandidate
+
+@dataclass(frozen=True)
+class GoalSpineNode:
+    """A decomposed goal node; parent_id is its slot root or another node ID."""
+    slot_id:str
+    parent_id:str
+    candidate:GoalCandidate
+
+    @property
+    def node_id(self)->str:
+        return self.candidate.candidate_id
+
+@dataclass(frozen=True)
+class GoalFrameObject:
+    """A frozen relation-analysis object, mapped losslessly to Multi-Object FrozenObject."""
+    object_id:str
+    semantic_type:str
+    scope:str
+    target:str
+    primitives:tuple[str,...]=()
+    dependencies:tuple[str,...]=()
+    role:str=""
+    outputs:tuple[str,...]=()
+    open_coordinates:tuple[str,...]=()
+
+@dataclass(frozen=True)
+class GoalRelationClaim:
+    claim_id:str
+    relation_type:str
+    participants:tuple[str,...]
+    evidence:tuple[str,...]
+    directed:bool=True
+
+@dataclass(frozen=True)
+class GoalRelationshipReceipt:
+    receipt_id:str
+    provider_id:str
+    status:str
+    evidence:tuple[str,...]
+    coverage_basis:tuple[str,...]
+    complete:bool=False
+    finding_ids:tuple[str,...]=()
+
+@dataclass(frozen=True)
+class GoalAlignmentReceipt:
+    receipt_id:str
+    status:str
+    evidence:tuple[str,...]
+    basis:tuple[str,...]
+    complete:bool=False
+
+@dataclass(frozen=True)
+class GoalFrame:
+    slots:tuple[GoalSlot,...]
+    candidates:tuple[GoalFrameCandidate,...]
+    spine_nodes:tuple[GoalSpineNode,...]=()
+    objects:tuple[GoalFrameObject,...]=()
+    relation_claims:tuple[GoalRelationClaim,...]=()
+    relationship_required:bool=False
+    relationship_required_for_alignment:bool=False
+    relationship_receipt:GoalRelationshipReceipt|None=None
+    alignment_required:bool=False
+    alignment_receipt:GoalAlignmentReceipt|None=None
+    frame_id:str=""
+    version:str=""
+
+@dataclass(frozen=True)
+class GoalSlotResult:
+    slot_id:str
+    required:bool
+    focal:bool
+    status:str
+    partition_status:str
+    recovery:GoalRecoveryResult
+    spine_status:str
+    definition:GoalSlot
+    spine_node_ids:tuple[str,...]=()
+    blocker:str|None=None
+
+@dataclass(frozen=True)
+class GoalFrameResult:
+    frame_id:str
+    version:str
+    goal_recovery_status:str
+    relationship_status:str
+    alignment_status:str
+    hierarchy_status:str
+    slots:tuple[GoalSlotResult,...]
+    spine_nodes:tuple[GoalSpineNode,...]
+    active_goals:tuple[GoalObject,...]
+    focal_goals:tuple[GoalObject,...]
+    active_goal:GoalObject|None
+    relation_objects:tuple[GoalFrameObject,...]
+    relation_claims:tuple[GoalRelationClaim,...]
+    relationship_receipt:GoalRelationshipReceipt|None
+    alignment_receipt:GoalAlignmentReceipt|None
+    blockers:tuple[str,...]=()
+
+    @property
+    def status(self)->str:
+        """Backward-friendly name for the root-recovery status."""
+        return self.goal_recovery_status
+
+
+def _goal_frame_text(value, name):
+    if not isinstance(value,str) or not value.strip():
+        raise ValueError(f"GOAL_FRAME_{name}_REQUIRED")
+    return value
+
+
+def _goal_frame_sequence(value, name, *, nonempty=False):
+    if not isinstance(value,tuple) or (nonempty and not value):
+        raise ValueError(f"GOAL_FRAME_{name}_REQUIRED")
+    if any(not isinstance(x,str) or not x.strip() for x in value):
+        raise ValueError(f"GOAL_FRAME_{name}_INVALID")
+    return tuple(value)
+
+
+def _validate_goal_frame(frame:GoalFrame):
+    if type(frame) is not GoalFrame:
+        raise TypeError("GOAL_FRAME_REQUIRED")
+    _goal_frame_text(frame.frame_id,"FRAME_ID")
+    _goal_frame_text(frame.version,"FRAME_VERSION")
+    for field_name in ("slots","candidates","spine_nodes","objects","relation_claims"):
+        if not isinstance(getattr(frame,field_name),tuple):
+            raise ValueError(f"GOAL_FRAME_{field_name.upper()}_TUPLE_REQUIRED")
+    for field_name in ("relationship_required","relationship_required_for_alignment","alignment_required"):
+        if type(getattr(frame,field_name)) is not bool:
+            raise ValueError(f"GOAL_FRAME_{field_name.upper()}_BOOLEAN_REQUIRED")
+    # relationship_required_for_alignment also makes relationship analysis required;
+    # callers do not need to repeat the same declaration in two flags.
+
+    slots={}
+    for slot in frame.slots:
+        if type(slot) is not GoalSlot:
+            raise TypeError("GOAL_SLOT_REQUIRED")
+        sid=_goal_frame_text(slot.slot_id,"SLOT_ID")
+        _goal_frame_text(slot.question_identity,"QUESTION_IDENTITY")
+        _goal_frame_text(slot.authority_ref,"SLOT_AUTHORITY_REF")
+        if type(slot.required) is not bool or type(slot.focal) is not bool:
+            raise ValueError("GOAL_SLOT_FLAGS_MUST_BE_BOOLEAN")
+        if not isinstance(slot.partition_status,str) or slot.partition_status not in GOAL_SLOT_PARTITION_STATUSES:
+            raise ValueError("GOAL_SLOT_PARTITION_STATUS_INVALID")
+        _goal_frame_sequence(slot.separation_basis,"SEPARATION_BASIS")
+        alternatives=_goal_frame_sequence(slot.partition_alternatives,"PARTITION_ALTERNATIVES")
+        if slot.partition_status=="PARTITION_OPEN" and not alternatives:
+            raise ValueError("GOAL_SLOT_PARTITION_ALTERNATIVES_REQUIRED")
+        expected=slot.expected_candidate_ids
+        if expected is not None:
+            expected=_goal_frame_sequence(expected,"EXPECTED_CANDIDATE_IDS")
+            if len(set(expected))!=len(expected):
+                raise ValueError("GOAL_SLOT_EXPECTED_CANDIDATE_IDS_DUPLICATE")
+        if sid in slots:
+            raise ValueError("GOAL_SLOT_ID_DUPLICATE")
+        slots[sid]=slot
+    candidates_by_slot=defaultdict(list)
+    candidate_locations={}
+    structural_conflicts=[]
+    for row in frame.candidates:
+        if type(row) is not GoalFrameCandidate or not isinstance(row.candidate,GoalCandidate):
+            raise TypeError("GOAL_FRAME_CANDIDATE_REQUIRED")
+        _goal_frame_text(row.slot_id,"CANDIDATE_SLOT_ID")
+        _goal_frame_sequence(row.candidate.constraints,"CANDIDATE_CONSTRAINTS")
+        _goal_frame_sequence(row.candidate.evidence,"CANDIDATE_EVIDENCE")
+        if row.slot_id not in slots:
+            raise ValueError("GOAL_CANDIDATE_UNDECLARED_SLOT")
+        cid=row.candidate.candidate_id
+        if isinstance(cid,str) and cid.strip():
+            prior_slot=candidate_locations.get(cid)
+            if prior_slot is not None and prior_slot!=row.slot_id:
+                structural_conflicts.append(f"GOAL_CANDIDATE_ID_OR_SLOT_CONFLICT:{cid}")
+            elif prior_slot is None:
+                candidate_locations[cid]=row.slot_id
+        candidates_by_slot[row.slot_id].append(row.candidate)
+
+    node_by_id={}
+    node_slot={}
+    for node in frame.spine_nodes:
+        if type(node) is not GoalSpineNode or not isinstance(node.candidate,GoalCandidate):
+            raise TypeError("GOAL_SPINE_NODE_REQUIRED")
+        _goal_frame_text(node.slot_id,"SPINE_SLOT_ID")
+        _goal_frame_text(node.parent_id,"SPINE_PARENT_ID")
+        _goal_frame_sequence(node.candidate.constraints,"SPINE_CANDIDATE_CONSTRAINTS")
+        _goal_frame_sequence(node.candidate.evidence,"SPINE_CANDIDATE_EVIDENCE")
+        if node.slot_id not in slots:
+            raise ValueError("GOAL_SPINE_NODE_UNDECLARED_SLOT")
+        nid=_goal_frame_text(node.node_id,"SPINE_NODE_ID")
+        if nid in slots or nid in candidate_locations:
+            structural_conflicts.append(f"GOAL_SPINE_NODE_ID_COLLISION:{nid}")
+            continue
+        prior=node_by_id.get(nid)
+        if prior is not None:
+            structural_conflicts.append(f"GOAL_SPINE_NODE_ID_CONFLICT:{nid}")
+            continue
+        node_by_id[nid]=node
+        node_slot[nid]=node.slot_id
+
+    object_ids=set()
+    for obj in frame.objects:
+        if type(obj) is not GoalFrameObject:
+            raise TypeError("GOAL_FRAME_OBJECT_REQUIRED")
+        oid=_goal_frame_text(obj.object_id,"OBJECT_ID")
+        _goal_frame_text(obj.semantic_type,"OBJECT_SEMANTIC_TYPE")
+        _goal_frame_text(obj.scope,"OBJECT_SCOPE")
+        _goal_frame_text(obj.target,"OBJECT_TARGET")
+        if not isinstance(obj.role,str):
+            raise ValueError("GOAL_FRAME_OBJECT_ROLE_INVALID")
+        for field_name in ("primitives","dependencies","outputs","open_coordinates"):
+            _goal_frame_sequence(getattr(obj,field_name),f"OBJECT_{field_name.upper()}")
+        if oid in object_ids:
+            raise ValueError("GOAL_FRAME_OBJECT_ID_DUPLICATE")
+        object_ids.add(oid)
+
+    claim_ids=set()
+    for claim in frame.relation_claims:
+        if type(claim) is not GoalRelationClaim:
+            raise TypeError("GOAL_RELATION_CLAIM_REQUIRED")
+        cid=_goal_frame_text(claim.claim_id,"RELATION_CLAIM_ID")
+        _goal_frame_text(claim.relation_type,"RELATION_TYPE")
+        participants=_goal_frame_sequence(claim.participants,"RELATION_PARTICIPANTS",nonempty=True)
+        evidence=_goal_frame_sequence(claim.evidence,"RELATION_EVIDENCE",nonempty=True)
+        if len(participants)<2 or len(set(participants))!=len(participants):
+            raise ValueError("GOAL_RELATION_PARTICIPANTS_INVALID")
+        if not set(participants)<=object_ids:
+            raise ValueError("GOAL_RELATION_PARTICIPANT_UNDECLARED")
+        if type(claim.directed) is not bool:
+            raise ValueError("GOAL_RELATION_DIRECTION_FLAG_INVALID")
+        if cid in claim_ids:
+            raise ValueError("GOAL_RELATION_CLAIM_ID_DUPLICATE")
+        claim_ids.add(cid)
+
+    return slots,candidates_by_slot,tuple(structural_conflicts),tuple(node_by_id.values())
+
+
+def _spine_status_for_slot(slot_id, nodes, node_by_id, node_slot, root_status, all_slot_ids):
+    own=tuple({node.node_id:node for node in nodes if node.slot_id==slot_id}.values())
+    if not own:
+        return "NOT_REQUESTED",(),None
+    if root_status!="CLOSED_RELATIVE":
+        return "OPEN",tuple(node.node_id for node in own),"GOAL_SPINE_ROOT_NOT_RECOVERED"
+    blocker=None
+    for node in own:
+        if not _admissible(node.candidate):
+            blocker="GOAL_SPINE_NODE_NOT_ADMISSIBLE"
+            break
+        if node.parent_id==slot_id:
+            continue
+        if node.parent_id in all_slot_ids:
+            blocker="GOAL_SPINE_CROSS_SLOT_PARENT"
+            break
+        if node.parent_id not in node_by_id:
+            blocker="GOAL_SPINE_PARENT_MISSING"
+            break
+        if node_slot[node.parent_id]!=slot_id:
+            blocker="GOAL_SPINE_CROSS_SLOT_PARENT"
+            break
+    if blocker:
+        return "OPEN",tuple(node.node_id for node in own),blocker
+    # Each node has one primary parent. A linear-time cycle check is sufficient
+    # for rooted-tree topology; it does not prove fit, contribution, inheritance
+    # or composition.
+    parent={node.node_id:node.parent_id for node in own}
+    state={}
+    for start in parent:
+        trail=[]
+        current=start
+        while current in parent and state.get(current,0)==0:
+            state[current]=1
+            trail.append(current)
+            current=parent[current]
+        if current in parent and state.get(current,0)==1:
+            return "CONFLICT",tuple(node.node_id for node in own),"GOAL_SPINE_CYCLE"
+        for node_id in trail:
+            state[node_id]=2
+    return "TOPOLOGY_CLOSED_RELATIVE",tuple(node.node_id for node in own),None
+
+
+def _validate_receipt_status(receipt, expected_type, allowed, label):
+    if receipt is None:
+        return None
+    if type(receipt) is not expected_type:
+        raise TypeError(f"{label}_RECEIPT_REQUIRED")
+    _goal_frame_text(receipt.receipt_id,f"{label}_RECEIPT_ID")
+    if not isinstance(receipt.status,str) or receipt.status not in allowed:
+        raise ValueError(f"{label}_RECEIPT_STATUS_INVALID")
+    _goal_frame_sequence(receipt.evidence,f"{label}_RECEIPT_EVIDENCE",nonempty=True)
+    if type(receipt.complete) is not bool:
+        raise ValueError(f"{label}_RECEIPT_COMPLETE_BOOLEAN_REQUIRED")
+    return receipt
+
+
+def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
+    """Recover each required root question independently and preserve separate spines.
+
+    Root recovery is independent of optional relation/alignment analysis. The result
+    never ranks roots or promotes child nodes into competing root candidates.
+    """
+    slots,candidates_by_slot,structural_conflicts,valid_nodes=_validate_goal_frame(frame)
+    candidate_conflicts=tuple(x for x in structural_conflicts if x.startswith("GOAL_CANDIDATE_"))
+    spine_conflicts=tuple(x for x in structural_conflicts if x.startswith("GOAL_SPINE_"))
+    multi_slot=len(slots)>1
+    slot_results=[]
+    blockers=[]
+    active_goals=[]
+    focal_goals=[]
+    nodes=tuple(valid_nodes)
+    node_by_id={node.node_id:node for node in nodes}
+    node_slot={node.node_id:node.slot_id for node in nodes}
+    for slot_id,slot in slots.items():
+        recovery=recover_goal(candidates_by_slot[slot_id],
+                             expected_candidate_ids=slot.expected_candidate_ids)
+        partition_open=(slot.partition_status=="PARTITION_OPEN"
+                        or (multi_slot and not slot.separation_basis))
+        status=("CONFLICT" if recovery.status=="CONFLICT" else
+                "OPEN" if partition_open else recovery.status)
+        blocker=("GOAL_SLOT_PARTITION_OPEN" if slot.partition_status=="PARTITION_OPEN" else
+                 "GOAL_SLOT_SEPARATION_BASIS_MISSING" if (multi_slot and not slot.separation_basis) else
+                 recovery.blocker)
+        spine_status,spine_ids,spine_blocker=_spine_status_for_slot(
+            slot_id,nodes,node_by_id,node_slot,status,set(slots))
+        if blocker: blockers.append(blocker)
+        if spine_blocker: blockers.append(spine_blocker)
+        slot_results.append(GoalSlotResult(slot_id,slot.required,slot.focal,status,
+            "PARTITION_OPEN" if partition_open else "INDEPENDENT_SLOT",
+            recovery,spine_status,slot,spine_ids,blocker or spine_blocker))
+        if status=="CLOSED_RELATIVE" and recovery.active_goal is not None:
+            active_goals.append(recovery.active_goal)
+            if slot.focal:
+                focal_goals.append(recovery.active_goal)
+
+    required=[row for row in slot_results if row.required]
+    if not required:
+        goal_status="NOT_REQUESTED"
+    elif any(row.status=="CONFLICT" for row in required):
+        goal_status="CONFLICT"
+    elif any(row.status!="CLOSED_RELATIVE" for row in required):
+        goal_status="OPEN"
+    else:
+        goal_status="CLOSED_RELATIVE"
+    if candidate_conflicts:
+        goal_status="CONFLICT"
+
+    if not frame.spine_nodes:
+        hierarchy_status="NOT_REQUESTED"
+    elif any(row.spine_status=="CONFLICT" for row in slot_results):
+        hierarchy_status="CONFLICT"
+    elif any(row.spine_status not in {"TOPOLOGY_CLOSED_RELATIVE","NOT_REQUESTED"}
+             for row in slot_results):
+        hierarchy_status="OPEN"
+    else:
+        hierarchy_status="TOPOLOGY_CLOSED_RELATIVE"
+    if spine_conflicts:
+        hierarchy_status="CONFLICT"
+
+    blockers.extend(structural_conflicts)
+    relationship_required=(frame.relationship_required or
+                           frame.relationship_required_for_alignment)
+    rel=frame.relationship_receipt
+    if rel is None:
+        relationship_status="OPEN" if relationship_required else "NOT_REQUESTED"
+        if relationship_required: blockers.append("GOAL_RELATIONSHIP_RECEIPT_REQUIRED")
+    else:
+        _validate_receipt_status(rel,GoalRelationshipReceipt,GOAL_RELATIONSHIP_STATUSES,"GOAL_RELATIONSHIP")
+        _goal_frame_text(rel.provider_id,"RELATIONSHIP_PROVIDER_ID")
+        _goal_frame_sequence(rel.coverage_basis,"RELATIONSHIP_COVERAGE_BASIS")
+        _goal_frame_sequence(rel.finding_ids,"RELATIONSHIP_FINDING_IDS")
+        if rel.status=="CLOSED_RELATIVE" and (not rel.complete or not rel.coverage_basis):
+            relationship_status="OPEN"
+            blockers.append("GOAL_RELATIONSHIP_CLOSURE_WITNESS_INCOMPLETE")
+        else:
+            relationship_status=rel.status
+
+    alignment_is_required=(frame.alignment_required or
+                           frame.relationship_required_for_alignment)
+    align=frame.alignment_receipt
+    if align is None:
+        alignment_status="OPEN" if alignment_is_required else "NOT_REQUESTED"
+        if alignment_is_required: blockers.append("GOAL_ALIGNMENT_RECEIPT_REQUIRED")
+    else:
+        _validate_receipt_status(align,GoalAlignmentReceipt,GOAL_ALIGNMENT_STATUSES,"GOAL_ALIGNMENT")
+        _goal_frame_sequence(align.basis,"ALIGNMENT_BASIS",
+                             nonempty=(align.status=="CLOSED_RELATIVE"))
+        if align.status=="CLOSED_RELATIVE" and (not align.complete or not align.basis):
+            alignment_status="OPEN"
+            blockers.append("GOAL_ALIGNMENT_CLOSURE_WITNESS_INCOMPLETE")
+        else:
+            alignment_status=align.status
+    if frame.relationship_required_for_alignment and relationship_status!="CLOSED_RELATIVE":
+        alignment_status=("CONFLICT" if relationship_status=="CONFLICT" else
+                          "EXTERNAL_BLOCK" if relationship_status=="EXTERNAL_BLOCK" else "OPEN")
+        blockers.append("GOAL_RELATIONSHIP_PREREQUISITE_OPEN")
+
+    active_goals=tuple(active_goals)
+    focal_goals=tuple(focal_goals)
+    declared_focal_count=sum(1 for slot in slots.values() if slot.focal)
+    active_goal=focal_goals[0] if declared_focal_count==1 and len(focal_goals)==1 else None
+    return GoalFrameResult(frame.frame_id,frame.version,goal_status,relationship_status,alignment_status,
+        hierarchy_status,tuple(slot_results),tuple(frame.spine_nodes),active_goals,focal_goals,active_goal,
+        tuple(frame.objects),tuple(frame.relation_claims),rel,align,tuple(dict.fromkeys(blockers)))
+
+
+def to_multiobject_frozen_objects(frame:GoalFrame):
+    """Adapt declared relation objects without inventing, merging or renaming them."""
+    _validate_goal_frame(frame)
+    if len(frame.objects)<3:
+        raise ValueError("GOAL_MULTI_OBJECT_REQUIRES_THREE_DISTINCT_OBJECTS")
+    from Tools.multiobject import FrozenObject
+    return tuple(FrozenObject(obj.object_id,obj.semantic_type,obj.scope,obj.target,
+        tuple(obj.primitives),tuple(obj.dependencies),obj.role,tuple(obj.outputs),
+        tuple(obj.open_coordinates)) for obj in frame.objects)
