@@ -11,7 +11,7 @@ Qualification PR: [#4 open](https://github.com/thytabakman-jpg/Personal-Tools/pu
 
 This report records the cross-domain challenge pass used to improve the Goal reconceptualization candidate. The investigation was designed to test whether the proposed multi-slot architecture generalizes beyond the applicant/employer/resume example without turning every actor, object, stage, dimension or requirement into a goal slot.
 
-**Disposition:** GoalFrame implementation and Goal Specification 2.16 are merged into main through PR #3. PR #4 adds Goal Specification 2.17, six pinned source-backed domain frames, native Multi-Object provider runs, and bounded Architect, Show Me the Math, Raise the Ceiling and ICC qualification. Run 47883610674 passed on Python 3.12 and 3.13: 70 Goal/GoalFrame tests and 22 Multi-Object tests on each version. The bounded domain-fixture gate is now CLOSED_RELATIVE. Autonomous natural-language partition recovery, semantic rule truth, full hierarchy sufficiency, alignment truth and global maximality remain OPEN.
+**Disposition:** GoalFrame implementation and Goal Specification 2.16 are merged into main through PR #3. PR #4 adds Goal Specification 2.17, six pinned source-backed domain frames, native Multi-Object provider runs, and bounded Architect, Show Me the Math, Raise the Ceiling and ICC qualification. Run 47885110263 passed on Python 3.12 and 3.13: 70 Goal/GoalFrame tests and 22 Multi-Object tests on each version. The bounded domain-fixture gate is now CLOSED_RELATIVE. Autonomous natural-language partition recovery, semantic rule truth, full hierarchy sufficiency, alignment truth and global maximality remain OPEN.
 
 The candidate remains additive. Goal Python and the bounded GoalFrame implementation remain unchanged by PR #4. The new work adds source-backed tests, documentation and a Goal Specification 2.17 update. Core and ICC runtime code remain unchanged.
 
@@ -180,7 +180,7 @@ A higher-order residual requires completed joint and lower-order closures, at le
 
 ### 6.4 Native execution status
 
-Six native source-backed GoalFrame-to-EvidenceRuleProvider runs passed in run 47883610674. Each frame has four frozen objects and exact spans, and each run executes six pair routes, an independent joint route, synthesis, reducibility challenge and reconciliation. All 22 existing Multi-Object regression tests also passed on Python 3.12 and 3.13. The fact/rule ledgers are host-admitted and complete only within each finite fixture; semantic rule truth and global source completeness remain OPEN.
+Six native source-backed GoalFrame-to-EvidenceRuleProvider runs passed in run 47885110263. Each frame has four frozen objects and exact spans, and each run executes six pair routes, an independent joint route, synthesis, reducibility challenge and reconciliation. All 22 existing Multi-Object regression tests also passed on Python 3.12 and 3.13. The fact/rule ledgers are host-admitted and complete only within each finite fixture; semantic rule truth and global source completeness remain OPEN.
 
 ## 7. Architecture and mathematical disposition
 
@@ -221,7 +221,7 @@ The bounded native GoalFrame API is usable. These gates limit stronger semantic 
 | Show Me the Math | Structural pass and hidden-dependency negative control; full proof OPEN |
 | Raise the Ceiling | Finite GAIN from 4/6 to 6/6; global maximality OPEN; unlicensed continuation OPEN |
 | ICC | Five read-only tool adapters; COMPLETE_RELATIVE for declared test obligations only |
-| Repository CI | Run 47883610674 passed on Python 3.12 and 3.13; 70 Goal/GoalFrame and 22 Multi-Object tests passed on each |
+| Repository CI | Run 47885110263 passed on Python 3.12 and 3.13; 70 Goal/GoalFrame and 22 Multi-Object tests passed on each |
 | PR #3 | Merged into main |
 | PR #4 | Open; contains domain tests, fixture catalogue, spec update and qualification reports |
 | Core and ICC runtime | Unchanged |
@@ -235,7 +235,7 @@ The native provider's complete flag is a caller attestation scoped to the finite
 - [Goal Specification 2.17](Tool%20Specifications/Goal%20Specification.md)
 - [Goal Frame Source-Backed Domain Fixtures v1.0](Goal%20Frame%20Source-Backed%20Domain%20Fixtures%20v1.0.md)
 - [PR #4: source-backed domain qualification](https://github.com/thytabakman-jpg/Personal-Tools/pull/4)
-- [GoalFrame source-backed CI run](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47883610674)
+- [GoalFrame source-backed CI run](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47885110263)
 - [PR #3: GoalFrame implementation merged](https://github.com/thytabakman-jpg/Personal-Tools/pull/3)
 - [Goal Python implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/goal.py)
 - [GoalFrame domain tests](../../Tests/test_goal_frame_domains.py)
