@@ -57,7 +57,9 @@ def goal_review():
         intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                        "fixed_cadence_qualified", "metric_cost_attribution_completed"),
         witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
-                   "fixed_cadence_qualified", "metric_cost_attribution_completed"),
+                   "fixed_cadence_qualified", "metric_cost_attribution_completed",
+                   "monitor_overhead_measured", "monitoring_uses_no_inference",
+                   "queue_authority_preserved", "no_unowned_process_termination"),
         claims_complete=False,
     )
     return {"recovery": recovered, "progress": progress}
