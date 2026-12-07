@@ -930,18 +930,27 @@ class GoalFrameSourceBackedDomainTests(unittest.TestCase):
     def test_icc_optional_read_only_composition_runs_native_tools(self):
         research_frame, _research_quotes = self.cases["research"]
         employment_frame, employment_quotes = self.cases["employment"]
-        goal_outcome = recover_goal_frame(research_frame)
-        multi_outcome, _provider = _native_multiobject(employment_frame, employment_quotes)
-        architect_outcome = _architect_reviews(employment_frame)
-        math_outcome = sm.show_me_the_math(_goal_math_package(), {"self_file_present": True})
-        rtc_outcome = _raise_ceiling_result(self.cases)["result"]
-
         capabilities = (
-            Capability("GOAL", "2.17", "Recover typed GoalFrame roots", lambda **_kwargs: goal_outcome, True),
-            Capability("MULTI_OBJECT", "1", "Analyze frozen source-backed objects", lambda **_kwargs: multi_outcome, True),
-            Capability("ARCHITECT", "1", "Review declared goal spines", lambda **_kwargs: architect_outcome, True),
-            Capability("SHOW_ME_THE_MATH", "1", "Check GoalFrame structural declarations", lambda **_kwargs: math_outcome, True),
-            Capability("RAISE_THE_CEILING", "1", "Compare finite same-job successor evidence", lambda **_kwargs: rtc_outcome, True),
+            Capability(
+                "GOAL", "2.17", "Recover typed GoalFrame roots",
+                lambda **_kwargs: recover_goal_frame(research_frame), True,
+            ),
+            Capability(
+                "MULTI_OBJECT", "1", "Analyze frozen source-backed objects",
+                lambda **_kwargs: _native_multiobject(employment_frame, employment_quotes)[0], True,
+            ),
+            Capability(
+                "ARCHITECT", "1", "Review declared goal spines",
+                lambda **_kwargs: _architect_reviews(employment_frame), True,
+            ),
+            Capability(
+                "SHOW_ME_THE_MATH", "1", "Check GoalFrame structural declarations",
+                lambda **_kwargs: sm.show_me_the_math(_goal_math_package(), {"self_file_present": True}), True,
+            ),
+            Capability(
+                "RAISE_THE_CEILING", "1", "Compare finite same-job successor evidence",
+                lambda **_kwargs: _raise_ceiling_result(self.cases)["result"], True,
+            ),
         )
         obligations = {
             "goal_recovery": "GOAL",
