@@ -1,6 +1,6 @@
 # Prose Specification
 
-Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -18,6 +18,40 @@ Finite declared input frame. Domain evidence, interpretation and authority are s
 
 ## 5. Mathematical model
 Check forbidden casefolded substrings and sequential exact anchor occurrences. Any lexical violation or FAIL gate fails. Otherwise PASS for each semantic gate with no OPEN gives relative acceptance; missing or unresolved gates remain OPEN.
+
+
+### 5.1 Communication model (proposed extension; native realization OPEN)
+
+Keep Prose's governing job as assessment of concrete reader-facing text against a frozen contract. Generation, rewriting, factual adjudication and inferred author preferences are outside its authority. The following is an admitted research direction, not a claim that the present native function realizes it.
+
+Freeze a contract C = (M, I, A, K, V, G, H): intended semantic commitments M, pragmatic intentions I (including speech act and intended implications), audience A, audience-context assumptions K, versioned authorial profile V, communication goal G, and hard constraints H. Explicitly distinguish required, optional and prohibited commitments; preserve qualifications, modality, scope, attribution and uncertainty. Encode text T = E(M,I,A,K,V,G); a reader or declared assessment provider reconstructs (M_hat,I_hat) = D(T,K). E and D are conceptual mappings, not executable or deterministic claims about human minds. Unknown audience or intent remains OPEN.
+
+For a finite declared set of required items R with positive weights w_r fixed before comparing candidates, let x_r(T) in {0,1,?} denote missing/incorrect, correctly recovered, or unassessed, respectively. W = sum(w_r). Define coverage bounds when W > 0:
+
+- lower(T) = sum(w_r for x_r = 1)/W
+- upper(T) = sum(w_r for x_r in {1,?})/W
+- loss interval = [1 - upper(T), 1 - lower(T)].
+
+An empty inventory is not perfect coverage: report NOT_APPLICABLE only if explicitly justified, otherwise OPEN. Separately inventory unsupported additions, contradicted commitments, pragmatic distortions and strengthened claims; a high coverage result cannot cancel these. Evaluate intent using a separately declared inventory, not the semantic count as proxy. Weights express declared importance, not empirical reader probabilities. All load-bearing commitments and three existing semantic gates remain hard protections. A semantic witness must identify the candidate, contract, assessor, affected item/span, disposition, rationale and source; retain contrary and missing evidence. Host-supplied evidence is not independently authenticated by arithmetic.
+
+### 5.2 Communication comparison
+
+For candidates satisfying H and every mandatory evidence gate, compare a common-frame objective vector (semantic coverage, pragmatic coverage, goal completion, audience fit, voice fidelity, negative processing effort). The last four require declared operational measures or evidence-based ordinal relations; do not fabricate normalized numbers or equate lexical length with cognitive effort. Pareto dominance: T1 dominates T2 iff T1 is at least as good on each comparable objective and strictly better on at least one. Require the same contract, criteria, measurement scales and admitted evidence for both. For interval-valued coverage a conservative sufficient comparison is lower(T1) >= upper(T2); otherwise retain uncertainty unless same-evidence coupling establishes a valid relation. A missing, disputed or incommensurable dimension prevents an unqualified dominance claim. Return DOMINATES, DOMINATED, EQUIVALENT_ON_DECLARED_CRITERIA, TRADE_OFF or OPEN with witnesses; do not silently select between trade-offs. A failed hard gate is ineligible; an unresolved hard gate is OPEN. No universal scalar utility or fixed dimension weights are licensed.
+
+Relevance Theory motivates maximizing useful cognitive effects while reducing processing effort, but explicitly supplies no absolute measure of either. Gricean pragmatics motivates relevance, adequacy, clarity, evidence and context-dependent implicature; these can conflict. Construction-integration motivates checking whether a reader can reconstruct the intended connected meaning. These are theoretical motivations, not empirical validation of the proposed finite model.
+
+### 5.3 Authorial and historical profiles
+
+Separate general assessment from author-specific rules. A profile is a versioned set of declared requirements, preferences, context-specific exceptions and provenance; never infer an author's intent from surface statistics alone. A provisional personal profile may express affirmative-first ordering, plain but precise language, coherent logical progression, terminological consistency, Canadian spelling and context-appropriate question placement. Keep explicit instructions separate from observed stylistic tendencies; do not treat conversational speech disfluency as a written-style requirement. Do not force affirmative wording when negation carries meaning; never apply manuscript conventions to every genre. Personal samples and private conversation content remain outside public tool documentation unless separately authorized.
+
+Historical recovery inventory: affirmative-first (with load-bearing negation exceptions), first-mention person dates, numeric-year date conventions, ordered anchors, question termination, Jewish lexical forms, reader load, plain language, named profiles and retained evidence. Preserve each historical contract and exception rather than equating approximate regular expressions with semantic certification. The current runtime realizes only its existing declared lexical and semantic checks. The predecessor is evidence, not permission to copy or substitute all rules without verification.
+
+### 5.4 Focused implementation and verification boundary
+
+First recover protected profile functionality through an independent optional contract adapter while keeping assess(text, forbidden=..., ordered=..., semantic_evidence=...) compatible. Then implement exact coverage intervals and conservative finite-vector comparisons using supplied evidence; no mandatory controller, external model, GPU or new shared Core abstraction. Test all-observed, all-unknown, empty inventory, invalid weights, duplicate identities, contradictory evidence, failed protection despite high coverage, incomparable objectives, ties, strict dominance, trade-offs, and unknown dimensions. Compare authentic author-approved examples within genre against paired reader paraphrases, intention recognition and effort observations before claiming empirical voice or cognitive-load validity. Readability measures are diagnostics only. Larger corpus feature extraction may use ordinary Python or separately authorized local computation; human/semantic review remains necessary.
+
+Research sources: [Gricean pragmatics](https://plato.stanford.edu/entries/pragmatics/); [Wilson and Sperber (2004), Relevance Theory](https://www.dan.sperber.fr/?p=93); [Kintsch (2005), comprehension and construction-integration](https://doi.org/10.1080/0163853X.2005.9651676). Historical policy and constraints: [Take-5 Prose](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose.py) and [profile definitions](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose_profiles.py). Source recovery, implementation and empirical validation remain OPEN.
+
 
 ## 6. Mathematical justification
 Substring and ordered occurrence tests establish only the supplied literal constraints. Semantic satisfaction comes from admitted evidence, not lexical tests.
