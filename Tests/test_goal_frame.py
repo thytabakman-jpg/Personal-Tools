@@ -104,6 +104,21 @@ class GoalFrameRecoveryTests(unittest.TestCase):
         self.assertEqual(result.goal_recovery_status, "CONFLICT")
         self.assertIn("GOAL_CANDIDATE_ID_OR_SLOT_CONFLICT:same", result.blockers)
 
+    def test_optional_slot_identity_conflict_does_not_block_required_root(self):
+        a = candidate("shared")
+        frame = make_frame(
+            (slot("required"), slot("optional-a", required=False),
+             slot("optional-b", required=False)),
+            (GoalFrameCandidate("required", candidate("required-root")),
+             GoalFrameCandidate("optional-a", a),
+             GoalFrameCandidate("optional-b", a)),
+        )
+        result = recover_goal_frame(frame)
+        self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
+        self.assertEqual(result.slots[0].status, "CLOSED_RELATIVE")
+        self.assertEqual(result.slots[1].status, "CONFLICT")
+        self.assertEqual(result.slots[2].status, "CONFLICT")
+
     def test_candidate_identity_conflict_does_not_erase_relationship_receipt(self):
         a = candidate("same")
         receipt = GoalRelationshipReceipt(
