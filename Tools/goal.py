@@ -363,10 +363,11 @@ class GoalFrameCandidate:
 
 @dataclass(frozen=True)
 class GoalSpineNode:
-    """A decomposed goal node; parent_id is its slot root or another node ID."""
+    """A decomposed goal node with an evidenced primary-parent edge."""
     slot_id:str
     parent_id:str
     candidate:GoalCandidate
+    parent_evidence:tuple[str,...]
 
     @property
     def node_id(self)->str:
@@ -504,6 +505,8 @@ def _validate_goal_frame(frame:GoalFrame):
         _goal_frame_text(slot.authority_ref,"SLOT_AUTHORITY_REF")
         if type(slot.required) is not bool or type(slot.focal) is not bool:
             raise ValueError("GOAL_SLOT_FLAGS_MUST_BE_BOOLEAN")
+        if slot.focal and not slot.required:
+            raise ValueError("GOAL_FOCAL_SLOT_MUST_BE_REQUIRED")
         if not isinstance(slot.partition_status,str) or slot.partition_status not in GOAL_SLOT_PARTITION_STATUSES:
             raise ValueError("GOAL_SLOT_PARTITION_STATUS_INVALID")
         _goal_frame_sequence(slot.separation_basis,"SEPARATION_BASIS")
@@ -547,6 +550,7 @@ def _validate_goal_frame(frame:GoalFrame):
         _goal_frame_text(node.parent_id,"SPINE_PARENT_ID")
         _goal_frame_sequence(node.candidate.constraints,"SPINE_CANDIDATE_CONSTRAINTS")
         _goal_frame_sequence(node.candidate.evidence,"SPINE_CANDIDATE_EVIDENCE")
+        _goal_frame_sequence(node.parent_evidence,"SPINE_PARENT_EVIDENCE",nonempty=True)
         if node.slot_id not in slots:
             raise ValueError("GOAL_SPINE_NODE_UNDECLARED_SLOT")
         nid=_goal_frame_text(node.node_id,"SPINE_NODE_ID")
