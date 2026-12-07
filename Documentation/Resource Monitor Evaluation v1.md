@@ -80,3 +80,14 @@ Build a dependency-free Python/Win32 core sampler using GlobalMemoryStatusEx, Ge
 ## 8. Naming and placement
 
 This review branch keeps the experiment isolated. Production integration requires a separate reviewed change with complete tests, documentation and rollback.
+
+
+## 9. Native sampler comparison
+
+A second candidate, Tools/Resource Monitor Native Core v1.py, uses only Python standard-library ctypes and Win32 APIs for available RAM, system CPU, its own process CPU/working set, and Runner.Worker / llama-server process counts and memory. It does not use WMI, psutil, subprocesses, model inference, persistent registration, or process termination. The probe is compared at two- and five-second start-to-start intervals.
+
+The PowerShell probe also exposes a persistent .NET PerformanceCounter backend. Its core profile is measured once at a five-second interval to test whether retaining counter handles avoids the cost of rebuilding Get-Counter queries.
+
+## 10. Evaluation boundary
+
+The native core sampler is not yet the complete resource monitor: it does not collect disk throughput or GPU engine utilization. Those metrics remain candidates for slower-tier sampling. The test compares collection overhead and reliability, not inference performance or project throughput. A successful probe does not authorize a persistent supervisor or production integration.
