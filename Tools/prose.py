@@ -24,7 +24,6 @@ def assess(text, *, forbidden=(), ordered=(), semantic_evidence=()):
     return {'status':'FAIL' if violations or failed else 'OPEN' if missing else 'PASS_RELATIVE','violations':tuple(violations),'failed':failed,'open':missing}
 
 
-
 from fractions import Fraction
 from collections.abc import Mapping
 import re
