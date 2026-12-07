@@ -14,6 +14,7 @@ on:
       - "Documentation/Tool Specifications/Goal Specification.md"
       - "Documentation/Goal Reconceptualization Candidate v*.md"
       - "Documentation/Goal Frame Cross-Domain Qualification v*.md"
+      - "Documentation/Goal Frame Source-Backed Domain Fixtures v*.md"
       - ".github/workflows/goal-frame-tests.yml"
   pull_request:
     paths:
@@ -26,6 +27,7 @@ on:
       - "Documentation/Tool Specifications/Goal Specification.md"
       - "Documentation/Goal Reconceptualization Candidate v*.md"
       - "Documentation/Goal Frame Cross-Domain Qualification v*.md"
+      - "Documentation/Goal Frame Source-Backed Domain Fixtures v*.md"
       - ".github/workflows/goal-frame-tests.yml"
   workflow_dispatch:
 
