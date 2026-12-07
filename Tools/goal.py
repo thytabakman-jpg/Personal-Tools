@@ -456,6 +456,9 @@ class GoalFrameResult:
     relation_claims:tuple[GoalRelationClaim,...]
     relationship_receipt:GoalRelationshipReceipt|None
     alignment_receipt:GoalAlignmentReceipt|None
+    mt_status:str="NOT_REQUESTED"
+    mt_evidence:tuple[str,...]=()
+    mt_open_objects:tuple[str,...]=()
     blockers:tuple[str,...]=()
 
     @property
@@ -758,7 +761,29 @@ def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
     active_goal=focal_goals[0] if declared_focal_count==1 and len(focal_goals)==1 else None
     return GoalFrameResult(frame.frame_id,frame.version,goal_status,relationship_status,alignment_status,
         hierarchy_status,tuple(slot_results),tuple(frame.spine_nodes),active_goals,focal_goals,active_goal,
-        tuple(frame.objects),tuple(frame.relation_claims),rel,align,tuple(dict.fromkeys(blockers)))
+        tuple(frame.objects),tuple(frame.relation_claims),rel,align,
+        "NOT_REQUESTED",(),(),tuple(dict.fromkeys(blockers)))
+
+
+def recover_goal_frame_configured(
+    frame:GoalFrame,
+    mt_receipt:GoalMTReceipt|None,
+)->GoalFrameResult:
+    """Configured GoalFrame boundary; preserve the existing robust-MT prerequisite."""
+    if not isinstance(frame,GoalFrame):
+        raise TypeError("GOAL_FRAME_REQUIRED")
+    if not _valid_mt_preflight(mt_receipt):
+        return GoalFrameResult(
+            frame.frame_id,frame.version,"OPEN","NOT_EVALUATED","NOT_EVALUATED",
+            "NOT_EVALUATED",(),(),(),(),None,(),(),None,None,
+            "NOT_EVALUATED",(),(),("MT_PREREQUISITE_REQUIRED",))
+    result=recover_goal_frame(frame)
+    mt_status=str(mt_receipt.status).upper()
+    mt_evidence=(f"MT_PREFLIGHT:{mt_status}",
+                 *tuple(x for x in mt_receipt.evidence if isinstance(x,str) and x.strip()))
+    return replace(result,mt_status=mt_status,
+                   mt_evidence=tuple(dict.fromkeys(mt_evidence)),
+                   mt_open_objects=tuple(mt_receipt.open_objects))
 
 
 def to_multiobject_frozen_objects(frame:GoalFrame):
