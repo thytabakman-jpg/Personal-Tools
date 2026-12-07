@@ -18,7 +18,7 @@ The 6 December 2026 desktop qualification verified installed llama.cpp build 125
 
 ## 3. Candidate probe
 
-The PowerShell evaluation script is observation-only. It samples Windows performance counters for available RAM, system CPU, disk throughput, shared GPU memory and GPU engine utilization. It also records the probe process's own CPU time and working set, Runner.Worker process count/memory, and llama-server process count/memory.
+The PowerShell evaluation script is observation-only and uses built-in Windows PowerShell 5.1-compatible features; it requires no PowerShell 7 installation. It samples Windows performance counters for available RAM, system CPU, disk throughput, shared GPU memory and GPU engine utilization. It also records the probe process's own CPU time and working set, Runner.Worker process count/memory, and llama-server process count/memory.
 
 Profiles of 5, 15 and 30 seconds are compared over equal 60-second windows. The process can be run at BelowNormal priority. Counter failures are recorded as PARTIAL, never converted to zero. No inference, service launch, task registration, process termination, registry modification, credentials or persistent state are used.
 
