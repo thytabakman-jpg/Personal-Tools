@@ -1,6 +1,6 @@
 # Prose Specification
 
-Version: 1.4 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.5 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -53,6 +53,25 @@ First recover protected profile functionality through an independent optional co
 Research sources: [Gricean pragmatics](https://plato.stanford.edu/entries/pragmatics/); [Wilson and Sperber (2004), Relevance Theory](https://www.dan.sperber.fr/?p=93); [Kintsch (2005), comprehension and construction-integration](https://doi.org/10.1080/0163853X.2005.9651676). Historical policy and constraints: [Take-5 Prose](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose.py) and [profile definitions](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose_profiles.py). Source recovery, implementation and empirical validation remain OPEN.
 
 
+
+### 5.5 Provisional authorial voice profile
+
+The user-specific profile is a declared, genre-conditioned communication contract, not an authorship detector or a statistical imitation model. It separates explicit preferences from observed tendencies and preserves their different evidential status.
+
+**Academic profile — explicit preferences:** lead with the substantive claim and place necessary qualifications after it; avoid formulaic negative-first contrasts while retaining logically necessary negation; develop a central question or conceptual tension rather than mechanically reciting assignment prompts, while satisfying every actual assignment requirement; vary sentence lengths and maintain connected idea progression; use direct, clear, accessible and intellectually precise language; use Canadian English spelling; avoid unnecessary colons and em/en dashes; keep claims proportionate to evidence and distinguish findings, inferences, hypotheses and unresolved questions; include analogies only when they advance the central argument; use first-person positioning when the task calls for a personal view.
+
+**Academic profile — observed tendencies:** interrogate definitions and assumptions; develop arguments through distinctions, implications, examples and counterexamples; use questions to open or advance reasoning; prefer a clear intellectual angle; occasionally use dry irony or self-aware humour where appropriate. These are provisional qualitative observations, not universal requirements.
+
+**Conversational profile:** preserve natural, direct and responsive language, questions, contractions, intentional emphasis, humour and self-correction when they carry meaning. Do not transfer speech disfluencies into edited academic prose.
+
+**Email profile:** courteous, direct and natural; state the request clearly; retain warmth without unnecessary formality or padding; use Canadian English spelling.
+
+**Evidence provenance:** profile development uses user-authored dictated/transcribed philosophical, academic and reflective passages from 2024–2026, one user-authored professional email sample, and explicit corrections to assistant drafts. Dictated samples inform conceptual movement and conversational tendencies only. Speech fillers, false starts, transcription errors and repetitions are excluded as evidence of written academic style. Assistant-generated prose is excluded unless the user explicitly approved that exact wording as representative. Raw personal samples are not copied into the repository. The available composed academic sample base is too small for statistical stylometry, so the profile remains PROVISIONAL.
+
+**Assessment separation:** `voice_profile(genre)` returns the versioned profile; `voice_diagnostics(text, genre=...)` returns descriptive indicators and candidate-bound review spans; `assess_voice(text, genre=..., semantic_evidence=...)` applies attributed semantic review. Diagnostics include approximate sentence/paragraph lengths, first-person and question counts, connective markers, colon/dash occurrences, negative-first patterns and possible American spellings. These are review signals, not automatic violations or a similarity score. Sentence segmentation and spelling candidates are approximate and context-sensitive.
+
+Voice evidence gates are `voice_fidelity`, `idea_progression`, `register_fit`, `claim_precision` and `audience_fit`. Each evidence row binds a PASS/FAIL/OPEN disposition and nonblank source to the exact candidate SHA-256 and profile version. PASS_RELATIVE requires PASS evidence for all five gates and no OPEN evidence. Evidence authenticity and semantic correctness remain the responsibility of the supplying reviewer. A changed candidate or profile version invalidates the prior evidence binding. No function silently rewrites text or infers authorship.
+
 ## 6. Mathematical justification
 Substring and ordered occurrence tests establish only the supplied literal constraints. Semantic satisfaction comes from admitted evidence, not lexical tests.
 
@@ -79,12 +98,15 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Prose/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_open` | OPEN — Unprovided meaning, claim-strength and inflation gates remain open; explicit provider handoff and retained attribution need review. |
 | Prose/I04 | [§11](#11-verification-and-evidence) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_order`, `test_forbidden`, `test_open` | OPEN — Finite negative constraint tests executed; general semantic, reader-facing and historical profile coverage remains open. |
 
-### Bounded communication implementation (v1.3)
+### Bounded communication and author-voice implementation (v1.5)
 
 - `coverage(items)`: iterable of unique nonblank item IDs, positive exact int or Fraction weights (not bool or float), and CORRECT/INCORRECT/OPEN states. Returns exact Fraction coverage/loss intervals and original items; empty inventory remains OPEN. No inferred reader state, item authenticity or mandatory-gate certification.
 - `compare(left, right, *, left_status, right_status, criteria)`: explicit common ordered criterion inventory; each mapping contains exact rational closed intervals in a caller-defined higher-is-better scale or None. Caller establishes comparable frame and admitted evidence. FAIL is INELIGIBLE; OPEN is unresolved. Conservative strict dominance, equality of point intervals, trade-off and unresolved overlapping intervals are distinguished, with per-criterion relations. A touching interval yields only a weak relation; at least one independently strict relation is necessary for dominance. Retain attribution and assess candidate identity outside this numerical function; a caller-supplied PASS_RELATIVE is not independently authenticated.
 - `profile_checks(text, *, rules, allowed_negative_spans=())`: optional bounded diagnostics for AFFIRMATIVE_FIRST, NUMERIC_YEAR_DATES_ONLY and QUESTION_TERMINATES_PARAGRAPH. PLAIN_LANGUAGE and READER_LOAD remain OPEN; no semantic PASS is returned. First-sentence negation with a preceding affirmative-predicate check is a heuristic, not proof of negative-first ordering; exact supplied exception spans must contain the flagged negation. Semantic exception adequacy remains reviewable. Paragraph/question/date recognition is surface-based; quotations, punctuation and formatting may require independent interpretation. Historical person dates, Jewish lexicon and named-profile adapter remain OPEN. The existing assess signature and result shape are unchanged.
-- Authorial profile remains provisional and genre-conditioned (see §5.3); explicit user preferences can be supplied as forbidden/ordered rules or diagnostic selection. No private corpus is published; no empirical authorship or reader-load score is claimed.
+- `voice_profile(genre)`: returns the provisional academic, conversational or email profile with explicit preferences, observed tendencies, sample provenance and exclusions. The profile contains no raw personal samples.
+- `voice_diagnostics(text, genre=...)`: returns a SHA-256 binding to the exact input text, descriptive sentence/paragraph measures and review signals for contrast patterns, negative openings, punctuation and spelling candidates. It deliberately emits no similarity score and does not decide whether a flagged feature is inappropriate in context.
+- `assess_voice(text, genre=..., semantic_evidence=...)`: retains evidence for five semantic gates — voice fidelity, idea progression, register fit, claim precision and audience fit. Each row must bind to the exact text hash and profile version. All five PASS dispositions are required for PASS_RELATIVE; missing or OPEN evidence remains OPEN, and any FAIL returns FAIL. This is a bounded evidence handoff, not semantic authentication.
+- The profile is PROVISIONAL because the available academic samples are mostly dictated/transcribed. Oral disfluencies and assistant-generated drafts are excluded from written-style inference. No raw personal writing samples are stored in this repository. Empirical validation requires additional user-approved composed examples by genre and independent reader comparison.
 
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_prose.py): 4 passed in the 136-test ordinary Python suite. Coverage: missing semantic evidence, forbidden span, anchor order, all gates. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
@@ -92,7 +114,7 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 v1.3 receipt: independently retrieved Personal Tools v1.20 archive, manifest source commit `7bfb9cfdf2601c34e6ab93a654c7768e4eae8f79`, all 53 manifest Python blob hashes verified. Ordinary Python baseline 274 tests passed, candidate 278 passed (four new methods with multiple cases). Published Prose source blob `3f7113b3dc8bb9819d1a95608d13a8dfa5a563b6` and tests blob `4050264ac9a7698e0fda56c7a812fb3036ce807c` match tested candidate exactly. v1.4 follow-up corrected an observed false-positive pattern (affirmative predicate before a subordinate negative qualification), scoped exception suppression to the negation itself, and added one regression method. The same pinned candidate suite passed 279 tests. Exact published source blob `19dd91cf459ec7d169cbc92b2f4e4e648c9b6560` and test blob `4aabe64aa461ee2f215964cb040376eab40635a7` match the tested bytes. Concurrent unrelated main changes are outside this pinned full-suite result; current-main portable synchronization and fresh-chat qualification remain OPEN. No Actions execution requested.
 
 ## 12. Limitations, alternatives and open questions
-No rewriting, fact checking, semantic extraction, historic profile parity or reader-load inference; source authentication and retention of evidence in output need further work. Additional adversarial input validation, historical recovery and comparative real-task evidence remain OPEN.
+No rewriting, fact checking, semantic extraction, full historic profile parity or reader-load inference; source authentication and retention of evidence in output need further work. The authorial profile remains provisional and is not a forensic authorship model. Diagnostic signals can be contextually appropriate and require review. The small composed-sample base prevents statistical claims about sentence rhythm or lexical style. Additional adversarial input validation, historical recovery, reader-comprehension testing and comparative real-task evidence remain OPEN.
 
 ## 13. Sources and provenance
 [Predecessor evidence](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not proof of historical equivalence.
