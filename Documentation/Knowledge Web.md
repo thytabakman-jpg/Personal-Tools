@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.18 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.19 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
@@ -170,7 +170,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/solve.py](../Tools/solve.py) | Bounded Solve realization | Standard library only. |
 | [Tests/test_solve.py](../Tests/test_solve.py) | Independent Solve tests | Imports its own implementation. |
 | [Prose specification](Tool%20Specifications/Prose%20Specification.md) | Evaluate reader-facing prose against frozen constraints, communication goals and a provisional genre-specific authorial voice profile without silent rewriting. | [Implementation](../Tools/prose.py); [tests](../Tests/test_prose.py); standard-library-only; no inter-tool import. |
-| [Tools/prose.py](../Tools/prose.py) | Bounded Prose realization: legacy acceptance, exact weighted coverage, conservative interval comparison, opt-in writing diagnostics, genre-specific voice profiles, descriptive diagnostics and candidate-bound semantic evidence. | Standard library only; no automatic rewriting or author identification. |
+| [Tools/prose.py](../Tools/prose.py) | Bounded Prose realization: legacy acceptance, exact weighted coverage, conservative interval comparison, opt-in writing diagnostics, genre-specific voice profiles, descriptive diagnostics and candidate-bound semantic evidence. | Standard library only; excludes assistant drafts, peer posts and quoted material from voice samples; no automatic rewriting or author identification. |
 | [Tests/test_prose.py](../Tests/test_prose.py) | Independent Prose tests covering legacy acceptance, communication mathematics, historical diagnostics and author-voice evidence binding. | Imports its own implementation; current full-suite qualification remains OPEN. |
 | [Project Manager specification](Tool%20Specifications/Project%20Manager%20Specification.md) | Identify the observer-only executable work frontier of a declared project. | [Implementation](../Tools/project_manager.py); [tests](../Tests/test_project_manager.py); no inter-tool import. |
 | [Tools/project_manager.py](../Tools/project_manager.py) | Bounded Project Manager realization | Standard library only. |
