@@ -23,6 +23,7 @@ Success is evidenced independently for each tool and for any explicitly selected
 | [Documentation index](Documentation/README.md) | Navigation, current status, outstanding development obligations and release evidence |
 | [Tool Documentation Standard](Documentation/Tool%20Documentation%20Standard.md) | Documentation, responsibility boundaries and verification standards |
 | [Knowledge Web](Documentation/Knowledge%20Web.md) | Typed relationships, file registry and change impacts |
+| [Capability Knowledge Base](Documentation/Capability%20Knowledge%20Base.md) | Cross-system strengths, weaknesses, execution routes and evidence-based capability knowledge |
 | [Tool Specifications](Documentation/Tool%20Specifications/) | Individual governing tool contracts |
 | [Core specification](Documentation/Core.md) and [Core](Core/) | Admitted shared contracts and realizations |
 | [Tools](Tools/) | Independently callable implementations |
