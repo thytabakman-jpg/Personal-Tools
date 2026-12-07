@@ -92,7 +92,7 @@ def architect_review():
         RouteReview("tiered_os_monitor", BASIS, required, None, None,
                     (None, None, None), "Measured probe supports tiered sampling; persistent controller and productivity not qualified"),
         RouteReview("python_win32_native_core", BASIS, required, None, None,
-                    (None, None, None), "Native core sampler created; desktop latency and process-access reliability pending"),
+                    (None, None, None), "Measured at 11.7 ms mean per 2-second sample; persistent GPU collection and supervisor remain unqualified"),
         RouteReview("continuous_llm_monitor", BASIS, required, None, False,
                     (None, None, None), "Uses model inference to monitor resources; violates no-inference monitoring constraint"),
         RouteReview("fixed_scheduled_snapshot", BASIS,
