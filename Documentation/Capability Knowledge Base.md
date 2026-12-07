@@ -39,7 +39,7 @@ It is a living knowledge base, not a sequence of audit reports or a second copy 
 - the root README owns repository purpose and distribution policy;
 - host and connector receipts establish what was actually available or executed in a particular session.
 
-Plan consumes this knowledge when developing and comparing strategies. ICC remains repertoire-independent: its host supplies the capabilities actually available for a particular invocation. This document is not a mandatory runtime import, a controller, an authorization grant or proof that a system is currently online.
+Plan is intended to consume this knowledge when developing and comparing strategies; automatic retrieval is a separate implementation claim. ICC remains repertoire-independent: its host supplies the capabilities actually available for a particular invocation. This document is not a mandatory runtime import, a controller, an authorization grant or proof that a system is currently online.
 
 ## 2. Core distinctions
 
@@ -405,7 +405,7 @@ One successful test does not establish universal reliability. A synthetic callba
 
 ### 9.1 Mandatory use by Plan
 
-Before generating or comparing strategies, Plan consults this knowledge base and records the exact version/commit and capability claims used.
+Before generating or comparing strategies, Plan is required to consult this knowledge base and record the exact version/commit and capability claims used. This is the specified Plan contract, not evidence that the current implementation automatically retrieves or imports this file; that behaviour remains OPEN until witnessed in a representative Plan invocation.
 
 Each candidate plan identifies:
 - work units and their required operations;
@@ -494,6 +494,7 @@ These are live gaps in the initial baseline, not a permanent checklist. Each ite
 | What evidence would establish that ICC autonomously discovers a missing capability rather than merely selecting from a host-supplied list? | ICC host adapter and capability-discovery provider | Test an intentionally absent capability and trace discovery, admission, selection and actual invocation receipts | OPEN |
 | Which tool-level capabilities have been demonstrated on real tasks, rather than only synthetic fixtures? | Each tool owner with its host | Select a representative task, compare against an independent source or oracle, and update the relevant claim | OPEN |
 | Which ChatGPT multi-workstream cycles have completed all requested passes, and what per-pass/per-workstream receipts, active-session conditions and re-entry evidence support that claim? | ChatGPT conversation host | Run a bounded multi-workstream workload and independently reconcile every pass/workstream receipt | OPEN |
+| Which existing profile claims still need stable IDs and complete claim records? | Capability Knowledge Base maintainer, supported by Plan | Inventory each profile's material claims and add a stable ID, evidence class, disposition, exact basis, observation time, applicability and recheck trigger | OPEN |
 
 Resolve these questions when they materially affect a plan. Do not treat this list as a reason to block unrelated work.
 
