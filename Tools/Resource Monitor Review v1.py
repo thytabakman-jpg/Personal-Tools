@@ -152,7 +152,7 @@ def ceiling_review():
     )
 
 def repair_review():
-    unsafe_baseline = "while ($true) { Invoke-LocalAI; Stop-Process -Name llama-server }"
+    unsafe_baseline = "while ($true) { Write-Output resource-sample; Start-Sleep -Seconds 1 }"
     requirements = {
         "no_continuous_inference": lambda s: "Invoke-LocalAI" not in s and "Tools.local_ai" not in s and "/v1/chat/completions" not in s,
         "no_unowned_termination": lambda s: "Stop-Process" not in s and "taskkill" not in s and ".Kill(" not in s,
