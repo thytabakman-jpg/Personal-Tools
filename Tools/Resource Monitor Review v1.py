@@ -46,6 +46,7 @@ EVIDENCE = (
     "Five metric-profile cost attribution completed at a corrected five-second cadence",
     "Native Win32 core sampler created using only Python standard-library ctypes",
     "Native Win32 sampler measured at 11.712 ms mean per 2-second sample with 18.68 MiB working set and zero partial or missed samples",
+    "Persistent GPU memory, GPU engine and full telemetry profiles completed with zero partial samples or missed intervals",
 )
 
 def goal_review():
@@ -140,22 +141,10 @@ def root_cause_review():
         root_criterion="Explain only the observed deferred launch, not unmeasured model performance",
         observations=launch_observations, hypotheses=launch_hypotheses, coverage=None,
     )
-    monitor_observations = {
+    core_observations = {
         "get_counter_core_mean_sample_ms": 1205.5,
-        "get_counter_full_mean_sample_ms": 1816.1,
         "persistent_dotnet_core_mean_sample_ms": 44.03,
         "persistent_dotnet_core_initialization_ms": 6137.61,
-        "persistent_dotnet_gpu_memory_mean_sample_ms": 35.43,
-        "persistent_dotnet_gpu_memory_initialization_ms": 5876.07,
-        "persistent_dotnet_gpu_engine_mean_sample_ms": 929.93,
-        "persistent_dotnet_gpu_engine_initialization_ms": 2829.92,
-        "persistent_dotnet_full_mean_sample_ms": 924.57,
-        "persistent_dotnet_full_initialization_ms": 3556.82,
-        "persistent_dotnet_gpu_engine_peak_cpu_pct": 2.0,
-        "persistent_dotnet_full_peak_cpu_pct": 3.0,
-        "persistent_dotnet_gpu_working_set_mib_max": 92.14,
-        "persistent_gpu_partial_samples": 0,
-        "persistent_gpu_cadence_misses": 0,
         "python_win32_core_2s_mean_sample_ms": 11.712,
         "python_win32_core_2s_max_sample_ms": 26.386,
         "python_win32_core_5s_mean_sample_ms": 40.529,
@@ -166,28 +155,58 @@ def root_cause_review():
         "python_win32_cadence_misses": 0,
         "python_win32_2s_samples": 15,
         "python_win32_5s_samples": 6,
-        "model_server_samples": 0,
     }
-    monitor_hypotheses = (
-        {"id": "get_counter_path_is_high_latency", "predictions": dict(monitor_observations),
+    core_hypotheses = (
+        {"id": "get_counter_path_is_high_latency", "predictions": dict(core_observations),
          "causal": True, "root": True},
         {"id": "native_core_is_not_sub_50ms", "predictions": {
-            **monitor_observations, "python_win32_core_2s_mean_sample_ms": 500.0},
+            **core_observations, "python_win32_core_2s_mean_sample_ms": 500.0},
          "causal": None, "root": None},
         {"id": "native_core_memory_exceeds_32mib", "predictions": {
-            **monitor_observations, "python_win32_peak_working_set_mib": 64.0},
+            **core_observations, "python_win32_peak_working_set_mib": 64.0},
          "causal": None, "root": None},
-        {"id": "gpu_engine_is_the_dominant_remaining_counter_cost", "predictions": dict(monitor_observations),
-         "causal": True, "root": True},
     )
-    monitor = run_root_cause(
+    core_cost = run_root_cause(
         failure="The original PowerShell resource-monitor core sample required about 1.2 seconds",
         contrast="Equivalent CPU/RAM observation through Get-Counter, retained .NET counters and direct Win32 APIs",
-        recurrence="Two PowerShell overhead runs, one five-profile attribution run and one native backend comparison",
-        root_criterion="Identify the measured collection path responsible for the high per-sample latency",
-        observations=monitor_observations, hypotheses=monitor_hypotheses, coverage=None,
+        recurrence="Two PowerShell overhead runs and one native backend comparison",
+        root_criterion="Identify the measured collection path responsible for the high core-sample latency",
+        observations=core_observations, hypotheses=core_hypotheses, coverage=None,
     )
-    return {"launch_deferral": launch, "monitor_metric_cost": monitor}
+    gpu_observations = {
+        "get_counter_gpu_memory_mean_sample_ms": 1183.16,
+        "persistent_dotnet_gpu_memory_mean_sample_ms": 35.43,
+        "get_counter_gpu_engine_mean_sample_ms": 1695.02,
+        "persistent_dotnet_gpu_engine_mean_sample_ms": 929.93,
+        "get_counter_full_mean_sample_ms": 1816.1,
+        "persistent_dotnet_full_mean_sample_ms": 924.57,
+        "persistent_dotnet_gpu_memory_initialization_ms": 5876.07,
+        "persistent_dotnet_gpu_engine_initialization_ms": 2829.92,
+        "persistent_dotnet_full_initialization_ms": 3556.82,
+        "persistent_dotnet_gpu_engine_peak_cpu_pct": 2.0,
+        "persistent_dotnet_full_peak_cpu_pct": 3.0,
+        "persistent_dotnet_gpu_working_set_mib_max": 92.14,
+        "persistent_gpu_partial_samples": 0,
+        "persistent_gpu_cadence_misses": 0,
+    }
+    gpu_hypotheses = (
+        {"id": "gpu_engine_is_the_dominant_remaining_counter_cost",
+         "predictions": dict(gpu_observations), "causal": True, "root": True},
+        {"id": "persistent_gpu_engine_is_under_100ms", "predictions": {
+            **gpu_observations, "persistent_dotnet_gpu_engine_mean_sample_ms": 50.0},
+         "causal": None, "root": None},
+        {"id": "persistent_gpu_memory_is_slow", "predictions": {
+            **gpu_observations, "persistent_dotnet_gpu_memory_mean_sample_ms": 900.0},
+         "causal": None, "root": None},
+    )
+    gpu_cost = run_root_cause(
+        failure="GPU Engine telemetry remains the slowest resource-monitor tier",
+        contrast="Persistent GPU Adapter Memory, GPU Engine and full counter sets versus their Get-Counter baselines",
+        recurrence="One desktop run with three persistent GPU profiles and six samples per profile",
+        root_criterion="Identify the remaining GPU counter family that dominates per-sample collection latency",
+        observations=gpu_observations, hypotheses=gpu_hypotheses, coverage=None,
+    )
+    return {"launch_deferral": launch, "core_sampler_cost": core_cost, "gpu_counter_cost": gpu_cost}
 
 def ceiling_review():
     core_frame = ComparisonBasis(
@@ -331,9 +350,6 @@ def integrity_review():
          "covers": ("native_core_sampler",),
          "terminal_valid": True},
         {"id": "persistent_gpu_counter_evaluation",
-         "covers": ("persistent_gpu_counter_backend",),
-         "terminal_valid": True},
-        {"id": "gpu_engine_slow_tier",
          "covers": ("persistent_gpu_counter_backend",),
          "terminal_valid": True},
         {"id": "future_persistent_controller",
