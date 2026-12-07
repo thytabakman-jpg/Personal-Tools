@@ -54,3 +54,9 @@ class TestCommunication(unittest.TestCase):
         self.assertEqual({x[0] for x in r['findings']}, set(rules[:3]))
         self.assertEqual(profile_checks('No evidence.', rules=rules, allowed_negative_spans=('No evidence',))['findings'], ())
         self.assertEqual(profile_checks('The evidence is clear.', rules=rules)['status'], 'OPEN')
+
+    def test_affirmative_order_and_scoped_exception(self):
+        rules = ('AFFIRMATIVE_FIRST',)
+        self.assertEqual(profile_checks('We can improve Prose without expanding its scope.', rules=rules)['findings'], ())
+        self.assertTrue(profile_checks('It is not necessary to expand Prose.', rules=rules)['findings'])
+        self.assertTrue(profile_checks('No evidence supports that claim.', rules=rules, allowed_negative_spans=('that claim',))['findings'])
