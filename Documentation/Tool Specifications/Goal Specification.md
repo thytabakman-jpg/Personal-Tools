@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.15 | Status: additive native multi-root GoalFrame implementation and Python 3.12/3.13 repository regression qualification passed, including focal-slot and spine-edge evidence gates; full semantic, hierarchy and cross-domain qualification remain OPEN.
+Version: 2.16 | Status: additive native GoalFrame implementation, native synthetic Multi-Object handoff, and Python 3.12/3.13 repository regression qualification passed; full real-domain semantic, hierarchy and cross-domain qualification remain OPEN.
 
 ## Contents
 
@@ -1624,6 +1624,8 @@ GoalRelationClaim preserves participant IDs, order/direction and evidence refere
 
 The adapter is optional. Goal does not import or automatically run Multi-Object during root recovery. A native Multi-Object result is represented in Goal only through an explicit GoalRelationshipReceipt supplied by the host. Its complete flag and coverage basis are caller/provider attestations on a declared scope, not proof of global relation completeness.
 
+The regression suite now executes the native EvidenceRuleProvider through the GoalFrame adapter using four frozen synthetic objects, exact source spans, an independent full-joint route, all six unordered pair routes, lower-order synthesis and reducibility checks. It then constructs and validates a GoalRelationshipReceipt from the native result. This verifies the handoff mechanics on a bounded synthetic ledger; it does not qualify natural-language interpretation or provider truth for real employment, product, software or other domain evidence.
+
 ### 14.6 Independent status vector
 
 GoalFrameResult exposes separate statuses:
@@ -1653,6 +1655,6 @@ Implementation correspondence:
 - Tests/test_goal_frame.py: multi-slot recovery, within-slot plurality, slot partition OPEN, required/optional slots, candidate inventory, focal projection, root/spine separation, topology, relation receipt independence, alignment gating, Multi-Object packet mapping and configured MT gate.
 - .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including the existing Multi-Object regression suite.
 
-An isolated local Python harness ran all 13 existing Goal regression cases and the 47 new GoalFrame cases: 60/60 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The actual repository CI run [47873692782](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782) passed on both Python 3.12 and 3.13. On each version, all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed.
+An isolated local Python harness passed 60/60 unit-level Goal/GoalFrame cases before the native provider integration test was added. It reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in. The repository CI run [47875134300](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47875134300) then passed on both Python 3.12 and 3.13. On each version, all 61 Goal/GoalFrame tests, including the native EvidenceRuleProvider handoff test, and all 22 Multi-Object regression tests passed.
 
 Full natural-language candidate generation, source-backed cross-domain partition adjudication, native GoalFrame-to-provider execution on real domain packets, full hierarchical sufficiency, independent mathematical proof, configured cross-repository geometry, and full Architect/Show Me the Math/RTC/ICC qualification remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
