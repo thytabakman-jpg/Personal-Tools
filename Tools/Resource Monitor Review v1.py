@@ -20,7 +20,7 @@ from Tools.verify import Witness, verify
 from Tools.project_manager import Work, frontier
 from ICC.icc import Capability, Action, Delta, run as icc_run
 
-BASIS = "resource-monitor-review:monitor-source-3d70fa5bf719f006bf07a6a9fc55f897c306b62c"
+BASIS = "resource-monitor-review:monitor-blob-a888b978ebf963c9cc27311ae7dac4ecc91a847d"
 MONITOR_PATH = ROOT / "Tools" / "Resource Monitor Evaluation v1.ps1"
 MONITOR_SOURCE = MONITOR_PATH.read_text(encoding="utf-8")
 RESULTS = {}
