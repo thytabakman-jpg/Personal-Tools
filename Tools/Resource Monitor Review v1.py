@@ -50,6 +50,8 @@ EVIDENCE = (
     "Native Win32 sampler measured at 11.712 ms mean per 2-second sample with 18.68 MiB working set and zero partial or missed samples",
     "Persistent GPU memory, GPU engine and full telemetry profiles completed with zero partial samples or missed intervals",
     "Deterministic resource admission policy implemented with quiet-window hysteresis, cooldown and stale-data fail-closed behavior",
+    "Persistent .NET CoreDisk profile measured at 41.44 ms with zero partial samples and zero cadence misses",
+    "Read-only process inventory identified the largest desktop working-set groups; no model server was running",
 )
 
 def goal_review():
@@ -65,11 +67,13 @@ def goal_review():
         intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                        "fixed_cadence_qualified", "metric_cost_attribution_completed",
                        "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured",
-                       "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed"),
+                       "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed",
+                       "disk_counter_cost_measured", "desktop_memory_inventory_completed"),
         witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                    "fixed_cadence_qualified", "metric_cost_attribution_completed",
                    "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured",
-                   "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed", "monitor_overhead_measured", "monitoring_uses_no_inference",
+                   "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed",
+                   "disk_counter_cost_measured", "desktop_memory_inventory_completed", "monitor_overhead_measured", "monitoring_uses_no_inference",
                    "queue_authority_preserved", "no_unowned_process_termination"),
         claims_complete=False,
     )
@@ -212,7 +216,60 @@ def root_cause_review():
         root_criterion="Identify the remaining GPU counter family that dominates per-sample collection latency",
         observations=gpu_observations, hypotheses=gpu_hypotheses, coverage=None,
     )
-    return {"launch_deferral": launch, "core_sampler_cost": core_cost, "gpu_counter_cost": gpu_cost}
+    disk_observations = {
+        "get_counter_disk_mean_sample_ms": 1107.24,
+        "persistent_dotnet_disk_mean_sample_ms": 41.44,
+        "persistent_dotnet_disk_initialization_ms": 6085.36,
+        "persistent_dotnet_disk_peak_working_set_mib": 91.54,
+        "persistent_dotnet_disk_peak_cpu_pct": 0.0,
+        "persistent_disk_partial_samples": 0,
+        "persistent_disk_cadence_misses": 0,
+    }
+    disk_hypotheses = (
+        {"id": "get_counter_disk_path_is_high_latency", "predictions": dict(disk_observations),
+         "causal": True, "root": True},
+        {"id": "persistent_dotnet_disk_path_exceeds_100ms", "predictions": {
+            **disk_observations, "persistent_dotnet_disk_mean_sample_ms": 500.0},
+         "causal": None, "root": None},
+    )
+    disk_cost = run_root_cause(
+        failure="The original PowerShell disk counter sample required about 1.1 seconds",
+        contrast="Get-Counter versus retained .NET PerformanceCounter handles for the same disk metric",
+        recurrence="One complete six-sample comparison run for each backend",
+        root_criterion="Identify the measured disk counter path responsible for the high per-sample latency",
+        observations=disk_observations, hypotheses=disk_hypotheses, coverage=None,
+    )
+    memory_observations = {
+        "available_ram_min_mib": 1785,
+        "chrome_process_count": 26,
+        "chrome_working_set_mib": 6746.4,
+        "chatgpt_process_count": 31,
+        "chatgpt_working_set_mib": 2695.9,
+        "svchost_working_set_mib": 936.3,
+        "msedge_working_set_mib": 610.1,
+        "msedgewebview2_working_set_mib": 545.5,
+        "codex_working_set_mib": 525.9,
+        "llama_server_count": 0,
+        "python_core_monitor_working_set_mib": 18.68,
+        "persistent_counter_monitor_working_set_mib": 91.54,
+    }
+    memory_hypotheses = (
+        {"id": "desktop_browser_and_chat_process_groups_are_largest_observed", 
+         "predictions": dict(memory_observations), "causal": None, "root": None},
+        {"id": "local_model_server_is_consuming_the_missing_ram", "predictions": {
+            **memory_observations, "llama_server_count": 1}, "causal": None, "root": None},
+        {"id": "resource_monitor_is_the_primary_memory_consumer", "predictions": {
+            **memory_observations, "persistent_counter_monitor_working_set_mib": 2048.0},
+         "causal": None, "root": None},
+    )
+    memory_context = run_root_cause(
+        failure="Available RAM remained below the 4096 MiB model admission threshold",
+        contrast="Read-only process working-set inventory against monitor and model-server memory",
+        recurrence="One desktop process inventory snapshot during the persistent disk profile",
+        root_criterion="Identify the largest observed process groups without treating working-set sums as exact physical RAM",
+        observations=memory_observations, hypotheses=memory_hypotheses, coverage=None,
+    )
+    return {"launch_deferral": launch, "core_sampler_cost": core_cost, "gpu_counter_cost": gpu_cost, "disk_counter_cost": disk_cost, "desktop_memory_context": memory_context}
 
 def ceiling_review():
     core_frame = ComparisonBasis(
@@ -286,6 +343,37 @@ def ceiling_review():
         "gpu": gpu,
         "baseline_scope": "MEASURED_GET_COUNTER_BASELINES",
         "measurement_scope": "30_SECOND_WINDOWS; SYSTEM_LOAD_NOT_CONTROLLED; RECIPROCAL_LATENCY_SCORE",
+        "disk": run_raise_the_ceiling(
+            frame=ComparisonBasis(
+                "disk telemetry sampling backend", "disk comparison runs 47734986679 and 47738197928",
+                "same Windows x64 desktop; 30-second disk counter profiles",
+                "same self-hosted Desktop runner; probes BelowNormal",
+                "no model load, inference, process termination or queue mutation",
+                "vector: samples per 30 seconds and reciprocal mean sample latency",
+            ),
+            baseline=(6, 903),
+            protections=("no_monitor_inference", "no_unowned_process_control", "monitor_cpu_below_1_pct",
+                         "working_set_below_100_mib", "initialization_below_10s",
+                         "zero_partial_samples", "zero_cadence_misses"),
+            candidates=({
+                "id": "persistent_dotnet_disk",
+                "frame": ComparisonBasis(
+                    "disk telemetry sampling backend", "disk comparison runs 47734986679 and 47738197928",
+                    "same Windows x64 desktop; 30-second disk counter profiles",
+                    "same self-hosted Desktop runner; probes BelowNormal",
+                    "no model load, inference, process termination or queue mutation",
+                    "vector: samples per 30 seconds and reciprocal mean sample latency",
+                ),
+                "objectives": (6, 24131),
+                "protection": {
+                    "no_monitor_inference": True, "no_unowned_process_control": True,
+                    "monitor_cpu_below_1_pct": True, "working_set_below_100_mib": True,
+                    "initialization_below_10s": True, "zero_partial_samples": True,
+                    "zero_cadence_misses": True,
+                },
+            },),
+            continuation_admission={"persistent_dotnet_disk": True},
+        ),
     }
 
 def repair_review():
@@ -381,6 +469,12 @@ def integrity_review():
         {"id": "deterministic_policy_unit_tests",
          "covers": ("deterministic_admission_policy", "tiered_sampling_schedule"),
          "terminal_valid": True},
+        {"id": "persistent_disk_counter_evaluation",
+         "covers": ("persistent_disk_counter_backend",),
+         "terminal_valid": True},
+        {"id": "desktop_memory_inventory_snapshot",
+         "covers": ("desktop_memory_inventory",),
+         "terminal_valid": True},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
                     "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain"),
@@ -396,7 +490,7 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "persistent_gpu_counter_overhead", "deterministic_policy_source", "policy_unit_tests", "adaptive_sampling_runtime", "adaptive_sampling_policy",
+                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "persistent_gpu_counter_overhead", "disk_counter_overhead", "desktop_memory_inventory", "deterministic_policy_source", "policy_unit_tests", "adaptive_sampling_runtime", "adaptive_sampling_policy",
                 "persistent_recovery", "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
@@ -407,6 +501,8 @@ def verification_review():
         Witness("native_core_source_review", BASIS, "Python ctypes Win32 sampler source created; no third-party imports", "PASS"),
         Witness("native_core_overhead", BASIS, "2-second and 5-second Win32 profiles: zero partial samples, zero missed intervals, 18.68 MiB peak working set, 0.0982% peak CPU", "PASS"),
         Witness("persistent_gpu_counter_overhead", BASIS, "GPU memory 35.43 ms; GPU engine 929.93 ms; full 924.57 ms; all profiles complete with zero cadence misses", "PASS"),
+        Witness("disk_counter_overhead", BASIS, "persistent .NET CoreDisk 41.44 ms mean; six complete samples and zero cadence misses", "PASS"),
+        Witness("desktop_memory_inventory", BASIS, "read-only process inventory captured; working-set sums treated as approximate", "PASS"),
         Witness("deterministic_policy_source", BASIS, "pure resource policy; no process-control or inference calls", "PASS"),
         Witness("policy_unit_tests", BASIS, "20 deterministic policy tests passed in the full Desktop regression suite", "PASS"),
         Witness("adaptive_sampling_policy", BASIS, "decision thresholds and tiered schedule implemented; runtime scheduling not integrated", "PASS"),
@@ -426,8 +522,10 @@ def project_manager_review():
         Work("native_core_source", ("metric_cost_attribution",), "DONE", evidence="Win32 ctypes implementation created with no third-party dependencies"),
         Work("native_api_sampler_comparison", ("native_core_source",), "DONE", evidence="Win32 core: 11.712 ms mean at 2-second cadence; zero partials or missed intervals"),
         Work("persistent_gpu_counter_evaluation", ("native_api_sampler_comparison",), "DONE", evidence="GPU memory 35 ms; GPU engine 930 ms; full 925 ms; all counters complete"),
+        Work("persistent_disk_counter_evaluation", ("native_api_sampler_comparison",), "DONE", evidence="CoreDisk 41.44 ms mean; six complete samples; zero missed intervals"),
+        Work("desktop_memory_headroom", (), "BLOCKED", evidence="Chrome and ChatGPT are the largest observed working-set groups; requires user-controlled app/tab decisions"),
         Work("deterministic_resource_admission_policy", ("persistent_gpu_counter_evaluation",), "DONE", evidence="20 deterministic policy tests passed; Repair accepted the policy source"),
-        Work("adaptive_sampling_runtime", ("deterministic_resource_admission_policy",), "OPEN"),
+        Work("adaptive_sampling_runtime", ("deterministic_resource_admission_policy", "persistent_disk_counter_evaluation"), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
         Work("matched_productivity_comparison", ("local_ai_live_admission",), "OPEN"),
