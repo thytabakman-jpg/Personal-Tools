@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.13 | Status: standalone synthesis candidate with an additive native multi-root GoalFrame implementation; full semantic, hierarchy, configured and cross-repository qualification remain OPEN.
+Version: 2.14 | Status: additive native multi-root GoalFrame implementation and Python 3.12/3.13 repository regression qualification passed; full semantic, hierarchy and cross-domain qualification remain OPEN.
 
 ## Contents
 
@@ -1653,6 +1653,6 @@ Implementation correspondence:
 - Tests/test_goal_frame.py: multi-slot recovery, within-slot plurality, slot partition OPEN, required/optional slots, candidate inventory, focal projection, root/spine separation, topology, relation receipt independence, alignment gating, Multi-Object packet mapping and configured MT gate.
 - .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including the existing Multi-Object regression suite.
 
-An isolated local Python harness ran the 12 existing Goal regression cases and the 45 new GoalFrame cases: 57/57 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The repository CI run is pending at the time of this specification update.
+An isolated local Python harness ran all 13 existing Goal regression cases and the 45 new GoalFrame cases: 58/58 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not a substitute for repository execution. The actual repository CI run [47872575597](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47872575597) then passed on both Python 3.12 and 3.13. On each version, all 58 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed.
 
 Full natural-language candidate generation, source-backed cross-domain partition adjudication, native GoalFrame-to-provider execution on real domain packets, full hierarchical sufficiency, independent mathematical proof, configured cross-repository geometry, and full Architect/Show Me the Math/RTC/ICC qualification remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
