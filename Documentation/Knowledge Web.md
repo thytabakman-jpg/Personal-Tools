@@ -4,7 +4,7 @@ Version: 1.20 | Status: repository relationship map. Initial source inventory: m
 
 ## 1. Purpose and scope
 
-Make the repository navigable as a connected system: identify every maintained file, its responsibility, its relationships, and the consequences of changing it. This web is an architectural index, not a second specification, research archive, execution controller or proof of tool qualification. Follow the linked owner for substantive definitions, implementation and verification evidence.
+Make the repository navigable as a connected system: identify every maintained file, its responsibility, its relationships, and the consequences of changing it. This web is an architectural index, not a second specification, research archive, execution controller or proof of tool qualification. Follow the linked owner for substantive definitions, implementation and verification evidence. The [Capability Knowledge Base](Capability%20Knowledge%20Base.md) owns cross-system capability claims and execution-route evidence; this web only indexes that resource and its repository relationships.
 
 The [repository goal](../README.md) governs the system: independently usable reasoning and mathematical tools executable in ordinary ChatGPT Python for compatible tasks. The [Tool Documentation Standard](Tool%20Documentation%20Standard.md) governs information ownership and stable paths.
 
@@ -119,6 +119,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, current tool specifications and this web. |
 | [Documentation/Tool Documentation Standard.md](Tool%20Documentation%20Standard.md) | Aligned thirteen-section tool/Core outlines, ten executable responsibilities, ownership and stable-path rules | Governs Core and every tool specification, implementation and test family; governs maintenance of this web. |
 | [Documentation/Knowledge Web.md](Knowledge%20Web.md) | Cross-file architecture, dependency and change-impact index | Navigates to all maintained files; derives relationships from actual source and specifications; owns no tool semantics. |
+| [Documentation/Capability Knowledge Base.md](Capability%20Knowledge%20Base.md) | Cross-system capability profiles, route suitability, strengths, limitations, evidence and update rules | Consumed by Plan; linked by the Knowledge Web; not a runtime registry or duplicate tool specification. |
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
 | [Core/core.py](../Core/core.py) | Profile identities and recurrence-engine selection | Implements Core.md; supplies FULL_INVOCATION_PROFILE to goal.py; imported by test_core.py. Does not implement recurrence itself. |
 | [Tests/test_core.py](../Tests/test_core.py) | Recurrence identity selection check | Imports recurrence_engine_for from core.py; witnesses part of Core.md. |
