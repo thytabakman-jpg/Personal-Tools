@@ -230,6 +230,27 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 
 The [tool selection map](README.md#tool-selection-and-boundaries) and each individual specification remain authoritative for exact tool-level semantics. This knowledge base records cross-system fit and limitations without copying every tool contract.
 
+### 4.6 Plan
+
+**Role:** strategy development, candidate comparison, synthesis assessment, capability-fit evaluation, Missing Information Audit and actionable-plan construction.
+
+**Strengths demonstrated in the working implementation candidate:**
+- exact-rational MAX/MIN candidate comparison and relative frontier calculation;
+- evidence- and workload-scoped capability-fit checks;
+- retrieval-before-test and test-before-user-escalation logic;
+- preservation of historical, stale, conflicting and non-blocking information states;
+- evidence-preserving capability update proposals with explicit host persistence confirmation;
+- work-package graph and final-plan completeness checks.
+
+**Limitations and current qualification:**
+- semantic goal recovery and candidate generation remain host responsibilities;
+- current availability, retrieval and safe-test operations require real host callbacks and receipts;
+- ordinal, interval, qualitative and probabilistic criteria remain OPEN;
+- full synthesis generation, durable checkpoints, automatic knowledge-base commits and ICC continuation remain OPEN;
+- the implementation candidate and its 50 focused tests passed in a working artifact workspace as part of a 324-test combined run on CPython 3.13.5, but the source and tests are not yet committed to this repository or included in a portable release.
+
+The [Plan Specification](Tool%20Specifications/Plan%20Specification.md) owns exact Plan semantics and implementation correspondence. The capability knowledge base records Plan's cross-system fit and evidence status without duplicating its governing specification.
+
 ## 5. Execution-route comparison
 
 | Route | Strong fit | Material limitations and gates |
