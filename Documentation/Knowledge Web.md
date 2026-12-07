@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.19 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.20 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`; this revision adds host-side YAML inventory relationships.
 
 ## 1. Purpose and scope
 
@@ -108,9 +108,12 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 
 | File | Responsibility | Primary relationships |
 |---|---|---|
-| [Maintenance/README.md](../Maintenance/README.md) | Host operational policy, evidence and execution boundaries | Governs the maintenance adapter; outside runtime distribution. |
+| [Maintenance/README.md](../Maintenance/README.md) | Host-side repository maintenance policy, execution boundaries and utility navigation | Governs local inventory and GitHub maintenance utilities; outside portable runtime distribution. |
+| [Maintenance/yaml_inventory.py](../Maintenance/yaml_inventory.py) | Read-only local YAML/YML inventory, literal metadata extraction, path-reference candidates and dynamic-loader signals | Uses Python standard library and read-only Git metadata; no network, YAML execution, source mutation or portable runtime imports. |
+| [Maintenance/YAML Inventory Specification.md](../Maintenance/YAML%20Inventory%20Specification.md) | Contract, safety boundary, inventory fields, evidence strengths, outputs and local invocation | Governs yaml_inventory.py; documents candidate-only classification and explicit scan limits. |
+| [Maintenance/test_yaml_inventory.py](../Maintenance/test_yaml_inventory.py) | Inventory, classification, reference, dynamic-loader, output and read-only boundary tests | Verifies yaml_inventory.py outside portable runtime distribution. |
 | [Maintenance/github_maintenance.py](../Maintenance/github_maintenance.py) | Pure branch eligibility and bounded public-runner workflow generation | Governed by maintenance README; no runtime imports. |
-| [Maintenance/test_github_maintenance.py](../Maintenance/test_github_maintenance.py) | Focused adapter regression tests | Verifies maintenance adapter outside portable scope. |
+| [Maintenance/test_github_maintenance.py](../Maintenance/test_github_maintenance.py) | Focused adapter regression tests | Verifies GitHub maintenance adapter outside portable scope. |
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
 | [Documentation/README.md](README.md) | Documentation index and migration status | Links the standard, Core, current tool specifications and this web. |
