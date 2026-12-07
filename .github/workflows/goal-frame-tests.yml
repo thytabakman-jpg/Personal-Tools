@@ -1,0 +1,43 @@
+name: Goal Frame Regression
+
+on:
+  pull_request:
+    paths:
+      - "Tools/goal.py"
+      - "Tools/multiobject.py"
+      - "Core/core.py"
+      - "Tests/test_goal.py"
+      - "Tests/test_goal_frame.py"
+      - ".github/workflows/goal-frame-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goal-frame-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Test Goal and GoalFrame
+        run: python -m unittest discover -s Tests -p 'test_goal*.py' -v
+
+      - name: Test Multi-Object integration baseline
+        run: python -m unittest discover -s Tests -p 'test_multiobject.py' -v
