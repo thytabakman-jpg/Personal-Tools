@@ -20,9 +20,11 @@ from Tools.verify import Witness, verify
 from Tools.project_manager import Work, frontier
 from ICC.icc import Capability, Action, Delta, run as icc_run
 
-BASIS = "resource-monitor-review:monitor-blob-76dc0dfd112d957573ae1bab6d655901a2641cb6"
+BASIS = "resource-monitor-review:source-commit-44084ce46a6b8954de027e6e892156e052e4d77f"
 MONITOR_PATH = ROOT / "Tools" / "Resource Monitor Evaluation v1.ps1"
 MONITOR_SOURCE = MONITOR_PATH.read_text(encoding="utf-8")
+NATIVE_CORE_PATH = ROOT / "Tools" / "Resource Monitor Native Core v1.py"
+NATIVE_CORE_SOURCE = NATIVE_CORE_PATH.read_text(encoding="utf-8")
 RESULTS = {}
 
 GOAL = GoalObject(
@@ -42,6 +44,7 @@ EVIDENCE = (
     "User requested AI self-monitoring of resource consumption",
     "Two desktop PowerShell overhead runs completed with 290 regression tests passing",
     "Five metric-profile cost attribution completed at a corrected five-second cadence",
+    "Native Win32 core sampler created using only Python standard-library ctypes",
 )
 
 def goal_review():
@@ -55,10 +58,11 @@ def goal_review():
         constraints=("existing_jobs_preserved", "monitoring_uses_no_inference",
                      "queue_authority_preserved", "no_unowned_process_termination"),
         intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
-                       "fixed_cadence_qualified", "metric_cost_attribution_completed"),
+                       "fixed_cadence_qualified", "metric_cost_attribution_completed",
+                       "native_core_source_created"),
         witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                    "fixed_cadence_qualified", "metric_cost_attribution_completed",
-                   "monitor_overhead_measured", "monitoring_uses_no_inference",
+                   "native_core_source_created", "monitor_overhead_measured", "monitoring_uses_no_inference",
                    "queue_authority_preserved", "no_unowned_process_termination"),
         claims_complete=False,
     )
@@ -85,6 +89,8 @@ def architect_review():
     routes = (
         RouteReview("tiered_os_monitor", BASIS, required, None, None,
                     (None, None, None), "Measured probe supports tiered sampling; persistent controller and productivity not qualified"),
+        RouteReview("python_win32_native_core", BASIS, required, None, None,
+                    (None, None, None), "Native core sampler created; desktop latency and process-access reliability pending"),
         RouteReview("continuous_llm_monitor", BASIS, required, None, False,
                     (None, None, None), "Uses model inference to monitor resources; violates no-inference monitoring constraint"),
         RouteReview("fixed_scheduled_snapshot", BASIS,
@@ -182,6 +188,8 @@ def ceiling_review():
          "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
         {"id": "Full", "frame": frame, "objectives": (5, 6, -140, -90, -1816),
          "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "python_win32_native_core", "frame": frame, "objectives": None,
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
     )
     result = run_raise_the_ceiling(
         frame=frame, baseline=(2, 6, -200, -100, -2000), protections=protections,
@@ -211,9 +219,28 @@ def repair_review():
         requirements,
         protections=("no_continuous_inference", "no_unowned_termination"),
     )
+    native_requirements = {
+        "no_continuous_inference": lambda s: all(x not in s for x in ("llama_cpp", "openai", "requests", "Invoke-LocalAI")),
+        "no_unowned_termination": lambda s: all(x not in s for x in ("TerminateProcess", "taskkill", "subprocess.Popen", ".terminate(", ".kill(")),
+        "no_external_dependencies": lambda s: "import ctypes" in s and all(x not in s for x in ("import psutil", "import wmi", "import GPUtil")),
+        "win32_memory_api": lambda s: "GlobalMemoryStatusEx" in s and "MEMORYSTATUSEX" in s,
+        "win32_cpu_api": lambda s: "GetSystemTimes" in s and "GetProcessTimes" in s,
+        "win32_process_api": lambda s: all(x in s for x in ("CreateToolhelp32Snapshot", "Process32FirstW", "Process32NextW", "GetProcessMemoryInfo")),
+        "self_accounting": lambda s: "monitorCpuPct" in s and "monitorWorkingSetBytes" in s,
+        "fail_closed": lambda s: '"PARTIAL" if errors else "COMPLETE"' in s and '"errors": errors' in s,
+        "fixed_start_to_start_cadence": lambda s: "next_start" in s and "cadence_misses" in s and "sampleSpacingMs" in s,
+        "no_persistent_registration": lambda s: all(x not in s for x in ("Register-ScheduledTask", "CreateServiceW", "Set-ItemProperty")),
+    }
+    native = run_repair(
+        safe_baseline, {"python_win32_native_core": NATIVE_CORE_SOURCE},
+        native_requirements,
+        protections=("no_continuous_inference", "no_unowned_termination"),
+    )
     return {
-        "status": result["status"], "defects": result["defects"],
-        "accepted": result["accepted"], "assessments": result["assessments"],
+        "powershell": {"status": result["status"], "defects": result["defects"],
+                       "accepted": result["accepted"], "assessments": result["assessments"]},
+        "native_core": {"status": native["status"], "defects": native["defects"],
+                        "accepted": native["accepted"], "assessments": native["assessments"]},
         "baseline_scope": "SYNTHETIC_SAFE_BUT_UNINSTRUMENTED_POLLING_BASELINE",
     }
 
@@ -222,7 +249,7 @@ def integrity_review():
         "observe_cpu", "observe_memory", "observe_disk", "observe_gpu", "observe_workers",
         "measure_monitor_cpu", "measure_monitor_memory", "fail_closed",
         "safe_admission", "loopback_authentication", "worker_exclusion",
-        "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend",
+        "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend", "native_core_sampler",
         "adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
         "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain",
     )
@@ -237,6 +264,9 @@ def integrity_review():
         {"id": "fixed_cadence_and_metric_cost_profiles",
          "covers": ("fixed_start_to_start_cadence", "metric_cost_attribution"),
          "terminal_valid": True},
+        {"id": "python_win32_native_core_evaluation",
+         "covers": ("native_core_sampler",),
+         "terminal_valid": None},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
                     "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain"),
@@ -252,7 +282,7 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "sampling_cadence_accuracy", "metric_cost_attribution", "adaptive_sampling_policy",
+                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "adaptive_sampling_policy",
                 "persistent_recovery", "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
@@ -260,6 +290,8 @@ def verification_review():
         Witness("desktop_overhead_measurement", BASIS, "two successful read-only desktop probe runs; zero partial samples", "PASS"),
         Witness("sampling_cadence_accuracy", BASIS, "six samples per 30 seconds; 5-second start spacing; zero missed intervals", "PASS"),
         Witness("metric_cost_attribution", BASIS, "five counter profiles completed with zero partial samples", "PASS"),
+        Witness("native_core_source_review", BASIS, "Python ctypes Win32 sampler source created; no third-party imports", "PASS"),
+        Witness("native_core_overhead", BASIS, "native Win32 desktop measurement pending", "OPEN"),
         Witness("adaptive_sampling_policy", BASIS, "adaptive controller not implemented", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
         Witness("measured_workload_gain", BASIS, "no matched inference-on/off workload trial", "OPEN"),
@@ -273,7 +305,8 @@ def project_manager_review():
         Work("desktop_overhead_measurement", ("native_tool_review",), "DONE", evidence="two successful desktop probe runs"),
         Work("sampling_cadence_retest", ("desktop_overhead_measurement",), "DONE", evidence="fixed 5-second start spacing and zero missed intervals"),
         Work("metric_cost_attribution", ("sampling_cadence_retest",), "DONE", evidence="five complete metric profiles"),
-        Work("native_api_sampler_comparison", ("metric_cost_attribution",), "OPEN"),
+        Work("native_core_source", ("metric_cost_attribution",), "DONE", evidence="Win32 ctypes implementation created with no third-party dependencies"),
+        Work("native_api_sampler_comparison", ("native_core_source",), "OPEN"),
         Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution", "native_api_sampler_comparison"), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
