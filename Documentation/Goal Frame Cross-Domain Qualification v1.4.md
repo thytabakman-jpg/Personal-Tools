@@ -10,7 +10,7 @@ Research branch head at report creation: `6b63f1369336faf2dcfd87f0642bec25ed392e
 
 This report records the cross-domain challenge pass used to improve the Goal reconceptualization candidate. The investigation was designed to test whether the proposed multi-slot architecture generalizes beyond the applicant/employer/resume example without turning every actor, object, stage, dimension or requirement into a goal slot.
 
-**Disposition:** Candidate v1.5, Goal Specification 2.15, the native GoalFrame API and 47 new regression tests exist on the isolated research branch. The local harness passed 60/60 existing-plus-new Goal cases. Repository CI run 47873692782 passed on Python 3.12 and 3.13, with all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passing on each version. Main remains unchanged pending merge of PR #3. Natural-language partition recovery, source-backed domain fixtures, native Multi-Object provider execution on real GoalFrames, full hierarchy sufficiency and mathematical qualification remain OPEN.
+**Disposition:** Candidate v1.5, Goal Specification 2.15, the native GoalFrame API and 47 new regression tests exist on the isolated research branch. The local harness passed 60/60 existing-plus-new Goal cases. Repository CI run 47874545114 passed on Python 3.12 and 3.13, with all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passing on each version. Main remains unchanged pending merge of PR #3. Natural-language partition recovery, source-backed domain fixtures, native Multi-Object provider execution on real GoalFrames, full hierarchy sufficiency and mathematical qualification remain OPEN.
 
 The candidate remains additive. Goal Python, GoalFrame tests and Goal Specification 2.13 are changed on the research branch only. Core, ICC and main remain unchanged pending repository CI.
 
@@ -124,7 +124,7 @@ The research branch adds recover_goal_frame, recover_goal_frame_configured and t
 
 An isolated local Python harness ran the 13 existing Goal regression cases and 47 new GoalFrame cases: 60/60 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. It is not repository execution.
 
-The actual repository CI run [47873692782](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782) passed on Python 3.12 and 3.13. Each version passed all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests. This verifies the repository implementation and the unchanged Multi-Object regression baseline on those two Python versions. It does not qualify natural-language partition generation or provider semantics for real GoalFrame data.
+The actual repository CI run [47874545114](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47874545114) passed on Python 3.12 and 3.13. Each version passed all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests. This verifies the repository implementation and the unchanged Multi-Object regression baseline on those two Python versions. It does not qualify natural-language partition generation or provider semantics for real GoalFrame data.
 
 Every GoalSpineNode parent edge now requires a nonempty evidence reference, and a focal slot must also be required. These are input invariants, not semantic proof of the edge or of the focal designation.
 
@@ -162,7 +162,7 @@ A higher-order residual requires completed joint and lower-order closures, at le
 
 ### 6.4 Native execution status
 
-The repository's native Multi-Object source and tests were inspected. The existing 22-test Multi-Object regression suite passed on Python 3.12 and 3.13 in run 47873692782. No native Multi-Object provider execution on a real GoalFrame is claimed.
+The repository's native Multi-Object source and tests were inspected. The existing 22-test Multi-Object regression suite passed on Python 3.12 and 3.13 in run 47874545114. No native Multi-Object provider execution on a real GoalFrame is claimed.
 
 ## 7. Architecture and mathematical disposition
 
@@ -200,7 +200,7 @@ Before implementation:
 | Goal tests | 47 new GoalFrame tests added; existing test_goal.py unchanged |
 | Independent reference-model checks | 122/122 passed; bounded synthetic reference model |
 | Isolated local Python harness | 60/60 existing-plus-new Goal cases passed; reconstituted Goal contract and FrozenObject structural stand-in |
-| Repository CI | Run 47873692782 passed on Python 3.12 and 3.13; 60 Goal/GoalFrame and 22 Multi-Object tests passed on each |
+| Repository CI | Run 47874545114 passed on Python 3.12 and 3.13; 60 Goal/GoalFrame and 22 Multi-Object tests passed on each |
 | Native Multi-Object provider run on a real GoalFrame | Not run |
 | Native Architect / Show Me the Math / RTC / ICC | Not run |
 | Pull request | PR #3 open, targeting main |
@@ -216,7 +216,7 @@ This report records bounded research and implementation evidence only. It does n
 - [Goal Reconceptualization Candidate v1.5](Goal%20Reconceptualization%20Candidate%20v1.5.md)
 - [Goal Specification 2.15](Tool%20Specifications/Goal%20Specification.md)
 - [PR #3](https://github.com/thytabakman-jpg/Personal-Tools/pull/3)
-- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782)
+- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47874545114)
 - [Goal Specification 2.13](Tool%20Specifications/Goal%20Specification.md)
 - [GoalFrame regression tests](../../Tests/test_goal_frame.py)
 - [GoalFrame public CI workflow](../../.github/workflows/goal-frame-tests.yml)
