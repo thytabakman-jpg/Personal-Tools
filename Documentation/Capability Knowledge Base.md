@@ -1,8 +1,25 @@
 # Capability Knowledge Base
 
-Version: 1.0 | Status: active initial baseline; cross-system evidence is incomplete and claim-relative.
+Version: 1.1 | Status: active baseline; governing goal and orchestration boundaries clarified; cross-system evidence remains incomplete and claim-relative.
 
 ## 1. Purpose, authority and ownership
+
+### Governing goal and completion contract
+
+**Governing goal:** maintain an accurate, current, evidence-grounded and actionable account of the capabilities, limitations, preconditions, costs, risks and demonstrated performance of the systems and execution routes available to the user's work.
+
+**Target:** the capability claims and cross-system route guidance maintained here, together with links to authoritative specifications and actual execution receipts.
+
+**Success conditions:**
+- material claims are scoped to a system, route and bounded operation;
+- each claim carries an evidence class, disposition, exact basis, applicability, observation time and recheck trigger;
+- capability, current availability, orchestration, execution and verification remain distinct;
+- profiles and route guidance can inform Plan without taking over tool, controller or host authority;
+- new evidence updates the existing claim and its status instead of accumulating as an unrelated report.
+
+**Protected constraints:** do not duplicate tool specifications; do not treat historical evidence as current availability; do not promote reported or synthetic evidence to representative-workload verification; do not infer background autonomy; do not authorize mutations or runner spending.
+
+**Completion is claim-relative:** the baseline is usable when material claims have explicit evidence and status, and unresolved questions have an owner and a next evidence route. The knowledge base is not globally complete while material claims remain unexamined. An OPEN claim is an honest retained result, not a document failure.
 
 This document is the maintained home for knowledge about the capabilities, strengths, limitations, preconditions, costs, risks and demonstrated performance of the systems available to the user's work.
 
@@ -51,7 +68,18 @@ The following layers are distinct and can cooperate:
 
 One system can participate in more than one layer, but a role in one layer does not establish the others.
 
-### 2.3 Evidence classes
+### 2.3 Conversation-level orchestration, controller execution and background autonomy
+
+These are different operations and must not be conflated.
+
+- **Conversation-level multi-workstream orchestration (ChatGPT):** during an active conversation, ChatGPT can direct a finite repeated sequence across several workstreams: inspect each workstream, identify material defects, invoke available tools for authorized repairs, verify actual results, proceed to the next workstream, then return to the first for another pass. A requested pass count, such as ten, defines the requested loop; it is not evidence that all passes occurred. Each pass/workstream pair needs an execution receipt or an explicit OPEN, BLOCKED or NOT_RUN disposition. This capability depends on the active conversation, exposed tools, available context and call budget, authority, and retrievable state.
+- **Controller-level orchestration (ICC):** ICC is a synchronous, bounded controller over host-supplied callbacks. It re-evaluates after each actual callback and records receipts, obligations and completion reviews. Its default call limit is 12 per invocation. ICC cannot call the ChatGPT model, discover tools the host has not exposed, or continue after its host stops invoking it. Work spanning multiple invocations requires host-managed checkpoints and re-entry.
+- **Background execution:** a job that continues after ChatGPT has finished responding requires a separate persistent host or automation. A conversation instruction or repeated-cycle description is not itself a background process.
+- **Work execution:** actual computation or mutation occurs on the selected host or service route, such as hosted Python, local PowerShell/Python, or GitHub Actions. ChatGPT can coordinate the work, but a proposed or selected operation is not an execution receipt.
+
+A multi-workstream ChatGPT cycle is not an ICC call, a GitHub Actions job, or proof of background autonomy. Record the actual route used for each operation.
+
+### 2.4 Evidence classes
 
 Use the strongest applicable evidence class and state its exact scope:
 
@@ -65,7 +93,7 @@ Use the strongest applicable evidence class and state its exact scope:
 
 Evidence class and claim disposition are separate. A test can pass relative to a synthetic fixture while the real-world capability remains OPEN.
 
-### 2.4 Claim dispositions
+### 2.5 Claim dispositions
 
 - **VERIFIED_RELATIVE:** demonstrated on the exact recorded basis and scope; not a universal guarantee.
 - **DOCUMENTED:** supported by an identified current specification or official source, but not necessarily tested in this environment.
@@ -94,8 +122,33 @@ Each material capability claim records:
 | Evidence class | Direct observation, test, official documentation, user record, inference or unknown |
 | Disposition | Verified-relative, documented, reported, inferred, open, stale or conflict |
 | Evidence basis | Exact source, version, date, test, receipt or commit |
+| Observation time | When the supporting observation or test occurred; distinct from the source's publication date |
 | Applicability | Workload, environment and conditions covered |
 | Recheck trigger | What change makes the claim stale or worth retesting |
+
+### Minimum claim record
+
+Use one record for each material capability claim. The profile paragraphs are summaries of these claims, not substitutes for their evidence.
+
+~~~yaml
+claim_id: stable-unique-id
+system: system-or-platform
+route: exact-execution-route
+operation: bounded-operation
+strength: demonstrated-strength
+limitations: [known-boundaries]
+preconditions: [required-access-software-and-state]
+resource_and_cost: known-values-or-unknown
+security_boundary: trust-and-authorization-boundary
+evidence_class: UNKNOWN
+disposition: OPEN
+evidence_basis: exact-source-version-commit-test-or-receipt
+observation_time: date-and-time-or-unknown
+applicability: exact-workload-and-environment
+recheck_trigger: condition-that-invalidates-or-reopens-the-claim
+~~~
+
+Evidence class and disposition are independent. For example, a USER_SESSION_RECORD may support a REPORTED claim without establishing VERIFIED_RELATIVE performance. Missing evidence defaults to UNKNOWN/OPEN. A test updates the existing claim; it does not become a separate report entry.
 
 A system profile is a current synthesis of these claims. Do not turn a system's general reputation, hardware specifications or a single successful run into an unconditional rating.
 
@@ -111,7 +164,8 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 - research, compare alternatives, synthesize evidence and design strategies;
 - write specifications, code, explanations and structured artifacts;
 - select and invoke connected tools when those tools are exposed and authorized in the current session;
-- use an available Python environment for bounded computation, file generation and tests.
+- use an available Python environment for bounded computation, file generation and tests;
+- coordinate repeated, ordered passes across multiple workstreams in an active conversation by inspecting, diagnosing, invoking available tools, consuming receipts, repairing, verifying and revisiting earlier workstreams.
 
 **Limitations and boundaries:**
 - the language model does not gain a capability merely because a document names it;
@@ -121,13 +175,16 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 - ordinary text chat does not imply direct access to local files, PowerShell, the desktop, installed software or local authentication;
 - reasoning or a proposed action is not evidence that an external operation occurred;
 - persistent state and reliable re-entry require an actual stored source, connector, host mechanism or other durable record;
-- model output can be mistaken or unsupported; consequential claims require evidence and independent checks.
+- model output can be mistaken or unsupported; consequential claims require evidence and independent checks;
+- conversation-level coordination is not background autonomy, and a requested number of passes is not proof that those passes completed; a completion claim requires pass-by-pass and workstream-by-workstream receipts.
 
 **Routes must remain distinct:** model reasoning, hosted Python, web search, connected applications, Work mode, Computer Use and any desktop-hosted interaction are separate routes. Do not assume that access to one implies access to another.
 
-**Current-session evidence, 2026-12-07:** the current host exposed GitHub connector read operations and Python-based file creation/inspection. The GitHub branch and file contents were read successfully. This does not demonstrate direct local-computer access or a completed external workload. No GitHub Actions workflow was invoked in this work.
+**Multi-workstream orchestration evidence, 2026-12-07:** the “Reconcile Goal Audit” conversation identified six workstreams: Is-Ought historical integration, Authority historical integration, Personal Tools development, Local AI development, Truth Apt historical integration, and portable synchronization. The user requested ten complete passes. The retrieved conversation record contains detailed evidence for an initial three-workstream pass, including repair and verification activity, but does not independently certify all ten passes. Evidence class: USER_SESSION_RECORD. Disposition: REPORTED. Applicability: active conversation with exposed tools and available state. Recheck trigger: a bounded multi-workstream workload with a preserved receipt for every (pass, workstream) pair and an independent final ledger check.
 
-**Current disposition:** reasoning and current connector/Python operations are directly observed in this session; broad correctness, background autonomy, fresh-session availability and local-desktop access remain claim-specific and OPEN unless separately witnessed.
+**Baseline-session evidence, 2026-12-07:** the current host exposed GitHub connector read operations and Python-based file creation/inspection. The GitHub branch and file contents were read successfully. This does not demonstrate direct local-computer access or a completed external workload. No GitHub Actions workflow was invoked in this work.
+
+**Current disposition:** reasoning and current connector/Python operations were directly observed in the baseline session; broad correctness, background autonomy, fresh-session availability and local-desktop access remain claim-specific and OPEN unless separately witnessed.
 
 ### 4.2 User's local computer
 
@@ -153,7 +210,11 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 
 **Self-hosted runner distinction:** a GitHub Actions self-hosted runner receives and executes a GitHub-dispatched workflow on the local machine. It is still an Actions workflow, with workflow configuration, runner registration, network and trust requirements. It is not equivalent to directly launching a local PowerShell or Python script. Public-repository fork or untrusted workflow exposure is a material security concern and requires a separate review.
 
-**Historical evidence:** a Windows runner-maintenance task returned success in a user-session terminal on 2026-12-07. Prior records also describe runner setup and maintenance. These records do not, by themselves, prove that every repository has a connected, correctly targeted runner or that a representative workload completed successfully. Current runner registration, labels, workflow routing, security posture and workload acceptance remain OPEN until checked live.
+**Historical evidence:** a Windows runner-maintenance task returned success in a user-session terminal on 2026-12-07. Prior records also describe runner setup and maintenance.
+
+**Representative self-hosted Actions workload, 2026-12-07:** ICC-System qualification run [47739232790](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47739232790) completed on the self-hosted Windows/X64 runner named Desktop. Its receipts show successful plugin-contract tests, MCP-contract tests, stable-launcher tests, the official Windows suite, go vet, application build and launcher build. The qualification receipt explicitly recorded paid_runner=NOT_USED, user_app=NOT_MODIFIED, user_files=NOT_SCANNED and inference=NOT_RUN. This is VERIFIED_RELATIVE evidence for that exact self-hosted Actions workload. It does not establish ordinary ChatGPT access to the desktop, local file scanning, or background execution.
+
+These records do not, by themselves, prove that every repository has a connected, correctly targeted runner or that a representative workload completed successfully. Current runner registration, labels, workflow routing, security posture and workload acceptance remain OPEN until checked live.
 
 ### 4.3 GitHub
 
@@ -183,7 +244,11 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 
 **User authorization rule:** never consume GitHub Actions runner minutes without explicit, task-specific permission. Do not assume that public-repository availability, a nominally free runner or an existing workflow grants permission. Direct GitHub API/connector operations are a separate route and do not consume Actions runner minutes.
 
-**Current-session evidence, 2026-12-07:** the GitHub connector successfully read the Personal-Tools main branch, the plan-mathematical-model-v1 branch, commit metadata, repository trees and specification files. The Plan mathematical model commit is present on the feature branch. This is direct read verification, not evidence of Actions execution. No Actions jobs or runner minutes were used for this review.
+**Cross-run temporary-path failure, 2026-12-07:** Research-System run [47881010722](https://github.com/thytabakman-jpg/Research-System/actions/runs/47881010722), executed on self-hosted runner Desktop-2, failed with FileNotFoundError when its reconciliation script attempted to read all-ref-candidate-review.json under the RUNNER_TEMP path from earlier run [47874908716](https://github.com/thytabakman-jpg/Research-System/actions/runs/47874908716), which ran on Desktop. This is VERIFIED_RELATIVE evidence that the earlier run's runner-local temporary file was not available at that path to the later job. Cross-job or cross-run handoff must use an explicit artifact transfer or a verified durable/shared store; do not assume RUNNER_TEMP is shared or persistent across runners.
+
+**Hosted Actions test evidence, 2026-12-07:** Personal-Tools PR [#4](https://github.com/thytabakman-jpg/Personal-Tools/pull/4) merged at main commit 2ca68e186a83e2af88f907f1f99bbc32a9a3bf43. Its final run [47885856656](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47885856656) completed hosted Ubuntu jobs for Python 3.12 and 3.13; each environment passed 70 Goal/GoalFrame tests and 22 Multi-Object tests. This verifies those test suites on those hosted environments, not Windows portability or every tool's semantic adequacy.
+
+**Baseline-session evidence, 2026-12-07:** the GitHub connector successfully read the Personal-Tools main branch, the plan-mathematical-model-v1 branch, commit metadata, repository trees and specification files. This is direct read verification, not evidence of Actions execution by this review. The run records above were inspected, not launched; no Actions jobs or runner minutes were used for this review.
 
 ### 4.4 ICC
 
@@ -207,6 +272,8 @@ A system profile is a current synthesis of these claims. Do not turn a system's 
 - its call budget limits one controller invocation; larger jobs require host-managed checkpoints and actual receipt aggregation.
 
 **Bounded test evidence:** the current Plan model investigation exercised ICC continuation using synthetic callbacks: 12 obligations in one invocation and eight in a second, with 20 callback receipts aggregated by the host. This tests batching and receipt accounting only. It did not perform 20 real candidate analyses or prove autonomous capability discovery, durable persistence or end-to-end task completion.
+
+**Orchestration boundary:** ICC's default 12-call limit is per controller invocation, not a ten-cycle limit and not a multi-project scheduler. ChatGPT may direct a longer conversation-level sequence, but the host must supply callable tools, actual results and any durable checkpoint. Neither capability implies the other.
 
 **Current disposition:** bounded controller behaviour is supported by the ICC specification and tests; independent semantic discovery, automatic host adaptation, durable persistence and representative heterogeneous workload performance remain OPEN or host-dependent.
 
@@ -306,6 +373,10 @@ A current availability snapshot can include:
 Do not infer current availability from an old success, an installed program name, a repository file or a prior conversation. If the current state cannot be probed, record it as OPEN and plan around that uncertainty.
 
 ## 8. Update and learning protocol
+
+The test is an evidence-collection step, not the product. Before running a test, identify the existing capability claim and the uncertainty that could change it. Afterward, update that claim's evidence class, disposition, exact basis, applicability, observation time and recheck trigger. Retain a concise receipt or source link as evidence; do not create a standalone test report unless it is needed to preserve a material result.
+
+For repeated multi-workstream work, preserve one disposition for every (pass, workstream) pair: VERIFIED_RELATIVE, OPEN, BLOCKED or NOT_RUN. A requested ten passes is not complete while any required pair lacks a disposition and supporting receipt. Report the number of passes actually evidenced, not merely the requested number.
 
 Update this knowledge base when a material event changes the evidence about a capability, including:
 - a successful or failed representative workload;
@@ -420,6 +491,7 @@ These are live gaps in the initial baseline, not a permanent checklist:
 - What durable checkpoint store is available to ICC, and what exact re-entry guarantees does it provide?
 - What evidence would establish that ICC autonomously discovers a missing capability rather than merely selecting from a host-supplied list?
 - Which tool-level capabilities have been demonstrated on real tasks, rather than only synthetic fixtures?
+- Which ChatGPT multi-workstream cycles have completed all requested passes, and what per-pass/per-workstream receipts, active-session conditions and re-entry evidence support that claim?
 
 Resolve these questions when they materially affect a plan. Do not treat this list as a reason to block unrelated work.
 
@@ -433,6 +505,7 @@ Resolve these questions when they materially affect a plan. Do not treat this li
 - [Tool selection and boundaries](README.md#tool-selection-and-boundaries): current Personal-Tools job and limitation summaries.
 - User-session source: Library file “GitHub runner options.md”, exported 2026-12-06, containing the prior runner discussion and its explicit caveat that hardware suitability estimates were not compatibility tests.
 - User-session source: Windows runner-maintenance terminal output dated 2026-12-07; maintenance task result 0. This is not a representative workflow execution receipt.
-- Current branch evidence: Personal-Tools branch plan-mathematical-model-v1, commit ce2a3fca63ad2caa330347bfdb5965a575e16341, read and inspected on 2026-12-07. Main branch source basis: e7d60f43dcb43d69bfdaf25b36a4887a1791d747.
+- User-session source: “Reconcile Goal Audit” conversation, 2026-12-07; six-workstream inventory and a ten-pass request. The retrieved record supports an initial three-workstream pass but does not independently certify ten completed passes.
+- Review snapshot: Personal-Tools branch plan-mathematical-model-v1 at commit 75f6e0c9e81f64a661379f7323db81ee52c1e65d; the v1.0 Capability Knowledge Base blob was 99ea1b636435232a5a9c59b93cfd760bc0d2acc9. Main was at 2ca68e186a83e2af88f907f1f99bbc32a9a3bf43. At review time the feature branch was 13 commits ahead and 11 behind main, and this knowledge-base file was not present on main. These are source-location facts for the reviewed snapshot, not a claim that the branch remains at that head after this update.
 
 This is an initial evidence-bounded baseline. It is not an exhaustive capability inventory or a claim that every route is currently available.
