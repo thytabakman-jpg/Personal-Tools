@@ -169,8 +169,8 @@ The recommended enhancement remains inside Goal's existing job if all of the fol
 
 1. Goal recovers typed, evidence-grounded goal claims and their recovery status.
 2. The host supplies the source evidence, candidate-generation process, and declared frame.
-3. The user or authorized host identifies the focal governing goal slot.
-4. Goal preserves other actors' and objects' goals or purposes without transferring their authority to the user.
+3. Where a task has one focal goal, the user or authorized host identifies its slot. A frame may instead have several co-governing goals or no focal slot.
+4. Goal preserves other entities' goal claims, assigned functions, and object purposes without transferring their authority to the user.
 5. Goal does not decide whose goals prevail, optimize stakeholder welfare, select methods, plan execution, or certify achievement.
 6. Architect, Multi-Object, Show Me the Math, Raise the Ceiling, and ICC remain optional consumers or analytical capabilities, not mandatory Goal dependencies.
 
@@ -188,7 +188,7 @@ A slot identifies one materially distinct goal-recovery question within a declar
 - one slot per actor or one slot per object;
 - one slot per dimension, process stage, time horizon, or abstraction level;
 - a hierarchy position, rank, G0/G1/G2 label, or priority;
-- a new intentional-object type;
+- a new intentional-object type or a licence to promote control-like objects into Goal recovery;
 - a relationship or requirement merely because it is independently describable.
 
 A separate slot is warranted when there is evidence of an independently meaningful goal claim or question. Useful separability tests include:
@@ -219,7 +219,7 @@ Candidate fields:
 | `source_evidence` | Evidence supporting the question, attribution, and scope |
 | `required_for_frame` | Whether this slot is required for the declared frame's closure |
 
-The bearer, target, attribution mode, and authority remain distinct coordinates. A claim mode describes what kind of attribution is being made; it does not itself establish that the object is GOAL_LIKE. A role requirement, system invariant, gate, or maintenance obligation may remain a constraint/control object rather than becoming a goal slot. The existing intentional-object eligibility test remains prior to Goal recovery. Their exact relationship to the existing `G=<X,T,I,Sigma>` contract must be reconciled before any implementation change. This proposal does not silently reinterpret X or introduce a replacement ontology.
+The bearer, target, attribution mode, and authority remain distinct coordinates. A claim mode describes what kind of attribution is being made; it does not itself establish that the object is GOAL_LIKE. A role requirement, system invariant, gate, or maintenance obligation may remain a constraint/control object rather than becoming a goal slot. The existing intentional-object eligibility test remains prior to Goal recovery. The slot is an analytical grouping carrier, not a new ontology object or an automatic GOAL_LIKE classification. Their exact relationship to the existing `G=<X,T,I,Sigma>` contract must be reconciled before any implementation change. This proposal does not silently reinterpret X or introduce a replacement ontology.
 
 ### 7.2 Goal candidates
 
@@ -305,7 +305,7 @@ A goal dimension does not become a slot merely because it can be measured separa
 
 ### 8.1 Required and optional context
 
-A contextual stakeholder goal can be important without being required to close the user's focal goal.
+A contextual goal claim or object purpose can be important without being required to close a particular focal goal.
 
 The frame therefore distinguishes:
 
@@ -387,7 +387,7 @@ Potential gains:
 
 - distinguish same-slot ambiguity from cross-slot plurality;
 - preserve multiple active goals and separate spines;
-- retain one focal governing goal;
+- preserve an explicit focal-goal projection where applicable, without forcing every frame to have one;
 - attribute each goal/purpose to a typed bearer and authority source;
 - preserve evidence and constraints per slot.
 
@@ -509,15 +509,15 @@ Before any change to `Tools/goal.py`, the candidate requires:
 6. Different bearers cannot be merged by matching target wording.
 7. Reused candidate IDs with changed slot or claim semantics return CONFLICT.
 8. Unknown slot references remain OPEN or fail the declared admission rule.
-9. Missing focal slot remains OPEN.
-10. Missing bearer type or claim mode remains TYPE_OPEN when result-sensitive.
+9. A declared focal slot that is absent from the frame remains OPEN; frames that do not require a focal slot remain admissible.
+10. An unresolved required bearer attribution or claim mode remains TYPE_OPEN; an explicitly evidenced no-bearer case remains admissible where the ontology permits it.
 11. Missing evidence or authority remains OPEN.
 12. Optional context does not silently block a focal-only task.
 13. Required context does block frame closure when unresolved.
 14. Candidate-ID inventory matching is not presented as generator completeness.
 15. Slot inventory matching is not presented as exhaustive actor discovery.
 16. Goal-like objects are distinguished from constraints, gates, invariants, validation tasks, and standing mandates.
-17. Artifact purpose is not attributed as conscious agent intent.
+17. Artifact, process, or system purpose is not attributed as conscious agent intent.
 18. Stakeholder goals do not inherit the user's authority.
 19. Separate goal spines remain separate unless an explicit composition witness licenses a merge.
 20. No synthetic parent is introduced merely to connect independent goals.
@@ -530,7 +530,8 @@ Before any change to `Tools/goal.py`, the candidate requires:
 27. D36_C coverage is evaluated as six scopes by six mode faces, not 36 distinct native operators.
 28. Existing configured wrapper and MT-gate behaviour remains protected where that profile is invoked.
 29. Host-generated candidates and semantic providers remain explicit external responsibilities.
-30. A real-task application case preserves the applicant, employer, role, resume, requirements, and authority distinctions.
+30. Real-task cases preserve the distinctions among goal bearers, target objects, designed purposes, assigned functions, requirements, constraints, and authority.
+31. A non-employment holdout case demonstrates that the model is not specific to job applications.
 
 The test suite also needs negative controls: false bearer attribution; a resume or system purpose treated as subjective intention; an employer's goal treated as user authority; two goals forced into a parent-child relation; one goal split into artificial slots by its dimensions; two independently satisfiable goals collapsed because they share a bearer; a shared goal duplicated without evidence; a pairwise result promoted to a higher-order conclusion; and an incomplete relation provider claiming joint compatibility.
 
