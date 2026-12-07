@@ -662,6 +662,7 @@ def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
     """
     slots,candidates_by_slot,structural_conflicts,valid_nodes=_validate_goal_frame(frame)
     candidate_conflicts=tuple(x for x in structural_conflicts if x.startswith("GOAL_CANDIDATE_"))
+    candidate_conflict_ids={x.split(":",1)[1] for x in candidate_conflicts}
     spine_conflicts=tuple(x for x in structural_conflicts if x.startswith("GOAL_SPINE_"))
     multi_slot=len(slots)>1
     slot_results=[]
@@ -676,9 +677,14 @@ def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
                              expected_candidate_ids=slot.expected_candidate_ids)
         partition_open=(slot.partition_status=="PARTITION_OPEN"
                         or (multi_slot and not slot.separation_basis))
-        status=("CONFLICT" if recovery.status=="CONFLICT" else
+        slot_candidate_ids={candidate.candidate_id
+                            for candidate in candidates_by_slot[slot_id]
+                            if isinstance(candidate.candidate_id,str)}
+        slot_identity_conflict=bool(slot_candidate_ids & candidate_conflict_ids)
+        status=("CONFLICT" if recovery.status=="CONFLICT" or slot_identity_conflict else
                 "OPEN" if partition_open else recovery.status)
-        blocker=("GOAL_SLOT_PARTITION_OPEN" if slot.partition_status=="PARTITION_OPEN" else
+        blocker=("GOAL_CANDIDATE_ID_OR_SLOT_CONFLICT" if slot_identity_conflict else
+                 "GOAL_SLOT_PARTITION_OPEN" if slot.partition_status=="PARTITION_OPEN" else
                  "GOAL_SLOT_SEPARATION_BASIS_MISSING" if (multi_slot and not slot.separation_basis) else
                  recovery.blocker)
         spine_status,spine_ids,spine_blocker=_spine_status_for_slot(
@@ -702,9 +708,6 @@ def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
         goal_status="OPEN"
     else:
         goal_status="CLOSED_RELATIVE"
-    if candidate_conflicts:
-        goal_status="CONFLICT"
-
     if not frame.spine_nodes:
         hierarchy_status="NOT_REQUESTED"
     elif any(row.spine_status=="CONFLICT" for row in slot_results):
