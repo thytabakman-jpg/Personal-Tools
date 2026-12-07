@@ -261,7 +261,7 @@ _VOICE_GATES = (
 _AMERICAN_SPELLING_PATTERNS = (
     ("behavior", re.compile(r"\bbehavior(?:al|ally)?\b", re.I)),
     ("counseling", re.compile(r"\bcounsel(?:ing|or|ors)\b", re.I)),
-    ("color", re.compile(r"\bcolou?r(?:ed|ing|s)?\b", re.I)),
+    ("color", re.compile(r"\bcolor(?:ed|ing|s)?\b", re.I)),
     ("center", re.compile(r"\bcenter(?:ed|ing|s)?\b", re.I)),
     ("analyze", re.compile(r"\banaly[sz](?:e|ed|es|ing|ation)\b", re.I)),
     ("defense", re.compile(r"\bdefense(?:s)?\b", re.I)),
