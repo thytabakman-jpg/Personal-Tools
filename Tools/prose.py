@@ -184,6 +184,7 @@ _AUTHOR_VOICE_PROFILES = MappingProxyType({
         ),
         "sample_exclusions": (
             "Assistant-generated drafts, except where the user explicitly approved the exact wording as representative.",
+            "Peer posts, quoted passages, source text and other people's writing.",
             "Speech fillers, transcription errors, repetitions and false starts as evidence of written academic style.",
             "Assignment-specific requirements treated as universal authorial traits.",
         ),
@@ -215,6 +216,7 @@ _AUTHOR_VOICE_PROFILES = MappingProxyType({
             "Automatic-speech-recognition errors treated as deliberate wording.",
             "Conversational disfluency transferred into edited academic or professional prose.",
             "Assistant-generated replies treated as user-authored samples.",
+            "Peer posts, quoted passages, source text and other people's writing.",
         ),
         "review_signals": (
             "Natural conversational rhythm",
@@ -238,6 +240,7 @@ _AUTHOR_VOICE_PROFILES = MappingProxyType({
         ),
         "sample_exclusions": (
             "Assistant-generated email drafts not explicitly approved as representative.",
+            "Quoted text and other people's writing.",
             "Typos in a single sample treated as stable stylistic preferences.",
         ),
         "review_signals": (
@@ -292,7 +295,7 @@ def voice_profile(genre="ACADEMIC"):
         raise ValueError("unknown voice genre")
     return {
         "profile_id": "USER_AUTHORIAL_VOICE",
-        "profile_version": "1.0",
+        "profile_version": "1.1",
         "profile_status": "PROVISIONAL",
         "genre": key,
         **{name: tuple(values) for name, values in _AUTHOR_VOICE_PROFILES[key].items()},
