@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.17 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
+Version: 1.18 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`.
 
 ## 1. Purpose and scope
 
