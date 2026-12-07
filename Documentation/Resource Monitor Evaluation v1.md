@@ -118,3 +118,12 @@ Tools/Resource Monitor Policy v1.py now expresses the existing quiet-window and 
 For an explicitly owned model server, the policy returns STOP_REQUIRED if RAM falls below 1536 MiB, CPU exceeds 85%, disk exceeds 80 MiB/s, GPU Engine exceeds 50%, a competing worker appears, or required telemetry becomes unsafe. An unowned server is observed but never stopped. A confirmed owned stop starts a 120-second cooldown before another admission window can begin.
 
 The provisional sampling schedule uses the measured two-second Python/Win32 core path, five-second disk sampling, 30-second GPU memory and GPU Engine sampling while idle, and 15-second GPU tiers while an owned server is active. The policy only returns decisions and schedules; it does not launch, stop, or register processes. Runtime scheduling, durable persistence, recovery and child ownership remain separate qualification gates.
+
+
+## 15. Disk telemetry and desktop memory inventory
+
+The persistent .NET CoreDisk profile completed six samples at five-second cadence with zero partial samples and zero missed intervals. Mean sample time was 41.44 ms, initialisation was 6.085 seconds, peak working set was 91.54 MiB, and measured monitor CPU was 0%.
+
+A separate read-only process inventory found the largest process groups by summed working set: Chrome, 26 processes, 6,746.4 MiB; ChatGPT, 31 processes, 2,695.9 MiB; svchost, 90 processes, 936.3 MiB; msedge, 14 processes, 610.1 MiB; msedgewebview2, 13 processes, 545.5 MiB; and codex, two processes, 525.9 MiB. Available RAM reached 1,785 MiB during the disk profile, and no llama-server was present. Process working-set sums are approximate and may count shared pages more than once; they are useful for identifying large process groups, not an exact physical-memory ledger.
+
+The monitor is not the source of the memory pressure: its Python core probe used about 18.7 MiB and its persistent counter process about 92 MiB. Chrome and ChatGPT are the two largest observed process groups. The existing 4,096 MiB model admission threshold remains unmet, so no model was loaded.
