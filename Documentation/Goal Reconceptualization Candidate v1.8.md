@@ -730,7 +730,7 @@ The bounded implementation, six source-backed test frames and optional native to
 | Show Me the Math | Structural package passes; hidden-dependency negative control fails as intended; full proof remains OPEN |
 | Raise the Ceiling | Finite comparison GAIN: legacy API 4/6 frame closures, GoalFrame 6/6; global maximality OPEN; unlicensed continuation OPEN |
 | ICC | Five read-only adapters complete five declared obligations; optional test composition only |
-| Repository CI | Run 47883610674 passed on Python 3.12 and 3.13; 70 Goal/GoalFrame and 22 Multi-Object tests passed on each |
+| Repository CI | Run 47885110263 passed on Python 3.12 and 3.13; 70 Goal/GoalFrame and 22 Multi-Object tests passed on each |
 | PR #3 | Merged into main |
 | PR #4 | Open; contains source-backed tests, workflow path update, Goal Specification 2.17 and qualification documents |
 | Core and ICC runtime | Unchanged |
@@ -744,7 +744,7 @@ The finite provider receipts are scoped to the four-object fixtures. The host su
 - [Goal Frame Source-Backed Domain Fixtures v1.0](Goal%20Frame%20Source-Backed%20Domain%20Fixtures%20v1.0.md)
 - [Goal Frame Cross-Domain Qualification v1.7](Goal%20Frame%20Cross-Domain%20Qualification%20v1.7.md)
 - [PR #4: source-backed domain qualification](https://github.com/thytabakman-jpg/Personal-Tools/pull/4)
-- [GoalFrame source-backed CI run](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47883610674)
+- [GoalFrame source-backed CI run](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47885110263)
 - [Goal Python implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/goal.py)
 - [GoalFrame source-backed tests](../../Tests/test_goal_frame_domains.py)
 - [GoalFrame regression tests](../../Tests/test_goal_frame.py)
