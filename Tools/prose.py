@@ -148,3 +148,273 @@ def profile_checks(text, *, rules, allowed_negative_spans=()):
                 findings.append(('NUMERIC_YEAR_DATES_ONLY', match.start()+m.start(), m.group()))
     return {'status': 'REVIEW_REQUIRED' if findings else 'OPEN', 'findings': tuple(findings),
             'open': tuple(dict.fromkeys(rules))}
+
+
+
+from hashlib import sha256
+from statistics import mean, median, pstdev
+from types import MappingProxyType
+
+
+_AUTHOR_VOICE_PROFILES = MappingProxyType({
+    "ACADEMIC": MappingProxyType({
+        "explicit_preferences": (
+            "Lead with the substantive claim; place necessary qualifications after it.",
+            "Avoid formulaic negative-first contrasts such as 'not X, but Y'; retain negation when it carries a necessary logical distinction.",
+            "Develop a central question or conceptual tension rather than mechanically reciting assignment prompts; preserve every actual assignment requirement.",
+            "Use varied sentence lengths and connected idea progression rather than repetitive clipped sentences.",
+            "Use direct, clear, accessible and intellectually precise language.",
+            "Use Canadian English spelling.",
+            "Avoid unnecessary colons and em/en dashes.",
+            "Keep claims proportionate to evidence; distinguish findings, inferences, hypotheses and unresolved questions.",
+            "Use analogies and comparisons only when they advance the central argument.",
+            "Use first-person positioning when the task calls for a personal view; do not force it into every paragraph.",
+        ),
+        "observed_tendencies": (
+            "Interrogate definitions and assumptions before accepting a problem's framing.",
+            "Develop arguments through distinctions, implications, examples and counterexamples.",
+            "Use questions to open or advance a line of reasoning.",
+            "Prefer a clear intellectual angle over an answer-key sequence.",
+            "Use occasional dry irony or self-aware humour where the context permits.",
+        ),
+        "sample_basis": (
+            "User-authored dictated or transcribed philosophical, academic and reflective passages from 2024-2026.",
+            "One user-authored professional email sample.",
+            "Explicit user corrections about academic structure, sentence flow, affirmative-first ordering and punctuation.",
+        ),
+        "sample_exclusions": (
+            "Assistant-generated drafts, except where the user explicitly approved the exact wording as representative.",
+            "Speech fillers, transcription errors, repetitions and false starts as evidence of written academic style.",
+            "Assignment-specific requirements treated as universal authorial traits.",
+        ),
+        "review_signals": (
+            "Negative-first contrast",
+            "Colon use",
+            "Em/en dash use",
+            "American spelling candidates",
+            "Sentence and paragraph length distribution",
+        ),
+    }),
+    "CONVERSATIONAL": MappingProxyType({
+        "explicit_preferences": (
+            "Keep the language natural, direct and responsive.",
+            "Use questions and conversational transitions when they help the exchange progress.",
+            "Allow contractions and informal phrasing where they fit the situation.",
+            "Preserve intentional emphasis, humour and self-correction when they carry meaning.",
+        ),
+        "observed_tendencies": (
+            "Explore a question by testing its assumptions and asking successive clarifying questions.",
+            "Use concrete examples to make abstract distinctions easier to examine.",
+            "Move between short emphatic statements and longer explanatory thoughts.",
+        ),
+        "sample_basis": (
+            "User-authored conversational and dictated passages from prior discussions.",
+            "Explicit corrections to assistant responses.",
+        ),
+        "sample_exclusions": (
+            "Automatic-speech-recognition errors treated as deliberate wording.",
+            "Conversational disfluency transferred into edited academic or professional prose.",
+            "Assistant-generated replies treated as user-authored samples.",
+        ),
+        "review_signals": (
+            "Natural conversational rhythm",
+            "Question-led progression",
+            "Over-polishing that removes intentional personality",
+        ),
+    }),
+    "EMAIL": MappingProxyType({
+        "explicit_preferences": (
+            "Use courteous, direct and natural language.",
+            "State the request or question clearly.",
+            "Keep warmth without unnecessary formality or padding.",
+            "Use Canadian English spelling.",
+        ),
+        "observed_tendencies": (
+            "Prefer a straightforward opening and a clear practical request.",
+            "Use a conversational rather than ceremonial tone.",
+        ),
+        "sample_basis": (
+            "One user-authored professional email sample, supplemented by explicit communication preferences.",
+        ),
+        "sample_exclusions": (
+            "Assistant-generated email drafts not explicitly approved as representative.",
+            "Typos in a single sample treated as stable stylistic preferences.",
+        ),
+        "review_signals": (
+            "Request clarity",
+            "Courtesy and naturalness",
+            "Unnecessary formality",
+            "American spelling candidates",
+        ),
+    }),
+})
+
+
+_VOICE_GATES = (
+    "voice_fidelity",
+    "idea_progression",
+    "register_fit",
+    "claim_precision",
+    "audience_fit",
+)
+
+_AMERICAN_SPELLING_PATTERNS = (
+    ("behavior", re.compile(r"\bbehavior(?:al|ally)?\b", re.I)),
+    ("counseling", re.compile(r"\bcounsel(?:ing|or|ors)\b", re.I)),
+    ("color", re.compile(r"\bcolou?r(?:ed|ing|s)?\b", re.I)),
+    ("center", re.compile(r"\bcenter(?:ed|ing|s)?\b", re.I)),
+    ("analyze", re.compile(r"\banaly[sz](?:e|ed|es|ing|ation)\b", re.I)),
+    ("defense", re.compile(r"\bdefense(?:s)?\b", re.I)),
+    ("labor", re.compile(r"\blabor(?:ed|ing|s)?\b", re.I)),
+    ("traveled", re.compile(r"\btravel(?:ed|ing)\b", re.I)),
+    ("modeling", re.compile(r"\bmodeling\b", re.I)),
+    ("labeled", re.compile(r"\blabeled\b", re.I)),
+)
+
+_NEGATIVE_SENTENCE_OPEN = re.compile(
+    r"^\s*(?:not|never|no|without|cannot|can't|doesn't|don't|isn't|aren't|"
+    r"wasn't|weren't|hasn't|haven't|hadn't|won't|wouldn't|couldn't)\b",
+    re.I,
+)
+_NEGATIVE_CONTRAST = re.compile(
+    r"\bnot\b[^.!?\n]{1,160}\bbut\b",
+    re.I,
+)
+_WORD_PATTERN = re.compile(r"\b[\w]+(?:[’'][\w]+)?\b", re.UNICODE)
+
+
+def voice_profile(genre="ACADEMIC"):
+    """Return a copy of the declared, genre-specific authorial profile."""
+    if not isinstance(genre, str):
+        raise ValueError("genre must be text")
+    key = genre.strip().upper()
+    if key not in _AUTHOR_VOICE_PROFILES:
+        raise ValueError("unknown voice genre")
+    return {
+        "profile_id": "USER_AUTHORIAL_VOICE",
+        "profile_version": "1.0",
+        "genre": key,
+        **{name: tuple(values) for name, values in _AUTHOR_VOICE_PROFILES[key].items()},
+    }
+
+
+def voice_diagnostics(text, *, genre="ACADEMIC"):
+    """Return descriptive style signals, never a style score or authorship verdict."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("prose required")
+    profile = voice_profile(genre)
+    value = text.strip()
+    sentence_parts = tuple(
+        part.strip() for part in re.split(r"(?<=[.!?])\s+", value) if part.strip()
+    )
+    if not sentence_parts:
+        sentence_parts = (value,)
+    sentence_lengths = tuple(len(_WORD_PATTERN.findall(part)) for part in sentence_parts)
+    paragraphs = tuple(
+        part.strip() for part in re.split(r"\n\s*\n+", value) if part.strip()
+    )
+    paragraph_lengths = tuple(len(_WORD_PATTERN.findall(part)) for part in paragraphs)
+
+    signals = []
+    for match in _NEGATIVE_CONTRAST.finditer(value):
+        signals.append(("NEGATIVE_FIRST_CONTRAST_REVIEW", match.start(), match.group(0)))
+    offset = 0
+    for sentence in sentence_parts:
+        match = _NEGATIVE_SENTENCE_OPEN.search(sentence)
+        if match:
+            signals.append(("NEGATIVE_SENTENCE_OPENING_REVIEW", offset, sentence[:220]))
+        offset += len(sentence) + 1
+    for match in re.finditer(":", value):
+        signals.append(("COLON_REVIEW", match.start(), value[max(0, match.start()-60):match.start()+61]))
+    for match in re.finditer(r"[—–]", value):
+        signals.append(("DASH_REVIEW", match.start(), match.group(0)))
+    spelling = []
+    for canonical, pattern in _AMERICAN_SPELLING_PATTERNS:
+        for match in pattern.finditer(value):
+            spelling.append((canonical, match.group(0), match.start(), match.end()))
+
+    connectors = (
+        "although", "because", "consequently", "however", "therefore",
+        "whereas", "yet", "nevertheless",
+    )
+    connector_counts = {
+        term: len(re.findall(r"\b" + re.escape(term) + r"\b", value, re.I))
+        for term in connectors
+    }
+    return {
+        "status": "DESCRIPTIVE_ONLY",
+        "profile_id": profile["profile_id"],
+        "profile_version": profile["profile_version"],
+        "genre": profile["genre"],
+        "candidate_sha256": sha256(value.encode("utf-8")).hexdigest(),
+        "sentence_word_counts": sentence_lengths,
+        "sentence_length_summary": {
+            "count": len(sentence_lengths),
+            "minimum": min(sentence_lengths),
+            "median": median(sentence_lengths),
+            "maximum": max(sentence_lengths),
+            "mean": round(mean(sentence_lengths), 2),
+            "population_sd": round(pstdev(sentence_lengths), 2),
+        },
+        "paragraph_word_counts": paragraph_lengths,
+        "counts": {
+            "colons": value.count(":"),
+            "em_dashes": value.count("—"),
+            "en_dashes": value.count("–"),
+            "questions": value.count("?"),
+            "first_person": len(re.findall(r"\b(?:I|me|my|mine|we|us|our|ours)\b", value, re.I)),
+        },
+        "connective_marker_counts": connector_counts,
+        "american_spelling_candidates": tuple(spelling),
+        "review_signals": tuple(sorted(signals, key=lambda row: row[1])),
+        "interpretation": (
+            "Descriptive indicators only. Review flagged spans in context. "
+            "No automatic rewriting, semantic judgement, author identification or similarity score."
+        ),
+    }
+
+
+def assess_voice(text, *, genre="ACADEMIC", semantic_evidence=()):
+    """Assess a candidate against a versioned voice profile using attributed evidence.
+
+    Evidence rows are (gate, status, source, candidate_sha256, profile_version).
+    PASS_RELATIVE requires a PASS for every gate and no OPEN evidence.
+    """
+    diagnostics = voice_diagnostics(text, genre=genre)
+    if isinstance(semantic_evidence, (str, bytes)):
+        raise ValueError("invalid voice evidence inventory")
+    evidence = {gate: [] for gate in _VOICE_GATES}
+    retained = []
+    for row in semantic_evidence:
+        if not isinstance(row, (tuple, list)) or len(row) != 5:
+            raise ValueError("invalid voice evidence row")
+        gate, status, source, candidate_hash, profile_version = row
+        if not isinstance(gate, str) or gate not in evidence:
+            raise ValueError("unknown voice evidence gate")
+        if not isinstance(status, str) or status not in {"PASS", "FAIL", "OPEN"}:
+            raise ValueError("invalid voice evidence status")
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError("voice evidence source required")
+        if candidate_hash != diagnostics["candidate_sha256"]:
+            raise ValueError("voice evidence candidate hash mismatch")
+        if profile_version != diagnostics["profile_version"]:
+            raise ValueError("voice evidence profile version mismatch")
+        evidence[gate].append(status)
+        retained.append((gate, status, source, candidate_hash, profile_version))
+    missing = tuple(
+        gate for gate, states in evidence.items()
+        if "PASS" not in states or "OPEN" in states
+    )
+    failed = tuple(gate for gate, states in evidence.items() if "FAIL" in states)
+    status = "FAIL" if failed else "OPEN" if missing else "PASS_RELATIVE"
+    return {
+        "status": status,
+        "profile_id": diagnostics["profile_id"],
+        "profile_version": diagnostics["profile_version"],
+        "genre": diagnostics["genre"],
+        "candidate_sha256": diagnostics["candidate_sha256"],
+        "failed": failed,
+        "open": missing,
+        "evidence": tuple(retained),
+        "diagnostics": diagnostics,
+    }
