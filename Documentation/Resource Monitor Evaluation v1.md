@@ -109,3 +109,12 @@ The next evaluation measures persistent .NET GPU Adapter Memory and GPU Engine c
 The persistent .NET PerformanceCounter backend completed three 30-second GPU profiles at five-second start-to-start cadence, each with six complete samples and zero cadence misses. GPU Adapter Memory averaged 35.43 ms per sample (5.876-second initialization; 92.14 MiB peak working set). GPU Engine averaged 929.93 ms (2.830-second initialization; 86.77 MiB peak working set; 2% peak CPU). The full disk + GPU memory + GPU engine profile averaged 924.57 ms (3.557-second initialization; 88.44 MiB peak working set; 3% peak CPU).
 
 GPU Engine collection is the remaining expensive telemetry tier. GPU memory counters are comparatively inexpensive. A sensible provisional schedule is native CPU/RAM/process sampling every two seconds, GPU memory less frequently, and GPU Engine no more frequently than every 30 seconds. This is a candidate schedule, not a production setting; adaptive sampling, stale-data expiry, persistent state and restart recovery remain unqualified.
+
+
+## 14. Deterministic admission policy
+
+Tools/Resource Monitor Policy v1.py now expresses the existing quiet-window and live-guard thresholds as a pure decision function. Admission requires fresh CPU/RAM, disk, worker and GPU Engine telemetry and 60 continuous seconds meeting the existing thresholds: at least 4096 MiB available RAM, CPU below 50%, disk below 20 MiB/s, GPU Engine below 25%, and no competing Runner.Worker process. Missing or stale data fails closed.
+
+For an explicitly owned model server, the policy returns STOP_REQUIRED if RAM falls below 1536 MiB, CPU exceeds 85%, disk exceeds 80 MiB/s, GPU Engine exceeds 50%, a competing worker appears, or required telemetry becomes unsafe. An unowned server is observed but never stopped. A confirmed owned stop starts a 120-second cooldown before another admission window can begin.
+
+The provisional sampling schedule uses the measured two-second Python/Win32 core path, five-second disk sampling, 30-second GPU memory and GPU Engine sampling while idle, and 15-second GPU tiers while an owned server is active. The policy only returns decisions and schedules; it does not launch, stop, or register processes. Runtime scheduling, durable persistence, recovery and child ownership remain separate qualification gates.
