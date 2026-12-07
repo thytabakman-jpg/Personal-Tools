@@ -17,12 +17,15 @@ function Sample($phase){
         if(!$v.Count -or @($v | Where-Object {$_.Status -notin 0,1}).Count){throw "Counter unavailable: $suffix"}
         ($v.CookedValue | Measure-Object -Maximum).Maximum
     }
-    $row=[ordered]@{utc=[datetime]::UtcNow.ToString('o');phase=$phase;availableMiB=Peak 'available mbytes';cpuPct=Peak '% processor time';diskBytesSec=Peak 'disk bytes/sec';sharedGpuBytes=Peak 'shared usage';maxGpuInstancePct=Peak 'utilization percentage';workers=@(Get-Process Runner.Worker -ErrorAction SilentlyContinue).Count}
+    $null=Peak 'utilization percentage'
+    $engineTotals=$c | Where-Object {$_.Path.EndsWith('utilization percentage')} | Group-Object {$_.InstanceName -replace '^pid_\d+_',''} | ForEach-Object {($_.Group.CookedValue | Measure-Object -Sum).Sum}
+    $gpuPeak=($engineTotals | Measure-Object -Maximum).Maximum
+    $row=[ordered]@{utc=[datetime]::UtcNow.ToString('o');phase=$phase;availableMiB=Peak 'available mbytes';cpuPct=Peak '% processor time';diskBytesSec=Peak 'disk bytes/sec';sharedGpuBytes=Peak 'shared usage';busiestGpuEnginePct=$gpuPeak;workers=@(Get-Process Runner.Worker -ErrorAction SilentlyContinue).Count}
     if($server -and !$server.HasExited){$server.Refresh();$row.serverPeakBytes=$server.PeakWorkingSet64;$row.serverCpuSec=$server.TotalProcessorTime.TotalSeconds}
     Write-Host ($row|ConvertTo-Json -Compress)
     [pscustomobject]$row
 }
-function Quiet($r){$r.availableMiB -ge 4096 -and $r.cpuPct -lt 50 -and $r.diskBytesSec -lt 20MB -and $r.maxGpuInstancePct -lt 25 -and !$r.workers}
+function Quiet($r){$r.availableMiB -ge 4096 -and $r.cpuPct -lt 50 -and $r.diskBytesSec -lt 20MB -and $r.busiestGpuEnginePct -lt 25 -and !$r.workers}
 $end=[datetime]::UtcNow.AddMinutes($WindowMinutes)
 $quietSince=$null
 do{
@@ -57,7 +60,7 @@ if($ReuseSeconds){$key=$env:LOCAL_AI_API_KEY}
 function Guard{
     if($server.HasExited -or [datetime]::UtcNow -gt $deadline){throw 'Server exited or deadline expired'}
     $r=Sample 'trial'
-    if($r.availableMiB -lt 1536 -or $r.cpuPct -gt 85 -or $r.diskBytesSec -gt 80MB -or $r.maxGpuInstancePct -gt 50 -or $r.workers){throw 'Resource stop'}
+    if($r.availableMiB -lt 1536 -or $r.cpuPct -gt 85 -or $r.diskBytesSec -gt 80MB -or $r.busiestGpuEnginePct -gt 50 -or $r.workers){throw 'Resource stop'}
 }
 try{
     if(Listeners){throw 'Port occupied'}
