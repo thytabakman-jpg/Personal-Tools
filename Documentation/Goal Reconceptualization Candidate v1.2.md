@@ -351,6 +351,10 @@ The frame distinguishes:
 
 If the task is to understand all materially relevant goal claims, those slots are declared required. If the task is only to recover a particular focal goal, contextual slots can remain optional. This is a declared scope decision, not a silent downgrade of missing evidence.
 
+Let P_req be the required slots. GoalRecoveryStatus is CLOSED_RELATIVE only when every p in P_req has exactly one admitted root-goal signature and the declared root-candidate coverage obligations are satisfied. A required slot with no admitted root remains OPEN; conflicting candidate identity or attribution remains CONFLICT. Optional slots retain their own statuses without blocking this narrower closure.
+
+RelationshipStatus is independent: NOT_REQUESTED, INAPPLICABLE, CLOSED_RELATIVE, OPEN, CONFLICT or EXTERNAL_BLOCK on its declared provider and evidence basis. AlignmentStatus is evaluated separately. If relation closure is declared necessary for alignment, an OPEN or unrun relationship analysis leaves AlignmentStatus OPEN while preserving any already closed GoalRecoveryStatus. If relation closure is not required, it does not become a hidden Goal recovery prerequisite.
+
 ### 8.2 Separate spines and a typed multi-object frame
 
 The frame-level structure is:
@@ -548,7 +552,7 @@ A second independent Python reference-model pass was performed for this v1.2 rev
 | Employment | Resume as evidence-bearing artifact | NON_GOAL_CONTEXT |
 | Employment | Teaching role's standing responsibility | STANDING_OBJECT |
 | Product design | Product owner's launch outcome | INDEPENDENT_SLOT |
-| Product design | Product's designed function | INDEPENDENT_SLOT |
+| Product design | Product's independently specified designed function | INDEPENDENT_SLOT |
 | Product design | User's accessibility outcome | INDEPENDENT_SLOT |
 | Product design | Safety requirement | CONTROL_OBJECT |
 | Software systems | Platform reliability objective | INDEPENDENT_SLOT |
@@ -570,12 +574,12 @@ A second independent Python reference-model pass was performed for this v1.2 rev
 | Service process | Eligibility gate | CONTROL_OBJECT |
 | Negotiation | Party A's negotiated outcome | INDEPENDENT_SLOT |
 | Negotiation | Party B's negotiated outcome | INDEPENDENT_SLOT |
-| Negotiation | Shared agreement with joint-commitment evidence | INDEPENDENT_SLOT |
+| Negotiation | Shared agreement under an evidenced collective bearer | INDEPENDENT_SLOT |
 | Time horizon | Near-term milestone as a descriptor | SAME_ROOT_DIMENSION |
 | Time horizon | Independently governed long-term outcome | INDEPENDENT_SLOT |
 | Cross-domain | Mixed goal-and-gate statement | COMPOSITE_REQUIRES_DECOMPOSITION |
 
-The fixtures demonstrate that the proposed partition is not based on a closed actor list. The same bearer may have multiple slots; distinct bearers may have separate slots; non-person purposes remain representable; and dimensions, methods, controls and standing duties retain their typed roles.
+Each INDEPENDENT_SLOT fixture assumes evidence of a distinct governing question, satisfaction condition and relevant authority/lifecycle boundary; the label is not assigned from object type or bearer identity alone. The fixtures demonstrate that the proposed partition is not based on a closed actor list. The same bearer may have multiple slots; distinct bearers may have separate slots; non-person purposes remain representable; and dimensions, methods, controls and standing duties retain their typed roles.
 
 ### 11.2 Structural and relationship checks
 
@@ -623,7 +627,7 @@ Before any change to `Tools/goal.py`, the candidate requires:
 7. Reused candidate IDs with changed slot or claim semantics return CONFLICT.
 8. Unknown slot references remain OPEN or fail the declared admission rule.
 9. A declared focal slot that is absent from the frame remains OPEN; frames that do not require a focal slot remain admissible.
-10. An unresolved required bearer attribution or claim mode remains TYPE_OPEN; an explicitly evidenced no-bearer case remains admissible where the ontology permits it.
+10. An unknown or absent required bearer coordinate remains TYPE_OPEN; a non-person bearer such as an artifact, system or process remains admissible when its attribution is evidenced.
 11. Missing evidence or authority remains OPEN.
 12. Optional context does not silently block a focal-only task.
 13. Required context does block frame closure when unresolved.
