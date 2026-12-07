@@ -201,6 +201,7 @@ def repair_review():
         "fail_closed_on_missing_metrics": lambda s: "PARTIAL" in s and "CounterErrors" in s,
         "fixed_start_to_start_cadence": lambda s: "nextStartUtc" in s and "sampleStartedUtc" in s and "meanStartSpacingMs" in s,
         "metric_cost_profiles": lambda s: all(x in s for x in ("CoreDisk", "CoreGpuMemory", "CoreGpuEngine")),
+        "persistent_counter_backend": lambda s: all(x in s for x in ("PersistentPerformanceCounter", "System.Diagnostics.PerformanceCounter", "CounterInitializationMs", ".Dispose()")),
         "no_persistent_registration": lambda s: all(x not in s for x in ("Register-ScheduledTask", "New-Service", "Set-ItemProperty")),
     }
     result = run_repair(
@@ -219,7 +220,7 @@ def integrity_review():
         "observe_cpu", "observe_memory", "observe_disk", "observe_gpu", "observe_workers",
         "measure_monitor_cpu", "measure_monitor_memory", "fail_closed",
         "safe_admission", "loopback_authentication", "worker_exclusion",
-        "fixed_start_to_start_cadence", "metric_cost_attribution",
+        "fixed_start_to_start_cadence", "metric_cost_attribution", "persistent_counter_backend",
         "adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
         "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain",
     )
