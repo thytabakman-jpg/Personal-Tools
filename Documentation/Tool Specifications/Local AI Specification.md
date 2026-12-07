@@ -1,6 +1,6 @@
 # Local AI Specification
 
-Version: 1.1 | Status: source integrated; controlled desktop transport qualification passed; actual model inference OPEN.
+Version: 1.2 | Status: additive benchmark and binding candidate; controlled qualification pending; actual model inference OPEN.
 
 ## Contents
 
@@ -100,7 +100,7 @@ Python standard library and an explicitly started local OpenAI-compatible llama.
 
 ## 9. Composition, dependencies and responsibility boundaries
 
-Local AI is an optional proposal provider to Architect, Observe, Search, Repair and other tools, and an optional host capability for ICC. Those tools retain their distinct jobs. Verify owns verification judgments on admitted evidence. Local AI does not plan or schedule work, run returned commands, open files, own semantic search, replace deterministic methods, or act as a mandatory intermediary. Host supplies policy, real evidence, validation, authorization and execution. Loopback alone does not establish a trusted endpoint; the host must admit the process and authentication. Prompt injection is possible even with instructions to treat evidence as data; independent checks are mandatory before consequential use.
+The optional `bind_consult` callable fixes host-owned model, port, authentication and limits; action arguments cannot override provider configuration. Local AI is an optional proposal provider to Architect, Observe, Search, Repair and other tools, and an optional host capability for ICC. Those tools retain their distinct jobs. Verify owns verification judgments on admitted evidence. Local AI does not plan or schedule work, run returned commands, open files, own semantic search, replace deterministic methods, or act as a mandatory intermediary. Host supplies policy, real evidence, validation, authorization and execution. Loopback alone does not establish a trusted endpoint; the host must admit the process and authentication. Prompt injection is possible even with instructions to treat evidence as data; independent checks are mandatory before consequential use.
 
 ## 10. Implementation correspondence
 
@@ -116,7 +116,15 @@ python -m Tools.local_ai --smoke-test --port 8080 --model YOUR_MODEL_ALIAS
 
 If configured, supply authentication through the existing LOCAL_AI_API_KEY environment variable, not a command-line secret. Python uses only its standard library. Reuse the existing verified File Sorter engine and text GGUF model if installed and compatible; inventory actual files before any acquisition. A text-only test does not need a vision projector. Run a single model initially to limit desktop contention. The CLI neither installs nor starts a server.
 
-### 10.2 Bounded obligation-to-realization matrix
+### 10.2 Synthetic benchmark
+
+```powershell
+python -m Tools.local_ai --benchmark --port 8080 --model YOUR_MODEL_ALIAS
+```
+
+Five independently labelled synthetic cases exercise lineage abstention, semantic retrieval, candidate repair, goal selection and unverified-claim abstention. Reports retain per-case answers, receipts and latency. Explicit correct OPEN requires a valid proposal; transport failure never counts as correct abstention. A five-case result cannot qualify historical integration or real workload performance. Peak RAM and end-to-end process deadlines remain host responsibilities.
+
+### 10.3 Bounded obligation-to-realization matrix
 
 | Obligation | Implementation | Witness/disposition |
 |---|---|---|
@@ -126,6 +134,8 @@ If configured, supply authentication through the existing LOCAL_AI_API_KEY envir
 | Request and basis identity (§5) | consult | test_open_and_stable_basis; test_request_identity_separates_generation_settings |
 | Malformed, oversized or incomplete provider output (§7) | _load, consult | test_duplicate_json_and_http_failure; test_oversize_response; test_model_mismatch_and_truncation; test_invalid_unicode_response |
 | Fixed known-answer desktop fixture (§10.1) | main | test_smoke_cli_success_and_failure (controlled server only) |
+| Fixed host configuration and optional native composition (§9) | bind_consult | test_bound_provider_cannot_be_overridden_by_action; test_native_search_repair_and_icc_keep_independent_authority |
+| Synthetic independently labelled scoring (§10.2) | benchmark | test_benchmark_never_counts_transport_failure_as_correct_abstention; test_benchmark_independent_expected_decisions |
 | Live engine, weights, resource limits and workload accuracy (§§8, 11–12) | External host | OPEN; no live receipt |
 | Independent semantic verification (§9) | Consumer/Verify | Outside Local AI; OPEN for each consequential proposal |
 
@@ -133,7 +143,7 @@ This bounded matrix traces present obligations; it does not assert complete sema
 
 ## 11. Verification and evidence
 
-[Tests/test_local_ai.py](../../Tests/test_local_ai.py) contains controlled loopback transport and failure tests, including the CLI fixture, encoding and request-identity cases. The 12-test suite passed in an ordinary isolated Python runtime against the proposed Python blobs; no desktop engine was contacted. The [current-main desktop qualification](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47713577415) tested source 72b9572ee442453fd8f124f54e9bcfdd8a58a21b: 12 controlled transport tests and 275 full-suite tests passed. The inventory detected no engine or weights in inspected locations, two locations remain unknown, available RAM was 849715200 bytes at that moment, model hashes NOT_CHECKED and inference NOT_RUN. Qualification on actual installed models remains OPEN. Desktop qualification targets: (1) detect exact installed engine and model files without reading personal documents; (2) compare 3B/4B/9B models using fixed, independently labelled historical-lineage, test-error and file-classification tasks; (3) record accuracy, abstention, malformed outputs, latency and peak memory against deterministic and ChatGPT baselines; (4) retain only demonstrably useful models. No new weights until reuse is evaluated. The File Sorter source declares Qwen3.5-4B, Qwen3.5-9B and Qwen2.5-VL-3B profiles; declarations are not evidence that weights are installed. Do not infer a gain from mock tests.
+[Tests/test_local_ai.py](../../Tests/test_local_ai.py) contains controlled loopback transport and failure tests, including the CLI fixture, encoding and request-identity cases. The 12-test suite passed in an ordinary isolated Python runtime against the proposed Python blobs; no desktop engine was contacted. The [current-main desktop qualification](https://github.com/thytabakman-jpg/ICC-System/actions/runs/47713577415) tested source 72b9572ee442453fd8f124f54e9bcfdd8a58a21b: 12 controlled transport tests and 275 full-suite tests passed. The inventory detected no engine or weights in inspected locations, two locations remain unknown, available RAM was 849715200 bytes at that moment, model hashes NOT_CHECKED and inference NOT_RUN. The additive 1.2 candidate retains the existing transport unchanged and adds four tests for host binding, synthetic scoring and independent consumer authority; full-suite qualification is pending. Qualification on actual installed models remains OPEN. Desktop qualification targets: (1) detect exact installed engine and model files without reading personal documents; (2) compare 3B/4B/9B models using fixed, independently labelled historical-lineage, test-error and file-classification tasks; (3) record accuracy, abstention, malformed outputs, latency and peak memory against deterministic and ChatGPT baselines; (4) retain only demonstrably useful models. No new weights until reuse is evaluated. The File Sorter source declares Qwen3.5-4B, Qwen3.5-9B and Qwen2.5-VL-3B profiles; declarations are not evidence that weights are installed. Do not infer a gain from mock tests.
 
 ## 12. Limitations, alternatives and open questions
 

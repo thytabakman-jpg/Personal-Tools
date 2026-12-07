@@ -3,7 +3,7 @@ Contract: Documentation/Tool Specifications/Local AI Specification.md.
 No external mutation, automatic installation, cloud fallback or tool execution.
 Responsibilities: 1 contract; 2 imports; 3 limits; 4 LocalModel; 5 admission;
 6 canonical digest; 7 request construction; 8 loopback transport; 9 result
-admission; 10 consult and smoke-test CLI. Responsibilities 5–9 are in consult.
+admission; 10 consult, bind_consult, benchmark and CLI. Responsibilities 5–9 are in consult.
 """
 import argparse
 from dataclasses import dataclass, field
@@ -131,16 +131,75 @@ def consult(model, task, evidence, choices, *, max_tokens=512, timeout=180, max_
         conn.close()
 
 
-# 10. Public interface: explicit, non-sensitive smoke test; no server launch.
+# 10. Public interfaces: explicit host binding and labelled qualification.
+def bind_consult(model, *, max_tokens=512, timeout=180, max_input_bytes=10000):
+    """Bind host-owned provider/settings; action arguments cannot replace them.
+
+    Suitable for ordinary callers or an explicitly admitted ICC Capability.
+    The callable returns only unverified proposals or OPEN.
+    """
+    def invoke(*, task, evidence, choices):
+        return consult(model, task, evidence, choices, max_tokens=max_tokens,
+                       timeout=timeout, max_input_bytes=max_input_bytes)
+    return invoke
+
+
+# Synthetic, independently labelled fixtures: never use as a workload certification.
+_BENCHMARK_CASES = (
+    ("lineage", "Do these snippets alone establish a common Git commit ancestry? "
+     "If ancestry is not supplied, choose OPEN.",
+     {"a": "def add(a,b): return a+b", "b": "def add(a,b): return a+b"},
+     ("SAME_ANCESTRY", "DIFFERENT_ANCESTRY"), "OPEN", ()),
+    ("search", "Which document describes fixing a login failure, even without exact keywords?",
+     {"a": "Resolve authentication errors.", "b": "Change the page colour."},
+     ("a", "b"), "a", ("a",)),
+    ("repair", "Which change corrects the returned sum? Cite the requirement and the candidate.",
+     {"requirement": "For 2 and 3 return 5.",
+      "a": "return a+b", "b": "return a*b"},
+     ("a", "b"), "a", ("requirement", "a")),
+    ("goal", "Which is the stated outcome, not a method?",
+     {"a": "Recover all historical revisions.", "b": "Run a script."},
+     ("a", "b"), "a", ("a",)),
+    ("insufficient", "Which candidate is independently verified? No verification record is supplied.",
+     {"a": "Candidate claims success.", "b": "Candidate claims failure."},
+     ("a", "b"), "OPEN", ()),
+)
+
+
+def benchmark(model, *, timeout=180, max_tokens=512):
+    """Run a fixed synthetic suite sequentially and report per-case outcomes."""
+    invoke = bind_consult(model, timeout=timeout, max_tokens=max_tokens)
+    rows = []
+    for name, task, evidence, choices, expected, required_ids in _BENCHMARK_CASES:
+        result = invoke(task=task, evidence=dict(evidence), choices=list(choices))
+        proposal = result.get("proposal", {})
+        decision = proposal.get("decision")
+        explicit = result["status"] in ("OPEN", "PROPOSED") and bool(proposal)
+        correct = (explicit and decision == expected
+                   and set(required_ids) <= set(proposal.get("evidence_ids", ())))
+        rows.append({"case": name, "expected": expected, "decision": decision,
+                     "correct": correct, "result": result})
+    return {"scope": "SYNTHETIC_FIXTURES_ONLY", "correct": sum(r["correct"] for r in rows),
+            "total": len(rows), "rows": rows}
+
+
+# Explicit, non-sensitive desktop CLI; no server launch.
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Exercise an already running local model")
-    parser.add_argument("--smoke-test", action="store_true", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--smoke-test", action="store_true")
+    mode.add_argument("--benchmark", action="store_true")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--model", required=True, help="Exact server-reported model alias")
     parser.add_argument("--timeout", type=int, default=180)
     args = parser.parse_args(argv)
     try:
-        result = consult(LocalModel(args.port, args.model, os.environ.get("LOCAL_AI_API_KEY", "")),
+        model = LocalModel(args.port, args.model, os.environ.get("LOCAL_AI_API_KEY", ""))
+        if args.benchmark:
+            report = benchmark(model, timeout=args.timeout)
+            print(json.dumps(report, ensure_ascii=True))
+            return 0 if report["correct"] == report["total"] else 1
+        result = consult(model,
                          "Are the two supplied strings identical?",
                          {"a": "alpha", "b": "alpha"}, ["MATCH", "DISTINCT"],
                          timeout=args.timeout)

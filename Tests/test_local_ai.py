@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 import unittest
 from unittest.mock import patch
-from Tools.local_ai import LocalModel, consult, main
+from Tools.local_ai import LocalModel, consult, main, bind_consult, benchmark
 
 
 class LocalAITests(unittest.TestCase):
@@ -125,6 +125,68 @@ class LocalAITests(unittest.TestCase):
             self.assertEqual(report["smoke_passed"], expected == 0)
             self.assertNotIn("test-key", out.getvalue())
             self.assertEqual(self.request[1], "Bearer test-key")
+
+
+    def test_bound_provider_cannot_be_overridden_by_action(self):
+        invoke = bind_consult(self.model, max_tokens=31, timeout=2)
+        with self.assertRaises(TypeError):
+            invoke(task="classify", evidence={"a": "x"}, choices=["MATCH"], model=self.model)
+        self.assertIsNone(self.request)
+        self.assertEqual(invoke(task="classify", evidence={"a": "x"}, choices=["MATCH"])["status"], "PROPOSED")
+        self.assertEqual(self.request[2]["max_tokens"], 31)
+        self.assertEqual(self.request[1], "Bearer test-key")
+
+    def test_benchmark_never_counts_transport_failure_as_correct_abstention(self):
+        self.http_status = 503
+        result = benchmark(self.model, timeout=2)
+        self.assertEqual(result["total"], 5)
+        self.assertEqual(result["correct"], 0)
+        self.assertTrue(all(row["result"]["reason"] == "HTTP_503" for row in result["rows"]))
+
+    def test_benchmark_independent_expected_decisions(self):
+        expected = [("OPEN", []), ("a", ["a"]), ("a", ["requirement", "a"]),
+                    ("a", ["a"]), ("OPEN", [])]
+        results = [{"status": "OPEN" if decision == "OPEN" else "PROPOSED",
+                    "proposal": {"decision": decision, "evidence_ids": ids}}
+                   for decision, ids in expected]
+        with patch("Tools.local_ai.consult", side_effect=results):
+            report = benchmark(self.model)
+        self.assertEqual((report["correct"], report["total"]), (5, 5))
+        results[2]["proposal"]["evidence_ids"] = ["a"]
+        with patch("Tools.local_ai.consult", side_effect=results):
+            self.assertEqual(benchmark(self.model)["correct"], 4)
+
+    def test_native_search_repair_and_icc_keep_independent_authority(self):
+        from ICC.icc import Action, Capability, Delta, run
+        from Tools.search import Document, search
+        from Tools.repair import run_repair
+        from Tools.verify import Witness, verify
+
+        documents = [Document("a", "add numbers", "fixture"),
+                     Document("b", "multiply numbers", "fixture")]
+        before = search("add", ["a", "b"], documents)
+        self.reply["choices"][0]["message"]["content"] = json.dumps(
+            {"decision": "b", "explanation": "incorrect advice", "evidence_ids": ["b"]})
+        cap = Capability("local_ai", "1.2", "unverified advice",
+                         bind_consult(self.model, timeout=2))
+        args = dict(task="choose repair", evidence={"a": "sum", "b": "product"},
+                    choices=["a", "b"])
+        result = run("verified repair", ["repair"], discover=lambda _: [cap],
+                     propose=lambda *_: [Action("local_ai", args)],
+                     consume=lambda *_: Delta(), verify=lambda *_: False)
+        self.assertEqual(result.status, "OPEN")
+        self.assertEqual(result.state.remaining, ("repair",))
+        self.assertEqual(result.receipts[0].outcome["proposal"]["decision"], "b")
+        self.assertNotIn("test-key", result.receipts[0].arguments_json)
+        assessment = run_repair("broken", {"a": "sum", "b": "product"},
+                                {"correct": lambda text: text == "sum"})
+        self.assertEqual(assessment["accepted"], ("a",))
+        self.assertEqual(assessment["assessments"]["b"]["status"], "NO_GAIN")
+        self.assertEqual(search("add", ["a", "b"], documents), before)
+        self.assertEqual(verify("fixture", ["repair"], [])["status"], "OPEN")
+        self.assertEqual(verify("fixture", ["repair"],
+                         [Witness("repair", "fixture", "executed predicate", "PASS")])["status"],
+                         "PASS_RELATIVE")
 
 
 if __name__=="__main__":
