@@ -1280,12 +1280,7 @@ Provider adapters are host-supplied. Any later shared Core primitive requires a 
 
 ## 10. Implementation correspondence
 
-The first bounded native implementation is:
-
-- `Tools/plan.py`
-- `Tests/test_plan.py`
-
-The implementation is standard-library-only and imports no other Personal-Tools module, controller, connector or runtime. The host supplies all semantic and external-system operations.
+The bounded standard-library implementation candidate and its focused test suite were created and executed in the working artifact workspace. They are not yet committed to this repository. Their intended source paths are `Tools/plan.py` and `Tests/test_plan.py`. The candidate imports no other Personal-Tools module, controller, connector or runtime. The host supplies all semantic and external-system operations.
 
 ### 10.1 Implemented native contracts
 
@@ -1417,7 +1412,7 @@ These are controlled, bounded tests on declared inputs. They do not establish se
 
 Plan now has a canonical specification and a bounded standard-library native implementation. The 47 focused tests and 321-test combined suite establish the tested deterministic contracts on CPython 3.13.5. The exact-rational frontier agrees with its independent finite oracle on the tested grid.
 
-Full semantic qualification remains OPEN. In particular, the host must still provide and qualify semantic candidate generation, goal-fit judgments, live route availability, retrieval/test adapters, durable checkpoints, Capability Knowledge Base persistence and independent outcome verification. The new module is not yet included in a verified portable release and fresh-conversation discovery remains OPEN.
+Full semantic qualification remains OPEN. In particular, the host must still provide and qualify semantic candidate generation, goal-fit judgments, live route availability, retrieval/test adapters, durable checkpoints, Capability Knowledge Base persistence and independent outcome verification. The new module is not yet committed to the repository, included in a verified portable release or qualified for fresh-conversation discovery.
 
 
 The current result is a first integrated mathematical model candidate. It is not a completed Plan specification, a native implementation, a proof of unrestricted optimality, a complete search algorithm or a certified execution system.
