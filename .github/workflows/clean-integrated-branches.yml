@@ -1,8 +1,12 @@
 name: Clean integrated branches
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clean-integrated-branches.yml']
 permissions:
   contents: write
+  pull-requests: read
 concurrency:
   group: integrated-branch-cleanup
   cancel-in-progress: false
@@ -30,6 +34,7 @@ jobs:
             actual=$(git ls-remote --heads origin "$ref" | cut -f1)
             if [[ -z "$actual" ]]; then echo "Already absent: $branch"; continue; fi
             [[ "$branch" != main && "$actual" == "$expected" ]] || { echo "Changed branch: $branch"; exit 1; }
+            [[ "$(gh api -X GET "repos/$repo/pulls" -f state=open -f head="${repo%%/*}:$branch" --jq length)" == 0 ]] || { echo "Open PR: $branch"; continue; }
             ahead=$(gh api "repos/$repo/compare/$main...$actual" --jq .ahead_by)
             [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" == "$main" ]] || { echo "Main changed; retry after review"; exit 1; }
@@ -37,7 +42,20 @@ jobs:
             [[ -z "$(git ls-remote --heads origin "$ref")" ]]
             echo "Verified deletion: $branch" >> "$GITHUB_STEP_SUMMARY"
           done <<'BRANCHES'
-          file-sorter-shared-contracts 40261083314c34810850552bd7bf5e1d176d6f94
-          icc-bounded-bootstrap 12cc1556cf473c1a38f49fbba0943bec8d37a78d
-          icc-input-integrity-v17 423e3ffa95afc21d67b1830b95d7f60adf9623dd
+          audit/goal-progress-validity f6bbbe9f75176aad1c599252b7e49739c04cde76
+          audit/integrity-cover-pruning addf16843f8ee47a26427df82a1f29f0cd4d8b1b
+          audit/local-ai-benchmark-current-main 8857bed16cc4f1af5d412d8b91ea52da49a3b256
+          audit/local-ai-current-main 72b9572ee442453fd8f124f54e9bcfdd8a58a21b
+          audit/multiobject-route-admission 6670ec0c70b2c71d9b3fa6c638b320a1a0491b21
+          audit/navigation-authority-distance aa9c38cd4ce19c04ec08610735700d54a65cf3c8
+          audit/pd-representation-arity 45baac6ae733a76df48bccc69056af195cb3e6fa
+          audit/prose-root-frame-admission 15673fde9bab50de619eec75b261dfa6be53e9e7
+          audit/question-solve-evidence-admission 7c6924f18d02c6bb7c1eefa2f3c9a3c2629b566e
+          audit/smtm-declaration-validation a03c62b2b63b5306d4d8c9bc02cb9de2c2a9f9f5
+          audit/typed-input-admission 81eef76c44235ab6478eab29bc2f9b23183a9e15
+          audit/verified-contract-clarifications 4baa94afc3ee48d94ca9779751c83aa01af5b5eb
+          improve/architect-math-reference-scan 189fb17071aa0af4cf9b05669f4529e685e0d98e
+          improve/declared-input-admission 0d4c9c40c7d7ae3b1964a4ed6540645712346252
+          improve/pareto-coverage-mathematics f3f907fc38134c3dcda8a38abd2a45822fc8e5ee
+          improve/verify-linear-hierarchy 85934dc0253e7331d85c57e43e886e45aa396e42
           BRANCHES
