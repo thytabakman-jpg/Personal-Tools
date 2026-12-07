@@ -1,6 +1,6 @@
 # Plan Mathematical Model
 
-Version: 1.0 | Status: first integrated mathematical model candidate; formal, semantic and implementation qualification OPEN.
+Version: 1.1 | Status: integrated mathematical model with cross-system capability knowledge and autonomous missing-information audit; provider and implementation qualification OPEN.
 
 ## Contents
 
@@ -231,7 +231,7 @@ External actions require a separate authority path. A capability being available
 Represent an admitted planning problem as:
 
 \[
-\Pi=(G,R,C,I,O,E,K,A,Q,\Gamma,B)
+\Pi=(G,R,C,I,O,E,K,A,Q,\Gamma,B,\mathcal{B}_{cap},\mathcal{M}_{info})
 \]
 
 where:
@@ -246,9 +246,13 @@ where:
 - \(A\): authority, gates and action permissions;
 - \(Q\): resource, environment and capability declarations;
 - \(\Gamma\): candidate generators and declared search domain;
-- \(B\): time, call, human-attention and other search budgets.
+- \(B\): time, call, human-attention and other search budgets;
+- \(\mathcal{B}_{cap}\): the versioned Capability Knowledge Base snapshot and cited capability claims;
+- \(\mathcal{M}_{info}\): the Missing Information Audit ledger, including retrieval, testing, user-decision and authorization dispositions.
 
 The tuple is a typed accounting model. It does not imply that every field is a scalar or that every field is supplied by one provider.
+
+The Capability Knowledge Base is the maintained cross-system source for strengths, limitations, conditions, route suitability and evidence. It is not a live availability guarantee or an executable registry. Plan records the exact knowledge-base commit/version used and obtains a fresh availability snapshot for any route whose current state can change the decision. The Missing Information Audit is Plan's obligation to discover material gaps and resolve them through existing evidence, connected sources and safe tests before asking the user for information the system can obtain itself.
 
 ### 3.2 Goal bundle
 
@@ -290,7 +294,11 @@ A candidate \(p\) contains:
 - generator identity and generation basis;
 - parent candidate IDs and synthesis lineage;
 - evaluation basis and assessment records;
-- candidate status and unresolved coordinates.
+- candidate status and unresolved coordinates;
+- work-unit-to-system and execution-route assignments;
+- the capability claim IDs supporting each assignment;
+- current availability, permission, resource and security checks;
+- route dependencies, data transfers, fallbacks and unresolved capability gaps.
 
 A candidate can be a strategic outline during early rounds. It cannot be represented as an actionable final plan until the operational fields required by §5.11 are supplied or explicitly left OPEN.
 
@@ -428,7 +436,7 @@ All candidates in one comparison round share a frame:
 
 \[
 K=(G,C,I,R_m,O,context,resources,evidenceVersion,
-authorityVersion,criteriaVersion)
+authorityVersion,criteriaVersion,capabilityKnowledgeVersion,availabilitySnapshotVersion)
 \]
 
 A candidate assessed on another frame is not compared as if the frames were identical. It is stale or requires an explicitly justified mapping to the current frame.
@@ -885,6 +893,88 @@ Only those claims are reopened when the dependency map is adequate. If the map i
 
 Resume requires checkpoint integrity, matching or explicitly migrated basis identities, current capability declarations and preservation of all prior receipts. A missing or mismatched checkpoint is OPEN, not an invitation to reconstruct success from a summary.
 
+### 5.15 Capability fit and execution-route assignment
+
+A plan is not operationally grounded until its material work units are matched to actual capabilities and execution routes.
+
+Let W(p) be the typed work units in candidate p and R be the available execution routes. A route is a concrete invocation path, not merely a platform name. Examples include ChatGPT reasoning, ChatGPT-hosted Python, a GitHub connector operation, direct local PowerShell/Python, a GitHub-hosted Actions runner, a GitHub self-hosted Actions runner, an ICC host callback and a Personal-Tools module invoked in an admitted host.
+
+For work unit w and route r, define:
+
+\[
+Fit(r,w\mid\mathcal{B}_{cap},A_t)\in
+\{PASS,FAIL,OPEN,CONFLICT,STALE\}
+\]
+
+where the judgment uses the versioned capability claims in the knowledge base and the current availability/authority snapshot A_t.
+
+A PASS requires evidence that the route can perform the required operation under the relevant workload, input, environment, access, resource and security conditions. A system's general reputation or theoretical hardware capacity is not enough. A route can be capable in principle but unavailable now; that is a current-state failure or OPEN, not a change to its general capability profile.
+
+A work unit can require a composed route. For example, ChatGPT can perform semantic interpretation, a Personal-Tools module can supply a specialized deterministic judgment, ICC can coordinate exposed callbacks, a local computer can process local files, and GitHub can preserve source history. These are different roles in one route composition, not competing claims that one system performs every stage.
+
+Route evaluation records:
+- operation and required output/evidence;
+- system and exact route;
+- capability claim IDs and evidence quality;
+- current availability and permission;
+- data location and transfer requirements;
+- software and environment compatibility;
+- security/trust boundary;
+- CPU, memory, storage, context, network, time and quota needs;
+- financial and non-financial cost;
+- reliability, observability and recovery;
+- coordination overhead and user burden;
+- fallback route and the consequences of failure.
+
+A candidate may assign different stages to different systems. Plan evaluates the complete route and its interfaces, not only isolated component suitability. No universal ranking among ChatGPT, the local computer, GitHub, ICC or Personal-Tools is assumed.
+
+### 5.16 Autonomous missing-information audit
+
+Plan constructs a set N of material information needs from the admitted goal, requirements, constraints, candidate space, capability assignments and verification obligations.
+
+For each need n, Plan records:
+- the missing fact or evidence;
+- why it matters and which decisions it can change;
+- sources and records already checked;
+- available retrieval or safe test routes;
+- the responsible capability and next action;
+- a typed disposition and closure witness.
+
+The dispositions are:
+
+\[
+Status(n)\in\{
+KNOWN\_CURRENT,KNOWN\_HISTORICAL,RETRIEVABLE,TESTABLE,
+USER\_DECISION\_REQUIRED,AUTHORIZATION\_REQUIRED,
+INACCESSIBLE,CONFLICT,NOT\_NEEDED
+\}.
+\]
+
+Plan checks the current conversation and admitted facts, this knowledge base, prior receipts, relevant repository and Library files, connected applications, public sources where freshness matters, and authorized live probes or tests. It does not ask the user to repeat information already available through those routes.
+
+A question is directed to the user only when the unresolved item is a genuine personal preference or priority, an authorized decision, a private fact unavailable through connected sources, or explicit permission for an external action. An unknown that does not materially affect the current decision remains recorded but does not block unrelated work.
+
+The audit runs at intake, after goal/requirements recovery, before capability-sensitive candidate generation, after material discoveries, before synthesis where interfaces or resources matter, and before final route assignment. It repeats when evidence, environment, authority or the comparison frame changes.
+
+The audit is complete relative to a frozen decision frame when each material need is known, assigned a retrieval/test action, escalated for a user decision or authorization, or explicitly retained as a non-blocking OPEN item. An unanswered question is not silently treated as resolved.
+
+### 5.17 Capability knowledge updates
+
+When a test, failure, installation, version change, connector change, permission change or actual workload produces material capability evidence, Plan creates or updates the relevant knowledge-base claim rather than appending a new report.
+
+An update must preserve:
+- the exact system and execution route;
+- version and environment;
+- actual operation and workload class;
+- evidence class and result;
+- negative evidence and limitations;
+- source receipt and commit provenance;
+- the conditions under which the claim becomes stale.
+
+Synthetic mechanism tests remain distinct from representative workload evidence. Conflicting observations remain CONFLICT until their differing scope or basis is resolved. A changed claim reopens only the Plan assessments that depend on it, using the admitted dependency map.
+
+The knowledge base is a shared information resource, not a new tool or mandatory runtime import. Plan consumes it directly; ICC receives only the capabilities and bindings that its host actually admits.
+
 ## 6. Mathematical justification
 
 ### 6.1 Product-order dominance
@@ -1058,9 +1148,11 @@ The \(O(n^2d)\) frontier bound excludes semantic generation, evidence authentica
 
 ### 8.1 Logical workflow
 
+Before the numbered workflow, load the Capability Knowledge Base at an exact commit/version and run the Missing Information Audit against the admitted goal, current context and available sources. Record a current availability snapshot for every route that could materially affect the plan. Repeat the audit when a material discovery or basis change creates new information needs.
+
 1. Admit and type the goal bundle.
 2. Recover requirements, constraints, invariants, preferences and authority.
-3. Freeze the comparison frame and evidence basis.
+3. Freeze the comparison frame, capability-knowledge snapshot and evidence basis.
 4. Generate the initial candidate population.
 5. Establish candidate identities and distinctness classes.
 6. Evaluate common hard gates and common criteria.
@@ -1152,7 +1244,19 @@ Plan preserves conflicts and asymmetric relationships. It does not assume that o
 
 Plan is not a controller, general-purpose evaluator, project scheduler or executor. It owns the strategy and plan domain. ICC owns coordination; Project Manager owns the observer-only work frontier; Verify owns the bounded witness conjunction. Their outputs are inputs to Plan's final handoff, not replacements for Plan's semantic judgment.
 
-### 9.5 Runtime dependencies
+### 9.5 Capability Knowledge Base boundary
+
+The [Capability Knowledge Base](../Capability%20Knowledge%20Base.md) is the authoritative maintained source for cross-system strengths, weaknesses, execution-route conditions and capability evidence. Plan consults it as an admitted information source and records its exact version/commit. It does not copy the full system profiles into Plan or redefine tool-specific contracts. Current availability is probed separately. The Knowledge Web remains a repository navigation and relationship map.
+
+The Capability Knowledge Base is not an executable registry and does not grant authority. The host supplies the current callable capability inventory and actual provider bindings to ICC. ICC remains repertoire-independent and does not acquire a hard-coded dependency on this document.
+
+### 9.6 Missing-information responsibility
+
+Plan owns identifying the material facts and evidence needed for a sound strategy, checking available sources and safe tests before asking the user, and preserving unresolved items with their next action. The host supplies access to current conversation context, Library/files, repository connectors, public search, live probes and any authorized tests. A missing host route is recorded as INACCESSIBLE or OPEN; Plan does not pretend to have queried a source it cannot access.
+
+Question may evaluate the value of a supplied unresolved question; Search may retrieve from a declared corpus; other providers may supply their own evidence. None is a mandatory named sequence. Plan retains responsibility for the completeness of its own missing-information audit.
+
+### 9.7 Runtime dependencies
 
 The proposed module has no mandatory imports from Goal, Show Me The Math, Architect, Multi-Object, Raise the Ceiling, Solve, Project Manager, Verify or ICC.
 
@@ -1260,7 +1364,12 @@ Before implementation acceptance:
 - test checkpoint/re-entry and stale-basis invalidation;
 - test ICC batches that exceed one invocation's call budget;
 - test final plan completeness and independent outcome verification;
-- test that Plan works without optional collaborators when valid equivalent inputs are supplied.
+- test that Plan works without optional collaborators when valid equivalent inputs are supplied;
+- test that Plan loads and versions the Capability Knowledge Base without treating it as live availability;
+- test that system and route assignments distinguish ChatGPT, hosted Python, direct local execution, GitHub connectors, hosted Actions runners, self-hosted runners, ICC and Personal-Tools;
+- test that the Missing Information Audit searches admitted sources before escalating a question to the user;
+- test that synthetic tests, representative workloads, user reports and inferences retain distinct evidence classes;
+- test that capability updates preserve negative evidence and stale only affected route assessments.
 
 ### 11.5 Claim boundary
 
@@ -1306,6 +1415,9 @@ The fixed tournament is retained only as a reporting and checkpoint convention. 
 8. What ranking rule can a host use when tool cost and expected decision impact are only partially known?
 9. What checkpoint schema is sufficient for exact ICC re-entry across multiple bounded runs?
 10. What is the smallest final-plan schema that remains actionable across different goal types?
+11. What evidence and persistence contract keeps the Capability Knowledge Base current without turning it into an append-only report archive?
+12. How can the host expose current availability and safe probes without making Plan dependent on one specific connector or desktop interface?
+13. What minimum source-retrieval coverage is enough before Plan escalates a missing detail to the user?
 
 ### 12.4 Required next work
 
@@ -1335,5 +1447,6 @@ The following Personal-Tools specifications were examined as the current respons
 - [Verify Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/Documentation/Tool%20Specifications/Verify%20Specification.md)
 - [ICC Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/ICC/ICC%20Specification.md)
 - [Tool Documentation Standard](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/Documentation/Tool%20Documentation%20Standard.md)
+- [Capability Knowledge Base](../Capability%20Knowledge%20Base.md)
 
 This document is a newly developed mathematical model. Its equations and synthesis are not presented as quotations or previously adopted contracts from those sources.
