@@ -293,6 +293,7 @@ def voice_profile(genre="ACADEMIC"):
     return {
         "profile_id": "USER_AUTHORIAL_VOICE",
         "profile_version": "1.0",
+        "profile_status": "PROVISIONAL",
         "genre": key,
         **{name: tuple(values) for name, values in _AUTHOR_VOICE_PROFILES[key].items()},
     }
@@ -346,7 +347,7 @@ def voice_diagnostics(text, *, genre="ACADEMIC"):
         "profile_id": profile["profile_id"],
         "profile_version": profile["profile_version"],
         "genre": profile["genre"],
-        "candidate_sha256": sha256(value.encode("utf-8")).hexdigest(),
+        "candidate_sha256": sha256(text.encode("utf-8")).hexdigest(),
         "sentence_word_counts": sentence_lengths,
         "sentence_length_summary": {
             "count": len(sentence_lengths),
@@ -411,6 +412,7 @@ def assess_voice(text, *, genre="ACADEMIC", semantic_evidence=()):
         "status": status,
         "profile_id": diagnostics["profile_id"],
         "profile_version": diagnostics["profile_version"],
+        "profile_status": "PROVISIONAL",
         "genre": diagnostics["genre"],
         "candidate_sha256": diagnostics["candidate_sha256"],
         "failed": failed,
