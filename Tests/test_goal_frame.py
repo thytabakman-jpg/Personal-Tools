@@ -505,6 +505,79 @@ class GoalRelationHandoffTests(unittest.TestCase):
         self.assertEqual(frozen[1].semantic_type, "artifact")
         self.assertEqual(frozen[2].dependencies, ("role",))
 
+    def test_native_evidence_rule_provider_runs_from_goal_frame_packets(self):
+        from Tools.multiobject import (
+            EvidenceRuleProvider, SemanticFact, SemanticLiteral, SemanticRule,
+            SemanticSource, SemanticSpan, run_multiobject,
+        )
+        frame = make_frame(
+            (slot("applicant", focal=True, separation=()),),
+            (GoalFrameCandidate("applicant", candidate("applicant-root")),),
+            objects=(
+                GoalFrameObject("g", "goal-claim", "application", "secure position"),
+                GoalFrameObject("r", "artifact", "application", "communicate evidence"),
+                GoalFrameObject("s", "organization", "hiring", "fill vacancy"),
+                GoalFrameObject("t", "role", "employment", "perform responsibilities"),
+            ),
+            relation_claims=(
+                GoalRelationClaim("resume-contributes", "CONTRIBUTES_TO",
+                                  ("r", "g"), ("resume evidence reference",), True),
+            ),
+            relationship_required=True,
+        )
+        frozen = to_multiobject_frozen_objects(frame)
+        sources = tuple(SemanticSource(obj.object_id,
+                                       "evidence for " + obj.object_id)
+                        for obj in frozen)
+
+        def spans(support):
+            return tuple(
+                SemanticSpan(object_id, 0, len("evidence for " + object_id),
+                             "evidence for " + object_id)
+                for object_id in support
+            )
+
+        def literal(value):
+            return SemanticLiteral(value.lstrip("!"), not value.startswith("!"))
+
+        fact_rows = (("A", "g"), ("B", "r"), ("C", "s"), ("C", "t"))
+        facts = tuple(
+            SemanticFact("F" + str(index), literal(atom), spans(support))
+            for index, (atom, support) in enumerate(fact_rows)
+        )
+        rule_rows = (
+            (("A", "B"), "AB", "gr"),
+            (("AB", "C"), "ABC", "s"),
+            (("A", "B", "C"), "joint", "grs"),
+        )
+        rules = tuple(
+            SemanticRule("R" + str(index), tuple(map(literal, premises)),
+                         literal(conclusion), spans(support))
+            for index, (premises, conclusion, support) in enumerate(rule_rows)
+        )
+        provider = EvidenceRuleProvider(frozen, sources, facts, rules, complete=True)
+        native_result = run_multiobject(frozen, provider)
+
+        self.assertEqual(native_result.status, "CLOSED_RELATIVE", native_result.blocker)
+        self.assertEqual(len(native_result.state.pair_routes), 6)
+        self.assertIn("HIGHER_ORDER_RESIDUAL",
+                      tuple(row.status for row in native_result.state.residuals))
+        receipt = GoalRelationshipReceipt(
+            "goal-frame-native-multiobject",
+            "EvidenceRuleProvider",
+            native_result.status,
+            tuple(native_result.evidence) + ("complete signed ledger explicitly attested",),
+            ("four declared GoalFrame objects", "six pair routes",
+             "independent full-joint route", "pair-only synthesis",
+             "reducibility challenge", "source spans checked by provider"),
+            native_result.status == "CLOSED_RELATIVE",
+            tuple(f.finding_id for f in native_result.state.joint_route.findings),
+        )
+        result = recover_goal_frame(replace(frame, relationship_receipt=receipt))
+        self.assertEqual(result.goal_recovery_status, "CLOSED_RELATIVE")
+        self.assertEqual(result.relationship_status, "CLOSED_RELATIVE")
+        self.assertEqual(result.relationship_receipt.finding_ids, receipt.finding_ids)
+
     def test_multiobject_adapter_refuses_to_pad_fewer_than_three(self):
         frame = make_frame((), (), objects=self.objects()[:2])
         with self.assertRaisesRegex(ValueError, "REQUIRES_THREE_DISTINCT_OBJECTS"):
