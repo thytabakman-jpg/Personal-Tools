@@ -997,6 +997,7 @@ Validate typed IDs, frame identity, evidence records, hard-gate dispositions and
 For \(n\) candidates and \(h\) gates per candidate, the basic admission pass is \(O(nh)\), excluding provider and evidence-validation cost.
 
 ### 7.2 Distinctness review
+
 A pairwise distinctness pass over \(n\) candidates requires up to:
 
 \[
