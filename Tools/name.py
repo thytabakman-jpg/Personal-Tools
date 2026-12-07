@@ -36,6 +36,7 @@ def select_name(candidates, *, occupied=(), separator=': ', suffix='',
     occupied_keys = {_key(x) for x in occupied}
     rows = []
     seen = {}
+    conflict = False
     for c in candidates:
         if (type(c) is not NameCandidate or
                 not all(type(x) is str for x in (c.subject, c.qualifier, c.evidence)) or
@@ -49,8 +50,7 @@ def select_name(candidates, *, occupied=(), separator=': ', suffix='',
         key = _key(name)
         identity = (_key(c.subject), c.subject_fit, c.qualifier_fit)
         if key in seen and seen[key] != identity:
-            return {'status': 'CONFLICT', 'name': None, 'alternatives': (),
-                    'reason': 'INCONSISTENT_RENDERED_CANDIDATE', 'rows': ()}
+            conflict = True
         seen[key] = identity
         reasons = []
         if len(name) > max_length:
@@ -63,6 +63,9 @@ def select_name(candidates, *, occupied=(), separator=': ', suffix='',
     def result(status, reason, alternatives=()):
         return {'status': status, 'name': alternatives[0] if status == 'SELECTED' else None,
                 'alternatives': alternatives, 'reason': reason, 'rows': tuple(rows)}
+    if conflict:
+        return {'status': 'CONFLICT', 'name': None, 'alternatives': (),
+                'reason': 'INCONSISTENT_RENDERED_CANDIDATE', 'rows': ()}
     if not rows:
         return result('OPEN', 'NO_GROUNDED_CANDIDATES')
     best_subject = max(c.subject_fit for c, _, _ in rows)

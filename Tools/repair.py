@@ -133,9 +133,15 @@ def run_repair(original, candidates, requirements, protections=()):
     if any(not isinstance(k, str) or not k.strip() or not isinstance(v, str)
            for k, v in candidates.items()):
         raise ValueError('INVALID_CANDIDATE')
-    if isinstance(protections, str):
+    if isinstance(protections, (str, bytes)):
         raise ValueError('INVALID_PROTECTIONS')
-    protected = frozenset(protections)
+    try:
+        protection_ids = tuple(protections)
+    except TypeError as exc:
+        raise ValueError('INVALID_PROTECTIONS') from exc
+    if any(not isinstance(key, str) or not key.strip() for key in protection_ids):
+        raise ValueError('INVALID_PROTECTIONS')
+    protected = frozenset(protection_ids)
     if not protected <= checks.keys():
         raise ValueError('UNKNOWN_PROTECTION')
     before = _evaluate(original, checks)

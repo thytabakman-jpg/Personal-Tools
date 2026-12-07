@@ -71,3 +71,8 @@ Evidence and ordinal fit truth are not independently checked. Early conflict dro
 ## 13. Sources and provenance
 
 User-approved generalization of conversation naming: specific subject first, not generic activity. Follows [repository architecture](../../README.md), [documentation standard](../Tool%20Documentation%20Standard.md) and [tool boundaries](../README.md#tool-selection-and-boundaries). Initial bounded model is new, not historical recovery.
+
+
+### Complete finite input admission
+
+All supplied candidate rows must pass input admission before a rendered-candidate conflict can be returned. A malformed row cannot be hidden by an earlier conflict. Six permutations of a conflicting pair and malformed third row exercise this requirement (`test_malformed_candidate_not_hidden_by_conflict`). This is bounded input admission, not a claim that semantic candidate generation is complete.

@@ -113,3 +113,9 @@ class RepairPredicateOracleTests(unittest.TestCase):
                 expected = known and passed_before < passed_after and set(protection) <= passed_before
                 r = run_repair("before", {"c":"after"}, {k:predicate(k) for k in keys}, protection)
                 self.assertEqual(bool(r["accepted"]), expected, (values, flags))
+
+    def test_protection_ids_reject_scalar_bytes_and_invalid_members(self):
+        for invalid in (b'', b'a', 'a', None, (1,), ('',), ([],)):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(ValueError, 'INVALID_PROTECTIONS'):
+                    run_repair('bad', {'fix': 'good'}, {'a': lambda s: s == 'good'}, invalid)

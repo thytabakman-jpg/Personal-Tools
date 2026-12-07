@@ -52,3 +52,11 @@ class NameTests(unittest.TestCase):
         a, b = self.candidate(qualifier='Architecture'), self.candidate(qualifier='Audit')
         self.assertEqual(select_name([a, b])['name'], select_name([b, a])['name'])
         self.assertEqual(select_name([a, b])['name'], 'Personal-Tools: Audit')
+
+    def test_malformed_candidate_not_hidden_by_conflict(self):
+        from itertools import permutations
+        a = NameCandidate('A', 'B', 'evidence', 3, 1)
+        b = NameCandidate('A: B', '', 'evidence', 3, 0)
+        for rows in permutations((a, b, None)):
+            with self.assertRaisesRegex(ValueError, 'INVALID_NAME_CANDIDATE'):
+                select_name(iter(rows))

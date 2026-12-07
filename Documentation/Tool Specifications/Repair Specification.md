@@ -154,3 +154,8 @@ OPEN: complete recovery and synthesis of predecessor research, formal semantic d
 - [Repair Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Repair%20Prompt.md): stages S01–S08, semantic preflight, tool admission, per-defect repair and independent verification.
 - [Compile Prompt](https://github.com/thytabakman-jpg/Take-5/blob/b41b667ecc74568d2548b427b54260b451bdccc4/Compile%20Prompt.md): bounded decomposition, comparison, dependency and preservation capabilities relevant to some repair tasks.
 - [Consolidate Specification](Consolidate%20Specification.md), [documentation standard](../Tool%20Documentation%20Standard.md).
+
+
+### Protection inventory admission
+
+The protection inventory is an explicit iterable of nonblank requirement-ID strings. Scalar text and bytes, noniterable inputs and invalid members are rejected as INVALID_PROTECTIONS before predicate evaluation; valid but unknown IDs remain UNKNOWN_PROTECTION. Empty valid collections are permitted. `test_protection_ids_reject_scalar_bytes_and_invalid_members` exercises malformed inputs, including empty bytes that previously could silently mean no protections. This does not certify the adequacy of host-supplied requirements.
