@@ -132,8 +132,15 @@ def profile_checks(text, *, rules, allowed_negative_spans=()):
         if 'AFFIRMATIVE_FIRST' in rules:
             first = re.split(r'[.!?](?=\s|$)', p, maxsplit=1)[0]
             neg = re.search(r"\b(?:not|never|no|cannot|without|\w+n['’]t)\b", first, re.I)
-            if neg and not any(s in first for s in exceptions):
-                findings.append(('AFFIRMATIVE_FIRST', match.start(), first))
+            if neg:
+                prefix = first[:neg.start()]
+                affirmative = re.search(r"\b(?:can|has|have|had|is|are|was|were|provides?|shows?|supports?|establishes?|includes?|allows?|creates?|gives?|makes?|states?|explains?|means?|requires?)\b", prefix, re.I)
+                # An auxiliary directly preceding negation is not an affirmative assertion.
+                direct_aux = re.search(r"\b(?:can|has|have|had|is|are|was|were)\s*$", prefix, re.I)
+                excepted = any(m.start() <= neg.start() and m.end() >= neg.end()
+                               for s in exceptions for m in re.finditer(re.escape(s), first))
+                if (not affirmative or direct_aux) and not excepted:
+                    findings.append(('AFFIRMATIVE_FIRST', match.start(), first))
         if 'QUESTION_TERMINATES_PARAGRAPH' in rules and '?' in p and (p.count('?') != 1 or not p.rstrip('"\'”’)]}*').endswith('?')):
             findings.append(('QUESTION_TERMINATES_PARAGRAPH', match.start(), p))
         if 'NUMERIC_YEAR_DATES_ONLY' in rules:
