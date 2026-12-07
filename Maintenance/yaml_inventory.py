@@ -120,8 +120,8 @@ def _blob_sha(data):
 
 
 def _work_item_id(root, relative):
-    identity = str(root) + "\0" + relative
-    return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
+    # Repository-relative path keeps the ID stable across different local checkouts.
+    return hashlib.sha256(relative.encode("utf-8")).hexdigest()[:16]
 
 
 def _read_text(path, limit):

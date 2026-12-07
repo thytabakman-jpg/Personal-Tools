@@ -29,7 +29,7 @@ Each YAML/YML path receives:
 - owner and authority fields when present;
 - exact-path, URL-encoded-path and basename-only reference candidates;
 - candidate consumer paths and ambiguity indicators;
-- a stable per-file work-item ID and separate assessment/conversion states.
+- a stable repository-relative work-item ID and separate assessment/conversion states.
 
 Every file enters the independent work queue as DISCOVERED, UNASSESSED and NOT_STARTED. The inventory does not execute workers or conversions; it gives later per-file pipelines stable work identities and separate progress records.
 
