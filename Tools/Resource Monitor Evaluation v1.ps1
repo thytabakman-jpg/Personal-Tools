@@ -24,11 +24,11 @@ $script:PeakWorkingSetBytes=0
 $script:SelfPid=$PID
 if($SetBelowNormal){try{(Get-Process -Id $PID).PriorityClass='BelowNormal'}catch{}}
 function Read-MaxCounter($Samples,$Suffix){
-    $matches=@($Samples|Where-Object{$_.Path.EndsWith($Suffix,[StringComparison]::OrdinalIgnoreCase)})
-    if(!$matches.Count){throw "MISSING_COUNTER:$Suffix"}
-    $bad=@($matches|Where-Object{$_.Status -notin 0,1})
+    $matchingCounters=@($Samples|Where-Object{$_.Path.EndsWith($Suffix,[StringComparison]::OrdinalIgnoreCase)})
+    if(!$matchingCounters.Count){throw "MISSING_COUNTER:$Suffix"}
+    $bad=@($matchingCounters|Where-Object{$_.Status -notin 0,1})
     if($bad.Count){throw "INVALID_COUNTER_STATUS:$Suffix"}
-    return [double](($matches.CookedValue|Measure-Object -Maximum).Maximum)
+    return [double](($matchingCounters.CookedValue|Measure-Object -Maximum).Maximum)
 }
 function Sample-ResourceState{
     $watch=[Diagnostics.Stopwatch]::StartNew()
@@ -54,7 +54,8 @@ function Sample-ResourceState{
         }catch{$script:CounterErrors.Add($_.Exception.Message)}
     }
     $sharedRows=@($samples|Where-Object{$_.Path.EndsWith('shared usage',[StringComparison]::OrdinalIgnoreCase)})
-    if($sharedRows.Count -and !@($sharedRows|Where-Object{$_.Status -notin 0,1}).Count){
+    $badShared=@($sharedRows|Where-Object{$_.Status -notin 0,1})
+    if($sharedRows.Count -and $badShared.Count -eq 0){
         $sharedSum=[double](($sharedRows.CookedValue|Measure-Object -Sum).Sum)
     }
     $gpuRows=@($samples|Where-Object{$_.Path.EndsWith('utilization percentage',[StringComparison]::OrdinalIgnoreCase)})
