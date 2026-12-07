@@ -42,7 +42,7 @@ Primary references:
 
 - [Goal Specification 2.15](https://github.com/thytabakman-jpg/Personal-Tools/blob/research/goal-reconceptualization-candidate-v1/Documentation/Tool%20Specifications/Goal%20Specification.md)
 - [PR #3](https://github.com/thytabakman-jpg/Personal-Tools/pull/3)
-- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782)
+- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47874545114)
 - [Goal Python implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/goal.py)
 - [Goal tests](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tests/test_goal.py)
 - [Intentional Object Ontology](https://github.com/thytabakman-jpg/Reaserch/blob/main/Research%20Operations/Repository%20Responsibilities/INTENTIONAL_OBJECT_ONTOLOGY.md)
@@ -614,7 +614,7 @@ The main-branch baseline remains single-goal. The research branch adds recover_g
 
 The Multi-Object specification records historical bounded verification of its native orchestration and providers, including a 205/205 cumulative test receipt and a 187-test baseline. That is repository-recorded historical evidence, not a fresh execution in this research turn. Full Multi-Object implementation qualification and general semantic-provider qualification remain OPEN.
 
-An isolated local Python harness ran all 13 existing Goal regression cases and 47 new GoalFrame cases: 60/60 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. The actual repository CI run [47873692782](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782) passed on Python 3.12 and 3.13: all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed on each version.
+An isolated local Python harness ran all 13 existing Goal regression cases and 47 new GoalFrame cases: 60/60 passed. The harness reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in for adapter testing. The actual repository CI run [47874545114](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47874545114) passed on Python 3.12 and 3.13: all 60 Goal/GoalFrame tests and all 22 Multi-Object regression tests passed on each version.
 
 ## 12. Required regression and qualification programme
 
@@ -733,7 +733,7 @@ The bounded GoalFrame implementation and its repository regression tests are com
 | Multi-Object | Specification, implementation and tests inspected; no native provider run for a real GoalFrame |
 | Independent reference-model checks | 122/122 bounded synthetic assertions passed |
 | Isolated local Python harness | 60/60 Goal/GoalFrame cases passed; reconstituted Goal contract and FrozenObject structural stand-in |
-| Repository CI | Run 47873692782 passed on Python 3.12 and 3.13; 60 Goal/GoalFrame and 22 Multi-Object tests passed on each |
+| Repository CI | Run 47874545114 passed on Python 3.12 and 3.13; 60 Goal/GoalFrame and 22 Multi-Object tests passed on each |
 | Pull request | PR #3 open, targeting main |
 | Core or ICC | Unchanged |
 | Main branch | Unchanged |
@@ -748,7 +748,7 @@ The following source files define the current baseline and the boundaries of thi
 
 - [Goal Specification 2.15](https://github.com/thytabakman-jpg/Personal-Tools/blob/research/goal-reconceptualization-candidate-v1/Documentation/Tool%20Specifications/Goal%20Specification.md)
 - [PR #3](https://github.com/thytabakman-jpg/Personal-Tools/pull/3)
-- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47873692782)
+- [GoalFrame repository CI](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47874545114)
 - [Goal Python implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/goal.py)
 - [Goal regression tests](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tests/test_goal.py)
 - [GoalFrame regression tests](https://github.com/thytabakman-jpg/Personal-Tools/blob/research/goal-reconceptualization-candidate-v1/Tests/test_goal_frame.py)
