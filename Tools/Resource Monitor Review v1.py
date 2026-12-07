@@ -20,7 +20,7 @@ from Tools.verify import Witness, verify
 from Tools.project_manager import Work, frontier
 from ICC.icc import Capability, Action, Delta, run as icc_run
 
-BASIS = "resource-monitor-review:monitor-blob-a888b978ebf963c9cc27311ae7dac4ecc91a847d"
+BASIS = "resource-monitor-review:monitor-blob-76dc0dfd112d957573ae1bab6d655901a2641cb6"
 MONITOR_PATH = ROOT / "Tools" / "Resource Monitor Evaluation v1.ps1"
 MONITOR_SOURCE = MONITOR_PATH.read_text(encoding="utf-8")
 RESULTS = {}
@@ -41,7 +41,7 @@ CONSTRAINTS = (
 EVIDENCE = (
     "User requested AI self-monitoring of resource consumption",
     "Desktop qualification report: available RAM remained below the 4096 MiB launch threshold",
-    "Existing quiet-window launcher verified as a bounded one-shot gate",
+    "Two successful read-only desktop monitor measurement runs",
 )
 
 def goal_review():
@@ -54,8 +54,8 @@ def goal_review():
         outcomes=("monitor_overhead_measured", "adaptive_policy_qualified", "workload_gain_demonstrated"),
         constraints=("existing_jobs_preserved", "monitoring_uses_no_inference",
                      "queue_authority_preserved", "no_unowned_process_termination"),
-        intermediates=("candidate_created", "native_tool_review_executed"),
-        witnessed=("candidate_created", "native_tool_review_executed"),
+        intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed"),
+        witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed"),
         claims_complete=False,
     )
     return {"recovery": recovered, "progress": progress}
@@ -79,12 +79,12 @@ def architect_review():
                 "no_inference_for_monitoring", "preserve_existing_jobs", "durable_observations")
     routes = (
         RouteReview("adaptive_os_monitor", BASIS, required, None, None,
-                    (None, None, None), "Proposed design; monitor overhead and persistent recovery unmeasured"),
+                    (None, None, None), "Candidate; telemetry measured, but fixed cadence and persistent recovery not qualified"),
         RouteReview("continuous_llm_monitor", BASIS, required, None, False,
                     (None, None, None), "Uses model inference to monitor resources; violates no-inference monitoring constraint"),
         RouteReview("fixed_scheduled_snapshot", BASIS,
                     ("observe_system", "deterministic_admission", "no_inference_for_monitoring"),
-                    True, True, (0, 0, 1), "Simple snapshots; no self-accounting, durable history or adaptive control"),
+                    True, True, (0, 0, 1), "Simple snapshots; lacks self-accounting, durable history and adaptive control"),
     )
     route = audit_route_complexity(basis=BASIS, required=required,
                                    chosen="adaptive_os_monitor", routes=routes)
@@ -104,14 +104,14 @@ def architect_review():
     }
 
 def root_cause_review():
-    observations = {
+    launch_observations = {
         "all_18_ram_samples_below_4096_mib": True,
         "worker_count_zero_in_final_trial": True,
         "at_least_one_cpu_or_gpu_gate_failed": True,
         "model_load_occurred": False,
     }
-    hypotheses = (
-        {"id": "ram_gate_sufficient", "predictions": dict(observations), "causal": None, "root": None},
+    launch_hypotheses = (
+        {"id": "ram_gate_sufficient", "predictions": dict(launch_observations), "causal": None, "root": None},
         {"id": "worker_gate_only", "predictions": {
             "all_18_ram_samples_below_4096_mib": True,
             "worker_count_zero_in_final_trial": False,
@@ -119,31 +119,55 @@ def root_cause_review():
             "model_load_occurred": False,
         }, "causal": None, "root": None},
     )
-    return run_root_cause(
+    launch = run_root_cause(
         failure="Live model inference was deferred",
         contrast="RAM admission versus other resource and worker gates",
         recurrence="Two desktop measurement windows",
         root_criterion="Explain only the observed deferred launch, not unmeasured model performance",
-        observations=observations, hypotheses=hypotheses, coverage=None,
+        observations=launch_observations, hypotheses=launch_hypotheses, coverage=None,
     )
+    monitor_observations = {
+        "all_counter_profiles_complete": True,
+        "monitor_peak_cpu_at_or_below_3_pct": True,
+        "monitor_working_set_over_80_mib": True,
+        "sample_collection_over_1500_ms": True,
+        "system_load_varied_across_windows": True,
+        "model_server_present": False,
+    }
+    monitor_hypotheses = (
+        {"id": "sample_collection_cost_is_nontrivial", "predictions": dict(monitor_observations),
+         "causal": None, "root": None},
+        {"id": "monitor_memory_is_below_80_mib", "predictions": {
+            **monitor_observations, "monitor_working_set_over_80_mib": False},
+         "causal": None, "root": None},
+        {"id": "monitor_cpu_is_above_3_pct", "predictions": {
+            **monitor_observations, "monitor_peak_cpu_at_or_below_3_pct": False},
+         "causal": None, "root": None},
+    )
+    monitor = run_root_cause(
+        failure="Read-only PowerShell telemetry collection has a measurable per-sample duration and memory footprint",
+        contrast="Collection cost versus polling interval",
+        recurrence="Two independent 30/15/5-second profile runs",
+        root_criterion="Identify the metric or runtime component responsible for collection cost",
+        observations=monitor_observations, hypotheses=monitor_hypotheses, coverage=None,
+    )
+    return {"launch_deferral": launch, "monitor_overhead": monitor}
 
 def ceiling_review():
     frame = ComparisonBasis(
-        "shared resource monitor", "desktop qualification 2026-12-06",
-        "same desktop workload", "same Windows session",
-        "monitoring without model inference", "existing jobs and responsiveness preserved",
+        "resource monitor sampling cadence", "two desktop measurement runs",
+        "same Windows performance counter set", "same desktop runner",
+        "no inference and no process control", 
+        "60-second profile windows; previous probe used post-sample sleep so actual cadence requires retest",
     )
-    protections = ("existing_jobs_preserved", "no_monitor_inference", "no_unowned_process_control")
+    protections = ("no_monitor_inference", "no_unowned_process_control")
     candidates = (
         {"id": "adaptive_os_monitor", "frame": frame, "objectives": None,
-         "protection": {"existing_jobs_preserved": None, "no_monitor_inference": True,
-                        "no_unowned_process_control": True}},
-        {"id": "continuous_llm_monitor", "frame": frame, "objectives": None,
-         "protection": {"existing_jobs_preserved": None, "no_monitor_inference": False,
-                        "no_unowned_process_control": True}},
-        {"id": "fixed_scheduled_snapshot", "frame": frame, "objectives": None,
-         "protection": {"existing_jobs_preserved": None, "no_monitor_inference": True,
-                        "no_unowned_process_control": True}},
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "core_only_native_monitor", "frame": frame, "objectives": None,
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
+        {"id": "tiered_gpu_sampling", "frame": frame, "objectives": None,
+         "protection": {"no_monitor_inference": True, "no_unowned_process_control": True}},
     )
     return run_raise_the_ceiling(
         frame=frame, baseline=(0, 0, 0), protections=protections,
@@ -152,7 +176,7 @@ def ceiling_review():
     )
 
 def repair_review():
-    unsafe_baseline = "while ($true) { Write-Output resource-sample; Start-Sleep -Seconds 1 }"
+    safe_baseline = "while ($true) { Write-Output resource-sample; Start-Sleep -Seconds 1 }"
     requirements = {
         "no_continuous_inference": lambda s: "Invoke-LocalAI" not in s and "Tools.local_ai" not in s and "/v1/chat/completions" not in s,
         "no_unowned_termination": lambda s: "Stop-Process" not in s and "taskkill" not in s and ".Kill(" not in s,
@@ -160,17 +184,19 @@ def repair_review():
         "self_memory_accounting": lambda s: "WorkingSet64" in s,
         "windows_telemetry": lambda s: "Get-Counter" in s and "GPU Engine" in s,
         "fail_closed_on_missing_metrics": lambda s: "PARTIAL" in s and "CounterErrors" in s,
+        "fixed_start_to_start_cadence": lambda s: "nextStartUtc" in s and "sampleStartedUtc" in s and "meanStartSpacingMs" in s,
+        "metric_cost_profiles": lambda s: all(x in s for x in ("CoreDisk", "CoreGpuMemory", "CoreGpuEngine")),
         "no_persistent_registration": lambda s: all(x not in s for x in ("Register-ScheduledTask", "New-Service", "Set-ItemProperty")),
     }
     result = run_repair(
-        unsafe_baseline, {"read_only_measurement_probe": MONITOR_SOURCE},
+        safe_baseline, {"fixed_cadence_metric_probe": MONITOR_SOURCE},
         requirements,
         protections=("no_continuous_inference", "no_unowned_termination"),
     )
     return {
         "status": result["status"], "defects": result["defects"],
         "accepted": result["accepted"], "assessments": result["assessments"],
-        "baseline_scope": "SYNTHETIC_UNSAFE_ANTI_PATTERN_NOT_PRODUCTION_CODE",
+        "baseline_scope": "SYNTHETIC_SAFE_BUT_UNINSTRUMENTED_POLLING_BASELINE",
     }
 
 def integrity_review():
@@ -178,6 +204,7 @@ def integrity_review():
         "observe_cpu", "observe_memory", "observe_disk", "observe_gpu", "observe_workers",
         "measure_monitor_cpu", "measure_monitor_memory", "fail_closed",
         "safe_admission", "loopback_authentication", "worker_exclusion",
+        "fixed_start_to_start_cadence", "metric_cost_attribution",
         "adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
         "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain",
     )
@@ -188,6 +215,9 @@ def integrity_review():
         {"id": "monitor_measurement_probe",
          "covers": ("observe_cpu", "observe_memory", "observe_disk", "observe_gpu",
                     "observe_workers", "measure_monitor_cpu", "measure_monitor_memory", "fail_closed"),
+         "terminal_valid": True},
+        {"id": "fixed_cadence_and_metric_cost_retest",
+         "covers": ("fixed_start_to_start_cadence", "metric_cost_attribution"),
          "terminal_valid": None},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
@@ -204,12 +234,14 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "adaptive_sampling_policy", "persistent_recovery", "measured_workload_gain")
+                "sampling_cadence_accuracy", "adaptive_sampling_policy", "persistent_recovery",
+                "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
         Witness("native_tool_review", BASIS, "native Personal Tools review execution", "PASS"),
-        Witness("desktop_overhead_measurement", BASIS, "desktop probe not yet executed", "OPEN"),
-        Witness("adaptive_sampling_policy", BASIS, "no persistent adaptive controller yet", "OPEN"),
+        Witness("desktop_overhead_measurement", BASIS, "two successful read-only desktop probe runs; zero partial samples", "PASS"),
+        Witness("sampling_cadence_accuracy", BASIS, "fixed start-to-start correction added; retest pending", "OPEN"),
+        Witness("adaptive_sampling_policy", BASIS, "adaptive controller not implemented", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
         Witness("measured_workload_gain", BASIS, "no matched inference-on/off workload trial", "OPEN"),
     )
@@ -218,9 +250,11 @@ def verification_review():
 def project_manager_review():
     work = (
         Work("candidate_source", (), "DONE", evidence="pinned isolated review candidate"),
-        Work("native_tool_review", ("candidate_source",), "DONE", evidence="ICC executed native review"),
-        Work("desktop_overhead_measurement", ("native_tool_review",), "OPEN"),
-        Work("adaptive_sampling_policy", ("desktop_overhead_measurement",), "OPEN"),
+        Work("native_tool_review", ("candidate_source",), "DONE", evidence="ICC executed eight native tools"),
+        Work("desktop_overhead_measurement", ("native_tool_review",), "DONE", evidence="two successful desktop probe runs"),
+        Work("sampling_cadence_retest", ("desktop_overhead_measurement",), "OPEN"),
+        Work("metric_cost_attribution", ("sampling_cadence_retest",), "OPEN"),
+        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution"), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
         Work("matched_productivity_comparison", ("local_ai_live_admission",), "OPEN"),
@@ -263,35 +297,26 @@ def main():
                    _record(name, fn), read_only=True)
         for name, fn in operations.items()
     )
-    def discover(state):
-        return capabilities
+    def discover(state): return capabilities
     def propose(state, caps, receipts):
         attempted = {r.name for r in receipts}
         return [Action(c.name, {}) for c in caps if c.name not in attempted][:1]
     def consume(state, receipt):
-        if receipt.error:
-            return Delta(findings=("FAILED_NATIVE_TOOL:" + receipt.name,))
+        if receipt.error: return Delta(findings=("FAILED_NATIVE_TOOL:" + receipt.name,))
         return Delta(proved=((receipt.name, "native tool executed on frozen review basis"),))
     def verify_review(state, receipts):
         return len(receipts) == len(names) and all(not r.error for r in receipts) and not state.remaining
     icc = icc_run(
-        "Execute the native resource-monitor architecture review",
-        names, discover=discover, propose=propose, consume=consume,
-        verify=verify_review, max_calls=len(names),
-        evidence_basis=lambda state, capability, action, receipts: BASIS,
+        "Execute the native resource-monitor architecture review", names,
+        discover=discover, propose=propose, consume=consume, verify=verify_review,
+        max_calls=len(names), evidence_basis=lambda state, capability, action, receipts: BASIS,
     )
     output = {
-        "basis": BASIS,
-        "goal": RESULTS.get("GOAL"),
-        "architect": RESULTS.get("ARCHITECT"),
-        "root_cause": RESULTS.get("ROOT_CAUSE"),
-        "raise_the_ceiling": RESULTS.get("RAISE_THE_CEILING"),
-        "repair": RESULTS.get("REPAIR"),
-        "integrity": RESULTS.get("INTEGRITY"),
-        "verify": RESULTS.get("VERIFY"),
-        "project_manager": RESULTS.get("PROJECT_MANAGER"),
-        "icc": icc,
-        "scope": "NATIVE_TOOL_REVIEW_ONLY_NOT_IMPLEMENTATION_OR_PRODUCTION_QUALIFICATION",
+        "basis": BASIS, "goal": RESULTS.get("GOAL"), "architect": RESULTS.get("ARCHITECT"),
+        "root_cause": RESULTS.get("ROOT_CAUSE"), "raise_the_ceiling": RESULTS.get("RAISE_THE_CEILING"),
+        "repair": RESULTS.get("REPAIR"), "integrity": RESULTS.get("INTEGRITY"),
+        "verify": RESULTS.get("VERIFY"), "project_manager": RESULTS.get("PROJECT_MANAGER"),
+        "icc": icc, "scope": "NATIVE_TOOL_REVIEW_ONLY_NOT_IMPLEMENTATION_OR_PRODUCTION_QUALIFICATION",
     }
     print(json.dumps(normalize(output), default=str, sort_keys=True))
     return 0 if icc.status == "COMPLETE_RELATIVE" else 1
