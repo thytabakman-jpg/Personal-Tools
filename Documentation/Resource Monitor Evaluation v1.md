@@ -102,3 +102,10 @@ The persistent .NET PerformanceCounter core profile averaged 44.03 ms per sample
 ## 12. Remaining GPU tier
 
 The next evaluation measures persistent .NET GPU Adapter Memory and GPU Engine counter handles separately and together. The intended architecture is a low-overhead native CPU/RAM/process fast path plus slower GPU telemetry, subject to complete counters, bounded startup cost, and verified recovery. No model inference is admitted by this experiment.
+
+
+## 13. Persistent GPU counter measurements
+
+The persistent .NET PerformanceCounter backend completed three 30-second GPU profiles at five-second start-to-start cadence, each with six complete samples and zero cadence misses. GPU Adapter Memory averaged 35.43 ms per sample (5.876-second initialization; 92.14 MiB peak working set). GPU Engine averaged 929.93 ms (2.830-second initialization; 86.77 MiB peak working set; 2% peak CPU). The full disk + GPU memory + GPU engine profile averaged 924.57 ms (3.557-second initialization; 88.44 MiB peak working set; 3% peak CPU).
+
+GPU Engine collection is the remaining expensive telemetry tier. GPU memory counters are comparatively inexpensive. A sensible provisional schedule is native CPU/RAM/process sampling every two seconds, GPU memory less frequently, and GPU Engine no more frequently than every 30 seconds. This is a candidate schedule, not a production setting; adaptive sampling, stale-data expiry, persistent state and restart recovery remain unqualified.
