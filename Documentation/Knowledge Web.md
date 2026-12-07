@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.20 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`; this revision adds host-side YAML inventory relationships.
+Version: 1.21 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`; current revision reconciles the exact tracked registry with the inspected main basis and records the GoalFrame dependency. Full semantic review remains OPEN.
 
 ## 1. Purpose and scope
 
@@ -89,6 +89,7 @@ flowchart TD
     INS -->|specifies| INP
     T -->|tests| INP
     GP -->|imports profile constant| CS
+    GP -->|conditional FrozenObject adapter import| MP
     MP -->|conditional cycle helper import| AP
     T -->|tests| CS
     T -->|tests| GP
@@ -122,8 +123,8 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
 | [Core/core.py](../Core/core.py) | Profile identities and recurrence-engine selection | Implements Core.md; supplies FULL_INVOCATION_PROFILE to goal.py; imported by test_core.py. Does not implement recurrence itself. |
 | [Tests/test_core.py](../Tests/test_core.py) | Recurrence identity selection check | Imports recurrence_engine_for from core.py; witnesses part of Core.md. |
-| [Documentation/Tool Specifications/Goal Specification.md](Tool%20Specifications/Goal%20Specification.md) | Goal recovery, protected behaviour, mathematical contract and host boundary | Specifies goal.py; references core.py and test_goal.py; describes conceptual pairing with Architect. |
-| [Tools/goal.py](../Tools/goal.py) | Candidate admission and governing-goal recovery, configured receipt gate | Implements candidate GOAL behaviour; imports FULL_INVOCATION_PROFILE from core.py; imported by test_goal.py. |
+| [Documentation/Tool Specifications/Goal Specification.md](Tool%20Specifications/Goal%20Specification.md) | Goal recovery, protected behaviour, mathematical contract and host boundary | Specifies goal.py and GoalFrame; references Core, the three Goal test modules and bounded relationship/alignment interfaces; describes conceptual pairing with Architect. |
+| [Tools/goal.py](../Tools/goal.py) | Candidate admission, governing-goal recovery, configured receipt gate and multi-root GoalFrame extension | Implements Goal contract; imports FULL_INVOCATION_PROFILE from core.py and conditionally FrozenObject from multiobject.py; tested by test_goal.py, test_goal_frame.py and test_goal_frame_domains.py. |
 | [Tests/test_goal.py](../Tests/test_goal.py) | No-evidence and missing-MT OPEN checks | Imports recover_goal and recover_goal_configured from goal.py; partial evidence for Goal specification. |
 | [Documentation/Tool Specifications/Architect Specification.md](Tool%20Specifications/Architect%20Specification.md) | Contract-relative architecture analysis and improvement | Specifies architect.py; references test_architect.py; conceptually consumes a recovered GOAL contract when applicable. |
 | [Tools/architect.py](../Tools/architect.py) | Architecture analysis core, declared graph paths, cycles, static relationships and rooted hierarchy review coverage | Implements bounded Architect behaviour; supplies unchanged cyclic_components to multiobject.py; imported by test_architect.py. |
@@ -152,7 +153,6 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Repair Specification.md](Tool%20Specifications/Repair%20Specification.md) | Defect correction and independent verification | Specifies bounded repair.py; conceptual collaboration with Consolidate and other analysis tools. |
 | [Tools/repair.py](../Tools/repair.py) | Bounded predicate-based repair evaluation | Standard library only; tested by test_repair.py. |
 | [Tests/test_repair.py](../Tests/test_repair.py) | Bounded repair contract tests | Four tests passed in ordinary Python; broader semantic qualification OPEN. |
-
 | [Name Specification.md](Tool%20Specifications/Name%20Specification.md) | Evidence-relative identity-first naming contract | Specifies name.py; optional semantic providers, external mutation separate. |
 | [Question specification](Tool%20Specifications/Question%20Specification.md) | Evaluate worthwhile questions against evidence-grounded benefits and burden. | [Implementation](../Tools/question.py); [tests](../Tests/test_question.py); no inter-tool import. |
 | [Tools/question.py](../Tools/question.py) | Bounded Question realization | Standard library only. |
@@ -195,15 +195,23 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/name.py](../Tools/name.py) | Bounded name selection | Standard library only; tested by test_name.py. |
 | [Tests/test_name.py](../Tests/test_name.py) | Focused naming contract tests | Ten passed in ordinary Python; full semantic qualification OPEN. |
 | [Tests/test_integration.py](../Tests/test_integration.py) | Bounded cross-tool verification on actual source inventory | Executes nine in-scope families and existing Core dependency; two tests passed. No runtime consumer or central controller. |
-
 | [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge, isolated receipts, transition ledger, evidence-basis reentry and qualification. |
 | [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
 | [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name, Architect and Verify for native composed cases; 23 controller tests in the 187-test source suite. |
-
 | [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; no push trigger or runtime dependency. |
 | [Tests/test_name_shared.py](../Tests/test_name_shared.py) | Shared Name contract verification fixtures | Tests the Name implementation; no production dependency. |
+| [.github/workflows/goal-frame-tests.yml](../.github/workflows/goal-frame-tests.yml) | GoalFrame and Multi-Object regression workflow | Main/path-filtered push and pull-request triggers; manual dispatch. Runs Python 3.12/3.13 tests; not a production dependency or execution authorization. |
+| [Documentation/Goal Frame Cross-Domain Qualification v1.6.md](Goal%20Frame%20Cross-Domain%20Qualification%20v1.6.md) | Historical GoalFrame qualification at candidate v1.7 | Records synthetic provider and regression evidence; superseded in qualification scope by v1.7, retained for provenance. |
+| [Documentation/Goal Frame Cross-Domain Qualification v1.7.md](Goal%20Frame%20Cross-Domain%20Qualification%20v1.7.md) | Source-backed GoalFrame qualification evidence | Records six domain fixtures and bounded tool composition; historical receipt, not a second Goal specification. |
+| [Documentation/Goal Frame Source-Backed Domain Fixtures v1.0.md](Goal%20Frame%20Source-Backed%20Domain%20Fixtures%20v1.0.md) | Pinned source excerpts and six GoalFrame domain fixture records | Supports Tests/test_goal_frame_domains.py; host semantic judgments remain distinct from finite verification. |
+| [Documentation/Goal Reconceptualization Candidate v1.7.md](Goal%20Reconceptualization%20Candidate%20v1.7.md) | Historical additive GoalFrame design candidate | Records earlier candidate and synthetic qualification; Goal Specification owns the current contract. |
+| [Documentation/Goal Reconceptualization Candidate v1.8.md](Goal%20Reconceptualization%20Candidate%20v1.8.md) | Additive GoalFrame candidate and source-backed qualification rationale | Records design and remaining open boundaries; Goal Specification owns the current contract. |
+| [Tests/test_goal_frame.py](../Tests/test_goal_frame.py) | GoalFrame root recovery, topology, receipt and relation-handoff regressions | Verifies the bounded GoalFrame extension in Tools/goal.py and its optional Multi-Object adapter. |
+| [Tests/test_goal_frame_domains.py](../Tests/test_goal_frame_domains.py) | Source-backed GoalFrame fixtures and bounded cross-tool qualification | Verifies six distinct domains and admitted native compositions; semantic completeness remains OPEN. |
+| [Tests/test_knowledge_web_explorer.py](../Tests/test_knowledge_web_explorer.py) | Independent frozen-corpus navigation and repair tests | Verifies Tools/knowledge_web_explorer.py; no production dependency. |
+| [Tools/knowledge_web_explorer.py](../Tools/knowledge_web_explorer.py) | Frozen-corpus navigation, reference diagnostics, closure and repair candidate evaluation | Implements Knowledge Web Explorer specification; standard library only; no external mutation. |
 
-Inventory: 84 tracked files, including this web, at pinned main `e95363037c14054db932381eb6fc1ddfd7d60b9e`; eight directories are organizational groupings. The portable scope includes 51 Python files; the two PD/PDAudit Python files are tracked but excluded from that scope. External source citations remain in the relevant specifications rather than being duplicated here.
+Inventory: 101 tracked files, including this web, at the inspected main source basis `2ca68e186a83e2af88f907f1f99bbc32a9a3bf43`. The previous 84-file inventory is historical. There are 61 tracked Python files; four host-maintenance Python files and two PD/PDAudit files are outside the established portable scope, leaving 55 candidate portable Python files. The last independently retrieved portable v1.20 package contains 53 Python files; its Goal implementation and test inventory require refresh. This registry does not certify a refreshed release. External source citations remain in the relevant specifications rather than being duplicated here.
 
 
 
@@ -214,7 +222,8 @@ Arrow direction: importing or calling module → required module.
 ```mermaid
 flowchart LR
     G["goal.py"] -->|FULL_INVOCATION_PROFILE| C["core.py"]
-    M["multiobject.py"] -->|cyclic_components: conditional| A["architect.py"]
+    G -->|FrozenObject: conditional adapter| M["multiobject.py"]
+    M -->|cyclic_components: conditional| A["architect.py"]
     P["pd.py: run_pd_audit"] -->|internal call| D["pd.py: run_pd"]
     H["show_me_the_math.py: standalone"]
     RCE["raise_the_ceiling.py: standalone"]
@@ -226,9 +235,9 @@ flowchart LR
     ICCP["icc.py: standalone controller"]
 ```
 
-These are the two cross-file production Python import edges detected again in the v1.10 scoped static source analysis; the deferred PD module is outside the current execution scope. Core, Architect, PD, SMTM, Raise the Ceiling, Root Cause, Integrity, Consolidate, Repair and Name have no imports from other repository modules. MultiObject's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; it is not an unconditional import during module initialization. PDAudit → PD is an internal call, not an extra file dependency. The current portable inventory contains 27 test modules, including the dedicated integration, navigation composition and shared Name contract tests. PD/PDAudit's test module remains outside the portable scope. The graph excludes standard-library imports, which are not repository file nodes.
+The prior v1.10 static analysis detected two cross-file production Python import edges. The inspected GoalFrame source adds a third: Goal conditionally imports FrozenObject from Multi-Object within to_multiobject_frozen_objects. Native Architect reproduced the three distinct edges in the retrieved v1.20 runtime with the byte-identical current Goal implementation. Multi-Object's edge occurs in DeclaredReferenceProvider.joint and DeclaredReferenceProvider.challenge_reducibility; neither conditional edge is an unconditional import at initialization. PDAudit → PD is an internal call, not an extra file dependency. The deferred PD/PDAudit files remain outside the established portable execution scope. The current tree adds two GoalFrame test modules relative to the retrieved v1.20 distribution. The graph excludes standard-library imports; a complete current-tree dependency scan remains OPEN.
 
-For ordinary execution, load the selected module and its applicable transitive local dependencies. GOAL needs Core; MultiObject's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
+For ordinary execution, load the selected module and its applicable transitive local dependencies. Goal needs Core; its optional GoalFrame object adapter needs Multi-Object. Multi-Object's declared-reference cycle analysis needs Architect. Preserve the Core/ and Tools/ import paths for these modules. No runtime import of a Markdown file or external research repository was observed. This describes source-level dependencies, not successful installation or execution.
 
 ## 6. Semantic and intended relationships
 
@@ -258,7 +267,7 @@ Guarded collaboration refinement: Goal owns structural goal retention and typed 
 | Documentation standard | All governed documentation, executable responsibility maps, mathematical-to-code correspondence, source ownership, paths, tests where affected, and this web. |
 | Any tool specification | Its implementation, its tests, and any affected semantic or runtime consumers in sections 5–6. |
 | Core/core.py | Core.md, test_core.py, goal.py and test_goal.py if the imported constant or its meaning changes. |
-| Tools/goal.py | Goal specification, test_goal.py and documented GOAL–Architect interface if the contract changes. |
+| Tools/goal.py | Goal specification, test_goal.py, test_goal_frame.py, test_goal_frame_domains.py and documented Goal–Architect and GoalFrame–Multi-Object interfaces if the contract changes. |
 | Tools/architect.py | Architect specification, test_architect.py; multiobject.py and test_multiobject.py if cyclic_components or its meaning changes. |
 | Tools/multiobject.py | Multi-Object specification, test_multiobject.py, and any affected Architect/PD conceptual interfaces. |
 | Tools/pd.py | PD specification, test_pd.py, both PD and PDAudit operations; reconsider MultiObject's intended mathematics when relevant. |
