@@ -31,8 +31,7 @@ META_KEYS = {"purpose", "description", "goal", "responsibility", "owner",
              "schema_version", "version", "source", "repository"}
 ROOT_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_.-]*):(?:[ \t]*(.*))?$")
 STATUS_KEY = re.compile(
-    r"^\s*([A-Za-z_][A-Za-z0-9_.-]*(?:status|state|active)[A-Za-z0-9_.-]*):"
-    r"\s*(.*?)\s*(?:#.*)?$", re.I
+    r"^\s*([A-Za-z_][A-Za-z0-9_.-]*):\s*(.*?)\s*(?:#.*)?$", re.I
 )
 DYNAMIC = (
     ("yaml_parser_call", re.compile(
@@ -171,7 +170,7 @@ def _metadata(text):
                 if value:
                     fields[key] = value
         status = STATUS_KEY.match(line)
-        if status:
+        if status and status.group(1).casefold().endswith(("status", "state", "active")):
             item = {"line": i + 1, "key": status.group(1),
                     "value": _scalar(status.group(2))}
             all_status.append(item)
@@ -305,20 +304,20 @@ def _references(root, paths, records, limit):
             if not targets:
                 continue
             if alias in exact:
-                kind, priority = "exact_path", 4
+                kind = "exact_path"
             elif alias in encoded:
-                kind, priority = "url_encoded_path", 3
+                kind = "url_encoded_path"
             elif alias in windows:
-                kind, priority = "windows_path", 3
+                kind = "windows_path"
             else:
-                kind, priority = "basename_only", 1
+                kind = "basename_only"
             line_index = bisect.bisect_right(starts, match.start()) - 1
             line_no = line_index + 1
             snippet = lines[line_index].strip()[:260] if line_index < len(lines) else ""
             for target in targets:
                 if target == source:
                     continue
-                key = (target, source)
+                key = (target, source, kind)
                 item = deps.get(key)
                 if item is None:
                     deps[key] = {
@@ -326,20 +325,11 @@ def _references(root, paths, records, limit):
                         "reference_kind": kind, "matched_alias": match.group(1),
                         "line": line_no, "snippet": snippet,
                         "ambiguous_alias": len(targets) > 1,
-                        "match_count": 1, "_priority": priority,
+                        "match_count": 1,
                     }
                 else:
                     item["match_count"] += 1
-                    if priority > item["_priority"]:
-                        item.update({
-                            "reference_kind": kind, "matched_alias": match.group(1),
-                            "line": line_no, "snippet": snippet,
-                            "ambiguous_alias": len(targets) > 1, "_priority": priority,
-                        })
-    result = []
-    for item in deps.values():
-        item.pop("_priority", None)
-        result.append(item)
+    result = list(deps.values())
     result.sort(key=lambda x: (x["target_path"].casefold(),
                                x["source_path"].casefold(), x["line"]))
     dynamic.sort(key=lambda x: (x["source_path"].casefold(), x["line"], x["signal"]))
