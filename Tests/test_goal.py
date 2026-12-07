@@ -122,3 +122,40 @@ class GoalProgressValidityTests(unittest.TestCase):
                     with self.subTest(index=index, invalid=invalid, governing=governing, current=current):
                         with self.assertRaisesRegex(ValueError, "INVALID_GOAL_PROGRESS_FRAME"):
                             audit_goal_progress(governing=governing, current=current, **frame)
+
+
+class GoalMTResidualTests(unittest.TestCase):
+    def setUp(self):
+        self.row = GoalCandidate("a", GoalObject("tool", "deliver", "bounded", "verified"),
+                                 constraints=("preserve source",), evidence=("admitted goal",),
+                                 grounded=True, authority_typed=True, determinate_enough=True)
+
+    def test_configured_residue_preserved_separately_from_goal(self):
+        for status in ("OPEN", "CLOSED_RELATIVE"):
+            residuals = ["source identity", "independent verification"]
+            receipt = GoalMTReceipt(status=status, evidence=("MT executed",), open_objects=residuals)
+            result = recover_goal_configured([self.row], receipt)
+            residuals.append("later mutation")
+            self.assertEqual(result.mt_open_objects, ("source identity", "independent verification"))
+            self.assertEqual(result.status, "CLOSED_RELATIVE")
+            self.assertEqual(result.constraint_sets, (("preserve source",),))
+            self.assertEqual(result.active_goal, self.row.goal)
+
+    def test_goal_nonclosure_and_conflict_preserve_mt_residue(self):
+        receipt = GoalMTReceipt(evidence=("MT executed",), open_objects=("unknown",))
+        opened = recover_goal_configured([], receipt)
+        conflicting = GoalCandidate("a", GoalObject("other", "deliver", "bounded", "verified"),
+                                    evidence=("other",), grounded=True, authority_typed=True,
+                                    determinate_enough=True)
+        conflict = recover_goal_configured([self.row, conflicting], receipt)
+        self.assertEqual((opened.status, conflict.status), ("OPEN", "CONFLICT"))
+        self.assertEqual(opened.mt_open_objects, ("unknown",))
+        self.assertEqual(conflict.mt_open_objects, ("unknown",))
+
+    def test_independent_and_invalid_receipts_do_not_claim_mt_residue(self):
+        self.assertEqual(recover_goal([self.row]).mt_open_objects, ())
+        for malformed in (None, "unknown", ("",), (1,)):
+            receipt = GoalMTReceipt(evidence=("MT executed",), open_objects=malformed)
+            result = recover_goal_configured([self.row], receipt)
+            self.assertEqual(result.blocker, "MT_PREREQUISITE_REQUIRED")
+            self.assertEqual(result.mt_open_objects, ())

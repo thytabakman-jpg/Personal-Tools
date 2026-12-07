@@ -74,6 +74,7 @@ class GoalRecoveryResult:
     blocker:str|None
     evidence:tuple[str,...]
     coverage:GoalCandidateCoverage=GoalCandidateCoverage("UNDECLARED")
+    mt_open_objects:tuple[str,...]=()
 
 
 @dataclass(frozen=True)
@@ -261,7 +262,8 @@ def recover_goal_configured(
         f"MT_PREFLIGHT:{str(mt_receipt.status).upper()}",
         *tuple(x for x in mt_receipt.evidence if isinstance(x,str) and x.strip()),
     )
-    return replace(result,evidence=tuple(dict.fromkeys(result.evidence+mt_evidence)))
+    return replace(result,evidence=tuple(dict.fromkeys(result.evidence+mt_evidence)),
+                   mt_open_objects=tuple(mt_receipt.open_objects))
 
 
 def audit_parent_coverage(*, required, retained, child_coverage, routes):

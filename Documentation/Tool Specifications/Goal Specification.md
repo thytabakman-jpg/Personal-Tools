@@ -211,7 +211,7 @@ Relative closure is not proof of actual goal accomplishment. Full hierarchical c
 - Goal distinct from method, constraints, success evidence, optimization and nonconstitutive mechanisms.
 - Preserve plural admissible goals, conflicting IDs and incomplete evidence; no manufactured closure.
 - Child success does not establish parent completion without warranted composition.
-- Full configured claim requires robust MT execution evidence; an OPEN but genuine MT receipt can preserve unresolved residue.
+- Full configured claim requires robust MT execution evidence; an OPEN but genuine MT receipt can preserve unresolved residue. Configured recovery carries the admitted MT receipt's ordered `open_objects` as the immutable `GoalRecoveryResult.mt_open_objects` tuple, separately from goal coordinates and constraints. The tuple is empty for independent recovery and invalid MT receipts. It remains available on valid configured OPEN, CONFLICT and CLOSED_RELATIVE results; goal-relative closure does not close MT obligations.
 - No unauthorized goal revision, mutation, invented evidence, or inference from hierarchy labels alone.
 - No promotion of native-core success to full configured execution.
 
