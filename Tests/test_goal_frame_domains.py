@@ -121,7 +121,7 @@ def employment_case():
         "school": f"source:web:{CAIS_POSTING}#L8;accessed=2026-12-07",
         "role": f"source:web:{CAIS_POSTING}#L10;accessed=2026-12-07",
         "division": f"source:web:{CAIS_POSTING}#L10-L12;accessed=2026-12-07",
-        "strategy": f"source:web:{CAIS_POSTING}#L13;accessed=2026-12-07",
+        "strategy": f"source:web:{CAIS_POSTING}#L14;accessed=2026-12-07",
     }
     objects = (
         _object("school", "employer", "school-wide mission", "Bayview Glen", refs["school"], "employer"),
@@ -220,10 +220,10 @@ def product_design_case():
         + "/artifacts/sharoni-pottery/Sharoni Pottery - Website Plan.md"
     )
     refs = {
-        "business": base + "#L10",
-        "workshops": base + "#L12",
-        "audience": base + "#L10",
-        "website": base + "#L12",
+        "business": base + "#L11",
+        "workshops": base + "#L13",
+        "audience": base + "#L11",
+        "website": base + "#L13",
     }
     objects = (
         _object("business", "business", "mobile educational service", "Sharoni's Pottery", refs["business"], "service-owner"),
@@ -352,9 +352,9 @@ def research_case():
     )
     refs = {
         "ca_question": ca + "#L89",
-        "ca_contribution": ca + "#L93",
+        "ca_contribution": ca + "#L91",
         "ta_cases": ta + "#L80",
-        "shared_methodology": shared + "#L4",
+        "shared_methodology": shared + "#L5",
     }
     objects = (
         _object("ca_question", "research-question", "justified preference", "Canonical Authority", refs["ca_question"], "research-object"),
@@ -419,10 +419,10 @@ def education_case():
         "projects/kita-noar/Program Guide Kita Noar.md"
     )
     refs = {
-        "programme": guide + "#L59",
-        "student_projects": guide + "#L60",
-        "components": guide + "#L61",
-        "fair": guide + "#L70",
+        "programme": guide + "#L61",
+        "student_projects": guide + "#L63",
+        "components": guide + "#L64",
+        "fair": guide + "#L72",
     }
     objects = (
         _object("programme", "educational-programme", "Grades 8 to 11, 2026-2027", "Kita Noar", refs["programme"], "programme"),
@@ -494,8 +494,8 @@ def service_process_case():
     )
     refs = {
         "workflow": workflow + "#L1",
-        "structure": workflow + "#L15",
-        "references": workflow + "#L15",
+        "structure": workflow + "#L17",
+        "references": workflow + "#L17",
         "tracked_inventory": workflow + "#L74",
     }
     objects = (
