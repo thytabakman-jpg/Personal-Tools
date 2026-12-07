@@ -346,6 +346,7 @@ def voice_diagnostics(text, *, genre="ACADEMIC"):
         "status": "DESCRIPTIVE_ONLY",
         "profile_id": profile["profile_id"],
         "profile_version": profile["profile_version"],
+        "profile_status": profile["profile_status"],
         "genre": profile["genre"],
         "candidate_sha256": sha256(text.encode("utf-8")).hexdigest(),
         "sentence_word_counts": sentence_lengths,
