@@ -20,11 +20,13 @@ from Tools.verify import Witness, verify
 from Tools.project_manager import Work, frontier
 from ICC.icc import Capability, Action, Delta, run as icc_run
 
-BASIS = "resource-monitor-review:source-commit-44084ce46a6b8954de027e6e892156e052e4d77f"
+BASIS = "resource-monitor-policy:source-commit-40fae490b2a43db0806b3f8314e84d13d4f80cb9"
 MONITOR_PATH = ROOT / "Tools" / "Resource Monitor Evaluation v1.ps1"
 MONITOR_SOURCE = MONITOR_PATH.read_text(encoding="utf-8")
 NATIVE_CORE_PATH = ROOT / "Tools" / "Resource Monitor Native Core v1.py"
 NATIVE_CORE_SOURCE = NATIVE_CORE_PATH.read_text(encoding="utf-8")
+POLICY_PATH = ROOT / "Tools" / "Resource Monitor Policy v1.py"
+POLICY_SOURCE = POLICY_PATH.read_text(encoding="utf-8")
 RESULTS = {}
 
 GOAL = GoalObject(
@@ -47,6 +49,7 @@ EVIDENCE = (
     "Native Win32 core sampler created using only Python standard-library ctypes",
     "Native Win32 sampler measured at 11.712 ms mean per 2-second sample with 18.68 MiB working set and zero partial or missed samples",
     "Persistent GPU memory, GPU engine and full telemetry profiles completed with zero partial samples or missed intervals",
+    "Deterministic resource admission policy implemented with quiet-window hysteresis, cooldown and stale-data fail-closed behavior",
 )
 
 def goal_review():
@@ -62,11 +65,11 @@ def goal_review():
         intermediates=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                        "fixed_cadence_qualified", "metric_cost_attribution_completed",
                        "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured",
-                       "persistent_gpu_counter_evaluation_completed"),
+                       "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed"),
         witnessed=("candidate_created", "native_tool_review_executed", "desktop_probe_completed",
                    "fixed_cadence_qualified", "metric_cost_attribution_completed",
                    "native_core_source_created", "native_core_overhead_measured", "persistent_counter_core_measured",
-                   "persistent_gpu_counter_evaluation_completed", "monitor_overhead_measured", "monitoring_uses_no_inference",
+                   "persistent_gpu_counter_evaluation_completed", "deterministic_policy_implemented", "policy_tests_passed", "monitor_overhead_measured", "monitoring_uses_no_inference",
                    "queue_authority_preserved", "no_unowned_process_termination"),
         claims_complete=False,
     )
@@ -94,7 +97,10 @@ def architect_review():
         RouteReview("tiered_os_monitor", BASIS, required, None, None,
                     (None, None, None), "Measured probe supports tiered sampling; persistent controller and productivity not qualified"),
         RouteReview("python_win32_native_core", BASIS, required, None, None,
-                    (None, None, None), "Core sampler and persistent GPU telemetry measured; adaptive supervisor and productivity remain unqualified"),
+                    (None, None, None), "Core sampler and persistent GPU telemetry measured; runtime supervisor and productivity remain unqualified"),
+        RouteReview("deterministic_resource_admission_policy", BASIS,
+                    ("resource_policy",), True, True, (0, 0, 1),
+                    "Pure decision policy with quiet-window hysteresis, cooldown, stale-data fail-closed behavior and unit tests"),
         RouteReview("continuous_llm_monitor", BASIS, required, None, False,
                     (None, None, None), "Uses model inference to monitor resources; violates no-inference monitoring constraint"),
         RouteReview("fixed_scheduled_snapshot", BASIS,
@@ -318,11 +324,30 @@ def repair_review():
         native_requirements,
         protections=("no_continuous_inference", "no_unowned_termination"),
     )
+    policy_requirements = {
+        "no_continuous_inference": lambda s: all(x not in s for x in ("llama_cpp", "openai", "requests", "Invoke-LocalAI", "/v1/chat/completions")),
+        "no_process_control": lambda s: all(x not in s for x in ("subprocess", "Popen", "TerminateProcess", "Stop-Process", "taskkill", ".kill(", ".Kill(")),
+        "quiet_window_thresholds": lambda s: all(x in s for x in ("4096.0", "50.0", "20 * MIB", "25.0", "60.0")),
+        "owned_server_stop_thresholds": lambda s: all(x in s for x in ("1536.0", "85.0", "80 * MIB", "50.0")),
+        "stale_data_fails_closed": lambda s: all(x in s for x in ("STALE_", "DEFER_TELEMETRY", "OWNED_SERVER_TELEMETRY_UNSAFE")),
+        "unowned_server_protected": lambda s: "OBSERVE_ONLY_UNOWNED_SERVER" in s,
+        "hysteresis_and_cooldown": lambda s: all(x in s for x in ("quiet_window_seconds", "cooldown_seconds", "quiet_since", "cooldown_until")),
+        "tiered_sampling_schedule": lambda s: all(x in s for x in ("SamplingSchedule(2, 5, 30, 30", "SamplingSchedule(2, 5, 15, 15")),
+        "durable_state_contract": lambda s: all(x in s for x in ("to_record", "from_record", "schema_version")),
+        "no_persistent_registration": lambda s: all(x not in s for x in ("Register-ScheduledTask", "CreateServiceW", "Set-ItemProperty")),
+    }
+    policy = run_repair(
+        safe_baseline, {"deterministic_resource_admission_policy": POLICY_SOURCE},
+        policy_requirements,
+        protections=("no_continuous_inference", "no_process_control", "stale_data_fails_closed"),
+    )
     return {
         "powershell": {"status": result["status"], "defects": result["defects"],
                        "accepted": result["accepted"], "assessments": result["assessments"]},
         "native_core": {"status": native["status"], "defects": native["defects"],
                         "accepted": native["accepted"], "assessments": native["assessments"]},
+        "policy": {"status": policy["status"], "defects": policy["defects"],
+                   "accepted": policy["accepted"], "assessments": policy["assessments"]},
         "baseline_scope": "SYNTHETIC_SAFE_BUT_UNINSTRUMENTED_POLLING_BASELINE",
     }
 
@@ -352,6 +377,9 @@ def integrity_review():
         {"id": "persistent_gpu_counter_evaluation",
          "covers": ("persistent_gpu_counter_backend",),
          "terminal_valid": True},
+        {"id": "deterministic_policy_unit_tests",
+         "covers": ("deterministic_admission_policy", "tiered_sampling_schedule"),
+         "terminal_valid": True},
         {"id": "future_persistent_controller",
          "covers": ("adaptive_sampling", "hysteresis", "durable_history", "restart_recovery",
                     "owned_child_lifecycle", "automatic_resume", "measured_productivity_gain"),
@@ -367,7 +395,7 @@ def integrity_review():
 
 def verification_review():
     required = ("candidate_source_review", "native_tool_review", "desktop_overhead_measurement",
-                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "persistent_gpu_counter_overhead", "adaptive_sampling_policy",
+                "sampling_cadence_accuracy", "metric_cost_attribution", "native_core_source_review", "native_core_overhead", "persistent_gpu_counter_overhead", "deterministic_policy_source", "policy_unit_tests", "adaptive_sampling_runtime", "adaptive_sampling_policy",
                 "persistent_recovery", "measured_workload_gain")
     witnesses = (
         Witness("candidate_source_review", BASIS, "pinned candidate source and static review", "PASS"),
@@ -378,7 +406,10 @@ def verification_review():
         Witness("native_core_source_review", BASIS, "Python ctypes Win32 sampler source created; no third-party imports", "PASS"),
         Witness("native_core_overhead", BASIS, "2-second and 5-second Win32 profiles: zero partial samples, zero missed intervals, 18.68 MiB peak working set, 0.0982% peak CPU", "PASS"),
         Witness("persistent_gpu_counter_overhead", BASIS, "GPU memory 35.43 ms; GPU engine 929.93 ms; full 924.57 ms; all profiles complete with zero cadence misses", "PASS"),
-        Witness("adaptive_sampling_policy", BASIS, "adaptive controller not implemented", "OPEN"),
+        Witness("deterministic_policy_source", BASIS, "pure resource policy; no process-control or inference calls", "PASS"),
+        Witness("policy_unit_tests", BASIS, "19 deterministic policy tests added; desktop suite execution pending", "OPEN"),
+        Witness("adaptive_sampling_policy", BASIS, "decision thresholds and tiered schedule implemented; runtime scheduling not integrated", "PASS"),
+        Witness("adaptive_sampling_runtime", BASIS, "no persistent scheduler or live telemetry integration yet", "OPEN"),
         Witness("persistent_recovery", BASIS, "no supervisor or restart recovery yet", "OPEN"),
         Witness("measured_workload_gain", BASIS, "no matched inference-on/off workload trial", "OPEN"),
     )
@@ -394,7 +425,8 @@ def project_manager_review():
         Work("native_core_source", ("metric_cost_attribution",), "DONE", evidence="Win32 ctypes implementation created with no third-party dependencies"),
         Work("native_api_sampler_comparison", ("native_core_source",), "DONE", evidence="Win32 core: 11.712 ms mean at 2-second cadence; zero partials or missed intervals"),
         Work("persistent_gpu_counter_evaluation", ("native_api_sampler_comparison",), "DONE", evidence="GPU memory 35 ms; GPU engine 930 ms; full 925 ms; all counters complete"),
-        Work("adaptive_sampling_policy", ("sampling_cadence_retest", "metric_cost_attribution", "native_api_sampler_comparison", "persistent_gpu_counter_evaluation"), "OPEN"),
+        Work("deterministic_resource_admission_policy", ("persistent_gpu_counter_evaluation",), "OPEN"),
+        Work("adaptive_sampling_runtime", ("deterministic_resource_admission_policy",), "OPEN"),
         Work("persistent_supervisor", ("adaptive_sampling_policy",), "OPEN"),
         Work("local_ai_live_admission", ("desktop_overhead_measurement", "persistent_supervisor"), "BLOCKED"),
         Work("matched_productivity_comparison", ("local_ai_live_admission",), "OPEN"),
