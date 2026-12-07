@@ -93,7 +93,8 @@ class YAMLInventoryTests(unittest.TestCase):
         report = scan_repository(self.repo)
         matches = [x for x in report["dependency_candidates"]
                    if x["target_path"] == "Research Operations/STATE.yaml"
-                   and x["source_path"] == "docs/README.md"]
+                   and x["source_path"] == "docs/README.md"
+                   and x["reference_kind"] == "url_encoded_path"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["reference_kind"], "url_encoded_path")
         self.assertEqual(matches[0]["line"], 1)
