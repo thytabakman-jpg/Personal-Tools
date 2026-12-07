@@ -1,6 +1,6 @@
 # Prose Specification
 
-Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.3 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -20,9 +20,9 @@ Finite declared input frame. Domain evidence, interpretation and authority are s
 Check forbidden casefolded substrings and sequential exact anchor occurrences. Any lexical violation or FAIL gate fails. Otherwise PASS for each semantic gate with no OPEN gives relative acceptance; missing or unresolved gates remain OPEN.
 
 
-### 5.1 Communication model (proposed extension; native realization OPEN)
+### 5.1 Communication model (bounded numerical realization; semantic qualification OPEN)
 
-Keep Prose's governing job as assessment of concrete reader-facing text against a frozen contract. Generation, rewriting, factual adjudication and inferred author preferences are outside its authority. The following is an admitted research direction, not a claim that the present native function realizes it.
+Keep Prose's governing job as assessment of concrete reader-facing text against a frozen contract. Generation, rewriting, factual adjudication and inferred author preferences are outside its authority. The following is a research direction with bounded numerical realization in the separate functions described in §10; semantic and empirical qualification remains OPEN.
 
 Freeze a contract C = (M, I, A, K, V, G, H): intended semantic commitments M, pragmatic intentions I (including speech act and intended implications), audience A, audience-context assumptions K, versioned authorial profile V, communication goal G, and hard constraints H. Explicitly distinguish required, optional and prohibited commitments; preserve qualifications, modality, scope, attribution and uncertainty. Encode text T = E(M,I,A,K,V,G); a reader or declared assessment provider reconstructs (M_hat,I_hat) = D(T,K). E and D are conceptual mappings, not executable or deterministic claims about human minds. Unknown audience or intent remains OPEN.
 
@@ -44,7 +44,7 @@ Relevance Theory motivates maximizing useful cognitive effects while reducing pr
 
 Separate general assessment from author-specific rules. A profile is a versioned set of declared requirements, preferences, context-specific exceptions and provenance; never infer an author's intent from surface statistics alone. A provisional personal profile may express affirmative-first ordering, plain but precise language, coherent logical progression, terminological consistency, Canadian spelling and context-appropriate question placement. Keep explicit instructions separate from observed stylistic tendencies; do not treat conversational speech disfluency as a written-style requirement. Do not force affirmative wording when negation carries meaning; never apply manuscript conventions to every genre. Personal samples and private conversation content remain outside public tool documentation unless separately authorized.
 
-Historical recovery inventory: affirmative-first (with load-bearing negation exceptions), first-mention person dates, numeric-year date conventions, ordered anchors, question termination, Jewish lexical forms, reader load, plain language, named profiles and retained evidence. Preserve each historical contract and exception rather than equating approximate regular expressions with semantic certification. The current runtime realizes only its existing declared lexical and semantic checks. The predecessor is evidence, not permission to copy or substitute all rules without verification.
+Historical recovery inventory: affirmative-first (with load-bearing negation exceptions), first-mention person dates, numeric-year date conventions, ordered anchors, question termination, Jewish lexical forms, reader load, plain language, named profiles and retained evidence. Preserve each historical contract and exception rather than equating approximate regular expressions with semantic certification. The original assess interface retains its existing declared lexical and semantic checks; profile_checks additionally provides limited opt-in diagnostics for three historical rules, not full predecessor parity. The predecessor is evidence, not permission to copy or substitute all rules without verification.
 
 ### 5.4 Focused implementation and verification boundary
 
@@ -79,8 +79,17 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 | Prose/I03 | [§9](#9-composition-dependencies-and-responsibility-boundaries) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_open` | OPEN — Unprovided meaning, claim-strength and inflation gates remain open; explicit provider handoff and retained attribution need review. |
 | Prose/I04 | [§11](#11-verification-and-evidence) | `Tools/prose.py`: `assess` | `Tests/test_prose.py`: `test_order`, `test_forbidden`, `test_open` | OPEN — Finite negative constraint tests executed; general semantic, reader-facing and historical profile coverage remains open. |
 
+### Bounded communication implementation (v1.3)
+
+- `coverage(items)`: iterable of unique nonblank item IDs, positive exact int or Fraction weights (not bool or float), and CORRECT/INCORRECT/OPEN states. Returns exact Fraction coverage/loss intervals and original items; empty inventory remains OPEN. No inferred reader state, item authenticity or mandatory-gate certification.
+- `compare(left, right, *, left_status, right_status, criteria)`: explicit common ordered criterion inventory; each mapping contains exact rational closed intervals in a caller-defined higher-is-better scale or None. Caller establishes comparable frame and admitted evidence. FAIL is INELIGIBLE; OPEN is unresolved. Conservative strict dominance, equality of point intervals, trade-off and unresolved overlapping intervals are distinguished, with per-criterion relations. A touching interval yields only a weak relation; at least one independently strict relation is necessary for dominance. Retain attribution and assess candidate identity outside this numerical function; a caller-supplied PASS_RELATIVE is not independently authenticated.
+- `profile_checks(text, *, rules, allowed_negative_spans=())`: optional bounded diagnostics for AFFIRMATIVE_FIRST, NUMERIC_YEAR_DATES_ONLY and QUESTION_TERMINATES_PARAGRAPH. PLAIN_LANGUAGE and READER_LOAD remain OPEN; no semantic PASS is returned. A first-sentence negation flag is a heuristic, not proof of negative-first ordering; exact supplied exception spans suppress a first-sentence flag, so semantic exception adequacy remains reviewable. Paragraph/question/date recognition is surface-based; quotations, punctuation and formatting may require independent interpretation. Historical person dates, Jewish lexicon and named-profile adapter remain OPEN. The existing assess signature and result shape are unchanged.
+- Authorial profile remains provisional and genre-conditioned (see §5.3); explicit user preferences can be supplied as forbidden/ordered rules or diagnostic selection. No private corpus is published; no empirical authorship or reader-load score is claimed.
+
 ## 11. Verification and evidence
 [Focused tests](../../Tests/test_prose.py): 4 passed in the 136-test ordinary Python suite. Coverage: missing semantic evidence, forbidden span, anchor order, all gates. Exact tested source identity checked before publication; full semantic qualification remains OPEN.
+
+v1.3 receipt: independently retrieved Personal Tools v1.20 archive, manifest source commit `7bfb9cfdf2601c34e6ab93a654c7768e4eae8f79`, all 53 manifest Python blob hashes verified. Ordinary Python baseline 274 tests passed, candidate 278 passed (four new methods with multiple cases). Published Prose source blob `3f7113b3dc8bb9819d1a95608d13a8dfa5a563b6` and tests blob `4050264ac9a7698e0fda56c7a812fb3036ce807c` match tested candidate exactly. Concurrent unrelated main changes are outside this pinned full-suite result; current-main portable synchronization and fresh-chat qualification remain OPEN. No Actions execution requested.
 
 ## 12. Limitations, alternatives and open questions
 No rewriting, fact checking, semantic extraction, historic profile parity or reader-load inference; source authentication and retention of evidence in output need further work. Additional adversarial input validation, historical recovery and comparative real-task evidence remain OPEN.
