@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.16 | Status: additive native GoalFrame implementation, native synthetic Multi-Object handoff, and Python 3.12/3.13 repository regression qualification passed; full real-domain semantic, hierarchy and cross-domain qualification remain OPEN.
+Version: 2.17 | Status: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
 
 ## Contents
 
@@ -18,6 +18,7 @@ Version: 2.16 | Status: additive native GoalFrame implementation, native synthet
 12. [Limitations, alternatives and open questions](#12-limitations-alternatives-and-open-questions)
 13. [Sources and provenance](#13-sources-and-provenance)
 14. [Multi-root GoalFrame extension and qualification](#14-multi-root-goalframe-extension-and-qualification)
+15. [Source-backed cross-domain qualification](#15-source-backed-cross-domain-qualification)
 
 ## 1. Identity and intentional architecture
 <a id="1-identity-purpose-and-scope"></a>
@@ -1624,7 +1625,7 @@ GoalRelationClaim preserves participant IDs, order/direction and evidence refere
 
 The adapter is optional. Goal does not import or automatically run Multi-Object during root recovery. A native Multi-Object result is represented in Goal only through an explicit GoalRelationshipReceipt supplied by the host. Its complete flag and coverage basis are caller/provider attestations on a declared scope, not proof of global relation completeness.
 
-The regression suite now executes the native EvidenceRuleProvider through the GoalFrame adapter using four frozen synthetic objects, exact source spans, an independent full-joint route, all six unordered pair routes, lower-order synthesis and reducibility checks. It then constructs and validates a GoalRelationshipReceipt from the native result. This verifies the handoff mechanics on a bounded synthetic ledger; it does not qualify natural-language interpretation or provider truth for real employment, product, software or other domain evidence.
+The regression suite executes the native EvidenceRuleProvider through the GoalFrame adapter on both a synthetic ledger and six source-backed domain packets. The source-backed qualification is specified in §15. It validates the bounded handoff and route mechanics under explicit host-admitted facts and rules; it does not qualify autonomous prose interpretation or the truth of host semantic admissions.
 
 ### 14.6 Independent status vector
 
@@ -1653,8 +1654,60 @@ Implementation correspondence:
 
 - Tools/goal.py: GoalSlot, GoalFrameCandidate, GoalSpineNode, GoalFrameObject, GoalRelationClaim, GoalRelationshipReceipt, GoalAlignmentReceipt, GoalFrame, GoalSlotResult, GoalFrameResult, recover_goal_frame, recover_goal_frame_configured and to_multiobject_frozen_objects.
 - Tests/test_goal_frame.py: multi-slot recovery, within-slot plurality, slot partition OPEN, required/optional slots, candidate inventory, focal projection, root/spine separation, topology, relation receipt independence, alignment gating, Multi-Object packet mapping and configured MT gate.
-- .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including the existing Multi-Object regression suite.
+- Tests/test_goal_frame_domains.py: six source-backed domain frames; native Multi-Object provider execution; optional applicant/student goals; separate research/system goals; Architect spine review; Show Me the Math structural negative control; bounded RTC comparison; optional read-only ICC composition.
+- .github/workflows/goal-frame-tests.yml: public pull-request regression matrix on Python 3.12 and 3.13, including all Goal/GoalFrame tests and the existing Multi-Object regression suite.
 
-An isolated local Python harness passed 60/60 unit-level Goal/GoalFrame cases before the native provider integration test was added. It reconstituted the existing Goal candidate/recovery contract and used a structural FrozenObject stand-in. The repository CI run [47875134300](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47875134300) then passed on both Python 3.12 and 3.13. On each version, all 61 Goal/GoalFrame tests, including the native EvidenceRuleProvider handoff test, and all 22 Multi-Object regression tests passed.
+The earlier implementation qualification passed 61 Goal/GoalFrame tests and 22 Multi-Object regression tests on Python 3.12 and 3.13 in run [47875134300](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47875134300). The subsequent six-domain source-backed qualification and optional native tool composition are recorded in §15. Run [47885110263](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/47885110263) passed 70 Goal/GoalFrame tests and 22 Multi-Object regression tests on each Python version.
 
-Full natural-language candidate generation, source-backed cross-domain partition adjudication, native GoalFrame-to-provider execution on real domain packets, full hierarchical sufficiency, independent mathematical proof, configured cross-repository geometry, and full Architect/Show Me the Math/RTC/ICC qualification remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
+The six bounded source-backed domain packets and optional native tool composition now pass the declared tests. Full natural-language candidate generation, autonomous split/merge adjudication, semantic rule truth, global source completeness, full hierarchical sufficiency, independent mathematical proof, alignment truth, global RTC maximality and configured cross-repository geometry remain OPEN. The implementation is a bounded native extension, not a certification of those stronger claims.
+
+## 15. Source-backed cross-domain qualification
+
+### 15.1 Admission boundary
+
+Goal remains a typed recovery tool. It does not manufacture candidate goals from arbitrary prose or autonomously decide natural-language split/merge questions. The host supplies the candidate slots, source authority, candidate GoalObjects, object registry, relation claims, and admitted evidence. The six fixtures in [Goal Frame Source-Backed Domain Fixtures v1.0](../Goal%20Frame%20Source-Backed%20Domain%20Fixtures%20v1.0.md) freeze short excerpts and source locators. Repository sources are pinned to their recorded commit SHAs; the employment source is pinned to the public posting URL and access date.
+
+Each fixture has four frozen GoalFrameObjects and a bounded source excerpt per object. The native provider validates each SemanticSpan against its frozen excerpt. The source locator is retained in the GoalFrameObject primitives. The tests do not fetch or independently re-authenticate remote sources at runtime.
+
+### 15.2 Domain dispositions
+
+| Domain | Recovered roots | Explicit unresolved distinction |
+|---|---:|---|
+| Employment | 1 employer-defined role goal | Applicant's personal goal remains optional and OPEN; an employer posting cannot establish it |
+| Product design | 1 workshop-service goal | Website remains a presentation artifact; no separate website outcome is invented |
+| Software system | 2 independent roots | Repository-wide system objective and GOAL's distinct tool-family job remain separate |
+| Research | 2 independent roots | Canonical Authority and Truth Apt remain standalone works; shared methodology is an object, not a third root |
+| Education | 1 programme goal | An unspecified student's project goal remains optional and OPEN; the community fair is a spine node |
+| Service process | 1 integrity-process goal | Workflow triggers, tracked inventory and validation targets remain process conditions or objects, not separate goals |
+
+All six frames close their required root recovery relative to their declared candidates and evidence. Optional unknown goals remain visible without blocking the required frame. Research has two co-governing roots and no invented scalar focal goal.
+
+### 15.3 Native Multi-Object provider qualification
+
+Each four-object frame is mapped losslessly through to_multiobject_frozen_objects. EvidenceRuleProvider receives one frozen SemanticSource per object, exact spans, four signed facts and three host-admitted rules. The test executes:
+
+- the independent joint route;
+- all six unordered pair routes;
+- lower-order pair synthesis;
+- reducibility challenge;
+- triggered-view handling and reconciliation;
+- proof replay of returned findings.
+
+Every source object appears in the union of joint-route finding support. The relationship receipt is then built from the native result and passed back to GoalFrame recovery.
+
+**Scope limit:** the finite fact/rule ledger is supplied by the host and declared complete only for the bounded fixture. EvidenceRuleProvider checks span identity, proof provenance, support and route closure. It does not interpret prose, establish canonical atom identity, certify the truth of the supplied rules, or prove that the source corpus is globally complete. The resulting relationship status is CLOSED_RELATIVE only on that declared fixture basis.
+
+### 15.4 Independent tool reviews
+
+- **Architect:** reviews the declared employment and education spines as rooted trees. Both return REVIEWED_IN_DECLARATIONS with semantic_adequacy OPEN. Parent-edge meaning and full hierarchy sufficiency remain unresolved.
+- **Show Me the Math:** the GoalFrame request package receives STRUCTURAL_PASS. A hidden undeclared dependency returns STRUCTURAL_FAIL. The result's complete field remains false and its verification scope remains STRUCTURAL_DECLARATIONS_ONLY. This is not a mathematical proof of the GoalFrame semantics.
+- **Raise the Ceiling:** on the same six-frame finite population, the legacy single-goal API closes four frames as one-root cases; it cannot represent the two multi-root frames as one frame. GoalFrame closes all six. The bounded objective vector therefore improves from (4,1) to (6,1), while the legacy single-goal contract and fail-closed plurality behaviour remain protected. The result is GAIN on this finite comparison only. Global maximality remains OPEN. Without explicit continuation admission, the same candidate remains OPEN.
+- **ICC:** a guarded read-only composition invokes GOAL, Multi-Object, Architect, Show Me the Math and Raise the Ceiling through five explicit host adapters. It returns COMPLETE_RELATIVE for those five declared obligations. ICC remains optional; no universal controller prerequisite or automatic semantic authority is introduced.
+
+### 15.5 Repository verification
+
+The source-backed domain suite is Tests/test_goal_frame_domains.py. The public Goal Frame Regression workflow runs all files matching test_goal*.py and the existing Multi-Object regression suite on Python 3.12 and 3.13. Run 47885110263 passed on both versions: 70 Goal/GoalFrame tests and 22 Multi-Object tests on each.
+
+### 15.6 Remaining limits
+
+The fixtures do not certify exhaustive candidate generation, autonomous natural-language partition recovery, source-authority truth, full hierarchical sufficiency, cross-domain semantic rule adequacy, alignment truth, or global optimality. Optional unknown applicant/student goals remain OPEN. Architect's semantic adequacy, Show Me the Math's full proof status, Raise the Ceiling's global maximality, and any wider ICC completion claim remain OPEN. These limits are part of the tool's contract, not defects hidden by the finite test result.
