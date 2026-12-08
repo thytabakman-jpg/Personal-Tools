@@ -1,5 +1,5 @@
 """Bounded Pedagogy checks. Semantic observations remain host-supplied."""
-from math import isfinite, hypot
+from math import isfinite, hypot, atan2, degrees
 from fractions import Fraction
 
 ATLAS = {
@@ -178,9 +178,34 @@ def srgb_to_oklab(rgb):
             0.0259040371*l + 0.7827717662*m - 0.8086757660*s)
 
 
+def srgb_to_oklch(rgb):
+    """Convert in-gamut opaque sRGB to OKLCH; neutral hue is undefined."""
+    lightness, a, b = srgb_to_oklab(rgb)
+    chroma = hypot(a, b)
+    hue = None if chroma <= 1e-7 else degrees(atan2(b, a)) % 360
+    return (lightness, chroma, hue)
+
+
 def perceptual_distance(a, b):
     """OKLab Euclidean distance, not a guarantee of colour discrimination."""
     return hypot(*(x-y for x,y in zip(srgb_to_oklab(a),srgb_to_oklab(b))))
+
+
+def contrast_assessment(foreground, background, *, large_text=False, non_text=False):
+    """Apply the relevant WCAG contrast threshold to a precomposited sRGB pair.
+
+    This checks only the supplied pair; it is not whole-interface conformance.
+    """
+    if type(large_text) is not bool or type(non_text) is not bool:
+        raise ValueError('CONTRAST_USE_KIND_MUST_BE_BOOLEAN')
+    ratio = contrast_ratio(foreground, background)
+    threshold = 3.0 if large_text or non_text else 4.5
+    criterion = 'WCAG_2_2_SC_1_4_11' if non_text else 'WCAG_2_2_SC_1_4_3'
+    category = 'NON_TEXT' if non_text else 'LARGE_TEXT' if large_text else 'NORMAL_TEXT'
+    return {'ratio': ratio, 'threshold': threshold, 'passes': ratio >= threshold,
+            'criterion': criterion, 'category': category,
+            'basis': 'opaque precomposited sRGB pair',
+            'limitation': 'pairwise contrast only; not complete accessibility conformance'}
 
 
 def palette_report(colours, background=None):
@@ -192,6 +217,6 @@ def palette_report(colours, background=None):
     pairs = tuple((i,j,hypot(*(x-y for x,y in zip(labs[i],labs[j]))))
                   for i in range(len(labs)) for j in range(i+1,len(labs)))
     contrast = None if background is None else tuple(contrast_ratio(c, background) for c in colours)
-    return {'oklab': labs, 'pairwise_distances': pairs,
+    return {'oklab': labs, 'oklch': tuple(srgb_to_oklch(c) for c in colours), 'pairwise_distances': pairs,
             'minimum_distance': min((p[2] for p in pairs),default=None),
             'background_contrast': contrast}

@@ -1,13 +1,20 @@
 import unittest
-from Tools.pedagogy import (DIMENSIONS, GATES, review_dimensions, regular_hues, offset_hues,
-                            contrast_ratio, compare_design, recommend_design, palette_report,
-                            srgb_to_oklab, perceptual_distance)
+from Tools.pedagogy import (ATLAS, DIMENSIONS, GATES, review_dimensions, regular_hues, offset_hues,
+                            contrast_ratio, contrast_assessment, compare_design, recommend_design, palette_report,
+                            srgb_to_oklab, srgb_to_oklch, perceptual_distance)
 
 class PedagogyTests(unittest.TestCase):
     def gates(self):
         return {name: {'status': 'pass', 'evidence': 'fixture'} for name in GATES}
     def obs(self, a, b):
         return {'baseline': a, 'candidate': b, 'direction': 'higher', 'basis': 'fixture'}
+    def test_atlas_inventory_contract(self):
+        expected = {'chromatic','photometric','geometric','optical','material','spatial','typographic','temporal','compositional','semantic','interaction','instructional','aesthetic'}
+        self.assertEqual(set(ATLAS), expected)
+        self.assertEqual(len(ATLAS), 13)
+        self.assertEqual(len(DIMENSIONS), 106)
+        self.assertEqual(len(DIMENSIONS), sum(len(names.split()) for names in ATLAS.values()))
+
     def test_geometry(self):
         for count in range(2, 7):
             self.assertEqual(regular_hues(count), tuple(i * 360 / count for i in range(count)))
@@ -43,8 +50,20 @@ class PedagogyTests(unittest.TestCase):
         record={'status':'examined','reason':'fixture','evidence':'fixture','alternative':'retain'}
         r=review_dimensions({'custom.signalling':record},extra_dimensions=('custom.signalling',),scope=('custom.signalling',))
         self.assertEqual(r['covered'],('custom.signalling',));self.assertEqual(len(r['outside_scope']),len(DIMENSIONS))
+    def test_contrast_assessment(self):
+        self.assertTrue(contrast_assessment((118/255,118/255,118/255),(1,1,1))['passes'])
+        self.assertFalse(contrast_assessment((119/255,119/255,119/255),(1,1,1))['passes'])
+        self.assertTrue(contrast_assessment((119/255,119/255,119/255),(1,1,1),large_text=True)['passes'])
+        self.assertTrue(contrast_assessment((119/255,119/255,119/255),(1,1,1),non_text=True)['passes'])
+        with self.assertRaises(ValueError): contrast_assessment((0,0,0),(1,1,1),large_text=1)
+
     def test_palette(self):
         self.assertAlmostEqual(srgb_to_oklab((1,0,0))[0],.62795536,places=7)
+        red = srgb_to_oklch((1,0,0))
+        self.assertAlmostEqual(red[1],.2576833,places=6)
+        self.assertAlmostEqual(red[2],29.2339,places=3)
+        self.assertIsNone(srgb_to_oklch((1,1,1))[2])
+        self.assertIsNone(srgb_to_oklch((.5,.5,.5))[2])
         self.assertEqual(perceptual_distance((.2,.3,.4),(.2,.3,.4)),0)
         r=palette_report([(1,0,0),(0,1,0),(0,0,1)],(1,1,1))
         self.assertEqual(len(r['pairwise_distances']),3)
