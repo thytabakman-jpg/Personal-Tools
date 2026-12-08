@@ -1,5 +1,6 @@
 """Bounded Pedagogy checks. Semantic observations remain host-supplied."""
-from math import isfinite
+from math import isfinite, hypot
+from fractions import Fraction
 
 ATLAS = {
     'chromatic': 'hue saturation chroma temperature harmony palette_geometry gamut semantic_colour',
@@ -20,12 +21,12 @@ DIMENSIONS = frozenset(f'{family}.{name}' for family, names in ATLAS.items() for
 GATES = frozenset(('fidelity', 'accessibility', 'theme', 'beauty', 'clarity', 'clutter', 'functionality'))
 
 
-def review_dimensions(reviews):
-    """Return declared atlas coverage, not semantic or empirical certification."""
-    if not isinstance(reviews, dict) or set(reviews) - DIMENSIONS:
+def _dimension_states(reviews, dimensions):
+    """Validate declared review evidence separately from coverage reporting."""
+    if not isinstance(reviews, dict) or set(reviews) - dimensions:
         raise ValueError('UNKNOWN_DIMENSION_OR_INVALID_REVIEWS')
-    covered, pending = [], []
-    for key in sorted(DIMENSIONS):
+    states = {}
+    for key in sorted(dimensions):
         record = reviews.get(key, {})
         if not isinstance(record, dict):
             raise ValueError('INVALID_REVIEW')
@@ -36,43 +37,68 @@ def review_dimensions(reviews):
             raise ValueError('REVIEW_WITNESS_REQUIRED')
         if status == 'examined' and not (isinstance(record.get('alternative'), str) and record['alternative'].strip()):
             raise ValueError('ALTERNATIVE_OR_RETENTION_REASON_REQUIRED')
-        (pending if status == 'open' else covered).append(key)
-    return {'status': 'OPEN' if pending else 'COVERED_RELATIVE', 'covered': tuple(covered), 'pending': tuple(pending)}
+        states[key] = status
+    return states
+
+
+def review_dimensions(reviews, *, extra_dimensions=(), scope=None):
+    """Coverage relative to the chosen inventory, not empirical certification."""
+    extra = tuple(extra_dimensions)
+    if any(not isinstance(k, str) or not k.strip() or '.' not in k for k in extra):
+        raise ValueError('INVALID_DIMENSION_ID')
+    inventory = DIMENSIONS | frozenset(extra)
+    selected = inventory if scope is None else frozenset(scope)
+    if not selected <= inventory or not selected:
+        raise ValueError('INVALID_REVIEW_SCOPE')
+    states = _dimension_states(reviews, selected)
+    covered = tuple(k for k, state in states.items() if state != 'open')
+    pending = tuple(k for k, state in states.items() if state == 'open')
+    return {'status': 'OPEN' if pending else 'COVERED_RELATIVE', 'covered': covered,
+            'pending': pending, 'outside_scope': tuple(sorted(inventory - selected))}
+
+
+def _finite_number(x):
+    return type(x) is int or (type(x) is float and isfinite(x))
 
 
 def regular_hues(count, rotation=0):
     """Equiangular hue candidates; not a harmony or perceptual-distance verdict."""
-    if type(count) is not int or count < 1 or count > 360 or not isfinite(rotation):
+    if type(count) is not int or count < 1 or count > 360 or not _finite_number(rotation):
         raise ValueError('INVALID_PALETTE')
+    rotation %= 360
     return tuple((rotation + i * 360 / count) % 360 for i in range(count))
 
 
 def offset_hues(offsets, rotation=0):
     """Custom angular patterns, including analogous and split-complementary."""
     offsets = tuple(offsets)
-    if not offsets or not isfinite(rotation) or not all(isfinite(x) for x in offsets):
+    if not offsets or not _finite_number(rotation) or not all(_finite_number(x) for x in offsets):
         raise ValueError('INVALID_OFFSETS')
-    return tuple((rotation + x) % 360 for x in offsets)
+    rotation %= 360
+    return tuple((rotation + x % 360) % 360 for x in offsets)
+
+
+def _linear_rgb(rgb):
+    rgb = tuple(rgb)
+    if len(rgb) != 3 or not all(_finite_number(x) and 0 <= x <= 1 for x in rgb):
+        raise ValueError('INVALID_SRGB')
+    return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in rgb)
 
 
 def contrast_ratio(a, b):
-    """WCAG sRGB contrast for opaque, already composited RGB channel triples."""
+    """WCAG sRGB contrast for opaque, already composited RGB triples."""
     def luminance(rgb):
-        rgb = tuple(rgb)
-        if len(rgb) != 3 or not all(isfinite(x) and 0 <= x <= 1 for x in rgb):
-            raise ValueError('INVALID_SRGB')
-        linear = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in rgb]
-        return sum(x * w for x, w in zip(linear, (.2126, .7152, .0722)))
+        return sum(x * w for x, w in zip(_linear_rgb(rgb), (.2126, .7152, .0722)))
     x, y = sorted((luminance(a), luminance(b)))
     return (y + .05) / (x + .05)
 
 
-def compare_design(gates, observations):
-    """Noncompensatory protection; comparable host-supplied benefit coordinates."""
+def _protection_states(gates, names):
+    """Evaluate selected protections without choosing the design policy."""
     if not isinstance(gates, dict) or set(gates) - GATES:
         raise ValueError('INVALID_GATES')
     failed, unknown = [], []
-    for name in sorted(GATES):
+    for name in sorted(names):
         record = gates.get(name, {})
         if not isinstance(record, dict):
             raise ValueError('INVALID_GATE')
@@ -85,20 +111,87 @@ def compare_design(gates, observations):
             failed.append(name)
         elif state == 'open':
             unknown.append(name)
-    if failed or unknown:
-        return {'status': 'REJECTED' if failed else 'OPEN', 'failed': tuple(failed), 'unknown': tuple(unknown)}
+    return tuple(failed), tuple(unknown)
+
+
+def _compare_outcomes(observations):
     if not observations:
         return {'status': 'OPEN', 'reason': 'COMPARABLE_OUTCOMES_REQUIRED'}
-    changes = []
+    changes, exact_changes = [], []
     for item in observations:
         if not isinstance(item, dict) or not isinstance(item.get('basis'), str) or not item['basis'].strip():
             raise ValueError('COMPARISON_BASIS_REQUIRED')
         a, b, direction = item.get('baseline'), item.get('candidate'), item.get('direction')
         if a is None or b is None:
             return {'status': 'OPEN', 'reason': 'MISSING_OUTCOME'}
-        if direction not in ('higher', 'lower') or not all(isfinite(x) for x in (a, b)):
+        if direction not in ('higher', 'lower') or not all(_finite_number(x) for x in (a, b)):
             raise ValueError('INVALID_OUTCOME')
-        changes.append((b - a) if direction == 'higher' else (a - b))
-    status = ('INCOMPARABLE' if min(changes) < 0 < max(changes) else
-              'WORSE' if min(changes) < 0 else 'IMPROVED_RELATIVE' if max(changes) > 0 else 'EQUAL_RELATIVE')
-    return {'status': status, 'changes': tuple(changes)}
+        exact = Fraction(b) - Fraction(a)
+        if direction == 'lower':
+            exact = -exact
+        exact_changes.append(exact)
+        if exact.denominator == 1:
+            changes.append(exact.numerator)
+        else:
+            try:
+                approx = float(exact)
+            except OverflowError:
+                approx = None
+            changes.append(approx if approx is not None and isfinite(approx) else str(exact))
+    status = ('INCOMPARABLE' if min(exact_changes) < 0 < max(exact_changes) else
+              'WORSE' if min(exact_changes) < 0 else 'IMPROVED_RELATIVE' if max(exact_changes) > 0 else 'EQUAL_RELATIVE')
+    return {'status': status, 'changes': tuple(changes), 'exact_changes': tuple(map(str, exact_changes))}
+
+
+def compare_design(gates, observations, *, protections=None):
+    """Legacy strict mode if omitted; explicit empty selection is advisory mode.
+
+    Only caller-selected protections block the comparison in explicit mode.
+    Advisory concerns remain visible and do not imply authorization or evidence.
+    """
+    selected = GATES if protections is None else frozenset(protections)
+    if not selected <= GATES:
+        raise ValueError('UNKNOWN_PROTECTION')
+    failed, unknown = _protection_states(gates, selected)
+    if failed or unknown:
+        return {'status': 'REJECTED' if failed else 'OPEN', 'failed': failed, 'unknown': unknown}
+    result = _compare_outcomes(tuple(observations))
+    if protections is not None:
+        concerns, unresolved = _protection_states(gates, GATES - selected)
+        result.update(advisory_failed=concerns, advisory_unknown=unresolved)
+    return result
+
+
+def recommend_design(gates, observations, *, protections=()):
+    """Preferred flexible interface; only explicitly selected protections bind."""
+    return compare_design(gates, observations, protections=protections)
+
+
+def srgb_to_oklab(rgb):
+    """Convert an in-gamut opaque sRGB triple to OKLab, D65."""
+    r, g, b = _linear_rgb(rgb)
+    l = (0.4122214708*r + 0.5363325363*g + 0.0514459929*b)**(1/3)
+    m = (0.2119034982*r + 0.6806995451*g + 0.1073969566*b)**(1/3)
+    s = (0.0883024619*r + 0.2817188376*g + 0.6299787005*b)**(1/3)
+    return (0.2104542553*l + 0.7936177850*m - 0.0040720468*s,
+            1.9779984951*l - 2.4285922050*m + 0.4505937099*s,
+            0.0259040371*l + 0.7827717662*m - 0.8086757660*s)
+
+
+def perceptual_distance(a, b):
+    """OKLab Euclidean distance, not a guarantee of colour discrimination."""
+    return hypot(*(x-y for x,y in zip(srgb_to_oklab(a),srgb_to_oklab(b))))
+
+
+def palette_report(colours, background=None):
+    """Report every pair's separation and optional background contrast."""
+    colours = tuple(tuple(c) for c in colours)
+    if not colours:
+        raise ValueError('EMPTY_PALETTE')
+    labs = tuple(srgb_to_oklab(c) for c in colours)
+    pairs = tuple((i,j,hypot(*(x-y for x,y in zip(labs[i],labs[j]))))
+                  for i in range(len(labs)) for j in range(i+1,len(labs)))
+    contrast = None if background is None else tuple(contrast_ratio(c, background) for c in colours)
+    return {'oklab': labs, 'pairwise_distances': pairs,
+            'minimum_distance': min((p[2] for p in pairs),default=None),
+            'background_contrast': contrast}
