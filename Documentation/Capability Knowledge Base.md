@@ -1,6 +1,14 @@
 # Capability Knowledge Base
 
-Version: 1.4 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
+Version: 1.5 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
+
+## Execution continuity correction (2026-12-08)
+
+Keep historical worker qualification separate from current-session transport availability. A successful self-hosted job establishes execution only for its pinned inputs, runner and observed outputs. In this session the connected GitHub surface exposes repository reads/writes and existing job/log/artifact reads, but no workflow-dispatch or direct Windows execution action. Do not report a new desktop task as launched merely because a previous run succeeded, a package exists, or hosted Python completed native tool calls. Live runner registration and current end-to-end dispatch/return remain OPEN.
+
+The host owns the dispatch and receipt boundary; ICC owns its existing bounded controller contract. Preserve the working native tool calls and do not redesign ICC merely to compensate for missing transport. Use a durable, uniquely identified job envelope (goal, source revision and input hashes, permitted operations, runner/trust constraints, expected outputs, verification gates), an actual run/job identifier, and a durable output receipt (executor, input/output hashes, result, tests, errors). Treat runner-local temporary paths as nonportable. Admit the receipt independently before updating a task to verified completion. An absent launch route is an OPEN transport condition; continue other independently executable work rather than simulating worker results.
+
+Information architecture: this knowledge base owns capability claims and route evidence, not task queues, tool specifications, or project content. The controller's specification owns controller semantics; project owners own canonical project artifacts; the host owns dispatch, queue and receipt transport. The default branch documentation index needs an explicit discovery link to this active branch until a reviewed integration preserves its dependencies. Keep private receipts in their authorized private store, and link to them only within the appropriate access boundary. No new competing capability registry is needed. Recheck on session, permissions, source, worker, or storage changes.
 
 ## 1. Purpose, authority and ownership
 
