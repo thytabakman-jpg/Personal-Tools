@@ -6,6 +6,8 @@ This README is the current navigation and status index, not a second tool specif
 
 Host-side operations: [Repository Maintenance](../Maintenance/README.md), including the read-only Local YAML Inventory and GitHub Maintenance utilities (separate from the portable reasoning tools).
 
+Cross-system execution knowledge: the [Capability Knowledge Base v1.5](https://github.com/thytabakman-jpg/Personal-Tools/blob/857301657af4df6035c044eea1a2c1090cd89282/Documentation/Capability%20Knowledge%20Base.md) is maintained on the Plan development branch pending dependency-preserving integration. It owns capability and route evidence, including the distinction between hosted Python, historical self-hosted execution and current dispatch availability. A successful native tool call is not evidence of a Desktop job. The host owns the durable job and receipt handoff; ICC remains a bounded controller. Use the existing knowledge base rather than creating a competing registry; check its active branch for subsequent revisions.
+
 ## Tool selection and boundaries
 
 Select by the judgment or result needed, not by a prescribed sequence. A tool may receive equivalent admissible evidence from any valid provider. The following summaries index the authoritative §§1 and 9 of each linked specification; overlap in domain or method is not authority to replace another tool.
