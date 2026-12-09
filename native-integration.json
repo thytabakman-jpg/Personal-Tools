@@ -1,15 +1,15 @@
 {
   "attempts": 1,
   "details": {
-    "elapsed_seconds": 0.358,
+    "elapsed_seconds": 0.385,
     "exit_code": 0,
-    "stderr": "test_architect_rejects_avoidable_complexity (test_integration.CollaborationRegressionTests.test_architect_rejects_avoidable_complexity) ... ok\ntest_goal_drift_and_intermediate_completion (test_integration.CollaborationRegressionTests.test_goal_drift_and_intermediate_completion) ... ok\ntest_icc_guarded_reselects_and_cannot_close_early (test_integration.CollaborationRegressionTests.test_icc_guarded_reselects_and_cannot_close_early) ... ok\ntest_verify_requires_actual_outcome (test_integration.CollaborationRegressionTests.test_verify_requires_actual_outcome) ... ok\ntest_consolidate_repair_diagnose_integrity_ceiling (test_integration.IntegrationTests.test_consolidate_repair_diagnose_integrity_ceiling) ... ok\ntest_goal_architect_multiobject_math (test_integration.IntegrationTests.test_goal_architect_multiobject_math) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.211s\n\nOK\n",
+    "stderr": "test_architect_rejects_avoidable_complexity (test_integration.CollaborationRegressionTests.test_architect_rejects_avoidable_complexity) ... ok\ntest_goal_drift_and_intermediate_completion (test_integration.CollaborationRegressionTests.test_goal_drift_and_intermediate_completion) ... ok\ntest_icc_guarded_reselects_and_cannot_close_early (test_integration.CollaborationRegressionTests.test_icc_guarded_reselects_and_cannot_close_early) ... ok\ntest_verify_requires_actual_outcome (test_integration.CollaborationRegressionTests.test_verify_requires_actual_outcome) ... ok\ntest_consolidate_repair_diagnose_integrity_ceiling (test_integration.IntegrationTests.test_consolidate_repair_diagnose_integrity_ceiling) ... ok\ntest_goal_architect_multiobject_math (test_integration.IntegrationTests.test_goal_architect_multiobject_math) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.216s\n\nOK\n",
     "stdout": ""
   },
-  "fingerprint": "ab0720466baadb80723975153a5548fc0916a1cc3d8f9907b8690cbaa6ad18be",
+  "fingerprint": "39d0bf724ba2b6ecb05a93a90d4df6f61f836e1146a18d7208b406011a835173",
   "job": "native-integration",
   "python": "3.12.16",
-  "run_id": "48213520377",
-  "source_commit": "dc9d0b287a71dac1199aed93ad2d10beffdad447",
+  "run_id": "48215078056",
+  "source_commit": "5dac1d634627e55911d1821ecdfd6f98d9ba72f0",
   "status": "PASS"
 }
