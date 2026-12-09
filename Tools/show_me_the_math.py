@@ -548,3 +548,25 @@ def minimax_query(candidates, queries, evaluate):
 
 if __name__=="__main__":
     raise SystemExit(_self_test())
+
+
+def assess_render_trace(*, basis, expected, observations, upper_bounds):
+    """Check finite rendered measurements against caller-selected upper bounds.
+
+    A missing frame or stale measurement cannot earn a pass. This does not
+    infer continuous motion, aesthetic quality or measurement truth.
+    """
+    from math import isfinite
+    ids=tuple(expected)
+    if not isinstance(basis,str) or not basis.strip() or not ids or len(set(ids))!=len(ids) or set(observations)-set(ids) or not upper_bounds:
+        raise ValueError('INVALID_TRACE_SCOPE')
+    def number(x): return type(x) in (int,float) and isfinite(x)
+    if any(not number(v) for v in upper_bounds.values()):
+        raise ValueError('INVALID_BOUND')
+    rows={}
+    for frame in ids:
+        row=observations.get(frame,{})
+        values=row.get('metrics',{}) if row.get('basis')==basis else {}
+        rows[frame]={k: 'OPEN' if k not in values or not number(values[k]) else 'PASS' if values[k]<=v else 'FAIL' for k,v in upper_bounds.items()}
+    states={x for row in rows.values() for x in row.values()}
+    return {'basis':basis,'status':'FAIL' if 'FAIL' in states else 'OPEN' if 'OPEN' in states else 'PASS_RELATIVE','frames':rows,'scope':len(ids)}
