@@ -5,6 +5,10 @@ Version: 3.4 | Status: adopted integrated organizational standard.
 ## Purpose and ownership
 Each tool family has one substantive documentation home, one implementation module where practical, and corresponding executable tests. The specification establishes the intended behaviour independently of current code. Previous repositories are research evidence, not a constraint on design. Preserve unique substantive information and source provenance; organize by conceptual responsibility, not audit history. Tool specifications and Core use aligned thirteen-section outlines; Python uses ten functional responsibilities.
 
+## Runtime continuity and host responsibility
+
+Where a tool or controller participates in ongoing automation, distinguish semantic reasoning, bounded invocation, persistent storage and persistent execution. ChatGPT acts as semantic manager, supervisor, designer and bounded worker when invoked; a separately qualified persistent host owns continuous queue/dispatch/recovery and receipts. Document the actual host contract and distinguish proposed, implemented and independently demonstrated handoffs. Do not turn every reasoning tool into a scheduler, require a persistent host for ordinary bounded use, or infer execution from a scheduled prompt. Link the [Capability Knowledge Base](Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) rather than duplicate route facts.
+
 ## Intentional and cross-object design contract
 
 The standard is a continuing governance responsibility, not a tool or an achievement goal. Its purpose is to make independently usable, mathematically rigorous and verifiable tools possible without duplicated authority or unnecessary architecture. The bounded success target for a documentation revision is a coherent, source-preserving and traceable set of specifications, implementation maps and verification obligations on the declared repository basis; document conformance does not certify implementation.
