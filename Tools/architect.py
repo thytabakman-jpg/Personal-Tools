@@ -158,57 +158,59 @@ def declared_dependency_paths(dependencies, *, roots=None):
     return paths
 
 
-def cyclic_components(dependencies):
-    """Return deterministic cyclic SCCs, including self-loops.
+def declared_dependency_predecessors(dependencies, *, roots=None):
+    """Shortest deterministic predecessor witnesses within a finite declared graph.
 
-    Iterative Kosaraju traversal avoids recursion limits and computes graph
-    components in O(V + E) before output sorting. Dangling targets are ignored;
-    these components describe declared links, not causal dependencies.
+    Edges point from a consumer to its dependency. Missing targets are not
+    traversed; a path is a possible channel, not causal or execution evidence.
+    Self-reachability is left to the separate cyclic-components diagnostic.
+    Supply roots to bound the search; omitted roots request all declared nodes.
     """
-    graph = {node: tuple(target for target in targets if target in dependencies)
-             for node, targets in dependencies.items()}
-    reverse = {node: [] for node in graph}
-    for node, targets in graph.items():
-        for target in targets:
-            reverse[target].append(node)
+    from collections import deque
 
-    visited = set()
-    finished = []
-    for start in graph:
-        if start in visited:
-            continue
-        visited.add(start)
-        stack = [(start, iter(graph[start]))]
-        while stack:
-            node, targets = stack[-1]
-            try:
-                target = next(targets)
-            except StopIteration:
-                stack.pop()
-                finished.append(node)
-                continue
-            if target not in visited:
-                visited.add(target)
-                stack.append((target, iter(graph[target])))
-
-    visited.clear()
-    components = []
-    for start in reversed(finished):
-        if start in visited:
-            continue
-        visited.add(start)
-        pending = [start]
-        component = []
+    selected = set(dependencies) if roots is None else set(roots)
+    if not selected <= dependencies.keys():
+        raise ValueError("ARCHITECTURE_PATH_ROOT_NOT_DECLARED")
+    paths = {}
+    adjacency = {}
+    for start in sorted(selected):
+        witnesses = {start: None}
+        pending = deque([start])
         while pending:
-            node = pending.pop()
-            component.append(node)
-            for target in reverse[node]:
-                if target not in visited:
-                    visited.add(target)
-                    pending.append(target)
-        if len(component) > 1 or start in graph[start]:
-            components.append(sorted(component))
-    return sorted(components)
+            node = pending.popleft()
+            # Read each reachable adjacency once. A one-shot iterable is a
+            # description of edges, not a different graph for each root.
+            if node not in adjacency:
+                adjacency[node] = tuple(sorted(set(dependencies[node])))
+            for target in adjacency[node]:
+                if target not in dependencies or target in witnesses:
+                    continue
+                witnesses[target] = node
+                pending.append(target)
+        del witnesses[start]
+        paths[start] = witnesses
+    return paths
+
+
+def dependency_path(predecessors, root, target):
+    """Reconstruct a path from a predecessor map returned by Architect."""
+    if target not in predecessors[root]:
+        raise KeyError(target)
+    path = [target]
+    seen = {target}
+    while path[-1] != root:
+        parent = predecessors[root][path[-1]]
+        if parent in seen:
+            raise ValueError("CYCLIC_PREDECESSOR_WITNESS")
+        path.append(parent)
+        seen.add(parent)
+    return list(reversed(path))
+
+
+def cyclic_components(dependencies):
+    """Return deterministic cyclic SCCs as lists; dangling targets ignored."""
+    from Core.core import cyclic_components as shared_components
+    return [list(component) for component in shared_components(dependencies)]
 
 
 def static_source_relationships(sources):

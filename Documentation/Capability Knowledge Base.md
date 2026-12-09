@@ -137,7 +137,7 @@ One system can participate in more than one layer, but a role in one layer does 
 These are different operations and must not be conflated.
 
 - **Conversation-level multi-workstream orchestration (ChatGPT):** during an active conversation, ChatGPT can direct a finite repeated sequence across several workstreams: inspect each workstream, identify material defects, invoke available tools for authorized repairs, verify actual results, proceed to the next workstream, then return to the first for another pass. A requested pass count, such as ten, defines the requested loop; it is not evidence that all passes occurred. Each pass/workstream pair needs an execution receipt or an explicit OPEN, BLOCKED or NOT_RUN disposition. This capability depends on the active conversation, exposed tools, available context and call budget, authority, and retrievable state.
-- **Controller-level orchestration (ICC):** ICC is a synchronous, bounded controller over host-supplied callbacks. It re-evaluates after each actual callback and records receipts, obligations and completion reviews. Its default call limit is 12 per invocation. ICC cannot call the ChatGPT model, discover tools the host has not exposed, or continue after its host stops invoking it. Work spanning multiple invocations requires host-managed checkpoints and re-entry.
+- **Controller-level orchestration (ICC):** ICC is a synchronous, bounded controller over host-supplied callbacks. It re-evaluates after each actual callback and records receipts, obligations and completion reviews. Its default direct call limit is 10 per invocation. ICC cannot call the ChatGPT model, discover tools the host has not exposed, or continue after its host stops invoking it. Work spanning multiple invocations requires host-managed checkpoints and re-entry.
 - **Background execution:** a job that continues after ChatGPT has finished responding requires a separate persistent host or automation. A conversation instruction or repeated-cycle description is not itself a background process.
 - **Work execution:** actual computation or mutation occurs on the selected host or service route, such as hosted Python, local PowerShell/Python, or GitHub Actions. ChatGPT can coordinate the work, but a proposed or selected operation is not an execution receipt.
 
@@ -409,7 +409,7 @@ These records do not prove that every repository has a connected, correctly targ
 
 **Bounded test evidence:** the current Plan model investigation exercised ICC continuation using synthetic callbacks: 12 obligations in one invocation and eight in a second, with 20 callback receipts aggregated by the host. This tests batching and receipt accounting only. It did not perform 20 real candidate analyses or prove autonomous capability discovery, durable persistence or end-to-end task completion.
 
-**Orchestration boundary:** ICC's default 12-call limit is per controller invocation, not a ten-cycle limit and not a multi-project scheduler. ChatGPT may direct a longer conversation-level sequence, but the host must supply callable tools, actual results and any durable checkpoint. Neither capability implies the other.
+**Orchestration boundary:** ICC's default 10-direct-call limit is per controller invocation, not a ten-cycle limit and not a multi-project scheduler. ChatGPT may direct a longer conversation-level sequence, but the host must supply callable tools, actual results and any durable checkpoint. Neither capability implies the other.
 
 **Current disposition:** bounded controller behaviour is supported by the ICC specification and tests; independent semantic discovery, automatic host adaptation, durable persistence and representative heterogeneous workload performance remain OPEN or host-dependent.
 
@@ -706,3 +706,8 @@ Resolve these questions when they materially affect a plan. Do not treat this li
 - Review snapshot: Personal-Tools branch plan-mathematical-model-v1 at commit 75f6e0c9e81f64a661379f7323db81ee52c1e65d; the v1.0 Capability Knowledge Base blob was 99ea1b636435232a5a9c59b93cfd760bc0d2acc9. Main was at 2ca68e186a83e2af88f907f1f99bbc32a9a3bf43. At review time the feature branch was 13 commits ahead and 11 behind main, and this knowledge-base file was not present on main. These are source-location facts for the reviewed snapshot, not a claim that the branch remains at that head after this update.
 
 This is an initial evidence-bounded baseline. It is not an exhaustive capability inventory or a claim that every route is currently available.
+
+
+## Optional nested application transport
+
+Core now exposes a bounded, read-only callback session with explicit application identity, parent receipts, recursion protection and a shared default 100-call ceiling. ICC can bind the session. Ordinary direct ICC uses a 4/10 policy. Local regression evidence and limits are recorded in [collaboration and optimization](Tool%20Collaboration%20and%20Optimization%20v1.md). These facts do not establish fresh-chat discovery, unrestricted semantic capability, actual cost savings on every workload, or a persistent service.

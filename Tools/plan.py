@@ -767,11 +767,12 @@ def evaluate_frontier(candidates, criteria):
                               or c.direction not in CRITERION_DIRECTIONS for c in definitions):
         raise ValueError("PLAN_CRITERIA_INVALID")
     _unique_ids(definitions, "criterion_id", "PLAN_CRITERION_IDS_INVALID")
+    candidates_by_id = {row.candidate_id: row for row in rows}
     assessments = tuple(assess_candidate(c) for c in rows)
     expected_criteria = {item.criterion_id for item in definitions}
     checked_assessments = []
     for assessment in assessments:
-        candidate = next(c for c in rows if c.candidate_id == assessment.candidate_id)
+        candidate = candidates_by_id[assessment.candidate_id]
         actual_criteria = {value.criterion_id for value in candidate.criteria}
         if actual_criteria != expected_criteria:
             assessment = replace(
@@ -787,29 +788,32 @@ def evaluate_frontier(candidates, criteria):
             comparisons.append(compare_candidates(left, right, criteria))
     dominated = set()
     uncertain_pairs = []
+    compared_ids = set()
+    uncertain_ids = set()
     for result in comparisons:
+        compared_ids.update((result.left_id, result.right_id))
         if result.status == "DOMINATES":
             dominated.add(result.right_id)
         elif result.status == "DOMINATED_BY":
             dominated.add(result.left_id)
         elif result.status in {"OPEN", "CONFLICT", "STALE"}:
             uncertain_pairs.append((result.left_id, result.right_id))
+            uncertain_ids.update((result.left_id, result.right_id))
     possible = tuple(cid for cid in ids
                      if assessment_map[cid].status != "REJECTED" and cid not in dominated)
     certified = []
     admissible_ids = tuple(a.candidate_id for a in assessments if a.status == "ADMISSIBLE")
     for cid in admissible_ids:
-        related = [c for c in comparisons if cid in (c.left_id, c.right_id)]
-        candidate = next(row for row in rows if row.candidate_id == cid)
+        candidate = candidates_by_id[cid]
         own_values_complete = all(value.status == "PASS" for value in candidate.criteria)
         if (cid not in dominated
-                and all(c.status not in {"OPEN", "CONFLICT", "STALE"} for c in related)
-                and (related or own_values_complete)):
+                and cid not in uncertain_ids
+                and (cid in compared_ids or own_values_complete)):
             certified.append(cid)
     single_assessment_open = (
         len(admissible_ids) == 1
         and not all(value.status == "PASS" for value in
-                    next(row for row in rows if row.candidate_id == admissible_ids[0]).criteria)
+                    candidates_by_id[admissible_ids[0]].criteria)
     )
     criterion_conflict = any(
         value.status == "CONFLICT" for candidate in rows for value in candidate.criteria
@@ -848,11 +852,12 @@ def audit_distinctness(candidate_ids, judgments):
     ids = tuple(candidate_ids)
     if not ids or any(not _text(x) for x in ids) or len(set(ids)) != len(ids):
         raise ValueError("DISTINCTNESS_CANDIDATE_IDS_INVALID")
+    positions = {item: i for i, item in enumerate(ids)}
     pairs = tuple(combinations(ids, 2))
     by_pair = {}
     for row in judgments:
-        if (type(row) is not DistinctnessJudgment or row.left_id not in ids
-                or row.right_id not in ids or row.left_id == row.right_id
+        if (type(row) is not DistinctnessJudgment or (row.left_id not in positions if type(row.left_id) is str else row.left_id not in ids)
+                or (row.right_id not in positions if type(row.right_id) is str else row.right_id not in ids) or row.left_id == row.right_id
                 or row.status not in DISTINCTNESS_STATUSES):
             raise ValueError("DISTINCTNESS_JUDGMENT_INVALID")
         key = frozenset((row.left_id, row.right_id))
@@ -877,7 +882,7 @@ def audit_distinctness(candidate_ids, judgments):
     conflicts = []
     for pair, status in by_pair.items():
         if status == "DISTINCT":
-            a, b = next((p for p in pairs if frozenset(p) == pair), tuple(sorted(pair)))
+            a, b = sorted(pair, key=positions.__getitem__)
             if find(a) == find(b):
                 conflicts.append((a, b))
     if conflicts or any(value == "CONFLICT" for value in by_pair.values()):
@@ -958,41 +963,9 @@ class WorkGraphResult:
 
 
 def _cyclic_components(graph):
-    """Return actual strongly connected components containing a cycle."""
-    index = 0
-    stack = []
-    on_stack = set()
-    indices = {}
-    lowlinks = {}
-    result = []
-
-    def visit(node):
-        nonlocal index
-        indices[node] = lowlinks[node] = index
-        index += 1
-        stack.append(node)
-        on_stack.add(node)
-        for neighbour in graph[node]:
-            if neighbour not in indices:
-                visit(neighbour)
-                lowlinks[node] = min(lowlinks[node], lowlinks[neighbour])
-            elif neighbour in on_stack:
-                lowlinks[node] = min(lowlinks[node], indices[neighbour])
-        if lowlinks[node] == indices[node]:
-            component = []
-            while True:
-                member = stack.pop()
-                on_stack.remove(member)
-                component.append(member)
-                if member == node:
-                    break
-            if len(component) > 1 or node in graph[node]:
-                result.append(tuple(sorted(component)))
-
-    for node in graph:
-        if node not in indices:
-            visit(node)
-    return tuple(sorted(result))
+    """Return deterministic cyclic SCCs of the validated closed graph."""
+    from Core.core import cyclic_components
+    return cyclic_components(graph)
 
 
 def validate_work_graph(packages):

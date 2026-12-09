@@ -1182,7 +1182,7 @@ A budget cap does not convert unreviewed candidates into reviewed candidates.
 
 ### 7.7 ICC batching
 
-The current ICC native default is 12 calls per invocation. A planning operation requiring more calls is divided into bounded sub-runs. Plan's host checkpoint retains the actual receipts and remaining obligation inventory across invocations.
+The current ICC native default is 10 direct calls per invocation. A planning operation requiring more calls is divided into bounded sub-runs. Plan's host checkpoint retains the actual receipts and remaining obligation inventory across invocations.
 
 For example, 20 independent candidate-review obligations can be discharged by a first 12-call invocation returning `BUDGET` with eight remaining, followed by a second invocation over those eight obligations. The aggregate host ledger can then verify all 20 actual receipts. The second ICC result alone does not certify the first batch; the host verifies the combined receipt inventory.
 
@@ -1220,7 +1220,7 @@ This is a logical dependency model, not a requirement to execute every tool in a
 
 ICC owns execution state and actual receipts for the operations it coordinates. Plan owns the candidate archive, comparison state, synthesis lineage and planning semantics. The host owns durable persistence and external action authority.
 
-The current ICC native default is 12 calls per invocation. A 20-candidate process can exceed that budget before specialist analysis and synthesis are complete.
+The current ICC native default is 10 direct calls per invocation. A 20-candidate process can exceed that budget before specialist analysis and synthesis are complete.
 
 Plan therefore uses bounded sub-runs:
 - divide admitted operations into explicit batches;
@@ -1533,3 +1533,8 @@ This document is a newly developed mathematical model. Its equations and synthes
 `audit_route_assignments(work, routes, knowledge, availability, *, expected_commit, expected_availability_basis=None)` evaluates each unique declared route using validated persisted knowledge and availability. A mismatched expected commit or supplied availability basis yields STALE, with every route unresolved and none eligible. Otherwise only PASS fits are eligible; unresolved alternatives are retained and selection_status distinguishes ELIGIBLE_ROUTES, OPEN and NO_ELIGIBLE_ROUTE. Snapshot validation rejects evidence IDs assigned to a different claim owner. These are admitted assessments, not authorization, actual dispatch or automatic retrieval.
 
 Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.
+
+
+## Indexed comparisons and optional collaboration
+
+`audit_distinctness` indexes candidate positions; `evaluate_frontier` indexes candidate identity and comparison incidence without changing its output contract. Validated dependency cycles use Core's iterative SCC operation. Full Plan analysis can use the optional Core 4/4 collaboration profile; ordinary Plan functions remain independent. See [shared refinement](../Tool%20Collaboration%20and%20Optimization%20v1.md).

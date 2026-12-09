@@ -25,3 +25,56 @@ COGNITIVE_OPERATORS=("DIFFERENTIATE","RELATE","RECONSTRUCT","STRENGTHEN")
 def recurrence_engine_for(tool_id: str) -> str:
     """HF002 owns its own recurrence; ordinary tools use the shared engine."""
     return SELF_RECURRENCE_ENGINE if tool_id == "HF002" else DEFAULT_RECURRENCE_ENGINE
+
+
+def cyclic_components(dependencies):
+    """Return deterministic cyclic SCCs, including self-loops.
+
+    Iterative Kosaraju traversal avoids recursion limits and computes graph
+    components in O(V + E) before output sorting. Dangling targets are ignored;
+    these components describe declared links, not causal dependencies.
+    """
+    graph = {node: tuple(target for target in targets if target in dependencies)
+             for node, targets in dependencies.items()}
+    reverse = {node: [] for node in graph}
+    for node, targets in graph.items():
+        for target in targets:
+            reverse[target].append(node)
+
+    visited = set()
+    finished = []
+    for start in graph:
+        if start in visited:
+            continue
+        visited.add(start)
+        stack = [(start, iter(graph[start]))]
+        while stack:
+            node, targets = stack[-1]
+            try:
+                target = next(targets)
+            except StopIteration:
+                stack.pop()
+                finished.append(node)
+                continue
+            if target not in visited:
+                visited.add(target)
+                stack.append((target, iter(graph[target])))
+
+    visited.clear()
+    components = []
+    for start in reversed(finished):
+        if start in visited:
+            continue
+        visited.add(start)
+        pending = [start]
+        component = []
+        while pending:
+            node = pending.pop()
+            component.append(node)
+            for target in reverse[node]:
+                if target not in visited:
+                    visited.add(target)
+                    pending.append(target)
+        if len(component) > 1 or start in graph[start]:
+            components.append(tuple(sorted(component)))
+    return tuple(sorted(components))

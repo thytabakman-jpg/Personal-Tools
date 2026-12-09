@@ -261,3 +261,8 @@ Archive: `Personal Tools v1.18.zip`, 129847 bytes, SHA-256 `f73881684eb586557106
 Status: RUNTIME_PUBLISHED_FRESH_CHAT_OPEN. Frozen source and main at final verification: `8857bed16cc4f1af5d412d8b91ea52da49a3b256`. Complete pinned source tree and manifest matched all 53 scoped Python blob identities (51 reused, two changed, zero added or removed). PD/PDAudit excluded. CPython 3.13.5: 271/271 tests passed on candidate, clean archive extraction and independently retrieved archive; zero failures/errors, exit 0. Native Goal returned CLOSED_RELATIVE on the explicit bounded fixture. The separate 279-test Desktop run includes eight PD tests; it is not the portable count.
 
 Archive: `Personal Tools v1.19.zip`, 131685 bytes, SHA-256 `b6e7b045a02ef49f72a50b849e7199a86c30eb62ff3c334fbc861bea75487f02`. Library path `/Personal Tools v1.19.zip`, Library ID `libfile_3a91fb8582408191b38e6a08d5043736`, backing file ID `file_00000000006c82128d27f82c53615485`. Fresh listing and independent materialization verified archive byte equality, manifest, all source hashes and complete suite. No GitHub Actions used for synchronization; no previous releases retired. Actual inference, broader semantic qualification and fresh-chat discovery remain OPEN. This receipt-only change does not require a new release.
+
+
+## Shared collaboration and mathematical optimization
+
+[Current bounded collaboration and optimization contract](Tool%20Collaboration%20and%20Optimization%20v1.md): shared SCC, indexed Plan comparisons, reconstructable dependency witnesses, optional JSON evidence index and nested invocation transport. 507 local regression tests passed on the candidate; fresh-chat qualification remains open.

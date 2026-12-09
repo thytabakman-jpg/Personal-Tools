@@ -344,7 +344,7 @@ class EvidenceReentryTests(unittest.TestCase):
 
 
 class DistinctToolMinimumTests(unittest.TestCase):
-    def _run(self, names, *, max_calls=12, tool_ids=None, fail=(), verifier=True,
+    def _run(self, names, *, max_calls=10, tool_ids=None, fail=(), verifier=True,
              proposed=None, **kwargs):
         invoked = []
         def invoke(name):
@@ -408,7 +408,7 @@ class DistinctToolMinimumTests(unittest.TestCase):
         result, calls = self._run(('a','b','c','d','e','f'), verifier=False,
                                   proposed=lambda s,r: ('a','b','c','d','e','f')[len(r):])
         self.assertEqual(calls, ['a','b','c','d','e','f'])
-        self.assertEqual((result.status, result.min_distinct_tools, result.max_calls), ('OPEN',4,12))
+        self.assertEqual((result.status, result.min_distinct_tools, result.max_calls), ('OPEN',4,10))
 
     def test_accidental_floor_as_budget_rejected_before_execution(self):
         with self.assertRaisesRegex(ValueError, 'TIGHT_CALL_LIMIT_REQUIRES_REASON'):

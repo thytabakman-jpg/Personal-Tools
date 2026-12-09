@@ -255,3 +255,8 @@ It defines the target and fail-closed test.
 ## 13. Sources and provenance
 
 The predecessor execution-profile source and blob are identified in §10; consult the [Tool Documentation Standard](Tool%20Documentation%20Standard.md) and individual tool specifications. Historical sources are evidence, not governing runtime dependencies.
+
+
+## Admitted shared operations and invocation transport
+
+The bounded [collaboration and optimization refinement](Tool%20Collaboration%20and%20Optimization%20v1.md) realizes shared iterative SCC used by Architect, Goal and Plan; optional application-aware nested invocation transport and optional content-addressed JSON evidence. Core owns transport and common primitives, not semantic selection or completion. The earlier design descriptions remain historical where superseded by these admitted native functions.

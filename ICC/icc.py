@@ -91,7 +91,7 @@ class Result:
     reviews: tuple = ()
     transitions: tuple = ()
     min_distinct_tools: int = 4
-    max_calls: int = 12
+    max_calls: int = 10
     budget_reason: str = ""
 
     @property
@@ -161,7 +161,7 @@ def _advance(state, delta, admit_obligation=None):
                  state.introduced + delta.introduced)
 
 
-def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
+def run(goal, required, *, discover, propose, consume, verify, max_calls=10,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
         evidence_basis=None, min_distinct_tools=4, budget_reason=""):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
@@ -180,7 +180,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
     actions even after goal obligations are discharged. A deliberately smaller
     scoped run must explicitly configure its floor; never lower it silently.
     Four is a completion floor, never the default call ceiling. Keep the
-    independent default ceiling of twelve; an explicitly tight production
+    independent default ceiling of ten; an explicitly tight production
     ceiling requires a reason. Discover/propose beyond four while useful work
     remains; exhausted proposals are OPEN, not completion.
     Trusted adapters are read-only in this version. No host callback is self-validating.
@@ -391,3 +391,20 @@ def run_adaptive_plan(*, plan_api, goal_bundle_id, goal_ids, authority_basis,
             observation = review.observation
     except Exception as exc:
         return result("BLOCKED", type(exc).__name__ + ": " + str(exc))
+
+
+def session_capabilities(session, *, basis):
+    """Bind an admitted Core collaboration session to ICC direct capabilities.
+
+    Each actual registered callback, direct or nested, consumes the same shared
+    session budget. Semantic success still requires ICC's separate evidence.
+    """
+    def bind(application_id, purpose):
+        def invoke(**arguments):
+            receipt = session.invoke(application_id, basis=basis, purpose=purpose, arguments=arguments)
+            if receipt.status != 'RETURNED':
+                raise RuntimeError(receipt.error)
+            return receipt.result
+        return invoke
+    return tuple(Capability(app_id, version, purpose, bind(app_id, purpose), tool_id=tool_id)
+                 for app_id, tool_id, version, purpose in session.applications())

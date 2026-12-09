@@ -976,34 +976,9 @@ def goal_dependency_basis(frame_id:str,version:str)->str:
 
 
 def _dependency_cycles(graph):
-    """Iterative strongly connected components; no recursion-depth limit."""
-    seen=set(); order=[]; reverse={n:set() for n in graph}
-    for node,targets in graph.items():
-        for target in targets:
-            reverse[target].add(node)
-    for start in sorted(graph):
-        if start in seen:
-            continue
-        seen.add(start); stack=[(start,iter(sorted(graph[start])))]
-        while stack:
-            node,children=stack[-1]
-            child=next(children,None)
-            if child is None:
-                order.append(node); stack.pop()
-            elif child not in seen:
-                seen.add(child); stack.append((child,iter(sorted(graph[child]))))
-    seen.clear(); cycles=[]
-    for start in reversed(order):
-        if start in seen:
-            continue
-        component=[]; pending=[start]; seen.add(start)
-        while pending:
-            node=pending.pop(); component.append(node)
-            for parent in reverse[node]-seen:
-                seen.add(parent); pending.append(parent)
-        if len(component)>1 or start in graph[start]:
-            cycles.append(tuple(sorted(component)))
-    return tuple(sorted(cycles))
+    """Return deterministic cyclic SCCs of the validated closed graph."""
+    from Core.core import cyclic_components
+    return cyclic_components(graph)
 
 
 def _dependency_summary(report,field,*,roots=None,warnings=(),goal_status=None):

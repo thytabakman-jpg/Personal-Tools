@@ -932,3 +932,8 @@ This specification describes the intended Personal-Tools design without certifyi
 `audit_handoffs(*, basis, obligations, claims, handoffs, required_providers=None)` checks declared ownership and provider-to-owner receipt references. The optional independent required-provider inventory exposes providers missing even from the claims. A declared provider needs a reference to the single declared owner. Conflicting ownership yields CONFLICT; missing declarations/references or invalid triples yield OPEN; resolved declarations retain execution_status OPEN. Authenticity, inventory completeness and actual transfer remain separate.
 
 Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.
+
+
+## Shared graph and collaboration refinement
+
+`declared_dependency_predecessors` retains shortest deterministic witnesses with one predecessor per reachable distinct node, and `dependency_path` reconstructs selected witnesses. The old full-path API is unchanged. `cyclic_components` delegates to Core's admitted iterative operation while preserving the list contract. Optional full-analysis collaboration uses the Core 4/4 profile, not a mandatory dependency of ordinary architecture functions. See [shared refinement](../Tool%20Collaboration%20and%20Optimization%20v1.md).
