@@ -179,3 +179,35 @@ def run_pd_audit(
         "zero_incremental_yield_visible":True,
     })
     return {"status":"RELATIVE_CLOSE","result":result}
+
+
+def minimal_determining_sets(cases, *, rho: Callable, approx: Callable,
+                             representation: Callable):
+    """Return inclusion-minimal coordinate sets determining result class.
+
+    This is a separate fixed-frame operation: unlike MinSens, every
+    determining set must hit every support of an inequivalent-result pair.
+    A collapsed representation admits no determining set; a constant result
+    admits the empty determining set. An absent domain is not admitted.
+    The worst-case output can be exponential in the number of coordinates.
+    Existing PD and PDAudit interfaces are unchanged.
+    """
+    cases = tuple(cases)
+    if not cases:
+        raise ValueError("PD_CASE_DOMAIN_REQUIRED")
+    supports = minimal_sensitive_sets(cases, rho=rho, approx=approx,
+                                      representation=representation)
+    frontier = {frozenset()}
+    for support in supports:
+        if not support:
+            return ()
+        edge = frozenset(support)
+        candidates = {h for h in frontier if h & edge}
+        candidates.update(h | {i} for h in frontier if not h & edge for i in edge)
+        minimal = set()
+        for h in sorted(candidates, key=lambda x: (len(x), tuple(sorted(x)))):
+            if not any(m <= h for m in minimal):
+                minimal.add(h)
+        frontier = minimal
+    return tuple(sorted((tuple(sorted(h)) for h in frontier),
+                        key=lambda x: (len(x), x)))
