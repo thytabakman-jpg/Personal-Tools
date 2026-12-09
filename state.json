@@ -38,7 +38,7 @@
         "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
         "Documentation/Tool Specifications/PD Specification.md": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
-        "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
+        "Documentation/Tool Specifications/Pedagogy Specification.md": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
@@ -131,6 +131,14 @@
         "key": "Tools/show_me_the_math.py",
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
+      },
+      "2590bbcb86f5a9252c1de2a36f65b27e04610c76": {
+        "after": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
+        "before": "f7b0006c3cb2913bad961190407cd3c8518faee7",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
+        "kind": "source_files",
+        "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240"
       },
       "2893542d02fa5b09ad2e437b7e20e49b84b0cadd": {
         "after": "4cd7472d215266dcd1dcc11f79ac102247b9be83",
@@ -551,7 +559,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "ffc526b3f4effd9d0312a81ab43062874997d554",
+    "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -578,9 +586,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "95c5fe0d32b1a4d6ef7ab6de2cc857c9335dc52d967b22bc5000a7a236d05ed3",
-      "run_id": "48394273224",
-      "source_commit": "ffc526b3f4effd9d0312a81ab43062874997d554",
+      "fingerprint": "5c19ad18e31b786620c9d0367bed1301df1b6a785f0a306c9613fd908e657f3a",
+      "run_id": "48394284147",
+      "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240",
       "status": "PASS"
     }
   },
