@@ -380,7 +380,7 @@ class DistinctToolMinimumTests(unittest.TestCase):
         self.assertGreater(len(calls), len(result.successful_tools))
 
     def test_failed_calls_do_not_count_and_budget_does_not_waive_floor(self):
-        result, calls = self._run(('a','b','c','d'), fail=('b',), max_calls=4,
+        result, calls = self._run(('a','b','c','d'), fail=('b',), max_calls=4, budget_reason='intentional failure fixture',
                                   proposed=lambda s,r: ('a','b','c','d')[len(r):])
         self.assertEqual(result.status, 'BUDGET')
         self.assertEqual(result.successful_tools, ('a','c','d'))
@@ -403,3 +403,28 @@ class DistinctToolMinimumTests(unittest.TestCase):
         for invalid in (0, -1, True, 1.5):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 self._run(('a',), min_distinct_tools=invalid)
+
+    def test_four_is_floor_not_ceiling(self):
+        result, calls = self._run(('a','b','c','d','e','f'), verifier=False,
+                                  proposed=lambda s,r: ('a','b','c','d','e','f')[len(r):])
+        self.assertEqual(calls, ['a','b','c','d','e','f'])
+        self.assertEqual((result.status, result.min_distinct_tools, result.max_calls), ('OPEN',4,12))
+
+    def test_accidental_floor_as_budget_rejected_before_execution(self):
+        with self.assertRaisesRegex(ValueError, 'TIGHT_CALL_LIMIT_REQUIRES_REASON'):
+            self._run(('a','b','c','d','e'), max_calls=4)
+
+    def test_explicit_tight_budget_remains_available_and_visible(self):
+        result, calls = self._run(('a','b','c','d','e'), max_calls=4, verifier=False,
+                                  budget_reason='explicitly bounded diagnostic fixture')
+        self.assertEqual((result.status, len(calls), result.max_calls), ('BUDGET',4,4))
+        self.assertEqual(result.budget_reason, 'explicitly bounded diagnostic fixture')
+
+    def test_fifth_tool_can_finish_goal(self):
+        names=('a','b','c','d','e')
+        caps=[Capability(n,'1','distinct check',lambda n=n:n) for n in names]
+        result=run_default('goal',('goal',),discover=lambda s:caps,
+            propose=lambda s,c,r:[Action(n,{}) for n in names[len(r):]],
+            consume=lambda s,r:Delta(proved=(('goal','fifth result'),)) if r.name=='e' else Delta(),
+            verify=lambda s,r:len(r)==5)
+        self.assertEqual((result.status,len(result.receipts)),('COMPLETE_RELATIVE',5))
