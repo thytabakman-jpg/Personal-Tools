@@ -1,6 +1,16 @@
 # Repository Maintenance
 
-Version: 1.1 | Host-side utilities, separate from the portable reasoning runtime.
+Version: 1.2 | Host-side utilities, separate from the portable reasoning runtime.
+
+## Personal Tools Library release publishing
+
+[Decision helper](library_release.py) · [Tests](test_library_release.py)
+
+The pure helper classifies a candidate as REUSE, UPLOAD_ONCE, RECONCILE_ONLY or BLOCKED from a complete Library inventory, exact backing IDs, verified whole-archive SHA-256 values, publisher exclusivity and the attempt state. It never calls Files or mutates the Library.
+
+The ChatGPT host owns the actual listing, materialization, one upload call and readback. The upload action has no idempotency key. After an ambiguous result, reconcile the Library before considering another attempt; never retry merely because a response or readback was unclear. The helper cannot establish a global cross-conversation lock, so an unexcluded concurrent publisher blocks upload.
+
+Run the focused tests with `python -m unittest discover -s Maintenance -p "test_library_release.py" -v`.
 
 ## Persistent native execution
 
