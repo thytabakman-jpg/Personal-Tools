@@ -1,5 +1,10 @@
 # Personal Tools
 
+## Root Cause application extension
+
+[Root Cause Applications v1](Documentation/Root%20Cause%20Applications%20v1.md) describes twelve diagnostic applications and four additive native audits for rival discrimination, recurrence, intervention evidence and mechanism sets. Core strategy guidance now contains 185 opportunities across the portable families. The local portable suite passed 561 tests. Causal assurance and fresh-chat activation remain open.
+
+
 ## Startup and continuity
 
 Use the [tool continuity and terminology protocol](Documentation/Tool%20Continuity.md). The isolated portable startup check verifies the declared release inventory and discovers native operations. Fresh-chat dispatch and semantic qualification remain separate OPEN gates. Repair now exposes a source-grounded load-bearing terminology audit. Preserve the last independently verified archive until the successor is qualified.

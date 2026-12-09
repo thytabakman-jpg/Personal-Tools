@@ -1,5 +1,10 @@
 # Root Cause Specification
 
+## Root Cause application extension
+
+[Root Cause Applications v1](../Root%20Cause%20Applications%20v1.md) defines `audit_rival_discrimination`, `audit_recurrence`, `audit_interventions` and `audit_mechanism_sets`. These additive native operations classify supplied evidence, preserve missing and conflicting observations and never certify causal assurance. The previous diagnostic and population interfaces remain unchanged. See the extension for finite regression and collaboration evidence.
+
+
 Version: 1.9 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents

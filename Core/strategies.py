@@ -63,6 +63,7 @@ structure|Architect|audit_declared_ownership|Locate the appropriate owner for im
 alternatives|Multi-Object|run_multiobject|Expose complementary and conflicting possibilities
 mathematics|Show Me the Math|discover_finite|Quantify gains and tradeoffs
 failure|Root Cause|run_root_cause|Find mechanisms that constrain the current ceiling
+mechanism_interaction|Root Cause|audit_mechanism_sets|Compare declared failing configurations without assuming causality
 implementation|Plan|run_plan|Translate a qualified gain into feasible work
 proof|Verify|verify|Challenge gain and preservation evidence''',
 'Verify': '''purpose|Goal|recover_goal_frame|Recover the claim being verified
@@ -74,6 +75,7 @@ structure|Architect|audit_handoffs|Locate missing coverage and evidence ownershi
 conflict|Reconcile|reconcile_revisions|Compare contradictory witnesses
 mathematics|Show Me the Math|assess|Test formal claims and counterexamples''',
 'Repair': '''failure|Root Cause|run_root_cause|Locate causes rather than symptoms
+intervention|Root Cause|audit_interventions|Separate compensation from declared removal evidence
 purpose|Goal|recover_goal_frame|Freeze the behaviour to preserve
 structure|Architect|audit_declared_ownership|Locate the correct repair boundary
 alternatives|Solve|solve|Compare candidate fixes and protected effects
@@ -128,6 +130,7 @@ structure|Architect|static_source_relationships|Locate reference and ownership b
 relationships|Multi-Object|run_multiobject|Compare cross-object link obligations
 freshness|Currentness|assess_manifest|Check stale reference evidence
 failure|Root Cause|run_root_cause|Identify recurring integrity mechanisms
+recurrence|Root Cause|audit_recurrence|Distinguish repeated failures from missing or stale observations
 repair|Repair|run_repair|Propose narrowly qualified corrections
 proof|Verify|verify|Check admitted coverage and residuals''',
 'Knowledge Web Explorer': '''purpose|Goal|recover_goal_frame|Define knowledge discovery scope
@@ -169,6 +172,7 @@ proof|Verify|verify|Challenge protected meaning and constraints''',
 'Question': '''purpose|Goal|recover_goal_frame|Identify the actual decision or information need
 observations|Observe|observe|Check what is already known
 cost|Show Me the Math|minimax_query|Compare information gain and burden
+rival_probes|Root Cause|audit_rival_discrimination|Identify observations that could distinguish rival explanations
 obligations|Requirements|recover|Distinguish essential from optional information
 retrieval|Search|search|Find evidence before asking the user
 alternatives|Plan|audit_missing_information|Compare retrieval and test alternatives

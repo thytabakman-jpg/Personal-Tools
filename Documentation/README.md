@@ -1,5 +1,10 @@
 # Tool documentation
 
+## Root Cause application extension
+
+[Root Cause Applications v1](Root%20Cause%20Applications%20v1.md) records twelve native demonstrations, four new operations and finite qualification. Root Cause retains diagnostic ownership, not repair execution or intervention authorization.
+
+
 ## Goal application extension
 
 [Goal Applications v1](Goal%20Applications%20v1.md) documents twelve investigated Goal uses, four new independent native audits and finite regression evidence. Goal retains its semantic job and the four-assistant full-analysis policy.

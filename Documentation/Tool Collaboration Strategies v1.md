@@ -1,5 +1,10 @@
 # Tool Collaboration Strategies
 
+## Root Cause application update
+
+Four additional opportunities connect Question, Integrity, Repair and Raise the Ceiling to new Root Cause operations. This extends the 181 suggestions to 185. See [Root Cause Applications v1](Root%20Cause%20Applications%20v1.md). The shared transport and minimum collaboration policy are unchanged.
+
+
 ## Additive Goal application update
 
 The original 177 suggestions are extended to 181 by four Goal audit opportunities for Plan, Verify, Project Manager and Reconcile; see [Goal Applications v1](Goal%20Applications%20v1.md). The transport and relevance policy is unchanged.

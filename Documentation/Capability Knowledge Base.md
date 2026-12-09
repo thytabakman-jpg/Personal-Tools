@@ -1,5 +1,10 @@
 # Capability Knowledge Base
 
+## Root Cause applications
+
+[Root Cause Applications v1](Root%20Cause%20Applications%20v1.md) adds four bounded diagnostic interfaces for rival probes, recurrence, intervention evidence and mechanism interactions. Core strategy guidance contains 185 job-relative opportunities. Semantic hypothesis generation, evidence authenticity and causal assurance remain open.
+
+
 ## Goal application capabilities
 
 [Goal Applications v1](Goal%20Applications%20v1.md) documents twelve bounded native uses and four additive declaration audits. Core strategy guidance now has 181 suggestions, including the four new functions for Plan, Verify, Project Manager and Reconcile. Actual registered binding and host evidence remain essential; autonomous semantic selection remains OPEN.

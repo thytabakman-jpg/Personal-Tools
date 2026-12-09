@@ -160,3 +160,148 @@ def map_mechanism_exposure(*, basis, population, mechanisms, observations):
         for key in candidates:
             result.setdefault(key, {'opportunity':[], 'no_opportunity':[], 'open':[]})[state].append(unit)
     return {'basis':basis,'mechanisms':result,'unmapped':tuple(u for u in ids if not mechanisms.get(u)), 'causality':'OPEN'}
+
+
+def _ids(values, *, empty=False):
+    if isinstance(values, (str, bytes)):
+        raise ValueError('IDENTITY_INVENTORY_REQUIRED')
+    ids = tuple(values)
+    if ((not empty and not ids) or any(type(x) is not str or not x.strip() for x in ids)
+            or len(set(ids)) != len(ids)):
+        raise ValueError('INVALID_IDENTITY_INVENTORY')
+    return ids
+
+
+def _basis(value):
+    if type(value) is not str or not value.strip():
+        raise ValueError('BASIS_REQUIRED')
+    return value
+
+
+def audit_rival_discrimination(*, basis, probes, predictions):
+    """Identify potential discriminating observations, not executed experiments.
+
+    Missing predictions cannot discriminate. Predictions are supplied, not inferred.
+    """
+    from itertools import combinations
+    _basis(basis)
+    probes = _ids(probes)
+    if not isinstance(predictions, Mapping):
+        raise ValueError('PREDICTION_MAPPING_REQUIRED')
+    ids = _ids(predictions)
+    if any(not isinstance(row, Mapping) or set(row) - set(probes) for row in predictions.values()):
+        raise ValueError('INVALID_PROBE_PREDICTIONS')
+    pairs, by_probe = {}, {k: [] for k in probes}
+    for a, b in combinations(ids, 2):
+        left, right = predictions[a], predictions[b]
+        unknown = tuple(k for k in probes if k not in left or k not in right)
+        different = tuple(k for k in probes if k in left and k in right and left[k] != right[k])
+        same = tuple(k for k in probes if k in left and k in right and left[k] == right[k])
+        pairs[(a,b)] = {'different':different, 'same':same, 'unknown':unknown}
+        for k in different:
+            by_probe[k].append((a,b))
+    return {'basis':basis, 'pairs':pairs, 'probe_pairs':{k:tuple(v) for k,v in by_probe.items()},
+            'undiscriminated':tuple(p for p,v in pairs.items() if not v['different']),
+            'status':'COVERED_IN_PREDICTIONS' if pairs and all(v['different'] for v in pairs.values()) else 'OPEN',
+            'causal_assurance':'OPEN'}
+
+
+def audit_recurrence(*, basis, cases, observations):
+    """Preserve recurrence, counterexamples and missing/stale observations by case."""
+    _basis(basis)
+    cases = _ids(cases)
+    if not isinstance(observations, Mapping) or set(observations) - set(cases):
+        raise ValueError('INVALID_CASE_OBSERVATIONS')
+    groups = {k:[] for k in ('recurred','not_recurred','unknown','missing','stale','unlicensed')}
+    for case in cases:
+        if case not in observations:
+            groups['missing'].append(case); continue
+        row = observations[case]
+        if not isinstance(row, Mapping):
+            raise ValueError('INVALID_CASE_OBSERVATION')
+        _basis(row.get('basis')); _basis(row.get('evidence'))
+        outcome = _tristate(row.get('failure')); admitted = _tristate(row.get('admitted'))
+        category = ('stale' if row['basis'] != basis else 'unlicensed' if admitted is not True
+                    else 'unknown' if outcome is None else 'recurred' if outcome else 'not_recurred')
+        groups[category].append(case)
+    return {'basis':basis, **{k:tuple(v) for k,v in groups.items()},
+            'status':'OPEN' if any(groups[k] for k in ('unknown','missing','stale','unlicensed')) else 'CLASSIFIED_RELATIVE',
+            'causal_assurance':'OPEN'}
+
+
+def audit_interventions(*, basis, mechanism, trials, observations):
+    """Separate observed removal/recurrence, compensation and attribution eligibility.
+
+    A matched declared trial is a candidate witness, never causal certification.
+    """
+    _basis(basis); _basis(mechanism)
+    trials = _ids(trials)
+    if not isinstance(observations, Mapping) or set(observations) - set(trials):
+        raise ValueError('INVALID_TRIAL_OBSERVATIONS')
+    results = {}
+    for trial in trials:
+        if trial not in observations:
+            results[trial] = 'MISSING'; continue
+        row = observations[trial]
+        if not isinstance(row, Mapping):
+            raise ValueError('INVALID_TRIAL')
+        for k in ('basis','evidence','mechanism'):
+            _basis(row.get(k))
+        role = row.get('role')
+        if role not in ('REMOVAL','COMPENSATION','OBSERVATION_ONLY'):
+            raise ValueError('INVALID_INTERVENTION_ROLE')
+        before, after, comparable, licensed, isolated = (_tristate(row.get(k)) for k in ('before_failure','after_failure','comparable','licensed','isolated'))
+        if row['basis'] != basis or row['mechanism'] != mechanism:
+            state = 'FRAME_DRIFT'
+        elif licensed is not True or comparable is not True or before is not True or after is None:
+            state = 'OPEN'
+        elif role == 'OBSERVATION_ONLY':
+            state = 'OBSERVATION_ONLY'
+        elif after:
+            state = 'FAILURE_PERSISTED'
+        elif role == 'COMPENSATION':
+            state = 'COMPENSATION_ONLY'
+        elif isolated is not True:
+            state = 'RELIEF_WITH_UNRESOLVED_ATTRIBUTION'
+        else:
+            state = 'DECLARED_REMOVAL_WITNESS'
+        results[trial] = state
+    return {'basis':basis,'mechanism':mechanism,'trials':results,'causal_assurance':'OPEN'}
+
+
+def audit_mechanism_sets(*, basis, mechanisms, configurations):
+    """Classify minimal failing configurations in an admitted finite truth table.
+
+    Absence of a smaller observed failure is not proof of minimality. Full
+    minimality requires every proper subset to have a matched nonfailure witness.
+    No monotonicity, untested configuration, or causal conclusion is assumed.
+    """
+    _basis(basis)
+    ids = _ids(mechanisms)
+    universe = set(ids)
+    states, excluded = {}, []
+    for row in configurations:
+        if not isinstance(row, Mapping):
+            raise ValueError('INVALID_CONFIGURATION')
+        active = frozenset(_ids(row.get('active',()),empty=True))
+        if not active <= universe:
+            raise ValueError('UNKNOWN_MECHANISM')
+        _basis(row.get('basis')); _basis(row.get('evidence'))
+        result = _tristate(row.get('failure')); admitted = _tristate(row.get('admitted'))
+        if row['basis'] != basis or admitted is not True or result is None:
+            excluded.append(tuple(sorted(active))); continue
+        states.setdefault(active,set()).add(result)
+    failing = tuple(k for k,v in states.items() if v == {True})
+    passing = tuple(k for k,v in states.items() if v == {False})
+    conflicts = tuple(k for k,v in states.items() if len(v)>1)
+    minimal = []
+    for active in failing:
+        smaller_failures = tuple(tuple(sorted(k)) for k in failing if k < active)
+        known_passes = sum(k < active for k in passing)
+        expected = (1 << len(active)) - 1
+        state = ('NOT_MINIMAL' if smaller_failures else 'MINIMAL_IN_TABLE' if known_passes == expected else 'OPEN')
+        minimal.append({'active':tuple(sorted(active)), 'status':state, 'smaller_failures':smaller_failures,
+                        'known_nonfailing_subsets':known_passes,'proper_subsets':expected})
+    return {'basis':basis,'failing_sets':tuple(minimal),'conflicts':tuple(tuple(sorted(k)) for k in conflicts),
+            'excluded':tuple(excluded),'status':'CONFLICT' if conflicts else 'CLASSIFIED_RELATIVE' if len(states)==1<<len(ids) else 'OPEN',
+            'causal_assurance':'OPEN'}
