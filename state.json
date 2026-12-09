@@ -21,7 +21,7 @@
         "PLAN-KB-AUTOMATIC-RETRIEVAL": "207040ae93229b277b23fa9175daf159b73934c8",
         "PLAN-KB-HOST-SNAPSHOT-CONSUMPTION": "32d27f39b21a92e8c5cf5e8a45eab3fdea171132"
       },
-      "document_blob": "232c01640faed1a47b6393cde0b2c19829ccae1b",
+      "document_blob": "8eefb846ded2627954efa891add1756f7c8297fa",
       "source_files": {
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "ac641151d39a4d2b3b3f2bcb773798e7755da06c",
@@ -53,7 +53,7 @@
         "Documentation/Tool Specifications/Solve Specification.md": "f4a4feb233f493cb9e6cbfeef6ae55dfda3d472c",
         "Documentation/Tool Specifications/Transfer Specification.md": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
-        "ICC/ICC Specification.md": "f38447745b5b7e837992b44bf54eeb85dfca299e",
+        "ICC/ICC Specification.md": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
         "ICC/icc.py": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
         "Tools/architect.py": "16ab3af86cb41dce0cad23ff65c1d9874db7119f",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
@@ -212,6 +212,14 @@
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
       },
+      "a0c97fad2e4e5fa754c68ce358d0236834831049": {
+        "after": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
+        "before": "f38447745b5b7e837992b44bf54eeb85dfca299e",
+        "disposition": "CHANGED",
+        "key": "ICC/ICC Specification.md",
+        "kind": "source_files",
+        "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb"
+      },
       "a6a9c31c97ac449b59dfb5b4ae134d8c6aeeec69": {
         "after": "7055cf779fccc6eadd5719768bf6206749c795f4",
         "before": "ca104767ad3253b8f19b904cdf4174a0aae1d0d4",
@@ -227,6 +235,14 @@
         "key": "ICC/ICC Specification.md",
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
+      },
+      "b821300ab4124fe83d78f54f65f086e01af952e1": {
+        "after": "8eefb846ded2627954efa891add1756f7c8297fa",
+        "before": "232c01640faed1a47b6393cde0b2c19829ccae1b",
+        "disposition": "CHANGED",
+        "key": "Documentation/Capability Knowledge Base.md",
+        "kind": "document",
+        "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb"
       },
       "ba7a53a420eaecb541b7003026eea0de4b32eb75": {
         "after": "f86e5182aa8890f7911ebaf3fe1a4292afa9dca1",
@@ -311,15 +327,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf",
+    "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "2e5515deb339dd1f25411f65eeaec3c3caab6ac20027ed13676811b4dbeb6afa",
-      "run_id": "48244111357",
-      "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf",
+      "fingerprint": "b5d357b21f60e51e190b02f498bb59a44cf481c87b7bf2bf6ac4a4f09a7e0928",
+      "run_id": "48245274965",
+      "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
       "status": "PASS"
     },
     "project-exporter": {
@@ -338,9 +354,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "b83ca88854d39320381b106edecdf1df201156a5e5d1cd811c87c46051f8d7e9",
-      "run_id": "48244111357",
-      "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf",
+      "fingerprint": "e96fdbf1690b98110598e59d253c4c0df1487c9ada007a894e80ce38d1ec6492",
+      "run_id": "48245274965",
+      "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
       "status": "PASS"
     }
   },
