@@ -108,6 +108,12 @@ def main(argv=None):
             receipt['operations'] = discover_operations(a.root, receipt)
         receipt['fresh_chat'] = 'OPEN'
         receipt['semantic_qualification'] = 'OPEN'
+        receipt['user_intent_routes'] = {
+            'Goal': 'Tools.goal.recover_goal_task',
+            'Plan': 'Tools.plan.run_plan_grounded',
+            'Verify': 'Tools.verify.verify_grounded',
+            'ICC': 'ICC.icc.run_grounded',
+            'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
         print(json.dumps(receipt, indent=2))
         return 0
     except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:

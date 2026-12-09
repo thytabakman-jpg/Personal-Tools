@@ -78,6 +78,10 @@ class GoalRecoveryResult:
     dependency_assessment:GoalDependencyResult|None=None
 
     @property
+    def qualification(self)->str:
+        return "FORMAL_CANDIDATE_RELATIVE"
+
+    @property
     def dependency_status(self)->str:
         return _dependency_summary(self.dependency_assessment, "knowledge_status")
 
@@ -1083,3 +1087,64 @@ def audit_goal_portfolio(*, goal_ids, relations):
     return {'status':'CONFLICT' if conflicts else 'OPEN' if missing or unresolved else 'PAIRWISE_REVIEWED_RELATIVE',
             'missing_pairs':missing,'conflicting_pairs':conflicts,'unresolved_pairs':unresolved,
             'relations':tuple((p,*rows[p]) for p in pairs if p in rows),'joint_sufficiency':'OPEN'}
+
+
+def recover_goal_grounded(sources, reviews, *, mt_receipt=None, configured=False):
+    """User-intent route: source coverage, independent review, and actionable questions."""
+    from Core.semantic import audit
+    from Tools.question import Candidate, select
+    admission = audit(sources, reviews)
+    questions = tuple(g for g in admission['gaps'] if g.route == 'ASK')
+    question = None
+    if admission['next_action'] == 'ASK':
+        candidates = tuple(Candidate(str(i), g.question, (1, 1, 1, 1), (0, 0), (g.reason,)) for i, g in enumerate(questions))
+        selected = select(candidates)['selected']
+        if selected:
+            question = questions[int(selected[0])].question
+    recovery = None
+    if admission['status'] == 'READY_RELATIVE':
+        if len(admission['proposal']) != 4:
+            raise ValueError('GOAL_PROPOSAL_REQUIRES_FOUR_COORDINATES')
+        g = GoalObject(*admission['proposal'])
+        candidate = GoalCandidate('reconciled', g, tuple(v[1] for v in admission['claims'].values() if v[0] == 'CONSTRAINT'),
+                                  (admission['basis'],), True, True, True)
+        recovery = (recover_goal_configured((candidate,), mt_receipt) if configured else recover_goal((candidate,)))
+    return {'status': recovery.status if recovery else 'OPEN', 'recovery': recovery, 'admission': admission,
+            'next_action': admission['next_action'] if recovery is None or recovery.status == 'CLOSED_RELATIVE' else 'REVIEW', 'question': question}
+
+
+def recover_goal_task(sources, *, primary_review, independent_review, retrieve=None,
+                      max_recovery_rounds=2, mt_receipt=None, configured=False):
+    """Host-bound Goal workflow; both reviews receive only the original source snapshot.
+
+    A retrieval callback receives (sources, recoverable_gaps) and returns a new
+    source inventory. It may add sources but cannot silently remove or narrow
+    the original scope. EXHAUSTED must be an honest host retrieval observation.
+    Return ASK for the host to ask the user, never silently substitute an answer.
+    """
+    from Core.semantic import source_basis
+    if (not callable(primary_review) or not callable(independent_review)
+            or primary_review is independent_review or (retrieve is not None and not callable(retrieve))
+            or type(max_recovery_rounds) is not int or max_recovery_rounds < 0):
+        raise ValueError('DISTINCT_REVIEW_CALLBACKS_AND_FINITE_RECOVERY_REQUIRED')
+    sources, attempts, rounds = tuple(sources), [], 0
+    source_basis(sources)
+    while True:
+        result = recover_goal_grounded(sources, (), mt_receipt=mt_receipt, configured=configured)
+        if result['next_action'] not in {'RECOVER', 'ASK'}:
+            reviews = (primary_review(sources), independent_review(sources))
+            result = recover_goal_grounded(sources, reviews, mt_receipt=mt_receipt, configured=configured)
+        if result['next_action'] != 'RECOVER' or retrieve is None or rounds >= max_recovery_rounds:
+            return {**result, 'sources': sources, 'retrieval_attempts': tuple(attempts)}
+        gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
+        new_sources = tuple(retrieve(sources, gaps))
+        old_basis, new_basis = source_basis(sources), source_basis(new_sources)
+        before = {s.id: s.scope for s in sources}
+        after = {s.id: s.scope for s in new_sources}
+        if any(after.get(k) != v for k, v in before.items()):
+            raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
+        attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
+        rounds += 1
+        if old_basis == new_basis:
+            return {**result, 'sources': sources, 'retrieval_attempts': tuple(attempts)}
+        sources = new_sources

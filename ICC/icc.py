@@ -96,6 +96,10 @@ class Result:
     scope_reason: str = ""
 
     @property
+    def qualification(self):
+        return "DECLARED_OBLIGATIONS_RELATIVE"
+
+    @property
     def successful_tools(self):
         return tuple(sorted({(r.tool_id or r.name).strip().casefold()
                              for r in self.receipts if r.executed and not r.error}))
@@ -450,3 +454,38 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
     return _run(goal, required, discover=lambda state: capabilities, propose=propose,
                consume=consume, verify=verify, max_calls=max_calls,
                min_distinct_tools=10, **options)
+
+
+def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, review_action,
+                 review_support, propose, consume, max_calls=20, **options):
+    """Guarded user-intent route. A returned tool is not an achieved outcome.
+
+    observe_outcomes(state, receipts) returns artifact Sources and OutcomeWitnesses.
+    The host must independently inspect real artifacts; reviewer IDs alone do not prove independence.
+    """
+    from Core.semantic import check_goal_binding, verify_outcomes
+    admission = check_goal_binding(goal_result, sources)
+    if goal_result['status'] != 'CLOSED_RELATIVE' or admission['status'] != 'READY_RELATIVE':
+        return {'status': 'OPEN', 'next_action': goal_result['next_action'], 'question': goal_result['question'],
+                'goal': goal_result, 'controller': None, 'verification': None}
+    if not isinstance(producer, str) or not producer.strip() or not callable(observe_outcomes):
+        raise ValueError('OUTCOME_REVIEW_REQUIRED')
+    if set(options) & {'challenge', 'guarded', 'verify', 'basis'}:
+        raise ValueError('GROUNDED_CLOSURE_POLICY_FIXED')
+    required = tuple(k for k, v in admission['claims'].items() if v[0] != 'INSTRUMENT')
+    observations = []
+    def challenge(state, receipts):
+        if set(state.required) != set(required):
+            return CompletionReview('OPEN', 'Goal obligations changed; recover Goal on the revised evidence')
+        artifacts, witnesses = observe_outcomes(state, receipts)
+        result = verify_outcomes(admission, artifacts, witnesses, producer=producer)
+        observations.append(result)
+        missing = tuple(k for k in required if result['states'][k] != ('PASS',))
+        reopened = tuple((k, 'Outcome witness not established') for k in missing if k in dict(state.discharged))
+        return CompletionReview(result['status'], result['artifact_basis'], Delta(reopened=reopened))
+    controller = run_full(repr(admission['proposal']), required, session=session, basis=admission['basis'],
+                          review_support=review_support, propose=propose, consume=consume,
+                          verify=lambda state, receipts: bool(observations) and observations[-1]['status'] == 'PASS_RELATIVE',
+                          challenge=challenge, review_action=review_action, guarded=True, max_calls=max_calls, **options)
+    return {'status': controller.status, 'next_action': 'CONTINUE' if controller.status == 'COMPLETE_RELATIVE' else 'REVIEW',
+            'question': None, 'goal': goal_result, 'controller': controller, 'verification': tuple(observations)}

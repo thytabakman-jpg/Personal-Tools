@@ -160,3 +160,13 @@ def verify_population_change(*, before_basis, after_basis, units, before, after,
         if i in protections and y=='FAIL': failures.append(i)
     status='FAIL' if regressions or failures else 'OPEN' if unresolved else 'GAIN_RELATIVE' if gains else 'NO_GAIN'
     return {'status':status,'gains':gains,'regressions':regressions,'unresolved':unresolved,'protection_failures':failures,'before':a,'after':b}
+
+
+def verify_grounded(goal_result, artifacts, witnesses, *, sources, producer):
+    """Source-bound outcome review, distinct from formal witness aggregation."""
+    from Core.semantic import check_goal_binding, verify_outcomes
+    admission = check_goal_binding(goal_result, sources)
+    result = verify_outcomes(admission, artifacts, witnesses, producer=producer)
+    if goal_result['status'] != 'CLOSED_RELATIVE':
+        result['status'] = 'OPEN'
+    return result
