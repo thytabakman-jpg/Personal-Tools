@@ -139,3 +139,24 @@ def run_root_cause(*, failure, contrast, recurrence, root_criterion,
             "hypothesis_coverage":coverage,
             "contrast_basis":"HOST_VERDICTS_ONLY" if contrast_witnesses is None else "DECLARED_RIVAL_CONTRASTS",
             "contrast_witnesses":audit, "causal_assurance":"OPEN"}
+
+
+def map_mechanism_exposure(*, basis, population, mechanisms, observations):
+    """Map declared possible mechanism exposure; correlation is not causal attribution."""
+    if not isinstance(basis,str) or not basis.strip():
+        raise ValueError('BASIS_REQUIRED')
+    ids = tuple(population)
+    if not ids or len(set(ids)) != len(ids) or set(mechanisms)-set(ids) or set(observations)-set(ids):
+        raise ValueError('INVALID_POPULATION')
+    result = {}
+    for unit in ids:
+        candidates = tuple(mechanisms.get(unit, ()))
+        if isinstance(mechanisms.get(unit),str) or len(set(candidates))!=len(candidates) or any(not isinstance(k,str) or not k.strip() for k in candidates):
+            raise ValueError('INVALID_MECHANISMS')
+        row = observations.get(unit)
+        if row is not None and (not isinstance(row,dict) or row.get('state') not in ('opportunity','no_opportunity','open') or not isinstance(row.get('basis'),str)):
+            raise ValueError('INVALID_OBSERVATION')
+        state = row['state'] if row and row['basis']==basis else 'open'
+        for key in candidates:
+            result.setdefault(key, {'opportunity':[], 'no_opportunity':[], 'open':[]})[state].append(unit)
+    return {'basis':basis,'mechanisms':result,'unmapped':tuple(u for u in ids if not mechanisms.get(u)), 'causality':'OPEN'}
