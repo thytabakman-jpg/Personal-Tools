@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "jobs": [
+    {
+      "id": "project-exporter",
+      "repository": "AI-Conversation-Exporter",
+      "commit": "389f48621e39f73434b39507e20278435e861f73",
+      "operation": "exporter-regression-preflight",
+      "route": "public-standard-read-only"
+    },
+    {
+      "id": "project-paperforge",
+      "repository": "PaperForge",
+      "commit": "491b5465a91a24ae58e4175b5ff7c7ec577a900b",
+      "operation": "paperforge-regression-preflight",
+      "route": "public-standard-read-only"
+    }
+  ]
+}
