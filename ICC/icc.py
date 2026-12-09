@@ -16,6 +16,7 @@ class Capability:
     job: str
     invoke: Callable
     read_only: bool = True
+    tool_id: str | None = None  # canonical family; aliases share this identity
 
 
 @dataclass(frozen=True)
@@ -68,6 +69,7 @@ class Receipt:
     error: str = ""
     admitted_change: bool = False
     evidence_basis: str = ""
+    tool_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -88,6 +90,16 @@ class Result:
     reason: str
     reviews: tuple = ()
     transitions: tuple = ()
+    min_distinct_tools: int = 4
+
+    @property
+    def successful_tools(self):
+        return tuple(sorted({(r.tool_id or r.name).strip().casefold()
+                             for r in self.receipts if r.executed and not r.error}))
+
+    @property
+    def tool_shortfall(self):
+        return max(0, self.min_distinct_tools - len(self.successful_tools))
 
 
 def _text(x):
@@ -149,7 +161,7 @@ def _advance(state, delta, admit_obligation=None):
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
-        evidence_basis=None):
+        evidence_basis=None, min_distinct_tools=4):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -161,12 +173,18 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
     evidence_basis(state, capability, action, receipts) -> nonblank basis ID;
     optional host-admitted relevant evidence identity, not an attempt counter.
     Outcome snapshots must support independent deepcopy; callbacks receive copies.
+    At least four distinct successful tool families are required by default.
+    The host declares canonical tool_id for aliases and proposes further relevant
+    actions even after goal obligations are discharged. A deliberately smaller
+    scoped run must explicitly configure its floor; never lower it silently.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
     if (not _text(goal) or not required or not all(_text(x) for x in required)
             or len(set(required)) != len(required) or type(max_calls) is not int or max_calls < 0):
         raise ValueError("GOAL_UNIQUE_OBLIGATIONS_AND_BUDGET_REQUIRED")
+    if type(min_distinct_tools) is not int or min_distinct_tools < 1:
+        raise ValueError("POSITIVE_DISTINCT_TOOL_MINIMUM_REQUIRED")
     if admit_obligation is not None and not callable(admit_obligation):
         raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
     if challenge is not None and not callable(challenge):
@@ -184,7 +202,17 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
 
     def result(status, reason):
         return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
-                      tuple(transitions))
+                      tuple(transitions), min_distinct_tools)
+
+    def successful_tools():
+        return {(r.tool_id or r.name).strip().casefold()
+                for r in receipts if r.executed and not r.error}
+
+    def shortfall_reason(reason):
+        count = len(successful_tools())
+        if count < min_distinct_tools:
+            return f"{reason}; distinct successful tools {count}/{min_distinct_tools}"
+        return reason
 
     while True:
         try:
@@ -202,15 +230,16 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                 if changed:
                     transitions.append(Transition("REVIEW", len(reviews)-1, state, review.delta, new_state))
                 state = new_state
-            if (not state.remaining and not changed
+            if (not state.remaining and not changed and len(successful_tools()) >= min_distinct_tools
                     and (review is None or review.status == "PASS_RELATIVE")
                     and verify(state, receipt_view()) is True):
                 return result("COMPLETE_RELATIVE", "All declared obligations and host verification satisfied")
             if len(receipts) >= max_calls:
-                return result("BUDGET", "Call limit reached; closure not established")
+                return result("BUDGET", shortfall_reason("Call limit reached; closure not established"))
             capabilities = tuple(discover(state))
             if any(not isinstance(c, Capability) or not all(_text(x) for x in (c.name, c.version, c.job))
-                   or not callable(c.invoke) or type(c.read_only) is not bool for c in capabilities):
+                   or not callable(c.invoke) or type(c.read_only) is not bool
+                   or (c.tool_id is not None and not _text(c.tool_id)) for c in capabilities):
                 raise ValueError("INVALID_CAPABILITY")
             registry = {c.name: c for c in capabilities}
             if len(registry) != len(capabilities):
@@ -245,19 +274,20 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
             if selected is None:
                 if review is not None and not changed and review.status in {"BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}:
                     return result(review.status, review.evidence)
-                return result("OPEN", "No new admitted action proposed; closure not established")
+                return result("OPEN", shortfall_reason("No new admitted action proposed; closure not established"))
             cap, args, key, basis = selected
             seen.add(key)
+            tool_id = cap.tool_id or cap.name
             try:
                 outcome = cap.invoke(**json.loads(args))
             except Exception as exc:
-                receipt = Receipt(cap.name, cap.version, args, True, error=type(exc).__name__ + ": " + str(exc), evidence_basis=basis)
+                receipt = Receipt(cap.name, cap.version, args, True, error=type(exc).__name__ + ": " + str(exc), evidence_basis=basis, tool_id=tool_id)
             else:
                 try:
-                    receipt = Receipt(cap.name, cap.version, args, True, deepcopy(outcome), evidence_basis=basis)
+                    receipt = Receipt(cap.name, cap.version, args, True, deepcopy(outcome), evidence_basis=basis, tool_id=tool_id)
                 except Exception as exc:
                     receipts.append(Receipt(cap.name, cap.version, args, True,
-                        error="OUTCOME_SNAPSHOT_FAILED: " + type(exc).__name__ + ": " + str(exc), evidence_basis=basis))
+                        error="OUTCOME_SNAPSHOT_FAILED: " + type(exc).__name__ + ": " + str(exc), evidence_basis=basis, tool_id=tool_id))
                     return result("BLOCKED", "Executed outcome could not be preserved")
             receipts.append(receipt)
             if not receipt.error:

@@ -156,7 +156,7 @@ class CollaborationRegressionTests(unittest.TestCase):
         frame = dict(goal='one main', required=('cleanup',), discover=lambda s: caps,
                      propose=lambda s,c,r: [Action(n, {}) for n in ('plan', 'execute')] if s.remaining else [],
                      consume=lambda s,r: Delta(proved=(('cleanup', 'receipt'),)),
-                     verify=lambda s,r: True, guarded=True, review_action=review)
+                     verify=lambda s,r: True, guarded=True, review_action=review, min_distinct_tools=1)
         with self.assertRaises(ValueError): run(**frame)
         result = run(**frame, challenge=lambda s,r: CompletionReview('OPEN', 'outcome not checked'))
         self.assertEqual(result.status, 'OPEN')

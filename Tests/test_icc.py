@@ -1,5 +1,9 @@
 import unittest
-from ICC.icc import Action, Capability, Delta, run
+from ICC.icc import Action, Capability, Delta, run as run_default
+from functools import partial
+
+# Historical controller invariants use explicitly narrow fixture scopes.
+run = partial(run_default, min_distinct_tools=1)
 from Tools.architect import cyclic_components
 from Tools.name import NameCandidate, select_name
 
@@ -337,3 +341,65 @@ class EvidenceReentryTests(unittest.TestCase):
         self.assertEqual(r.status,'BLOCKED')
         self.assertTrue(r.receipts[0].executed)
         self.assertIn('OUTCOME_SNAPSHOT_FAILED',r.receipts[0].error)
+
+
+class DistinctToolMinimumTests(unittest.TestCase):
+    def _run(self, names, *, max_calls=12, tool_ids=None, fail=(), verifier=True,
+             proposed=None, **kwargs):
+        invoked = []
+        def invoke(name):
+            invoked.append(name)
+            if name in fail:
+                raise RuntimeError('failed tool')
+            return name
+        caps = [Capability(n, '1', 'relevant independent check',
+                           lambda n=n: invoke(n), tool_id=(tool_ids or {}).get(n)) for n in names]
+        def consume(state, receipt):
+            return Delta(proved=(('goal', receipt.outcome),)) if state.remaining else Delta()
+        result = run_default('goal', ('goal',), discover=lambda s: caps,
+                             propose=lambda s,c,r: [Action(n, {}) for n in
+                                                      (names if proposed is None else proposed(s,r))],
+                             consume=consume, verify=lambda s,r: verifier,
+                             max_calls=max_calls, **kwargs)
+        return result, invoked
+
+    def test_default_four_continues_after_goal_obligations_discharged(self):
+        result, calls = self._run(('a', 'b', 'c', 'd', 'e'),
+                                  proposed=lambda s,r: ('a','b','c','d','e')[len(r):])
+        self.assertEqual(result.status, 'COMPLETE_RELATIVE')
+        self.assertEqual(calls, ['a','b','c','d'])
+        self.assertEqual(result.successful_tools, ('a','b','c','d'))
+        self.assertEqual(result.tool_shortfall, 0)
+
+    def test_repeats_and_aliases_do_not_count_twice(self):
+        result, calls = self._run(('a','alias','b','c'), tool_ids={'a':'Goal','alias':' goal '})
+        self.assertEqual(result.status, 'OPEN')
+        self.assertEqual(result.successful_tools, ('b','c','goal'))
+        self.assertEqual(result.tool_shortfall, 1)
+        self.assertIn('3/4', result.reason)
+        self.assertGreater(len(calls), len(result.successful_tools))
+
+    def test_failed_calls_do_not_count_and_budget_does_not_waive_floor(self):
+        result, calls = self._run(('a','b','c','d'), fail=('b',), max_calls=4,
+                                  proposed=lambda s,r: ('a','b','c','d')[len(r):])
+        self.assertEqual(result.status, 'BUDGET')
+        self.assertEqual(result.successful_tools, ('a','c','d'))
+        self.assertEqual(result.tool_shortfall, 1)
+        self.assertIn('3/4', result.reason)
+
+    def test_four_does_not_replace_verification(self):
+        result, calls = self._run(('a','b','c','d'), verifier=False,
+                                  proposed=lambda s,r: ('a','b','c','d')[len(r):])
+        self.assertEqual(result.status, 'OPEN')
+        self.assertEqual(result.tool_shortfall, 0)
+
+    def test_explicit_higher_floor_and_small_scope_visible(self):
+        result, _ = self._run(('a','b','c','d','e'), min_distinct_tools=5,
+                              proposed=lambda s,r: ('a','b','c','d','e')[len(r):])
+        self.assertEqual((result.status,result.min_distinct_tools,len(result.successful_tools)),
+                         ('COMPLETE_RELATIVE',5,5))
+        result, _ = self._run(('a',), min_distinct_tools=1)
+        self.assertEqual((result.status,result.min_distinct_tools), ('COMPLETE_RELATIVE',1))
+        for invalid in (0, -1, True, 1.5):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self._run(('a',), min_distinct_tools=invalid)

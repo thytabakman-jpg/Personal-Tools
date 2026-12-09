@@ -19,5 +19,5 @@ class TestNavigationIntegration(unittest.TestCase):
             if receipt.name=='candidate' and receipt.outcome['status']=='CANDIDATE_PASS_RELATIVE' and receipt.outcome['edits']=={'a.md':'[home](README.md)'}: return Delta(proved=(('repair','exact candidate and rescan'),))
             if receipt.name=='verify' and receipt.outcome['status']=='PASS_RELATIVE': return Delta(proved=(('closure','relative witness conjunction'),))
             return Delta()
-        result=run('audit candidate then verify',['diagnosis','repair','closure'],discover=lambda _:cap,propose=propose,consume=consume,verify=lambda s,r:len(r)==3 and r[1].outcome['after']['status']=='PASS_RELATIVE' and src['a.md']=='[home](old.md)')
+        result=run('audit candidate then verify',['diagnosis','repair','closure'],discover=lambda _:cap,propose=propose,consume=consume,min_distinct_tools=3,verify=lambda s,r:len(r)==3 and r[1].outcome['after']['status']=='PASS_RELATIVE' and src['a.md']=='[home](old.md)')
         self.assertEqual(result.status,'COMPLETE_RELATIVE'); self.assertEqual([x.name for x in result.receipts],['audit','candidate','verify'])
