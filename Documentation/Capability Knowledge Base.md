@@ -1,5 +1,10 @@
 # Capability Knowledge Base
 
+## Job-relative strategy guidance
+
+The [strategy map](Tool%20Collaboration%20Strategies%20v1.md) is guidance for 25 portable specialist families and 177 suggested applications, not a claim of runtime availability. `Core.strategies.strategy_application` filters against actual registered applications and allows novel task-relative hints. Finite native transport tests cover every portable specialist; semantic discovery, real-world effectiveness and fresh-chat activation remain OPEN.
+
+
 ## Current full collaboration policy
 
 [Version 2](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier budget defaults. `run_full` enforces ten primary specialist families, each using four admitted distinct other families. Shared session ceiling defaults to 100 registered invocations; direct ICC attempt ceiling 20. Native regression evidence 517 tests, finite 50-call fixture. Host semantic adapters and fresh-chat availability remain OPEN.

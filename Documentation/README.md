@@ -1,5 +1,10 @@
 # Tool documentation
 
+## Individualized collaboration strategies
+
+[Tool Collaboration Strategies v1](Tool%20Collaboration%20Strategies%20v1.md) introduces the result-sensitive guidance map and host adapter in `Core/strategies.py`, with finite tests covering all 25 portable specialist families and a ten-primary ICC campaign. Each tool keeps its original semantic job.
+
+
 ## Current full collaboration policy
 
 [Version 2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier 4/4 and 4/10 profiles. Full specialist analyses require four distinct admitted other-family assistants; normal ICC requires ten full primaries. Native fixture: 50 registered calls, 517 regression tests passed. Scoped operations remain independent.

@@ -1,5 +1,10 @@
 # ICC Specification
 
+## Individualized primary collaboration
+
+Full specialist bindings may use `Core.strategies.strategy_application` with result-sensitive host-identified needs and real admitted applications. [Tool Collaboration Strategies v1](../Documentation/Tool%20Collaboration%20Strategies%20v1.md) documents the guidance and finite qualification. The existing ten-primary, four-other-family policy and shared budget remain unchanged; transport is not proof of substantive success.
+
+
 ## Current full ICC policy (superseding earlier defaults)
 
 `run_full` is the normal full collaborative controller. Require ten distinct successful full primary families, each with four distinct admitted other-family supporting calls. Default direct attempt ceiling 20; shared session default 100. Minimal campaign 50 registered calls. `run` remains explicitly scoped; raw floor ten or more needs `scope_reason` to distinguish native-only work. Scoped lower floors remain explicit bounded uses. A narrow call cannot certify full collaboration. `run_adaptive_plan` retains its separate phase budget. [Full policy and evidence](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md).

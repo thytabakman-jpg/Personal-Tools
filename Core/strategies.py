@@ -1,0 +1,267 @@
+"""Job-relative collaboration guidance, not a capability registry or a fixed workflow.
+
+The host identifies evidenced needs after each result and binds a real application
+with its admitted arguments. Core only filters/ranks opportunities and transports
+actual calls. Tool-specific judgments and evidence remain with their owners.
+"""
+from dataclasses import dataclass, replace
+from copy import deepcopy
+import json
+from Core.collaboration import Application, SupportRequest
+
+
+@dataclass(frozen=True)
+class Opportunity:
+    need: str
+    family: str
+    operation: str
+    contribution: str
+
+
+# Each entry is a distinct question the owner can ask a specialist. Operations
+# are documented suggestions, not inferred availability or mandatory imports.
+_DATA = {
+'Architect': '''purpose|Goal|recover_goal_frame|Recover the frozen job and protected scope
+ownership|Requirements|recover|Distinguish actual obligations from preferences
+relationships|Multi-Object|run_multiobject|Compare cross-unit references and interactions
+complexity|Show Me the Math|load_bearing_closure|Analyze graph and algorithm complexity
+failure|Root Cause|run_root_cause|Distinguish structural symptom from causal mechanism
+successors|Raise the Ceiling|run_raise_the_ceiling|Compare preserving architectural alternatives
+preservation|Verify|verify_hierarchy|Check independent structural preservation witnesses''',
+'Goal': '''authority|Requirements|recover|Recover attributed demands and exclusions
+observations|Observe|observe|Collect evidence of the actual state
+relationships|Multi-Object|run_multiobject|Compare competing goals and dependencies
+structure|Architect|audit_declared_ownership|Map goal ownership and supporting jobs
+progress|Verify|verify_completion|Distinguish outcome evidence from activity
+ambiguity|Question|select|Identify worthwhile unresolved intent questions
+alternatives|Raise the Ceiling|run_raise_the_ceiling|Compare goal-preserving improvements''',
+'Plan': '''purpose|Goal|recover_goal_frame|Recover intended outcomes and constraints
+structure|Architect|declared_dependency_predecessors|Identify dependency order and ownership
+cost|Show Me the Math|discover_finite|Model resource and scheduling tradeoffs
+availability|Currentness|assess_manifest|Check relevant route evidence freshness
+alternatives|Multi-Object|run_multiobject|Compare routes and cross-plan conflicts
+execution|Project Manager|frontier|Identify actionable work and blockers
+coverage|Verify|verify_completion|Challenge completion criteria and residuals
+improvement|Raise the Ceiling|run_raise_the_ceiling|Compare feasible preserving plans''',
+'Multi-Object': '''purpose|Goal|recover_goal_frame|Clarify shared and distinct jobs
+structure|Architect|static_source_relationships|Extract structural references
+mathematics|Show Me the Math|discover_finite|Find higher-order mathematical relations
+observations|Observe|observe|Capture independently attributed object properties
+conflict|Reconcile|reconcile_revisions|Preserve incompatible coordinate assertions
+coverage|Verify|verify|Challenge relation witnesses and completeness
+improvement|Raise the Ceiling|run_raise_the_ceiling|Compare informative projections''',
+'Show Me the Math': '''purpose|Goal|recover_goal_frame|Identify the mathematical job and protections
+structure|Architect|static_source_relationships|Locate load-bearing code and dependencies
+relations|Multi-Object|analyze_projection_hierarchy|Identify irreducible higher-order relations
+observations|Observe|observe|Capture benchmark and counterexample inputs
+alternatives|Raise the Ceiling|run_raise_the_ceiling|Compare equivalent computational representations
+repair|Repair|run_repair|Construct bounded implementation candidates
+proof|Verify|verify|Check independent equivalence witnesses''',
+'Raise the Ceiling': '''purpose|Goal|recover_goal_frame|Freeze the actual improvement objective
+structure|Architect|audit_declared_ownership|Locate the appropriate owner for improvements
+alternatives|Multi-Object|run_multiobject|Expose complementary and conflicting possibilities
+mathematics|Show Me the Math|discover_finite|Quantify gains and tradeoffs
+failure|Root Cause|run_root_cause|Find mechanisms that constrain the current ceiling
+implementation|Plan|run_plan|Translate a qualified gain into feasible work
+proof|Verify|verify|Challenge gain and preservation evidence''',
+'Verify': '''purpose|Goal|recover_goal_frame|Recover the claim being verified
+obligations|Requirements|recover|Identify actual acceptance obligations
+freshness|Currentness|assess_manifest|Check evidence basis and staleness
+observations|Observe|observe|Collect independent outcome evidence
+structure|Architect|audit_handoffs|Locate missing coverage and evidence ownership
+conflict|Reconcile|reconcile_revisions|Compare contradictory witnesses
+mathematics|Show Me the Math|assess|Test formal claims and counterexamples''',
+'Repair': '''failure|Root Cause|run_root_cause|Locate causes rather than symptoms
+purpose|Goal|recover_goal_frame|Freeze the behaviour to preserve
+structure|Architect|audit_declared_ownership|Locate the correct repair boundary
+alternatives|Solve|solve|Compare candidate fixes and protected effects
+mathematics|Show Me the Math|discover_finite|Test equivalent simpler implementations
+freshness|Currentness|assess_manifest|Prevent repair against stale source
+proof|Verify|verify_population_change|Check repairs and regressions''',
+'Root Cause': '''purpose|Goal|recover_goal_frame|Clarify the actual failure and intended outcome
+observations|Observe|observe|Collect baseline and contrasting evidence
+relationships|Multi-Object|run_multiobject|Compare cases, symptoms and interacting factors
+structure|Architect|declared_dependency_predecessors|Locate propagation pathways
+mathematics|Show Me the Math|discover_finite|Test explanatory predictions
+conflict|Reconcile|reconcile_revisions|Retain competing explanations
+proof|Verify|verify|Challenge causal and recurrence witnesses''',
+'Pedagogy': '''purpose|Goal|recover_goal_frame|Clarify learner outcomes and context
+observations|Observe|observe|Gather learner and interaction evidence
+structure|Architect|audit_hierarchy|Organize concepts and prerequisite progression
+relationships|Multi-Object|run_multiobject|Compare explanations and misconceptions
+mathematics|Show Me the Math|assess_render_trace|Check quantitative or visual accuracy
+language|Prose|assess_voice|Improve reader-facing clarity
+improvement|Raise the Ceiling|run_raise_the_ceiling|Compare teaching alternatives
+proof|Verify|verify_population_change|Check learning-oriented preservation evidence''',
+'Currentness': '''observations|Observe|observe|Capture dated state and version evidence
+relationships|Multi-Object|run_multiobject|Compare live, canonical and portable artifacts
+structure|Architect|declared_dependency_predecessors|Find downstream staleness propagation
+conflict|Reconcile|reconcile_revisions|Compare concurrent revisions
+integrity|Integrity|run_integrity|Check missing or orphaned evidence
+proof|Verify|verify|Confirm source identity and coverage
+execution|Plan|run_plan|Choose bounded refresh and recovery work''',
+'Requirements': '''purpose|Goal|recover_goal_frame|Distinguish outcomes from constraints
+ambiguity|Question|select|Resolve material uncertainty
+observations|Observe|observe|Collect attributed statements
+conflict|Reconcile|reconcile_revisions|Retain incompatible requirements
+structure|Architect|audit_declared_ownership|Assign responsibility without changing authority
+relationships|Multi-Object|run_multiobject|Compare constraints across objects
+proof|Verify|verify|Check inventory coverage''',
+'Observe': '''purpose|Goal|recover_goal_frame|Choose the observation target
+ambiguity|Question|select|Select informative observations
+freshness|Currentness|assess_manifest|Check basis and provenance
+relationships|Multi-Object|run_multiobject|Compare observation perspectives
+conflict|Reconcile|reconcile_revisions|Preserve disagreement rather than overwrite it
+mathematics|Show Me the Math|minimax_query|Choose informative quantitative probes
+proof|Verify|verify|Check observation coverage and independence''',
+'Consolidate': '''purpose|Goal|recover_goal_frame|Recover the distinct jobs to preserve
+relationships|Multi-Object|run_multiobject|Compare duplicates and unique content
+structure|Architect|audit_declared_ownership|Choose the canonical owner
+freshness|Currentness|assess_manifest|Reconcile current versions before consolidation
+integrity|Integrity|run_integrity|Find orphaned content and missing links
+conflict|Reconcile|reconcile_revisions|Preserve substantive disagreements
+proof|Verify|verify|Check exact content and provenance retention''',
+'Integrity': '''purpose|Goal|recover_goal_frame|Establish the object and integrity scope
+structure|Architect|static_source_relationships|Locate reference and ownership boundaries
+relationships|Multi-Object|run_multiobject|Compare cross-object link obligations
+freshness|Currentness|assess_manifest|Check stale reference evidence
+failure|Root Cause|run_root_cause|Identify recurring integrity mechanisms
+repair|Repair|run_repair|Propose narrowly qualified corrections
+proof|Verify|verify|Check admitted coverage and residuals''',
+'Knowledge Web Explorer': '''purpose|Goal|recover_goal_frame|Define knowledge discovery scope
+retrieval|Search|search|Find relevant declared corpus evidence
+structure|Architect|static_source_relationships|Extract links and dependency structure
+relationships|Multi-Object|run_multiobject|Compare semantic nodes and reference patterns
+integrity|Integrity|run_integrity|Identify missing targets and orphaned nodes
+freshness|Currentness|assess_manifest|Check stale graph inputs
+proof|Verify|verify|Validate navigation evidence''',
+'Local AI': '''purpose|Goal|recover_goal_frame|Recover workload and success criteria
+availability|Currentness|assess_manifest|Check local model and host qualification
+cost|Show Me the Math|discover_finite|Compare resource and latency measurements
+structure|Architect|audit_route_complexity|Separate host, model and orchestration responsibilities
+alternatives|Plan|assess_route_fit|Compare qualified execution routes
+observations|Observe|observe_execution|Capture actual execution evidence
+proof|Verify|verify|Check capability and output qualification''',
+'Name': '''purpose|Goal|recover_goal_frame|Recover governing identity and purpose
+relationships|Multi-Object|run_multiobject|Compare identities and naming collisions
+structure|Architect|audit_hierarchy|Check hierarchy and placement meaning
+language|Prose|assess|Check clarity and conventions
+obligations|Requirements|recover|Recover user naming constraints
+freshness|Currentness|assess_manifest|Check occupied-name inventory basis
+proof|Verify|verify|Check collision and identity witnesses''',
+'Project Manager': '''purpose|Goal|audit_goal_progress|Distinguish outcome progress from task activity
+structure|Architect|declared_dependency_predecessors|Identify dependency and ownership issues
+execution|Plan|dependency_phases|Compute actionable work groups
+freshness|Currentness|assess_manifest|Detect stale completion evidence
+failure|Root Cause|run_root_cause|Investigate recurring blockage
+conflict|Reconcile|reconcile_revisions|Compare conflicting work states
+proof|Verify|verify_completion|Challenge claimed completion''',
+'Prose': '''purpose|Goal|recover_goal_frame|Clarify communicative objective and audience
+obligations|Requirements|recover|Recover tone and format preferences
+structure|Architect|audit_hierarchy|Check organization and argument sequence
+learning|Pedagogy|review_dimensions|Examine reader comprehension and cognitive load
+relationships|Multi-Object|run_multiobject|Compare passages and terminology
+freshness|Currentness|assess_manifest|Check cited source version
+proof|Verify|verify|Challenge protected meaning and constraints''',
+'Question': '''purpose|Goal|recover_goal_frame|Identify the actual decision or information need
+observations|Observe|observe|Check what is already known
+cost|Show Me the Math|minimax_query|Compare information gain and burden
+obligations|Requirements|recover|Distinguish essential from optional information
+retrieval|Search|search|Find evidence before asking the user
+alternatives|Plan|audit_missing_information|Compare retrieval and test alternatives
+proof|Verify|verify|Check whether uncertainty is material''',
+'Reconcile': '''purpose|Goal|recover_goal_frame|Identify common reconciliation scope
+freshness|Currentness|assess_manifest|Determine currentness of competing revisions
+relationships|Multi-Object|run_multiobject|Compare assertions across objects
+structure|Architect|audit_declared_ownership|Identify authoritative responsibility
+observations|Observe|observe|Capture independent evidence
+integrity|Integrity|run_integrity|Check missing coordinates and references
+proof|Verify|verify|Validate accepted reconciliation witnesses''',
+'Search': '''purpose|Goal|recover_goal_frame|Clarify information need and corpus
+ambiguity|Question|select|Refine uncertain query dimensions
+freshness|Currentness|assess_manifest|Check corpus basis
+relationships|Multi-Object|run_multiobject|Compare findings and coverage gaps
+structure|Knowledge Web Explorer|closure|Follow relevant reference chains
+observations|Observe|observe|Record evidence and missing sources
+proof|Verify|verify|Check retrieval scope without claiming truth''',
+'Solve': '''purpose|Goal|recover_goal_frame|Freeze problem and success conditions
+failure|Root Cause|run_root_cause|Identify mechanisms of failure
+alternatives|Plan|evaluate_frontier|Compare feasible solution routes
+mathematics|Show Me the Math|discover_finite|Find simpler equivalent solutions
+structure|Architect|audit_declared_ownership|Locate change responsibility
+improvement|Raise the Ceiling|run_raise_the_ceiling|Compare improvements beyond baseline
+proof|Verify|verify|Check actual effects and protections''',
+'Transfer': '''purpose|Goal|recover_goal_frame|Recover target-relative purpose
+relationships|Multi-Object|run_multiobject|Compare source and target applicability
+structure|Architect|audit_declared_ownership|Locate correct target owner
+freshness|Currentness|assess_manifest|Verify version and provenance
+integrity|Integrity|run_integrity|Check reference continuity
+conflict|Reconcile|reconcile_revisions|Detect already-covered and incompatible content
+proof|Verify|verify|Check transfer preservation and evidence''',
+}
+
+STRATEGIES = {family: tuple(Opportunity(*line.split('|')) for line in body.splitlines())
+              for family, body in _DATA.items()}
+
+
+def opportunities(owner, needs, available, *, used_families=(), additional=()):
+    """Rank applicable hints by stated need order and fresh assisting family.
+
+    `available` is the session's actual application inventory. No capability is
+    inferred from a hint, and no missing/irrelevant helper is forced to run.
+    `additional` allows task-specific novel applications beyond the catalogue.
+    """
+    if owner not in STRATEGIES or isinstance(needs, str):
+        raise ValueError('UNKNOWN_OWNER_OR_NEEDS')
+    needs = tuple(dict.fromkeys(needs))
+    if any(not isinstance(n, str) or not n.strip() for n in needs):
+        raise ValueError('INVALID_NEED')
+    fresh = {f.strip().casefold() for f in used_families}
+    exposed = {row[1].strip().casefold() for row in available}
+    hints = STRATEGIES[owner] + tuple(additional)
+    if any(type(h) is not Opportunity or not all(isinstance(v,str) and v.strip() for v in (h.need,h.family,h.operation,h.contribution)) for h in hints):
+        raise ValueError('INVALID_OPPORTUNITY')
+    rank = {n:i for i,n in enumerate(needs)}
+    eligible = tuple(dict.fromkeys(h for h in hints if h.need in rank and h.family.strip().casefold() in exposed and h.family.strip().casefold()!=owner.strip().casefold()))
+    return tuple(sorted(eligible, key=lambda h:(h.family.strip().casefold() in fresh,rank[h.need])))
+
+
+def strategy_application(application, *, identify_needs, bind, integrate, review_support, additional=()):
+    """Full-analysis adapter; the host owns need discovery, binding and integration.
+
+    identify_needs(primary, receipts) -> ordered evidenced need labels.
+    bind(hint, primary, receipts, available) -> SupportRequest or None. The
+    actual application family must match the hint. A host may admit novel hints.
+    integrate(primary, receipts) -> owner's result, including unresolved gaps.
+    review_support is used for nested full calls. The outer invoke_full owns
+    admission; returned families only influence ordering, never credit.
+    """
+    if type(application) is not Application or application.tool_id not in STRATEGIES or not all(callable(x) for x in (identify_needs,bind,integrate,review_support)):
+        raise ValueError('INVALID_STRATEGY_ADAPTER')
+    extra=tuple(additional)
+    def invoke(session, **arguments):
+        primary=application.invoke(session, **arguments)
+        receipts=[]; seen=set(); returned=set()
+        while session.remaining:
+            available=session.applications()
+            needs=identify_needs(deepcopy(primary),deepcopy(tuple(receipts)))
+            hints=opportunities(application.tool_id,needs,available,used_families=returned,additional=extra)
+            selected=None
+            families={row[0]:row[1].strip().casefold() for row in available}
+            full_ids={row[0] for row in session.applications(full_only=True)}
+            for hint in hints:
+                req=bind(hint,deepcopy(primary),deepcopy(tuple(receipts)),available)
+                if req is None: continue
+                if type(req) is not SupportRequest or type(req.full) is not bool or families.get(req.application_id)!=hint.family.strip().casefold() or (req.full and req.application_id not in full_ids):
+                    raise ValueError('UNADMITTED_STRATEGY_BINDING')
+                key=(req.application_id,req.basis,json.dumps(req.arguments,sort_keys=True,allow_nan=False))
+                if key in seen: continue
+                seen.add(key); selected=req; break
+            if selected is None: break
+            kwargs=dict(basis=selected.basis,purpose=selected.purpose,arguments=selected.arguments)
+            r=(session.invoke_full(selected.application_id,review_support=review_support,**kwargs) if selected.full else session.invoke(selected.application_id,**kwargs))
+            receipts.append(r)
+            if r.status=='RETURNED':
+                returned.add(r.tool_id)
+        return integrate(deepcopy(primary),deepcopy(tuple(receipts)))
+    return replace(application,invoke=invoke,full_analysis=True)

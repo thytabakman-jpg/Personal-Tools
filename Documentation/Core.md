@@ -1,5 +1,10 @@
 # Core
 
+## Job-relative collaboration guidance
+
+[Tool Collaboration Strategies v1](Tool%20Collaboration%20Strategies%20v1.md) provides a reusable result-sensitive selection adapter and 177 individualized opportunities. It filters against the existing session, not a parallel capability registry. Host-owned need identification, admitted bindings and substantive review remain essential. Native tool-specific semantics are unchanged.
+
+
 ## Current full specialist collaboration
 
 [Version 2](Tool%20Collaboration%20and%20Optimization%20v2.md) generalizes the four-other-family full-analysis gate to every registered specialist. `collaborative_application` supplies result-sensitive assistance selection and integration; the trusted host owns semantic choice and review. `invoke_full` retains partial outcomes and admitted support IDs; `invoke` is the scoped, finite operation. The session owns the shared 100-call default. Prior optional 4/4 profiles are historical.
