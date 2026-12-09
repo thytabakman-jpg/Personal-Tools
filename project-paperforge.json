@@ -5,7 +5,7 @@
       "test:run entry point",
       "required test-source retrieval"
     ],
-    "elapsed_seconds": 0.352,
+    "elapsed_seconds": 0.19,
     "scope": "Static preflight only; project tests not executed.",
     "source_sha256": {
       "package.json": "e3eb890eeebc6125563327f316ef8fce66a6aa2825707b532284ea62ca7770bb",
@@ -20,11 +20,11 @@
       "route": "public-standard-read-only"
     }
   },
-  "fingerprint": "082608d3a2b61d6233e3abb09e760fb6e2a3b705ca76a3cd352b0388ea924a7d",
+  "fingerprint": "1afa6550f8c13e03bf5cf42b76185e95539a2cfff5915425613cd9f01262e80b",
   "job": "project-paperforge",
   "python": "3.12.16",
-  "run_id": "48219200831",
-  "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+  "run_id": "48220512138",
+  "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
   "status": "PASS",
   "target": {
     "commit": "491b5465a91a24ae58e4175b5ff7c7ec577a900b",

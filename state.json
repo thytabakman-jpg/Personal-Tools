@@ -2,32 +2,77 @@
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "6d2df8cfcb77fb5c1dd27b0d4955c42169ed73375c1181f15ec6a800aaaebc62",
-      "run_id": "48219200831",
-      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "fingerprint": "18ca1b8236e0806d00974f709c4cc3d0dd1be4097df9f8a1103cf7686169f4b7",
+      "run_id": "48220512138",
+      "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
       "status": "PASS"
     },
     "project-exporter": {
       "attempts": 1,
-      "fingerprint": "01125bf2946f33a6e12610877ff2f132d77d8561b3716f2531e3a4c418a629af",
-      "run_id": "48219200831",
-      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "fingerprint": "1ab132d54474975ef1d44485116de8b0f4cb67c08f1af0f36bba830d1d57a715",
+      "run_id": "48220512138",
+      "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
       "status": "PASS"
     },
     "project-paperforge": {
       "attempts": 1,
-      "fingerprint": "082608d3a2b61d6233e3abb09e760fb6e2a3b705ca76a3cd352b0388ea924a7d",
-      "run_id": "48219200831",
-      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "fingerprint": "1afa6550f8c13e03bf5cf42b76185e95539a2cfff5915425613cd9f01262e80b",
+      "run_id": "48220512138",
+      "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
       "status": "PASS"
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "8e7df7e2c5dde8a399cfcdf789bdf32b0e0d950497c03bc9d406e27d289b6914",
-      "run_id": "48219200831",
-      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "fingerprint": "1728f1570222252a77d2faf0b73b3bc08c16bc0da7248aa9c7c3b7b3f4ebc48c",
+      "run_id": "48220512138",
+      "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
       "status": "PASS"
     }
+  },
+  "route_feedback": {
+    "rows": {
+      "project-exporter": {
+        "attempts": 1,
+        "availability": "UNKNOWN",
+        "elapsed_seconds": 1.092,
+        "fingerprint": "1ab132d54474975ef1d44485116de8b0f4cb67c08f1af0f36bba830d1d57a715",
+        "job": "project-exporter",
+        "outcome": "PASS",
+        "receipt_sha256": "1c699ad1285042f50a348d766247145e58586483de064b5a550169a98e8926bb",
+        "run_id": "48220512138",
+        "scope": "Static preflight only; project tests not executed.",
+        "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
+        "status": "RECORDED",
+        "target": {
+          "commit": "389f48621e39f73434b39507e20278435e861f73",
+          "id": "project-exporter",
+          "operation": "exporter-regression-preflight",
+          "repository": "AI-Conversation-Exporter",
+          "route": "public-standard-read-only"
+        }
+      },
+      "project-paperforge": {
+        "attempts": 1,
+        "availability": "UNKNOWN",
+        "elapsed_seconds": 0.19,
+        "fingerprint": "1afa6550f8c13e03bf5cf42b76185e95539a2cfff5915425613cd9f01262e80b",
+        "job": "project-paperforge",
+        "outcome": "PASS",
+        "receipt_sha256": "9d29217009424f16d2312150e707e561442674a1809d1fb4d3ab80ec15b74ad0",
+        "run_id": "48220512138",
+        "scope": "Static preflight only; project tests not executed.",
+        "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
+        "status": "RECORDED",
+        "target": {
+          "commit": "491b5465a91a24ae58e4175b5ff7c7ec577a900b",
+          "id": "project-paperforge",
+          "operation": "paperforge-regression-preflight",
+          "repository": "PaperForge",
+          "route": "public-standard-read-only"
+        }
+      }
+    },
+    "schema": 1
   },
   "schema": 1
 }
