@@ -1,10 +1,22 @@
 # Plan Specification
 
-Version: 1.2 | Status: recovered native source and tests integrated and included in verified v1.22; semantic provider and independent fresh-chat qualification OPEN.
+Version: 1.3 | Status: dependency-discovery refinement locally tested; portable refresh and general semantic provider qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)
 
 The original Plan implementation and its test file were recovered from the ChatGPT Library. Their exact recovered Git blobs are `05cc88da865b4f02f4c3d200aa807b6fd55831a8` and `29e8d016d7352a01797d0007efb13c12cbc9561a` respectively. The implementation SHA-256 matches the historical execution ledger. Against the v1.21 runtime, 50 focused Plan tests and 413 full regression tests passed locally. The earlier design-stage and working-copy qualification passages below are historical receipts, not current availability claims. The exact source was integrated and v1.22 was published; independent Library retrieval repeated all 413 tests and a native work-graph validation. Fresh-conversation availability and semantic provider qualification remain OPEN.
+
+## Dependency discovery and actionability refinement
+
+Acyclicity and topological ordering prove properties of declared edges, not completeness of the dependencies. A reproduced generic migration fixture passed the old final-plan validator despite omitting a necessary consumer census before retirement. The improved native path distinguishes independent dependency discovery from graph validation.
+
+During strategy development, the semantic provider examines material inputs, outputs, consumers (including indirect and dynamic consumers), side effects, permissions, capabilities, resources, shared state, handoffs and acceptance evidence as relevant to the operation. Trace backward from each consequential action: what must be true, what must be produced, who or what consumes the changed object, and what evidence would establish safe readiness? Explore omissions outside the initially proposed work graph. Feed material unknowns into the existing Missing Information Audit and resolve or schedule investigation. Reconsider strategy and sequencing when discovery adds an obligation. Scale the investigation to consequence and uncertainty; do not impose a fixed ceremony on simple tasks or force independent work into sequence.
+
+For an actionable final plan, `DependencyAudit` identifies the candidate and evidence basis and contains one evidenced `DependencyReview` per work package. Each review records required predecessor IDs, unresolved prerequisites, and relative coverage. An empty predecessor set is not evidence of independence by itself. The caller may supply the independent review directly or invoke a semantic provider via `run_plan(..., dependency_reviewer=...)` or `validate_final_plan(..., dependency_reviewer=...)`. The callback receives the final plan. A supplied review conflicting with the callback remains CONFLICT. The validator detects missing reviews, missing jobs or transitive precedence, stale scope/basis and unresolved coverage; absent review keeps actionability OPEN. It does not pretend that a host-supplied evidence label establishes global semantic completeness. Unknown dependencies can be converted into explicitly scheduled investigation predecessors, leaving unrelated work parallel; execution readiness for later stages depends on actual outcomes, not merely the existence of an investigation node.
+
+Structural validation remains independently callable. Earlier final-plan callers can still construct their original objects, but without dependency evidence the final plan remains OPEN rather than silently earning PASS_RELATIVE. Strategic portfolio preservation is not authorization to execute. The external host remains responsible for real evidence collection and admission, including currentness and final verification.
+
+Local regression on the portable v1.23 basis: 448 tests passed, including six new dependency-discovery cases covering missing reviews, omitted edges/jobs, transitive precedence, parallel independence, stale/incomplete evidence and conflict. Native Root Cause supported declared-edge-only validation as the surviving tested mechanism, with global causal coverage OPEN. Native Raise the Ceiling returned GAIN for the tested independent-review successor; unmeasured alternatives remain OPEN.
 
 ## Contents
 

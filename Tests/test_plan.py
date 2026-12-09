@@ -1,4 +1,5 @@
 import sys
+from dataclasses import replace
 import unittest
 from fractions import Fraction
 from itertools import product
@@ -13,6 +14,7 @@ from Tools.plan import (
     assess_candidate, compare_candidates, evaluate_frontier, DistinctnessJudgment,
     audit_distinctness, SynthesisCertificate, validate_synthesis_certificate,
     WorkPackage, validate_work_graph, FinalPlan, validate_final_plan,
+    DependencyReview, DependencyAudit,
     RouteAssignment, PlanRequest, run_plan, validate_capability_snapshot,
     validate_availability_snapshot,
 )
@@ -493,11 +495,66 @@ class WorkGraphAndFinalPlanTests(unittest.TestCase):
             ("output hash matches",), ("data loss",), ("restore backup",),
             "frame-1", ("independent output verification",)
         )
-        self.assertEqual(validate_final_plan(plan).status, "PASS_RELATIVE")
+        audit = DependencyAudit("a", "frame-1", (
+            DependencyReview("build", ("input review",), coverage="COMPLETE_RELATIVE"),
+            DependencyReview("verify", ("output review",), ("build",), coverage="COMPLETE_RELATIVE"),
+        ))
+        self.assertEqual(validate_final_plan(replace(plan, dependency_audit=audit)).status, "PASS_RELATIVE")
 
     def test_missing_final_plan_fields_remain_open(self):
         plan = FinalPlan("a", "x", ("goal-1",), (), (), (), (), (), (), (), "", ())
         self.assertEqual(validate_final_plan(plan).status, "OPEN")
+
+
+class DependencyDiscoveryTests(unittest.TestCase):
+    def plan(self):
+        return FinalPlan("migration", "copy then retire", ("preserve",),
+            (WorkPackage("copy"), WorkPackage("verify", ("copy",)),
+             WorkPackage("census"), WorkPackage("retire", ("verify",))),
+            ("operator",), ("local",), ("done",), ("preserved",), ("broken consumer",),
+            ("restore",), "frame", ("hash",))
+
+    def audit(self):
+        return DependencyAudit("migration", "frame", tuple(
+            DependencyReview(p, ("independent effect review",), deps, coverage="COMPLETE_RELATIVE")
+            for p, deps in (("copy", ()), ("verify", ("copy",)), ("census", ()),
+                            ("retire", ("copy", "verify", "census")))))
+
+    def test_valid_graph_without_review_is_not_actionable(self):
+        result = validate_final_plan(self.plan())
+        self.assertEqual(result.work_graph.status, "VALID_RELATIVE")
+        self.assertEqual(result.status, "OPEN")
+        self.assertEqual(result.dependency_result.missing_reviews, ("copy", "verify", "census", "retire"))
+
+    def test_independently_discovered_missing_edge(self):
+        result = validate_final_plan(self.plan(), dependency_reviewer=lambda p: self.audit())
+        self.assertEqual(result.dependency_result.missing_precedence, (("retire", "census"),))
+        self.assertEqual(result.status, "OPEN")
+
+    def test_transitive_prerequisite_and_parallel_work_preserved(self):
+        p = self.plan()
+        p = replace(p, work_packages=p.work_packages[:-1]+(WorkPackage("retire", ("verify", "census")),))
+        self.assertEqual(validate_final_plan(p, dependency_reviewer=lambda p: self.audit()).status, "PASS_RELATIVE")
+
+    def test_discovered_missing_job(self):
+        p = self.plan()
+        p = replace(p, work_packages=tuple(w for w in p.work_packages if w.package_id != "census"))
+        a = self.audit(); a = replace(a, reviews=tuple(r for r in a.reviews if r.package_id != "census"))
+        self.assertEqual(validate_final_plan(p, dependency_reviewer=lambda p: a).dependency_result.missing_precedence, (("retire", "census"),))
+
+    def test_stale_partial_and_unresolved_evidence(self):
+        p = self.plan(); a = self.audit()
+        self.assertEqual(validate_final_plan(p, dependency_reviewer=lambda p: replace(a, evidence_basis="old")).dependency_result.status, "STALE")
+        self.assertEqual(validate_final_plan(p, dependency_reviewer=lambda p: replace(a, reviews=a.reviews[:-1])).dependency_result.missing_reviews, ("retire",))
+        row = replace(a.reviews[0], evidence=(), unresolved=("unknown external reader",))
+        result = validate_final_plan(p, dependency_reviewer=lambda p: replace(a, reviews=(row,)+a.reviews[1:]))
+        self.assertIn(("copy", "unknown external reader"), result.dependency_result.unresolved)
+        self.assertEqual(result.status, "OPEN")
+
+    def test_conflicting_reviews_remain_open(self):
+        a = self.audit(); p = replace(self.plan(), dependency_audit=a)
+        result = validate_final_plan(p, dependency_reviewer=lambda p: replace(a, reviews=a.reviews[:-1]))
+        self.assertEqual(result.dependency_result.status, "CONFLICT")
 
 
 class IntegratedPlanTests(unittest.TestCase):
@@ -520,7 +577,9 @@ class IntegratedPlanTests(unittest.TestCase):
         final_plan = FinalPlan(
             "p1", "process local files", ("goal",), (WorkPackage("do"),),
             ("operator",), ("computer",), ("done",), ("verified output",),
-            ("failure",), ("restore",), "frame", ("verify output",)
+            ("failure",), ("restore",), "frame", ("verify output",),
+            dependency_audit=DependencyAudit("p1", "frame", (
+                DependencyReview("do", ("input/output review",), coverage="COMPLETE_RELATIVE"),))
         )
         request = PlanRequest(
             goal_bundle_id="goal-bundle-1", goal_ids=("goal",), authority_basis="user-authorized",

@@ -1034,6 +1034,79 @@ def validate_work_graph(packages):
 
 
 @dataclass(frozen=True)
+class DependencyReview:
+    """Host-admitted prerequisite discovery, independent of graph validation."""
+    package_id: str
+    evidence: tuple[str, ...]
+    required_predecessors: tuple[str, ...] = ()
+    unresolved: tuple[str, ...] = ()
+    coverage: str = "OPEN"
+
+
+@dataclass(frozen=True)
+class DependencyAudit:
+    candidate_id: str
+    evidence_basis: str
+    reviews: tuple[DependencyReview, ...]
+
+
+@dataclass(frozen=True)
+class DependencyAuditResult:
+    status: str
+    missing_reviews: tuple[str, ...] = ()
+    missing_precedence: tuple[tuple[str, str], ...] = ()
+    unresolved: tuple[tuple[str, str], ...] = ()
+    reasons: tuple[str, ...] = ()
+
+
+def audit_dependencies(plan, audit):
+    """Check discovered prerequisites, not just the supplied graph's syntax.
+
+    Review the operation's inputs, effects, consumers, permissions, resources
+    and verification needs as applicable. Evidence and semantic coverage are
+    host judgments; this function cannot prove that all dependencies exist.
+    Empty predecessor sets are valid only with an evidenced coverage verdict.
+    A scheduled discovery/check can be a predecessor rather than a global block.
+    """
+    ids = tuple(p.package_id for p in plan.work_packages)
+    if audit is None:
+        return DependencyAuditResult("OPEN", ids, reasons=("DEPENDENCY_AUDIT_NOT_SUPPLIED",))
+    if (type(audit) is not DependencyAudit or not _text(audit.candidate_id)
+            or not _text(audit.evidence_basis) or type(audit.reviews) is not tuple
+            or any(type(r) is not DependencyReview for r in audit.reviews)):
+        raise ValueError("DEPENDENCY_AUDIT_INVALID")
+    _unique_ids(audit.reviews, "package_id", "DEPENDENCY_REVIEW_IDS_INVALID")
+    for r in audit.reviews:
+        if (r.coverage not in {"COMPLETE_RELATIVE", "OPEN", "CONFLICT"}
+                or not _text_tuple(r.evidence) or not _text_tuple(r.required_predecessors)
+                or not _text_tuple(r.unresolved) or r.package_id in r.required_predecessors
+                or len(set(r.required_predecessors)) != len(r.required_predecessors)):
+            raise ValueError("DEPENDENCY_REVIEW_INVALID")
+    if (audit.candidate_id != plan.candidate_id or audit.evidence_basis != plan.evidence_basis
+            or any(r.package_id not in ids for r in audit.reviews)):
+        return DependencyAuditResult("STALE", reasons=("DEPENDENCY_AUDIT_BASIS_OR_SCOPE_MISMATCH",))
+    graph = {p.package_id: p.dependencies for p in plan.work_packages}
+    by_id = {r.package_id: r for r in audit.reviews}
+    missing = tuple(i for i in ids if i not in by_id)
+    gaps, unresolved = [], []
+    for i, r in by_id.items():
+        ancestors, pending = set(), list(graph[i])
+        while pending:
+            j = pending.pop()
+            if j in ancestors:
+                continue
+            ancestors.add(j)
+            pending.extend(graph.get(j, ()))
+        gaps.extend((i, j) for j in r.required_predecessors if j not in graph or j not in ancestors)
+        unresolved.extend((i, x) for x in r.unresolved)
+        if r.coverage != "COMPLETE_RELATIVE" or not r.evidence:
+            unresolved.append((i, "DEPENDENCY_COVERAGE_OR_EVIDENCE_OPEN"))
+    status = ("CONFLICT" if any(r.coverage == "CONFLICT" for r in audit.reviews)
+              else "OPEN" if missing or gaps or unresolved else "PASS_RELATIVE")
+    return DependencyAuditResult(status, missing, tuple(gaps), tuple(unresolved))
+
+
+@dataclass(frozen=True)
 class FinalPlan:
     candidate_id: str
     strategy: str
@@ -1048,6 +1121,7 @@ class FinalPlan:
     evidence_basis: str
     verification_obligations: tuple[str, ...]
     unresolved: tuple[str, ...] = ()
+    dependency_audit: DependencyAudit | None = None
 
 
 @dataclass(frozen=True)
@@ -1055,9 +1129,10 @@ class FinalPlanResult:
     status: str
     missing_fields: tuple[str, ...]
     work_graph: WorkGraphResult | None
+    dependency_result: DependencyAuditResult | None = None
 
 
-def validate_final_plan(plan):
+def validate_final_plan(plan, *, dependency_reviewer=None):
     if (type(plan) is not FinalPlan
             or any(not isinstance(value, str) for value in (
                 plan.candidate_id, plan.strategy, plan.evidence_basis))
@@ -1088,8 +1163,19 @@ def validate_final_plan(plan):
         missing += ("work_package_graph:" + graph.status,)
     if plan.unresolved:
         missing += ("unresolved_obligations",)
+    audit = plan.dependency_audit
+    if dependency_reviewer is not None:
+        discovered = dependency_reviewer(plan)
+        if audit is not None and discovered != audit:
+            dependency = DependencyAuditResult("CONFLICT", reasons=("DEPENDENCY_REVIEWS_DISAGREE",))
+        else:
+            dependency = audit_dependencies(plan, discovered)
+    else:
+        dependency = audit_dependencies(plan, audit)
+    if dependency.status != "PASS_RELATIVE":
+        missing += ("dependency_audit:" + dependency.status,)
     return FinalPlanResult("PASS_RELATIVE" if not missing else "OPEN",
-                            tuple(dict.fromkeys(missing)), graph)
+                            tuple(dict.fromkeys(missing)), graph, dependency)
 
 
 @dataclass(frozen=True)
@@ -1142,7 +1228,7 @@ class PlanResult:
     reasons: tuple[str, ...]
 
 
-def run_plan(request, *, retrievers=None, testers=None):
+def run_plan(request, *, retrievers=None, testers=None, dependency_reviewer=None):
     """Run the deterministic Plan core over host-admitted candidates and routes.
 
     Candidate generation, semantic goal-fit judgments, current availability,
@@ -1255,12 +1341,10 @@ def run_plan(request, *, retrievers=None, testers=None):
                 or request.final_plan.candidate_id not in candidate_set
                 or set(request.final_plan.goal_ids) != set(request.goal_ids)):
             raise ValueError("PLAN_FINAL_CANDIDATE_OR_GOAL_BUNDLE_MISMATCH")
+        final_result = validate_final_plan(request.final_plan, dependency_reviewer=dependency_reviewer)
         if request.final_plan.candidate_id not in set(frontier.certified_frontier):
-            final_result = FinalPlanResult(
-                "OPEN", ("candidate_not_in_certified_frontier",), None
-            )
-        else:
-            final_result = validate_final_plan(request.final_plan)
+            final_result = replace(final_result, status="OPEN", missing_fields=
+                final_result.missing_fields + ("candidate_not_in_certified_frontier",))
     reasons = []
     if request.candidate_generation_status != "COMPLETE_RELATIVE":
         reasons.append("CANDIDATE_GENERATION_NOT_CLOSED_RELATIVE")
@@ -1281,7 +1365,9 @@ def run_plan(request, *, retrievers=None, testers=None):
         reasons.append("FINAL_ACTIONABLE_PLAN_NOT_SUPPLIED")
     elif final_result is not None and final_result.status != "PASS_RELATIVE":
         reasons.append("FINAL_ACTIONABLE_PLAN_OPEN")
-    if (request.candidate_generation_status == "CONFLICT"
+    if (final_result is not None and final_result.dependency_result is not None
+            and final_result.dependency_result.status == "CONFLICT"
+            or request.candidate_generation_status == "CONFLICT"
             or request.information_inventory_status == "CONFLICT"
             or any(entry.disposition == "CONFLICT" and entry.blocking for entry in audit.entries)
             or any(status == "CONFLICT" for _, _, status in work_statuses)

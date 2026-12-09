@@ -487,3 +487,7 @@ ICC 1.3 owns continuation and optional independent completion challenge; Verify 
 | [Architect](../Tools/architect.py) | Declared provider and handoff coverage; [specification](Tool%20Specifications/Architect%20Specification.md). |
 | [Plan](../Tools/plan.py) | Pinned route eligibility; [specification](Tool%20Specifications/Plan%20Specification.md). |
 | [Continuity resource tests](../Tests/test_continuity_resource.py), [individual ICC regressions](../Tests/test_continuity_icc.py) | Test-only imports across five tools; no new production dependency, authority, or mandatory composition. |
+
+### Plan dependency-discovery refinement
+
+Plan owns the actionability assessment, including independently discovered prerequisites, missing work and missing transitive precedence. Semantic providers supply scope and evidence; Architect, Integrity and other relevant tools remain optional contributors, not new runtime prerequisites. Structural graph validity alone is not a dependency coverage certificate. See [Plan 1.3](Tool%20Specifications/Plan%20Specification.md#dependency-discovery-and-actionability-refinement). No production import edges changed; 448 local tests passed on the updated portable-scope candidate. External semantic qualification and portable distribution refresh remain OPEN.
