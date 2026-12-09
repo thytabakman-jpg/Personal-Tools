@@ -91,6 +91,8 @@ class Result:
     reviews: tuple = ()
     transitions: tuple = ()
     min_distinct_tools: int = 4
+    max_calls: int = 12
+    budget_reason: str = ""
 
     @property
     def successful_tools(self):
@@ -161,7 +163,7 @@ def _advance(state, delta, admit_obligation=None):
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
-        evidence_basis=None, min_distinct_tools=4):
+        evidence_basis=None, min_distinct_tools=4, budget_reason=""):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -177,6 +179,10 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
     The host declares canonical tool_id for aliases and proposes further relevant
     actions even after goal obligations are discharged. A deliberately smaller
     scoped run must explicitly configure its floor; never lower it silently.
+    Four is a completion floor, never the default call ceiling. Keep the
+    independent default ceiling of twelve; an explicitly tight production
+    ceiling requires a reason. Discover/propose beyond four while useful work
+    remains; exhausted proposals are OPEN, not completion.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
@@ -185,6 +191,10 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
         raise ValueError("GOAL_UNIQUE_OBLIGATIONS_AND_BUDGET_REQUIRED")
     if type(min_distinct_tools) is not int or min_distinct_tools < 1:
         raise ValueError("POSITIVE_DISTINCT_TOOL_MINIMUM_REQUIRED")
+    if type(budget_reason) is not str:
+        raise ValueError("BUDGET_REASON_MUST_BE_TEXT")
+    if min_distinct_tools >= 4 and max_calls <= min_distinct_tools and not budget_reason.strip():
+        raise ValueError("TIGHT_CALL_LIMIT_REQUIRES_REASON: minimum is not a maximum; use the default ceiling or justify the explicit bound")
     if admit_obligation is not None and not callable(admit_obligation):
         raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
     if challenge is not None and not callable(challenge):
@@ -202,7 +212,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
 
     def result(status, reason):
         return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
-                      tuple(transitions), min_distinct_tools)
+                      tuple(transitions), min_distinct_tools, max_calls, budget_reason)
 
     def successful_tools():
         return {(r.tool_id or r.name).strip().casefold()
@@ -235,7 +245,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                     and verify(state, receipt_view()) is True):
                 return result("COMPLETE_RELATIVE", "All declared obligations and host verification satisfied")
             if len(receipts) >= max_calls:
-                return result("BUDGET", shortfall_reason("Call limit reached; closure not established"))
+                return result("BUDGET", shortfall_reason(f"Call limit reached ({len(receipts)}/{max_calls}); minimum distinct families={min_distinct_tools}; closure not established"))
             capabilities = tuple(discover(state))
             if any(not isinstance(c, Capability) or not all(_text(x) for x in (c.name, c.version, c.job))
                    or not callable(c.invoke) or type(c.read_only) is not bool
@@ -274,7 +284,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
             if selected is None:
                 if review is not None and not changed and review.status in {"BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}:
                     return result(review.status, review.evidence)
-                return result("OPEN", shortfall_reason("No new admitted action proposed; closure not established"))
+                return result("OPEN", shortfall_reason("No new admitted action proposed; closure not established; reassess the remaining work and discover further relevant capabilities"))
             cap, args, key, basis = selected
             seen.add(key)
             tool_id = cap.tool_id or cap.name
