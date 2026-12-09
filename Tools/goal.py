@@ -1345,16 +1345,16 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
                     else 'Is the supplied material the complete intended scope for ' + gap.source + '?')
             return {**result, 'next_action': 'ASK', 'question': question,
                     'sources': sources, 'retrieval_attempts': tuple(attempts)}
-    gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
-    new_sources = tuple(retrieve(sources, gaps))
-    old_basis, new_basis = source_basis(sources), source_basis(new_sources)
-    before = {s.id: s.scope for s in sources}
-    after = {s.id: s.scope for s in new_sources}
-    if any(after.get(key) != value for key, value in before.items()):
-        raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
-    attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
-    rounds += 1
-    if old_basis == new_basis:
-        return {**result, 'next_action': 'ASK', 'question': result['question'],
-                'sources': sources, 'retrieval_attempts': tuple(attempts)}
-    sources = new_sources
+        gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
+        new_sources = tuple(retrieve(sources, gaps))
+        old_basis, new_basis = source_basis(sources), source_basis(new_sources)
+        before = {s.id: s.scope for s in sources}
+        after = {s.id: s.scope for s in new_sources}
+        if any(after.get(key) != value for key, value in before.items()):
+            raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
+        attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
+        rounds += 1
+        if old_basis == new_basis:
+            return {**result, 'next_action': 'ASK', 'question': result['question'],
+                    'sources': sources, 'retrieval_attempts': tuple(attempts)}
+        sources = new_sources
