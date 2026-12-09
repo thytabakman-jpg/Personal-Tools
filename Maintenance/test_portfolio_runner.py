@@ -32,7 +32,7 @@ class QueueTests(unittest.TestCase):
             with patch.object(q, "selected_paths", return_value=[]), \
                  patch.object(q, "project_jobs", return_value={}), \
                  patch.object(q, "fingerprint", return_value="pin"), \
-                 patch.object(q, "git", return_value=b"abc"):
+                 patch.object(q, "git", return_value=b"a" * 40):
                 self.assertEqual(q.run(Path("."), state_dir, execute), 1)
                 self.assertCountEqual(calls, q.JOBS)
                 calls.clear()
@@ -60,7 +60,7 @@ class QueueTests(unittest.TestCase):
             with patch.object(q, "selected_paths", return_value=[]), \
                  patch.object(q, "fingerprint", return_value="pin"), \
                  patch.object(q, "project_fingerprint", return_value="project-pin"), \
-                 patch.object(q, "git", return_value=b"abc"):
+                 patch.object(q, "git", return_value=b"a" * 40):
                 self.assertEqual(q.run(root, root / "state", lambda *_: (True, {}), project_execute), 0)
                 self.assertEqual(q.run(root, root / "state", lambda *_: (True, {}), project_execute), 0)
             self.assertEqual(calls, [row])
@@ -71,6 +71,30 @@ class QueueTests(unittest.TestCase):
                 path.write_text(__import__("json").dumps({"schema": 1, "jobs": [invalid]}))
                 with self.assertRaises(ValueError):
                     q.project_jobs(root)
+
+    def test_capability_inventory_persists_and_reopens_on_changed_claim(self):
+        from Maintenance.capability_inventory import KB, check_consumption
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = root / KB
+            doc.parent.mkdir()
+            def write(value):
+                doc.write_text("### 3.1 Stable core route-claim register\n| CLAIM-A | " + value + " | b | c | d | e | f | g | h |\n")
+            write("first")
+            with patch.object(q, "selected_paths", return_value=[KB]), \
+                 patch.object(q, "project_jobs", return_value={}), \
+                 patch.object(q, "fingerprint", return_value="pin"), \
+                 patch.object(q, "git", return_value=b"a" * 40):
+                self.assertEqual(q.run(root, root / "state", lambda *_: (True, {})), 0)
+                first = q.load_state(root / "state/state.json")["capability_inventory"]
+                self.assertEqual(first["status"], "OBSERVED_RELATIVE")
+                write("changed")
+                self.assertEqual(q.run(root, root / "state", lambda *_: (True, {})), 0)
+                second = q.load_state(root / "state/state.json")["capability_inventory"]
+                self.assertEqual(len(second["pending"]), 2)
+                self.assertEqual(check_consumption(second, document_blob=second["last_known"]["document_blob"], claim_ids=["CLAIM-A"]), "OPEN")
+                self.assertEqual(q.run(root, root / "state", lambda *_: (True, {})), 0)
+                self.assertEqual(q.load_state(root / "state/state.json")["capability_inventory"], second)
 
     def test_project_preflight_scope(self):
         row = {"id": "project-paperforge", "repository": "PaperForge",
