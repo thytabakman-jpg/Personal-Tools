@@ -1,6 +1,6 @@
 # Repository Maintenance
 
-Version: 1.2 | Host-side utilities, separate from the portable reasoning runtime.
+Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime.
 
 ## Personal Tools Library release publishing
 
@@ -9,6 +9,8 @@ Version: 1.2 | Host-side utilities, separate from the portable reasoning runtime
 The pure helper classifies a candidate as REUSE, UPLOAD_ONCE, RECONCILE_ONLY or BLOCKED from a complete Library inventory, exact backing IDs, verified whole-archive SHA-256 values, publisher exclusivity and the attempt state. It never calls Files or mutates the Library.
 
 The ChatGPT host owns the actual listing, materialization, one upload call and readback. The upload action has no idempotency key. After an ambiguous result, reconcile the Library before considering another attempt; never retry merely because a response or readback was unclear. The helper cannot establish a global cross-conversation lock, so an unexcluded concurrent publisher blocks upload.
+
+Do not attach a materialized Library ZIP as a sandbox download. Such an attachment can be indexed as another Library object, recreating the duplicate that the publisher guard is intended to prevent. Keep verification copies internal and provide the canonical Library path/IDs or GitHub artifact link instead.
 
 Run the focused tests with `python -m unittest discover -s Maintenance -p "test_library_release.py" -v`.
 
