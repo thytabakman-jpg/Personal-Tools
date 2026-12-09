@@ -159,3 +159,8 @@ OPEN: complete recovery and synthesis of predecessor research, formal semantic d
 ### Protection inventory admission
 
 The protection inventory is an explicit iterable of nonblank requirement-ID strings. Scalar text and bytes, noniterable inputs and invalid members are rejected as INVALID_PROTECTIONS before predicate evaluation; valid but unknown IDs remain UNKNOWN_PROTECTION. Empty valid collections are permitted. `test_protection_ids_reject_scalar_bytes_and_invalid_members` exercises malformed inputs, including empty bytes that previously could silently mean no protections. This does not certify the adequacy of host-supplied requirements.
+
+
+## Bounded load-bearing terminology audit
+
+See [Tool continuity and terminology](../Tool%20Continuity.md). `audit_load_bearing_terms` inventories declared lexical spans and identifies host-annotated sense shifts within an inference chain. It is read-only, preserves evidence identities and does not certify semantic load-bearing status or equivocation without contextual review.

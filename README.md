@@ -1,5 +1,9 @@
 # Personal Tools
 
+## Startup and continuity
+
+Use the [tool continuity and terminology protocol](Documentation/Tool%20Continuity.md). The isolated portable startup check verifies the declared release inventory and discovers native operations. Fresh-chat dispatch and semantic qualification remain separate OPEN gates. Repair now exposes a source-grounded load-bearing terminology audit. Preserve the last independently verified archive until the successor is qualified.
+
 ## Goal application extension
 
 [Goal Applications v1](Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Core now has 181 job-relative collaboration suggestions. 536 scoped tests passed locally, including the concurrent Architect improvement. Prior release counts are historical; semantic interpretation remains OPEN.

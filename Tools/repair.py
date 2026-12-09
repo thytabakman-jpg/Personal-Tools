@@ -213,3 +213,55 @@ def compare_generators(original, candidates, contexts, checks, *, protections=()
         status='REJECTED' if regressions or failed else 'OPEN' if unknown else 'VERIFIED_GAIN_IN_FRAME' if gains else 'NO_GAIN'
         results[name]={'status':status,'gains':gains,'regressions':regressions,'unknown':unknown,'protection_failures':failed,'checks':after}
     return {'baseline':before,'candidates':results,'scope':tuple(contexts)}
+
+
+def audit_load_bearing_terms(sources, *, terms, sense_claims=()):
+    """Index exact term occurrences and flag admitted sense shifts in one chain.
+
+    A lexical match is a candidate, not a proof of load-bearing status or fallacy.
+    Sense claims are host-supplied, exact occurrence IDs, chain IDs, sense IDs and
+    evidence strings. Different chains do not establish equivocation. A shared
+    chain with distinct senses warrants review, not a semantic verdict.
+    """
+    import re
+    if not isinstance(sources, Mapping) or not sources or any(type(k) is not str or not k.strip() or type(v) is not str for k,v in sources.items()):
+        raise ValueError('INVALID_TERM_AUDIT_SOURCES')
+    if isinstance(terms, (str, bytes)):
+        raise ValueError('INVALID_TERM_INVENTORY')
+    words = tuple(terms)
+    if not words or any(type(w) is not str or not w.strip() or w != w.strip() for w in words) or len({w.casefold() for w in words}) != len(words):
+        raise ValueError('INVALID_TERM_INVENTORY')
+    rx = re.compile(r'(?<!\w)(?:' + '|'.join(re.escape(w) for w in sorted(words,key=len,reverse=True)) + r')(?!\w)', re.IGNORECASE)
+    occurrences = []
+    counts = {}
+    for path, text in sorted(sources.items()):
+        count = 0
+        for line_no, line in enumerate(text.splitlines(), 1):
+            for match in rx.finditer(line):
+                word = match.group().casefold()
+                identity = (path, line_no, match.start()+1, word)
+                occurrences.append({'id':identity,'term':word,'source':path,'line':line_no,'column':match.start()+1,'context':line})
+                count += 1
+        counts[path] = count
+    known = {row['id'] for row in occurrences}
+    annotations = {}
+    grouped = {}
+    for claim in sense_claims:
+        if not isinstance(claim, Mapping) or set(claim) != {'occurrence','chain','sense','evidence'}:
+            raise ValueError('INVALID_SENSE_CLAIM')
+        occurrence = claim['occurrence']
+        if not isinstance(occurrence, (tuple,list)) or len(occurrence) != 4 or any(not isinstance(x,(str,int)) for x in occurrence):
+            raise ValueError('INVALID_OCCURRENCE_ID')
+        identity = tuple(occurrence)
+        if identity not in known or any(type(claim[k]) is not str or not claim[k].strip() for k in ('chain','sense','evidence')):
+            raise ValueError('UNMATCHED_OR_UNGROUNDED_SENSE_CLAIM')
+        key = (identity, claim['chain'])
+        annotations.setdefault(key, set()).add(claim['sense'])
+        grouped.setdefault((identity[3],claim['chain']),{}).setdefault(claim['sense'],[]).append({'occurrence':identity,'evidence':claim['evidence']})
+    candidates = tuple({'term':term,'chain':chain,'senses':senses,'status':'SENSE_SHIFT_CANDIDATE'}
+        for (term,chain),senses in sorted(grouped.items()) if len(senses)>1)
+    conflicts = tuple({'occurrence':identity,'chain':chain,'senses':sorted(senses)} for (identity,chain),senses in annotations.items() if len(senses)>1)
+    return {'status':'SCANNED_RELATIVE','semantic_status':'OPEN','files_scanned':len(counts),
+        'file_counts':counts,'occurrences':tuple(occurrences),'occurrence_count':len(occurrences),
+        'annotated_occurrences':len({identity for identity,_ in annotations}),
+        'sense_shift_candidates':candidates,'annotation_conflicts':conflicts}
