@@ -24,41 +24,41 @@
       "document_blob": "0a9a6a58bd676bc7b7d9024099e68cb8aeee4a05",
       "source_files": {
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
-        ".github/workflows/goal-frame-tests.yml": "ac641151d39a4d2b3b3f2bcb773798e7755da06c",
+        ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
         ".github/workflows/portable-source-export.yml": "93b97816f46de1bf4642c65562e3f14f202ee00b",
         "Documentation/Tool Specifications/Architect Specification.md": "8e6f0430860c18457ce8cdb20544729ead9a0610",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ab87b9c2f370fd062f2a668444123d677d196f07",
         "Documentation/Tool Specifications/Currentness Specification.md": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
-        "Documentation/Tool Specifications/Goal Specification.md": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
+        "Documentation/Tool Specifications/Goal Specification.md": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
         "Documentation/Tool Specifications/Integrity Specification.md": "9e63b80cb053512a77c81c1440715666dd036f13",
         "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "d24226a4edab7637f01867f7fbe559a3ea69d749",
         "Documentation/Tool Specifications/Local AI Specification.md": "29dabe62591b1afe3426d270963641108935c41b",
         "Documentation/Tool Specifications/Multi-Object Specification.md": "5ff647360e752b4938764757d68f461cec22060f",
         "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
-        "Documentation/Tool Specifications/PD Specification.md": "1acd27905a69fcf72680e3dde6c0ee74a5abda2a",
+        "Documentation/Tool Specifications/PD Specification.md": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
         "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
-        "Documentation/Tool Specifications/Question Specification.md": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
+        "Documentation/Tool Specifications/Question Specification.md": "8bdaf5439764b2c9cf79b0aca3989582b514d0b1",
         "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
         "Documentation/Tool Specifications/Reconcile Specification.md": "bfd1ce187e9f53004208e302edc40baba7d0a768",
         "Documentation/Tool Specifications/Repair Specification.md": "daf5e586e15e649462735aaecfed6f40695d8ad3",
         "Documentation/Tool Specifications/Requirements Specification.md": "7b4089bdd1b5d41b7c2234e2551e7f81ef1a413b",
         "Documentation/Tool Specifications/Root Cause Specification.md": "4581f66e15be945d94ae091619ff2b24ff65b5d3",
         "Documentation/Tool Specifications/Search Specification.md": "59abaeb06601a6a54f6fcfc9d642c3193cdb904e",
-        "Documentation/Tool Specifications/Show Me The Math Specification.md": "8b0bb4d2f5f3de06f7205c555b49229923308ad8",
+        "Documentation/Tool Specifications/Show Me The Math Specification.md": "e848cb0330a5ba1d4098fb2a8fe2b2f3b55aebf5",
         "Documentation/Tool Specifications/Solve Specification.md": "f4a4feb233f493cb9e6cbfeef6ae55dfda3d472c",
         "Documentation/Tool Specifications/Transfer Specification.md": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
-        "ICC/ICC Specification.md": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
-        "ICC/icc.py": "266319292f170ec61d420a7dfd760314e914d74b",
+        "ICC/ICC Specification.md": "778d699cb27358b38978fbb30fc36b66b22b2103",
+        "ICC/icc.py": "8e7c0c37e86cda8231c670ad2d16b6b882e2d49a",
         "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "7a10e74224eb3ea47be6e595b6b366388a6a0bec",
-        "Tools/goal.py": "b41be4de232e0a8ce6eccd6a5c99179095f669a2",
+        "Tools/goal.py": "be070b9e3b42b7b5c6348369aca8143bdeac2f73",
         "Tools/integrity.py": "6905a6fc3761c8ca991de18a90084e294217afc3",
         "Tools/knowledge_web_explorer.py": "e6bfe66b9fb8fb976b126561260491a560612b1e",
         "Tools/local_ai.py": "18b7c0c6e117fa8639a29badc105fb62283fe2be",
@@ -77,7 +77,7 @@
         "Tools/requirements.py": "c5a69b2f582ed5939c2926c4ddfa5d3f9830ff48",
         "Tools/root_cause.py": "08ed95ec9e565c05fff3d270869ea86f67327dce",
         "Tools/search.py": "1d5567e034d960bb30a35da64f01cea57c9b7838",
-        "Tools/show_me_the_math.py": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
+        "Tools/show_me_the_math.py": "de686ba9fd82fde2dfac12d84bb9b848cf94ec77",
         "Tools/solve.py": "6de1ff183a44f4cff709a3fa759d815e38afa525",
         "Tools/transfer.py": "3db2f73ec54869167e33ebb6c1b8c24fe9fa5eaf",
         "Tools/verify.py": "919baaffeebadb1d2a36feb07fa316ed8a6e4e12"
@@ -99,6 +99,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "18b730ac0ae34d1e4105871915948848a3b7a512": {
+        "after": "be070b9e3b42b7b5c6348369aca8143bdeac2f73",
+        "before": "b41be4de232e0a8ce6eccd6a5c99179095f669a2",
+        "disposition": "CHANGED",
+        "key": "Tools/goal.py",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
       },
       "1a4e888bb6cfb95f7e1a04aab797f3f3be90cc2b": {
         "after": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
@@ -212,6 +220,14 @@
         "kind": "source_files",
         "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9"
       },
+      "753ded9132f6bab6b933f41e65117b982adbaff0": {
+        "after": "8bdaf5439764b2c9cf79b0aca3989582b514d0b1",
+        "before": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Question Specification.md",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
       "76e3ccf8d393d453d6cee85e0ec36fe3ebb942e7": {
         "after": "591009529eb54a25017b312a987a977a9569cc0c",
         "before": "8eefb846ded2627954efa891add1756f7c8297fa",
@@ -300,6 +316,14 @@
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
       },
+      "9dd65b9a1bdb6c67069f958b87265fd96b97f437": {
+        "after": "8e7c0c37e86cda8231c670ad2d16b6b882e2d49a",
+        "before": "266319292f170ec61d420a7dfd760314e914d74b",
+        "disposition": "CHANGED",
+        "key": "ICC/icc.py",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
       "a0c97fad2e4e5fa754c68ce358d0236834831049": {
         "after": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
         "before": "f38447745b5b7e837992b44bf54eeb85dfca299e",
@@ -380,6 +404,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "c1bee50bef8af22e141dd1691ba1f64aa03fe1ef": {
+        "after": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
+        "before": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Goal Specification.md",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
       "c22e722dc198b0310b33570479afcbc7614c3c1f": {
         "after": "30850309a3a7387fa5bc056cdb12591058f38eb8",
         "before": "1db9f9fa0b8c9761f4f6a38bb90b9d2077821363",
@@ -387,6 +419,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
+      },
+      "c6217a6a3bff93afd1e81f89342cf161b45cfd79": {
+        "after": "e848cb0330a5ba1d4098fb2a8fe2b2f3b55aebf5",
+        "before": "8b0bb4d2f5f3de06f7205c555b49229923308ad8",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Show Me The Math Specification.md",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
       },
       "cb45041757086c42653822d6f980dcaa4c2287a1": {
         "after": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
@@ -396,6 +436,14 @@
         "kind": "source_files",
         "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9"
       },
+      "ce17b09ef21075bc84752b39ee4ce66709d9a501": {
+        "after": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
+        "before": "1acd27905a69fcf72680e3dde6c0ee74a5abda2a",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/PD Specification.md",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
       "d2e3e2db918f2e7c422c365a53afaffc1181b9ec": {
         "after": "1db9f9fa0b8c9761f4f6a38bb90b9d2077821363",
         "before": "6b8412cb36027292e75868817b3cabb6adc89e21",
@@ -403,6 +451,22 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
+      },
+      "d946bbfc55a6646356d5c5589cb226d902543819": {
+        "after": "778d699cb27358b38978fbb30fc36b66b22b2103",
+        "before": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
+        "disposition": "CHANGED",
+        "key": "ICC/ICC Specification.md",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
+      "e1e04194432fbb8a17c729f2aa15e2ab852e7d02": {
+        "after": "93aff23788da18c08244ae4e7a84b75ffb461244",
+        "before": "ac641151d39a4d2b3b3f2bcb773798e7755da06c",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/goal-frame-tests.yml",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
       },
       "e3438fa0ab6237209d3bde3496dd35ae9b443643": {
         "after": "6d3e4c662e25c9cb268bd1b0d5e169a8839de1d8",
@@ -452,6 +516,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "f258b9da43526491f5f29395e9af274167ad58c6": {
+        "after": "de686ba9fd82fde2dfac12d84bb9b848cf94ec77",
+        "before": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
+        "disposition": "CHANGED",
+        "key": "Tools/show_me_the_math.py",
+        "kind": "source_files",
+        "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
       "f4607e816d9fa30d17fef8c6f95ae273ac87b60f": {
         "after": "2df5e79e0e6b2cec29e39c98ee22f7e6a2dd249d",
         "before": "7bb701d688a08ed7cb644909a796a6d34d4eec4a",
@@ -479,15 +551,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
+    "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "bfbb92d3fb92813138ed5246ac59662586823f5df9b0a0027c23b134e1bcee6e",
-      "run_id": "48365984759",
-      "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
+      "fingerprint": "b8fa817a8a9e50638dfe4aaf9ce4df732390a07eb9ebba4cb637fab8514df0ba",
+      "run_id": "48389862492",
+      "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16",
       "status": "PASS"
     },
     "project-exporter": {
@@ -506,9 +578,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "139938ae1925f3e29172545b215eae87575ea8d99874f65661a772d3a8eab36c",
-      "run_id": "48365984759",
-      "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
+      "fingerprint": "f03e0a934335740d433514a7c49767a626d537105936a9350c07b5e0de736d17",
+      "run_id": "48389862492",
+      "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16",
       "status": "PASS"
     }
   },
