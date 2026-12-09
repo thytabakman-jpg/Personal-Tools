@@ -1,6 +1,6 @@
 # Pedagogy Specification
 
-Version: 1.3 | Optional declared-population coverage and evidence freshness; expanded colour mathematics retained; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.4 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -14,7 +14,7 @@ Recover and freeze the target's knowledge, audience, objective, approved design 
 
 ## 3. Inputs, outputs and state
 
-Host admits knowledge structure and sources, intended learning outcomes and test conditions, learner prior knowledge and context, baseline rendering/functionality, design identity (palette roles, typography, geometry, atmosphere, motion, layout), protected requirements, candidate designs, evidence provenance, actual observations and applicable standards. Missing information remains OPEN. Return localized defects/opportunities, alternative treatments including retention, evidence and uncertainty, dimensional coverage, gate dispositions, comparable outcome vector/frontier and verification obligations. Record whether each claim is a theory, measurement, expert prediction, simulation or actual learning outcome. Native checks consume explicit mappings; they cannot infer semantic witnesses.
+Host admits knowledge structure and sources, intended learning outcomes and test conditions, learner prior knowledge and context, the user's explicit output format when supplied, baseline rendering/functionality, design identity (palette roles, typography, geometry, atmosphere, motion, layout), protected requirements, candidate designs, evidence provenance, actual observations and applicable standards. Missing information remains OPEN. Return localized defects/opportunities, alternative treatments including retention, evidence and uncertainty, dimensional coverage, gate dispositions, comparable outcome vector/frontier and verification obligations. Record whether each claim is a theory, measurement, expert prediction, simulation or actual learning outcome. Native checks consume explicit mappings; they cannot infer semantic witnesses.
 
 ## 4. Mathematical foundations and design dimension atlas
 
@@ -53,6 +53,8 @@ Regular hue offsets partition the chosen angular circle evenly; this says nothin
 ## 7. Algorithms and complexity
 
 Recover baseline identity; inventory knowledge relations (continuous, discrete, set, hierarchy, network, temporal, causal, cyclic, multi-axis); inspect dimensions with evidence; generate preserving alternatives, including no change, different geometry or medium; examine joint interactions; compare outcomes; verify render, interaction, learning and aesthetic preservation; iterate only while meaningful candidate improvements remain. No fixed pipeline or obligatory tool composition. Coverage check scans the declared atlas; regular hue generation is O(n), bounded at 360 per native call; contrast O(1); pairwise outcome comparison O(m). Joint candidate search can be combinatorial; use scoped alternatives and report unresolved combinations. Never force every concept into a triangle, a graphic or a particular aesthetic.
+
+**Explicit output-format preservation.** A user-selected output format is part of the invocation's target contract. The recommendation against forcing every concept into a triangle, graphic or particular aesthetic applies only when the medium or visual grammar is unspecified; it is not a presumption against graphics and never overrides an explicit request for a diagram, table, chart, inline SVG, prose or another format. When inline SVG is requested, the host returns actual SVG rendered directly in the response where supported. Do not silently substitute prose, Markdown, a raster/image-generation result, a code block, an HTML attachment or a download link. Choose a visual grammar that fits the information (for example, a compact aligned table for comparisons, a sequence for temporal order, or a graph for relationships), preserve legibility and meaning, and use multiple focused SVGs when distinct questions need distinct answers. If the requested format cannot be rendered, state the limitation and offer the closest supported alternative. See [Visual Output Specification v1.0](../Visual%20Output%20Specification%20v1.0.md).
 
 ## 8. Execution architecture
 
