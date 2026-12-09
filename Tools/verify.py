@@ -136,3 +136,27 @@ def verify_completion(basis, expected, residuals, witnesses, *, goal_satisfied, 
         status = 'PASS_RELATIVE' if goal_satisfied else 'OPEN'
     return {'status': status, 'goal_satisfied': goal_satisfied, 'residuals': dispositions,
             'coverage': coverage, 'basis': basis, 'records': rows}
+
+
+def verify_population_change(*, before_basis, after_basis, units, before, after, protections=()):
+    """Evaluate matched unit obligations on two distinct bases using native Verify.
+
+    A population gain requires complete matched evidence and no regressions.
+    Independent witness truth and inventory completeness remain host-owned.
+    """
+    if before_basis==after_basis or not isinstance(units,dict) or not units:
+        raise ValueError('DISTINCT_BASES_AND_POPULATION_REQUIRED')
+    import json
+    ids=tuple(json.dumps([u,k],separators=(',',':')) for u,ks in units.items() for k in ks)
+    a=verify(before_basis,ids,before); b=verify(after_basis,ids,after)
+    gains=[]; regressions=[]; unresolved=[]; failures=[]
+    protections=set(protections)
+    if protections-set(ids): raise ValueError('UNKNOWN_PROTECTION')
+    for i in ids:
+        x,y=a['obligations'][i],b['obligations'][i]
+        if x=='FAIL' and y=='PASS': gains.append(i)
+        if x=='PASS' and y=='FAIL': regressions.append(i)
+        if x not in ('PASS','FAIL') or y not in ('PASS','FAIL'): unresolved.append(i)
+        if i in protections and y=='FAIL': failures.append(i)
+    status='FAIL' if regressions or failures else 'OPEN' if unresolved else 'GAIN_RELATIVE' if gains else 'NO_GAIN'
+    return {'status':status,'gains':gains,'regressions':regressions,'unresolved':unresolved,'protection_failures':failures,'before':a,'after':b}
