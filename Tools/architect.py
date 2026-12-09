@@ -360,7 +360,11 @@ def static_source_relationships(sources):
                 else:
                     visible_lines.append((lineno,visible))
             for lineno,visible in visible_lines:
-                inline=r'(?<!!)(?<!\\)\[[^\]\n]*\]\((<[^>\n]+>|[^\s()\n]+)\)'
+                # Same-line optional Markdown titles are not part of the target.
+                # Keep this bounded parser explicit; nested destinations and
+                # multiline title syntax remain outside its supported subset.
+                inline=(r'(?<!!)(?<!\\)\[[^\]\n]*\]\((<[^>\n]+>|[^\s()\n]+)'
+                        r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^()\n]*\)))?[ \t]*\)")
                 for match in re.finditer(inline,visible):
                     markdown_target(path,lineno,match.group(1).strip('<>'),'MARKDOWN_RELATIVE_LINK')
                 visible=re.sub(inline,'',visible)

@@ -178,6 +178,26 @@ class ReferenceScannerRegressionTests(unittest.TestCase):
                           ('Tools/example.py', 'MARKDOWN_RELATIVE_LINK')})
         self.assertEqual([x['token'] for x in result['unresolved']], ['Missing/'])
 
+    def test_inline_markdown_titles_and_target_identity(self):
+        source = "\n".join([
+            '[ordinary](tool.md)',
+            '[double](tool.md "title")',
+            "[single](tool.md 'title')",
+            '[parentheses](tool.md (title))',
+            '[spaces](<tool with spaces.md> "a title")',
+            '[missing](missing.md "title")',
+            '[external](https://example.com "title")',
+            '![image](tool.md "title")',
+            '`[code](tool.md "title")`',
+            '[invalid](tool.md unquoted title)',
+        ])
+        result = static_source_relationships({'index.md': source, 'tool.md': '', 'tool with spaces.md': ''})
+        self.assertEqual([(r['line'], r['target']) for r in result['references']],
+                         [(1, 'tool.md'), (2, 'tool.md'), (3, 'tool.md'), (4, 'tool.md'),
+                          (5, 'tool with spaces.md')])
+        self.assertEqual([(r['line'], r['token']) for r in result['unresolved']],
+                         [(6, 'missing.md')])
+
     def test_direct_module_symbol_import(self):
         result = static_source_relationships({
             'Tools/multiobject.py': 'from Tools.architect import cyclic_components\n',
