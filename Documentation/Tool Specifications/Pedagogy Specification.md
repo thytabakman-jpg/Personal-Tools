@@ -1,6 +1,6 @@
 # Pedagogy Specification
 
-Version: 1.2 | Expanded colour mathematics and contrast assessment; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.3 | Optional declared-population coverage and evidence freshness; expanded colour mathematics retained; autonomous semantic, rendered and empirical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -64,7 +64,7 @@ Goal owns governing-target recovery; Architect structural judgment; Prose reader
 
 ## 10. Implementation correspondence
 
-[Native module](../../Tools/pedagogy.py): ATLAS/DIMENSIONS/GATES define the initial declared inventory and protection names; review_dimensions accounts for a selected inventory with optional additional dimension IDs and reports outside-scope dimensions; regular_hues and offset_hues normalize rotations before generating angular candidates; contrast_ratio evaluates opaque precomposited sRGB; contrast_assessment applies the selected WCAG pairwise thresholds; srgb_to_oklab and srgb_to_oklch expose Cartesian and cylindrical perceptual coordinates; perceptual_distance and palette_report compute OKLab pairwise separation, OKLCH coordinates and optional background contrast. recommend_design is the preferred advisory interface; compare_design retains legacy strict behaviour when no protection selection is passed. Explicit protection selection is optional; exact rational deltas determine outcome comparisons, with exact_changes preserving the mathematical result. Semantic quality of evidence, alternative generation, inverse OKLCH conversion, gamut mapping, compositing, actual render inspection, aesthetic/communication inference, learner validation and independent witness validation remain host responsibilities or OPEN.
+[Native module](../../Tools/pedagogy.py): ATLAS/DIMENSIONS/GATES define the initial declared inventory and protection names; review_population composes dimension coverage on declared units, evidence bases and optional groups; review_dimensions accounts for a selected inventory with optional additional dimension IDs and reports outside-scope dimensions; regular_hues and offset_hues normalize rotations before generating angular candidates; contrast_ratio evaluates opaque precomposited sRGB; contrast_assessment applies the selected WCAG pairwise thresholds; srgb_to_oklab and srgb_to_oklch expose Cartesian and cylindrical perceptual coordinates; perceptual_distance and palette_report compute OKLab pairwise separation, OKLCH coordinates and optional background contrast. recommend_design is the preferred advisory interface; compare_design retains legacy strict behaviour when no protection selection is passed. Explicit protection selection is optional; exact rational deltas determine outcome comparisons, with exact_changes preserving the mathematical result. Semantic quality of evidence, alternative generation, inverse OKLCH conversion, gamut mapping, compositing, actual render inspection, aesthetic/communication inference, learner validation and independent witness validation remain host responsibilities or OPEN.
 
 ## 11. Verification and evidence
 
@@ -93,3 +93,7 @@ Source basis: 5838af295753b00437b7155c8af6a904c343b833. Additive change; existin
 ## 14. Recommended usage (v1.2)
 
 Use `recommend_design(gates, observations, protections=())` for flexible guidance; explicit protection names are optional. A reported benefit is relative to supplied measurements, not an overall pedagogical verdict. `review_dimensions(..., extra_dimensions=(), scope=None)` permits targeted review and custom dimensions. Use `srgb_to_oklch` when lightness/chroma/hue coordinates are useful, and `contrast_assessment` for pairwise WCAG thresholds. Preserve unknowns and alternative treatments; retain the existing design when evidence favours it. Colour distance is not accessibility certification or harmony; palette reports support judgment rather than prescribing colour choices. No additional dependencies or mandatory tool composition.
+
+## Optional population-level review
+
+`review_population` composes existing dimension review over declared units, groups and current evidence. Missing and stale observations remain open. No new mandatory protections or semantic certification.
