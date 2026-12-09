@@ -1,6 +1,6 @@
 # Capability Knowledge Base
 
-Version: 1.7 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
+Version: 1.8 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
 
 ## Execution continuity correction (2026-12-08)
 
@@ -326,7 +326,7 @@ These records do not prove that every repository has a connected, correctly targ
 - hosted runner quotas and billing depend on repository/account configuration and the selected runner;
 - self-hosted runners introduce machine and workflow trust risks.
 
-**User authorization rule:** never consume GitHub Actions runner minutes without explicit, task-specific permission. Do not assume that public-repository availability, a nominally free runner or an existing workflow grants permission. Direct GitHub API/connector operations are a separate route and do not consume Actions runner minutes.
+**User authorization rule:** no paid or quota-consuming GitHub-hosted Actions runner minutes without explicit, task-specific permission. The user permits authorized work on genuinely free standard public-repository runners and trusted self-hosted routes using the user's computer; confirm the actual runner, repository visibility, applicable workflow triggers, billing classification and trust before dispatch. Do not infer permission from a nominally free runner or existing workflow. Direct GitHub API/connector operations are a separate route and do not themselves execute Actions; a write may trigger a workflow.
 
 **Cross-run temporary-path failure, 2026-12-07 (Claim ID: GITHUB-RUNNER-TEMP-CROSS-RUN-HANDOFF):** Research-System run [47881010722](https://github.com/thytabakman-jpg/Research-System/actions/runs/47881010722), executed on self-hosted runner Desktop-2, failed with FileNotFoundError when its reconciliation script attempted to read all-ref-candidate-review.json under the RUNNER_TEMP path from earlier run [47874908716](https://github.com/thytabakman-jpg/Research-System/actions/runs/47874908716), which ran on Desktop. Evidence class: DIRECT_OBSERVATION. Disposition: VERIFIED_RELATIVE for this observed cross-run handoff failure. Recheck trigger: changes to runner assignment, artifact transfer or shared storage. Cross-job or cross-run handoff must use an explicit artifact transfer or a verified durable/shared store; do not assume RUNNER_TEMP is shared or persistent across runners.
 
@@ -414,10 +414,27 @@ The [Plan Specification](Tool%20Specifications/Plan%20Specification.md) owns exa
 | ChatGPT hosted Python/container | Bounded computation, parsing, testing and generated artifacts; select available subprocess runtimes based on measured workload fit (§4.1) | Not the user's PC; environment, dependencies and network are restricted; startup-inclusive microbenchmarks do not establish bulk throughput |
 | GitHub connector/API | Repository reads and supported branch/file/commit operations | Connector permissions and schemas apply; no Actions execution implied |
 | Direct local execution | Large local files, native Windows operations, local Git/Python/PowerShell | Requires an authorized desktop execution path and live machine access |
-| GitHub-hosted Actions runner | Configured repeatable workflow jobs on hosted compute | Explicit user permission required before any runner-minute use |
-| GitHub self-hosted Actions runner | GitHub-dispatched workflow using local machine compute | Still an Actions job; registration, targeting, uptime and security gates apply |
+| GitHub-hosted Actions runner | Configured repeatable workflow jobs on verified free public standard runners, especially test matrices and reproducible builds | Verify runner class, repository visibility, actual billing and workflow trust; paid or quota-consuming routes require explicit task-specific permission |
+| GitHub self-hosted Actions runner | Trusted deterministic Windows tasks, durable bulk work, independent file batches and native builds where runtime and receipt transport are qualified | Registration, targeting, runtime dependencies, shared physical resources and security gates apply; multiple registered runners do not create additional hardware |
 | ICC | Coordination and result-sensitive continuation across exposed capabilities | Host must supply real bindings, semantic proposals, evidence and persistence |
 | Personal-Tools native module | Specialized contract-specific analysis or verification | Only the module's implemented and tested scope is available |
+
+### 5.1 Evidence-adjusted assignment guidance (2026-12-08)
+
+Use an operation-level assignment rather than transferring an entire project to one resource. The following guidance is a conditional synthesis of the recorded evidence, not new representative benchmark results or a rigid routing order.
+
+| Work unit | Preferred starting candidate | Evidence and qualification boundary | Fallback or escalation |
+|---|---|---|---|
+| Interpret ambiguous goals, assess conceptual quality, design educational explanations, diagnose non-deterministic defects | ChatGPT reasoning with relevant Personal-Tools judgment | Bounded repeated source inspections and repairs in §4.1 support this division; no proof of unattended model reasoning or universal semantic accuracy | Escalate missing evidence or inaccessible operations to the appropriate host; preserve independent review |
+| Extract structured records, check SVG/HTML syntax, calculate geometry, compare hashes, generate bounded artifacts and run portable tests | Hosted container; select measured interpreter/parser for the actual input | §4.1 records 22/24 successful trials and 11/12 extraction methods; no cross-host throughput ranking; browser runtime access varies | Trusted desktop for native/large/persistent work, verified free public CI for public reproducible tests |
+| Scan large repositories or local files, execute repeatable historical evidence processing, run Windows-native builds | Trusted self-hosted Desktop route where data and runtime fit | §4.2 records actual Windows qualification; prior session records also report historical processing and four concurrent runner jobs, not a comparative throughput benchmark | Hosted deterministic processing or connector batches when desktop transport, dependencies or receipts fail; keep independent jobs moving |
+| Repeat portable public build/test matrices | Verified free standard public hosted Actions or hosted container, according to workload and reproducibility needs | §4.3 records successful hosted regression testing; verify current billing before launch | Trusted self-hosted route or hosted Python; never default to quota-consuming private hosted compute |
+| Read canonical source, history and exact refs; perform authorized version-controlled document changes | GitHub connector/API | §3.1 and §4.3 record source reads and exact document changes; no execution implied | Local Git only when a real authorized route exists |
+| Coordinate iterative semantic improvement, choose strategies, check acceptance | ChatGPT, Plan and bounded ICC invocation, with host-owned durable state | §4.1 and §4.6 demonstrate bounded visits and snapshot consumption; full automatic allocation and persistent re-entry remain OPEN | Re-enter from receipts; park only the blocked unit; do not create a competing controller |
+| Local model inference | Optional experimental route only | Prior local qualification records report available RAM below the model admission threshold and no admitted inference; ordinary deterministic computation remains a distinct route | ChatGPT or qualified deterministic processing; do not gate ordinary workloads on model-only memory criteria |
+| Publish and test a live site | Authorized site deployment and browser route, when actually available | Standalone artifact checks are not live deployment or cross-browser collaboration tests; live access and receipt retrieval must be verified | Retain qualified integrated build and rollback; record deployment as OPEN rather than equating package creation with publication |
+
+Desktop concurrency: the earlier global admission/one-runner restriction and runner-name pinning are reported bottlenecks in prior session records. Use existing platform scheduling and measured resource-aware concurrency for independent work rather than impose a universal single-job gate. Four simultaneous jobs are reported; greater concurrency is unqualified until matched workload tests show improved completed work per elapsed time without unacceptable memory pressure, failures or interference with interactive use. Serialize only genuinely conflicting publication or shared-state writes. A model-only RAM gate is not an ordinary-compute admission gate. Keep cost, security and data-integrity protections intact.
 
 No universal ranking follows from this table. The best route depends on the operation, data location, workload size, security, access, dependencies, resource cost, latency, reliability, evidence requirements and recovery needs.
 
@@ -486,6 +503,8 @@ For each event:
 6. Preserve negative results and failed routes; they are useful knowledge.
 7. Reopen affected Plan route evaluations when the changed claim could alter suitability, cost, authority, feasibility or risk.
 8. Preserve the prior state through Git history and link the new source commit.
+
+For each material completed, failed, cancelled or deferred job, record the work type, chosen route and alternatives, exact source and input size, time queued, elapsed execution and verification time, peak CPU/RAM where observable, result quality and independent check, retries/failure reason, cost classification and handoff overhead. Unavailable measurements remain unknown. Compare matched workloads and count only verified useful outputs; runner utilization, number of cycles, number of tests, and scheduled invocations are not substitutes for completed work. Update the existing relevant claim and routing preference when the evidence changes, with confidence and scope. The host/mission-control queue may consume these dispositions and adapt future assignments; its actual automatic ingestion and feedback loop remain OPEN until an end-to-end receipt establishes them. When there is no higher-priority useful work, evaluate authorized low-priority file-improvement units against the same eligibility and receipt rules; do not create dummy work or displace active priorities.
 
 One successful test does not establish universal reliability. A synthetic callback test cannot establish the performance of a real workload. A hardware estimate cannot establish that a particular script is compatible. A current connector read cannot establish a future session's access.
 
