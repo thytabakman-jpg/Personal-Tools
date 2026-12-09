@@ -130,7 +130,7 @@ class TestAuthorVoice(unittest.TestCase):
         gates = ("voice_fidelity", "idea_progression", "register_fit", "claim_precision", "audience_fit")
         evidence = [
             (gate, "FAIL" if gate == "voice_fidelity" else "PASS", "review",
-             diagnostic["candidate_sha256"], "1.0")
+             diagnostic["candidate_sha256"], diagnostic["profile_version"])
             for gate in gates
         ]
         self.assertEqual(assess_voice(text, semantic_evidence=evidence)["status"], "FAIL")
@@ -138,7 +138,7 @@ class TestAuthorVoice(unittest.TestCase):
     def test_stale_or_malformed_voice_evidence_is_rejected(self):
         text = "The argument is clear."
         diagnostic = voice_diagnostics(text)
-        base = ("voice_fidelity", "PASS", "review", diagnostic["candidate_sha256"], "1.0")
+        base = ("voice_fidelity", "PASS", "review", diagnostic["candidate_sha256"], diagnostic["profile_version"])
         stale_hash = (base[0], base[1], base[2], "0" * 64, base[4])
         stale_profile = (base[0], base[1], base[2], base[3], "1.0")
         for row in (stale_hash, stale_profile, ("unknown", *base[1:]), (base[0], "MAYBE", *base[2:]), ("voice_fidelity", "PASS", "review")):
