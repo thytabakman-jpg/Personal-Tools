@@ -41,7 +41,7 @@
         "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
-        "Documentation/Tool Specifications/Prose Specification.md": "6c8b0863fc334be2c15ab92cfbc3e959f90dc48a",
+        "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
         "Documentation/Tool Specifications/Question Specification.md": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
         "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
         "Documentation/Tool Specifications/Reconcile Specification.md": "bfd1ce187e9f53004208e302edc40baba7d0a768",
@@ -69,7 +69,7 @@
         "Tools/pedagogy.py": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
         "Tools/plan.py": "7bb701d688a08ed7cb644909a796a6d34d4eec4a",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
-        "Tools/prose.py": "530f0e719c7939356b960429e7e34e54eb782fee",
+        "Tools/prose.py": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
         "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
         "Tools/raise_the_ceiling.py": "e48979c3ed510e064cc066293b8dc10940340709",
         "Tools/reconcile.py": "7055cf779fccc6eadd5719768bf6206749c795f4",
@@ -99,6 +99,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "1a4e888bb6cfb95f7e1a04aab797f3f3be90cc2b": {
+        "after": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
+        "before": "530f0e719c7939356b960429e7e34e54eb782fee",
+        "disposition": "CHANGED",
+        "key": "Tools/prose.py",
+        "kind": "source_files",
+        "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660"
       },
       "1b7ac668fba14e044f2dc1fa7fed75b1c3b3867d": {
         "after": "af9fb9e34d280b1d3d1f0e2761252af4e6b8016f",
@@ -284,6 +292,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "a70c3e781974d7313df0cf66f6d2f881111ec7bb": {
+        "after": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
+        "before": "6c8b0863fc334be2c15ab92cfbc3e959f90dc48a",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Prose Specification.md",
+        "kind": "source_files",
+        "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660"
+      },
       "a8197d2fc7cb3512b6b2a70304f5ad0007a78344": {
         "after": "6a1b2d9c5b94af3245d237bf6a0f9b9be0f58ead",
         "before": "f5a09c6277c03976f0f50a526ac183fef3b92b2c",
@@ -431,15 +447,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "1421568167d80bb3891295fe54f29f2562c33336",
+    "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "8bdaec56cf45a3ae3e09c11713c65bbb1a4f6b435260b9354d7660e45fe7a29e",
-      "run_id": "48310636711",
-      "source_commit": "1421568167d80bb3891295fe54f29f2562c33336",
+      "fingerprint": "71ab1b317b405842cfc597aa3bef5c9ab68456b622e44b85782223c96ad431e6",
+      "run_id": "48312820497",
+      "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
       "status": "PASS"
     },
     "project-exporter": {
@@ -458,9 +474,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "36dce2c7ddeb138ddfc1d57d98ef42ccf170fac6929f68645a5d4bb1bb6b7c17",
-      "run_id": "48310636711",
-      "source_commit": "1421568167d80bb3891295fe54f29f2562c33336",
+      "fingerprint": "8c9c044b027d97a4ed6972a17a7ea706b65d9def7fc6e1f89b2a2dd6dd202177",
+      "run_id": "48312820497",
+      "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
       "status": "PASS"
     }
   },
