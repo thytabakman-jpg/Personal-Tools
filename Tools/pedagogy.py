@@ -220,3 +220,55 @@ def palette_report(colours, background=None):
     return {'oklab': labs, 'oklch': tuple(srgb_to_oklch(c) for c in colours), 'pairwise_distances': pairs,
             'minimum_distance': min((p[2] for p in pairs),default=None),
             'background_contrast': contrast}
+
+
+def review_population(*, basis, scopes, observations, groups=None, extra_dimensions=()):
+    """Aggregate declared unit/dimension coverage without promoting observations to verdicts.
+
+    Each observation contains its own basis and a review_dimensions mapping.
+    Optional groups enable cross-unit opportunities to be located by support bin,
+    module or other caller-defined grouping. Missing/stale observations stay open;
+    even full coverage does not prove semantic correctness or learner outcomes.
+    """
+    from collections import Counter, defaultdict
+    if not isinstance(basis, str) or not basis.strip() or not isinstance(scopes, dict) or not scopes:
+        raise ValueError('POPULATION_BASIS_AND_SCOPE_REQUIRED')
+    if not isinstance(observations, dict) or set(observations) - set(scopes):
+        raise ValueError('POPULATION_OBSERVATION_OUTSIDE_SCOPE')
+    if groups is not None and (not isinstance(groups, dict) or set(groups) != set(scopes)):
+        raise ValueError('POPULATION_GROUP_SCOPE_MISMATCH')
+    extra = tuple(extra_dimensions)
+    totals, grouped, dimensions, units = Counter(), defaultdict(Counter), defaultdict(Counter), {}
+    for unit, scope in scopes.items():
+        if not isinstance(unit, str) or not unit.strip() or isinstance(scope, (str, bytes)):
+            raise ValueError('INVALID_POPULATION_UNIT')
+        scope = tuple(scope)
+        if len(set(scope)) != len(scope):
+            raise ValueError('DUPLICATE_POPULATION_DIMENSION')
+        group = groups[unit] if groups is not None else 'all'
+        if not isinstance(group, str) or not group.strip():
+            raise ValueError('INVALID_POPULATION_GROUP')
+        observation = observations.get(unit)
+        if observation is None:
+            freshness, reviews = 'missing', {}
+        elif not isinstance(observation, dict) or not isinstance(observation.get('basis'), str) or not observation['basis'].strip() or not isinstance(observation.get('reviews'), dict):
+            raise ValueError('INVALID_POPULATION_OBSERVATION')
+        elif observation['basis'] != basis:
+            freshness, reviews = 'stale', {}
+        else:
+            freshness, reviews = 'current', observation['reviews']
+        result = review_dimensions(reviews, scope=scope, extra_dimensions=extra)
+        units[unit] = {'freshness': freshness, 'covered': result['covered'], 'pending': result['pending']}
+        totals['units'] += 1
+        totals[freshness] += 1
+        grouped[group]['units'] += 1
+        grouped[group][freshness] += 1
+        for dimension in scope:
+            state = 'covered' if dimension in result['covered'] else 'pending'
+            totals[state] += 1
+            grouped[group][state] += 1
+            dimensions[dimension][state] += 1
+    return {'status': 'OPEN' if totals['pending'] else 'COVERED_RELATIVE',
+            'basis': basis, 'totals': dict(totals), 'groups': {k: dict(v) for k,v in grouped.items()},
+            'dimensions': {k: dict(v) for k,v in dimensions.items()}, 'units': units,
+            'limitation': 'declared population coverage only; semantic and empirical quality remain separate'}
