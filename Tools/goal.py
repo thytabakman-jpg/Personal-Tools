@@ -75,6 +75,15 @@ class GoalRecoveryResult:
     evidence:tuple[str,...]
     coverage:GoalCandidateCoverage=GoalCandidateCoverage("UNDECLARED")
     mt_open_objects:tuple[str,...]=()
+    dependency_assessment:GoalDependencyResult|None=None
+
+    @property
+    def dependency_status(self)->str:
+        return _dependency_summary(self.dependency_assessment, "knowledge_status")
+
+    @property
+    def dependency_readiness(self)->str:
+        return _dependency_summary(self.dependency_assessment, "readiness_status", goal_status=self.status)
 
 
 @dataclass(frozen=True)
@@ -158,7 +167,7 @@ def _candidate_coverage(observed, expected)->GoalCandidateCoverage:
     )
 
 
-def recover_goal(
+def _recover_goal_identity(
     candidates:Iterable[GoalCandidate], *,
     expected_candidate_ids:Iterable[str]|None=None,
 )->GoalRecoveryResult:
@@ -240,10 +249,30 @@ def recover_goal(
     )
 
 
+def recover_goal(
+    candidates:Iterable[GoalCandidate], *,
+    expected_candidate_ids:Iterable[str]|None=None,
+    dependency_inventory:GoalDependencyInventory|None=None,
+    dependency_basis:str|None=None,
+)->GoalRecoveryResult:
+    """Recover identity independently; optionally assess one explicitly bound dependency root."""
+    result=_recover_goal_identity(candidates,expected_candidate_ids=expected_candidate_ids)
+    if dependency_inventory is None:
+        if dependency_basis is not None:
+            raise ValueError("GOAL_DEPENDENCY_INVENTORY_REQUIRED")
+        return result
+    assessment=assess_goal_dependencies(dependency_inventory)
+    if assessment.basis!=dependency_basis or len(assessment.roots)!=1:
+        raise ValueError("GOAL_DEPENDENCY_SCOPE_MISMATCH")
+    return replace(result,dependency_assessment=assessment)
+
+
 def recover_goal_configured(
     candidates:Iterable[GoalCandidate],
     mt_receipt:GoalMTReceipt|None, *,
     expected_candidate_ids:Iterable[str]|None=None,
+    dependency_inventory:GoalDependencyInventory|None=None,
+    dependency_basis:str|None=None,
 )->GoalRecoveryResult:
     """Configured GOAL boundary with the robust-MT-before-GOAL prerequisite.
 
@@ -257,7 +286,8 @@ def recover_goal_configured(
             "MT_PREREQUISITE_REQUIRED",(),GoalCandidateCoverage("NOT_EVALUATED"),
         )
 
-    result=recover_goal(candidates,expected_candidate_ids=expected_candidate_ids)
+    result=recover_goal(candidates,expected_candidate_ids=expected_candidate_ids,
+                        dependency_inventory=dependency_inventory,dependency_basis=dependency_basis)
     mt_evidence=(
         f"MT_PREFLIGHT:{str(mt_receipt.status).upper()}",
         *tuple(x for x in mt_receipt.evidence if isinstance(x,str) and x.strip()),
@@ -426,6 +456,7 @@ class GoalFrame:
     alignment_receipt:GoalAlignmentReceipt|None=None
     frame_id:str=""
     version:str=""
+    dependency_inventory:GoalDependencyInventory|None=None
 
 @dataclass(frozen=True)
 class GoalSlotResult:
@@ -461,6 +492,20 @@ class GoalFrameResult:
     mt_evidence:tuple[str,...]=()
     mt_open_objects:tuple[str,...]=()
     blockers:tuple[str,...]=()
+    dependency_assessment:GoalDependencyResult|None=None
+    dependency_warnings:tuple[tuple[str,str],...]=()
+
+    @property
+    def dependency_status(self)->str:
+        return _dependency_summary(self.dependency_assessment,"knowledge_status",
+                                   roots=tuple(s.slot_id for s in self.slots if s.required),
+                                   warnings=self.dependency_warnings)
+
+    @property
+    def dependency_readiness(self)->str:
+        return _dependency_summary(self.dependency_assessment,"readiness_status",
+                                   roots=tuple(s.slot_id for s in self.slots if s.required),
+                                   warnings=self.dependency_warnings,goal_status=self.status)
 
     @property
     def status(self)->str:
@@ -766,10 +811,22 @@ def recover_goal_frame(frame:GoalFrame)->GoalFrameResult:
     focal_goals=tuple(focal_goals)
     declared_focal_count=sum(1 for slot in slots.values() if slot.focal)
     active_goal=focal_goals[0] if declared_focal_count==1 and len(focal_goals)==1 else None
+    dependency_assessment=None
+    typed_pairs=set()
+    if frame.dependency_inventory is not None:
+        dependency_assessment=assess_goal_dependencies(frame.dependency_inventory)
+        root_ids={r.root_id for r in dependency_assessment.roots}
+        if (dependency_assessment.basis!=goal_dependency_basis(frame.frame_id,frame.version)
+                or not {s.slot_id for s in required}<=root_ids or not root_ids<=set(slots)):
+            raise ValueError("GOAL_DEPENDENCY_SCOPE_MISMATCH")
+        typed_pairs={(e.consumer,e.prerequisite) for e in frame.dependency_inventory.edges}
+    dependency_warnings=tuple(sorted({(obj.object_id,target) for obj in frame.objects
+                                     for target in obj.dependencies
+                                     if (obj.object_id,target) not in typed_pairs}))
     return GoalFrameResult(frame.frame_id,frame.version,goal_status,relationship_status,alignment_status,
         hierarchy_status,tuple(slot_results),tuple(frame.spine_nodes),active_goals,focal_goals,active_goal,
         tuple(frame.objects),tuple(frame.relation_claims),rel,align,
-        "NOT_REQUESTED",(),(),tuple(dict.fromkeys(blockers)))
+        "NOT_REQUESTED",(),(),tuple(dict.fromkeys(blockers)),dependency_assessment,dependency_warnings)
 
 
 def recover_goal_frame_configured(
@@ -802,3 +859,160 @@ def to_multiobject_frozen_objects(frame:GoalFrame):
     return tuple(FrozenObject(obj.object_id,obj.semantic_type,obj.scope,obj.target,
         tuple(obj.primitives),tuple(obj.dependencies),obj.role,tuple(obj.outputs),
         tuple(obj.open_coordinates)) for obj in frame.objects)
+
+# Dependency recovery is distinct from goal identity and execution sequencing.
+@dataclass(frozen=True)
+class GoalDependencyNode:
+    node_id:str
+    state:str="UNKNOWN"  # SATISFIED, UNSATISFIED, UNKNOWN
+    evidence:tuple[str,...]=()
+
+@dataclass(frozen=True)
+class GoalDependencyEdge:
+    consumer:str
+    prerequisite:str
+    kind:str
+    evidence:tuple[str,...]
+    applicability:str="REQUIRED"  # REQUIRED, OPTIONAL, INACTIVE, UNKNOWN
+
+@dataclass(frozen=True)
+class GoalDependencyInventory:
+    basis:str
+    roots:tuple[str,...]
+    nodes:tuple[GoalDependencyNode,...]
+    edges:tuple[GoalDependencyEdge,...]
+    covered_roots:tuple[str,...]=()
+    coverage_evidence:tuple[str,...]=()
+
+@dataclass(frozen=True)
+class GoalDependencyRootResult:
+    root_id:str
+    knowledge_status:str
+    readiness_status:str
+    paths:tuple[tuple[str,...],...]
+    missing:tuple[str,...]
+    cyclic:tuple[tuple[str,...],...]
+    unknown_applicability:tuple[tuple[str,str],...]
+    unsatisfied:tuple[str,...]
+    unknown_state:tuple[str,...]
+    missing_paths:tuple[tuple[str,...],...]=()
+
+@dataclass(frozen=True)
+class GoalDependencyResult:
+    basis:str
+    roots:tuple[GoalDependencyRootResult,...]
+    inventory:GoalDependencyInventory
+
+
+def assess_goal_dependencies(inventory:GoalDependencyInventory)->GoalDependencyResult:
+    """Assess a host-admitted finite graph, not semantic discovery or scheduling."""
+    from collections import deque
+    if type(inventory) is not GoalDependencyInventory:
+        raise TypeError("GOAL_DEPENDENCY_INVENTORY_REQUIRED")
+    _goal_frame_text(inventory.basis,"DEPENDENCY_BASIS")
+    roots=_goal_frame_sequence(inventory.roots,"DEPENDENCY_ROOTS",nonempty=True)
+    covered=_goal_frame_sequence(inventory.covered_roots,"COVERED_ROOTS")
+    coverage=_goal_frame_sequence(inventory.coverage_evidence,"COVERAGE_EVIDENCE")
+    if len(set(roots))!=len(roots) or len(set(covered))!=len(covered) or not set(covered)<=set(roots) or (covered and not coverage):
+        raise ValueError("GOAL_DEPENDENCY_COVERAGE_INVALID")
+    if type(inventory.nodes) is not tuple or type(inventory.edges) is not tuple:
+        raise TypeError("GOAL_DEPENDENCY_IMMUTABLE_INVENTORY_REQUIRED")
+    nodes={}
+    for node in inventory.nodes:
+        if type(node) is not GoalDependencyNode:
+            raise TypeError("GOAL_DEPENDENCY_NODE_REQUIRED")
+        nid=_goal_frame_text(node.node_id,"DEPENDENCY_NODE_ID")
+        _goal_frame_sequence(node.evidence,"DEPENDENCY_NODE_EVIDENCE",nonempty=node.state!="UNKNOWN")
+        if node.state not in ("SATISFIED","UNSATISFIED","UNKNOWN") or nid in nodes:
+            raise ValueError("GOAL_DEPENDENCY_NODE_INVALID")
+        nodes[nid]=node
+    adjacency={node:[] for node in nodes}
+    seen=set()
+    for edge in inventory.edges:
+        if type(edge) is not GoalDependencyEdge:
+            raise TypeError("GOAL_DEPENDENCY_EDGE_REQUIRED")
+        for value in (edge.consumer,edge.prerequisite,edge.kind):
+            _goal_frame_text(value,"DEPENDENCY_EDGE_FIELD")
+        _goal_frame_sequence(edge.evidence,"DEPENDENCY_EDGE_EVIDENCE",nonempty=True)
+        key=(edge.consumer,edge.prerequisite,edge.kind)
+        if key in seen or edge.consumer not in nodes or edge.applicability not in ("REQUIRED","OPTIONAL","INACTIVE","UNKNOWN"):
+            raise ValueError("GOAL_DEPENDENCY_EDGE_INVALID")
+        seen.add(key)
+        adjacency[edge.consumer].append(edge)
+    if not set(roots)<=nodes.keys():
+        raise ValueError("GOAL_DEPENDENCY_ROOT_UNDECLARED")
+    results=[]
+    for root in roots:
+        paths={root:(root,)}
+        queue=deque([root]); missing=set(); missing_paths=set(); uncertain=set(); required={}
+        while queue:
+            consumer=queue.popleft()
+            required[consumer]=set()
+            for edge in sorted(adjacency[consumer],key=lambda e:(e.prerequisite,e.kind)):
+                target=edge.prerequisite
+                if edge.applicability=="UNKNOWN":
+                    uncertain.add((consumer,target)); continue
+                if edge.applicability!="REQUIRED":
+                    continue
+                if target not in nodes:
+                    missing.add(target); missing_paths.add(paths[consumer]+(target,)); continue
+                required[consumer].add(target)
+                if target not in paths:
+                    paths[target]=paths[consumer]+(target,); queue.append(target)
+        cycles=_dependency_cycles(required)
+        prereqs=set(paths)-{root}
+        unsatisfied=tuple(sorted(x for x in prereqs if nodes[x].state=="UNSATISFIED"))
+        unknown=tuple(sorted(x for x in prereqs if nodes[x].state=="UNKNOWN"))
+        knowledge=("CONFLICT" if cycles else "OPEN" if missing or uncertain or root not in covered else "CLOSED_RELATIVE")
+        ready=("BLOCKED" if cycles or unsatisfied else "OPEN" if knowledge!="CLOSED_RELATIVE" or unknown else "READY_RELATIVE")
+        results.append(GoalDependencyRootResult(root,knowledge,ready,tuple(paths[x] for x in sorted(prereqs)),tuple(sorted(missing)),tuple(sorted(cycles)),tuple(sorted(uncertain)),unsatisfied,unknown,tuple(sorted(missing_paths))))
+    return GoalDependencyResult(inventory.basis,tuple(results),inventory)
+
+
+def goal_dependency_basis(frame_id:str,version:str)->str:
+    """Unambiguous binding to a declared frame identity and version."""
+    import json
+    return json.dumps([_goal_frame_text(frame_id,"ID"),_goal_frame_text(version,"VERSION")],separators=(",",":"))
+
+
+def _dependency_cycles(graph):
+    """Iterative strongly connected components; no recursion-depth limit."""
+    seen=set(); order=[]; reverse={n:set() for n in graph}
+    for node,targets in graph.items():
+        for target in targets:
+            reverse[target].add(node)
+    for start in sorted(graph):
+        if start in seen:
+            continue
+        seen.add(start); stack=[(start,iter(sorted(graph[start])))]
+        while stack:
+            node,children=stack[-1]
+            child=next(children,None)
+            if child is None:
+                order.append(node); stack.pop()
+            elif child not in seen:
+                seen.add(child); stack.append((child,iter(sorted(graph[child]))))
+    seen.clear(); cycles=[]
+    for start in reversed(order):
+        if start in seen:
+            continue
+        component=[]; pending=[start]; seen.add(start)
+        while pending:
+            node=pending.pop(); component.append(node)
+            for parent in reverse[node]-seen:
+                seen.add(parent); pending.append(parent)
+        if len(component)>1 or start in graph[start]:
+            cycles.append(tuple(sorted(component)))
+    return tuple(sorted(cycles))
+
+
+def _dependency_summary(report,field,*,roots=None,warnings=(),goal_status=None):
+    if report is None:
+        return "OPEN" if warnings else "NOT_EVALUATED"
+    rows=tuple(r for r in report.roots if roots is None or r.root_id in roots)
+    if not rows:
+        return "NOT_REQUESTED"
+    statuses={getattr(r,field) for r in rows}
+    if field=="knowledge_status":
+        return "CONFLICT" if "CONFLICT" in statuses else "OPEN" if warnings or "OPEN" in statuses else "CLOSED_RELATIVE"
+    return "BLOCKED" if "BLOCKED" in statuses else "OPEN" if warnings or "OPEN" in statuses or goal_status!="CLOSED_RELATIVE" else "READY_RELATIVE"

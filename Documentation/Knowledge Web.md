@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.22 | Status: exact tracked-file registry on the Plan recovery candidate; semantic architecture qualification remains OPEN.
+Version: 1.23 | Status: Goal dependency-interface registry refreshed; full registry reconciliation and semantic architecture qualification remains OPEN.
 
 ## 1. Purpose and scope
 
@@ -124,8 +124,8 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Core.md](Core.md) | Admission rules and contract for genuinely shared operations | Specifies Core/core.py; references test_core.py and the documentation standard. |
 | [Core/core.py](../Core/core.py) | Profile identities and recurrence-engine selection | Implements Core.md; supplies FULL_INVOCATION_PROFILE to goal.py; imported by test_core.py. Does not implement recurrence itself. |
 | [Tests/test_core.py](../Tests/test_core.py) | Recurrence identity selection check | Imports recurrence_engine_for from core.py; witnesses part of Core.md. |
-| [Documentation/Tool Specifications/Goal Specification.md](Tool%20Specifications/Goal%20Specification.md) | Goal recovery, protected behaviour, mathematical contract and host boundary | Specifies goal.py and GoalFrame; references Core, the three Goal test modules and bounded relationship/alignment interfaces; describes conceptual pairing with Architect. |
-| [Tools/goal.py](../Tools/goal.py) | Candidate admission, governing-goal recovery, configured receipt gate and multi-root GoalFrame extension | Implements Goal contract; imports FULL_INVOCATION_PROFILE from core.py and conditionally FrozenObject from multiobject.py; tested by test_goal.py, test_goal_frame.py and test_goal_frame_domains.py. |
+| [Documentation/Tool Specifications/Goal Specification.md](Tool%20Specifications/Goal%20Specification.md) | Goal recovery, protected behaviour, mathematical contract and host boundary | Specifies goal.py and GoalFrame; references Core, the four Goal test modules and bounded dependency/relationship/alignment interfaces; describes conceptual pairing with Architect. |
+| [Tools/goal.py](../Tools/goal.py) | Candidate admission, governing-goal recovery, configured receipt gate, multi-root GoalFrame and independent goal-relative dependency assessment | Implements Goal contract; imports FULL_INVOCATION_PROFILE from core.py and conditionally FrozenObject from multiobject.py; tested by test_goal.py, test_goal_frame.py, test_goal_frame_domains.py and test_goal_dependencies.py. |
 | [Tests/test_goal.py](../Tests/test_goal.py) | No-evidence and missing-MT OPEN checks | Imports recover_goal and recover_goal_configured from goal.py; partial evidence for Goal specification. |
 | [Documentation/Tool Specifications/Architect Specification.md](Tool%20Specifications/Architect%20Specification.md) | Contract-relative architecture analysis and improvement | Specifies architect.py; references test_architect.py; conceptually consumes a recovered GOAL contract when applicable. |
 | [Tools/architect.py](../Tools/architect.py) | Architecture analysis core, declared graph paths, cycles, static relationships and rooted hierarchy review coverage | Implements bounded Architect behaviour; supplies unchanged cyclic_components to multiobject.py; imported by test_architect.py. |
@@ -209,6 +209,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Documentation/Goal Reconceptualization Candidate v1.8.md](Goal%20Reconceptualization%20Candidate%20v1.8.md) | Additive GoalFrame candidate and source-backed qualification rationale | Records design and remaining open boundaries; Goal Specification owns the current contract. |
 | [Tests/test_goal_frame.py](../Tests/test_goal_frame.py) | GoalFrame root recovery, topology, receipt and relation-handoff regressions | Verifies the bounded GoalFrame extension in Tools/goal.py and its optional Multi-Object adapter. |
 | [Tests/test_goal_frame_domains.py](../Tests/test_goal_frame_domains.py) | Source-backed GoalFrame fixtures and bounded cross-tool qualification | Verifies six distinct domains and admitted native compositions; semantic completeness remains OPEN. |
+| [Tests/test_goal_dependencies.py](../Tests/test_goal_dependencies.py) | Goal dependency assessment and integration regressions | Verifies typed prerequisite admission, direct and indirect paths, missing targets, cyclic components, scoped readiness, configured gate, legacy warnings and host-mediated Plan dependency review. |
 | [Tests/test_knowledge_web_explorer.py](../Tests/test_knowledge_web_explorer.py) | Independent frozen-corpus navigation and repair tests | Verifies Tools/knowledge_web_explorer.py; no production dependency. |
 | [Tools/knowledge_web_explorer.py](../Tools/knowledge_web_explorer.py) | Frozen-corpus navigation, reference diagnostics, closure and repair candidate evaluation | Implements Knowledge Web Explorer specification; standard library only; no external mutation. |
 
@@ -226,7 +227,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/pedagogy.py](../Tools/pedagogy.py) | Instructional evidence, perceptual colour and comparison primitives | Standard library only; governed by Pedagogy specification. |
 | [Tools/plan.py](../Tools/plan.py) | Bounded strategy assessment, capability fit and missing-information audit | Standard library only; governed by Plan specification; host-owned semantic providers and mutation. |
 
-Inventory: 115 tracked files, including this web; 68 tracked Python files, six host-maintenance Python files and two deferred PD/PDAudit files outside the portable scope, leaving 60 scoped Python files. The independently retrieved v1.22 release contains all 60 scoped Python files. All 115 registry entries match the tracked paths on the integrated source. Historical counts below remain historical receipts.
+Earlier inventory receipt: 115 tracked files, including this web; 68 tracked Python files, six host-maintenance Python files and two deferred PD/PDAudit files outside the portable scope, leaving 60 scoped Python files. The independently retrieved v1.22 release contains all 60 scoped Python files. All 115 registry entries match the tracked paths on the integrated source. Historical counts below remain historical receipts. The source tree at dfcd218 contained 122 tracked files, 74 Python files, ten host-maintenance Python files and two deferred PD/PDAudit Python files, leaving 62 scoped Python files. The Goal dependency change adds one scoped test path (123 tracked files and 63 scoped Python files on that base). Full registry-to-tree reconciliation and portable distribution refresh remain OPEN.
 
 
 
@@ -282,7 +283,7 @@ Guarded collaboration refinement: Goal owns structural goal retention and typed 
 | Documentation standard | All governed documentation, executable responsibility maps, mathematical-to-code correspondence, source ownership, paths, tests where affected, and this web. |
 | Any tool specification | Its implementation, its tests, and any affected semantic or runtime consumers in sections 5–6. |
 | Core/core.py | Core.md, test_core.py, goal.py and test_goal.py if the imported constant or its meaning changes. |
-| Tools/goal.py | Goal specification, test_goal.py, test_goal_frame.py, test_goal_frame_domains.py and documented Goal–Architect and GoalFrame–Multi-Object interfaces if the contract changes. |
+| Tools/goal.py | Goal specification, test_goal.py, test_goal_frame.py, test_goal_frame_domains.py, test_goal_dependencies.py and documented Goal–Architect, GoalFrame–Multi-Object and Goal–Plan dependency interfaces if the contract changes. |
 | Tools/architect.py | Architect specification, test_architect.py; multiobject.py and test_multiobject.py if cyclic_components or its meaning changes. |
 | Tools/multiobject.py | Multi-Object specification, test_multiobject.py, and any affected Architect/PD conceptual interfaces. |
 | Tools/pd.py | PD specification, test_pd.py, both PD and PDAudit operations; reconsider MultiObject's intended mathematics when relevant. |
@@ -316,7 +317,7 @@ This is a derived navigation and design projection, not a second governing speci
 
 | Classification | Current admitted or maintained identity | Governing job / protected obligation | Boundary |
 |---|---|---|---|
-| Information | Goal | Recover the intended target and satisfaction contract; preserve ambiguity and evidence. | No method selection or achievement certification. |
+| Information | Goal | Recover the intended target and satisfaction contract; preserve ambiguity, evidence and separate goal-relative dependency assessment. | No method selection or achievement certification. |
 | Information | Architect | Evaluate organization relative to a job; preserve job and structural obligations in alternatives. | No causal conclusion or mutation authorization. |
 | Information | Root Cause | Discriminate causal generators of failure; retain unsupported alternatives. | No repair execution. |
 | Information | Integrity | Assess required realization and reverse grounding; retain OPEN support. | No automatic correction or proof from links. |

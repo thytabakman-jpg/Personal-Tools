@@ -1,6 +1,6 @@
 # Goal Specification
 
-Version: 2.17 | Status: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
+Version: 2.18 | Status: bounded native dependency assessment added; 466 scoped local tests passed on the combined current source candidate; distribution refresh OPEN. Prior qualification: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
 
 ## Contents
 
@@ -1711,3 +1711,45 @@ The source-backed domain suite is Tests/test_goal_frame_domains.py. The public G
 ### 15.6 Remaining limits
 
 The fixtures do not certify exhaustive candidate generation, autonomous natural-language partition recovery, source-authority truth, full hierarchical sufficiency, cross-domain semantic rule adequacy, alignment truth, or global optimality. Optional unknown applicant/student goals remain OPEN. Architect's semantic adequacy, Show Me the Math's full proof status, Raise the Ceiling's global maximality, and any wider ICC completion claim remain OPEN. These limits are part of the tool's contract, not defects hidden by the finite test result.
+
+## 16. Goal-relative dependency recovery
+
+### 16.1 Distinct judgments and discovery
+
+Goal recovery identifies the intended target and its satisfaction contract. A separate dependency assessment identifies conditions, capabilities, evidence, objects or other goal states on which that target depends. Neither the existence of a target nor a valid dependency graph proves achievement, readiness or complete semantic discovery.
+
+For material goal dependencies, the host examines constitutive, logical, information, evidence, resource, capability, authority, artifact, temporal, cross-goal and conditional prerequisites and follows indirect dependencies to the relevant boundary. These are useful discovery perspectives, not mandatory fixed categories or a checklist for every trivial invocation. Retain identified alternatives, unknown applicability, unresolved sources and the scope/evidence for any claimed absence of dependencies. A relationship, constraint, shared resource, optional method or concurrent co-requisite is not automatically a strict prerequisite. An explicit choice of realization route may change its dependencies without changing the goal. Reassess the affected inventory after material goal, route, authority, resource or evidence changes.
+
+### 16.2 Native records and admission
+
+- GoalDependencyNode: stable node ID, state SATISFIED / UNSATISFIED / UNKNOWN, evidence references for determined states.
+- GoalDependencyEdge: consumer ID, prerequisite ID, nonempty semantic kind and evidence, and applicability REQUIRED / OPTIONAL / INACTIVE / UNKNOWN. REQUIRED represents a strict load-bearing prerequisite under the declared basis; OPTIONAL and INACTIVE are preserved, not traversed as necessary links. UNKNOWN on a reached consumer preserves an unresolved condition. The kind is open-ended; indirect is a graph property, not a second edge type.
+- GoalDependencyInventory: immutable root, node and edge tuples; nonempty scope basis; explicitly covered root IDs and coverage evidence. The host is responsible for independent semantic discovery and the coverage attestation. An empty edge set is not a completeness witness. Duplicate IDs, duplicate typed edges, undeclared consumers/roots, invalid states and malformed evidence are rejected. Undeclared required prerequisite targets remain observable missing dependencies.
+- GoalDependencyResult: immutable inventory and per-root GoalDependencyRootResult records with independent knowledge and readiness statuses, deterministic shortest paths to reached prerequisites, missing targets and paths to them, cyclic strongly connected components, unknown applicability, unsatisfied and unknown-state IDs.
+
+### 16.3 Mathematical assessment
+
+For each root r, let R be its reachable subgraph of admitted REQUIRED edges oriented consumer to prerequisite. Compute the reachable declared nodes by breadth-first search and preserve witnesses to missing endpoints. Compute cyclic components of R by iterative two-pass strongly connected component discovery, including self-loops. Cycle CONFLICT describes the declared strict-prerequisite graph, not an assertion that all real-world reciprocal relationships are impossible.
+
+Knowledge is CONFLICT for a reached cycle, OPEN for missing required endpoints, unknown reached applicability or absent root coverage, and otherwise CLOSED_RELATIVE. Readiness is BLOCKED for a reached cycle or an evidenced unsatisfied prerequisite; OPEN for unresolved knowledge or unknown required-node state; otherwise READY_RELATIVE. This is dependency readiness only, not an action authorization or a proof of actual achievement. Independent roots retain separate statuses and can be processed independently. An explicitly attested empty required-dependency set can close relative to its declared basis. Traversal and SCC work is linear in the reached graph apart from deterministic sorting and path-witness construction; storing explicit paths can require quadratic space for a long chain.
+
+### 16.4 Interfaces and protected behaviour
+
+The standalone assess_goal_dependencies(inventory) remains independent of other tools. Ordinary recover_goal and recover_goal_configured accept optional keyword arguments dependency_inventory and dependency_basis. The caller supplies a single root and binds the inventory to its independently declared goal scope/version; mismatched basis or multiple roots is invalid. Goal identity recovery remains unchanged. GoalFrame accepts an optional dependency_inventory, bound with goal_dependency_basis(frame_id, version); its root IDs must include every required slot and contain only declared slots. Optional slot assessments remain visible without blocking the required-root aggregate. Untyped legacy GoalFrameObject.dependencies pairs not matched by admitted typed edges remain visible as dependency_warnings, conservatively keeping the aggregate OPEN; no automatic promotion to required edges occurs. A legacy call without assessment or warnings exposes NOT_EVALUATED, not a claim of dependency closure.
+
+Both recovery results expose dependency_assessment, dependency_status and dependency_readiness separately from status. Frame results also expose dependency_warnings. Aggregate dependency readiness cannot be READY_RELATIVE when governing goal recovery is not CLOSED_RELATIVE. Configured MT preflight remains intact: a rejected or absent receipt does not evaluate dependencies. Other configured OPEN coordinates remain separately reported; relative dependency readiness does not close them.
+
+### 16.5 Plan handoff and evidence limits
+
+Plan owns strategy selection, action and work-package prerequisites, independent dependency discovery and sequencing. Goal supplies the scoped inventory, necessary paths, open applicability, unsatisfied/unknown states and evidence; an authorized host maps necessary goal conditions into appropriate work packages or external prerequisites, retaining the source basis. Plan independently reviews the resulting operation-level dependencies via its [dependency discovery and actionability contract](Plan%20Specification.md#dependency-discovery-and-actionability-refinement). Do not mistake a syntactically valid work graph for a complete dependency review. An investigation can be scheduled before a dependent operation while unrelated work proceeds. Neither Goal nor Plan imports the other as a runtime prerequisite. Verify remains an independent source of satisfaction evidence. No new mandatory tool chain, scheduler or shared Core primitive is created.
+
+### 16.6 Implementation and verification
+
+| Obligation | Implementation | Bounded witness |
+|---|---|---|
+| Dependency knowledge, relative readiness, evidence and missing/cyclic paths | Tools/goal.py assess_goal_dependencies, GoalDependency records | Tests/test_goal_dependencies.py: GoalDependencyTests |
+| Frame version binding, legacy warnings, independent root status, preserved configured gate and single-goal recovery | Tools/goal.py goal_dependency_basis, recover_goal, recover_goal_frame, configured wrappers, result properties | GoalDependencyIntegrationTests |
+| Deep graph and cycle handling | Tools/goal.py _dependency_cycles | test_deep_chain, test_cycle, test_self_loop |
+| Host-mediated Plan handoff and missing predecessor detection | Goal inventory; current Plan DependencyAudit and validate_final_plan | test_handoff_to_plan_requires_missing_precedence |
+
+Native Architect audit_handoffs returned RESOLVED_IN_DECLARATIONS for Goal/host/Plan/Verify responsibility assignments; authority and semantic completeness remain OPEN. A native baseline GoalFrame returned CLOSED_RELATIVE with an unreported cyclic and missing dependency fixture. Raise the Ceiling returned GAIN for the separate report candidate on a finite host-declared comparison, and guarded ICC returned COMPLETE_RELATIVE for the four read-only review obligations (Architect, Goal, Raise the Ceiling, Verify). These are review results, not execution authorization or a proof of general semantic adequacy. After the first implementation passed 78 Goal tests, native Plan selected additive frame and single-goal integration. Plan was rerun with the current dependency audit on source dfcd218d1e7941732a7cc8f329f90dfc580d5380; both the final work graph and independent dependency review passed relative to the supplied work packages. CPython 3.13.5: 88 Goal/GoalFrame tests and 466 full scoped tests passed on the combined candidate (18 new Goal dependency tests and six concurrently integrated Plan tests beyond the verified v1.23 baseline). Exact candidate blobs: goal.py 7ad3a355bf15d878f4891d04aaeac9eef664d5fc; test_goal_dependencies.py 5af1318e28493ccafabc349896a4c4e2477a1bbf. No paid or quota-consuming hosted runner use for these local checks. Autonomous natural-language dependency discovery, semantic truth, alternative-prerequisite formula sufficiency, external consumer qualification, and portable distribution refresh remain OPEN.
