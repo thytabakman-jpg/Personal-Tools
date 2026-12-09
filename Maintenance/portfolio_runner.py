@@ -20,8 +20,10 @@ import time
 
 if __package__:
     from .portfolio_feedback import collect_feedback
+    from .capability_inventory import reconcile_inventory
 else:
     from portfolio_feedback import collect_feedback
+    from capability_inventory import reconcile_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ATTEMPTS = 2
@@ -131,7 +133,7 @@ def git(root, *args):
 
 def selected_paths(root):
     names = git(root, "ls-files", "-z").decode("utf-8").split("\0")
-    return sorted(p for p in names if p.endswith((".py", ".md", ".yml"))
+    return sorted(p for p in names if p.endswith((".py", ".md", ".yml", ".yaml"))
                   and not p.startswith("Execution State/"))
 
 
@@ -271,6 +273,10 @@ def run(root, state_dir, executor=execute, project_executor=execute_project):
     feedback = collect_feedback(state_dir, state, fingerprints, projects, PUBLIC_OPERATIONS)
     if state.get("route_feedback") != feedback:
         state["route_feedback"] = feedback
+        atomic_json(state_path, state)
+    inventory = reconcile_inventory(root, selected_paths(root), head, state.get("capability_inventory"))
+    if state.get("capability_inventory") != inventory:
+        state["capability_inventory"] = inventory
         atomic_json(state_path, state)
     blocked = [job for job in active if state["jobs"].get(job, {}).get("status") == "FAIL"]
     print(json.dumps({"executed": jobs, "blocked": blocked, "state": state}, sort_keys=True))
