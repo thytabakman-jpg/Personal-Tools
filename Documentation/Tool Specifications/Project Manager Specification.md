@@ -26,6 +26,8 @@ Apply the finite algorithm in sections 5 and 6. Reject malformed inputs where ch
 ## 8. Execution architecture
 Standard library only. Independently callable in ordinary Python; no fixed sequence or required controller.
 
+**Persistent-system handoff (architecture clarification):** The frontier is a snapshot, not a durable job queue or dispatch authorization. A persistent execution host outside the active ChatGPT invocation owns queue admission, priorities, leases, dispatch, monitoring, recovery, and durable receipts. ChatGPT is the goal interpreter, designer, supervisor and exception-resolution provider when invoked; it can perform bounded work during that invocation. The host can consume Project Manager's frontier without requiring continuous ChatGPT presence, but must independently admit current resources, source identity, prerequisites and authority before dispatch. Readiness in the frontier is not verified worker availability. Completion evidence returns through the owning source record and the independent verification boundary. This clarification adds no scheduler to the native tool.
+
 ## 9. Composition, dependencies and responsibility boundaries
 No task execution, scheduling, authentication of evidence/authority, cycle diagnosis or dependency audit of already-completed work; host owns project identity, authority, complete inventory and valid completion. Optional providers may supply valid inputs; they do not acquire semantic ownership.
 
