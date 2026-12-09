@@ -21,13 +21,13 @@
         "PLAN-KB-AUTOMATIC-RETRIEVAL": "207040ae93229b277b23fa9175daf159b73934c8",
         "PLAN-KB-HOST-SNAPSHOT-CONSUMPTION": "32d27f39b21a92e8c5cf5e8a45eab3fdea171132"
       },
-      "document_blob": "4cd7472d215266dcd1dcc11f79ac102247b9be83",
+      "document_blob": "232c01640faed1a47b6393cde0b2c19829ccae1b",
       "source_files": {
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "ac641151d39a4d2b3b3f2bcb773798e7755da06c",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
         ".github/workflows/portable-source-export.yml": "995023846b080eb7edd4de23c246663a383e23e3",
-        "Documentation/Tool Specifications/Architect Specification.md": "af9fb9e34d280b1d3d1f0e2761252af4e6b8016f",
+        "Documentation/Tool Specifications/Architect Specification.md": "8e6f0430860c18457ce8cdb20544729ead9a0610",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ab87b9c2f370fd062f2a668444123d677d196f07",
         "Documentation/Tool Specifications/Currentness Specification.md": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
         "Documentation/Tool Specifications/Goal Specification.md": "404b0f53db3c99c66fa68d4dabe953ff9d21899c",
@@ -39,7 +39,7 @@
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
         "Documentation/Tool Specifications/PD Specification.md": "1acd27905a69fcf72680e3dde6c0ee74a5abda2a",
         "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
-        "Documentation/Tool Specifications/Plan Specification.md": "3b058df4eef45feee36ede34d988979625c479ef",
+        "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "c2267915f24c7fa2f34519e72d63b67299dc5cbf",
         "Documentation/Tool Specifications/Question Specification.md": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
@@ -53,8 +53,8 @@
         "Documentation/Tool Specifications/Solve Specification.md": "f4a4feb233f493cb9e6cbfeef6ae55dfda3d472c",
         "Documentation/Tool Specifications/Transfer Specification.md": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
-        "ICC/ICC Specification.md": "4402099ad9e04b568ed72a8557ff80dc0cad53b9",
-        "ICC/icc.py": "30850309a3a7387fa5bc056cdb12591058f38eb8",
+        "ICC/ICC Specification.md": "f38447745b5b7e837992b44bf54eeb85dfca299e",
+        "ICC/icc.py": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
         "Tools/architect.py": "16ab3af86cb41dce0cad23ff65c1d9874db7119f",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "7a10e74224eb3ea47be6e595b6b366388a6a0bec",
@@ -84,6 +84,14 @@
       }
     },
     "pending": {
+      "16dc2b6b6d6904c7affe890a3dccd45afc417ea6": {
+        "after": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
+        "before": "30850309a3a7387fa5bc056cdb12591058f38eb8",
+        "disposition": "CHANGED",
+        "key": "ICC/icc.py",
+        "kind": "source_files",
+        "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
       "1b7ac668fba14e044f2dc1fa7fed75b1c3b3867d": {
         "after": "af9fb9e34d280b1d3d1f0e2761252af4e6b8016f",
         "before": "bb601991c204b16636d4c6f1254c8e3e3d783fe6",
@@ -107,6 +115,22 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
+      },
+      "2f32464a706ab8e08a3bab29aa94543bbba20e8a": {
+        "after": "8e6f0430860c18457ce8cdb20544729ead9a0610",
+        "before": "af9fb9e34d280b1d3d1f0e2761252af4e6b8016f",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Architect Specification.md",
+        "kind": "source_files",
+        "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "3531e5af2a7ce3b6889558e43a789216cbf5f7f7": {
+        "after": "232c01640faed1a47b6393cde0b2c19829ccae1b",
+        "before": "4cd7472d215266dcd1dcc11f79ac102247b9be83",
+        "disposition": "CHANGED",
+        "key": "Documentation/Capability Knowledge Base.md",
+        "kind": "document",
+        "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
       },
       "4416d0f54436591277dca6b580960606c349f9e5": {
         "after": "995023846b080eb7edd4de23c246663a383e23e3",
@@ -147,6 +171,14 @@
         "key": "Tools/repair.py",
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "9a85197bac7ef1cdecdf7a3e662d25b6d8e38668": {
+        "after": "f38447745b5b7e837992b44bf54eeb85dfca299e",
+        "before": "4402099ad9e04b568ed72a8557ff80dc0cad53b9",
+        "disposition": "CHANGED",
+        "key": "ICC/ICC Specification.md",
+        "kind": "source_files",
+        "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
       },
       "a8197d2fc7cb3512b6b2a70304f5ad0007a78344": {
         "after": "6a1b2d9c5b94af3245d237bf6a0f9b9be0f58ead",
@@ -204,6 +236,14 @@
         "kind": "source_files",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
       },
+      "e9d3dac4803d7327af3b6eafe79042deee528a55": {
+        "after": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
+        "before": "3b058df4eef45feee36ede34d988979625c479ef",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Plan Specification.md",
+        "kind": "source_files",
+        "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
       "f0603b516b969c7be3d0f9a69d88e14097149a81": {
         "after": "f7b0006c3cb2913bad961190407cd3c8518faee7",
         "before": "f040443d94b1a56e4ff549c6b22f496e32f621c7",
@@ -231,15 +271,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c",
+    "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "ab17768c09aecae3ac13945ad12addb68e957f18cbea202d1c98c8f4084038e3",
-      "run_id": "48241009062",
-      "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c",
+      "fingerprint": "7689017d8514a6d670f2d59af72a1a6071e209a4ef8fe8e5c2d51be664211f0c",
+      "run_id": "48243062025",
+      "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e",
       "status": "PASS"
     },
     "project-exporter": {
@@ -258,9 +298,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "665de48cb4280ec3ac1af70a2930ec957cf410f95e89c5e67a8914e98c911922",
-      "run_id": "48241009062",
-      "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c",
+      "fingerprint": "fc5c9d7558daa911ba85c5d7151e33434c845809e68ed7fef61c92520a236b98",
+      "run_id": "48243062025",
+      "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e",
       "status": "PASS"
     }
   },
