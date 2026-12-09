@@ -1,0 +1,64 @@
+name: Portable source export
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Core/**'
+      - 'Tools/**'
+      - 'ICC/**'
+      - 'Tests/**'
+      - 'Documentation/Tool Specifications/Pedagogy Specification.md'
+      - '.github/workflows/portable-source-export.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export exact scoped public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import subprocess, pathlib, json, hashlib, shutil
+          root = pathlib.Path('runtime-export')
+          root.mkdir()
+          commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          paths = subprocess.check_output(['git','ls-files','-z','Core','Tools','ICC','Tests']).decode().split('\0')
+          hashes = {}
+          for path in paths:
+              if not path.endswith('.py') or path in ('Tools/pd.py','Tests/test_pd.py'):
+                  continue
+              data = subprocess.check_output(['git','show',f'{commit}:{path}'])
+              dest = root / path
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(data)
+              hashes[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          support = {}
+          for path in ['Documentation/Tool Specifications/Pedagogy Specification.md']:
+              data = subprocess.check_output(['git','show',f'{commit}:{path}'])
+              dest = root / path
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(data)
+              support[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          (root/'source-map.json').write_text(json.dumps({'source_commit':commit,'python_files_git_blob_sha1':hashes,'support_files_git_blob_sha1':support},indent=2)+'\n')
+          print('Exported',len(hashes),'Python files from',commit)
+          PY
+          cd runtime-export
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s Tests -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-source-${{ github.sha }}
+          path: runtime-export/
+          retention-days: 1
+          if-no-files-found: error
