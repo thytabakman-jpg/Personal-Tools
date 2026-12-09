@@ -178,6 +178,23 @@ class GroundedSemanticsTests(unittest.TestCase):
         self.assertEqual(analysis['pd']['result']['minimal_sensitive']['clarifying_questions'], ((0,),))
         self.assertEqual(analysis['math']['best_query'], (0, 1))
 
+    def test_stale_candidate_review_does_not_drive_question_ranking(self):
+        s, reviews = self.fixture(partial=True)
+        source = s[0]
+        span = Span(source.id, 0, 12, source.text[:12])
+        gap = Gap('stale-gap', 'transcript', 'A missing context item', 'ASK',
+                  'Was the missing context about immediate safety?')
+        stale = replace(reviews[0], basis='stale', gaps=(gap,),
+                        observations=(Observation('fact', 'interrupted', (span,)),),
+                        hypotheses=(Hypothesis('candidate', gap.id, 'Safety discussion', 'GOAL_SAFETY',
+                                               (span,), (('fact', 'interrupted'),)),),
+                        questions=(QuestionProbe('probe', gap.id, 'Was immediate safety discussed?',
+                                                 (('candidate', 'YES'),), (span,), 0.1),))
+        g = recover_goal_grounded(s, (stale, reviews[1]))
+        self.assertEqual(g['status'], 'OPEN')
+        self.assertIn('complete intended scope', g['question'])
+        self.assertFalse(any(row.get('reviewer') == 'primary' for row in g['missing_information']['question_analysis']))
+
     def test_independent_outcome_review_and_icc(self):
         s, r = self.fixture()
         g = recover_goal_grounded(s, r)
