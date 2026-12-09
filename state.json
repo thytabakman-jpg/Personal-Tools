@@ -9,9 +9,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "3e9fd489b550c3d75766721458462f85ba5715ee592a5e40dfbf3d2132aeb207",
-      "run_id": "48201811084",
-      "source_commit": "b1405fe2ac7536bd20676f602fe52424c49cd434",
+      "fingerprint": "fc31adec8e679237efb2510c4844cbea442af722984a2134a3cab93f25d3b1af",
+      "run_id": "48201890443",
+      "source_commit": "ccd9c4be9cd577bfd4d0d05062420ea4609fac9d",
       "status": "PASS"
     }
   },
