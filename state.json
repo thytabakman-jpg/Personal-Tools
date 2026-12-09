@@ -23,9 +23,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "71ea01c39814aae3c765fb480351f5ae3ee11f36d94d80086774b1235bbad76d",
-      "run_id": "48228656582",
-      "source_commit": "95ca0599962e4e7544d47e1301bf1f7ace5d863a",
+      "fingerprint": "6deaa1d0b23d8a6135788b71e29fa2a8a2ba394b36c32817cbd82d712d558799",
+      "run_id": "48229684026",
+      "source_commit": "312f745a791c0fe6d731be0c6ba8eeb6b8383951",
       "status": "PASS"
     }
   },
