@@ -54,7 +54,7 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 ## Status
 
-Twenty-six tools have source implementations; twenty-five are in the current in-scope source inventory. The verified v1.21 portable distribution predates the recovered Plan module and test file; the candidate has 60 scoped Python files and the exact Pedagogy support specification. On the retrieved v1.21 runtime with original Plan files added, 50 focused Plan tests and 413 regression tests passed. The next portable refresh and persistent retrieval remain separate obligations. Plan is a bounded independent strategy-assessment tool; autonomous semantic generation and full host integration remain OPEN. Local AI live inference, resource-monitor production qualification, deferred PD/PDAudit and independent fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
+Twenty-six tools have source implementations; twenty-five are in the in-scope source inventory and verified v1.22 portable distribution. The 60 scoped Python files and exact Pedagogy support specification match pinned GitHub source. All 413 tests passed after independent persistent Library retrieval, including 50 recovered Plan tests; an actual Plan work-graph validation returned VALID_RELATIVE. The existing 58 runtime files were preserved byte-for-byte. Plan is a bounded independent strategy-assessment tool; autonomous semantic generation and full host integration remain OPEN. Local AI live inference, resource-monitor production qualification, deferred PD/PDAudit and independent fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md#current-status).
 
 ## Bounded execution and integration
 

@@ -226,7 +226,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tools/pedagogy.py](../Tools/pedagogy.py) | Instructional evidence, perceptual colour and comparison primitives | Standard library only; governed by Pedagogy specification. |
 | [Tools/plan.py](../Tools/plan.py) | Bounded strategy assessment, capability fit and missing-information audit | Standard library only; governed by Plan specification; host-owned semantic providers and mutation. |
 
-Inventory: 115 tracked files, including this web; 68 tracked Python files, six host-maintenance Python files and two deferred PD/PDAudit files outside the portable scope, leaving 60 scoped Python files. The v1.21 release contains 58 Python files; Plan and its tests require the next portable refresh. All registry entries correspond to tracked paths on the integrated candidate. Historical counts below remain historical receipts.
+Inventory: 115 tracked files, including this web; 68 tracked Python files, six host-maintenance Python files and two deferred PD/PDAudit files outside the portable scope, leaving 60 scoped Python files. The independently retrieved v1.22 release contains all 60 scoped Python files. All 115 registry entries match the tracked paths on the integrated source. Historical counts below remain historical receipts.
 
 
 

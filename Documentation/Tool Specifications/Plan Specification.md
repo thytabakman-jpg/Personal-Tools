@@ -1,10 +1,10 @@
 # Plan Specification
 
-Version: 1.1 | Status: recovered original bounded native implementation and tests; semantic, provider and portable release qualification OPEN.
+Version: 1.1 | Status: recovered native source and tests integrated and included in verified v1.22; semantic provider and independent fresh-chat qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)
 
-The original Plan implementation and its test file were recovered from the ChatGPT Library. Their exact recovered Git blobs are `05cc88da865b4f02f4c3d200aa807b6fd55831a8` and `29e8d016d7352a01797d0007efb13c12cbc9561a` respectively. The implementation SHA-256 matches the historical execution ledger. Against the v1.21 runtime, 50 focused Plan tests and 413 full regression tests passed locally. The earlier design-stage and working-copy qualification passages below are historical receipts, not current availability claims. Independent source integration, portable publication and fresh-conversation availability are distinct checks. Semantic provider qualification remains OPEN.
+The original Plan implementation and its test file were recovered from the ChatGPT Library. Their exact recovered Git blobs are `05cc88da865b4f02f4c3d200aa807b6fd55831a8` and `29e8d016d7352a01797d0007efb13c12cbc9561a` respectively. The implementation SHA-256 matches the historical execution ledger. Against the v1.21 runtime, 50 focused Plan tests and 413 full regression tests passed locally. The earlier design-stage and working-copy qualification passages below are historical receipts, not current availability claims. The exact source was integrated and v1.22 was published; independent Library retrieval repeated all 413 tests and a native work-graph validation. Fresh-conversation availability and semantic provider qualification remain OPEN.
 
 ## Contents
 
@@ -1288,7 +1288,7 @@ Provider adapters are host-supplied. Any later shared Core primitive requires a 
 
 ## 10. Implementation correspondence
 
-The bounded standard-library implementation candidate and its focused test suite were created and executed in the working artifact workspace. The original files are recovered in this source candidate at [Tools/plan.py](../../Tools/plan.py) and [Tests/test_plan.py](../../Tests/test_plan.py). The candidate imports no other Personal-Tools module, controller, connector or runtime. The host supplies all semantic and external-system operations.
+The bounded standard-library implementation candidate and its focused test suite were created and executed in the working artifact workspace. The original files are integrated at [Tools/plan.py](../../Tools/plan.py) and [Tests/test_plan.py](../../Tests/test_plan.py). The candidate imports no other Personal-Tools module, controller, connector or runtime. The host supplies all semantic and external-system operations.
 
 ### 10.1 Implemented native contracts
 
@@ -1420,7 +1420,7 @@ These are controlled, bounded tests on declared inputs. They do not establish se
 
 Plan now has a canonical specification and a bounded standard-library native implementation. The 47 focused tests and 321-test combined suite establish the tested deterministic contracts on CPython 3.13.5. The exact-rational frontier agrees with its independent finite oracle on the tested grid.
 
-Full semantic qualification remains OPEN. In particular, the host must still provide and qualify semantic candidate generation, goal-fit judgments, live route availability, retrieval/test adapters, durable checkpoints, Capability Knowledge Base persistence and independent outcome verification. The recovered source candidate is committed; the next verified portable release and fresh-conversation discovery remain separate obligations.
+Full semantic qualification remains OPEN. In particular, the host must still provide and qualify semantic candidate generation, goal-fit judgments, live route availability, retrieval/test adapters, durable checkpoints, Capability Knowledge Base persistence and independent outcome verification. The recovered source is integrated and v1.22 independently verified through Library retrieval. Fresh-conversation discovery remains a separate obligation.
 
 
 The current result is a first integrated mathematical model candidate. It is not a completed Plan specification, a native implementation, a proof of unrestricted optimality, a complete search algorithm or a certified execution system.
