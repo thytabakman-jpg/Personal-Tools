@@ -107,6 +107,10 @@ A planning problem may contain several actors, several goals for one actor, and 
 
 These are semantic responsibilities, not mandatory imports. Plan does not import all specialist tools or duplicate their algorithms.
 
+### Persistent-engine strategy boundary
+
+For strategies requiring continuity beyond an invocation, Plan distinguishes the persistent execution host from the semantic supervisor. ChatGPT supplies design, planning, review, exception resolution and bounded execution only during actual invocations; a scheduled prompt does not establish continuous model liveness. Evaluate persistent host feasibility, current route evidence, independently admitted authority, durable queue/recovery, job isolation, concurrency and resource costs, and the handling of semantic exceptions. Construct an explicit handoff (goal/source pin, operation, prerequisites, execution route, resource and authorization envelope, expected output, verification and review trigger) without itself dispatching or operating the queue. Reuse qualified deterministic execution outside ChatGPT where useful; do not assume a local model or a new persistent engine exists. Preserve unresolved strategies when a host is unqualified, and continue independent work through admitted routes. See the current [Capability Knowledge Base](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision). This is a specification clarification; production Plan integration remains OPEN.
+
 ### 1.6 Scope and applicability
 
 Plan applies to bounded strategy-development problems with an identifiable target, a declared decision frame and sufficient evidence to distinguish at least some candidate properties.
