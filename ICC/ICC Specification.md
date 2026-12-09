@@ -1,12 +1,22 @@
 # ICC Specification
 
-Version: 1.7 (native runtime 1.6; distinct-tool minimum) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
+Version: 1.8 (adaptive Plan composition; general distinct-tool minimum unchanged) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
 ICC is a controller whose standing purpose is to maximize productive utilization of available capabilities toward a governing goal. The bearer is ICC, the bounded target is evidence-supported completion of the host-supplied goal within its declared interpretation and authority, and satisfaction is relative to the admitted obligations and independent host verification. The development target is a more effective ordinary ChatGPT, not a more elaborate controller. This is a controller, not an additional specialized reasoning tool. A user may call any tool directly. ICC coordinates but does not own goal recovery, semantic evidence, domain mathematics, specialized judgments, or external mutation.
 
 The initial scope is synchronous, trusted, read-only callable bindings in ordinary Python. Default completion requires four distinct successfully executed relevant tool families; no fixed named prerequisite, mandatory call sequence, or automatic external execution is admitted.
+
+## Adaptive Plan implementation
+
+When a user authorizes implementing a Plan, the default host path is the bounded `run_adaptive_plan` entry point. Standalone Plan remains a read-only assessment, and the general read-only `ICC.icc.run` and its distinct-tool minimum are unchanged. This separate phase-loop composition does not claim the distinct-tool closure of a general ICC run.
+
+The host injects the current native Plan module and callbacks for current observation, semantic request generation, independent goal verification, phase admission, execution, phase review and optional durable checkpointing. The goal bundle, goal IDs and authority basis remain fixed across revisions. After a phase returns an actual receipt, a separate review must provide a fresh observed basis and evidence. Before every subsequent dispatch, invoke Plan anew on that basis, retaining prior revisions, receipts and reviews. A failed or open phase can produce a revised route or explicit investigation; conflicting evidence blocks further dispatch. An independent goal verdict may terminate the plan early. No new permission arises from a phase plan or from a host verdict label.
+
+The callback `admit_phase` returns exactly True only for work licensed by the original authorization and current capability/permission/resource evidence. The host must check actual effect and cost boundaries, not only the identity string. The host owns external mutation, not ICC. Dispatch intent can be persisted before work; receipts and reviews can be persisted afterward. An exception after dispatch has uncertain effects and blocks automatic replay; recovery requires reconciliation against the durable journal and current evidence. This in-process loop does not independently provide persistent host recovery, crash-safe exactly-once execution, autonomous semantics or a background model.
+
+Every nonterminal iteration invokes the real Plan core via `plan_phases`. Phase budget is explicit (default 12, not the general ICC call budget); after the last allowed dispatch it still reassesses the remaining route. Repeated same-state/same-phase attempts stop OPEN instead of looping. Checkpoints record PLAN, DISPATCH_INTENT, RECEIPT and REVIEW. The caller supplies a genuinely independent goal and phase verifier; the native contract checks shape/basis but cannot establish external truth. See [Plan](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [adaptive integration tests](../Tests/test_adaptive_plan.py).
 
 ## 2. Success and governing conditions
 

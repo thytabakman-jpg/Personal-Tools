@@ -299,3 +299,85 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=12,
                 state = new_state
         except Exception as exc:
             return result("BLOCKED", type(exc).__name__ + ": " + str(exc))
+
+
+@dataclass(frozen=True)
+class PhaseReview:
+    status: str  # PASS, FAIL, OPEN, CONFLICT
+    observation: object  # Plan.PlanningObservation, checked by Plan
+    evidence: str
+
+
+@dataclass(frozen=True)
+class AdaptivePlanRun:
+    status: str
+    revisions: tuple
+    receipts: tuple
+    reviews: tuple
+    reason: str
+
+
+def run_adaptive_plan(*, plan_api, goal_bundle_id, goal_ids, authority_basis,
+                      observe, request_plan, verify_goal, admit_phase,
+                      execute_phase, review_phase, max_phases=12,
+                      checkpoint=None, providers=None):
+    """Authorized implementation loop; standalone Plan remains read-only.
+
+    Trusted host callbacks provide semantic requests, live observation, scope
+    admission, external execution and independent outcome/goal reviews. Goal
+    verdict is (bool, evidence ID); phase review binds the new observation.
+    A checkpoint callback may persist each dispatch intent and outcome. A
+    failed or uncertain external dispatch is never automatically replayed.
+    """
+    if (not _text(goal_bundle_id) or not _text(authority_basis)
+            or type(goal_ids) is not tuple or not goal_ids
+            or not all(_text(x) for x in goal_ids) or len(set(goal_ids)) != len(goal_ids)
+            or type(max_phases) is not int or max_phases < 0):
+        raise ValueError("ADAPTIVE_GOAL_AUTHORITY_OR_BUDGET_INVALID")
+    revisions, receipts, reviews, seen = [], [], [], set()
+    def result(status, reason):
+        return AdaptivePlanRun(status, tuple(revisions), tuple(receipts), tuple(reviews), reason)
+    def save(event, payload):
+        if checkpoint is not None:
+            checkpoint(event, deepcopy(payload))
+    try:
+        observation = observe()
+        while True:
+            verdict, evidence = verify_goal(deepcopy(observation), deepcopy(tuple(receipts)))
+            if type(verdict) is not bool or not _text(evidence):
+                raise ValueError("GOAL_VERIFICATION_INVALID")
+            request = None if verdict else request_plan(deepcopy(observation), deepcopy(tuple(revisions)), deepcopy(tuple(reviews)))
+            if not verdict and (request.goal_bundle_id, request.goal_ids, request.authority_basis) != (goal_bundle_id, goal_ids, authority_basis):
+                return result("BLOCKED", "Governing goal or authority changed")
+            revision = plan_api.plan_phases(observation, request, goal_verified=verdict, **(providers or {}))
+            revisions.append(revision)
+            save("PLAN", (revision, evidence))
+            if verdict:
+                return result("COMPLETE_RELATIVE", evidence)
+            if revision.status != "READY_RELATIVE":
+                return result(revision.status, "No uniquely actionable current plan")
+            if len(receipts) >= max_phases:
+                return result("BUDGET", "Phase budget reached; current plan retained")
+            phase = revision.phases[0]
+            signature = (observation.fingerprint, phase)
+            if signature in seen:
+                return result("OPEN", "Same phase on unchanged observed state; no automatic replay")
+            if admit_phase(deepcopy(revision), phase, authority_basis) is not True:
+                return result("BLOCKED", "Phase not admitted within original authority")
+            seen.add(signature)
+            save("DISPATCH_INTENT", (revision, phase))
+            receipt = execute_phase(deepcopy(revision), phase)
+            receipts.append(deepcopy(receipt))
+            save("RECEIPT", receipt)
+            review = review_phase(deepcopy(revision), phase, deepcopy(receipt))
+            if (type(review) is not PhaseReview or review.status not in {"PASS", "FAIL", "OPEN", "CONFLICT"}
+                    or not _text(review.evidence) or type(review.observation) is not plan_api.PlanningObservation
+                    or review.observation.basis == observation.basis):
+                raise ValueError("FRESH_PHASE_REVIEW_REQUIRED")
+            reviews.append(review)
+            save("REVIEW", review)
+            if review.status == "CONFLICT":
+                return result("CONFLICT", "Phase evidence conflicts; reconcile before further execution")
+            observation = review.observation
+    except Exception as exc:
+        return result("BLOCKED", type(exc).__name__ + ": " + str(exc))

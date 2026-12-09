@@ -1,6 +1,6 @@
 # Plan Specification
 
-Version: 1.3 | Status: dependency-discovery refinement locally tested; portable refresh and general semantic provider qualification OPEN.
+Version: 1.4 | Status: adaptive phase-planning refinement locally tested; persistent host and general semantic provider qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)
 
@@ -17,6 +17,18 @@ For an actionable final plan, `DependencyAudit` identifies the candidate and evi
 Structural validation remains independently callable. Earlier final-plan callers can still construct their original objects, but without dependency evidence the final plan remains OPEN rather than silently earning PASS_RELATIVE. Strategic portfolio preservation is not authorization to execute. The external host remains responsible for real evidence collection and admission, including currentness and final verification.
 
 Local regression on the portable v1.23 basis: 448 tests passed, including six new dependency-discovery cases covering missing reviews, omitted edges/jobs, transitive precedence, parallel independence, stale/incomplete evidence and conflict. Native Root Cause supported declared-edge-only validation as the surviving tested mechanism, with global causal coverage OPEN. Native Raise the Ceiling returned GAIN for the tested independent-review successor; unmeasured alternatives remain OPEN.
+
+## Adaptive phase planning and implementation handoff
+
+A selected actionable Plan returns the complete route from the present state to the governing goal as dependency-ready phases. Native `run_plan` exposes these in `PlanResult.phases`. Packages with no outstanding declared predecessors share the next phase; packages whose dependencies remain outstanding appear in later phases. A phase is an execution and reassessment boundary, not a commitment to the future validity of the remaining route. The host can develop material work packages at an appropriate granularity without forcing unrelated work into sequence.
+
+Planning alone remains read-only. After presenting the phases, the host offers implementation as an explicit choice when the user has not already authorized it. Upon authorization, the default implementation mode is adaptive: execute only the next admitted phase, obtain actual receipts and independently observe the resulting state, then rerun Plan before dispatching any later phase. The same user authorization covers revised work within its original scope; new authority, cost or materially changed governing goals require fresh admission. An already authorized task does not require repeated approval of in-scope phases.
+
+`PlanningObservation` identifies the current evidence basis, a material state fingerprint and evidence references. The fingerprint excludes mere attempt counters. `plan_phases(observation, request, ...)` requires a fresh PlanRequest and final-plan evidence basis matching that observation. It reruns the native `run_plan`, including candidate evaluation, route fit, missing-information audit and dependency validation. The semantic provider regenerates or revalidates candidate strategies and independently rediscovers dependencies on the new basis; no earlier assessment or phase is automatically inherited. The host may supply the existing route again if it remains best and current. Retain, remove, reorder, parallelize, replace or add future work as supported by the new assessment. Review failed or partially accomplished work rather than presuming the intended state change occurred. Preserve unresolved portfolios and do not dispatch from them. Independently verified goal satisfaction returns a terminal PhasePlan without generating unnecessary work.
+
+Plan owns phase construction and revision assessment. [ICC](../../ICC/ICC%20Specification.md#adaptive-plan-implementation) owns the authorized phase-boundary invocation loop and receipt history; the execution host owns real work, scope admission, state observation and durable checkpoints, and an independent verifier owns the actual completion evidence. No new mandatory controller, general specialist dependency, or automatic external authority is introduced. A phase conflict stops dispatch; a repeated phase on the same material state is not automatically replayed. A finite budget retains the most recent plan for bounded continuation. Verification of real semantic providers and persistent host integration remains separate from deterministic fixture tests.
+
+Native interface: `Tools.plan.run_plan`, `Tools.plan.plan_phases`, `Tools.plan.dependency_phases`; authorized loop: `ICC.icc.run_adaptive_plan`. The 12 adaptive integration tests exercise dependency-ready groups, retained/replaced routes, early closure, failed phases, stale evidence, authority, budget, conflicting evidence and uncertain dispatch. The complete scoped regression suite passed 478 tests in ordinary Python 3.13.5 before source integration. This is bounded controlled evidence, not autonomous semantic-provider or fresh-chat qualification.
 
 ## Contents
 

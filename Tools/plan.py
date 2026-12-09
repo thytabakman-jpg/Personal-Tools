@@ -1226,6 +1226,7 @@ class PlanResult:
     information_audit: InformationAuditResult
     final_plan_result: FinalPlanResult | None
     reasons: tuple[str, ...]
+    phases: tuple[tuple[str, ...], ...] = ()
 
 
 def run_plan(request, *, retrievers=None, testers=None, dependency_reviewer=None):
@@ -1392,7 +1393,8 @@ def run_plan(request, *, retrievers=None, testers=None, dependency_reviewer=None
         request.information_inventory_evidence, request.capability_knowledge.version,
         request.capability_knowledge.commit, request.availability.version,
         request.availability.basis, frontier, route_fits, tuple(work_statuses),
-        audit, final_result, tuple(reasons)
+        audit, final_result, tuple(reasons),
+        dependency_phases(request.final_plan) if status == "PLAN_SELECTED_RELATIVE" else ()
     )
 
 
@@ -1421,3 +1423,59 @@ def audit_route_assignments(work, routes, knowledge, availability, *, expected_c
             'expected_commit':expected_commit,'availability_basis':availability.basis,
             'selection_status':'ELIGIBLE_ROUTES' if eligible else 'OPEN' if unresolved else 'NO_ELIGIBLE_ROUTE',
             'fits':fits,'eligible':eligible,'unresolved':unresolved}
+
+
+@dataclass(frozen=True)
+class PlanningObservation:
+    """Host-observed current state; fingerprint excludes mere attempt counters."""
+    basis: str
+    fingerprint: str
+    evidence: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class PhasePlan:
+    status: str
+    observation: PlanningObservation
+    assessment: PlanResult | None = None
+    plan: FinalPlan | None = None
+    phases: tuple[tuple[str, ...], ...] = ()
+
+
+def plan_phases(observation, request, *, goal_verified=False, **providers):
+    """Reassess on the observed basis and derive dependency-ready phase groups.
+
+    goal_verified is an independent host verdict, not a Plan proof. A fresh
+    request must be generated for each nonterminal observation. No execution.
+    """
+    if (type(observation) is not PlanningObservation
+            or not _text(observation.basis) or not _text(observation.fingerprint)
+            or not _text_tuple(observation.evidence, nonempty=True)
+            or type(goal_verified) is not bool):
+        raise ValueError("PLANNING_OBSERVATION_INVALID")
+    if goal_verified:
+        return PhasePlan("COMPLETE_RELATIVE", observation)
+    if (type(request) is not PlanRequest or request.frame_id != observation.basis
+            or (request.final_plan is not None
+                and request.final_plan.evidence_basis != observation.basis)):
+        raise ValueError("PLAN_OBSERVATION_BASIS_MISMATCH")
+    assessment = run_plan(request, **providers)
+    if assessment.status != "PLAN_SELECTED_RELATIVE":
+        return PhasePlan(assessment.status, observation, assessment)
+    return PhasePlan("READY_RELATIVE", observation, assessment, request.final_plan, assessment.phases)
+
+
+def dependency_phases(plan):
+    """Derive parallel readiness groups from an admitted acyclic work graph."""
+    pending = {p.package_id: set(p.dependencies) for p in plan.work_packages}
+    phases = []
+    while pending:
+        ready = tuple(sorted(k for k, deps in pending.items() if not deps))
+        if not ready:
+            raise ValueError("PHASE_GRAPH_NOT_ACTIONABLE")
+        phases.append(ready)
+        for key in ready:
+            del pending[key]
+        for deps in pending.values():
+            deps.difference_update(ready)
+    return tuple(phases)

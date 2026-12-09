@@ -328,7 +328,7 @@ This is a derived navigation and design projection, not a second governing speci
 | Transformation candidate | Repair | Produce a verified correction preserving obligations. | No unrestricted optimization; external mutation separately authorized. |
 | Transformation candidate | Consolidate | Reduce redundancy and synthesize complementary material without loss. | No deletion of distinct protected content or truth certification. |
 | Transformation candidate | Name | Select an identity-first label under declared constraints. | Native result is a name recommendation, not a rename operation. |
-| Control (separate) | ICC | Coordinate host-admitted capabilities toward verified goal obligations. | Optional; no fixed repertoire, specialized semantic ownership or unauthorized writes. |
+| Control (separate) | ICC | Coordinate host-admitted capabilities toward verified goal obligations; reinvoke Plan at authorized phase boundaries. | Optional; no fixed repertoire, specialized semantic ownership or unauthorized writes. |
 
 The following candidates are retained from the cross-repository inventory and preliminary architecture discussion. Their source contracts govern historical meaning; candidate destinations are not yet authoritative. Resolve overlap at the level of obligations, inputs, outputs and success conditions before deciding whether an independent tool, integrated operation, Core contract, external utility or workflow is appropriate.
 
@@ -486,7 +486,7 @@ ICC 1.3 owns continuation and optional independent completion challenge; Verify 
 | [Currentness](../Tools/currentness.py) | Manifest coverage; [specification](Tool%20Specifications/Currentness%20Specification.md). |
 | [Observe](../Tools/observe.py) | Receipt scope and conflicts; [specification](Tool%20Specifications/Observe%20Specification.md). |
 | [Architect](../Tools/architect.py) | Declared provider and handoff coverage; [specification](Tool%20Specifications/Architect%20Specification.md). |
-| [Plan](../Tools/plan.py) | Pinned route eligibility; [specification](Tool%20Specifications/Plan%20Specification.md). |
+| [Plan](../Tools/plan.py) | Pinned route eligibility and dependency-ready adaptive phases; [specification](Tool%20Specifications/Plan%20Specification.md). |
 | [Continuity resource tests](../Tests/test_continuity_resource.py), [individual ICC regressions](../Tests/test_continuity_icc.py) | Test-only imports across five tools; no new production dependency, authority, or mandatory composition. |
 
 ### Plan dependency-discovery refinement

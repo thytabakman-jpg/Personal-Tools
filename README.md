@@ -75,6 +75,10 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 
 The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
 
+## Adaptive Plan implementation
+
+A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use `ICC.icc.run_adaptive_plan` with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
+
 ## Portable release synchronization
 
 Version: 1.5 | Governing source: this section on live main. The [first synchronization receipt](Documentation/README.md#first-portable-release-synchronization-receipt) records the actual tested method.
