@@ -22,6 +22,48 @@ Architecture decision (2026-12-08): allocate durable execution to a separately q
 
 **New bounded host evidence (2026-12-08):** [Persistent native execution](../Maintenance/Persistent%20Native%20Execution.md) is now present in public Personal-Tools main, using a guarded standard Linux workflow and durable execution-state branch. Readback of state.json at blob `f0e627907e79e420d2d0327f42b991b2ed51f338` records PASS for native-integration (run [48201811084](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/48201811084)) and source-architecture (run [48201905486](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/48201905486)). The latter job's queue-state recovery, execution and receipt-persistence steps passed. This demonstrates a bounded public host with durable reconciliation, not an integrated Trello/Plan/ICC portfolio engine, private dispatch, continuously resident Windows service or proven general unattended semantics. Its hourly trigger is configured; uninterrupted availability is not established. Treat receipt fingerprints as specific to their tested inputs. Use only public nonsensitive inputs on the public workflow.
 
+
+### Additive cross-host routing
+
+Preserve direct, independently callable ChatGPT execution for every admitted native operation. ChatGPT may perform the whole job, supply semantic evidence, evaluate alternatives, implement an authorized change, invoke an external host, or supervise it. Adding a GitHub or desktop route does not withdraw any ChatGPT route or require a controller, service, handoff, or fixed tool sequence. The execution host is chosen for the particular operation and available evidence, not assigned permanently by tool name. Separate the tool's governing judgment from evidence construction, native evaluation, candidate generation, external mutation, and independent verification.
+
+The following is derived route guidance for the current [selection map](README.md#tool-selection-and-boundaries), not a second semantic specification, capability certification, or executable scheduler registry. Each host column identifies candidate opportunities subject to its actual qualified workload, trust, input and resource constraints. ChatGPT remains an eligible active-invocation route for every row; private data never enters public runners.
+
+| Tool or control | ChatGPT's complementary contribution | GitHub / public nonsensitive batch opportunities | Desktop / authorized local opportunities |
+|---|---|---|---|
+| Goal | Interpret intentions and construct candidate goals, execute Goal and resolve ambiguity | Evaluate admitted goal frames and check declared contracts | Process local goals and evidence with native evaluator |
+| Architect | Interpret governing jobs, propose preserving structures, execute analysis and repairs | Static dependency, ownership, source and hierarchy checks | Large/private tree scans and local structure checks |
+| Raise the Ceiling | Develop candidates and admit preservation/evidence | Compare exact supplied objective vectors and retain nondominated candidates | Evaluate larger local candidate sets |
+| Root Cause | Develop and assess plausible causal explanations | Reproduce failures and evaluate supplied causal evidence | Inspect machine-specific logs and reproduce local failures |
+| Repair | Diagnose, propose, evaluate and implement authorized corrections | Deterministic patch candidates, regression tests and reviewable diffs | Authorized local repairs, file operations and application tests |
+| Consolidate | Interpret meaning and decide what is genuinely redundant | Exact duplicate and declared preservation checks | Private corpus comparison and controlled consolidation |
+| Integrity | Assess support and obligation meaning | Link, reference and declared support checks | Large/private inventory and grounding checks |
+| Show Me The Math | Discover mathematical structure and interpret significance | Exact computations, regression and formal checks | Computationally demanding sweeps within measured capacity |
+| Multi-Object | Identify objects, interpret relations and joint effects | Evaluate supplied relation models and finite tables | Larger private relation datasets and exact computations |
+| Name | Interpret identity and useful language | Check declared naming candidates, conflicts and retrieval constraints | Local namespace and collision checks |
+| PD/PDAudit | Research result-changing distinctions and interpret evidence | Candidate sensitivity tests after separate admission | Candidate local sensitivity tests after separate admission; current portable deferral unchanged |
+| Question | Generate and interpret meaningful unresolved questions | Rank admitted benefits and burdens | Evaluate locally supplied question inventories |
+| Observe | Define observations and reconcile semantic meaning | Isolated reproducible observations and declared coverage tests | Observe local artifacts; preserve isolation limitations |
+| Requirements | Interpret attributed statements and distinguish preferences | Evaluate admitted attributed records | Private record evaluation, without inferring authority |
+| Currentness | Interpret material change and significance | Compare commits, hashes, admitted dependency changes | Compare local generations and files |
+| Search | Form semantic queries, inspect and interpret results | Search admitted public frozen corpora | Index/search authorized local corpora |
+| Solve | Generate solutions and judge real effects | Evaluate supplied effect and preservation evidence | Test solutions in authorized local environments |
+| Pedagogy | Design explanations and visual alternatives, interpret learning needs | Evaluate declared metrics, accessibility, SVG/render fixtures where qualified | Private material processing and local render tests where qualified |
+| Prose | Write, revise and supply semantic evidence; execute assessment | Bounded metrics and supplied constraint checks | Private manuscript analysis under existing permissions |
+| Project Manager | Interpret priorities and resolve exceptions | Evaluate declared dependency frontier | Evaluate local queue evidence; persistent host still owns scheduling |
+| Reconcile | Interpret conflicts and adjudicate meaningful changes | Compare attributed assertions and propose explicit state | Reconcile local inventories and private records |
+| Verify | Challenge actual goal achievement and interpret witnesses | Independent test and exact receipt checks | Independent local tests, witnesses and verification |
+| Knowledge Web Explorer | Interpret navigation and meaning of relationships | Frozen link closure, graph and proposed link repair checks | Private corpus navigation and local viewer tests |
+| Transfer | Interpret applicability and preserve source/target purpose | Evaluate admitted transfer, provenance and preservation evidence | Authorized local file transfers via separate host operations |
+| Local AI | Select appropriate evidence tasks, inspect model proposals | Test adapter contracts without live local inference | Actual inference only after runtime, memory, model and task qualification |
+| ICC | Select admitted callbacks, coordinate bounded calls and review exceptions | Coordinate finite native callback jobs where qualified | Coordinate finite local callback jobs where qualified |
+| Plan (development candidate) | Generate strategies, compare alternatives and route choices | Candidate evaluation on admitted data after qualification | Candidate evaluation on admitted local data after qualification |
+
+Implementation direction: reuse unchanged native entry points first. Add thin optional host-side adapters only for demonstrated gaps: pinned source/operation identity, admitted input and evidence envelopes, exact type serialization (including rational values), output/receipt identity, bounded resource/time controls, and explicit OPEN/blocked outcomes. Keep host I/O, secrets, queue state and mutation authority outside semantic modules. Prefer a direct call when that is sufficient; a missing adapter never prevents a previously valid direct call. For a route requiring semantic evidence, the host may consume previously admitted evidence or request a bounded proposal from an available qualified provider; it must not silently substitute empty or guessed evidence. An unavailable semantic provider blocks only the dependent stage, not other independent work.
+
+Qualification is per operation and host, not per platform or tool family. Compare native results and failure behavior on the same pinned source and exact admitted representative inputs across available routes; verify parity, independent direct ChatGPT use, measured resource use and preservation. Existing public persistent execution demonstrates only its two registered read-only jobs. Desktop standard-library workloads have separate demonstrated scope; private unattended scheduling, generalized autonomous repairs, local model inference and other new workloads remain OPEN until observed. Never move private inputs to a public runner or use metered private hosted Actions without explicit task-specific authority. Do not infer all hosts are available from this routing guidance.
+
+
 ## 1. Purpose, authority and ownership
 
 ### Governing goal and completion contract
