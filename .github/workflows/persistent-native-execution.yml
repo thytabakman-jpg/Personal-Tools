@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/portfolio_feedback.py'
+      - 'Maintenance/test_portfolio_feedback.py'
       - 'Maintenance/portfolio_jobs.json'
       - 'Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
@@ -15,6 +17,8 @@ on:
       - 'Tests/**'
       - 'Documentation/**'
       - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/portfolio_feedback.py'
+      - 'Maintenance/test_portfolio_feedback.py'
       - 'Maintenance/portfolio_jobs.json'
       - 'Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
@@ -33,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner -v
+      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback -v
       - name: Execute actual native tools and verify restart deduplication
         shell: bash
         run: |
@@ -60,7 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner -v
+      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback -v
       - name: Recover persistent queue state
         shell: bash
         run: |

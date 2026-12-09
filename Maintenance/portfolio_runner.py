@@ -18,6 +18,11 @@ import sys
 import tempfile
 import time
 
+if __package__:
+    from .portfolio_feedback import collect_feedback
+else:
+    from portfolio_feedback import collect_feedback
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ATTEMPTS = 2
 SCHEMA = 1
@@ -263,6 +268,10 @@ def run(root, state_dir, executor=execute, project_executor=execute_project):
             state["jobs"][job] = {k: report[k] for k in
                                   ("source_commit", "fingerprint", "status", "attempts", "run_id")}
             atomic_json(state_path, state)
+    feedback = collect_feedback(state_dir, state, fingerprints, projects, PUBLIC_OPERATIONS)
+    if state.get("route_feedback") != feedback:
+        state["route_feedback"] = feedback
+        atomic_json(state_path, state)
     blocked = [job for job in active if state["jobs"].get(job, {}).get("status") == "FAIL"]
     print(json.dumps({"executed": jobs, "blocked": blocked, "state": state}, sort_keys=True))
     return 1 if blocked else 0
