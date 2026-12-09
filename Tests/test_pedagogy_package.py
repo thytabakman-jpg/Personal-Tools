@@ -14,7 +14,8 @@ SPEC = SPEC_PATH.read_text(encoding='utf-8')
 
 class PedagogyPackageTests(unittest.TestCase):
     def test_specification_version_and_inventory_match_implementation(self):
-        self.assertIn('Version: 1.3 |', SPEC)
+        self.assertIn('Version: 1.4 |', SPEC)
+        self.assertIn('Explicit output-format preservation', SPEC)
         self.assertIn('106 named dimensions across 13 families', SPEC)
         self.assertEqual(len(pedagogy.ATLAS), 13)
         self.assertEqual(len(pedagogy.DIMENSIONS), 106)
@@ -35,6 +36,11 @@ class PedagogyPackageTests(unittest.TestCase):
         for label, target in links.items():
             with self.subTest(label=label):
                 self.assertTrue((SPEC_PATH.parent / target).resolve().is_file())
+        visual_spec_path = SPEC_PATH.parent.parent / 'Visual Output Specification v1.0.md'
+        self.assertTrue(visual_spec_path.is_file())
+        visual_spec = visual_spec_path.read_text(encoding='utf-8')
+        self.assertIn('Inline SVG delivery contract', visual_spec)
+        self.assertIn('Do not substitute image generation', visual_spec)
 
     def test_focused_test_count_matches_specification(self):
         tree = ast.parse(FOCUSED_TEST_PATH.read_text(encoding='utf-8'))

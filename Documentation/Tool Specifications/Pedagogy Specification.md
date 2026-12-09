@@ -89,7 +89,7 @@ Initial research leads and normative resources, carried from the Pedagogy resear
 - [ColorBrewer](https://colorbrewer2.org/learnmore/schemes.html); [Crameri et al., misuse of colour](https://www.nature.com/articles/s41467-020-19160-7); [Schloss, colour semantics](https://doi.org/10.1177/09637214231208189); [semantic discriminability](https://pubmed.ncbi.nlm.nih.gov/33104512/); [Schloss and Palmer, colour combinations](https://doi.org/10.3758/s13414-010-0027-0); [Elliot and Maier, colour psychology](https://doi.org/10.1146/annurev-psych-010213-115035).
 - [CSS Color 4](https://www.w3.org/TR/css-color-4/); [WCAG 2.2](https://www.w3.org/TR/WCAG22/); [CAST UDL](https://udlguidelines.cast.org/); [usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
 
-Source basis: 5838af295753b00437b7155c8af6a904c343b833. Additive change; existing tool contracts, Core, ICC, workflows and external apps unchanged. Unknown dynamic consumers and current portable release refresh remain OPEN.
+Source basis: 5838af295753b00437b7155c8af6a904c343b833. Additive documentation change; Pedagogy's Python implementation, tool contracts, Core, ICC and external apps unchanged. The portable-source-export workflow now includes Visual Output Specification v1.0 in its support inventory. Unknown dynamic consumers and current portable release refresh remain OPEN.
 
 
 ## 14. Recommended usage (v1.2)
