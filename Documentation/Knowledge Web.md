@@ -476,3 +476,14 @@ ICC 1.3 owns continuation and optional independent completion challenge; Verify 
 
 - [Pedagogy specification](Tool%20Specifications/Pedagogy%20Specification.md) owns instructional communication fitness and the design-dimension atlas; [module](../Tools/pedagogy.py) realizes bounded declared coverage, hue geometry, contrast, protection and outcome comparison; [tests](../Tests/test_pedagogy.py) independently cover these operations.
 - Independent standard-library implementation; no Core, ICC, existing tool or workflow modifications. Goal, Architect, Prose, Raise the Ceiling and other tools remain optional providers with distinct jobs. No competing tool authority or runtime dependency introduced. Current-main full regression, portable refresh, dynamic consumer discovery and semantic/empirical qualification OPEN. Earlier inventory counts are historical or pre-addition.
+
+## Bounded continuity refinement crosswalk
+
+| Source | Governing evidence and impact |
+|---|---|
+| [Reconcile](../Tools/reconcile.py) | Explicit absence and common-base candidate; [specification](Tool%20Specifications/Reconcile%20Specification.md). |
+| [Currentness](../Tools/currentness.py) | Manifest coverage; [specification](Tool%20Specifications/Currentness%20Specification.md). |
+| [Observe](../Tools/observe.py) | Receipt scope and conflicts; [specification](Tool%20Specifications/Observe%20Specification.md). |
+| [Architect](../Tools/architect.py) | Declared provider and handoff coverage; [specification](Tool%20Specifications/Architect%20Specification.md). |
+| [Plan](../Tools/plan.py) | Pinned route eligibility; [specification](Tool%20Specifications/Plan%20Specification.md). |
+| [Continuity resource tests](../Tests/test_continuity_resource.py), [individual ICC regressions](../Tests/test_continuity_icc.py) | Test-only imports across five tools; no new production dependency, authority, or mandatory composition. |

@@ -1,6 +1,6 @@
 # Reconcile Specification
 
-Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Produce a coherent attributed state candidate from admitted prior and incoming assertions. Classification: Transformation candidate. The standing job is distinct from each bounded invocation and external action authority.
@@ -57,3 +57,9 @@ No semantic synonym matching, revision authority, automatic supersession, cross-
 
 ## 13. Sources and provenance
 [Predecessor evidence](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/reconcile.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not proof of historical equivalence.
+
+## Bounded continuity refinement — Common-base revision reconciliation
+
+`reconcile_revisions(expected, base, revisions)` compares explicitly attributed values against a host-admitted common ancestor. `Absent(coordinate, source)` represents deliberate absence; an omitted record remains unknown. Each distinct changed value is retained as a conflict; a single changed value wins only when base and all declared revisions are present. A reconciled state is a proposal, not a commit. Input provenance, common ancestry, completeness, authorization and semantic equivalence remain host responsibilities.
+
+Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.

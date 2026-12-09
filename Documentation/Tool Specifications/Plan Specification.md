@@ -1,6 +1,6 @@
 # Plan Specification
 
-Version: 1.1 | Status: recovered native source and tests integrated and included in verified v1.22; semantic provider and independent fresh-chat qualification OPEN.
+Version: 1.2 | Status: recovered native source and tests integrated and included in verified v1.22; semantic provider and independent fresh-chat qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)
 
@@ -1503,3 +1503,9 @@ The following Personal-Tools specifications were examined as the current respons
 - [Capability Knowledge Base](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md)
 
 This document is a newly developed mathematical model. Its equations and synthesis are not presented as quotations or previously adopted contracts from those sources.
+
+## Bounded continuity refinement — Pinned route-assignment audit
+
+`audit_route_assignments(work, routes, knowledge, availability, *, expected_commit, expected_availability_basis=None)` evaluates each unique declared route using validated persisted knowledge and availability. A mismatched expected commit or supplied availability basis yields STALE, with every route unresolved and none eligible. Otherwise only PASS fits are eligible; unresolved alternatives are retained and selection_status distinguishes ELIGIBLE_ROUTES, OPEN and NO_ELIGIBLE_ROUTE. Snapshot validation rejects evidence IDs assigned to a different claim owner. These are admitted assessments, not authorization, actual dispatch or automatic retrieval.
+
+Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.

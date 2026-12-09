@@ -1,6 +1,6 @@
 # Observe Specification
 
-Version: 1.3 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.4 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Capture observations on isolated copies of a frozen target before reconciliation. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -81,3 +81,9 @@ Historical research provenance: [capability 7](https://github.com/thytabakman-jp
 
 ## 13. Sources and provenance
 [Take-5 predecessor](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/gdos.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not a claim of exact historical equivalence.
+
+## Bounded continuity refinement — Execution receipt scope and duplicate control
+
+`observe_execution(target, observers, *, basis, workload, environment, require_scope=False)` retains attributed captures and validates receipt identity and outcome. Optional strict scope demands all three matching receipt coordinates; any supplied mismatching coordinate is invalid. Duplicate identifiers cannot increase unique receipt count; disagreeing outcomes on one identifier are exposed as conflicting receipts. Invalid or duplicated captures yield OPEN. Capture and validation do not establish source authenticity, execution success, or statistical independence.
+
+Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.

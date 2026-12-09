@@ -63,3 +63,32 @@ def assess_dependencies(required, latest):
         consumers[consumer] = {'status': 'STALE' if stale else 'OPEN' if missing else 'CURRENT',
                                'stale': stale, 'missing': missing}
     return consumers
+
+
+def assess_manifest(built, latest, *, built_complete=False, latest_complete=False, required_latest=()):
+    """Compare admitted path->Basis manifests; omitted paths are not removals
+    unless the corresponding inventory is declared complete by the host."""
+    from collections.abc import Mapping
+    if type(built_complete) is not bool or type(latest_complete) is not bool:
+        raise ValueError('manifest completeness flags required')
+    for m in (built, latest):
+        if not isinstance(m, Mapping) or any(type(k) is not str or not k.strip() or type(v) is not Basis or v.identity != k or any(type(s) is not str or not s.strip() for s in (v.generation,v.content,v.evidence)) for k,v in m.items()):
+            raise ValueError('invalid manifest basis')
+    if isinstance(required_latest, (str, bytes, Mapping)):
+        raise ValueError("invalid required latest inventory")
+    required = tuple(required_latest)
+    if any(type(k) is not str or not k.strip() for k in required) or len(set(required)) != len(required):
+        raise ValueError("invalid required latest inventory")
+    missing_required = tuple(sorted(set(required) - latest.keys()))
+    paths = {}
+    for k in sorted(built.keys() | latest.keys()):
+        if k not in built: status = 'ADDED' if built_complete else 'OPEN'
+        elif k not in latest: status = 'REMOVED' if latest_complete else 'OPEN'
+        elif built[k].content != latest[k].content: status = 'CHANGED'
+        elif built[k].generation != latest[k].generation: status = 'GENERATION_ONLY'
+        else: status = 'UNCHANGED'
+        paths[k] = status
+    changed = any(s in {'ADDED','REMOVED','CHANGED','GENERATION_ONLY'} for s in paths.values())
+    return {'status': 'STALE' if changed else 'CURRENT' if built_complete and latest_complete and not missing_required else 'OPEN',
+            'paths': paths, 'missing_required': missing_required, 'inventory_complete': built_complete and latest_complete,
+            'unresolved': tuple(k for k,s in paths.items() if s == 'OPEN')}

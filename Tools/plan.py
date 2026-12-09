@@ -171,6 +171,8 @@ def validate_capability_snapshot(snapshot, *, require_persisted=False):
             raise ValueError("CAPABILITY_CLAIM_INVALID")
         if any(item not in evidence_map for item in claim.evidence_ids):
             raise ValueError("CAPABILITY_EVIDENCE_REFERENCE_MISSING")
+        if any(evidence_map[item].claim_id != claim.claim_id for item in claim.evidence_ids):
+            raise ValueError("CAPABILITY_EVIDENCE_WRONG_OWNER")
     for evidence in snapshot.evidence:
         if (type(evidence) is not EvidenceRecord or not all(_text(x) for x in (
                 evidence.claim_id, evidence.evidence_class, evidence.source, evidence.basis,
@@ -1306,3 +1308,30 @@ def run_plan(request, *, retrievers=None, testers=None):
         request.availability.basis, frontier, route_fits, tuple(work_statuses),
         audit, final_result, tuple(reasons)
     )
+
+
+def audit_route_assignments(work, routes, knowledge, availability, *, expected_commit, expected_availability_basis=None):
+    """Compare declared routes against one explicitly identified persisted basis.
+
+    No automatic retrieval or authorization is implied. Preserve every OPEN
+    alternative rather than choosing a route on stale capability knowledge.
+    """
+    validate_capability_snapshot(knowledge, require_persisted=True)
+    validate_availability_snapshot(availability)
+    if not _text(expected_commit) or isinstance(routes,(str,bytes)):
+        raise ValueError('route audit basis and inventory required')
+    routes = tuple(routes)
+    if not routes or not _text_tuple(routes) or len(set(routes)) != len(routes):
+        raise ValueError('unique route inventory required')
+    if expected_availability_basis is not None and not _text(expected_availability_basis):
+        raise ValueError("availability basis must be nonblank")
+    if expected_commit != knowledge.commit or (expected_availability_basis is not None and expected_availability_basis != availability.basis):
+        return {'status':'STALE','basis':knowledge.commit,'expected_commit':expected_commit,'availability_basis':availability.basis,
+                'selection_status':'OPEN','fits':(), 'eligible':(), 'unresolved':routes}
+    fits = tuple(assess_route_fit(work, r, knowledge, availability) for r in routes)
+    eligible = tuple(f.route_id for f in fits if f.status=='PASS')
+    unresolved = tuple(f.route_id for f in fits if f.status not in ('PASS','FAIL'))
+    return {'status':'OPEN' if unresolved else 'EVALUATED_RELATIVE','basis':knowledge.commit,
+            'expected_commit':expected_commit,'availability_basis':availability.basis,
+            'selection_status':'ELIGIBLE_ROUTES' if eligible else 'OPEN' if unresolved else 'NO_ELIGIBLE_ROUTE',
+            'fits':fits,'eligible':eligible,'unresolved':unresolved}

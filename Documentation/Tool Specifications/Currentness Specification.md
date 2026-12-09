@@ -1,6 +1,6 @@
 # Currentness Specification
 
-Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.3 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Assess whether a built object's identified generation and content remain current on an admitted basis. This is an independently callable information tool. It owns this judgment, not another tool's governing job.
@@ -67,3 +67,9 @@ Host supplies admitted identity, latest basis, delta and flags; no live retrieva
 
 ## 13. Sources and provenance
 [Take-5 predecessor](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/currentness_audit.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not a claim of exact historical equivalence.
+
+## Bounded continuity refinement — Manifest coverage and currentness
+
+`assess_manifest(built, latest, *, built_complete=False, latest_complete=False, required_latest=())` compares attributed path-to-Basis inventories. ADDED/REMOVED require declared completeness of the opposite inventory; CHANGED compares content identity, GENERATION_ONLY compares generation identity, and UNCHANGED means both match. Missing required latest paths remain explicit even when both inventories omit them. Known change yields STALE; CURRENT requires two complete inventories without change or missing required paths; otherwise OPEN. Retrieval, completeness attestation, source authenticity and publication are external.
+
+Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.

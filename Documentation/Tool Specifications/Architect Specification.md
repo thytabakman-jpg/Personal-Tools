@@ -1,6 +1,6 @@
 # Architect Specification
 
-Version: 2.16 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
+Version: 2.17 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents
 
@@ -926,3 +926,9 @@ Recovery provenance: [transfer-039](https://github.com/thytabakman-jpg/Reaserch/
 - [Take-5 Architect invocation prompt](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/Architect%20Prompt.md)
 
 This specification describes the intended Personal-Tools design without certifying equivalence between the Reaserch formal tool, Take-5 configured runtime and local native carrier. Historical research, proofs and run receipts retain their separate authority.
+
+## Bounded continuity refinement — Required-provider and declared-handoff audit
+
+`audit_handoffs(*, basis, obligations, claims, handoffs, required_providers=None)` checks declared ownership and provider-to-owner receipt references. The optional independent required-provider inventory exposes providers missing even from the claims. A declared provider needs a reference to the single declared owner. Conflicting ownership yields CONFLICT; missing declarations/references or invalid triples yield OPEN; resolved declarations retain execution_status OPEN. Authenticity, inventory completeness and actual transfer remain separate.
+
+Native regression evidence: [continuity resource tests](../../Tests/test_continuity_resource.py) and [individual ICC refinement tests](../../Tests/test_continuity_icc.py). The combined scoped suite returned 437/437 in ordinary Python. This extension preserves the existing standalone interfaces. Full semantic, host integration and fresh-conversation qualification remain OPEN; source integration does not imply runtime refresh.

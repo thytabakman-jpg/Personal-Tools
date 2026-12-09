@@ -54,6 +54,10 @@ The [root execution boundary](../README.md#persistent-execution-boundary) and [C
 
 ## Current status
 
+### Individual continuity refinement
+
+Reconcile, Currentness, Observe, Architect and Plan were individually examined using native bounded ICC invocations, repaired and rechecked. Native local full-suite result: 437/437 (413 recovered baseline + 24 new regression methods); all five scoped post-repair ICC results were COMPLETE_RELATIVE. Reconcile distinguishes explicit deletion from omitted evidence; Currentness exposes missing required paths independently of manifest equality; Observe detects contradictory duplicate receipts and optionally requires exact scope; Architect checks independently declared required providers and handoff references; Plan pins availability as well as capability knowledge and distinguishes no eligible route. [First-batch tests](../Tests/test_continuity_resource.py) and [additional regressions](../Tests/test_continuity_icc.py) preserve the five independent entry points. No claim of actual external transfer, retrieval, dispatch, fresh-chat execution or full semantic completeness follows. Source integration and portable refresh are separate gates.
+
 **Plan recovery (December 8, 2026):** the original native module, tests and specification are integrated on main; v1.22 was independently retrieved and verified with 50 focused and 413 combined tests. The [specification](Tool%20Specifications/Plan%20Specification.md), [implementation](../Tools/plan.py) and [tests](../Tests/test_plan.py) form the recovered source package. Semantic provider and fresh-chat qualification remain OPEN.
 
 ### Portable runtime and branch reconciliation — December 8, 2026

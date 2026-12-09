@@ -717,3 +717,44 @@ def audit_route_complexity(*, basis, required, chosen, routes):
               else "OPEN" if not admitted(selected) else "DOMINATED" if alternatives
               else "OPEN" if unresolved or not known(selected) else "UNDOMINATED_RELATIVE")
     return {"status": status, "simpler_routes": alternatives, "unresolved_routes": unresolved}
+
+
+def audit_handoffs(*, basis, obligations, claims, handoffs, required_providers=None):
+    """Check declared ownership and explicitly evidenced provider->owner handoffs.
+
+    handoffs maps each required obligation to (provider, receiving owner,
+    evidence reference) triples. An owner does not imply a working transfer.
+    No claim of real execution, authority or completeness beyond declarations.
+    """
+    report = audit_declared_ownership(basis=basis, obligations=obligations, claims=claims)
+    if not isinstance(handoffs, Mapping) or set(handoffs) - report['obligations'].keys():
+        raise ValueError('invalid handoff inventory')
+    required_providers = {} if required_providers is None else required_providers
+    if not isinstance(required_providers, Mapping) or set(required_providers) - report["obligations"].keys():
+        raise ValueError("invalid expected provider inventory")
+    declared_expected = {}
+    for job, raw in required_providers.items():
+        if isinstance(raw, (str, bytes, Mapping)):
+            raise ValueError("invalid expected provider inventory")
+        ids = tuple(raw)
+        if any(type(x) is not str or not x.strip() for x in ids) or len(set(ids)) != len(ids):
+            raise ValueError("invalid expected provider inventory")
+        declared_expected[job] = set(ids)
+    dispositions = {}
+    for job, row in report['obligations'].items():
+        owners = row['owner_ids']
+        providers = {c.actor for c in row['claims'] if c.role == 'PROVIDER'}
+        raw = handoffs.get(job, ())
+        if isinstance(raw,(str,bytes,Mapping)):
+            raise ValueError('invalid handoff inventory')
+        supplied = tuple(raw)
+        for triple in supplied:
+            if not isinstance(triple,(tuple,list)) or len(triple)!=3 or any(type(x) is not str or not x.strip() for x in triple):
+                raise ValueError('invalid handoff declaration')
+        accepted = {p for p,o,e in supplied if p in providers and len(owners)==1 and o==owners[0]}
+        invalid = tuple(tuple(t) for t in supplied if t[0] not in providers or len(owners)!=1 or t[1]!=owners[0])
+        undeclared = tuple(sorted(declared_expected.get(job, set()) - providers))
+        missing = tuple(sorted(providers-accepted))
+        dispositions[job] = {'missing_providers':missing,'undeclared_providers':undeclared,'invalid':invalid,'declared':supplied}
+    return {'status':'CONFLICT' if report['status']=='CONFLICT' else 'OPEN' if report['status']=='OPEN' or any(x['missing_providers'] or x['undeclared_providers'] or x['invalid'] for x in dispositions.values()) else 'RESOLVED_IN_DECLARATIONS',
+            'ownership':report,'handoffs':dispositions,'execution_status':'OPEN'}

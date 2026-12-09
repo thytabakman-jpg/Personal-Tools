@@ -74,3 +74,33 @@ def select_coverage_sample(candidates, limit, *, exact_budget=0):
                 if score > best:
                     selected, best = list(sample), score
     return selected
+
+
+def observe_execution(target, observers, *, basis, workload, environment, require_scope=False):
+    """Scope host-supplied observations to a matched workload and evidence basis.
+
+    Each callback returns a mapping with receipt_id, outcome and optional
+    measurements. This captures evidence, not proof of its authenticity.
+    Duplicate receipts are kept visible but cannot count twice.
+    """
+    from collections.abc import Mapping
+    if any(type(x) is not str or not x.strip() for x in (basis, workload, environment)):
+        raise ValueError('execution observation scope required')
+    if type(require_scope) is not bool:
+        raise ValueError("boolean scope policy required")
+    r = observe(target, observers)
+    seen, duplicates, invalid, conflicts = {}, [], [], set()
+    for key, value in r['observations'].items():
+        if (not isinstance(value, Mapping) or type(value.get('receipt_id')) is not str
+                or not value['receipt_id'].strip() or value.get('outcome') not in ('PASS','FAIL','OPEN','BLOCKED')
+                or any((require_scope or k in value) and value.get(k) != v for k,v in (('basis',basis),('workload',workload),('environment',environment)))):
+            invalid.append(key); continue
+        rid = value['receipt_id']
+        if rid in seen:
+            duplicates.append(key)
+            if seen[rid] != value['outcome']: conflicts.add(rid)
+        else: seen[rid] = value['outcome']
+    return {**r, 'status':'OPEN' if invalid or duplicates else r['status'],
+            'scope': (basis, workload, environment), 'invalid':tuple(invalid),
+            'duplicate_receipts':tuple(duplicates), 'conflicting_receipts':tuple(sorted(conflicts)),
+            'unique_receipt_count':len(seen)}
