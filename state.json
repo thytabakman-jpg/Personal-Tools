@@ -26,7 +26,7 @@
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
-        ".github/workflows/portable-source-export.yml": "93b97816f46de1bf4642c65562e3f14f202ee00b",
+        ".github/workflows/portable-source-export.yml": "217a6c9bd94a3bb574c086500b3f54cff563d640",
         "Documentation/Tool Specifications/Architect Specification.md": "8e6f0430860c18457ce8cdb20544729ead9a0610",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ab87b9c2f370fd062f2a668444123d677d196f07",
         "Documentation/Tool Specifications/Currentness Specification.md": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
@@ -38,7 +38,7 @@
         "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
         "Documentation/Tool Specifications/PD Specification.md": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
-        "Documentation/Tool Specifications/Pedagogy Specification.md": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
+        "Documentation/Tool Specifications/Pedagogy Specification.md": "f3714fb1e69a10147627a2abec3b872dae3d6973",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
@@ -180,6 +180,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "4723eaef737adf7972eca8979cf80ed401f9cddb": {
+        "after": "217a6c9bd94a3bb574c086500b3f54cff563d640",
+        "before": "93b97816f46de1bf4642c65562e3f14f202ee00b",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/portable-source-export.yml",
+        "kind": "source_files",
+        "source_commit": "7045dd75608bd8307f6b7c512a401c1134a25cfb"
+      },
       "479639fa0b3c3592fe7147621f6f86a2f0040e70": {
         "after": "a313a67a6671f40f47764713888cc872db53e538",
         "before": "ea8538c9438cea4a010837d1c08afc0b5878c16c",
@@ -275,6 +283,14 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
+      },
+      "86d3036a5a1643dd1bdd551f2cfa035ec16c1bdd": {
+        "after": "f3714fb1e69a10147627a2abec3b872dae3d6973",
+        "before": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
+        "kind": "source_files",
+        "source_commit": "7045dd75608bd8307f6b7c512a401c1134a25cfb"
       },
       "86e862d3e0c15991685737788cd4f4e75e790767": {
         "after": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
@@ -559,15 +575,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240",
+    "source_commit": "7045dd75608bd8307f6b7c512a401c1134a25cfb",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "b8fa817a8a9e50638dfe4aaf9ce4df732390a07eb9ebba4cb637fab8514df0ba",
-      "run_id": "48389862492",
-      "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16",
+      "fingerprint": "fbf1b7cd8ede61e1d4adf8f2d08f48e382544ff79af20817f9c33ad847b1c12b",
+      "run_id": "48395044487",
+      "source_commit": "7045dd75608bd8307f6b7c512a401c1134a25cfb",
       "status": "PASS"
     },
     "project-exporter": {
@@ -586,9 +602,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "5c19ad18e31b786620c9d0367bed1301df1b6a785f0a306c9613fd908e657f3a",
-      "run_id": "48394284147",
-      "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240",
+      "fingerprint": "544e0ec1a89cb2b9f1d96d5a433efae7f02f8204c458e1649e1dbe12d31d66bc",
+      "run_id": "48395044487",
+      "source_commit": "7045dd75608bd8307f6b7c512a401c1134a25cfb",
       "status": "PASS"
     }
   },
