@@ -6,6 +6,10 @@ Develop and maintain mathematically rigorous, independently usable reasoning and
 
 Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
 
+## Persistent execution boundary
+
+ChatGPT is the semantic designer, planner, supervisor and exception resolver for a persistent system; it can also perform bounded compatible tasks when invoked. It is not the always-running engine. A separately qualified persistent execution host owns durable queues, scheduling, dispatch, worker monitoring, recovery and receipts. Native reasoning tools and ICC remain independently callable and bounded; they neither require an always-running service for ordinary use nor establish one by being invoked. See the [Capability Knowledge Base](Documentation/Capability%20Knowledge%20Base.md) and [ICC specification](ICC/ICC%20Specification.md) for the evidence and controller boundaries. Continuous operation requires a demonstrated host integration, not repeated prompts alone.
+
 ## Architecture and operating principles
 
 - One distinct governing job per tool family. Shared operations and overlapping applicability do not imply shared semantic authority.
