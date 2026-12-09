@@ -520,3 +520,43 @@ def audit_load_bearing_words(text, *, frame, occurrences, evidence=(), coverage_
     return {'status': 'OPEN' if residuals or not findings or not coverage_source else 'PASS_RELATIVE',
             'frame': frame, 'text_sha256': digest, 'coverage_source': coverage_source,
             'findings': tuple(findings), 'residuals': residuals}
+
+
+def audit_sense_links(text, *, frame, occurrences, evidence=(), links=(), coverage_source=None):
+    """Assess explicitly declared semantic identity dependencies, not inferred arguments.
+
+    Link rows are (id, left_occurrence, right_occurrence, relation, source).
+    SAME_REQUIRED links test identical bound senses. DISTINCT_ALLOWED permits
+    a difference; it does not certify that the associated inference is valid.
+    """
+    audit = audit_load_bearing_words(text, frame=frame, occurrences=occurrences,
+                                     evidence=evidence, coverage_source=coverage_source)
+    findings = {row['id']: row for row in audit['findings']}
+    if isinstance(links, (str, bytes)):
+        raise ValueError('invalid link inventory')
+    seen, results = set(), []
+    for row in links:
+        if not isinstance(row, (list, tuple)) or len(row) != 5:
+            raise ValueError('invalid link row')
+        key, left, right, relation, source = row
+        if (not all(isinstance(x, str) and x.strip() for x in row) or key in seen
+                or left == right or left not in findings or right not in findings
+                or relation not in ('SAME_REQUIRED', 'DISTINCT_ALLOWED')):
+            raise ValueError('invalid or duplicate link')
+        seen.add(key)
+        a, b = findings[left], findings[right]
+        if a['status'] != 'EXACT_RELATIVE' or b['status'] != 'EXACT_RELATIVE':
+            status, senses = 'OPEN', None
+        else:
+            senses = (a['evidence'][0][4], b['evidence'][0][4])
+            status = ('FAIL_RELATIVE' if relation == 'SAME_REQUIRED' and senses[0] != senses[1]
+                      else 'PASS_RELATIVE')
+        results.append({'id': key, 'left': left, 'right': right, 'relation': relation,
+                        'source': source, 'senses': senses, 'status': status})
+    statuses = {r['status'] for r in results}
+    status = ('FAIL_RELATIVE' if 'FAIL_RELATIVE' in statuses else 'OPEN'
+              if not results or 'OPEN' in statuses or audit['status'] != 'PASS_RELATIVE'
+              else 'PASS_RELATIVE')
+    return {'status': status, 'occurrence_audit': audit, 'links': tuple(results),
+            'failed': tuple(r['id'] for r in results if r['status'] == 'FAIL_RELATIVE'),
+            'open': tuple(r['id'] for r in results if r['status'] == 'OPEN')}

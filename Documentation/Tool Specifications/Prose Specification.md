@@ -141,3 +141,8 @@ Responsibility allocation: Prose owns occurrence-level linguistic evidence asses
 The optional discover_load_bearing_words function enumerates all regex word tokens and contiguous whitespace-separated phrases up to a caller-chosen positive word bound (default three), with stable exact character spans. It returns LEXICAL_ONLY and OPEN; this is not semantic identification, nor exhaustive coverage of punctuation-bearing, discontinuous or longer expressions. The audit retains distinct occurrences and accepts multiple agreeing artifact locators without conflating different senses. Conflicting semantic claims stay open.
 
 Verification: 555 scoped portable regression tests passed locally (544 baseline plus 11 focused tests). Native Show Me The Math load_bearing_closure was executed on the declared model. It returned 14 reachable symbols, including semantic census and provider evidence. Semantic provider qualification and historical equivalence remain open. No existing function is replaced.
+
+
+## Cross-occurrence semantic identity (bounded)
+
+`audit_sense_links` reuses the text- and frame-bound occurrence assessment and evaluates explicitly declared semantic-identity edges. SAME_REQUIRED with independently supplied, exactly bound unequal sense IDs fails relative to the declaration; DISTINCT_ALLOWED permits differing IDs without certifying logical validity. Missing or conflicting endpoint evidence remains OPEN. A nonempty, qualified occurrence inventory and resolved link inventory are needed for relative acceptance. This is not automatic inference extraction, logical proof or cross-file equivalence. Five focused tests and 574 scoped portable regression tests passed locally.

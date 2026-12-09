@@ -1,3 +1,7 @@
+# Current operational terminology guidance
+
+Use normal collaborative ICC `run_full` with ten primary families, four other-family assistants per primary, and shared default 100-call ceiling. Earlier four-primary and twelve-call statements are historical, not current instructions. Prose now supports `audit_sense_links` for declared cross-occurrence semantic identity; structural checks and semantic correctness remain distinct.
+
 # Personal Tools
 
 ## PD and PDAudit portable restoration
