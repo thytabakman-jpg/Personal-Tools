@@ -1,6 +1,6 @@
 # Prose Specification
 
-Version: 1.6 | Status: bounded native development; semantic qualification OPEN.
+Version: 1.7 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 Evaluate reader-facing prose against explicit frozen constraints without silent rewriting. Classification: Information. The standing job is distinct from each bounded invocation and external action authority.
@@ -130,3 +130,14 @@ No rewriting, fact checking, semantic extraction, full historic profile parity o
 
 ## 13. Sources and provenance
 [Predecessor evidence](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/prose.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not proof of historical equivalence.
+
+
+## Optional occurrence-level semantic audit and discovery
+
+The additive `audit_load_bearing_words` operation distinguishes exact text occurrences rather than matching word names. Inputs are a frozen text and frame identity, declared occurrence spans, attributed semantic assessments bound to the SHA-256 of that text and frame, and an optional coverage witness. It preserves conflicting reports and reports exact-relative, overloaded, partial, known unresolved, unrepresented, non-bearing-relative and open dispositions. Conflicting assessments remain open. Empty or uncovered inventories remain open. A locator is not itself proof of semantic adequacy. The operation does not discover all critical occurrences, verify an artifact, authenticate a semantic reviewer or certify truth.
+
+Responsibility allocation: Prose owns occurrence-level linguistic evidence assessment; PD owns counterfactual sensitivity of a supplied semantic/result function; Show Me The Math owns transitive mathematical definition closure; Architect owns declared structural dependency and ownership paths; Multi-Object owns cross-text relations; Search and Verify own discovery and independent evidence checks. ICC may route unresolved findings to those existing interfaces, without duplicating their algorithms or imposing mandatory calls on ordinary prose reviews. Semantic and inventory witnesses remain external obligations. Scope is a finite declared frame, not universal semantic recognition.
+
+The optional discover_load_bearing_words function enumerates all regex word tokens and contiguous whitespace-separated phrases up to a caller-chosen positive word bound (default three), with stable exact character spans. It returns LEXICAL_ONLY and OPEN; this is not semantic identification, nor exhaustive coverage of punctuation-bearing, discontinuous or longer expressions. The audit retains distinct occurrences and accepts multiple agreeing artifact locators without conflating different senses. Conflicting semantic claims stay open.
+
+Verification: 555 scoped portable regression tests passed locally (544 baseline plus 11 focused tests). Native Show Me The Math load_bearing_closure was executed on the declared model. It returned 14 reachable symbols, including semantic census and provider evidence. Semantic provider qualification and historical equivalence remain open. No existing function is replaced.

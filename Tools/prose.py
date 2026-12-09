@@ -424,3 +424,99 @@ def assess_voice(text, *, genre="ACADEMIC", semantic_evidence=()):
         "evidence": tuple(retained),
         "diagnostics": diagnostics,
     }
+
+
+def discover_load_bearing_words(text, *, max_words=3):
+    """Enumerate contiguous lexical candidates, not semantic findings."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError('text required')
+    if type(max_words) is not int or max_words < 1:
+        raise ValueError('positive max_words required')
+    tokens = tuple(_WORD_PATTERN.finditer(text))
+    spans = []
+    for i, token in enumerate(tokens):
+        for j in range(i, min(i + max_words, len(tokens))):
+            if j > i and not text[tokens[j-1].end():tokens[j].start()].isspace():
+                break
+            a, b = token.start(), tokens[j].end()
+            spans.append((f'{a}:{b}', a, b))
+    return {'status': 'OPEN', 'text_sha256': sha256(text.encode()).hexdigest(),
+            'occurrences': tuple(spans), 'token_count': len(tokens),
+            'max_words': max_words, 'coverage': 'LEXICAL_ONLY'}
+
+
+def audit_load_bearing_words(text, *, frame, occurrences, evidence=(), coverage_source=None):
+    """Assess declared occurrences with attributed text- and frame-bound evidence.
+
+    Occurrence rows: (id, start, end). Evidence rows: (id, role, binding,
+    support, sense, artifact, source, text_sha256, frame).
+    A coverage source is an external assertion, not an exhaustive extractor.
+    """
+    def nonblank(value):
+        return isinstance(value, str) and bool(value.strip())
+    if not nonblank(text) or not nonblank(frame):
+        raise ValueError('text and frame required')
+    if coverage_source is not None and not nonblank(coverage_source):
+        raise ValueError('invalid coverage source')
+    digest = sha256(text.encode()).hexdigest()
+    if isinstance(occurrences, (str, bytes)) or isinstance(evidence, (str, bytes)):
+        raise ValueError('invalid inventory')
+    spans, seen, reports = {}, set(), {}
+    for row in occurrences:
+        if not isinstance(row, (tuple, list)) or len(row) != 3:
+            raise ValueError('invalid occurrence')
+        key, a, b = row
+        if (not nonblank(key) or key in spans or type(a) is not int or type(b) is not int
+                or not 0 <= a < b <= len(text) or not text[a:b].strip() or (a, b) in seen):
+            raise ValueError('invalid or duplicate occurrence')
+        spans[key] = (a, b)
+        seen.add((a, b))
+        reports[key] = []
+    for row in evidence:
+        if not isinstance(row, (tuple, list)) or len(row) != 9:
+            raise ValueError('invalid evidence row')
+        key, role, binding, support, sense, artifact, source, candidate_hash, basis = row
+        if (not nonblank(key) or key not in spans or not nonblank(source)
+                or candidate_hash != digest or basis != frame
+                or role not in ('BEARING', 'NON_BEARING', 'OPEN')
+                or binding not in ('BOUND', 'AMBIGUOUS', 'OPEN')
+                or support not in ('EXACT', 'PARTIAL', 'KNOWN_OPEN', 'ABSENT', 'OPEN')
+                or (sense is not None and not nonblank(sense))
+                or (artifact is not None and not nonblank(artifact))):
+            raise ValueError('invalid or stale evidence')
+        if binding == 'BOUND' and not nonblank(sense):
+            raise ValueError('bound sense requires identity')
+        if support in ('EXACT', 'PARTIAL', 'KNOWN_OPEN') and not nonblank(artifact):
+            raise ValueError('represented support requires locator')
+        reports[key].append(tuple(row))
+    findings = []
+    for key, (a, b) in spans.items():
+        rows = reports[key]
+        claims = {r[1:5] for r in rows}
+        if len(claims) != 1:
+            status = 'CONFLICTING_EVIDENCE' if claims else 'OPEN'
+        else:
+            role, binding, support, sense = next(iter(claims))
+            if role == 'NON_BEARING':
+                status = 'NON_BEARING_RELATIVE'
+            elif role == 'OPEN':
+                status = 'OPEN'
+            elif support == 'KNOWN_OPEN':
+                status = 'KNOWN_UNRESOLVED'
+            elif support == 'ABSENT':
+                status = 'UNREPRESENTED'
+            elif binding == 'AMBIGUOUS' and support in ('EXACT', 'PARTIAL'):
+                status = 'OVERLOADED'
+            elif support == 'PARTIAL':
+                status = 'PARTIAL'
+            elif binding == 'BOUND' and support == 'EXACT':
+                status = 'EXACT_RELATIVE'
+            else:
+                status = 'OPEN'
+        findings.append({'id': key, 'span': (a, b), 'text': text[a:b],
+                         'status': status, 'evidence': tuple(rows)})
+    residuals = tuple(r['id'] for r in findings
+                      if r['status'] not in ('EXACT_RELATIVE', 'NON_BEARING_RELATIVE'))
+    return {'status': 'OPEN' if residuals or not findings or not coverage_source else 'PASS_RELATIVE',
+            'frame': frame, 'text_sha256': digest, 'coverage_source': coverage_source,
+            'findings': tuple(findings), 'residuals': residuals}
