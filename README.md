@@ -1,5 +1,10 @@
 # Personal Tools
 
+## Current full collaboration policy (v2)
+
+Use `ICC.icc.run_full` for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). `Core.collaboration.collaborative_application` supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason. The v1 policy and prior release receipts below are historical. 517 local regression tests passed; semantic host discovery remains OPEN.
+
+
 ## Goal
 
 Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.

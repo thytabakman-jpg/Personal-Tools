@@ -3,11 +3,13 @@
 A session counts actual registered callbacks, including nested callbacks. A returned
 receipt establishes transport, not truth, goal satisfaction, or mutation authority.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from copy import deepcopy
 import json
 
-PROFILES = {"Architect": (4, 4), "Plan": (4, 4), "ICC": (4, 10)}
+PROFILES = {"Architect": (4, 100), "Plan": (4, 100), "ICC": (10, 20)}
+FULL_SUPPORT_MINIMUM = 4
+ICC_PRIMARY_MINIMUM = 10
 
 @dataclass(frozen=True)
 class Application:
@@ -17,7 +19,8 @@ class Application:
     purpose: str
     invoke: object  # trusted callable(session, **arguments), read-only contract
     read_only: bool = True
-    profile: str | None = None  # opt-in full-analysis direct-call profile
+    profile: str | None = None  # optional direct-call ceiling profile
+    full_analysis: bool = False  # discoverable full-analysis binding
 
 @dataclass(frozen=True)
 class Invocation:
@@ -32,6 +35,9 @@ class Invocation:
     status: str
     result: object = None
     error: str = ""
+    support_families: tuple = ()
+    required_support: int = 0
+    admitted_support_ids: tuple = ()
 
 class CollaborationSession:
     """One synchronous, explicitly bound session; no global state or model access."""
@@ -39,7 +45,7 @@ class CollaborationSession:
         if type(max_calls) is not int or max_calls < 1 or type(max_depth) is not int or not 1 <= max_depth <= 100:
             raise ValueError("INVALID_SESSION_BUDGET")
         rows = tuple(applications)
-        if any(type(a) is not Application or not all(isinstance(x, str) and x.strip() for x in (a.application_id, a.tool_id, a.version, a.purpose)) or not callable(a.invoke) or type(a.read_only) is not bool or (a.profile is not None and a.profile not in PROFILES) for a in rows):
+        if any(type(a) is not Application or not all(isinstance(x, str) and x.strip() for x in (a.application_id, a.tool_id, a.version, a.purpose)) or not callable(a.invoke) or type(a.read_only) is not bool or type(a.full_analysis) is not bool or (a.profile is not None and a.profile not in PROFILES) for a in rows):
             raise ValueError("INVALID_APPLICATION")
         self._apps = {a.application_id: a for a in rows}
         if len(rows) != len(self._apps):
@@ -55,8 +61,8 @@ class CollaborationSession:
     def remaining(self):
         return self._max_calls - self._started
 
-    def applications(self):
-        return tuple((a.application_id, a.tool_id, a.version, a.purpose) for a in self._apps.values() if a.read_only)
+    def applications(self, *, full_only=False):
+        return tuple((a.application_id, a.tool_id, a.version, a.purpose) for a in self._apps.values() if a.read_only and (not full_only or a.full_analysis))
 
     def receipts(self):
         return tuple(deepcopy(self._receipts[i]) for i in sorted(self._receipts))
@@ -64,10 +70,30 @@ class CollaborationSession:
     def coverage(self, parent_id, *, minimum=4):
         if type(minimum) is not int or minimum < 0:
             raise ValueError("INVALID_COVERAGE_MINIMUM")
-        families = tuple(sorted({r.tool_id.casefold() for r in self._receipts.values() if r.parent_id == parent_id and r.status == 'RETURNED'}))
+        families = tuple(sorted({r.tool_id.strip().casefold() for r in self._receipts.values() if r.parent_id == parent_id and r.status == 'RETURNED'}))
         return {'returned_families': families, 'shortfall': max(0, minimum-len(families)), 'semantic_status': 'OPEN'}
 
+    def invoke_full(self, application_id, *, basis, purpose, review_support, arguments=None):
+        """Run a full specialist analysis with four distinct other assisting families.
+
+        A trusted host reviews each direct support receipt for relevance and usefulness.
+        Scoped support calls use invoke; deeper full analyses use invoke_full explicitly.
+        Preserve the outcome and receipts if coverage is insufficient. ICC's ten-primary
+        policy belongs to ICC.run_full, not an ordinary registered specialist callback.
+        """
+        if not callable(review_support):
+            raise ValueError("SUPPORT_REVIEW_REQUIRED")
+        app = self._apps.get(application_id)
+        if app is not None and app.tool_id.strip().casefold() == 'icc':
+            raise ValueError("USE_ICC_RUN_FULL")
+        return self._invoke(application_id, basis=basis, purpose=purpose,
+                            arguments=arguments, review_support=review_support)
+
     def invoke(self, application_id, *, basis, purpose, arguments=None):
+        """Run a scoped native operation; no recursive collaboration minimum."""
+        return self._invoke(application_id, basis=basis, purpose=purpose, arguments=arguments)
+
+    def _invoke(self, application_id, *, basis, purpose, arguments=None, review_support=None):
         if not all(isinstance(s, str) and s.strip() for s in (basis, purpose)):
             raise ValueError("BASIS_AND_PURPOSE_REQUIRED")
         app = self._apps.get(application_id)
@@ -90,7 +116,7 @@ class CollaborationSession:
         validate(args)
         encoded = json.dumps(args, sort_keys=True, separators=(',', ':'), allow_nan=False)
         # Purpose is recorded, not used to bypass a repeated active operation.
-        key = (app.tool_id.casefold(), app.application_id, app.version, basis, encoded)
+        key = (app.tool_id.strip().casefold(), app.application_id, app.version, basis, encoded)
         if any(k == key for _, k, _ in self._stack):
             raise RuntimeError("ACTIVE_RECURSION")
         if self.remaining <= 0 or len(self._stack) >= self._max_depth:
@@ -106,10 +132,74 @@ class CollaborationSession:
         self._stack.append((call_id, key, app.profile))
         try:
             result = deepcopy(app.invoke(self, **json.loads(encoded)))
-            receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'RETURNED', result)
+            if review_support is None:
+                receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'RETURNED', result)
+            else:
+                supporting = tuple(r for r in self._receipts.values() if r.parent_id == call_id and r.status == 'RETURNED' and r.tool_id.strip().casefold() != app.tool_id.strip().casefold())
+                families = set()
+                admitted_ids = []
+                review_errors = []
+                for r in supporting:
+                    try:
+                        if review_support(app.tool_id, deepcopy(r)) is True:
+                            families.add(r.tool_id.strip().casefold())
+                            admitted_ids.append(r.call_id)
+                    except Exception as exc:
+                        review_errors.append(type(exc).__name__ + ': ' + str(exc))
+                enough = len(families) >= FULL_SUPPORT_MINIMUM and not review_errors
+                reason = '' if enough else f'SUPPORT_COVERAGE_OPEN:{len(families)}/{FULL_SUPPORT_MINIMUM}'
+                if review_errors:
+                    reason += '; SUPPORT_REVIEW_ERROR:' + '; '.join(review_errors)
+                receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded,
+                                     'RETURNED' if enough else 'OPEN', result, reason,
+                                     tuple(sorted(families)), FULL_SUPPORT_MINIMUM, tuple(sorted(admitted_ids)))
         except Exception as exc:
             receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'ERROR', error=type(exc).__name__+': '+str(exc))
         finally:
             self._stack.pop()
         self._receipts[call_id] = receipt
         return deepcopy(receipt)
+
+
+@dataclass(frozen=True)
+class SupportRequest:
+    application_id: str
+    basis: str
+    purpose: str
+    arguments: dict
+    full: bool = False
+
+
+def collaborative_application(application, *, choose_support, integrate, review_support=None):
+    """Adapt any trusted native application to result-sensitive collaboration.
+
+    The host's selector receives isolated (primary result, prior receipts) and
+    returns a SupportRequest or None. The integrator owns the primary job and
+    receives actual assistance; no predetermined specialist chain is required.
+    A nested full request needs a review callback; scoped requests terminate
+    naturally. An exact repeated request stops rather than consuming the budget.
+    """
+    if type(application) is not Application or not callable(choose_support) or not callable(integrate):
+        raise ValueError("INVALID_COLLABORATIVE_ADAPTER")
+    def invoke(session, **arguments):
+        primary = application.invoke(session, **arguments)
+        receipts, seen = [], set()
+        while session.remaining:
+            request = choose_support(deepcopy(primary), deepcopy(tuple(receipts)))
+            if request is None:
+                break
+            if type(request) is not SupportRequest or type(request.full) is not bool:
+                raise ValueError("INVALID_SUPPORT_REQUEST")
+            key = (request.application_id, request.basis, json.dumps(request.arguments, sort_keys=True, allow_nan=False))
+            if key in seen:
+                break
+            seen.add(key)
+            if request.full:
+                receipt = session.invoke_full(request.application_id, basis=request.basis,
+                    purpose=request.purpose, arguments=request.arguments, review_support=review_support)
+            else:
+                receipt = session.invoke(request.application_id, basis=request.basis,
+                    purpose=request.purpose, arguments=request.arguments)
+            receipts.append(receipt)
+        return integrate(deepcopy(primary), deepcopy(tuple(receipts)))
+    return replace(application, invoke=invoke, full_analysis=True)

@@ -173,7 +173,7 @@ class LocalAITests(unittest.TestCase):
                     choices=["a", "b"])
         result = run("verified repair", ["repair"], discover=lambda _: [cap],
                      propose=lambda *_: [Action("local_ai", args)],
-                     consume=lambda *_: Delta(), verify=lambda *_: False)
+                     consume=lambda *_: Delta(), verify=lambda *_: False, min_distinct_tools=1)
         self.assertEqual(result.status, "OPEN")
         self.assertEqual(result.state.remaining, ("repair",))
         self.assertEqual(result.receipts[0].outcome["proposal"]["decision"], "b")

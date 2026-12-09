@@ -1,5 +1,10 @@
 # Core
 
+## Current full specialist collaboration
+
+[Version 2](Tool%20Collaboration%20and%20Optimization%20v2.md) generalizes the four-other-family full-analysis gate to every registered specialist. `collaborative_application` supplies result-sensitive assistance selection and integration; the trusted host owns semantic choice and review. `invoke_full` retains partial outcomes and admitted support IDs; `invoke` is the scoped, finite operation. The session owns the shared 100-call default. Prior optional 4/4 profiles are historical.
+
+
 Version: 2.2 | Status: greenfield design; existing execution constants are provisional. Shared operations require demonstrated admission.
 
 ## Contents

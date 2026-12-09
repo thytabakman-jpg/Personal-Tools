@@ -1,5 +1,10 @@
 # Plan Specification
 
+## Full collaboration policy v2
+
+Plan uses the same four-other-family full analysis minimum as every registered specialist; ten primary specialists in normal ICC each satisfy that gate. The current default direct ICC attempt ceiling is 20 and the shared collaboration ceiling defaults to 100. Adaptive Plan phase budgets remain independent. [Current policy](../Tool%20Collaboration%20and%20Optimization%20v2.md).
+
+
 Version: 1.4 | Status: adaptive phase-planning refinement locally tested; persistent host and general semantic provider qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)

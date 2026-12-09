@@ -35,7 +35,7 @@ class CollaborationTests(unittest.TestCase):
             r=s.invoke(name,basis='b',purpose=name);r.result.append('mutated')
         self.assertTrue(all(r.result==[] for r in s.receipts()))
         self.assertEqual(s.coverage(None)['returned_families'],('a',))
-        self.assertEqual(PROFILES['ICC'],(4,10))
+        self.assertEqual(PROFILES['ICC'],(10,20))
 
     def test_predecessor_equivalence(self):
         from itertools import product
@@ -59,16 +59,15 @@ class CollaborationTests(unittest.TestCase):
         def owner(session):
             for i in range(4):
                 session.invoke('helper',basis='b',purpose='check',arguments={'i':i})
-            with self.assertRaisesRegex(RuntimeError,'DIRECT_COLLABORATION_BUDGET'):
-                session.invoke('helper',basis='b',purpose='extra',arguments={'i':4})
+            session.invoke('helper',basis='b',purpose='extra',arguments={'i':4})
             return 'verified by caller'
         s=CollaborationSession((Application('owner','Architect','1','full',owner,profile='Architect'),Application('helper','Math','1','math',lambda s,i:i)),max_calls=100)
         capabilities=session_capabilities(s,basis='b')
         r=run('owner analysis',('check',),discover=lambda st:capabilities,propose=lambda st,c,rr:[Action('owner',{})],consume=lambda st,receipt:Delta(proved=(('check','test witness'),)),verify=lambda st,rr:True,min_distinct_tools=1,max_calls=2)
         self.assertEqual(r.status,'COMPLETE_RELATIVE')
-        self.assertEqual(s.remaining,95)
+        self.assertEqual(s.remaining,94)
         self.assertEqual(s.coverage(1)['shortfall'],3)
-        self.assertEqual(len(s.receipts()),5)
+        self.assertEqual(len(s.receipts()),6)
 
     def test_evidence_index_exact_round_trip(self):
         from Core.evidence import EvidenceStore

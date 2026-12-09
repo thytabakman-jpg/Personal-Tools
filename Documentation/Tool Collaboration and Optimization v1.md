@@ -1,5 +1,8 @@
 # Tool Collaboration and Optimization
 
+> Historical policy: the invocation defaults in this document are superseded by [version 2](Tool%20Collaboration%20and%20Optimization%20v2.md). Mathematical refinements and original bounded evidence are retained.
+
+
 Version 1.0. Bounded native qualification; semantic discovery and external host integration remain open.
 
 ## Governing job

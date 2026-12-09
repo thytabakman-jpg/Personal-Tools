@@ -1,5 +1,10 @@
 # Architect Specification
 
+## Full collaboration policy v2
+
+Architect uses the same `invoke_full` gate as every registered specialist: at least four distinct other admitted assisting families, not at most four. Scoped structural operations remain independently callable. [Current policy](../Tool%20Collaboration%20and%20Optimization%20v2.md).
+
+
 Version: 2.17 | Status: first standalone synthesis candidate; recovery, mathematical qualification and implementation remain OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents

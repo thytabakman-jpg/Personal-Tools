@@ -1,5 +1,10 @@
 # ICC Specification
 
+## Current full ICC policy (superseding earlier defaults)
+
+`run_full` is the normal full collaborative controller. Require ten distinct successful full primary families, each with four distinct admitted other-family supporting calls. Default direct attempt ceiling 20; shared session default 100. Minimal campaign 50 registered calls. `run` remains explicitly scoped; raw floor ten or more needs `scope_reason` to distinguish native-only work. Scoped lower floors remain explicit bounded uses. A narrow call cannot certify full collaboration. `run_adaptive_plan` retains its separate phase budget. [Full policy and evidence](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md).
+
+
 Version: 1.8 (adaptive Plan composition; general distinct-tool minimum unchanged) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture

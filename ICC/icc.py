@@ -90,9 +90,10 @@ class Result:
     reason: str
     reviews: tuple = ()
     transitions: tuple = ()
-    min_distinct_tools: int = 4
-    max_calls: int = 10
+    min_distinct_tools: int = 10
+    max_calls: int = 20
     budget_reason: str = ""
+    scope_reason: str = ""
 
     @property
     def successful_tools(self):
@@ -161,9 +162,9 @@ def _advance(state, delta, admit_obligation=None):
                  state.introduced + delta.introduced)
 
 
-def run(goal, required, *, discover, propose, consume, verify, max_calls=10,
+def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
-        evidence_basis=None, min_distinct_tools=4, budget_reason=""):
+        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason=""):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -175,13 +176,13 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=10,
     evidence_basis(state, capability, action, receipts) -> nonblank basis ID;
     optional host-admitted relevant evidence identity, not an attempt counter.
     Outcome snapshots must support independent deepcopy; callbacks receive copies.
-    At least four distinct successful tool families are required by default.
+    At least ten distinct successful tool families are required by default.
     The host declares canonical tool_id for aliases and proposes further relevant
     actions even after goal obligations are discharged. A deliberately smaller
     scoped run must explicitly configure its floor; never lower it silently.
-    Four is a completion floor, never the default call ceiling. Keep the
-    independent default ceiling of ten; an explicitly tight production
-    ceiling requires a reason. Discover/propose beyond four while useful work
+    Ten is a completion floor, never the default call ceiling. Keep the
+    independent default ceiling of twenty; an explicitly tight production
+    ceiling requires a reason. Discover/propose beyond ten while useful work
     remains; exhausted proposals are OPEN, not completion.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
@@ -212,7 +213,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=10,
 
     def result(status, reason):
         return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
-                      tuple(transitions), min_distinct_tools, max_calls, budget_reason)
+                      tuple(transitions), min_distinct_tools, max_calls, budget_reason, scope_reason)
 
     def successful_tools():
         return {(r.tool_id or r.name).strip().casefold()
@@ -311,6 +312,26 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=10,
             return result("BLOCKED", type(exc).__name__ + ": " + str(exc))
 
 
+def run(goal, required, *, discover, propose, consume, verify, max_calls=20,
+        admit_obligation=None, challenge=None, review_action=None, guarded=False,
+        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason=""):
+    """Explicit scoped controller. Use run_full for normal collaborative ICC.
+
+    A raw run with ten or more families cannot masquerade as a full analysis:
+    a nonblank scope_reason is required. Existing explicitly smaller scopes
+    remain compatible, and their declared floor remains visible in the result.
+    """
+    if type(scope_reason) is not str:
+        raise ValueError("SCOPE_REASON_MUST_BE_TEXT")
+    if type(min_distinct_tools) is int and min_distinct_tools >= 10 and not scope_reason.strip():
+        raise ValueError("FULL_ICC_REQUIRES_SESSION_USE_RUN_FULL_OR_SCOPE_REASON")
+    return _run(goal, required, discover=discover, propose=propose, consume=consume,
+                verify=verify, max_calls=max_calls, admit_obligation=admit_obligation,
+                challenge=challenge, review_action=review_action, guarded=guarded,
+                evidence_basis=evidence_basis, min_distinct_tools=min_distinct_tools,
+                budget_reason=budget_reason, scope_reason=scope_reason)
+
+
 @dataclass(frozen=True)
 class PhaseReview:
     status: str  # PASS, FAIL, OPEN, CONFLICT
@@ -393,7 +414,7 @@ def run_adaptive_plan(*, plan_api, goal_bundle_id, goal_ids, authority_basis,
         return result("BLOCKED", type(exc).__name__ + ": " + str(exc))
 
 
-def session_capabilities(session, *, basis):
+def session_capabilities(session, *, basis, review_support=None):
     """Bind an admitted Core collaboration session to ICC direct capabilities.
 
     Each actual registered callback, direct or nested, consumes the same shared
@@ -401,10 +422,31 @@ def session_capabilities(session, *, basis):
     """
     def bind(application_id, purpose):
         def invoke(**arguments):
-            receipt = session.invoke(application_id, basis=basis, purpose=purpose, arguments=arguments)
+            receipt = (session.invoke(application_id, basis=basis, purpose=purpose, arguments=arguments)
+                       if review_support is None else session.invoke_full(application_id, basis=basis, purpose=purpose,
+                                                                           arguments=arguments, review_support=review_support))
             if receipt.status != 'RETURNED':
                 raise RuntimeError(receipt.error)
             return receipt.result
         return invoke
     return tuple(Capability(app_id, version, purpose, bind(app_id, purpose), tool_id=tool_id)
-                 for app_id, tool_id, version, purpose in session.applications())
+                 for app_id, tool_id, version, purpose in session.applications(full_only=review_support is not None)
+                 if review_support is None or tool_id.strip().casefold() != "icc")
+
+
+def run_full(goal, required, *, session, basis, review_support, propose, consume, verify,
+             max_calls=20, **options):
+    """Normal collaborative ICC: ten distinct successful primary families, each
+    with four independently host-admitted other-family direct support calls.
+
+    The shared session owns the total budget (default 100). A raw run is a
+    lower-level controller and is not a certificate of nested collaboration.
+    """
+    if not callable(review_support):
+        raise ValueError("SUPPORT_REVIEW_REQUIRED")
+    if any(key in options for key in ('min_distinct_tools','discover','scope_reason')):
+        raise ValueError("FULL_ICC_POLICY_FIXED_MINIMUM_AND_SESSION")
+    capabilities = session_capabilities(session, basis=basis, review_support=review_support)
+    return _run(goal, required, discover=lambda state: capabilities, propose=propose,
+               consume=consume, verify=verify, max_calls=max_calls,
+               min_distinct_tools=10, **options)

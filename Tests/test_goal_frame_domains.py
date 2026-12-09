@@ -1018,6 +1018,7 @@ class GoalFrameSourceBackedDomainTests(unittest.TestCase):
             consume=consume,
             verify=verify,
             max_calls=len(obligations),
+            min_distinct_tools=4,  # bounded legacy fixture; not full ICC
             challenge=challenge,
             review_action=review_action,
             guarded=True,

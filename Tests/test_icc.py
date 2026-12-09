@@ -346,6 +346,7 @@ class EvidenceReentryTests(unittest.TestCase):
 class DistinctToolMinimumTests(unittest.TestCase):
     def _run(self, names, *, max_calls=10, tool_ids=None, fail=(), verifier=True,
              proposed=None, **kwargs):
+        kwargs.setdefault("min_distinct_tools", 4)
         invoked = []
         def invoke(name):
             invoked.append(name)
@@ -363,7 +364,7 @@ class DistinctToolMinimumTests(unittest.TestCase):
                              max_calls=max_calls, **kwargs)
         return result, invoked
 
-    def test_default_four_continues_after_goal_obligations_discharged(self):
+    def test_scoped_four_continues_after_goal_obligations_discharged(self):
         result, calls = self._run(('a', 'b', 'c', 'd', 'e'),
                                   proposed=lambda s,r: ('a','b','c','d','e')[len(r):])
         self.assertEqual(result.status, 'COMPLETE_RELATIVE')
@@ -426,5 +427,5 @@ class DistinctToolMinimumTests(unittest.TestCase):
         result=run_default('goal',('goal',),discover=lambda s:caps,
             propose=lambda s,c,r:[Action(n,{}) for n in names[len(r):]],
             consume=lambda s,r:Delta(proved=(('goal','fifth result'),)) if r.name=='e' else Delta(),
-            verify=lambda s,r:len(r)==5)
+            verify=lambda s,r:len(r)==5, min_distinct_tools=4)
         self.assertEqual((result.status,len(result.receipts)),('COMPLETE_RELATIVE',5))

@@ -1,5 +1,10 @@
 # Capability Knowledge Base
 
+## Current full collaboration policy
+
+[Version 2](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier budget defaults. `run_full` enforces ten primary specialist families, each using four admitted distinct other families. Shared session ceiling defaults to 100 registered invocations; direct ICC attempt ceiling 20. Native regression evidence 517 tests, finite 50-call fixture. Host semantic adapters and fresh-chat availability remain OPEN.
+
+
 Version: 1.9 | Status: active baseline; bounded real-artifact extraction benchmark and standalone visual generation; stable core route claims, bounded 20-visit source-currentness experiment, native Plan snapshot consumption and explicit unresolved integration boundaries.
 
 **Canonical location:** [main / Documentation / Capability Knowledge Base.md](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md). This document is maintained on main independently of unfinished tool implementations. Development-branch copies are historical snapshots, not competing authorities. Hosts retrieve main and pin the returned commit/blob for each decision; a failed retrieval remains explicit. The original Plan source, tests and specification are integrated and included in independently verified v1.22; semantic provider and full host qualification remain OPEN. The preceding v1.8 source is preserved at [commit 799143fc](https://github.com/thytabakman-jpg/Personal-Tools/blob/799143fc9df76386536ff75a2a62dc5a33f1dd28/Documentation/Capability%20Knowledge%20Base.md).
