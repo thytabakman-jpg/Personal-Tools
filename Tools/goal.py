@@ -1330,16 +1330,16 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
             return {**result, 'sources': sources, 'retrieval_attempts': tuple(attempts)}
         if retrieve is None or rounds >= max_recovery_rounds:
             question = result['question']
-        # If a review omitted candidate alternatives, preserve a transparent
-        # source-completeness question rather than inventing missing content.
-        if question is None:
-            gap = next((g for g in result['admission']['gaps'] if g.route != 'CONTINUE'), None)
-            question = None if gap is None else (
-                'Can you provide the missing source ' + gap.source + '?'
-                if 'MISSING' in gap.reason.upper()
-                else 'Is the supplied material the complete intended scope for ' + gap.source + '?')
-        return {**result, 'next_action': 'ASK', 'question': question,
-                'sources': sources, 'retrieval_attempts': tuple(attempts)}
+            # If a review omitted candidate alternatives, preserve a transparent
+            # source-completeness question rather than inventing missing content.
+            if question is None:
+                gap = next((g for g in result['admission']['gaps'] if g.route != 'CONTINUE'), None)
+                question = None if gap is None else (
+                    'Can you provide the missing source ' + gap.source + '?'
+                    if 'MISSING' in gap.reason.upper()
+                    else 'Is the supplied material the complete intended scope for ' + gap.source + '?')
+            return {**result, 'next_action': 'ASK', 'question': question,
+                    'sources': sources, 'retrieval_attempts': tuple(attempts)}
     gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
     new_sources = tuple(retrieve(sources, gaps))
     old_basis, new_basis = source_basis(sources), source_basis(new_sources)
