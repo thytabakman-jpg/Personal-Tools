@@ -1,5 +1,9 @@
 # Capability Knowledge Base
 
+## PD/PDAudit reference availability
+
+The portable scope includes the exact native PD/PDAudit reference module and tests after user authorization. The two operations share one mathematical engine; the existing strategy catalogue remains advisory and may be extended by task-specific bindings. See [restoration and audit](PD%20Portable%20Restoration%20v1.md). Do not conflate source presence, finite regression qualification and independent semantic execution.
+
 ## Root Cause applications
 
 [Root Cause Applications v1](Root%20Cause%20Applications%20v1.md) adds four bounded diagnostic interfaces for rival probes, recurrence, intervention evidence and mechanism interactions. Core strategy guidance contains 185 job-relative opportunities. Semantic hypothesis generation, evidence authenticity and causal assurance remain open.

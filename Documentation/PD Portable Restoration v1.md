@@ -1,0 +1,11 @@
+# PD Portable Restoration v1
+
+The user authorized portable restoration of the existing fixed-frame `Tools.pd.run_pd` and `Tools.pd.run_pd_audit` reference candidate. Preserve its exact mathematical implementation and eight original tests. Include all tracked Python modules and tests in the portable release. No legacy equivalence or unrestricted semantic provider is certified. The existing strategy catalogue does not gate independent invocation.
+
+## Repository terminology campaign
+
+The read-only host adapter `Maintenance/repository_terminology_audit.py` pins the tracked Git tree and validates blob identities, including bounded decoding of encoded evidence. It uses ICC's full collaboration session: ten primary families, nine other-family checks per batch, 100 registered calls. Prose inventories exact lexical occurrence spans, Repair corroborates a declared terminology inventory, PD audits finite representation distinctions, Architect extracts static relationships, Show Me the Math computes declared reference closure, Multi-Object evaluates finite feature relations, Observe captures attributed counts, Currentness compares the pinned inventory, Verify checks byte identities, and Integrity retains semantic grounding as OPEN.
+
+The adapter records every admitted file, blocked files, candidates, and native receipts. Candidate counts are not proven defects. File batches and vocabulary are selected by the host; semantic reviews, quantifier and referent analysis, counterfactual case generation and repair verification require context-bound evidence and remain separate obligations. Prose owns occurrence-level semantic assessment; PD owns result-sensitivity and representation adequacy. Use exact source locations and named result maps; never replace terminology indiscriminately.
+
+The existing public standard runner export executes the read-only census after publishing its portable-source candidate. It publishes a separate audit receipt; no paid or private runner dispatch is authorized. Local execution: `python -B Maintenance/repository_terminology_audit.py --root . --report /path/to/audit.json` on a pinned clean checkout. The `--portable` route qualifies only the manifest scope. Preserve a prior verified ZIP until the successor is retrieved and tested. Fresh-chat activation remains independently open.

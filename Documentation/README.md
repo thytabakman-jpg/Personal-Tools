@@ -1,5 +1,9 @@
 # Tool documentation
 
+## PD and PDAudit restoration
+
+[PD Portable Restoration v1](PD%20Portable%20Restoration%20v1.md) documents the authorized native reference scope, terminology audit routing and remaining qualification boundaries. The current release manifest governs package identity; older exclusion records below are historical.
+
 ## Root Cause application extension
 
 [Root Cause Applications v1](Root%20Cause%20Applications%20v1.md) records twelve native demonstrations, four new operations and finite qualification. Root Cause retains diagnostic ownership, not repair execution or intervention authorization.
