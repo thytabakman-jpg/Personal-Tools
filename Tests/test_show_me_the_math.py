@@ -2,6 +2,48 @@ import unittest
 from Tools import show_me_the_math as sm
 
 
+class FiniteHypothesisInferenceTests(unittest.TestCase):
+    def test_filters_candidates_without_claiming_more_than_the_finite_evidence(self):
+        from types import SimpleNamespace
+        candidates = (
+            SimpleNamespace(id='a', predictions={'context': 'yes'}),
+            SimpleNamespace(id='b', predictions={'context': 'no'}),
+            SimpleNamespace(id='c', predictions={}),
+        )
+        result = sm.infer_finite(candidates, {'context': 'yes'},
+                                 lambda candidate, key: candidate.predictions.get(key),
+                                 identity=lambda candidate: candidate.id)
+        self.assertEqual(result['status'], 'OPEN')
+        self.assertEqual(result['remaining_ids'], ('a', 'c'))
+        self.assertEqual(result['eliminated'][0][0], 'b')
+        self.assertEqual(result['unresolved'], (('c', ('context',)),))
+
+    def test_unique_relative_requires_observed_and_predicted_evidence(self):
+        from types import SimpleNamespace
+        candidates = (SimpleNamespace(id='a', predictions={'x': 'match'}),
+                      SimpleNamespace(id='b', predictions={'x': 'other'}))
+        result = sm.infer_finite(candidates, {'x': 'match'},
+                                 lambda candidate, key: candidate.predictions.get(key),
+                                 identity=lambda candidate: candidate.id)
+        self.assertEqual((result['status'], result['remaining_ids']), ('UNIQUE_RELATIVE', ('a',)))
+        empty = sm.infer_finite(candidates[:1], {},
+                                lambda candidate, key: candidate.predictions.get(key),
+                                identity=lambda candidate: candidate.id)
+        self.assertEqual(empty['status'], 'OPEN')
+
+    def test_no_consistent_candidate_and_invalid_identities(self):
+        from types import SimpleNamespace
+        candidates = (SimpleNamespace(id='a', predictions={'x': 'no'}),)
+        result = sm.infer_finite(candidates, {'x': 'yes'},
+                                 lambda candidate, key: candidate.predictions.get(key),
+                                 identity=lambda candidate: candidate.id)
+        self.assertEqual((result['status'], result['remaining']), ('EXHAUSTED', ()))
+        with self.assertRaisesRegex(ValueError, 'IDENTITIES_INVALID'):
+            sm.infer_finite((candidates[0], candidates[0]), {'x': 'yes'},
+                            lambda candidate, key: candidate.predictions.get(key),
+                            identity=lambda candidate: candidate.id)
+
+
 class DiscoveryTests(unittest.TestCase):
     domain = tuple(range(-3, 4))
     coeffs = tuple(range(-2, 3))
