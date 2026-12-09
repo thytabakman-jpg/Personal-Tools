@@ -8,6 +8,8 @@ on:
       - 'ICC/**'
       - 'Tests/**'
       - 'Documentation/Tool Specifications/Pedagogy Specification.md'
+      - 'Documentation/Population Opportunity Extensions.md'
+      - 'README GitHub Integration.md'
       - '.github/workflows/portable-source-export.yml'
   workflow_dispatch:
 permissions:
@@ -45,7 +47,7 @@ jobs:
               dest.write_bytes(data)
               hashes[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
           support = {}
-          for path in ['Documentation/Tool Specifications/Pedagogy Specification.md']:
+          for path in ['Documentation/Tool Specifications/Pedagogy Specification.md', 'Documentation/Population Opportunity Extensions.md', 'README GitHub Integration.md']:
               data = subprocess.check_output(['git','show',f'{commit}:{path}'])
               dest = root / path
               dest.parent.mkdir(parents=True,exist_ok=True)
