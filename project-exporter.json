@@ -6,7 +6,7 @@
       "required source retrieval",
       "JavaScript syntax"
     ],
-    "elapsed_seconds": 1.092,
+    "elapsed_seconds": 2.961,
     "scope": "Static preflight only; project tests not executed.",
     "source_sha256": {
       "extension/background.js": "bb561923bb48386619cb1ad129ba954e0eafc97ef5250f263db4670de5b10359",
@@ -27,11 +27,11 @@
       "route": "public-standard-read-only"
     }
   },
-  "fingerprint": "1ab132d54474975ef1d44485116de8b0f4cb67c08f1af0f36bba830d1d57a715",
+  "fingerprint": "6964086e756879570e8fddb6713f65ad398c34e20173eb9ca7d4fc383743d3cc",
   "job": "project-exporter",
   "python": "3.12.16",
-  "run_id": "48220512138",
-  "source_commit": "56ac172d5955e0e32220f41242ac041434f47265",
+  "run_id": "48221289448",
+  "source_commit": "ac3837c20d8e69d5e23acdac203eb06bd504d0ab",
   "status": "PASS",
   "target": {
     "commit": "389f48621e39f73434b39507e20278435e861f73",
