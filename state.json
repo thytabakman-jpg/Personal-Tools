@@ -26,7 +26,7 @@
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "ac641151d39a4d2b3b3f2bcb773798e7755da06c",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
-        ".github/workflows/portable-source-export.yml": "0afdf2c0edc0082ac60759cfdcc0c45bad4d201d",
+        ".github/workflows/portable-source-export.yml": "995023846b080eb7edd4de23c246663a383e23e3",
         "Documentation/Tool Specifications/Architect Specification.md": "bb601991c204b16636d4c6f1254c8e3e3d783fe6",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ab87b9c2f370fd062f2a668444123d677d196f07",
         "Documentation/Tool Specifications/Currentness Specification.md": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
@@ -38,7 +38,7 @@
         "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
         "Documentation/Tool Specifications/PD Specification.md": "1acd27905a69fcf72680e3dde6c0ee74a5abda2a",
-        "Documentation/Tool Specifications/Pedagogy Specification.md": "f040443d94b1a56e4ff549c6b22f496e32f621c7",
+        "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
         "Documentation/Tool Specifications/Plan Specification.md": "150e5d09a6466b95a9bbe3ec1477db7dd965c7f1",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "c2267915f24c7fa2f34519e72d63b67299dc5cbf",
@@ -55,7 +55,7 @@
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
         "ICC/ICC Specification.md": "6a1b2d9c5b94af3245d237bf6a0f9b9be0f58ead",
         "ICC/icc.py": "1db9f9fa0b8c9761f4f6a38bb90b9d2077821363",
-        "Tools/architect.py": "bdd65e334dde2ca04d9afba8723bfc349f300308",
+        "Tools/architect.py": "df8fdecdfc3847fe4dcdc3e7f6770b4ae1c605ef",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "7a10e74224eb3ea47be6e595b6b366388a6a0bec",
         "Tools/goal.py": "7ad3a355bf15d878f4891d04aaeac9eef664d5fc",
@@ -66,24 +66,56 @@
         "Tools/name.py": "af22cda99cc371679f3c1eb911c63088e5aba1f7",
         "Tools/observe.py": "8b444b504af31eef2cd9c16f04af0ef9c8b4aa46",
         "Tools/pd.py": "2584b655d05b5c918c131ad42b6f9f1e7d27954d",
-        "Tools/pedagogy.py": "88d7f1f53cdb66b5322104fe1a3166c1e38fb912",
+        "Tools/pedagogy.py": "6d3e4c662e25c9cb268bd1b0d5e169a8839de1d8",
         "Tools/plan.py": "71d5bf518a8971d46cc7f56080a3c1e5490ec97f",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
         "Tools/prose.py": "be224063182cb98584df4a7f8690c2bb940db287",
         "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
         "Tools/raise_the_ceiling.py": "e48979c3ed510e064cc066293b8dc10940340709",
         "Tools/reconcile.py": "ca104767ad3253b8f19b904cdf4174a0aae1d0d4",
-        "Tools/repair.py": "6f9be169cce7605d25139f316d68debc973a3045",
+        "Tools/repair.py": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
         "Tools/requirements.py": "c5a69b2f582ed5939c2926c4ddfa5d3f9830ff48",
-        "Tools/root_cause.py": "c922350590188ad3f243f476b6eec32cc2a4e650",
+        "Tools/root_cause.py": "f86e5182aa8890f7911ebaf3fe1a4292afa9dca1",
         "Tools/search.py": "1d5567e034d960bb30a35da64f01cea57c9b7838",
-        "Tools/show_me_the_math.py": "f5f04931d50f252a9110c027fa3906eae72b9be7",
+        "Tools/show_me_the_math.py": "6956ab4274280b832121c0575c6a626f1b5505a2",
         "Tools/solve.py": "6de1ff183a44f4cff709a3fa759d815e38afa525",
         "Tools/transfer.py": "3db2f73ec54869167e33ebb6c1b8c24fe9fa5eaf",
-        "Tools/verify.py": "ea8538c9438cea4a010837d1c08afc0b5878c16c"
+        "Tools/verify.py": "a313a67a6671f40f47764713888cc872db53e538"
       }
     },
     "pending": {
+      "4416d0f54436591277dca6b580960606c349f9e5": {
+        "after": "995023846b080eb7edd4de23c246663a383e23e3",
+        "before": "0afdf2c0edc0082ac60759cfdcc0c45bad4d201d",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/portable-source-export.yml",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "479639fa0b3c3592fe7147621f6f86a2f0040e70": {
+        "after": "a313a67a6671f40f47764713888cc872db53e538",
+        "before": "ea8538c9438cea4a010837d1c08afc0b5878c16c",
+        "disposition": "CHANGED",
+        "key": "Tools/verify.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "577077d74aaa26c45df00764162eb0b14a2e19fb": {
+        "after": "df8fdecdfc3847fe4dcdc3e7f6770b4ae1c605ef",
+        "before": "bdd65e334dde2ca04d9afba8723bfc349f300308",
+        "disposition": "CHANGED",
+        "key": "Tools/architect.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "607b47ac3066db5f29b105cbbe81d1475fe94c20": {
+        "after": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
+        "before": "6f9be169cce7605d25139f316d68debc973a3045",
+        "disposition": "CHANGED",
+        "key": "Tools/repair.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
       "a8197d2fc7cb3512b6b2a70304f5ad0007a78344": {
         "after": "6a1b2d9c5b94af3245d237bf6a0f9b9be0f58ead",
         "before": "f5a09c6277c03976f0f50a526ac183fef3b92b2c",
@@ -92,6 +124,14 @@
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
       },
+      "ba7a53a420eaecb541b7003026eea0de4b32eb75": {
+        "after": "f86e5182aa8890f7911ebaf3fe1a4292afa9dca1",
+        "before": "c922350590188ad3f243f476b6eec32cc2a4e650",
+        "disposition": "CHANGED",
+        "key": "Tools/root_cause.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
       "d2e3e2db918f2e7c422c365a53afaffc1181b9ec": {
         "after": "1db9f9fa0b8c9761f4f6a38bb90b9d2077821363",
         "before": "6b8412cb36027292e75868817b3cabb6adc89e21",
@@ -99,19 +139,43 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
+      },
+      "e3438fa0ab6237209d3bde3496dd35ae9b443643": {
+        "after": "6d3e4c662e25c9cb268bd1b0d5e169a8839de1d8",
+        "before": "88d7f1f53cdb66b5322104fe1a3166c1e38fb912",
+        "disposition": "CHANGED",
+        "key": "Tools/pedagogy.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "e3b735871cab1f10bd9ee58d1bcde4b243641666": {
+        "after": "6956ab4274280b832121c0575c6a626f1b5505a2",
+        "before": "f5f04931d50f252a9110c027fa3906eae72b9be7",
+        "disposition": "CHANGED",
+        "key": "Tools/show_me_the_math.py",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "f0603b516b969c7be3d0f9a69d88e14097149a81": {
+        "after": "f7b0006c3cb2913bad961190407cd3c8518faee7",
+        "before": "f040443d94b1a56e4ff549c6b22f496e32f621c7",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
+        "kind": "source_files",
+        "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       }
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3",
+    "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "338302985ac43aec4b6e39992367eae6972c3a40980217a42b1cc8ea0fda32cf",
-      "run_id": "48233431778",
-      "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3",
+      "fingerprint": "946f50b43940e784ca33afd824c39590646e1e49d78826105c14b15dba47fad2",
+      "run_id": "48237354899",
+      "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048",
       "status": "PASS"
     },
     "project-exporter": {
@@ -130,9 +194,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "bb1d25381712b3ccca000cdebbcc435b427297a75fe91b801d929f17a4991218",
-      "run_id": "48233431778",
-      "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3",
+      "fingerprint": "6a9617428a22a955943792ebf0e6acd61fc43f8eef94bba55d11b75403610e64",
+      "run_id": "48237354899",
+      "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048",
       "status": "PASS"
     }
   },
