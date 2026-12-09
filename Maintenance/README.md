@@ -2,6 +2,12 @@
 
 Version: 1.1 | Host-side utilities, separate from the portable reasoning runtime.
 
+## Persistent native execution
+
+[Host-side execution adapter](Persistent%20Native%20Execution.md) · [Implementation](portfolio_runner.py) · [Tests](test_portfolio_runner.py) · [Durable execution state](https://github.com/thytabakman-jpg/Personal-Tools/tree/execution-state).
+
+This is the bounded existing persistent-host implementation, not a reasoning tool or a ChatGPT scheduler. It provides public-repository native work reconciliation and receipts; the private/Windows host, cross-repository queue and semantic-supervision handoff remain separately qualified or OPEN. Consult the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) for actual evidence. Keep ChatGPT as designer, supervisor and exception resolver when invoked.
+
 ## Local YAML Inventory
 
 [Specification](YAML%20Inventory%20Specification.md) · [Implementation](yaml_inventory.py) · [Tests](test_yaml_inventory.py)
