@@ -1,7 +1,7 @@
 """Host-side bounded execution queue; no AI service or ChatGPT required.
 
-Only the fixed public-repository jobs below are admitted. No arbitrary
-commands, private inputs, network calls, or source mutation are supported.
+Fixed native jobs and explicitly enrolled public static preflights share one
+state branch. No arbitrary commands, private inputs, or source mutation.
 """
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import re
+import urllib.request
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +23,101 @@ MAX_ATTEMPTS = 2
 SCHEMA = 1
 JOBS = ("source-architecture", "native-integration")
 TIMEOUT = 240
+INTAKE = "Maintenance/portfolio_jobs.json"
+PROJECT_ID = re.compile(r"project-[a-z0-9-]{1,60}\Z")
+COMMIT = re.compile(r"[0-9a-f]{40}\Z")
+PUBLIC_OPERATIONS = {
+    "exporter-regression-preflight": ("AI-Conversation-Exporter", (
+        "tests/export.test.js", "extension/manifest.json", "extension/shared.js",
+        "extension/chatgpt.js", "extension/claude.js", "extension/popup.js",
+        "extension/background.js", "extension/offscreen.js", "standalone-console.js")),
+    "paperforge-regression-preflight": ("PaperForge", (
+        "package.json", "src/tests/document-integrity.test.ts",
+        "src/tests/digital-sign-pdf.test.ts")),
+}
+MAX_SOURCE_BYTES = 2 * 1024 * 1024
+
+
+def project_jobs(root):
+    path = root / INTAKE
+    if not path.exists():
+        return {}
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Invalid intake path")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if type(data) is not dict or set(data) != {"schema", "jobs"} or data["schema"] != 1:
+        raise ValueError("Invalid intake envelope")
+    if type(data["jobs"]) is not list or len(data["jobs"]) > 20:
+        raise ValueError("Invalid intake workload count")
+    jobs = {}
+    for row in data["jobs"]:
+        if (type(row) is not dict or set(row) != {"id", "repository", "commit", "operation", "route"}
+                or not all(type(v) is str for v in row.values())
+                or not PROJECT_ID.fullmatch(row["id"]) or row["id"] in jobs
+                or not COMMIT.fullmatch(row["commit"])
+                or row["route"] != "public-standard-read-only"
+                or row["operation"] not in PUBLIC_OPERATIONS
+                or PUBLIC_OPERATIONS[row["operation"]][0] != row["repository"]):
+            raise ValueError("Unadmitted project job")
+        jobs[row["id"]] = row
+    return jobs
+
+
+def project_fingerprint(root, row):
+    h = hashlib.sha256()
+    h.update(json.dumps(row, sort_keys=True, separators=(",", ":")).encode())
+    h.update((root / "Maintenance/portfolio_runner.py").read_bytes())
+    h.update(sys.version.split()[0].encode())
+    return h.hexdigest()
+
+
+def fetch_public_source(repository, commit, path):
+    # Only fixed public repositories, full commit pins and adapter-owned paths
+    # arrive here. No credentials, private inputs or execution of remote code.
+    url = "https://raw.githubusercontent.com/thytabakman-jpg/" + repository + "/" + commit + "/" + path
+    request = urllib.request.Request(url, headers={"User-Agent": "Personal-Tools-static-preflight"})
+    with urllib.request.urlopen(request, timeout=15) as response:
+        data = response.read(MAX_SOURCE_BYTES + 1)
+    if len(data) > MAX_SOURCE_BYTES:
+        raise ValueError("Source exceeds bounded preflight size")
+    return data
+
+
+def execute_project(row, fetch=fetch_public_source):
+    started = time.monotonic()
+    repo, paths = PUBLIC_OPERATIONS[row["operation"]]
+    try:
+        files = {}
+        for path in paths:
+            if time.monotonic() - started > TIMEOUT - 20:
+                raise TimeoutError("Preflight deadline")
+            files[path] = fetch(repo, row["commit"], path)
+        hashes = {path: hashlib.sha256(data).hexdigest() for path, data in files.items()}
+        if row["operation"] == "exporter-regression-preflight":
+            manifest = json.loads(files["extension/manifest.json"])
+            if manifest.get("manifest_version") != 3:
+                raise ValueError("Unexpected extension manifest version")
+            # Parse only; never execute repository JavaScript.
+            for path, data in files.items():
+                if path.endswith(".js"):
+                    proc = subprocess.run(["node", "--check"], input=data,
+                                          capture_output=True, timeout=5, check=False)
+                    if proc.returncode:
+                        raise ValueError("JavaScript parse failed: " + path)
+            checks = ["manifest v3", "required source retrieval", "JavaScript syntax"]
+        else:
+            manifest = json.loads(files["package.json"])
+            if manifest.get("scripts", {}).get("test:run") != "vitest run":
+                raise ValueError("Test entry point changed")
+            if any(not files[path].strip() for path in paths):
+                raise ValueError("Empty required test/source file")
+            checks = ["test:run entry point", "required test-source retrieval"]
+        return True, {"target": row, "source_sha256": hashes, "checks": checks,
+                      "scope": "Static preflight only; project tests not executed.",
+                      "elapsed_seconds": round(time.monotonic() - started, 3)}
+    except Exception as exc:
+        return False, {"target": row, "error": repr(exc),
+                       "elapsed_seconds": round(time.monotonic() - started, 3)}
 
 
 def git(root, *args):
@@ -68,7 +165,7 @@ def load_state(path):
     if state.get("schema") != SCHEMA or not isinstance(state.get("jobs"), dict):
         raise ValueError("Unsupported execution state")
     for job, row in state["jobs"].items():
-        if (job not in JOBS or not isinstance(row, dict)
+        if ((job not in JOBS and not PROJECT_ID.fullmatch(job)) or not isinstance(row, dict)
                 or row.get("status") not in {"PASS", "FAIL"}
                 or type(row.get("attempts")) is not int
                 or not 1 <= row["attempts"] <= MAX_ATTEMPTS
@@ -77,8 +174,8 @@ def load_state(path):
     return state
 
 
-def pending(state, fingerprints):
-    return [job for job in JOBS if
+def pending(state, fingerprints, jobs=JOBS):
+    return [job for job in jobs if
             state["jobs"].get(job, {}).get("fingerprint") != fingerprints[job]
             or (state["jobs"][job]["status"] == "FAIL"
                 and state["jobs"][job]["attempts"] < MAX_ATTEMPTS)]
@@ -130,23 +227,29 @@ def execute(root, job):
         return False, {"error": str(exc)}
 
 
-def run(root, state_dir, executor=execute):
+def run(root, state_dir, executor=execute, project_executor=execute_project):
     state_path = state_dir / "state.json"
     state = load_state(state_path)
     paths = selected_paths(root)
     fingerprints = {job: fingerprint(root, job, paths) for job in JOBS}
-    jobs = pending(state, fingerprints)
+    projects = project_jobs(root)
+    fingerprints.update({job: project_fingerprint(root, row) for job, row in projects.items()})
+    active = (*JOBS, *projects)
+    jobs = pending(state, fingerprints, active)
     head = git(root, "rev-parse", "HEAD").decode().strip()
     # Parallel read-only lanes. Only this coordinator writes receipts.
     with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = {job: pool.submit(executor, root, job) for job in jobs}
+        futures = {job: (pool.submit(project_executor, projects[job]) if job in projects
+                         else pool.submit(executor, root, job)) for job in jobs}
         for job in jobs:
             try:
                 ok, details = futures[job].result()
             except Exception as exc:
                 ok, details = False, {"error": repr(exc)}
             # Do not certify input that changed during execution.
-            if fingerprint(root, job, selected_paths(root)) != fingerprints[job]:
+            current = (project_fingerprint(root, project_jobs(root)[job]) if job in projects
+                       else fingerprint(root, job, selected_paths(root)))
+            if current != fingerprints[job]:
                 raise RuntimeError("Source changed during execution")
             prior = state["jobs"].get(job, {})
             attempt = prior.get("attempts", 0) + 1 if prior.get("fingerprint") == fingerprints[job] else 1
@@ -154,11 +257,13 @@ def run(root, state_dir, executor=execute):
                       "status": "PASS" if ok else "FAIL", "attempts": attempt,
                       "python": sys.version.split()[0],
                       "run_id": os.environ.get("GITHUB_RUN_ID"), "details": details}
+            if job in projects:
+                report["target"] = projects[job]
             atomic_json(state_dir / (job + ".json"), report)
             state["jobs"][job] = {k: report[k] for k in
                                   ("source_commit", "fingerprint", "status", "attempts", "run_id")}
             atomic_json(state_path, state)
-    blocked = [job for job, row in state["jobs"].items() if row["status"] == "FAIL"]
+    blocked = [job for job in active if state["jobs"].get(job, {}).get("status") == "FAIL"]
     print(json.dumps({"executed": jobs, "blocked": blocked, "state": state}, sort_keys=True))
     return 1 if blocked else 0
 

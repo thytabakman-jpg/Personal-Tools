@@ -30,6 +30,7 @@ class QueueTests(unittest.TestCase):
                 calls.append(job)
                 return job != q.JOBS[0], {"test": True}
             with patch.object(q, "selected_paths", return_value=[]), \
+                 patch.object(q, "project_jobs", return_value={}), \
                  patch.object(q, "fingerprint", return_value="pin"), \
                  patch.object(q, "git", return_value=b"abc"):
                 self.assertEqual(q.run(Path("."), state_dir, execute), 1)
@@ -41,6 +42,48 @@ class QueueTests(unittest.TestCase):
                 self.assertEqual(q.run(Path("."), state_dir, execute), 1)
                 self.assertEqual(calls, [])
                 self.assertEqual(q.load_state(state_dir / "state.json")["jobs"][q.JOBS[0]]["attempts"], 2)
+
+    def test_project_intake_and_recovery(self):
+        row = {"id": "project-exporter", "repository": "AI-Conversation-Exporter",
+               "commit": "a" * 40, "operation": "exporter-regression-preflight",
+               "route": "public-standard-read-only"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / q.INTAKE
+            path.parent.mkdir()
+            path.write_text(__import__("json").dumps({"schema": 1, "jobs": [row]}))
+            self.assertEqual(q.project_jobs(root), {row["id"]: row})
+            calls = []
+            def project_execute(job):
+                calls.append(job)
+                return True, {"test": True}
+            with patch.object(q, "selected_paths", return_value=[]), \
+                 patch.object(q, "fingerprint", return_value="pin"), \
+                 patch.object(q, "project_fingerprint", return_value="project-pin"), \
+                 patch.object(q, "git", return_value=b"abc"):
+                self.assertEqual(q.run(root, root / "state", lambda *_: (True, {}), project_execute), 0)
+                self.assertEqual(q.run(root, root / "state", lambda *_: (True, {}), project_execute), 0)
+            self.assertEqual(calls, [row])
+            self.assertEqual(q.load_state(root / "state/state.json")["jobs"][row["id"]]["status"], "PASS")
+            self.assertTrue((root / "state/project-exporter.json").is_file())
+            for invalid in (dict(row, repository="Research-System"), dict(row, commit="main"),
+                            dict(row, route="private-hosted"), dict(row, id="../bad")):
+                path.write_text(__import__("json").dumps({"schema": 1, "jobs": [invalid]}))
+                with self.assertRaises(ValueError):
+                    q.project_jobs(root)
+
+    def test_project_preflight_scope(self):
+        row = {"id": "project-paperforge", "repository": "PaperForge",
+               "commit": "b" * 40, "operation": "paperforge-regression-preflight",
+               "route": "public-standard-read-only"}
+        def fetch(repo, commit, path):
+            self.assertEqual((repo, commit), ("PaperForge", "b" * 40))
+            return b'{"scripts":{"test:run":"vitest run"}}' if path == "package.json" else b"test"
+        ok, receipt = q.execute_project(row, fetch=fetch)
+        self.assertTrue(ok)
+        self.assertEqual(len(receipt["source_sha256"]), 3)
+        self.assertIn("not executed", receipt["scope"])
+        self.assertFalse(q.execute_project(row, fetch=lambda *_: b"bad JSON")[0])
 
     def test_reject_invalid_state(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/portfolio_jobs.json'
       - 'Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
   push:
@@ -14,6 +15,7 @@ on:
       - 'Tests/**'
       - 'Documentation/**'
       - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/portfolio_jobs.json'
       - 'Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
   schedule:
@@ -89,8 +91,8 @@ jobs:
           state="$RUNNER_TEMP/portfolio-state"
           test -f "$state/state.json"
           git -C "$state" add -- state.json
-          for f in source-architecture.json native-integration.json; do
-            if [[ -f "$state/$f" ]]; then git -C "$state" add -- "$f"; fi
+          for f in "$state"/source-architecture.json "$state"/native-integration.json "$state"/project-*.json; do
+            if [[ -f "$f" ]]; then git -C "$state" add -- "$(basename "$f")"; fi
           done
           if ! git -C "$state" diff --cached --quiet; then
             git -C "$state" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Persist bounded native execution receipts"

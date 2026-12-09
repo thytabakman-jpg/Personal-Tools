@@ -34,3 +34,7 @@ Do not use a public runner for private data. The adapter does not generate
 semantic candidates, access Trello/Library, submit private workflows, or replace
 ChatGPT for unprovided judgments. Extend the fixed job registry only with
 tested, authorized workload adapters. Keep goal authority in existing records.
+
+## Explicit public project intake (pilot)
+
+The same runner accepts a bounded JSON intake at `Maintenance/portfolio_jobs.json` on the source branch, with an exact public repository, full commit, operation and route per job. Only reviewed adapters for two public repositories are admitted. The adapters retrieve pinned public source without credentials, never run remote repository code, and return narrow static test-readiness evidence with target identity and source hashes. The existing schedule and state branch retain one receipt per job and skip unchanged successes; retries remain bounded. A retired intake entry does not erase prior receipts. Interruption before durable state push can repeat a read-only operation; this is at-least-once, not exactly-once execution. No private project details enter the public intake. The two initial jobs are useful regression preflights, not execution of their full test suites. Private Windows dispatch, capacity and unattended recovery need independent qualification. Trello remains goal authority and the private Desktop register remains the planning handoff. No new scheduler or paid route is introduced.
