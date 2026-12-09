@@ -1262,7 +1262,7 @@ Plan is not a controller, general-purpose evaluator, project scheduler or execut
 
 ### 9.5 Capability Knowledge Base boundary
 
-The [Capability Knowledge Base](../Capability%20Knowledge%20Base.md) is the authoritative maintained source for cross-system strengths, weaknesses, execution-route conditions and capability evidence. Plan consults it as an admitted information source and records its exact version/commit. It does not copy the full system profiles into Plan or redefine tool-specific contracts. Current availability is probed separately. The Knowledge Web remains a repository navigation and relationship map.
+The [Capability Knowledge Base](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md) is the authoritative maintained source for cross-system strengths, weaknesses, execution-route conditions and capability evidence. Plan consults it as an admitted information source and records its exact version/commit. It does not copy the full system profiles into Plan or redefine tool-specific contracts. Current availability is probed separately. The Knowledge Web remains a repository navigation and relationship map.
 
 The Capability Knowledge Base is not an executable registry and does not grant authority. The host supplies the current callable capability inventory and actual provider bindings to ICC. ICC remains repertoire-independent and does not acquire a hard-coded dependency on this document.
 
@@ -1492,6 +1492,6 @@ The following Personal-Tools specifications were examined as the current respons
 - [Verify Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/Documentation/Tool%20Specifications/Verify%20Specification.md)
 - [ICC Specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/ICC/ICC%20Specification.md)
 - [Tool Documentation Standard](https://github.com/thytabakman-jpg/Personal-Tools/blob/e7d60f43dcb43d69bfdaf25b36a4887a1791d747/Documentation/Tool%20Documentation%20Standard.md)
-- [Capability Knowledge Base](../Capability%20Knowledge%20Base.md)
+- [Capability Knowledge Base](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md)
 
 This document is a newly developed mathematical model. Its equations and synthesis are not presented as quotations or previously adopted contracts from those sources.

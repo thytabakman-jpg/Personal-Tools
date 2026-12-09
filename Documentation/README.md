@@ -6,7 +6,7 @@ This README is the current navigation and status index, not a second tool specif
 
 Host-side operations: [Repository Maintenance](../Maintenance/README.md), including the read-only Local YAML Inventory and GitHub Maintenance utilities (separate from the portable reasoning tools).
 
-Cross-system capability knowledge: [Capability Knowledge Base](Capability%20Knowledge%20Base.md). It records evidence-backed strengths, limitations, execution routes, currentness and missing-information discovery; it is not a tool specification or live availability guarantee.
+Cross-system capability knowledge: [Capability Knowledge Base](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Capability%20Knowledge%20Base.md). It records evidence-backed strengths, limitations, execution routes, currentness and missing-information discovery; it is not a tool specification or live availability guarantee.
 
 ## Tool selection and boundaries
 
