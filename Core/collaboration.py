@@ -6,6 +6,7 @@ receipt establishes transport, not truth, goal satisfaction, or mutation authori
 from dataclasses import dataclass, replace
 from copy import deepcopy
 import json
+from Core.performance import Metrics, brief_receipts
 
 PROFILES = {"Architect": (4, 100), "Plan": (4, 100), "ICC": (10, 20)}
 FULL_SUPPORT_MINIMUM = 4
@@ -56,6 +57,7 @@ class CollaborationSession:
         self._receipts = {}
         self._started = 0
         self._direct_counts = {}
+        self.metrics = Metrics()
 
     @property
     def remaining(self):
@@ -66,6 +68,14 @@ class CollaborationSession:
 
     def receipts(self):
         return tuple(deepcopy(self._receipts[i]) for i in sorted(self._receipts))
+
+    def receipt(self, call_id):
+        """Retrieve one exact isolated receipt without copying the entire history."""
+        return deepcopy(self._receipts[call_id])
+
+    def brief(self, *, max_signals=24, max_chars=240):
+        """Compact transport index; full evidence remains available on demand."""
+        return brief_receipts(self._receipts.values(), max_signals=max_signals, max_chars=max_chars)
 
     def coverage(self, parent_id, *, minimum=4):
         if type(minimum) is not int or minimum < 0:
@@ -131,7 +141,7 @@ class CollaborationSession:
         call_id = self._started
         self._stack.append((call_id, key, app.profile))
         try:
-            result = deepcopy(app.invoke(self, **json.loads(encoded)))
+            result = deepcopy(self.metrics.call('registered_callback', app.invoke, self, **json.loads(encoded)))
             if review_support is None:
                 receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'RETURNED', result)
             else:
@@ -141,7 +151,7 @@ class CollaborationSession:
                 review_errors = []
                 for r in supporting:
                     try:
-                        if review_support(app.tool_id, deepcopy(r)) is True:
+                        if self.metrics.call('support_review', review_support, app.tool_id, deepcopy(r)) is True:
                             families.add(r.tool_id.strip().casefold())
                             admitted_ids.append(r.call_id)
                     except Exception as exc:
@@ -185,7 +195,7 @@ def collaborative_application(application, *, choose_support, integrate, review_
         primary = application.invoke(session, **arguments)
         receipts, seen = [], set()
         while session.remaining:
-            request = choose_support(deepcopy(primary), deepcopy(tuple(receipts)))
+            request = session.metrics.call('selection', choose_support, deepcopy(primary), deepcopy(tuple(receipts)))
             if request is None:
                 break
             if type(request) is not SupportRequest or type(request.full) is not bool:
@@ -201,5 +211,5 @@ def collaborative_application(application, *, choose_support, integrate, review_
                 receipt = session.invoke(request.application_id, basis=request.basis,
                     purpose=request.purpose, arguments=request.arguments)
             receipts.append(receipt)
-        return integrate(deepcopy(primary), deepcopy(tuple(receipts)))
+        return session.metrics.call('integration', integrate, deepcopy(primary), deepcopy(tuple(receipts)))
     return replace(application, invoke=invoke, full_analysis=True)

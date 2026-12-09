@@ -17,6 +17,8 @@ Use normal collaborative ICC `run_full` with ten primary families, four other-fa
 
 # Personal Tools
 
+For economical full or scoped collaboration, use the [execution and delivery guidance](README%20GitHub%20Integration.md#economical-execution-and-delivery): a compact first view, exact receipt retrieval, evidence-revision-aware intermediate review reuse, and a single optional private timing sink. Capacity, modularity and independent final verification remain intact.
+
 ## PD and PDAudit portable restoration
 
 The user-authorized fixed-frame native PD and PDAudit reference operations are included in portable synchronization, with their exact existing source and regression tests. Use `Tools.pd.run_pd` and `Tools.pd.run_pd_audit`; Prose owns occurrence-level linguistic assessment. See [restoration and repository audit](Documentation/PD%20Portable%20Restoration%20v1.md). This does not certify historical equivalence, universal semantic qualification, or autonomous activation.

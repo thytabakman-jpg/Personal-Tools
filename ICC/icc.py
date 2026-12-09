@@ -446,13 +446,17 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
     if any(key in options for key in ('min_distinct_tools','discover')):
         raise ValueError("FULL_ICC_POLICY_FIXED_MINIMUM_AND_SESSION")
     capabilities = session_capabilities(session, basis=basis, review_support=review_support)
-    return _run(goal, required, discover=lambda state: capabilities, propose=propose,
-               consume=consume, verify=verify, max_calls=max_calls,
-               min_distinct_tools=10, **options)
+    try:
+        return _run(goal, required, discover=lambda state: capabilities,
+                    propose=lambda *a: session.metrics.call('selection', propose, *a),
+                    consume=lambda *a: session.metrics.call('integration', consume, *a),
+                    verify=verify, max_calls=max_calls, min_distinct_tools=10, **options)
+    finally:
+        session.metrics.flush()
 
 
 def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, review_action,
-                 review_support, propose, consume, max_calls=20, **options):
+                 review_support, propose, consume, max_calls=20, outcome_revision=None, **options):
     """Guarded user-intent route. A returned tool is not an achieved outcome.
 
     observe_outcomes(state, receipts) returns artifact Sources and OutcomeWitnesses.
@@ -468,19 +472,40 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
     if set(options) & {'challenge', 'guarded', 'verify', 'basis'}:
         raise ValueError('GROUNDED_CLOSURE_POLICY_FIXED')
     required = tuple(k for k, v in admission['claims'].items() if v[0] != 'INSTRUMENT')
+    if not callable(review_action):
+        raise ValueError("INVALID_GUARD_CALLBACKS")
+    if outcome_revision is not None and not callable(outcome_revision):
+        raise ValueError("INVALID_OUTCOME_REVISION")
     observations = []
+    cached_revision = None
+    cached_result = None
+    reused_reviews = 0
     def challenge(state, receipts):
+        nonlocal cached_revision, cached_result, reused_reviews
         if set(state.required) != set(required):
             return CompletionReview('OPEN', 'Goal obligations changed; recover Goal on the revised evidence')
-        artifacts, witnesses = observe_outcomes(state, receipts)
-        result = verify_outcomes(admission, artifacts, witnesses, producer=producer)
-        observations.append(result)
+        # Only an authoritative host revision may license reuse. Always inspect
+        # independently again at a possible completion boundary.
+        revision = outcome_revision(state, receipts) if outcome_revision is not None else None
+        final_candidate = not state.remaining and len({(r.tool_id or r.name).strip().casefold()
+            for r in receipts if r.executed and not r.error}) >= 10
+        if (not final_candidate and isinstance(revision, str) and revision
+                and revision == cached_revision and cached_result is not None):
+            result = cached_result
+            reused_reviews += 1
+        else:
+            artifacts, witnesses = session.metrics.call('outcome_review', observe_outcomes, state, receipts)
+            result = verify_outcomes(admission, artifacts, witnesses, producer=producer)
+            cached_revision, cached_result = revision, result
+            observations.append(result)
         missing = tuple(k for k in required if result['states'][k] != ('PASS',))
         reopened = tuple((k, 'Outcome witness not established') for k in missing if k in dict(state.discharged))
         return CompletionReview(result['status'], result['artifact_basis'], Delta(reopened=reopened))
     controller = run_full(repr(admission['proposal']), required, session=session, basis=admission['basis'],
                           review_support=review_support, propose=propose, consume=consume,
                           verify=lambda state, receipts: bool(observations) and observations[-1]['status'] == 'PASS_RELATIVE',
-                          challenge=challenge, review_action=review_action, guarded=True, max_calls=max_calls, **options)
+                          challenge=challenge, review_action=lambda *args: session.metrics.call('action_review', review_action, *args),
+                          guarded=True, max_calls=max_calls, **options)
     return {'status': controller.status, 'next_action': 'CONTINUE' if controller.status == 'COMPLETE_RELATIVE' else 'REVIEW',
-            'question': None, 'goal': goal_result, 'controller': controller, 'verification': tuple(observations)}
+            'question': None, 'goal': goal_result, 'controller': controller, 'verification': tuple(observations),
+            'outcome_review_reuses': reused_reviews}

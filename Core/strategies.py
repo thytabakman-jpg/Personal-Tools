@@ -252,13 +252,13 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
         receipts=[]; seen=set(); returned=set()
         while session.remaining:
             available=session.applications()
-            needs=identify_needs(deepcopy(primary),deepcopy(tuple(receipts)))
+            needs=session.metrics.call('selection', identify_needs, deepcopy(primary),deepcopy(tuple(receipts)))
             hints=opportunities(application.tool_id,needs,available,used_families=returned,additional=extra)
             selected=None
             families={row[0]:row[1].strip().casefold() for row in available}
             full_ids={row[0] for row in session.applications(full_only=True)}
             for hint in hints:
-                req=bind(hint,deepcopy(primary),deepcopy(tuple(receipts)),available)
+                req=session.metrics.call('selection', bind, hint,deepcopy(primary),deepcopy(tuple(receipts)),available)
                 if req is None: continue
                 if type(req) is not SupportRequest or type(req.full) is not bool or families.get(req.application_id)!=hint.family.strip().casefold() or (req.full and req.application_id not in full_ids):
                     raise ValueError('UNADMITTED_STRATEGY_BINDING')
@@ -271,5 +271,5 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
             receipts.append(r)
             if r.status=='RETURNED':
                 returned.add(r.tool_id)
-        return integrate(deepcopy(primary),deepcopy(tuple(receipts)))
+        return session.metrics.call('integration', integrate, deepcopy(primary),deepcopy(tuple(receipts)))
     return replace(application,invoke=invoke,full_analysis=True)
