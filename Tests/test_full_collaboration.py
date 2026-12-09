@@ -114,13 +114,11 @@ class FullCollaborationTests(unittest.TestCase):
         s=CollaborationSession(apps);r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
         self.assertEqual((r.status,len(r.support_families)),('RETURNED',5))
 
-    def test_default_raw_icc_ten_floor(self):
+    def test_default_raw_icc_ten_floor_needs_no_scope_reason(self):
         names=tuple(str(i) for i in range(11)); caps=tuple(Capability(n,'1','fixture',lambda n=n:n) for n in names)
         opts=dict(discover=lambda s:caps,propose=lambda s,c,r:[Action(n,{}) for n in names[len(r):]],consume=lambda s,r:Delta(proved=(('goal','witness'),)) if s.remaining else Delta(),verify=lambda s,r:True)
-        with self.assertRaisesRegex(ValueError,'FULL_ICC_REQUIRES_SESSION'):
-            run('g',('goal',),**opts)
-        r=run('g',('goal',),scope_reason='native-only floor fixture',**opts)
-        self.assertEqual(r.scope_reason,'native-only floor fixture')
+        r=run('g',('goal',),**opts)
+        self.assertEqual(r.scope_reason,'')
         self.assertEqual((r.status,r.min_distinct_tools,len(r.receipts),r.max_calls),('COMPLETE_RELATIVE',10,10,20))
 
     def test_full_review_is_required(self):

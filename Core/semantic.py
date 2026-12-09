@@ -54,6 +54,33 @@ class Gap:
 
 
 @dataclass(frozen=True)
+class Observation:
+    id: str
+    value: str
+    spans: tuple[Span, ...]
+
+
+@dataclass(frozen=True)
+class Hypothesis:
+    id: str
+    gap_id: str
+    value: str
+    effect: str
+    spans: tuple[Span, ...]
+    predictions: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True)
+class QuestionProbe:
+    id: str
+    gap_id: str
+    text: str
+    answers: tuple[tuple[str, str], ...]
+    spans: tuple[Span, ...] = ()
+    burden: float = 0.0
+
+
+@dataclass(frozen=True)
 class Review:
     reviewer: str
     basis: str
@@ -61,6 +88,9 @@ class Review:
     claims: tuple[Claim, ...]
     gaps: tuple[Gap, ...] = ()
     reviewed_sources: tuple[str, ...] = ()
+    observations: tuple[Observation, ...] = ()
+    hypotheses: tuple[Hypothesis, ...] = ()
+    questions: tuple[QuestionProbe, ...] = ()
 
 
 def source_basis(sources):
@@ -89,6 +119,11 @@ def audit(sources, reviews):
     sources, reviews = tuple(sources), tuple(reviews)
     basis = source_basis(sources)
     inventory = {s.id: s for s in sources}
+    declared_gap_ids = {'coverage:' + s.id for s in sources}
+    for candidate_review in reviews:
+        if type(candidate_review) is Review and type(candidate_review.gaps) is tuple:
+            declared_gap_ids.update(g.id for g in candidate_review.gaps
+                                    if type(g) is Gap and isinstance(g.id, str) and g.id.strip())
     gaps, issues, frames = [], [], []
     for s in sources:
         coverage = s.observed_coverage()
@@ -118,10 +153,70 @@ def audit(sources, reviews):
             issues.append('NO_ACTUAL_OUTCOME')
         frames.append((r.proposal, claims))
         for g in r.gaps:
-            if (type(g) is not Gap or g.source not in inventory or not g.id or not g.reason
-                    or g.route not in {'RECOVER', 'ASK', 'CONTINUE'} or (g.route == 'ASK' and not g.question.strip())):
+            if (type(g) is not Gap or not isinstance(g.source, str) or g.source not in inventory
+                    or not isinstance(g.id, str) or not g.id.strip()
+                    or not isinstance(g.reason, str) or not g.reason.strip()
+                    or g.route not in {'RECOVER', 'ASK', 'CONTINUE'}
+                    or not isinstance(g.question, str)
+                    or (g.route == 'ASK' and not g.question.strip())):
                 issues.append('INVALID_GAP'); continue
             gaps.append(g)
+        if any(type(rows) is not tuple for rows in (r.observations, r.hypotheses, r.questions)):
+            issues.append('INVALID_INFERENCE_COLLECTIONS')
+            continue
+        observations = {}
+        for observation in r.observations:
+            if (type(observation) is not Observation or not isinstance(observation.id, str)
+                    or not observation.id.strip() or observation.id in observations
+                    or not isinstance(observation.value, str) or not observation.value.strip()
+                    or type(observation.spans) is not tuple or not observation.spans
+                    or not all(valid_span(span, inventory) for span in observation.spans)):
+                issues.append('INVALID_OBSERVATION')
+                continue
+            observations[observation.id] = observation
+        hypotheses = {}
+        for hypothesis in r.hypotheses:
+            predictions = hypothesis.predictions if type(hypothesis) is Hypothesis else ()
+            predictions_well_formed = (type(predictions) is tuple
+                and all(type(pair) is tuple and len(pair) == 2 for pair in predictions))
+            prediction_ids = tuple(pair[0] for pair in predictions) if predictions_well_formed else ()
+            if (type(hypothesis) is not Hypothesis or not isinstance(hypothesis.id, str)
+                    or not hypothesis.id.strip() or hypothesis.id in hypotheses
+                    or not isinstance(hypothesis.gap_id, str) or hypothesis.gap_id not in declared_gap_ids
+                    or not isinstance(hypothesis.value, str) or not hypothesis.value.strip()
+                    or not isinstance(hypothesis.effect, str) or not hypothesis.effect.strip()
+                    or type(hypothesis.spans) is not tuple or not hypothesis.spans
+                    or not all(valid_span(span, inventory) for span in hypothesis.spans)
+                    or not predictions_well_formed
+                    or any(not isinstance(key, str) or key not in observations
+                           or not isinstance(value, str) or not value.strip()
+                           for key, value in predictions)
+                    or any(not isinstance(key, str) for key in prediction_ids)
+                    or len(set(prediction_ids)) != len(prediction_ids)):
+                issues.append('INVALID_HYPOTHESIS')
+                continue
+            hypotheses[hypothesis.id] = hypothesis
+        for question in r.questions:
+            answers = question.answers if type(question) is QuestionProbe else ()
+            answers_well_formed = (type(answers) is tuple
+                and all(type(pair) is tuple and len(pair) == 2 for pair in answers))
+            answer_ids = tuple(pair[0] for pair in answers) if answers_well_formed else ()
+            if (type(question) is not QuestionProbe or not isinstance(question.id, str)
+                    or not question.id.strip() or not isinstance(question.gap_id, str)
+                    or question.gap_id not in declared_gap_ids
+                    or not isinstance(question.text, str) or not question.text.strip()
+                    or not answers_well_formed
+                    or any(not isinstance(key, str) or key not in hypotheses
+                           or not isinstance(value, str) or value not in {'YES', 'NO', 'UNKNOWN'}
+                           for key, value in answers)
+                    or any(not isinstance(key, str) for key in answer_ids)
+                    or len(set(answer_ids)) != len(answer_ids)
+                    or type(question.spans) is not tuple
+                    or not all(valid_span(span, inventory) for span in question.spans)
+                    or type(question.burden) not in (int, float)
+                    or not 0 <= question.burden <= 1):
+                issues.append('INVALID_QUESTION_PROBE')
+                continue
     reviewers = tuple(r.reviewer for r in reviews if type(r) is Review)
     if len(set(x.strip().casefold() for x in reviewers if isinstance(x, str))) < 2:
         issues.append('SECOND_SOURCE_REVIEW_REQUIRED')

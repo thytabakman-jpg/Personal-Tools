@@ -3382,3 +3382,8 @@ obsolete 12-operator list.
 ## 13. Sources and provenance
 
 Sources: [PD native core](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/pd.py), [PDAudit native core](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/runtime/pd_audit.py), [four-tool recovery](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/architecture/FOUR_TOOL_STRONG_REALITY_RECOVERY_162_2026-09-27.md), [protected tests](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/tests/test_four_tool_recovery_20260927.py). Existing source evidence is not a full configured qualification of the new module.
+
+
+## Goal clarification and result-sensitive questions
+
+PD can be applied to a finite set of source-grounded missing-information hypotheses. Each case maps to its candidate goal effect through `rho`; each representation coordinate is a yes/no question's predicted answer for that case. `minimal_sensitive_sets` identifies the smallest question-coordinate sets that distinguish different goal effects. A question outside every minimal sensitive set does not distinguish the declared outcomes and is not credited as result-sensitive. This is relative to the supplied hypotheses and answer predictions; PD does not establish that those hypotheses are exhaustive or that their evidence is true.

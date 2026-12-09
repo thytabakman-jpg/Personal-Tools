@@ -51,3 +51,8 @@ No question generation, answer execution or invented ratings; score and evidence
 
 ## 13. Sources and provenance
 [Take-5 predecessor](https://github.com/thytabakman-jpg/Take-5/blob/main/runtime/question_worth_asking.py); [responsibility map](../Knowledge%20Web.md#94-second-responsibility-resolution-pass). New bounded adaptation, not a claim of exact historical equivalence.
+
+
+## Information-value ranking for Goal
+
+Goal question candidates can be ranked using four bounded benefit coordinates: PD result sensitivity, minimax information gain, answer coverage across surviving hypotheses, and the number of distinct goal effects distinguished. Two burden coordinates preserve user effort and ambiguity. `select` keeps only evidence-backed, unblocked candidates on its relative Pareto frontier; tied best candidates remain tied. A question that is useful for source completeness but does not distinguish a goal effect remains visible as OPEN/pending rather than being falsely labelled high-value.

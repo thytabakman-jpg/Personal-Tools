@@ -491,6 +491,61 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
     return result('EXHAUSTED', 'NO_CONSISTENT_CANDIDATE')
 
 
+def infer_finite(candidates, observations, predict, *, identity):
+    """Filter finite semantic hypotheses against explicit observations.
+
+    predict(candidate, observation_id) returns the candidate's predicted
+    string value or None when it makes no prediction. UNIQUE_RELATIVE means
+    one candidate remains in this declared finite language and every supplied
+    observation was predicted; it is not proof that the candidate is true.
+    """
+    from copy import deepcopy
+    from collections.abc import Mapping
+    rows = tuple(candidates)
+    if not rows or not isinstance(observations, Mapping) or not callable(predict) or not callable(identity):
+        raise ValueError('FINITE_HYPOTHESIS_INPUTS_REQUIRED')
+    snapshot = dict(observations)
+    if any(not isinstance(k, str) or not k.strip() or not isinstance(v, str)
+           for k, v in snapshot.items()):
+        raise ValueError('FINITE_HYPOTHESIS_OBSERVATIONS_INVALID')
+    ids = tuple(identity(deepcopy(candidate)) for candidate in rows)
+    if any(not isinstance(value, str) or not value.strip() for value in ids) or len(set(ids)) != len(ids):
+        raise ValueError('FINITE_HYPOTHESIS_IDENTITIES_INVALID')
+    remaining, remaining_ids, eliminated, unresolved = [], [], [], []
+    for candidate, candidate_id in zip(rows, ids):
+        mismatches, unknown = [], []
+        for observation_id, observed in snapshot.items():
+            predicted = predict(deepcopy(candidate), observation_id)
+            if predicted is None:
+                unknown.append(observation_id)
+            elif not isinstance(predicted, str):
+                raise ValueError('FINITE_HYPOTHESIS_PREDICTION_INVALID')
+            elif predicted != observed:
+                mismatches.append((observation_id, predicted, observed))
+        if mismatches:
+            eliminated.append((candidate_id, tuple(mismatches)))
+        else:
+            remaining.append(candidate)
+            remaining_ids.append(candidate_id)
+            if unknown:
+                unresolved.append((candidate_id, tuple(unknown)))
+    if not remaining:
+        status = 'EXHAUSTED'
+    elif len(remaining) == 1 and snapshot and not unresolved:
+        status = 'UNIQUE_RELATIVE'
+    else:
+        status = 'OPEN'
+    return {
+        'status': status,
+        'remaining': tuple(remaining),
+        'remaining_ids': tuple(remaining_ids),
+        'eliminated': tuple(eliminated),
+        'unresolved': tuple(unresolved),
+        'observation_ids': tuple(snapshot),
+        'candidate_count': len(rows),
+    }
+
+
 def evaluate_polynomial(coefficients, x):
     """Exact integer Horner evaluation; coefficient order is constant first."""
     if type(x) is not int or not isinstance(coefficients, tuple) or any(type(c) is not int for c in coefficients):

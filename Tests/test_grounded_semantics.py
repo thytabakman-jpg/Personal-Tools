@@ -1,6 +1,7 @@
 import unittest
 from dataclasses import replace
-from Core.semantic import Source, Span, Claim, Review, Gap, OutcomeWitness, source_basis
+from Core.semantic import (Source, Span, Claim, Review, Gap, OutcomeWitness, source_basis,
+                            Observation, Hypothesis, QuestionProbe)
 from Tools.goal import recover_goal_grounded
 from Tools.verify import verify_grounded
 from ICC.icc import run_grounded, Action, Delta, ActionReview
@@ -20,7 +21,12 @@ class GroundedSemanticsTests(unittest.TestCase):
     def test_explicit_partial_overrides_complete_flag_and_recovers_first(self):
         s, r = self.fixture(partial=True)
         g = recover_goal_grounded(s, r)
-        self.assertEqual((g['status'], g['next_action'], g['question']), ('OPEN', 'RECOVER', None))
+        self.assertEqual((g['status'], g['next_action']), ('OPEN', 'RECOVER'))
+        self.assertIsNotNone(g['provisional_recovery'])
+        self.assertTrue(g['question'].endswith('?'))
+        self.assertTrue(g['missing_information']['candidate_sets'])
+        self.assertTrue(g['missing_information']['candidate_sets'][0]['pd']['result']['minimal_sensitive']['clarifying_questions'])
+        self.assertEqual(g['missing_information']['candidate_sets'][0]['math']['best_query'][1], 1)
 
     def test_ask_when_retrieval_exhausted(self):
         s, r = self.fixture(partial=True, exhausted=True)
@@ -76,23 +82,47 @@ class GroundedSemanticsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'PLAN_NOT_BOUND'):
             run_plan_grounded(recover_goal_grounded(s, r), None, sources=s)
 
-    def test_workflow_recovers_before_review_then_returns_question(self):
+    def test_workflow_reviews_incomplete_source_before_retrieval(self):
         from Tools.goal import recover_goal_task
-        s, _ = self.fixture(partial=True)
+        s, r = self.fixture(partial=True)
+        calls, reviewed = [], []
+        _, exhausted_reviews = self.fixture(partial=True, exhausted=True)
         def primary(sources):
-            self.fail('Cannot review incomplete full source')
+            reviewed.append(('primary', sources))
+            return r[0] if sources[0].recovery == 'UNTRIED' else exhausted_reviews[0]
         def challenger(sources):
-            self.fail('Cannot review incomplete full source')
-        calls = []
+            reviewed.append(('challenger', sources))
+            return r[1] if sources[0].recovery == 'UNTRIED' else exhausted_reviews[1]
         def retrieve(sources, gaps):
             calls.append(gaps)
             return (replace(sources[0], recovery='EXHAUSTED'),)
         g = recover_goal_task(s, primary_review=primary, independent_review=challenger, retrieve=retrieve)
         self.assertEqual(g['next_action'], 'ASK')
         self.assertEqual((len(calls), len(g['retrieval_attempts'])), (1, 1))
+        self.assertEqual([name for name, _ in reviewed], ['primary', 'challenger', 'primary', 'challenger'])
+        self.assertTrue(g['provisional_recovery'])
         with self.assertRaisesRegex(ValueError, 'RETRIEVAL_CHANGED_SOURCE_SCOPE'):
             recover_goal_task(s, primary_review=primary, independent_review=challenger,
                               retrieve=lambda sources, gaps: (replace(sources[0], scope='EXCERPT'),))
+
+    def test_workflow_without_retrieval_still_returns_best_effort_goal_and_question(self):
+        from Tools.goal import recover_goal_task
+        s, r = self.fixture(partial=True)
+        seen = []
+        def primary(sources):
+            seen.append(('primary', sources))
+            return r[0]
+        def challenger(sources):
+            seen.append(('challenger', sources))
+            return r[1]
+        g = recover_goal_task(s, primary_review=primary, independent_review=challenger)
+        self.assertEqual(g['next_action'], 'ASK')
+        self.assertEqual(g['status'], 'OPEN')
+        self.assertIsNone(g['recovery'])
+        self.assertEqual(g['provisional_recovery']['status'], 'PROVISIONAL_RELATIVE')
+        self.assertEqual(len(seen), 2)
+        self.assertIn('complete intended scope', g['question'])
+        self.assertTrue(g['clarifying_questions'])
 
     def test_workflow_runs_separate_source_only_reviews(self):
         from Tools.goal import recover_goal_task
@@ -112,6 +142,58 @@ class GroundedSemanticsTests(unittest.TestCase):
     def test_configured_gate_preserved(self):
         s, r = self.fixture()
         self.assertEqual(recover_goal_grounded(s, r, configured=True)['status'], 'OPEN')
+
+    def test_pd_and_minimax_rank_questions_against_candidate_goal_effects(self):
+        s, reviews = self.fixture()
+        source = s[0]
+        span = Span(source.id, 0, 12, source.text[:12])
+        gap = Gap('missing-context', 'transcript', 'A material context item is missing', 'ASK',
+                  'What happened in the missing context?')
+        observations = (Observation('observed-context', 'interrupted', (span,)),)
+        hypotheses = (
+            Hypothesis('h1', gap.id, 'Earlier discussion concerned immediate safety', 'GOAL_SAFETY',
+                       (span,), (('observed-context', 'interrupted'),)),
+            Hypothesis('h2', gap.id, 'Earlier discussion concerned scheduling', 'GOAL_SCHEDULING',
+                       (span,), (('observed-context', 'scheduled'),)),
+            Hypothesis('h3', gap.id, 'Earlier discussion concerned another interruption', 'GOAL_OTHER',
+                       (span,), (('observed-context', 'interrupted'),)),
+        )
+        questions = (
+            QuestionProbe('q-sensitive', gap.id, 'Was immediate safety discussed?',
+                          (('h1', 'YES'), ('h2', 'NO'), ('h3', 'NO')), (span,), 0.1),
+            QuestionProbe('q-insensitive', gap.id, 'Was the meeting held?',
+                          (('h1', 'YES'), ('h2', 'YES'), ('h3', 'YES')), (span,), 0.1),
+        )
+        primary = replace(reviews[0], gaps=(gap,), observations=observations,
+                          hypotheses=hypotheses, questions=questions)
+        challenger = replace(reviews[1], gaps=(gap,), observations=observations,
+                             hypotheses=hypotheses, questions=questions)
+        g = recover_goal_grounded(s, (primary, challenger))
+        self.assertEqual(g['status'], 'OPEN')
+        self.assertEqual(g['question'], 'Was immediate safety discussed?')
+        analysis = g['missing_information']['candidate_sets'][0]
+        self.assertEqual(analysis['inference']['status'], 'OPEN')
+        self.assertEqual(analysis['inference']['remaining_ids'], ('h1', 'h3'))
+        self.assertEqual(analysis['pd']['status'], 'RELATIVE_CLOSE')
+        self.assertEqual(analysis['pd']['result']['minimal_sensitive']['clarifying_questions'], ((0,),))
+        self.assertEqual(analysis['math']['best_query'], (0, 1))
+
+    def test_stale_candidate_review_does_not_drive_question_ranking(self):
+        s, reviews = self.fixture(partial=True)
+        source = s[0]
+        span = Span(source.id, 0, 12, source.text[:12])
+        gap = Gap('stale-gap', 'transcript', 'A missing context item', 'ASK',
+                  'Was the missing context about immediate safety?')
+        stale = replace(reviews[0], basis='stale', gaps=(gap,),
+                        observations=(Observation('fact', 'interrupted', (span,)),),
+                        hypotheses=(Hypothesis('candidate', gap.id, 'Safety discussion', 'GOAL_SAFETY',
+                                               (span,), (('fact', 'interrupted'),)),),
+                        questions=(QuestionProbe('probe', gap.id, 'Was immediate safety discussed?',
+                                                 (('candidate', 'YES'),), (span,), 0.1),))
+        g = recover_goal_grounded(s, (stale, reviews[1]))
+        self.assertEqual(g['status'], 'OPEN')
+        self.assertIn('complete intended scope', g['question'])
+        self.assertFalse(any(row.get('reviewer') == 'primary' for row in g['missing_information']['question_analysis']))
 
     def test_independent_outcome_review_and_icc(self):
         s, r = self.fixture()

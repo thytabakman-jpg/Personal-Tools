@@ -411,15 +411,16 @@ class DistinctToolMinimumTests(unittest.TestCase):
         self.assertEqual(calls, ['a','b','c','d','e','f'])
         self.assertEqual((result.status, result.min_distinct_tools, result.max_calls), ('OPEN',4,10))
 
-    def test_accidental_floor_as_budget_rejected_before_execution(self):
-        with self.assertRaisesRegex(ValueError, 'TIGHT_CALL_LIMIT_REQUIRES_REASON'):
-            self._run(('a','b','c','d','e'), max_calls=4)
-
-    def test_explicit_tight_budget_remains_available_and_visible(self):
-        result, calls = self._run(('a','b','c','d','e'), max_calls=4, verifier=False,
-                                  budget_reason='explicitly bounded diagnostic fixture')
+    def test_tight_call_limit_needs_no_budget_reason(self):
+        result, calls = self._run(('a','b','c','d','e'), max_calls=4, verifier=False)
         self.assertEqual((result.status, len(calls), result.max_calls), ('BUDGET',4,4))
-        self.assertEqual(result.budget_reason, 'explicitly bounded diagnostic fixture')
+        self.assertEqual(result.budget_reason, '')
+
+    def test_optional_budget_reason_remains_metadata_only(self):
+        result, calls = self._run(('a','b','c','d','e'), max_calls=4, verifier=False,
+                                  budget_reason='optional diagnostic note')
+        self.assertEqual((result.status, len(calls), result.max_calls), ('BUDGET',4,4))
+        self.assertEqual(result.budget_reason, 'optional diagnostic note')
 
     def test_fifth_tool_can_finish_goal(self):
         names=('a','b','c','d','e')
