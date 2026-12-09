@@ -176,3 +176,40 @@ def run_repair(original, candidates, requirements, protections=()):
     return {'status': status, 'original': original, 'before': before, 'defects': defects,
             'accepted': tuple(accepted), 'proposals': candidates, 'assessments': assessments,
             'global_status': 'OPEN'}
+
+
+def compare_generators(original, candidates, contexts, checks, *, protections=()):
+    """Run actual supplied generators over the same finite contexts; retain bounded gains."""
+    if not callable(original) or not isinstance(candidates,Mapping) or not candidates or any(not callable(v) for v in candidates.values()):
+        raise ValueError('INVALID_GENERATOR')
+    if not isinstance(contexts,Mapping) or not contexts:
+        raise ValueError('CONTEXTS_REQUIRED')
+    checks = _checks(checks)
+    protected = tuple(protections)
+    if not set(protected)<=checks.keys():
+        raise ValueError('UNKNOWN_PROTECTION')
+    def evaluate(generator):
+        rows={}
+        for key, context in contexts.items():
+            try:
+                from copy import deepcopy
+                output=generator(deepcopy(context))
+                rows[key]=_evaluate(output,checks)
+            except Exception as exc:
+                rows[key]={name:('BLOCKED',type(exc).__name__) for name in checks}
+        return rows
+    before=evaluate(original)
+    results={}
+    for name, generator in candidates.items():
+        after=evaluate(generator)
+        gains=[]; regressions=[]; unknown=[]; failed=[]
+        for unit in contexts:
+            for check in checks:
+                a,b=before[unit][check][0],after[unit][check][0]
+                if a=='FAIL' and b=='PASS': gains.append((unit,check))
+                if a=='PASS' and b=='FAIL': regressions.append((unit,check))
+                if a in ('OPEN','BLOCKED') or b in ('OPEN','BLOCKED'): unknown.append((unit,check))
+                if check in protected and b=='FAIL': failed.append((unit,check))
+        status='REJECTED' if regressions or failed else 'OPEN' if unknown else 'VERIFIED_GAIN_IN_FRAME' if gains else 'NO_GAIN'
+        results[name]={'status':status,'gains':gains,'regressions':regressions,'unknown':unknown,'protection_failures':failed,'checks':after}
+    return {'baseline':before,'candidates':results,'scope':tuple(contexts)}
