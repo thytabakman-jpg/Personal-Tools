@@ -6,7 +6,7 @@ This README is the current navigation and status index, not a second tool specif
 
 Host-side operations: [Repository Maintenance](../Maintenance/README.md), including the read-only Local YAML Inventory and GitHub Maintenance utilities (separate from the portable reasoning tools).
 
-Cross-system execution knowledge: the [Capability Knowledge Base v1.7](https://github.com/thytabakman-jpg/Personal-Tools/blob/d8cc0fd6c832995de8786fbed0fd84684ac7dda2/Documentation/Capability%20Knowledge%20Base.md) is maintained on the Plan development branch pending dependency-preserving integration. It owns capability and route evidence, including the distinction between hosted Python, historical self-hosted execution and current direct and reviewed push-triggered dispatch availability, plus runtime preflight requirements. A successful native tool call is not evidence of a Desktop job. The host owns the durable job and receipt handoff; ICC remains a bounded controller. Use the existing knowledge base rather than creating a competing registry; check its active branch for subsequent revisions.
+Cross-system execution knowledge: the [Capability Knowledge Base](Capability%20Knowledge%20Base.md) on main is the canonical source for observed capabilities, route selection, cost, resource constraints and execution evidence. Hosts for Plan, Architect, ICC and Mission Control consult the current source as relevant and pin its revision in decisions; automated retrieval and dispatch remain separately qualified capabilities. The host owns durable job and receipt handoff; ICC remains bounded. Do not treat development-branch snapshots as competing authority.
 
 ## Tool selection and boundaries
 
