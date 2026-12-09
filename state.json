@@ -45,7 +45,7 @@
         "Documentation/Tool Specifications/Question Specification.md": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
         "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
         "Documentation/Tool Specifications/Reconcile Specification.md": "bfd1ce187e9f53004208e302edc40baba7d0a768",
-        "Documentation/Tool Specifications/Repair Specification.md": "2a114d826e0804c7c34bc38e67fec6e71f624989",
+        "Documentation/Tool Specifications/Repair Specification.md": "daf5e586e15e649462735aaecfed6f40695d8ad3",
         "Documentation/Tool Specifications/Requirements Specification.md": "7b4089bdd1b5d41b7c2234e2551e7f81ef1a413b",
         "Documentation/Tool Specifications/Root Cause Specification.md": "e0dd8697561725cb37607368fd5ad853c71f416a",
         "Documentation/Tool Specifications/Search Specification.md": "59abaeb06601a6a54f6fcfc9d642c3193cdb904e",
@@ -73,7 +73,7 @@
         "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
         "Tools/raise_the_ceiling.py": "e48979c3ed510e064cc066293b8dc10940340709",
         "Tools/reconcile.py": "7055cf779fccc6eadd5719768bf6206749c795f4",
-        "Tools/repair.py": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
+        "Tools/repair.py": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
         "Tools/requirements.py": "c5a69b2f582ed5939c2926c4ddfa5d3f9830ff48",
         "Tools/root_cause.py": "f86e5182aa8890f7911ebaf3fe1a4292afa9dca1",
         "Tools/search.py": "1d5567e034d960bb30a35da64f01cea57c9b7838",
@@ -204,6 +204,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "86e862d3e0c15991685737788cd4f4e75e790767": {
+        "after": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
+        "before": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
+        "disposition": "CHANGED",
+        "key": "Tools/repair.py",
+        "kind": "source_files",
+        "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c"
+      },
       "9277faf5c8fe587c55af227073309fedbff542e7": {
         "after": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
         "before": "6d3e4c662e25c9cb268bd1b0d5e169a8839de1d8",
@@ -316,6 +324,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "e4b84610fee971906b61c32e3475d687f3657d12": {
+        "after": "daf5e586e15e649462735aaecfed6f40695d8ad3",
+        "before": "2a114d826e0804c7c34bc38e67fec6e71f624989",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Repair Specification.md",
+        "kind": "source_files",
+        "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c"
+      },
       "e801e1b53f9c427e746158e89c93c18c664c531c": {
         "after": "4402099ad9e04b568ed72a8557ff80dc0cad53b9",
         "before": "6a1b2d9c5b94af3245d237bf6a0f9b9be0f58ead",
@@ -359,15 +375,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9",
+    "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "3496c3d1dec14d9f8c9b1bf94614e2e2c2df9460d745a6e7adbc314df7ef0044",
-      "run_id": "48247602984",
-      "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9",
+      "fingerprint": "c803113f0910b336bffecf99697d7bf56fa955d9a7caf22d86bc477af91e48f2",
+      "run_id": "48248006220",
+      "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
       "status": "PASS"
     },
     "project-exporter": {
@@ -386,9 +402,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "019f37f70731423918917987e053b627a246d4f98e4b7472bc8b77e9af9794b5",
-      "run_id": "48247602984",
-      "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9",
+      "fingerprint": "e57ecd576ee626a0beef14da82f04a38a56ba42f0cb69ece339dec86040986c2",
+      "run_id": "48248006220",
+      "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
       "status": "PASS"
     }
   },
