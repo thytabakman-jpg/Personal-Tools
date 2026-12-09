@@ -758,3 +758,16 @@ def audit_handoffs(*, basis, obligations, claims, handoffs, required_providers=N
         dispositions[job] = {'missing_providers':missing,'undeclared_providers':undeclared,'invalid':invalid,'declared':supplied}
     return {'status':'CONFLICT' if report['status']=='CONFLICT' else 'OPEN' if report['status']=='OPEN' or any(x['missing_providers'] or x['undeclared_providers'] or x['invalid'] for x in dispositions.values()) else 'RESOLVED_IN_DECLARATIONS',
             'ownership':report,'handoffs':dispositions,'execution_status':'OPEN'}
+
+
+def shared_dependency_opportunities(dependencies, *, consumers=None, minimum=2):
+    """Find shared declared dependencies and shortest consumer paths, not proof of defects."""
+    if type(minimum) is not int or minimum < 2:
+        raise ValueError('MINIMUM_TWO_CONSUMERS')
+    graph = {k: tuple(v) for k,v in dependencies.items()}
+    paths = declared_dependency_paths(graph, roots=consumers)
+    shared = {}
+    for consumer, targets in paths.items():
+        for target, path in targets.items():
+            shared.setdefault(target, {})[consumer] = tuple(path)
+    return {k: v for k,v in sorted(shared.items()) if len(v) >= minimum}
