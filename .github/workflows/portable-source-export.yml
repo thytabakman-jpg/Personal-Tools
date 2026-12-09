@@ -14,8 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f436905a7a2687ab3831e5f559d36a803f4ba8a9
+          ref: acae9e018ded2c534e84c99bf13efafdb809b061
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Export exact scoped public source
         shell: bash
         run: |
@@ -35,14 +38,21 @@ jobs:
               dest.parent.mkdir(parents=True,exist_ok=True)
               dest.write_bytes(data)
               hashes[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
-          (root/'source-map.json').write_text(json.dumps({'source_commit':commit,'python_files_git_blob_sha1':hashes},indent=2)+'\n')
+          support = {}
+          for path in ['Documentation/Tool Specifications/Pedagogy Specification.md']:
+              data = subprocess.check_output(['git','show',f'{commit}:{path}'])
+              dest = root / path
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(data)
+              support[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          (root/'source-map.json').write_text(json.dumps({'source_commit':commit,'python_files_git_blob_sha1':hashes,'support_files_git_blob_sha1':support},indent=2)+'\n')
           print('Exported',len(hashes),'Python files from',commit)
           PY
           cd runtime-export
-          python -m unittest discover -s Tests -q
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s Tests -q
       - uses: actions/upload-artifact@v4
         with:
-          name: portable-source-f436905
+          name: portable-source-acae9e0
           path: runtime-export/
           retention-days: 1
           if-no-files-found: error
