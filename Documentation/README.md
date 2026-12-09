@@ -53,6 +53,28 @@ The [root execution boundary](../README.md#persistent-execution-boundary) and [C
 
 ## Current status
 
+### Portable runtime and branch reconciliation — December 8, 2026
+
+**Current verified Library runtime:** Personal Tools v1.20.zip, backing file `file_0000000091348212822a6370134c3a5b`, SHA-256 `4896208c0e63150ae949e99c0ff35190f5d55c00de18caf17cae82be88350a65`. It was independently retrieved; all 53 Python blobs matched its manifest, and the manifest's sorted path/blob inventory matched the pinned Git tree (FNV-1a 64 fingerprint `375b9b05adbe7806`). All 274 tests passed in a fresh local process. This release remains usable but is **not current**.
+
+At audited main commit [14224e9](https://github.com/thytabakman-jpg/Personal-Tools/commit/14224e964faaf43ca13ffdad455ebf067eab0e97), the portable scope contains 58 Python files: 44 unchanged, nine modified, five added since v1.20. Changes are in Goal, Currentness, Name, Prose, Repair, Pedagogy and their tests. The current tree inventory fingerprint is `83648f8de1442d2d`. The December 7 scheduled synchronization reported incomplete reconstruction and publication; the task is now paused. The December 8 manual synchronization established the source delta and retested v1.20, but exact new source transfer to the local execution environment, full candidate tests, packaging and persistent publication remain OPEN. Preserve v1.20 until the successor passes all gates. The existing release procedure remains authoritative; no Actions runs were triggered for this audit.
+
+**Branch disposition (audited against main):**
+
+| Branch | Disposition |
+|---|---|
+| feature/local-yaml-inventory | Feature files already present on main; no unique paths. |
+| feature/persistent-execution-queue | Feature files already present on main; no unique paths. |
+| goal/source-backed-domain-qualification-v1 | Source and tests present on main; no unique paths. |
+| research/goal-reconceptualization-candidate-v1 | Current Goal implementation on main; retain earlier unique v1.5/v1.6 research as history, not a second active implementation. |
+| plan-mathematical-model-v1 | Unique Plan specification, explicitly a development candidate; no native Plan module admitted on main. |
+| audit/resource-monitor-review | Unique monitor source, tests, qualification and evaluation documents; pending independent integration decision. |
+| qualification/desktop-quiet-window | Unique desktop qualification script and evidence overlap the monitor work; reconcile jointly before admission. |
+| execution-state | Durable execution receipts; not a development source branch. |
+
+These dispositions do not certify that every historical ChatGPT session or private working directory has been inspected. Do not merge an entire diverged branch merely because it has unique commits, and do not retire historical branches or redundant Library archives without the applicable preservation and verification checks. The cross-host architecture review follows a current, verified release; it does not replace the synchronization gate.
+
+
 **Current Goal source versus portable distribution.** The [GoalFrame implementation](../Tools/goal.py), [regression tests](../Tests/test_goal_frame.py) and [source-backed domain tests](../Tests/test_goal_frame_domains.py) are integrated in main. See the [current Goal specification](Tool%20Specifications/Goal%20Specification.md), [candidate rationale](Goal%20Reconceptualization%20Candidate%20v1.8.md), [qualification report](Goal%20Frame%20Cross-Domain%20Qualification%20v1.7.md) and [fixture catalogue](Goal%20Frame%20Source-Backed%20Domain%20Fixtures%20v1.0.md). These are source-level implementation and qualification references; the independently retrieved v1.20 portable package predates the current Goal implementation and omits the two new test files. A successor portable release requires the existing synchronization and qualification procedure. Autonomous semantic goal recovery and general qualification remain OPEN.
 
 Observe 1.1 adds a bounded evidence-feature coverage selector with shared Go/Python behavioural evidence. File Sorter's corresponding protected [PR 25](https://github.com/thytabakman-jpg/Local-File-Renamer/pull/25) separates placement confirmation from move failures and introduces bounded reference challenges. 212 scoped Python tests pass on the v1.14-derived candidate; 20,480 cross-language finite selection outputs agree. Windows and real-data accuracy qualification remain OPEN. Knowledge Web Multi-Object implementation/test rows corrected; no new Core or production dependency.
