@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.21 | Status: repository relationship map. Initial source inventory: main tree `52d3c609c010930cf51d281582ed309c9b5e9307`; current revision reconciles the exact tracked registry with the inspected main basis and records the GoalFrame dependency. Full semantic review remains OPEN.
+Version: 1.22 | Status: exact tracked-file registry on the Plan recovery candidate; semantic architecture qualification remains OPEN.
 
 ## 1. Purpose and scope
 
@@ -199,7 +199,7 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge, isolated receipts, transition ledger, evidence-basis reentry and qualification. |
 | [ICC/icc.py](../ICC/icc.py) | Bounded repertoire-independent controller | Standard library only; no fixed tool imports; invokes trusted host-supplied callable bindings. |
 | [Tests/test_icc.py](../Tests/test_icc.py) | Controller verification | Imports ICC.icc, Name, Architect and Verify for native composed cases; 23 controller tests in the 187-test source suite. |
-| [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; no push trigger or runtime dependency. |
+| [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; guarded public main push on its own workflow path and manual dispatch; no runtime dependency. |
 | [Tests/test_name_shared.py](../Tests/test_name_shared.py) | Shared Name contract verification fixtures | Tests the Name implementation; no production dependency. |
 | [.github/workflows/goal-frame-tests.yml](../.github/workflows/goal-frame-tests.yml) | GoalFrame and Multi-Object regression workflow | Main/path-filtered push and pull-request triggers; manual dispatch. Runs Python 3.12/3.13 tests; not a production dependency or execution authorization. |
 | [Documentation/Goal Frame Cross-Domain Qualification v1.6.md](Goal%20Frame%20Cross-Domain%20Qualification%20v1.6.md) | Historical GoalFrame qualification at candidate v1.7 | Records synthetic provider and regression evidence; superseded in qualification scope by v1.7, retained for provenance. |
@@ -212,7 +212,21 @@ The diagram is a grouped overview. Section 4 resolves every individual file, inc
 | [Tests/test_knowledge_web_explorer.py](../Tests/test_knowledge_web_explorer.py) | Independent frozen-corpus navigation and repair tests | Verifies Tools/knowledge_web_explorer.py; no production dependency. |
 | [Tools/knowledge_web_explorer.py](../Tools/knowledge_web_explorer.py) | Frozen-corpus navigation, reference diagnostics, closure and repair candidate evaluation | Implements Knowledge Web Explorer specification; standard library only; no external mutation. |
 
-Inventory: 101 tracked files, including this web, at the inspected main source basis `2ca68e186a83e2af88f907f1f99bbc32a9a3bf43`. The previous 84-file inventory is historical. There are 61 tracked Python files; four host-maintenance Python files and two PD/PDAudit files are outside the established portable scope, leaving 55 candidate portable Python files. The last independently retrieved portable v1.20 package contains 53 Python files; its Goal implementation and test inventory require refresh. This registry does not certify a refreshed release. External source citations remain in the relevant specifications rather than being duplicated here.
+| [.github/workflows/persistent-native-execution.yml](../.github/workflows/persistent-native-execution.yml) | Bounded public persistent native execution | Path-scoped public Linux jobs; execution-state receipts; no semantic generation or private dispatch. |
+| [.github/workflows/portable-source-export.yml](../.github/workflows/portable-source-export.yml) | Public commit-pinned runtime export and regression | Produces transport candidates for independent ChatGPT verification and publication; no Library mutation. |
+| [Documentation/Portable Refresh Reconciliation v1.md](Portable%20Refresh%20Reconciliation%20v1.md) | Historical reconciliation and portable refresh receipts | Records drift, repair and actual verification; current release authority remains the documentation index. |
+| [Documentation/Tool Specifications/Pedagogy Specification.md](Tool%20Specifications/Pedagogy%20Specification.md) | Evidence-relative instructional communication and perceptual design | Governs pedagogy.py and focused/package tests; portable test-support file. |
+| [Documentation/Tool Specifications/Plan Specification.md](Tool%20Specifications/Plan%20Specification.md) | Strategy evaluation, route fit, synthesis assessment and plan construction | Governs plan.py and test_plan.py; host supplies semantic generation, current evidence and persistence. |
+| [Maintenance/Persistent Native Execution.md](../Maintenance/Persistent%20Native%20Execution.md) | Bounded durable execution host policy and receipts | Governs portfolio_runner.py and public workflow; does not own tool semantics. |
+| [Maintenance/portfolio_runner.py](../Maintenance/portfolio_runner.py) | Finite persistent public job execution and state receipt handling | Host-side adapter; separate from portable scope. |
+| [Maintenance/test_portfolio_runner.py](../Maintenance/test_portfolio_runner.py) | Host queue and restart-deduplication regression tests | Verifies portfolio_runner.py; separate from portable scope. |
+| [Tests/test_pedagogy.py](../Tests/test_pedagogy.py) | Instructional design and colour mathematics verification | Tests pedagogy.py; empirical learning effectiveness remains OPEN. |
+| [Tests/test_pedagogy_package.py](../Tests/test_pedagogy_package.py) | Cross-artifact Pedagogy contract checks | Reads the exact Pedagogy specification; portable support dependency. |
+| [Tests/test_plan.py](../Tests/test_plan.py) | 50 native Plan contract and adversarial regressions | Imports Tools.plan; tests only, no production import dependency. |
+| [Tools/pedagogy.py](../Tools/pedagogy.py) | Instructional evidence, perceptual colour and comparison primitives | Standard library only; governed by Pedagogy specification. |
+| [Tools/plan.py](../Tools/plan.py) | Bounded strategy assessment, capability fit and missing-information audit | Standard library only; governed by Plan specification; host-owned semantic providers and mutation. |
+
+Inventory: 115 tracked files, including this web; 68 tracked Python files, six host-maintenance Python files and two deferred PD/PDAudit files outside the portable scope, leaving 60 scoped Python files. The v1.21 release contains 58 Python files; Plan and its tests require the next portable refresh. All registry entries correspond to tracked paths on the integrated candidate. Historical counts below remain historical receipts.
 
 
 
