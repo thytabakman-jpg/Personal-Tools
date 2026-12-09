@@ -54,11 +54,11 @@
         "Documentation/Tool Specifications/Transfer Specification.md": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
         "ICC/ICC Specification.md": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
-        "ICC/icc.py": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
+        "ICC/icc.py": "266319292f170ec61d420a7dfd760314e914d74b",
         "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "7a10e74224eb3ea47be6e595b6b366388a6a0bec",
-        "Tools/goal.py": "f50d9dfe0e7e58bc07f9ca3c33796761fde83a89",
+        "Tools/goal.py": "b41be4de232e0a8ce6eccd6a5c99179095f669a2",
         "Tools/integrity.py": "6905a6fc3761c8ca991de18a90084e294217afc3",
         "Tools/knowledge_web_explorer.py": "e6bfe66b9fb8fb976b126561260491a560612b1e",
         "Tools/local_ai.py": "18b7c0c6e117fa8639a29badc105fb62283fe2be",
@@ -67,7 +67,7 @@
         "Tools/observe.py": "8b444b504af31eef2cd9c16f04af0ef9c8b4aa46",
         "Tools/pd.py": "2584b655d05b5c918c131ad42b6f9f1e7d27954d",
         "Tools/pedagogy.py": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
-        "Tools/plan.py": "7bb701d688a08ed7cb644909a796a6d34d4eec4a",
+        "Tools/plan.py": "2df5e79e0e6b2cec29e39c98ee22f7e6a2dd249d",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
         "Tools/prose.py": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
         "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
@@ -80,7 +80,7 @@
         "Tools/show_me_the_math.py": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
         "Tools/solve.py": "6de1ff183a44f4cff709a3fa759d815e38afa525",
         "Tools/transfer.py": "3db2f73ec54869167e33ebb6c1b8c24fe9fa5eaf",
-        "Tools/verify.py": "a313a67a6671f40f47764713888cc872db53e538"
+        "Tools/verify.py": "919baaffeebadb1d2a36feb07fa316ed8a6e4e12"
       }
     },
     "pending": {
@@ -188,6 +188,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "5f18ad5c034b27bdfa60394111750e4d5e22623f": {
+        "after": "266319292f170ec61d420a7dfd760314e914d74b",
+        "before": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
+        "disposition": "CHANGED",
+        "key": "ICC/icc.py",
+        "kind": "source_files",
+        "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
+      },
       "607b47ac3066db5f29b105cbbe81d1475fe94c20": {
         "after": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
         "before": "6f9be169cce7605d25139f316d68debc973a3045",
@@ -236,6 +244,14 @@
         "kind": "source_files",
         "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d"
       },
+      "7fe5e30755baa10ccc9e8fe1b276c27745ed68b9": {
+        "after": "b41be4de232e0a8ce6eccd6a5c99179095f669a2",
+        "before": "f50d9dfe0e7e58bc07f9ca3c33796761fde83a89",
+        "disposition": "CHANGED",
+        "key": "Tools/goal.py",
+        "kind": "source_files",
+        "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
+      },
       "86e862d3e0c15991685737788cd4f4e75e790767": {
         "after": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
         "before": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
@@ -243,6 +259,14 @@
         "key": "Tools/repair.py",
         "kind": "source_files",
         "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c"
+      },
+      "9112783ace2499f5aba801757f4a2dc9adbdd329": {
+        "after": "919baaffeebadb1d2a36feb07fa316ed8a6e4e12",
+        "before": "a313a67a6671f40f47764713888cc872db53e538",
+        "disposition": "CHANGED",
+        "key": "Tools/verify.py",
+        "kind": "source_files",
+        "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
       },
       "9277faf5c8fe587c55af227073309fedbff542e7": {
         "after": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
@@ -428,6 +452,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "f4607e816d9fa30d17fef8c6f95ae273ac87b60f": {
+        "after": "2df5e79e0e6b2cec29e39c98ee22f7e6a2dd249d",
+        "before": "7bb701d688a08ed7cb644909a796a6d34d4eec4a",
+        "disposition": "CHANGED",
+        "key": "Tools/plan.py",
+        "kind": "source_files",
+        "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab"
+      },
       "fd3ed77d7dba9ac8f760b909bf77c05bc0609cd3": {
         "after": "75bd1bda970dee4abb6caf72a7540fa3065beb6f",
         "before": "71d5bf518a8971d46cc7f56080a3c1e5490ec97f",
@@ -447,15 +479,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
+    "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "71ab1b317b405842cfc597aa3bef5c9ab68456b622e44b85782223c96ad431e6",
-      "run_id": "48312820497",
-      "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
+      "fingerprint": "bfbb92d3fb92813138ed5246ac59662586823f5df9b0a0027c23b134e1bcee6e",
+      "run_id": "48365984759",
+      "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
       "status": "PASS"
     },
     "project-exporter": {
@@ -474,9 +506,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "8c9c044b027d97a4ed6972a17a7ea706b65d9def7fc6e1f89b2a2dd6dd202177",
-      "run_id": "48312820497",
-      "source_commit": "4a3b642ddc104ec295b86332791ba910b16f8660",
+      "fingerprint": "139938ae1925f3e29172545b215eae87575ea8d99874f65661a772d3a8eab36c",
+      "run_id": "48365984759",
+      "source_commit": "d6aaa2ab1a1173b89090211e2537b66e0e886fab",
       "status": "PASS"
     }
   },
