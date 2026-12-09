@@ -55,7 +55,7 @@
         "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
         "ICC/ICC Specification.md": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
         "ICC/icc.py": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
-        "Tools/architect.py": "16ab3af86cb41dce0cad23ff65c1d9874db7119f",
+        "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "7a10e74224eb3ea47be6e595b6b366388a6a0bec",
         "Tools/goal.py": "e6a5bd90f2d0e2016344f37f75a74732b51d8258",
@@ -236,6 +236,14 @@
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
       },
+      "b21032963fb794cbbede4a87c2fc376781b039f7": {
+        "after": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
+        "before": "16ab3af86cb41dce0cad23ff65c1d9874db7119f",
+        "disposition": "CHANGED",
+        "key": "Tools/architect.py",
+        "kind": "source_files",
+        "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a"
+      },
       "b821300ab4124fe83d78f54f65f086e01af952e1": {
         "after": "8eefb846ded2627954efa891add1756f7c8297fa",
         "before": "232c01640faed1a47b6393cde0b2c19829ccae1b",
@@ -327,15 +335,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
+    "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "b5d357b21f60e51e190b02f498bb59a44cf481c87b7bf2bf6ac4a4f09a7e0928",
-      "run_id": "48245274965",
-      "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
+      "fingerprint": "0bb8bcfa941fd9d83bdb31cbe85b334740ffd44d00ab8b29a41e20cdebfaf241",
+      "run_id": "48247011909",
+      "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a",
       "status": "PASS"
     },
     "project-exporter": {
@@ -354,9 +362,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "e96fdbf1690b98110598e59d253c4c0df1487c9ada007a894e80ce38d1ec6492",
-      "run_id": "48245274965",
-      "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb",
+      "fingerprint": "e07351830944f57e0c2ae441aa12961f22c00e05d8c85414556fc00b8ba22b15",
+      "run_id": "48247011909",
+      "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a",
       "status": "PASS"
     }
   },
