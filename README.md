@@ -1,5 +1,10 @@
 # Personal Tools
 
+## Goal application extension
+
+[Goal Applications v1](Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Core now has 181 job-relative collaboration suggestions. 536 scoped tests passed locally, including the concurrent Architect improvement. Prior release counts are historical; semantic interpretation remains OPEN.
+
+
 ## Individualized collaboration strategies
 
 For a full specialist analysis, use the result-sensitive `Core.strategies.strategy_application` adapter with a genuine need selector, admitted application binding, integration callback and support review. [Tool Collaboration Strategies v1](Documentation/Tool%20Collaboration%20Strategies%20v1.md) documents 177 job-relative opportunities across the 25 portable specialists. This is guidance, not a fixed sequence or a substitute for actual capability discovery. Use ICC's existing full ten-primary policy; four admitted other families per primary remain the minimum. All 25 families have native transport fixture coverage; real-world semantic qualification remains OPEN.

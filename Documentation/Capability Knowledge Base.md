@@ -1,5 +1,10 @@
 # Capability Knowledge Base
 
+## Goal application capabilities
+
+[Goal Applications v1](Goal%20Applications%20v1.md) documents twelve bounded native uses and four additive declaration audits. Core strategy guidance now has 181 suggestions, including the four new functions for Plan, Verify, Project Manager and Reconcile. Actual registered binding and host evidence remain essential; autonomous semantic selection remains OPEN.
+
+
 ## Job-relative strategy guidance
 
 The [strategy map](Tool%20Collaboration%20Strategies%20v1.md) is guidance for 25 portable specialist families and 177 suggested applications, not a claim of runtime availability. `Core.strategies.strategy_application` filters against actual registered applications and allows novel task-relative hints. Finite native transport tests cover every portable specialist; semantic discovery, real-world effectiveness and fresh-chat activation remain OPEN.

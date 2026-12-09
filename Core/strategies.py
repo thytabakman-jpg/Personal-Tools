@@ -36,6 +36,7 @@ progress|Verify|verify_completion|Distinguish outcome evidence from activity
 ambiguity|Question|select|Identify worthwhile unresolved intent questions
 alternatives|Raise the Ceiling|run_raise_the_ceiling|Compare goal-preserving improvements''',
 'Plan': '''purpose|Goal|recover_goal_frame|Recover intended outcomes and constraints
+portfolio|Goal|audit_goal_portfolio|Expose unreviewed or conflicting goal pairs
 structure|Architect|declared_dependency_predecessors|Identify dependency order and ownership
 cost|Show Me the Math|discover_finite|Model resource and scheduling tradeoffs
 availability|Currentness|assess_manifest|Check relevant route evidence freshness
@@ -65,6 +66,7 @@ failure|Root Cause|run_root_cause|Find mechanisms that constrain the current cei
 implementation|Plan|run_plan|Translate a qualified gain into feasible work
 proof|Verify|verify|Challenge gain and preservation evidence''',
 'Verify': '''purpose|Goal|recover_goal_frame|Recover the claim being verified
+goal_evidence|Goal|audit_goal_evidence|Classify admitted outcome witnesses against their current basis
 obligations|Requirements|recover|Identify actual acceptance obligations
 freshness|Currentness|assess_manifest|Check evidence basis and staleness
 observations|Observe|observe|Collect independent outcome evidence
@@ -150,6 +152,7 @@ obligations|Requirements|recover|Recover user naming constraints
 freshness|Currentness|assess_manifest|Check occupied-name inventory basis
 proof|Verify|verify|Check collision and identity witnesses''',
 'Project Manager': '''purpose|Goal|audit_goal_progress|Distinguish outcome progress from task activity
+work_relevance|Goal|audit_goal_trace|Expose unlinked work and uncovered outcomes
 structure|Architect|declared_dependency_predecessors|Identify dependency and ownership issues
 execution|Plan|dependency_phases|Compute actionable work groups
 freshness|Currentness|assess_manifest|Detect stale completion evidence
@@ -171,6 +174,7 @@ retrieval|Search|search|Find evidence before asking the user
 alternatives|Plan|audit_missing_information|Compare retrieval and test alternatives
 proof|Verify|verify|Check whether uncertainty is material''',
 'Reconcile': '''purpose|Goal|recover_goal_frame|Identify common reconciliation scope
+goal_drift|Goal|audit_goal_change|Separate coordinate changes from declared authority
 freshness|Currentness|assess_manifest|Determine currentness of competing revisions
 relationships|Multi-Object|run_multiobject|Compare assertions across objects
 structure|Architect|audit_declared_ownership|Identify authoritative responsibility

@@ -991,3 +991,95 @@ def _dependency_summary(report,field,*,roots=None,warnings=(),goal_status=None):
     if field=="knowledge_status":
         return "CONFLICT" if "CONFLICT" in statuses else "OPEN" if warnings or "OPEN" in statuses else "CLOSED_RELATIVE"
     return "BLOCKED" if "BLOCKED" in statuses else "OPEN" if warnings or "OPEN" in statuses or goal_status!="CLOSED_RELATIVE" else "READY_RELATIVE"
+
+
+# Goal-relative audits: declarations are not independently verified semantic facts.
+def _audit_ids(values, label, *, nonempty=False):
+    if not isinstance(values, (tuple, list)) or (nonempty and not values):
+        raise ValueError(label)
+    if any(not isinstance(x, str) or not x.strip() for x in values) or len(set(values)) != len(values):
+        raise ValueError(label)
+    return tuple(values)
+
+
+def audit_goal_change(*, before, after, authorized_changes=()):
+    """Compare exact goal coordinates; evidence of authority is caller-admitted."""
+    from collections.abc import Mapping
+    fields = ('X', 'T', 'I', 'Sigma')
+    for g in (before, after):
+        if type(g) is not GoalObject or any(not isinstance(getattr(g,k), str) or not getattr(g,k).strip() for k in fields):
+            raise ValueError('GOAL_CHANGE_INVALID_OBJECT')
+    if authorized_changes == ():
+        authorized_changes = {}
+    if not isinstance(authorized_changes, Mapping) or any(k not in fields or not isinstance(v,str) or not v.strip() for k,v in authorized_changes.items()):
+        raise ValueError('GOAL_CHANGE_INVALID_AUTHORITY')
+    changed = tuple(k for k in fields if getattr(before,k) != getattr(after,k))
+    unapproved = tuple(k for k in changed if k not in authorized_changes)
+    return {'status': 'DRIFT' if unapproved else 'AUTHORIZED_CHANGE_RELATIVE' if changed else 'UNCHANGED',
+            'changes': tuple((k,getattr(before,k),getattr(after,k)) for k in changed),
+            'unapproved': unapproved, 'authority': tuple((k,authorized_changes[k]) for k in changed if k in authorized_changes),
+            'semantic_equivalence': 'OPEN' if changed else 'EXACT_IDENTITY'}
+
+
+def audit_goal_trace(*, outcomes, work, links):
+    """Audit declared work-to-outcome incidence; indirect work needs a declared link."""
+    outcomes = _audit_ids(outcomes,'GOAL_TRACE_OUTCOMES',nonempty=True)
+    work = _audit_ids(work,'GOAL_TRACE_WORK')
+    if not isinstance(links,(tuple,list)):
+        raise ValueError('GOAL_TRACE_LINKS')
+    os, ws = set(outcomes),set(work)
+    by_outcome = {o: [] for o in outcomes}; covered = set(); seen = set()
+    for row in links:
+        if not isinstance(row,(tuple,list)) or len(row)!=3:
+            raise ValueError('GOAL_TRACE_LINK')
+        w,o,e = row
+        if not isinstance(w,str) or not isinstance(o,str) or w not in ws or o not in os or not isinstance(e,str) or not e.strip() or (w,o) in seen:
+            raise ValueError('GOAL_TRACE_LINK')
+        seen.add((w,o)); by_outcome[o].append((w,e)); covered.add(w)
+    missing = tuple(o for o in outcomes if not by_outcome[o]); unlinked = tuple(w for w in work if w not in covered)
+    return {'status':'GAP' if missing or unlinked else 'COVERED_IN_DECLARATIONS',
+            'missing_outcomes':missing, 'unlinked_work':unlinked,
+            'outcome_links':{o:tuple(v) for o,v in by_outcome.items()}, 'sufficiency':'OPEN'}
+
+
+def audit_goal_evidence(*, basis, outcomes, witnesses):
+    """Classify already admitted positive/negative evidence on one outcome basis."""
+    _goal_frame_text(basis,'EVIDENCE_BASIS')
+    outcomes = _audit_ids(outcomes,'GOAL_EVIDENCE_OUTCOMES',nonempty=True)
+    if not isinstance(witnesses,(tuple,list)):
+        raise ValueError('GOAL_EVIDENCE_WITNESSES')
+    rows = {o: {'PASS':[], 'FAIL':[], 'stale':[]} for o in outcomes}; seen=set()
+    for row in witnesses:
+        if not isinstance(row,(tuple,list)) or len(row)!=5:
+            raise ValueError('GOAL_EVIDENCE_WITNESS')
+        ident,o,b,v,e = row
+        if any(not isinstance(x,str) or not x.strip() for x in row) or o not in rows or v not in ('PASS','FAIL') or ident in seen:
+            raise ValueError('GOAL_EVIDENCE_WITNESS')
+        seen.add(ident); rows[o][v if b==basis else 'stale'].append((ident,b,v,e))
+    states={o:'CONFLICT' if r['PASS'] and r['FAIL'] else 'FAIL' if r['FAIL'] else 'PASS_RELATIVE' if r['PASS'] else 'OPEN' for o,r in rows.items()}
+    values=set(states.values())
+    return {'status':'CONFLICT' if 'CONFLICT' in values else 'FAIL' if 'FAIL' in values else 'OPEN' if 'OPEN' in values else 'PASS_RELATIVE',
+            'basis':basis,'outcomes':states,'evidence':rows,'independent_verification':'OPEN'}
+
+
+def audit_goal_portfolio(*, goal_ids, relations):
+    """Expose declared conflicts and unreviewed unordered pairs; no priority inference."""
+    from itertools import combinations
+    ids = _audit_ids(goal_ids,'GOAL_PORTFOLIO_IDS',nonempty=True)
+    if not isinstance(relations,(tuple,list)):
+        raise ValueError('GOAL_PORTFOLIO_RELATIONS')
+    pairs = tuple(combinations(ids,2)); positions={g:i for i,g in enumerate(ids)}; rows={}
+    for row in relations:
+        if not isinstance(row,(tuple,list)) or len(row)!=4:
+            raise ValueError('GOAL_PORTFOLIO_RELATION')
+        a,b,status,e = row
+        if any(not isinstance(x,str) or not x.strip() for x in row) or a not in positions or b not in positions or a==b or status not in ('COMPATIBLE','CONFLICT','OPEN'):
+            raise ValueError('GOAL_PORTFOLIO_RELATION')
+        pair=tuple(sorted((a,b),key=positions.__getitem__))
+        if pair in rows:
+            raise ValueError('GOAL_PORTFOLIO_DUPLICATE_PAIR')
+        rows[pair]=(status,e)
+    missing=tuple(p for p in pairs if p not in rows); conflicts=tuple(p for p in pairs if rows.get(p,('',))[0]=='CONFLICT'); unresolved=tuple(p for p in pairs if rows.get(p,('',))[0]=='OPEN')
+    return {'status':'CONFLICT' if conflicts else 'OPEN' if missing or unresolved else 'PAIRWISE_REVIEWED_RELATIVE',
+            'missing_pairs':missing,'conflicting_pairs':conflicts,'unresolved_pairs':unresolved,
+            'relations':tuple((p,*rows[p]) for p in pairs if p in rows),'joint_sufficiency':'OPEN'}

@@ -1,5 +1,10 @@
 # Tool Collaboration Strategies
 
+## Additive Goal application update
+
+The original 177 suggestions are extended to 181 by four Goal audit opportunities for Plan, Verify, Project Manager and Reconcile; see [Goal Applications v1](Goal%20Applications%20v1.md). The transport and relevance policy is unchanged.
+
+
 Version 1.0 | Bounded native implementation; semantic application qualification OPEN.
 
 ## Governing job

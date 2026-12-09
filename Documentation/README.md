@@ -1,5 +1,10 @@
 # Tool documentation
 
+## Goal application extension
+
+[Goal Applications v1](Goal%20Applications%20v1.md) documents twelve investigated Goal uses, four new independent native audits and finite regression evidence. Goal retains its semantic job and the four-assistant full-analysis policy.
+
+
 ## Individualized collaboration strategies
 
 [Tool Collaboration Strategies v1](Tool%20Collaboration%20Strategies%20v1.md) introduces the result-sensitive guidance map and host adapter in `Core/strategies.py`, with finite tests covering all 25 portable specialist families and a ten-primary ICC campaign. Each tool keeps its original semantic job.

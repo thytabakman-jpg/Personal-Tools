@@ -1,5 +1,10 @@
 # Goal Specification
 
+## Goal application extension
+
+[Goal Applications v1](../Goal%20Applications%20v1.md) documents twelve lenses on Goal's existing semantic job. Four additive native operations (`audit_goal_change`, `audit_goal_trace`, `audit_goal_evidence`, `audit_goal_portfolio`) classify declared coordinate changes, incidence, admitted witnesses and goal-pair reviews. Preserve independent verification, joint sufficiency and semantic interpretation as OPEN. Existing recovery, GoalFrame and configured preflight interfaces are unchanged. The finite regression and collaboration fixture evidence is documented in the extension.
+
+
 Version: 2.18 | Status: bounded native dependency assessment added; 466 scoped local tests passed on the combined current source candidate; distribution refresh OPEN. Prior qualification: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
 
 ## Contents
