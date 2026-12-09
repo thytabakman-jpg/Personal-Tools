@@ -68,11 +68,11 @@ def project_jobs(root):
     return jobs
 
 
-def project_fingerprint(root, row):
+def project_fingerprint(root, row, *, python_version=None):
     h = hashlib.sha256()
     h.update(json.dumps(row, sort_keys=True, separators=(",", ":")).encode())
     h.update((root / "Maintenance/portfolio_runner.py").read_bytes())
-    h.update(sys.version.split()[0].encode())
+    h.update((python_version or sys.version.split()[0]).encode())
     return h.hexdigest()
 
 

@@ -5,6 +5,7 @@ This adapter converts those bindings into the existing public intake format.
 It does not infer authorization from card text or perform semantic planning.
 """
 from dataclasses import asdict
+import re
 from Maintenance.portfolio_runner import (
     PUBLIC_OPERATIONS, PROJECT_ID, COMMIT, MAX_ATTEMPTS, project_fingerprint,
 )
@@ -20,7 +21,7 @@ def target_key(row):
 
 
 def generate_intake(root, goals, bindings, heads, existing, state, knowledge,
-                    availability, verified_runs):
+                    availability, verified_runs, *, execution_python):
     """Return private dispositions and a public-only manifest, never write it.
 
     goals: complete live snapshot (id, revision, lane, closed, complete).
@@ -30,6 +31,16 @@ def generate_intake(root, goals, bindings, heads, existing, state, knowledge,
     verified_runs: independently authenticated successful run ID -> source commit.
     knowledge/availability: native Plan inputs, not inferred from goal status.
     """
+    if not isinstance(execution_python, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", execution_python):
+        raise ValueError("Verified execution Python version required")
+    fields = {"id", "repository", "commit", "operation", "route"}
+    for j in existing:
+        if (type(j) is not dict or set(j) != fields
+                or not all(type(v) is str for v in j.values())
+                or not PROJECT_ID.fullmatch(j["id"]) or not COMMIT.fullmatch(j["commit"])
+                or j["route"] != ROUTE or j["operation"] not in PUBLIC_OPERATIONS
+                or PUBLIC_OPERATIONS[j["operation"]][0] != j["repository"]):
+            raise ValueError("Unadmitted existing public job")
     goal_map = {g["id"]: g for g in goals}
     if len(goal_map) != len(goals):
         raise ValueError("Duplicate goal identity")
@@ -81,7 +92,7 @@ def generate_intake(root, goals, bindings, heads, existing, state, knowledge,
         if matching is not None:
             # Use existing identity, including when another goal shares the work.
             actual_id = matching["id"]
-            fp = project_fingerprint(root, matching)
+            fp = project_fingerprint(root, matching, python_version=execution_python)
             summary = state.get("jobs", {}).get(actual_id, {})
             row = state.get("route_feedback", {}).get("rows", {}).get(actual_id, {})
             same = (summary.get("fingerprint") == fp
@@ -109,7 +120,7 @@ def generate_intake(root, goals, bindings, heads, existing, state, knowledge,
         if jid in public:
             disposition("OPEN", "EXISTING_JOB_PIN_OR_SCOPE_CHANGED")
             continue
-        fp = project_fingerprint(root, target)
+        fp = project_fingerprint(root, target, python_version=execution_python)
         work = WorkUnit("goal-intake", jid, op, repo + "@" + pin,
                         "public-linux", fp, "static preflight evidence")
         fit = assess_route_fit(work, ROUTE, knowledge, availability)

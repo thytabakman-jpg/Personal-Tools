@@ -49,11 +49,17 @@ jobs:
           python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
           python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state" | tee "$RUNNER_TEMP/resume.json"
           python -c 'import json,sys; assert json.load(open(sys.argv[1]))["executed"] == []' "$RUNNER_TEMP/resume.json"
+      - name: Package exact tested host adapter source for independent retrieval
+        shell: bash
+        run: |
+          tar -czf "$RUNNER_TEMP/goal-intake-runtime.tar.gz" Maintenance/goal_intake.py Maintenance/portfolio_runner.py Maintenance/portfolio_feedback.py Tools/plan.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-execution-validation
-          path: ${{ runner.temp }}/portfolio-state/
+          path: |
+            ${{ runner.temp }}/portfolio-state/
+            ${{ runner.temp }}/goal-intake-runtime.tar.gz
   run:
     if: github.event_name != 'pull_request' && github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     permissions:

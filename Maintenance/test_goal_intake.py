@@ -33,7 +33,7 @@ class GoalIntakeTests(unittest.TestCase):
         with patch("Maintenance.goal_intake.project_fingerprint", return_value="f"*64):
             return generate_intake(self.root, self.goals, [self.binding] if bindings is None else bindings,
                                    self.heads, existing, self.state, self.knowledge,
-                                   self.availability, self.runs)
+                                   self.availability, self.runs, execution_python="3.12.12")
 
     def test_generate_uses_native_plan_and_public_projection(self):
         result = self.run_intake()
@@ -77,6 +77,10 @@ class GoalIntakeTests(unittest.TestCase):
             self.assertEqual(self.run_intake()["dispositions"][0]["status"], "DEFERRED")
         self.goals[0]["lane"] = "Ready"
         self.assertEqual(self.run_intake(bindings=[])["dispositions"][0]["status"], "OPEN")
+
+    def test_existing_private_fields_never_exported(self):
+        with self.assertRaises(ValueError):
+            self.run_intake([{**self.target, "private_note": "do not publish"}])
 
     def test_changed_pin_does_not_overwrite_existing_job(self):
         self.heads["PaperForge"]["commit"] = "b"*40
