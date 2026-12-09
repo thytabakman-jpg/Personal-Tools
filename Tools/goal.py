@@ -1129,16 +1129,21 @@ def _analyze_missing_information(admission):
         return {'status': 'NOT_NEEDED', 'candidate_sets': (), 'question_analysis': (),
                 'clarifying_questions': (), 'selection': {'selected': ()}}
     groups = []
-    supplied = False
+    inference_blockers = {'INVALID_INFERENCE_COLLECTIONS', 'INVALID_OBSERVATION',
+                          'INVALID_HYPOTHESIS', 'INVALID_QUESTION_PROBE'}
+    inference_usable = not (set(admission['issues']) & inference_blockers)
+    source_ids = {row[0] for row in admission['source_inventory']}
     for gap in blocking:
         for review in admission['reviews']:
-            if type(review) is not Review:
+            if (type(review) is not Review or not inference_usable
+                    or review.basis != admission['basis']
+                    or type(review.reviewed_sources) is not tuple
+                    or set(review.reviewed_sources) != source_ids):
                 continue
             hypotheses = tuple(h for h in review.hypotheses if h.gap_id == gap.id)
             questions = tuple(q for q in review.questions if q.gap_id == gap.id)
             if not hypotheses:
                 continue
-            supplied = True
             observations = {o.id: o.value for o in review.observations}
             inference = math.infer_finite(
                 hypotheses, observations,
