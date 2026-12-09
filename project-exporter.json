@@ -1,0 +1,43 @@
+{
+  "attempts": 1,
+  "details": {
+    "checks": [
+      "manifest v3",
+      "required source retrieval",
+      "JavaScript syntax"
+    ],
+    "elapsed_seconds": 2.02,
+    "scope": "Static preflight only; project tests not executed.",
+    "source_sha256": {
+      "extension/background.js": "bb561923bb48386619cb1ad129ba954e0eafc97ef5250f263db4670de5b10359",
+      "extension/chatgpt.js": "29c614e4f652075b1efa10726ee413d3acb6bed48f300e89e85421e2da57db79",
+      "extension/claude.js": "7c75cdc3af3abe3396f7899b5e5fde405e6308dbcb71210e00c50c7b95f76cc5",
+      "extension/manifest.json": "12ee958b69da2d5cd87202f18c32be53a3f411d9671a0afe62b803ec5b68d0ae",
+      "extension/offscreen.js": "46a56c62e8292cdaba4a349bbcdd3a4d103cba7541fb5acee08b06364387bc48",
+      "extension/popup.js": "3b1bbaf7c4ffec7a14f71d900ec559e5c080a7790bc7262a366ccf11b7e3108e",
+      "extension/shared.js": "4a7b372ddd338e93abe19ef61edf530d8ee27b59f59b1624d4bbb65d097e5cee",
+      "standalone-console.js": "6ddb1eb05a2ee0d3f71605e1ffa4e52f13afa772da638f6a78d996ed05c90e1e",
+      "tests/export.test.js": "9916a5539bb1ce72055e976567ad92c7e0b8c3cbf3de4fd88a2a3f60ab5e1477"
+    },
+    "target": {
+      "commit": "389f48621e39f73434b39507e20278435e861f73",
+      "id": "project-exporter",
+      "operation": "exporter-regression-preflight",
+      "repository": "AI-Conversation-Exporter",
+      "route": "public-standard-read-only"
+    }
+  },
+  "fingerprint": "01125bf2946f33a6e12610877ff2f132d77d8561b3716f2531e3a4c418a629af",
+  "job": "project-exporter",
+  "python": "3.12.16",
+  "run_id": "48219200831",
+  "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+  "status": "PASS",
+  "target": {
+    "commit": "389f48621e39f73434b39507e20278435e861f73",
+    "id": "project-exporter",
+    "operation": "exporter-regression-preflight",
+    "repository": "AI-Conversation-Exporter",
+    "route": "public-standard-read-only"
+  }
+}

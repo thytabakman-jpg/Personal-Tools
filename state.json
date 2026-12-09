@@ -2,16 +2,30 @@
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "2e8324ffc9c014015f504cbfc7facecb7157b9fa94e7d51d7783ae5bfca739bd",
-      "run_id": "48215159820",
-      "source_commit": "c57946ad9ce94993218e6f009f300a188c9e7a81",
+      "fingerprint": "6d2df8cfcb77fb5c1dd27b0d4955c42169ed73375c1181f15ec6a800aaaebc62",
+      "run_id": "48219200831",
+      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "status": "PASS"
+    },
+    "project-exporter": {
+      "attempts": 1,
+      "fingerprint": "01125bf2946f33a6e12610877ff2f132d77d8561b3716f2531e3a4c418a629af",
+      "run_id": "48219200831",
+      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+      "status": "PASS"
+    },
+    "project-paperforge": {
+      "attempts": 1,
+      "fingerprint": "082608d3a2b61d6233e3abb09e760fb6e2a3b705ca76a3cd352b0388ea924a7d",
+      "run_id": "48219200831",
+      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
       "status": "PASS"
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "69017a1a70b6c9b981abd8b397bff7c1073804e8442de830ede9019d5f70cad5",
-      "run_id": "48215771925",
-      "source_commit": "b795212e12317e3661304d6a23b51c0d7d8c1d6e",
+      "fingerprint": "8e7df7e2c5dde8a399cfcdf789bdf32b0e0d950497c03bc9d406e27d289b6914",
+      "run_id": "48219200831",
+      "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
       "status": "PASS"
     }
   },

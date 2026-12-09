@@ -1,0 +1,36 @@
+{
+  "attempts": 1,
+  "details": {
+    "checks": [
+      "test:run entry point",
+      "required test-source retrieval"
+    ],
+    "elapsed_seconds": 0.352,
+    "scope": "Static preflight only; project tests not executed.",
+    "source_sha256": {
+      "package.json": "e3eb890eeebc6125563327f316ef8fce66a6aa2825707b532284ea62ca7770bb",
+      "src/tests/digital-sign-pdf.test.ts": "7a1d3b79bfb8a97d26d97cc9447ab1ad5d160b45860d3c8306c4b8c6fd1b7902",
+      "src/tests/document-integrity.test.ts": "34d1f1e6bfb71bd68678061bcc2beeaa6d718028182d0eebe272900673b56fac"
+    },
+    "target": {
+      "commit": "491b5465a91a24ae58e4175b5ff7c7ec577a900b",
+      "id": "project-paperforge",
+      "operation": "paperforge-regression-preflight",
+      "repository": "PaperForge",
+      "route": "public-standard-read-only"
+    }
+  },
+  "fingerprint": "082608d3a2b61d6233e3abb09e760fb6e2a3b705ca76a3cd352b0388ea924a7d",
+  "job": "project-paperforge",
+  "python": "3.12.16",
+  "run_id": "48219200831",
+  "source_commit": "c7e9ca98fd4a51fe01bac6b45fa2a681785c9f7f",
+  "status": "PASS",
+  "target": {
+    "commit": "491b5465a91a24ae58e4175b5ff7c7ec577a900b",
+    "id": "project-paperforge",
+    "operation": "paperforge-regression-preflight",
+    "repository": "PaperForge",
+    "route": "public-standard-read-only"
+  }
+}
