@@ -678,6 +678,8 @@ Primary questions:
 Distinctive output:
 cross-layer transport violations, missing bridges, and propagation successor frontier.
 
+**Persistent system architecture review:** When the reviewed object is an ongoing execution system, evaluate semantic supervision and durable execution as distinct jobs. ChatGPT is a bounded semantic designer, manager, supervisor and exception resolver; an admitted persistent host owns durable queues, worker dispatch, monitoring and recovery. Diagnose any architecture that confuses scheduled prompts, storage, bounded ICC reentry and actual continuous execution. Assess the handoff, independently evidenced availability, authority, duplicate prevention, recovery and receipt paths against the governing goal. This is an applicable review lens, not a mandatory tool chain or a universal requirement for bounded tasks. See the [Capability Knowledge Base](../Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision).
+
 ## 9. Composition, dependencies and responsibility boundaries
 <a id="9-composition-and-dependencies"></a>
 
