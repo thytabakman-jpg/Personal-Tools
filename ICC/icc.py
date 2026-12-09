@@ -185,9 +185,11 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
     actions even after goal obligations are discharged. A deliberately smaller
     scoped run must explicitly configure its floor; never lower it silently.
     Ten is a completion floor, never the default call ceiling. Keep the
-    independent default ceiling of twenty; an explicitly tight production
-    ceiling requires a reason. Discover/propose beyond ten while useful work
-    remains; exhausted proposals are OPEN, not completion.
+    independent default ceiling of twenty. Any nonnegative call ceiling and
+    any positive distinct-tool floor are permitted without a justification;
+    the returned BUDGET/OPEN disposition exposes what the selected bound
+    prevented. Discover/propose beyond ten while useful work remains; exhausted
+    proposals are OPEN, not completion.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
@@ -196,10 +198,6 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         raise ValueError("GOAL_UNIQUE_OBLIGATIONS_AND_BUDGET_REQUIRED")
     if type(min_distinct_tools) is not int or min_distinct_tools < 1:
         raise ValueError("POSITIVE_DISTINCT_TOOL_MINIMUM_REQUIRED")
-    if type(budget_reason) is not str:
-        raise ValueError("BUDGET_REASON_MUST_BE_TEXT")
-    if min_distinct_tools >= 4 and max_calls <= min_distinct_tools and not budget_reason.strip():
-        raise ValueError("TIGHT_CALL_LIMIT_REQUIRES_REASON: minimum is not a maximum; use the default ceiling or justify the explicit bound")
     if admit_obligation is not None and not callable(admit_obligation):
         raise ValueError("INVALID_OBLIGATION_ADMISSION_CALLBACK")
     if challenge is not None and not callable(challenge):
@@ -319,16 +317,13 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
 def run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
         evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason=""):
-    """Explicit scoped controller. Use run_full for normal collaborative ICC.
+    """Explicit bounded controller. No justification is required for a scope or ceiling.
 
-    A raw run with ten or more families cannot masquerade as a full analysis:
-    a nonblank scope_reason is required. Existing explicitly smaller scopes
-    remain compatible, and their declared floor remains visible in the result.
+    run_full is the normal nested-collaboration route. run remains directly
+    available for any positive distinct-tool floor and nonnegative call bound.
+    Its result reports the selected bounds and any OPEN/BUDGET shortfall; a
+    raw scoped run does not certify nested full-analysis collaboration.
     """
-    if type(scope_reason) is not str:
-        raise ValueError("SCOPE_REASON_MUST_BE_TEXT")
-    if type(min_distinct_tools) is int and min_distinct_tools >= 10 and not scope_reason.strip():
-        raise ValueError("FULL_ICC_REQUIRES_SESSION_USE_RUN_FULL_OR_SCOPE_REASON")
     return _run(goal, required, discover=discover, propose=propose, consume=consume,
                 verify=verify, max_calls=max_calls, admit_obligation=admit_obligation,
                 challenge=challenge, review_action=review_action, guarded=guarded,
@@ -448,7 +443,7 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
     """
     if not callable(review_support):
         raise ValueError("SUPPORT_REVIEW_REQUIRED")
-    if any(key in options for key in ('min_distinct_tools','discover','scope_reason')):
+    if any(key in options for key in ('min_distinct_tools','discover')):
         raise ValueError("FULL_ICC_POLICY_FIXED_MINIMUM_AND_SESSION")
     capabilities = session_capabilities(session, basis=basis, review_support=review_support)
     return _run(goal, required, discover=lambda state: capabilities, propose=propose,

@@ -1089,38 +1089,232 @@ def audit_goal_portfolio(*, goal_ids, relations):
             'relations':tuple((p,*rows[p]) for p in pairs if p in rows),'joint_sufficiency':'OPEN'}
 
 
-def recover_goal_grounded(sources, reviews, *, mt_receipt=None, configured=False):
-    """User-intent route: source coverage, independent review, and actionable questions."""
-    from Core.semantic import audit
+def _fallback_question(gap):
+    from Core.semantic import Hypothesis, QuestionProbe
+    if 'MISSING' in gap.reason.upper():
+        hypotheses = (
+            Hypothesis('source-available', gap.id, 'The missing source can be provided',
+                       'SOURCE_RECOVERABLE', ()),
+            Hypothesis('source-unavailable', gap.id, 'The missing source cannot be provided',
+                       'SOURCE_UNAVAILABLE', ()),
+        )
+        question = QuestionProbe(
+            'source-availability', gap.id,
+            'Can you provide the missing source ' + gap.source + '?',
+            (('source-available', 'YES'), ('source-unavailable', 'NO')), (), 0.1)
+    else:
+        hypotheses = (
+            Hypothesis('scope-complete', gap.id, 'The supplied material is the complete intended scope',
+                       'SCOPE_CONFIRMED', ()),
+            Hypothesis('more-material', gap.id, 'Additional material exists and may change the interpretation',
+                       'SOURCE_INCOMPLETE', ()),
+        )
+        question = QuestionProbe(
+            'scope-completeness', gap.id,
+            'Is the supplied material the complete intended scope for ' + gap.source + '?',
+            (('scope-complete', 'YES'), ('more-material', 'NO')), (), 0.1)
+    return hypotheses, (question,)
+
+
+def _analyze_missing_information(admission):
+    """Use finite candidate elimination, PD sensitivity and minimax question selection."""
+    from collections import Counter
+    from fractions import Fraction
+    from Tools import pd, show_me_the_math as math
     from Tools.question import Candidate, select
+    from Core.semantic import QuestionProbe, Review
+
+    blocking = tuple(g for g in admission['gaps'] if g.route != 'CONTINUE')
+    if not blocking:
+        return {'status': 'NOT_NEEDED', 'candidate_sets': (), 'question_analysis': (),
+                'clarifying_questions': (), 'selection': {'selected': ()}}
+    groups = []
+    supplied = False
+    for gap in blocking:
+        for review in admission['reviews']:
+            if type(review) is not Review:
+                continue
+            hypotheses = tuple(h for h in review.hypotheses if h.gap_id == gap.id)
+            questions = tuple(q for q in review.questions if q.gap_id == gap.id)
+            if not hypotheses:
+                continue
+            supplied = True
+            observations = {o.id: o.value for o in review.observations}
+            inference = math.infer_finite(
+                hypotheses, observations,
+                lambda candidate, key: dict(candidate.predictions).get(key),
+                identity=lambda candidate: candidate.id)
+            remaining = inference['remaining']
+            if not remaining:
+                groups.append({'gap': gap, 'reviewer': review.reviewer, 'inference': inference,
+                               'hypotheses': (), 'questions': (), 'pd': None, 'math': None})
+                continue
+            if not questions:
+                effects = tuple(dict.fromkeys(h.effect for h in remaining))
+                if len(effects) > 1:
+                    baseline = effects[0]
+                    answers = tuple((h.id, 'NO' if h.effect == baseline else 'YES') for h in remaining)
+                    questions = (QuestionProbe(
+                        'goal-effect-discriminator', gap.id,
+                        'Would resolving this uncertainty change the governing outcome or a protected constraint?',
+                        answers, (), 0.15),)
+            if not questions:
+                hypotheses, questions = _fallback_question(gap)
+                inference = math.infer_finite(hypotheses, {}, lambda candidate, key: None,
+                                              identity=lambda candidate: candidate.id)
+                remaining = inference['remaining']
+            groups.append({'gap': gap, 'reviewer': review.reviewer, 'inference': inference,
+                           'hypotheses': tuple(remaining), 'questions': questions,
+                           'pd': None, 'math': None})
+    represented = {group['gap'].id for group in groups if group['hypotheses'] and group['questions']}
+    for gap in blocking:
+        if gap.id not in represented:
+            hypotheses, questions = _fallback_question(gap)
+            inference = math.infer_finite(hypotheses, {}, lambda candidate, key: None,
+                                          identity=lambda candidate: candidate.id)
+            groups.append({'gap': gap, 'reviewer': 'source-coverage', 'inference': inference,
+                           'hypotheses': hypotheses, 'questions': questions,
+                           'pd': None, 'math': None})
+
+    candidate_rows = []
+    analyses = []
+    for group_index, group in enumerate(groups):
+        cases = group['hypotheses']
+        questions = group['questions']
+        if not cases or not questions:
+            analyses.append({'gap_id': group['gap'].id, 'reviewer': group['reviewer'],
+                             'inference': group['inference'], 'status': 'NO_CONSISTENT_HYPOTHESIS'})
+            continue
+        codes = {'NO': 0, 'YES': 1, 'UNKNOWN': 2}
+        answer_maps = {q.id: dict(q.answers) for q in questions}
+        representation = lambda hypothesis: tuple(
+            codes[answer_maps[q.id].get(hypothesis.id, 'UNKNOWN')] for q in questions)
+        pd_result = pd.run_pd(
+            cases, rho=lambda hypothesis: hypothesis.effect, approx=lambda left, right: left == right,
+            representations={'clarifying_questions': representation})
+        minimal_sets = ()
+        sensitive = set()
+        if pd_result['status'] == 'RELATIVE_CLOSE':
+            minimal_sets = pd_result['result']['minimal_sensitive']['clarifying_questions']
+            sensitive = {index for support in minimal_sets for index in support}
+        candidate_ids = tuple((index,) for index in range(len(cases)))
+        best_query = None
+        if sensitive:
+            best_query = math.minimax_query(
+                candidate_ids, tuple(sorted(sensitive)),
+                lambda candidate, query: codes[answer_maps[questions[query].id].get(cases[candidate[0]].id, 'UNKNOWN')])
+        scored = []
+        for index, question in enumerate(questions):
+            buckets = Counter(codes[answer_maps[question.id].get(case.id, 'UNKNOWN')] for case in cases)
+            worst = max(buckets.values(), default=len(cases))
+            known = len(cases) - buckets.get(2, 0)
+            split = Fraction(len(cases) - worst, len(cases)) if cases else Fraction(0)
+            coverage = Fraction(known, len(cases)) if cases else Fraction(0)
+            effect_count = len({case.effect for case in cases})
+            effect_impact = Fraction(max(0, effect_count - 1), max(1, len(cases) - 1))
+            is_sensitive = index in sensitive
+            benefits = (Fraction(int(is_sensitive), 1), split, coverage, effect_impact)
+            burdens = (Fraction(str(question.burden)), Fraction(0))
+            identity = f"{group_index}:{question.id}"
+            candidate_rows.append(Candidate(identity, question.text, benefits, burdens,
+                                             (group['gap'].id, group['reviewer']),
+                                             blocked=not is_sensitive))
+            scored.append({'id': identity, 'question_id': question.id, 'gap_id': group['gap'].id,
+                           'reviewer': group['reviewer'], 'text': question.text, 'yes_no': True,
+                           'pd_sensitive': is_sensitive, 'pd_minimal_sets': minimal_sets,
+                           'math_worst_bucket': worst, 'information_gain': split,
+                           'known_answer_coverage': coverage, 'effect_impact': effect_impact,
+                           'burden': question.burden, 'inference_status': group['inference']['status'],
+                           'candidate_values': tuple((case.id, case.value, case.effect) for case in cases),
+                           'math_best_question': (questions[best_query[0]].id if best_query else None)})
+        group['pd'] = pd_result
+        group['math'] = {'best_query': best_query,
+                         'candidate_count': len(cases),
+                         'question_count': len(questions)}
+        analyses.append({'gap_id': group['gap'].id, 'reviewer': group['reviewer'],
+                         'inference': group['inference'], 'pd': pd_result,
+                         'math': group['math'], 'questions': tuple(scored)})
+    selection = select(candidate_rows) if candidate_rows else {'status': 'OPEN', 'selected': (), 'frontier': (), 'pending': (), 'worth': None}
+    selected = set(selection['selected'])
+    flattened = [row for analysis in analyses for row in analysis.get('questions', ())]
+    flattened.sort(key=lambda row: (
+        not (row['id'] in selected), not row['pd_sensitive'],
+        -row['information_gain'], -row['known_answer_coverage'],
+        row['burden'], row['text']))
+    deduplicated = []
+    seen = {}
+    for row in flattened:
+        key = (row['gap_id'], row['text'])
+        if key in seen:
+            existing = deduplicated[seen[key]]
+            existing['reviewers'] = tuple(sorted(set(existing['reviewers']) | {row['reviewer']}))
+            existing['pd_sensitive'] = existing['pd_sensitive'] or row['pd_sensitive']
+            existing['selected'] = existing['selected'] or row['id'] in selected
+        else:
+            row = dict(row)
+            row['reviewers'] = (row['reviewer'],)
+            row['selected'] = row['id'] in selected
+            seen[key] = len(deduplicated)
+            deduplicated.append(row)
+    clarifying = tuple(deduplicated[:5])
+    return {'status': 'OPEN', 'candidate_sets': tuple(analyses),
+            'question_analysis': tuple(deduplicated),
+            'clarifying_questions': clarifying, 'selection': selection}
+
+
+def recover_goal_grounded(sources, reviews, *, mt_receipt=None, configured=False):
+    """Recover the best-supported provisional goal and rank material clarifications."""
+    from Core.semantic import audit
     admission = audit(sources, reviews)
-    questions = tuple(g for g in admission['gaps'] if g.route == 'ASK')
-    question = None
-    if admission['next_action'] == 'ASK':
-        candidates = tuple(Candidate(str(i), g.question, (1, 1, 1, 1), (0, 0), (g.reason,)) for i, g in enumerate(questions))
-        selected = select(candidates)['selected']
-        if selected:
-            question = questions[int(selected[0])].question
+    missing_information = _analyze_missing_information(admission)
+    clarifying_questions = missing_information['clarifying_questions']
+    question = clarifying_questions[0]['text'] if clarifying_questions else None
+
+    provisional = None
+    blocking_review_issues = {
+        'INVALID_OR_STALE_REVIEW', 'SOURCE_REVIEW_COVERAGE_OPEN', 'INVALID_REVIEW_COLLECTIONS',
+        'MISSING_PROPOSAL', 'INVALID_CLAIM_OR_SPAN', 'NO_ACTUAL_OUTCOME',
+        'SECOND_SOURCE_REVIEW_REQUIRED', 'INTERPRETATIONS_NOT_RECONCILED',
+        'INVALID_GAP', 'INVALID_INFERENCE_COLLECTIONS', 'INVALID_OBSERVATION',
+        'INVALID_HYPOTHESIS', 'INVALID_QUESTION_PROBE',
+    }
+    if (len(admission['proposal']) == 4 and not (set(admission['issues']) & blocking_review_issues)
+            and any(role == 'OUTCOME' for role, _ in admission['claims'].values())):
+        goal_object = GoalObject(*admission['proposal'])
+        candidate = GoalCandidate('provisional', goal_object,
+            tuple(value for role, value in admission['claims'].values() if role == 'CONSTRAINT'),
+            (admission['basis'],), True, True, True)
+        formal = recover_goal((candidate,))
+        provisional = {'status': 'PROVISIONAL_RELATIVE', 'goal': goal_object,
+                       'formal_recovery': formal, 'basis': admission['basis'],
+                       'unresolved_gaps': tuple(g.id for g in admission['gaps'] if g.route != 'CONTINUE')}
+
     recovery = None
     if admission['status'] == 'READY_RELATIVE':
-        if len(admission['proposal']) != 4:
-            raise ValueError('GOAL_PROPOSAL_REQUIRES_FOUR_COORDINATES')
-        g = GoalObject(*admission['proposal'])
-        candidate = GoalCandidate('reconciled', g, tuple(v[1] for v in admission['claims'].values() if v[0] == 'CONSTRAINT'),
-                                  (admission['basis'],), True, True, True)
-        recovery = (recover_goal_configured((candidate,), mt_receipt) if configured else recover_goal((candidate,)))
-    return {'status': recovery.status if recovery else 'OPEN', 'recovery': recovery, 'admission': admission,
-            'next_action': admission['next_action'] if recovery is None or recovery.status == 'CLOSED_RELATIVE' else 'REVIEW', 'question': question}
+        if provisional is None:
+            raise ValueError('READY_GOAL_WITHOUT_PROVISIONAL_CANDIDATE')
+        candidate = GoalCandidate('reconciled', provisional['goal'],
+            tuple(value for role, value in admission['claims'].values() if role == 'CONSTRAINT'),
+            (admission['basis'],), True, True, True)
+        recovery = recover_goal_configured((candidate,), mt_receipt) if configured else recover_goal((candidate,))
+    next_action = admission['next_action'] if recovery is None else (
+        'CONTINUE' if recovery.status == 'CLOSED_RELATIVE' else 'REVIEW')
+    return {'status': recovery.status if recovery else 'OPEN', 'recovery': recovery,
+            'provisional_recovery': provisional if recovery is None else None,
+            'admission': admission, 'next_action': next_action, 'question': question,
+            'clarifying_questions': tuple(row['text'] for row in clarifying_questions),
+            'missing_information': missing_information}
 
 
 def recover_goal_task(sources, *, primary_review, independent_review, retrieve=None,
                       max_recovery_rounds=2, mt_receipt=None, configured=False):
-    """Host-bound Goal workflow; both reviews receive only the original source snapshot.
+    """Review all available context first, then recover or ask when a source gap remains.
 
-    A retrieval callback receives (sources, recoverable_gaps) and returns a new
-    source inventory. It may add sources but cannot silently remove or narrow
-    the original scope. EXHAUSTED must be an honest host retrieval observation.
-    Return ASK for the host to ask the user, never silently substitute an answer.
+    Both independent reviewers receive the same source snapshot, including explicit
+    missing-source records. A retrieval callback receives (sources, recoverable_gaps)
+    and may add or enrich sources but cannot remove or narrow an original source.
+    If no retrieval provider is bound, retrieval makes no progress, or its finite rounds end,
+    return a focused ASK action while retaining the best-supported provisional goal.
     """
     from Core.semantic import source_basis
     if (not callable(primary_review) or not callable(independent_review)
@@ -1130,21 +1324,32 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
     sources, attempts, rounds = tuple(sources), [], 0
     source_basis(sources)
     while True:
-        result = recover_goal_grounded(sources, (), mt_receipt=mt_receipt, configured=configured)
-        if result['next_action'] not in {'RECOVER', 'ASK'}:
-            reviews = (primary_review(sources), independent_review(sources))
-            result = recover_goal_grounded(sources, reviews, mt_receipt=mt_receipt, configured=configured)
-        if result['next_action'] != 'RECOVER' or retrieve is None or rounds >= max_recovery_rounds:
+        reviews = (primary_review(sources), independent_review(sources))
+        result = recover_goal_grounded(sources, reviews, mt_receipt=mt_receipt, configured=configured)
+        if result['next_action'] != 'RECOVER':
             return {**result, 'sources': sources, 'retrieval_attempts': tuple(attempts)}
-        gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
-        new_sources = tuple(retrieve(sources, gaps))
-        old_basis, new_basis = source_basis(sources), source_basis(new_sources)
-        before = {s.id: s.scope for s in sources}
-        after = {s.id: s.scope for s in new_sources}
-        if any(after.get(k) != v for k, v in before.items()):
-            raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
-        attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
-        rounds += 1
-        if old_basis == new_basis:
-            return {**result, 'sources': sources, 'retrieval_attempts': tuple(attempts)}
-        sources = new_sources
+        if retrieve is None or rounds >= max_recovery_rounds:
+            question = result['question']
+        # If a review omitted candidate alternatives, preserve a transparent
+        # source-completeness question rather than inventing missing content.
+        if question is None:
+            gap = next((g for g in result['admission']['gaps'] if g.route != 'CONTINUE'), None)
+            question = None if gap is None else (
+                'Can you provide the missing source ' + gap.source + '?'
+                if 'MISSING' in gap.reason.upper()
+                else 'Is the supplied material the complete intended scope for ' + gap.source + '?')
+        return {**result, 'next_action': 'ASK', 'question': question,
+                'sources': sources, 'retrieval_attempts': tuple(attempts)}
+    gaps = tuple(g for g in result['admission']['gaps'] if g.route == 'RECOVER')
+    new_sources = tuple(retrieve(sources, gaps))
+    old_basis, new_basis = source_basis(sources), source_basis(new_sources)
+    before = {s.id: s.scope for s in sources}
+    after = {s.id: s.scope for s in new_sources}
+    if any(after.get(key) != value for key, value in before.items()):
+        raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
+    attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
+    rounds += 1
+    if old_basis == new_basis:
+        return {**result, 'next_action': 'ASK', 'question': result['question'],
+                'sources': sources, 'retrieval_attempts': tuple(attempts)}
+    sources = new_sources
