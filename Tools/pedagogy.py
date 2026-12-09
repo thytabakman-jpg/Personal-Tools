@@ -263,8 +263,9 @@ def review_population(*, basis, scopes, observations, groups=None, extra_dimensi
         totals[freshness] += 1
         grouped[group]['units'] += 1
         grouped[group][freshness] += 1
+        covered = set(result['covered'])
         for dimension in scope:
-            state = 'covered' if dimension in result['covered'] else 'pending'
+            state = 'covered' if dimension in covered else 'pending'
             totals[state] += 1
             grouped[group][state] += 1
             dimensions[dimension][state] += 1

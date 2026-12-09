@@ -48,8 +48,9 @@ def reconcile_revisions(expected, base, revisions):
         raise ValueError('invalid coordinate inventory')
     if not revisions or any(type(r) is not str or not r.strip() for r in revisions):
         raise ValueError('invalid revision inventory')
+    key_set = set(keys)
     def check(mapping):
-        if not isinstance(mapping, Mapping) or set(mapping) - set(keys):
+        if not isinstance(mapping, Mapping) or set(mapping) - key_set:
             raise ValueError('invalid revision coordinates')
         for k, a in mapping.items():
             if (type(a) not in (Assertion, Absent) or a.coordinate != k

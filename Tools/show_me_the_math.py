@@ -439,7 +439,8 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
     # Validate and evaluate against one evidence snapshot. A caller-visible
     # mapping must not be re-read after the evaluator has started.
     observations = dict(observations)
-    if any(type(x) is not int or type(y) is not int or x not in points
+    point_set = set(points)
+    if any(type(x) is not int or type(y) is not int or x not in point_set
            for x, y in observations.items()):
         raise ValueError('observations must be exact integers within the domain')
     initial = _integers(initial_contexts, 'initial_contexts')

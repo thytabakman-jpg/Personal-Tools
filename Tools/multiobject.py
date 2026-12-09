@@ -662,13 +662,16 @@ class DeclaredReferenceProvider:
         ids=tuple(o.object_id for o in objects)
         graph={o.object_id:tuple(o.dependencies) for o in objects}
         findings=[]
+        positions = {identity: i for i, identity in enumerate(ids)}
+        postings = {}
         for source in ids:
-            for target in sorted(set(graph[source]) & set(ids)):
-                support=tuple(x for x in ids if x in (source,target))
+            for target in set(graph[source]):
+                postings.setdefault(target, []).append(source)
+            for target in sorted(set(graph[source]) & positions.keys()):
+                support=tuple(sorted({source,target}, key=positions.__getitem__))
                 findings.append(self._finding('JOINT',support,'DECLARED_REFERENCE',(source,target)))
-        targets=sorted({t for deps in graph.values() for t in deps})
-        for target in targets:
-            support=tuple(x for x in ids if target in graph[x])
+        for target in sorted(postings):
+            support=tuple(postings[target])
             if len(support)>1:
                 findings.append(self._finding('JOINT',support,'COMMON_REFERENCE_TARGET',(target,)))
         for members in cyclic_components(graph):

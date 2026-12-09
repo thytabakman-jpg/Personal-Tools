@@ -783,9 +783,9 @@ def evaluate_frontier(candidates, criteria):
     assessments = tuple(checked_assessments)
     assessment_map = {a.candidate_id: a for a in assessments}
     comparisons = []
-    for left, right in combinations(rows, 2):
-        if assessment_map[left.candidate_id].status == "ADMISSIBLE" and assessment_map[right.candidate_id].status == "ADMISSIBLE":
-            comparisons.append(compare_candidates(left, right, criteria))
+    admissible_rows = tuple(row for row in rows if assessment_map[row.candidate_id].status == "ADMISSIBLE")
+    for left, right in combinations(admissible_rows, 2):
+        comparisons.append(compare_candidates(left, right, definitions))
     dominated = set()
     uncertain_pairs = []
     compared_ids = set()
@@ -1441,14 +1441,23 @@ def plan_phases(observation, request, *, goal_verified=False, **providers):
 def dependency_phases(plan):
     """Derive parallel readiness groups from an admitted acyclic work graph."""
     pending = {p.package_id: set(p.dependencies) for p in plan.work_packages}
+    outgoing = {key: [] for key in pending}
+    for key, deps in pending.items():
+        for dep in deps:
+            if dep in outgoing:
+                outgoing[dep].append(key)
+    ready = tuple(sorted(key for key, deps in pending.items() if not deps))
     phases = []
-    while pending:
-        ready = tuple(sorted(k for k, deps in pending.items() if not deps))
-        if not ready:
-            raise ValueError("PHASE_GRAPH_NOT_ACTIONABLE")
+    while ready:
         phases.append(ready)
+        next_ready = []
         for key in ready:
             del pending[key]
-        for deps in pending.values():
-            deps.difference_update(ready)
+            for target in outgoing[key]:
+                pending[target].remove(key)
+                if not pending[target]:
+                    next_ready.append(target)
+        ready = tuple(sorted(next_ready))
+    if pending:
+        raise ValueError("PHASE_GRAPH_NOT_ACTIONABLE")
     return tuple(phases)
