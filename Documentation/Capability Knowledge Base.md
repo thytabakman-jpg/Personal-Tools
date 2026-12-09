@@ -16,6 +16,10 @@ The host owns the dispatch and receipt boundary; ICC owns its existing bounded c
 
 Information architecture: this knowledge base owns capability claims and route evidence, not task queues, tool specifications, or project content. The controller's specification owns controller semantics; project owners own canonical project artifacts; the host owns dispatch, queue and receipt transport. The default branch documentation index needs an explicit discovery link to this active branch until a reviewed integration preserves its dependencies. Keep private receipts in their authorized private store, and link to them only within the appropriate access boundary. No new competing capability registry is needed. Recheck on session, permissions, source, worker, or storage changes.
 
+## Persistent engine and semantic supervision
+
+Architecture decision (2026-12-08): allocate durable execution to a separately qualified persistent host, not to a ChatGPT conversation or scheduled prompt. ChatGPT is a bounded semantic designer, manager, supervisor, exception resolver and optional active-invocation worker. Distinguish periodic model invocation, persistent storage, persistent worker liveness and an operational queue; none establishes another. A host owns admission, exact job identities, leases/fencing, dispatch, monitoring, retries, recovery, resource/cost enforcement and receipt transport; Plan compares strategies, Project Manager identifies the declared frontier and ICC coordinates admitted calls within an invocation. Unknown semantic decisions go to an explicit review queue while independent admitted jobs continue. Record actual host/route, current availability, restart recovery, duplicate exclusion and independently admitted receipts before qualifying unattended operation. No new runtime capability, cost permission or production cutover is implied by this decision.
+
 ## 1. Purpose, authority and ownership
 
 ### Governing goal and completion contract
