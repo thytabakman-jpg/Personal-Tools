@@ -1,0 +1,19 @@
+{
+  "jobs": {
+    "native-integration": {
+      "attempts": 1,
+      "fingerprint": "5cf2a780b9c698fa5cf3a7de72c30359c8d71b0848d1fb5eabaf3a22316a2a1e",
+      "run_id": "48201811084",
+      "source_commit": "b1405fe2ac7536bd20676f602fe52424c49cd434",
+      "status": "PASS"
+    },
+    "source-architecture": {
+      "attempts": 1,
+      "fingerprint": "3e9fd489b550c3d75766721458462f85ba5715ee592a5e40dfbf3d2132aeb207",
+      "run_id": "48201811084",
+      "source_commit": "b1405fe2ac7536bd20676f602fe52424c49cd434",
+      "status": "PASS"
+    }
+  },
+  "schema": 1
+}
