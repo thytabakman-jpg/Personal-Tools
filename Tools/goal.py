@@ -1300,7 +1300,7 @@ def recover_goal_grounded(sources, reviews, *, mt_receipt=None, configured=False
     next_action = admission['next_action'] if recovery is None else (
         'CONTINUE' if recovery.status == 'CLOSED_RELATIVE' else 'REVIEW')
     return {'status': recovery.status if recovery else 'OPEN', 'recovery': recovery,
-            'provisional_recovery': provisional if recovery is None else None,
+            'provisional_recovery': provisional if recovery is None or recovery.status != 'CLOSED_RELATIVE' else None,
             'admission': admission, 'next_action': next_action, 'question': question,
             'clarifying_questions': tuple(row['text'] for row in clarifying_questions),
             'missing_information': missing_information}
