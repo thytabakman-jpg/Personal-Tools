@@ -41,7 +41,7 @@
         "Documentation/Tool Specifications/Pedagogy Specification.md": "f7b0006c3cb2913bad961190407cd3c8518faee7",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
-        "Documentation/Tool Specifications/Prose Specification.md": "c2267915f24c7fa2f34519e72d63b67299dc5cbf",
+        "Documentation/Tool Specifications/Prose Specification.md": "6c8b0863fc334be2c15ab92cfbc3e959f90dc48a",
         "Documentation/Tool Specifications/Question Specification.md": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
         "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
         "Documentation/Tool Specifications/Reconcile Specification.md": "bfd1ce187e9f53004208e302edc40baba7d0a768",
@@ -69,7 +69,7 @@
         "Tools/pedagogy.py": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
         "Tools/plan.py": "7bb701d688a08ed7cb644909a796a6d34d4eec4a",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
-        "Tools/prose.py": "be224063182cb98584df4a7f8690c2bb940db287",
+        "Tools/prose.py": "530f0e719c7939356b960429e7e34e54eb782fee",
         "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
         "Tools/raise_the_ceiling.py": "e48979c3ed510e064cc066293b8dc10940340709",
         "Tools/reconcile.py": "7055cf779fccc6eadd5719768bf6206749c795f4",
@@ -204,6 +204,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "7fbd0ee9c04505ca3071dcde975f111eeef2b25f": {
+        "after": "530f0e719c7939356b960429e7e34e54eb782fee",
+        "before": "be224063182cb98584df4a7f8690c2bb940db287",
+        "disposition": "CHANGED",
+        "key": "Tools/prose.py",
+        "kind": "source_files",
+        "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d"
+      },
       "86e862d3e0c15991685737788cd4f4e75e790767": {
         "after": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
         "before": "f234f0c88e21ddf01b0b978033771ae5c7e7b5e7",
@@ -267,6 +275,14 @@
         "key": "Tools/architect.py",
         "kind": "source_files",
         "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a"
+      },
+      "b7fdca1a1dc34f9f999fe6865c8820288209f861": {
+        "after": "6c8b0863fc334be2c15ab92cfbc3e959f90dc48a",
+        "before": "c2267915f24c7fa2f34519e72d63b67299dc5cbf",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Prose Specification.md",
+        "kind": "source_files",
+        "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d"
       },
       "b821300ab4124fe83d78f54f65f086e01af952e1": {
         "after": "8eefb846ded2627954efa891add1756f7c8297fa",
@@ -375,15 +391,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
+    "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "c803113f0910b336bffecf99697d7bf56fa955d9a7caf22d86bc477af91e48f2",
-      "run_id": "48248006220",
-      "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
+      "fingerprint": "3910ebaeabe5cead4d6504bf81ba05e685a568ee5942ffcbf15589790c6fb1a8",
+      "run_id": "48308381400",
+      "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d",
       "status": "PASS"
     },
     "project-exporter": {
@@ -402,9 +418,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "e57ecd576ee626a0beef14da82f04a38a56ba42f0cb69ece339dec86040986c2",
-      "run_id": "48248006220",
-      "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c",
+      "fingerprint": "8a89bfa934372b91314953d0e88b798ad0e61cd52435f0cb670d4b14498e7e48",
+      "run_id": "48308381400",
+      "source_commit": "0c14ea1b3de2b2bb261b4980734b128bcca1155d",
       "status": "PASS"
     }
   },
