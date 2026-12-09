@@ -1,0 +1,101 @@
+name: Persistent native execution
+on:
+  pull_request:
+    paths:
+      - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/test_portfolio_runner.py'
+      - '.github/workflows/persistent-native-execution.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Tools/**'
+      - 'Core/**'
+      - 'ICC/**'
+      - 'Tests/**'
+      - 'Documentation/**'
+      - 'Maintenance/portfolio_runner.py'
+      - 'Maintenance/test_portfolio_runner.py'
+      - '.github/workflows/persistent-native-execution.yml'
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' && github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest Maintenance.test_portfolio_runner -v
+      - name: Execute actual native tools and verify restart deduplication
+        shell: bash
+        run: |
+          set -euo pipefail
+          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
+          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state" | tee "$RUNNER_TEMP/resume.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["executed"] == []' "$RUNNER_TEMP/resume.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-execution-validation
+          path: ${{ runner.temp }}/portfolio-state/
+  run:
+    if: github.event_name != 'pull_request' && github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency:
+      group: personal-tools-native-execution-state
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest Maintenance.test_portfolio_runner -v
+      - name: Recover persistent queue state
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/portfolio-state"
+          existing="$(git ls-remote --heads origin refs/heads/execution-state)"
+          if [[ -n "$existing" ]]; then
+            git fetch --no-tags origin refs/heads/execution-state
+            git worktree add --detach "$state" FETCH_HEAD
+            test -f "$state/state.json"
+          else
+            git worktree add --detach "$state" HEAD
+            git -C "$state" switch --orphan execution-state
+          fi
+      - name: Execute changed and retryable jobs
+        id: execute
+        shell: bash
+        run: |
+          set +e
+          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Persist receipts without modifying source main
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/portfolio-state"
+          test -f "$state/state.json"
+          git -C "$state" add -- state.json
+          for f in source-architecture.json native-integration.json; do
+            if [[ -f "$state/$f" ]]; then git -C "$state" add -- "$f"; fi
+          done
+          if ! git -C "$state" diff --cached --quiet; then
+            git -C "$state" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Persist bounded native execution receipts"
+            git -C "$state" push origin HEAD:refs/heads/execution-state
+          fi
+      - name: Surface failed or exhausted work
+        shell: bash
+        run: test "${{ steps.execute.outputs.exit_code }}" = 0

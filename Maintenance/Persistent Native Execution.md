@@ -1,0 +1,36 @@
+# Persistent native execution
+
+Host-side execution adapter, not a new reasoning tool or portfolio goal authority.
+The initial two bounded jobs are read-only static architecture inventory (actual
+Architect implementation) and the existing cross-tool integration suite (actual
+Goal, Architect, Multi-Object, Show Me the Math, Consolidate, Repair, Root Cause,
+Integrity and Raise the Ceiling calls on admitted evidence). The two jobs run
+independently in parallel, have four-minute subprocess limits, and never change
+source. Findings are candidates for review; a successful run is not general
+semantic qualification or authorization for autonomous edits.
+
+The public Personal-Tools GitHub Actions workflow uses standard hosted Linux
+runners only, with PR validation, source-change admission and an hourly scheduled
+reconciliation on main. The private or forked repository guards disable these
+jobs. No private source, user data, credentials or arbitrary commands are inputs.
+The separate execution-state branch stores durable per-job source fingerprint,
+commit, attempt, run identity and detailed receipt. Successful unchanged jobs
+are skipped. Failed jobs retry once on the same input, then remain explicitly
+blocked until inputs change. A non-fast-forward state push fails rather than
+overwriting another writer. Workflow concurrency is local to this state branch,
+not a cross-project or computer-wide gate. Source main is never modified by
+the scheduler. GitHub Actions schedules can be delayed or missed; a later tick
+reconciles changed and retryable work, not missed-time assumptions.
+
+Local use on an authorized checkout:
+```sh
+python -m unittest Maintenance.test_portfolio_runner -v
+python Maintenance/portfolio_runner.py --state-dir /path/to/persistent/state
+```
+Windows Task Scheduler can invoke the same command with an absolute Python
+path and a private local state directory; unattended Windows scheduling and
+cross-repository/private dispatch are separate, unqualified deployment steps.
+Do not use a public runner for private data. The adapter does not generate
+semantic candidates, access Trello/Library, submit private workflows, or replace
+ChatGPT for unprovided judgments. Extend the fixed job registry only with
+tested, authorized workload adapters. Keep goal authority in existing records.
