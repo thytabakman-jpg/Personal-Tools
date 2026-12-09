@@ -594,3 +594,8 @@ The following immutable source revisions preserve the original mathematics, hist
 - Abate et al. (2018), [Counterexample Guided Inductive Synthesis Modulo Theories](https://www.repository.cam.ac.uk/items/e0f2aa2a-af2b-4b9b-9429-6ff0a99a3559): theory-assisted synthesis as a future alternative, not a dependency.
 - [Introduction to Theoretical Computer Science: Universality and uncomputability](https://introtcs.org/public/lec_08_uncomputability.html): halting and Rice's theorem; supports the explicit limitation in §6.3.
 - [Personal-Tools specification v2](https://github.com/thytabakman-jpg/Personal-Tools/blob/1f74667dc37b3dc4749264886f27bf3c9e013709/Documentation/Show%20Me%20The%20Math%20Specification%20v2.md): prior consolidated specification.
+
+
+## Finite semantic hypothesis filtering
+
+`infer_finite(candidates, observations, predict, identity=...)` filters a finite candidate language against explicit observations. `predict(candidate, observation_id)` returns a predicted string or `None` when the candidate does not determine that observation. The result retains surviving candidates, eliminated candidates with counterexamples, and unresolved predictions. `UNIQUE_RELATIVE` requires exactly one surviving candidate, at least one observation, and a prediction for every supplied observation. It is not proof that the candidate is true or that the declared candidate language is exhaustive. Empty evidence, unresolved predictions, or multiple survivors remain OPEN; no survivors returns EXHAUSTED.
