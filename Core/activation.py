@@ -56,7 +56,7 @@ def verify_release(root, *, expected_commit=None, expected_manifest_sha256=None)
             raise ValueError('RELEASE_FILE_DIGEST_MISMATCH:' + name)
     # No undeclared executable modules, caches, or symlinked package directories.
     actual_python = set()
-    for folder in ('Core', 'Tools', 'ICC', 'Tests'):
+    for folder in ('Core', 'Tools', 'ICC', 'Tests', 'Benchmarks'):
         for p in (root / folder).rglob('*'):
             if p.is_symlink() or p.suffix in ('.pyc', '.pyo', '.so', '.pyd'):
                 raise ValueError('UNADMITTED_EXECUTABLE_OR_LINK:' + str(p.relative_to(root)))
