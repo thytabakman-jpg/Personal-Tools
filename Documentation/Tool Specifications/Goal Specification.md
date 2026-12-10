@@ -6,7 +6,7 @@
 
 **Example:** A request to inspect a draft may aim to establish readiness, rather than simply read a file. Separate desired outcomes from instruments.
 
-**Native starting points:** `Tools.goal.recover_goal`, `Tools.goal.recover_goal_frame`, `Tools.goal.recover_goal_task`.
+**Native starting points:** `Tools.goal.goal_capability_guide`, `Tools.goal.recover_goal`, `Tools.goal.recover_goal_frame`, `Tools.goal.recover_goal_task`.
 
 **Inputs:** Grounded candidate goals or frame evidence, including authority and unresolved alternatives.
 
@@ -1784,3 +1784,61 @@ Native Architect audit_handoffs returned RESOLVED_IN_DECLARATIONS for Goal/host/
 Reviews may add source-grounded `Observation`, `Hypothesis` and `QuestionProbe` records. Each hypothesis identifies the missing-information gap, candidate value, effect on the governing goal, supporting spans, and predictions for admitted observations. Each question records predicted YES/NO/UNKNOWN answers over the candidate set and an explicit user-burden value. These are candidate models, not assertions that the missing material has been observed.
 
 Goal uses `Tools.show_me_the_math.infer_finite` to eliminate candidate explanations inconsistent with admitted observations. It uses PD to find minimal question-coordinate sets that distinguish different goal effects, `minimax_query` to choose the most informative yes/no split, and `Tools.question.select` to rank sensitivity, information gain, answer coverage and user burden. If the host has not supplied a candidate model, Goal falls back to a transparent source-availability or source-completeness question. No missing content is fabricated, and uniqueness remains relative to the declared candidate language and evidence.
+
+
+## 17. AI-facing execution guide
+
+### 17.1 Selection
+
+The native goal_capability_guide function exposes six job-relative lenses: recover, distinguish, decompose, disambiguate, preserve and formalize. It returns all six or one selected lens. The guide is descriptive, not an invocation gate. The six lenses are not a mandatory sequence; select the smallest relevant subset.
+
+### 17.2 Select the operation by the material need
+
+| Need | Starting operation | Input and expected result | Boundary |
+|---|---|---|---|
+| Recover intent from conversation or sources | recover_goal_task | Source inventory and two source-only review callbacks; returns recovery, provisional result, gaps or a focused question | Host owns semantic extraction and candidate generation |
+| Admit completed source reviews | recover_goal_grounded | Sources and two Review records; returns source-bound admission and relative recovery | Reviewer labels do not prove genuine independence |
+| Recover one typed goal | recover_goal | Admissible GoalCandidate records; returns one goal or OPEN/CONFLICT | Coverage is relative to the supplied candidate frame |
+| Use the configured boundary | recover_goal_configured | Typed candidates and valid MT preflight receipt | Do not substitute an informal receipt |
+| Recover multiple independent roots | recover_goal_frame | GoalSlots, slot-attributed candidates and optional spine/relationship records | Do not merge independent roots or infer a focal goal from order |
+| Assess prerequisites | assess_goal_dependencies | Typed dependency inventory and coverage basis | Readiness is not action authorization or proof of achievement |
+| Check parent coverage | audit_parent_coverage | Required dimensions, retained dimensions, child coverage and routes | Coverage is not sufficiency |
+| Check progress | audit_goal_progress | Frozen/current GoalObjects, outcomes, constraints, intermediates and witnessed IDs | Intermediate activity is not outcome completion |
+| Detect goal changes | audit_goal_change | Before/after GoalObjects and authority references | Structural identity does not prove semantic equivalence |
+| Trace work to outcomes | audit_goal_trace | Outcome IDs, work IDs and evidence-linked pairs | A link does not prove contribution or necessity |
+| Classify outcome evidence | audit_goal_evidence | Outcome IDs and basis-bound PASS/FAIL witnesses | Stale evidence cannot close the current basis |
+| Review goal-pair conflicts | audit_goal_portfolio | Goal IDs and one relation per unordered pair | Pairwise review does not prove joint feasibility |
+
+Use to_multiobject_frozen_objects only when declared GoalFrame relation objects need the Multi-Object interface. It is not a prerequisite for ordinary recovery.
+
+### 17.3 Six functional lenses
+
+1. **Recover.** Identify bearer, target, interpretation/scope and satisfaction relation. Include expected but unavailable sources as missing source records. Mark FULL versus EXCERPT honestly. Review the same snapshot from two distinct source-only perspectives. Attempt available retrieval before asking; use finite rounds and return ASK when retrieval cannot progress.
+2. **Distinguish.** Separate outcome from method, mechanism, constraint, invariant, evidence, optimization objective, deliverable and control obligation. Type each material clause before recovering a composite. A method can itself be a capability target when the user intends to develop that method.
+3. **Decompose.** Use GoalFrame for independently governed root questions and spine nodes for evidenced subordinate goals. Keep shared methods, resources and constraints as separately typed objects unless they have their own intended outcome. Preserve multiple focal goals when a scalar projection is not justified.
+4. **Disambiguate.** Preserve alternative interpretations. Bind observations and predictions to exact spans. Use finite candidate elimination, PD sensitivity, minimax query selection and Question ranking where the supplied model supports them. Ask only when an answer can materially change the goal or a protected condition.
+5. **Preserve.** Freeze the governing basis and constraints. Reassess after material changes to goal, scope, authority, route or evidence. Use change, trace, evidence and portfolio audits for their distinct jobs. Keep intermediate work separate from outcome witnesses.
+6. **Formalize.** Return G=<X,T,I,Sigma> with constraints separate, plus applicable scope, authority, evidence, dependencies, reopening conditions and unresolved coordinates. Pass the contract to Plan for route selection or Verify for independent outcome assessment without transferring those jobs to Goal.
+
+### 17.4 Worked examples and transfer practice
+
+| Lens | Scenario | Correct distinction | Self-check |
+|---|---|---|---|
+| Recover | “Read my draft and tell me whether it is ready.” | The result is a readiness judgment; reading is an instrument. | Did the recovery identify what ready means and the evidence needed? |
+| Distinguish | “Create a report in Python by Friday.” | The report is the likely deliverable, Python is a method, and Friday is a constraint. | Can the method change without changing the goal? |
+| Decompose | “Prepare two independent research papers using one shared method.” | Recover two roots if each has its own success condition; the shared method is supporting work. | Are root questions and parent edges separately evidenced? |
+| Disambiguate | “Make the Goal tool better.” | Native capability, AI discoverability and measured AI performance are different possible targets. | Would the clarification change the work? |
+| Preserve | “Audit the release” changes to “deploy the release.” | Deployment changes the target; changing implementation language may only change the method. | Is the target change authorized, and what must reopen? |
+| Formalize | “Make Goal more reliable for AI use.” | Identify the tool, intended capability, task scope and independently assessable success relation. | Can a downstream tool act without guessing scope or evidence? |
+
+These examples are practice material, not proof that a model has mastered the operations. Each exercise needs a source-backed answer and review against its self-check.
+
+### 17.5 AI-use evaluation
+
+Evaluate each lens on representative tasks with a frozen source basis and host-reviewed reference set. Record required sources, selected operation, recovered goal, typed distinctions, retained alternatives, exact supporting spans, question burden and any separate outcome witness. Review fidelity, inference, scope, uncertainty and provenance independently.
+
+Native regression tests establish bounded implementation behaviour. They do not establish reliable AI extraction from arbitrary conversation, exhaustive candidate discovery or actual goal achievement. Use review_ai_research or an equivalent source-bound evaluation record for real AI-use trials. Keep untested lenses OPEN.
+
+### 17.6 Optional collaboration and boundaries
+
+Goal owns semantic recovery and its typed result. The host supplies sources and semantic review. Architect reviews organization, Plan selects routes, Pedagogy reviews instructional design, and Verify independently assesses outcome evidence. ICC may coordinate a consequential composition when useful. These are optional collaborators, not a fixed chain or universal prerequisite. Goal does not choose a plan, authorize mutation or certify actual achievement.
