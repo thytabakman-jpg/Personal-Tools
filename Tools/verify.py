@@ -176,3 +176,40 @@ def verify_grounded(goal_result, artifacts, witnesses, *, sources, producer):
     if goal_result['status'] != 'CLOSED_RELATIVE':
         result['status'] = 'OPEN'
     return result
+
+
+def review_selection_trial(*, basis, candidates, reference_complete=False):
+    """Describe an independently reviewed finite selection trial, not a bias verdict.
+
+    Each candidate ID denotes one canonical capability or package. Relevance and
+    material contribution are tri-state independent review claims; None is open.
+    Receipt identifies actual execution; a no-tool path can be a candidate.
+    """
+    from fractions import Fraction
+    def text(x): return type(x) is str and bool(x.strip())
+    if not text(basis) or type(reference_complete) is not bool or not isinstance(candidates, dict) or not candidates:
+        raise ValueError('INVALID_SELECTION_TRIAL')
+    relevant, surfaced, executed, material, unknown_relevance, unknown_contribution = set(), set(), set(), set(), set(), set()
+    for key, row in candidates.items():
+        if not text(key) or not isinstance(row, dict) or set(row) != {'surfaced','selected','receipt','relevant','contribution','review'}:
+            raise ValueError('INVALID_CANDIDATE_RECORD')
+        s, chosen, receipt, rel, gain, review = (row[k] for k in ('surfaced','selected','receipt','relevant','contribution','review'))
+        if (type(s) is not bool or type(chosen) is not bool or (chosen and not s)
+                or (receipt is not None and (not text(receipt) or not chosen))
+                or any(v is not None and type(v) is not bool for v in (rel,gain))
+                or (gain is not None and receipt is None) or not text(review)):
+            raise ValueError('INVALID_SELECTION_EVIDENCE')
+        if s: surfaced.add(key)
+        if receipt is not None: executed.add(key)
+        if rel is True: relevant.add(key)
+        if rel is None: unknown_relevance.add(key)
+        if gain is True: material.add(key)
+        if receipt is not None and gain is None: unknown_contribution.add(key)
+    recall = Fraction(len(relevant & surfaced), len(relevant)) if relevant and reference_complete and not unknown_relevance else None
+    precision = Fraction(len(material), len(executed)) if executed and not unknown_contribution else None
+    return {'basis': basis, 'opportunity_recall': recall, 'execution_precision': precision,
+            'known_relevant': tuple(sorted(relevant)), 'missed_known_relevant': tuple(sorted(relevant - surfaced)),
+            'relevant_not_executed': tuple(sorted(relevant - executed)), 'unknown_relevance': tuple(sorted(unknown_relevance)),
+            'unknown_contribution': tuple(sorted(unknown_contribution)), 'executed': tuple(sorted(executed)),
+            'material_contributors': tuple(sorted(material)), 'not_selected': tuple(sorted(k for k,v in candidates.items() if not v['selected'])),
+            'limitation': 'Declared reference set and reviewed receipts only; no proof of causal contribution, exhaustive discovery or unjustified bias.'}
