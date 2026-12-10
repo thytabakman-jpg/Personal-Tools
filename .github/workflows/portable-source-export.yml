@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'Benchmarks/**'
       - 'Core/**'
       - 'Tools/**'
       - 'ICC/**'
@@ -11,6 +12,7 @@ on:
       - 'Documentation/Visual Output Specification v1.0.md'
       - 'Documentation/Population Opportunity Extensions.md'
       - 'Documentation/Goal Applications v1.md'
+      - 'Documentation/Goal AI Evaluation Protocol v1.md'
       - 'Documentation/Root Cause Applications v1.md'
       - 'Documentation/Tool Collaboration Strategies v1.md'
       - 'Documentation/Tool Collaboration and Optimization v1.md'
@@ -47,7 +49,7 @@ jobs:
           root = pathlib.Path('runtime-export')
           root.mkdir()
           commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-          paths = subprocess.check_output(['git','ls-files','-z','Core','Tools','ICC','Tests']).decode().split('\0')
+          paths = subprocess.check_output(['git','ls-files','-z','Benchmarks','Core','Tools','ICC','Tests']).decode().split('\0')
           hashes = {}
           for path in paths:
               if not path.endswith('.py'):
@@ -59,7 +61,7 @@ jobs:
               hashes[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
           support = {}
           specs = [p for p in subprocess.check_output(['git','ls-files','-z','Documentation/Tool Specifications']).decode().split('\0') if p.endswith(' Specification.md')]
-          for path in specs + ['ICC/ICC Specification.md', 'Documentation/Visual Output Specification v1.0.md', 'Documentation/Population Opportunity Extensions.md', 'Documentation/Goal Applications v1.md', 'Documentation/Root Cause Applications v1.md', 'Documentation/Tool Collaboration Strategies v1.md', 'Documentation/Tool Collaboration and Optimization v1.md', 'Documentation/Tool Collaboration and Optimization v2.md', 'Documentation/Tool Continuity.md', 'Documentation/PD Portable Restoration v1.md', 'README GitHub Integration.md']:
+          for path in specs + ['ICC/ICC Specification.md', 'Documentation/Visual Output Specification v1.0.md', 'Documentation/Population Opportunity Extensions.md', 'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md', 'Documentation/Root Cause Applications v1.md', 'Documentation/Tool Collaboration Strategies v1.md', 'Documentation/Tool Collaboration and Optimization v1.md', 'Documentation/Tool Collaboration and Optimization v2.md', 'Documentation/Tool Continuity.md', 'Documentation/PD Portable Restoration v1.md', 'README GitHub Integration.md']:
               data = subprocess.check_output(['git','show',f'{commit}:{path}'])
               dest = root / path
               dest.parent.mkdir(parents=True,exist_ok=True)
