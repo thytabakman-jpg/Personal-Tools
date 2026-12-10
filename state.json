@@ -21,7 +21,7 @@
         "PLAN-KB-AUTOMATIC-RETRIEVAL": "207040ae93229b277b23fa9175daf159b73934c8",
         "PLAN-KB-HOST-SNAPSHOT-CONSUMPTION": "32d27f39b21a92e8c5cf5e8a45eab3fdea171132"
       },
-      "document_blob": "0a9a6a58bd676bc7b7d9024099e68cb8aeee4a05",
+      "document_blob": "8cf36164e19932dd0789844c79dd05a0f5beb7b2",
       "source_files": {
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
@@ -315,6 +315,14 @@
         "key": "Tools/verify.py",
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
+      },
+      "4ae992dc60ffb2751e8544bf4c4ad68edaae3f28": {
+        "after": "8cf36164e19932dd0789844c79dd05a0f5beb7b2",
+        "before": "0a9a6a58bd676bc7b7d9024099e68cb8aeee4a05",
+        "disposition": "CHANGED",
+        "key": "Documentation/Capability Knowledge Base.md",
+        "kind": "document",
+        "source_commit": "2464f4033728a5d3291ad683852a9ed2f1d80002"
       },
       "4c9439bae82f47c5dcad995b2402e4f7c5ffd59d": {
         "after": "33559fde8970f98a677397844d0c42287d84e33d",
@@ -935,7 +943,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "3eda2c1358d84fd6840e5313c21ead9949afef9f",
+    "source_commit": "2464f4033728a5d3291ad683852a9ed2f1d80002",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -962,9 +970,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "15f3e75461cd77fc5db55fc51df73c6d4dc3e66e7c8beb9ba875652643cfd6b6",
-      "run_id": "48493232077",
-      "source_commit": "3eda2c1358d84fd6840e5313c21ead9949afef9f",
+      "fingerprint": "7c7167594a87dbed366be5d5b7f256b29b64a8c1581ba0786d5244af2a04f45e",
+      "run_id": "48493353687",
+      "source_commit": "2464f4033728a5d3291ad683852a9ed2f1d80002",
       "status": "PASS"
     }
   },
