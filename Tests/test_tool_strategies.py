@@ -4,7 +4,7 @@ from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 from Core.collaboration import Application, CollaborationSession, SupportRequest
-from Core.strategies import STRATEGIES, Opportunity, opportunities, strategy_application
+from Core.strategies import STRATEGIES, Opportunity, opportunities, strategy_application, opportunity_census
 from ICC.icc import run_full, Action, Delta
 from Tests.test_full_collaboration import native_operations, BASIS
 from Tools import (consolidate, integrity, knowledge_web_explorer as web, local_ai,
@@ -98,7 +98,7 @@ class StrategyTests(unittest.TestCase):
     def test_needs_and_availability_filter_and_novel_hint(self):
         a=(('g','Goal','1','g'),('m','Show Me the Math','1','m'))
         self.assertEqual([h.family for h in opportunities('Architect',['complexity','purpose'],a)],['Show Me the Math','Goal'])
-        self.assertEqual([h.family for h in opportunities('Architect',['complexity','purpose'],a,used_families=('Show Me the Math',))],['Goal','Show Me the Math'])
+        self.assertEqual([h.family for h in opportunities('Architect',['complexity','purpose'],a,used_families=('Show Me the Math',))],['Show Me the Math','Goal'])
         self.assertEqual(opportunities('Architect',['failure'],a),())
         h=Opportunity('novel','Goal','recover_goal_frame','new use')
         self.assertEqual(opportunities('Architect',['novel'],a,additional=(h,)),(h,))
@@ -123,3 +123,24 @@ class StrategyTests(unittest.TestCase):
         s=CollaborationSession((p,Application('g','Goal','1','g',lambda s:1),Application('m','Show Me the Math','1','m',lambda s:1)))
         r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
         self.assertEqual(r.status,'ERROR');self.assertIn('UNADMITTED_STRATEGY_BINDING',r.error)
+
+    def test_catalogue_census_and_need_priority(self):
+        a=(('g','Goal','1','g'),('m','Show Me the Math','1','m'),('pd','PD','1','pd'),('pda','pd','1','alias'))
+        r=opportunity_census('Architect',['complexity','purpose','new'],a,used_families=('Show Me the Math',))
+        self.assertEqual(r['families']['pd']['status'],'OPEN_NO_MATCHING_HINT')
+        self.assertEqual(r['families']['pd']['applications'],['pd','pda'])
+        self.assertEqual(r['unmatched_needs'],('new',))
+        self.assertEqual(opportunities('Architect',['complexity','purpose'],a,used_families=('Show Me the Math',))[0].family,'Show Me the Math')
+
+    def test_dynamic_catalogue_review_can_discover_unlisted_family(self):
+        p=Application('p','Architect','1','p',lambda s:1)
+        def review_catalogue(census,result,receipts):
+            self.assertEqual(census['families']['pd']['status'],'OPEN_NO_MATCHING_HINT')
+            return (Opportunity('distinction','PD','run_pd','compare cases'),)
+        p=strategy_application(p,identify_needs=lambda x,rs:('distinction',) if not rs else (),
+            bind=lambda h,*a:SupportRequest('pd',BASIS,h.contribution,{}),integrate=lambda x,rs:tuple(r.result for r in rs),
+            review_support=lambda o,r:True,review_catalogue=review_catalogue)
+        s=CollaborationSession((p,Application('pd','PD','1','pd',lambda s:'witness')))
+        r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
+        self.assertEqual((r.status,r.result),('OPEN',('witness',)))
+        self.assertEqual(len(s.receipts()),2)
