@@ -30,7 +30,7 @@
         "Documentation/Tool Specifications/Architect Specification.md": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
-        "Documentation/Tool Specifications/Goal Specification.md": "de7d04ce742460039033b8a5d2a52e0c56e9c5d2",
+        "Documentation/Tool Specifications/Goal Specification.md": "92de3c7dd42dee36dd03e723c1e2b8bdfbffa8af",
         "Documentation/Tool Specifications/Integrity Specification.md": "33559fde8970f98a677397844d0c42287d84e33d",
         "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "e024061265b1c9946f8724e2a448c7d32e200582",
         "Documentation/Tool Specifications/Local AI Specification.md": "e1d678d25fe2bf6928b41367a92f5a4f99735cdd",
@@ -58,7 +58,7 @@
         "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "84699ea10b3cdef90a19eebfe1189f3df7985b4f",
-        "Tools/goal.py": "849810b00bbd6035f01c2c77a9ce7c6b26ab296a",
+        "Tools/goal.py": "5074b93a5c081e5df12f05b3a43c064d05d22f49",
         "Tools/integrity.py": "6905a6fc3761c8ca991de18a90084e294217afc3",
         "Tools/knowledge_web_explorer.py": "e6bfe66b9fb8fb976b126561260491a560612b1e",
         "Tools/local_ai.py": "18b7c0c6e117fa8639a29badc105fb62283fe2be",
@@ -147,6 +147,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "17d11e8700676b8edc6e13f3a40410e99c7048ae": {
+        "after": "5074b93a5c081e5df12f05b3a43c064d05d22f49",
+        "before": "849810b00bbd6035f01c2c77a9ce7c6b26ab296a",
+        "disposition": "CHANGED",
+        "key": "Tools/goal.py",
+        "kind": "source_files",
+        "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf"
       },
       "18b730ac0ae34d1e4105871915948848a3b7a512": {
         "after": "be070b9e3b42b7b5c6348369aca8143bdeac2f73",
@@ -612,6 +620,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "95d99ab9993b6b64069078296a7cea7817165980": {
+        "after": "92de3c7dd42dee36dd03e723c1e2b8bdfbffa8af",
+        "before": "de7d04ce742460039033b8a5d2a52e0c56e9c5d2",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Goal Specification.md",
+        "kind": "source_files",
+        "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf"
+      },
       "97f1189884db6407d43d94eb6d51f9bf8c6ee4e9": {
         "after": "48831ea3bcd813294261de2e00d69ee882a3ef03",
         "before": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
@@ -1039,15 +1055,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "0848e03f0f7915260a1629b801fb0022686a01b7",
+    "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "21e96c8183eb3b85e36059f5cb0952183a6a6ee3fc78a3953444632858e00f59",
-      "run_id": "48582535996",
-      "source_commit": "0848e03f0f7915260a1629b801fb0022686a01b7",
+      "fingerprint": "0f7d1e08a988048f87b7cc1d2d6dc7a151f5ffd5a9796099dec12fb017973f3f",
+      "run_id": "48633353556",
+      "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1066,9 +1082,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "b0ae7288436d12d01b99a061ec91beeeebd442185cdc918d183f99efc1ef01b4",
-      "run_id": "48582535996",
-      "source_commit": "0848e03f0f7915260a1629b801fb0022686a01b7",
+      "fingerprint": "60375d4252b785902e1e906bc4f576b33e1794de75c726702da041abfdb919a8",
+      "run_id": "48633353556",
+      "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
       "status": "PASS"
     }
   },
