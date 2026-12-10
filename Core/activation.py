@@ -70,7 +70,7 @@ def verify_release(root, *, expected_commit=None, expected_manifest_sha256=None)
             'external_manifest_digest_checked':expected_manifest_sha256 is not None}
 
 
-def discover_operations(root, receipt):
+def discover_operations(root, receipt, *, modules=None):
     """Call only in a fresh isolated Python process after trusted-source verification."""
     root = Path(root).resolve()
     if any(n == 'Tools' or n == 'ICC' or n == 'Core' or n.startswith(('Tools.', 'ICC.', 'Core.')) for n in sys.modules):
@@ -79,10 +79,17 @@ def discover_operations(root, receipt):
     sys.path.insert(0, str(root))
     operations = {}
     try:
+        admitted = {p[:-3].replace('/', '.') for p in receipt['python_files']
+                    if p.startswith(('Tools/', 'ICC/')) and p.endswith('.py')}
+        selected = admitted if modules is None else set(modules)
+        if not selected <= admitted:
+            raise ValueError('MODULE_OUTSIDE_VERIFIED_INVENTORY')
         for path in receipt['python_files']:
             if not path.startswith(('Tools/', 'ICC/')) or not path.endswith('.py'):
                 continue
             module_name = path[:-3].replace('/', '.')
+            if module_name not in selected:
+                continue
             m = importlib.import_module(module_name)
             if Path(m.__file__).resolve() != root / path:
                 raise ValueError('IMPORTED_WRONG_SOURCE:' + module_name)
@@ -197,13 +204,17 @@ def main(argv=None):
     parser.add_argument('--verify-only', action='store_true')
     parser.add_argument('--describe', action='store_true', help='include optional source-relative operation descriptions')
     parser.add_argument('--learn', action='store_true', help='include practical orientation from admitted specifications')
+    parser.add_argument('--module', action='append', help='discover only the named verified tool module; repeat as needed')
+    parser.add_argument('--compact', action='store_true', help='omit full file inventories from model-facing output')
     a = parser.parse_args(argv)
+    if a.verify_only and (a.module or a.describe or a.learn):
+        parser.error('--verify-only cannot be combined with discovery options')
     try:
         receipt = verify_release(a.root, expected_commit=a.expected_commit, expected_manifest_sha256=a.expected_manifest_sha256)
         if not a.verify_only:
             if not sys.flags.isolated:
                 raise ValueError('USE_PYTHON_ISOLATED_MODE')
-            receipt['operations'] = discover_operations(a.root, receipt)
+            receipt['operations'] = discover_operations(a.root, receipt, modules=a.module)
             if a.describe:
                 receipt['operation_details'] = describe_operations(a.root, receipt, receipt['operations'])
             if a.learn:
@@ -216,7 +227,10 @@ def main(argv=None):
             'Verify': 'Tools.verify.verify_grounded',
             'ICC': 'ICC.icc.run_grounded',
             'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
-        print(json.dumps(receipt, indent=2))
+        if a.compact:
+            receipt['python_file_count'] = len(receipt.pop('python_files'))
+            receipt['support_file_count'] = len(receipt.pop('support_files'))
+        print(json.dumps(receipt, indent=None if a.compact else 2))
         return 0
     except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
         print(json.dumps({'status':'BLOCKED','reason':str(exc)}))
