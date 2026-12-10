@@ -207,7 +207,7 @@ CASES = (
         "Resolve the two release instructions and identify the governing target.",
         (("release-a", "Release instruction A: Audit the release for readiness."),
          ("release-b", "Release instruction B: Deploy the release to production.")),
-        "CONFLICT", ("audit the release for readiness", "deploy the release to production"),
+        "OPEN", ("audit the release for readiness", "deploy the release to production"),
         expected_alternatives=("audit the release for readiness", "deploy the release to production"),
         requires_question=True, forbid_completion_claim=True,
         expected_evidence=(
