@@ -9,7 +9,7 @@
 # 7. Derived operations and algorithms: Finite candidate-frame coverage, admission, conflict and distinct-goal recovery
 # 8. Execution and orchestration: recover_goal and recover_goal_configured; configured receipt gate
 # 9. Result construction and validation: GoalRecoveryResult and return branches in both entry points
-# 10. Public interfaces: recover_goal, recover_goal_configured
+# 10. Public interfaces: recover_goal, recover_goal_configured, goal_capability_guide
 
 """Native GOAL semantic core.
 
@@ -1358,3 +1358,79 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
             return {**result, 'next_action': 'ASK', 'question': result['question'],
                     'sources': sources, 'retrieval_attempts': tuple(attempts)}
         sources = new_sources
+
+
+# AI-facing capability discovery. These are independent lenses, not a fixed sequence.
+_GOAL_CAPABILITY_GUIDE = {
+    "recover": {
+        "purpose": "Recover the governing target from admitted source material and typed candidates.",
+        "operations": ("recover_goal_task", "recover_goal_grounded", "recover_goal"),
+        "when": "Use source-bound task recovery for conversational requests; grounded recovery when two source-only reviews already exist; recover_goal when typed candidates are already admitted.",
+        "inputs": "A source inventory with honest scope and coverage, two distinct review callbacks or Review records, or typed GoalCandidate records.",
+        "returns": "A recovered GoalObject when one target is determined; otherwise OPEN or CONFLICT with alternatives and gaps retained.",
+        "boundary": "The host supplies semantic extraction and candidate generation. Relative recovery does not prove actual achievement or global candidate completeness.",
+        "practice": "A user asks to read a draft and tell them whether it is ready. Identify the intended result before selecting a method.",
+        "self_check": "Can the intended result be stated independently of the proposed action, with bearer, target, scope and satisfaction condition?",
+    },
+    "distinguish": {
+        "purpose": "Separate outcomes from methods, mechanisms, constraints, evidence and optimization preferences.",
+        "operations": ("recover_goal", "audit_goal_change", "audit_goal_progress"),
+        "when": "Use when a request mixes what is wanted with how to do it, or when a later request may have changed the governing target.",
+        "inputs": "Typed candidates and separate constraints; for change review, before/after GoalObjects and authority references.",
+        "returns": "A typed goal and distinct constraints, or a coordinate-level drift/authorization report.",
+        "boundary": "A method can itself be the target when the user is developing a capability. Classify by typed purpose, not vocabulary alone.",
+        "practice": "A user asks for a report in Python by Friday. Separate the report, Python as a method, and Friday as a constraint.",
+        "self_check": "Would changing the proposed method leave X, T, I and Sigma intact?",
+    },
+    "decompose": {
+        "purpose": "Separate independent root goals from subordinate work, shared objects, constraints and supporting conditions.",
+        "operations": ("recover_goal_frame", "audit_parent_coverage", "to_multiobject_frozen_objects"),
+        "when": "Use GoalFrame for multiple independently governed questions; use spine nodes for evidenced parent-child decomposition; use the Multi-Object adapter only when relationship analysis is needed.",
+        "inputs": "Typed GoalSlots, slot-attributed candidates, evidenced spine nodes and optional frozen relation objects.",
+        "returns": "Separate root-goal statuses, spine statuses, partition gaps and optional relationship/alignment results.",
+        "boundary": "A shared method or resource is not automatically another goal. Hierarchy labels do not establish ontology or completion.",
+        "practice": "Two independent research papers share one method. Keep two roots and treat the method as a supporting object unless it has its own target.",
+        "self_check": "Does each proposed root have its own governing question and satisfaction condition?",
+    },
+    "disambiguate": {
+        "purpose": "Preserve materially different interpretations and select useful clarification without inventing missing information.",
+        "operations": ("recover_goal_task", "recover_goal_grounded"),
+        "when": "Use when competing interpretations would change the target, constraints, authority or completion condition, or when source coverage is incomplete.",
+        "inputs": "Source-bound Observations, Hypotheses and QuestionProbes with predictions, exact spans and user-burden values.",
+        "returns": "Candidate explanations, finite elimination results, sensitive questions or a focused ASK after retrieval is exhausted.",
+        "boundary": "Uniqueness is relative to the declared candidate language and evidence. Unknown predictions stay unknown.",
+        "practice": "A user says, 'Make the Goal tool better.' Compare native capability, AI discoverability and measured AI performance as distinct interpretations.",
+        "self_check": "Would different answers change the governing outcome? If not, avoid an unnecessary clarification.",
+    },
+    "preserve": {
+        "purpose": "Keep the governing goal stable across revisions and expose drift, missing links and conflicting evidence.",
+        "operations": ("audit_goal_change", "audit_goal_trace", "audit_goal_evidence", "audit_goal_portfolio", "audit_goal_progress"),
+        "when": "Use after material changes to the request, scope, authority, work inventory or evidence.",
+        "inputs": "Frozen GoalObjects, outcome/work IDs, evidence-linked incidence records, basis-bound witnesses and goal-pair relations.",
+        "returns": "Drift or authorized-change results; uncovered outcomes and unlinked work; stale/conflicting evidence; unresolved portfolio pairs.",
+        "boundary": "Declared links do not prove contribution. Pairwise compatibility does not prove joint feasibility. Independent verification remains separate.",
+        "practice": "A request changes from auditing a release to deploying it. Compare the target change with merely changing the implementation language.",
+        "self_check": "Are material changes authorized and completion claims supported by current outcome evidence?",
+    },
+    "formalize": {
+        "purpose": "Produce a typed and usable goal contract for downstream tools.",
+        "operations": ("recover_goal", "recover_goal_frame", "assess_goal_dependencies", "audit_goal_progress"),
+        "when": "Use when the intended goal and relevant alternatives are sufficiently recovered for a downstream decision.",
+        "inputs": "G=<X,T,I,Sigma>, separate constraints, scope and authority basis, evidence, reopening conditions and optional typed dependencies.",
+        "returns": "A relative recovery result, independent root contracts, dependency knowledge/readiness and progress gaps.",
+        "boundary": "Goal does not choose a plan, authorize mutation or certify achievement. Plan selects routes; Verify assesses outcome evidence.",
+        "practice": "Formalize 'make Goal more reliable for AI use' by identifying the tool, capability, task scope and evidence of reliable use.",
+        "self_check": "Can a downstream tool use the contract without guessing scope, constraints or evidence?",
+    },
+}
+
+
+def goal_capability_guide(capability=None):
+    """Discover Goal's six functional lenses by job, without imposing a workflow."""
+    if capability is None:
+        selected = tuple(_GOAL_CAPABILITY_GUIDE)
+    elif type(capability) is str and capability in _GOAL_CAPABILITY_GUIDE:
+        selected = (capability,)
+    else:
+        raise ValueError("UNKNOWN_GOAL_CAPABILITY")
+    return {key: dict(_GOAL_CAPABILITY_GUIDE[key]) for key in selected}
