@@ -20,6 +20,8 @@ An AI may propose alternative hypotheses, identify the target distinction, recon
 
 A probe is a proposed observation coordinate, not necessarily an available experiment or independent historical witness. Correlated failures, probabilistic inference, adaptive experiments, uncertain predictions, source authentication, unbounded model spaces and native theorem transfer require separate analysis. Do not count copies of one source as independently fault-bounded observations. A failure is relative to the declared candidate set and probes, not a proof of general impossibility. Compare against prior work before claiming novelty; semantic discovery and the actual source-grounded prediction table are supplied by the host.
 
+The optional cross-tool composition `ICC.icc.run_research_discovery` combines these probe results with exact inference, higher-order relations, source ownership and a same-basis improvement comparison. See [AI Research Discovery v1](../AI%20Research%20Discovery%20v1.md).
+
 ## Start here
 
 **Pedagogy helps you choose, explain, improve and evaluate an instructional experience.** It does not automatically teach a learner, generate an SVG, or certify that learning has occurred. Its native functions give the host mathematical and evidence-relative reports; the host supplies the interpretation, candidate designs and actual teaching.
