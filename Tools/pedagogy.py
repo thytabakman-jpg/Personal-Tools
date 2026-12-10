@@ -1093,7 +1093,8 @@ def review_ai_research(*, basis, tasks, trials=()):
         relevant = ids(trial.get('relevant_evidence'))
         if not relevant <= retrieved:
             raise ValueError('AI_RELEVANCE_OUTSIDE_RETRIEVAL')
-        if (retrieved & expected[key]) - relevant:
+        current = trial['basis'] == basis
+        if current and (retrieved & expected[key]) - relevant:
             raise ValueError('AI_REQUIRED_EVIDENCE_MARKED_IRRELEVANT')
         verdicts = trial.get('verdicts')
         dimensions = ('fidelity', 'inference', 'scope', 'uncertainty', 'provenance')
@@ -1106,17 +1107,16 @@ def review_ai_research(*, basis, tasks, trials=()):
         token_basis = trial.get('token_basis')
         if tokens is not None and not _nonblank(token_basis):
             raise ValueError('AI_TOKEN_BASIS_REQUIRED')
-        current = trial['basis'] == basis
-        missing = expected[key] - retrieved
+        missing = expected[key] - retrieved if current else None
         row = {d: verdicts.get(d, 'open') for d in dimensions}
         status = ('STALE' if not current else 'NOT_MET_REPORTED'
                   if missing or 'not_met' in row.values() else 'OPEN'
                   if 'open' in row.values() else 'MET_REPORTED')
         reports[key].append({'id': trial['id'], 'system': trial['system'],
             'source': trial['source'], 'basis': trial['basis'], 'status': status,
-            'required_recall': len(expected[key] & retrieved) / len(expected[key]),
+            'required_recall': len(expected[key] & retrieved) / len(expected[key]) if current else None,
             'retrieval_precision': len(relevant) / len(retrieved) if retrieved else None,
-            'missing_evidence': tuple(sorted(missing)), 'verdicts': row,
+            'missing_evidence': tuple(sorted(missing)) if current else None, 'verdicts': row,
             'context_tokens': tokens, 'token_basis': token_basis})
     return {'basis': basis, 'tasks': {key: {'objective': tasks[key]['objective'],
         'required_evidence': tuple(sorted(expected[key])), 'trials': tuple(reports[key]),

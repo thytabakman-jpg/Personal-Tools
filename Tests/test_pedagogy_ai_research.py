@@ -40,7 +40,10 @@ class AIResearchTests(unittest.TestCase):
         self.assertEqual(self.run_trial(verdicts={})['status'], 'OPEN')
 
     def test_stale_trial_not_current(self):
-        self.assertEqual(self.run_trial(basis='old')['status'], 'STALE')
+        r = self.run_trial(basis='old', relevant_evidence=['proof#claim'])
+        self.assertEqual(r['status'], 'STALE')
+        self.assertIsNone(r['required_recall'])
+        self.assertIsNone(r['missing_evidence'])
 
     def test_invalid_evidence_and_token_basis(self):
         for change in ({'relevant_evidence': ['not-retrieved']},
