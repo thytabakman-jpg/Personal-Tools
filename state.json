@@ -38,7 +38,7 @@
         "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
         "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
         "Documentation/Tool Specifications/PD Specification.md": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
-        "Documentation/Tool Specifications/Pedagogy Specification.md": "b6689b12374fd712b62661cacc83ef89d1d16409",
+        "Documentation/Tool Specifications/Pedagogy Specification.md": "7be7293bae6409b20ac2c6b32fd88764a8ebada6",
         "Documentation/Tool Specifications/Plan Specification.md": "8bebbb66b7db23f9fbae93dd8b22c60dbcb3988c",
         "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
         "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
@@ -171,6 +171,14 @@
         "key": "Documentation/Capability Knowledge Base.md",
         "kind": "document",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "395afe29b444b68ea68938c761dd33b7fd7f1fa2": {
+        "after": "7be7293bae6409b20ac2c6b32fd88764a8ebada6",
+        "before": "b6689b12374fd712b62661cacc83ef89d1d16409",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
+        "kind": "source_files",
+        "source_commit": "45889868ea0efd8fa97c8eb65ca9cb917a62222b"
       },
       "4416d0f54436591277dca6b580960606c349f9e5": {
         "after": "995023846b080eb7edd4de23c246663a383e23e3",
@@ -607,15 +615,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "bec96164ba07c56749836fcc88741b8db0a636e3",
+    "source_commit": "45889868ea0efd8fa97c8eb65ca9cb917a62222b",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "0d45a372d47fda5f0b76239e63b3cfe0fa77ea27032db36db66f1f05489e8228",
-      "run_id": "48483640304",
-      "source_commit": "bec96164ba07c56749836fcc88741b8db0a636e3",
+      "fingerprint": "641f103c10ca6ecc9eb8041be26ff5fb12144461b43c140d827b83c7632f72b3",
+      "run_id": "48483890131",
+      "source_commit": "45889868ea0efd8fa97c8eb65ca9cb917a62222b",
       "status": "PASS"
     },
     "project-exporter": {
@@ -634,9 +642,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "c8dc6ba839da2825dc2d4f6954d87eab830c3d4d4adeee6a7d4abefd82aec9df",
-      "run_id": "48483640304",
-      "source_commit": "bec96164ba07c56749836fcc88741b8db0a636e3",
+      "fingerprint": "ba8ba429862a10de6c3f308d22363fcb2f0e8bc8b00c70f7cb433d477b68e725",
+      "run_id": "48483890131",
+      "source_commit": "45889868ea0efd8fa97c8eb65ca9cb917a62222b",
       "status": "PASS"
     }
   },
