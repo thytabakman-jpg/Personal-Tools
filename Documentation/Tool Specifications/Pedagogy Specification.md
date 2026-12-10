@@ -137,7 +137,7 @@ Inspect actual markup and render separately. Native source inspection can identi
 
 ### Review and comparison repairs
 
-Explicit-mode advisory concerns remain visible even when a selected protection fails or is open. Outcome input validation inspects the complete supplied vector before returning missing-outcome status, so ordering cannot conceal invalid entries. Legacy strict-mode behaviour and the 106-dimension inventory remain intact. Use [extension tests](../../Tests/test_pedagogy_extensions.py) for the new native surfaces and targeted regression fixtures. Tests of declared or synthetic inputs do not establish learner outcomes.
+Explicit-mode advisory concerns remain visible even when a selected protection fails or is open. Outcome input validation inspects the complete supplied vector before returning missing-outcome status, so ordering cannot conceal invalid entries. Legacy strict-mode behaviour and the 106-dimension inventory remain intact. Use [extension tests](../../Tests/test_pedagogy_extensions.py) for the new native surfaces and targeted regression fixtures. Tests of declared or synthetic inputs do not establish learner outcomes. The optional package collaboration regression exercises the native Architect static relationship audit, Pedagogy numerical checks and Raise the Ceiling callable-inventory comparison under a scoped three-tool ICC run. This is not full semantic collaboration or empirical qualification. The first published v1.5 commit bec96164ba07c56749836fcc88741b8db0a636e3 passed 615 tests in public portable source export run 48483640349; the collaboration regression is an additional test after that baseline.
 
 ### Remaining ceiling
 

@@ -129,5 +129,68 @@ class PedagogyExtensionTests(unittest.TestCase):
         self.assertEqual(tuple(x['intersection_area'] for x in r['pair_intersections']),(100,None,0))
 
 
+    def test_native_collaboration_on_current_package(self):
+        """Exercise actual native tools on the declared package, not empirical learning."""
+        from pathlib import Path
+        from Tools.architect import static_source_relationships
+        from Tools.raise_the_ceiling import ComparisonBasis, run_raise_the_ceiling
+        from ICC.icc import Capability, Action, Delta, run
+
+        root = Path(__file__).resolve().parents[1]
+        spec = 'Documentation/Tool Specifications/Pedagogy Specification.md'
+        linked = ('Tools/pedagogy.py', 'Tests/test_pedagogy.py',
+                  'Tests/test_pedagogy_package.py', 'Tests/test_pedagogy_extensions.py',
+                  'Documentation/Visual Output Specification v1.0.md')
+        sources = {name:(root/name).read_text(encoding='utf-8') for name in (spec,*linked)}
+
+        def architecture():
+            report = static_source_relationships(sources)
+            targets = {r['target'] for r in report['references'] if r['source'] == spec}
+            return {'resolved':tuple(sorted(targets)), 'ok':set(linked) <= targets}
+
+        def pedagogy():
+            gradient = p.sample_gradient_contrast(((0,(1,1,1),1),(.4,(0,0,0),1),(1,(1,1,1),1)),
+                                                   (0,0,0),(1,1,1),samples=3)
+            layout = p.review_svg_layout(basis='fixture',viewport=(0,0,100,100),
+                                         boxes={'label':(90,0,20,10)})
+            return {'gradient_minimum':gradient['minimum_sample'],
+                    'overflow':layout['outside_viewport'],
+                    'ok':not gradient['all_samples_pass'] and layout['outside_viewport']['label'][2]==10}
+
+        def ceiling():
+            groups = (('review_learning_object','representation_candidates'),
+                      ('oklch_candidate','composite_srgb','review_palette_roles',
+                       'review_palette_collection','sample_gradient_contrast'),
+                      ('inspect_svg','review_svg_layout'))
+            old = ('review_dimensions','regular_hues','offset_hues','contrast_ratio',
+                   'compare_design','recommend_design','srgb_to_oklab','srgb_to_oklch',
+                   'perceptual_distance','contrast_assessment','palette_report','review_population')
+            frame = ComparisonBasis('optional capability surfaces','actual callable inventory',
+                                    'learning colour SVG','Pedagogy package','v1.5 extensions',
+                                    'existing API and atlas')
+            result = run_raise_the_ceiling(frame=frame,baseline=(2,3,1),
+                protections=('atlas','old_api'),continuation_admission={'current':True},
+                candidates=({'id':'current','frame':frame,
+                             'objectives':tuple(sum(callable(getattr(p,n,None)) for n in names) for names in groups),
+                             'protection':{'atlas':len(p.DIMENSIONS)==106,
+                                           'old_api':all(callable(getattr(p,n,None)) for n in old)}},))
+            return {'ok':result['status']=='GAIN' and result['frontier']==('current',),
+                    'comparison':result}
+
+        registry = (Capability('Architect','native','package links',architecture),
+                    Capability('Pedagogy','native','numerical fixture',pedagogy),
+                    Capability('Raise the Ceiling','native','capability comparison',ceiling))
+        def consume(state, receipt):
+            return Delta(proved=((receipt.name,'checked native output'),)) if receipt.outcome['ok'] else Delta()
+        result = run('Pedagogy v1.5 declared package collaboration',
+                     tuple(c.name for c in registry),
+                     discover=lambda state:registry,
+                     propose=lambda state,caps,receipts:tuple(Action(n,{}) for n in state.remaining),
+                     consume=consume,verify=lambda state,receipts:len(receipts)==3 and all(r.outcome['ok'] for r in receipts),
+                     min_distinct_tools=3,max_calls=3,scope_reason='three-tool targeted package regression')
+        self.assertEqual(result.status,'COMPLETE_RELATIVE')
+        self.assertEqual(len(result.successful_tools),3)
+
+
 if __name__ == '__main__':
     unittest.main()
