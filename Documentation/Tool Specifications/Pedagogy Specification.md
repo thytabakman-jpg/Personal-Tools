@@ -99,3 +99,13 @@ Use `recommend_design(gates, observations, protections=())` for flexible guidanc
 ## Optional population-level review
 
 `review_population` composes existing dimension review over declared units, groups and current evidence. Missing and stale observations remain open. No new mandatory protections or semantic certification.
+
+## Optional preference-informed learning-object transfer review
+
+When a learner explicitly values a particular explanatory artifact or interaction, recover the **educational function** and relevant evidence rather than treating a preferred medium as a universal learning style. Use learner-approved exemplars, concise reasons, scope and revision; avoid copying unrelated personal material or raw conversation history. A positive preference is not evidence of retention, semantic correctness, or permission to modify content.
+
+When reusing an explanation, visual, exercise or correction across a collection, preserve stable learning-object identity and the governing instructional objective. Existing content indexes can generate candidate targets; topical proximity does not establish applicability. Review each target's actual concept, role, prerequisite knowledge, assessment visibility, representation fit and exceptions. Keep an approved reusable object in the existing canonical content store and reference it where licensed; do not silently multiply or rewrite original assessments. Content mutation, approval and publication remain external responsibilities.
+
+This application uses existing native `review_dimensions` and `review_population`, with optional job-relative `extra_dimensions`: `instructional.preference_evidence`, `instructional.reusable_object`, `instructional.transfer_scope`, and `instructional.approval_boundary`. Pair these with relevant existing dimensions such as instructional fidelity, representation, transfer, accessibility, semantic identity and retention. For a declared population, bind observations to the actual revision and group by target role (e.g. original item, variant, transfer case). Missing or stale witnesses remain OPEN; mark inapplicability with reasons, not by dropping the target. Distinguish candidate recall, local rendering, reviewed applicability and demonstrated learner outcomes. The atlas remains flexible; no universal new checklist or mandatory tool chain is introduced.
+
+The existing runtime already supports these optional dimensions without changing Python or creating a separate Pedagogy implementation. This is an additive application contract; it is not independent semantic or empirical qualification.
