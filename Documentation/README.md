@@ -1,5 +1,11 @@
 # Tool documentation
 
+## ICC selection-bias repair and portable refresh
+
+Current runtime: Personal Tools v1.48.zip, source commit [4500aaed](https://github.com/thytabakman-jpg/Personal-Tools/commit/4500aaed254648a5a5a59ddfe028814b138c7edb). The six changed source/test/specification files matched the locally tested blobs. The clean rebuilt package and independently retrieved Library copy both passed 675/675 regression tests and verification of all 135 declared files. Archive SHA-256: `5d9fb482ebf95f0bceaddfc8404d0fe1cbbb2ff54355dac9ccd261dd4aef7c74`.
+
+The [ICC selection specification](../ICC/ICC%20Specification.md#evidence-relative-tool-selection-and-bias-review) and [collaboration guidance](Tool%20Collaboration%20Strategies%20v1.md#selection-bias-review) distinguish catalogue exposure from observed selection, admit task-specific guidance for unlisted registered families, and record exact proposal comparisons. The finite PD replay found that stated need order, rather than prior-use status, controls the cross-need fixture after repair. The refreshed source exercised native PD outside the catalogue and the comparative controller path. A bounded audit used the Core opportunity census alongside native PD, Root Cause and Pedagogy; this is not proof of independent semantic judgment or a full ten-primary ICC campaign. Real task comparisons, historical selection logs, autonomous host adoption and fresh-chat qualification remain OPEN. No new runner workflow was explicitly dispatched for this repair.
+
 ## AI research discovery
 
 [AI Research Discovery v1](AI%20Research%20Discovery%20v1.md) describes the optional scoped composition of Pedagogy, Show Me The Math, Multi-Object, Architect, Raise the Ceiling and ICC.
