@@ -1,6 +1,6 @@
 # Pedagogy Specification
 
-Version: 1.8 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.9 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
 
 ## AI research audience
 
@@ -11,6 +11,14 @@ Use stable source/section identities, typed dependency routes, scoped claim stat
 `review_ai_research(basis=..., tasks=..., trials=...)` reports task-local required evidence recall, host-judged retrieval precision, missing sources, five reasoning verdicts (fidelity, inference, scope, uncertainty, provenance), and optional measured context tokens with a tokenizer/counting basis. Trial IDs are unique; stale trials remain visible but do not count as current evidence or receive a recall estimate against a different revision's required evidence set. Missing verdicts remain OPEN. A complete retrieval can still fail reasoning. Required source sets and relevant-source labels are host judgments; unknown relevant sources are not automatically discovered. Compare token costs only on comparable systems, tasks and counting bases; use the existing outcome-vector comparison rather than inventing a scalar. No task benchmark or repository-wide certificate follows from a navigation audit.
 
 Example: test whether an agent can reconstruct a theorem from its owning proof and retain its scope guard, then test an adversarial near-match from an archive. Record actual retrieved sections and independent verdicts. Without a trial, no AI performance claim is supported.
+
+### Research discovery: discriminating observations and countermodels
+
+An AI may propose alternative hypotheses, identify the target distinction, reconstruct their predicted observations, seek a countermodel and determine which new observations could resolve the question. These are optional operations; research ownership, source admission and scientific proof remain outside the discovery aid. Reuse current Multi-Object, Architect and Show Me The Math routes when they contribute a distinct operation.
+
+`review_discriminating_probes(models=..., probes=..., erasures=0, errors=0)` evaluates finite complete prediction tables (up to 64 models and 16 probes). A model ID maps to its target label; a probe ID maps to an integer nonnegative cost and a complete model-to-observation map. Only pairs with different target labels require separation. For arbitrary coordinate errors e and identified erasures s, exact target discrimination in the stipulated model is possible iff every cross-target pair differs at least 2e+s+1 times. If distance is at most 2e+s, erase up to s differing positions and divide the remainder into two groups of at most e; their corrupted observation sets intersect. Conversely, a common observation would imply distance at most 2e+s. The function enumerates probe subsets, minimizes declared total cost then count, and returns all tied optima or obstructing pairs. Those priorities are local to this optional optimization, not universal research preferences.
+
+A probe is a proposed observation coordinate, not necessarily an available experiment or independent historical witness. Correlated failures, probabilistic inference, adaptive experiments, uncertain predictions, source authentication, unbounded model spaces and native theorem transfer require separate analysis. Do not count copies of one source as independently fault-bounded observations. A failure is relative to the declared candidate set and probes, not a proof of general impossibility. Compare against prior work before claiming novelty; semantic discovery and the actual source-grounded prediction table are supplied by the host.
 
 ## Start here
 
@@ -139,6 +147,8 @@ Independent ordinary Python functions accept explicit host evidence. The AI host
 Goal owns governing-target recovery; Architect structural judgment; Prose reader-facing prose constraints; Raise the Ceiling general improvement comparison; Repair evidenced correction; Multi-Object joint relations; PD/PDAudit result distinctions and coverage on admitted domains (deferred release); Show Me the Math mathematical structure; Verify independent evidence evaluation; ICC optional orchestration. Pedagogy owns domain-specific instructional/communication/design fitness, not their general jobs. No required runtime imports beyond the standard library; no Core or ICC changes. User or another valid provider may supply any required evidence.
 
 ## 10. Implementation correspondence
+
+`review_discriminating_probes` — exact bounded target-discrimination and probe-set optimization; see Research discovery above.
 
 `review_ai_research` — optional AI-first, revision-bound retrieval and reasoning review; see AI research audience above.
 
