@@ -26,7 +26,7 @@
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
-        ".github/workflows/portable-source-export.yml": "1d825391f9e099ec67c434c682d5db5a5a293d46",
+        ".github/workflows/portable-source-export.yml": "5993e3bb6796ddbf23ce847317b87b7b9155aedc",
         "Documentation/Tool Specifications/Architect Specification.md": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -443,6 +443,14 @@
         "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
         "kind": "source_files",
         "source_commit": "1398276edd3546d947b88588ceba6f6434ba8c17"
+      },
+      "6b3ab7024e0b118e38d4134f7224f989b898a251": {
+        "after": "5993e3bb6796ddbf23ce847317b87b7b9155aedc",
+        "before": "1d825391f9e099ec67c434c682d5db5a5a293d46",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/portable-source-export.yml",
+        "kind": "source_files",
+        "source_commit": "51d616d0e28a2be9859b44f82109683dcc13847e"
       },
       "6e8b38726b289ee857083205aad6e3cd0cdc6200": {
         "after": "f50d9dfe0e7e58bc07f9ca3c33796761fde83a89",
@@ -1063,15 +1071,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de",
+    "source_commit": "51d616d0e28a2be9859b44f82109683dcc13847e",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "0f7d1e08a988048f87b7cc1d2d6dc7a151f5ffd5a9796099dec12fb017973f3f",
-      "run_id": "48633353556",
-      "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
+      "fingerprint": "d538edfe640808574f4f8b557a8076dcd02f2ad54182940262ee55cf14ba83c2",
+      "run_id": "48641914843",
+      "source_commit": "51d616d0e28a2be9859b44f82109683dcc13847e",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1090,9 +1098,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "733c54494b4291c132b7db4b91f2c4ef9f4c1511cebf2d04ce6f750b1184dfaa",
-      "run_id": "48640127910",
-      "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de",
+      "fingerprint": "56f278bcaa4f959ae59a87d8c22bdbdf518d392ce3c7e36fc7f49f697bc8192b",
+      "run_id": "48641914843",
+      "source_commit": "51d616d0e28a2be9859b44f82109683dcc13847e",
       "status": "PASS"
     }
   },
