@@ -1,6 +1,16 @@
 # Pedagogy Specification
 
-Version: 1.7 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.8 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+
+## AI research audience
+
+Pedagogy distinguishes human learning, AI retrieval and reasoning, and joint human–AI research. For AI-first repositories, select task-specific objectives and protect canonical ownership, provenance, exact scope, uncertainty and argument validity. The 106 visual/instructional dimensions remain available, not compulsory. Do not optimize visual polish for an agent that reads text, or conflate navigation edges with logical entailment.
+
+Use stable source/section identities, typed dependency routes, scoped claim status, reproducible derivations, context-efficient retrieval and explicit counterexamples where useful. A derived index routes to an owner; it does not replace it. Retain frozen evidence and avoid duplicate authority. Test alternative representations on the same revision, task, system and evaluation protocol before declaring improvement.
+
+`review_ai_research(basis=..., tasks=..., trials=...)` reports task-local required evidence recall, host-judged retrieval precision, missing sources, five reasoning verdicts (fidelity, inference, scope, uncertainty, provenance), and optional measured context tokens with a tokenizer/counting basis. Trial IDs are unique; stale trials remain visible but do not count as current evidence. Missing verdicts remain OPEN. A complete retrieval can still fail reasoning. Required source sets and relevant-source labels are host judgments; unknown relevant sources are not automatically discovered. Compare token costs only on comparable systems, tasks and counting bases; use the existing outcome-vector comparison rather than inventing a scalar. No task benchmark or repository-wide certificate follows from a navigation audit.
+
+Example: test whether an agent can reconstruct a theorem from its owning proof and retain its scope guard, then test an adversarial near-match from an archive. Record actual retrieved sections and independent verdicts. Without a trial, no AI performance claim is supported.
 
 ## Start here
 
@@ -129,6 +139,8 @@ Independent ordinary Python functions accept explicit host evidence. The AI host
 Goal owns governing-target recovery; Architect structural judgment; Prose reader-facing prose constraints; Raise the Ceiling general improvement comparison; Repair evidenced correction; Multi-Object joint relations; PD/PDAudit result distinctions and coverage on admitted domains (deferred release); Show Me the Math mathematical structure; Verify independent evidence evaluation; ICC optional orchestration. Pedagogy owns domain-specific instructional/communication/design fitness, not their general jobs. No required runtime imports beyond the standard library; no Core or ICC changes. User or another valid provider may supply any required evidence.
 
 ## 10. Implementation correspondence
+
+`review_ai_research` — optional AI-first, revision-bound retrieval and reasoning review; see AI research audience above.
 
 [Native module](../../Tools/pedagogy.py): ATLAS/DIMENSIONS/GATES define the initial declared inventory and protection names; review_population composes dimension coverage on declared units, evidence bases and optional groups; review_dimensions accounts for a selected inventory with optional additional dimension IDs and reports outside-scope dimensions; regular_hues and offset_hues normalize rotations before generating angular candidates; contrast_ratio evaluates opaque precomposited sRGB; contrast_assessment applies the selected WCAG pairwise thresholds; srgb_to_oklab and srgb_to_oklch expose Cartesian and cylindrical perceptual coordinates; perceptual_distance and palette_report compute OKLab pairwise separation, OKLCH coordinates and optional background contrast. recommend_design is the preferred advisory interface; compare_design retains legacy strict behaviour when no protection selection is passed. Explicit protection selection is optional; exact rational deltas determine outcome comparisons, with exact_changes preserving the mathematical result. Semantic quality of evidence, alternative generation, actual render inspection, aesthetic/communication inference, learner validation and independent witness validation remain host responsibilities or OPEN.
 

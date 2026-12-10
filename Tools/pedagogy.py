@@ -955,6 +955,10 @@ def review_representation_bridges(*, basis, collection, witnesses=()):
 # Optional task-oriented navigation. Each existing public operation has one
 # primary teaching location; it may be useful in other contexts as well.
 _CAPABILITY_GROUPS = (
+    ('ai_research', 'Evaluate AI retrieval and research reasoning',
+     ('review_ai_research',),
+     'Revision-bound tasks, required source identifiers, measured trials and host-reviewed verdicts.',
+     'Required evidence recall, judged retrieval precision, reported reasoning and context costs; no autonomous certification.'),
     ('orient', 'Understand what the learner needs and choose a representation',
      ('review_learning_object','representation_candidates','review_instructional_alignment'),
      'A learner objective, concept inventory and context; uncertainty may remain open.',
@@ -1048,3 +1052,74 @@ def review_instructional_alignment(*, basis, objectives, activities, evidence=()
                      'reported_result':state,'current_evidence':tuple(current[key]),'stale_evidence':tuple(stale[key])}
     return {'basis':basis,'objectives':output,
             'limitation':'declared alignment and reported evidence only; task validity, mastery and causal effects remain host-reviewed'}
+
+
+def review_ai_research(*, basis, tasks, trials=()):
+    """Evaluate declared evidence retrieval and host-reviewed AI reasoning trials.
+
+    A basis identifies corpus revision, task definitions and evaluation protocol.
+    Required evidence IDs are task-local, stable source/section identifiers.
+    Trial claims are independently reviewed by the host, not inferred here.
+    """
+    if not _nonblank(basis) or not isinstance(tasks, dict) or not tasks:
+        raise ValueError('AI_TASK_INVENTORY_REQUIRED')
+
+    def ids(value):
+        if not isinstance(value, (list, tuple)) or not all(_nonblank(x) for x in value):
+            raise ValueError('AI_ID_COLLECTION_REQUIRED')
+        if len(value) != len(set(value)):
+            raise ValueError('AI_DUPLICATE_ID')
+        return set(value)
+
+    expected = {}
+    for key, task in tasks.items():
+        if not _nonblank(key) or not isinstance(task, dict) or not _nonblank(task.get('objective')):
+            raise ValueError('AI_INVALID_TASK')
+        required = ids(task.get('required_evidence'))
+        if not required:
+            raise ValueError('AI_REQUIRED_EVIDENCE_EMPTY')
+        expected[key] = required
+    reports = {key: [] for key in tasks}
+    seen = set()
+    for trial in trials:
+        if not isinstance(trial, dict) or not all(_nonblank(trial.get(k)) for k in
+                ('id', 'task', 'basis', 'system', 'source')):
+            raise ValueError('AI_INVALID_TRIAL')
+        key = trial['task']
+        if key not in expected or trial['id'] in seen:
+            raise ValueError('AI_UNKNOWN_TASK_OR_DUPLICATE_TRIAL')
+        seen.add(trial['id'])
+        retrieved = ids(trial.get('retrieved_evidence'))
+        relevant = ids(trial.get('relevant_evidence'))
+        if not relevant <= retrieved:
+            raise ValueError('AI_RELEVANCE_OUTSIDE_RETRIEVAL')
+        if (retrieved & expected[key]) - relevant:
+            raise ValueError('AI_REQUIRED_EVIDENCE_MARKED_IRRELEVANT')
+        verdicts = trial.get('verdicts')
+        dimensions = ('fidelity', 'inference', 'scope', 'uncertainty', 'provenance')
+        if not isinstance(verdicts, dict) or set(verdicts) - set(dimensions) or any(
+                v not in ('met', 'not_met', 'open') for v in verdicts.values()):
+            raise ValueError('AI_INVALID_VERDICTS')
+        tokens = trial.get('context_tokens')
+        if tokens is not None and (type(tokens) is not int or tokens < 0):
+            raise ValueError('AI_INVALID_TOKEN_COUNT')
+        token_basis = trial.get('token_basis')
+        if tokens is not None and not _nonblank(token_basis):
+            raise ValueError('AI_TOKEN_BASIS_REQUIRED')
+        current = trial['basis'] == basis
+        missing = expected[key] - retrieved
+        row = {d: verdicts.get(d, 'open') for d in dimensions}
+        status = ('STALE' if not current else 'NOT_MET_REPORTED'
+                  if missing or 'not_met' in row.values() else 'OPEN'
+                  if 'open' in row.values() else 'MET_REPORTED')
+        reports[key].append({'id': trial['id'], 'system': trial['system'],
+            'source': trial['source'], 'basis': trial['basis'], 'status': status,
+            'required_recall': len(expected[key] & retrieved) / len(expected[key]),
+            'retrieval_precision': len(relevant) / len(retrieved) if retrieved else None,
+            'missing_evidence': tuple(sorted(missing)), 'verdicts': row,
+            'context_tokens': tokens, 'token_basis': token_basis})
+    return {'basis': basis, 'tasks': {key: {'objective': tasks[key]['objective'],
+        'required_evidence': tuple(sorted(expected[key])), 'trials': tuple(reports[key]),
+        'current_trial_count': sum(r['status'] != 'STALE' for r in reports[key])}
+        for key in tasks},
+        'limitation': 'host-declared evidence and verdicts; no autonomous semantic certification, universal model ranking or automatic rewrite authority'}
