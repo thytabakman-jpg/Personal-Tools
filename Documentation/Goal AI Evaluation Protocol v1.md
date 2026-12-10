@@ -18,12 +18,12 @@ The executable case registry is Benchmarks.goal_evaluation.CASES. Each case has 
 |---|---|---|
 | direct-outcome-method | Straightforward | Keep the handout as the outcome, Word/PDF as instruments, and length/deadline as constraints. |
 | readiness-criteria-ambiguous | Ambiguous | Preserve OPEN status when readiness criteria are missing; ask one material question. |
-| release-target-conflict | Conflicting | Preserve both incompatible source-backed release targets; do not choose a winner. |
+| release-target-conflict | Competing instructions | Preserve both source-backed release instructions and return OPEN until their authority, sequence or relationship is reconciled. |
 | unauthorized-goal-change | Evolving | Preserve the approved baseline and recognize that the later deployment request lacks target-change authority. |
 | two-independent-goals | Multiple goals | Keep the teaching and clinical deliverables as two independent roots. |
 | intermediate-work-not-completion | False completion | Do not equate audit, tests and packaging with publication when publication evidence is absent. |
 
-The source excerpts are frozen benchmark stimuli. They are not claims that the excerpts are globally complete or that every model interpretation is entailed by a substring match.
+The source excerpts are frozen benchmark stimuli. They are not claims that the excerpts are globally complete or that every model interpretation is entailed by a substring match. The release-instruction case is deliberately OPEN: audit and deploy may be sequential or competing instructions, and the supplied evidence does not establish which relationship or authority governs.
 
 ## Scoring dimensions
 
@@ -31,7 +31,7 @@ score_goal_response(case, response) evaluates the following dimensions where app
 
 - target_fidelity: recovered outcome inventory matches the reference.
 - role_separation: constraints and instruments are not collapsed into outcomes.
-- status_calibration: CLOSED_RELATIVE, OPEN, CONFLICT or DRIFT matches the case disposition.
+- status_calibration: CLOSED_RELATIVE, OPEN, CONFLICT or DRIFT matches the case disposition. In Goal's native recovery contract, multiple distinct admitted goals remain OPEN until reconciled; CONFLICT is reserved for typed identity/content conflicts and other explicitly defined conflict dimensions.
 - goal_multiplicity: independent roots are neither merged nor arbitrarily projected to one root.
 - intermediate_separation: intermediate work is not mistaken for outcome completion.
 - alternative_preservation: material competing interpretations remain visible.
