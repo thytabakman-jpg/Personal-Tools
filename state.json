@@ -26,33 +26,33 @@
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
-        ".github/workflows/portable-source-export.yml": "593c8a1213007115fa37617beb62e86ea614901c",
-        "Documentation/Tool Specifications/Architect Specification.md": "8e6f0430860c18457ce8cdb20544729ead9a0610",
-        "Documentation/Tool Specifications/Consolidate Specification.md": "ab87b9c2f370fd062f2a668444123d677d196f07",
-        "Documentation/Tool Specifications/Currentness Specification.md": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
-        "Documentation/Tool Specifications/Goal Specification.md": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
-        "Documentation/Tool Specifications/Integrity Specification.md": "9e63b80cb053512a77c81c1440715666dd036f13",
-        "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "d24226a4edab7637f01867f7fbe559a3ea69d749",
-        "Documentation/Tool Specifications/Local AI Specification.md": "29dabe62591b1afe3426d270963641108935c41b",
-        "Documentation/Tool Specifications/Multi-Object Specification.md": "5ff647360e752b4938764757d68f461cec22060f",
-        "Documentation/Tool Specifications/Name Specification.md": "ab541a307feb5b437235e15ad048422de216b08c",
-        "Documentation/Tool Specifications/Observe Specification.md": "107da0971b634b7c5185fbc373725e008a3d9601",
-        "Documentation/Tool Specifications/PD Specification.md": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
+        ".github/workflows/portable-source-export.yml": "8c077088d6fa99a5ee0075c34fad792d5d2b3772",
+        "Documentation/Tool Specifications/Architect Specification.md": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
+        "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
+        "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
+        "Documentation/Tool Specifications/Goal Specification.md": "fa2e27f0ca4c0ab7bddf024db7b8653bfa37fdb6",
+        "Documentation/Tool Specifications/Integrity Specification.md": "33559fde8970f98a677397844d0c42287d84e33d",
+        "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "e024061265b1c9946f8724e2a448c7d32e200582",
+        "Documentation/Tool Specifications/Local AI Specification.md": "e1d678d25fe2bf6928b41367a92f5a4f99735cdd",
+        "Documentation/Tool Specifications/Multi-Object Specification.md": "11fb475d8bd26cbee47c2d8f469540275f9f0927",
+        "Documentation/Tool Specifications/Name Specification.md": "602957964be671828e47b29016f047cb61ddd09a",
+        "Documentation/Tool Specifications/Observe Specification.md": "11cc6b0e1460c841784382a8cc787d5402d07bf1",
+        "Documentation/Tool Specifications/PD Specification.md": "de759d274670218cb8f54e9f9c0f100fd34c9b53",
         "Documentation/Tool Specifications/Pedagogy Specification.md": "f31e8edf720732d583cccd8214aa0a1e860ac33c",
         "Documentation/Tool Specifications/Plan Specification.md": "5681fa783b753a04de25c827bc89a74cf35b3f80",
-        "Documentation/Tool Specifications/Project Manager Specification.md": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
-        "Documentation/Tool Specifications/Prose Specification.md": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
-        "Documentation/Tool Specifications/Question Specification.md": "8bdaf5439764b2c9cf79b0aca3989582b514d0b1",
-        "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
-        "Documentation/Tool Specifications/Reconcile Specification.md": "bfd1ce187e9f53004208e302edc40baba7d0a768",
-        "Documentation/Tool Specifications/Repair Specification.md": "daf5e586e15e649462735aaecfed6f40695d8ad3",
-        "Documentation/Tool Specifications/Requirements Specification.md": "7b4089bdd1b5d41b7c2234e2551e7f81ef1a413b",
-        "Documentation/Tool Specifications/Root Cause Specification.md": "4581f66e15be945d94ae091619ff2b24ff65b5d3",
-        "Documentation/Tool Specifications/Search Specification.md": "59abaeb06601a6a54f6fcfc9d642c3193cdb904e",
-        "Documentation/Tool Specifications/Show Me The Math Specification.md": "e848cb0330a5ba1d4098fb2a8fe2b2f3b55aebf5",
-        "Documentation/Tool Specifications/Solve Specification.md": "f4a4feb233f493cb9e6cbfeef6ae55dfda3d472c",
-        "Documentation/Tool Specifications/Transfer Specification.md": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
-        "Documentation/Tool Specifications/Verify Specification.md": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
+        "Documentation/Tool Specifications/Project Manager Specification.md": "9576d550418e869e4e15e0ccb2f6196d21826082",
+        "Documentation/Tool Specifications/Prose Specification.md": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
+        "Documentation/Tool Specifications/Question Specification.md": "49104cc38ee7a80d0724f43e3d91942a55c33be9",
+        "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "74fed0e46ccc1eaf692ad2e816a0cd580f8c9195",
+        "Documentation/Tool Specifications/Reconcile Specification.md": "298320a0110418ba835e07d7e8b8ad1f305429ce",
+        "Documentation/Tool Specifications/Repair Specification.md": "25b0cefe7fd2892a5ca2c7fd0115db856e4d032f",
+        "Documentation/Tool Specifications/Requirements Specification.md": "157b6a02b51785380de466339fdfde1390915a94",
+        "Documentation/Tool Specifications/Root Cause Specification.md": "a383a2b1aa614c9e87e195478d0242c2cb4f4936",
+        "Documentation/Tool Specifications/Search Specification.md": "a570663597e620f456cd8dd10cfde83dc84bcbd3",
+        "Documentation/Tool Specifications/Show Me The Math Specification.md": "bc1ee7d33d6b99705966e552a9dafdc63c8e0756",
+        "Documentation/Tool Specifications/Solve Specification.md": "07103080cecf26398c365b1e419c84f211dc2a8d",
+        "Documentation/Tool Specifications/Transfer Specification.md": "d1418728993ff6368033b2ede8bffa55f35de362",
+        "Documentation/Tool Specifications/Verify Specification.md": "a96c20baa7c3aae137f7e02e65c53301a20fbcb0",
         "ICC/ICC Specification.md": "ac30cf9545843cf8d8c0c0aefaf3ccc420307d05",
         "ICC/icc.py": "5cef9090ab9da82739ea1d3fbcabd5a7feb3bda1",
         "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
@@ -84,6 +84,14 @@
       }
     },
     "pending": {
+      "05862286f03d25d803e1454cc41f15690206a03d": {
+        "after": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
+        "before": "ab87b9c2f370fd062f2a668444123d677d196f07",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Consolidate Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "0668f1b046dc9051b8c766011c140912f8a283c2": {
         "after": "2e7d8ab74699ea93082fa10e7ce21c6c5d6a4d6b",
         "before": "dd8e663cd2042c2dfd976453a239a1e3eb207a10",
@@ -99,6 +107,14 @@
         "key": ".github/workflows/portable-source-export.yml",
         "kind": "source_files",
         "source_commit": "1421568167d80bb3891295fe54f29f2562c33336"
+      },
+      "0e953db556dc8d910cdf9587d7be24075a2814e6": {
+        "after": "11fb475d8bd26cbee47c2d8f469540275f9f0927",
+        "before": "5ff647360e752b4938764757d68f461cec22060f",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Multi-Object Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "106044b7a0b36804f6941646a0181f79c3a530b2": {
         "after": "08620bf604d4b3d43103538d2c67425461acf1ef",
@@ -156,6 +172,14 @@
         "kind": "source_files",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
       },
+      "1b82463cb274d324d1b3e60fb619f7e314c7b35b": {
+        "after": "bc1ee7d33d6b99705966e552a9dafdc63c8e0756",
+        "before": "e848cb0330a5ba1d4098fb2a8fe2b2f3b55aebf5",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Show Me The Math Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "225e8b20a14aa63ac7961b8939c4545235d49870": {
         "after": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
         "before": "6956ab4274280b832121c0575c6a626f1b5505a2",
@@ -172,6 +196,14 @@
         "kind": "source_files",
         "source_commit": "5c5bebdf77c57cbb8e457fbc50581af378991240"
       },
+      "269abc35a160e28d3d4fb7b0d0dd9c874ba35546": {
+        "after": "8c077088d6fa99a5ee0075c34fad792d5d2b3772",
+        "before": "593c8a1213007115fa37617beb62e86ea614901c",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/portable-source-export.yml",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "2893542d02fa5b09ad2e437b7e20e49b84b0cadd": {
         "after": "4cd7472d215266dcd1dcc11f79ac102247b9be83",
         "before": "bb8d8f1fd6c436f78dffcab1ac82b0dd36d7d4d7",
@@ -179,6 +211,14 @@
         "key": "Documentation/Capability Knowledge Base.md",
         "kind": "document",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
+      },
+      "2c3940a7c6f208f6658629a155551fbad418c26a": {
+        "after": "25b0cefe7fd2892a5ca2c7fd0115db856e4d032f",
+        "before": "daf5e586e15e649462735aaecfed6f40695d8ad3",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Repair Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "2dbc9e2fd9f6e26d2280782ffa389cf3168ae17f": {
         "after": "e6a5bd90f2d0e2016344f37f75a74732b51d8258",
@@ -195,6 +235,14 @@
         "key": "Documentation/Tool Specifications/Architect Specification.md",
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "337e73ff6f64c09a33dd152bedea131befcf11cd": {
+        "after": "298320a0110418ba835e07d7e8b8ad1f305429ce",
+        "before": "bfd1ce187e9f53004208e302edc40baba7d0a768",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Reconcile Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "3531e5af2a7ce3b6889558e43a789216cbf5f7f7": {
         "after": "232c01640faed1a47b6393cde0b2c19829ccae1b",
@@ -220,6 +268,14 @@
         "kind": "source_files",
         "source_commit": "3bd532ac11452d5fb70217dfee341712e072665a"
       },
+      "3dad35abeba3364f3494ee92283f91db2f610c1e": {
+        "after": "e1d678d25fe2bf6928b41367a92f5a4f99735cdd",
+        "before": "29dabe62591b1afe3426d270963641108935c41b",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Local AI Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "4416d0f54436591277dca6b580960606c349f9e5": {
         "after": "995023846b080eb7edd4de23c246663a383e23e3",
         "before": "0afdf2c0edc0082ac60759cfdcc0c45bad4d201d",
@@ -235,6 +291,14 @@
         "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
         "kind": "source_files",
         "source_commit": "68296332696e942883158740dabdd594c2327190"
+      },
+      "467dd5a7b1e38a55fbd78ea3ef2d6f6ba4c2dea6": {
+        "after": "d1418728993ff6368033b2ede8bffa55f35de362",
+        "before": "b2d7614aa86c0e1a9cc1929045b5c1744e6b00de",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Transfer Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "4723eaef737adf7972eca8979cf80ed401f9cddb": {
         "after": "217a6c9bd94a3bb574c086500b3f54cff563d640",
@@ -252,6 +316,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "4c9439bae82f47c5dcad995b2402e4f7c5ffd59d": {
+        "after": "33559fde8970f98a677397844d0c42287d84e33d",
+        "before": "9e63b80cb053512a77c81c1440715666dd036f13",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Integrity Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "551a1d35d36ade67f272eb23079549ab0fcf3e07": {
         "after": "3b058df4eef45feee36ede34d988979625c479ef",
         "before": "150e5d09a6466b95a9bbe3ec1477db7dd965c7f1",
@@ -267,6 +339,14 @@
         "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
         "kind": "source_files",
         "source_commit": "bec96164ba07c56749836fcc88741b8db0a636e3"
+      },
+      "56c1b7f173507e3a6f748f97b162ab4e3b839c7c": {
+        "after": "11cc6b0e1460c841784382a8cc787d5402d07bf1",
+        "before": "107da0971b634b7c5185fbc373725e008a3d9601",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Observe Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "577077d74aaa26c45df00764162eb0b14a2e19fb": {
         "after": "df8fdecdfc3847fe4dcdc3e7f6770b4ae1c605ef",
@@ -316,6 +396,22 @@
         "kind": "source_files",
         "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9"
       },
+      "71d7758eb25c62951ed330f4c88a6f09103d35a9": {
+        "after": "a96c20baa7c3aae137f7e02e65c53301a20fbcb0",
+        "before": "8fc57c1c64732b3493dfa6c1caec79effa6e021f",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Verify Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
+      "743552074e0430304585c66fe8a19cdfabd34071": {
+        "after": "157b6a02b51785380de466339fdfde1390915a94",
+        "before": "7b4089bdd1b5d41b7c2234e2551e7f81ef1a413b",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Requirements Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "753ded9132f6bab6b933f41e65117b982adbaff0": {
         "after": "8bdaf5439764b2c9cf79b0aca3989582b514d0b1",
         "before": "d527fb1c523c5b8323007dc1158eec9b24092d7c",
@@ -348,6 +444,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "7e315b5b6b08bba50b680a51bdd7167063b4b78b": {
+        "after": "07103080cecf26398c365b1e419c84f211dc2a8d",
+        "before": "f4a4feb233f493cb9e6cbfeef6ae55dfda3d472c",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Solve Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "7fbd0ee9c04505ca3071dcde975f111eeef2b25f": {
         "after": "530f0e719c7939356b960429e7e34e54eb782fee",
         "before": "be224063182cb98584df4a7f8690c2bb940db287",
@@ -372,6 +476,14 @@
         "kind": "source_files",
         "source_commit": "68296332696e942883158740dabdd594c2327190"
       },
+      "85234d67a6734b811a362565df34df21239ab57f": {
+        "after": "49104cc38ee7a80d0724f43e3d91942a55c33be9",
+        "before": "8bdaf5439764b2c9cf79b0aca3989582b514d0b1",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Question Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "86d3036a5a1643dd1bdd551f2cfa035ec16c1bdd": {
         "after": "f3714fb1e69a10147627a2abec3b872dae3d6973",
         "before": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
@@ -387,6 +499,14 @@
         "key": "Tools/repair.py",
         "kind": "source_files",
         "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c"
+      },
+      "8a079febb020e77a0001abd7593c2b49760917e7": {
+        "after": "a383a2b1aa614c9e87e195478d0242c2cb4f4936",
+        "before": "4581f66e15be945d94ae091619ff2b24ff65b5d3",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Root Cause Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "8fe59acac066addbf55e5e66a1260b691b8c5442": {
         "after": "0c2fe153f22a1f59051cf255e52353d0817354b6",
@@ -436,6 +556,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "97f1189884db6407d43d94eb6d51f9bf8c6ee4e9": {
+        "after": "48831ea3bcd813294261de2e00d69ee882a3ef03",
+        "before": "8cc80c4424996601dce616e4c1b38c8efa8589a8",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Currentness Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "99026bfc9de64d84e980bf962aca716b5dc40584": {
         "after": "75cbbc45661933b95f5a796776f6ec0397327dd4",
         "before": "919baaffeebadb1d2a36feb07fa316ed8a6e4e12",
@@ -443,6 +571,14 @@
         "key": "Tools/verify.py",
         "kind": "source_files",
         "source_commit": "d9eb3ec0fdcce2379ae2835f05fc7969ce4c70f1"
+      },
+      "996a4991ca61205404e9fe220d6d62bc27cdd383": {
+        "after": "74fed0e46ccc1eaf692ad2e816a0cd580f8c9195",
+        "before": "46ae8cdf7eaa9cec7ffa1ffcd3c9f94b9b9e30d3",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Raise the Ceiling Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "9a85197bac7ef1cdecdf7a3e662d25b6d8e38668": {
         "after": "f38447745b5b7e837992b44bf54eeb85dfca299e",
@@ -468,6 +604,14 @@
         "kind": "source_files",
         "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb"
       },
+      "a68b39bba00be3f390add0047a7889681901dc3e": {
+        "after": "9576d550418e869e4e15e0ccb2f6196d21826082",
+        "before": "1dee1879eec01d12f7f0dbb0ca9f865b1c7aa5de",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Project Manager Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "a6a9c31c97ac449b59dfb5b4ae134d8c6aeeec69": {
         "after": "7055cf779fccc6eadd5719768bf6206749c795f4",
         "before": "ca104767ad3253b8f19b904cdf4174a0aae1d0d4",
@@ -475,6 +619,14 @@
         "key": "Tools/reconcile.py",
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
+      },
+      "a6e2f1419e261209ba9114b14b49278660eacecf": {
+        "after": "a570663597e620f456cd8dd10cfde83dc84bcbd3",
+        "before": "59abaeb06601a6a54f6fcfc9d642c3193cdb904e",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Search Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "a70c3e781974d7313df0cf66f6d2f881111ec7bb": {
         "after": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
@@ -491,6 +643,14 @@
         "key": "ICC/ICC Specification.md",
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
+      },
+      "ad78ec1f35292182d6915bb088e735feca10015f": {
+        "after": "de759d274670218cb8f54e9f9c0f100fd34c9b53",
+        "before": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/PD Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "b06eff2a087261c2e95ade17060b0314e18fbae8": {
         "after": "08ed95ec9e565c05fff3d270869ea86f67327dce",
@@ -556,6 +716,14 @@
         "kind": "source_files",
         "source_commit": "a43c568be27a6e5dbedb5bd733e9768fc4962048"
       },
+      "c0767d5a9bcc486f6abca715e9de3b99e7f63985": {
+        "after": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
+        "before": "8e6f0430860c18457ce8cdb20544729ead9a0610",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Architect Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "c1bee50bef8af22e141dd1691ba1f64aa03fe1ef": {
         "after": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
         "before": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
@@ -571,6 +739,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
+      },
+      "c4e93548354498f741721fbfad6445685c696e86": {
+        "after": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
+        "before": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Prose Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "c6217a6a3bff93afd1e81f89342cf161b45cfd79": {
         "after": "e848cb0330a5ba1d4098fb2a8fe2b2f3b55aebf5",
@@ -596,6 +772,14 @@
         "kind": "source_files",
         "source_commit": "86a402092497cbce8c1bc3edf7de2db265e34f0c"
       },
+      "cb2d0fc939826c730924ce9250096372d3770878": {
+        "after": "e024061265b1c9946f8724e2a448c7d32e200582",
+        "before": "d24226a4edab7637f01867f7fbe559a3ea69d749",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "cb45041757086c42653822d6f980dcaa4c2287a1": {
         "after": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
         "before": "404b0f53db3c99c66fa68d4dabe953ff9d21899c",
@@ -619,6 +803,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "117f35a7323bab45bf56eebf35feeb2c95856ae3"
+      },
+      "d4439c2c82306969467b1a9ea44fb955198619a4": {
+        "after": "602957964be671828e47b29016f047cb61ddd09a",
+        "before": "ab541a307feb5b437235e15ad048422de216b08c",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Name Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
       "d8e73c3a0c16daa9d4405736ee9a878ec0943fb9": {
         "after": "5681fa783b753a04de25c827bc89a74cf35b3f80",
@@ -716,6 +908,14 @@
         "kind": "source_files",
         "source_commit": "d9eb3ec0fdcce2379ae2835f05fc7969ce4c70f1"
       },
+      "faccb8096b8dc38b739ed620339ddfd326cf1d47": {
+        "after": "fa2e27f0ca4c0ab7bddf024db7b8653bfa37fdb6",
+        "before": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Goal Specification.md",
+        "kind": "source_files",
+        "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
       "fd3ed77d7dba9ac8f760b909bf77c05bc0609cd3": {
         "after": "75bd1bda970dee4abb6caf72a7540fa3065beb6f",
         "before": "71d5bf518a8971d46cc7f56080a3c1e5490ec97f",
@@ -735,15 +935,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "f374e0a7952bc570ab9616c2c0321b44077a6018",
+    "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "465cafce8e4afed319ff7631800b20d139ced5f3c9ad0f6de12b0e742d7a2fc7",
-      "run_id": "48491271184",
-      "source_commit": "f374e0a7952bc570ab9616c2c0321b44077a6018",
+      "fingerprint": "ebd44424635e453df81f9e06aceb42dcfbf57ce0ca6b3602b3d176fcd75f89dd",
+      "run_id": "48493047126",
+      "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b",
       "status": "PASS"
     },
     "project-exporter": {
@@ -762,10 +962,10 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "3e1ae6f6d5769b7d3a9f2203ac79cfbb5d68397f019176879783a71e3bdb8f43",
-      "run_id": "48491271184",
-      "source_commit": "f374e0a7952bc570ab9616c2c0321b44077a6018",
-      "status": "PASS"
+      "fingerprint": "27466df304f67ac0e5af71ed26a2cca8504ce8c5f4eda3aa3760c2a39c81750a",
+      "run_id": "48493047126",
+      "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b",
+      "status": "FAIL"
     }
   },
   "route_feedback": {
