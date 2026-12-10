@@ -47,6 +47,43 @@ Keep the evaluated object, basis and evidence visible. For example, Currentness 
 
 When giving a result to a reader, consider an optional short explanation of what was checked, the evidence basis, what remains unknown and a useful next action. Preserve exact detailed receipts for retrieval; do not require a fixed presentation template for every task.
 
+### Worked example: current source, unverified outcome
+
+Suppose an instructional diagram has been rebuilt at revision r2. The r1 review says the diagram is legible, but nobody has inspected r2. It is tempting to label the task complete because the file is current. These claims answer different questions:
+
+| Question | Native result in this case | What remains |
+|---|---|---|
+| Does the built identity match r2? | Currentness: CURRENT | Quality is not implied. |
+| Is the declared review sequence acyclic? | Plan: VALID_RELATIVE | The review has not yet executed. |
+| Is there a current witness for legibility? | Verify: OPEN | The r1 witness is stale. |
+| Which objects depend on this diagram? | Pedagogy: declared reverse dependency closure | Check the affected objects; unseen links remain open. |
+| Has the legibility obligation been discharged? | ICC: OPEN | Admit a real current witness, not the fact a tool returned. |
+
+The following minimal example is runnable from a qualified portable checkout:
+
+```python
+from Tools.currentness import Basis, assess
+from Tools.verify import Witness, verify
+from Tools.plan import WorkPackage, validate_work_graph
+from Tools.pedagogy import affected_learning_objects
+
+current = Basis("diagram", "r2", "digest-r2", "readback")
+assert assess(current, current)["status"] == "CURRENT"
+assert validate_work_graph((
+    WorkPackage("review"),
+    WorkPackage("publish", ("review",)),
+)).status == "VALID_RELATIVE"
+assert verify("r2", ("legibility",), (
+    Witness("legibility", "r1", "old review", "PASS"),
+))["status"] == "OPEN"
+assert affected_learning_objects(
+    dependencies={"diagram": (), "lesson": ("diagram",), "unrelated": ()},
+    changed=("diagram",),
+)["affected"] == ("diagram", "lesson")
+```
+
+An actual independent r2 legibility witness may discharge that particular obligation. It does not establish comprehension, retention or overall learning success. To check understanding, ask the reader why both CURRENT and OPEN are simultaneously correct and what new evidence would change each label. The companion regression exercises the same case under ICC and verifies that a successful tool call without admitted proof leaves an obligation open. This is a teaching fixture, not a report of an actual diagram review or authorization to publish.
+
 ## Economical execution and delivery
 
 Preserve the 100-call collaboration capacity, distinct tool jobs and complete evidence. Keep full native results inside the session and use `session.brief()` for the first model-facing view; inspect selected exact results with `session.receipt(call_id)`. The brief is a partial, exact-field index with omitted-signal counts, not semantic completion. Consult detailed receipts for relevant unresolved findings, and keep the controller's actual obligation status separate. Do not print every raw receipt by default. Small website iterations can use scoped tool operations, produce an integrated tested candidate promptly, and perform live-publication verification separately; full ICC remains available and is not a universal prerequisite for ordinary edits.

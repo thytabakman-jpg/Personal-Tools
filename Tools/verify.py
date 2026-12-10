@@ -9,6 +9,12 @@ class Witness:
     status: str
 
 def verify(basis, required, witnesses):
+    """Aggregate independent witnesses on one claim basis.
+
+    A stale PASS is not current evidence. Missing or OPEN evidence remains
+    OPEN; opposing current PASS and FAIL witnesses produce CONFLICT.
+    PASS_RELATIVE covers the admitted obligations, not the whole artifact.
+    """
     if isinstance(required,(str,bytes)):
         raise ValueError('invalid claim basis')
     ids=tuple(required)

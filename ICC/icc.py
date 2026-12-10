@@ -35,6 +35,7 @@ class State:
 
     @property
     def remaining(self):
+        """List obligations not discharged by an admitted evidence transition."""
         return tuple(x for x in self.required if x not in dict(self.discharged))
 
 

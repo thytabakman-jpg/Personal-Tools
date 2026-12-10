@@ -969,6 +969,12 @@ def _cyclic_components(graph):
 
 
 def validate_work_graph(packages):
+    """Check declared dependency references and return a possible topological order.
+
+    VALID_RELATIVE concerns the graph, not execution, resource availability,
+    adequacy of the work inventory or completion of any work package.
+    A missing dependency remains OPEN; a cycle is reported separately.
+    """
     if isinstance(packages, (str, bytes)):
         raise ValueError("WORK_PACKAGE_COLLECTION_REQUIRED")
     rows = tuple(packages)

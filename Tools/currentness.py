@@ -9,6 +9,12 @@ class Basis:
     evidence: str
 
 def assess(built, latest, *, delta=(), preserved=None, patchable=None, superseded=False, dependents=()):
+    """Compare the built and current identities; CURRENT is not a quality verdict.
+
+    Equal generation and content on one admitted identity yield CURRENT when
+    no changes are declared. Different bases without an admitted delta remain
+    OPEN. PATCH and REPLACE classify a proposed route, not an executed repair.
+    """
     if not isinstance(built,Basis) or not isinstance(latest,Basis):
         raise ValueError('basis records required')
     if isinstance(delta,(str,bytes)) or isinstance(dependents,(str,bytes)):
