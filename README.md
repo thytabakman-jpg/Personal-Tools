@@ -1,5 +1,7 @@
 # Current operational terminology guidance
 
+**Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](README%20GitHub%20Integration.md#economical-execution-and-delivery).
+
 ## Source-grounded user-intent execution
 
 For a user request involving natural-language interpretation, do not treat candidate admission or returned tool calls as semantic goal recovery or goal achievement. Use the verified native route advertised by `Core/activation.py`: `Tools.goal.recover_goal_task`, then `Tools.plan.run_plan_grounded` where planning is needed, and `Tools.verify.verify_grounded` / `ICC.icc.run_grounded` for actual outcome verification. Standalone mathematical operations remain independently callable; the original candidate-only Goal and declared-obligation ICC interfaces remain available for genuinely formal scopes and identify their relative qualification.
