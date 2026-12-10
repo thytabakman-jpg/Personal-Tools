@@ -171,7 +171,25 @@ def learning_index(root, support_files, operations):
             rows[module] = {'status':'OPEN','reason':'SPECIFICATION_UNAVAILABLE','path':path}
             continue
         source = p.read_text(encoding='utf-8')
-        heading = re.search(r'^## (Practical orientation|Start here)\s*
+        heading = re.search(r'^## (Practical orientation|Start here)[ \t]*$', source, re.M)
+        if heading is None:
+            rows[module] = {'status':'OPEN','reason':'ORIENTATION_SECTION_MISSING','path':path}
+            continue
+        tail = source[heading.end():]
+        end = re.search(r'^##[ \t]+', tail, re.M)
+        excerpt = tail[:end.start()].strip() if end else tail.strip()
+        refs = tuple(dict.fromkeys(re.findall(
+            r'\x60'+re.escape(module)+r'\.([A-Za-z_]\w*)\x60',excerpt)))
+        missing = tuple(n for n in refs if n not in names)
+        status = 'SOURCE_RELATIVE' if excerpt and not missing else 'OPEN'
+        rows[module] = {'status':status,'path':path,'heading':heading[1],
+                        'orientation':excerpt,'referenced_operations':refs,
+                        'unresolved_operations':missing,'operations':tuple(names)}
+    return {'status':'SOURCE_RELATIVE' if rows and all(r['status']=='SOURCE_RELATIVE' for r in rows.values()) else 'OPEN',
+            'modules':rows,'limitation':'Source orientation only; actual learning, semantic fit and host activation remain open.'}
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--expected-commit')
@@ -190,59 +208,6 @@ def learning_index(root, support_files, operations):
                 receipt['operation_details'] = describe_operations(a.root, receipt, receipt['operations'])
             if a.learn:
                 receipt['learning_index'] = learning_index(a.root, receipt['support_files'], receipt['operations'])
-        receipt['fresh_chat'] = 'OPEN'
-        receipt['semantic_qualification'] = 'OPEN'
-        receipt['user_intent_routes'] = {
-            'Goal': 'Tools.goal.recover_goal_task',
-            'Plan': 'Tools.plan.run_plan_grounded',
-            'Verify': 'Tools.verify.verify_grounded',
-            'ICC': 'ICC.icc.run_grounded',
-            'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
-        print(json.dumps(receipt, indent=2))
-        return 0
-    except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
-        print(json.dumps({'status':'BLOCKED','reason':str(exc)}))
-        return 1
-
-
-if __name__ == '__main__':
-    raise SystemExit(main())
-, source, re.M)
-        if heading is None:
-            rows[module] = {'status':'OPEN','reason':'ORIENTATION_SECTION_MISSING','path':path}
-            continue
-        tail = source[heading.end():]
-        end = re.search(r'^##\s+', tail, re.M)
-        excerpt = tail[:end.start()].strip() if end else tail.strip()
-        refs = tuple(dict.fromkeys(re.findall(
-            r'\x60'+re.escape(module)+r'\.([A-Za-z_]\w*)\x60',excerpt)))
-        missing = tuple(n for n in refs if n not in names)
-        # Older Start here guides can refer to local names or imports; do not
-        # pretend to have extracted all their operation references.
-        status = 'SOURCE_RELATIVE' if excerpt and not missing else 'OPEN'
-        rows[module] = {'status':status,'path':path,'heading':heading[1],
-                        'orientation':excerpt,'referenced_operations':refs,
-                        'unresolved_operations':missing,'operations':tuple(names)}
-    return {'status':'SOURCE_RELATIVE' if rows and all(r['status']=='SOURCE_RELATIVE' for r in rows.values()) else 'OPEN',
-            'modules':rows,'limitation':'Source orientation only; actual learning, semantic fit and host activation remain open.'}
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument('--expected-commit')
-    parser.add_argument('--expected-manifest-sha256')
-    parser.add_argument('--verify-only', action='store_true')
-    parser.add_argument('--describe', action='store_true', help='include optional source-relative operation descriptions')
-    a = parser.parse_args(argv)
-    try:
-        receipt = verify_release(a.root, expected_commit=a.expected_commit, expected_manifest_sha256=a.expected_manifest_sha256)
-        if not a.verify_only:
-            if not sys.flags.isolated:
-                raise ValueError('USE_PYTHON_ISOLATED_MODE')
-            receipt['operations'] = discover_operations(a.root, receipt)
-            if a.describe:
-                receipt['operation_details'] = describe_operations(a.root, receipt, receipt['operations'])
         receipt['fresh_chat'] = 'OPEN'
         receipt['semantic_qualification'] = 'OPEN'
         receipt['user_intent_routes'] = {
