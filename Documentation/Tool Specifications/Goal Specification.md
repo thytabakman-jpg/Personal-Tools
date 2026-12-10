@@ -1799,9 +1799,11 @@ The native goal_capability_guide function exposes six job-relative lenses: recov
 | Recover intent from conversation or sources | recover_goal_task | Source inventory and two source-only review callbacks; returns recovery, provisional result, gaps or a focused question | Host owns semantic extraction and candidate generation |
 | Admit completed source reviews | recover_goal_grounded | Sources and two Review records; returns source-bound admission and relative recovery | Reviewer labels do not prove genuine independence |
 | Recover one typed goal | recover_goal | Admissible GoalCandidate records; returns one goal or OPEN/CONFLICT | Coverage is relative to the supplied candidate frame |
-| Use the configured boundary | recover_goal_configured | Typed candidates and valid MT preflight receipt | Do not substitute an informal receipt |
+| Use the configured single-goal boundary | recover_goal_configured | Typed candidates and valid MT preflight receipt | Do not substitute an informal receipt |
 | Recover multiple independent roots | recover_goal_frame | GoalSlots, slot-attributed candidates and optional spine/relationship records | Do not merge independent roots or infer a focal goal from order |
+| Use the configured multi-root boundary | recover_goal_frame_configured | GoalFrame and valid MT preflight receipt | The configured gate remains distinct from ordinary frame recovery |
 | Assess prerequisites | assess_goal_dependencies | Typed dependency inventory and coverage basis | Readiness is not action authorization or proof of achievement |
+| Bind a frame dependency basis | goal_dependency_basis | GoalFrame ID and version | Identity binding does not prove inventory completeness |
 | Check parent coverage | audit_parent_coverage | Required dimensions, retained dimensions, child coverage and routes | Coverage is not sufficiency |
 | Check progress | audit_goal_progress | Frozen/current GoalObjects, outcomes, constraints, intermediates and witnessed IDs | Intermediate activity is not outcome completion |
 | Detect goal changes | audit_goal_change | Before/after GoalObjects and authority references | Structural identity does not prove semantic equivalence |
@@ -1835,10 +1837,16 @@ These examples are practice material, not proof that a model has mastered the op
 
 ### 17.5 AI-use evaluation
 
-Evaluate each lens on representative tasks with a frozen source basis and host-reviewed reference set. Record required sources, selected operation, recovered goal, typed distinctions, retained alternatives, exact supporting spans, question burden and any separate outcome witness. Review fidelity, inference, scope, uncertainty and provenance independently.
+The frozen six-case benchmark and paired evaluation interface are documented in [Goal AI Evaluation Protocol v1](../Goal%20AI%20Evaluation%20Protocol%20v1.md). `Benchmarks.goal_evaluation.CASES` exposes straightforward, ambiguous, conflicting, evolving, multiple-goal and false-completion scenarios. `score_goal_response` scores one submitted response against a frozen case; `compare_paired_trials` compares matched WITH_GOAL and WITHOUT_GOAL outputs on the same model and source basis. The evaluator reports exact fractions and per-dimension gains, regressions and ties without hidden weights.
 
-Native regression tests establish bounded implementation behaviour. They do not establish reliable AI extraction from arbitrary conversation, exhaustive candidate discovery or actual goal achievement. Use review_ai_research or an equivalent source-bound evaluation record for real AI-use trials. Keep untested lenses OPEN.
+The native scenario suite exercises Goal interfaces against source-backed examples. The paired evaluator does not invoke a model. Real AI-use trials still require actual paired agent outputs, counterbalanced order, source-aware independent review and preserved disagreements. Exact quote matching establishes traceability only, not entailment. Native regression tests establish bounded implementation behaviour; they do not establish reliable AI extraction from arbitrary conversation, exhaustive candidate discovery or actual goal achievement. Keep untested model-use claims OPEN.
 
 ### 17.6 Optional collaboration and boundaries
 
 Goal owns semantic recovery and its typed result. The host supplies sources and semantic review. Architect reviews organization, Plan selects routes, Pedagogy reviews instructional design, and Verify independently assesses outcome evidence. ICC may coordinate a consequential composition when useful. These are optional collaborators, not a fixed chain or universal prerequisite. Goal does not choose a plan, authorize mutation or certify actual achievement.
+
+## 18. Capability inventory and semantic evaluation
+
+The six-lens `goal_capability_guide` is the discovery index, not a mandatory workflow. Its union of `operations` covers every task-facing public Goal function: `recover_goal`, `recover_goal_configured`, `recover_goal_task`, `recover_goal_grounded`, `recover_goal_frame`, `recover_goal_frame_configured`, `to_multiobject_frozen_objects`, `audit_parent_coverage`, `audit_goal_progress`, `assess_goal_dependencies`, `goal_dependency_basis`, `audit_goal_change`, `audit_goal_trace`, `audit_goal_evidence` and `audit_goal_portfolio`. The index function describes itself as the discovery entry point rather than as a task operation. Tests compare the guide against the public function inventory so new public operations are visible as the API evolves.
+
+`Tests/test_goal_semantic_scenarios.py` exercises six native semantic scenarios. `Tests/test_goal_evaluation.py` tests the frozen benchmark scorer and paired-comparison contract. `Tests/test_goal_icc_campaign.py` executes a read-only full ICC composition across ten Goal-relevant native tool families, with four host-reviewed supporting families per primary. The ICC result is `COMPLETE_RELATIVE` only for its declared transport and review obligations; this does not certify semantic truth or actual AI performance.

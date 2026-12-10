@@ -39,6 +39,10 @@ The [ICC selection specification](../ICC/ICC%20Specification.md#evidence-relativ
 [Goal Applications v1](Goal%20Applications%20v1.md) documents twelve investigated Goal uses, four new independent native audits and finite regression evidence. Goal retains its semantic job and the four-assistant full-analysis policy.
 
 
+## Goal semantic evaluation
+
+[Goal AI Evaluation Protocol v1](Goal%20AI%20Evaluation%20Protocol%20v1.md) defines six frozen semantic scenarios and a paired WITH_GOAL / WITHOUT_GOAL comparison. The evaluator reports exact, equally counted checks and preserves the distinction between native regression evidence and actual model trials. No real AI performance gain is claimed until paired outputs receive independent source-aware review.
+
 ## Individualized collaboration strategies
 
 [Tool Collaboration Strategies v1](Tool%20Collaboration%20Strategies%20v1.md) introduces the result-sensitive guidance map and host adapter in `Core/strategies.py`, with finite tests covering all 25 portable specialist families and a ten-primary ICC campaign. Each tool keeps its original semantic job.

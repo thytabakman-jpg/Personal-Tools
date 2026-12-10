@@ -1364,9 +1364,9 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
 _GOAL_CAPABILITY_GUIDE = {
     "recover": {
         "purpose": "Recover the governing target from admitted source material and typed candidates.",
-        "operations": ("recover_goal_task", "recover_goal_grounded", "recover_goal"),
-        "when": "Use source-bound task recovery for conversational requests; grounded recovery when two source-only reviews already exist; recover_goal when typed candidates are already admitted.",
-        "inputs": "A source inventory with honest scope and coverage, two distinct review callbacks or Review records, or typed GoalCandidate records.",
+        "operations": ("recover_goal_task", "recover_goal_grounded", "recover_goal", "recover_goal_configured"),
+        "when": "Use source-bound task recovery for conversational requests; grounded recovery when two source-only reviews already exist; recover_goal for typed candidates; recover_goal_configured only when a valid robust-MT preflight receipt is supplied.",
+        "inputs": "A source inventory with honest scope and coverage, two distinct review callbacks or Review records, typed GoalCandidate records, or those candidates plus a valid GoalMTReceipt for the configured boundary.",
         "returns": "A recovered GoalObject when one target is determined; otherwise OPEN or CONFLICT with alternatives and gaps retained.",
         "boundary": "The host supplies semantic extraction and candidate generation. Relative recovery does not prove actual achievement or global candidate completeness.",
         "practice": "A user asks to read a draft and tell them whether it is ready. Identify the intended result before selecting a method.",
@@ -1384,9 +1384,9 @@ _GOAL_CAPABILITY_GUIDE = {
     },
     "decompose": {
         "purpose": "Separate independent root goals from subordinate work, shared objects, constraints and supporting conditions.",
-        "operations": ("recover_goal_frame", "audit_parent_coverage", "to_multiobject_frozen_objects"),
-        "when": "Use GoalFrame for multiple independently governed questions; use spine nodes for evidenced parent-child decomposition; use the Multi-Object adapter only when relationship analysis is needed.",
-        "inputs": "Typed GoalSlots, slot-attributed candidates, evidenced spine nodes and optional frozen relation objects.",
+        "operations": ("recover_goal_frame", "recover_goal_frame_configured", "audit_parent_coverage", "to_multiobject_frozen_objects"),
+        "when": "Use GoalFrame for multiple independently governed questions; use the configured wrapper only with a valid robust-MT receipt; use spine nodes for evidenced parent-child decomposition; use the Multi-Object adapter only when relationship analysis is needed.",
+        "inputs": "Typed GoalSlots, slot-attributed candidates, evidenced spine nodes and optional frozen relation objects; the configured wrapper additionally requires GoalMTReceipt.",
         "returns": "Separate root-goal statuses, spine statuses, partition gaps and optional relationship/alignment results.",
         "boundary": "A shared method or resource is not automatically another goal. Hierarchy labels do not establish ontology or completion.",
         "practice": "Two independent research papers share one method. Keep two roots and treat the method as a supporting object unless it has its own target.",
@@ -1414,9 +1414,9 @@ _GOAL_CAPABILITY_GUIDE = {
     },
     "formalize": {
         "purpose": "Produce a typed and usable goal contract for downstream tools.",
-        "operations": ("recover_goal", "recover_goal_frame", "assess_goal_dependencies", "audit_goal_progress"),
-        "when": "Use when the intended goal and relevant alternatives are sufficiently recovered for a downstream decision.",
-        "inputs": "G=<X,T,I,Sigma>, separate constraints, scope and authority basis, evidence, reopening conditions and optional typed dependencies.",
+        "operations": ("recover_goal", "recover_goal_frame", "assess_goal_dependencies", "goal_dependency_basis", "audit_goal_progress"),
+        "when": "Use when the intended goal and relevant alternatives are sufficiently recovered for a downstream decision; use goal_dependency_basis to bind a dependency inventory to a GoalFrame identity and version.",
+        "inputs": "G=<X,T,I,Sigma>, separate constraints, scope and authority basis, evidence, reopening conditions and optional typed dependencies; frame ID and version when deriving a dependency basis.",
         "returns": "A relative recovery result, independent root contracts, dependency knowledge/readiness and progress gaps.",
         "boundary": "Goal does not choose a plan, authorize mutation or certify achievement. Plan selects routes; Verify assesses outcome evidence.",
         "practice": "Formalize 'make Goal more reliable for AI use' by identifying the tool, capability, task scope and evidence of reliable use.",

@@ -44,5 +44,24 @@ class GoalCapabilityGuideTests(unittest.TestCase):
             self.assertNotIn("next_required_operation", row)
 
 
+    def test_every_task_facing_public_operation_is_discoverable(self):
+        import ast
+        from pathlib import Path
+        source = Path(goal.__file__).read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        public = {node.name for node in tree.body
+                  if isinstance(node, ast.FunctionDef) and not node.name.startswith("_")}
+        public.discard("goal_capability_guide")  # the index documents itself as the discovery API
+        exposed = {name for row in goal.goal_capability_guide().values()
+                   for name in row["operations"]}
+        self.assertEqual(public, exposed)
+
+    def test_configured_boundaries_and_dependency_basis_are_discoverable(self):
+        guide = goal.goal_capability_guide()
+        exposed = {name for row in guide.values() for name in row["operations"]}
+        self.assertTrue({"recover_goal_configured", "recover_goal_frame_configured",
+                         "goal_dependency_basis"} <= exposed)
+
+
 if __name__ == "__main__":
     unittest.main()
