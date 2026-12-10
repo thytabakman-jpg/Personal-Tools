@@ -27,14 +27,17 @@ relationships|Multi-Object|run_multiobject|Compare cross-unit references and int
 complexity|Show Me the Math|load_bearing_closure|Analyze graph and algorithm complexity
 failure|Root Cause|run_root_cause|Distinguish structural symptom from causal mechanism
 successors|Raise the Ceiling|run_raise_the_ceiling|Compare preserving architectural alternatives
-preservation|Verify|verify_hierarchy|Check independent structural preservation witnesses''',
+preservation|Verify|verify_hierarchy|Check independent structural preservation witnesses
+identity|Name|select_name|Compare names for newly separated structural units''',
 'Goal': '''authority|Requirements|recover|Recover attributed demands and exclusions
 observations|Observe|observe|Collect evidence of the actual state
 relationships|Multi-Object|run_multiobject|Compare competing goals and dependencies
 structure|Architect|audit_declared_ownership|Map goal ownership and supporting jobs
 progress|Verify|verify_completion|Distinguish outcome evidence from activity
 ambiguity|Question|select|Identify worthwhile unresolved intent questions
-alternatives|Raise the Ceiling|run_raise_the_ceiling|Compare goal-preserving improvements''',
+alternatives|Raise the Ceiling|run_raise_the_ceiling|Compare goal-preserving improvements
+terminology|Prose|audit_load_bearing_words|Expose undefined terms in the declared goal
+learning|Pedagogy|review_instructional_alignment|Compare learning outcomes with declared activities''',
 'Plan': '''purpose|Goal|recover_goal_frame|Recover intended outcomes and constraints
 portfolio|Goal|audit_goal_portfolio|Expose unreviewed or conflicting goal pairs
 structure|Architect|declared_dependency_predecessors|Identify dependency order and ownership
@@ -43,13 +46,16 @@ availability|Currentness|assess_manifest|Check relevant route evidence freshness
 alternatives|Multi-Object|run_multiobject|Compare routes and cross-plan conflicts
 execution|Project Manager|frontier|Identify actionable work and blockers
 coverage|Verify|verify_completion|Challenge completion criteria and residuals
-improvement|Raise the Ceiling|run_raise_the_ceiling|Compare feasible preserving plans''',
+improvement|Raise the Ceiling|run_raise_the_ceiling|Compare feasible preserving plans
+solution_effects|Solve|solve|Compare declared solution effects and protections
+transfer|Transfer|assess|Assess whether an existing work product fits a different destination job''',
 'Multi-Object': '''purpose|Goal|recover_goal_frame|Clarify shared and distinct jobs
 structure|Architect|static_source_relationships|Extract structural references
 mathematics|Show Me the Math|discover_finite|Find higher-order mathematical relations
 observations|Observe|observe|Capture independently attributed object properties
 conflict|Reconcile|reconcile_revisions|Preserve incompatible coordinate assertions
 coverage|Verify|verify|Challenge relation witnesses and completeness
+duplicates|Consolidate|run_consolidate|Group exact duplicate representations without erasing incident relations
 improvement|Raise the Ceiling|run_raise_the_ceiling|Compare informative projections''',
 'Show Me the Math': '''purpose|Goal|recover_goal_frame|Identify the mathematical job and protections
 structure|Architect|static_source_relationships|Locate load-bearing code and dependencies
@@ -117,7 +123,8 @@ freshness|Currentness|assess_manifest|Check basis and provenance
 relationships|Multi-Object|run_multiobject|Compare observation perspectives
 conflict|Reconcile|reconcile_revisions|Preserve disagreement rather than overwrite it
 mathematics|Show Me the Math|minimax_query|Choose informative quantitative probes
-proof|Verify|verify|Check observation coverage and independence''',
+proof|Verify|verify|Check observation coverage and independence
+qualified_inference|Local AI|consult|Obtain a bounded inference only from an admitted qualified transport''',
 'Consolidate': '''purpose|Goal|recover_goal_frame|Recover the distinct jobs to preserve
 relationships|Multi-Object|run_multiobject|Compare duplicates and unique content
 structure|Architect|audit_declared_ownership|Choose the canonical owner
@@ -198,7 +205,8 @@ alternatives|Plan|evaluate_frontier|Compare feasible solution routes
 mathematics|Show Me the Math|discover_finite|Find simpler equivalent solutions
 structure|Architect|audit_declared_ownership|Locate change responsibility
 improvement|Raise the Ceiling|run_raise_the_ceiling|Compare improvements beyond baseline
-proof|Verify|verify|Check actual effects and protections''',
+proof|Verify|verify|Check actual effects and protections
+implementation|Repair|run_repair|Compare concrete repair candidates against declared predicates''',
 'Transfer': '''purpose|Goal|recover_goal_frame|Recover target-relative purpose
 relationships|Multi-Object|run_multiobject|Compare source and target applicability
 structure|Architect|audit_declared_ownership|Locate correct target owner
@@ -213,7 +221,7 @@ STRATEGIES = {family: tuple(Opportunity(*line.split('|')) for line in body.split
 
 
 def opportunities(owner, needs, available, *, used_families=(), additional=()):
-    """Rank applicable hints by stated need order and fresh assisting family.
+    """Rank applicable hints by stated need order; prefer unused families only within a need.
 
     `available` is the session's actual application inventory. No capability is
     inferred from a hint, and no missing/irrelevant helper is forced to run.
@@ -231,21 +239,52 @@ def opportunities(owner, needs, available, *, used_families=(), additional=()):
         raise ValueError('INVALID_OPPORTUNITY')
     rank = {n:i for i,n in enumerate(needs)}
     eligible = tuple(dict.fromkeys(h for h in hints if h.need in rank and h.family.strip().casefold() in exposed and h.family.strip().casefold()!=owner.strip().casefold()))
-    return tuple(sorted(eligible, key=lambda h:(h.family.strip().casefold() in fresh,rank[h.need])))
+    return tuple(sorted(eligible, key=lambda h:(rank[h.need],h.family.strip().casefold() in fresh)))
 
 
-def strategy_application(application, *, identify_needs, bind, integrate, review_support, additional=()):
+def opportunity_census(owner, needs, available, *, used_families=(), additional=()):
+    """Expose registered alternatives omitted by the current guidance, not their fitness.
+
+    A matching hint is a candidate, not semantic admission. No hint means OPEN
+    for host review, not irrelevant. Family aliases remain grouped.
+    """
+    if isinstance(needs, str):
+        raise ValueError('UNKNOWN_OWNER_OR_NEEDS')
+    available, needs, additional = tuple(available), tuple(needs), tuple(additional)
+    hints = opportunities(owner, needs, available, used_families=used_families, additional=additional)
+    rows = {}
+    for app_id, family, version, purpose in available:
+        key = family.strip().casefold()
+        row = rows.setdefault(key, {'applications': [], 'matching_hints': [], 'status': 'OPEN_NO_MATCHING_HINT'})
+        row['applications'].append(app_id)
+        if key == owner.strip().casefold():
+            row['status'] = 'SELF_FAMILY'
+    for hint in hints:
+        row = rows[hint.family.strip().casefold()]
+        row['matching_hints'].append(hint)
+        row['status'] = 'MATCHING_HINT'
+    return {'needs': needs, 'families': rows,
+            'unmatched_needs': tuple(n for n in dict.fromkeys(needs) if not any(h.need == n for h in hints)),
+            'limitation': 'Registered inventory and matching labels only; semantic fitness remains OPEN.'}
+
+
+def strategy_application(application, *, identify_needs, bind, integrate, review_support, additional=(), review_catalogue=None):
     """Full-analysis adapter; the host owns need discovery, binding and integration.
 
     identify_needs(primary, receipts) -> ordered evidenced need labels.
     bind(hint, primary, receipts, available) -> SupportRequest or None. The
     actual application family must match the hint. A host may admit novel hints.
+    review_catalogue(census, primary, receipts) -> additional Opportunity hints
+    may examine every registered family, including those absent from guidance.
+    It is optional, does not dispatch tools and does not establish relevance.
     integrate(primary, receipts) -> owner's result, including unresolved gaps.
     review_support is used for nested full calls. The outer invoke_full owns
     admission; returned families only influence ordering, never credit.
     """
     if type(application) is not Application or application.tool_id not in STRATEGIES or not all(callable(x) for x in (identify_needs,bind,integrate,review_support)):
         raise ValueError('INVALID_STRATEGY_ADAPTER')
+    if review_catalogue is not None and not callable(review_catalogue):
+        raise ValueError('INVALID_CATALOGUE_REVIEW')
     extra=tuple(additional)
     def invoke(session, **arguments):
         primary=application.invoke(session, **arguments)
@@ -253,7 +292,15 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
         while session.remaining:
             available=session.applications()
             needs=session.metrics.call('selection', identify_needs, deepcopy(primary),deepcopy(tuple(receipts)))
-            hints=opportunities(application.tool_id,needs,available,used_families=returned,additional=extra)
+            dynamic=extra
+            if review_catalogue is not None:
+                if isinstance(needs, str):
+                    raise ValueError('UNKNOWN_OWNER_OR_NEEDS')
+                needs=tuple(needs)
+                census=opportunity_census(application.tool_id,needs,available,used_families=returned,additional=extra)
+                novel=session.metrics.call('selection', review_catalogue, deepcopy(census),deepcopy(primary),deepcopy(tuple(receipts)))
+                dynamic=extra+tuple(novel)
+            hints=opportunities(application.tool_id,needs,available,used_families=returned,additional=dynamic)
             selected=None
             families={row[0]:row[1].strip().casefold() for row in available}
             full_ids={row[0] for row in session.applications(full_only=True)}
