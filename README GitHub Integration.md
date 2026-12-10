@@ -94,17 +94,27 @@ Use `Tools.plan.review_work_readiness` for declared dependency readiness on a na
 
 ### Learn any native tool
 
-After verifying a portable archive, use:
+For routine use, verify the trusted pinned archive once per unchanged, isolated working copy and retain the successful receipt. Use the trusted commit or manifest digest obtained independently of the archive:
 
 ```bash
-python -I -B Core/activation.py --root . --describe --learn
+python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --verify-only --compact
 ```
+
+For targeted orientation, discover the relevant module, for example:
+
+```bash
+python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --module Tools.goal --describe --learn --compact
+```
+
+Full `--describe --learn` remains available for deliberate whole-system learning or development, not routine startup. A compact receipt omits only the printed file inventories; integrity verification is unchanged. Reuse the verified copy only while its identity and isolation remain reliable; reverify after a change, uncertain state or new extraction. Do not treat a prior verification as proof of a different copy.
 
 The optional learning index loads the practical orientation from each admitted tool specification. Each newly oriented package distinguishes the question it addresses, a worked conceptual example, native entry points, input evidence, result interpretation, an independent transfer prompt and related tools. ICC, Plan and Pedagogy retain their more detailed Start here guides. The source-relative index reports unknown or missing specifications explicitly and does not dispatch the operations it describes.
 
 All tracked tool specifications are now included as exact pinned support files, so the native runtime and its learning guides can be refreshed together. This changes the portable support inventory, not the executable tool set or authority. The full specifications remain available for deeper formal review. The entry guides are optional navigation, not a mandatory structure for future documentation or a verified learner outcome.
 
 ## Economical execution and delivery
+
+**Separate use from development.** Ordinary questions do not activate Personal Tools unless useful or requested. Ordinary tool execution uses the relevant admitted operation from the already verified package. Do not run repository-wide regression suites, benchmarks, full-tree audits, rebuilds or release qualification as part of normal tool startup or every invocation. Those remain available for explicit development, diagnostic or release work. Project-specific checks needed to establish the actual requested outcome remain in scope; they are not the Personal Tools development suite. Select the smallest relevant operation or collaboration depth; full ICC remains unchanged when requested. Do not load all tool specifications or print the complete operation-learning index merely to invoke one tool. Use targeted orientation or exact source when needed. Never claim a fresh-chat speed improvement without actual host evidence.
 
 Preserve the 100-call collaboration capacity, distinct tool jobs and complete evidence. Keep full native results inside the session and use `session.brief()` for the first model-facing view; inspect selected exact results with `session.receipt(call_id)`. The brief is a partial, exact-field index with omitted-signal counts, not semantic completion. Consult detailed receipts for relevant unresolved findings, and keep the controller's actual obligation status separate. Do not print every raw receipt by default. Small website iterations can use scoped tool operations, produce an integrated tested candidate promptly, and perform live-publication verification separately; full ICC remains available and is not a universal prerequisite for ordinary edits.
 
