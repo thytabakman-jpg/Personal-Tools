@@ -1,5 +1,22 @@
 # Project Manager Specification
 
+## Practical orientation
+
+**Question:** Which declared work is ready, blocked or evidenced done?
+
+**Example:** A DONE item without evidence is not accepted as done. A mutation lacking authority is blocked even when its predecessors are satisfied.
+
+**Native starting points:** `Tools.project_manager.frontier`.
+
+**Inputs:** Work records with predecessors, status, completion evidence and mutation authority.
+
+**Interpretation boundary:** COMPLETE_RELATIVE concerns the supplied inventory, not all actual effects.
+
+**Transfer exercise:** If a predecessor is DONE but lacks evidence, is its consumer ready?
+
+**Related tools:** Plan constructs phases; ICC coordinates admitted work. These are optional routes, not required invocations.
+
+
 Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

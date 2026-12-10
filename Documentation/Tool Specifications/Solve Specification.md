@@ -1,5 +1,22 @@
 # Solve Specification
 
+## Practical orientation
+
+**Question:** Which proposed solution has independently evidenced effects and preserves the protected properties?
+
+**Example:** A cheap candidate may promise every required effect but lack a verified receipt. A more expensive candidate with a valid receipt can be selected over that pending proposal.
+
+**Native starting points:** `Tools.solve.solve`.
+
+**Inputs:** Required effects, protections, candidates, costs and attributed independent receipts.
+
+**Interpretation boundary:** VERIFIED_RELATIVE covers the admitted effects and preservation evidence, not all consequences.
+
+**Transfer exercise:** Why does a promising cheap candidate stay pending without a receipt?
+
+**Related tools:** Repair addresses candidate defects; Verify reviews obligation-level evidence. These are optional routes, not required invocations.
+
+
 Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

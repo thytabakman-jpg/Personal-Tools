@@ -1,5 +1,22 @@
 # Question Specification
 
+## Practical orientation
+
+**Question:** Which question is worth asking given available evidence and burden?
+
+**Example:** A question that resolves material ambiguity may be valuable, while asking for information already available adds burden. Two alternatives can remain tied.
+
+**Native starting points:** `Tools.question.select`.
+
+**Inputs:** Candidate questions, four benefit and two burden coordinates, attributed evidence.
+
+**Interpretation boundary:** SELECTED_RELATIVE is a bounded comparison, not proof that no better question exists.
+
+**Transfer exercise:** If two questions have different benefits and costs, what evidence would justify preferring one?
+
+**Related tools:** Goal recovers the target; Search and Observe can resolve information gaps. These are optional routes, not required invocations.
+
+
 Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

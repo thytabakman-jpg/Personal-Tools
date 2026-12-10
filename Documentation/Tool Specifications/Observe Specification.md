@@ -1,5 +1,22 @@
 # Observe Specification
 
+## Practical orientation
+
+**Question:** What did an attributed observer actually report?
+
+**Example:** One observer can mutate its private copy while another sees the original. Disagreement is information.
+
+**Native starting points:** `Tools.observe.observe`, `Tools.observe.select_coverage_sample`, `Tools.observe.observe_execution`.
+
+**Inputs:** A target and trusted callbacks, or a matched workload/basis/environment.
+
+**Interpretation boundary:** CAPTURED_RELATIVE records observations, not truth. Feature coverage is not statistical representativeness.
+
+**Transfer exercise:** When two observers disagree, what remains unknown?
+
+**Related tools:** Reconcile preserves conflicts; Verify assesses evidence. These are optional routes, not required invocations.
+
+
 Version: 1.4 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

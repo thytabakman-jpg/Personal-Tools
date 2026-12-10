@@ -1,5 +1,22 @@
 # Show Me The Math Specification
 
+## Practical orientation
+
+**Question:** Which formal structure and evidence support a mathematical claim?
+
+**Example:** A polynomial that agrees with every observed point can still have unknown behaviour outside the finite domain. A structurally complete declaration is not a mathematical proof.
+
+**Native starting points:** `Tools.show_me_the_math.show_me_the_math`, `Tools.show_me_the_math.discover_finite`, `Tools.show_me_the_math.infer_finite`, `Tools.show_me_the_math.minimax_query`.
+
+**Inputs:** An admitted formal package/environment or a finite candidate family, domain, observations and evaluator.
+
+**Interpretation boundary:** STRUCTURAL_PASS does not prove semantic validity. VERIFIED finite-domain agreement does not establish an infinite-domain theorem.
+
+**Transfer exercise:** If two candidate functions agree on all observed inputs, which new observation could distinguish them?
+
+**Related tools:** PD examines sensitive distinctions; Raise the Ceiling compares alternatives. These are optional routes, not required invocations.
+
+
 Version: 4.8 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents

@@ -1,5 +1,22 @@
 # Name Specification
 
+## Practical orientation
+
+**Question:** Which name identifies the grounded subject?
+
+**Example:** A short label may be ambiguous. Choose a grounded subject and a distinguishing qualifier on admitted evidence.
+
+**Native starting points:** `Tools.name.select_name`.
+
+**Inputs:** NameCandidate records, occupied names and naming policy.
+
+**Interpretation boundary:** A selected candidate is not a file rename or proof of subject identity.
+
+**Transfer exercise:** If two equally grounded subjects compete, why not just select the shortest?
+
+**Related tools:** Goal recovers the referent; Prose reviews wording. These are optional routes, not required invocations.
+
+
 Version: 1.0 | Status: bounded native realization; full semantic qualification and external mutation OPEN.
 
 ## 1. Identity and intentional architecture

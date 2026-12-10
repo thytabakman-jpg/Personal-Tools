@@ -1,5 +1,22 @@
 # Currentness Specification
 
+## Practical orientation
+
+**Question:** Is the artifact or its dependency evidence still current?
+
+**Example:** A source changing from r1 to r2 invalidates a consumer recording r1, not necessarily an unrelated consumer. PATCH proposes a route.
+
+**Native starting points:** `Tools.currentness.assess`, `Tools.currentness.assess_dependencies`, `Tools.currentness.assess_manifest`.
+
+**Inputs:** Built and latest Basis records, dependency inventory and declared delta.
+
+**Interpretation boundary:** CURRENT is identity comparison, not quality certification. Missing partial-inventory entries are not deletions.
+
+**Transfer exercise:** If an artifact matches its latest revision but its witness is old, what is current?
+
+**Related tools:** Verify assesses witnesses; Pedagogy maps affected objects. These are optional routes, not required invocations.
+
+
 Version: 1.3 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

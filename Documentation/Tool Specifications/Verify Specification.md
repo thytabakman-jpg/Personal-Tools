@@ -1,5 +1,22 @@
 # Verify Specification
 
+## Practical orientation
+
+**Question:** What is independently witnessed on the current claim basis?
+
+**Example:** A PASS witness for r1 cannot establish a claim about r2 without admitted fresh evidence. Opposing current witnesses remain a conflict.
+
+**Native starting points:** `Tools.verify.verify`, `Tools.verify.verify_completion`, `Tools.verify.verify_population_change`, `Tools.verify.verify_grounded`.
+
+**Inputs:** A claim basis, obligation inventory, attributed witnesses and relevant residual or outcome records.
+
+**Interpretation boundary:** PASS_RELATIVE is scoped evidence aggregation; a boundary or tool return is not successful closure.
+
+**Transfer exercise:** What distinguishes an absent witness from an explicit current FAIL witness?
+
+**Related tools:** Currentness checks identities; ICC coordinates closure; Goal determines the intended outcomes. These are optional routes, not required invocations.
+
+
 Version: 1.5 | Status: bounded native development including residual completion review; semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture

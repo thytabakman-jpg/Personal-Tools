@@ -1,5 +1,22 @@
 # Multi-Object Specification
 
+## Practical orientation
+
+**Question:** What becomes visible only through joint analysis?
+
+**Example:** Three binary variables can obey even parity although every pair allows all four combinations. Pairwise completeness misses the joint constraint.
+
+**Native starting points:** `Tools.multiobject.run_multiobject`, `Tools.multiobject.analyze_projection_hierarchy`, `Tools.multiobject.analyze_adaptive_projection_rank`.
+
+**Inputs:** Frozen objects and an admitted provider, or finite domains and allowed tuples.
+
+**Interpretation boundary:** Finite projection closure is relative to the supplied relation and budget, not all real relationships.
+
+**Transfer exercise:** Why is pairwise information insufficient to reconstruct the even-parity triples?
+
+**Related tools:** Architect examines structure; PD examines result-changing distinctions. These are optional routes, not required invocations.
+
+
 Version: 2.12 | Status: greenfield design specification; implementation qualification OPEN. Existing native code is a reference candidate, not a prescribed solution.
 
 ## Contents

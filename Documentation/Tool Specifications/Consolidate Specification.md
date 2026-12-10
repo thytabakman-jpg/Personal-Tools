@@ -1,5 +1,22 @@
 # Consolidate Specification
 
+## Practical orientation
+
+**Question:** Can redundant material be combined while preserving its role?
+
+**Example:** Identical text in different contexts may have different jobs. Exact units with the same declared role may merge within admitted conditions; relationship-bearing units may remain distinct.
+
+**Native starting points:** `Tools.consolidate.run_consolidate`, `Tools.consolidate.verify_exact_coverage`.
+
+**Inputs:** Exact units, roles, incident edges and optional exact-span witnesses.
+
+**Interpretation boundary:** IMPROVED_IN_EXACT_SCOPE is not global semantic equivalence.
+
+**Transfer exercise:** Why might identical definitions remain separate when one has a consumer relationship?
+
+**Related tools:** Architect examines role distinctions; Verify checks outcome evidence. These are optional routes, not required invocations.
+
+
 Version: 1.5 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents

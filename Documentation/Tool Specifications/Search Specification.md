@@ -1,5 +1,22 @@
 # Search Specification
 
+## Practical orientation
+
+**Question:** Which supplied documents contain query terms?
+
+**Example:** A search returning no matches in a partial inventory differs from a complete declared lexical search with no matches. Neither establishes semantic absence.
+
+**Native starting points:** `Tools.search.search`.
+
+**Inputs:** A query, expected document IDs, and text with provenance.
+
+**Interpretation boundary:** SEARCHED_RELATIVE concerns the admitted lexical corpus; missing documents remain OPEN.
+
+**Transfer exercise:** How would you interpret no matches when half the expected documents are absent?
+
+**Related tools:** Question assesses unresolved information needs; Observe records sources. These are optional routes, not required invocations.
+
+
 Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

@@ -1,5 +1,22 @@
 # PD and PDAudit Specification
 
+## Practical orientation
+
+**Question:** Which distinctions change the declared result?
+
+**Example:** If a result depends only on the first coordinate of a two-coordinate case, the second may be irrelevant on that finite domain. Collapsing result classes loses a meaningful distinction.
+
+**Native starting points:** `Tools.pd.run_pd`, `Tools.pd.run_pd_audit`, `Tools.pd.minimal_sensitive_sets`.
+
+**Inputs:** Finite cases, result map, equivalence relation and representations.
+
+**Interpretation boundary:** RELATIVE_CLOSE is bounded to the admitted domain and representation.
+
+**Transfer exercise:** Could a coordinate found irrelevant become relevant after adding a case?
+
+**Related tools:** Show Me The Math formalizes the frame; Multi-Object studies joint relationships. These are optional routes, not required invocations.
+
+
 Version: 2.5 | Status: initial greenfield design; combined native reference candidate, full qualification OPEN.
 
 ## Contents

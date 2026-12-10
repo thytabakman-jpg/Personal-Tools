@@ -1,5 +1,22 @@
 # Architect Specification
 
+## Practical orientation
+
+**Question:** How do responsibilities and dependencies fit together?
+
+**Example:** Two modules may inspect a result without both owning publication. Draw ownership separately from dependency and evidence-provider edges.
+
+**Native starting points:** `Tools.architect.audit_declared_ownership`, `Tools.architect.declared_dependency_paths`, `Tools.architect.audit_handoffs`.
+
+**Inputs:** A frozen basis, declared roles, graph edges and scope evidence.
+
+**Interpretation boundary:** RESOLVED_IN_DECLARATIONS does not establish actual authority or completeness. A path is not causal execution evidence.
+
+**Transfer exercise:** If A consumes B and B reviews C, does A own C?
+
+**Related tools:** Integrity examines directional support; Plan constructs a proposed work order. These are optional routes, not required invocations.
+
+
 ## Full collaboration policy v2
 
 Architect uses the same `invoke_full` gate as every registered specialist: at least four distinct other admitted assisting families, not at most four. Scoped structural operations remain independently callable. [Current policy](../Tool%20Collaboration%20and%20Optimization%20v2.md).

@@ -1,5 +1,22 @@
 # Local AI Specification
 
+## Practical orientation
+
+**Question:** Can an admitted local model supply a bounded proposal?
+
+**Example:** A model may classify filenames as matching and cite evidence; it remains a proposal, not permission to merge.
+
+**Native starting points:** `Tools.local_ai.consult`, `Tools.local_ai.bind_consult`, `Tools.local_ai.benchmark`.
+
+**Inputs:** An admitted LocalModel, evidence, choices and resource bounds.
+
+**Interpretation boundary:** PROPOSED is unverified model output. Synthetic benchmarks do not qualify actual workloads.
+
+**Transfer exercise:** What independent observation establishes a proposed classification?
+
+**Related tools:** Observe captures evidence; Verify assesses claims. These are optional routes, not required invocations.
+
+
 Version: 1.2 | Status: additive benchmark and binding integrated; controlled qualification passed; actual model inference OPEN.
 
 ## Contents

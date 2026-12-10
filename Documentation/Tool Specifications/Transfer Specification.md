@@ -1,5 +1,22 @@
 # Transfer Specification
 
+## Practical orientation
+
+**Question:** Can a useful item move from one context to another while retaining its job and provenance?
+
+**Example:** An explanation useful in one course may not fit another audience. An existing equivalent item may already cover the target job.
+
+**Native starting points:** `Tools.transfer.assess`.
+
+**Inputs:** A Proposal with distinct source and target, item, target job, provenance, and applicability, license, effect, existing and preservation gates.
+
+**Interpretation boundary:** PROPOSED_RELATIVE is not authorization to mutate. ALREADY_COVERED is not a second transfer.
+
+**Transfer exercise:** If the target already has an equivalent explanation, what changes in the proposed work?
+
+**Related tools:** Consolidate checks redundancy; Pedagogy examines learner/context fit. These are optional routes, not required invocations.
+
+
 Version: 1.0 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

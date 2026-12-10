@@ -1,5 +1,22 @@
 # Raise the Ceiling Specification
 
+## Practical orientation
+
+**Question:** Is there a strictly better successor without sacrificing protected properties?
+
+**Example:** One candidate improves clarity while preserving accuracy; another improves clarity but loses accuracy. The second cannot compensate for an explicitly protected failure.
+
+**Native starting points:** `Tools.raise_the_ceiling.run_raise_the_ceiling`, `Tools.raise_the_ceiling.strict_dominates`.
+
+**Inputs:** Comparison basis, baseline vector, candidates, protections and continuation admission where applicable.
+
+**Interpretation boundary:** GAIN is relative to admitted candidates. NO_GAIN_IN_SUPPLIED_SET is not global maximality.
+
+**Transfer exercise:** If two successors each improve a different objective, can either dominate the other?
+
+**Related tools:** Pedagogy supplies educational objectives; Repair evaluates actual candidate changes. These are optional routes, not required invocations.
+
+
 Version: 1.12 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents

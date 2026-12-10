@@ -1,5 +1,22 @@
 # Requirements Specification
 
+## Practical orientation
+
+**Question:** Which coordinates are required, prohibited, preferred or unresolved?
+
+**Example:** A preference for compact wording is not a prohibition of detail. A required and prohibited value for the same coordinate creates conflict.
+
+**Native starting points:** `Tools.requirements.recover`.
+
+**Inputs:** Expected coordinates and attributed Evidence records with polarity and source.
+
+**Interpretation boundary:** RECOVERED_RELATIVE does not invent omitted requirements or authorize implementation.
+
+**Transfer exercise:** Distinguish an explicit prohibition from a preference to avoid something.
+
+**Related tools:** Goal separates objective from constraints; Plan checks admissible routes. These are optional routes, not required invocations.
+
+
 Version: 1.1 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

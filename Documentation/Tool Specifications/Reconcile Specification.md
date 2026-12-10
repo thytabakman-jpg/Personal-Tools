@@ -1,5 +1,22 @@
 # Reconcile Specification
 
+## Practical orientation
+
+**Question:** How can multiple attributed assertions be brought together without hiding disagreement?
+
+**Example:** If one source reports x and another reports y for the same coordinate, retain the conflict instead of silently choosing the newer claim. An omitted field is not an explicit deletion.
+
+**Native starting points:** `Tools.reconcile.reconcile`, `Tools.reconcile.reconcile_revisions`.
+
+**Inputs:** Expected coordinates and attributed assertions, or a base and revision set.
+
+**Interpretation boundary:** RECONCILED_RELATIVE is agreement within admitted evidence, not external truth.
+
+**Transfer exercise:** What distinction matters when one revision omits a field and another explicitly removes it?
+
+**Related tools:** Observe records claims; Currentness compares bases; Verify checks evidence. These are optional routes, not required invocations.
+
+
 Version: 1.2 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

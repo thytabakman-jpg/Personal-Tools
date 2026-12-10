@@ -92,6 +92,18 @@ For a scoped `ICC.icc.Result`, call `ICC.icc.explain_result(result)` to retrieve
 
 Use `Tools.plan.review_work_readiness` for declared dependency readiness on a named evidence basis. Separate the proposed work graph, current reported completion, unresolved predecessor IDs and actual host actionability. Stale completion evidence and contradictory dependency reports remain visible. See the [Plan specification](Documentation/Tool%20Specifications/Plan%20Specification.md) for a worked example.
 
+### Learn any native tool
+
+After verifying a portable archive, use:
+
+```bash
+python -I -B Core/activation.py --root . --describe --learn
+```
+
+The optional learning index loads the practical orientation from each admitted tool specification. Each newly oriented package distinguishes the question it addresses, a worked conceptual example, native entry points, input evidence, result interpretation, an independent transfer prompt and related tools. ICC, Plan and Pedagogy retain their more detailed Start here guides. The source-relative index reports unknown or missing specifications explicitly and does not dispatch the operations it describes.
+
+All tracked tool specifications are now included as exact pinned support files, so the native runtime and its learning guides can be refreshed together. This changes the portable support inventory, not the executable tool set or authority. The full specifications remain available for deeper formal review. The entry guides are optional navigation, not a mandatory structure for future documentation or a verified learner outcome.
+
 ## Economical execution and delivery
 
 Preserve the 100-call collaboration capacity, distinct tool jobs and complete evidence. Keep full native results inside the session and use `session.brief()` for the first model-facing view; inspect selected exact results with `session.receipt(call_id)`. The brief is a partial, exact-field index with omitted-signal counts, not semantic completion. Consult detailed receipts for relevant unresolved findings, and keep the controller's actual obligation status separate. Do not print every raw receipt by default. Small website iterations can use scoped tool operations, produce an integrated tested candidate promptly, and perform live-publication verification separately; full ICC remains available and is not a universal prerequisite for ordinary edits.

@@ -1,5 +1,22 @@
 # Integrity Specification
 
+## Practical orientation
+
+**Question:** Does an object have sufficient compatible support?
+
+**Example:** Two routes can cover separate obligations but be incompatible together. Forward realization differs from reverse grounding.
+
+**Native starting points:** `Tools.integrity.run_integrity`, `Tools.integrity.minimal_certificates`, `Tools.integrity.reopen_set`.
+
+**Inputs:** Direction, object/job/basis, obligations, routes and compatible coverage evidence.
+
+**Interpretation boundary:** ORPHAN and GHOST findings depend on admitted completeness; incomplete evidence remains OPEN.
+
+**Transfer exercise:** What makes two routes covering a and b a compatible certificate?
+
+**Related tools:** Architect finds relationships; Verify assesses witnesses. These are optional routes, not required invocations.
+
+
 Version: 1.6 | Status: initial greenfield specification and bounded native candidate; full qualification OPEN.
 
 ## Contents

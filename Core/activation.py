@@ -66,7 +66,7 @@ def verify_release(root, *, expected_commit=None, expected_manifest_sha256=None)
         raise ValueError('EXECUTABLE_INVENTORY_MISMATCH')
     return {'status':'VERIFIED_RELATIVE', 'source_commit':commit, 'manifest_sha256':digest,
             'manifest':manifest.name, 'verified_files':len(declared), 'python_files':sorted(python_files),
-            'external_commit_checked':expected_commit is not None,
+            'support_files':sorted(support), 'external_commit_checked':expected_commit is not None,
             'external_manifest_digest_checked':expected_manifest_sha256 is not None}
 
 
@@ -137,6 +137,94 @@ def describe_operations(root, receipt, operations):
         result[module] = {'path':path,'module_summary':excerpt(tree),'operations':rows}
     return {'status':'SOURCE_RELATIVE','modules':result,
             'limitation':'Source declarations only; no automatic task fit, semantic qualification, or fresh-chat dispatch.'}
+
+
+def learning_index(root, support_files, operations):
+    """Expose practical orientation from verified specification files.
+
+    The caller supplies the admitted support inventory and discovered operations.
+    This is read-only source navigation, not task-fit inference or semantic proof.
+    """
+    root = Path(root).resolve()
+    def normalize(name):
+        return re.sub(r'[^a-z0-9]', '', name.casefold())
+    specs = {}
+    for path in support_files:
+        if path == 'ICC/ICC Specification.md':
+            key = 'icc'
+        elif path.startswith('Documentation/Tool Specifications/') and path.endswith(' Specification.md'):
+            key = normalize(PurePosixPath(path).name[:-len(' Specification.md')])
+        else:
+            continue
+        specs.setdefault(key, []).append(path)
+    rows = {}
+    for module, names in sorted(operations.items()):
+        key = normalize(module.rsplit('.', 1)[-1])
+        paths = specs.get(key, [])
+        if len(paths) != 1:
+            rows[module] = {'status':'OPEN','reason':'MISSING_OR_AMBIGUOUS_SPECIFICATION',
+                            'paths':paths,'operations':tuple(names)}
+            continue
+        path = paths[0]
+        p = root / path
+        if not p.resolve().is_relative_to(root) or not p.is_file():
+            rows[module] = {'status':'OPEN','reason':'SPECIFICATION_UNAVAILABLE','path':path}
+            continue
+        source = p.read_text(encoding='utf-8')
+        heading = re.search(r'^## (Practical orientation|Start here)\s*
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--expected-commit')
+    parser.add_argument('--expected-manifest-sha256')
+    parser.add_argument('--verify-only', action='store_true')
+    parser.add_argument('--describe', action='store_true', help='include optional source-relative operation descriptions')
+    parser.add_argument('--learn', action='store_true', help='include practical orientation from admitted specifications')
+    a = parser.parse_args(argv)
+    try:
+        receipt = verify_release(a.root, expected_commit=a.expected_commit, expected_manifest_sha256=a.expected_manifest_sha256)
+        if not a.verify_only:
+            if not sys.flags.isolated:
+                raise ValueError('USE_PYTHON_ISOLATED_MODE')
+            receipt['operations'] = discover_operations(a.root, receipt)
+            if a.describe:
+                receipt['operation_details'] = describe_operations(a.root, receipt, receipt['operations'])
+            if a.learn:
+                receipt['learning_index'] = learning_index(a.root, receipt['support_files'], receipt['operations'])
+        receipt['fresh_chat'] = 'OPEN'
+        receipt['semantic_qualification'] = 'OPEN'
+        receipt['user_intent_routes'] = {
+            'Goal': 'Tools.goal.recover_goal_task',
+            'Plan': 'Tools.plan.run_plan_grounded',
+            'Verify': 'Tools.verify.verify_grounded',
+            'ICC': 'ICC.icc.run_grounded',
+            'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
+        print(json.dumps(receipt, indent=2))
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
+        print(json.dumps({'status':'BLOCKED','reason':str(exc)}))
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+, source, re.M)
+        if heading is None:
+            rows[module] = {'status':'OPEN','reason':'ORIENTATION_SECTION_MISSING','path':path}
+            continue
+        tail = source[heading.end():]
+        end = re.search(r'^##\s+', tail, re.M)
+        excerpt = tail[:end.start()].strip() if end else tail.strip()
+        refs = tuple(dict.fromkeys(re.findall(
+            r'\x60'+re.escape(module)+r'\.([A-Za-z_]\w*)\x60',excerpt)))
+        missing = tuple(n for n in refs if n not in names)
+        # Older Start here guides can refer to local names or imports; do not
+        # pretend to have extracted all their operation references.
+        status = 'SOURCE_RELATIVE' if excerpt and not missing else 'OPEN'
+        rows[module] = {'status':status,'path':path,'heading':heading[1],
+                        'orientation':excerpt,'referenced_operations':refs,
+                        'unresolved_operations':missing,'operations':tuple(names)}
+    return {'status':'SOURCE_RELATIVE' if rows and all(r['status']=='SOURCE_RELATIVE' for r in rows.values()) else 'OPEN',
+            'modules':rows,'limitation':'Source orientation only; actual learning, semantic fit and host activation remain open.'}
 
 
 def main(argv=None):

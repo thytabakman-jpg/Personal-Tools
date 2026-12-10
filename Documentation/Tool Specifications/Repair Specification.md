@@ -1,5 +1,22 @@
 # Repair Specification
 
+## Practical orientation
+
+**Question:** Which proposed change demonstrably repairs a defect without losing protections?
+
+**Example:** Fixing a missing term while removing a required qualification is a regression if the qualification is protected. An exact patch must apply to the admitted base.
+
+**Native starting points:** `Tools.repair.run_repair`, `Tools.repair.make_text_patch`, `Tools.repair.rehydrate_text_patch`, `Tools.repair.compare_generators`.
+
+**Inputs:** Baseline, candidate texts or generators, executed predicates and explicit protections.
+
+**Interpretation boundary:** VERIFIED_GAIN_IN_FRAME concerns the supplied checks. A generated patch is not deployment.
+
+**Transfer exercise:** If a candidate passes one check but another remains unknown, what can you actually claim?
+
+**Related tools:** Architect localizes structural responsibility; Verify tests outcome evidence; Currentness binds revisions. These are optional routes, not required invocations.
+
+
 Version: 1.5 | Status: bounded executable bootstrap; broader recovery, semantic synthesis and qualification OPEN.
 
 ## Contents

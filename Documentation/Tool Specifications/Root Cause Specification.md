@@ -1,5 +1,22 @@
 # Root Cause Specification
 
+## Practical orientation
+
+**Question:** Which mechanism explains the observed failure relative to rivals?
+
+**Example:** Relief after a workaround may be compensation rather than removal of the generating mechanism. Matching predictions alone do not establish causation.
+
+**Native starting points:** `Tools.root_cause.run_root_cause`, `Tools.root_cause.audit_rival_discrimination`, `Tools.root_cause.audit_interventions`, `Tools.root_cause.audit_mechanism_sets`.
+
+**Inputs:** A failure/contrast/recurrence frame, observations, hypotheses and independent contrast or intervention evidence.
+
+**Interpretation boundary:** UNIQUE_ROOT_IN_FRAME is relative to the admitted rival set and evidence, not universal causal identification.
+
+**Transfer exercise:** What observation could distinguish an upstream repair from a compensating workaround?
+
+**Related tools:** Observe gathers observations; PD identifies result-changing distinctions; Repair evaluates changes. These are optional routes, not required invocations.
+
+
 ## Root Cause application extension
 
 [Root Cause Applications v1](../Root%20Cause%20Applications%20v1.md) defines `audit_rival_discrimination`, `audit_recurrence`, `audit_interventions` and `audit_mechanism_sets`. These additive native operations classify supplied evidence, preserve missing and conflicting observations and never certify causal assurance. The previous diagnostic and population interfaces remain unchanged. See the extension for finite regression and collaboration evidence.

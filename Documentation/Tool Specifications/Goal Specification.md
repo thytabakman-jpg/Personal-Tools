@@ -1,5 +1,22 @@
 # Goal Specification
 
+## Practical orientation
+
+**Question:** What outcome is requested?
+
+**Example:** A request to inspect a draft may aim to establish readiness, rather than simply read a file. Separate desired outcomes from instruments.
+
+**Native starting points:** `Tools.goal.recover_goal`, `Tools.goal.recover_goal_frame`, `Tools.goal.recover_goal_task`.
+
+**Inputs:** Grounded candidate goals or frame evidence, including authority and unresolved alternatives.
+
+**Interpretation boundary:** CLOSED_RELATIVE concerns the admitted goal frame, not the achieved outcome or execution authority.
+
+**Transfer exercise:** If an audit is requested but the candidate describes deployment, which goal coordinate changed?
+
+**Related tools:** Plan chooses routes; Verify checks outcome evidence. These are optional routes, not required invocations.
+
+
 ## Goal application extension
 
 [Goal Applications v1](../Goal%20Applications%20v1.md) documents twelve lenses on Goal's existing semantic job. Four additive native operations (`audit_goal_change`, `audit_goal_trace`, `audit_goal_evidence`, `audit_goal_portfolio`) classify declared coordinate changes, incidence, admitted witnesses and goal-pair reviews. Preserve independent verification, joint sufficiency and semantic interpretation as OPEN. Existing recovery, GoalFrame and configured preflight interfaces are unchanged. The finite regression and collaboration fixture evidence is documented in the extension.

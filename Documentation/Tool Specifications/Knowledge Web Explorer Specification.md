@@ -1,5 +1,22 @@
 # Knowledge Web Explorer Specification
 
+## Practical orientation
+
+**Question:** Can a reader navigate the declared knowledge web?
+
+**Example:** Folder reachability is not semantic dependency evidence. A valid path can still have a missing anchor.
+
+**Native starting points:** `Tools.knowledge_web_explorer.audit`, `Tools.knowledge_web_explorer.closure`, `Tools.knowledge_web_explorer.propose_repairs`.
+
+**Inputs:** Frozen file inventory, sources, authority roots and explicit redirects.
+
+**Interpretation boundary:** PASS_RELATIVE concerns admitted links and reachability, not semantic correctness or executed repair.
+
+**Transfer exercise:** Distinguish a missing anchor, missing target and unchecked external link.
+
+**Related tools:** Search retrieves lexical evidence; Architect examines source dependencies. These are optional routes, not required invocations.
+
+
 Version: 1.1 | Status: bounded native development; historical and semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture

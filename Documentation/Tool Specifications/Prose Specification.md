@@ -1,5 +1,22 @@
 # Prose Specification
 
+## Practical orientation
+
+**Question:** Does the writing communicate the intended meaning and claim strength?
+
+**Example:** A forbidden-term check can pass while the text still overstates the evidence. A lexical match is only a candidate for semantic review.
+
+**Native starting points:** `Tools.prose.assess`, `Tools.prose.coverage`, `Tools.prose.audit_load_bearing_words`, `Tools.prose.audit_sense_links`.
+
+**Inputs:** Text, explicit checks, versioned profiles and attributed semantic evidence.
+
+**Interpretation boundary:** PASS_RELATIVE covers supplied checks, not independent truth; lexical discoveries are not meaning verdicts.
+
+**Transfer exercise:** How could you improve readability while retaining an uncertain claim's uncertainty?
+
+**Related tools:** Pedagogy evaluates the broader instructional experience; Verify checks independent claims. These are optional routes, not required invocations.
+
+
 Version: 1.7 | Status: bounded native development; semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
