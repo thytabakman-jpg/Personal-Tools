@@ -1,6 +1,70 @@
 # Pedagogy Specification
 
-Version: 1.6 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.7 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+
+## Start here
+
+**Pedagogy helps you choose, explain, improve and evaluate an instructional experience.** It does not automatically teach a learner, generate an SVG, or certify that learning has occurred. Its native functions give the host mathematical and evidence-relative reports; the host supplies the interpretation, candidate designs and actual teaching.
+
+### Choose by the question, not by the number of functions
+
+| Question | Optional entry point | What you receive |
+|---|---|---|
+| What does the learner need to understand? | `review_learning_object` | Concepts, relationships, objective and evidence gaps |
+| Does the activity teach or test the intended skill? | `review_instructional_alignment` | Declared objective-to-explanation/practice/assessment links and reported results |
+| What diagram structure fits this information? | `representation_candidates` | Candidate visual grammars, not mandatory templates |
+| How can the colour system improve? | `review_palette_roles`, `oklch_candidate` | Role-specific measurements and colour candidates |
+| Is a diagram legible and structurally sound? | `inspect_svg`, `review_svg_layout` | Source findings and measured geometry |
+| Do the diagrams work together? | `review_learning_collection`, `review_representation_bridges` | Concept carriers, connections and witness gaps |
+| What improved, and how certain is it? | `recommend_design`, `compare_outcome_intervals` | Relative gains, trade-offs and uncertainty |
+| What needs another review? | `affected_learning_objects`, `review_population` | Declared change impact and review freshness |
+
+Use `capability_guide()` for a machine-readable map of the native surfaces. These entries are alternative starting points, not required stages. Read [the governing model](#1-identity-and-intentional-architecture) for formal definitions, [the atlas](#4-mathematical-foundations-and-design-dimension-atlas) for a deeper review, and [implementation correspondence](#10-implementation-correspondence) for the function reference.
+
+### Worked example — teaching valence and arousal
+
+Suppose a learner confuses feeling pleasant with feeling highly activated. The objective is to distinguish valence from arousal and classify an unfamiliar example.
+
+1. Begin with the difference in meaning. Both are continuous dimensions; a triangle of three categories can falsely imply a discrete structure.
+2. A two-axis plot is a candidate: horizontal valence, vertical arousal. Use a few labelled examples (calm, excited, distressed, dejected) without treating these as exhaustive emotional categories.
+3. Add an exercise: ask the learner to locate a new example and explain each coordinate independently. A correct label alone may hide a misconception.
+4. Review the actual SVG for relevant visual properties, then compare the learner's explanation and later transfer task. Retain aesthetic choices that support the intended reading.
+5. If only an attractive diagram exists, the rendered appearance may be reviewed; independent performance and retention remain OPEN.
+
+```python
+from Tools.pedagogy import representation_candidates, review_instructional_alignment
+
+print(representation_candidates(["multi_axis"]))
+# {"multi_axis": ("coordinate_plot", "small_multiples", "matrix")}
+
+report = review_instructional_alignment(
+    basis="valence-lesson-v1",
+    objectives={"distinguish": "Explain valence and arousal independently"},
+    activities={
+        "plot": {"role": "explanation", "objectives": ["distinguish"]},
+        "new-example": {"role": "practice", "objectives": ["distinguish"]},
+        "transfer": {"role": "assessment", "objectives": ["distinguish"]},
+    },
+)
+assert report["objectives"]["distinguish"]["reported_result"] == "OPEN"
+```
+
+All three activity roles are represented in the declaration, but nobody has supplied a learner result. An actual assessment witness can be added later; validity of the assessment remains a separate judgment. For a short factual explanation, a subset of these activities may be sufficient.
+
+### Interpret the result before acting
+
+| Result family | Meaning | Not implied |
+|---|---|---|
+| OPEN | Relevant evidence or comparison remains unresolved | Failure or permission to fabricate evidence |
+| COVERED_RELATIVE | Selected review inventory has dispositions | Successful learning or all dimensions reviewed |
+| IMPROVED_RELATIVE / ROBUST_GAIN_RELATIVE | Declared outcomes favour the candidate on the admitted basis | Universal superiority or authority to publish |
+| INCOMPARABLE / ROBUST_TRADEOFF | Different outcomes favour different alternatives | A forced weighted ranking |
+| NUMERIC_BOUND_PASS | Conditional numerical contrast estimate meets the selected threshold | Actual renderer or whole-interface conformance |
+| MET_REPORTED | A current assessment witness reports the intended result | Independently verified mastery |
+
+Practice prompt: A colour-coded tree looks excellent but omits an important prerequisite relation. Which finding is aesthetic, which is semantic, and what evidence could establish that a learner can explain the relation? A useful answer distinguishes the rendering, the missing relationship and an independent explanation or transfer task.
+
+---
 
 ## 1. Identity and intentional architecture
 
@@ -68,9 +132,9 @@ Goal owns governing-target recovery; Architect structural judgment; Prose reader
 
 [Native module](../../Tools/pedagogy.py): ATLAS/DIMENSIONS/GATES define the initial declared inventory and protection names; review_population composes dimension coverage on declared units, evidence bases and optional groups; review_dimensions accounts for a selected inventory with optional additional dimension IDs and reports outside-scope dimensions; regular_hues and offset_hues normalize rotations before generating angular candidates; contrast_ratio evaluates opaque precomposited sRGB; contrast_assessment applies the selected WCAG pairwise thresholds; srgb_to_oklab and srgb_to_oklch expose Cartesian and cylindrical perceptual coordinates; perceptual_distance and palette_report compute OKLab pairwise separation, OKLCH coordinates and optional background contrast. recommend_design is the preferred advisory interface; compare_design retains legacy strict behaviour when no protection selection is passed. Explicit protection selection is optional; exact rational deltas determine outcome comparisons, with exact_changes preserving the mathematical result. Semantic quality of evidence, alternative generation, actual render inspection, aesthetic/communication inference, learner validation and independent witness validation remain host responsibilities or OPEN.
 
-### v1.5 optional executable extensions
+### Optional executable extensions (v1.5–v1.7)
 
-`review_learning_object` records concept IDs, typed knowledge relations, learner and objective, relevant representation candidates, and evidence claims with kind, source and revision. `representation_candidates` maps declared relation structures to optional visual grammars. `review_population` supports optional `unit_bases` for selective freshness; callers bind these identities to the relevant actual content and governing context. `review_dimensions` distinguishes examined from reasoned non-applicability. `oklch_candidate` generates sRGB from OKLCH with explicit out-of-gamut handling; `composite_srgb` performs normal sRGB alpha composition over an opaque background; `review_palette_roles` checks declared contrast and perceptual distances per mode. `inspect_svg` inspects bounded SVG XML structure and declared concept-element bindings without rendering it. `review_palette_collection` compares role swatches across related objects on a shared mode; `sample_gradient_contrast` samples explicit encoded-sRGB gradients over an opaque background; `review_svg_layout` checks host-measured bounding boxes and nominated pairs. `bound_gradient_contrast` encloses a declared gradient minimum numerically; `compare_outcome_intervals` compares explicit uncertainty intervals; `review_learning_collection` examines cross-object concept relations and first-presentation order; `affected_learning_objects` computes declared reverse dependency closure; `review_representation_bridges` separates relation co-occurrence from current declared presentation witnesses. These are separate responsibilities, not a mandatory chain.
+`review_learning_object` records concept IDs, typed knowledge relations, learner and objective, relevant representation candidates, and evidence claims with kind, source and revision. `representation_candidates` maps declared relation structures to optional visual grammars. `review_population` supports optional `unit_bases` for selective freshness; callers bind these identities to the relevant actual content and governing context. `review_dimensions` distinguishes examined from reasoned non-applicability. `oklch_candidate` generates sRGB from OKLCH with explicit out-of-gamut handling; `composite_srgb` performs normal sRGB alpha composition over an opaque background; `review_palette_roles` checks declared contrast and perceptual distances per mode. `inspect_svg` inspects bounded SVG XML structure and declared concept-element bindings without rendering it. `review_palette_collection` compares role swatches across related objects on a shared mode; `sample_gradient_contrast` samples explicit encoded-sRGB gradients over an opaque background; `review_svg_layout` checks host-measured bounding boxes and nominated pairs. `bound_gradient_contrast` encloses a declared gradient minimum numerically; `compare_outcome_intervals` compares explicit uncertainty intervals; `review_learning_collection` examines cross-object concept relations and first-presentation order; `affected_learning_objects` computes declared reverse dependency closure; `review_representation_bridges` separates relation co-occurrence from current declared presentation witnesses. `capability_guide` provides task-oriented discovery; `review_instructional_alignment` records declared objective-to-activity and assessment-evidence relations. These are separate responsibilities, not a mandatory chain.
 
 ## 11. Verification and evidence
 
@@ -96,7 +160,7 @@ Initial research leads and normative resources, carried from the Pedagogy resear
 Historical v1.4 source basis: 5838af295753b00437b7155c8af6a904c343b833. v1.5 extends the Pedagogy Python implementation and specification only; Core, ICC and external apps unchanged. The portable-source-export workflow now includes Visual Output Specification v1.0 in its support inventory. Unknown dynamic consumers and current portable release refresh remain OPEN.
 
 
-## 14. Recommended usage (v1.2)
+## 14. Additional usage details (historical v1.2 onward)
 
 Use `recommend_design(gates, observations, protections=())` for flexible guidance; explicit protection names are optional. A reported benefit is relative to supplied measurements, not an overall pedagogical verdict. `review_dimensions(..., extra_dimensions=(), scope=None)` permits targeted review and custom dimensions. Use `srgb_to_oklch` when lightness/chroma/hue coordinates are useful, and `contrast_assessment` for pairwise WCAG thresholds. Preserve unknowns and alternative treatments; retain the existing design when evidence favours it. Colour distance is not accessibility certification or harmony; palette reports support judgment rather than prescribing colour choices. No additional dependencies or mandatory tool composition.
 
@@ -171,4 +235,15 @@ For selective re-review, represent shared objectives, palette roles, reusable vi
 
 ### Independent qualification
 
-The v1.5 package passed 616 tests at commit 45889868ea0efd8fa97c8eb65ca9cb917a62222b (public portable export 48483890349). v1.6 adds a separate extension test suite for continuous contrast estimates, robust comparisons, collection relations, selective invalidation and the native Show Me the Math / Raise the Ceiling package review. Earlier pass counts are historical, not v1.6 verification. All new functions are optional; existing atlas, APIs, protections and output-format authority are retained.
+The v1.6 package passed 625 tests at commit 68296332696e942883158740dabdd594c2327190 (public portable export 48484630039). The v1.5 package passed 616 tests at commit 45889868ea0efd8fa97c8eb65ca9cb917a62222b (public portable export 48483890349). v1.6 adds a separate extension test suite for continuous contrast estimates, robust comparisons, collection relations, selective invalidation and the native Show Me the Math / Raise the Ceiling package review. Earlier pass counts are historical, not v1.6 verification. All new functions are optional; existing atlas, APIs, protections and output-format authority are retained.
+
+
+## 17. Whole-tool pedagogical self-review (v1.7)
+
+Source reviewed: v1.6 at 68296332696e942883158740dabdd594c2327190. Audience is both a human learning to operate the tool and an AI host using the native interfaces. Objective: select a relevant method, interpret its result correctly, and use it on a new instructional case without confusing structural evidence with learning outcomes.
+
+The review considered the complete module and specification, not just recently added colour functions. The actual code/test package provides strong bounded numerical methods, explicit limitations, stable identifiers, reusable scope and output-format preservation. The largest remaining pedagogical gaps concern orientation, cognitive burden, discoverability, worked examples, assessment alignment and transfer. The atlas was introduced before a concrete use case; later functions were distributed by release chronology. The new opening provides a problem-oriented learning path, worked example, result semantics and a retrieval/transfer prompt; the native capability map provides equivalent discovery for Python callers. The existing detailed specification and 106-dimensional atlas remain available for deeper work.
+
+The optional instructional-alignment report distinguishes intended performance, explanation, practice, assessment and current learner evidence. It reports absent activity roles, stale evidence, and mixed current results; no role is automatically required. A current met report is not proof of assessment validity or mastery. The same distinction is useful when designing clinical cases, studying terminology or developing a sequence of SVGs. Do not treat a practice task as assessment evidence merely because the learner interacted with it.
+
+The [whole-tool self-review tests](../../Tests/test_pedagogy_self_review.py) exercise native population review against a declared package-wide review inventory, native capability discovery, a worked-example alignment report and actual result boundaries. The inventory contains selected source-referenced observations, not invented learner measurements. The review remains OPEN for unobserved rendered and empirical outcomes. It is not a claim that all 106 dimensions are relevant to every part of this package, or that every relevant dimension has been found. No external tool runtime, application change or new mandatory review gate is introduced.

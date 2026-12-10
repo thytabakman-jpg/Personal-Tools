@@ -1,4 +1,9 @@
-"""Bounded Pedagogy checks. Semantic observations remain host-supplied."""
+"""Optional instructional review, colour, SVG and learning-collection checks.
+
+For orientation use capability_guide(); for the governing model and worked
+examples see Documentation/Tool Specifications/Pedagogy Specification.md.
+Native reports are evidence-relative; semantic judgments remain host-supplied.
+"""
 from math import isfinite, hypot, atan2, degrees
 from fractions import Fraction
 
@@ -944,3 +949,102 @@ def review_representation_bridges(*, basis, collection, witnesses=()):
     return {'basis':basis,'relations':tuple(rows),
             'open_relations':tuple(r['relation'] for r in rows if r['status']!='DECLARED_WITNESS'),
             'limitation':'declared bridge witnesses only; semantic correctness and learner comprehension remain open'}
+
+
+
+# Optional task-oriented navigation. Each existing public operation has one
+# primary teaching location; it may be useful in other contexts as well.
+_CAPABILITY_GROUPS = (
+    ('orient', 'Understand what the learner needs and choose a representation',
+     ('review_learning_object','representation_candidates','review_instructional_alignment'),
+     'A learner objective, concept inventory and context; uncertainty may remain open.',
+     'Declared relations and candidate visual grammars, not a generated lesson.'),
+    ('review', 'Evaluate a design or compare alternatives',
+     ('review_dimensions','review_population','compare_design','recommend_design','compare_outcome_intervals'),
+     'Selected dimensions, observations, evidence bases and optional protections.',
+     'Coverage or relative outcomes, not unconditional quality or permission to deploy.'),
+    ('colour', 'Generate or evaluate colour relationships',
+     ('regular_hues','offset_hues','srgb_to_oklab','srgb_to_oklch','oklch_candidate',
+      'perceptual_distance','palette_report','contrast_ratio','contrast_assessment',
+      'composite_srgb','review_palette_roles','review_palette_collection',
+      'sample_gradient_contrast','bound_gradient_contrast'),
+     'Declared swatches, colour roles, background, rendering model or gradient stops.',
+     'Numerical candidates and checks; harmony, rendered accessibility and meaning remain distinct.'),
+    ('svg', 'Inspect a diagram and its measured geometry',
+     ('inspect_svg','review_svg_layout'),
+     'SVG source or measured bounds on a common viewport.',
+     'Structural or geometric observations; no rendering, sanitization or semantic certification.'),
+    ('connect', 'Connect learning objects and identify what changes affect',
+     ('review_learning_collection','review_representation_bridges','affected_learning_objects'),
+     'Stable objects, concept relations, revision identities and explicit dependency edges.',
+     'Declared relation coverage and affected objects, not demonstrated comprehension.'),
+)
+
+
+def capability_guide(task=None):
+    """Discover optional native functions by instructional job, not a mandatory route.
+
+    Each call returns a fresh report. A selected group is not a prescription
+    that every function in it needs to run. The guide itself is the entry point.
+    """
+    rows = {key:{'purpose':purpose,'functions':names,'inputs':inputs,'interpretation':output}
+            for key,purpose,names,inputs,output in _CAPABILITY_GROUPS}
+    if task is None:
+        return rows
+    if not isinstance(task,str) or task not in rows:
+        raise ValueError('UNKNOWN_PEDAGOGY_TASK')
+    return rows[task]
+
+
+def review_instructional_alignment(*, basis, objectives, activities, evidence=()):
+    """Inspect declared teaching, practice and assessment alignment per objective.
+
+    Objectives map IDs to the intended learner performance. Activities map IDs
+    to a role and objective IDs. Evidence links an objective to an assessment
+    activity, records a claim and a tri-state observed result. Alignment of the
+    declared labels is not proof that the activity tests the stated performance.
+    """
+    if not _nonblank(basis) or not isinstance(objectives,dict) or not objectives:
+        raise ValueError('OBJECTIVE_INVENTORY_REQUIRED')
+    if not all(_nonblank(k) and _nonblank(v) for k,v in objectives.items()):
+        raise ValueError('INVALID_OBJECTIVE')
+    if not isinstance(activities,dict):
+        raise ValueError('ACTIVITY_MAPPING_REQUIRED')
+    roles=('explanation','practice','assessment')
+    admitted={}
+    coverage={key:{role:[] for role in roles} for key in objectives}
+    for key,row in activities.items():
+        if (not _nonblank(key) or not isinstance(row,dict) or row.get('role') not in roles
+                or not isinstance(row.get('objectives'),(tuple,list))):
+            raise ValueError('INVALID_ACTIVITY')
+        ids=tuple(row['objectives'])
+        if not ids or not all(_nonblank(x) and x in objectives for x in ids) or len(set(ids))!=len(ids):
+            raise ValueError('INVALID_ACTIVITY_OBJECTIVES')
+        role=row['role']
+        admitted[key]=(role,ids)
+        for objective in ids:
+            coverage[objective][role].append(key)
+    current={key:[] for key in objectives}
+    stale={key:[] for key in objectives}
+    for row in evidence:
+        if (not isinstance(row,dict) or not all(_nonblank(row.get(k)) for k in
+                ('objective','activity','basis','source','claim'))
+                or row.get('result') not in ('met','not_met','open')):
+            raise ValueError('INVALID_ALIGNMENT_EVIDENCE')
+        objective,activity=row['objective'],row['activity']
+        if (objective not in objectives or activity not in admitted
+                or admitted[activity][0]!='assessment' or objective not in admitted[activity][1]):
+            raise ValueError('EVIDENCE_OUTSIDE_DECLARED_ASSESSMENT')
+        witness={k:row[k] for k in ('activity','basis','source','claim','result')}
+        (current if row['basis']==basis else stale)[objective].append(witness)
+    output={}
+    for key,objective in objectives.items():
+        results={w['result'] for w in current[key]}
+        state=('MIXED' if {'met','not_met'}<=results else 'NOT_MET_REPORTED' if 'not_met' in results
+               else 'MET_REPORTED' if results=={'met'} else 'OPEN')
+        output[key]={'performance':objective,
+                     'activities':{k:tuple(v) for k,v in coverage[key].items()},
+                     'unrepresented_roles':tuple(k for k,v in coverage[key].items() if not v),
+                     'reported_result':state,'current_evidence':tuple(current[key]),'stale_evidence':tuple(stale[key])}
+    return {'basis':basis,'objectives':output,
+            'limitation':'declared alignment and reported evidence only; task validity, mastery and causal effects remain host-reviewed'}
