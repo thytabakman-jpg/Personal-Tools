@@ -73,3 +73,14 @@ No question generation, answer execution or invented ratings; score and evidence
 ## Information-value ranking for Goal
 
 Goal question candidates can be ranked using four bounded benefit coordinates: PD result sensitivity, minimax information gain, answer coverage across surviving hypotheses, and the number of distinct goal effects distinguished. Two burden coordinates preserve user effort and ambiguity. `select` keeps only evidence-backed, unblocked candidates on its relative Pareto frontier; tied best candidates remain tied. A question that is useful for source completeness but does not distinguish a goal effect remains visible as OPEN/pending rather than being falsely labelled high-value.
+
+
+## Decision footprint — finite alternative comparison
+
+`Tools.question.decision_footprint(basis=..., alternatives=..., complete=False)` adapts the historical [IC032 E09 decision-relevance experiment](https://github.com/thytabakman-jpg/Reaserch/blob/a213102d97700ac0e3a28daabe68c029bd2f7c8f/Projects/Tool%20and%20System%20Research/ImprovementCore/experiments/IC032_E09_BLACK_BOX_DECISION_RELEVANCE_001_2026-09-26.md) into the current Question family. It does not restore BlackBoxQueue, an old controller or a universal workflow.
+
+For one unresolved question q and frozen basis b, let A be the supplied admissible resolutions and C the six decision coordinates: policy, admissibility, representation, reachable work, completion and protected result. For coordinate c, v(a,c) is an attributed predicted value or unknown. The footprint D(q,b) = {c in C : there exist a,a' in A with known unequal values v(a,c), v(a',c)}. A witness pair establishes difference in the declared model. Invariance requires declared complete A and known equal values for every supplied resolution; otherwise the coordinate remains OPEN. An observed difference does not close unknown coordinates. The implementation finds a contrasting value against the first known value in O(|A||C|) expected dictionary operations.
+
+Example: two interpretations of a goal yield publish versus hold; policy is in the footprint. If predicted protected-result effects are absent, that coordinate remains OPEN even though policy differs. Predictions are not observations; the host supplies the actual meanings, admissibility and completeness. A prior footprint is not valid on a changed basis without reassessment. PD or Root Cause can inspect contrasting models; Verify can evaluate actual outcome witnesses. Neither is a mandatory prerequisite. This operation does not modify `select` or its existing weighting.
+
+[Tests](../../Tests/test_relevance_recovery.py) exercise 54 complete/incomplete finite fixtures, partial coordinate coverage and rejection of missing prediction evidence. Semantic prediction validity and coverage of the real alternative universe remain OPEN.
