@@ -70,10 +70,21 @@ class PedagogyMathTests(unittest.TestCase):
     def test_native_math_and_ceiling(self):
         from Tools import show_me_the_math as sm
         from Tools.raise_the_ceiling import ComparisonBasis,run_raise_the_ceiling
-        names=('bound_gradient_contrast','compare_outcome_intervals','review_learning_collection','affected_learning_objects')
+        names=('bound_gradient_contrast','compare_outcome_intervals','review_learning_collection','affected_learning_objects','review_representation_bridges')
         package={'object_id':'Pedagogy-v1.6-math','kind':sm.TOOL,
             'signature':'declared evidence -> bounded mathematical reports',
-            'definitions':{name:{'dependencies':[]} for name in names},
+            'definitions':{
+                'bound_gradient_contrast':{'dependencies':['sample_gradient_contrast','contrast_ratio']},
+                'sample_gradient_contrast':{'dependencies':['composite_srgb','contrast_ratio']},
+                'contrast_ratio':{'dependencies':['linearization']},
+                'linearization':{'dependencies':[]}, 'composite_srgb':{'dependencies':[]},
+                'compare_outcome_intervals':{'dependencies':['rational_arithmetic']},
+                'rational_arithmetic':{'dependencies':[]},
+                'review_learning_collection':{'dependencies':['typed_concept_graph']},
+                'affected_learning_objects':{'dependencies':['reverse_reachability']},
+                'review_representation_bridges':{'dependencies':['typed_concept_graph','revision_identity']},
+                'typed_concept_graph':{'dependencies':[]},'reverse_reachability':{'dependencies':[]},
+                'revision_identity':{'dependencies':[]}},
             'load_bearing_symbols':list(names),'runtime_primitives':{},
             'obligations':{k:{'status':sm.SATISFIED} for k in sm.KIND_REQUIREMENTS[sm.TOOL]},
             'protected_behavior':['106 dimensions','existing callable interfaces'],
@@ -86,11 +97,35 @@ class PedagogyMathTests(unittest.TestCase):
         frame=ComparisonBasis('optional native surfaces','current module callable inventory',
                               'gradient uncertainty collection revision','Pedagogy package','v1.6','atlas')
         actual=tuple(int(callable(getattr(p,name,None))) for name in names)
-        result=run_raise_the_ceiling(frame=frame,baseline=(0,0,0,0),protections=('atlas',),
+        result=run_raise_the_ceiling(frame=frame,baseline=(0,0,0,0,0),protections=('atlas',),
             continuation_admission={'v1.6':True},candidates=({'id':'v1.6','frame':frame,
             'objectives':actual,'protection':{'atlas':len(p.DIMENSIONS)==106}},))
         self.assertEqual(result['status'],'GAIN')
         self.assertEqual(result['global_maximality'],'OPEN')
+
+
+    def test_endpoints_pass_but_interior_fails(self):
+        stops=((0,(1,0,0),1),(1,(0,.6,0),1))
+        sampled=p.sample_gradient_contrast(stops,(0,0,0),(1,1,1),samples=2)
+        self.assertTrue(sampled['all_samples_pass'])
+        bounded=p.bound_gradient_contrast(stops,(0,0,0),(1,1,1))
+        self.assertEqual(bounded['status'],'SAMPLE_FAIL')
+        self.assertLess(bounded['upper_witness'],4.5)
+
+    def test_bridge_cooccurrence_is_not_evidence(self):
+        edge=('a','contrasts','b')
+        coll=p.review_learning_collection(objects={'s1':('a','b'),'s2':('b',)},concept_relations=(edge,))
+        w={'relation':edge,'source_object':'s1','target_object':'s2',
+           'mechanism':'explicit comparison panel','evidence':'fixture','basis':'v1'}
+        r=p.review_representation_bridges(basis='v2',collection=coll,witnesses=(w,))
+        self.assertTrue(r['relations'][0]['cooccurs'])
+        self.assertEqual(r['open_relations'],(edge,))
+        self.assertEqual(len(r['relations'][0]['stale']),1)
+        w['basis']='v2'
+        self.assertEqual(p.review_representation_bridges(basis='v2',collection=coll,witnesses=(w,))['open_relations'],())
+        w['source_object']='s2'
+        with self.assertRaises(ValueError):
+            p.review_representation_bridges(basis='v2',collection=coll,witnesses=(w,))
 
 
 if __name__ == '__main__':

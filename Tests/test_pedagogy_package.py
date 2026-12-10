@@ -28,7 +28,7 @@ class PedagogyPackageTests(unittest.TestCase):
                  'composite_srgb', 'review_palette_roles', 'inspect_svg',
                  'review_palette_collection', 'sample_gradient_contrast', 'review_svg_layout',
                  'bound_gradient_contrast', 'compare_outcome_intervals',
-                 'review_learning_collection', 'affected_learning_objects')
+                 'review_learning_collection', 'affected_learning_objects', 'review_representation_bridges')
         implementation_section = SPEC.split('## 10. Implementation correspondence', 1)[1].split('## 11.', 1)[0]
         for name in names:
             with self.subTest(name=name):

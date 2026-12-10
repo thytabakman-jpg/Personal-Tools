@@ -895,3 +895,52 @@ def affected_learning_objects(*, dependencies, changed):
             pending.append(node)
     return {'affected':tuple(sorted(reached)), 'unchanged_in_graph':tuple(sorted(set(reverse)-reached)),
             'limitation':'closure of declared edges only; unseen dependencies remain open'}
+
+
+
+def review_representation_bridges(*, basis, collection, witnesses=()):
+    """Separate declared concept co-occurrence from witnessed relation presentation.
+
+    A witness identifies a relation, its source and target object, the
+    connecting mechanism, and its evidence/revision. A bridge may be within
+    one object. This reports declared coverage, not the truth of the witness.
+    """
+    if not _nonblank(basis) or not isinstance(collection,dict) or not isinstance(collection.get('relations'),(list,tuple)):
+        raise ValueError('BRIDGE_COLLECTION_REQUIRED')
+    inventory={}
+    for row in collection['relations']:
+        if (not isinstance(row,dict) or not isinstance(row.get('relation'),(list,tuple))
+                or len(row['relation'])!=3 or not all(_nonblank(v) for v in row['relation'])
+                or row['relation'][1] not in LEARNING_RELATIONS):
+            raise ValueError('INVALID_BRIDGE_RELATION')
+        edge=tuple(row['relation'])
+        if edge in inventory:
+            raise ValueError('DUPLICATE_BRIDGE_RELATION')
+        sides=[]
+        for side in ('source_objects','target_objects'):
+            values=row.get(side)
+            if not isinstance(values,(list,tuple)) or not all(_nonblank(v) for v in values):
+                raise ValueError('INVALID_BRIDGE_CARRIERS')
+            sides.append(set(values))
+        inventory[edge]=sides
+    current={key:[] for key in inventory}
+    stale={key:[] for key in inventory}
+    for w in witnesses:
+        if (not isinstance(w,dict) or not isinstance(w.get('relation'),(tuple,list))
+                or len(w['relation'])!=3 or not all(_nonblank(x) for x in w['relation'])
+                or not all(_nonblank(w.get(k)) for k in ('source_object','target_object','mechanism','evidence','basis'))):
+            raise ValueError('INVALID_BRIDGE_WITNESS')
+        key=tuple(w['relation'])
+        if key not in inventory or w['source_object'] not in inventory[key][0] or w['target_object'] not in inventory[key][1]:
+            raise ValueError('BRIDGE_WITNESS_OUTSIDE_CARRIERS')
+        row={k:w[k] for k in ('source_object','target_object','mechanism','evidence','basis')}
+        (current if w['basis']==basis else stale)[key].append(row)
+    rows=[]
+    for edge,(left,right) in sorted(inventory.items()):
+        status=('MISSING_CARRIER' if not left or not right else
+                'DECLARED_WITNESS' if current[edge] else 'OPEN')
+        rows.append({'relation':edge,'status':status,'cooccurs':bool(left&right),
+                     'current':tuple(current[edge]),'stale':tuple(stale[edge])})
+    return {'basis':basis,'relations':tuple(rows),
+            'open_relations':tuple(r['relation'] for r in rows if r['status']!='DECLARED_WITNESS'),
+            'limitation':'declared bridge witnesses only; semantic correctness and learner comprehension remain open'}
