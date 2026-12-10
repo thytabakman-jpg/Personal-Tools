@@ -61,6 +61,23 @@ class ActionReview:
 
 
 @dataclass(frozen=True)
+class SelectionChoice:
+    index: int  # zero-based index into the admitted action candidates
+    evidence: str
+
+
+@dataclass(frozen=True)
+class SelectionRound:
+    registered: tuple  # (capability name, canonical family, read-only)
+    examined: tuple  # (proposed name, disposition); not semantic fitness
+    admitted: tuple  # exact normalized Action candidates, in proposal order
+    selected: str | None
+    exhaustive: bool  # proposal stream exhausted, not proof of complete task discovery
+    comparison_evidence: str = ""
+    selected_index: int | None = None
+
+
+@dataclass(frozen=True)
 class Receipt:
     name: str
     version: str
@@ -95,6 +112,7 @@ class Result:
     max_calls: int = 20
     budget_reason: str = ""
     scope_reason: str = ""
+    selection_rounds: tuple = ()
 
     @property
     def qualification(self):
@@ -169,7 +187,8 @@ def _advance(state, delta, admit_obligation=None):
 
 def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
-        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason=""):
+        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason="",
+        compare_actions=None):
     """Execute host-ranked admissible actions; reselect after every actual outcome.
 
     discover(state) -> capabilities; propose(state, capabilities, receipts) -> actions;
@@ -191,6 +210,12 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
     the returned BUDGET/OPEN disposition exposes what the selected bound
     prevented. Discover/propose beyond ten while useful work remains; exhausted
     proposals are OPEN, not completion.
+    compare_actions(state, admitted_actions, capabilities, receipts) optionally
+    compares every admitted candidate in the finite proposal stream and returns
+    SelectionChoice(index, evidence) or None (OPEN). Without it the established
+    first-admissible route remains lazy. The census distinguishes registered
+    capabilities, examined proposals, admitted candidates and chosen action.
+    Neither an exhausted proposal stream nor a host witness proves semantic fit.
     Trusted adapters are read-only in this version. No host callback is self-validating.
     """
     required = tuple(required) if not isinstance(required, str) else ()
@@ -209,14 +234,16 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
     if evidence_basis is not None and not callable(evidence_basis):
         raise ValueError("INVALID_EVIDENCE_BASIS_CALLBACK")
     state, receipts, skipped, seen, reviews = State(goal, required), [], [], set(), []
-    transitions = []
+    if compare_actions is not None and not callable(compare_actions):
+        raise ValueError("INVALID_ACTION_COMPARISON_CALLBACK")
+    transitions, selection_rounds = [], []
 
     def receipt_view():
         return deepcopy(tuple(receipts))
 
     def result(status, reason):
         return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
-                      tuple(transitions), min_distinct_tools, max_calls, budget_reason, scope_reason)
+                      tuple(transitions), min_distinct_tools, max_calls, budget_reason, scope_reason, tuple(selection_rounds))
 
     def successful_tools():
         return {(r.tool_id or r.name).strip().casefold()
@@ -259,11 +286,17 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
             if len(registry) != len(capabilities):
                 raise ValueError("DUPLICATE_CAPABILITY_IDENTITY")
             selected = None
+            examined, admitted, candidates = [], [], []
+            exhaustive = True
+            evidence = ""
+            selected_index = None
+            round_keys = set()
             for action in propose(state, capabilities, receipt_view()):
                 if not isinstance(action, Action) or not _text(action.name):
                     raise ValueError("INVALID_ACTION")
                 cap = registry.get(action.name)
                 if cap is None or not cap.read_only:
+                    examined.append((action.name, "UNAVAILABLE_OR_NOT_ADMITTED"))
                     skipped.append((action.name, "UNAVAILABLE_OR_NOT_ADMITTED"))
                     continue
                 args = _key(action.arguments)
@@ -273,19 +306,46 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
                     raise ValueError("INVALID_EVIDENCE_BASIS")
                 key = (state, cap.name, cap.version, args, basis)
                 if key in seen:
+                    examined.append((action.name, "ALREADY_ATTEMPTED_ON_BASIS"))
                     skipped.append((action.name, "ALREADY_ATTEMPTED_ON_BASIS"))
                     continue
+                if compare_actions is not None and key in round_keys:
+                    examined.append((action.name, "DUPLICATE_PROPOSAL"))
+                    continue
+                round_keys.add(key)
                 if review_action is not None:
                     decision = review_action(state, cap, Action(action.name, json.loads(args)), receipt_view())
                     if (type(decision) is not ActionReview or not _text(decision.evidence)
                             or decision.status not in {"ADMIT", "REJECT", "OPEN"}):
                         raise ValueError("INVALID_ACTION_REVIEW")
                     if decision.status != "ADMIT":
+                        examined.append((action.name, decision.status))
                         skipped.append((action.name, decision.status + ":" + decision.evidence))
                         continue
-                selected = cap, args, key, basis
-                break
+                examined.append((action.name, "ADMITTED"))
+                admitted.append(Action(action.name, json.loads(args)))
+                candidates.append((cap, args, key, basis))
+                if compare_actions is None:
+                    selected = candidates[0]
+                    selected_index = 0
+                    exhaustive = False
+                    break
+            if compare_actions is not None and candidates:
+                choice = compare_actions(state, deepcopy(tuple(admitted)), capabilities, receipt_view())
+                if choice is not None:
+                    if (type(choice) is not SelectionChoice or type(choice.index) is not int
+                            or not 0 <= choice.index < len(candidates) or not _text(choice.evidence)):
+                        raise ValueError("INVALID_ACTION_COMPARISON_CHOICE")
+                    selected = candidates[choice.index]
+                    selected_index = choice.index
+                    evidence = choice.evidence
+            selection_rounds.append(SelectionRound(
+                tuple((c.name, (c.tool_id or c.name).strip().casefold(), c.read_only) for c in capabilities),
+                tuple(examined), tuple(admitted), None if selected is None else selected[0].name,
+                exhaustive, evidence, selected_index))
             if selected is None:
+                if compare_actions is not None and candidates:
+                    return result("OPEN", shortfall_reason("Admitted alternatives remain; comparative choice unresolved"))
                 if review is not None and not changed and review.status in {"BLOCKED", "CONFLICT", "BOUNDARY_RELATIVE"}:
                     return result(review.status, review.evidence)
                 return result("OPEN", shortfall_reason("No new admitted action proposed; closure not established; reassess the remaining work and discover further relevant capabilities"))
@@ -317,7 +377,8 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
 
 def run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         admit_obligation=None, challenge=None, review_action=None, guarded=False,
-        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason=""):
+        evidence_basis=None, min_distinct_tools=10, budget_reason="", scope_reason="",
+        compare_actions=None):
     """Explicit bounded controller. No justification is required for a scope or ceiling.
 
     run_full is the normal nested-collaboration route. run remains directly
@@ -329,7 +390,7 @@ def run(goal, required, *, discover, propose, consume, verify, max_calls=20,
                 verify=verify, max_calls=max_calls, admit_obligation=admit_obligation,
                 challenge=challenge, review_action=review_action, guarded=guarded,
                 evidence_basis=evidence_basis, min_distinct_tools=min_distinct_tools,
-                budget_reason=budget_reason, scope_reason=scope_reason)
+                budget_reason=budget_reason, scope_reason=scope_reason, compare_actions=compare_actions)
 
 
 @dataclass(frozen=True)
@@ -513,6 +574,35 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
 
 
 
+def selection_profile(result):
+    """Describe observed selection exposure, never a semantic bias score.
+
+    Counts are per selection round and canonical read-only family, not per
+    alias or invocation. Only an exhausted proposal stream distinguishes an
+    omitted family from one not yet examined. Admission is not task fitness.
+    """
+    if not isinstance(result, Result):
+        raise ValueError("ICC_RESULT_REQUIRED")
+    fields = ("registered", "examined", "admitted", "selected",
+              "omitted_from_exhausted_stream", "not_examined_in_lazy_stream")
+    profile = {}
+    for round_ in result.selection_rounds:
+        by_name = {name: family for name, family, read_only in round_.registered if read_only}
+        registered = set(by_name.values())
+        examined = {by_name[name] for name, _ in round_.examined if name in by_name}
+        admitted = {by_name[a.name] for a in round_.admitted if a.name in by_name}
+        selected = {by_name[round_.selected]} if round_.selected in by_name else set()
+        absent = registered - examined
+        sets = (registered, examined, admitted, selected,
+                absent if round_.exhaustive else set(), absent if not round_.exhaustive else set())
+        for family in registered:
+            row = profile.setdefault(family, dict.fromkeys(fields, 0))
+            for field, members in zip(fields, sets):
+                row[field] += family in members
+    return {"rounds": len(result.selection_rounds), "families": dict(sorted(profile.items())),
+            "limitation": "Descriptive per-round counts only. Registration, examination, admission and choice do not establish task fit, marginal value or unjustified bias."}
+
+
 def explain_result(result):
     """Project a scoped ICC Result into independent, evidence-relative progress axes.
 
@@ -557,6 +647,7 @@ def explain_result(result):
                         "unused_slots": max(0, result.max_calls-len(result.receipts)),
                         "returned_without_error": successful, "executed_with_error": failed,
                         "skipped_proposals": len(result.skipped)},
+        "selection_exposure": selection_profile(result),
         "evidence_history": tuple(timeline),
         "latest_challenge": None if not result.reviews else {
             "status": result.reviews[-1][1].status, "evidence": result.reviews[-1][1].evidence},
