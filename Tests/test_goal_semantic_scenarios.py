@@ -63,6 +63,7 @@ class GoalSemanticScenarioTests(unittest.TestCase):
         challenger = _review(sources, "challenger", ("release owner", "deploy release", "production process", "deployment confirmed"), claims_b)
         result = goal.recover_goal_grounded(sources, (primary, challenger))
         self.assertEqual(result["status"], "OPEN")
+        self.assertEqual(CASE_BY_ID["release-target-conflict"].expected_status, result["status"])
         self.assertIn("INTERPRETATIONS_NOT_RECONCILED", result["admission"]["issues"])
 
     def test_evolving_target_requires_authorized_change(self):
