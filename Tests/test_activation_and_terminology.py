@@ -34,6 +34,12 @@ class ContinuityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'INVENTORY_MISMATCH'):
             verify_release(self.root)
 
+    def test_extra_benchmark_python(self):
+        (self.root/'Benchmarks').mkdir()
+        (self.root/'Benchmarks'/'extra.py').write_text('pass')
+        with self.assertRaisesRegex(ValueError,'INVENTORY_MISMATCH'):
+            verify_release(self.root)
+
     def test_wrong_commit(self):
         with self.assertRaisesRegex(ValueError,'SOURCE_COMMIT_MISMATCH'):
             verify_release(self.root,expected_commit='b'*40)
