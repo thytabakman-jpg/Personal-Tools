@@ -100,3 +100,39 @@ class ContinuityTests(unittest.TestCase):
         self.assertNotIn('operation_details',baseline)
         self.assertEqual(described['operation_details']['modules']['Tools.example']['operations'][0]['name'],'x')
         self.assertEqual(described['fresh_chat'],'OPEN')
+
+    def test_compact_scoped_activation(self):
+        import subprocess
+        import sys
+        activation=Path(__file__).resolve().parents[1]/'Core'/'activation.py'
+        args=[sys.executable,'-I','-B',str(activation),'--root',str(self.root),
+              '--expected-commit',self.commit]
+        compact=json.loads(subprocess.check_output(args+['--verify-only','--compact'],text=True))
+        self.assertEqual(compact['verified_files'],1)
+        self.assertEqual(compact['python_file_count'],1)
+        self.assertNotIn('python_files',compact)
+        self.assertNotIn('operations',compact)
+        targeted=json.loads(subprocess.check_output(args+['--module','Tools.example','--describe','--compact'],text=True))
+        self.assertEqual(targeted['operations'],{'Tools.example':['x']})
+        self.assertEqual(targeted['fresh_chat'],'OPEN')
+        unknown=subprocess.run(args+['--module','Tools.unknown','--compact'],capture_output=True,text=True)
+        self.assertNotEqual(unknown.returncode,0)
+        self.assertEqual(json.loads(unknown.stdout)['reason'],'MODULE_OUTSIDE_VERIFIED_INVENTORY')
+
+    def test_scoped_discovery_does_not_import_unselected_tool_or_development_files(self):
+        import subprocess
+        import sys
+        data=b'raise RuntimeError("unexpected import")\n'
+        m=json.loads(self.manifest.read_text())
+        for name in ('Tools/unselected.py','Tests/test_never.py','Benchmarks/never.py'):
+            f=self.root/name
+            f.parent.mkdir(exist_ok=True)
+            f.write_bytes(data)
+            m['python_files_git_blob_sha1'][name]=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+        self.manifest.write_text(json.dumps(m))
+        activation=Path(__file__).resolve().parents[1]/'Core'/'activation.py'
+        args=[sys.executable,'-I','-B',str(activation),'--root',str(self.root),
+              '--expected-commit',self.commit,'--module','Tools.example','--compact']
+        result=json.loads(subprocess.check_output(args,text=True))
+        self.assertEqual(result['verified_files'],4)
+        self.assertEqual(result['operations'],{'Tools.example':['x']})
