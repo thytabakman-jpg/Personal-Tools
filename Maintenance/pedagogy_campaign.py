@@ -135,7 +135,7 @@ def campaign(root):
         return {'status':population['status'],'totals':population['totals']}
     def plan_graph():
         # Discovery dependencies are parent-before-child; actual improvement routes remain open.
-        packages=tuple(plan.WorkPackage(oid,oid,tuple([r['parent']] if 'parent' in r else ()))
+        packages=tuple(plan.WorkPackage(oid,tuple([r['parent']] if 'parent' in r else ()))
                        for oid,r in objects.items())
         result=plan.validate_work_graph(packages)
         graph.update({'status':result.status,'count':len(packages),'cycles':result.cycles,
