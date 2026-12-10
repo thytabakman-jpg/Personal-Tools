@@ -42,7 +42,7 @@
         "Documentation/Tool Specifications/Plan Specification.md": "5681fa783b753a04de25c827bc89a74cf35b3f80",
         "Documentation/Tool Specifications/Project Manager Specification.md": "9576d550418e869e4e15e0ccb2f6196d21826082",
         "Documentation/Tool Specifications/Prose Specification.md": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
-        "Documentation/Tool Specifications/Question Specification.md": "49104cc38ee7a80d0724f43e3d91942a55c33be9",
+        "Documentation/Tool Specifications/Question Specification.md": "74f78fd76aba5fba085930ff258485025b4052c3",
         "Documentation/Tool Specifications/Raise the Ceiling Specification.md": "74fed0e46ccc1eaf692ad2e816a0cd580f8c9195",
         "Documentation/Tool Specifications/Reconcile Specification.md": "298320a0110418ba835e07d7e8b8ad1f305429ce",
         "Documentation/Tool Specifications/Repair Specification.md": "25b0cefe7fd2892a5ca2c7fd0115db856e4d032f",
@@ -52,7 +52,7 @@
         "Documentation/Tool Specifications/Show Me The Math Specification.md": "bc1ee7d33d6b99705966e552a9dafdc63c8e0756",
         "Documentation/Tool Specifications/Solve Specification.md": "07103080cecf26398c365b1e419c84f211dc2a8d",
         "Documentation/Tool Specifications/Transfer Specification.md": "d1418728993ff6368033b2ede8bffa55f35de362",
-        "Documentation/Tool Specifications/Verify Specification.md": "a96c20baa7c3aae137f7e02e65c53301a20fbcb0",
+        "Documentation/Tool Specifications/Verify Specification.md": "6df9745f5cc115e132c83e32f6212c5938bd184c",
         "ICC/ICC Specification.md": "6875f47d104e188c01c88acc8d22fb592b5a5b27",
         "ICC/icc.py": "cdf207c9a9ae1568f956df7fc50977f1caac27e7",
         "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
@@ -70,7 +70,7 @@
         "Tools/plan.py": "b9022fc63ea143cb8233da26a7ed67725700bd05",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
         "Tools/prose.py": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
-        "Tools/question.py": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
+        "Tools/question.py": "5613a69352767a76a1a604514158b8895aea3712",
         "Tools/raise_the_ceiling.py": "e48979c3ed510e064cc066293b8dc10940340709",
         "Tools/reconcile.py": "7055cf779fccc6eadd5719768bf6206749c795f4",
         "Tools/repair.py": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
@@ -80,7 +80,7 @@
         "Tools/show_me_the_math.py": "de686ba9fd82fde2dfac12d84bb9b848cf94ec77",
         "Tools/solve.py": "6de1ff183a44f4cff709a3fa759d815e38afa525",
         "Tools/transfer.py": "3db2f73ec54869167e33ebb6c1b8c24fe9fa5eaf",
-        "Tools/verify.py": "75cbbc45661933b95f5a796776f6ec0397327dd4"
+        "Tools/verify.py": "c2b7f31553c157b7df3373155eeea26aa0b27363"
       }
     },
     "pending": {
@@ -131,6 +131,14 @@
         "key": "Tools/currentness.py",
         "kind": "source_files",
         "source_commit": "d9eb3ec0fdcce2379ae2835f05fc7969ce4c70f1"
+      },
+      "12e7bb5e8d229fa8f1cb6f392471aa4c25e55091": {
+        "after": "5613a69352767a76a1a604514158b8895aea3712",
+        "before": "061e4a2fe4ad8b13ea41b558c3cf923f50b49c7c",
+        "disposition": "CHANGED",
+        "key": "Tools/question.py",
+        "kind": "source_files",
+        "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
       },
       "16dc2b6b6d6904c7affe890a3dccd45afc417ea6": {
         "after": "01e1d6c6e8299846eb44aae8ec9fd00d8dfde38f",
@@ -187,6 +195,14 @@
         "key": "Tools/show_me_the_math.py",
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
+      },
+      "2565287ea5dedbb130e8e8bef3b355fb5023746e": {
+        "after": "74f78fd76aba5fba085930ff258485025b4052c3",
+        "before": "49104cc38ee7a80d0724f43e3d91942a55c33be9",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Question Specification.md",
+        "kind": "source_files",
+        "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
       },
       "2590bbcb86f5a9252c1de2a36f65b27e04610c76": {
         "after": "78923f0d9104e76c3c1c4c00fe21745a135ee77b",
@@ -532,6 +548,14 @@
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
+      "8b4cb8b853b298bdc86e742d665548a7f52beb42": {
+        "after": "c2b7f31553c157b7df3373155eeea26aa0b27363",
+        "before": "75cbbc45661933b95f5a796776f6ec0397327dd4",
+        "disposition": "CHANGED",
+        "key": "Tools/verify.py",
+        "kind": "source_files",
+        "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
+      },
       "8fe59acac066addbf55e5e66a1260b691b8c5442": {
         "after": "0c2fe153f22a1f59051cf255e52353d0817354b6",
         "before": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
@@ -675,6 +699,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "86def8afc75c74018e85c2f78cdf2ee7be570b30"
+      },
+      "acc5bf0ef67ce7c3fd95d7652d2cedda40994a7f": {
+        "after": "6df9745f5cc115e132c83e32f6212c5938bd184c",
+        "before": "a96c20baa7c3aae137f7e02e65c53301a20fbcb0",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Verify Specification.md",
+        "kind": "source_files",
+        "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
       },
       "ad3cc680ba07e77b130f3a5a8db3b4a542a217dc": {
         "after": "3340ac155b685290b842b05a4fb41cf8e2ffdbc2",
@@ -991,15 +1023,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "10b51543d28362b66a1e503db57b68762e9fd510",
+    "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "1647642c9b8153a21d9612b97cb2460712fc1d491d0d0c4ae0e76106c6043fbd",
-      "run_id": "48570482696",
-      "source_commit": "4500aaed254648a5a5a59ddfe028814b138c7edb",
+      "fingerprint": "3c470718b3e9b9b68bb201843c338d5bcfb8469913284eceb015f3650a5e6879",
+      "run_id": "48573840313",
+      "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1018,9 +1050,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "a6fd374176ec1f8a00f45fe9d30a4ed3a1b4282a5ce5e616ba28593f423e5afb",
-      "run_id": "48571552029",
-      "source_commit": "10b51543d28362b66a1e503db57b68762e9fd510",
+      "fingerprint": "af3ee2558f1e513eb4a2ecbe59ffb652c329f05ec573288cbdad3982f32b8fea",
+      "run_id": "48573840313",
+      "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0",
       "status": "PASS"
     }
   },
