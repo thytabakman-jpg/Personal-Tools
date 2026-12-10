@@ -510,3 +510,55 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
     return {'status': controller.status, 'next_action': 'CONTINUE' if controller.status == 'COMPLETE_RELATIVE' else 'REVIEW',
             'question': None, 'goal': goal_result, 'controller': controller, 'verification': tuple(observations),
             'outcome_review_reuses': reused_reviews}
+
+
+
+def explain_result(result):
+    """Project a scoped ICC Result into independent, evidence-relative progress axes.
+
+    This presentation adapter does not run tools, adjudicate proof, change state,
+    or infer remaining time. Obligation counts can grow or shrink in completion
+    fraction as discoveries and reopenings occur. The call ceiling is not a target.
+    """
+    if not isinstance(result, Result):
+        raise ValueError("ICC_RESULT_REQUIRED")
+    state = result.state
+    done = dict(state.discharged)
+    counts = {"declared": len(state.required), "discharged": len(done),
+              "remaining": len(state.remaining), "introduced": len(state.introduced)}
+    successful = sum(r.executed and not r.error for r in result.receipts)
+    failed = sum(r.executed and bool(r.error) for r in result.receipts)
+    timeline = []
+    for t in result.transitions:
+        timeline.append({"source": t.source, "index": t.index,
+                         "proved": tuple(k for k, _ in t.delta.proved),
+                         "reopened": tuple(k for k, _ in t.delta.reopened),
+                         "introduced": tuple(k for k, _ in t.delta.introduced),
+                         "declared_after": len(t.after.required),
+                         "remaining_after": len(t.after.remaining)})
+    interpretations = {
+        "COMPLETE_RELATIVE": "Declared closure accepted by the configured controller and host verifier.",
+        "OPEN": "Closure not established; inspect residual obligations and available actions.",
+        "BUDGET": "The selected call limit was reached without established closure.",
+        "BLOCKED": "Execution or evidence admission encountered a blocking condition.",
+        "CONFLICT": "The controller reports conflicting evidence.",
+        "BOUNDARY_RELATIVE": "A declared stopping boundary was reached; closure is not established.",
+    }
+    return {
+        "goal": state.goal, "status": result.status, "reason": result.reason,
+        "interpretation": interpretations.get(result.status, "Unrecognized disposition; inspect the original result."),
+        "qualification": result.qualification,
+        "obligations": {**counts, "remaining_ids": state.remaining,
+                        "discharged_ids": tuple(k for k in state.required if k in done)},
+        "participation": {"successful_families": result.successful_tools,
+                          "distinct_count": len(result.successful_tools),
+                          "minimum": result.min_distinct_tools, "shortfall": result.tool_shortfall},
+        "call_budget": {"receipts": len(result.receipts), "ceiling": result.max_calls,
+                        "unused_slots": max(0, result.max_calls-len(result.receipts)),
+                        "returned_without_error": successful, "executed_with_error": failed,
+                        "skipped_proposals": len(result.skipped)},
+        "evidence_history": tuple(timeline),
+        "latest_challenge": None if not result.reviews else {
+            "status": result.reviews[-1][1].status, "evidence": result.reviews[-1][1].evidence},
+        "limitation": "Declared scoped counts only; no percentage of total project quality, effort or time."
+    }

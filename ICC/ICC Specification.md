@@ -1,5 +1,33 @@
 # ICC Specification
 
+
+## Start here
+
+ICC coordinates work; it does not itself prove the truth of every result. Begin with the desired outcome, the outstanding obligations, and the authority available to the host. Select a route appropriate to the work:
+
+| Route | Intended use | Not implied |
+|---|---|---|
+| `run` | Bounded direct tool coordination; current defaults 20 calls, 10 distinct families | Full nested collaboration |
+| `run_full` | Ten successful primary families with four other-family supports each, shared session budget | Independent proof of the domain outcome |
+| `run_adaptive_plan` | Authorized multi-phase work with current Plan, evidence review and checkpoints | Autonomous persistent execution |
+| `run_grounded` | Guarded goal-relative execution with independent outcome review | New authority to mutate external resources |
+
+Do not infer one universal workflow from these routes. A directly invoked tool is valid for narrow work. Select smaller scoped floors explicitly when appropriate. The host owns real evidence and authorization.
+
+### Read a result in three dimensions
+
+1. **Obligations:** what declared claims are discharged and which remain open? Discovery can add obligations, and contrary evidence can reopen them.
+2. **Participation:** how many distinct families actually returned without error, compared with the configured floor? This is not semantic success.
+3. **Budget:** how many direct receipts exist compared with the call ceiling? Unused slots are not uncompleted work.
+
+The optional `explain_result(result)` presentation adapter exposes those axes and the observed transition history without inventing a universal completion percentage. It is a read-only projection of a scoped `Result`, not a new verifier. Nested session counts and adaptive phase receipts remain separate.
+
+### Worked example
+
+Imagine two declared obligations: verify source and verify integration. One is discharged, the distinct-family minimum is met, and the controller uses three of twenty calls. The goal is still OPEN or BUDGET depending on the actual disposition; neither the tool count nor unused budget resolves the missing integration evidence. If a new dependency is discovered, the declared total grows. Progress can appear to decrease while understanding improves.
+
+For a transfer exercise, explain why an executed Verify callback returning OPEN is simultaneously a successful invocation and not a discharged obligation. Then identify the new witness that would justify a state transition. See the [cross-tool teaching fixture](../Tests/test_pedagogy_cross_tool.py) and [ICC presentation tests](../Tests/test_icc_pedagogy.py).
+
 ## Individualized primary collaboration
 
 Full specialist bindings may use `Core.strategies.strategy_application` with result-sensitive host-identified needs and real admitted applications. [Tool Collaboration Strategies v1](../Documentation/Tool%20Collaboration%20Strategies%20v1.md) documents the guidance and finite qualification. The existing ten-primary, four-other-family policy and shared budget remain unchanged; transport is not proof of substantive success.
@@ -10,13 +38,13 @@ Full specialist bindings may use `Core.strategies.strategy_application` with res
 `run_full` is the normal full collaborative controller. Require ten distinct successful full primary families, each with four distinct admitted other-family supporting calls. Default direct attempt ceiling 20; shared session default 100. Minimal campaign 50 registered calls. `run` remains directly available for scoped execution at any positive distinct-tool floor; no `scope_reason` is required. A raw scoped run does not certify nested full collaboration. Smaller floors and tighter call ceilings are allowed without `budget_reason`; the returned result exposes the selected bounds and any BUDGET/OPEN shortfall. `run_adaptive_plan` retains its separate phase budget. [Full policy and evidence](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md).
 
 
-Version: 1.8 (adaptive Plan composition; general distinct-tool minimum unchanged) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
+Version: 1.9 (pedagogical orientation and independent progress axes) | Status: bounded native controller with optional goal-relative obligation admission and independent completion review; full semantic and historical qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
 ICC is a controller whose standing purpose is to maximize productive utilization of available capabilities toward a governing goal. The bearer is ICC, the bounded target is evidence-supported completion of the host-supplied goal within its declared interpretation and authority, and satisfaction is relative to the admitted obligations and independent host verification. The development target is a more effective ordinary ChatGPT, not a more elaborate controller. This is a controller, not an additional specialized reasoning tool. A user may call any tool directly. ICC coordinates but does not own goal recovery, semantic evidence, domain mathematics, specialized judgments, or external mutation.
 
-The initial scope is synchronous, trusted, read-only callable bindings in ordinary Python. Default completion requires four distinct successfully executed relevant tool families; no fixed named prerequisite, mandatory call sequence, or automatic external execution is admitted.
+The initial scope is synchronous, trusted, read-only callable bindings in ordinary Python. The current direct default requires ten distinct successfully executed relevant tool families; no fixed named prerequisite, mandatory call sequence, or automatic external execution is admitted.
 
 ## Adaptive Plan implementation
 
@@ -34,7 +62,7 @@ Completion requires every declared obligation discharged by nonempty host-admitt
 
 ### Distinct-tool floor
 
-Let S be the set of normalized canonical family identities of actual successful (executed, no invocation/snapshot error) receipts, and m the configured minimum. Default m=4; a user-authorized narrower scoped run or a narrow regression fixture may explicitly set a positive smaller value, visible in its result. A host must not silently lower the floor. Higher floors are permitted. A successful call means execution without an exception, not a successful semantic conclusion. Multiple invocations, versions or aliases of the same tool do not add distinct credit; the trusted host must declare a common tool_id for aliases. Unavailable, rejected, skipped and failed invocations do not add credit. ICC is not a credited tool merely by controlling a run. A no-defect finding may be useful even without a state delta. Host ranking and action admission remain responsible for relevance; a numerical floor cannot prove marginal benefit. The host must propose further relevant checks even after initial obligations are discharged when the minimum is unmet. If no admissible action remains, report OPEN (or the applicable existing boundary disposition) with the recorded shortfall; if the call limit is exhausted, report BUDGET. Never manufacture calls, relax safety or declare completion to satisfy the floor. When the floor is met but work remains, rediscover relevant capabilities and propose further admissible actions within the independently configured call ceiling. Do not restrict discovery to a list of four merely to satisfy the floor. A finite exhausted repertoire is an OPEN boundary, not proof that useful tools are unavailable; the host must assess remaining work and broaden the relevant repertoire where possible. A BUDGET result requires reassessment and a new authorized bounded run when feasible, not an assertion of completion. Never count padding, repeated aliases or unexecuted calls as distinct tools. Direct invocation of standalone tools remains unaffected.
+Let S be the set of normalized canonical family identities of actual successful (executed, no invocation/snapshot error) receipts, and m the configured minimum. Current default m=10; a user-authorized narrower scoped run or a narrow regression fixture may explicitly set a positive smaller value, visible in its result. A host must not silently lower the floor. Higher floors are permitted. A successful call means execution without an exception, not a successful semantic conclusion. Multiple invocations, versions or aliases of the same tool do not add distinct credit; the trusted host must declare a common tool_id for aliases. Unavailable, rejected, skipped and failed invocations do not add credit. ICC is not a credited tool merely by controlling a run. A no-defect finding may be useful even without a state delta. Host ranking and action admission remain responsible for relevance; a numerical floor cannot prove marginal benefit. The host must propose further relevant checks even after initial obligations are discharged when the minimum is unmet. If no admissible action remains, report OPEN (or the applicable existing boundary disposition) with the recorded shortfall; if the call limit is exhausted, report BUDGET. Never manufacture calls, relax safety or declare completion to satisfy the floor. When the floor is met but work remains, rediscover relevant capabilities and propose further admissible actions within the independently configured call ceiling. Do not restrict discovery to a fixed list merely to satisfy the floor. A finite exhausted repertoire is an OPEN boundary, not proof that useful tools are unavailable; the host must assess remaining work and broaden the relevant repertoire where possible. A BUDGET result requires reassessment and a new authorized bounded run when feasible, not an assertion of completion. Never count padding, repeated aliases or unexecuted calls as distinct tools. Direct invocation of standalone tools remains unaffected.
 
 ## 3. Inputs, outputs and state
 
@@ -201,4 +229,8 @@ Source basis `70d9ba621f032f76a4fe2547d77ef8b8b3a6e6d2`. Local portable runtime 
 
 ## Application-aware collaboration and direct budget refinement
 
-The normal direct-call default is 10, with the existing four-distinct-family completion floor. Explicit larger limits are valid; the separate adaptive Plan phase limit is unchanged. `session_capabilities` binds an admitted Core session, with a default shared 100-call ceiling across nested callbacks. Session receipts and ICC direct receipts are two views of the same work; do not add their counts. See [collaboration contract](../Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md). Semantic discovery, relevance and outcome evidence remain host responsibilities.
+Historical profile (superseded): the earlier direct-call default was 10 with a four-family floor. The current direct default is 20 attempts and a ten-family floor. Explicit larger limits are valid; the separate adaptive Plan phase limit is unchanged. `session_capabilities` binds an admitted Core session, with a default shared 100-call ceiling across nested callbacks. Session receipts and ICC direct receipts are two views of the same work; do not add their counts. See [collaboration contract](../Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md). Semantic discovery, relevance and outcome evidence remain host responsibilities.
+
+## 14. Pedagogy whole-package review (v1.9)
+
+Reviewed the v1.44 controller, specification, tests and integration guidance as a connected learning object. Orientation, status interpretation and contradictory historical defaults were prioritized. The new opening distinguishes four native routes, separates three progress axes, and supplies a worked example and transfer prompt. The optional native projection preserves existing results and authority. The current direct defaults are 20 calls and 10 distinct families; historical four-family policies are retained only as historical context. The native self-review uses declared source observations and leaves learner transfer and rendered output quality OPEN. No mandatory presentation template, new execution gate or autonomous host is introduced.
