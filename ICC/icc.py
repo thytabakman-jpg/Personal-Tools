@@ -562,3 +562,14 @@ def explain_result(result):
             "status": result.reviews[-1][1].status, "evidence": result.reviews[-1][1].evidence},
         "limitation": "Declared scoped counts only; no percentage of total project quality, effort or time."
     }
+
+
+def run_research_discovery(*, basis, models, probes, observations=None, owner_claims=(),
+                           baseline_probes=None, erasures=0, errors=0,
+                           max_calls=6, max_universe=100000, max_work=2000000):
+    """Optional scoped research-discovery composition; see AI Research Discovery v1."""
+    from Core.research_discovery import run_research_discovery as compose
+    return compose(basis=basis, models=models, probes=probes, observations=observations,
+                   owner_claims=owner_claims, baseline_probes=baseline_probes,
+                   erasures=erasures, errors=errors, max_calls=max_calls,
+                   max_universe=max_universe, max_work=max_work)
