@@ -18,6 +18,35 @@ Follow the live change-triggered refresh protocol in the repository README, incl
 
 A ZIP refresh is complete only to the extent independently verified. Canonical source integration, runtime publication, persistent retrieval and fresh-chat discovery are separate facts. If access, testing, merge or verification fails, preserve the last usable release and the pending candidate rather than claiming completion.
 
+
+## Optional reader-oriented tool discovery
+
+Start from the question or work you need to accomplish, rather than from a list of all callable functions. The following are orientation aids, not mandatory chains or proof that a particular tool is bound in a host.
+
+| Job | Relevant starting points | Distinction |
+|---|---|---|
+| Clarify what matters and choose a route | Goal, Requirements, Question, Plan | The target, constraints, missing information and execution route are different objects. |
+| Understand structure and relationships | Architect, Multi-Object, Knowledge Web Explorer, Integrity | A graph relationship is not automatically semantic correctness. |
+| Understand differences and mechanisms | PD/PDAudit, Show Me the Math, Root Cause, Observe | Observations, result-changing distinctions, formal closure and causal hypotheses require different witnesses. |
+| Improve the instructional experience | Pedagogy, Prose, Raise the Ceiling | Communication, wording and comparative opportunity remain distinct. |
+| Repair and reconcile changes | Repair, Reconcile, Consolidate, Currentness | Repair is not publication; a stale basis is not automatically a failed design. |
+| Execute, check and hand off | ICC, Verify, Project Manager, Solve, Transfer | A returned call is not a discharged obligation. |
+| Retrieve or identify resources | Search, Name, Local AI | Availability, identification, retrieval and actual model quality are separate claims. |
+
+After verifying the pinned portable archive, a fresh isolated Python process can optionally display source-relative signatures, first-line docstrings and source lines for all discovered public operations:
+
+```bash
+python -I -B Core/activation.py --root . --describe
+```
+
+The ordinary activation command remains unchanged. The extra `operation_details` report is an orientation aid: absent docstrings remain null, non-top-level declarations remain OPEN, and no callable is run merely to describe it. Its status is SOURCE_RELATIVE, not a judgment of instructional quality or semantic host dispatch. Use `Tools.pedagogy.capability_guide()` for the richer task-oriented Pedagogy-specific inventory.
+
+### Interpreting evidence across tools
+
+Keep the evaluated object, basis and evidence visible. For example, Currentness may report CURRENT for an admitted revision while Verify remains OPEN for a missing witness. Pedagogy may report COVERED_RELATIVE for selected dimensions while actual learner outcomes remain unknown. An ICC call returning successfully does not establish completion of the obligation. These labels are not interchangeable; preserve the original status and tool-specific meaning when presenting them together. Use colour, labels, shape or line styles to make distinctions readable without relying on colour alone. A diagram of dependencies is a different representation from a chronology, outcome interval or comparison frontier; choose the representation by the relationship being communicated.
+
+When giving a result to a reader, consider an optional short explanation of what was checked, the evidence basis, what remains unknown and a useful next action. Preserve exact detailed receipts for retrieval; do not require a fixed presentation template for every task.
+
 ## Economical execution and delivery
 
 Preserve the 100-call collaboration capacity, distinct tool jobs and complete evidence. Keep full native results inside the session and use `session.brief()` for the first model-facing view; inspect selected exact results with `session.receipt(call_id)`. The brief is a partial, exact-field index with omitted-signal counts, not semantic completion. Consult detailed receipts for relevant unresolved findings, and keep the controller's actual obligation status separate. Do not print every raw receipt by default. Small website iterations can use scoped tool operations, produce an integrated tested candidate promptly, and perform live-publication verification separately; full ICC remains available and is not a universal prerequisite for ordinary edits.

@@ -93,12 +93,59 @@ def discover_operations(root, receipt):
     return operations
 
 
+def describe_operations(root, receipt, operations):
+    """Optional source-relative orientation for already discovered operations.
+
+    No callable is executed to obtain its description. Missing declarations
+    or documentation remain explicit; signature text is not semantic proof.
+    """
+    import ast
+    root = Path(root).resolve()
+    admitted = {p[:-3].replace('/', '.'):p for p in receipt['python_files']
+                if p.startswith(('Tools/', 'ICC/')) and p.endswith('.py')}
+    if not isinstance(operations, dict) or set(operations) - set(admitted):
+        raise ValueError('OPERATION_DESCRIPTION_OUTSIDE_VERIFIED_INVENTORY')
+    result = {}
+    for module, names in operations.items():
+        if not isinstance(names, (list, tuple)) or any(not isinstance(n, str) or not n for n in names):
+            raise ValueError('INVALID_OPERATION_DESCRIPTION_INVENTORY')
+        path = admitted[module]
+        tree = ast.parse((root / path).read_text(encoding='utf-8'), filename=path)
+        declarations = {}
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                declarations[node.name] = node
+        def excerpt(node):
+            doc = ast.get_docstring(node)
+            if not doc:
+                return None
+            return doc.splitlines()[0].strip() or None
+        rows = []
+        for name in names:
+            node = declarations.get(name)
+            if node is None:
+                rows.append({'name':name,'source_status':'OPEN','signature':None,
+                             'summary':None,'source_line':None})
+                continue
+            signature = name + '(' + ast.unparse(node.args) + ')'
+            if node.returns is not None:
+                signature += ' -> ' + ast.unparse(node.returns)
+            rows.append({'name':name,'source_status':'DECLARED_SOURCE',
+                         'signature':signature,'summary':excerpt(node),
+                         'source_line':node.lineno,
+                         'async':isinstance(node,ast.AsyncFunctionDef)})
+        result[module] = {'path':path,'module_summary':excerpt(tree),'operations':rows}
+    return {'status':'SOURCE_RELATIVE','modules':result,
+            'limitation':'Source declarations only; no automatic task fit, semantic qualification, or fresh-chat dispatch.'}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--expected-commit')
     parser.add_argument('--expected-manifest-sha256')
     parser.add_argument('--verify-only', action='store_true')
+    parser.add_argument('--describe', action='store_true', help='include optional source-relative operation descriptions')
     a = parser.parse_args(argv)
     try:
         receipt = verify_release(a.root, expected_commit=a.expected_commit, expected_manifest_sha256=a.expected_manifest_sha256)
@@ -106,6 +153,8 @@ def main(argv=None):
             if not sys.flags.isolated:
                 raise ValueError('USE_PYTHON_ISOLATED_MODE')
             receipt['operations'] = discover_operations(a.root, receipt)
+            if a.describe:
+                receipt['operation_details'] = describe_operations(a.root, receipt, receipt['operations'])
         receipt['fresh_chat'] = 'OPEN'
         receipt['semantic_qualification'] = 'OPEN'
         receipt['user_intent_routes'] = {
