@@ -14,7 +14,7 @@ SPEC = SPEC_PATH.read_text(encoding='utf-8')
 
 class PedagogyPackageTests(unittest.TestCase):
     def test_specification_version_and_inventory_match_implementation(self):
-        self.assertIn('Version: 1.5 |', SPEC)
+        self.assertIn('Version: 1.6 |', SPEC)
         self.assertIn('Explicit output-format preservation', SPEC)
         self.assertIn('106 named dimensions across 13 families', SPEC)
         self.assertEqual(len(pedagogy.ATLAS), 13)
@@ -26,7 +26,9 @@ class PedagogyPackageTests(unittest.TestCase):
                  'perceptual_distance', 'palette_report', 'recommend_design', 'review_population',
                  'review_learning_object', 'representation_candidates', 'oklch_candidate',
                  'composite_srgb', 'review_palette_roles', 'inspect_svg',
-                 'review_palette_collection', 'sample_gradient_contrast', 'review_svg_layout')
+                 'review_palette_collection', 'sample_gradient_contrast', 'review_svg_layout',
+                 'bound_gradient_contrast', 'compare_outcome_intervals',
+                 'review_learning_collection', 'affected_learning_objects')
         implementation_section = SPEC.split('## 10. Implementation correspondence', 1)[1].split('## 11.', 1)[0]
         for name in names:
             with self.subTest(name=name):

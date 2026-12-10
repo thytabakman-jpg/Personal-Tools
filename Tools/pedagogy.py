@@ -669,3 +669,229 @@ def review_svg_layout(*, basis, viewport, boxes, check_pairs=()):
     return {'basis':basis,'viewport':(vx,vy,vw,vh),'outside_viewport':overflow,
             'pair_intersections':tuple(pairs),
             'limitation':'host-supplied axis-aligned bounds only; not a rendering, clipping or semantic verdict'}
+
+
+
+def bound_gradient_contrast(stops, foreground, background, *, foreground_alpha=1,
+                            large_text=False, non_text=False, tolerance=.01, max_splits=1024):
+    """Numerical enclosure of the minimum under the declared encoded-sRGB model.
+
+    Composited background and foreground channels are affine on each segment.
+    Monotone channel linearization gives luminance intervals; their extrema
+    bound the ratio. Subdivide the interval with smallest lower bound.
+    Floating-point arithmetic is not a formal outward-rounded certificate.
+    """
+    from heapq import heappush, heappop
+    if (not _finite_number(tolerance) or not 0 < tolerance <= 1
+            or type(max_splits) is not int or not 0 <= max_splits <= 10000):
+        raise ValueError('INVALID_CONTRAST_BOUND_BUDGET')
+    stops = tuple((p,tuple(rgb),a) for p,rgb,a in stops)
+    fg,bg = tuple(foreground),tuple(background)
+    initial = sample_gradient_contrast(stops,fg,bg,samples=2,foreground_alpha=foreground_alpha,
+                                       large_text=large_text,non_text=non_text)
+    threshold = 3. if large_text or non_text else 4.5
+    best = initial['minimum_sample']['ratio']
+    best_position = initial['minimum_sample']['position']
+    queue = []
+    serial = 0
+    weights = (.2126,.7152,.0722)
+    def lum(rgb):
+        return sum(w*v for w,v in zip(weights,_linear_rgb(rgb)))
+    def luminance_range(a,b):
+        return (lum(tuple(min(x,y) for x,y in zip(a,b))),
+                lum(tuple(max(x,y) for x,y in zip(a,b))))
+    def add(left,right,a,b):
+        nonlocal serial,best,best_position
+        fa,fb = composite_srgb(fg,a,foreground_alpha),composite_srgb(fg,b,foreground_alpha)
+        al,ah = luminance_range(a,b)
+        fl,fh = luminance_range(fa,fb)
+        lower = max(1.,(al+.05)/(fh+.05),(fl+.05)/(ah+.05))
+        # A small numerical margin is not a substitute for directed rounding.
+        lower = max(1.,lower-1e-10)
+        mid = (left+right)/2
+        rgb = tuple((x+y)/2 for x,y in zip(a,b))
+        ratio = contrast_ratio(composite_srgb(fg,rgb,foreground_alpha),rgb)
+        if ratio < best:
+            best,best_position = ratio,mid
+        serial += 1
+        heappush(queue,(lower,serial,left,right,a,b))
+    for (left,a,aa),(right,b,ba) in zip(stops,stops[1:]):
+        add(left,right,composite_srgb(a,bg,aa),composite_srgb(b,bg,ba))
+    count=0
+    while count < max_splits and best-queue[0][0] > tolerance:
+        lower,_,left,right,a,b = heappop(queue)
+        mid=(left+right)/2
+        if mid==left or mid==right:
+            heappush(queue,(lower,serial+1,left,right,a,b))
+            break
+        rgb=tuple((x+y)/2 for x,y in zip(a,b))
+        add(left,mid,a,rgb)
+        add(mid,right,rgb,b)
+        count+=1
+    lower=min(best,queue[0][0])
+    status=('SAMPLE_FAIL' if best < threshold else
+            'NUMERIC_BOUND_PASS' if lower >= threshold else 'OPEN')
+    return {'status':status,'lower_estimate':lower,'upper_witness':best,
+            'witness_position':best_position,'threshold':threshold,'gap':best-lower,
+            'splits':count,'tolerance_reached':best-lower<=tolerance,
+            'limitation':'numerical interval enclosure for declared model only; not directed-rounding proof or renderer certification'}
+
+
+def compare_outcome_intervals(observations):
+    """Robust Pareto comparison of supplied closed outcome intervals.
+
+    Each record identifies an objective, common basis, direction and baseline
+    and candidate bounds. Intervals describe admitted uncertainty, not inferred
+    confidence levels. Exact rational arithmetic is used for admitted values.
+    """
+    def interval(v):
+        if v is None:
+            return None
+        if (not isinstance(v,(tuple,list)) or len(v)!=2
+                or not all(_finite_number(x) or type(x) is Fraction for x in v)):
+            raise ValueError('INVALID_OUTCOME_INTERVAL')
+        a,b=map(Fraction,v)
+        if a>b:
+            raise ValueError('REVERSED_OUTCOME_INTERVAL')
+        return a,b
+    results={}
+    for row in observations:
+        if (not isinstance(row,dict) or not all(_nonblank(row.get(k)) for k in ('objective','basis'))
+                or row.get('direction') not in ('higher','lower') or row['objective'] in results):
+            raise ValueError('INVALID_INTERVAL_OBJECTIVE')
+        a,b=interval(row.get('baseline')),interval(row.get('candidate'))
+        if a is None or b is None:
+            bounds=None
+        else:
+            bounds=(b[0]-a[1],b[1]-a[0])
+            if row['direction']=='lower':
+                bounds=(-bounds[1],-bounds[0])
+        results[row['objective']]={'basis':row['basis'],'bounds':bounds}
+    values=[v['bounds'] for v in results.values()]
+    if not values or any(v is None for v in values):
+        status='OPEN'
+    elif all(lo>=0 for lo,hi in values) and any(lo>0 for lo,hi in values):
+        status='ROBUST_GAIN_RELATIVE'
+    elif all(hi<=0 for lo,hi in values) and any(hi<0 for lo,hi in values):
+        status='ROBUST_LOSS_RELATIVE'
+    elif all(lo==hi==0 for lo,hi in values):
+        status='EQUAL_RELATIVE'
+    elif any(lo>0 for lo,hi in values) and any(hi<0 for lo,hi in values):
+        status='ROBUST_TRADEOFF'
+    else:
+        status='OPEN'
+    return {'status':status,'objectives':{k:{'basis':v['basis'],
+                'delta_interval':None if v['bounds'] is None else tuple(map(str,v['bounds']))}
+                for k,v in results.items()},
+            'limitation':'conditional on supplied joint bounds and comparable bases; no causal or statistical inference'}
+
+
+def review_learning_collection(*, objects, concept_relations=(), sequence=None, targets=()):
+    """Graph-relative review of the instructional relationship across objects.
+
+    objects maps stable object IDs to concept IDs; relations use typed concept
+    triples (prerequisite source precedes dependent target). Sequence is optional
+    and represents first presentation, not mastery. Missing targets remain visible.
+    """
+    if not isinstance(objects,dict) or not objects:
+        raise ValueError('LEARNING_COLLECTION_REQUIRED')
+    inventory={}
+    for key,values in objects.items():
+        if not _nonblank(key) or isinstance(values,(str,bytes,dict)):
+            raise ValueError('INVALID_COLLECTION_OBJECT')
+        values=tuple(values)
+        if not values or not all(_nonblank(v) for v in values) or len(set(values))!=len(values):
+            raise ValueError('INVALID_COLLECTION_CONCEPTS')
+        inventory[key]=set(values)
+    if isinstance(targets,(str,bytes,dict)):
+        raise ValueError('TARGET_COLLECTION_REQUIRED')
+    targets=tuple(targets)
+    if not all(_nonblank(v) for v in targets):
+        raise ValueError('INVALID_COLLECTION_TARGET')
+    carriers={}
+    for key,concepts in inventory.items():
+        for concept in concepts:
+            carriers.setdefault(concept,[]).append(key)
+    if sequence is not None:
+        if isinstance(sequence,(str,bytes,dict)):
+            raise ValueError('INVALID_COLLECTION_SEQUENCE')
+        sequence=tuple(sequence)
+        if not all(_nonblank(v) for v in sequence) or len(set(sequence))!=len(sequence) or set(sequence)!=set(objects):
+            raise ValueError('INVALID_COLLECTION_SEQUENCE')
+        order={k:i for i,k in enumerate(sequence)}
+    else:
+        order=None
+    edges=set()
+    for edge in concept_relations:
+        if (not isinstance(edge,(tuple,list)) or len(edge)!=3 or not all(_nonblank(v) for v in edge)
+                or edge[1] not in LEARNING_RELATIONS):
+            raise ValueError('INVALID_COLLECTION_RELATION')
+        edge=tuple(edge)
+        if edge in edges:
+            raise ValueError('DUPLICATE_COLLECTION_RELATION')
+        edges.add(edge)
+    missing=set(targets)-set(carriers)
+    rows=[]
+    prereqs={}
+    for a,r,b in sorted(edges):
+        left,right=carriers.get(a,[]),carriers.get(b,[])
+        missing.update(n for n in (a,b) if n not in carriers)
+        if r=='prerequisite':
+            prereqs.setdefault(a,set()).add(b)
+        shared=set(left)&set(right)
+        timing=None
+        if r=='prerequisite' and order is not None and left and right:
+            x,y=min(order[k] for k in left),min(order[k] for k in right)
+            timing='EARLIER' if x<y else 'SAME_OBJECT' if x==y else 'LATER'
+        rows.append({'relation':(a,r,b),'source_objects':tuple(sorted(left)),
+                     'target_objects':tuple(sorted(right)),'shared_objects':tuple(sorted(shared)),
+                     'sequence':timing})
+    # A prerequisite cycle is a graph flag, not a pedagogical error by itself.
+    cyclic=[]
+    for node in sorted(prereqs):
+        seen=set()
+        pending=list(prereqs[node])
+        while pending:
+            n=pending.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            pending.extend(prereqs.get(n,()))
+        if node in seen:
+            cyclic.append(node)
+    return {'concept_objects':{k:tuple(sorted(v)) for k,v in sorted(carriers.items())},
+            'missing_concepts':tuple(sorted(missing)), 'relations':tuple(rows),
+            'cyclic_prerequisites':tuple(cyclic),
+            'limitation':'declared graph and first-presentation sequence only; no mastery, fidelity or automatic transfer verdict'}
+
+
+def affected_learning_objects(*, dependencies, changed):
+    """Reverse transitive closure of explicit object/context dependencies.
+
+    dependencies maps dependent IDs to the IDs they depend on. The caller
+    includes shared objectives, palettes, diagrams and evidence as nodes.
+    Cycles terminate; absence of an edge is not proof of independence.
+    """
+    if not isinstance(dependencies,dict) or not dependencies or isinstance(changed,(str,bytes,dict)):
+        raise ValueError('DEPENDENCY_MAP_REQUIRED')
+    reverse={k:set() for k in dependencies}
+    if not all(_nonblank(k) for k in reverse):
+        raise ValueError('INVALID_DEPENDENCY_ID')
+    for key,parents in dependencies.items():
+        if isinstance(parents,(str,bytes,dict)):
+            raise ValueError('INVALID_DEPENDENCY_LIST')
+        for parent in parents:
+            if not _nonblank(parent) or parent not in reverse:
+                raise ValueError('UNDECLARED_DEPENDENCY')
+            reverse[parent].add(key)
+    changed=tuple(changed)
+    if not all(_nonblank(k) and k in reverse for k in changed):
+        raise ValueError('UNDECLARED_CHANGE')
+    reached=set(changed)
+    pending=list(reached)
+    while pending:
+        for node in reverse[pending.pop()]-reached:
+            reached.add(node)
+            pending.append(node)
+    return {'affected':tuple(sorted(reached)), 'unchanged_in_graph':tuple(sorted(set(reverse)-reached)),
+            'limitation':'closure of declared edges only; unseen dependencies remain open'}
