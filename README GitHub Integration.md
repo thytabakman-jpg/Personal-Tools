@@ -88,6 +88,10 @@ An actual independent r2 legibility witness may discharge that particular obliga
 
 For a scoped `ICC.icc.Result`, call `ICC.icc.explain_result(result)` to retrieve three independent axes (declared obligations, distinct family participation, and direct call budget), residual IDs, observed transitions and the latest challenge. Display the disposition separately. Never treat the budget fraction as percent of work completed, or combine nested session and direct receipt counts. The current direct defaults are 20 attempts and 10 distinct successful families. Full collaboration and adaptive phase execution have separate contracts. The [ICC specification](ICC/ICC%20Specification.md) includes an orientation example.
 
+### Reading Plan readiness
+
+Use `Tools.plan.review_work_readiness` for declared dependency readiness on a named evidence basis. Separate the proposed work graph, current reported completion, unresolved predecessor IDs and actual host actionability. Stale completion evidence and contradictory dependency reports remain visible. See the [Plan specification](Documentation/Tool%20Specifications/Plan%20Specification.md) for a worked example.
+
 ## Economical execution and delivery
 
 Preserve the 100-call collaboration capacity, distinct tool jobs and complete evidence. Keep full native results inside the session and use `session.brief()` for the first model-facing view; inspect selected exact results with `session.receipt(call_id)`. The brief is a partial, exact-field index with omitted-signal counts, not semantic completion. Consult detailed receipts for relevant unresolved findings, and keep the controller's actual obligation status separate. Do not print every raw receipt by default. Small website iterations can use scoped tool operations, produce an integrated tested candidate promptly, and perform live-publication verification separately; full ICC remains available and is not a universal prerequisite for ordinary edits.

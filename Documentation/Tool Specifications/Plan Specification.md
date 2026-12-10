@@ -1,11 +1,53 @@
 # Plan Specification
 
+
+## Start here
+
+Plan helps identify a viable route from the present situation to a goal. It compares alternatives, examines missing information and checks declared dependencies. Its output is a proposal or assessment, not evidence that execution occurred.
+
+| Question | Native starting point |
+|---|---|
+| What is currently known or missing? | `audit_missing_information`, capability and availability snapshots |
+| Which proposed strategy is preferable? | `evaluate_frontier`, `run_plan` |
+| Does the work graph make structural sense? | `validate_work_graph` |
+| Which work has its declared predecessors satisfied on this evidence basis? | `review_work_readiness` |
+| What phase does the selected current route propose? | `plan_phases` |
+| How does the plan adapt after actual work? | ICC's `run_adaptive_plan` with fresh observation and authorization |
+
+These are alternative entry points, not mandatory stages. A dependency-ready package is not automatically resource-ready, authorized or independently verified. A phase is a proposed reassessment boundary, not a prediction of elapsed time.
+
+### Worked example — review, repair and publish
+
+A draft requires a review before repair, and repair before publish. An independent documentation task may proceed without that chain.
+
+```python
+from Tools.plan import WorkPackage, review_work_readiness
+
+packages = (
+    WorkPackage("review"),
+    WorkPackage("repair", ("review",)),
+    WorkPackage("publish", ("repair",)),
+    WorkPackage("documentation"),
+)
+before = review_work_readiness(packages, basis="r1")
+assert before["ready"] == ("review", "documentation")
+
+after = review_work_readiness(packages, basis="r1",
+    completion_evidence={"review": {"basis": "r1", "evidence": "review receipt"}})
+assert after["ready"] == ("repair", "documentation")
+assert after["packages"]["publish"]["pending_predecessors"] == ("repair",)
+```
+
+The same review receipt on basis r2 is stale unless a host independently establishes its continuing relevance. The projection does not infer that a reported completion is true, and a current completion claim whose declared predecessors are not accepted is flagged for reconciliation. Missing external predecessors and graph cycles remain visible. Independent unblocked branches can be identified without pretending the entire graph is valid.
+
+Practice prompt: if review is reported complete at r1, but repair is reported complete at r2, what is the next question to ask? Distinguish evidence freshness from the validity of the original plan. For real execution, inspect capability, availability, authority and outcome evidence before dispatching.
+
 ## Full collaboration policy v2
 
 Plan uses the same four-other-family full analysis minimum as every registered specialist; ten primary specialists in normal ICC each satisfy that gate. The current default direct ICC attempt ceiling is 20 and the shared collaboration ceiling defaults to 100. Adaptive Plan phase budgets remain independent. [Current policy](../Tool%20Collaboration%20and%20Optimization%20v2.md).
 
 
-Version: 1.4 | Status: adaptive phase-planning refinement locally tested; persistent host and general semantic provider qualification OPEN.
+Version: 1.5 | Status: adaptive phase-planning refinement locally tested; persistent host and general semantic provider qualification OPEN.
 
 ## Recovery and current qualification (8 December 2026)
 
@@ -1543,3 +1585,7 @@ Native regression evidence: [continuity resource tests](../../Tests/test_continu
 ## Indexed comparisons and optional collaboration
 
 `audit_distinctness` indexes candidate positions; `evaluate_frontier` indexes candidate identity and comparison incidence without changing its output contract. Validated dependency cycles use Core's iterative SCC operation. Full Plan analysis can use the optional Core 4/4 collaboration profile; ordinary Plan functions remain independent. See [shared refinement](../Tool%20Collaboration%20and%20Optimization%20v1.md).
+
+## Pedagogy whole-tool refinement (v1.5)
+
+The optional `review_work_readiness` projection makes the difference between graph validity, evidence-relative prerequisite readiness and actual operational actionability explicit. It accepts a current reported completion only after all declared predecessors are accepted in topological order. Stale evidence, unresolved external dependencies, cycles and inconsistent reported completion remain separately visible. The opening adds a practical task-oriented route map and a transfer exercise. See [native focused tests](../../Tests/test_plan_pedagogy.py). Existing strategy assessment and adaptive phase semantics remain unchanged. No new execution gate is introduced. Native Pedagogy review of the source anchors establishes selected orientation coverage, not actual learner transfer or semantic completeness.

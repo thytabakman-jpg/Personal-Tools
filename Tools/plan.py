@@ -1481,3 +1481,54 @@ def run_plan_grounded(goal_result, request, *, sources, **providers):
         raise ValueError('PLAN_NOT_BOUND_TO_RECOVERED_GOAL')
     result = run_plan(request, **providers)
     return {'status': result.status, 'goal_basis': admission['basis'], 'plan': result}
+
+
+
+def review_work_readiness(packages, *, basis, completion_evidence=None):
+    """Explain declared dependency readiness on a named observation basis.
+
+    Evidence maps package IDs to {"basis": ..., "evidence": ...} records.
+    A reported current completion is accepted for this projection only if
+    all its declared predecessors are also accepted. Stale and inconsistent
+    claims stay visible. READY_RELATIVE does not imply resource availability,
+    complete dependency discovery, authorization, or permission to execute.
+    """
+    if not _text(basis):
+        raise ValueError("WORK_READINESS_BASIS_REQUIRED")
+    rows = tuple(packages)
+    graph = validate_work_graph(rows)
+    by_id = {p.package_id:p for p in rows}
+    evidence = {} if completion_evidence is None else completion_evidence
+    if type(evidence) is not dict or set(evidence)-set(by_id):
+        raise ValueError("INVALID_WORK_COMPLETION_INVENTORY")
+    for item, record in evidence.items():
+        if (type(record) is not dict or not _text(record.get("basis"))
+                or not _text(record.get("evidence"))):
+            raise ValueError("INVALID_WORK_COMPLETION_EVIDENCE")
+    accepted = set()
+    for item in graph.order:
+        row = evidence.get(item)
+        if row is not None and row["basis"] == basis and set(by_id[item].dependencies) <= accepted:
+            accepted.add(item)
+    report = {}
+    for item, package in by_id.items():
+        row = evidence.get(item)
+        pending = tuple(dep for dep in package.dependencies if dep not in accepted)
+        current = row is not None and row["basis"] == basis
+        if item in accepted:
+            status = "COMPLETION_REPORTED_RELATIVE"
+        elif current:
+            status = "RECONCILE_COMPLETION"
+        elif pending:
+            status = "WAITING_RELATIVE"
+        else:
+            status = "READY_RELATIVE"
+        report[item] = {"status":status,"pending_predecessors":pending,
+                        "missing_predecessors":tuple(d for d in pending if d not in by_id),
+                        "completion_evidence":None if row is None else dict(row),
+                        "evidence_state":"MISSING" if row is None else "CURRENT" if current else "STALE"}
+    return {"basis":basis,"graph_status":graph.status,"cycles":graph.cycles,
+            "packages":report,"ready":tuple(k for k,v in report.items() if v["status"]=="READY_RELATIVE"),
+            "completed_reported":tuple(k for k in by_id if k in accepted),
+            "reconcile":tuple(k for k,v in report.items() if v["status"]=="RECONCILE_COMPLETION"),
+            "limitation":"Declared prerequisites and host-reported evidence only; not operational actionability or verified execution."}
