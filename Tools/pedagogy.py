@@ -389,9 +389,9 @@ def oklch_candidate(lightness, chroma, hue, *, fit=False):
     from math import cos, sin, radians
     if (not _finite_number(lightness) or not 0 <= lightness <= 1
             or not _finite_number(chroma) or not 0 <= chroma <= 1
-            or not _finite_number(hue) or type(fit) is not bool):
+            or not (_finite_number(hue) or (hue is None and chroma <= 1e-7)) or type(fit) is not bool):
         raise ValueError('INVALID_OKLCH_CANDIDATE')
-    hue %= 360
+    hue = 0 if hue is None else hue % 360
     angle = radians(hue)
     def linear(c):
         return _oklab_to_linear_rgb(lightness, c*cos(angle), c*sin(angle))
@@ -545,3 +545,127 @@ def inspect_svg(source, *, concept_elements=None):
             'text_element_count': sum(local(e.tag) == 'text' for e in elements),
             'mapped_concepts': tuple(sorted(mapping)), 'missing_concept_elements': missing,
             'limitation': 'bounded source inspection only; CSS, clipping, text extents, security, visual and semantic quality require separate review'}
+
+
+
+def review_palette_collection(*, reference_roles, objects):
+    """Compare declared role swatches across related objects in one named mode.
+
+    The caller selects a shared palette/theme and supplies rendered swatches.
+    Missing roles are reported as inventory gaps, not universal requirements.
+    """
+    def admit(roles):
+        if not isinstance(roles, dict) or not roles:
+            raise ValueError('ROLE_MAP_REQUIRED')
+        result = {}
+        for key, value in roles.items():
+            if not _nonblank(key):
+                raise ValueError('INVALID_ROLE_ID')
+            rgb = tuple(value)
+            _linear_rgb(rgb)
+            result[key] = rgb
+        return result
+    ref = admit(reference_roles)
+    if not isinstance(objects, dict) or not objects:
+        raise ValueError('PALETTE_OBJECTS_REQUIRED')
+    reports = {}
+    for key, roles in objects.items():
+        if not _nonblank(key):
+            raise ValueError('INVALID_PALETTE_OBJECT_ID')
+        actual = admit(roles)
+        shared = set(ref) & set(actual)
+        reports[key] = {'role_distance': {r: perceptual_distance(ref[r],actual[r]) for r in sorted(shared)},
+                        'missing_reference_roles': tuple(sorted(set(ref)-set(actual))),
+                        'additional_roles': tuple(sorted(set(actual)-set(ref)))}
+    return {'objects': reports, 'reference_roles': tuple(sorted(ref)),
+            'limitation': 'one declared mode; role distances are observations, not design verdicts'}
+
+
+def sample_gradient_contrast(stops, foreground, background, *, samples=33,
+                             foreground_alpha=1, large_text=False, non_text=False):
+    """Sample an explicit sRGB gradient over opaque background, not a bound.
+
+    Stops are (position, RGB, alpha), strictly ordered from 0 to 1. RGB
+    interpolation is premultiplied encoded sRGB; other CSS modes are external.
+    Sample every stop and a regular grid, including endpoints.
+    """
+    if type(samples) is not int or not 2 <= samples <= 1001:
+        raise ValueError('INVALID_GRADIENT_SAMPLE_COUNT')
+    foreground, background = tuple(foreground), tuple(background)
+    composite_srgb(foreground, background, foreground_alpha)
+    stops = tuple(stops)
+    if not 2 <= len(stops) <= 1001:
+        raise ValueError('INVALID_GRADIENT_STOP_COUNT')
+    normalized = []
+    for stop in stops:
+        if not isinstance(stop, (tuple, list)) or len(stop) != 3:
+            raise ValueError('INVALID_GRADIENT_STOP')
+        pos, rgb, alpha = stop
+        if not _finite_number(pos) or not 0 <= pos <= 1:
+            raise ValueError('INVALID_GRADIENT_POSITION')
+        rgb = tuple(rgb)
+        composite_srgb(rgb, background, alpha)
+        normalized.append((pos, rgb, alpha))
+    if (normalized[0][0] != 0 or normalized[-1][0] != 1
+            or any(a[0] >= b[0] for a,b in zip(normalized,normalized[1:]))):
+        raise ValueError('GRADIENT_POSITIONS_MUST_STRICTLY_SPAN_UNIT_INTERVAL')
+    positions = sorted({i/(samples-1) for i in range(samples)} | {p for p,_,_ in normalized})
+    rows, index = [], 0
+    for pos in positions:
+        while index < len(normalized)-2 and pos > normalized[index+1][0]:
+            index += 1
+        a, b = normalized[index:index+2]
+        t = (pos-a[0])/(b[0]-a[0])
+        alpha = (1-t)*a[2]+t*b[2]
+        premult = tuple((1-t)*x*a[2]+t*y*b[2] for x,y in zip(a[1],b[1]))
+        bg = tuple(min(1., max(0., x+(1-alpha)*y)) for x,y in zip(premult,background))
+        fg = composite_srgb(foreground,bg,foreground_alpha)
+        result = contrast_assessment(fg,bg,large_text=large_text,non_text=non_text)
+        rows.append({'position':pos,'ratio':result['ratio'],'passes':result['passes']})
+    worst = min(rows,key=lambda r:r['ratio'])
+    return {'samples':tuple(rows),'minimum_sample':worst,'all_samples_pass':all(r['passes'] for r in rows),
+            'limitation':'sampled encoded-sRGB interpolation only; not continuous minimum or actual render conformance'}
+
+
+def review_svg_layout(*, basis, viewport, boxes, check_pairs=()):
+    """Check host-measured bounds in one common rendered coordinate system.
+
+    Boxes are (x, y, width, height). Only nominated pairs are checked for
+    overlap so deliberate containment/overlays are not indiscriminately flagged.
+    Missing nominated boxes remain open; bounds do not prove clipping/visibility.
+    """
+    def box(value, positive=False):
+        if (not isinstance(value, (tuple,list)) or len(value) != 4
+                or not all(_finite_number(v) and abs(v) <= 1e12 for v in value)
+                or min(value[2:]) < 0 or (positive and min(value[2:]) <= 0)):
+            raise ValueError('INVALID_LAYOUT_BOX')
+        return tuple(value)
+    if not _nonblank(basis) or not isinstance(boxes,dict) or not boxes:
+        raise ValueError('LAYOUT_BASIS_AND_BOXES_REQUIRED')
+    vx,vy,vw,vh = box(viewport,positive=True)
+    measured = {}
+    for key, value in boxes.items():
+        if not _nonblank(key):
+            raise ValueError('INVALID_LAYOUT_ELEMENT_ID')
+        measured[key] = box(value)
+    overflow = {}
+    for key,(x,y,w,h) in measured.items():
+        margins = (max(0,vx-x),max(0,vy-y),max(0,x+w-vx-vw),max(0,y+h-vy-vh))
+        if any(margins):
+            overflow[key] = margins  # left, top, right, bottom
+    pairs = []
+    for pair in check_pairs:
+        if (not isinstance(pair,(tuple,list)) or len(pair)!=2 or not all(_nonblank(v) for v in pair)
+                or pair[0]==pair[1]):
+            raise ValueError('INVALID_LAYOUT_PAIR')
+        a,b=pair
+        if a not in measured or b not in measured:
+            area=None
+        else:
+            x,y,w,h=measured[a]
+            u,v,s,t=measured[b]
+            area=max(0,min(x+w,u+s)-max(x,u))*max(0,min(y+h,v+t)-max(y,v))
+        pairs.append({'elements':(a,b),'intersection_area':area})
+    return {'basis':basis,'viewport':(vx,vy,vw,vh),'outside_viewport':overflow,
+            'pair_intersections':tuple(pairs),
+            'limitation':'host-supplied axis-aligned bounds only; not a rendering, clipping or semantic verdict'}

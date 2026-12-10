@@ -25,7 +25,8 @@ class PedagogyPackageTests(unittest.TestCase):
                  'contrast_assessment', 'srgb_to_oklab', 'srgb_to_oklch',
                  'perceptual_distance', 'palette_report', 'recommend_design', 'review_population',
                  'review_learning_object', 'representation_candidates', 'oklch_candidate',
-                 'composite_srgb', 'review_palette_roles', 'inspect_svg')
+                 'composite_srgb', 'review_palette_roles', 'inspect_svg',
+                 'review_palette_collection', 'sample_gradient_contrast', 'review_svg_layout')
         implementation_section = SPEC.split('## 10. Implementation correspondence', 1)[1].split('## 11.', 1)[0]
         for name in names:
             with self.subTest(name=name):

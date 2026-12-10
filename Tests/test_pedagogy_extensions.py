@@ -93,5 +93,41 @@ class PedagogyExtensionTests(unittest.TestCase):
         self.assertEqual(r['external_references'],('https://example.org/a',))
 
 
+    def test_neutral_candidate_undefined_hue(self):
+        l,c,h=p.srgb_to_oklch((.5,.5,.5))
+        self.assertIsNone(h)
+        self.assertIsNotNone(p.oklch_candidate(l,c,h)['srgb'])
+        with self.assertRaises(ValueError):
+            p.oklch_candidate(.5,.2,None)
+
+    def test_collection_roles(self):
+        r=p.review_palette_collection(reference_roles={'concept':(1,0,0),'text':(0,0,0)},
+                       objects={'a':{'concept':(1,0,0)},'b':{'concept':(0,1,0),'extra':(0,0,1)}})
+        self.assertEqual(r['objects']['a']['role_distance']['concept'],0)
+        self.assertGreater(r['objects']['b']['role_distance']['concept'],0)
+        self.assertEqual(r['objects']['a']['missing_reference_roles'],('text',))
+
+    def test_gradient_samples_intermediate_stops(self):
+        r=p.sample_gradient_contrast(((0,(1,1,1),1),(.37,(0,0,0),1),(1,(1,1,1),1)),
+                                     (0,0,0),(1,1,1),samples=3)
+        self.assertFalse(r['all_samples_pass'])
+        self.assertEqual(r['minimum_sample']['position'],.37)
+        self.assertEqual(r['minimum_sample']['ratio'],1)
+
+    def test_gradient_alpha_and_reject_unordered(self):
+        r=p.sample_gradient_contrast(((0,(0,0,0),0),(1,(0,0,0),0)),
+                                     (0,0,0),(1,1,1),samples=2)
+        self.assertAlmostEqual(r['minimum_sample']['ratio'],21)
+        with self.assertRaises(ValueError):
+            p.sample_gradient_contrast(((0,(0,0,0),1),(0,(1,1,1),1),(1,(0,0,0),1)),(0,0,0),(1,1,1))
+
+    def test_svg_layout_selected_pairs(self):
+        r=p.review_svg_layout(basis='mobile-render',viewport=(0,0,100,100),
+                              boxes={'a':(0,0,20,20),'b':(10,10,20,20),'c':(90,95,20,20)},
+                              check_pairs=(('a','b'),('a','missing'),('a','c')))
+        self.assertEqual(r['outside_viewport']['c'],(0,0,10,15))
+        self.assertEqual(tuple(x['intersection_area'] for x in r['pair_intersections']),(100,None,0))
+
+
 if __name__ == '__main__':
     unittest.main()
