@@ -10,9 +10,12 @@ ICC coordinates work; it does not itself prove the truth of every result. Begin 
 | `run` | Bounded direct tool coordination; current defaults 20 calls, 10 distinct families | Full nested collaboration |
 | `run_full` | Ten successful primary families with four other-family supports each, shared session budget | Independent proof of the domain outcome |
 | `run_adaptive_plan` | Authorized multi-phase work with current Plan, evidence review and checkpoints | Autonomous persistent execution |
+| `run_research_discovery` | Scoped finite research-model composition with five native specialist families | Scientific truth, originality or full ICC qualification |
 | `run_grounded` | Guarded goal-relative execution with independent outcome review | New authority to mutate external resources |
 
 Do not infer one universal workflow from these routes. A directly invoked tool is valid for narrow work. Select smaller scoped floors explicitly when appropriate. The host owns real evidence and authorization.
+
+For a finite model, prospective probe table, observed evidence and declared source owners, `ICC.icc.run_research_discovery` composes Pedagogy, Show Me The Math, Multi-Object, Architect and Raise the Ceiling using scoped ICC receipts. See [AI Research Discovery v1](../Documentation/AI%20Research%20Discovery%20v1.md). A complete computational run leaves source authentication, scientific validity and scholarly originality OPEN; no publication authority follows.
 
 ### Read a result in three dimensions
 

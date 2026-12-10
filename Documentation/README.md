@@ -1,5 +1,9 @@
 # Tool documentation
 
+## AI research discovery
+
+[AI Research Discovery v1](AI%20Research%20Discovery%20v1.md) describes the optional scoped composition of Pedagogy, Show Me The Math, Multi-Object, Architect, Raise the Ceiling and ICC.
+
 ## PD and PDAudit restoration
 
 [PD Portable Restoration v1](PD%20Portable%20Restoration%20v1.md) documents the authorized native reference scope, terminology audit routing and remaining qualification boundaries. The current release manifest governs package identity; older exclusion records below are historical.
