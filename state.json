@@ -26,7 +26,7 @@
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
-        ".github/workflows/portable-source-export.yml": "8c077088d6fa99a5ee0075c34fad792d5d2b3772",
+        ".github/workflows/portable-source-export.yml": "1d825391f9e099ec67c434c682d5db5a5a293d46",
         "Documentation/Tool Specifications/Architect Specification.md": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -620,6 +620,14 @@
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
       },
+      "94a4eb89e8eab3e0c9142a066da2ce34e8a64a4f": {
+        "after": "1d825391f9e099ec67c434c682d5db5a5a293d46",
+        "before": "8c077088d6fa99a5ee0075c34fad792d5d2b3772",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/portable-source-export.yml",
+        "kind": "source_files",
+        "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de"
+      },
       "95d99ab9993b6b64069078296a7cea7817165980": {
         "after": "92de3c7dd42dee36dd03e723c1e2b8bdfbffa8af",
         "before": "de7d04ce742460039033b8a5d2a52e0c56e9c5d2",
@@ -1055,7 +1063,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
+    "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -1082,9 +1090,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "60375d4252b785902e1e906bc4f576b33e1794de75c726702da041abfdb919a8",
-      "run_id": "48633353556",
-      "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf",
+      "fingerprint": "733c54494b4291c132b7db4b91f2c4ef9f4c1511cebf2d04ce6f750b1184dfaa",
+      "run_id": "48640127910",
+      "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de",
       "status": "PASS"
     }
   },
