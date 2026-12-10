@@ -18,6 +18,7 @@ on:
       - 'Documentation/Tool Continuity.md'
       - 'Documentation/PD Portable Restoration v1.md'
       - 'Maintenance/repository_terminology_audit.py'
+      - 'Maintenance/pedagogy_campaign.py'
       - 'README GitHub Integration.md'
       - '.github/workflows/portable-source-export.yml'
   workflow_dispatch:
@@ -83,3 +84,16 @@ jobs:
           path: ${{ runner.temp }}/repository-terminology-audit.json
           retention-days: 7
           if-no-files-found: warn
+
+      - name: Run bounded Pedagogy discovery and source review
+        run: PYTHONDONTWRITEBYTECODE=1 python Maintenance/pedagogy_campaign.py --root "$PWD" --report "$RUNNER_TEMP/pedagogy-campaign.json"
+      - name: Export pinned full public tree for deeper review
+        run: git archive --format=zip --output="$RUNNER_TEMP/pedagogy-source.zip" HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pedagogy-campaign-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/pedagogy-campaign.json
+            ${{ runner.temp }}/pedagogy-source.zip
+          retention-days: 7
+          if-no-files-found: error
