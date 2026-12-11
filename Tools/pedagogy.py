@@ -974,8 +974,11 @@ _CAPABILITY_GROUPS = (
       'sample_gradient_contrast','bound_gradient_contrast'),
      'Declared swatches, colour roles, background, rendering model or gradient stops.',
      'Numerical candidates and checks; harmony, rendered accessibility and meaning remain distinct.'),
+    ('task', 'Run applicable checks and account for missing evidence',
+     ('review_task',), 'Task kind, current evidence basis and optional host evidence provider.',
+     'Native results, coverage and unresolved evidence; no autonomous certification.'),
     ('svg', 'Inspect a diagram and its measured geometry',
-     ('inspect_svg','review_svg_layout'),
+     ('inspect_svg','review_svg_layout','review_svg_revision'),
      'SVG source or measured bounds on a common viewport.',
      'Structural or geometric observations; no rendering, sanitization or semantic certification.'),
     ('connect', 'Connect learning objects and identify what changes affect',
@@ -1182,3 +1185,207 @@ def review_discriminating_probes(*, models, probes, erasures=0, errors=0):
             'minimum_count_at_cost': None if best is None else best[1],
             'optimal_probe_sets': tuple(sorted(winners)),
             'limitation': 'complete finite predictions and stipulated coordinate faults only; no historical truth, independent source errors, probability, native transfer or scholarly novelty established'}
+
+
+# Operational review: bounded evidence collection and task-sensitive native dispatch.
+def review_svg_revision(*, source, basis, baseline=None, protected=(), roles=None,
+                        frames=None, expected_frames=(), alignments=(), tolerance=1):
+    """Review exact SVG source and revision-bound measured render frames.
+
+    Roles map stable element IDs to 'transparent_background' or 'white_content'.
+    Explicit white is a candidate, never a blanket defect. Frames are supplied
+    by a renderer, in common CSS-pixel coordinates; missing evidence stays OPEN.
+    """
+    import hashlib
+    from xml.etree import ElementTree as ET
+    structure = inspect_svg(source)
+    if not _nonblank(basis) or not _finite_number(tolerance) or tolerance < 0:
+        raise ValueError('INVALID_SVG_REVIEW_BASIS_OR_TOLERANCE')
+    if structure['duplicate_ids']:
+        raise ValueError('AMBIGUOUS_SVG_ELEMENT_IDENTITY')
+    root = ET.fromstring(source)
+    elements = {e.get('id'): e for e in root.iter() if e.get('id')}
+    digest = hashlib.sha256(source.encode('utf-8')).hexdigest()
+    roles = {} if roles is None else roles
+    if not isinstance(roles, dict) or any(not _nonblank(k) or v not in
+            ('transparent_background', 'white_content') for k,v in roles.items()):
+        raise ValueError('INVALID_PAINT_ROLES')
+    def white(value):
+        return ''.join(str(value).lower().split()) in (
+            'white','#fff','#ffffff','#ffffffff','rgb(255,255,255)','rgba(255,255,255,1)')
+    paint = []
+    for e in root.iter():
+        style = dict(part.split(':',1) for part in e.get('style','').split(';') if ':' in part)
+        value = next((v.strip() for k,v in style.items() if k.strip() == 'fill'),e.get('fill'))
+        if white(value):
+            eid = e.get('id')
+            role = roles.get(eid)
+            paint.append({'element':eid,'tag':e.tag.rsplit('}',1)[-1], 'fill':value,
+                          'disposition':('REPLACE_FILL_ONLY' if role=='transparent_background'
+                            else 'PRESERVE_WHITE' if role=='white_content' else 'REVIEW_ROLE')})
+    protected = tuple(protected)
+    if len(set(protected)) != len(protected) or any(not _nonblank(k) for k in protected):
+        raise ValueError('INVALID_PROTECTED_ELEMENTS')
+    prior = {}
+    if baseline is not None:
+        prior_structure = inspect_svg(baseline)
+        if prior_structure['duplicate_ids']:
+            raise ValueError('AMBIGUOUS_BASELINE_ELEMENT_IDENTITY')
+        prior = {e.get('id'):e for e in ET.fromstring(baseline).iter() if e.get('id')}
+    def fingerprint(e):
+        return (e.tag, tuple(sorted(e.attrib.items())), e.text or '',
+                tuple((fingerprint(c),c.tail or '') for c in e))
+    preservation = {k:('OPEN' if k not in prior else 'FAIL' if k not in elements
+                      or fingerprint(prior[k]) != fingerprint(elements[k]) else 'PASS_RELATIVE')
+                    for k in protected}
+    alignments = tuple(alignments)
+    axes = {'left':(0,0),'centre_x':(0,.5),'right':(0,1),
+            'top':(1,0),'centre_y':(1,.5),'bottom':(1,1)}
+    for row in alignments:
+        if (not isinstance(row,(tuple,list)) or len(row)!=2 or row[0] not in axes
+                or not isinstance(row[1],(tuple,list)) or len(row[1])<2
+                or any(not _nonblank(k) for k in row[1]) or len(set(row[1]))!=len(row[1])):
+            raise ValueError('INVALID_ALIGNMENT_GROUP')
+    frames = {} if frames is None else frames
+    expected = tuple(expected_frames)
+    if (not isinstance(frames,dict) or len(set(expected))!=len(expected)
+            or any(not _nonblank(k) for k in expected) or set(frames)-set(expected)):
+        raise ValueError('INVALID_RENDER_FRAME_SCOPE')
+    reports, trace = {}, {}
+    for mode in expected:
+        frame=frames.get(mode,{})
+        if not isinstance(frame,dict) or frame.get('basis')!=basis or frame.get('source_sha256')!=digest:
+            reports[mode]={'status':'OPEN','reason':'Missing or stale render evidence'}
+            continue
+        boxes=frame.get('boxes',{})
+        if not boxes or 'viewport' not in frame:
+            reports[mode]={'status':'OPEN','reason':'Missing measured geometry'}
+            continue
+        layout=review_svg_layout(basis=basis,viewport=frame['viewport'],boxes=boxes,
+                                 check_pairs=frame.get('check_pairs',()))
+        errors=[]
+        for axis,ids in alignments:
+            index,weight=axes[axis]
+            positions=[boxes[k][index]+weight*boxes[k][index+2] for k in ids if k in boxes]
+            errors.append({'axis':axis,'elements':tuple(ids),
+                           'spread':max(positions)-min(positions) if len(positions)==len(ids) else None})
+        metrics={'overflow':max((max(v) for v in layout['outside_viewport'].values()),default=0)}
+        if all(r['spread'] is not None for r in errors):
+            metrics['alignment']=max((r['spread'] for r in errors),default=0)
+        pairs=layout['pair_intersections']
+        if all(r['intersection_area'] is not None for r in pairs):
+            metrics['unwanted_overlap']=max((r['intersection_area'] for r in pairs),default=0)
+        trace[mode]={'basis':basis,'metrics':metrics}
+        computed=frame.get('paints',{})
+        if not isinstance(computed,dict):
+            raise ValueError('INVALID_COMPUTED_PAINTS')
+        paint_roles={}
+        for eid,role in roles.items():
+            value=computed.get(eid)
+            if not isinstance(value,str) or not value.strip():
+                paint_roles[eid]='OPEN'
+            elif role=='transparent_background':
+                paint_roles[eid]='PASS_RELATIVE' if value.strip().lower() in ('none','transparent','rgba(0, 0, 0, 0)') else 'FAIL'
+            else:
+                paint_roles[eid]='PASS_RELATIVE' if white(value) else 'FAIL'
+        reports[mode]={'layout':layout,'alignments':tuple(errors),'metrics':metrics,
+                       'paint_roles':paint_roles}
+    math_report=None
+    if expected:
+        from Tools.show_me_the_math import assess_render_trace
+        math_report=assess_render_trace(basis=basis,expected=expected,observations=trace,
+                         upper_bounds={'overflow':tolerance,'alignment':tolerance,'unwanted_overlap':0})
+    open_items=[]
+    if not expected:
+        open_items.append('render_modes_not_declared')
+    if any(r['disposition']=='REVIEW_ROLE' for r in paint):
+        open_items.append('unclassified_white_fill')
+    if any(k not in elements for k in roles):
+        open_items.append('missing_role_element')
+    states=list(preservation.values())
+    states.extend(s for r in reports.values() for s in r.get('paint_roles',{}).values())
+    if math_report:
+        states.append(math_report['status'])
+    if any(r.get('status')=='OPEN' for r in reports.values()):
+        states.append('OPEN')
+    if structure['unresolved_references'] or not structure['viewbox_valid'] or any(
+            r['disposition']=='REPLACE_FILL_ONLY' for r in paint):
+        states.append('FAIL')
+    status='FAIL' if 'FAIL' in states else 'OPEN' if open_items or 'OPEN' in states else 'PASS_RELATIVE'
+    return {'basis':basis,'source_sha256':digest,'status':status,'structure':structure,
+            'white_fill_review':tuple(paint),'preservation':preservation,'frames':reports,
+            'mathematics':math_report,'open_items':tuple(open_items),
+            'limitation':'Explicit source and supplied render evidence only; inherited CSS, glyph visibility, aesthetic and semantic review remain separate.'}
+
+
+def review_task(*, basis, kind, full=True, reviews=None, svg=None,
+                text=None, prose_options=None, names=None, name_options=None,
+                palette=None, evidence_provider=None):
+    """Task-oriented entry point; dispatch applicable native checks, not just a guide.
+
+    Full mode exposes the entire atlas for dispositions. A host can provide
+    missing revision-bound inputs through evidence_provider(needs, basis).
+    Missing measurements, labels or semantic decisions are never fabricated.
+    """
+    if not _nonblank(basis) or kind not in ('svg','prose','lesson','collection','mixed') or type(full) is not bool:
+        raise ValueError('INVALID_PEDAGOGY_TASK')
+    visual=kind in ('svg','mixed') or svg is not None
+    language=kind in ('prose','lesson','mixed') or text is not None or visual
+    needs=[]
+    if visual:
+        needs.extend(('svg_source','render_frames','palette_roles','protected_elements'))
+    if language:
+        needs.extend(('reader_text','concept_names'))
+    supplied={}
+    if evidence_provider is not None:
+        if not callable(evidence_provider):
+            raise ValueError('INVALID_EVIDENCE_PROVIDER')
+        supplied=evidence_provider(tuple(needs),basis)
+        if not isinstance(supplied,dict) or supplied.get('basis')!=basis:
+            raise ValueError('STALE_OR_INVALID_TASK_EVIDENCE')
+    svg=svg if svg is not None else supplied.get('svg')
+    text=text if text is not None else supplied.get('text')
+    names=names if names is not None else supplied.get('names')
+    palette=palette if palette is not None else supplied.get('palette')
+    prose_options=prose_options if prose_options is not None else supplied.get('prose_options')
+    name_options=name_options if name_options is not None else supplied.get('name_options')
+    results={}
+    missing=[]
+    if visual:
+        if svg is None:
+            missing.append('svg_source')
+        else:
+            results['svg']=review_svg_revision(basis=basis,**svg)
+            if not svg.get('expected_frames') or not svg.get('frames'):
+                missing.append('render_frames')
+            if 'protected' not in svg:
+                missing.append('protected_elements')
+        if palette is None:
+            missing.append('palette_roles')
+        else:
+            results['palette']=review_palette_roles(**palette)
+    if language:
+        if text is None:
+            missing.append('reader_text')
+        else:
+            from Tools.prose import assess
+            results['prose']=assess(text,**(prose_options or {}))
+        if names is None:
+            missing.append('concept_names')
+        else:
+            from Tools.name import NameCandidate, select_name
+            results['name']=select_name(tuple(NameCandidate(**r) for r in names),**(name_options or {}))
+    reviews={} if reviews is None else reviews
+    scope=None if full else tuple(reviews) or ('instructional.objective',)
+    coverage=review_dimensions(reviews,scope=scope)
+    return {'basis':basis,'kind':kind,'full':full,'coverage':coverage,
+            'results':results,'missing_evidence':tuple(missing),
+            'collaboration_needs':tuple(n for n,active in (
+                ('mathematics',visual),('language',language),('naming',language),
+                ('structure',visual or kind in ('lesson','collection','mixed')),
+                ('repair',results.get('svg',{}).get('status')=='FAIL'),
+                ('proof',full),('improvement',full)) if active),
+            'status':'OPEN' if missing or coverage['pending'] or any(
+                r.get('status') in ('OPEN','FAIL','BLOCKED','CONFLICT')
+                for r in results.values() if isinstance(r,dict)) else 'REVIEWED_RELATIVE',
+            'limitation':'Native scoped results and declared coverage; no autonomous semantic or learner certification.'}
