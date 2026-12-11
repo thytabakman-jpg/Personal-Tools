@@ -101,6 +101,9 @@ structure|Architect|audit_hierarchy|Organize concepts and prerequisite progressi
 relationships|Multi-Object|run_multiobject|Compare explanations and misconceptions
 mathematics|Show Me the Math|assess_render_trace|Check quantitative or visual accuracy
 language|Prose|assess_voice|Improve reader-facing clarity
+language|Prose|audit_load_bearing_words|Examine ambiguous educational terminology
+naming|Name|select_name|Compare concept names against identity and neighbouring labels
+repair|Repair|run_repair|Correct evidenced defects while protecting approved design elements
 improvement|Raise the Ceiling|run_raise_the_ceiling|Compare teaching alternatives
 proof|Verify|verify_population_change|Check learning-oriented preservation evidence''',
 'Currentness': '''observations|Observe|observe|Capture dated state and version evidence
