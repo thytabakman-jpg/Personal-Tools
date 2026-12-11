@@ -215,6 +215,10 @@ Record source commit, current main at final check, scoped hash map, transfer cou
 For explicit requests to run a Personal-Tools tool, retrieve the current verified release and invoke the actual Python entry point with a recorded source basis, inputs, output and limits. ChatGPT owns semantic reasoning and candidate generation; Python owns admitted formal computations; Core owns demonstrably shared operations. Repository inspection and semantic reasoning alone are not native execution receipts.
 
 
+## Pedagogy operational review
+
+For an unqualified Pedagogy request, use `Tools.pedagogy.review_task` with the actual artifact and current evidence basis. Full review accounts for the atlas, requests missing evidence, runs relevant native operations, and exposes collaboration needs; use the existing collaboration session and actual artifact verification. See [operational review and preservation](Documentation/Tool%20Specifications/Pedagogy%20Specification.md#18-operational-review-and-preservation). Targeted calculations retain their direct entry points. Host rendering and independent fresh-chat dispatch remain separate qualifications.
+
 ## Optional population-level Pedagogy review
 
 `Tools.pedagogy.review_population` reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
