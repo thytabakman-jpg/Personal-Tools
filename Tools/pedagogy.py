@@ -1320,7 +1320,7 @@ def review_svg_revision(*, source, basis, baseline=None, protected=(), roles=Non
 
 def review_task(*, basis, kind, full=True, reviews=None, svg=None,
                 text=None, prose_options=None, names=None, name_options=None,
-                palette=None, evidence_provider=None):
+                palette=None, learning=None, collection=None, evidence_provider=None):
     """Task-oriented entry point; dispatch applicable native checks, not just a guide.
 
     Full mode exposes the entire atlas for dispositions. A host can provide
@@ -1336,6 +1336,10 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
         needs.extend(('svg_source','render_frames','palette_roles','protected_elements'))
     if language:
         needs.extend(('reader_text','concept_names'))
+    if kind in ('lesson','mixed'):
+        needs.append('learning_object')
+    if kind in ('collection','mixed'):
+        needs.append('learning_collection')
     supplied={}
     if evidence_provider is not None:
         if not callable(evidence_provider):
@@ -1349,8 +1353,20 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
     palette=palette if palette is not None else supplied.get('palette')
     prose_options=prose_options if prose_options is not None else supplied.get('prose_options')
     name_options=name_options if name_options is not None else supplied.get('name_options')
+    learning=learning if learning is not None else supplied.get('learning')
+    collection=collection if collection is not None else supplied.get('collection')
     results={}
     missing=[]
+    if kind in ('lesson','mixed'):
+        if learning is None:
+            missing.append('learning_object')
+        else:
+            results['learning']=review_learning_object(basis=basis,**learning)
+    if kind in ('collection','mixed'):
+        if collection is None:
+            missing.append('learning_collection')
+        else:
+            results['collection']=review_learning_collection(**collection)
     if visual:
         if svg is None:
             missing.append('svg_source')
@@ -1358,6 +1374,11 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
             results['svg']=review_svg_revision(basis=basis,**svg)
             if not svg.get('expected_frames') or not svg.get('frames'):
                 missing.append('render_frames')
+            if text is None:
+                from xml.etree import ElementTree as ET
+                labels=[''.join(e.itertext()).strip() for e in ET.fromstring(svg['source']).iter()
+                        if e.tag.rsplit('}',1)[-1] == 'text']
+                text='\n'.join(x for x in labels if x) or None
             if 'protected' not in svg:
                 missing.append('protected_elements')
         if palette is None:
@@ -1383,9 +1404,9 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
             'collaboration_needs':tuple(n for n,active in (
                 ('mathematics',visual),('language',language),('naming',language),
                 ('structure',visual or kind in ('lesson','collection','mixed')),
-                ('repair',results.get('svg',{}).get('status')=='FAIL'),
+                ('repair',any(r.get('status')=='FAIL' for r in results.values() if isinstance(r,dict))),
                 ('proof',full),('improvement',full)) if active),
             'status':'OPEN' if missing or coverage['pending'] or any(
-                r.get('status') in ('OPEN','FAIL','BLOCKED','CONFLICT')
+                r.get('status') in ('OPEN','FAIL','BLOCKED','CONFLICT') or r.get('missing_concepts') or any(r.get('missing_mode_roles',{}).values())
                 for r in results.values() if isinstance(r,dict)) else 'REVIEWED_RELATIVE',
             'limitation':'Native scoped results and declared coverage; no autonomous semantic or learner certification.'}
