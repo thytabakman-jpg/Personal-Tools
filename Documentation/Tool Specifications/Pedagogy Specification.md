@@ -1,6 +1,6 @@
 # Pedagogy Specification
 
-Version: 1.9 | Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.9 | Operational review entry point added; Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
 
 ## AI research audience
 
@@ -39,7 +39,7 @@ The optional cross-tool composition `ICC.icc.run_research_discovery` combines th
 | What improved, and how certain is it? | `recommend_design`, `compare_outcome_intervals` | Relative gains, trade-offs and uncertainty |
 | What needs another review? | `affected_learning_objects`, `review_population` | Declared change impact and review freshness |
 
-Use `capability_guide()` for a machine-readable map of the native surfaces. These entries are alternative starting points, not required stages. Read [the governing model](#1-identity-and-intentional-architecture) for formal definitions, [the atlas](#4-mathematical-foundations-and-design-dimension-atlas) for a deeper review, and [implementation correspondence](#10-implementation-correspondence) for the function reference.
+For an unqualified request to run Pedagogy, begin with `review_task` and the operational contract below, not a single convenient check. Use `capability_guide()` for a machine-readable map of the native surfaces. These entries are alternative starting points, not required stages. Read [the governing model](#1-identity-and-intentional-architecture) for formal definitions, [the atlas](#4-mathematical-foundations-and-design-dimension-atlas) for a deeper review, and [implementation correspondence](#10-implementation-correspondence) for the function reference.
 
 ### Worked example — teaching valence and arousal
 
@@ -149,6 +149,8 @@ Independent ordinary Python functions accept explicit host evidence. The AI host
 Goal owns governing-target recovery; Architect structural judgment; Prose reader-facing prose constraints; Raise the Ceiling general improvement comparison; Repair evidenced correction; Multi-Object joint relations; PD/PDAudit result distinctions and coverage on admitted domains (deferred release); Show Me the Math mathematical structure; Verify independent evidence evaluation; ICC optional orchestration. Pedagogy owns domain-specific instructional/communication/design fitness, not their general jobs. No required runtime imports beyond the standard library; no Core or ICC changes. User or another valid provider may supply any required evidence.
 
 ## 10. Implementation correspondence
+
+`review_task` — task-sensitive native dispatch, full-atlas disposition accounting, evidence requests and collaboration needs. `review_svg_revision` — source-bound white-fill role review, protected subtree comparison, rendered geometry and computed paint checks, including actual Show Me the Math trace assessment.
 
 `review_discriminating_probes` — exact bounded target-discrimination and probe-set optimization; see Research discovery above.
 
@@ -271,3 +273,21 @@ The review considered the complete module and specification, not just recently a
 The optional instructional-alignment report distinguishes intended performance, explanation, practice, assessment and current learner evidence. It reports absent activity roles, stale evidence, and mixed current results; no role is automatically required. A current met report is not proof of assessment validity or mastery. The same distinction is useful when designing clinical cases, studying terminology or developing a sequence of SVGs. Do not treat a practice task as assessment evidence merely because the learner interacted with it.
 
 The [whole-tool self-review tests](../../Tests/test_pedagogy_self_review.py) exercise native population review against a declared package-wide review inventory, native capability discovery, a worked-example alignment report and actual result boundaries. The inventory contains selected source-referenced observations, not invented learner measurements. The review remains OPEN for unobserved rendered and empirical outcomes. It is not a claim that all 106 dimensions are relevant to every part of this package, or that every relevant dimension has been found. No external tool runtime, application change or new mandatory review gate is introduced.
+
+
+## 18. Operational review and preservation
+
+An unqualified instruction to run Pedagogy on an artifact means a full task-relative review, not merely a convenient numerical calculation. Targeted requests retain the independent native APIs. Do not make the user enumerate the atlas, identify obvious rendering defects, or request relevant collaborators individually. Start with the actual artifact, its approved baseline, purpose, intended audience, target media and established preferences. Recover them from available sources before asking for missing consequential information.
+
+1. Invoke `review_task(basis=..., kind=..., full=True, ...)` using the current artifact and relevant inputs. It exposes all 106 dimensions through coverage; disposition each using actual evidence or reasoned non-applicability. A scoped calculation remains available using `full=False` or any independent operation. Full review does not mean indiscriminately executing every function.
+2. Supply revision-bound evidence via the direct arguments or `evidence_provider(needs, basis)`. The provider obtains available source, rendered modes, geometry, paint, roles, learning context, actual labels and grounded naming candidates; it must return the same basis. It must not invent measurements. Inspect and disposition the returned missing evidence, native findings and unresolved dimensions; obtain available missing evidence and rerun with it. No user interaction is needed to measure existing layout, calculate colour, or retain approved unrelated elements.
+3. For SVG, use actual source and an approved baseline where available. Provide stable IDs for elements whose visual or semantic identity is protected. Explicit white is not automatically a defect: separate background-only white intended to be transparent from meaningful white content. Declare roles as `transparent_background` or `white_content`. Preserve strokes, labels, outlines, object size and geometry outside the authorized change. If role identity is uncertain, inspect the source and visual context first; never silently remove meaningful marks.
+4. Acquire actual rendered measurements at the relevant narrow/wide sizes, themes and intended print backgrounds using the available browser or renderer. Supply `expected_frames`, per-frame `basis`, exact UTF-8 source SHA-256, common-coordinate `viewport` and `boxes`, intentionally disallowed intersection pairs, and computed `paints` for declared role elements. Use explicit semantic alignment groups (left/centre_x/right/top/centre_y/bottom) and a justified tolerance. Actual Show Me the Math trace assessment checks measured overflow, alignment and unwanted intersections. Source-only structural review is not a render pass.
+5. Use the existing strategy adapter and collaboration session for full specialist analysis. Bind genuine needs from `collaboration_needs` and current results: Prose for explanatory clarity and meaning, Name for concept identity and labels, Show Me the Math for quantitative visual relationships, Architect for structure, Repair for evidenced and localized changes, Raise the Ceiling for alternatives, Verify for independent evidence. The native task entry point directly invokes Prose and Name when their admitted inputs are present, and SVG review invokes Show Me the Math on rendered traces. These direct calls are not registered collaboration-session receipts; do not double-count them or bypass the existing full-analysis policy. Where registered assistance is needed, use actual scoped specialist results and integrate them.
+6. For an authorized design change, generate a narrowly scoped candidate; render and measure it again on its own revision. Compare to the approved baseline and protect unrelated strengths. Repeat useful corrections until supported findings are resolved or the remaining limits are explicit. Independently inspect the resulting artifact before returning it; never confuse a returned report with completed repair or demonstrated learning. If asked only to review, return findings without mutating the artifact.
+
+### Browser evidence acquisition
+
+A host with actual rendered DOM access can collect CSS-pixel bounds using `getBoundingClientRect()` on the SVG root and identified elements, and computed fill via `getComputedStyle(element).fill`. Inspect CSS cascade, fill opacity, overall opacity, ancestor transforms and clipping separately. Bind measurements to the exact source revision actually rendered; measure each declared mode independently. A browser that cannot access the actual rendered source, or a static XML parser, cannot supply this witness. For SVG text without an explicit reader-text argument, the native task entry point extracts textual element content for scoped Prose assessment. Semantic clarity and naming candidates remain grounded host judgments.
+
+This is additive. Native checks are bounded and do not autonomously control browsers, rewrite an artifact, publish a deployment, or certify empirical learning. Full fresh-conversation activation and real-artifact render qualification remain OPEN until witnessed. Do not force a new global controller.
