@@ -31,6 +31,10 @@ Increase the quality of each specialist's own work through relevant collaboratio
 3. Call `session.invoke_full(...)` for a full specialist or `ICC.icc.run_full(...)` for a normal ICC campaign. Reassess after each result. Preserve OPEN where coverage or evidence is insufficient. Do not count transport receipts as verified substantive success.
 4. Use direct `invoke` or the original standalone function for scoped calculations. Do not use paid runners without task-specific authority.
 
+## Pedagogy operational collaboration
+
+Pedagogy's task entry point exposes evidenced or unresolved mathematical, linguistic, naming, structural, repair, improvement and verification needs. Use the existing result-sensitive adapter to bind actual registered applications, not a second fixed controller. Prose load-bearing terminology, Name candidate selection and Repair preservation-aware corrections are additional catalogue hints. Direct native checks are not registered session receipts and do not earn collaboration credit. The earlier catalogue counts below are historical.
+
 ## Representative strategies
 
 The authoritative executable guidance is the map in `Core/strategies.py`. The following describes the distinct emphases without duplicating every application:
