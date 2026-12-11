@@ -226,6 +226,7 @@ def main(argv=None):
             'Plan': 'Tools.plan.run_plan_grounded',
             'Verify': 'Tools.verify.verify_grounded',
             'ICC': 'ICC.icc.run_grounded',
+            'continuation': 'Recover project state and prior decisions through Goal context_provider before review; use grounded Plan dispositions and existing_route_options before escalation.',
             'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
         if a.compact:
             receipt['python_file_count'] = len(receipt.pop('python_files'))

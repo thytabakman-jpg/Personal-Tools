@@ -39,7 +39,7 @@ class Span:
 @dataclass(frozen=True)
 class Claim:
     id: str
-    role: str  # OUTCOME, CONSTRAINT, INSTRUMENT
+    role: str  # OUTCOME, CONSTRAINT, INSTRUMENT, STATE, RESOURCE, PREFERENCE
     text: str
     spans: tuple[Span, ...]
 
@@ -145,7 +145,7 @@ def audit(sources, reviews):
         claims = {}
         for c in r.claims:
             if (type(c) is not Claim or not isinstance(c.id, str) or not c.id.strip() or c.id in claims
-                    or c.role not in {'OUTCOME', 'CONSTRAINT', 'INSTRUMENT'} or not isinstance(c.text, str)
+                    or c.role not in {'OUTCOME', 'CONSTRAINT', 'INSTRUMENT', 'STATE', 'RESOURCE', 'PREFERENCE'} or not isinstance(c.text, str)
                     or not c.text.strip() or not c.spans or not all(valid_span(s, inventory) for s in c.spans)):
                 issues.append('INVALID_CLAIM_OR_SPAN'); continue
             claims[c.id] = (c.role, c.text)
@@ -262,7 +262,7 @@ def verify_outcomes(admission, artifacts, witnesses, *, producer):
         raise ValueError('PRODUCER_ID_REQUIRED')
     artifact_basis = source_basis(artifacts) if artifacts else _digest([])
     inventory = {s.id: s for s in artifacts}
-    required = {k for k, v in admission['claims'].items() if v[0] != 'INSTRUMENT'}
+    required = {k for k, v in admission['claims'].items() if v[0] in {'OUTCOME', 'CONSTRAINT'}}
     states = {k: set() for k in required}
     invalid = []
     for w in witnesses:

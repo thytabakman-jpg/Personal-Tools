@@ -1312,9 +1312,11 @@ def recover_goal_grounded(sources, reviews, *, mt_receipt=None, configured=False
 
 
 def recover_goal_task(sources, *, primary_review, independent_review, retrieve=None,
-                      max_recovery_rounds=2, mt_receipt=None, configured=False):
+                      max_recovery_rounds=2, mt_receipt=None, configured=False, context_provider=None):
     """Review all available context first, then recover or ask when a source gap remains.
 
+    For a continuation, an optional context_provider(sources) returns additional
+    relevant source records before either review, not another goal or a plan.
     Both independent reviewers receive the same source snapshot, including explicit
     missing-source records. A retrieval callback receives (sources, recoverable_gaps)
     and may add or enrich sources but cannot remove or narrow an original source.
@@ -1328,6 +1330,22 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
         raise ValueError('DISTINCT_REVIEW_CALLBACKS_AND_FINITE_RECOVERY_REQUIRED')
     sources, attempts, rounds = tuple(sources), [], 0
     source_basis(sources)
+    # For a continuation, a host may recover project history, prior decisions,
+    # observed progress and capability records before either semantic review.
+    # Never silently replace a current source with a historical one.
+    if context_provider is not None:
+        if not callable(context_provider):
+            raise ValueError('INVALID_CONTEXT_PROVIDER')
+        merged = {s.id: s for s in sources}
+        additional = tuple(context_provider(sources))
+        if additional:
+            source_basis(additional)
+        for source in additional:
+            if source.id in merged and merged[source.id] != source:
+                raise ValueError('CONTEXT_SOURCE_CONFLICT')
+            merged[source.id] = source
+        sources = tuple(merged.values())
+        source_basis(sources)
     while True:
         reviews = (primary_review(sources), independent_review(sources))
         result = recover_goal_grounded(sources, reviews, mt_receipt=mt_receipt, configured=configured)
@@ -1352,6 +1370,11 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
         after = {s.id: s.scope for s in new_sources}
         if any(after.get(key) != value for key, value in before.items()):
             raise ValueError('RETRIEVAL_CHANGED_SOURCE_SCOPE')
+        current = {s.id: s for s in new_sources}
+        if any(s.observed_coverage() == 'COMPLETE' and
+               (current[s.id].text != s.text or current[s.id].observed_coverage() != 'COMPLETE')
+               for s in sources):
+            raise ValueError('RETRIEVAL_CHANGED_COMPLETE_SOURCE')
         attempts.append((old_basis, new_basis, tuple(g.id for g in gaps)))
         rounds += 1
         if old_basis == new_basis:

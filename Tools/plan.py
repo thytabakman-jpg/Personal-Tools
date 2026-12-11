@@ -599,6 +599,7 @@ class Gate:
     status: str
     evidence_ids: tuple[str, ...] = ()
     reason: str = ""
+    disposition: str = ""  # explicit contextual decision in grounded planning
 
 
 @dataclass(frozen=True)
@@ -662,6 +663,7 @@ def assess_candidate(candidate):
     _unique_ids(candidate.criteria, "criterion_id", "PLAN_CRITERION_IDS_INVALID")
     if any(g.status not in GATE_STATUSES
            or not _text_tuple(g.evidence_ids) or not isinstance(g.reason, str)
+           or not isinstance(g.disposition, str)
            or (g.status != "OPEN" and not g.evidence_ids)
            for g in candidate.gates):
         raise ValueError("PLAN_GATE_INVALID")
@@ -1479,8 +1481,49 @@ def run_plan_grounded(goal_result, request, *, sources, **providers):
     outcomes = {k for k, v in admission['claims'].items() if v[0] == 'OUTCOME'}
     if type(request) is not PlanRequest or request.goal_bundle_id != admission['basis'] or set(request.goal_ids) != outcomes:
         raise ValueError('PLAN_NOT_BOUND_TO_RECOVERED_GOAL')
+    # A source-bound candidate must explicitly account for the actual outcomes,
+    # constraints and material context, rather than merely echo the goal IDs.
+    # A context PASS means a reasoned disposition, not proven availability.
+    prefixes = {'OUTCOME': 'outcome:', 'CONSTRAINT': 'constraint:',
+                'STATE': 'context:', 'RESOURCE': 'context:', 'PREFERENCE': 'context:'}
+    expected = {prefixes[role] + key: role for key, (role, _) in admission['claims'].items()
+                if role in prefixes}
+    dispositions = {'STATE': {'PRESERVE', 'REUSE_COMPLETED', 'REVALIDATE', 'SUPERSEDE', 'IRRELEVANT'},
+                    'RESOURCE': {'REUSE', 'ALTERNATIVE', 'REPLACE', 'IRRELEVANT'},
+                    'PREFERENCE': {'HONOUR', 'TRADE_OFF', 'IRRELEVANT'}}
+    if type(request.candidates) is not tuple:
+        raise ValueError('PLAN_REQUEST_INVALID')
+    candidates = []
+    for candidate in request.candidates:
+        assess_candidate(candidate)  # preserve the normal input checks
+        gates = {gate.gate_id: gate for gate in candidate.gates}
+        for gate_id, role in expected.items():
+            gate = gates.get(gate_id)
+            if gate is None or (gate.status in {'PASS', 'FAIL'} and
+                    (admission['basis'] not in gate.evidence_ids or not gate.reason.strip()
+                     or (gate.status == 'PASS' and role in dispositions
+                         and gate.disposition not in dispositions[role]))):
+                gates[gate_id] = Gate(gate_id, 'OPEN', reason='Source-bound disposition missing: ' + role)
+        candidates.append(replace(candidate, gates=tuple(gates.values())))
+    request = replace(request, candidates=tuple(candidates))
     result = run_plan(request, **providers)
-    return {'status': result.status, 'goal_basis': admission['basis'], 'plan': result}
+    # Discover existing matching capability routes even when the proposed plan
+    # omitted them. Return the options, not an unreviewed execution substitution.
+    assigned = {(a.candidate_id, a.work_id, a.route_id) for a in request.route_assignments}
+    options = []
+    for work in request.work_units:
+        route_ids = {c.route_id for c in request.capability_knowledge.claims
+                     if work.operation in c.operations}
+        for route_id in sorted(route_ids):
+            if (work.candidate_id, work.work_id, route_id) not in assigned:
+                options.append(replace(assess_route_fit(work, route_id, request.capability_knowledge,
+                    request.availability), candidate_id=work.candidate_id))
+    blocked_work = {(c, w) for c, w, status in result.work_route_statuses if status != 'PASS'}
+    replan = result.status in {'OPEN', 'BLOCKED'} and any(
+        fit.status == 'PASS' and (fit.candidate_id, fit.work_id) in blocked_work for fit in options)
+    return {'status': 'OPEN' if replan else result.status, 'goal_basis': admission['basis'],
+            'plan': result, 'existing_route_options': tuple(options),
+            'next_action': 'REPLAN' if replan else None}
 
 
 

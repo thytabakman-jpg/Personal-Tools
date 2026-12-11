@@ -533,7 +533,7 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         raise ValueError('OUTCOME_REVIEW_REQUIRED')
     if set(options) & {'challenge', 'guarded', 'verify', 'basis'}:
         raise ValueError('GROUNDED_CLOSURE_POLICY_FIXED')
-    required = tuple(k for k, v in admission['claims'].items() if v[0] != 'INSTRUMENT')
+    required = tuple(k for k, v in admission['claims'].items() if v[0] in {'OUTCOME', 'CONSTRAINT'})
     if not callable(review_action):
         raise ValueError("INVALID_GUARD_CALLBACKS")
     if outcome_revision is not None and not callable(outcome_revision):
