@@ -51,7 +51,10 @@ def brief_receipts(receipts, *, max_signals=24, max_chars=240):
             'primary_ids': tuple(r.call_id for r in rows if r.parent_id is None),
             'signals': tuple((name, value, tuple(ids)) for (name, value), ids in signals.items()),
             'omitted_signals': omitted, 'unprojected_ids': tuple(unprojected),
-            'detail': 'Partial exact-field index only. Use session.receipt(call_id) for full evidence.'}
+            'detail_required_ids': tuple(sorted(r.call_id for r in rows)),
+            'detail': ('Partial exact-field index only; even projected calls can hide findings. '
+                       'Use session.delivery_packet() or session.receipt(call_id) for full evidence. '
+                       'Account for relevant receipts before making decisions or claiming completion.')}
 
 
 class Metrics:

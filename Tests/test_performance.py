@@ -30,6 +30,35 @@ class PerformanceTests(unittest.TestCase):
         self.assertEqual(s.receipt(100).result,payload)
         self.assertEqual(s.brief(max_signals=0)['omitted_signals'],200)
 
+    def test_delivery_packet_preserves_hidden_and_nested_results(self):
+        from dataclasses import dataclass
+        @dataclass(frozen=True)
+        class Result:
+            findings: tuple
+        results = ({"status": "OPEN", "findings": {"nested": ["repair A"]}},
+                   {"status": "OPEN", "findings": {"nested": ["repair B"]}},
+                   Result(("structured finding",)), {"recommendation": "x" * 500})
+        session = CollaborationSession((Application('a','A','1','test',
+            lambda session, index: results[index]),))
+        for index in range(len(results)):
+            session.invoke('a', basis='basis', purpose='check', arguments={'index':index})
+        brief = session.brief()
+        self.assertEqual(brief['signals'], (('status','OPEN',(1,2)),))
+        self.assertEqual(brief['detail_required_ids'], (1,2,3,4))
+        self.assertEqual(brief['unprojected_ids'], (3,4))
+        packet = session.delivery_packet((2,))
+        self.assertEqual((packet['status'], packet['included_ids'], packet['excluded_ids']),
+                         ('PARTIAL',(2,),(1,3,4)))
+        packet['receipts'][0].result['findings']['nested'].append('changed')
+        complete = session.delivery_packet()
+        self.assertEqual(complete['status'], 'COMPLETE_RELATIVE')
+        self.assertEqual(complete['semantic_review'], 'NOT_ESTABLISHED')
+        self.assertEqual(complete['excluded_ids'], ())
+        self.assertEqual(tuple(r.result for r in complete['receipts']), results)
+        for invalid in ((1,1),(99,),(True,)):
+            with self.assertRaisesRegex(ValueError, 'INVALID_DELIVERY_CALL_IDS'):
+                session.delivery_packet(invalid)
+
     def test_failed_calls_remain_visible(self):
         def bad(s): raise ValueError('bad')
         s=CollaborationSession((Application('a','A','1','test',bad),))

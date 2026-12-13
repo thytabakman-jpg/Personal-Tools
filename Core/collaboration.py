@@ -77,6 +77,25 @@ class CollaborationSession:
         """Compact transport index; full evidence remains available on demand."""
         return brief_receipts(self._receipts.values(), max_signals=max_signals, max_chars=max_chars)
 
+    def delivery_packet(self, call_ids=None):
+        """Return exact isolated receipts and identify every receipt not included.
+
+        No projection of result fields, semantic filtering, or review claim.
+        Omit call_ids for the complete current session; use explicit IDs for
+        bounded transport. A returned packet is not proof of model inspection.
+        """
+        available = tuple(sorted(self._receipts))
+        selected = available if call_ids is None else tuple(call_ids)
+        if (any(type(i) is not int or i not in self._receipts for i in selected)
+                or len(set(selected)) != len(selected)):
+            raise ValueError("INVALID_DELIVERY_CALL_IDS")
+        included = tuple(sorted(selected))
+        excluded = tuple(i for i in available if i not in set(included))
+        return {"status": "PARTIAL" if excluded else "COMPLETE_RELATIVE",
+                "included_ids": included, "excluded_ids": excluded,
+                "receipts": tuple(self.receipt(i) for i in included),
+                "semantic_review": "NOT_ESTABLISHED"}
+
     def coverage(self, parent_id, *, minimum=4):
         if type(minimum) is not int or minimum < 0:
             raise ValueError("INVALID_COVERAGE_MINIMUM")
