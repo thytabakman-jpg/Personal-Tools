@@ -516,7 +516,12 @@ def run_architecture_analysis(
     analyze_architecture:Callable[[Any,Any],Mapping[str,Any]],
     protected_constraints:Iterable[str]=(),
 )->dict[str,Any]:
-    """Return the current AA_K(A) carrier while preserving OPEN/CONFLICT/BLOCKED."""
+    """Return the current AA_K(A) carrier while preserving OPEN/CONFLICT/BLOCKED.
+
+    For a bounded object review, analyze the target in its evidenced parent-purpose and consumer context, not as an isolated object to maximize. A test exists to detect consequential failures in the feature it protects; a gate exists only for an evidenced protection or operational need. Review whether the target is necessary, proportionate, correctly placed and useful to its governing outcome before strengthening it. Compare keeping, simplifying, replacing or removing it where appropriate. Distinguish necessary protections, optional diagnostic evidence and ordinary-use/release prerequisites. Do not convert local test improvements, unverified risks or open research into mandatory runtime or publication gates without evidence of necessity and authority. Use existing direct routes, account for compatibility, burden and downstream effects, and recommend no change when justified. Context informs the bounded review; it does not expand mutation authority or require a whole-system audit.
+    The existing contract can carry FileReviewContext (target role, parent purpose,
+    consumers and evidence); pass it to the analyzer without imposing a new gate.
+    """
     if not callable(analyze_architecture):
         raise TypeError("ARCHITECTURE_ANALYZER_CALLABLE_REQUIRED")
 
@@ -535,6 +540,8 @@ def run_architecture_analysis(
         except ValueError:
             return {"status":"BLOCKED","blocker":"ARCHITECTURE_UNIT_JOB_CONTRACT_INVALID","result":None}
 
+    if isinstance(contract,Mapping) and 'FileReviewContext' in contract:
+        contract={**contract, 'FileReviewGuidance': "For a bounded object review, analyze the target in its evidenced parent-purpose and consumer context, not as an isolated object to maximize. A test exists to detect consequential failures in the feature it protects; a gate exists only for an evidenced protection or operational need. Review whether the target is necessary, proportionate, correctly placed and useful to its governing outcome before strengthening it. Compare keeping, simplifying, replacing or removing it where appropriate. Distinguish necessary protections, optional diagnostic evidence and ordinary-use/release prerequisites. Do not convert local test improvements, unverified risks or open research into mandatory runtime or publication gates without evidence of necessity and authority. Use existing direct routes, account for compatibility, burden and downstream effects, and recommend no change when justified. Context informs the bounded review; it does not expand mutation authority or require a whole-system audit."}
     raw=analyze_architecture(architecture,contract)
     if not isinstance(raw,Mapping):
         return {"status":"BLOCKED","blocker":"ARCHITECTURE_INVALID_RETURN","result":raw}
