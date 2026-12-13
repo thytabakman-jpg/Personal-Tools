@@ -518,7 +518,8 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
 
 
 def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, review_action,
-                 review_support, propose, consume, max_calls=20, outcome_revision=None, **options):
+                 review_support, propose, consume, max_calls=20, outcome_revision=None,
+                 review_findings=None, **options):
     """Guarded user-intent route. A returned tool is not an achieved outcome.
 
     observe_outcomes(state, receipts) returns artifact Sources and OutcomeWitnesses.
@@ -541,12 +542,17 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         raise ValueError("INVALID_GUARD_CALLBACKS")
     if outcome_revision is not None and not callable(outcome_revision):
         raise ValueError("INVALID_OUTCOME_REVISION")
+    if review_findings is not None and not callable(review_findings):
+        raise ValueError("INVALID_FINDING_REVIEW")
+    from Core.finding_review import assess_findings
+    accountability = None
+    prior_reviews = {}
     observations = []
     cached_revision = None
     cached_result = None
     reused_reviews = 0
     def challenge(state, receipts):
-        nonlocal cached_revision, cached_result, reused_reviews
+        nonlocal cached_revision, cached_result, reused_reviews, accountability
         if set(state.required) != set(required):
             return CompletionReview('OPEN', 'Goal obligations changed; recover Goal on the revised evidence')
         # Only an authoritative host revision may license reuse. Always inspect
@@ -565,6 +571,22 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
             observations.append(result)
         missing = tuple(k for k in required if result['states'][k] != ('PASS',))
         reopened = tuple((k, 'Outcome witness not established') for k in missing if k in dict(state.discharged))
+        if final_candidate and result['status'] == 'PASS_RELATIVE':
+            packet = session.delivery_packet()
+            packet['session_id'] = session.metrics.run_id
+            reviews = () if review_findings is None else review_findings(packet, result['artifact_basis'])
+            accountability = assess_findings(session, reviews, artifact_basis=result['artifact_basis'],
+                                              producer=producer, prior=tuple(prior_reviews.values()))
+            for row in accountability['reviews']:
+                # Preserve known findings even when a later review omits them.
+                old = prior_reviews.get(row.call_id)
+                if old is not None:
+                    findings = {f.id: f for f in old.findings}
+                    findings.update({f.id: f for f in row.findings})
+                    row = replace(row, findings=tuple(findings.values()))
+                prior_reviews[row.call_id] = row
+            if accountability['status'] != 'ACCOUNTED_RELATIVE':
+                return CompletionReview('OPEN', 'Material finding accountability not established')
         return CompletionReview(result['status'], result['artifact_basis'], Delta(reopened=reopened))
     controller = run_full(repr(admission['proposal']), required, session=session, basis=admission['basis'],
                           review_support=review_support, propose=propose, consume=consume,
@@ -573,7 +595,7 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
                           guarded=True, max_calls=max_calls, **options)
     return {'status': controller.status, 'next_action': 'CONTINUE' if controller.status == 'COMPLETE_RELATIVE' else 'REVIEW',
             'question': None, 'goal': goal_result, 'controller': controller, 'verification': tuple(observations),
-            'outcome_review_reuses': reused_reviews}
+            'outcome_review_reuses': reused_reviews, 'finding_accountability': accountability}
 
 
 

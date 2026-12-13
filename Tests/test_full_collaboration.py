@@ -54,6 +54,16 @@ def fixture_apps():
     return tuple(apps), supports
 
 
+def fixture_finding_review(packet, artifact_basis):
+    """Synthetic test-only dispositions for the bounded native fixture."""
+    from Core.finding_review import ReceiptReview, Finding
+    return tuple(ReceiptReview(packet['session_id'], r.call_id, r.basis, artifact_basis,
+        'challenger', 'Synthetic fixture review of returned native result',
+        (Finding('result', ('result',), 'Native fixture result', 'APPLIED',
+                 'Fixture result used in declared coverage check', 'fixture artifact witness'),))
+        for r in packet['receipts'])
+
+
 def execute_fixture(max_calls=100, reject=None):
     apps,supports=fixture_apps()
     session=CollaborationSession(apps,max_calls=max_calls)

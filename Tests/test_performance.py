@@ -11,7 +11,7 @@ from Core.performance import Metrics
 from Core.semantic import Source, Span, OutcomeWitness, source_basis
 from ICC.icc import run_grounded, Action, Delta, ActionReview
 from Tools.goal import recover_goal_grounded
-from test_full_collaboration import fixture_apps
+from test_full_collaboration import fixture_apps, fixture_finding_review
 import test_grounded_semantics
 
 
@@ -96,7 +96,8 @@ class PerformanceTests(unittest.TestCase):
         result=run_grounded(g,sources=sources,session=session,producer='primary',observe_outcomes=observe,
             review_action=lambda *args:ActionReview('ADMIT','fixture'),review_support=lambda owner,r:r.tool_id in supports[owner],
             propose=lambda state,caps,receipts:[Action(n,{}) for n in ids if n not in {x.name for x in receipts}],
-            consume=lambda state,r:Delta(proved=tuple((k,'fixture') for k in state.remaining)),outcome_revision=revision)
+            consume=lambda state,r:Delta(proved=tuple((k,'fixture') for k in state.remaining)),outcome_revision=revision,
+            review_findings=fixture_finding_review)
         return result,seen,session
 
     def test_revision_reuses_only_unchanged_intermediate_review(self):
