@@ -1413,82 +1413,171 @@ class GoalFileInventory:
     coverage: str  # COMPLETE_RELATIVE or OPEN
 
 
-def assess_goal_files(inventory: GoalFileInventory):
-    """Resolve exact file identities on a declared search basis, not by filename similarity.
 
-    The host supplies semantic relevance judgments and real retrieval/location
-    evidence; this function validates declarations, never claims to search storage.
-    Each need represents one file identity; enumerate separate needs for a collection.
+@dataclass(frozen=True)
+class GoalReferentNeed:
+    id: str
+    description: str
+    object_type: str  # Open vocabulary: FILE, PERSON, REPOSITORY, CONCEPT, etc.
+    role: str  # TARGET, EVIDENCE, CONTEXT, RESOURCE, CONSTRAINT, INSTRUMENT
+    required: bool = True
+
+
+@dataclass(frozen=True)
+class GoalReferentMatch:
+    need_id: str
+    object_id: str
+    object_type: str
+    locator: str  # Exact path, URL, record ID, defining source, or other resolvable reference.
+    disposition: str  # MATCH, RELATED, REJECTED, UNKNOWN
+    evidence: str
+    version: str = ""
+    accessible: bool | None = None
+
+
+@dataclass(frozen=True)
+class GoalReferentInventory:
+    needs: tuple[GoalReferentNeed, ...]
+    candidates: tuple[GoalReferentMatch, ...]
+    searched: tuple[str, ...]
+    scope: str
+    coverage: str  # COMPLETE_RELATIVE or OPEN
+
+
+def assess_goal_objects(inventory: GoalReferentInventory):
+    """Resolve material referents independently of goal identity and execution.
+
+    Host judgments and retrieval evidence are declarations, not native proof.
+    Each need names one identity; enumerate members for required collections.
+    Object types use an open vocabulary rather than a closed domain taxonomy.
     """
     def nonblank(s):
         return isinstance(s, str) and bool(s.strip())
-    if (type(inventory) is not GoalFileInventory or not nonblank(inventory.scope)
+    if (type(inventory) is not GoalReferentInventory or not nonblank(inventory.scope)
             or inventory.coverage not in {"COMPLETE_RELATIVE", "OPEN"}
             or type(inventory.needs) is not tuple or type(inventory.candidates) is not tuple
             or not _text_sequence(inventory.searched)):
-        raise ValueError("INVALID_GOAL_FILE_INVENTORY")
+        raise ValueError("INVALID_GOAL_OBJECT_INVENTORY")
     needs = {}
     for need in inventory.needs:
-        if (type(need) is not GoalFileNeed or not nonblank(need.id)
+        if (type(need) is not GoalReferentNeed or not nonblank(need.id)
                 or need.id in needs or not nonblank(need.description)
-                or need.role not in {"TARGET", "EVIDENCE", "CONTEXT"}
+                or not nonblank(need.object_type)
+                or need.role not in {"TARGET", "EVIDENCE", "CONTEXT", "RESOURCE", "CONSTRAINT", "INSTRUMENT"}
                 or type(need.required) is not bool):
-            raise ValueError("INVALID_GOAL_FILE_NEED")
+            raise ValueError("INVALID_GOAL_OBJECT_NEED")
         needs[need.id] = need
     grouped = {key: [] for key in needs}
     seen = set()
     for row in inventory.candidates:
-        if (type(row) is not GoalFileMatch or row.need_id not in needs
-                or not all(nonblank(x) for x in (row.file_id, row.location, row.evidence))
+        if (type(row) is not GoalReferentMatch or not nonblank(row.need_id)
+                or row.need_id not in needs
+                or not all(nonblank(x) for x in (row.object_id, row.object_type, row.locator, row.evidence))
                 or row.disposition not in {"MATCH", "RELATED", "REJECTED", "UNKNOWN"}
                 or not isinstance(row.version, str)
-                or (row.readable is not None and type(row.readable) is not bool)):
-            raise ValueError("INVALID_GOAL_FILE_MATCH")
-        key = (row.need_id, row.file_id, row.location)
+                or (row.accessible is not None and type(row.accessible) is not bool)):
+            raise ValueError("INVALID_GOAL_OBJECT_MATCH")
+        if (row.disposition == "MATCH" and needs[row.need_id].object_type != "ANY"
+                and row.object_type != needs[row.need_id].object_type):
+            raise ValueError("GOAL_OBJECT_TYPE_MISMATCH")
+        key = (row.need_id, row.object_type, row.object_id, row.locator, row.version)
         if key in seen:
-            raise ValueError("DUPLICATE_GOAL_FILE_MATCH")
+            raise ValueError("DUPLICATE_GOAL_OBJECT_MATCH")
         seen.add(key)
         grouped[row.need_id].append(row)
-    relevant, gaps = [], []
+    relevant, gaps, access_gaps = [], [], []
     for need in inventory.needs:
         rows = grouped[need.id]
         matches = [r for r in rows if r.disposition == "MATCH"]
+        identities = {(r.object_type, r.object_id, r.version) for r in matches}
         unknown = any(r.disposition == "UNKNOWN" for r in rows)
-        if len(matches) == 1 and not unknown:
-            relevant.append(matches[0])
+        contradiction = any(r.disposition in {"RELATED", "REJECTED"} and
+                            (r.object_type, r.object_id, r.version) in identities for r in rows)
+        if len(identities) == 1 and not unknown and not contradiction:
+            relevant.extend(matches)
+            if not any(r.accessible is True for r in matches):
+                access_gaps.append((need.id, "ACCESS_UNAVAILABLE" if all(
+                    r.accessible is False for r in matches) else "ACCESS_UNVERIFIED", need.required))
         else:
-            reason = ("AMBIGUOUS_FILE" if len(matches) > 1 or unknown
-                      else "FILE_NOT_IDENTIFIED")
+            reason = ("AMBIGUOUS_OBJECT" if len(identities) > 1 or unknown or contradiction
+                      else "OBJECT_NOT_IDENTIFIED")
             gaps.append((need.id, reason, need.required))
     complete = (inventory.coverage == "COMPLETE_RELATIVE"
                 and not any(required for _, _, required in gaps)
                 and (not inventory.needs or bool(inventory.searched)))
     return {"status": "RESOLVED_RELATIVE" if complete else "OPEN",
             "scope": inventory.scope, "coverage": inventory.coverage,
-            "needs": inventory.needs, "relevant_files": tuple(relevant),
-            "candidate_files": inventory.candidates, "searched": inventory.searched,
-            "unresolved": tuple(gaps),
+            "needs": inventory.needs, "relevant_objects": tuple(relevant),
+            "candidate_objects": inventory.candidates, "searched": inventory.searched,
+            "unresolved": tuple(gaps), "access_gaps": tuple(access_gaps),
             "semantic_judgments": "HOST_ATTESTED_NOT_INDEPENDENTLY_PROVED"}
 
 
-def _discover_goal_files(sources, result, discover_files, max_file_rounds):
-    if discover_files is None:
+def _file_inventory_to_objects(inventory):
+    if type(inventory) is not GoalFileInventory:
+        raise ValueError("INVALID_GOAL_FILE_INVENTORY")
+    if (type(inventory.needs) is not tuple or type(inventory.candidates) is not tuple
+            or any(type(n) is not GoalFileNeed for n in inventory.needs)
+            or any(type(r) is not GoalFileMatch for r in inventory.candidates)):
+        raise ValueError("INVALID_GOAL_FILE_INVENTORY")
+    return GoalReferentInventory(
+        tuple(GoalReferentNeed(n.id, n.description, "FILE", n.role, n.required) for n in inventory.needs),
+        tuple(GoalReferentMatch(r.need_id, r.file_id, "FILE", r.location, r.disposition,
+                                r.evidence, r.version, r.readable) for r in inventory.candidates),
+        inventory.searched, inventory.scope, inventory.coverage)
+
+
+def _file_projection(report):
+    """Compatibility view of the same object inventory, not a second assessment."""
+    if report["status"] == "NOT_ASSESSED":
         return {"status": "NOT_ASSESSED", "relevant_files": (), "unresolved": (),
-                "reason": "No file-discovery provider supplied"}
-    if not callable(discover_files) or type(max_file_rounds) is not int or max_file_rounds < 1:
-        raise ValueError("INVALID_GOAL_FILE_DISCOVERY")
+                "reason": report["reason"]}
+    needs = tuple(n for n in report["needs"] if n.object_type == "FILE")
+    ids = {n.id for n in needs}
+    def file_row(r):
+        return GoalFileMatch(r.need_id, r.object_id, r.locator, r.disposition,
+                             r.evidence, r.version, r.accessible)
+    gaps = tuple((i, {"AMBIGUOUS_OBJECT": "AMBIGUOUS_FILE",
+                      "OBJECT_NOT_IDENTIFIED": "FILE_NOT_IDENTIFIED"}[reason], required)
+                 for i, reason, required in report["unresolved"] if i in ids)
+    status = ("OPEN" if report["coverage"] == "OPEN"
+              or any(required for _, _, required in gaps)
+              or (needs and not report["searched"]) else "RESOLVED_RELATIVE")
+    return {"status": status, "scope": report["scope"], "coverage": report["coverage"],
+            "needs": tuple(GoalFileNeed(n.id, n.description, n.role, n.required) for n in needs),
+            "relevant_files": tuple(file_row(r) for r in report["relevant_objects"] if r.object_type == "FILE"),
+            "candidate_files": tuple(file_row(r) for r in report["candidate_objects"]
+                                     if r.object_type == "FILE"),
+            "searched": report["searched"], "unresolved": gaps,
+            "access_gaps": tuple(g for g in report["access_gaps"] if g[0] in ids),
+            "semantic_judgments": report["semantic_judgments"]}
+
+
+def assess_goal_files(inventory: GoalFileInventory):
+    """Compatibility interface; all relevance logic lives in assess_goal_objects."""
+    return _file_projection(assess_goal_objects(_file_inventory_to_objects(inventory)))
+
+
+def _discover_goal_objects(sources, result, discover_objects, max_object_rounds):
+    if discover_objects is None:
+        return {"status": "NOT_ASSESSED", "relevant_objects": (), "unresolved": (),
+                "reason": "No object-discovery provider supplied"}
+    if not callable(discover_objects) or type(max_object_rounds) is not int or max_object_rounds < 1:
+        raise ValueError("INVALID_GOAL_OBJECT_DISCOVERY")
     previous = None
-    for _ in range(max_file_rounds):
-        inventory = discover_files(sources, result, previous)
-        report = assess_goal_files(inventory)
+    def key(r):
+        return (r.need_id, r.object_type, r.object_id, r.locator, r.version)
+    for _ in range(max_object_rounds):
+        report = assess_goal_objects(discover_objects(sources, result, previous))
         if previous is not None:
             old = {n.id: n for n in previous["needs"]}
             new = {n.id: n for n in report["needs"]}
-            if (any(new.get(key) != value for key, value in old.items())
+            if (previous["scope"] != report["scope"]
+                    or any(new.get(k) != v for k, v in old.items())
                     or not set(previous["searched"]) <= set(report["searched"])
-                    or not {(r.need_id, r.file_id, r.location) for r in previous["candidate_files"]}
-                    <= {(r.need_id, r.file_id, r.location) for r in report["candidate_files"]}):
-                raise ValueError("GOAL_FILE_DISCOVERY_DROPPED_EVIDENCE")
+                    or not {key(r) for r in previous["candidate_objects"]}
+                    <= {key(r) for r in report["candidate_objects"]}):
+                raise ValueError("GOAL_OBJECT_DISCOVERY_DROPPED_EVIDENCE")
         if report["status"] == "RESOLVED_RELATIVE" or report == previous:
             return report
         previous = report
@@ -1497,23 +1586,37 @@ def _discover_goal_files(sources, result, discover_files, max_file_rounds):
 
 def recover_goal_task(sources, *, primary_review, independent_review, retrieve=None,
                       max_recovery_rounds=2, mt_receipt=None, configured=False,
-                      context_provider=None, discover_files=None, max_file_rounds=3):
-    """Recover intent, then locate the files constitutive of that intent.
+                      context_provider=None, discover_files=None, max_file_rounds=3,
+                      discover_objects=None, max_object_rounds=3, objects_required=False):
+    """Recover intent and its material referents, without substituting a related object.
 
-    discover_files(sources, goal_result, previous_report) may search and inspect
-    real storage. Return a cumulative GoalFileInventory; use the existing source
-    recovery/context hooks when newly found content changes goal interpretation.
-    Goal identity and file readiness remain separate; unresolved required files
-    block file-dependent downstream work, not recovery of the user's intent.
+    The host identifies needs and searches actual sources through discover_objects.
+    Supply material new intent evidence through existing source-recovery hooks.
+    File discovery is retained as a compatibility adapter, not a second engine.
+    Mark objects_required when a request has material referents; lack of a provider
+    then leaves readiness OPEN. Goal identity remains separately recoverable.
     """
+    if type(objects_required) is not bool:
+        raise ValueError("INVALID_GOAL_OBJECT_REQUIREMENT")
+    if discover_files is not None:
+        if discover_objects is not None or not callable(discover_files):
+            raise ValueError("USE_ONE_GOAL_OBJECT_DISCOVERY_PROVIDER")
+        def discover_objects(s, r, previous):
+            return _file_inventory_to_objects(discover_files(s, r,
+                None if previous is None else _file_projection(previous)))
+        max_object_rounds = max_file_rounds
     result = _recover_goal_task(sources, primary_review=primary_review,
         independent_review=independent_review, retrieve=retrieve,
         max_recovery_rounds=max_recovery_rounds, mt_receipt=mt_receipt,
         configured=configured, context_provider=context_provider)
-    report = _discover_goal_files(result["sources"], result, discover_files, max_file_rounds)
-    result = {**result, "file_resolution": report, "relevant_files": report["relevant_files"]}
-    if report["status"] == "OPEN" and result["next_action"] == "CONTINUE":
-        result["next_action"] = "REVIEW"
+    report = _discover_goal_objects(result["sources"], result, discover_objects, max_object_rounds)
+    files = _file_projection(report)
+    result = {**result, "object_resolution": report, "relevant_objects": report["relevant_objects"],
+              "objects_required": objects_required or discover_objects is not None,
+              "file_resolution": files, "relevant_files": files["relevant_files"]}
+    if (report["status"] == "OPEN" or (objects_required and report["status"] == "NOT_ASSESSED")):
+        if result["next_action"] == "CONTINUE":
+            result["next_action"] = "REVIEW"
     return result
 
 
@@ -1521,12 +1624,12 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
 _GOAL_CAPABILITY_GUIDE = {
     "recover": {
         "purpose": "Recover the governing target from admitted source material and typed candidates.",
-        "operations": ("recover_goal_task", "recover_goal_grounded", "recover_goal", "recover_goal_configured", "assess_goal_files"),
-        "when": "Use source-bound task recovery for conversational requests. When files are named, implied, or materially relevant, bind discover_files to real search and retrieval; do not substitute related files. Grounded recovery when two source-only reviews already exist; recover_goal for typed candidates; recover_goal_configured only when a valid robust-MT preflight receipt is supplied.",
-        "inputs": "A source inventory with honest scope and coverage, two distinct review callbacks or Review records, typed GoalCandidate records, or those candidates plus a valid GoalMTReceipt for the configured boundary. File-dependent tasks also supply a discovery provider returning GoalFileInventory.",
-        "returns": "A recovered GoalObject when one target is determined; otherwise OPEN or CONFLICT with alternatives and gaps retained. Task recovery also returns relevant_files and file_resolution, including exact locations, roles, evidence, alternatives and unresolved needs.",
+        "operations": ("recover_goal_task", "recover_goal_grounded", "recover_goal", "recover_goal_configured", "assess_goal_files", "assess_goal_objects"),
+        "when": "Use source-bound task recovery for conversational requests. When objects are named, implied, or materially relevant, set objects_required and bind discover_objects to real search and retrieval; do not substitute related objects. File-only callers can use discover_files. Grounded recovery when two source-only reviews already exist; recover_goal for typed candidates; recover_goal_configured only when a valid robust-MT preflight receipt is supplied.",
+        "inputs": "A source inventory with honest scope and coverage, two distinct review callbacks or Review records, typed GoalCandidate records, or those candidates plus a valid GoalMTReceipt for the configured boundary. Object-dependent tasks also supply a discovery provider returning GoalReferentInventory (or GoalFileInventory for legacy file-only callers).",
+        "returns": "A recovered GoalObject when one target is determined; otherwise OPEN or CONFLICT with alternatives and gaps retained. Task recovery also returns relevant_objects and object_resolution, including types, exact locators, roles, evidence, alternatives, access gaps and unresolved needs; relevant_files is a compatibility projection.",
         "boundary": "The host supplies semantic extraction and candidate generation. Relative recovery does not prove actual achievement or global candidate completeness.",
-        "practice": "A user asks to read a draft and tell them whether it is ready. Identify the intended result before selecting a method.",
+        "practice": "A user asks to read a draft and tell them whether it is ready. Identify the intended result and resolve the actual draft, not a nearby README, before selecting a method.",
         "self_check": "Can the intended result be stated independently of the proposed action, with bearer, target, scope and satisfaction condition?",
     },
     "distinguish": {
