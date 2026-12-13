@@ -29,6 +29,11 @@ Task output includes `relevant_objects`, `object_resolution` (scope, coverage, c
 
 The file-only API (`discover_files`, `assess_goal_files`, `relevant_files`, `file_resolution`) remains a compatibility adapter and projection of this single generic engine, not a parallel resolution system. Goal resolves referents; Plan chooses execution routes; Architect assesses structure; Multi-Object assesses relations among resolved objects; Verify tests outcome evidence.
 
+
+### Host connection for referent discovery
+
+For a conversational request, use the host's actual authorized file search, file read, repository lookup, calendar, task or other relevant connector. First identify required referents from the recovered goal; discover candidates, inspect evidence, and continue search where ambiguity matters. Pass the real observations to `Tools.goal_host.make_discovery(search_host)` for an in-process provider, or run `python -m Tools.goal_host < observations.json` in the portable runtime for a native assessment of a host's connector findings. The JSON keys are needs, candidates, searched, scope and coverage, with field names from GoalReferentNeed and GoalReferentMatch. Keep data local to the authorized host; never post private search receipts to the public Personal-Tools repository. A chat host lacking connector access reports OPEN and does not manufacture an observation. The bridge does not itself grant connector access or automate the host's semantic judgments.
+
 ## Goal application extension
 
 [Goal Applications v1](../Goal%20Applications%20v1.md) documents twelve lenses on Goal's existing semantic job. Four additive native operations (`audit_goal_change`, `audit_goal_trace`, `audit_goal_evidence`, `audit_goal_portfolio`) classify declared coordinate changes, incidence, admitted witnesses and goal-pair reviews. Preserve independent verification, joint sufficiency and semantic interpretation as OPEN. Existing recovery, GoalFrame and configured preflight interfaces are unchanged. The finite regression and collaboration fixture evidence is documented in the extension.
