@@ -6,7 +6,7 @@ from Tools.goal import recover_goal_grounded
 from Tools.verify import verify_grounded
 from ICC.icc import run_grounded, Action, Delta, ActionReview
 from Core.collaboration import CollaborationSession
-from test_full_collaboration import fixture_apps, fixture_finding_review
+from test_full_collaboration import fixture_apps, fixture_finding_review, fixture_finding_inventory
 
 
 class GroundedSemanticsTests(unittest.TestCase):
@@ -209,18 +209,27 @@ class GroundedSemanticsTests(unittest.TestCase):
         from dataclasses import replace as dc_replace
         def pending_review(packet, basis):
             rows = fixture_finding_review(packet, basis)
-            first = dc_replace(rows[0], findings=(dc_replace(rows[0].findings[0], disposition='UNRESOLVED'),))
+            first = dc_replace(rows[0], findings=(dc_replace(rows[0].findings[0], disposition='UNRESOLVED'),) + rows[0].findings[1:])
             return (first,) + rows[1:]
-        for evidence, reviewer, expected in (((), fixture_finding_review, 'OPEN'),
-                (witness, None, 'OPEN'), (witness, pending_review, 'OPEN'),
-                (witness, fixture_finding_review, 'COMPLETE_RELATIVE')):
+        def empty_review(packet, basis):
+            return tuple(dc_replace(row, findings=()) for row in fixture_finding_review(packet, basis))
+        def invented_review(packet, basis):
+            return tuple(dc_replace(row, findings=tuple(dc_replace(f, evidence_spans=(Span('fabricated', 0, 1, 'x'),))
+                         for f in row.findings)) for row in fixture_finding_review(packet, basis))
+        for evidence, reviewer, inventory, expected in (((), fixture_finding_review, fixture_finding_inventory, 'OPEN'),
+                (witness, None, fixture_finding_inventory, 'OPEN'),
+                (witness, pending_review, fixture_finding_inventory, 'OPEN'),
+                (witness, empty_review, fixture_finding_inventory, 'OPEN'),
+                (witness, invented_review, fixture_finding_inventory, 'OPEN'),
+                (witness, fixture_finding_review, None, 'OPEN'),
+                (witness, fixture_finding_review, fixture_finding_inventory, 'COMPLETE_RELATIVE')):
             apps, supports = fixture_apps()
             session = CollaborationSession(apps)
             ids = tuple(a.application_id for a in apps if a.full_analysis)
             result = run_grounded(g, sources=s, session=session, producer='primary',
                 observe_outcomes=lambda state, receipts: ((artifact,), evidence),
                 review_action=lambda *args: ActionReview('ADMIT', 'bounded fixture'),
-                review_findings=reviewer,
+                review_findings=reviewer, inventory_findings=inventory,
                 review_support=lambda owner, receipt: receipt.tool_id in supports[owner],
                 propose=lambda state, caps, receipts: [Action(n, {}) for n in ids if n not in {x.name for x in receipts}],
                 consume=lambda state, receipt: Delta(proved=tuple((k, 'fixture assertion') for k in state.remaining)))

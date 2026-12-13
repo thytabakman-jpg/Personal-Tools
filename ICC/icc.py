@@ -519,7 +519,7 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
 
 def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, review_action,
                  review_support, propose, consume, max_calls=20, outcome_revision=None,
-                 review_findings=None, **options):
+                 review_findings=None, inventory_findings=None, **options):
     """Guarded user-intent route. A returned tool is not an achieved outcome.
 
     observe_outcomes(state, receipts) returns artifact Sources and OutcomeWitnesses.
@@ -544,9 +544,12 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         raise ValueError("INVALID_OUTCOME_REVISION")
     if review_findings is not None and not callable(review_findings):
         raise ValueError("INVALID_FINDING_REVIEW")
-    from Core.finding_review import assess_findings
+    if inventory_findings is not None and not callable(inventory_findings):
+        raise ValueError("INVALID_FINDING_INVENTORY_REVIEW")
+    from Core.finding_review import assess_grounded_findings
     accountability = None
     prior_reviews = {}
+    prior_inventories = {}
     observations = []
     cached_revision = None
     cached_result = None
@@ -566,6 +569,7 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
             reused_reviews += 1
         else:
             artifacts, witnesses = session.metrics.call('outcome_review', observe_outcomes, state, receipts)
+            artifacts = tuple(artifacts)
             result = verify_outcomes(admission, artifacts, witnesses, producer=producer)
             cached_revision, cached_result = revision, result
             observations.append(result)
@@ -574,9 +578,18 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         if final_candidate and result['status'] == 'PASS_RELATIVE':
             packet = session.delivery_packet()
             packet['session_id'] = session.metrics.run_id
+            # Separate source-only inventory pass before disposition review.
+            inventories = () if inventory_findings is None else inventory_findings(session.delivery_packet() | {'session_id': session.metrics.run_id}, result['artifact_basis'])
             reviews = () if review_findings is None else review_findings(packet, result['artifact_basis'])
-            accountability = assess_findings(session, reviews, artifact_basis=result['artifact_basis'],
-                                              producer=producer, prior=tuple(prior_reviews.values()))
+            accountability = assess_grounded_findings(session, reviews, inventories, artifacts,
+                artifact_basis=result['artifact_basis'], producer=producer,
+                prior=tuple(prior_reviews.values()), governing_sources=sources,
+                prior_inventories=tuple(prior_inventories.values()))
+            for row in accountability['inventories']:
+                old = prior_inventories.get(row.call_id)
+                if old is not None:
+                    row = replace(row, paths=tuple(dict.fromkeys(old.paths + row.paths)))
+                prior_inventories[row.call_id] = row
             for row in accountability['reviews']:
                 # Preserve known findings even when a later review omits them.
                 old = prior_reviews.get(row.call_id)

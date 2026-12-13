@@ -10,6 +10,7 @@ class Finding:
     disposition: str  # APPLIED, REJECTED, DEFERRED, UNRESOLVED
     reason: str
     evidence: str = ''
+    evidence_spans: tuple = ()  # Core.semantic.Span, validated at grounded closure
 
 
 @dataclass(frozen=True)
@@ -98,3 +99,128 @@ def assess_findings(session, reviews, *, artifact_basis, producer=None, prior=()
             'missing_receipt_ids': missing, 'pending_findings': tuple(pending),
             'missing_prior_findings': disappeared, 'reviews': tuple(admitted.values()),
             'semantic_completeness': 'HOST_JUDGMENT', 'outcome_verification': 'SEPARATE'}
+
+
+@dataclass(frozen=True)
+class FindingInventory:
+    session_id: str
+    call_id: int
+    basis: str
+    artifact_basis: str
+    reviewer: str
+    note: str
+    paths: tuple = ()
+
+
+# Explicit native diagnostic fields are candidate obligations, not automatically
+# true or material. Each nonempty entry needs an attributed disposition.
+_DIAGNOSTIC_FIELDS = frozenset(('violations', 'findings', 'issues', 'recommendations',
+                                'missing', 'errors', 'blockers', 'unresolved'))
+
+
+def diagnostic_paths(receipt):
+    """Conservative field discovery across nested native result containers."""
+    found = []
+    def children(value):
+        if type(value) is dict:
+            return tuple((k, v) for k, v in value.items() if type(k) in (str, int))
+        if type(value) in (list, tuple):
+            return tuple(enumerate(value))
+        if is_dataclass(value) and not isinstance(value, type):
+            return tuple((f.name, getattr(value, f.name)) for f in fields(value))
+        return ()
+    def walk(value, path, ancestors):
+        if id(value) in ancestors:
+            return
+        items = children(value)
+        for key, item in items:
+            here = path + (key,)
+            if type(key) is str and key in _DIAGNOSTIC_FIELDS and item:
+                # Preserve distinct list/mapping entries, not just their parent.
+                entries = children(item)
+                found.extend(here + (k,) for k, v in entries if v)
+                if not entries:
+                    found.append(here)
+            walk(item, here, ancestors | {id(value)})
+    walk(receipt.result, ('result',), set())
+    if receipt.status != 'RETURNED':
+        found.append(('error',) if receipt.error else ('status',))
+    return tuple(dict.fromkeys(found))
+
+
+def assess_grounded_findings(session, reviews, inventories, artifacts, *,
+                             artifact_basis, producer, prior=(), governing_sources=(),
+                             prior_inventories=()):
+    """Validate exact evidence and a separately supplied finding inventory.
+
+    All artifact and governing source bytes come from the existing grounded
+    host boundary, not from disposition reviewers. Reviewer identities and
+    exact spans are necessary checks, not proof of independent thought or truth.
+    """
+    from Core.semantic import source_basis, valid_span
+    reviews, inventories, artifacts = tuple(reviews), tuple(inventories), tuple(artifacts)
+    governing_sources = tuple(governing_sources)
+    if not artifacts or source_basis(artifacts) != artifact_basis:
+        raise ValueError('STALE_FINDING_ARTIFACTS')
+    if governing_sources:
+        source_basis(governing_sources)
+    artifact_sources = {s.id: s for s in artifacts}
+    original_sources = {s.id: s for s in governing_sources}
+    # Reject ambiguous source IDs unless the actual source objects agree.
+    if any(artifact_sources[k] != original_sources[k] for k in artifact_sources.keys() & original_sources.keys()):
+        raise ValueError('AMBIGUOUS_FINDING_EVIDENCE_SOURCE')
+    result = assess_findings(session, reviews, artifact_basis=artifact_basis,
+                             producer=producer, prior=prior)
+    receipts = {r.call_id: r for r in session.receipts()}
+    dispositions = {r.call_id: r for r in result['reviews']}
+    admitted, invalid_evidence, disagreements, missing_candidates = {}, [], [], []
+    def norm(value):
+        return value.strip().casefold()
+    for row in inventories:
+        if (type(row) is not FindingInventory or type(row.call_id) is not int
+                or row.call_id not in receipts or row.call_id in admitted
+                or row.session_id != session.metrics.run_id
+                or row.basis != receipts[row.call_id].basis or row.artifact_basis != artifact_basis
+                or not _text(row.reviewer) or norm(row.reviewer) == norm(producer)
+                or not _text(row.note) or type(row.paths) is not tuple):
+            raise ValueError('INVALID_FINDING_INVENTORY')
+        primary = dispositions.get(row.call_id)
+        if primary and norm(row.reviewer) == norm(primary.reviewer):
+            raise ValueError('FINDING_REVIEWER_NOT_DISTINCT')
+        for path in row.paths:
+            _resolve(receipts[row.call_id], path)
+        if len(set(row.paths)) != len(row.paths):
+            raise ValueError('DUPLICATE_FINDING_INVENTORY_PATH')
+        admitted[row.call_id] = row
+    for call_id, receipt in receipts.items():
+        primary = dispositions.get(call_id)
+        paths = {f.path for f in primary.findings} if primary else set()
+        independent = set(admitted[call_id].paths) if call_id in admitted else set()
+        for path in sorted(paths ^ independent, key=repr):
+            disagreements.append((call_id, path))
+        for path in diagnostic_paths(receipt):
+            if path not in paths or path not in independent:
+                missing_candidates.append((call_id, path))
+        if not primary:
+            continue
+        if norm(primary.reviewer) == norm(producer):
+            raise ValueError('FINDING_REVIEWER_NOT_DISTINCT')
+        for finding in primary.findings:
+            if finding.disposition not in ('APPLIED', 'REJECTED'):
+                continue
+            sources = artifact_sources if finding.disposition == 'APPLIED' else {**original_sources, **artifact_sources}
+            if (type(finding.evidence_spans) is not tuple or not finding.evidence_spans
+                    or not all(valid_span(span, sources) for span in finding.evidence_spans)):
+                invalid_evidence.append((call_id, finding.id))
+    missing = tuple(sorted(set(receipts) - set(admitted)))
+    known_inventory = {(row.call_id, path) for row in prior_inventories
+                       if row.session_id == session.metrics.run_id for path in row.paths}
+    current_inventory = {(row.call_id, path) for row in admitted.values() for path in row.paths}
+    disappeared = tuple(sorted(known_inventory - current_inventory, key=repr))
+    result.update(missing_prior_inventory_paths=disappeared, missing_inventory_ids=missing, inventory_disagreements=tuple(disagreements),
+                  missing_diagnostic_paths=tuple(missing_candidates), invalid_evidence=tuple(invalid_evidence),
+                  inventories=tuple(admitted.values()), independence='HOST_ATTESTED_NOT_PROVED',
+                  evidence_authentication='EXACT_SOURCE_SPANS_RELATIVE')
+    if missing or disagreements or missing_candidates or invalid_evidence or disappeared:
+        result['status'] = 'OPEN'
+    return result

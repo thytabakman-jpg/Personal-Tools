@@ -54,13 +54,24 @@ def fixture_apps():
     return tuple(apps), supports
 
 
+def fixture_finding_inventory(packet, artifact_basis):
+    from Core.finding_review import FindingInventory, diagnostic_paths
+    return tuple(FindingInventory(packet['session_id'], r.call_id, r.basis, artifact_basis,
+        'inventory-reviewer', 'Independent fixture inventory',
+        tuple(dict.fromkeys((('result',),) + diagnostic_paths(r)))) for r in packet['receipts'])
+
+
 def fixture_finding_review(packet, artifact_basis):
     """Synthetic test-only dispositions for the bounded native fixture."""
-    from Core.finding_review import ReceiptReview, Finding
+    from Core.finding_review import ReceiptReview, Finding, diagnostic_paths
+    from Core.semantic import Span
+    text = 'Observed productive conversation on one page'
+    span = Span('artifact', 0, len(text), text)
     return tuple(ReceiptReview(packet['session_id'], r.call_id, r.basis, artifact_basis,
         'challenger', 'Synthetic fixture review of returned native result',
-        (Finding('result', ('result',), 'Native fixture result', 'APPLIED',
-                 'Fixture result used in declared coverage check', 'fixture artifact witness'),))
+        tuple(Finding(str(i), path, 'Native fixture result', 'APPLIED',
+                 'Fixture result used in declared coverage check', 'fixture artifact witness', (span,))
+              for i, path in enumerate(dict.fromkeys((('result',),) + diagnostic_paths(r)))))
         for r in packet['receipts'])
 
 
