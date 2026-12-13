@@ -229,7 +229,7 @@ class GroundedSemanticsTests(unittest.TestCase):
             result = run_grounded(g, sources=s, session=session, producer='primary',
                 observe_outcomes=lambda state, receipts: ((artifact,), evidence),
                 review_action=lambda *args: ActionReview('ADMIT', 'bounded fixture'),
-                review_findings=reviewer, inventory_findings=inventory,
+                review_findings=reviewer, inventory_findings=inventory, finding_policy='audit',
                 review_support=lambda owner, receipt: receipt.tool_id in supports[owner],
                 propose=lambda state, caps, receipts: [Action(n, {}) for n in ids if n not in {x.name for x in receipts}],
                 consume=lambda state, receipt: Delta(proved=tuple((k, 'fixture assertion') for k in state.remaining)))

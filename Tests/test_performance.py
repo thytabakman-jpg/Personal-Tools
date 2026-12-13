@@ -97,7 +97,7 @@ class PerformanceTests(unittest.TestCase):
             review_action=lambda *args:ActionReview('ADMIT','fixture'),review_support=lambda owner,r:r.tool_id in supports[owner],
             propose=lambda state,caps,receipts:[Action(n,{}) for n in ids if n not in {x.name for x in receipts}],
             consume=lambda state,r:Delta(proved=tuple((k,'fixture') for k in state.remaining)),outcome_revision=revision,
-            review_findings=fixture_finding_review, inventory_findings=fixture_finding_inventory)
+            review_findings=fixture_finding_review, inventory_findings=fixture_finding_inventory, finding_policy='audit')
         return result,seen,session
 
     def test_revision_reuses_only_unchanged_intermediate_review(self):

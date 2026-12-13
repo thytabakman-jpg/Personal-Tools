@@ -519,7 +519,7 @@ def run_full(goal, required, *, session, basis, review_support, propose, consume
 
 def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, review_action,
                  review_support, propose, consume, max_calls=20, outcome_revision=None,
-                 review_findings=None, inventory_findings=None, **options):
+                 review_findings=None, inventory_findings=None, finding_policy='outcome', **options):
     """Guarded user-intent route. A returned tool is not an achieved outcome.
 
     observe_outcomes(state, receipts) returns artifact Sources and OutcomeWitnesses.
@@ -546,8 +546,10 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         raise ValueError("INVALID_FINDING_REVIEW")
     if inventory_findings is not None and not callable(inventory_findings):
         raise ValueError("INVALID_FINDING_INVENTORY_REVIEW")
+    if finding_policy not in ('outcome', 'audit'):
+        raise ValueError('INVALID_FINDING_POLICY')
     from Core.finding_review import assess_grounded_findings
-    accountability = None
+    accountability = {'status': 'NOT_REQUESTED', 'policy': 'outcome'} if finding_policy == 'outcome' else None
     prior_reviews = {}
     prior_inventories = {}
     observations = []
@@ -575,7 +577,7 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
             observations.append(result)
         missing = tuple(k for k in required if result['states'][k] != ('PASS',))
         reopened = tuple((k, 'Outcome witness not established') for k in missing if k in dict(state.discharged))
-        if final_candidate and result['status'] == 'PASS_RELATIVE':
+        if finding_policy == 'audit' and final_candidate and result['status'] == 'PASS_RELATIVE':
             packet = session.delivery_packet()
             packet['session_id'] = session.metrics.run_id
             # Separate source-only inventory pass before disposition review.
