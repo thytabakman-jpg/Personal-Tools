@@ -2,6 +2,8 @@
 
 ## Practical orientation
 
+**Bounded object and file reviews.** For a bounded object review, analyze the target in its evidenced parent-purpose and consumer context, not as an isolated object to maximize. A test exists to detect consequential failures in the feature it protects; a gate exists only for an evidenced protection or operational need. Review whether the target is necessary, proportionate, correctly placed and useful to its governing outcome before strengthening it. Compare keeping, simplifying, replacing or removing it where appropriate. Distinguish necessary protections, optional diagnostic evidence and ordinary-use/release prerequisites. Do not convert local test improvements, unverified risks or open research into mandatory runtime or publication gates without evidence of necessity and authority. Use existing direct routes, account for compatibility, burden and downstream effects, and recommend no change when justified. Context informs the bounded review; it does not expand mutation authority or require a whole-system audit. Supply the evidenced context in the existing architecture contract (`FileReviewContext` when a mapping is used); the native analyzer receives the purpose-relative review guidance. It remains advisory rather than a prerequisite or separate tool.
+
 **Question:** How do responsibilities and dependencies fit together?
 
 **Example:** Two modules may inspect a result without both owning publication. Draw ownership separately from dependency and evidence-provider edges.
