@@ -1,5 +1,5 @@
 import unittest
-from Tools.goal_host import assess_observations, make_discovery
+from Core.goal_host import assess_observations, make_discovery
 
 
 class GoalHostBridgeTests(unittest.TestCase):

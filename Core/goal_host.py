@@ -2,7 +2,7 @@
 
 Chat hosts search their authorized connectors, then send only actual observations
 to this boundary. Local hosts can supply a live callback to make_discovery.
-Run python -m Tools.goal_host < observations.json for the portable boundary.
+Run python -m Core.goal_host < observations.json for the portable boundary.
 """
 from dataclasses import asdict
 import json
