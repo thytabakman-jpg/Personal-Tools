@@ -1610,6 +1610,9 @@ def recover_goal_task(sources, *, primary_review, independent_review, retrieve=N
         max_recovery_rounds=max_recovery_rounds, mt_receipt=mt_receipt,
         configured=configured, context_provider=context_provider)
     report = _discover_goal_objects(result["sources"], result, discover_objects, max_object_rounds)
+    if objects_required and report["status"] == "RESOLVED_RELATIVE" and not report["needs"]:
+        report = {**report, "status": "OPEN",
+                  "reason": "Required object needs not identified"}
     files = _file_projection(report)
     result = {**result, "object_resolution": report, "relevant_objects": report["relevant_objects"],
               "objects_required": objects_required or discover_objects is not None,

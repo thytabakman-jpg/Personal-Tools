@@ -90,3 +90,11 @@ class GoalObjectResolutionTests(unittest.TestCase):
                                    discover_objects=lambda *args: self.inventory())
         self.assertEqual(result["file_resolution"]["status"], "RESOLVED_RELATIVE")
         self.assertEqual(run_plan_grounded(result, None, sources=s)["status"], "OPEN")
+
+    def test_required_objects_cannot_be_replaced_with_empty_inventory(self):
+        s, a, b = self.fixture()
+        result = recover_goal_task(s, primary_review=a, independent_review=b,
+            objects_required=True, discover_objects=lambda *args:
+            GoalReferentInventory((), (), (), "empty search", "COMPLETE_RELATIVE"))
+        self.assertEqual(result["object_resolution"]["status"], "OPEN")
+        self.assertEqual(result["next_action"], "REVIEW")
