@@ -17,12 +17,22 @@
 **Related tools:** Plan chooses routes; Verify checks outcome evidence. These are optional routes, not required invocations.
 
 
+## Relevant file and location recovery
+
+Conversational Goal recovery owns identifying the material objects referenced by the user, including files whose precise names or locations the user does not know. This is not execution of the requested project work. The goal remains stable while its referents are resolved.
+
+For file-dependent tasks the host supplies `discover_files(sources, goal_result, previous_report)` to `recover_goal_task`. The provider uses available storage search, listings, metadata and content inspection as needed; searches may continue in bounded rounds. Where discovered content materially changes intent, supply it through the existing context or source recovery hooks and recover the goal again. No storage access is invented by the native function.
+
+The provider returns a cumulative `GoalFileInventory`: a declared search scope and coverage, locations searched, independently identified needs (TARGET, EVIDENCE, CONTEXT; required or optional), and candidate files with stable identity, exact location, version when known, access state and reasons grounded in actual inspection. Each need represents one file; enumerate collection members when the task requires a collection. A MATCH identifies the intended object; a RELATED file may help locate it but cannot satisfy that need. UNKNOWN candidates preserve ambiguity, and REJECTED candidates preserve evidence of elimination.
+
+Task recovery exposes `relevant_files` and `file_resolution` alongside the original goal contract. Each resolved file is linked to its need and role. Required unresolved or ambiguous files, or an open search basis, return OPEN for file resolution. A non-file task can explicitly declare an empty complete-relative inventory. Without a discovery provider, file resolution is NOT_ASSESSED, never an empty verified inventory. An OPEN file resolution is not a different governing goal; it prevents continuation of file-dependent execution until resolved. The provider can search further or report the blocker; ask the user only after useful retrieval routes are exhausted. No location, relevance, completeness, read access or task achievement is proven merely by a supplied declaration. Native assessment is relative to host evidence.
+
 ## Goal application extension
 
 [Goal Applications v1](../Goal%20Applications%20v1.md) documents twelve lenses on Goal's existing semantic job. Four additive native operations (`audit_goal_change`, `audit_goal_trace`, `audit_goal_evidence`, `audit_goal_portfolio`) classify declared coordinate changes, incidence, admitted witnesses and goal-pair reviews. Preserve independent verification, joint sufficiency and semantic interpretation as OPEN. Existing recovery, GoalFrame and configured preflight interfaces are unchanged. The finite regression and collaboration fixture evidence is documented in the extension.
 
 
-Version: 2.18 | Status: bounded native dependency assessment added; 466 scoped local tests passed on the combined current source candidate; distribution refresh OPEN. Prior qualification: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
+Version: 2.19 | Status: relevant-file resolution added; qualification pending; prior status: bounded native dependency assessment added; 466 scoped local tests passed on the combined current source candidate; distribution refresh OPEN. Prior qualification: six source-backed domain fixtures and optional native Goal/Architect/Show Me the Math/Raise the Ceiling/ICC composition pass on Python 3.12/3.13; full natural-language partition recovery, semantic hierarchy and global completeness remain OPEN.
 
 ## Contents
 

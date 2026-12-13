@@ -526,7 +526,8 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
     """
     from Core.semantic import check_goal_binding, verify_outcomes
     admission = check_goal_binding(goal_result, sources)
-    if goal_result['status'] != 'CLOSED_RELATIVE' or admission['status'] != 'READY_RELATIVE':
+    if (goal_result['status'] != 'CLOSED_RELATIVE' or admission['status'] != 'READY_RELATIVE'
+            or goal_result.get('file_resolution', {}).get('status') == 'OPEN'):
         return {'status': 'OPEN', 'next_action': goal_result['next_action'], 'question': goal_result['question'],
                 'goal': goal_result, 'controller': None, 'verification': None}
     if not isinstance(producer, str) or not producer.strip() or not callable(observe_outcomes):

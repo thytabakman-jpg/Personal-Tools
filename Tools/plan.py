@@ -1476,7 +1476,8 @@ def run_plan_grounded(goal_result, request, *, sources, **providers):
     """Bind a native Plan request to the reviewed source basis and actual outcomes."""
     from Core.semantic import check_goal_binding
     admission = check_goal_binding(goal_result, sources)
-    if goal_result['status'] != 'CLOSED_RELATIVE':
+    if (goal_result['status'] != 'CLOSED_RELATIVE'
+            or goal_result.get('file_resolution', {}).get('status') == 'OPEN'):
         return {'status': 'OPEN', 'next_action': goal_result['next_action'], 'question': goal_result['question'], 'plan': None}
     outcomes = {k for k, v in admission['claims'].items() if v[0] == 'OUTCOME'}
     if type(request) is not PlanRequest or request.goal_bundle_id != admission['basis'] or set(request.goal_ids) != outcomes:
