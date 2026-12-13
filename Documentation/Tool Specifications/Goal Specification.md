@@ -2,6 +2,8 @@
 
 ## Practical orientation
 
+**Bounded object and file reviews.** For a bounded object review, keep the requested target separate from the context that gives it purpose. Inspect the actual object and the nearest governing outcome, real consumers/callers, and any load-bearing constraints; use only the context needed to resolve its role. A support file (test, validator, configuration, documentation) is an instrument unless its improvement is the user's actual outcome. Recover why the object exists, what broader outcome it contributes to, and when its job is already satisfied. Existing checks and restrictions are evidence or methods, not automatically requirements. Preserve the user's target and scope; broader context informs the review but does not authorize a broader audit or new obligations. Prefer no change when the object already serves its purpose. Missing nonmaterial context is not a new execution gate.
+
 **Question:** What outcome is requested?
 
 **Example:** A request to inspect a draft may aim to establish readiness, rather than simply read a file. Separate desired outcomes from instruments.
