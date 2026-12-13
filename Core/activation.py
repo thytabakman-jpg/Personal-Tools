@@ -227,6 +227,7 @@ def main(argv=None):
             'Verify': 'Tools.verify.verify_grounded',
             'ICC': 'ICC.icc.run_grounded',
             'continuation': 'Recover project state and prior decisions through Goal context_provider before review; use grounded Plan dispositions and existing_route_options before escalation.',
+            'bounded_file_review': 'Goal: use existing context_provider to recover the file role, governing outcome, actual consumers and necessary constraints before reviewing the target; Architect: pass the same context in FileReviewContext on the existing contract. Treat support work as instrumental; compare keep/simplify/remove before strengthening; no new gates without demonstrated necessity. Do not expand mutation scope.',
             'host_binding': 'OPEN_UNTIL_ACTUAL_DISPATCH'}
         if a.compact:
             receipt['python_file_count'] = len(receipt.pop('python_files'))
