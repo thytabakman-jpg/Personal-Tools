@@ -96,6 +96,44 @@ class CollaborationSession:
                 "receipts": tuple(self.receipt(i) for i in included),
                 "semantic_review": "NOT_ESTABLISHED"}
 
+    def write_delivery_packet(self, path, call_ids=None):
+        """Explicit private JSON export; no automatic persistence or upload.
+
+        The JSON representation retains every receipt field, argument and
+        supported result value. Dataclasses become field objects, tuples become
+        arrays. Unsupported values fail before writing, never become repr strings.
+        This is transport evidence, not semantic review or proof of completion.
+        """
+        import hashlib
+        import os
+        from pathlib import Path
+        path = Path(path)
+        if not path.is_absolute():
+            raise ValueError('ABSOLUTE_PRIVATE_RECEIPT_PATH_REQUIRED')
+        if self._stack:
+            raise ValueError('ACTIVE_SESSION_EXPORT_NOT_COMPLETE')
+        packet = self.delivery_packet(call_ids)
+        document = {'schema': 'personal-tools-delivery/1', 'session_id': self.metrics.run_id,
+                    'packet': _receipt_json_value(packet)}
+        raw = (json.dumps(document, ensure_ascii=False, allow_nan=False,
+                          separators=(',', ':')) + '\n').encode('utf-8')
+        digest = hashlib.sha256(raw).hexdigest()
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+            if read_delivery_packet(path, expected_sha256=digest) != document:
+                raise ValueError('RECEIPT_READBACK_MISMATCH')
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+        return {'path': str(path), 'sha256': digest, 'bytes': len(raw),
+                'session_id': self.metrics.run_id, 'status': packet['status'],
+                'included_ids': packet['included_ids'], 'excluded_ids': packet['excluded_ids'],
+                'semantic_review': 'NOT_ESTABLISHED'}
+
     def coverage(self, parent_id, *, minimum=4):
         if type(minimum) is not int or minimum < 0:
             raise ValueError("INVALID_COVERAGE_MINIMUM")
@@ -188,6 +226,36 @@ class CollaborationSession:
             self._stack.pop()
         self._receipts[call_id] = receipt
         return deepcopy(receipt)
+
+
+def _receipt_json_value(value):
+    """Field-preserving JSON conversion; never silently stringify opaque objects."""
+    from dataclasses import fields, is_dataclass
+    if value is None or type(value) in (str, bool, int, float):
+        return value
+    if type(value) in (tuple, list):
+        return [_receipt_json_value(item) for item in value]
+    if type(value) is dict and all(type(key) is str for key in value):
+        return {key: _receipt_json_value(item) for key, item in value.items()}
+    if is_dataclass(value) and not isinstance(value, type):
+        return {field.name: _receipt_json_value(getattr(value, field.name)) for field in fields(value)}
+    raise ValueError('UNSUPPORTED_RECEIPT_VALUE:' + type(value).__name__)
+
+
+def read_delivery_packet(path, *, expected_sha256):
+    """Read the complete exported packet and check its exact byte identity."""
+    from pathlib import Path
+    import hashlib
+    import re
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r'[0-9a-f]{64}', expected_sha256):
+        raise ValueError('EXACT_RECEIPT_DIGEST_REQUIRED')
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError('RECEIPT_DIGEST_MISMATCH')
+    document = json.loads(raw)
+    if document.get('schema') != 'personal-tools-delivery/1':
+        raise ValueError('UNSUPPORTED_RECEIPT_SCHEMA')
+    return document
 
 
 @dataclass(frozen=True)
