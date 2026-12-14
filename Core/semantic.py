@@ -114,6 +114,21 @@ def valid_span(span, inventory):
             and bool(span.quote.strip()) and text[span.start:span.end] == span.quote)
 
 
+def _is_partial_function(pairs, domain, valid_value):
+    """A finite partial function: each supplied domain key has exactly one value.
+
+    A missing key is permitted; duplicate keys and out-of-domain keys are not.
+    The caller owns the codomain predicate.
+    """
+    if type(pairs) is not tuple or not all(type(pair) is tuple and len(pair) == 2
+                                           for pair in pairs):
+        return False
+    if any(not isinstance(key, str) or key not in domain or not valid_value(value)
+           for key, value in pairs):
+        return False
+    return len({key for key, _ in pairs}) == len(pairs)
+
+
 def audit(sources, reviews):
     """Never infer semantic truth from matching IDs, positive flags or tool counts."""
     sources, reviews = tuple(sources), tuple(reviews)
@@ -177,9 +192,6 @@ def audit(sources, reviews):
         hypotheses = {}
         for hypothesis in r.hypotheses:
             predictions = hypothesis.predictions if type(hypothesis) is Hypothesis else ()
-            predictions_well_formed = (type(predictions) is tuple
-                and all(type(pair) is tuple and len(pair) == 2 for pair in predictions))
-            prediction_ids = tuple(pair[0] for pair in predictions) if predictions_well_formed else ()
             if (type(hypothesis) is not Hypothesis or not isinstance(hypothesis.id, str)
                     or not hypothesis.id.strip() or hypothesis.id in hypotheses
                     or not isinstance(hypothesis.gap_id, str) or hypothesis.gap_id not in declared_gap_ids
@@ -187,30 +199,19 @@ def audit(sources, reviews):
                     or not isinstance(hypothesis.effect, str) or not hypothesis.effect.strip()
                     or type(hypothesis.spans) is not tuple or not hypothesis.spans
                     or not all(valid_span(span, inventory) for span in hypothesis.spans)
-                    or not predictions_well_formed
-                    or any(not isinstance(key, str) or key not in observations
-                           or not isinstance(value, str) or not value.strip()
-                           for key, value in predictions)
-                    or any(not isinstance(key, str) for key in prediction_ids)
-                    or len(set(prediction_ids)) != len(prediction_ids)):
+                    or not _is_partial_function(predictions, observations,
+                                                lambda value: isinstance(value, str) and bool(value.strip()))):
                 issues.append('INVALID_HYPOTHESIS')
                 continue
             hypotheses[hypothesis.id] = hypothesis
         for question in r.questions:
             answers = question.answers if type(question) is QuestionProbe else ()
-            answers_well_formed = (type(answers) is tuple
-                and all(type(pair) is tuple and len(pair) == 2 for pair in answers))
-            answer_ids = tuple(pair[0] for pair in answers) if answers_well_formed else ()
             if (type(question) is not QuestionProbe or not isinstance(question.id, str)
                     or not question.id.strip() or not isinstance(question.gap_id, str)
                     or question.gap_id not in declared_gap_ids
                     or not isinstance(question.text, str) or not question.text.strip()
-                    or not answers_well_formed
-                    or any(not isinstance(key, str) or key not in hypotheses
-                           or not isinstance(value, str) or value not in {'YES', 'NO', 'UNKNOWN'}
-                           for key, value in answers)
-                    or any(not isinstance(key, str) for key in answer_ids)
-                    or len(set(answer_ids)) != len(answer_ids)
+                    or not _is_partial_function(answers, hypotheses,
+                                                lambda value: isinstance(value, str) and value in {'YES', 'NO', 'UNKNOWN'})
                     or type(question.spans) is not tuple
                     or not all(valid_span(span, inventory) for span in question.spans)
                     or type(question.burden) not in (int, float)

@@ -18,6 +18,16 @@ class GroundedSemanticsTests(unittest.TestCase):
         a = Review('primary', source_basis((source,)), ('participant', 'productive conversation', 'meeting', 'mutual clarity'), claims, reviewed_sources=(source.id,))
         return (source,), (a, replace(a, reviewer='challenger'))
 
+    def test_finite_partial_function_contract(self):
+        from Core.semantic import _is_partial_function
+        domain = {'a', 'b'}
+        valid_value = lambda value: isinstance(value, str) and value in {'YES', 'NO'}
+        self.assertTrue(_is_partial_function((), domain, valid_value))
+        self.assertTrue(_is_partial_function((('a', 'YES'),), domain, valid_value))
+        for invalid in ((('a', 'YES'), ('a', 'YES')), (('c', 'YES'),),
+                        (('a', 'UNKNOWN'),), (('a',),), [('a', 'YES')]):
+            self.assertFalse(_is_partial_function(invalid, domain, valid_value))
+
     def test_explicit_partial_overrides_complete_flag_and_recovers_first(self):
         s, r = self.fixture(partial=True)
         g = recover_goal_grounded(s, r)
