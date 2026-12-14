@@ -49,7 +49,7 @@
         "Documentation/Tool Specifications/Requirements Specification.md": "157b6a02b51785380de466339fdfde1390915a94",
         "Documentation/Tool Specifications/Root Cause Specification.md": "a383a2b1aa614c9e87e195478d0242c2cb4f4936",
         "Documentation/Tool Specifications/Search Specification.md": "a570663597e620f456cd8dd10cfde83dc84bcbd3",
-        "Documentation/Tool Specifications/Show Me The Math Specification.md": "bc1ee7d33d6b99705966e552a9dafdc63c8e0756",
+        "Documentation/Tool Specifications/Show Me The Math Specification.md": "984b1361fda05a85d8eb7461bf0c66ce85134800",
         "Documentation/Tool Specifications/Solve Specification.md": "07103080cecf26398c365b1e419c84f211dc2a8d",
         "Documentation/Tool Specifications/Transfer Specification.md": "d1418728993ff6368033b2ede8bffa55f35de362",
         "Documentation/Tool Specifications/Verify Specification.md": "6df9745f5cc115e132c83e32f6212c5938bd184c",
@@ -77,7 +77,7 @@
         "Tools/requirements.py": "c5a69b2f582ed5939c2926c4ddfa5d3f9830ff48",
         "Tools/root_cause.py": "08ed95ec9e565c05fff3d270869ea86f67327dce",
         "Tools/search.py": "1d5567e034d960bb30a35da64f01cea57c9b7838",
-        "Tools/show_me_the_math.py": "de686ba9fd82fde2dfac12d84bb9b848cf94ec77",
+        "Tools/show_me_the_math.py": "271a2b9a77843062aa67f9a834116fb1c08d1d8f",
         "Tools/solve.py": "6de1ff183a44f4cff709a3fa759d815e38afa525",
         "Tools/transfer.py": "3db2f73ec54869167e33ebb6c1b8c24fe9fa5eaf",
         "Tools/verify.py": "c2b7f31553c157b7df3373155eeea26aa0b27363"
@@ -395,6 +395,14 @@
         "key": "Documentation/Tool Specifications/Pedagogy Specification.md",
         "kind": "source_files",
         "source_commit": "68296332696e942883158740dabdd594c2327190"
+      },
+      "44ee1f83fd46963ca99d26703d579dfe9a1d5293": {
+        "after": "271a2b9a77843062aa67f9a834116fb1c08d1d8f",
+        "before": "de686ba9fd82fde2dfac12d84bb9b848cf94ec77",
+        "disposition": "CHANGED",
+        "key": "Tools/show_me_the_math.py",
+        "kind": "source_files",
+        "source_commit": "f68d6d08b8a7d0473cdeb63da9ff4362d4ff157c"
       },
       "45cb328cc20f52391f3eb228d30620086792f4c2": {
         "after": "ee151674715e873e06df449831c9ba90af8ab6e5",
@@ -811,6 +819,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
+      "a00437a9309235f284c133bed38ae84f19c4d31f": {
+        "after": "984b1361fda05a85d8eb7461bf0c66ce85134800",
+        "before": "bc1ee7d33d6b99705966e552a9dafdc63c8e0756",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Show Me The Math Specification.md",
+        "kind": "source_files",
+        "source_commit": "f68d6d08b8a7d0473cdeb63da9ff4362d4ff157c"
       },
       "a0c97fad2e4e5fa754c68ce358d0236834831049": {
         "after": "b8d006e7f8ab33ec40d8e03f2f9ea1f4877b738c",
@@ -1247,15 +1263,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "bf01f78c36959dc18a5020264608441ffff31791",
+    "source_commit": "f68d6d08b8a7d0473cdeb63da9ff4362d4ff157c",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "46197f68156ab143a04b8d7bfaee4562bb8aa0f6e858ab094cbc1dba199f1434",
-      "run_id": "49220856493",
-      "source_commit": "bf01f78c36959dc18a5020264608441ffff31791",
+      "fingerprint": "9a2e30d75ed0507726408ca0738ea45547a3f1501329baf36e83fd442fc2f5c8",
+      "run_id": "49296698345",
+      "source_commit": "f68d6d08b8a7d0473cdeb63da9ff4362d4ff157c",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1274,9 +1290,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "db3291367045a11e1cd56bd327256c4cb33e64f12d52fe5f43adb519783357f2",
-      "run_id": "49220856493",
-      "source_commit": "bf01f78c36959dc18a5020264608441ffff31791",
+      "fingerprint": "f1036f51d8d619f3a333d1fa054efd1bbee4b4f7f406300bc195eb5e22e94481",
+      "run_id": "49296698345",
+      "source_commit": "f68d6d08b8a7d0473cdeb63da9ff4362d4ff157c",
       "status": "PASS"
     }
   },
