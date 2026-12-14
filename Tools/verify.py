@@ -26,8 +26,13 @@ def verify(basis, required, witnesses):
         else: rows[w.obligation].append(w)
     results={}
     for i,rs in rows.items():
-        s={w.status for w in rs}
-        results[i]='CONFLICT' if {'PASS','FAIL'}<=s else 'FAIL' if 'FAIL' in s else 'BLOCKED' if 'BLOCKED' in s else 'OPEN' if 'OPEN' in s or not s else 'PASS'
+        states = {w.status for w in rs}
+        if {'PASS', 'FAIL'} <= states:
+            results[i] = 'CONFLICT'
+        else:
+            # Ordered severity over observed states; the empty set remains OPEN.
+            results[i] = next((state for state in ('FAIL', 'BLOCKED', 'OPEN', 'PASS')
+                               if state in states), 'OPEN')
     s=set(results.values())
     status=next((x for x in ('CONFLICT','FAIL','BLOCKED','OPEN') if x in s),'PASS_RELATIVE')
     return {'status':status,'obligations':results,'evidence':{i:tuple(v) for i,v in rows.items()},'stale':tuple(stale)}
@@ -159,11 +164,11 @@ def verify_population_change(*, before_basis, after_basis, units, before, after,
     protections=set(protections)
     if protections-set(ids): raise ValueError('UNKNOWN_PROTECTION')
     for i in ids:
-        x,y=a['obligations'][i],b['obligations'][i]
-        if x=='FAIL' and y=='PASS': gains.append(i)
-        if x=='PASS' and y=='FAIL': regressions.append(i)
-        if x not in ('PASS','FAIL') or y not in ('PASS','FAIL'): unresolved.append(i)
-        if i in protections and y=='FAIL': failures.append(i)
+        transition = (a['obligations'][i], b['obligations'][i])
+        if transition == ('FAIL', 'PASS'): gains.append(i)
+        if transition == ('PASS', 'FAIL'): regressions.append(i)
+        if not set(transition) <= {'PASS', 'FAIL'}: unresolved.append(i)
+        if i in protections and transition[1] == 'FAIL': failures.append(i)
     status='FAIL' if regressions or failures else 'OPEN' if unresolved else 'GAIN_RELATIVE' if gains else 'NO_GAIN'
     return {'status':status,'gains':gains,'regressions':regressions,'unresolved':unresolved,'protection_failures':failures,'before':a,'after':b}
 

@@ -662,15 +662,17 @@ def audit_hierarchy(*, basis, parents, reviews, inventory_complete=False):
                         findings.append("PARENT_MISALIGNMENT_DECLARED")
         # A parent review cannot hide an unresolved descendant.
         local_open = bool(reasons)
+        # Each node contributes one unit and, if locally complete, one review.
+        subtree_units = 1 + sum(units[c]["subtree_units"] for c in children[u])
+        subtree_reviewed = int(not local_open) + sum(
+            units[c]["subtree_reviewed"] for c in children[u])
         units[u] = {
             "parent": parents[u], "review": review,
             "open_reasons": tuple(reasons), "findings": tuple(findings),
             "local_review_complete": not local_open,
-            "subtree_review_complete": not local_open and all(
-                units[c]["subtree_review_complete"] for c in children[u]),
-            "subtree_units": 1 + sum(units[c]["subtree_units"] for c in children[u]),
-            "subtree_reviewed": int(not local_open) + sum(
-                units[c]["subtree_reviewed"] for c in children[u]),
+            "subtree_review_complete": subtree_reviewed == subtree_units,
+            "subtree_units": subtree_units,
+            "subtree_reviewed": subtree_reviewed,
         }
     complete = inventory_complete and units[root]["subtree_review_complete"]
     findings = tuple(u for u in order if units[u]["findings"])
@@ -764,8 +766,11 @@ def audit_handoffs(*, basis, obligations, claims, handoffs, required_providers=N
         for triple in supplied:
             if not isinstance(triple,(tuple,list)) or len(triple)!=3 or any(type(x) is not str or not x.strip() for x in triple):
                 raise ValueError('invalid handoff declaration')
-        accepted = {p for p,o,e in supplied if p in providers and len(owners)==1 and o==owners[0]}
-        invalid = tuple(tuple(t) for t in supplied if t[0] not in providers or len(owners)!=1 or t[1]!=owners[0])
+        # A valid handoff targets the unique owner from a declared provider.
+        def valid_handoff(t):
+            return t[0] in providers and len(owners) == 1 and t[1] == owners[0]
+        accepted = {p for p,o,e in supplied if valid_handoff((p,o,e))}
+        invalid = tuple(tuple(t) for t in supplied if not valid_handoff(t))
         undeclared = tuple(sorted(declared_expected.get(job, set()) - providers))
         missing = tuple(sorted(providers-accepted))
         dispositions[job] = {'missing_providers':missing,'undeclared_providers':undeclared,'invalid':invalid,'declared':supplied}
