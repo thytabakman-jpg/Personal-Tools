@@ -223,8 +223,14 @@ def audit(sources, reviews):
     if frames and any(f != frames[0] for f in frames[1:]):
         issues.append('INTERPRETATIONS_NOT_RECONCILED')
     blocking = tuple(g for g in dict.fromkeys(gaps) if g.route != 'CONTINUE')
-    next_action = ('RECOVER' if any(g.route == 'RECOVER' for g in blocking) else 'ASK' if blocking
-                   else 'REVIEW' if issues else 'CONTINUE')
+    # First satisfied condition wins: RECOVER > ASK > REVIEW > CONTINUE.
+    action_priority = (
+        ('RECOVER', any(g.route == 'RECOVER' for g in blocking)),
+        ('ASK', bool(blocking)),
+        ('REVIEW', bool(issues)),
+        ('CONTINUE', True),
+    )
+    next_action = next(action for action, condition in action_priority if condition)
     return {'status': 'READY_RELATIVE' if next_action == 'CONTINUE' else 'OPEN', 'basis': basis,
             'next_action': next_action, 'issues': tuple(dict.fromkeys(issues)), 'gaps': tuple(dict.fromkeys(gaps)),
             'reviews': reviews, 'source_inventory': tuple((s.id, s.observed_coverage(), s.scope, _digest(s.text)) for s in sources),
@@ -271,6 +277,12 @@ def verify_outcomes(admission, artifacts, witnesses, *, producer):
                 or w.artifact_basis != artifact_basis or w.status not in {'PASS', 'FAIL', 'OPEN'} or not w.spans or not all(valid_span(s, inventory) for s in w.spans)):
             invalid.append(w); continue
         states[w.obligation].add(w.status)
-    passed = admission['status'] == 'READY_RELATIVE' and bool(artifacts) and bool(required) and not invalid and all(v == {'PASS'} for v in states.values())
+    # Nonempty evidence and obligations prevent vacuous success. Each required
+    # obligation must have exactly the singleton witness-state set {PASS}.
+    passed = (admission['status'] == 'READY_RELATIVE'
+              and bool(artifacts)
+              and bool(required)
+              and not invalid
+              and all(witness_states == {'PASS'} for witness_states in states.values()))
     return {'status': 'PASS_RELATIVE' if passed else 'OPEN', 'basis': admission['basis'], 'artifact_basis': artifact_basis,
             'states': {k: tuple(sorted(v)) for k, v in states.items()}, 'invalid': tuple(invalid), 'witnesses': witnesses}

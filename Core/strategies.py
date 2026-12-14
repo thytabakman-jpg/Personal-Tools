@@ -235,14 +235,26 @@ def opportunities(owner, needs, available, *, used_families=(), additional=()):
     needs = tuple(dict.fromkeys(needs))
     if any(not isinstance(n, str) or not n.strip() for n in needs):
         raise ValueError('INVALID_NEED')
-    fresh = {f.strip().casefold() for f in used_families}
+    used = {f.strip().casefold() for f in used_families}
     exposed = {row[1].strip().casefold() for row in available}
     hints = STRATEGIES[owner] + tuple(additional)
     if any(type(h) is not Opportunity or not all(isinstance(v,str) and v.strip() for v in (h.need,h.family,h.operation,h.contribution)) for h in hints):
         raise ValueError('INVALID_OPPORTUNITY')
-    rank = {n:i for i,n in enumerate(needs)}
-    eligible = tuple(dict.fromkeys(h for h in hints if h.need in rank and h.family.strip().casefold() in exposed and h.family.strip().casefold()!=owner.strip().casefold()))
-    return tuple(sorted(eligible, key=lambda h:(rank[h.need],h.family.strip().casefold() in fresh)))
+    need_rank = {need: i for i, need in enumerate(needs)}
+    owner_family = owner.strip().casefold()
+    eligible = tuple(dict.fromkeys(
+        h for h in hints
+        if h.need in need_rank
+        and h.family.strip().casefold() in exposed
+        and h.family.strip().casefold() != owner_family
+    ))
+
+    def priority(hint):
+        # Lexicographic order: need rank first; within a need, unused before used.
+        family_already_used = hint.family.strip().casefold() in used
+        return (need_rank[hint.need], family_already_used)
+
+    return tuple(sorted(eligible, key=priority))
 
 
 def opportunity_census(owner, needs, available, *, used_families=(), additional=()):

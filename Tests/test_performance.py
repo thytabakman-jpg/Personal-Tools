@@ -66,6 +66,20 @@ class PerformanceTests(unittest.TestCase):
         self.assertEqual(s.brief(max_signals=0)['attention_ids'],(1,))
         self.assertEqual(s.receipt(1).status,'ERROR')
 
+    def test_exclusive_timing_subtracts_direct_children_once(self):
+        m = Metrics()
+        with patch('Core.performance.perf_counter_ns', side_effect=(0, 2, 3, 5, 7, 10)):
+            with m.span('registered_callback'):
+                with m.span('selection'):
+                    with m.span('integration'):
+                        pass
+        self.assertEqual(m.totals, {
+            'registered_callback': (1, 5),
+            'selection': (1, 3),
+            'integration': (1, 2),
+        })
+        self.assertEqual(sum(ns for _, ns in m.totals.values()), 10)
+
     def test_single_sink_idempotent_and_no_content(self):
         m=Metrics()
         with m.span('registered_callback'):

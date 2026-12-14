@@ -90,7 +90,8 @@ class CollaborationSession:
                 or len(set(selected)) != len(selected)):
             raise ValueError("INVALID_DELIVERY_CALL_IDS")
         included = tuple(sorted(selected))
-        excluded = tuple(i for i in available if i not in set(included))
+        # Partition the available receipt IDs into included and excluded sets.
+        excluded = tuple(sorted(set(available) - set(included)))
         return {"status": "PARTIAL" if excluded else "COMPLETE_RELATIVE",
                 "included_ids": included, "excluded_ids": excluded,
                 "receipts": tuple(self.receipt(i) for i in included),
@@ -186,7 +187,8 @@ class CollaborationSession:
         key = (app.tool_id.strip().casefold(), app.application_id, app.version, basis, encoded)
         if any(k == key for _, k, _ in self._stack):
             raise RuntimeError("ACTIVE_RECURSION")
-        if self.remaining <= 0 or len(self._stack) >= self._max_depth:
+        remaining_depth = self._max_depth - len(self._stack)
+        if self.remaining <= 0 or remaining_depth <= 0:
             raise RuntimeError("COLLABORATION_BUDGET")
         parent = self._stack[-1][0] if self._stack else None
         if parent is not None:

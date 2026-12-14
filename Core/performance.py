@@ -1,6 +1,7 @@
 """Bounded receipt projection and private aggregate timing; no semantic authority."""
 from collections import Counter
 from contextlib import contextmanager, closing
+from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter_ns
 import os
@@ -57,6 +58,12 @@ def brief_receipts(receipts, *, max_signals=24, max_chars=240):
                        'Account for relevant receipts before making decisions or claiming completion.')}
 
 
+@dataclass
+class _TimingFrame:
+    started_ns: int
+    child_elapsed_ns: int = 0
+
+
 class Metrics:
     """Exclusive-duration aggregates. No prompts, file names, arguments or results.
 
@@ -76,17 +83,19 @@ class Metrics:
     def span(self, phase):
         if phase not in self.PHASES:
             raise ValueError('UNKNOWN_METRIC_PHASE')
-        frame = [perf_counter_ns(), 0]
+        frame = _TimingFrame(perf_counter_ns())
         self._stack.append(frame)
         try:
             yield
         finally:
-            elapsed = perf_counter_ns() - frame[0]
+            elapsed_ns = perf_counter_ns() - frame.started_ns
             self._stack.pop()
             if self._stack:
-                self._stack[-1][1] += elapsed
-            count, ns = self.totals.get(phase, (0, 0))
-            self.totals[phase] = (count + 1, ns + max(0, elapsed - frame[1]))
+                self._stack[-1].child_elapsed_ns += elapsed_ns
+            # Exclusive time is elapsed time minus the inclusive time of direct children.
+            exclusive_ns = max(0, elapsed_ns - frame.child_elapsed_ns)
+            count, total_exclusive_ns = self.totals.get(phase, (0, 0))
+            self.totals[phase] = (count + 1, total_exclusive_ns + exclusive_ns)
 
     def call(self, phase, callback, /, *args, **kwargs):
         with self.span(phase):

@@ -31,8 +31,9 @@ def cyclic_components(dependencies):
     """Return deterministic cyclic SCCs, including self-loops.
 
     Iterative Kosaraju traversal avoids recursion limits and computes graph
-    components in O(V + E) before output sorting. Dangling targets are ignored;
-    these components describe declared links, not causal dependencies.
+    components in O(V + E) before output sorting. Dangling targets are ignored.
+    A component C is cyclic iff |C| > 1 or its sole vertex has a self-edge.
+    These components describe declared links, not causal dependencies.
     """
     graph = {node: tuple(target for target in targets if target in dependencies)
              for node, targets in dependencies.items()}
@@ -75,6 +76,7 @@ def cyclic_components(dependencies):
                 if target not in visited:
                     visited.add(target)
                     pending.append(target)
-        if len(component) > 1 or start in graph[start]:
+        is_cyclic = len(component) > 1 or start in graph[start]
+        if is_cyclic:
             components.append(tuple(sorted(component)))
     return tuple(sorted(components))
