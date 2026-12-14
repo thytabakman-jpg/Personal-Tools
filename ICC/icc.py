@@ -35,8 +35,10 @@ class State:
 
     @property
     def remaining(self):
-        """List obligations not discharged by an admitted evidence transition."""
-        return tuple(x for x in self.required if x not in dict(self.discharged))
+        """Required minus discharged obligations, in original required order."""
+        discharged_ids = dict(self.discharged).keys()
+        return tuple(obligation for obligation in self.required
+                     if obligation not in discharged_ids)
 
 
 @dataclass(frozen=True)
@@ -171,7 +173,10 @@ def _advance(state, delta, admit_obligation=None):
             or not all(_text(x) for x in (*proved.values(), *reopened.values(), *delta.findings))):
         raise ValueError("UNSUPPORTED_STATE_DELTA")
     # Preserve the governing goal; only additional goal-relative work is licensed.
-    # No new obligation can be discharged in the same transition.
+    # For required IDs R and discharged IDs D, the transition is
+    # R' = R union introduced; D' = (D minus reopened) union proved.
+    # Proofs are restricted to R minus D, so a new obligation cannot be
+    # discharged in the same transition.
     if introduced and (admit_obligation is None or any(
             admit_obligation(state, key, evidence) is not True
             for key, evidence in delta.introduced)):
@@ -179,9 +184,11 @@ def _advance(state, delta, admit_obligation=None):
     for obligation in reopened:
         del done[obligation]
     done.update(proved)
+    required_after = state.required + tuple(introduced)
+    discharged_after = tuple(sorted(done.items()))
     findings = tuple(sorted(set(state.findings) | set(delta.findings) | set(reopened.values())))
-    return State(state.goal, state.required + tuple(introduced),
-                 tuple(sorted(done.items())), findings,
+    return State(state.goal, required_after,
+                 discharged_after, findings,
                  state.introduced + delta.introduced)
 
 

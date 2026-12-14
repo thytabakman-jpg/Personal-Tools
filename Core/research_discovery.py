@@ -63,12 +63,21 @@ def run_research_discovery(*, basis, models, probes, observations=None, owner_cl
 
     def compare():
         result = report['probe_design']
-        needed = result['required_pair_distance']
+        required_distance = result['required_pair_distance']
         pairs = tuple((a,b) for a,b,_ in result['pair_distances'])
+
+        def hamming_distance(keys, a, b):
+            # Count the selected coordinates on which two models disagree.
+            return sum(1 for k in keys
+                       if probes[k]['observations'][a] != probes[k]['observations'][b])
+
         def vector(keys):
-            separates = all(sum(probes[k]['observations'][a] != probes[k]['observations'][b]
-                                for k in keys) >= needed for a,b in pairs)
-            return (int(separates), -sum(probes[k]['cost'] for k in keys), -len(keys))
+            separates = all(hamming_distance(keys, a, b) >= required_distance
+                            for a, b in pairs)
+            total_cost = sum(probes[k]['cost'] for k in keys)
+            probe_count = len(keys)
+            # Maximize discrimination, negative cost, and negative probe count.
+            return (int(separates), -total_cost, -probe_count)
         frame = raise_the_ceiling.ComparisonBasis(basis,basis,'probe-design',
                       'declared-models','finite-subsets','fault-budget')
         candidates = [{'id':str(i),'frame':frame,'objectives':vector(keys),

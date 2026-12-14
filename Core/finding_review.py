@@ -194,12 +194,16 @@ def assess_grounded_findings(session, reviews, inventories, artifacts, *,
         admitted[row.call_id] = row
     for call_id, receipt in receipts.items():
         primary = dispositions.get(call_id)
-        paths = {f.path for f in primary.findings} if primary else set()
-        independent = set(admitted[call_id].paths) if call_id in admitted else set()
-        for path in sorted(paths ^ independent, key=repr):
+        primary_paths = {f.path for f in primary.findings} if primary else set()
+        independent_paths = set(admitted[call_id].paths) if call_id in admitted else set()
+        # Agreement is the intersection; disagreement is the symmetric difference.
+        agreed_paths = primary_paths & independent_paths
+        disputed_paths = primary_paths ^ independent_paths
+        for path in sorted(disputed_paths, key=repr):
             disagreements.append((call_id, path))
+        # Every native diagnostic must be in both inventories. Preserve discovery order.
         for path in diagnostic_paths(receipt):
-            if path not in paths or path not in independent:
+            if path not in agreed_paths:
                 missing_candidates.append((call_id, path))
         if not primary:
             continue

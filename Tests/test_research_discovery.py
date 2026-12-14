@@ -23,6 +23,11 @@ class ResearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(r['reports']['candidate_gain']['status'],'GAIN')
         self.assertEqual(r['scientific_validity'],'OPEN')
         self.assertEqual(r['publication_authority'],'NOT_GRANTED')
+    def test_baseline_distance_at_threshold_and_below(self):
+        exact = self.run_case(baseline_probes=('y',))
+        below = self.run_case(baseline_probes=())
+        self.assertEqual(exact['reports']['candidate_gain']['baseline_vector'], (1, -1, -1))
+        self.assertEqual(below['reports']['candidate_gain']['baseline_vector'], (0, 0, 0))
     def test_missing_owners_remain_open(self):
         r=self.run_case(owner_claims=[])
         self.assertEqual(r['controller'].status,'OPEN')
