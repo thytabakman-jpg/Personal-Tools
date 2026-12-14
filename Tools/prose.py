@@ -50,9 +50,10 @@ def coverage(items):
             possible += weight
     if not total:
         return {'status': 'OPEN', 'coverage': None, 'loss': None, 'items': ()}
+    lower_coverage, upper_coverage = known / total, possible / total
     return {'status': 'OPEN' if known != possible else 'RESOLVED_RELATIVE',
-            'coverage': (known / total, possible / total),
-            'loss': (1 - possible / total, 1 - known / total), 'items': tuple(rows)}
+            'coverage': (lower_coverage, upper_coverage),
+            'loss': (1 - upper_coverage, 1 - lower_coverage), 'items': tuple(rows)}
 
 
 def compare(left, right, *, left_status, right_status, criteria):

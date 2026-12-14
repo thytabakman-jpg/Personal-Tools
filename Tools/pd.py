@@ -20,6 +20,7 @@ Unknown or absent semantic bindings remain OPEN.
 from __future__ import annotations
 from typing import Any, Callable, Mapping
 from copy import deepcopy
+from itertools import combinations
 
 def _callable(value:Any,name:str)->Callable:
     if not callable(value):
@@ -86,10 +87,10 @@ def _minimal_sensitive_sets(cases,classes,representation):
     # Therefore the minimal witnesses are the inclusion-minimal pair supports;
     # enumerating the entire coordinate powerset is unnecessary.
     supports=set()
-    for i,left in enumerate(cases):
-        for j in range(i+1,len(cases)):
-            if classes[i]!=classes[j]:
-                supports.add(tuple(k for k in range(width) if values[i][k]!=values[j][k]))
+    for i, j in combinations(range(len(cases)), 2):
+        if classes[i] != classes[j]:
+            difference_support = tuple(k for k in range(width) if values[i][k] != values[j][k])
+            supports.add(difference_support)
     sensitive=[]
     for support in sorted(supports,key=lambda x:(len(x),x)):
         if not any(set(prev).issubset(support) for prev in sensitive):

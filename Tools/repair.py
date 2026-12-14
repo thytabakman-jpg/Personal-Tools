@@ -52,7 +52,8 @@ def _edits(edits):
 
 
 def _apply_text_edits(original, edits):
-    before_cursor = after_cursor = 0
+    before_cursor = 0
+    cumulative_displacement = 0
     pieces, inverse = [], []
     for edit in edits:
         end = edit.start + len(edit.old)
@@ -63,10 +64,11 @@ def _apply_text_edits(original, edits):
         if inverse and edit.start <= before_cursor:
             raise ValueError("REPAIR_PATCH_SPANS_NOT_SEPARATED")
         unchanged = original[before_cursor:edit.start]
-        after_cursor += len(unchanged)
         pieces.extend((unchanged, edit.new))
-        inverse.append(TextEdit(after_cursor, edit.new, edit.old))
-        after_cursor += len(edit.new)
+        # The target coordinate equals the source coordinate plus all prior length changes.
+        target_start = edit.start + cumulative_displacement
+        inverse.append(TextEdit(target_start, edit.new, edit.old))
+        cumulative_displacement += len(edit.new) - len(edit.old)
         before_cursor = end
     pieces.append(original[before_cursor:])
     return "".join(pieces), tuple(inverse)
@@ -205,11 +207,11 @@ def compare_generators(original, candidates, contexts, checks, *, protections=()
         gains=[]; regressions=[]; unknown=[]; failed=[]
         for unit in contexts:
             for check in checks:
-                a,b=before[unit][check][0],after[unit][check][0]
-                if a=='FAIL' and b=='PASS': gains.append((unit,check))
-                if a=='PASS' and b=='FAIL': regressions.append((unit,check))
-                if a in ('OPEN','BLOCKED') or b in ('OPEN','BLOCKED'): unknown.append((unit,check))
-                if check in protected and b=='FAIL': failed.append((unit,check))
+                transition = (before[unit][check][0], after[unit][check][0])
+                if transition == ('FAIL', 'PASS'): gains.append((unit,check))
+                if transition == ('PASS', 'FAIL'): regressions.append((unit,check))
+                if not set(transition) <= {'PASS', 'FAIL'}: unknown.append((unit,check))
+                if check in protected and transition[1] == 'FAIL': failed.append((unit,check))
         status='REJECTED' if regressions or failed else 'OPEN' if unknown else 'VERIFIED_GAIN_IN_FRAME' if gains else 'NO_GAIN'
         results[name]={'status':status,'gains':gains,'regressions':regressions,'unknown':unknown,'protection_failures':failed,'checks':after}
     return {'baseline':before,'candidates':results,'scope':tuple(contexts)}
