@@ -6,7 +6,7 @@
 
 **Example:** A polynomial that agrees with every observed point can still have unknown behaviour outside the finite domain. A structurally complete declaration is not a mathematical proof.
 
-**Native starting points:** `Tools.show_me_the_math.show_me_the_math`, `Tools.show_me_the_math.discover_finite`, `Tools.show_me_the_math.infer_finite`, `Tools.show_me_the_math.minimax_query`.
+**Native starting points:** `Tools.show_me_the_math.show_me_the_math`, `Tools.show_me_the_math.discover_finite`, `Tools.show_me_the_math.infer_finite`, `Tools.show_me_the_math.minimax_query`, `Tools.show_me_the_math.refine_file` (source-file clarity).
 
 **Inputs:** An admitted formal package/environment or a finite candidate family, domain, observations and evaluator.
 
@@ -17,7 +17,7 @@
 **Related tools:** PD examines sensitive distinctions; Raise the Ceiling compares alternatives. These are optional routes, not required invocations.
 
 
-Version: 4.10 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.11 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -386,13 +386,15 @@ Computing all partitions directly for Q queries costs O(|Q||V|T) plus grouping; 
 5. Apply counterexample-guided elimination with a sound verifier or explicit OPEN disposition. Use a permitted discriminating observation when it provides useful information at acceptable cost. Compare verified alternatives against K, retaining observationally equivalent or incomparable candidates as appropriate. Iterate within the declared resource budget. Return EXHAUSTED only relative to a fully searched declared space.
 6. Project the selected verified mathematics and residual frontier at the requested level. Preserve provenance and the conditions for reentry.
 
-### 7.4 Optional iterative source refinement
+### 7.4 Iterative source refinement (file-target capability)
 
 When the target is executable source and the requested job is mathematical clarity, recover the load-bearing relationship behind the least transparent eligible portion. Compare the existing expression with a candidate representation on readability, understanding and organization. Do not privilege mathematical notation, compression, speed, abstraction or unification unless it actually improves the requested goal. Ordinary code can remain the clearer expression.
 
 Use the current accepted source as the next research basis. For each attempt retain the prior accepted source identity (SHA-256 of its UTF-8 text with surrogatepass), affected location, candidate source, mathematical relationship, clarity rationale, review and evidence. Admit a replacement only when the reviewer establishes clarity improvement and protected-behaviour preservation on the declared basis. Preserve failed or open evidence and continue exploring other portions within the declared attempt budget. Re-examine the source after acceptance rather than treating a previously generated list as a closed inventory. A bounded campaign with no further proposed change is OPEN, not a theorem that all mathematical clarity opportunities are exhausted.
 
-The native optional `refine_source` entry point coordinates these transitions over a source snapshot. Host callbacks identify opportunities, discover or reconstruct mathematics, implement candidates, and assess clarity and equivalence; the native loop neither discovers arbitrary mathematics unaided nor runs or publishes candidate programs. The returned accepted source may be applied by an authorized host after checking currentness and relevant integration tests. Architect can challenge the location, boundaries and necessity of the mechanism after a mathematical pass; it remains optional, not a runtime dependency or additional release gate. This same procedure applies to Show Me The Math itself.
+A request to run Show Me The Math on a source-code file selects this file-target capability by default unless the user explicitly requests explanation only or another projection. Discover the least transparent portions, recover the mathematics, and actually replace justified expressions when edits are authorized. Examine multiple opportunities per file; repeat against the latest accepted source, revisit interactions, and continue until meaningful opportunities are substantially exhausted or a declared resource boundary is reached. A host must report unresolved coverage rather than infer exhaustion from one improvement. Preserve functional behaviour, public interfaces, state, ordering, error semantics and numeric behaviour as applicable. For a multi-file campaign, Plan may establish the current file inventory, group dependencies and reassess after each phase; neither Plan nor Architect is a mandatory dependency of the file operation.
+
+The native `refine_file(path, propose, review, max_attempts=20)` entry point reads the exact UTF-8 source bytes, invokes `refine_source`, and returns the accepted source, original SHA-256 and currentness observation. The host may apply changes only on the authorized current basis, with relevant integration verification. A stale file requires reconciliation, not overwrite. The default budget is an attempt bound, not evidence of exhaustion. The native `refine_source` entry point coordinates these transitions over a source snapshot. Host callbacks identify opportunities, discover or reconstruct mathematics, implement candidates, and assess clarity and equivalence; the native loop neither discovers arbitrary mathematics unaided nor runs or publishes candidate programs. The returned accepted source may be applied by an authorized host after checking currentness and relevant integration tests. Architect can challenge the location, boundaries and necessity of the mechanism after a mathematical pass; it remains optional, not a runtime dependency or additional release gate. This same procedure applies to Show Me The Math itself.
 
 ## 8. Execution architecture
 

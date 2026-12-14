@@ -235,3 +235,40 @@ class SourceRefinementTests(unittest.TestCase):
             else:
                 with self.assertRaisesRegex(ValueError, 'candidate budget exceeded'):
                     sm.polynomial_candidates(width-1, coeffs, max_candidates=budget)
+
+
+class FileRefinementTests(unittest.TestCase):
+    def test_multiple_replacements_and_read_only_file_identity(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from hashlib import sha256
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'source.js'
+            original = b'a\r\nb\r\n'
+            p.write_bytes(original)
+            def propose(current, attempts):
+                if not attempts:
+                    return sm.SourceReplacement('a', current.replace('a', 'x'), 'x=a', 'direct')
+                if len(attempts) == 1:
+                    self.assertEqual(current, 'x\r\nb\r\n')
+                    return sm.SourceReplacement('b', current.replace('b', 'y'), 'y=b', 'direct')
+                return None
+            result = sm.refine_file(p, propose, lambda *_: sm.SourceReview('IMPROVED', 'PASS', 'witness'))
+            self.assertEqual(result['accepted_count'], 2)
+            self.assertEqual(result['source'], 'x\r\ny\r\n')
+            self.assertEqual(result['original_sha256'], sha256(original).hexdigest())
+            self.assertEqual(result['currentness'], 'CURRENT')
+            self.assertEqual(p.read_bytes(), original)
+
+    def test_stale_during_review_stays_visible(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'source.py'
+            p.write_text('original')
+            def propose(current, attempts):
+                p.write_text('external edit')
+                return None
+            result = sm.refine_file(p, propose, lambda *_: self.fail('no proposal'))
+            self.assertEqual(result['currentness'], 'STALE')
+            self.assertEqual(p.read_text(), 'external edit')

@@ -739,5 +739,27 @@ def refine_source(source, propose, review, *, max_attempts):
     }
 
 
+def refine_file(path, propose, review, *, max_attempts=20):
+    """Run the iterative mathematical-clarity capability on a UTF-8 source file.
+
+    The host selects the least transparent remaining portion of the latest
+    accepted source, derives a mathematical relationship, and tests its
+    replacement. Keep investigating distinct opportunities within this file;
+    a single accepted replacement is not a stopping condition. Return the
+    accepted source and its initial byte identity for authorized integration.
+    No writes occur here; the host must check the file's current identity.
+    """
+    from hashlib import sha256
+    from pathlib import Path
+
+    target = Path(path)
+    original = target.read_bytes()
+    source = original.decode('utf-8')
+    result = refine_source(source, propose, review, max_attempts=max_attempts)
+    return {**result, 'path': str(target),
+            'original_sha256': sha256(original).hexdigest(),
+            'currentness': 'CURRENT' if target.read_bytes() == original else 'STALE'}
+
+
 if __name__=="__main__":
     raise SystemExit(_self_test())
