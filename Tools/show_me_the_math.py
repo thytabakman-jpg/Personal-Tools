@@ -761,5 +761,250 @@ def refine_file(path, propose, review, *, max_attempts=20):
             'currentness': 'CURRENT' if target.read_bytes() == original else 'STALE'}
 
 
+# Systematic source refinement (additive host-assisted capability).
+import ast
+from hashlib import sha256
+from itertools import product
+from pathlib import Path
+from math import isfinite
+
+
+@dataclass(frozen=True)
+class MathOpportunity:
+    id: str
+    location: str
+    reason: str
+    symbols: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class MathIntegerAxis:
+    name: str
+    lower: int
+    upper: int
+
+
+@dataclass(frozen=True)
+class MathFiniteAxis:
+    """Explicit typed scalar cases, including noninteger boundary witnesses."""
+    name: str
+    values: tuple[int | float | str | bool | None, ...]
+
+
+@dataclass(frozen=True)
+class MathRelation:
+    equation: str
+    assumptions: tuple[str, ...]
+    axes: tuple[MathIntegerAxis | MathFiniteAxis, ...]
+    obligations: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class MathCandidate:
+    source: str
+    relation: MathRelation
+    rationale: str
+
+
+@dataclass(frozen=True)
+class MathReview:
+    # Relative to the complete current source: local, contextual, organization.
+    clarity: tuple[int, int, int]
+    preservation: str
+    evidence: str
+
+
+def _refinement_digest(source):
+    return sha256(source.encode('utf-8', errors='surrogatepass')).hexdigest()
+
+
+def _refinement_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def python_opportunities(source):
+    """Deterministic structural hints, not a completeness or clarity verdict."""
+    tree = ast.parse(source)
+    result = []
+    kinds = (ast.BinOp, ast.BoolOp, ast.Compare, ast.IfExp, ast.For,
+             ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+    for node in ast.walk(tree):
+        if isinstance(node, kinds):
+            location = f'{node.lineno}:{node.col_offset}-{node.end_lineno}:{node.end_col_offset}'
+            symbols = tuple(sorted({n.id for n in ast.walk(node) if isinstance(n, ast.Name)}))
+            result.append((sum(1 for _ in ast.walk(node)), MathOpportunity(
+                f'{type(node).__name__}:{location}', location, type(node).__name__, symbols)))
+    return tuple(o for _, o in sorted(result, key=lambda row: (-row[0], row[1].id)))
+
+
+def related_opportunities(opportunity, inventory):
+    """Conservative symbol-overlap hints; no claim of semantic dependencies."""
+    names = set(opportunity.symbols)
+    return tuple(o.id for o in inventory if o.id != opportunity.id and names.intersection(o.symbols))
+
+
+def boundary_probes(relation, *, limit=256):
+    """Integer boundary probes and explicit finite scalar cases; never silently truncate."""
+    if (not isinstance(relation, MathRelation) or not _refinement_text(relation.equation)
+            or not isinstance(relation.assumptions, tuple)
+            or not all(_refinement_text(a) for a in relation.assumptions)
+            or not isinstance(relation.obligations, tuple) or not relation.obligations
+            or not all(_refinement_text(o) for o in relation.obligations)
+            or not isinstance(relation.axes, tuple) or not relation.axes
+            or type(limit) is not int or limit < 1):
+        raise ValueError('INVALID_RELATION_OR_PROBE_LIMIT')
+    names, values = [], []
+    count = 1
+    for axis in relation.axes:
+        if not isinstance(axis, (MathIntegerAxis, MathFiniteAxis)) or not _refinement_text(axis.name) or axis.name in names:
+            raise ValueError('INVALID_PROBE_AXIS')
+        if isinstance(axis, MathIntegerAxis):
+            if type(axis.lower) is not int or type(axis.upper) is not int or axis.lower > axis.upper:
+                raise ValueError('INVALID_INTEGER_AXIS')
+            lo, hi = axis.lower, axis.upper
+            points = tuple(sorted({x for x in (lo, lo+1, -1, 0, 1, (lo+hi)//2, hi-1, hi) if lo <= x <= hi}))
+        else:
+            points = axis.values
+            if (not isinstance(points, tuple) or not points or
+                    any(type(v) not in (int, float, str, bool, type(None)) or
+                        (type(v) is float and not isfinite(v)) for v in points)):
+                raise ValueError('INVALID_FINITE_AXIS')
+            # Preserve type distinctions and signed zero.
+            if len({(type(v), repr(v)) for v in points}) != len(points):
+                raise ValueError('DUPLICATE_FINITE_CASE')
+        count *= len(points)
+        if count > limit:
+            return None
+        names.append(axis.name)
+        values.append(points)
+    return tuple(dict(zip(names, row)) for row in product(*values))
+
+
+def refine_source_systematic(source, propose, review, compare, *, detect=python_opportunities,
+                  max_candidates=100, max_probes=256):
+    """Reinventory accepted revisions, compare alternatives, retain open coverage.
+
+    detect(source) supplies ordered MathOpportunity records. propose(source, opportunity)
+    supplies a finite iterable of MathCandidate alternatives. review(source, candidate)
+    returns MathReview on the whole source. compare(source, candidate, probe) returns
+    True/False/None for protected observations on the declared input; it is a
+    trusted host adapter, not a proof. All callbacks must be bounded and reliable.
+    No source writes occur. A finite detector is never global exhaustion evidence.
+    """
+    if (not isinstance(source, str) or not all(callable(x) for x in (detect, propose, review, compare))
+            or type(max_candidates) is not int or max_candidates < 0
+            or type(max_probes) is not int or max_probes < 1):
+        raise ValueError('INVALID_REFINEMENT_INPUT')
+    current = source
+    seen = {_refinement_digest(current)}
+    attempts, revisions = [], []
+    remaining = max_candidates
+    while True:
+        basis = _refinement_digest(current)
+        inventory = tuple(detect(current))
+        if (any(not isinstance(o, MathOpportunity) or not all(_refinement_text(v) for v in (o.id, o.location, o.reason))
+                or not isinstance(o.symbols, tuple) or not all(_refinement_text(s) for s in o.symbols) for o in inventory)
+                or len({o.id for o in inventory}) != len(inventory)):
+            raise ValueError('INVALID_OPPORTUNITY_INVENTORY')
+        coverage = {o.id: 'UNREVIEWED' for o in inventory}
+        changed = False
+        tried = {}
+        for opportunity in inventory:
+            if remaining == 0:
+                break
+            eligible = []
+            start = len(attempts)
+            complete = True
+            for candidate in propose(current, opportunity):
+                if remaining == 0:
+                    complete = False
+                    break
+                remaining -= 1
+                if not isinstance(candidate, MathCandidate) or not isinstance(candidate.source, str) or not _refinement_text(candidate.rationale):
+                    raise ValueError('INVALID_CANDIDATE')
+                target = _refinement_digest(candidate.source)
+                row = {'basis': basis, 'opportunity': opportunity.id, 'target': target,
+                       'candidate': candidate, 'status': 'OPEN', 'review': None, 'probes': 0, 'observations': []}
+                attempts.append(row)
+                if target in seen:
+                    row['status'] = 'REPEATED_SOURCE'
+                    continue
+                probes = boundary_probes(candidate.relation, limit=max_probes)
+                # repr preserves finite-axis type and signed-zero distinctions.
+                key = (target, repr(candidate.relation))
+                if key in tried:
+                    row.update(status='REPEATED_ATTEMPT', prior_status=tried[key]['status'])
+                    continue
+                tried[key] = row
+                if detect is python_opportunities:
+                    try:
+                        ast.parse(candidate.source)
+                    except SyntaxError:
+                        row['status'] = 'INVALID_PYTHON_SYNTAX'
+                        continue
+                if probes is None:
+                    row['status'] = 'PROBE_BUDGET_OPEN'
+                    continue
+                verdict = review(current, candidate)
+                if (not isinstance(verdict, MathReview) or not isinstance(verdict.clarity, tuple)
+                        or len(verdict.clarity) != 3 or any(type(x) is not int or x not in (-1, 0, 1) for x in verdict.clarity)
+                        or verdict.preservation not in ('PASS', 'FAIL', 'OPEN') or not _refinement_text(verdict.evidence)):
+                    raise ValueError('INVALID_REVIEW')
+                row['review'] = verdict
+                if verdict.preservation == 'FAIL' or min(verdict.clarity) < 0 or max(verdict.clarity) == 0:
+                    row['status'] = 'REJECTED'
+                    continue
+                open_probe = False
+                for probe in probes:
+                    match = compare(current, candidate, dict(probe))
+                    row['probes'] += 1
+                    row['observations'].append((probe, match))
+                    if match is False:
+                        row.update(status='COUNTEREXAMPLE', counterexample=probe)
+                        break
+                    if match is None:
+                        open_probe = True
+                    elif match is not True:
+                        raise ValueError('INVALID_COMPARISON_VERDICT')
+                else:
+                    if not open_probe and verdict.preservation == 'PASS':
+                        row['status'] = 'ELIGIBLE'
+                        eligible.append(row)
+            states = {r.get('prior_status', r['status']) for r in attempts[start:]}
+            coverage[opportunity.id] = ('BUDGET_OPEN' if not complete else
+                                        'NO_CANDIDATE_OPEN' if not states else
+                                        'EVIDENCE_OPEN' if states & {'OPEN', 'PROBE_BUDGET_OPEN'} else
+                                        'CANDIDATES_REVIEWED_RELATIVE')
+            if eligible:
+                # Pareto comparison on relative whole-source review coordinates.
+                def dominates(a, b):
+                    x, y = a['review'].clarity, b['review'].clarity
+                    return x != y and all(i >= j for i, j in zip(x, y))
+                frontier = [a for a in eligible if not any(dominates(b, a) for b in eligible)]
+                chosen = frontier[0]  # Stable tie policy; all alternatives retained.
+                chosen['status'] = 'ACCEPTED'
+                current = chosen['candidate'].source
+                seen.add(chosen['target'])
+                revisions.append({'basis': basis, 'target': chosen['target'], 'opportunity': opportunity.id,
+                                  'frontier': tuple(a['target'] for a in frontier),
+                                  'related': related_opportunities(opportunity, inventory), 'coverage': coverage.copy()})
+                changed = True
+                break  # Every prior review is stale, including unrelated hints.
+        if not changed:
+            return {'status': 'OPEN', 'reason': 'CANDIDATE_BUDGET' if remaining == 0 else 'DETECTOR_PASS_ENDED',
+                    'source': current, 'basis': basis, 'attempts': tuple(attempts), 'revisions': tuple(revisions),
+                    'coverage': coverage, 'remaining_candidates': remaining,
+                    'verification_scope': 'HOST_REVIEW_AND_FINITE_PROBES'}
+
+
+def refine_file_systematic(path, propose, review, compare, **options):
+    """Return a candidate and currentness witness without writing the file."""
+    target = Path(path)
+    original = target.read_bytes()
+    result = refine_source_systematic(original.decode('utf-8'), propose, review, compare, **options)
+    return {**result, 'path': str(target), 'original_sha256': sha256(original).hexdigest(),
+            'currentness': 'CURRENT' if target.read_bytes() == original else 'STALE'}
+
+
 if __name__=="__main__":
     raise SystemExit(_self_test())
