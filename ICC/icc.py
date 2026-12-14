@@ -583,7 +583,10 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
             cached_revision, cached_result = revision, result
             observations.append(result)
         missing = tuple(k for k in required if result['states'][k] != ('PASS',))
-        reopened = tuple((k, 'Outcome witness not established') for k in missing if k in dict(state.discharged))
+        # Reopen only previously discharged obligations whose current witness fails.
+        reopening_ids = set(missing) & dict(state.discharged).keys()
+        reopened = tuple((k, 'Outcome witness not established')
+                         for k in missing if k in reopening_ids)
         if finding_policy == 'audit' and final_candidate and result['status'] == 'PASS_RELATIVE':
             packet = session.delivery_packet()
             packet['session_id'] = session.metrics.run_id
@@ -640,11 +643,19 @@ def selection_profile(result):
         admitted = {by_name[a.name] for a in round_.admitted if a.name in by_name}
         selected = {by_name[round_.selected]} if round_.selected in by_name else set()
         absent = registered - examined
-        sets = (registered, examined, admitted, selected,
-                absent if round_.exhaustive else set(), absent if not round_.exhaustive else set())
+        # The same absent set has different meanings depending on stream coverage.
+        # Count one indicator per family per round, never one per alias.
+        exposure_sets = {
+            'registered': registered,
+            'examined': examined,
+            'admitted': admitted,
+            'selected': selected,
+            'omitted_from_exhausted_stream': absent if round_.exhaustive else set(),
+            'not_examined_in_lazy_stream': absent if not round_.exhaustive else set(),
+        }
         for family in registered:
             row = profile.setdefault(family, dict.fromkeys(fields, 0))
-            for field, members in zip(fields, sets):
+            for field, members in exposure_sets.items():
                 row[field] += family in members
     return {"rounds": len(result.selection_rounds), "families": dict(sorted(profile.items())),
             "limitation": "Descriptive per-round counts only. Registration, examination, admission and choice do not establish task fit, marginal value or unjustified bias."}

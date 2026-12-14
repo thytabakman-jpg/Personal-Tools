@@ -278,8 +278,12 @@ def opportunity_census(owner, needs, available, *, used_families=(), additional=
         row = rows[hint.family.strip().casefold()]
         row['matching_hints'].append(hint)
         row['status'] = 'MATCHING_HINT'
+    # Ordered requested needs minus the needs covered by matching hints.
+    matched_needs = {hint.need for hint in hints}
+    unmatched_needs = tuple(need for need in dict.fromkeys(needs)
+                            if need not in matched_needs)
     return {'needs': needs, 'families': rows,
-            'unmatched_needs': tuple(n for n in dict.fromkeys(needs) if not any(h.need == n for h in hints)),
+            'unmatched_needs': unmatched_needs,
             'limitation': 'Registered inventory and matching labels only; semantic fitness remains OPEN.'}
 
 
