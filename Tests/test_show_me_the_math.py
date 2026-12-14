@@ -204,6 +204,9 @@ class SourceRefinementTests(unittest.TestCase):
                           result['reason']), ('d', 2, 'OPEN', 'NO_FURTHER_PROPOSAL'))
         self.assertEqual([a.accepted for a in result['attempts']], [True, False, True, False])
         self.assertEqual(result['attempts'][1].review.evidence, 'counterexample')
+        from hashlib import sha256
+        self.assertEqual([a.basis_sha256 for a in result['attempts']],
+                         [sha256(s.encode()).hexdigest() for s in ('a', 'b', 'b', 'd')])
 
     def test_budget_unchanged_source_and_invalid_review(self):
         def propose(current, attempts):

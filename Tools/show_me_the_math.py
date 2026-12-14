@@ -3,13 +3,13 @@
 # 1. Module identity: Module docstring
 # 2. Imports and dependencies: Imports at module start
 # 3. Constants and configuration: Kind/obligation constants, surface constants and self-package configuration
-# 4. Types and data structures: Assessment, DiscoveryResult, package/environment mappings
+# 4. Types and data structures: Assessment, DiscoveryResult, SourceReplacement/Review/Attempt, package/environment mappings
 # 5. Input admission and normalization: _integers, _candidates, _predict and structural admission checks
-# 6. Mathematical primitives: _deps, load_bearing_closure, evaluate_polynomial
+# 6. Mathematical primitives: load_bearing_closure, evaluate_polynomial
 # 7. Derived operations and algorithms: Structural diagnostics, polynomial_candidates, minimax_query, discover_finite
-# 8. Execution and orchestration: discover_finite, discover_polynomial, structural assessment; self-test path
+# 8. Execution and orchestration: discover_finite, discover_polynomial, refine_source, structural assessment; self-test path
 # 9. Result construction and validation: Assessment/DiscoveryResult, assess, surface projections and output statuses
-# 10. Public interfaces: show_me_the_math, assess, discover_finite, discover_polynomial, minimax_query and public helpers
+# 10. Public interfaces: show_me_the_math, assess, discover_finite, discover_polynomial, infer_finite, minimax_query, assess_render_trace, refine_source
 
 """Bounded mathematical discovery and predecessor structural diagnostics.
 
@@ -629,7 +629,13 @@ def assess_render_trace(*, basis, expected, observations, upper_bounds):
     for frame in ids:
         row=observations.get(frame,{})
         values=row.get('metrics',{}) if row.get('basis')==basis else {}
-        rows[frame]={k: 'OPEN' if k not in values or not number(values[k]) else 'PASS' if values[k]<=v else 'FAIL' for k,v in upper_bounds.items()}
+        measurements = {}
+        for metric, bound in upper_bounds.items():
+            if metric not in values or not number(values[metric]):
+                measurements[metric] = 'OPEN'
+            else:
+                measurements[metric] = 'PASS' if values[metric] <= bound else 'FAIL'
+        rows[frame] = measurements
     states={x for row in rows.values() for x in row.values()}
     return {'basis':basis,'status':'FAIL' if 'FAIL' in states else 'OPEN' if 'OPEN' in states else 'PASS_RELATIVE','frames':rows,'scope':len(ids)}
 
@@ -652,6 +658,7 @@ class SourceReview:
 
 @dataclass(frozen=True)
 class SourceAttempt:
+    basis_sha256: str
     replacement: SourceReplacement
     review: SourceReview
     accepted: bool
@@ -676,6 +683,8 @@ def refine_source(source, propose, review, *, max_attempts):
     def nonempty_text(value):
         return isinstance(value, str) and bool(value.strip())
 
+    from hashlib import sha256
+
     current = source
     attempts = []
     for _ in range(max_attempts):
@@ -698,7 +707,8 @@ def refine_source(source, propose, review, *, max_attempts):
                     or not nonempty_text(assessment.evidence)):
                 raise ValueError('SOURCE_REVIEW_INVALID')
         accepted = assessment.clarity == 'IMPROVED' and assessment.preservation == 'PASS'
-        attempts.append(SourceAttempt(replacement, assessment, accepted))
+        basis_sha256 = sha256(current.encode("utf-8", errors="surrogatepass")).hexdigest()
+        attempts.append(SourceAttempt(basis_sha256, replacement, assessment, accepted))
         if accepted:
             current = replacement.source
     else:
