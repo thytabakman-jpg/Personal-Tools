@@ -1209,14 +1209,16 @@ def _analyze_missing_information(admission):
                 candidate_ids, tuple(sorted(sensitive)),
                 lambda candidate, query: codes[answer_maps[questions[query].id].get(cases[candidate[0]].id, 'UNKNOWN')])
         scored = []
+        # The guard above establishes a nonempty hypothesis population.
+        population = len(cases)
         for index, question in enumerate(questions):
             buckets = Counter(codes[answer_maps[question.id].get(case.id, 'UNKNOWN')] for case in cases)
-            worst = max(buckets.values(), default=len(cases))
-            known = len(cases) - buckets.get(2, 0)
-            split = Fraction(len(cases) - worst, len(cases)) if cases else Fraction(0)
-            coverage = Fraction(known, len(cases)) if cases else Fraction(0)
+            worst = max(buckets.values(), default=population)
+            known = population - buckets.get(2, 0)
+            split = Fraction(population - worst, population)
+            coverage = Fraction(known, population)
             effect_count = len({case.effect for case in cases})
-            effect_impact = Fraction(max(0, effect_count - 1), max(1, len(cases) - 1))
+            effect_impact = Fraction(max(0, effect_count - 1), max(1, population - 1))
             is_sensitive = index in sensitive
             benefits = (Fraction(int(is_sensitive), 1), split, coverage, effect_impact)
             burdens = (Fraction(str(question.burden)), Fraction(0))

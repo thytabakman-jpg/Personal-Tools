@@ -993,10 +993,10 @@ def validate_work_graph(packages):
             raise ValueError("WORK_PACKAGE_INVALID")
     missing = tuple((row.package_id, dep) for row in rows for dep in row.dependencies if dep not in by_id)
     graph = {row.package_id: tuple(dep for dep in row.dependencies if dep in by_id) for row in rows}
-    indegree = {item: 0 for item in ids}
+    # In-degree is the cardinality of each admitted predecessor set.
+    indegree = {item: len(deps) for item, deps in graph.items()}
     outgoing = {item: [] for item in ids}
     for item, deps in graph.items():
-        indegree[item] = len(deps)
         for dep in deps:
             outgoing[dep].append(item)
     from collections import deque

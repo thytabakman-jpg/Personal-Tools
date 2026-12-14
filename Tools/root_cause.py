@@ -298,10 +298,10 @@ def audit_mechanism_sets(*, basis, mechanisms, configurations):
     for active in failing:
         smaller_failures = tuple(tuple(sorted(k)) for k in failing if k < active)
         known_passes = sum(k < active for k in passing)
-        expected = (1 << len(active)) - 1
-        state = ('NOT_MINIMAL' if smaller_failures else 'MINIMAL_IN_TABLE' if known_passes == expected else 'OPEN')
+        proper_subset_count = 2 ** len(active) - 1
+        state = ('NOT_MINIMAL' if smaller_failures else 'MINIMAL_IN_TABLE' if known_passes == proper_subset_count else 'OPEN')
         minimal.append({'active':tuple(sorted(active)), 'status':state, 'smaller_failures':smaller_failures,
-                        'known_nonfailing_subsets':known_passes,'proper_subsets':expected})
+                        'known_nonfailing_subsets':known_passes,'proper_subsets':proper_subset_count})
     return {'basis':basis,'failing_sets':tuple(minimal),'conflicts':tuple(tuple(sorted(k)) for k in conflicts),
-            'excluded':tuple(excluded),'status':'CONFLICT' if conflicts else 'CLASSIFIED_RELATIVE' if len(states)==1<<len(ids) else 'OPEN',
+            'excluded':tuple(excluded),'status':'CONFLICT' if conflicts else 'CLASSIFIED_RELATIVE' if len(states)==2 ** len(ids) else 'OPEN',
             'causal_assurance':'OPEN'}

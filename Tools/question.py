@@ -28,15 +28,17 @@ def select(candidates):
         if c.blocked or not isinstance(c.evidence,(tuple,list)) or not c.evidence or not all(isinstance(e,str) and e.strip() for e in c.evidence):
             pending.append(c.id)
         else:
-            ready.append((c.id,b,tuple(-x for x in k),sum(b)/(1+sum(k))))
+            total_benefit, total_burden = sum(b), sum(k)
+            worth = total_benefit / (1 + total_burden)
+            ready.append((c.id, b, tuple(-x for x in k), worth))
     def dominates(a,b):
         x,y=a[1]+a[2],b[1]+b[2]
         return all(i>=j for i,j in zip(x,y)) and x!=y
     frontier=[x for x in ready if not any(dominates(y,x) for y in ready)]
-    best=max((x[3] for x in frontier),default=None)
-    selected=tuple(x[0] for x in frontier if x[3]==best)
+    best_worth = max((x[3] for x in frontier), default=None)
+    selected = tuple(x[0] for x in frontier if x[3] == best_worth)
     return {'status':'OPEN' if not selected else 'TIE' if len(selected)>1 else 'SELECTED_RELATIVE',
-            'selected':selected,'frontier':tuple(x[0] for x in frontier),'pending':tuple(pending),'worth':best}
+            'selected':selected,'frontier':tuple(x[0] for x in frontier),'pending':tuple(pending),'worth':best_worth}
 
 
 DECISION_COORDINATES = ('policy', 'admissibility', 'representation', 'reachable_work', 'completion', 'protected_result')

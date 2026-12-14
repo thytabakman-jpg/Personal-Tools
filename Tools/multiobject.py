@@ -930,7 +930,8 @@ def analyze_adaptive_projection_rank(domains, allowed, *, max_universe=100_000,
             masks = set()
             for good in rows:
                 charge(n)
-                masks.add(sum(1 << i for i in range(n) if row[i] != good[i]))
+                mismatch_coordinates = (i for i in range(n) if row[i] != good[i])
+                masks.add(sum(1 << i for i in mismatch_coordinates))
             ordered = tuple(sorted(masks, key=lambda m: (m.bit_count(), m)))
             # Ask only whether this row needs more than the largest already
             # proved order. Failed decisions are rigorous lower witnesses.
@@ -1011,9 +1012,12 @@ class FiniteRelationProvider:
                                'pair-ledger-or-join-budget:'+self.digest)
         projections = [(tuple(self.ids.index(x) for x in r.support),
                         {tuple(a) for a in json.loads(r.findings[0].grounds[0])}) for r in pair_routes]
-        count = sum(all(tuple(row[i] for i in scope) in allowed for scope, allowed in projections)
-                    for row in product(*self.domains))
-        f = self._finding('FINITE:PAIR_JOIN', self.ids, 'PAIR_PROJECTION_JOIN', (str(count),))
+        # Natural join: each tuple satisfies every declared pair projection.
+        def in_pair_join(row):
+            return all(tuple(row[i] for i in scope) in allowed
+                       for scope, allowed in projections)
+        join_cardinality = sum(in_pair_join(row) for row in product(*self.domains))
+        f = self._finding('FINITE:PAIR_JOIN', self.ids, 'PAIR_PROJECTION_JOIN', (str(join_cardinality),))
         return RouteResult('FINITE:SYNTHESIS', 'PAIR_SYNTHESIS', self.ids, (f,),
                            isolation_receipt='pair-ledger-natural-join:'+self.digest)
 
