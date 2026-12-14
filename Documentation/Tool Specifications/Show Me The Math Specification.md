@@ -17,7 +17,7 @@
 **Related tools:** PD examines sensitive distinctions; Raise the Ceiling compares alternatives. These are optional routes, not required invocations.
 
 
-Version: 4.9 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.10 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -551,6 +551,25 @@ Disposition: finite conjunction discrimination, finite graph reachability and bo
 ### Native declaration-validation refinement
 
 The reachable dependency graph now validates roots and dependency sequences as finite lists or tuples of nonblank strings, and reachable definition rows as mappings with explicit dependency sequences. Malformed declarations produce structural failure and explicit definition errors; direct closure rejects them. Empty roots remain admissible as declarations, not proof of complete coverage. Cycles terminate under finite reachability but require separate semantic justification. The structural indicator incorporates these errors, while full certification remains OPEN. The updated native module passed the integrated 62-test suite; all 4,096 three-node graph/root combinations agreed with an independent reachability oracle.
+
+### Ten-cycle native self-refinement receipt
+
+Starting from commit `9916beaf025eb334983df8bd3aa49a0d41245857`, the native `refine_source` entry point ran ten host-reviewed attempts over the latest accepted source with a budget of ten. Seven accepted, three rejected for lack of clarity gain. Each accepted attempt passed the existing dedicated suite and bounded before/after comparisons of outputs and exceptions.
+
+| Cycle | Mathematical object | Disposition | Comparisons |
+|---|---|---|---:|
+| 1 | Graph fixed point: mark reached vertices at frontier admission | Accepted | 4101 |
+| 2 | Witness-qualified obligation discharge | Accepted | 140 |
+| 3 | Initial evidence domain inclusion | Accepted | 2000 |
+| 4 | First counterexample in ordered domain | Accepted | 2000 |
+| 5 | Lexicographic support cardinality and L1 norm | Accepted | 100 |
+| 6 | Expected and observed frame set inclusion | Accepted | 576 |
+| 7 | Aggregate evidence precedence | Accepted | 576 |
+| 8 | Horner recurrence versus direct polynomial sum | Retained existing | 0 |
+| 9 | Relative uniqueness predicate | Retained existing | 0 |
+| 10 | Source acceptance conjunction | Retained existing | 0 |
+
+Total: 9493 bounded comparisons. Final scoped suite: 53 tests passed; standalone self-assessment exited successfully. Tested source blob: `30659a9f08e266cd095852e17b3a03d219adbf7d`. The host's clarity judgments are not mathematical proofs; the campaign ends OPEN at its attempt budget. The graph change preserves reachable symbols and declaration diagnostics for ordinary declared graphs; traversal order is internal and not promised for side-effectful mappings. No unrestricted equivalence or search-completeness claim follows.
 
 ## 12. Limitations, alternatives and open questions
 <a id="12-alternatives-and-open-questions"></a>

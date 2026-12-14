@@ -116,12 +116,10 @@ def _declared_graph(package):
     if not isinstance(definitions, Mapping):
         errors.add("DEFINITIONS_INVALID")
         definitions = {}
-    seen, frontier = set(), list(roots)
+    reached = set(roots)
+    frontier = list(dict.fromkeys(roots))
     while frontier:
         symbol = frontier.pop()
-        if symbol in seen:
-            continue
-        seen.add(symbol)
         if symbol not in definitions:
             continue
         row = definitions[symbol]
@@ -132,8 +130,11 @@ def _declared_graph(package):
         if not _symbol_sequence(deps):
             errors.add("DEPENDENCIES_INVALID:" + symbol)
             continue
-        frontier.extend(deps)
-    return tuple(sorted(seen)), tuple(sorted(errors))
+        for dependency in deps:
+            if dependency not in reached:
+                reached.add(dependency)
+                frontier.append(dependency)
+    return tuple(sorted(reached)), tuple(sorted(errors))
 
 
 def load_bearing_closure(package:Mapping[str,Any])->tuple[str,...]:
@@ -165,13 +166,14 @@ def _obligation_closed(package:Mapping[str,Any])->tuple[str,...]:
         if not isinstance(row,Mapping):
             open_items.append(name)
             continue
-        status=row.get("status")
-        if status==SATISFIED:
+        status = row.get("status")
+        if status == SATISFIED:
             continue
-        witness=row.get("witness")
-        if status==NOT_APPLICABLE and isinstance(witness,str) and witness.strip():
-            continue
-        open_items.append(name)
+        witness = row.get("witness")
+        discharged = (status == NOT_APPLICABLE
+                      and isinstance(witness, str) and bool(witness.strip()))
+        if not discharged:
+            open_items.append(name)
     return tuple(open_items)
 
 
@@ -444,7 +446,7 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
            for x, y in observations.items()):
         raise ValueError('observations must be exact integers within the domain')
     initial = _integers(initial_contexts, 'initial_contexts')
-    if any(x not in observations for x in initial):
+    if not set(initial) <= observations.keys():
         raise ValueError('initial contexts require observations')
     if max_proposals is not None and (type(max_proposals) is not int or max_proposals < 0):
         raise ValueError('max_proposals must be a nonnegative integer or None')
@@ -472,22 +474,22 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
             return result('OPEN', 'PROPOSAL_BUDGET_EXHAUSTED')
         p = space[0]
         proposals += 1
-        for x in points:
-            if _predict(evaluate, p, x) != observations[x]:
-                y = observations[x]
-                used[x] = y
-                counterexamples.append((x, y))
-                smaller = filter_space(space, {x: y})
-                if p in smaller:
-                    raise ValueError('inconsistent evaluator: counterexample did not reject candidate')
-                space = smaller
-                break
-        else:
+        mismatch = next((x for x in points
+                         if _predict(evaluate, p, x) != observations[x]), None)
+        if mismatch is None:
             used.update((x, observations[x]) for x in points)
             space = filter_space(space, used)
             if p not in space:
                 raise ValueError('inconsistent evaluator: verified candidate no longer agrees')
             return result('VERIFIED', 'EXHAUSTIVE_FINITE_DOMAIN_AGREEMENT', p)
+
+        y = observations[mismatch]
+        used[mismatch] = y
+        counterexamples.append((mismatch, y))
+        smaller = filter_space(space, {mismatch: y})
+        if p in smaller:
+            raise ValueError('inconsistent evaluator: counterexample did not reject candidate')
+        space = smaller
     return result('EXHAUSTED', 'NO_CONSISTENT_CANDIDATE')
 
 
@@ -577,8 +579,12 @@ def polynomial_candidates(max_degree, coefficients, *, max_candidates=100_000):
     slots = width * count
     if count > max_candidates or slots > 16 * max_candidates:
         raise ValueError('candidate budget exceeded')
-    return tuple(sorted(product(coeffs, repeat=width),
-                        key=lambda p: (sum(c != 0 for c in p), sum(map(abs, p)), p)))
+    def rank(p):
+        support_size = sum(c != 0 for c in p)
+        l1_norm = sum(map(abs, p))
+        return support_size, l1_norm, p
+
+    return tuple(sorted(product(coeffs, repeat=width), key=rank))
 
 
 def discover_polynomial(observations, domain, *, max_degree, coefficients,
@@ -620,7 +626,11 @@ def assess_render_trace(*, basis, expected, observations, upper_bounds):
     """
     from math import isfinite
     ids=tuple(expected)
-    if not isinstance(basis,str) or not basis.strip() or not ids or len(set(ids))!=len(ids) or set(observations)-set(ids) or not upper_bounds:
+    if not isinstance(basis, str) or not basis.strip() or not ids:
+        raise ValueError('INVALID_TRACE_SCOPE')
+    expected_frames = set(ids)
+    if (len(expected_frames) != len(ids)
+            or not set(observations) <= expected_frames or not upper_bounds):
         raise ValueError('INVALID_TRACE_SCOPE')
     def number(x): return type(x) in (int,float) and isfinite(x)
     if any(not number(v) for v in upper_bounds.values()):
@@ -636,8 +646,14 @@ def assess_render_trace(*, basis, expected, observations, upper_bounds):
             else:
                 measurements[metric] = 'PASS' if values[metric] <= bound else 'FAIL'
         rows[frame] = measurements
-    states={x for row in rows.values() for x in row.values()}
-    return {'basis':basis,'status':'FAIL' if 'FAIL' in states else 'OPEN' if 'OPEN' in states else 'PASS_RELATIVE','frames':rows,'scope':len(ids)}
+    states = {state for row in rows.values() for state in row.values()}
+    if 'FAIL' in states:
+        status = 'FAIL'
+    elif 'OPEN' in states:
+        status = 'OPEN'
+    else:
+        status = 'PASS_RELATIVE'
+    return {'basis': basis, 'status': status, 'frames': rows, 'scope': len(ids)}
 
 
 # Optional host-assisted source refinement. No repository or tool dependency.
