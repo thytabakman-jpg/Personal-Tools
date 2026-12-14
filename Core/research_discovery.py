@@ -51,11 +51,16 @@ def run_research_discovery(*, basis, models, probes, observations=None, owner_cl
         keys = tuple(sorted(probes))
         if len(keys) < 2:
             return {'status':'NOT_APPLICABLE', 'reason':'At least three coordinates are needed for a higher-order relation.'}
+        # Each model contributes one point to the relation. The first
+        # coordinate is the target; the remaining coordinates are probe readings.
+        coordinates = ('target',) + keys
         rows = tuple((models[m],)+tuple(probes[k]['observations'][m] for k in keys) for m in sorted(models))
-        domains = tuple(tuple(sorted({row[i] for row in rows})) for i in range(len(keys)+1))
+        # The domain of coordinate i is the projection of this relation onto i.
+        domains = tuple(tuple(sorted({row[i] for row in rows}))
+                        for i, _ in enumerate(coordinates))
         result = asdict(multiobject.analyze_adaptive_projection_rank(
             domains, rows, max_universe=max_universe, max_work=max_work))
-        result['coordinates'] = ('target',)+keys
+        result['coordinates'] = coordinates
         return result
 
     def ownership():

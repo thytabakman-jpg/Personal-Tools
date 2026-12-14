@@ -242,11 +242,12 @@ def opportunities(owner, needs, available, *, used_families=(), additional=()):
         raise ValueError('INVALID_OPPORTUNITY')
     need_rank = {need: i for i, need in enumerate(needs)}
     owner_family = owner.strip().casefold()
+    # A support hint must match a requested need and belong to the exposed
+    # family set minus the owner's own family. Preserve first occurrence order.
+    eligible_families = exposed - {owner_family}
     eligible = tuple(dict.fromkeys(
         h for h in hints
-        if h.need in need_rank
-        and h.family.strip().casefold() in exposed
-        and h.family.strip().casefold() != owner_family
+        if h.need in need_rank and h.family.strip().casefold() in eligible_families
     ))
 
     def priority(hint):

@@ -278,12 +278,14 @@ def verify_outcomes(admission, artifacts, witnesses, *, producer):
                 or w.artifact_basis != artifact_basis or w.status not in {'PASS', 'FAIL', 'OPEN'} or not w.spans or not all(valid_span(s, inventory) for s in w.spans)):
             invalid.append(w); continue
         states[w.obligation].add(w.status)
-    # Nonempty evidence and obligations prevent vacuous success. Each required
-    # obligation must have exactly the singleton witness-state set {PASS}.
+    # P = {o in R : witness_states(o) = {PASS}}. Closure requires P = R,
+    # not merely a PASS somewhere, and R must be nonempty.
+    passed_obligations = {obligation for obligation, witness_states in states.items()
+                          if witness_states == {'PASS'}}
     passed = (admission['status'] == 'READY_RELATIVE'
               and bool(artifacts)
               and bool(required)
               and not invalid
-              and all(witness_states == {'PASS'} for witness_states in states.values()))
+              and passed_obligations == required)
     return {'status': 'PASS_RELATIVE' if passed else 'OPEN', 'basis': admission['basis'], 'artifact_basis': artifact_basis,
             'states': {k: tuple(sorted(v)) for k, v in states.items()}, 'invalid': tuple(invalid), 'witnesses': witnesses}

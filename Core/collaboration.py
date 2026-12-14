@@ -138,8 +138,14 @@ class CollaborationSession:
     def coverage(self, parent_id, *, minimum=4):
         if type(minimum) is not int or minimum < 0:
             raise ValueError("INVALID_COVERAGE_MINIMUM")
-        families = tuple(sorted({r.tool_id.strip().casefold() for r in self._receipts.values() if r.parent_id == parent_id and r.status == 'RETURNED'}))
-        return {'returned_families': families, 'shortfall': max(0, minimum-len(families)), 'semantic_status': 'OPEN'}
+        # R = returned direct children of the parent; F = family(R).
+        # The coverage shortfall is max(0, minimum - |F|), not a call count.
+        returned_children = (r for r in self._receipts.values()
+                             if r.parent_id == parent_id and r.status == 'RETURNED')
+        family_image = {r.tool_id.strip().casefold() for r in returned_children}
+        shortfall = max(0, minimum - len(family_image))
+        return {'returned_families': tuple(sorted(family_image)),
+                'shortfall': shortfall, 'semantic_status': 'OPEN'}
 
     def invoke_full(self, application_id, *, basis, purpose, review_support, arguments=None):
         """Run a full specialist analysis with four distinct other assisting families.
