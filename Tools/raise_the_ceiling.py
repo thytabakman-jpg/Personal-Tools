@@ -73,11 +73,12 @@ def _frontier(accepted, dimensions):
         maximal = {max(vectors)}
     elif dimensions == 2:
         maximal = set()
-        highest = None
+        # Descending first coordinate: a new maximal vector must strictly raise the second.
+        maximum_second_coordinate = None
         for score in sorted(vectors, reverse=True):
-            if highest is None or score[1] > highest:
+            if maximum_second_coordinate is None or score[1] > maximum_second_coordinate:
                 maximal.add(score)
-                highest = score[1]
+                maximum_second_coordinate = score[1]
     else:
         # In descending lexicographic order, later distinct vectors cannot
         # dominate earlier ones. Any earlier dominated vector has an earlier

@@ -46,6 +46,6 @@ def solve(required, protected, candidates, receipts=()):
         elif any(r.verified is True and required<=r.effects and protected<=r.preserves for r in rs): verified.append(c)
         elif required<=c.effects and protected<=c.preserves: pending.append(c.id)
         else: rejected.append(c.id)
-    best=min((c.cost for c in verified),default=None)
-    selected=tuple(c.id for c in verified if c.cost==best)
+    minimum_verified_cost = min((c.cost for c in verified), default=None)
+    selected = tuple(c.id for c in verified if c.cost == minimum_verified_cost)
     return {'status':'VERIFIED_RELATIVE' if selected else 'OPEN','selected':selected,'verified':tuple(c.id for c in verified),'pending':tuple(pending),'rejected':tuple(rejected)}

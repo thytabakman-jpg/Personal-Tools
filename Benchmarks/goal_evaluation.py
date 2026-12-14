@@ -361,9 +361,11 @@ def compare_paired_trials(responses: Iterable[GoalBenchmarkResponse], *, cases=C
     ties = sum(p.disposition == "TIE" for p in pairs)
     losses = sum(p.disposition == "LOSS" for p in pairs)
     valid = [p for p in pairs if p.delta is not None]
-    mean0 = (sum((p.without_goal.score for p in valid), Fraction()) / len(valid)) if valid else None
-    mean1 = (sum((p.with_goal.score for p in valid), Fraction()) / len(valid)) if valid else None
-    mean_delta = (sum((p.delta for p in valid), Fraction()) / len(valid)) if valid else None
+    # All three exact means share the same matched-pair denominator.
+    matched_pair_count = len(valid)
+    mean0 = (sum((p.without_goal.score for p in valid), Fraction()) / matched_pair_count) if valid else None
+    mean1 = (sum((p.with_goal.score for p in valid), Fraction()) / matched_pair_count) if valid else None
+    mean_delta = (sum((p.delta for p in valid), Fraction()) / matched_pair_count) if valid else None
     return GoalPairedComparison(
         "DESCRIPTIVE_PAIRED_COMPARISON", tuple(pairs), wins, ties, losses,
         mean0, mean1, mean_delta,

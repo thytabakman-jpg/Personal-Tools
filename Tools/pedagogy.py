@@ -149,8 +149,10 @@ def _compare_outcomes(observations):
             changes.append(approx if approx is not None and isfinite(approx) else str(exact))
     if missing:
         return {'status': 'OPEN', 'reason': 'MISSING_OUTCOME'}
-    status = ('INCOMPARABLE' if min(exact_changes) < 0 < max(exact_changes) else
-              'WORSE' if min(exact_changes) < 0 else 'IMPROVED_RELATIVE' if max(exact_changes) > 0 else 'EQUAL_RELATIVE')
+    # The extrema of the signed improvement vector determine its Pareto disposition.
+    minimum_change, maximum_change = min(exact_changes), max(exact_changes)
+    status = ('INCOMPARABLE' if minimum_change < 0 < maximum_change else
+              'WORSE' if minimum_change < 0 else 'IMPROVED_RELATIVE' if maximum_change > 0 else 'EQUAL_RELATIVE')
     return {'status': status, 'changes': tuple(changes), 'exact_changes': tuple(map(str, exact_changes))}
 
 
@@ -669,7 +671,10 @@ def review_svg_layout(*, basis, viewport, boxes, check_pairs=()):
         else:
             x,y,w,h=measured[a]
             u,v,s,t=measured[b]
-            area=max(0,min(x+w,u+s)-max(x,u))*max(0,min(y+h,v+t)-max(y,v))
+            # Axis-aligned intersection is the product of the two clipped interval lengths.
+            overlap_width = max(0, min(x+w, u+s) - max(x,u))
+            overlap_height = max(0, min(y+h, v+t) - max(y,v))
+            area = overlap_width * overlap_height
         pairs.append({'elements':(a,b),'intersection_area':area})
     return {'basis':basis,'viewport':(vx,vy,vw,vh),'outside_viewport':overflow,
             'pair_intersections':tuple(pairs),

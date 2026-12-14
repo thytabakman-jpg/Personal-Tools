@@ -75,8 +75,9 @@ def select_name(candidates, *, occupied=(), separator=': ', suffix='',
     feasible = [(c, n) for c, n, r in primary if not r]
     if not feasible:
         return result('BLOCKED', 'NO_ADMISSIBLE_PRIMARY_NAME')
-    best = max((c.qualifier_fit, -len(n)) for c, n in feasible)
-    names = tuple(sorted({n for c, n in feasible if (c.qualifier_fit, -len(n)) == best}))
+    # Lexicographic rank: maximize qualifier fit, then minimize rendered length.
+    best_rank = max((c.qualifier_fit, -len(n)) for c, n in feasible)
+    names = tuple(sorted({n for c, n in feasible if (c.qualifier_fit, -len(n)) == best_rank}))
     if len(names) != 1:
         return result('OPEN', 'TIED_NAMES', names)
     return result('SELECTED', 'BEST_ADMITTED_NAME', names)

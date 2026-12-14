@@ -54,25 +54,27 @@ def select_coverage_sample(candidates, limit, *, exact_budget=0):
     if not limit or limit == len(ids):
         return baseline
     baseline_covered = set().union(*(sets[i] for i in baseline))
-    gains = {i: len(sets[i]) for i in ids}
+    # Marginal gain of candidate i is |S_i \ covered|. Reverse postings maintain it.
+    marginal_gain = {i: len(sets[i]) for i in ids}
     covered, chosen = set(), set()
     for _ in range(limit):
-        best = min((i for i in ids if i not in chosen), key=lambda i: (-gains[i], i))
+        best = min((i for i in ids if i not in chosen), key=lambda i: (-marginal_gain[i], i))
         chosen.add(best)
         for x in sets[best] - covered:
             covered.add(x)
             for i in postings[x]:
-                gains[i] -= 1
-    selected = sorted(chosen) if len(covered) > len(baseline_covered) else baseline
-    best = max(len(covered), len(baseline_covered))
+                marginal_gain[i] -= 1
+    greedy_coverage, baseline_coverage = len(covered), len(baseline_covered)
+    selected = sorted(chosen) if greedy_coverage > baseline_coverage else baseline
+    best_coverage = max(greedy_coverage, baseline_coverage)
     if exact_budget:
         from math import comb
         from itertools import combinations
         if comb(len(ids), limit) <= exact_budget:
             for sample in combinations(ids, limit):
-                score = len(set().union(*(sets[i] for i in sample)))
-                if score > best:
-                    selected, best = list(sample), score
+                coverage = len(set().union(*(sets[i] for i in sample)))
+                if coverage > best_coverage:
+                    selected, best_coverage = list(sample), coverage
     return selected
 
 
