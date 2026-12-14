@@ -35,7 +35,10 @@ def verify_release(root, *, expected_commit=None, expected_manifest_sha256=None)
         raise ValueError('SOURCE_COMMIT_MISMATCH')
     python_files = data['python_files_git_blob_sha1']
     support = data.get('support_files_git_blob_sha1', {})
-    if not isinstance(python_files, dict) or not python_files or not isinstance(support, dict) or set(python_files) & set(support):
+    if not isinstance(python_files, dict) or not python_files or not isinstance(support, dict):
+        raise ValueError('INVALID_FILE_INVENTORY')
+    # The two file inventories must have disjoint path domains.
+    if not set(python_files).isdisjoint(support):
         raise ValueError('INVALID_FILE_INVENTORY')
     declared = {**python_files, **support}
     if 'generated_readme_sha256' in data:

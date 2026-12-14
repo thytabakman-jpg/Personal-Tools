@@ -134,11 +134,13 @@ def audit(sources, reviews):
     sources, reviews = tuple(sources), tuple(reviews)
     basis = source_basis(sources)
     inventory = {s.id: s for s in sources}
-    declared_gap_ids = {'coverage:' + s.id for s in sources}
-    for candidate_review in reviews:
-        if type(candidate_review) is Review and type(candidate_review.gaps) is tuple:
-            declared_gap_ids.update(g.id for g in candidate_review.gaps
-                                    if type(g) is Gap and isinstance(g.id, str) and g.id.strip())
+    # The declared gap domain is the union of coverage and review gap IDs.
+    coverage_gap_ids = {'coverage:' + s.id for s in sources}
+    review_gap_ids = {g.id for review in reviews
+                      if type(review) is Review and type(review.gaps) is tuple
+                      for g in review.gaps
+                      if type(g) is Gap and isinstance(g.id, str) and g.id.strip()}
+    declared_gap_ids = coverage_gap_ids | review_gap_ids
     gaps, issues, frames = [], [], []
     for s in sources:
         coverage = s.observed_coverage()
@@ -219,21 +221,25 @@ def audit(sources, reviews):
                 issues.append('INVALID_QUESTION_PROBE')
                 continue
     reviewers = tuple(r.reviewer for r in reviews if type(r) is Review)
-    if len(set(x.strip().casefold() for x in reviewers if isinstance(x, str))) < 2:
+    # Count distinct normalized reviewer identities, not the number of reviews.
+    reviewer_ids = {x.strip().casefold() for x in reviewers if isinstance(x, str)}
+    if len(reviewer_ids) < 2:
         issues.append('SECOND_SOURCE_REVIEW_REQUIRED')
     if frames and any(f != frames[0] for f in frames[1:]):
         issues.append('INTERPRETATIONS_NOT_RECONCILED')
-    blocking = tuple(g for g in dict.fromkeys(gaps) if g.route != 'CONTINUE')
+    unique_gaps = tuple(dict.fromkeys(gaps))
+    # Only the set of blocking routes matters for action selection.
+    blocking_routes = {g.route for g in unique_gaps if g.route != 'CONTINUE'}
     # First satisfied condition wins: RECOVER > ASK > REVIEW > CONTINUE.
     action_priority = (
-        ('RECOVER', any(g.route == 'RECOVER' for g in blocking)),
-        ('ASK', bool(blocking)),
+        ('RECOVER', 'RECOVER' in blocking_routes),
+        ('ASK', bool(blocking_routes)),
         ('REVIEW', bool(issues)),
         ('CONTINUE', True),
     )
     next_action = next(action for action, condition in action_priority if condition)
     return {'status': 'READY_RELATIVE' if next_action == 'CONTINUE' else 'OPEN', 'basis': basis,
-            'next_action': next_action, 'issues': tuple(dict.fromkeys(issues)), 'gaps': tuple(dict.fromkeys(gaps)),
+            'next_action': next_action, 'issues': tuple(dict.fromkeys(issues)), 'gaps': unique_gaps,
             'reviews': reviews, 'source_inventory': tuple((s.id, s.observed_coverage(), s.scope, _digest(s.text)) for s in sources),
             'proposal': frames[0][0] if frames else (), 'claims': frames[0][1] if frames else {},
             'independence': 'HOST_ATTESTED_NOT_PROVED'}

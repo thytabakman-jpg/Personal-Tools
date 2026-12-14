@@ -96,27 +96,27 @@ def run_research_discovery(*, basis, models, probes, observations=None, owner_cl
         comparison['candidate_sets'] = {str(i):k for i,k in enumerate(result['optimal_probe_sets'])}
         return comparison
 
+    # Each operation owns its scoped acceptance contract alongside its binding.
     operations = (
-        ('probe_design','Pedagogy',design),
-        ('exact_inference','Show Me the Math',infer),
-        ('joint_relation','Multi-Object',relate),
-        ('source_ownership','Architect',ownership),
-        ('candidate_gain','Raise the Ceiling',compare))
+        ('probe_design','Pedagogy',design,{'FEASIBLE_IN_MODEL','IMPOSSIBLE_IN_MODEL'}),
+        ('exact_inference','Show Me the Math',infer,{'OPEN','EXHAUSTED','UNIQUE_RELATIVE'}),
+        ('joint_relation','Multi-Object',relate,{'CLOSED_RELATIVE','NOT_APPLICABLE'}),
+        ('source_ownership','Architect',ownership,{'RESOLVED_IN_DECLARATIONS'}),
+        ('candidate_gain','Raise the Ceiling',compare,{'GAIN','NO_GAIN_IN_SUPPLIED_SET'}))
     caps = tuple(icc.Capability(name,'research-discovery-v1',name,fn,tool_id=family)
-                 for name,family,fn in operations)
+                 for name,family,fn,_ in operations)
     required = tuple(c.name for c in caps)
+    accepted_statuses = {name: statuses for name,_,_,statuses in operations}
     def accepted(name, value):
-        statuses = {'probe_design':{'FEASIBLE_IN_MODEL','IMPOSSIBLE_IN_MODEL'},
-                    'exact_inference':{'OPEN','EXHAUSTED','UNIQUE_RELATIVE'},
-                    'joint_relation':{'CLOSED_RELATIVE','NOT_APPLICABLE'},
-                    'source_ownership':{'RESOLVED_IN_DECLARATIONS'},
-                    'candidate_gain':{'GAIN','NO_GAIN_IN_SUPPLIED_SET'}}
-        return value.get('status') in statuses[name]
+        return value.get('status') in accepted_statuses[name]
     def propose(state, capabilities, receipts):
         attempted = {r.name for r in receipts}
         if 'probe_design' in attempted and 'probe_design' not in report:
             return ()
-        return tuple(icc.Action(c.name,{}) for c in capabilities if c.name not in attempted)
+        # Eligible operations are the registered names minus attempted names.
+        # Preserve the controller's capability order when projecting actions.
+        unattempted = {c.name for c in capabilities} - attempted
+        return tuple(icc.Action(c.name,{}) for c in capabilities if c.name in unattempted)
     def consume(state, receipt):
         report[receipt.name] = receipt.outcome
         if not accepted(receipt.name,receipt.outcome):

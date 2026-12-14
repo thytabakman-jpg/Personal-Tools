@@ -327,7 +327,12 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
             for hint in hints:
                 req=session.metrics.call('selection', bind, hint,deepcopy(primary),deepcopy(tuple(receipts)),available)
                 if req is None: continue
-                if type(req) is not SupportRequest or type(req.full) is not bool or families.get(req.application_id)!=hint.family.strip().casefold() or (req.full and req.application_id not in full_ids):
+                if type(req) is not SupportRequest or type(req.full) is not bool:
+                    raise ValueError('UNADMITTED_STRATEGY_BINDING')
+                # A binding belongs to the hinted family, and a full request
+                # must also belong to the full-analysis application set.
+                matching_family = families.get(req.application_id) == hint.family.strip().casefold()
+                if not (matching_family and (not req.full or req.application_id in full_ids)):
                     raise ValueError('UNADMITTED_STRATEGY_BINDING')
                 key=(req.application_id,req.basis,json.dumps(req.arguments,sort_keys=True,allow_nan=False))
                 if key in seen: continue

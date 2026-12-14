@@ -191,10 +191,14 @@ class CollaborationSession:
         encoded = json.dumps(args, sort_keys=True, separators=(',', ':'), allow_nan=False)
         # Purpose is recorded, not used to bypass a repeated active operation.
         key = (app.tool_id.strip().casefold(), app.application_id, app.version, basis, encoded)
-        if any(k == key for _, k, _ in self._stack):
+        # The active path, not the complete receipt history, excludes recurrence.
+        active_operation_keys = tuple(k for _, k, _ in self._stack)
+        if key in active_operation_keys:
             raise RuntimeError("ACTIVE_RECURSION")
         remaining_depth = self._max_depth - len(self._stack)
-        if self.remaining <= 0 or remaining_depth <= 0:
+        # Admission requires positive capacity on both independent bounds.
+        remaining_capacity = min(self.remaining, remaining_depth)
+        if remaining_capacity <= 0:
             raise RuntimeError("COLLABORATION_BUDGET")
         parent = self._stack[-1][0] if self._stack else None
         if parent is not None:
@@ -211,9 +215,10 @@ class CollaborationSession:
                 receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'RETURNED', result)
             else:
                 # Eligible support consists of returned direct children from other families.
-                supporting = tuple(r for r in self._receipts.values()
-                                   if r.parent_id == call_id and r.status == 'RETURNED'
-                                   and r.tool_id.strip().casefold() != app.tool_id.strip().casefold())
+                returned_children = (r for r in self._receipts.values()
+                                     if r.parent_id == call_id and r.status == 'RETURNED')
+                supporting = tuple(r for r in returned_children
+                                   if r.tool_id.strip().casefold() != app.tool_id.strip().casefold())
                 admitted_support = {}  # receipt ID -> canonical tool family
                 review_errors = []
                 for r in supporting:

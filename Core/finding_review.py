@@ -201,10 +201,9 @@ def assess_grounded_findings(session, reviews, inventories, artifacts, *,
         disputed_paths = primary_paths ^ independent_paths
         for path in sorted(disputed_paths, key=repr):
             disagreements.append((call_id, path))
-        # Every native diagnostic must be in both inventories. Preserve discovery order.
-        for path in diagnostic_paths(receipt):
-            if path not in agreed_paths:
-                missing_candidates.append((call_id, path))
+        # Ordered difference: native diagnostics minus the agreed inventory.
+        missing_candidates.extend((call_id, path) for path in diagnostic_paths(receipt)
+                                  if path not in agreed_paths)
         if not primary:
             continue
         if norm(primary.reviewer) == norm(producer):

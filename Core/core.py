@@ -6,12 +6,12 @@
 # 4. Types and data structures: String and tuple profile identifiers
 # 5. Input admission and normalization: No separate admission logic; recurrence selector accepts tool identity
 # 6. Mathematical primitives: recurrence_engine_for
-# 7. Derived operations and algorithms: No separate derived algorithms currently admitted
+# 7. Derived operations and algorithms: cyclic_components (declared graph diagnostics)
 # 8. Execution and orchestration: No recurrence engine implemented; selection only
-# 9. Result construction and validation: recurrence_engine_for returns engine identifier
-# 10. Public interfaces: recurrence_engine_for and profile constants
+# 9. Result construction and validation: Engine identifier and sorted cyclic components
+# 10. Public interfaces: recurrence_engine_for, cyclic_components and profile constants
 
-"""Shared configured execution profile identities and recurrence selection."""
+"""Shared execution profile identities, recurrence selection and graph diagnostics."""
 
 DEFAULT_GEOMETRY="D36_C"
 DEFAULT_MODE="OBSERVER"
