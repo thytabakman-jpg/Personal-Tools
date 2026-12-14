@@ -27,10 +27,10 @@
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
         ".github/workflows/portable-source-export.yml": "5993e3bb6796ddbf23ce847317b87b7b9155aedc",
-        "Documentation/Tool Specifications/Architect Specification.md": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
+        "Documentation/Tool Specifications/Architect Specification.md": "52320ab8864cb25f414dc3b6c444f0f18f7fde23",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
-        "Documentation/Tool Specifications/Goal Specification.md": "ee151674715e873e06df449831c9ba90af8ab6e5",
+        "Documentation/Tool Specifications/Goal Specification.md": "2d83f9fd0fb2daa22673cc189ab311facc549490",
         "Documentation/Tool Specifications/Integrity Specification.md": "33559fde8970f98a677397844d0c42287d84e33d",
         "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "e024061265b1c9946f8724e2a448c7d32e200582",
         "Documentation/Tool Specifications/Local AI Specification.md": "e1d678d25fe2bf6928b41367a92f5a4f99735cdd",
@@ -53,12 +53,12 @@
         "Documentation/Tool Specifications/Solve Specification.md": "07103080cecf26398c365b1e419c84f211dc2a8d",
         "Documentation/Tool Specifications/Transfer Specification.md": "d1418728993ff6368033b2ede8bffa55f35de362",
         "Documentation/Tool Specifications/Verify Specification.md": "6df9745f5cc115e132c83e32f6212c5938bd184c",
-        "ICC/ICC Specification.md": "084faa1585b21b19b7266f766636d1b0e58b728a",
-        "ICC/icc.py": "0114bb7828eb27d88a9cd9e7a2b3117a271a08e7",
-        "Tools/architect.py": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
+        "ICC/ICC Specification.md": "8906b9abfb3b026b3372cd7ef44144d919e54709",
+        "ICC/icc.py": "f2375b431b240e9cbd46f1a77086ce68ad9c3384",
+        "Tools/architect.py": "caa373f8b0d1d013d7341eba09d8715302ae1970",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "84699ea10b3cdef90a19eebfe1189f3df7985b4f",
-        "Tools/goal.py": "c97b3e694b37ab3b80303371193f4c1e75f9631a",
+        "Tools/goal.py": "6e61b6d3fabf603d32ad8dfd22061c0842d0458d",
         "Tools/integrity.py": "6905a6fc3761c8ca991de18a90084e294217afc3",
         "Tools/knowledge_web_explorer.py": "e6bfe66b9fb8fb976b126561260491a560612b1e",
         "Tools/local_ai.py": "18b7c0c6e117fa8639a29badc105fb62283fe2be",
@@ -123,6 +123,14 @@
         "key": "Documentation/Tool Specifications/Multi-Object Specification.md",
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
+      "0ff27ce33b4509e4bc02df451e7791dd47d9745a": {
+        "after": "caa373f8b0d1d013d7341eba09d8715302ae1970",
+        "before": "751d8016209caa313d2ba6cf7dbe7b652cc7d56e",
+        "disposition": "CHANGED",
+        "key": "Tools/architect.py",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
       },
       "106044b7a0b36804f6941646a0181f79c3a530b2": {
         "after": "08620bf604d4b3d43103538d2c67425461acf1ef",
@@ -212,6 +220,14 @@
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
+      "1b8f3f06715f2e6eaa43956a74d05b20c9067894": {
+        "after": "2d83f9fd0fb2daa22673cc189ab311facc549490",
+        "before": "ee151674715e873e06df449831c9ba90af8ab6e5",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Goal Specification.md",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
+      },
       "225e8b20a14aa63ac7961b8939c4545235d49870": {
         "after": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
         "before": "6956ab4274280b832121c0575c6a626f1b5505a2",
@@ -291,6 +307,14 @@
         "key": "Documentation/Tool Specifications/Architect Specification.md",
         "kind": "source_files",
         "source_commit": "a606c5adbcbe79c95bbd45ae0b4205e2fbf4c30e"
+      },
+      "317e77fb9051c78e61f230bedde6c3f82905a712": {
+        "after": "6e61b6d3fabf603d32ad8dfd22061c0842d0458d",
+        "before": "c97b3e694b37ab3b80303371193f4c1e75f9631a",
+        "disposition": "CHANGED",
+        "key": "Tools/goal.py",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
       },
       "337e73ff6f64c09a33dd152bedea131befcf11cd": {
         "after": "298320a0110418ba835e07d7e8b8ad1f305429ce",
@@ -548,6 +572,14 @@
         "kind": "document",
         "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9"
       },
+      "7924da129e7ad7394c8686ca6e1cf4d736567193": {
+        "after": "52320ab8864cb25f414dc3b6c444f0f18f7fde23",
+        "before": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Architect Specification.md",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
+      },
       "7a8b25e4fbbd4f83ca47501fd6f53fccad067658": {
         "after": "4581f66e15be945d94ae091619ff2b24ff65b5d3",
         "before": "e0dd8697561725cb37607368fd5ad853c71f416a",
@@ -563,6 +595,14 @@
         "key": "Tools/plan.py",
         "kind": "source_files",
         "source_commit": "bf93e62fc7341e0d8a2f7f4381c39e8c475ecfaf"
+      },
+      "7d96d1579c5bb5c8b69438f9acbe809f1695bd7c": {
+        "after": "f2375b431b240e9cbd46f1a77086ce68ad9c3384",
+        "before": "0114bb7828eb27d88a9cd9e7a2b3117a271a08e7",
+        "disposition": "CHANGED",
+        "key": "ICC/icc.py",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
       },
       "7e315b5b6b08bba50b680a51bdd7167063b4b78b": {
         "after": "07103080cecf26398c365b1e419c84f211dc2a8d",
@@ -619,6 +659,14 @@
         "key": "Tools/repair.py",
         "kind": "source_files",
         "source_commit": "51b401b1646c277542f99f5148b8845dbbcac99c"
+      },
+      "8894b76155261a683ea98f1d0cc3d75fa45c4b62": {
+        "after": "8906b9abfb3b026b3372cd7ef44144d919e54709",
+        "before": "084faa1585b21b19b7266f766636d1b0e58b728a",
+        "disposition": "CHANGED",
+        "key": "ICC/ICC Specification.md",
+        "kind": "source_files",
+        "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
       },
       "8a079febb020e77a0001abd7593c2b49760917e7": {
         "after": "a383a2b1aa614c9e87e195478d0242c2cb4f4936",
@@ -1175,15 +1223,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "f35746a07f2999e0b50a7991672e82a41a334b24",
+    "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "a627258849ddd4eef9475c27f3de5a617a0542b4f812e55891724018fde32d63",
-      "run_id": "49088945538",
-      "source_commit": "f35746a07f2999e0b50a7991672e82a41a334b24",
+      "fingerprint": "a45e6ddf48abfc6e4884e23c465fcbeaa5f517c169bf64949084c4525f04957e",
+      "run_id": "49189971301",
+      "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1202,9 +1250,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "4158c5fb79c60ee9b6d4894281466191b72ef313d34fccbe6eed6d259b4724c9",
-      "run_id": "49088945538",
-      "source_commit": "f35746a07f2999e0b50a7991672e82a41a334b24",
+      "fingerprint": "79546b960bd5ce0b089babbb346ff8608354ebdecd863c61e0b01f11244367b2",
+      "run_id": "49189971301",
+      "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c",
       "status": "PASS"
     }
   },
