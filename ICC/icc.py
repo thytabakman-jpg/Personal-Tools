@@ -122,12 +122,21 @@ class Result:
 
     @property
     def successful_tools(self):
-        return tuple(sorted({(r.tool_id or r.name).strip().casefold()
-                             for r in self.receipts if r.executed and not r.error}))
+        return tuple(sorted(_successful_families(self.receipts)))
 
     @property
     def tool_shortfall(self):
         return max(0, self.min_distinct_tools - len(self.successful_tools))
+
+
+def _successful_families(receipts):
+    """Canonical family image of executed, error-free ICC receipts.
+
+    This is participation coverage, not proof of an outcome or the separate
+    review-admitted support coverage owned by Core.collaboration.
+    """
+    return {(r.tool_id or r.name).strip().casefold()
+            for r in receipts if r.executed and not r.error}
 
 
 def _text(x):
@@ -252,12 +261,8 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
         return Result(status, state, tuple(receipts), tuple(skipped), reason, tuple(reviews),
                       tuple(transitions), min_distinct_tools, max_calls, budget_reason, scope_reason, tuple(selection_rounds))
 
-    def successful_tools():
-        return {(r.tool_id or r.name).strip().casefold()
-                for r in receipts if r.executed and not r.error}
-
     def shortfall_reason(reason):
-        count = len(successful_tools())
+        count = len(_successful_families(receipts))
         if count < min_distinct_tools:
             return f"{reason}; distinct successful tools {count}/{min_distinct_tools}"
         return reason
@@ -278,7 +283,7 @@ def _run(goal, required, *, discover, propose, consume, verify, max_calls=20,
                 if changed:
                     transitions.append(Transition("REVIEW", len(reviews)-1, state, review.delta, new_state))
                 state = new_state
-            if (not state.remaining and not changed and len(successful_tools()) >= min_distinct_tools
+            if (not state.remaining and not changed and len(_successful_families(receipts)) >= min_distinct_tools
                     and (review is None or review.status == "PASS_RELATIVE")
                     and verify(state, receipt_view()) is True):
                 return result("COMPLETE_RELATIVE", "All declared obligations and host verification satisfied")
@@ -570,8 +575,7 @@ def run_grounded(goal_result, *, sources, session, producer, observe_outcomes, r
         # Only an authoritative host revision may license reuse. Always inspect
         # independently again at a possible completion boundary.
         revision = outcome_revision(state, receipts) if outcome_revision is not None else None
-        final_candidate = not state.remaining and len({(r.tool_id or r.name).strip().casefold()
-            for r in receipts if r.executed and not r.error}) >= 10
+        final_candidate = not state.remaining and len(_successful_families(receipts)) >= 10
         if (not final_candidate and isinstance(revision, str) and revision
                 and revision == cached_revision and cached_result is not None):
             result = cached_result
