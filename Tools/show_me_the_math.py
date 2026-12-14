@@ -462,7 +462,7 @@ def discover_finite(candidates, domain, observations, evaluate, *, initial_conte
 
     space = filter_space(space, used)
     # Incomplete observations can eliminate candidates but cannot verify the domain.
-    if any(x not in observations for x in points):
+    if not point_set <= observations.keys():
         used.update(observations)
         space = filter_space(space, used)
         return result('OPEN' if space else 'EXHAUSTED',
@@ -566,14 +566,18 @@ def polynomial_candidates(max_degree, coefficients, *, max_candidates=100_000):
     coeffs = _integers(coefficients, 'coefficients')
     if not coeffs or 0 not in coeffs:
         raise ValueError('coefficient set must contain zero')
-    # Bound tuple width as well as candidate count, before exponentiation/allocation.
-    if max_degree + 1 > max_candidates or (len(coeffs) > 1 and
-            max_degree + 1 >= max_candidates.bit_length() and len(coeffs) >= 2):
+    # A coefficient box C^w contains |C|^w tuples and w|C|^w slots.
+    width = max_degree + 1
+    choices = len(coeffs)
+    # If choices >= 2, width >= bit_length(budget) implies
+    # choices**width >= 2**width > budget. Reject before exponentiation.
+    if width > max_candidates or (choices >= 2 and width >= max_candidates.bit_length()):
         raise ValueError('candidate budget exceeded')
-    count = len(coeffs) ** (max_degree + 1)
-    if count > max_candidates or count * (max_degree + 1) > max_candidates * 16:
+    count = choices ** width
+    slots = width * count
+    if count > max_candidates or slots > 16 * max_candidates:
         raise ValueError('candidate budget exceeded')
-    return tuple(sorted(product(coeffs, repeat=max_degree + 1),
+    return tuple(sorted(product(coeffs, repeat=width),
                         key=lambda p: (sum(c != 0 for c in p), sum(map(abs, p)), p)))
 
 
@@ -586,24 +590,26 @@ def discover_polynomial(observations, domain, *, max_degree, coefficients,
 
 
 def minimax_query(candidates, queries, evaluate):
-    """Return (query, largest bucket); None if no query splits the space."""
+    """Minimize max_y |{p in space: evaluate(p, x) = y}| over splitting queries.
+
+    Return (query, largest bucket), retaining input order on ties.
+    None means no permitted query splits the space.
+    """
     from collections import Counter
     space = _candidates(candidates)
     points = _integers(queries, 'queries')
     if not callable(evaluate):
         raise ValueError('trusted evaluator required')
+    population = len(space)
+    if population < 2:
+        return None
     best = None
     for x in points:
-        if len(space) < 2:
-            break
-        worst = max(Counter(_predict(evaluate, p, x) for p in space).values())
-        if worst < len(space) and (best is None or worst < best[1]):
-            best = (x, worst)
+        outcome_sizes = Counter(_predict(evaluate, p, x) for p in space)
+        worst_remaining = max(outcome_sizes.values())
+        if worst_remaining < population and (best is None or worst_remaining < best[1]):
+            best = (x, worst_remaining)
     return best
-
-
-if __name__=="__main__":
-    raise SystemExit(_self_test())
 
 
 def assess_render_trace(*, basis, expected, observations, upper_bounds):
@@ -626,3 +632,86 @@ def assess_render_trace(*, basis, expected, observations, upper_bounds):
         rows[frame]={k: 'OPEN' if k not in values or not number(values[k]) else 'PASS' if values[k]<=v else 'FAIL' for k,v in upper_bounds.items()}
     states={x for row in rows.values() for x in row.values()}
     return {'basis':basis,'status':'FAIL' if 'FAIL' in states else 'OPEN' if 'OPEN' in states else 'PASS_RELATIVE','frames':rows,'scope':len(ids)}
+
+
+# Optional host-assisted source refinement. No repository or tool dependency.
+@dataclass(frozen=True)
+class SourceReplacement:
+    location: str
+    source: str
+    relation: str
+    clarity_reason: str
+
+
+@dataclass(frozen=True)
+class SourceReview:
+    clarity: str
+    preservation: str
+    evidence: str
+
+
+@dataclass(frozen=True)
+class SourceAttempt:
+    replacement: SourceReplacement
+    review: SourceReview
+    accepted: bool
+
+
+def refine_source(source, propose, review, *, max_attempts):
+    """Iterate over mathematical source replacements on a bounded snapshot.
+
+    propose(current_source, attempts) returns a SourceReplacement or None.
+    review(current_source, replacement) returns SourceReview: clarity is
+    IMPROVED/NOT_IMPROVED/OPEN and preservation is PASS/FAIL/OPEN.
+    Both are trusted host judgments on the supplied scope, not native proofs.
+    The mathematical relation and reasons remain available for later review.
+    Failed/open proposals leave the current source unchanged. Each accepted
+    proposal becomes the next research basis. No repository writes occur.
+    """
+    if not isinstance(source, str) or not callable(propose) or not callable(review):
+        raise ValueError('SOURCE_REFINEMENT_INPUTS_REQUIRED')
+    if type(max_attempts) is not int or max_attempts < 0:
+        raise ValueError('SOURCE_REFINEMENT_BUDGET_INVALID')
+
+    def nonempty_text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    current = source
+    attempts = []
+    for _ in range(max_attempts):
+        replacement = propose(current, tuple(attempts))
+        if replacement is None:
+            reason = 'NO_FURTHER_PROPOSAL'
+            break
+        if (type(replacement) is not SourceReplacement
+                or not isinstance(replacement.source, str)
+                or not all(nonempty_text(v) for v in (
+                    replacement.location, replacement.relation, replacement.clarity_reason))):
+            raise ValueError('SOURCE_REPLACEMENT_INVALID')
+        if replacement.source == current:
+            assessment = SourceReview('NOT_IMPROVED', 'OPEN', 'Source is unchanged.')
+        else:
+            assessment = review(current, replacement)
+            if (type(assessment) is not SourceReview
+                    or assessment.clarity not in ('IMPROVED', 'NOT_IMPROVED', 'OPEN')
+                    or assessment.preservation not in ('PASS', 'FAIL', 'OPEN')
+                    or not nonempty_text(assessment.evidence)):
+                raise ValueError('SOURCE_REVIEW_INVALID')
+        accepted = assessment.clarity == 'IMPROVED' and assessment.preservation == 'PASS'
+        attempts.append(SourceAttempt(replacement, assessment, accepted))
+        if accepted:
+            current = replacement.source
+    else:
+        reason = 'ATTEMPT_BUDGET_EXHAUSTED'
+    return {
+        'status': 'OPEN',
+        'reason': reason,
+        'source': current,
+        'attempts': tuple(attempts),
+        'accepted_count': sum(a.accepted for a in attempts),
+        'verification_scope': 'HOST_REVIEWED_SOURCE_REPLACEMENTS_ONLY',
+    }
+
+
+if __name__=="__main__":
+    raise SystemExit(_self_test())

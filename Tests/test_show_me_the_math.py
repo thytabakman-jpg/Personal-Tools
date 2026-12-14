@@ -178,3 +178,57 @@ class RealizerDeclarationTests(unittest.TestCase):
                 r=sm.assess(p,sm.SELF_ENVIRONMENT)
                 self.assertEqual(r.structural_complete,witness=="justified scope")
                 self.assertEqual("recognition" in r.unsatisfied_obligations,witness!="justified scope")
+
+
+class SourceRefinementTests(unittest.TestCase):
+    def test_iterates_on_latest_accepted_source_and_retains_negative_evidence(self):
+        states = []
+        replacements = (
+            sm.SourceReplacement('first', 'b', 'b = a', 'explicit relationship'),
+            sm.SourceReplacement('second', 'c', 'c = b', 'explicit relationship'),
+            sm.SourceReplacement('third', 'd', 'd = b', 'explicit relationship'),
+            sm.SourceReplacement('fourth', 'e', 'e = d', 'explicit relationship'),
+        )
+        reviews = iter((
+            sm.SourceReview('IMPROVED', 'PASS', 'bounded equivalence witness'),
+            sm.SourceReview('IMPROVED', 'FAIL', 'counterexample'),
+            sm.SourceReview('IMPROVED', 'PASS', 'second equivalence witness'),
+            sm.SourceReview('OPEN', 'PASS', 'clarity not established'),
+        ))
+        def propose(current, attempts):
+            states.append(current)
+            return replacements[len(attempts)] if len(attempts) < len(replacements) else None
+        result = sm.refine_source('a', propose, lambda current, p: next(reviews), max_attempts=6)
+        self.assertEqual(states, ['a', 'b', 'b', 'd', 'd'])
+        self.assertEqual((result['source'], result['accepted_count'], result['status'],
+                          result['reason']), ('d', 2, 'OPEN', 'NO_FURTHER_PROPOSAL'))
+        self.assertEqual([a.accepted for a in result['attempts']], [True, False, True, False])
+        self.assertEqual(result['attempts'][1].review.evidence, 'counterexample')
+
+    def test_budget_unchanged_source_and_invalid_review(self):
+        def propose(current, attempts):
+            return sm.SourceReplacement('line', current, 'identity', 'no change')
+        def forbidden(*args):
+            self.fail('unchanged source needs no review')
+        result = sm.refine_source('a', propose, forbidden, max_attempts=2)
+        self.assertEqual((result['accepted_count'], result['reason']),
+                         (0, 'ATTEMPT_BUDGET_EXHAUSTED'))
+        self.assertEqual(len(result['attempts']), 2)
+        self.assertEqual(sm.refine_source('a', forbidden, forbidden, max_attempts=0)['source'], 'a')
+        with self.assertRaises(ValueError):
+            sm.refine_source('a', propose, forbidden, max_attempts=True)
+        with self.assertRaises(ValueError):
+            sm.refine_source('a', lambda *_: sm.SourceReplacement('line', 'b', 'a=b', 'clearer'),
+                             lambda *_: sm.SourceReview('IMPROVED', 'PASS', ''), max_attempts=1)
+
+    def test_coefficient_box_matches_independent_count_and_slot_limits(self):
+        from itertools import product
+        for budget, width, size in product(range(1, 25), range(1, 8), range(1, 5)):
+            coeffs = tuple(range(size))
+            count = size ** width
+            allowed = width <= budget and count <= budget and width * count <= 16 * budget
+            if allowed:
+                self.assertEqual(len(sm.polynomial_candidates(width-1, coeffs, max_candidates=budget)), count)
+            else:
+                with self.assertRaisesRegex(ValueError, 'candidate budget exceeded'):
+                    sm.polynomial_candidates(width-1, coeffs, max_candidates=budget)

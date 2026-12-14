@@ -17,7 +17,7 @@
 **Related tools:** PD examines sensitive distinctions; Raise the Ceiling compares alternatives. These are optional routes, not required invocations.
 
 
-Version: 4.8 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
+Version: 4.9 | Status: governing greenfield specification for Personal-Tools; targeted bootstrap refinement; recovery and implementation qualification OPEN.
 
 ## Contents
 
@@ -386,6 +386,14 @@ Computing all partitions directly for Q queries costs O(|Q||V|T) plus grouping; 
 5. Apply counterexample-guided elimination with a sound verifier or explicit OPEN disposition. Use a permitted discriminating observation when it provides useful information at acceptable cost. Compare verified alternatives against K, retaining observationally equivalent or incomparable candidates as appropriate. Iterate within the declared resource budget. Return EXHAUSTED only relative to a fully searched declared space.
 6. Project the selected verified mathematics and residual frontier at the requested level. Preserve provenance and the conditions for reentry.
 
+### 7.4 Optional iterative source refinement
+
+When the target is executable source and the requested job is mathematical clarity, recover the load-bearing relationship behind the least transparent eligible portion. Compare the existing expression with a candidate representation on readability, understanding and organization. Do not privilege mathematical notation, compression, speed, abstraction or unification unless it actually improves the requested goal. Ordinary code can remain the clearer expression.
+
+Use the current accepted source as the next research basis. For each attempt retain the affected location, candidate source, mathematical relationship, clarity rationale, review and evidence. Admit a replacement only when the reviewer establishes clarity improvement and protected-behaviour preservation on the declared basis. Preserve failed or open evidence and continue exploring other portions within the declared attempt budget. Re-examine the source after acceptance rather than treating a previously generated list as a closed inventory. A bounded campaign with no further proposed change is OPEN, not a theorem that all mathematical clarity opportunities are exhausted.
+
+The native optional `refine_source` entry point coordinates these transitions over a source snapshot. Host callbacks identify opportunities, discover or reconstruct mathematics, implement candidates, and assess clarity and equivalence; the native loop neither discovers arbitrary mathematics unaided nor runs or publishes candidate programs. The returned accepted source may be applied by an authorized host after checking currentness and relevant integration tests. Architect can challenge the location, boundaries and necessity of the mechanism after a mathematical pass; it remains optional, not a runtime dependency or additional release gate. This same procedure applies to Show Me The Math itself.
+
 ## 8. Execution architecture
 
 ### 8.1 Execution boundary
@@ -433,6 +441,7 @@ The module now supplies discovery independently of the legacy structural assessm
 - polynomial_candidates(max_degree, coefficients, max_candidates=100000): deterministic bounded integer polynomial grammar, ordered by sparsity, coefficient magnitude and tuple order. Coefficients include zero so lower-degree polynomials are represented. Count and storage guards reject oversized requests; the default is a resource policy, not a mathematical limit.
 - evaluate_polynomial: exact Horner evaluation; discover_polynomial combines the grammar and finite verifier.
 - minimax_query: selects the permitted query minimizing the largest exact-outcome bucket, with input-order tie-breaking; returns None when no query separates candidates.
+- refine_source(source, propose, review, max_attempts=...): optional bounded source-snapshot refinement. SourceReplacement identifies location, proposed source, relation and clarity reason. SourceReview records independent host clarity and preservation dispositions with evidence; acceptance requires IMPROVED and PASS. Returns accepted source, attempt history, count and an explicit OPEN stopping reason. It does not certify host evidence or perform file, repository or workflow operations.
 
 VERIFIED means agreement with all supplied observations covering the declared finite domain, not unrestricted mathematical equivalence, independent validation of the target observations or recovery of a unique mechanism. All equivalent surviving candidates are returned. OPEN represents missing observations or exhausted proposal budget; EXHAUSTED means no consistent candidate in the declared space. Malformed input or evaluator errors raise exceptions rather than being treated as disproof. Do not execute untrusted evaluators. Candidate generation is bounded; the proposal budget does not bound all filtering or evaluator cost. No automatic grammar expansion is implemented.
 
