@@ -65,15 +65,15 @@
         "Tools/multiobject.py": "ba7565d59bd6e27ce570de77bc8efcca503c3fe3",
         "Tools/name.py": "21af479ff5d1350f688c224e8360acefdbb8f3aa",
         "Tools/observe.py": "8597335ad80849dd4c2afebf37ef3e7d27bba02e",
-        "Tools/pd.py": "2584b655d05b5c918c131ad42b6f9f1e7d27954d",
+        "Tools/pd.py": "59b98fd3cb4dca3df882467d11848692417ab89d",
         "Tools/pedagogy.py": "56d8582e0f58410291f284fed577249c023ff4e2",
         "Tools/plan.py": "722a46785ecab0dfb60ed4c02c1358339ff4a542",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
-        "Tools/prose.py": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
+        "Tools/prose.py": "b1c24fa7df8f6dd18c4c5212e7672b1bac7b1f24",
         "Tools/question.py": "73d6ab3fd86601a43302713187940fdf89b71114",
         "Tools/raise_the_ceiling.py": "4b4e141fdaaa5e79eb88efee0b37e1dcca069cef",
         "Tools/reconcile.py": "7055cf779fccc6eadd5719768bf6206749c795f4",
-        "Tools/repair.py": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
+        "Tools/repair.py": "a509a01a9b63e8e2160251c48620767e68ada14a",
         "Tools/requirements.py": "c5a69b2f582ed5939c2926c4ddfa5d3f9830ff48",
         "Tools/root_cause.py": "b3cfd1834388aeb89178c64303abe4819d663a9d",
         "Tools/search.py": "1d5567e034d960bb30a35da64f01cea57c9b7838",
@@ -307,6 +307,14 @@
         "key": "Documentation/Capability Knowledge Base.md",
         "kind": "document",
         "source_commit": "5d7980681f8830b4fc754d9c5e6a3ab6dad0099c"
+      },
+      "29c0e74cfa21e76fe442abf482e6aee70ce1dd7e": {
+        "after": "59b98fd3cb4dca3df882467d11848692417ab89d",
+        "before": "2584b655d05b5c918c131ad42b6f9f1e7d27954d",
+        "disposition": "CHANGED",
+        "key": "Tools/pd.py",
+        "kind": "source_files",
+        "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956"
       },
       "2c0f0b14992a6498a48633b6eb244fc6459a6bee": {
         "after": "fef5cfdcc7dd357d7cf8907299128e89ec2d4699",
@@ -619,6 +627,14 @@
         "key": ".github/workflows/portable-source-export.yml",
         "kind": "source_files",
         "source_commit": "51d616d0e28a2be9859b44f82109683dcc13847e"
+      },
+      "6bb070cbfbeb4b4466ddf7770a2f2049fd5a60cb": {
+        "after": "a509a01a9b63e8e2160251c48620767e68ada14a",
+        "before": "9f4a690f9842a05b59a249ce9a2bb7b7fa8e27a8",
+        "disposition": "CHANGED",
+        "key": "Tools/repair.py",
+        "kind": "source_files",
+        "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956"
       },
       "6c5c89744c9c8aeb8629330119553f735dda8eb4": {
         "after": "8597335ad80849dd4c2afebf37ef3e7d27bba02e",
@@ -1364,6 +1380,14 @@
         "kind": "source_files",
         "source_commit": "d9eb3ec0fdcce2379ae2835f05fc7969ce4c70f1"
       },
+      "f5e97d70ddd514b0902bf20da29014f5cc72968c": {
+        "after": "b1c24fa7df8f6dd18c4c5212e7672b1bac7b1f24",
+        "before": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
+        "disposition": "CHANGED",
+        "key": "Tools/prose.py",
+        "kind": "source_files",
+        "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956"
+      },
       "fa0157befdc4a6d8c6bbdca05c5f674e7df13de5": {
         "after": "849810b00bbd6035f01c2c77a9ce7c6b26ab296a",
         "before": "be070b9e3b42b7b5c6348369aca8143bdeac2f73",
@@ -1407,15 +1431,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "6ea5e703d8c9be78512dae7bbcade389360e9265",
+    "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "adca4660862ce79d914e878198708303252303d38d3488fe4a35352b69ff949b",
-      "run_id": "49318485809",
-      "source_commit": "6ea5e703d8c9be78512dae7bbcade389360e9265",
+      "fingerprint": "6a3666c791d71f19da0fb4fe6a7b08baef53f63b7e916fbfcf8586d91951ee6a",
+      "run_id": "49320637235",
+      "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1434,9 +1458,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "366e3dba55679535bb1dc4d8cbf05f180bc1dd02cd11f1d3b6cf7348268a29c3",
-      "run_id": "49318485809",
-      "source_commit": "6ea5e703d8c9be78512dae7bbcade389360e9265",
+      "fingerprint": "e53c15cf6927a1dc1055cede07fcb609ccbadcdcd0287897fb8756e32d305528",
+      "run_id": "49320637235",
+      "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956",
       "status": "PASS"
     }
   },
