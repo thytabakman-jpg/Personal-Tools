@@ -204,24 +204,28 @@ class CollaborationSession:
             if review_support is None:
                 receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'RETURNED', result)
             else:
-                supporting = tuple(r for r in self._receipts.values() if r.parent_id == call_id and r.status == 'RETURNED' and r.tool_id.strip().casefold() != app.tool_id.strip().casefold())
-                families = set()
-                admitted_ids = []
+                # Eligible support consists of returned direct children from other families.
+                supporting = tuple(r for r in self._receipts.values()
+                                   if r.parent_id == call_id and r.status == 'RETURNED'
+                                   and r.tool_id.strip().casefold() != app.tool_id.strip().casefold())
+                admitted_support = {}  # receipt ID -> canonical tool family
                 review_errors = []
                 for r in supporting:
                     try:
                         if self.metrics.call('support_review', review_support, app.tool_id, deepcopy(r)) is True:
-                            families.add(r.tool_id.strip().casefold())
-                            admitted_ids.append(r.call_id)
+                            admitted_support[r.call_id] = r.tool_id.strip().casefold()
                     except Exception as exc:
                         review_errors.append(type(exc).__name__ + ': ' + str(exc))
+                # Distinct family coverage is the image of the admitted receipt mapping.
+                # Multiple admitted receipts from one family contribute only one family.
+                families = set(admitted_support.values())
                 enough = len(families) >= FULL_SUPPORT_MINIMUM and not review_errors
                 reason = '' if enough else f'SUPPORT_COVERAGE_OPEN:{len(families)}/{FULL_SUPPORT_MINIMUM}'
                 if review_errors:
                     reason += '; SUPPORT_REVIEW_ERROR:' + '; '.join(review_errors)
                 receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded,
                                      'RETURNED' if enough else 'OPEN', result, reason,
-                                     tuple(sorted(families)), FULL_SUPPORT_MINIMUM, tuple(sorted(admitted_ids)))
+                                     tuple(sorted(families)), FULL_SUPPORT_MINIMUM, tuple(sorted(admitted_support)))
         except Exception as exc:
             receipt = Invocation(call_id, parent, application_id, app.tool_id, app.version, basis, purpose, encoded, 'ERROR', error=type(exc).__name__+': '+str(exc))
         finally:

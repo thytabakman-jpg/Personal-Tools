@@ -127,6 +127,9 @@ class FullCollaborationTests(unittest.TestCase):
         apps=(Application('p','Owner','1','p',primary),Application('alias',' owner ','1','alias',lambda s:1),Application('x','X','1','x',lambda s:1),Application('xx',' x ','1','xx',lambda s:2),Application('y','Y','1','y',lambda s:3),Application('bad','Bad','1','bad',fail),Application('z','Z','1','z',lambda s:4))
         s=CollaborationSession(apps);r=s.invoke_full('p',basis=BASIS,purpose='analysis',review_support=lambda o,r:True)
         self.assertEqual((r.status,r.support_families),('OPEN',('x','y','z')))
+        by_id = {receipt.call_id: receipt for receipt in s.receipts()}
+        admitted_families = {by_id[i].tool_id.strip().casefold() for i in r.admitted_support_ids}
+        self.assertEqual(admitted_families, set(r.support_families))
 
     def test_four_is_not_a_ceiling(self):
         def primary(s):
