@@ -8,7 +8,7 @@
         "CHATGPT-LIBRARY-ARTIFACT-READ": "329ecfa66d4272dbf6df276c004022bca318acd8",
         "CHATGPT-MULTI-WORKSTREAM-ORCHESTRATION": "4eee805b361a6730b229d31f4dadd50523225a48",
         "CHATGPT-PROCESS-CHECKPOINT-REENTRY": "af48d30ebcccd1268c032d734f3b38c2279b37b2",
-        "GITHUB-CONNECTOR-DOCUMENT-WRITE": "eafc1ee43b6497e98a35ff84cbea9c2dd718ab9d",
+        "GITHUB-CONNECTOR-DOCUMENT-WRITE": "835d1961af4166636d526c8e28ee5aaff1ceec22",
         "GITHUB-CONNECTOR-SOURCE-READ": "5791ddec9122fece3704b4eb869dc438b81e98bd",
         "GITHUB-HOSTED-ACTIONS-PYTHON-TESTS": "4ab6ac0479444f9eb408400d61f2a0e1048fbfbd",
         "GITHUB-RUNNER-TEMP-CROSS-RUN-HANDOFF": "cd068796597872dcb2d24945da48d83ff208c0ef",
@@ -21,7 +21,7 @@
         "PLAN-KB-AUTOMATIC-RETRIEVAL": "207040ae93229b277b23fa9175daf159b73934c8",
         "PLAN-KB-HOST-SNAPSHOT-CONSUMPTION": "32d27f39b21a92e8c5cf5e8a45eab3fdea171132"
       },
-      "document_blob": "8cf36164e19932dd0789844c79dd05a0f5beb7b2",
+      "document_blob": "70a97d19ed8432679a819164bc724a9aaa4d877e",
       "source_files": {
         ".github/workflows/clean-integrated-branches.yml": "3e9c51d11f5203924bd546b207943ca321068492",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
@@ -32,7 +32,7 @@
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
         "Documentation/Tool Specifications/Goal Specification.md": "2d83f9fd0fb2daa22673cc189ab311facc549490",
         "Documentation/Tool Specifications/Integrity Specification.md": "33559fde8970f98a677397844d0c42287d84e33d",
-        "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "e024061265b1c9946f8724e2a448c7d32e200582",
+        "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md": "dbe90256d7671d662b65e593e2bd3d1809ce6176",
         "Documentation/Tool Specifications/Local AI Specification.md": "e1d678d25fe2bf6928b41367a92f5a4f99735cdd",
         "Documentation/Tool Specifications/Multi-Object Specification.md": "823a79f663bae68227755da091160a8e5b6a96c0",
         "Documentation/Tool Specifications/Name Specification.md": "602957964be671828e47b29016f047cb61ddd09a",
@@ -60,7 +60,7 @@
         "Tools/currentness.py": "84699ea10b3cdef90a19eebfe1189f3df7985b4f",
         "Tools/goal.py": "f2db0a1ace490687d4dc29491479cc5f20d891b1",
         "Tools/integrity.py": "6905a6fc3761c8ca991de18a90084e294217afc3",
-        "Tools/knowledge_web_explorer.py": "e6bfe66b9fb8fb976b126561260491a560612b1e",
+        "Tools/knowledge_web_explorer.py": "283d677972fd6de4509dcf5da4b229e30210735d",
         "Tools/local_ai.py": "18b7c0c6e117fa8639a29badc105fb62283fe2be",
         "Tools/multiobject.py": "ba7565d59bd6e27ce570de77bc8efcca503c3fe3",
         "Tools/name.py": "21af479ff5d1350f688c224e8360acefdbb8f3aa",
@@ -323,6 +323,14 @@
         "key": "Tools/pd.py",
         "kind": "source_files",
         "source_commit": "68d3899644a4f27784fa33c24bf4f48d716de956"
+      },
+      "29e0e827265a013be0142ffa9370f0578d4fdf5f": {
+        "after": "dbe90256d7671d662b65e593e2bd3d1809ce6176",
+        "before": "e024061265b1c9946f8724e2a448c7d32e200582",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Knowledge Web Explorer Specification.md",
+        "kind": "source_files",
+        "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672"
       },
       "2c0f0b14992a6498a48633b6eb244fc6459a6bee": {
         "after": "fef5cfdcc7dd357d7cf8907299128e89ec2d4699",
@@ -868,6 +876,14 @@
         "kind": "source_files",
         "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
       },
+      "8d8bd963f654b7cb0de96d961872ea4637110834": {
+        "after": "283d677972fd6de4509dcf5da4b229e30210735d",
+        "before": "e6bfe66b9fb8fb976b126561260491a560612b1e",
+        "disposition": "CHANGED",
+        "key": "Tools/knowledge_web_explorer.py",
+        "kind": "source_files",
+        "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672"
+      },
       "8fe59acac066addbf55e5e66a1260b691b8c5442": {
         "after": "0c2fe153f22a1f59051cf255e52353d0817354b6",
         "before": "d61a58c4811b22144a49072d6c94cdad98fe6a86",
@@ -1204,6 +1220,14 @@
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
+      "c15823c1c9945730be1efe0e5105243dde078bee": {
+        "after": "835d1961af4166636d526c8e28ee5aaff1ceec22",
+        "before": "eafc1ee43b6497e98a35ff84cbea9c2dd718ab9d",
+        "disposition": "CHANGED",
+        "key": "GITHUB-CONNECTOR-DOCUMENT-WRITE",
+        "kind": "claims",
+        "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672"
+      },
       "c1bee50bef8af22e141dd1691ba1f64aa03fe1ef": {
         "after": "1e73df7cf25fa9c6d87f347bf40ebb76f684a486",
         "before": "0357e1752aa7c5ecb32ced8b9d91464ff9e9f8d0",
@@ -1339,6 +1363,14 @@
         "key": "Documentation/Tool Specifications/Plan Specification.md",
         "kind": "source_files",
         "source_commit": "f374e0a7952bc570ab9616c2c0321b44077a6018"
+      },
+      "d91e2708db14bd63f4842038e9309fec4957f422": {
+        "after": "70a97d19ed8432679a819164bc724a9aaa4d877e",
+        "before": "8cf36164e19932dd0789844c79dd05a0f5beb7b2",
+        "disposition": "CHANGED",
+        "key": "Documentation/Capability Knowledge Base.md",
+        "kind": "document",
+        "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672"
       },
       "d946bbfc55a6646356d5c5589cb226d902543819": {
         "after": "778d699cb27358b38978fbb30fc36b66b22b2103",
@@ -1535,15 +1567,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "3ce985cc88c5118c6db19eed6a850f7dc96a8084",
+    "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "416ccf7be7dc0d5f5f3f4ecbaa226531603f6168277f34166cee0975c456a9ea",
-      "run_id": "49582431741",
-      "source_commit": "3ce985cc88c5118c6db19eed6a850f7dc96a8084",
+      "fingerprint": "2d0f743e3583f1e22372873e8ba0cc69eba8ce9eb3a0dabb724f212e83f66415",
+      "run_id": "49623153667",
+      "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1562,9 +1594,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "4434a7bdbeb10e805b52f1c9e947ac472493b9090a23f7abf9e85b7dcafb2148",
-      "run_id": "49582431741",
-      "source_commit": "3ce985cc88c5118c6db19eed6a850f7dc96a8084",
+      "fingerprint": "99f03d1b2c991efc4b49182019b23c2f1d8c39267d16473d479afc5c5a6b4677",
+      "run_id": "49623153667",
+      "source_commit": "95aaa8e0f0f78cb48362a943e570d3e419fb5672",
       "status": "PASS"
     }
   },
