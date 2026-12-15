@@ -14,7 +14,7 @@ SPEC = SPEC_PATH.read_text(encoding='utf-8')
 
 class PedagogyPackageTests(unittest.TestCase):
     def test_specification_version_and_inventory_match_implementation(self):
-        self.assertIn('Version: 1.9 |', SPEC)
+        self.assertIn('Version: 1.10 |', SPEC)
         self.assertIn('Explicit output-format preservation', SPEC)
         self.assertIn('106 named dimensions across 13 families', SPEC)
         self.assertEqual(len(pedagogy.ATLAS), 13)
