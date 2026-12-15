@@ -376,6 +376,6 @@ Evidence boundary: file inventory reconciled against complete main tree `7eff848
 
 ## Strategic competence
 
-- [Plan: state-relative route selection](Tool%20Specifications/Plan%20Specification.md#strategic-competence-state-relative-route-selection) owns the comparison contract; implementation `Tools/plan.py:select_strategy` uses the existing exact frontier.
+- [Plan: state-relative route selection](Tool%20Specifications/Plan%20Specification.md#strategic-competence-state-relative-route-selection) owns the comparison contract; implementation `Tools/plan.py:select_strategy` uses the existing exact frontier and `StrategySlate` finite-map equality to bind review to current candidates. A nonblank sentence does not close the review.
 - [Collaboration strategies](Tool%20Collaboration%20Strategies%20v1.md#strategic-competence-in-specialist-collaboration) owns the optional comparative support binding in `Core/strategies.py`. Existing ICC primary comparison, read-only gates, explicit full profiles and owner verification remain distinct.
 - Verification: `Tests/test_plan.py` and `Tests/test_tool_strategies.py`.

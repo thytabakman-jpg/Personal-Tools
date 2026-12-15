@@ -11,7 +11,7 @@ from Tools.plan import (
     InformationReceipt, audit_missing_information, CapabilityUpdate,
     apply_capability_update, confirm_capability_persistence,
     Gate, Criterion, CriterionValue, PlanCandidate,
-    assess_candidate, compare_candidates, evaluate_frontier, select_strategy, DistinctnessJudgment,
+    assess_candidate, compare_candidates, evaluate_frontier, select_strategy, StrategySlate, DistinctnessJudgment,
     audit_distinctness, SynthesisCertificate, validate_synthesis_certificate,
     WorkPackage, validate_work_graph, FinalPlan, validate_final_plan,
     DependencyReview, DependencyAudit,
@@ -700,9 +700,23 @@ class StrategicSelectionTests(unittest.TestCase):
         return PlanCandidate(name, basis, gates, (CriterionValue("cost", "PASS", cost, ("fixture",)),
             CriterionValue("quality", "PASS", quality, ("fixture",))))
 
-    def select(self, *routes, slate="reviewed"):
+    def select(self, *routes, slate=None):
+        if slate is None:
+            slate = StrategySlate("b", routes, ("review-record",))
         return select_strategy(routes, (Criterion("cost", "MIN"), Criterion("quality", "MAX")),
             basis="b", slate_evidence=slate)
+
+    def test_slate_is_bound_to_reviewed_candidate_records(self):
+        a, b = self.route("a", 0), self.route("b", 1)
+        self.assertEqual(self.select(a, b, slate="reviewed")["status"], "OPEN")
+        self.assertEqual(self.select(a, b, slate=StrategySlate("b", (b, a), ("e",)))["selected"], "a")
+        for slate in (StrategySlate("old", (a, b), ("e",)),
+                      StrategySlate("b", (a,), ("e",)),
+                      StrategySlate("b", (a, self.route("b", 3)), ("e",)),
+                      StrategySlate("b", (a, b), ("e",), ("missing-rival",))):
+            self.assertEqual(self.select(a, b, slate=slate)["status"], "OPEN")
+        with self.assertRaisesRegex(ValueError, "DUPLICATE_CANDIDATE"):
+            self.select(a, b, slate=StrategySlate("b", (a, a, b), ("e",)))
 
     def test_direct_and_order_invariance(self):
         direct, full = self.route("direct", 0), self.route("full", 50)

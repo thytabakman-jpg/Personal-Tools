@@ -348,7 +348,7 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
                 matching_family = families.get(req.application_id) == hint.family.strip().casefold()
                 if not (matching_family and (not req.full or req.application_id in full_ids)):
                     raise ValueError('UNADMITTED_STRATEGY_BINDING')
-                key=(req.application_id,req.basis,json.dumps(req.arguments,sort_keys=True,allow_nan=False))
+                key=(req.application_id,req.basis,req.full,json.dumps(req.arguments,sort_keys=True,allow_nan=False))
                 if key in seen or key in round_keys: continue
                 round_keys.add(key)
                 candidates.append((hint, deepcopy(req))); keys.append(key)

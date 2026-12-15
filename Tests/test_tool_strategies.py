@@ -181,3 +181,18 @@ class StrategyTests(unittest.TestCase):
         r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
         self.assertEqual((r.status,len(s.receipts())),('ERROR',1))
         self.assertIn('INVALID_SUPPORT_COMPARISON_CHOICE',r.error)
+
+    def test_scoped_and_full_support_are_distinct_routes(self):
+        p=Application('p','Architect','1','p',lambda s:1)
+        extra=Opportunity('purpose','Goal','recover_goal_frame','Full route')
+        def compare(primary, receipts, candidates):
+            modes=[req.full for _,req in candidates]
+            self.assertEqual(modes,[False,True] if not receipts else [True])
+            return SupportChoice(0,'Current route review')
+        p=strategy_application(p,identify_needs=lambda x,rs:('purpose',),
+            bind=lambda h,*a:SupportRequest('g',BASIS,h.contribution,{},h==extra),
+            integrate=lambda x,rs:len(rs),review_support=lambda o,r:True,
+            additional=(extra,),compare_support=compare)
+        s=CollaborationSession((p,Application('g','Goal','1','g',lambda s:1,full_analysis=True)))
+        r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
+        self.assertEqual((r.status,r.result,len(s.receipts())),('OPEN',2,3))

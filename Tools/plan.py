@@ -833,16 +833,22 @@ def evaluate_frontier(candidates, criteria):
                           tuple(certified), tuple(uncertain_pairs))
 
 
-def select_strategy(candidates, criteria, *, basis, slate_evidence):
-    """Select a unique current, evidenced strategy without inventing a ranking.
+@dataclass(frozen=True)
+class StrategySlate:
+    basis: str
+    reviewed_candidates: tuple[PlanCandidate, ...]
+    evidence_ids: tuple[str, ...]
+    unresolved_ids: tuple[str, ...] = ()
 
-    A candidate may be direct reasoning, an existing procedure or a composition.
-    The host supplies scope-relative coverage, authority, protection, available
-    inputs and whether the route has already failed or been exhausted on this
-    basis. Empty slate_evidence means material alternatives remain unreviewed.
-    This is a decision aid, not execution or proof of outcome completion.
+
+def select_strategy(candidates, criteria, *, basis, slate_evidence):
+    """Compare strategies on the same reviewed candidate snapshot.
+
+    The host owns the meaning and completeness of its candidate review. A
+    receipt binds that review to the basis and exact candidate records; an
+    arbitrary sentence cannot close the slate. Legacy strings remain OPEN.
     """
-    if not _text(basis) or type(slate_evidence) is not str:
+    if not _text(basis) or not isinstance(slate_evidence, (StrategySlate, str)):
         raise ValueError("STRATEGY_BASIS_AND_SLATE_EVIDENCE_REQUIRED")
     rows = tuple(candidates)
     gates = {"coverage", "authority", "protection", "inputs", "not_exhausted"}
@@ -852,14 +858,26 @@ def select_strategy(candidates, criteria, *, basis, slate_evidence):
         if not gates.issubset(g.gate_id for g in row.gates):
             raise ValueError("STRATEGY_GATE_INVENTORY_REQUIRED")
     frontier = evaluate_frontier(rows, criteria)
+    closed = False
+    if isinstance(slate_evidence, StrategySlate):
+        reviewed = slate_evidence.reviewed_candidates
+        if (type(reviewed) is not tuple or any(type(row) is not PlanCandidate for row in reviewed)
+                or not _text_tuple(slate_evidence.evidence_ids, nonempty=True)
+                or not _text_tuple(slate_evidence.unresolved_ids)):
+            raise ValueError("STRATEGY_SLATE_INVALID")
+        _unique_ids(reviewed, "candidate_id", "STRATEGY_SLATE_DUPLICATE_CANDIDATE")
+        # Equality of finite maps is invariant under order and detects a
+        # changed assessment even if the host reuses its candidate ID.
+        closed = (slate_evidence.basis == basis and not slate_evidence.unresolved_ids
+                  and {r.candidate_id: r for r in reviewed} == {r.candidate_id: r for r in rows})
     selected = None
-    if (_text(slate_evidence) and frontier.status == "CLOSED_RELATIVE"
+    if (closed and frontier.status == "CLOSED_RELATIVE"
             and len(frontier.certified_frontier) == 1
             and frontier.certified_frontier == frontier.possible_frontier):
         selected = frontier.certified_frontier[0]
     status = "SELECTED_RELATIVE" if selected is not None else (
-        frontier.status if frontier.status in {"CONFLICT", "NO_ADMISSIBLE_CANDIDATE_RELATIVE"}
-        and _text(slate_evidence) else "OPEN")
+        frontier.status if closed and frontier.status in {"CONFLICT", "NO_ADMISSIBLE_CANDIDATE_RELATIVE"}
+        else "OPEN")
     return {"status": status, "selected": selected, "basis": basis,
             "slate_evidence": slate_evidence, "frontier": frontier}
 
