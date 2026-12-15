@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.24 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
+Version: 1.25 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
 
 ## 1. Purpose and scope
 
@@ -14,6 +14,7 @@ The [repository goal](../README.md) and [Tool Documentation Standard](Tool%20Doc
 |---|---|
 | Understand the system's purpose | [Repository README](../README.md) |
 | Find a tool's governing contract | [Tool specifications](#tool-specifications-26) or [documentation index](README.md) |
+| Locate the current portable runtime | [Stable Library discovery and refresh](../README.md#1-freeze-the-source-and-discover-the-active-distribution); use Library root and source-equivalent manifests, not a numbered release pointer. |
 | Find executable code | [Tools directory](../Tools/) and [file registry](#4-file-registry) |
 | Discover available native operations and package scope | [Activation](../Core/activation.py), [Tool Continuity](Tool%20Continuity.md) and [GitHub integration](../README%20GitHub%20Integration.md) |
 | Find verification or test evidence | [Tests directory](../Tests/), the governing specification and actual receipts |
