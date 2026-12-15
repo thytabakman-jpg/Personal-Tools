@@ -39,7 +39,7 @@
         "Documentation/Tool Specifications/Observe Specification.md": "11cc6b0e1460c841784382a8cc787d5402d07bf1",
         "Documentation/Tool Specifications/PD Specification.md": "4d76de7d6ffb96c8154231098e678c656aea49b0",
         "Documentation/Tool Specifications/Pedagogy Specification.md": "b8962d209306c6818e521a80bc3771236b1531ff",
-        "Documentation/Tool Specifications/Plan Specification.md": "8f1c4759cd0031c7308ac8f51271a534148f6269",
+        "Documentation/Tool Specifications/Plan Specification.md": "92117390599c6187bad1b288e4e436b9181664f8",
         "Documentation/Tool Specifications/Project Manager Specification.md": "9576d550418e869e4e15e0ccb2f6196d21826082",
         "Documentation/Tool Specifications/Prose Specification.md": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
         "Documentation/Tool Specifications/Question Specification.md": "74f78fd76aba5fba085930ff258485025b4052c3",
@@ -67,7 +67,7 @@
         "Tools/observe.py": "8597335ad80849dd4c2afebf37ef3e7d27bba02e",
         "Tools/pd.py": "59b98fd3cb4dca3df882467d11848692417ab89d",
         "Tools/pedagogy.py": "e22f01c73707a652c70dbb80a09f656f83eae0bf",
-        "Tools/plan.py": "722a46785ecab0dfb60ed4c02c1358339ff4a542",
+        "Tools/plan.py": "8721d7c88896c1b228f1c61ec8f09adf08d0742d",
         "Tools/project_manager.py": "05b73d26c83c99950b7fffcf547d523313ebad79",
         "Tools/prose.py": "b1c24fa7df8f6dd18c4c5212e7672b1bac7b1f24",
         "Tools/question.py": "73d6ab3fd86601a43302713187940fdf89b71114",
@@ -252,6 +252,14 @@
         "kind": "source_files",
         "source_commit": "29965c29079422fbddd0dbf588eea02c6532165e"
       },
+      "21a7210900bb80c97025aa395b0910a77225768a": {
+        "after": "8721d7c88896c1b228f1c61ec8f09adf08d0742d",
+        "before": "722a46785ecab0dfb60ed4c02c1358339ff4a542",
+        "disposition": "CHANGED",
+        "key": "Tools/plan.py",
+        "kind": "source_files",
+        "source_commit": "82d6b1506c5649a5d71fe921ae469b8c43d71555"
+      },
       "225e8b20a14aa63ac7961b8939c4545235d49870": {
         "after": "6bd4499a87a633c74b3ca46d03b3e8dd2d4c3fd4",
         "before": "6956ab4274280b832121c0575c6a626f1b5505a2",
@@ -371,6 +379,14 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
+      },
+      "3302c0e4ccdafb0f6ca3b887942e06f357faef4e": {
+        "after": "92117390599c6187bad1b288e4e436b9181664f8",
+        "before": "8f1c4759cd0031c7308ac8f51271a534148f6269",
+        "disposition": "CHANGED",
+        "key": "Documentation/Tool Specifications/Plan Specification.md",
+        "kind": "source_files",
+        "source_commit": "82d6b1506c5649a5d71fe921ae469b8c43d71555"
       },
       "337e73ff6f64c09a33dd152bedea131befcf11cd": {
         "after": "298320a0110418ba835e07d7e8b8ad1f305429ce",
@@ -1503,15 +1519,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "1346e2212c621ba7e77c5f71e41b0a2d8b42c2af",
+    "source_commit": "82d6b1506c5649a5d71fe921ae469b8c43d71555",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "ee0d5ca3f8087659d101d42918313ee253d93783998eea17e89e65eda44de015",
-      "run_id": "49544346998",
-      "source_commit": "1346e2212c621ba7e77c5f71e41b0a2d8b42c2af",
+      "fingerprint": "0c09dfc0b1d1fe98499812a071996116cadf9467939c0137111950801c3b7680",
+      "run_id": "49579605424",
+      "source_commit": "82d6b1506c5649a5d71fe921ae469b8c43d71555",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1530,9 +1546,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "1d811f8f17d4b255c99c4aa526c947bfa6c56c7271e1fe3c77320667834aae1b",
-      "run_id": "49544346998",
-      "source_commit": "1346e2212c621ba7e77c5f71e41b0a2d8b42c2af",
+      "fingerprint": "6f5d5be42eb7c8082cc25c5c9b4c17140469a0133058737ac407a6223a4fab5c",
+      "run_id": "49579605424",
+      "source_commit": "82d6b1506c5649a5d71fe921ae469b8c43d71555",
       "status": "PASS"
     }
   },
