@@ -60,3 +60,119 @@ class TestKnowledgeWebExplorer(unittest.TestCase):
         with patch.object(kwe,'_reachable',wraps=kwe._reachable) as traverse:
             self.scan()
             self.assertEqual(traverse.call_count,1)
+
+
+class TestDiscovery(unittest.TestCase):
+    def fixture(self, clear=False):
+        return {'README.md': '[archive](old.md) [journal articles](paper.md)' if clear else
+                '[journal articles](old.md) [miscellaneous](paper.md)',
+                'old.md': '[home](README.md)', 'paper.md': '[home](README.md)'}
+
+    def trial(self, src, **kwargs):
+        from Tools.knowledge_web_explorer import audit_discovery
+        return audit_discovery('fixture', src, src, {'journal articles': ['paper.md']},
+                               complete=True, entries=['README.md'], **kwargs)
+
+    def test_reachability_is_not_discoverability(self):
+        before, after = (self.trial(self.fixture(clear))['trials'][0] for clear in (False, True))
+        self.assertEqual(before['shortest_hops'], after['shortest_hops'])
+        self.assertEqual(before['visits'], ['README.md', 'old.md', 'paper.md'])
+        self.assertEqual(after['visits'], ['README.md', 'paper.md'])
+        self.assertEqual((before['extra_file_reads'], after['extra_file_reads']), (1, 0))
+
+    def test_budget_and_no_hidden_target_hint(self):
+        before = self.trial(self.fixture(), max_visits=2)
+        after = self.trial(self.fixture(True), max_visits=2)
+        self.assertEqual((before['found'], after['found']), (0, 1))
+        self.assertEqual(before['trials'][0]['outcome'], 'BUDGET')
+        self.assertEqual(before['status'], 'OPEN')
+
+    def test_alternative_targets_and_default_all_entries(self):
+        from Tools.knowledge_web_explorer import audit_discovery
+        src = self.fixture()
+        result = audit_discovery('b', src, src, {'journal': ['old.md','paper.md']}, complete=True)
+        self.assertEqual(result['total'], 4)
+        self.assertEqual(result['found'], 4)
+        self.assertEqual(result['status'], 'PASS_RELATIVE')
+        self.assertEqual(next(r for r in result['trials'] if r['entry']=='.')['file_reads'], 2)
+
+    def test_partial_and_non_navigation(self):
+        from Tools.knowledge_web_explorer import audit_discovery
+        src = {'README.md': '![journal](paper.md)', 'paper.md': ''}
+        r = audit_discovery('b', src, src, {'journal':['paper.md']}, entries=['README.md'])
+        self.assertTrue(r['scope_open'])
+        self.assertEqual(r['trials'][0]['outcome'], 'EXHAUSTED_RELATIVE')
+        self.assertEqual(r['found'], 0)
+
+    def test_cycles_and_duplicate_frontier_do_not_consume_visits(self):
+        src = {'README.md': '[journal](old.md) [journal](old.md) [other](paper.md)',
+               'old.md': '[journal](README.md)', 'paper.md': ''}
+        result = self.trial(src, max_visits=3)
+        self.assertEqual(result['found'], 1)
+        self.assertEqual(result['trials'][0]['file_reads'], 3)
+
+    def test_invalid_inputs(self):
+        from Tools.knowledge_web_explorer import audit_discovery
+        src = self.fixture()
+        for tasks in ({}, {'':['paper.md']}, {'journal':'paper.md'}, {'journal':['unknown.md']}):
+            with self.assertRaises(ValueError):
+                audit_discovery('b', src, src, tasks)
+        with self.assertRaises(ValueError):
+            self.trial(src, max_visits=0)
+
+    def test_experiment_identity_includes_query_budget_and_entry(self):
+        from Tools.knowledge_web_explorer import audit_discovery
+        src = self.fixture()
+        a = self.trial(src)
+        b = self.trial(src, max_visits=2)
+        c = audit_discovery('fixture', src, src, {'different query':['paper.md']},
+                            complete=True, entries=['README.md'])
+        self.assertEqual(a['snapshot_sha256'], b['snapshot_sha256'])
+        self.assertEqual(a['snapshot_sha256'], c['snapshot_sha256'])
+        self.assertEqual(len({r['experiment_sha256'] for r in (a,b,c)}), 3)
+
+    def test_scoped_icc_discoverability_comparison(self):
+        from ICC.icc import Action, Capability, Delta, run
+        from Tools.knowledge_web_explorer import audit_discovery
+        from Tools.architect import audit_route_complexity, RouteReview
+        from Tools.raise_the_ceiling import strict_dominates
+        from Tools.verify import verify, Witness
+        basis = 'discovery-comparison-fixture'
+        required = ['before', 'after', 'economy', 'gain', 'closure']
+        caps = (Capability('discovery','1','visible-cue trials',audit_discovery,tool_id='Knowledge Web Explorer'),
+                Capability('architecture','1','route economy',lambda basis,required,chosen,routes:
+                    audit_route_complexity(basis=basis,required=tuple(required),chosen=chosen,
+                        routes=tuple(RouteReview(r['id'],basis,tuple(required),True,True,tuple(r['costs']),r['evidence']) for r in routes)),tool_id='Architect'),
+                Capability('gain','1','strict Pareto gain',strict_dominates,tool_id='Raise the Ceiling'),
+                Capability('verify','1','witness closure',lambda basis,required,witnesses:
+                    verify(basis,required,[Witness(**w) for w in witnesses]),tool_id='Verify'))
+        def propose(state, caps, receipts):
+            job = state.remaining[0]
+            if job in ('before','after'):
+                src = self.fixture(job=='after')
+                return [Action('discovery',dict(basis=basis+':'+job, files=list(src), sources=src,
+                    tasks={'journal articles':['paper.md']},complete=True,entries=['README.md']))]
+            a,b = (r.outcome['trials'][0] for r in receipts[:2])
+            if job=='economy':
+                routes = [dict(id=key,costs=[0,row['file_reads'],0],evidence=key+' observed simulation file reads')
+                          for key,row in [('before',a),('after',b)]]
+                return [Action('architecture',dict(basis=basis,required=['find paper'],chosen='before',routes=routes))]
+            if job=='gain':
+                return [Action('gain',dict(left=[-b['file_reads'],-b['shortest_hops']],
+                                           right=[-a['file_reads'],-a['shortest_hops']]))]
+            return [Action('verify',dict(basis=basis,required=required[:-1],witnesses=[
+                dict(obligation=k,basis=basis,source=v,status='PASS') for k,v in state.discharged]))]
+        def consume(state, receipt):
+            job=state.remaining[0]; result=receipt.outcome
+            if job in ('before','after'):
+                ok=result['found']==1 and result['trials'][0]['file_reads']==(3 if job=='before' else 2)
+            elif job=='economy': ok=result['status']=='DOMINATED' and 'after' in result['simpler_routes']
+            elif job=='gain': ok=result is True
+            else: ok=result['status']=='PASS_RELATIVE'
+            return Delta(proved=((job, 'native '+receipt.name+' returned expected evidence'),)) if ok else Delta()
+        result=run('test meaningful discovery improvement',required,discover=lambda _:caps,
+                   propose=propose,consume=consume,min_distinct_tools=4,max_calls=5,
+                   scope_reason='Bounded discovery comparison with four relevant families',
+                   verify=lambda s,r:len(r)==5 and r[0].outcome['trials'][0]['shortest_hops']==r[1].outcome['trials'][0]['shortest_hops']==1)
+        self.assertEqual(result.status,'COMPLETE_RELATIVE')
+        self.assertEqual([r.tool_id for r in result.receipts],['Knowledge Web Explorer','Knowledge Web Explorer','Architect','Raise the Ceiling','Verify'])

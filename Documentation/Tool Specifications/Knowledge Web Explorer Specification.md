@@ -6,7 +6,7 @@
 
 **Example:** Folder reachability is not semantic dependency evidence. A valid path can still have a missing anchor.
 
-**Native starting points:** `Tools.knowledge_web_explorer.audit`, `Tools.knowledge_web_explorer.closure`, `Tools.knowledge_web_explorer.propose_repairs`.
+**Native starting points:** `Tools.knowledge_web_explorer.audit`, `Tools.knowledge_web_explorer.closure`, `Tools.knowledge_web_explorer.propose_repairs`, `Tools.knowledge_web_explorer.audit_discovery`.
 
 **Inputs:** Frozen file inventory, sources, authority roots and explicit redirects.
 
@@ -17,7 +17,7 @@
 **Related tools:** Search retrieves lexical evidence; Architect examines source dependencies. These are optional routes, not required invocations.
 
 
-Version: 1.1 | Status: bounded native development; historical and semantic qualification OPEN.
+Version: 1.2 | Status: bounded native development; historical and semantic qualification OPEN.
 
 ## 1. Identity and intentional architecture
 
@@ -30,6 +30,12 @@ Relative navigation passes when every declared entry reaches every designated au
 ## 3. Inputs, outputs and state
 
 `audit(basis, files, sources, authorities, complete=False, folder_entries=None)` takes a named frozen basis, unique case-sensitive repository-relative file IDs, Markdown/MDX source strings keyed by ID, required authority file IDs, host-declared inventory completeness, and optional folder-to-entry-file routes. Ancestor folders and root are derived from inventory. README.md supplies a default entry route where present. Output includes snapshot digest, entry population, typed edges, exact character-span references, unresolved defects, unchecked occurrences, missing source bodies, unsupported sources, non-Markdown scan exclusions, isolated entries and per-entry distances to authorities. `closure(report,seeds,direction)` returns reference discovery distances. `propose_repairs(...,redirects,...)` accepts explicit old-target-to-new-target paths, including fragment mappings, and returns candidate source texts plus complete before/after reports; it performs no writes.
+
+### Arbitrary-entry discoverability
+
+`audit_discovery(basis, files, sources, tasks, complete=False, folder_entries=None, entries=None, max_visits=20)` adds a target-blind lexical navigation trial. `tasks` maps natural-language queries to nonempty lists of independently declared acceptable file identities (alternatives, not conjunctions). Defaults test every declared file/folder entry against each query. Only supported resolved forward links and folder-entry routes are eligible. The ranking policy sees visible Markdown link labels, not destination identities, unopened file bodies or shortest paths. HTML links without extracted labels have no lexical cue; folder-entry cues are README. Match unique case-folded word tokens; rank the discovered frontier by descending query/label overlap, then first exposure. Expand each entry at most once. The evaluator stops on a declared acceptable file, so success is an oracle-stopped proxy, not demonstrated semantic recognition by an AI.
+
+Report ordered visits, selected route, distinct file reads (folders are not file reads), shortest eligible hops, extra off-route reads, excess route hops and FOUND/BUDGET/EXHAUSTED_RELATIVE per trial. The visit budget counts distinct expanded entries, including folders. Missing coverage, supported-link defects, unsupported source syntax or unsuccessful trials retain OPEN; external links, non-Markdown outgoing routes and unsupported rendering remain outside the simulation. The experiment digest binds the corpus snapshot, queries, accepted targets, entry population, budget and ranking policy. Compare repairs on identical tasks, entry population and budget, retaining the original reachability/anchor audit. Shortest-path availability is not a discovery guarantee. No automatic repair or new authority is conferred by a lexical score.
 
 ## 4. Mathematical foundations
 
@@ -81,6 +87,8 @@ Basis: [documentation standard v3.4](../Tool%20Documentation%20Standard.md#role-
 ## 11. Verification and evidence
 
 [Focused tests](../../Tests/test_knowledge_web_explorer.py) cover every entry, reverse versus forward, missing bodies, incomplete inventories, broken paths/anchors, folder-route separation, exact repair, refusal to guess, code/comments, unsupported syntax, external URLs, invalid entry, non-clickable embeds and partial-inventory rewrite refusal. [ICC integration](../../Tests/test_navigation_integration.py) exercises native audit, candidate repair and Verify with actual receipts, preserving original source. 13 focused tests, one integration test, and 156 total scoped tests passed in ordinary Python on the candidate before publication. No claim of full historical parity or live corpus validation.
+
+**Discoverability v1.2:** Eight additive tests cover misleading labels with unchanged shortest paths, budget failure, alternative targets, arbitrary entry, incomplete scope, non-navigation references, duplicate/cyclic frontier, input admission, experiment identity, and a native scoped ICC comparison (five calls across Explorer, Architect, Raise the Ceiling and Verify). The full local portable suite uses the verified v1.64 source basis plus the additive candidate; unrelated subsequent main changes are not covered by that suite. Independent live AI retrieval, semantic recognition, realistic workload calibration and cross-repository recovery remain OPEN. No CI dispatch is required.
 
 ## 12. Limitations, alternatives and open questions
 

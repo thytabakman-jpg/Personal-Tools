@@ -220,3 +220,102 @@ def propose_repairs(basis, files, sources, authorities, redirects, *, complete=F
         for start,end,raw in sorted(edits,reverse=True): candidate[source]=candidate[source][:start]+raw+candidate[source][end:]
     after=audit(basis+':candidate',files,candidate,authorities,complete=complete,folder_entries=folder_entries)
     return {'status':'CANDIDATE_PASS_RELATIVE' if changes and after['status']=='PASS_RELATIVE' else 'OPEN', 'before':before,'after':after,'edits':{p:candidate[p] for p in changes},'mutation':'NOT_EXECUTED'}
+
+
+def audit_discovery(basis, files, sources, tasks, *, complete=False,
+                    folder_entries=None, entries=None, max_visits=20):
+    """Bounded target-blind lexical navigation; accepted targets score outcomes only.
+
+    A task maps a natural-language query to alternative accepted file identities.
+    Rank newly exposed links by query/visible-label token overlap, with stable
+    first-exposure ties. Never consult unopened bodies, target identities or
+    shortest paths to choose a visit. Target membership stops the evaluator,
+    not the ranking policy; results are simulations, not independent AI trials.
+    """
+    from heapq import heappop, heappush
+    if (not isinstance(tasks, dict) or not tasks or
+            type(max_visits) is not int or max_visits < 1):
+        raise ValueError('invalid discovery tasks or budget')
+    targets = {}
+    for query, accepted in tasks.items():
+        if (not isinstance(query, str) or not re.findall(r'\w+', query) or
+                not isinstance(accepted, (list, tuple)) or not accepted or
+                not all(_valid(p) for p in accepted) or len(set(accepted)) != len(accepted)):
+            raise ValueError('invalid query or accepted targets')
+        targets[query] = set(accepted)
+    files = tuple(files)
+    graph = audit(basis, files, sources, sorted(set().union(*targets.values())),
+                  complete=complete, folder_entries=folder_entries)
+    selected = graph['entries'] if entries is None else entries
+    if isinstance(selected, str):
+        raise ValueError('invalid discovery entries')
+    selected = tuple(selected)
+    if not selected or len(set(selected)) != len(selected) or not set(selected) <= set(graph['entries']):
+        raise ValueError('invalid discovery entries')
+    # Only supported forward navigation is eligible. Capture visible Markdown
+    # labels, never destination paths or unvisited document content as cues.
+    labels = {}
+    for source, body in sources.items():
+        for match in _LINK.finditer(_mask(body)):
+            group = next(i for i in range(1, 6) if match.group(i) is not None)
+            label = re.match(r'\[([^\]\n]*)\]', body[match.start():match.end()])
+            labels[source, match.start(group)] = label.group(1) if label else ''
+    outgoing = {node: [] for node in graph['entries']}
+    for a, b, kind in graph['edges']:
+        if kind == 'folder-entry':
+            outgoing[a].append((b, 'README'))
+    invalid = {(r['source'], r['start']) for r in graph['defects']}
+    for ref in graph['references']:
+        if (ref['kind'] == 'LOCAL' and ref['relation'] == 'reference' and
+                (ref['source'], ref['start']) not in invalid):
+            outgoing[ref['source']].append((ref['target'], labels[ref['source'], ref['start']]))
+    def words(value):
+        return set(re.findall(r'\w+', value.casefold()))
+    rows = []
+    file_set = set(files)
+    for query, accepted in targets.items():
+        terms = words(query)
+        for entry in selected:
+            pending = [(0, 0, entry, None)]
+            seen, parent, visits = set(), {}, []
+            serial = 0
+            found = None
+            while pending and len(visits) < max_visits:
+                _, _, node, previous = heappop(pending)
+                if node in seen:
+                    continue
+                seen.add(node)
+                parent[node] = previous
+                visits.append(node)
+                if node in accepted:
+                    found = node
+                    break
+                for target, label in outgoing[node]:
+                    if target not in seen:
+                        serial += 1
+                        heappush(pending, (-len(terms & words(label)), serial, target, node))
+            route = []
+            node = found
+            while node is not None:
+                route.append(node)
+                node = parent[node]
+            route.reverse()
+            distances = [d for target, d in graph['distances'][entry].items() if target in accepted]
+            minimum = min(distances) if distances else None
+            reads = sum(node in file_set for node in visits)
+            rows.append(dict(query=query, entry=entry, found=found, visits=visits,
+                             route=route, file_reads=reads, shortest_hops=minimum,
+                             extra_file_reads=reads-sum(node in file_set for node in route) if route else None,
+                             excess_route_hops=len(route)-1-minimum if route else None,
+                             outcome='FOUND' if found else 'BUDGET' if any(item[2] not in seen for item in pending) else 'EXHAUSTED_RELATIVE'))
+    scope_open = (not complete or bool(graph['missing_bodies'] or graph['unsupported_sources'] or
+                  graph['defects'] or any(r['kind']=='UNSUPPORTED' for r in graph['unchecked'])))
+    experiment = hashlib.sha256(json.dumps([graph['snapshot_sha256'],
+        [(q, sorted(t)) for q, t in targets.items()], selected, max_visits,
+        'VISIBLE_LABEL_OVERLAP_V1'], ensure_ascii=True).encode()).hexdigest()
+    return dict(basis=basis, snapshot_sha256=graph['snapshot_sha256'],
+                experiment_sha256=experiment, status='PASS_RELATIVE' if not scope_open and all(r['found'] for r in rows) else 'OPEN',
+                scope='TARGET_BLIND_LEXICAL_SIMULATION_WITH_ORACLE_STOP; SUPPORTED_LOCAL_LINKS_ONLY',
+                max_visits=max_visits, trials=rows, found=sum(r['found'] is not None for r in rows),
+                total=len(rows), scope_open=scope_open,
+                unscanned_non_markdown=graph['unscanned_non_markdown'])
