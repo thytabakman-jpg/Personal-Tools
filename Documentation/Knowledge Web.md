@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.25 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
+Version: 1.26 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
 
 ## 1. Purpose and scope
 
@@ -44,7 +44,7 @@ File-level adjacency is not evidence of causal or result-sensitive dependence. T
 
 The registry covers every tracked file in the inspected main tree, including this document. Paths are the stable identities; headings group the same registry rather than create additional indexes.
 
-The first 116 entries preserve earlier navigation content with targeted corrections; 70 added entries provide exact path navigation. A path-derived subject is not an independently verified semantic or runtime relationship. Use §5 for the bounded explicit import evidence.
+The registry preserves the earlier navigation content and includes all paths on the current inspected source tree. A path-derived subject is not an independently verified semantic or runtime relationship. Use §5 for the bounded explicit import evidence.
 
 ### Root files (3)
 
@@ -112,7 +112,7 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 | [Documentation/Tool Specifications/Transfer Specification.md](Tool%20Specifications/Transfer%20Specification.md) | Evaluate a proposed knowledge transfer for target-relative applicability, license, effect and preservation. | [Implementation](../Tools/transfer.py); [tests](../Tests/test_transfer.py); no inter-tool import. |
 | [Documentation/Tool Specifications/Verify Specification.md](Tool%20Specifications/Verify%20Specification.md) | Assess claim-relative witness conjunction, declared hierarchical closure and completion residual coverage. | [Implementation](../Tools/verify.py); [tests](../Tests/test_verify.py); no inter-tool import. |
 
-### Core (8)
+### Core (10)
 
 | File | Responsibility / navigation subject | Primary relationships or review route |
 |---|---|---|
@@ -124,6 +124,8 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 | [Core/research_discovery.py](../Core/research_discovery.py) | Research discovery and capability selection support | Explicit imports of ICC and selected specialist modules; see §5. |
 | [Core/semantic.py](../Core/semantic.py) | Source-bound semantic admission and review validation | Imported by Goal, Plan, Verify and ICC; does not certify independent semantic truth. |
 | [Core/strategies.py](../Core/strategies.py) | Job-relative collaboration strategy support | Imports Core/collaboration.py; see [strategy documentation](Tool%20Collaboration%20Strategies%20v1.md). |
+| [Core/finding_review.py](../Core/finding_review.py) | Shared finding review and evidence admission | Imports Core/semantic.py; consumed by ICC/icc.py; see focused finding review tests. |
+| [Core/goal_host.py](../Core/goal_host.py) | Host-provided Goal referent discovery adapter | Imports Tools/goal.py; connector observations remain host-owned. |
 
 ### Tools (26)
 
@@ -151,7 +153,7 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 | [Tools/requirements.py](../Tools/requirements.py) | Bounded Requirements realization | Standard library only. |
 | [Tools/root_cause.py](../Tools/root_cause.py) | Evidence-relative causal discrimination bounded candidate | Standard library only; imported by test_root_cause.py. |
 | [Tools/search.py](../Tools/search.py) | Bounded Search realization | Standard library only. |
-| [Tools/show_me_the_math.py](../Tools/show_me_the_math.py) | Bounded exact discovery and separate predecessor structural diagnostics | Implements part of SMTM specification; imported by test_show_me_the_math.py; no local runtime imports. |
+| [Tools/show_me_the_math.py](../Tools/show_me_the_math.py) | Bounded exact discovery, structural diagnostics and systematic source refinement | Implements part of SMTM specification; covered by test_show_me_the_math.py and test_math_source_refinement.py; no local runtime imports. |
 | [Tools/solve.py](../Tools/solve.py) | Bounded Solve realization | Standard library only. |
 | [Tools/transfer.py](../Tools/transfer.py) | Bounded Transfer realization | Standard library only. |
 | [Tools/verify.py](../Tools/verify.py) | Claim-relative and grounded verification | Imports Core/semantic.py; see Verify specification and tests. |
@@ -163,7 +165,7 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 | [ICC/ICC Specification.md](../ICC/ICC%20Specification.md) | Optional controller contract, selection, continuation and completion | Specifies ICC/icc.py; governs the separate host interface, optional goal-relative obligation introduction, independent completion challenge, isolated receipts, transition ledger, evidence-basis reentry and qualification. |
 | [ICC/icc.py](../ICC/icc.py) | Optional controller and admitted collaboration/closure orchestration | Imports Core/research_discovery.py and Core/semantic.py; this does not make ICC mandatory. |
 
-### Tests (70)
+### Tests (77)
 
 | File | Responsibility / navigation subject | Primary relationships or review route |
 |---|---|---|
@@ -237,6 +239,13 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 | [Tests/test_tool_strategies.py](../Tests/test_tool_strategies.py) | Regression/verification entry: tool strategies | Test filename identifies review subject; exact exercised targets and coverage require source inspection. |
 | [Tests/test_transfer.py](../Tests/test_transfer.py) | Independent Transfer tests | Imports its own implementation. |
 | [Tests/test_verify.py](../Tests/test_verify.py) | Independent Verify tests | Imports its own implementation. |
+| [Tests/test_finding_review.py](../Tests/test_finding_review.py) | Finding review regression tests | See Core/finding_review.py and the exact test assertions. |
+| [Tests/test_goal_file_resolution.py](../Tests/test_goal_file_resolution.py) | Goal file-resolution regression tests | See Tools/goal.py; exact coverage is defined by the test. |
+| [Tests/test_goal_host.py](../Tests/test_goal_host.py) | Goal host adapter regression tests | See Core/goal_host.py; exact coverage is defined by the test. |
+| [Tests/test_goal_object_resolution.py](../Tests/test_goal_object_resolution.py) | Goal object-resolution regression tests | See Tools/goal.py; exact coverage is defined by the test. |
+| [Tests/test_grounded_finding_evidence.py](../Tests/test_grounded_finding_evidence.py) | Grounded finding evidence regression tests | See Core/finding_review.py and ICC/icc.py; inspect exact test assertions. |
+| [Tests/test_math_source_refinement.py](../Tests/test_math_source_refinement.py) | Systematic source refinement regression tests | Verifies bounded probes, review, counterexamples, alternatives, cycles and open coverage in Tools/show_me_the_math.py. |
+| [Tests/test_receipt_delivery.py](../Tests/test_receipt_delivery.py) | Receipt delivery regression tests | Inspect exact assertions for delivery and receipt boundaries. |
 
 ### Benchmarks (2)
 
@@ -291,14 +300,16 @@ The first 116 entries preserve earlier navigation content with targeted correcti
 
 Read every arrow as **consumer → referenced module**. Function-local or conditional imports may not be needed for every operation. These are possible dependency channels, not proof of execution, authority, semantic reliance or causality.
 
-Native Architect inspected the 106 Python files in the verified Personal Tools v1.54 portable snapshot (source commit `7d3842c7e8b859b0f608384fe214705843255e62`): 35 Core/Tools/ICC production paths, 21 distinct local static import-name matches, and one cyclic strongly connected component (Core/research_discovery.py and ICC/icc.py). Comparison of production blob identities against the inspected main tree found 33 unchanged and two changed files (Core/strategies.py and Tools/pedagogy.py). The changed files were inspected for explicit local import statements; Core/strategies.py retains its listed edge, and Pedagogy adds three function-local import statements. The resulting table records 24 observed distinct local source→target pairs, not an exhaustive dynamic call graph.
+The prior v1.54 scan remains historical. The verified v1.64 runtime pinned to 7eff8482c6d7ded8d44ee8fe34453287a0a86c0e was scanned with Python AST for absolute local import-name matches across 37 Core/Tools/ICC production modules. The resulting table records 27 distinct observed local source-to-target pairs. This is a static scan, not an exhaustive dynamic call graph.
 
 | Consumer | Referenced local modules |
 |---|---|
 | [Core/collaboration.py](../Core/collaboration.py) | [Core/performance.py](../Core/performance.py) |
+| [Core/finding_review.py](../Core/finding_review.py) | [Core/semantic.py](../Core/semantic.py) |
+| [Core/goal_host.py](../Core/goal_host.py) | [Tools/goal.py](../Tools/goal.py) |
 | [Core/research_discovery.py](../Core/research_discovery.py) | [ICC/icc.py](../ICC/icc.py), [Tools/architect.py](../Tools/architect.py), [Tools/multiobject.py](../Tools/multiobject.py), [Tools/pedagogy.py](../Tools/pedagogy.py), [Tools/raise_the_ceiling.py](../Tools/raise_the_ceiling.py), [Tools/show_me_the_math.py](../Tools/show_me_the_math.py) |
 | [Core/strategies.py](../Core/strategies.py) | [Core/collaboration.py](../Core/collaboration.py) |
-| [ICC/icc.py](../ICC/icc.py) | [Core/research_discovery.py](../Core/research_discovery.py), [Core/semantic.py](../Core/semantic.py) |
+| [ICC/icc.py](../ICC/icc.py) | [Core/finding_review.py](../Core/finding_review.py), [Core/research_discovery.py](../Core/research_discovery.py), [Core/semantic.py](../Core/semantic.py) |
 | [Tools/architect.py](../Tools/architect.py) | [Core/core.py](../Core/core.py) |
 | [Tools/goal.py](../Tools/goal.py) | [Core/core.py](../Core/core.py), [Core/semantic.py](../Core/semantic.py), [Tools/multiobject.py](../Tools/multiobject.py), [Tools/pd.py](../Tools/pd.py), [Tools/question.py](../Tools/question.py), [Tools/show_me_the_math.py](../Tools/show_me_the_math.py) |
 | [Tools/multiobject.py](../Tools/multiobject.py) | [Tools/architect.py](../Tools/architect.py) |
@@ -335,14 +346,14 @@ Coverage = |T ∩ R| / |T|, when |T| > 0
 
 | Inventory measure | Before | This revision |
 |---|---:|---:|
-| Tracked paths on inspected tree | 186 | 186 |
-| Registry paths | 116 | 186 |
-| Missing paths | 70 | 0 |
+| Tracked paths on inspected tree | 195 | 195 |
+| Registry paths | 186 | 195 |
+| Missing paths | 9 | 0 |
 | Stale paths | 0 | 0 |
 | Duplicate identities | 0 | 0 |
-| Exact-path coverage | 62.37% | 100% |
+| Exact-path coverage | 95.38% | 100% |
 
-The exact correction is to add the 70 missing paths and remove no existing path. Show Me the Math's bounded finite discovery verified the unique count correction (70 additions, 0 removals) within the declared candidate frame; the structural contract check passed. Count agreement alone is insufficient; the actual path-set equality was separately checked. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
+The current correction adds nine missing paths and removes no existing path. The actual path-set equality, row uniqueness and registry target paths were checked against the pinned Git tree. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
 
 Maintenance protocol:
 
@@ -360,4 +371,4 @@ Maintenance protocol:
 - [Local AI](Tool%20Specifications/Local%20AI%20Specification.md) owns optional proposal transport, not host authorization. The [Capability Knowledge Base](Capability%20Knowledge%20Base.md) records cross-host route evidence.
 - The [prior web revision](https://github.com/thytabakman-jpg/Personal-Tools/blob/890502181835dab9dd8ec8af550ff7a7381af0a7/Documentation/Knowledge%20Web.md) retains the full historical candidate dispositions, prior release counts, receipts and continuity crosswalk. They remain recoverable but are no longer mixed into current navigation.
 
-Evidence boundary: file inventory reconciled against the complete inspected main tree `890502181835dab9dd8ec8af550ff7a7381af0a7` before this documentation-only edit; source relationships have the qualified scope described in §5. Native Goal recovered the document's declared purpose relative to a formal candidate; Architect audited declared ownership and source relationships; Show Me the Math checked inventory closure; Pedagogy reviewed 11 relevant communication dimensions using the v1.54 native operations (current selected review function bodies matched on inspection). No empirical learner outcome or comprehensive semantic review is claimed. No source code, workflow, repository configuration or tool contract was changed.
+Evidence boundary: file inventory reconciled against complete main tree `7eff8482c6d7ded8d44ee8fe34453287a0a86c0e` before this documentation-only edit; the file set is unchanged by the edit. Static import evidence is scoped as in §5. Earlier native review remains historical. No empirical learner outcome, comprehensive semantic review, runtime code change or runner dispatch is claimed.
