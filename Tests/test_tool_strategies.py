@@ -4,7 +4,7 @@ from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 from Core.collaboration import Application, CollaborationSession, SupportRequest
-from Core.strategies import STRATEGIES, Opportunity, opportunities, strategy_application, opportunity_census
+from Core.strategies import STRATEGIES, Opportunity, opportunities, strategy_application, opportunity_census, SupportChoice
 from ICC.icc import run_full, Action, Delta
 from Tests.test_full_collaboration import native_operations, BASIS
 from Tools import (consolidate, integrity, knowledge_web_explorer as web, local_ai,
@@ -144,3 +144,40 @@ class StrategyTests(unittest.TestCase):
         r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
         self.assertEqual((r.status,r.result),('OPEN',('witness',)))
         self.assertEqual(len(s.receipts()),2)
+
+    def test_comparative_support_reselects_and_does_not_consume_omitted_route(self):
+        p=Application('p','Architect','1','p',lambda s:1)
+        def compare(primary, receipts, candidates):
+            ids=[req.application_id for _,req in candidates]
+            if not receipts:
+                self.assertEqual(ids,['m','g'])
+                return SupportChoice(1,'Goal evidence is missing')
+            self.assertEqual(ids,['m'])
+            return SupportChoice(0,'Goal result exposes mathematical job')
+        p=strategy_application(p,identify_needs=lambda x,rs:('complexity','purpose') if len(rs)<2 else (),
+            bind=lambda h,*a:SupportRequest('m' if h.family=='Show Me the Math' else 'g',BASIS,h.contribution,{}),
+            integrate=lambda x,rs:tuple(r.tool_id for r in rs),review_support=lambda o,r:True,compare_support=compare)
+        s=CollaborationSession((p,Application('g','Goal','1','g',lambda s:1),Application('m','Show Me the Math','1','m',lambda s:1)))
+        r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
+        self.assertEqual((r.status,r.result),('OPEN',('Goal','Show Me the Math')))
+        self.assertEqual(len(s.receipts()),3)
+        self.assertIn('Selection: Goal evidence is missing',s.receipt(2).purpose)
+
+    def test_comparative_support_can_defer_without_dispatch(self):
+        p=Application('p','Architect','1','p',lambda s:1)
+        p=strategy_application(p,identify_needs=lambda x,rs:('purpose',),
+            bind=lambda h,*a:SupportRequest('g',BASIS,h.contribution,{}),
+            integrate=lambda x,rs:len(rs),review_support=lambda o,r:True,compare_support=lambda *a:None)
+        s=CollaborationSession((p,Application('g','Goal','1','g',lambda s:1)))
+        r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
+        self.assertEqual((r.status,r.result,len(s.receipts())),('OPEN',0,1))
+
+    def test_comparative_support_rejects_invalid_selection(self):
+        p=Application('p','Architect','1','p',lambda s:1)
+        p=strategy_application(p,identify_needs=lambda x,rs:('purpose',),
+            bind=lambda h,*a:SupportRequest('g',BASIS,h.contribution,{}),
+            integrate=lambda x,rs:x,review_support=lambda o,r:True,compare_support=lambda *a:SupportChoice(4,'bad index'))
+        s=CollaborationSession((p,Application('g','Goal','1','g',lambda s:1)))
+        r=s.invoke_full('p',basis=BASIS,purpose='full',review_support=lambda o,r:True)
+        self.assertEqual((r.status,len(s.receipts())),('ERROR',1))
+        self.assertIn('INVALID_SUPPORT_COMPARISON_CHOICE',r.error)

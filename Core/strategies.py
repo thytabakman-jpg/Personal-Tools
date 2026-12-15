@@ -288,7 +288,13 @@ def opportunity_census(owner, needs, available, *, used_families=(), additional=
             'limitation': 'Registered inventory and matching labels only; semantic fitness remains OPEN.'}
 
 
-def strategy_application(application, *, identify_needs, bind, integrate, review_support, additional=(), review_catalogue=None):
+@dataclass(frozen=True)
+class SupportChoice:
+    index: int
+    evidence: str
+
+
+def strategy_application(application, *, identify_needs, bind, integrate, review_support, additional=(), review_catalogue=None, compare_support=None):
     """Full-analysis adapter; the host owns need discovery, binding and integration.
 
     identify_needs(primary, receipts) -> ordered evidenced need labels.
@@ -297,6 +303,11 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
     review_catalogue(census, primary, receipts) -> additional Opportunity hints
     may examine every registered family, including those absent from guidance.
     It is optional, does not dispatch tools and does not establish relevance.
+    compare_support(primary, receipts, candidates) -> SupportChoice or None
+    optionally compares all unique bound (hint, request) pairs on this round.
+    None leaves the choice open; no candidate runs. Omit this callback for a
+    known direct route. Only the chosen request consumes a call or retry key.
+    The host's selection reason is recorded in the chosen receipt purpose.
     integrate(primary, receipts) -> owner's result, including unresolved gaps.
     review_support is used for nested full calls. The outer invoke_full owns
     admission; returned families only influence ordering, never credit.
@@ -305,6 +316,8 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
         raise ValueError('INVALID_STRATEGY_ADAPTER')
     if review_catalogue is not None and not callable(review_catalogue):
         raise ValueError('INVALID_CATALOGUE_REVIEW')
+    if compare_support is not None and not callable(compare_support):
+        raise ValueError('INVALID_SUPPORT_COMPARISON')
     extra=tuple(additional)
     def invoke(session, **arguments):
         primary=application.invoke(session, **arguments)
@@ -322,6 +335,7 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
                 dynamic=extra+tuple(novel)
             hints=opportunities(application.tool_id,needs,available,used_families=returned,additional=dynamic)
             selected=None
+            candidates=[]; keys=[]; round_keys=set(); selection_evidence=""
             families={row[0]:row[1].strip().casefold() for row in available}
             full_ids={row[0] for row in session.applications(full_only=True)}
             for hint in hints:
@@ -335,10 +349,24 @@ def strategy_application(application, *, identify_needs, bind, integrate, review
                 if not (matching_family and (not req.full or req.application_id in full_ids)):
                     raise ValueError('UNADMITTED_STRATEGY_BINDING')
                 key=(req.application_id,req.basis,json.dumps(req.arguments,sort_keys=True,allow_nan=False))
-                if key in seen: continue
-                seen.add(key); selected=req; break
-            if selected is None: break
-            kwargs=dict(basis=selected.basis,purpose=selected.purpose,arguments=selected.arguments)
+                if key in seen or key in round_keys: continue
+                round_keys.add(key)
+                candidates.append((hint, deepcopy(req))); keys.append(key)
+                if compare_support is None: break
+            if not candidates: break
+            index=0
+            if compare_support is not None:
+                choice=session.metrics.call('selection', compare_support, deepcopy(primary),deepcopy(tuple(receipts)),deepcopy(tuple(candidates)))
+                if choice is None: break
+                if (type(choice) is not SupportChoice or type(choice.index) is not int
+                        or not 0 <= choice.index < len(candidates) or not isinstance(choice.evidence,str)
+                        or not choice.evidence.strip()):
+                    raise ValueError('INVALID_SUPPORT_COMPARISON_CHOICE')
+                index=choice.index; selection_evidence=choice.evidence
+            selected=candidates[index][1]
+            seen.add(keys[index])
+            purpose=selected.purpose + (' | Selection: '+selection_evidence if selection_evidence else '')
+            kwargs=dict(basis=selected.basis,purpose=purpose,arguments=selected.arguments)
             r=(session.invoke_full(selected.application_id,review_support=review_support,**kwargs) if selected.full else session.invoke(selected.application_id,**kwargs))
             receipts.append(r)
             if r.status=='RETURNED':

@@ -833,6 +833,37 @@ def evaluate_frontier(candidates, criteria):
                           tuple(certified), tuple(uncertain_pairs))
 
 
+def select_strategy(candidates, criteria, *, basis, slate_evidence):
+    """Select a unique current, evidenced strategy without inventing a ranking.
+
+    A candidate may be direct reasoning, an existing procedure or a composition.
+    The host supplies scope-relative coverage, authority, protection, available
+    inputs and whether the route has already failed or been exhausted on this
+    basis. Empty slate_evidence means material alternatives remain unreviewed.
+    This is a decision aid, not execution or proof of outcome completion.
+    """
+    if not _text(basis) or type(slate_evidence) is not str:
+        raise ValueError("STRATEGY_BASIS_AND_SLATE_EVIDENCE_REQUIRED")
+    rows = tuple(candidates)
+    gates = {"coverage", "authority", "protection", "inputs", "not_exhausted"}
+    for row in rows:
+        if type(row) is not PlanCandidate or row.frame_id != basis:
+            raise ValueError("STRATEGY_CURRENT_BASIS_REQUIRED")
+        if not gates.issubset(g.gate_id for g in row.gates):
+            raise ValueError("STRATEGY_GATE_INVENTORY_REQUIRED")
+    frontier = evaluate_frontier(rows, criteria)
+    selected = None
+    if (_text(slate_evidence) and frontier.status == "CLOSED_RELATIVE"
+            and len(frontier.certified_frontier) == 1
+            and frontier.certified_frontier == frontier.possible_frontier):
+        selected = frontier.certified_frontier[0]
+    status = "SELECTED_RELATIVE" if selected is not None else (
+        frontier.status if frontier.status in {"CONFLICT", "NO_ADMISSIBLE_CANDIDATE_RELATIVE"}
+        and _text(slate_evidence) else "OPEN")
+    return {"status": status, "selected": selected, "basis": basis,
+            "slate_evidence": slate_evidence, "frontier": frontier}
+
+
 @dataclass(frozen=True)
 class DistinctnessJudgment:
     left_id: str

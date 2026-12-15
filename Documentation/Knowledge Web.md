@@ -373,3 +373,9 @@ Maintenance protocol:
 - The [prior web revision](https://github.com/thytabakman-jpg/Personal-Tools/blob/890502181835dab9dd8ec8af550ff7a7381af0a7/Documentation/Knowledge%20Web.md) retains the full historical candidate dispositions, prior release counts, receipts and continuity crosswalk. They remain recoverable but are no longer mixed into current navigation.
 
 Evidence boundary: file inventory reconciled against complete main tree `7eff8482c6d7ded8d44ee8fe34453287a0a86c0e` before this documentation-only edit; the file set is unchanged by the edit. Static import evidence is scoped as in §5. Earlier native review remains historical. No empirical learner outcome, comprehensive semantic review, runtime code change or runner dispatch is claimed.
+
+## Strategic competence
+
+- [Plan: state-relative route selection](Tool%20Specifications/Plan%20Specification.md#strategic-competence-state-relative-route-selection) owns the comparison contract; implementation `Tools/plan.py:select_strategy` uses the existing exact frontier.
+- [Collaboration strategies](Tool%20Collaboration%20Strategies%20v1.md#strategic-competence-in-specialist-collaboration) owns the optional comparative support binding in `Core/strategies.py`. Existing ICC primary comparison, read-only gates, explicit full profiles and owner verification remain distinct.
+- Verification: `Tests/test_plan.py` and `Tests/test_tool_strategies.py`.

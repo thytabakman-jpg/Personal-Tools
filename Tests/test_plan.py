@@ -11,7 +11,7 @@ from Tools.plan import (
     InformationReceipt, audit_missing_information, CapabilityUpdate,
     apply_capability_update, confirm_capability_persistence,
     Gate, Criterion, CriterionValue, PlanCandidate,
-    assess_candidate, compare_candidates, evaluate_frontier, DistinctnessJudgment,
+    assess_candidate, compare_candidates, evaluate_frontier, select_strategy, DistinctnessJudgment,
     audit_distinctness, SynthesisCertificate, validate_synthesis_certificate,
     WorkPackage, validate_work_graph, FinalPlan, validate_final_plan,
     DependencyReview, DependencyAudit,
@@ -691,6 +691,45 @@ class IntegratedPlanTests(unittest.TestCase):
         result = run_plan(request)
         self.assertEqual(result.status, "OPEN")
         self.assertIn(("p1", "w1", "OPEN"), result.work_route_statuses)
+
+class StrategicSelectionTests(unittest.TestCase):
+    def route(self, name, cost, *, basis="b", authority="PASS", not_exhausted="PASS", quality=1):
+        gates = tuple(Gate(k, v, ("fixture",) if v != "OPEN" else ()) for k, v in (
+            ("coverage", "PASS"), ("authority", authority), ("protection", "PASS"),
+            ("inputs", "PASS"), ("not_exhausted", not_exhausted)))
+        return PlanCandidate(name, basis, gates, (CriterionValue("cost", "PASS", cost, ("fixture",)),
+            CriterionValue("quality", "PASS", quality, ("fixture",))))
+
+    def select(self, *routes, slate="reviewed"):
+        return select_strategy(routes, (Criterion("cost", "MIN"), Criterion("quality", "MAX")),
+            basis="b", slate_evidence=slate)
+
+    def test_direct_and_order_invariance(self):
+        direct, full = self.route("direct", 0), self.route("full", 50)
+        self.assertEqual(self.select(direct, full)["selected"], "direct")
+        self.assertEqual(self.select(full, direct)["selected"], "direct")
+
+    def test_more_work_can_be_valuable_or_incomparable(self):
+        self.assertEqual(self.select(self.route("cheap", 1), self.route("deep", 2, quality=2))["status"], "OPEN")
+        self.assertEqual(self.select(self.route("cheap", 1), self.route("better", 1, quality=2))["selected"], "better")
+
+    def test_unknown_and_incomplete_slate_remain_open(self):
+        route = self.route("known", 1)
+        self.assertEqual(self.select(route, slate="")["status"], "OPEN")
+        self.assertEqual(self.select(route, self.route("unknown", 0, authority="OPEN"))["status"], "OPEN")
+
+    def test_switch_after_exhaustion_and_preserve_authority(self):
+        self.assertEqual(self.select(self.route("exhausted", 0, not_exhausted="FAIL"),
+            self.route("unapproved", 0, authority="FAIL"), self.route("alternative", 2))["selected"], "alternative")
+
+    def test_stale_and_incomplete_gates_rejected(self):
+        with self.assertRaisesRegex(ValueError, "CURRENT_BASIS"):
+            self.select(self.route("stale", 0, basis="old"))
+        with self.assertRaisesRegex(ValueError, "GATE_INVENTORY"):
+            self.select(replace(self.route("missing", 0), gates=()))
+
+    def test_tied_routes_not_selected_by_order(self):
+        self.assertEqual(self.select(self.route("one", 1), self.route("two", 1))["status"], "OPEN")
 
 if __name__ == "__main__":
     unittest.main()
