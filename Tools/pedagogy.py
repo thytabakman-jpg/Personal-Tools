@@ -957,6 +957,79 @@ def review_representation_bridges(*, basis, collection, witnesses=()):
 
 
 
+
+def review_learning_journey(*, basis, parents, witnesses=()):
+    """Audit both directions of each declared parent-child learning transition."""
+    if not _nonblank(basis) or not isinstance(parents, dict) or not parents:
+        raise ValueError('JOURNEY_INVENTORY_REQUIRED')
+    for node, parent in parents.items():
+        if not _nonblank(node) or (parent is not None and
+                (not _nonblank(parent) or parent not in parents)):
+            raise ValueError('INVALID_JOURNEY_PARENT')
+    for node in parents:
+        seen = set()
+        while node is not None:
+            if node in seen:
+                raise ValueError('CYCLIC_JOURNEY')
+            seen.add(node)
+            node = parents[node]
+    edges = {(a, b) for child, parent in parents.items() if parent is not None
+             for a, b in ((parent, child), (child, parent))}
+    current = {edge: [] for edge in edges}
+    stale = {edge: [] for edge in edges}
+    for witness in witnesses:
+        if not isinstance(witness, dict) or not all(_nonblank(witness.get(k))
+                for k in ('source', 'target', 'basis', 'mechanism', 'evidence')):
+            raise ValueError('INVALID_JOURNEY_WITNESS')
+        edge = (witness['source'], witness['target'])
+        if edge not in edges:
+            raise ValueError('UNDECLARED_JOURNEY_EDGE')
+        (current if witness['basis'] == basis else stale)[edge].append(dict(witness))
+    rows = tuple({'edge': edge, 'direction': 'DOWN' if parents[edge[1]] == edge[0] else 'UP',
+                  'status': 'DECLARED_WITNESS' if current[edge] else 'OPEN',
+                  'current': tuple(current[edge]), 'stale': tuple(stale[edge])}
+                 for edge in sorted(edges))
+    return {'basis': basis, 'transitions': rows,
+            'open_transitions': tuple(r['edge'] for r in rows if r['status'] == 'OPEN'),
+            'status': 'OPEN' if any(r['status'] == 'OPEN' for r in rows) else 'REVIEWED_RELATIVE',
+            'limitation': 'declared hierarchy and directional witnesses only; continuity, rendering and learning remain unverified'}
+
+
+def review_visual_distinctions(*, basis, encodings, distinctions):
+    """Compare declared visual channels for explicitly selected concept pairs."""
+    if not _nonblank(basis) or not isinstance(encodings, dict) or not encodings:
+        raise ValueError('ENCODING_INVENTORY_REQUIRED')
+    for obj, channels in encodings.items():
+        if not _nonblank(obj) or not isinstance(channels, dict) or not all(
+                _nonblank(k) and (v is None or _nonblank(v)) for k, v in channels.items()):
+            raise ValueError('INVALID_VISUAL_ENCODING')
+    rows, seen = [], set()
+    for pair in distinctions:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2 or not all(
+                _nonblank(x) and x in encodings for x in pair) or pair[0] == pair[1]:
+            raise ValueError('INVALID_VISUAL_DISTINCTION')
+        edge = tuple(sorted(pair))
+        if edge in seen:
+            raise ValueError('DUPLICATE_VISUAL_DISTINCTION')
+        seen.add(edge)
+        a, b = (encodings[x] for x in edge)
+        known = {k for k in a.keys() & b.keys() if a[k] is not None and b[k] is not None}
+        different = tuple(sorted(k for k in known if a[k] != b[k]))
+        shared = tuple(sorted(k for k in known if a[k] == b[k]))
+        unknown = tuple(sorted((a.keys() | b.keys()) - known))
+        status = ('DECLARED_DIFFERENCE' if different else 'OPEN' if unknown or not known
+                  else 'DECLARED_COLLISION')
+        rows.append({'pair': edge, 'different': different, 'shared': shared,
+                     'unknown': unknown, 'status': status})
+    if not rows:
+        raise ValueError('DISTINCTIONS_REQUIRED')
+    rows = tuple(sorted(rows, key=lambda row: row['pair']))
+    return {'basis': basis, 'pairs': rows,
+            'status': 'OPEN' if any(r['status'] != 'DECLARED_DIFFERENCE' for r in rows)
+                      else 'REVIEWED_RELATIVE',
+            'limitation': 'declared channel differences only; perceptibility and semantic fitness require independent evidence'}
+
+
 # Optional task-oriented navigation. Each existing public operation has one
 # primary teaching location; it may be useful in other contexts as well.
 _CAPABILITY_GROUPS = (
@@ -987,7 +1060,8 @@ _CAPABILITY_GROUPS = (
      'SVG source or measured bounds on a common viewport.',
      'Structural or geometric observations; no rendering, sanitization or semantic certification.'),
     ('connect', 'Connect learning objects and identify what changes affect',
-     ('review_learning_collection','review_representation_bridges','affected_learning_objects'),
+     ('review_learning_collection','review_representation_bridges','affected_learning_objects',
+      'review_learning_journey','review_visual_distinctions'),
      'Stable objects, concept relations, revision identities and explicit dependency edges.',
      'Declared relation coverage and affected objects, not demonstrated comprehension.'),
 )
@@ -1325,7 +1399,8 @@ def review_svg_revision(*, source, basis, baseline=None, protected=(), roles=Non
 
 def review_task(*, basis, kind, full=True, reviews=None, svg=None,
                 text=None, prose_options=None, names=None, name_options=None,
-                palette=None, learning=None, collection=None, evidence_provider=None):
+                palette=None, learning=None, collection=None, evidence_provider=None,
+                journey=None, distinctions=None):
     """Task-oriented entry point; dispatch applicable native checks, not just a guide.
 
     Full mode exposes the entire atlas for dispositions. A host can provide
@@ -1360,8 +1435,14 @@ def review_task(*, basis, kind, full=True, reviews=None, svg=None,
     name_options=name_options if name_options is not None else supplied.get('name_options')
     learning=learning if learning is not None else supplied.get('learning')
     collection=collection if collection is not None else supplied.get('collection')
+    journey=journey if journey is not None else supplied.get('journey')
+    distinctions=distinctions if distinctions is not None else supplied.get('distinctions')
     results={}
     missing=[]
+    if journey is not None:
+        results['journey']=review_learning_journey(basis=basis,**journey)
+    if distinctions is not None:
+        results['distinctions']=review_visual_distinctions(basis=basis,**distinctions)
     if kind in ('lesson','mixed'):
         if learning is None:
             missing.append('learning_object')

@@ -86,5 +86,51 @@ class OperationalPedagogyTests(unittest.TestCase):
         self.assertTrue({('Name','select_name'),('Prose','assess_voice'),
                          ('Show Me the Math','assess_render_trace'),('Repair','run_repair')} <= hints)
 
+
+class JourneyAndVisualDistinctionTests(unittest.TestCase):
+    def test_return_needs_its_own_current_witness(self):
+        w = dict(source='root', target='detail', basis='now', mechanism='zoom', evidence='frame trace')
+        old = dict(w, source='detail', target='root', basis='old')
+        args = dict(basis='now', parents={'root': None, 'detail': 'root'})
+        r = p.review_learning_journey(**args, witnesses=[w, old])
+        self.assertEqual(r['open_transitions'], (('detail', 'root'),))
+        self.assertEqual(r['transitions'][0]['stale'], (old,))
+        r = p.review_learning_journey(**args, witnesses=[w, dict(old, basis='now')])
+        self.assertEqual(r['status'], 'REVIEWED_RELATIVE')
+
+    def test_cycle_and_unknown_edge_rejected(self):
+        with self.assertRaises(ValueError):
+            p.review_learning_journey(basis='now', parents={'a': 'b', 'b': 'a'})
+        with self.assertRaises(ValueError):
+            p.review_learning_journey(basis='now', parents={'a': None, 'b': None},
+                witnesses=[dict(source='a', target='b', basis='now', mechanism='jump', evidence='trace')])
+
+    def test_shared_family_and_distinct_channels(self):
+        r = p.review_visual_distinctions(basis='now', encodings={
+            'a': {'shape': 'ring', 'motion': 'fixed'},
+            'b': {'shape': 'ring', 'motion': 'orbit'},
+            'c': {'shape': 'ring', 'motion': 'fixed'},
+            'd': {'shape': 'ring', 'motion': None}},
+            distinctions=[('a', 'b'), ('a', 'c'), ('a', 'd')])
+        self.assertEqual([x['status'] for x in r['pairs']],
+                         ['DECLARED_DIFFERENCE', 'DECLARED_COLLISION', 'OPEN'])
+        self.assertEqual(r['pairs'][0]['shared'], ('shape',))
+        self.assertEqual(r['status'], 'OPEN')
+
+    def test_duplicate_pair_rejected(self):
+        with self.assertRaises(ValueError):
+            p.review_visual_distinctions(basis='now', encodings={'a': {}, 'b': {}},
+                                        distinctions=[('a', 'b'), ('b', 'a')])
+
+    def test_task_dispatch_and_guide(self):
+        r = p.review_task(basis='now', kind='collection', full=False,
+                          journey={'parents': {'root': None, 'child': 'root'}},
+                          distinctions={'encodings': {'a': {'shape': 'ring'}, 'b': {'shape': 'ring'}},
+                                        'distinctions': [('a', 'b')]})
+        self.assertEqual(r['results']['journey']['status'], 'OPEN')
+        self.assertEqual(r['results']['distinctions']['status'], 'OPEN')
+        self.assertIn('review_learning_journey', p.capability_guide('connect')['functions'])
+
+
 if __name__=='__main__':
     unittest.main()

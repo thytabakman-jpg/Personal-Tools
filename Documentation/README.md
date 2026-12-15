@@ -2,6 +2,10 @@
 
 **Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). All versioned release receipts below are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
+## Educational representation and journey review
+
+[Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110) introduces two optional native audits and scoped cross-tool guidance for instructional transitions, symbol families, narrative discovery and representation ownership. Synthetic tests do not establish learner performance.
+
 ## Historical relevance research adaptation
 
 The current Personal Tools system is the governing architecture. Legacy Reaserch is evidence and candidate mathematical research, not a runtime migration authority. [Decision footprint](Tool%20Specifications/Question%20Specification.md#decision-footprint--finite-alternative-comparison) and [selection trial](Tool%20Specifications/Verify%20Specification.md#selection-trial-evidence-and-descriptive-measures) are two additive native adaptations, with six focused regressions and 681 local suite tests passing. The following source-to-receiver dispositions are bounded, not a claim of exhaustive legacy recovery.

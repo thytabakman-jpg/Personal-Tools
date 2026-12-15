@@ -961,3 +961,7 @@ Native regression evidence: [continuity resource tests](../../Tests/test_continu
 ## Shared graph and collaboration refinement
 
 `declared_dependency_predecessors` retains shortest deterministic witnesses with one predecessor per reachable distinct node, and `dependency_path` reconstructs selected witnesses. The old full-path API is unchanged. `cyclic_components` delegates to Core's admitted iterative operation while preserving the list contract. Optional full-analysis collaboration uses the Core 4/4 profile, not a mandatory dependency of ordinary architecture functions. See [shared refinement](../Tool%20Collaboration%20and%20Optimization%20v1.md).
+
+## Optional application: educational representation ownership
+
+Distinguish conceptual identity and relationships, symbolic recognition, model geometry and motion, explanatory content, interaction/navigation, and presentation/export. These are responsibility boundaries, not mandatory separate files or services. Find the authoritative owner and actual consumers before changing an implementation; a static teaching diagram may be replaceable independently without becoming the runtime model. Keep representation identity across renderers and avoid competing navigation paths or duplicate sources of meaning. Use existing declared ownership, hierarchy, handoff and dependency audits as appropriate; Pedagogy owns the learning-purpose and continuity review.

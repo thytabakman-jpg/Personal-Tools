@@ -1757,3 +1757,7 @@ Historical research provenance: [capability 9](https://github.com/thytabakman-jp
 - [Take-5 residual research](https://github.com/thytabakman-jpg/Take-5/blob/27edda4e1308fb85b4a7cd5d4c128ad34f19488f/research/MULTIOBJECT_MIDDLE_ALGEBRA_RESIDUAL_ATTACK_003.md)
 
 This specification is the intended Personal-Tools design, not an assertion of completed migration. Original proofs, independent research, historical evidence and source authority remain intact.
+
+## Optional application: related visual families
+
+When a job involves multiple sibling symbols, models, answer explanations or alternate views, recover their common concept role, distinct identities, relations, shared frame and intended invariants before optimizing objects independently. Compare the family as a whole: shared visual vocabulary may encode membership, whereas differences in geometry, motion or interaction may encode the intended distinctions. Do not impose symmetry on asymmetric concepts, or infer different concepts from different colors alone. Use Pedagogy's [visual-distinction review](Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110) for declared channel comparisons; Multi-Object owns the relational structure, not perceptual evidence. Consider both leaf-to-parent synthesis and parent-to-leaf differentiation. This is optional application guidance, not a new mandatory operation.

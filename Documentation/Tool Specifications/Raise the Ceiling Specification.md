@@ -976,3 +976,7 @@ Historical research provenance: [capability 3](https://github.com/thytabakman-jp
 ## 13. Sources and provenance
 
 Legacy [RTC CTIR](https://github.com/thytabakman-jpg/Reaserch/blob/2869bacef9978da0397b698f3fbc221a4cb7165b/Projects/Mathematics%20and%20Formal%20Methods/Core%20System%20Mathematics/portable-20/ctir/rtc-raise-ceiling_CTIR_001_2026-09-26.json) (blob 45a991c86a1c7f9beecd022f35c233bf00f0993c) defines the protected same-job strict-successor frontier and adaptive search. The exact rational Pareto specialization is a new bounded implementation decision. Source retirement and full historical evidence reconciliation remain OPEN. [Documentation standard](../Tool%20Documentation%20Standard.md).
+
+## Optional application: improve an instructional experience
+
+Explore opportunities across narrative framing, contrastive examples, faithful diagrams, interaction and the return to the original problem, not only aesthetic polish. Compare a static alternative and an interactive alternative when the interaction can reveal a new distinction, test a prediction or support transfer. Preserve the approved identity and explicit protections. Use the existing comparison basis, admissible outcome vectors and Pareto review; do not invent a single learning score or assume more movement or detail is an improvement. Record learner outcomes as OPEN when only design judgments exist. Pedagogy's learning-journey and visual-distinction audits may supply bounded evidence.

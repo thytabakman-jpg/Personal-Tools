@@ -1,6 +1,6 @@
 # Pedagogy Specification
 
-Version: 1.9 | Operational review entry point added; Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
+Version: 1.10 | Operational review entry point added; Explicit output-format preservation; optional declared-population coverage and evidence freshness; autonomous semantic, rendered and empirical qualification OPEN.
 
 ## AI research audience
 
@@ -291,3 +291,24 @@ An unqualified instruction to run Pedagogy on an artifact means a full task-rela
 A host with actual rendered DOM access can collect CSS-pixel bounds using `getBoundingClientRect()` on the SVG root and identified elements, and computed fill via `getComputedStyle(element).fill`. Inspect CSS cascade, fill opacity, overall opacity, ancestor transforms and clipping separately. Bind measurements to the exact source revision actually rendered; measure each declared mode independently. A browser that cannot access the actual rendered source, or a static XML parser, cannot supply this witness. For SVG text without an explicit reader-text argument, the native task entry point extracts textual element content for scoped Prose assessment. Semantic clarity and naming candidates remain grounded host judgments.
 
 This is additive. Native checks are bounded and do not autonomously control browsers, rewrite an artifact, publish a deployment, or certify empirical learning. Full fresh-conversation activation and real-artifact render qualification remain OPEN until witnessed. Do not force a new global controller.
+
+## Learning journeys and visual distinctions (v1.10)
+
+A learning object can serve recognition (symbol), relational understanding (model), explanation, practice or assessment. These are different instructional jobs, not mandatory layers. Use a familiar situation, a revealing contrast or prediction, a faithful representation, exploration and a return to the initial question where the objective benefits. In a narrative, let evidence reveal a distinction before resolving it; in a lesson sequence, connect mechanism to application and test transfer with a different situation. Do not assume every learner needs a story or interaction.
+
+For a hierarchical learning space, evaluate entry and return separately. On entry, preserve concept identity, parent context and the reason for the change in level; on return, make the newly understood part recognizable in the whole. Inspect first-time and repeat visits, normal and reduced motion, short viewports, and interruption where applicable. A visual transition is not proof of comprehension. A linear narrative, freely connected graph or noninteractive page may require other review methods.
+
+`review_learning_journey(basis=..., parents=..., witnesses=...)` inventories both directed transitions for each declared parent-child edge in an acyclic forest. A witness has source, target, basis, mechanism and evidence strings. Missing or stale directional witnesses leave that edge OPEN. It does not enumerate all possible navigation traces, infer prerequisite relations, verify timing, certify rendering or establish learner outcomes. Compose with Architect for ownership, Show Me The Math for numerical render traces and Verify for actual outcome witnesses.
+
+`review_visual_distinctions(basis=..., encodings=..., distinctions=...)` takes object IDs mapped to channel-name/descriptor dictionaries (None for unknown), and explicitly selected unordered concept pairs. It reports shared, different and unknown channels. A pair with comparable but identical declared channels is DECLARED_COLLISION; a pair with some known differences is DECLARED_DIFFERENCE; insufficient comparison remains OPEN. A collision flags review, not necessarily error: shared visual grammar can be intentional and external labels or context may carry the distinction. Supply comparable normalized descriptors; a string difference is not evidence that the difference is perceptible, meaningful or sufficient. Compare siblings jointly with Multi-Object and check actual visible frames separately.
+
+Both operations are optional in `review_task` via journey and distinctions mappings, including provider-supplied inputs, and discoverable in capability_guide('connect'). They preserve OPEN for missing transition and visual-distinction evidence. Synthetic fixtures cover reverse travel, stale evidence, invalid hierarchy, shared encodings, unknown channels and integration. No independent rendered or empirical qualification is implied.
+
+### Transfer examples (synthetic)
+
+- One event, several lenses: a delayed train can be described as an observed delay, evaluated against a commitment, or considered in relation to a wish. Hold the situation constant, distinguish the roles, and make clear that roles can coexist.
+- An engineering activity: predict which material retains warmth, compare controlled conditions, explain energy transfer, choose a design, then test it fairly. Use an apparent contradiction as a question, not a trick or unsupported claim.
+- A visual family: two related icons share an outline; one has an invariant centre and another branches. Identify the shared meaning and the discriminating feature, then test whether the learner can recognize a new case without a label.
+- A nested explanation: descend from a familiar system into a part; return with that part briefly identifiable in its original context. Compare return recognition and transfer, not merely animation smoothness.
+
+These are anonymized constructed examples, not original user artifacts or measured learner results. Use the relevant [Visual Output Specification](../Visual%20Output%20Specification%20v1.0.md) for delivery. Other tool owners retain their contracts.

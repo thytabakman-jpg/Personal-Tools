@@ -12,6 +12,7 @@ The [repository goal](../README.md) and [Tool Documentation Standard](Tool%20Doc
 
 | Task | Start here |
 |---|---|
+| Review educational transitions and distinguish related visual symbols | [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110); existing tool owners retain their distinct jobs. |
 | Understand the system's purpose | [Repository README](../README.md) |
 | Find a tool's governing contract | [Tool specifications](#tool-specifications-26) or [documentation index](README.md) |
 | Locate the current portable runtime | [Stable Library discovery and refresh](../README.md#1-freeze-the-source-and-discover-the-active-distribution); use Library root and source-equivalent manifests, not a numbered release pointer. |
