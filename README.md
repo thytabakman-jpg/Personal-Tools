@@ -1,5 +1,14 @@
 # Current operational terminology guidance
 
+## Cost-first execution default
+
+Prefer the least expensive adequate result. Use existing evidence first. For scoped, independent read-only jobs use the local ICC entry point below before considering external reasoning. Stop when the requested outcome is adequate, the next step needs interpretation beyond the local tools, or execution reaches a limit. Never automatically retry, raise the budget, route to a model, use paid compute or launch a runner. Return a compact limitation and request explicit task-specific authorization before additional ChatGPT reasoning or paid work. Keep safety, evidence, privacy and accuracy constraints intact. Leave unsupported conclusions open.
+
+From a clean Personal-Tools repository checkout with original LF bytes, run `python -I -B ICC/icc.py /private/NewResults < /private/Jobs.json` using a new private destination outside the checkout. Use the same jobs format as Private Batch v1.py. The CLI accepts at most 100 entries and 65,536 serialized job characters, collapses identical calls within the request and limits its local worker to 60 seconds. Use only for independent deterministic calls. A zero exit means the local pass ended. Inspect states for unresolved results. Detailed evidence remains in the private directory. STOP ends the pass even on success.
+
+This entry point requires the repository worker and its pinned sources. Earlier ZIP releases lack it. The standalone worker, explicit callback APIs and GitHub workflows are separate routes. The default governs route selection and cannot enforce platform billing or other callers. Full grounded ICC still requires independent review and verified evidence.
+
+
 **Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](README%20GitHub%20Integration.md#economical-execution-and-delivery).
 
 ## Private mixed batches
