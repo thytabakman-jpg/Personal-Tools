@@ -726,3 +726,105 @@ def run_research_discovery(*, basis, models, probes, observations=None, owner_cl
                    owner_claims=owner_claims, baseline_probes=baseline_probes,
                    erasures=erasures, errors=errors, max_calls=max_calls,
                    max_universe=max_universe, max_work=max_work)
+
+
+# Default private entry point. Legacy callback APIs remain explicit opt-ins.
+_COST_FIRST_OPERATIONS = frozenset(["architect.cycles",
+    "currentness.assess",
+    "integrity.reopen",
+    "pedagogy.hues",
+    "pedagogy.contrast",
+    "project_manager.frontier",
+    "prose.assess",
+    "prose.voice",
+    "question.decision",
+    "raise_the_ceiling.dominates",
+    "raise_the_ceiling.compare",
+    "repair.patch",
+    "transfer.assess",
+    "consolidate.units",
+    "goal.coverage",
+    "knowledge_web_explorer.audit",
+    "multiobject.hierarchy",
+    "name.select",
+    "observe.sample",
+    "pd.partition",
+    "plan.readiness",
+    "reconcile.assertions",
+    "requirements.recover",
+    "root_cause.recurrence",
+    "search.corpus",
+    "show_me_the_math.closure",
+    "solve.candidates",
+    "verify.witnesses"])
+
+
+def run_cost_first(request, output_directory):
+    """One finite local pass. No provider, retry, network or model fallback."""
+    import hashlib
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    def stop(reason):
+        return dict(status="STOP", reason=reason, automatic_retry=False,
+                    escalation="EXPLICIT_USER_AUTHORIZATION_REQUIRED")
+
+    if type(request) is not dict or set(request) != {"jobs"}:
+        return stop("NEED_SCOPED_LOCAL_JOBS")
+    jobs = request["jobs"]
+    if type(jobs) is not list or not 1 <= len(jobs) <= 100:
+        return stop("BUDGET_OR_EMPTY")
+    unique = {}
+    try:
+        if len(json.dumps(jobs, allow_nan=False)) > 65536:
+            return stop("INPUT_BUDGET")
+        for job in jobs:
+            if (type(job) is not list or len(job) != 2 or type(job[0]) is not str
+                    or job[0] not in _COST_FIRST_OPERATIONS or type(job[1]) is not dict):
+                return stop("UNAPPROVED_OPERATION")
+            unique.setdefault(json.dumps(job, sort_keys=True, allow_nan=False), job)
+    except (TypeError, ValueError, RecursionError):
+        return stop("INVALID_DATA")
+    root = Path(__file__).resolve().parents[1]
+    worker = root / "Private Batch v1.py"
+    try:
+        if hashlib.sha256(worker.read_bytes()).hexdigest() != "9adda515d46e296a40a803701f72046da48905114d882731d281c68a39d74fbc":
+            return stop("WORKER_CHANGED")
+        dest = Path(output_directory).resolve()
+        if dest.exists() or root == dest or root in dest.parents:
+            return stop("NEW_PRIVATE_DIRECTORY_REQUIRED")
+        result = subprocess.run([sys.executable, "-I", "-B", str(worker), str(dest)],
+            input=json.dumps({"jobs": list(unique.values())}), text=True,
+            cwd=root, capture_output=True, timeout=60)
+        if result.returncode:
+            return stop("LOCAL_RUN_INCOMPLETE")
+        summary = json.loads(result.stdout)
+        raw = (dest / "Receipts v1.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != summary["sha256"]:
+            return stop("EVIDENCE_MISMATCH")
+        rows = json.loads(raw)["packet"]["receipts"]
+        if len(rows) != len(unique) or summary["skipped"] or summary["errors_or_open"]:
+            return stop("PARTIAL_EXECUTION")
+        states = {}
+        for row in rows:
+            value = row["result"]
+            state = value.get("status") if isinstance(value, dict) else None
+            state = state if isinstance(state, str) else "VALUE"
+            states[state] = states.get(state, 0) + 1
+        answer = stop("LOCAL_PASS_FINISHED")
+        answer.update(calls=len(rows), duplicates_removed=len(jobs)-len(rows),
+                      states=states, semantic_review="OPEN", sha256=summary["sha256"])
+        return answer
+    except (OSError, KeyError, ValueError, TypeError, subprocess.TimeoutExpired):
+        return stop("LOCAL_ROUTE_UNAVAILABLE")
+
+
+if __name__ == "__main__":
+    import sys
+    try:
+        outcome = run_cost_first(json.load(sys.stdin), sys.argv[1])
+    except (IndexError, ValueError, RecursionError):
+        outcome = {"status": "STOP", "reason": "INVALID_REQUEST"}
+    print(json.dumps(outcome, separators=(",", ":")))
+    sys.exit(0 if outcome["reason"] == "LOCAL_PASS_FINISHED" else 2)
