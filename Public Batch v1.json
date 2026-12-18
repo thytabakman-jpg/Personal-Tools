@@ -1,5 +1,147 @@
 {
-  "source": "README.md",
-  "start": 1,
-  "count": 50
+  "jobs": [
+    [
+      "architect.cycles",
+      {
+        "dependencies": {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "a"
+          ]
+        }
+      }
+    ],
+    [
+      "currentness.assess",
+      {
+        "built": {
+          "identity": "demo",
+          "generation": "1",
+          "content": "example",
+          "evidence": "fixture"
+        },
+        "latest": {
+          "identity": "demo",
+          "generation": "1",
+          "content": "example",
+          "evidence": "fixture"
+        }
+      }
+    ],
+    [
+      "integrity.reopen",
+      {
+        "object_id": "a",
+        "dependents": {
+          "a": [
+            "b"
+          ]
+        }
+      }
+    ],
+    [
+      "pedagogy.hues",
+      {
+        "count": 3
+      }
+    ],
+    [
+      "pedagogy.contrast",
+      {
+        "a": [
+          0,
+          0,
+          0
+        ],
+        "b": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      "project_manager.frontier",
+      {
+        "work": [
+          {
+            "id": "a"
+          }
+        ]
+      }
+    ],
+    [
+      "prose.assess",
+      {
+        "text": "Example"
+      }
+    ],
+    [
+      "prose.voice",
+      {
+        "text": "Example"
+      }
+    ],
+    [
+      "question.decision",
+      {
+        "basis": "demo",
+        "alternatives": {
+          "a": {},
+          "b": {}
+        }
+      }
+    ],
+    [
+      "raise_the_ceiling.dominates",
+      {
+        "left": [
+          2
+        ],
+        "right": [
+          1
+        ]
+      }
+    ],
+    [
+      "raise_the_ceiling.compare",
+      {
+        "frame": "demo",
+        "baseline": [
+          1
+        ],
+        "protections": [
+          "accuracy"
+        ],
+        "candidates": []
+      }
+    ],
+    [
+      "repair.patch",
+      {
+        "original": "cat",
+        "edits": [
+          {
+            "start": 0,
+            "old": "cat",
+            "new": "bat"
+          }
+        ]
+      }
+    ],
+    [
+      "transfer.assess",
+      {
+        "proposal": {
+          "source": "a",
+          "target": "b",
+          "item": "demo",
+          "target_job": "review",
+          "provenance": "fixture"
+        }
+      }
+    ]
+  ]
 }
