@@ -2,6 +2,19 @@
 
 **Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](README%20GitHub%20Integration.md#economical-execution-and-delivery).
 
+## Private batch execution
+
+For repeated read-only work on an already local data set, use [Batch Execution v1.py](Batch%20Execution%20v1.py) outside the extracted Personal Tools v1.64 directory. This adapter pins that release only. Use a clean trusted extraction, without bytecode caches. From its root run once per batch, substituting actual absolute paths:
+
+```sh
+python -I -B "/adapter/Batch Execution v1.py" prose "/private/Receipts v1.json" < "/private/Jobs v1.json"
+python -I -B "/adapter/Batch Execution v1.py" detail "/private/Receipts v1.json" DIGEST 3 17
+```
+
+Pass 1 to 100 JSON argument objects as an array on stdin. Example: `[{"text":"One example","forbidden":["unverified"]}]`. Generate these locally from the authorized source where possible. Profiles are prose (assess), voice (voice_diagnostics), contrast (normalized RGB a and b plus minimum ratio), rank (Question candidates with evidence and declared weights), and decision (decision_footprint). For mixed use `[["prose",{"text":"Example"}],["contrast",{"a":[0,0,0],"b":[1,1,1],"minimum":4.5}]]`. No commands or user-selected imports. Keep input, summary and receipts private.
+
+Read the compact index first. Exit 2 indicates a transport exception, open transport or skipped work. Exit 0 can include FAIL or OPEN findings. Inspect the exact evidence for material decisions with detail and the printed SHA-256. The index is partial. For existing trusted hosts, execute accepts a fresh scoped session and local jobs. Use report on an existing ICC session after normal grounded execution, preserving all support, review and verification requirements. Never substitute a batch for full ICC. No runner or background service is installed.
+
 ## Source-grounded user-intent execution
 
 **Continuing an existing project:** recover the prior decisions, verified project state, reusable resources and existing execution routes before generating a new plan. Bind Goal's `context_provider` for accessible continuation context and classify it as `STATE`, `RESOURCE` or `PREFERENCE` rather than another outcome. Grounded Plan checks source-bound outcome, constraint and context dispositions and exposes `existing_route_options`; `REPLAN` calls for reviewing an eligible alternative before escalation. Reuse does not imply availability or authorization. See [operational continuity](Documentation/Tool%20Continuity.md#operational-continuity-for-existing-projects). No new controller or routine full-suite run is required.
