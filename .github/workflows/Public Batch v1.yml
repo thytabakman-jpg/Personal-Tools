@@ -1,0 +1,73 @@
+name: Public document batch
+on:
+  push:
+    branches: [main]
+    paths: ['Public Batch v1.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyse:
+    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run verified public batch
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, pathlib, runpy, sys, tempfile, re
+          from pathlib import Path
+          request = json.loads(Path("Public Batch v1.json").read_text())
+          if set(request) != {"source","start","count"}:
+              raise ValueError("Expected source, start and count")
+          source, start, count = (request[k] for k in ("source","start","count"))
+          if source not in ("README.md","README GitHub Integration.md","ICC/ICC Specification.md"):
+              raise ValueError("Select an approved public document")
+          if type(start)!=int or type(count)!=int or start<1 or not 1<=count<=50:
+              raise ValueError("Invalid paragraph range")
+          raw = Path(source).read_bytes()
+          paragraphs = [p for p in re.split(r"\n[ \t]*\n+", raw.decode()) if p.strip()]
+          selected = paragraphs[start-1:start-1+count]
+          if len(selected)!=count:
+              raise ValueError("Range exceeds document")
+          with tempfile.TemporaryDirectory() as tmp:
+              root=Path(tmp)
+              for name, digest in {
+                  "Core/collaboration.py":"e4d48538c74a2dd8d1c3489d9e1fe5db1d97e3d3108d2861242c6aa65f114fae",
+                  "Core/performance.py":"39c293df345ab9a3c1649a9c0f7fbfc0dd7032a244586e64f14c7c08616eaab7",
+                  "Tools/prose.py":"153d1f46cfbd3d8d1950395d5e1cc85e8564a469892cc74d757d2c5726d50802",
+                  "Batch Execution v1.1.py":"d04a0a275406be5f51776f1f1e7ab5fd1d793d719ef93cac95c5b69cae5dcc68"
+              }.items():
+                  data=Path(name).read_bytes()
+                  if hashlib.sha256(data).hexdigest()!=digest:
+                      raise ValueError("Runtime changed: "+name)
+                  (root/name).parent.mkdir(exist_ok=True)
+                  (root/name).write_bytes(data)
+              sys.path.append(tmp)
+              adapter=runpy.run_path(str(root/"Batch Execution v1.1.py"))
+              from Core.collaboration import CollaborationSession, Application
+              from Tools import prose
+              session=CollaborationSession([
+                  Application("prose","Prose","1.64","Assess",lambda session,text: prose.assess(text)),
+                  Application("voice","Prose","1.64","Describe",lambda session,text: prose.voice_diagnostics(text))])
+              result=adapter["adaptive"](session,[{"prose":{"text":p}} for p in selected],packet=Path.cwd()/"Receipts v1.json")
+              result.update(request=request,source_sha256=hashlib.sha256(raw).hexdigest())
+              summary=adapter["encode"](result)
+              Path("Report v1.json").write_text(summary)
+              print(summary)
+              if result["skipped"] or result["errors_or_open"] or result["calls"]!=2*count:
+                  raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-report
+          path: Report v1.json
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-receipts
+          path: Receipts v1.json
+          retention-days: 1
