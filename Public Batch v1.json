@@ -142,6 +142,247 @@
           "provenance": "fixture"
         }
       }
+    ],
+    [
+      "consolidate.units",
+      {
+        "units": [
+          {
+            "id": "a",
+            "text": "example",
+            "context": "fixture",
+            "provenance": [
+              "source"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "goal.coverage",
+      {
+        "required": [
+          "x"
+        ],
+        "retained": [],
+        "child_coverage": {
+          "a": [
+            "x"
+          ]
+        },
+        "routes": [
+          [
+            "a"
+          ]
+        ]
+      }
+    ],
+    [
+      "knowledge_web_explorer.audit",
+      {
+        "basis": "demo",
+        "files": [
+          "README.md"
+        ],
+        "sources": {
+          "README.md": "text"
+        },
+        "authorities": [
+          "README.md"
+        ]
+      }
+    ],
+    [
+      "multiobject.hierarchy",
+      {
+        "domains": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "allowed": [
+          [
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "b",
+            "b",
+            "b"
+          ]
+        ]
+      }
+    ],
+    [
+      "name.select",
+      {
+        "candidates": [
+          {
+            "subject": "Evidence",
+            "qualifier": "Review",
+            "evidence": "sample",
+            "subject_fit": 3,
+            "qualifier_fit": 2
+          }
+        ]
+      }
+    ],
+    [
+      "observe.sample",
+      {
+        "candidates": {
+          "a": [
+            "x"
+          ],
+          "b": [
+            "x",
+            "y"
+          ]
+        },
+        "limit": 1
+      }
+    ],
+    [
+      "pd.partition",
+      {
+        "cases": [
+          "a",
+          "b",
+          "a"
+        ]
+      }
+    ],
+    [
+      "plan.readiness",
+      {
+        "packages": [
+          {
+            "package_id": "a"
+          }
+        ],
+        "basis": "demo"
+      }
+    ],
+    [
+      "reconcile.assertions",
+      {
+        "expected": [
+          "x"
+        ],
+        "prior": [],
+        "incoming": [
+          {
+            "coordinate": "x",
+            "value": "y",
+            "source": "demo"
+          }
+        ]
+      }
+    ],
+    [
+      "requirements.recover",
+      {
+        "expected": [
+          "x"
+        ],
+        "evidence": [
+          {
+            "coordinate": "x",
+            "polarity": "REQUIRE",
+            "source": "demo",
+            "statement": "test"
+          }
+        ]
+      }
+    ],
+    [
+      "root_cause.recurrence",
+      {
+        "basis": "demo",
+        "cases": [
+          "a"
+        ],
+        "observations": {}
+      }
+    ],
+    [
+      "search.corpus",
+      {
+        "query": "test",
+        "expected_ids": [
+          "a"
+        ],
+        "documents": [
+          {
+            "id": "a",
+            "text": "test",
+            "source": "demo"
+          }
+        ]
+      }
+    ],
+    [
+      "show_me_the_math.closure",
+      {
+        "package": {
+          "load_bearing_symbols": [
+            "x"
+          ],
+          "definitions": {
+            "x": {
+              "dependencies": [
+                "y"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    [
+      "solve.candidates",
+      {
+        "required": [
+          "x"
+        ],
+        "protected": [],
+        "candidates": [
+          {
+            "id": "a",
+            "effects": [
+              "x"
+            ],
+            "preserves": [],
+            "cost": 1
+          }
+        ]
+      }
+    ],
+    [
+      "verify.witnesses",
+      {
+        "basis": "demo",
+        "required": [
+          "x"
+        ],
+        "witnesses": [
+          {
+            "basis": "demo",
+            "obligation": "x",
+            "source": "fixture",
+            "status": "PASS"
+          }
+        ]
+      }
     ]
   ]
 }
