@@ -4,12 +4,19 @@
 
 ## Private batch execution
 
-For repeated read-only work on an already local data set, use [Batch Execution v1.py](Batch%20Execution%20v1.py) outside the extracted Personal Tools v1.64 directory. This adapter pins that release only. Use a clean trusted extraction, without bytecode caches. From its root run once per batch, substituting actual absolute paths:
+For repeated read-only work on an already local data set, use [Batch Execution v1.1.py](Batch%20Execution%20v1.1.py) outside the extracted Personal Tools v1.64 directory. This adapter pins that release only. Use a clean trusted extraction, without bytecode caches. From its root run once per batch, substituting actual absolute paths:
 
 ```sh
-python -I -B "/adapter/Batch Execution v1.py" prose "/private/Receipts v1.json" < "/private/Jobs v1.json"
-python -I -B "/adapter/Batch Execution v1.py" detail "/private/Receipts v1.json" DIGEST 3 17
+python -I -B "/adapter/Batch Execution v1.1.py" prose "/private/Receipts v1.json" < "/private/Jobs v1.json"
+python -I -B "/adapter/Batch Execution v1.1.py" detail "/private/Receipts v1.json" DIGEST 3 17
 ```
+
+For an authorized local prose diagnostic, prefer profile `document` with plain text on stdin (1 to 50 blank-line-separated paragraphs). It runs Prose and voice diagnostics locally. It cannot establish meaning or truth. For conditional work use `auto` with a JSON array of tasks, for example `[{"prose":{"text":"Example","forbidden":["placeholder"]}}]`. Violations route to repair review before voice analysis. Two more task forms use native argument objects:
+
+* `decision` (Question.decision_footprint arguments) plus `questions` (candidate list). Supply relevant questions only. An invariant full model skips ranking. A material difference triggers ranking. Missing evidence, pending candidates and ties remain visible for review.
+* `comparison` (Raise the Ceiling run_raise_the_ceiling arguments with string frame, explicit continuation_admission and protections) plus `checks` (map of candidate IDs to [profile, arguments]). Only a unique admissible frontier with no unresolved candidates triggers its supplied local check. A check never authorizes applying the candidate.
+
+Inspect action counts and exact receipts by task number in the purpose field. At the 100-call ceiling an unfinished task counts as skipped. Keep the original input with the packet for traceability. The adapter runs only when invoked in a trusted local workspace. It does not establish desktop dispatch or change the full ICC contract.
 
 Pass 1 to 100 JSON argument objects as an array on stdin. Example: `[{"text":"One example","forbidden":["unverified"]}]`. Generate these locally from the authorized source where possible. Profiles are prose (assess), voice (voice_diagnostics), contrast (normalized RGB a and b plus minimum ratio), rank (Question candidates with evidence and declared weights), and decision (decision_footprint). For mixed use `[["prose",{"text":"Example"}],["contrast",{"a":[0,0,0],"b":[1,1,1],"minimum":4.5}]]`. No commands or user-selected imports. Keep input, summary and receipts private.
 
