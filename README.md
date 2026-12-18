@@ -2,6 +2,12 @@
 
 **Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](README%20GitHub%20Integration.md#economical-execution-and-delivery).
 
+## Public document execution
+
+For an explicitly requested public repository run, [Public Batch v1.json](Public%20Batch%20v1.json) selects an existing public document, a one-based starting paragraph and 1 to 50 paragraphs. The owner can update just that file on main or manually rerun the [workflow](.github/workflows/Public%20Batch%20v1.yml) on main. Only README.md, README GitHub Integration.md and ICC/ICC Specification.md are eligible. Keep all private data out of this route, including commit messages. Check public visibility and free standard runner availability before invoking.
+
+Look up the push run by commit SHA. Read the compact JSON line in the verified batch step or the public-report artifact first. Retrieve public-receipts only for evidence and verify its JSON file against the reported SHA-256. Artifact retention is set to one day. The workflow pins four Python files by digest, executes Prose and voice diagnostics, and leaves semantic review open. Requalify changed code before updating pins. For private work use the isolated local route below.
+
 ## Private batch execution
 
 For repeated read-only work on an already local data set, use [Batch Execution v1.1.py](Batch%20Execution%20v1.1.py) outside the extracted Personal Tools v1.64 directory. This adapter pins that release only. Use a clean trusted extraction, without bytecode caches. From its root run once per batch, substituting actual absolute paths:
