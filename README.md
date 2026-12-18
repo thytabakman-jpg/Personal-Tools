@@ -2,6 +2,12 @@
 
 **Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](README%20GitHub%20Integration.md#economical-execution-and-delivery).
 
+## Public mixed batches
+
+Use the same owner-only public workflow and request file described below. Choose either the document format or a single `jobs` array of 1 to 100 pairs, each containing an operation name and a JSON argument object. Limit the serialized request to 64 KiB. Example: `{"jobs":[["pedagogy.contrast",{"a":[0,0,0],"b":[1,1,1]}]]}`. Never commit private inputs. All reports, logs and receipts here are public.
+
+Supported operations: `architect.cycles`, `currentness.assess`, `integrity.reopen`, `pedagogy.hues`, `pedagogy.contrast`, `project_manager.frontier`, `prose.assess`, `prose.voice`, `question.decision`, `raise_the_ceiling.dominates`, `raise_the_ceiling.compare`, `repair.patch`, `transfer.assess`. See the [tested argument examples](https://github.com/thytabakman-jpg/Personal-Tools/blob/5745e92438c7639095367da13765c544ca865eeb/Public%20Batch%20v1.json). Each mixed run checks module hashes before importing. The report includes a bounded preview of up to six results without status. Use receipts for exact evidence. A successful run confirms execution only. Preserve grounded ICC review for questions of meaning, quality and completion.
+
 ## Public document execution
 
 For an explicitly requested public repository run, [Public Batch v1.json](Public%20Batch%20v1.json) selects an existing public document, a one-based starting paragraph and 1 to 50 paragraphs. The owner can update just that file on main or manually rerun the [workflow](.github/workflows/Public%20Batch%20v1.yml) on main. Only README.md, README GitHub Integration.md and ICC/ICC Specification.md are eligible. Keep all private data out of this route, including commit messages. Check public visibility and free standard runner availability before invoking.
