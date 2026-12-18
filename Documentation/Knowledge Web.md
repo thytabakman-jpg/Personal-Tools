@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.26 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
+Version: 1.27 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
 
 ## 1. Purpose and scope
 
@@ -47,11 +47,15 @@ The registry covers every tracked file in the inspected main tree, including thi
 
 The registry preserves the earlier navigation content and includes all paths on the current inspected source tree. A path-derived subject is not an independently verified semantic or runtime relationship. Use §5 for the bounded explicit import evidence.
 
-### Root files (3)
+### Root files (7)
 
 | File | Responsibility / navigation subject | Primary relationships or review route |
 |---|---|---|
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
+| [Batch Execution v1.py](../Batch%20Execution%20v1.py) | Original local batch adapter | Reads a profile and JSON arguments for a private packet. |
+| [Batch Execution v1.1.py](../Batch%20Execution%20v1.1.py) | Revised local batch adapter | Check compatibility with the extracted tool release before use. |
+| [Private Batch v1.py](../Private%20Batch%20v1.py) | Local jobs processor | Reads jobs from standard input and writes to a new private output directory. |
+| [Public Batch v1.json](../Public%20Batch%20v1.json) | Public batch request | Changing this on main triggers the public workflow. Keep private data out. |
 | [README GitHub Integration.md](../README%20GitHub%20Integration.md) | GitHub integration and portable execution guidance | Operational source for repository/host integration; distinct from native tool semantics. |
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 
@@ -281,10 +285,11 @@ The registry preserves the earlier navigation content and includes all paths on 
 | [Maintenance/YAML Inventory Specification.md](../Maintenance/YAML%20Inventory%20Specification.md) | Contract, safety boundary, inventory fields, evidence strengths, outputs and local invocation | Governs yaml_inventory.py; documents candidate-only classification and explicit scan limits. |
 | [Maintenance/yaml_inventory.py](../Maintenance/yaml_inventory.py) | Read-only local YAML/YML inventory, literal metadata extraction, path-reference candidates, dynamic-loader signals and independent per-file work queue | Uses Python standard library and read-only Git metadata; no network, YAML execution, source mutation or portable runtime imports. |
 
-### Workflows (4)
+### Workflows (5)
 
 | File | Responsibility / navigation subject | Primary relationships or review route |
 |---|---|---|
+| [.github/workflows/Public Batch v1.yml](../.github/workflows/Public%20Batch%20v1.yml) | Public document batch | Reads Public Batch v1.json on a matching main push or manual dispatch. Restricted to the public repository and owner. |
 | [.github/workflows/clean-integrated-branches.yml](../.github/workflows/clean-integrated-branches.yml) | Manually dispatched, ancestry-checked integrated branch cleanup | Repository administration; guarded public main push on its own workflow path and manual dispatch; no runtime dependency. |
 | [.github/workflows/goal-frame-tests.yml](../.github/workflows/goal-frame-tests.yml) | GoalFrame and Multi-Object regression workflow | Main/path-filtered push and pull-request triggers; manual dispatch. Runs Python 3.12/3.13 tests; not a production dependency or execution authorization. |
 | [.github/workflows/persistent-native-execution.yml](../.github/workflows/persistent-native-execution.yml) | Bounded public persistent native execution | Path-scoped public Linux jobs; execution-state receipts; no semantic generation or private dispatch. |
@@ -347,14 +352,14 @@ Coverage = |T ∩ R| / |T|, when |T| > 0
 
 | Inventory measure | Before | This revision |
 |---|---:|---:|
-| Tracked paths on inspected tree | 195 | 195 |
-| Registry paths | 186 | 195 |
-| Missing paths | 9 | 0 |
+| Tracked paths on inspected tree | 200 | 200 |
+| Registry paths | 195 | 200 |
+| Missing paths | 5 | 0 |
 | Stale paths | 0 | 0 |
 | Duplicate identities | 0 | 0 |
-| Exact-path coverage | 95.38% | 100% |
+| Exact-path coverage | 97.50% | 100% |
 
-The current correction adds nine missing paths and removes no existing path. The actual path-set equality, row uniqueness and registry target paths were checked against the pinned Git tree. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
+The current correction adds five batch paths and removes no existing path. The actual path-set equality, row uniqueness and registry target paths were checked against the pinned Git tree. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
 
 Maintenance protocol:
 
@@ -372,7 +377,7 @@ Maintenance protocol:
 - [Local AI](Tool%20Specifications/Local%20AI%20Specification.md) owns optional proposal transport, not host authorization. The [Capability Knowledge Base](Capability%20Knowledge%20Base.md) records cross-host route evidence.
 - The [prior web revision](https://github.com/thytabakman-jpg/Personal-Tools/blob/890502181835dab9dd8ec8af550ff7a7381af0a7/Documentation/Knowledge%20Web.md) retains the full historical candidate dispositions, prior release counts, receipts and continuity crosswalk. They remain recoverable but are no longer mixed into current navigation.
 
-Evidence boundary: file inventory reconciled against complete main tree `7eff8482c6d7ded8d44ee8fe34453287a0a86c0e` before this documentation-only edit; the file set is unchanged by the edit. Static import evidence is scoped as in §5. Earlier native review remains historical. No empirical learner outcome, comprehensive semantic review, runtime code change or runner dispatch is claimed.
+Evidence boundary: file inventory reconciled against complete main tree `39f9681a58cd55f9eedd755d3c9b826446481522` before this documentation-only edit; the file set is unchanged by the edit. Static import evidence is scoped as in §5. Earlier native review remains historical. No empirical learner outcome, comprehensive semantic review, runtime code change or runner dispatch is claimed.
 
 ## Strategic competence
 
