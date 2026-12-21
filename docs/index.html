@@ -368,8 +368,8 @@ function groupFor(item){
   return view?'Triangle':'Study SVG';
 }
 function displayName(item){
-  const group=groupFor(item).toLowerCase(),question=questionNumber(item);
-  return `${item.title} ${groupFor(item)}${question?` · Q${question}`:''}`;
+  const question=questionNumber(item);
+  return `${groupFor(item)}${question?` · Q${question}`:''}`;
 }
 function matches(item,tab){
   const qn=questionNumber(item),f=item.file.toLowerCase(),title=item.title.toLowerCase();
@@ -404,7 +404,7 @@ for(const item of ITEMS){
   c.append(actions);g.append(c);
   item.card=c;item.img=img;item.ok=ok;item.fix=fix;item.del=del;
   cardByFile.set(item.file,c);
-  jump.add(new Option(displayName(item),item.file));
+  jump.add(new Option(`${item.title} ${displayName(item)}`,item.file));
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
 for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};fl.append(b)}
