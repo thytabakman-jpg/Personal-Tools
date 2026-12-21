@@ -8,6 +8,10 @@ All permanent changes, including SVG repairs, must be made to [index.html](index
 
 After a repair is committed, refresh the live page after GitHub Pages has finished publishing the commit.
 
+### SVG filenames
+
+Only All Answers SVG filenames include a question number. Name every other SVG for its subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
+
 ## Live page
 
 When GitHub Pages is configured to publish the `main` branch's `/docs` folder, open:
