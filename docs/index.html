@@ -435,4 +435,6 @@ function openEditor(item){editing=item;editorTitle.textContent='Edit SVG · '+it
 function closeEditor(){panel.classList.remove('open');editing=null}
 cancel.onclick=closeEditor;panel.onclick=e=>{if(e.target===panel)closeEditor()};
 reset.onclick=()=>{if(!editing)return;textarea.value=editing.svg};
-save.onclick=()=>{if(!editing)return;const value=textarea.value.trim();let doc;try{doc=new DOMParser().parseFromString(value,'image/svg+xml')}catch(e){alert('This SVG could not be parsed.');return}if(doc.querySelector('parsererror')||doc.documentElement?.localName!=='svg'){alert('Please provide valid SVG markup with an <svg> root element.');retur
+save.onclick=()=>{if(!editing)return;const value=textarea.value.trim();let doc;try{doc=new DOMParser().parseFromString(value,'image/svg+xml')}catch(e){alert('This SVG could not be parsed.');return}if(doc.querySelector('parsererror')||doc.documentElement?.localName!=='svg'){alert('Please provide valid SVG markup with an <svg> root element.');return}const previous=edits[editing.file];edits[editing.file]=value;if(!persistEdits()){if(previous===undefined)delete edits[editing.file];else edits[editing.file]=previous;return}const file=editing.file;closeEditor();render();const card=cardByFile.get(file);if(card)card.scrollIntoView({block:'center',behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeEditor()});
+bk.onchange();render();</script></body></html>
