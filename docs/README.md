@@ -14,3 +14,8 @@ When GitHub Pages is configured to publish the `main` branch's `/docs` folder, o
 
 https://thytabakman-jpg.github.io/Personal-Tools/
 
+## Reusable All Answers components
+
+Each of the six All Answers SVGs contains stable, non-transforming `<g>` wrappers around its major visual components. Search `docs/index.html` for a component ID such as `aa-q4-sem-example` to find the exact source block. The wrapper keeps the original elements in their existing order and coordinate system, so these IDs organize the source without changing the artwork.
+
+Copy a complete component `<g>` when reusing it. Check the copied block for references such as `url(#marker-id)`; if present, copy the matching definition from that SVG's `<defs>` as well. Keep the source SVG's viewBox or adapt it only when placing the component into a different canvas.
