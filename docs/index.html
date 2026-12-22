@@ -2497,14 +2497,32 @@ function applyFeedbackConceptColours(file,source){
  colouredFeedbackCache.set(key,result);
  return result;
 }
-// Older browser-saved Feedback edits can contain the retired outer plate.
-// Strip only that precise framing rectangle at render/export time; retain all edits.
-const FEEDBACK_RETIRED_FRAME=/<rect\s+x=["']7["']\s+y=["']0["']\s+width=["']163["']\s+height=["']204["']\s+rx=["']11["']\s+fill=["']#[0-9a-f]{6}["']\s+stroke=["']#[0-9a-f]{6}["']\s*\/>/i;
+// Feedback art can have an older background plate in a browser-local SVG edit.
+// Remove only thin-stroked, near-canvas-sized outer rectangles, irrespective of
+// attribute order or historic colour; leave the inset rounded blue artwork intact.
+function stripFeedbackOuterPlate(svg){
+ if(!svg||!/\<rect\b/.test(svg))return svg;
+ const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+ if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')return svg;
+ const vb=(doc.documentElement.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+ if(vb.length!==4||vb.some(n=>!Number.isFinite(n)))return svg;
+ let removed=false;
+ for(const rect of [...doc.querySelectorAll('rect')]){
+   const n=key=>Number(rect.getAttribute(key)||0);
+   const x=n('x'),y=n('y'),w=n('width'),h=n('height');
+   const strokeWidth=rect.hasAttribute('stroke-width')?n('stroke-width'):1;
+   const isOuter=x<=vb[0]+12&&y<=vb[1]+12&&w>=vb[2]*0.85&&h>=vb[3]*0.90;
+   if(isOuter && strokeWidth<2 && rect.hasAttribute('fill')){
+     rect.remove();
+     removed=true;
+   }
+ }
+ return removed?new XMLSerializer().serializeToString(doc.documentElement):svg;
+}
 function currentSvg(item){
  const original=edits[item.file]||item.svg;
  if(!/feedback\.svg$/i.test(item.file))return original;
- const frameless=original.replace(FEEDBACK_RETIRED_FRAME,'');
- return applyFeedbackConceptColours(item.file,frameless);
+ return applyFeedbackConceptColours(item.file,stripFeedbackOuterPlate(original));
 }
 function persistStatus(){try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}}
 function persistEdits(){try{localStorage.setItem('drawing-svg-edits-v2',JSON.stringify(edits));return true}catch(e){alert('The browser could not save this SVG edit. The edit has not been saved.');return false}}
