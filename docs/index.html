@@ -309,11 +309,25 @@ header{top:env(safe-area-inset-top,0px)}
   #g:not(.checker-preview) .svg-stage{background-image:none}
   .c .svg-stage{border-radius:8px;overflow:hidden;background:var(--preview-bg,#fff)}
   .c .svg-stage img{background:transparent}
-  /* Feedback SVGs are transparent, reusable illustrations. No extra preview plate. */
-  .c[data-feedback="true"] .svg-stage,
-  .c[data-feedback="true"] .svg-stage img{
+  /* Feedback is native SVG artwork without an enclosing viewer panel.
+     #g specificity also overrides the default preview background on <img>. */
+  #g .c[data-feedback="true"]{
+    background:transparent;
+    border-color:transparent;
+    box-shadow:none;
+  }
+  #g .c[data-feedback="true"] .svg-stage{
     background:transparent;
     background-image:none;
+    border-radius:0;
+    overflow:visible;
+  }
+  #g .c[data-feedback="true"] .svg-stage img{
+    background:transparent;
+    background-image:none;
+    height:auto;
+    object-fit:contain;
+    border-radius:0;
   }
   .card-actions{display:flex;flex-wrap:wrap;gap:5px}
   .edit-panel{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
