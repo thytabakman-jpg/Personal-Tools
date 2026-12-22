@@ -309,6 +309,12 @@ header{top:env(safe-area-inset-top,0px)}
   #g:not(.checker-preview) .svg-stage{background-image:none}
   .c .svg-stage{border-radius:8px;overflow:hidden;background:var(--preview-bg,#fff)}
   .c .svg-stage img{background:transparent}
+  /* Feedback SVGs are transparent, reusable illustrations. No extra preview plate. */
+  .c[data-feedback="true"] .svg-stage,
+  .c[data-feedback="true"] .svg-stage img{
+    background:transparent;
+    background-image:none;
+  }
   .card-actions{display:flex;flex-wrap:wrap;gap:5px}
   .edit-panel{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
   .edit-panel.open{display:flex}
@@ -2477,9 +2483,14 @@ function applyFeedbackConceptColours(file,source){
  colouredFeedbackCache.set(key,result);
  return result;
 }
+// Older browser-saved Feedback edits can contain the retired outer plate.
+// Strip only that precise framing rectangle at render/export time; retain all edits.
+const FEEDBACK_RETIRED_FRAME=/<rect\s+x=["']7["']\s+y=["']0["']\s+width=["']163["']\s+height=["']204["']\s+rx=["']11["']\s+fill=["']#[0-9a-f]{6}["']\s+stroke=["']#[0-9a-f]{6}["']\s*\/>/i;
 function currentSvg(item){
  const original=edits[item.file]||item.svg;
- return /feedback\.svg$/i.test(item.file)?applyFeedbackConceptColours(item.file,original):original;
+ if(!/feedback\.svg$/i.test(item.file))return original;
+ const frameless=original.replace(FEEDBACK_RETIRED_FRAME,'');
+ return applyFeedbackConceptColours(item.file,frameless);
 }
 function persistStatus(){try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}}
 function persistEdits(){try{localStorage.setItem('drawing-svg-edits-v2',JSON.stringify(edits));return true}catch(e){alert('The browser could not save this SVG edit. The edit has not been saved.');return false}}
@@ -2489,7 +2500,7 @@ for(const item of ITEMS){
   const c=el('article','c');c.dataset.file=item.file;
   const heading=el('b','',item.title);c.append(heading);
   const meta=el('div','subtitle',item.file+' · '+displayName(item));c.append(meta);
-  const stage=el('div','svg-stage'),img=el('img');img.alt=item.title;img.loading='lazy';stage.append(img);c.append(stage);
+  const stage=el('div','svg-stage'),img=el('img');if(/feedback\.svg$/i.test(item.file))c.dataset.feedback='true';img.alt=item.title;img.loading='lazy';stage.append(img);c.append(stage);
   const actions=el('div','card-actions');
   const mk=(key,label)=>{const b=el('button','btn',label);b.onclick=()=>{status[item.file]=status[item.file]===key?'':key;persistStatus();render()};actions.append(b);return b};
   const ok=mk('ok','Looks good'),fix=mk('fix','Needs fixing'),del=mk('del','Delete');
