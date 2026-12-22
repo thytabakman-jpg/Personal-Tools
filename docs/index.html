@@ -2501,20 +2501,40 @@ function applyFeedbackConceptColours(file,source){
 // Remove only thin-stroked, near-canvas-sized outer rectangles, irrespective of
 // attribute order or historic colour; leave the inset rounded blue artwork intact.
 function stripFeedbackOuterPlate(svg){
- if(!svg||!/\<rect\b/.test(svg))return svg;
+ if(!svg||!/<rect\\b/i.test(svg))return svg;
  const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
  if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')return svg;
- const vb=(doc.documentElement.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
- if(vb.length!==4||vb.some(n=>!Number.isFinite(n)))return svg;
+ const vb=(doc.documentElement.getAttribute('viewBox')||'').trim().split(/[\\s,]+/).map(Number);
+ if(vb.length!==4||vb.some(n=>!Number.isFinite(n))||vb[2]<=0||vb[3]<=0)return svg;
+ const rects=[...doc.querySelectorAll('rect')];
+ const dim=(r,name,extent)=>{
+   const value=(r.getAttribute(name)||'').trim();
+   return value.endsWith('%')?parseFloat(value)*extent/100:Number(value||0);
+ };
+ const bounds=r=>{
+   const x=dim(r,'x',vb[2]),y=dim(r,'y',vb[3]);
+   return {x,y,w:dim(r,'width',vb[2]),h:dim(r,'height',vb[3]),
+     line:r.hasAttribute('stroke-width')?Number(r.getAttribute('stroke-width')):1};
+ };
+ // One single substantive rounded inset border is the approved artwork.
+ // A larger rectangle behind it is a leftover frame, even if an older edit
+ // changed its colours, attribute order, or stroke width.
+ const candidates=rects.map(rect=>({rect,...bounds(rect)}))
+  .filter(r=>r.w>0&&r.h>0&&r.w>=vb[2]*.68&&r.h>=vb[3]*.72);
+ const inset=candidates.filter(r=>r.line>=2&&r.rect.hasAttribute('stroke'))
+  .sort((a,b)=>b.line-a.line||a.w*a.h-b.w*b.h)[0];
  let removed=false;
- for(const rect of [...doc.querySelectorAll('rect')]){
-   const n=key=>Number(rect.getAttribute(key)||0);
-   const x=n('x'),y=n('y'),w=n('width'),h=n('height');
-   const strokeWidth=rect.hasAttribute('stroke-width')?n('stroke-width'):1;
-   const isOuter=x<=vb[0]+12&&y<=vb[1]+12&&w>=vb[2]*0.85&&h>=vb[3]*0.90;
-   if(isOuter && strokeWidth<2 && rect.hasAttribute('fill')){
-     rect.remove();
-     removed=true;
+ for(const r of candidates){
+   const originalPlate=Math.abs(r.x-7)<.5&&Math.abs(r.y)<.5&&
+     Math.abs(r.w-163)<.5&&Math.abs(r.h-204)<.5;
+   const beyondInset=inset&&r.rect!==inset.rect&&
+     r.x<inset.x&&r.y<=inset.y&&r.w>inset.w&&r.h>=inset.h;
+   const nearCanvas=r.x<=vb[0]+vb[2]*.08&&r.y<=vb[1]+vb[3]*.08
+     &&r.w>=vb[2]*.83&&r.h>=vb[3]*.88;
+   const thinOuter=nearCanvas&&r.line<2;
+   const backgroundOnly=nearCanvas&&!r.rect.hasAttribute('stroke');
+   if((originalPlate||beyondInset||thinOuter||backgroundOnly)&&r.rect.hasAttribute('fill')){
+     r.rect.remove();removed=true;
    }
  }
  return removed?new XMLSerializer().serializeToString(doc.documentElement):svg;
@@ -2560,7 +2580,7 @@ function render(){
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
   const hint=active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects these SVGs across the six questions. Each card is the same editable SVG shown in its question tab.';
-  viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint;
+  viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
 q.oninput=st.onchange=render;
