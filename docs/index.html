@@ -2501,10 +2501,10 @@ function applyFeedbackConceptColours(file,source){
 // Remove only thin-stroked, near-canvas-sized outer rectangles, irrespective of
 // attribute order or historic colour; leave the inset rounded blue artwork intact.
 function stripFeedbackOuterPlate(svg){
- if(!svg||!/<rect\\b/i.test(svg))return svg;
+ if(!svg||!svg.includes('<rect'))return svg;
  const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
  if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')return svg;
- const vb=(doc.documentElement.getAttribute('viewBox')||'').trim().split(/[\\s,]+/).map(Number);
+ const vb=(doc.documentElement.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
  if(vb.length!==4||vb.some(n=>!Number.isFinite(n))||vb[2]<=0||vb[3]<=0)return svg;
  const rects=[...doc.querySelectorAll('rect')];
  const dim=(r,name,extent)=>{
