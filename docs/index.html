@@ -2524,7 +2524,8 @@ function previewSvg(item){
  const svg=currentSvg(item);
  if(!/etymology\.svg$/i.test(item.file))return svg;
  const ink=bk.value==="#111d2e"||bk.value==="#000000"?"#eef5ff":"#000000";
- return svg.replace(/fill="currentColor"/g,'fill="'+ink+'"');
+ return svg.replace(/<svg\\b([^>]*)>/i,(_match,attrs)=>'<svg'+( /\\bfill=/.test(attrs)?attrs:attrs+' fill="'+ink+'"')+'>')
+   .replace(/fill="currentColor"/g,'fill="'+ink+'"');
 }
 function persistStatus(){try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}}
 function persistEdits(){try{localStorage.setItem('drawing-svg-edits-v2',JSON.stringify(edits));return true}catch(e){alert('The browser could not save this SVG edit. The edit has not been saved.');return false}}
