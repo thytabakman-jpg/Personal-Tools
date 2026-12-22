@@ -2376,7 +2376,59 @@ function matches(item,tab){
   if(tab==='triangle-people')return isTriangle(item)&&/people/i.test(f+' '+item.title);
   return false;
 }
-function currentSvg(item){return edits[item.file]||item.svg}
+// Canonical Triangles palette: ICC-System / Resources/triangle/components/model/palettes.js.
+// These approved concept identities are distinct from the feedback correct/incorrect status colours.
+const TRIANGLE_CONCEPT_COLOURS=Object.freeze({
+Thoughts:'#B38FE5',Feelings:'#00BCAA',Behaviours:'#DB9046',
+Ought:'#BEA1E9',Is:'#D998CE',Want:'#9AADF4',
+Valence:'#53C3D8',Dominance:'#7CC591',Arousal:'#57C7B7',
+Intentional:'#EC9886',Habitual:'#E1A269',Reactive:'#C8AF5F',
+Be:'#7D9DEC',Do:'#C3A1F5',Reason:'#FDA9E4',
+Actuality:'#A594D3',Possibility:'#D89FCE',Necessity:'#FEB0BD',
+Desire:'#56AADA',Goal:'#9DB0F9',Value:'#DDB6FF',
+Pleasant:'#62B19E',Unpleasant:'#70C3D4',Neutral:'#9ECEFE',
+Self:'#9BAA46',Situation:'#71CB8D',Others:'#4DE3D9',
+Neural:'#6DB474',Bodily:'#48CCBB',Felt:'#62DBFC',
+Choice:'#DD7DA2',Planning:'#FA9580',Execution:'#FFB969',
+Context:'#E37F76',Repetition:'#EDA15A',Automaticity:'#DECA63',
+Orienting:'#DA8A4C',Approach:'#D0B24C',Defence:'#B0D97F'
+});
+// The key is the SVG filename; labels are the precise authored visual-text meaning,
+// not substring matches against ordinary grammar (e.g. "is", "be" or "do").
+// Expand this semantic registry when a new feedback SVG uses a Triangles concept.
+const FEEDBACK_CONCEPT_LABELS=Object.freeze({
+'reality-therapy-feedback.svg':{
+'Want':'Want','What do I want?':'Want','Choice and':'Choice','planning':'Planning'
+},
+'rebt-feedback.svg':{
+'feeling':'Feelings','or action':'Behaviours'
+}
+});
+const colouredFeedbackCache=new Map();
+function applyFeedbackConceptColours(file,source){
+ const labels=FEEDBACK_CONCEPT_LABELS[file];
+ if(!labels||!source)return source;
+ const key=file+'\u0000'+source;
+ if(colouredFeedbackCache.has(key))return colouredFeedbackCache.get(key);
+ const doc=new DOMParser().parseFromString(source,'image/svg+xml');
+ if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')return source;
+ let count=0;
+ for(const node of doc.querySelectorAll('text')){
+   const label=(node.textContent||'').trim().replace(/\s+/g,' ');
+   const concept=labels[label];
+   if(!concept)continue;
+   node.setAttribute('fill',TRIANGLE_CONCEPT_COLOURS[concept]);
+   node.setAttribute('data-triangle-concept',concept);
+   count++;
+ }
+ const result=count?new XMLSerializer().serializeToString(doc.documentElement):source;
+ colouredFeedbackCache.set(key,result);
+ return result;
+}
+function currentSvg(item){
+ const original=edits[item.file]||item.svg;
+ return /feedback\.svg$/i.test(item.file)?applyFeedbackConceptColours(item.file,original):original;
+}
 function persistStatus(){try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}}
 function persistEdits(){try{localStorage.setItem('drawing-svg-edits-v2',JSON.stringify(edits));return true}catch(e){alert('The browser could not save this SVG edit. The edit has not been saved.');return false}}
 const g=document.getElementById('g'),fl=document.getElementById('fl'),q=document.getElementById('q'),st=document.getElementById('st'),jump=document.getElementById('jump'),pt=document.getElementById('pt'),pf=document.getElementById('pf'),bk=document.getElementById('bk'),viewHelp=document.getElementById('viewHelp');
