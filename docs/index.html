@@ -2494,14 +2494,13 @@ function applyFeedbackConceptColours(file,source){
  colouredFeedbackCache.set(key,result);
  return result;
 }
-// Feedback art can have an older background plate in a browser-local SVG edit.
-// Remove only thin-stroked, near-canvas-sized outer rectangles, irrespective of
-// attribute order or historic colour; leave the inset rounded blue artwork intact.
+// Feedback art may include legacy unbordered outer panels in browser-local edits.
+// Keep every stroked artwork border and remove only near-canvas panels without one.
 function stripFeedbackOuterPlate(svg){
  if(!svg||!svg.includes('<rect'))return svg;
  const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
  if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')return svg;
- const vb=(doc.documentElement.getAttribute('viewBox')||'').trim().split(/[\\s,]+/).map(Number);
+ const vb=(doc.documentElement.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
  if(vb.length!==4||vb.some(n=>!Number.isFinite(n))||vb[2]<=0||vb[3]<=0)return svg;
  let removed=false;
  for(const rect of [...doc.querySelectorAll('rect')]){
