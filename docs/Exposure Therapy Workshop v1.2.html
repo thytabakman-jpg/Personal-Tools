@@ -111,6 +111,8 @@
       font-size: clamp(28px, 4.4vw, 48px);
       font-weight: 650;
       letter-spacing: -0.01em;
+      white-space: pre-line;
+      text-align: center;
     }
 
     .prompt-text {
@@ -655,7 +657,7 @@
     C.srcdoc = triangleSource;
 
     const BEATS = [
-      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client could benefit from exposure therapy?', opening: true, quote: false, showTriangle: false, question: null, nodes: { A: null, B: null, C: null } },
+      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client\\ncould benefit from\\nexposure therapy?', opening: true, quote: false, showTriangle: false, question: null, nodes: { A: null, B: null, C: null } },
       { id: 's1-b2', header: 'Client A', prompt: '“Whenever I picture myself falling again, I try to get the image out of my head.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'center', scale: 1.05 }, B: null, C: null } },
       { id: 's1-b3', header: 'Client B', prompt: '“When my heart starts racing, I’m afraid I’ll lose control. I do whatever I can to make it stop.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'center', scale: 1.05 }, C: null } },
       { id: 's1-b4', header: 'Client C', prompt: '“I can talk about the accident without getting upset, but I still avoid walking outside in the snow.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'vertex-bottom-left', scale: 0.62 }, C: { slot: 'center', scale: 1.05 } } },
