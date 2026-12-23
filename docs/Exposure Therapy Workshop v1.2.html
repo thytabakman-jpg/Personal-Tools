@@ -445,6 +445,8 @@
     .concept.side-right {opacity:.8;left:72%;transform:translate(-50%,-50%) scale(.72)}
     .concept.anxiety {color:#71b8e2}
     .concept.orbit {opacity:.9}
+    body.question-orbit .concept-stage, body.question-orbit .client-node {z-index: 13}
+    body.question-orbit .prompt-text {white-space:pre-line; line-height:1.2}
     .fear-flash {animation:fearFlash 1.8s ease-out infinite;transform-origin:center}
     @keyframes fearFlash {0%,20%{opacity:1;transform:scale(1)}65%,100%{opacity:.45;transform:scale(.85)}}
     .anxiety-path {stroke-dasharray:5 7;animation:pathFlow 2.8s linear infinite}
@@ -615,7 +617,7 @@
       {id:'s2-1',header:'',prompt:'What are we confronting?',opening:true,quote:false,showTriangle:false,question:null,nodes:{A:{slot:'row-left',scale:.43},B:{slot:'row-center',scale:.43},C:{slot:'row-right',scale:.43}}},
       {id:'s2-fear',header:'',opening:false,quote:false,showTriangle:false,question:null,prompt:'Fear · a threat feels immediate',visual:'fear',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}},
       {id:'s2-anxiety',header:'',opening:false,quote:false,showTriangle:false,question:null,prompt:'Anxiety · a threat is anticipated or uncertain',visual:'anxiety',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}},
-      {id:'s2-question',header:'',opening:true,quote:false,showTriangle:false,question:null,prompt:'What evidence would favour exposure over another intervention?',visual:'question',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}}
+      {id:'s2-question',header:'',opening:true,quote:false,showTriangle:false,question:null,prompt:'What evidence would\nfavour exposure\nover another intervention?',visual:'question',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}}
     ];
     BEATS.push(...CONTINUATION_BEATS);
 
@@ -688,6 +690,7 @@
     function applyBeat() {
       const beat = BEATS[beatIndex];
       document.body.classList.toggle('mode-e', modeE);
+      document.body.classList.toggle('question-orbit', modeE && beat.visual === 'question');
       document.querySelectorAll('.client-node').forEach((node, i) => {
         const badge = node.querySelector('.client-badge');
         if (badge) badge.textContent = beat.id === 's2-1' ? `Client ${i + 1}` : `Client ${String.fromCharCode(65 + i)}`;
@@ -772,7 +775,7 @@
       const orbit = modeE && beat.visual === 'question';
       const orbitPoint = i => {
         const angle = (still ? 0 : now / 28000 * Math.PI * 2) + i * Math.PI * 2 / 5 - Math.PI / 2;
-        return { x: vw / 2 + Math.cos(angle) * Math.min(vw * .37, 470), y: vh * .51 + Math.sin(angle) * Math.min(vh * .31, 230) };
+        return { x: vw / 2 + Math.cos(angle) * Math.min(vw * .34, 440), y: vh * .51 + Math.sin(angle) * Math.min(vh * .28, 210) };
       };
       document.querySelectorAll('#conceptStage .concept').forEach((el, i) => {
         if (!orbit) return;
