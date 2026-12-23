@@ -782,16 +782,25 @@
       g.clearRect(0, 0, innerWidth, innerHeight);
       if (!document.body.classList.contains('obs-mode')) return;
       const stage = document.getElementById('stage').getBoundingClientRect();
-      const points = show ? [...pts] : [];
+      const clampPoint = p => ({ x: Math.max(0, Math.min(stage.width, p.x)), y: Math.max(0, Math.min(stage.height, p.y)) });
+      const drawHull = points => {
+        const hull = workshopHull(points.map(clampPoint));
+        if (!hull.length) return;
+        g.beginPath(); g.moveTo(hull[0].x, hull[0].y);
+        for (const p of hull.slice(1)) g.lineTo(p.x, p.y);
+        if (hull.length > 2) g.closePath();
+        g.fill();
+        if (hull.length > 1) g.stroke();
+        else { g.beginPath(); g.arc(hull[0].x, hull[0].y, obsPadding, 0, 2 * Math.PI); g.fill(); }
+      };
+      g.fillStyle = g.strokeStyle = '#080f1c';
+      g.lineWidth = 2 * obsPadding; g.lineJoin = 'round'; g.lineCap = 'round';
+      // Give each visible object its own blurred backing so distant objects never merge into one slab.
+      if (show) drawHull(pts);
       const visible = [document.getElementById('topHeader'), document.getElementById('promptLayer'),
-        document.getElementById('questionCard'), ...document.querySelectorAll('.client-node')];
-      for (const el of visible) points.push(...workshopBounds(el, stage));
-      const hull = workshopHull(points.map(p => ({ x: Math.max(0, Math.min(stage.width, p.x)), y: Math.max(0, Math.min(stage.height, p.y)) })));
-      if (!hull.length) return;
-      g.fillStyle = g.strokeStyle = '#080f1c'; g.lineWidth = 2 * obsPadding; g.lineJoin = 'round'; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(hull[0].x, hull[0].y); for (const p of hull.slice(1)) g.lineTo(p.x, p.y);
-      if (hull.length > 2) { g.closePath(); g.fill(); }
-      if (hull.length > 1) g.stroke(); else { g.beginPath(); g.arc(hull[0].x, hull[0].y, obsPadding, 0, 2 * Math.PI); g.fill(); }
+        document.getElementById('questionCard'), document.getElementById('slideContent'),
+        ...document.querySelectorAll('.client-node')];
+      for (const el of visible) drawHull(workshopBounds(el, stage));
     }
     requestAnimationFrame(frame);
   </script>
