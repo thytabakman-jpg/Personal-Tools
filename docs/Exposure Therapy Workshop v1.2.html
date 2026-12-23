@@ -810,14 +810,18 @@
       return [...half(sorted).slice(0, -1), ...half([...sorted].reverse()).slice(0, -1)];
     }
     function workshopBounds(el, stage) {
-      const style = getComputedStyle(el), rect = el.getBoundingClientRect();
-      if (el.hidden || style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0 || !rect.width || !rect.height) return [];
-      return [
+      const style = getComputedStyle(el), box = el.getBoundingClientRect();
+      if (el.hidden || style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0 || !box.width || !box.height) return [];
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+      const boxes = rects.length ? rects : [box];
+      return boxes.flatMap(rect => [
         { x: rect.left - stage.left, y: rect.top - stage.top },
         { x: rect.right - stage.left, y: rect.top - stage.top },
         { x: rect.right - stage.left, y: rect.bottom - stage.top },
         { x: rect.left - stage.left, y: rect.bottom - stage.top }
-      ];
+      ]);
     }
     function drawGlow(pts, show) {
       const g = obsLayer.getContext('2d');
