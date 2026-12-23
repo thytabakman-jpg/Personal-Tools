@@ -582,42 +582,42 @@
     C.srcdoc = triangleSource;
 
     const BEATS = [
-      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client could benefit from exposure therapy?', opening: true, quote: false, showTriangle: false, triZoom: 0.96, triPanY: 0, question: null, nodes: { A: null, B: null, C: null } },
-      { id: 's1-b2', header: 'Client A', prompt: '“Whenever I picture myself falling again, I try to get the image out of my head.”', opening: false, quote: true, showTriangle: false, triZoom: 0.96, triPanY: 0, question: null, nodes: { A: { slot: 'center', scale: 1.05 }, B: null, C: null } },
-      { id: 's1-b3', header: 'Client B', prompt: '“When my heart starts racing, I’m afraid I’ll lose control. I do whatever I can to make it stop.”', opening: false, quote: true, showTriangle: false, triZoom: 0.96, triPanY: 0, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'center', scale: 1.05 }, C: null } },
-      { id: 's1-b4', header: 'Client C', prompt: '“I can talk about the accident without getting upset, but I still avoid walking outside in the snow.”', opening: false, quote: true, showTriangle: false, triZoom: 0.96, triPanY: 0, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'vertex-bottom-left', scale: 0.62 }, C: { slot: 'center', scale: 1.05 } } },
-      { id: 's1-b5', header: 'Cognitive-Behavioural Model', prompt: '', opening: false, quote: false, showTriangle: true, triZoom: 0.92, triPanY: 0, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.72 }, B: { slot: 'vertex-bottom-left', scale: 0.72 }, C: { slot: 'vertex-bottom-right', scale: 0.72 } } },
-      { id: 's1-b6', header: 'Your Clinical Decision', prompt: '', opening: false, quote: false, showTriangle: true, triZoom: 0.66, triPanY: -74, question: { label: 'Question 1', text: 'What is your recommendation for each client?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
-      { id: 's1-b7', header: 'Your Clinical Decision', prompt: '', opening: false, quote: false, showTriangle: true, triZoom: 0.66, triPanY: -74, question: { label: 'Question 2', text: 'What additional information might change your recommendation?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
-      { id: 's1-b8', header: 'The Pivot', prompt: '', opening: false, quote: false, showTriangle: true, triZoom: 0.66, triPanY: -74, question: { label: 'Question 3', text: 'Could these all have been the same client?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
-      { id: 's1-b9', header: 'Bias Check', prompt: '', opening: false, quote: false, showTriangle: true, triZoom: 0.66, triPanY: -74, question: { label: 'Question 4', text: 'Why did you assume the dimension they mentioned first was the key—without asking about the other two?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } }
+      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client could benefit from exposure therapy?', opening: true, quote: false, showTriangle: false, question: null, nodes: { A: null, B: null, C: null } },
+      { id: 's1-b2', header: 'Client A', prompt: '“Whenever I picture myself falling again, I try to get the image out of my head.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'center', scale: 1.05 }, B: null, C: null } },
+      { id: 's1-b3', header: 'Client B', prompt: '“When my heart starts racing, I’m afraid I’ll lose control. I do whatever I can to make it stop.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'center', scale: 1.05 }, C: null } },
+      { id: 's1-b4', header: 'Client C', prompt: '“I can talk about the accident without getting upset, but I still avoid walking outside in the snow.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'vertex-bottom-left', scale: 0.62 }, C: { slot: 'center', scale: 1.05 } } },
+      { id: 's1-b5', header: 'Cognitive-Behavioural Model', prompt: '', opening: false, quote: false, showTriangle: true, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.72 }, B: { slot: 'vertex-bottom-left', scale: 0.72 }, C: { slot: 'vertex-bottom-right', scale: 0.72 } } },
+      { id: 's1-b6', header: 'Your Clinical Decision', prompt: '', opening: false, quote: false, showTriangle: true, question: { label: 'Question 1', text: 'What is your recommendation for each client?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
+      { id: 's1-b7', header: 'Your Clinical Decision', prompt: '', opening: false, quote: false, showTriangle: true, question: { label: 'Question 2', text: 'What additional information might change your recommendation?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
+      { id: 's1-b8', header: 'The Pivot', prompt: '', opening: false, quote: false, showTriangle: true, question: { label: 'Question 3', text: 'Could these all have been the same client?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } },
+      { id: 's1-b9', header: 'Bias Check', prompt: '', opening: false, quote: false, showTriangle: true, question: { label: 'Question 4', text: 'Why did you assume the dimension they mentioned first was the key—without asking about the other two?' }, nodes: { A: { slot: 'vertex-top-compact', scale: 0.56 }, B: { slot: 'vertex-bottom-left-compact', scale: 0.56 }, C: { slot: 'vertex-bottom-right-compact', scale: 0.56 } } }
     ];
 
     const CONTINUATION_BEATS = [
-      {id:'s2-1',header:'',prompt:'What are we confronting?',opening:true,quote:false,showTriangle:false,question:null,nodes:{A:{slot:'client-row',scale:.43},B:{slot:'client-row',scale:.43},C:{slot:'client-row',scale:.43}}}
+      {id:'s2-1',header:'',prompt:'What are we confronting?',opening:true,quote:false,showTriangle:false,question:null,nodes:{A:{slot:'row-left',scale:.43},B:{slot:'row-center',scale:.43},C:{slot:'row-right',scale:.43}}}
     ];
     BEATS.push(...CONTINUATION_BEATS);
 
     let modeE = true;
     let beatIndex = 0;
 
-    function slotOffset(slot) {
-      const vw = window.innerWidth, vh = window.innerHeight;
-      const rx = Math.min(vw * 0.28, 300);
-      const ryTop = Math.min(vh * 0.25, 195);
-      const ryBot = Math.min(vh * 0.16, 125);
-      switch (slot) {
-        case 'center': return [0, 32];
-        case 'vertex-top': return [0, -ryTop + 14];
-        case 'vertex-bottom-left': return [-rx, ryBot];
-        case 'vertex-bottom-right': return [rx, ryBot];
-        case 'vertex-top-compact': return [0, -ryTop - 16];
-        case 'vertex-bottom-left-compact': return [-rx * 0.88, ryBot - 68];
-        case 'vertex-bottom-right-compact': return [rx * 0.88, ryBot - 68];
-        default: return [0, 0];
+    // Slots select a position independently of which client uses them.
+    function clientPosition(slot, beat, pts, vw, vh) {
+      const vertices = { 'vertex-top': 0, 'vertex-bottom-left': 1, 'vertex-bottom-right': 2,
+        'vertex-top-compact': 0, 'vertex-bottom-left-compact': 1, 'vertex-bottom-right-compact': 2 };
+      const rows = { 'row-left': -1, 'row-center': 0, 'row-right': 1 };
+      if (slot === 'center') return { x: vw / 2, y: vh * .52 + 32, vertex: null };
+      if (slot in rows) return { x: vw / 2 + rows[slot] * Math.min(vw * .24, 320), y: vh * .72, vertex: null };
+      const vertex = vertices[slot];
+      if (vertex === undefined) throw new Error('Unknown client position: ' + slot);
+      if (beat.showTriangle) {
+        const cx = (pts[0].x + pts[1].x + pts[2].x) / 3;
+        const cy = (pts[0].y + pts[1].y + pts[2].y) / 3;
+        return { x: cx + (pts[vertex].x - cx) * 2.15, y: cy + (pts[vertex].y - cy) * 1.85, vertex };
       }
+      return { x: vw / 2 + [0, -1, 1][vertex] * Math.min(vw * .28, 320),
+        y: vh * [.34, .68, .68][vertex], vertex: null };
     }
-
 
     function beatAccent(name) {
       return name === 'thought' ? 'accent-thought' : name === 'feeling' ? 'accent-feeling' : name === 'behaviour' ? 'accent-behaviour' : 'accent-neutral';
@@ -744,15 +744,11 @@
         el.style.opacity = cfg ? '1' : '0';
         if (!cfg) return;
         const fit = Math.min(1, vh / 760, vw / 900), sc = cfg.scale * fit;
-        let x = vw / 2, y = vh * .52 + 32;
-        if (cfg.slot !== 'center') {
-          if (beat.id === 's2-1') { x = vw / 2 + [-1, 0, 1][i] * Math.min(vw * .24, 320); y = vh * .72; }
-          else if (beat.showTriangle) { x = cx + (pts[i].x - cx) * 2.15; y = cy + (pts[i].y - cy) * 1.85; }
-          else { x = vw / 2 + [0, -1, 1][i] * Math.min(vw * .28, 320); y = vh * [.34, .68, .68][i]; }
-        }
+        const target = clientPosition(cfg.slot, beat, pts, vw, vh);
+        let { x, y } = target;
         x = Math.max(125 * sc, Math.min(vw - 125 * sc, x));
         y = Math.max(92 + 112 * sc, Math.min(floor - 112 * sc, y));
-        if (beat.showTriangle && Math.abs(y - pts[i].y) < 150 * sc + 30 && Math.abs(x - pts[i].x) < 200 * sc + 40) x = Math.max(125 * sc, Math.min(vw - 125 * sc, pts[i].x + (pts[i].x < cx ? -1 : 1) * (200 * sc + 60)));
+        if (target.vertex !== null && beat.showTriangle && Math.abs(y - pts[target.vertex].y) < 150 * sc + 30 && Math.abs(x - pts[target.vertex].x) < 200 * sc + 40) x = Math.max(125 * sc, Math.min(vw - 125 * sc, pts[target.vertex].x + (pts[target.vertex].x < cx ? -1 : 1) * (200 * sc + 60)));
         const p = pos[id] || (pos[id] = { x: vw / 2, y: vh * .52, s: .4 });
         p.x += (x - p.x) * k; p.y += (y - p.y) * k; p.s += (sc - p.s) * k;
         el.style.transform = `translate(${p.x - vw / 2}px, ${p.y - vh * .52}px) scale(${p.s})`;
