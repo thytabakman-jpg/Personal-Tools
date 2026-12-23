@@ -602,7 +602,7 @@
     })();
     const obsPadding = (() => {
       const v = parseFloat(params.get('spread'));
-      return Number.isFinite(v) ? Math.max(8, Math.min(90, v)) : 34;
+      return Number.isFinite(v) ? Math.max(8, Math.min(90, v)) : 14;
     })();
     document.documentElement.style.setProperty('--glow-strength', String(obsStrength));
     document.documentElement.style.setProperty('--obs-feather', Math.max(8, obsPadding * 0.46) + 'px');
