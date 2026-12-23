@@ -458,6 +458,34 @@
     @keyframes pathFlow {to{stroke-dashoffset:-48}}
     body:not(.mode-e) .concept-stage{display:none}
     @media(prefers-reduced-motion:reduce){.concept *,.concept.orbit{animation:none!important}}
+
+    /* Slides 3 and 4: reusable floating method symbols. */
+    .method-stage {position:absolute;inset:0;z-index:8;pointer-events:none}
+    .method-symbol {position:absolute;left:50%;top:46%;width:min(190px,22vw);text-align:center;color:#b9d2ed;opacity:0;transform:translate(-50%,-50%) scale(.68);transition:left .85s ease,top .85s ease,opacity .6s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+    .method-symbol.visible {opacity:1;transform:translate(-50%,-50%) scale(1)}
+    .method-symbol svg {width:min(145px,16vw);height:120px;overflow:visible;filter:drop-shadow(0 0 7px currentColor)}
+    .method-symbol b {display:block;font-size:clamp(14px,1.7vw,20px);color:#edf6ff}
+    .method-symbol small {display:block;margin-top:5px;font-size:clamp(11px,1.15vw,15px);color:#c5d8e8}
+    .method-imaginal {color:#b38fe5}.method-interoceptive {color:#36d9c6}.method-invivo {color:#e8ad6b}.method-virtual {color:#80bce8}
+    .method-beat-note {position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);width:min(980px,88vw);text-align:center;color:#dbe9f8;font-size:clamp(16px,1.8vw,22px);line-height:1.4;opacity:0;transition:opacity .5s}
+    .method-beat-note.visible {opacity:1;white-space:pre-line}
+    .method-beat-note strong {color:#fff}
+    .method-case-cue {position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);text-align:center;color:#aed7ec;opacity:0;transition:opacity .6s}
+    .method-case-cue.visible {opacity:1}
+    .method-case-cue svg {width:74px;height:64px;filter:drop-shadow(0 0 7px currentColor)}
+    .method-case-cue b {display:block;font-size:clamp(14px,1.4vw,18px)}
+    .method-history {position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);width:min(760px,90vw);text-align:center;opacity:0;transition:opacity .6s;color:#dbe9f8}
+    .method-history.visible {opacity:1}
+    .history-title {font-size:clamp(13px,1.3vw,17px);color:#a8c5d9}
+    .history-flow {display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,28px);margin-top:12px;font-size:clamp(15px,1.7vw,21px)}
+    .history-snow {color:#91d6ef}.history-injury {color:#efa988}.history-arrow {color:#91abc8}
+    .history-flow span {animation:historyReveal .6s both}.history-flow span:nth-child(2){animation-delay:.35s}.history-flow span:nth-child(3){animation-delay:.7s}.history-flow span:nth-child(4){animation-delay:1.05s}.history-flow span:nth-child(5){animation-delay:1.4s}
+    @keyframes historyReveal {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .method-icon-heart {transform-box:fill-box;transform-origin:center;animation:heartThump 1.3s infinite}
+    .method-icon-path {stroke-dasharray:110;animation:methodPath 3.5s ease-in-out infinite}
+    @keyframes methodPath {0%{stroke-dashoffset:110}60%,100%{stroke-dashoffset:0}}
+    body:not(.mode-e) .method-stage {display:none}
+    @media(prefers-reduced-motion:reduce){.method-stage * {animation:none!important;transition:none!important}}
   </style>
 </head>
 <body class="mode-e">
@@ -585,7 +613,17 @@
   <circle cx="155" cy="47" r="13" stroke-dasharray="4 5"/><path d="M153 42q2-4 5 0 1 3-3 6v3m0 6v1"/>
   <path d="M25 131c9-8 17-8 26 0s17 8 26 0 17-8 26 0" opacity=".8"/>
 </svg><b>Anxiety · anticipated</b></div>
-</div><div id="slideContent" aria-live="polite"></div>
+</div>
+<div class="method-stage" id="methodStage" aria-live="polite">
+  <div class="method-symbol method-imaginal" data-method="imaginal"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 65c-17-4-15-27 3-30 5-19 35-24 46-7 19-5 32 8 29 20 18 9 10 28-8 29H47c-4 0-6-1-9-2"/><circle cx="50" cy="91" r="4"/><circle cx="38" cy="105" r="2.5"/><g transform="translate(76 45) rotate(28)"><circle r="6"/><path d="M0 6v19m0-13-12 4m12-4 12-6M0 25l-10 13M0 25l11 10"/></g></svg><b>Imaginal</b><small>Imagine or recall</small></div>
+  <div class="method-symbol method-interoceptive" data-method="interoceptive"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="25" r="11"/><path d="M80 36v49m0-37L53 67m27-19 27 19M80 85l-21 30m21-30 21 30"/><path class="method-icon-heart" d="M80 73C54 57 66 45 80 56c14-11 26 1 0 17z"/><path d="M29 93h13l6-10 6 20 7-12"/></svg><b>Interoceptive</b><small>Encounter a bodily sensation</small></div>
+  <div class="method-symbol method-invivo" data-method="invivo"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="35" r="8"/><path d="M40 43v26m0-18-14 9m14-9 12 8M40 69 28 88m12-19 12 17"/><path class="method-icon-path" d="M24 115Q66 87 135 103"/><path d="M113 24v24m-12-12h24m-20-8 16 16m0-16-16 16M82 28v14m-7-7h14"/></svg><b>In vivo</b><small>Encounter the situation</small></div>
+  <div class="method-symbol method-virtual" data-method="virtual"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 47q2-16 18-16h78q16 0 18 16l4 24q1 14-13 15h-23q-8 0-13-9l-5-7H73l-5 7q-5 9-13 9H32q-14-1-13-15z"/><path d="M26 48l-10 4v20l6 4m112-28 10 4v20l-6 4M48 66l15-14 12 13 11-9 23 17"/><path d="M104 40v13m-7-6h14"/></svg><b>Virtual reality</b><small>Encounter a simulation</small></div>
+  <div class="method-case-cue" id="methodPhoto"><svg viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="70" height="50" rx="5"/><path d="M18 50l18-17 12 11 10-9 15 15M61 17v12m-6-6h12m-10-4 8 8m0-8-8 8"/></svg><b>A snow photograph also evokes distress.</b></div>
+  <div class="method-history" id="methodHistory"><div class="history-title">One possible learning history</div><div class="history-flow"><span class="history-snow">❄ Snow</span><span class="history-arrow">→</span><span><span class="history-snow">❄ Snow</span> + <span class="history-injury">Injury</span></span><span class="history-arrow">→</span><span class="history-snow">❄ Snow + fear</span></div></div>
+  <div class="method-beat-note" id="methodNote"></div>
+</div>
+<div id="slideContent" aria-live="polite"></div>
   </div>
 
   <div class="regular-mode-tag">Regular 3D Triangle · Press <strong>E</strong> for Exposure Workshop</div>
@@ -633,6 +671,15 @@
       {id:'s2-fear',header:'',opening:false,quote:false,showTriangle:false,question:null,prompt:'Fear · a threat feels immediate',visual:'fear',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}},
       {id:'s2-anxiety',header:'',opening:false,quote:false,showTriangle:false,question:null,prompt:'Anxiety · a threat is anticipated or uncertain',visual:'anxiety',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}},
       {id:'s2-question',header:'',opening:true,quote:false,showTriangle:false,question:null,prompt:'What evidence would\nfavour exposure\nover another intervention?',visual:'question',nodes:{A:{slot:'row-left',scale:.38},B:{slot:'row-center',scale:.38},C:{slot:'row-right',scale:.38}}}
+,
+      {id:'s3-target',header:'',prompt:'Can more than one method address the same feared prediction?',visual:'method-target',nodes:{A:{slot:'center',scale:.68},B:{slot:'row-left',scale:.28},C:{slot:'row-right',scale:.28}}},
+      {id:'s3-two',header:'',prompt:'Different ways to encounter a feared cue',visual:'method-two',nodes:{A:{slot:'row-left',scale:.34},B:{slot:'row-center',scale:.28},C:{slot:'row-right',scale:.28}}},
+      {id:'s3-four',header:'',prompt:'Different ways to encounter a feared cue',visual:'method-four',nodes:{A:{slot:'row-left',scale:.34},B:{slot:'row-center',scale:.28},C:{slot:'row-right',scale:.28}}},
+      {id:'s3-compare',header:'',prompt:'What could each method test or teach?',visual:'method-compare',nodes:{A:{slot:'row-left',scale:.34},B:{slot:'row-center',scale:.28},C:{slot:'row-right',scale:.28}}},
+      {id:'s4-choice',header:'',prompt:'Which method would you try first?',visual:'method-choice',nodes:{A:{slot:'center',scale:.60},B:null,C:null}},
+      {id:'s4-photo',header:'',prompt:'Does this change your choice?',visual:'method-photo',nodes:{A:{slot:'center',scale:.54},B:null,C:null}},
+      {id:'s4-history',header:'',prompt:'How might snow have become a feared cue?',visual:'method-history',nodes:{A:{slot:'center',scale:.52},B:null,C:null}},
+      {id:'s4-decide',header:'',prompt:'What would each method test?',visual:'method-decide',nodes:{A:{slot:'center',scale:.54},B:null,C:null}}
     ];
     BEATS.push(...CONTINUATION_BEATS);
 
@@ -711,6 +758,24 @@
         if (badge) badge.textContent = beat.id === 's2-1' ? `Client ${i + 1}` : `Client ${String.fromCharCode(65 + i)}`;
       });
       renderSlideBeat(modeE ? beat : null);
+      const methodView = modeE && (beat.visual || '').startsWith('method-') ? beat.visual : '';
+      const symbols = [...document.querySelectorAll('#methodStage .method-symbol')];
+      const choice = ['method-choice','method-photo','method-history','method-decide'].includes(methodView);
+      const allMethods = ['method-four','method-compare'].includes(methodView);
+      const shown = choice ? ['imaginal','invivo'] : allMethods ? ['imaginal','interoceptive','invivo','virtual'] : methodView === 'method-two' ? ['imaginal','interoceptive'] : [];
+      symbols.forEach((el,i) => {
+        const on = shown.includes(el.dataset.method);
+        el.classList.toggle('visible', on);
+        el.style.transitionDelay = on && methodView === 'method-two' && i === 1 ? '.8s' : on && methodView === 'method-four' && i > 1 ? ((i-2)*.65)+'s' : '0s';
+        el.style.left = (choice ? (el.dataset.method === 'imaginal' ? 25 : 75) : shown.length === 2 ? (el.dataset.method === 'imaginal' ? 35 : 65) : [17,39,61,83][i]) + '%';
+        el.style.top = choice ? '46%' : '43%';
+        el.querySelector('small').textContent = choice && el.dataset.method === 'imaginal' ? 'Imagine a fall' : choice && el.dataset.method === 'invivo' ? 'Assessed, supported walk' : ({imaginal:'Imagine or recall',interoceptive:'Encounter a bodily sensation',invivo:'Encounter the situation',virtual:'Encounter a simulation'})[el.dataset.method];
+      });
+      document.getElementById('methodPhoto').classList.toggle('visible',methodView === 'method-photo');
+      document.getElementById('methodHistory').classList.toggle('visible',methodView === 'method-history');
+      const methodNote = document.getElementById('methodNote');
+      methodNote.classList.toggle('visible',methodView === 'method-compare' || methodView === 'method-decide');
+      methodNote.textContent = methodView === 'method-compare' ? 'Can two methods address the same prediction?' : methodView === 'method-decide' ? 'What evidence might change your choice?\nTarget · First method · Alternative · Reason · Unknown' : '';
       document.querySelectorAll('#conceptStage .concept').forEach((el,i)=>{
         el.className='concept '+el.dataset.concept;
         const v=modeE ? beat.visual : '';
@@ -811,6 +876,14 @@
         const fit = Math.min(1, vh / 760, vw / 900), sc = cfg.scale * fit;
         const target = orbit ? {...orbitPoint(i * 2), vertex:null} : clientPosition(cfg.slot, beat, pts, vw, vh);
         if (modeE && (beat.visual === 'fear' || beat.visual === 'anxiety')) target.y = vh * .83;
+        if (modeE && (beat.visual || '').startsWith('method-')) {
+          if (beat.visual === 'method-target') {
+            target.x = id === 'A' ? vw * .5 : id === 'B' ? vw * .18 : vw * .82;
+            target.y = id === 'A' ? vh * .51 : vh * .80;
+          } else if (['method-two','method-four','method-compare'].includes(beat.visual)) {
+            target.x = vw * [.34,.50,.66][i]; target.y = vh * .84;
+          } else { target.x = vw * .5; target.y = vh * .47; }
+        }
         let { x, y } = target;
         x = Math.max(125 * sc, Math.min(vw - 125 * sc, x));
         y = Math.max(92 + 112 * sc, Math.min(floor - 112 * sc, y));
@@ -876,7 +949,7 @@
       const visible = [document.getElementById('topHeader'), document.getElementById('promptLayer'),
         document.getElementById('questionCard'), ...document.querySelectorAll('.client-node'),
         ...document.querySelectorAll('#slideContent .beat-title, #slideContent .beat-subtitle, #slideContent .beat-card, #slideContent .threat-timing-card, #slideContent .spread-node, #slideContent .activity-tile, #slideContent .client-context span, #slideContent .guardrail, #slideContent .hierarchy-table, #slideContent .suds-scale, #slideContent .beat-pill, #slideContent .peo-result, #slideContent .time-rail'),
-        ...document.querySelectorAll('#conceptStage .concept')].filter(Boolean);
+        ...document.querySelectorAll('#conceptStage .concept'), ...document.querySelectorAll('#methodStage .method-symbol, #methodStage .method-case-cue, #methodStage .method-history, #methodStage .method-beat-note')].filter(Boolean);
       for (const el of visible) drawHull(workshopBounds(el, stage));
     }
     requestAnimationFrame(frame);
