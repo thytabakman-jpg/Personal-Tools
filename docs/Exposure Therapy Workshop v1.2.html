@@ -116,6 +116,7 @@
     }
 
     .prompt-text {
+      white-space: pre-line;
       font-size: clamp(20px, 3vw, 34px);
       font-weight: 600;
       line-height: 1.25;
@@ -474,7 +475,14 @@
     .method-beat-note strong {color:#fff}
     .method-case-cue {position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);text-align:center;color:#aed7ec;opacity:0;transition:opacity .6s}
     .method-case-cue.visible {opacity:1}
-    .method-case-cue svg {width:74px;height:64px;filter:drop-shadow(0 0 7px currentColor)}
+    .method-case-cue svg {width:clamp(138px,16vw,190px);height:clamp(105px,13vh,140px);overflow:visible;filter:drop-shadow(0 0 7px currentColor)}
+    .snow-photo-flakes {animation:photoSnow 3s linear infinite}
+    .snow-photo-flakes.second {animation-delay:-1.5s}
+    @keyframes photoSnow {0%{transform:translateY(-15px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(28px);opacity:0}}
+    .client-recap {position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);width:min(760px,82vw);text-align:center;color:#dbe9f8;opacity:0;transition:opacity .6s;font-size:clamp(14px,1.5vw,19px);line-height:1.4}
+    .client-recap.visible {opacity:1}
+    .client-recap strong {display:block;color:#c9a7ef;margin-bottom:5px;font-size:clamp(16px,1.7vw,21px)}
+    .client-recap .case-goal {display:block;margin-top:5px;color:#bed4e8}
     .method-case-cue b {display:block;font-size:clamp(14px,1.4vw,18px)}
     .method-history {position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);width:min(760px,90vw);text-align:center;opacity:0;transition:opacity .6s;color:#dbe9f8}
     .method-history.visible {opacity:1}
@@ -621,7 +629,8 @@
   <div class="method-symbol method-interoceptive" data-method="interoceptive"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="25" r="11"/><path d="M80 36v49m0-37L53 67m27-19 27 19M80 85l-21 30m21-30 21 30"/><path class="method-icon-heart" d="M80 73C54 57 66 45 80 56c14-11 26 1 0 17z"/><path class="anim-ecg" d="M20 94h19l6-10 6 20 7-12h22"/></svg><b>Interoceptive</b><small>Encounter a bodily sensation</small></div>
   <div class="method-symbol method-invivo" data-method="invivo"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="anim-walk"><circle cx="40" cy="35" r="8"/><path d="M40 43v26m0-18-14 9m14-9 12 8M40 69 28 88m12-19 12 17"/></g><path class="method-icon-path" d="M24 115Q66 87 135 103"/><path d="M113 24v24m-12-12h24m-20-8 16 16m0-16-16 16M82 28v14m-7-7h14"/></svg><b>In vivo</b><small>Encounter the situation</small></div>
   <div class="method-symbol method-virtual" data-method="virtual"><svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 47q2-16 18-16h78q16 0 18 16l4 24q1 14-13 15h-23q-8 0-13-9l-5-7H73l-5 7q-5 9-13 9H32q-14-1-13-15z"/><path d="M26 48l-10 4v20l6 4m112-28 10 4v20l-6 4"/><path class="method-icon-path" d="M48 66l15-14 12 13 11-9 23 17"/><path d="M104 40v13m-7-6h14"/></svg><b>Virtual reality</b><small>Encounter a simulation</small></div>
-  <div class="method-case-cue" id="methodPhoto"><svg viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="70" height="50" rx="5"/><path d="M18 50l18-17 12 11 10-9 15 15M61 17v12m-6-6h12m-10-4 8 8m0-8-8 8"/></svg><b>A snow photograph also evokes distress.</b></div>
+  <div class="method-case-cue" id="methodPhoto"><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Snow falling over a winter landscape"><defs><clipPath id="snow-photo-clip"><rect x="10" y="8" width="140" height="90" rx="6"/></clipPath></defs><rect x="10" y="8" width="140" height="90" rx="6"/><g clip-path="url(#snow-photo-clip)"><path d="M10 76q27-14 50 0t51-1q18-10 39-3M45 75V38m0 7-12 14h24L45 45m0-10L33 50h24L45 35m0 40v8M112 72V47m0 5-9 11h18l-9-11m0-8-9 11h18l-9-11"/><g class="snow-photo-flakes" fill="currentColor" stroke="none"><circle cx="23" cy="19" r="2"/><circle cx="72" cy="27" r="2"/><circle cx="100" cy="13" r="1.7"/><circle cx="130" cy="29" r="2"/></g><g class="snow-photo-flakes second" fill="currentColor" stroke="none"><circle cx="37" cy="12" r="1.7"/><circle cx="63" cy="19" r="2"/><circle cx="91" cy="23" r="2"/><circle cx="138" cy="14" r="1.7"/></g></g></svg><b>A snow photograph also evokes distress.</b></div>
+  <div class="client-recap" id="clientRecap"><strong>Client A</strong>Physically recovered from a winter-related injury.<br>“Whenever I picture myself falling again, I try to get the image out of my head.”<span class="case-goal">Goal: return to winter walks.</span></div>
   <div class="method-history" id="methodHistory"><div class="history-title">One possible learning history</div><div class="history-flow"><span class="history-snow">❄ Snow</span><span class="history-arrow">→</span><span><span class="history-snow">❄ Snow</span> + <span class="history-injury">Injury</span></span><span class="history-arrow">→</span><span class="history-snow">❄ Snow + fear</span></div></div>
   <div class="method-beat-note" id="methodNote"></div>
 </div>
@@ -657,7 +666,7 @@
     C.srcdoc = triangleSource;
 
     const BEATS = [
-      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client\\ncould benefit from\\nexposure therapy?', opening: true, quote: false, showTriangle: false, question: null, nodes: { A: null, B: null, C: null } },
+      { id: 's1-b1', header: 'Exposure Therapy · Session 1', prompt: 'Which client\ncould benefit from\nexposure therapy?', opening: true, quote: false, showTriangle: false, question: null, nodes: { A: null, B: null, C: null } },
       { id: 's1-b2', header: 'Client A', prompt: '“Whenever I picture myself falling again, I try to get the image out of my head.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'center', scale: 1.05 }, B: null, C: null } },
       { id: 's1-b3', header: 'Client B', prompt: '“When my heart starts racing, I’m afraid I’ll lose control. I do whatever I can to make it stop.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'center', scale: 1.05 }, C: null } },
       { id: 's1-b4', header: 'Client C', prompt: '“I can talk about the accident without getting upset, but I still avoid walking outside in the snow.”', opening: false, quote: true, showTriangle: false, question: null, nodes: { A: { slot: 'vertex-top', scale: 0.62 }, B: { slot: 'vertex-bottom-left', scale: 0.62 }, C: { slot: 'center', scale: 1.05 } } },
@@ -781,6 +790,7 @@
         el.querySelector('small').textContent = choice && el.dataset.method === 'imaginal' ? 'Imagine a fall' : choice && el.dataset.method === 'invivo' ? 'Assessed, supported walk' : ({imaginal:'Imagine or recall',interoceptive:'Encounter a bodily sensation',invivo:'Encounter the situation',virtual:'Encounter a simulation'})[el.dataset.method];
       });
       document.getElementById('methodPhoto').classList.toggle('visible',methodView === 'method-photo');
+      document.getElementById('clientRecap').classList.toggle('visible',methodView === 'method-choice');
       document.getElementById('methodHistory').classList.toggle('visible',methodView === 'method-history');
       const methodNote = document.getElementById('methodNote');
       methodNote.classList.toggle('visible',methodView === 'method-compare' || methodView === 'method-decide');
@@ -958,7 +968,7 @@
       const visible = [document.getElementById('topHeader'), document.getElementById('promptLayer'),
         document.getElementById('questionCard'), ...document.querySelectorAll('.client-node'),
         ...document.querySelectorAll('#slideContent .beat-title, #slideContent .beat-subtitle, #slideContent .beat-card, #slideContent .threat-timing-card, #slideContent .spread-node, #slideContent .activity-tile, #slideContent .client-context span, #slideContent .guardrail, #slideContent .hierarchy-table, #slideContent .suds-scale, #slideContent .beat-pill, #slideContent .peo-result, #slideContent .time-rail'),
-        ...document.querySelectorAll('#conceptStage .concept'), ...document.querySelectorAll('#methodStage .method-symbol, #methodStage .method-case-cue, #methodStage .method-history, #methodStage .method-beat-note')].filter(Boolean);
+        ...document.querySelectorAll('#conceptStage .concept'), ...document.querySelectorAll('#methodStage .method-symbol, #methodStage .method-case-cue, #methodStage .client-recap, #methodStage .method-history, #methodStage .method-beat-note')].filter(Boolean);
       for (const el of visible) drawHull(workshopBounds(el, stage));
     }
     requestAnimationFrame(frame);
