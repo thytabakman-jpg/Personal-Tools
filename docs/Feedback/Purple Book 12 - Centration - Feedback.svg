@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Centration</tspan></text>
+  <g id="pb12-art-centration"><g fill="none" stroke="#83b7e8" stroke-width="2"><rect x="29" y="65" width="48" height="55" rx="5"/><rect x="107" y="65" width="48" height="55" rx="5"/></g><g fill="#365a7d"><rect x="33" y="93" width="40" height="23"/><rect x="111" y="73" width="40" height="43"/></g><circle cx="131" cy="72" r="16" fill="none" stroke="#e7c46a" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M82 91 H101 m-6 -5 l6 5 l-6 5" stroke="#e7c46a" stroke-width="2" fill="none"/><text x="90" y="139" font-size="9" text-anchor="middle" fill="#cce5ff">Only height gets noticed</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="175" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Focusing on one feature</tspan></text>
 </svg>
