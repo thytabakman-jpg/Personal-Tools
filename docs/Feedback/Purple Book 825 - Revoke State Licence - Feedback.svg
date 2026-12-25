@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="825" data-answer-index="0">
   <title id="title">Revoke State Licence</title>
-  <desc id="desc">Purple Book 825, answer 1 in the original answer order. Illustration to be added.</desc>
+  <desc id="desc">The certification board and state licensing authority are distinct.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Revoke State Licence</tspan></text>
+  <g id="artwork" data-component="artwork" font-family="system-ui,sans-serif" text-anchor="middle">
+<g id="certification-board"><rect x="20" y="61" width="56" height="42" rx="5" fill="#294764" stroke="#83b7e8"/><text x="48" y="78" fill="#cce5ff" font-size="9">NBCC</text><text x="48" y="93" fill="#cce5ff" font-size="8">certification</text></g>
+<g id="licensing-board"><rect x="105" y="61" width="55" height="42" rx="5" fill="#3a315b" stroke="#c8a4ef"/><text x="132.5" y="78" fill="#cce5ff" font-size="9">STATE</text><text x="132.5" y="93" fill="#cce5ff" font-size="8">licence</text></g>
+<path d="M81 80 h18 M90 73 v14" stroke="#83b7e8" stroke-width="1.5"/><text x="90" y="126" fill="#cce5ff" font-size="8.5">Different authorities</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">State licensing is a</tspan><tspan x="90" dy="10.5">separate authority</tspan></text>
 </svg>
