@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Abstract Thought</tspan></text>
+  <g id="pb12-art-abstract"><g fill="none" stroke="#83b7e8" stroke-width="2"><circle cx="45" cy="91" r="21"/><path d="M37 99 L45 80 L53 99 Z"/></g><path d="M70 91 H102 m-6 -5 l6 5 l-6 5" stroke="#78d8b8" stroke-width="2" fill="none"/><g stroke="#ac91d3" stroke-width="1.7" fill="none"><circle cx="133" cy="76" r="12"/><rect x="119" y="98" width="28" height="24" rx="3"/><path d="M122 115 l22 -14"/></g><text x="45" y="132" font-size="9" text-anchor="middle" fill="#cce5ff">Concrete</text><text x="133" y="136" font-size="9" text-anchor="middle" fill="#e7d5ff">Possible</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Reasoning about abstract</tspan><tspan x="90" dy="10.5">possibilities</tspan></text>
 </svg>
