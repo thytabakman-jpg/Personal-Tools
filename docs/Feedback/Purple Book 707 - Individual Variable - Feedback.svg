@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-concept-id="individual-variable">
+<title id="title">Individual Variable</title>
+<desc id="desc">Not a standard experimental variable category.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+<text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff">Individual Variable</text>
+<g id="individual-variable-art" font-family="system-ui,sans-serif"><g id="participant" fill="none" stroke="#83b7e8" stroke-width="2"><circle cx="55" cy="65" r="12"/><path d="M32 110v-8q0-19 23-19t23 19v8z"/></g><g id="participant-attributes" fill="none" stroke="#b69ce9"><rect x="94" y="53" width="57" height="22" rx="5"/><rect x="94" y="83" width="57" height="22" rx="5"/><path d="M77 85h9V64h8M86 85v9h8"/></g><g fill="#cce5ff" font-size="9" text-anchor="middle"><text x="122" y="67">Age</text><text x="122" y="97">Experience</text><text x="90" y="130">Participant attributes</text></g></g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+<text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Not a standard experimental</tspan><tspan x="90" dy="10.5">variable category</tspan></text>
+</svg>
