@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Seven Educated Children</tspan></text>
+  <g id="pb87-art-seven-educated-children"><g fill="#263b52" stroke="#83b7e8" stroke-width="1.5"><path d="M40 58 H140 V122 H40 Z"/><path d="M47 66 H133 M47 74 H133"/></g><g fill="#78d8b8"><circle cx="49" cy="91" r="7"/><circle cx="76" cy="91" r="7"/><circle cx="103" cy="91" r="7"/><circle cx="130" cy="91" r="7"/><circle cx="49" cy="112" r="7"/><circle cx="76" cy="112" r="7"/><circle cx="103" cy="112" r="7"/></g><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Family size and education</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Links satisfaction to</tspan><tspan x="90" dy="10.5">family size</tspan></text>
 </svg>
