@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-concept-id="dependent-variable">
+<title id="title">Dependent Variable</title>
+<desc id="desc">Outcome the researcher measures.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+<text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff">Dependent Variable</text>
+<g id="dependent-variable-art" font-family="system-ui,sans-serif"><g id="measurement-chart" fill="none" stroke="#83b7e8" stroke-width="1.5"><path d="M36 54v70h111"/><path d="M36 77h111M36 100h111" opacity=".25"/><path d="M56 67 88 85 126 110" stroke="#79d8ba" stroke-width="3"/><circle cx="56" cy="67" r="4" fill="#79d8ba"/><circle cx="88" cy="85" r="4" fill="#79d8ba"/><circle cx="126" cy="110" r="4" fill="#79d8ba"/></g><g id="chart-labels" fill="#cce5ff" font-size="9" text-anchor="middle"><text x="90" y="45">Symptom score</text><text x="56" y="138">Before</text><text x="126" y="138">After</text></g></g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+<text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Outcome the researcher</tspan><tspan x="90" dy="10.5">measures</tspan></text>
+</svg>
