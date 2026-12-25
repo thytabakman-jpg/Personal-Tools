@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Instinct Theories</tspan></text>
+  <g id="pb108-art-instinct-theories"><circle cx="90" cy="88" r="35" fill="none" stroke="#83b7e8" stroke-width="2"/><path d="M90 55 V72 M90 104 V121 M57 88 H74 M106 88 H123" stroke="#ac91d3" stroke-width="2"/><path d="M78 89 l9 10 l17 -22" fill="none" stroke="#78d8b8" stroke-width="3"/><g font-size="9" fill="#cce5ff" text-anchor="middle"><text x="90" y="139">Instinct → response</text></g></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Aggression viewed as</tspan><tspan x="90" dy="10.5">instinctive</tspan></text>
 </svg>
