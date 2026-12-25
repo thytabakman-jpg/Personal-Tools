@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Innate Aggression</tspan></text>
+  <g id="pb108-art-innate-aggression"><g fill="none" stroke="#83b7e8" stroke-width="2"><path d="M90 54 C55 54 46 85 65 107 Q90 131 115 107 C134 85 125 54 90 54 Z"/><path d="M90 66 V112 M69 82 H111"/></g><path d="M90 79 l-9 15 h11 l-5 16 l15 -23 h-12 l6 -8" fill="#ac91d3" stroke="#ac91d3"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Inborn drive theory</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Aggression viewed as</tspan><tspan x="90" dy="10.5">inborn</tspan></text>
 </svg>
