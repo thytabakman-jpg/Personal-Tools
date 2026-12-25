@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Thinker Card Template</title>
+<desc id="desc">Reusable thinker card with fixed positions for name, life dates, portrait, school or theory, three key concepts and a defining contribution.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Thinker's Name</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">Birth – Death</text></g>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">School / theory</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff">Key concept 1</text></g>
+<g id="concept-2"><circle cx="3" cy="52" r="2.3" fill="#83b7e8"/><text x="10" y="55" font-size="9" fill="#e5f2ff">Key concept 2</text></g>
+<g id="concept-3"><circle cx="3" cy="79" r="2.3" fill="#83b7e8"/><text x="10" y="82" font-size="9" fill="#e5f2ff">Key concept 3</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Defining contribution</text><text x="88" y="193">in one clear sentence</text></g>
+</g></svg>
