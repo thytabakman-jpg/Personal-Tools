@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Attending Behaviour</tspan></text>
+  <g id="pb115-art-attending-behaviour"><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><circle cx="53" cy="76" r="12"/><path d="M32 122 Q32 94 53 94 Q74 94 74 122 Z"/><circle cx="128" cy="76" r="12"/><path d="M107 122 Q107 94 128 94 Q149 94 149 122 Z"/></g><path d="M67 76 Q90 62 113 76" fill="none" stroke="#78d8b8" stroke-width="2" stroke-dasharray="4 3"/><path d="M85 67 l7 3 l-5 7" stroke="#78d8b8" fill="none" stroke-width="2"/><g fill="none" stroke="#ac91d3" stroke-width="1.7"><path d="M44 76 h6 M57 76 h6 M119 76 h6 M132 76 h6"/></g><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Eye contact · listening</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">How the counsellor shows</tspan><tspan x="90" dy="10.5">attention</tspan></text>
 </svg>
