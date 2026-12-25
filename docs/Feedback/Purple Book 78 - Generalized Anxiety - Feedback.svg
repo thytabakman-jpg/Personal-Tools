@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Generalized Anxiety</tspan></text>
+  <g id="pb78-art-generalized-anxiety"><g fill="#263b52" stroke="#83b7e8" stroke-width="1.7"><circle cx="90" cy="93" r="20"/><path d="M63 138 Q63 116 90 116 Q117 116 117 138 Z"/></g><g stroke="#ac91d3" fill="none" stroke-width="1.8"><path d="M55 67 Q40 49 26 66 Q18 82 38 86"/><path d="M125 67 Q140 49 154 66 Q162 82 142 86"/><path d="M61 108 Q39 121 31 104"/><path d="M119 108 Q141 121 149 104"/></g><g fill="#cce5ff" text-anchor="middle" font-size="9"><text x="34" y="49">Work</text><text x="146" y="49">Health</text><text x="30" y="135">Family</text><text x="147" y="135">Future</text></g></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">A persistent anxiety</tspan><tspan x="90" dy="10.5">condition</tspan></text>
 </svg>
