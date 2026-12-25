@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Despair</tspan></text>
+  <g id="pb78-art-despair"><path d="M30 117 Q55 70 83 95 T150 78" stroke="#83b7e8" stroke-width="2" fill="none" stroke-dasharray="4 3"/><g fill="#263b52" stroke="#ac91d3" stroke-width="2"><circle cx="117" cy="70" r="13"/><path d="M95 121 Q95 88 117 88 Q139 88 139 121 Z"/></g><path d="M107 72 l5 -2 M122 70 l5 2 M111 79 Q117 75 123 79" stroke="#cce5ff" stroke-width="1.5" fill="none"/><path d="M30 117 L45 117 M30 117 L30 102" stroke="#78d8b8" stroke-width="2"/><text x="52" y="135" font-size="9" fill="#cce5ff">Looking back</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Regret over a life viewed</tspan><tspan x="90" dy="10.5">as wasted</tspan></text>
 </svg>
