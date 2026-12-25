@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Prognosis</tspan></text>
+  <g id="pb116-art-prognosis"><path d="M27 124 H151 M27 124 V56" stroke="#83b7e8" stroke-width="2"/><path d="M35 113 Q62 105 78 91 T143 61" stroke="#78d8b8" stroke-width="2.5" fill="none"/><path d="M35 113 Q70 100 99 103 T143 100" stroke="#ac91d3" stroke-width="1.7" stroke-dasharray="4 4" fill="none"/><circle cx="143" cy="61" r="5" fill="#78d8b8"/><circle cx="143" cy="100" r="5" fill="#ac91d3"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Possible future outcomes</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">A prediction about the</tspan><tspan x="90" dy="10.5">outcome</tspan></text>
 </svg>
