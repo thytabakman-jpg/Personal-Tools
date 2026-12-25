@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Transference</tspan></text>
+  <g id="pb116-art-transference"><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><circle cx="42" cy="82" r="11"/><path d="M25 121 Q25 96 42 96 Q59 96 59 121 Z"/><circle cx="138" cy="82" r="11"/><path d="M121 121 Q121 96 138 96 Q155 96 155 121 Z"/></g><path d="M57 76 Q87 48 123 76" stroke="#ac91d3" stroke-width="2" fill="none"/><path d="M115 68 l8 8 l-11 2" stroke="#ac91d3" stroke-width="2" fill="none"/><path d="M64 104 Q90 124 116 104" stroke="#83b7e8" stroke-dasharray="3 4" fill="none"/><text x="90" y="61" text-anchor="middle" font-size="9" fill="#cce5ff">Past feelings</text><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Present relationship</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Feelings redirected to</tspan><tspan x="90" dy="10.5">the therapist</tspan></text>
 </svg>
