@@ -2426,6 +2426,10 @@ function groupFor(item){
   if(view==='triangle-explore')return 'Triangle Explore';
   return view?'Triangle':'Study SVG';
 }
+function downloadFilename(item){
+  const n=questionNumber(item), purple={1:1046,2:169,3:361,4:679,5:1051,6:1095};
+  return /feedback\.svg$/i.test(item.file)&&purple[n]?`Purple Book ${purple[n]} - ${item.file}`:item.file;
+}
 function displayName(item){
   const question=questionNumber(item);
   return `${groupFor(item)}${question?` · Q${question}`:''}`;
@@ -2534,13 +2538,13 @@ const cardByFile=new Map();
 for(const item of ITEMS){
   const c=el('article','c');c.dataset.file=item.file;
   const heading=el('b','',item.title);c.append(heading);
-  const meta=el('div','subtitle',item.file+' · '+displayName(item));c.append(meta);
+  const meta=el('div','subtitle',downloadFilename(item)+' · '+displayName(item));c.append(meta);
   const stage=el('div','svg-stage'),img=el('img');if(/feedback\.svg$/i.test(item.file))c.dataset.feedback='true';img.alt=item.title;img.loading='lazy';stage.append(img);c.append(stage);
   const actions=el('div','card-actions');
   const mk=(key,label)=>{const b=el('button','btn',label);b.onclick=()=>{status[item.file]=status[item.file]===key?'':key;persistStatus();render()};actions.append(b);return b};
   const ok=mk('ok','Looks good'),fix=mk('fix','Needs fixing'),del=mk('del','Delete');
   const copy=el('button','btn','Copy SVG');copy.onclick=()=>navigator.clipboard.writeText(currentSvg(item)).then(()=>{copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy SVG',1100)},()=>copy.textContent='Copy blocked');actions.append(copy);
-  const download=el('button','btn','Download SVG');download.onclick=()=>{const blob=new Blob([currentSvg(item)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=item.file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};actions.append(download);
+  const download=el('button','btn','Download SVG');download.onclick=()=>{const blob=new Blob([currentSvg(item)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=downloadFilename(item);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};actions.append(download);
   const edit=el('button','btn','Edit SVG');edit.onclick=()=>openEditor(item);actions.append(edit);
   c.append(actions);g.append(c);
   item.card=c;item.img=img;item.ok=ok;item.fix=fix;item.del=del;
