@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="355" data-concept-id="nurturing-parent">
-<title id="title">Nurturing Parent</title><desc id="desc">Nurturing Parent. Illustration to be added.</desc>
+<title id="title">Nurturing Parent</title><desc id="desc">Nurturing Parent. Visual illustration of the concept and its takeaway.</desc>
 <g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
 <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Nurturing Parent</tspan></text>
+<g id="artwork" data-component="artwork"><g><circle cx="57" cy="85" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/><path d="M41 118 Q41 98 57 98 T73 118" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/></g><g><circle cx="120" cy="94" r="9" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/><path d="M104 127 Q104 107 120 107 T136 127" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/></g><path d="M74 107 Q90 93 104 110" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g id="care"><path d="M81 75 C73 66 63 78 81 91 C99 78 89 66 81 75" fill="none" stroke="#c8a4ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="90" y="139" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">Care and protection</text></g>
 <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
 <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Caring and protective</tspan><tspan x="90" dy="10.5">responses</tspan></text>
 </svg>

@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="498" data-concept-id="pretest">
-<title id="title">Pretest</title><desc id="desc">Pretest. Illustration to be added.</desc>
+<title id="title">Pretest</title><desc id="desc">Pretest. Visual illustration of the concept and its takeaway.</desc>
 <g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
 <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Pretest</tspan></text>
+<g id="artwork" data-component="artwork"><path d="M28 98 H151" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g id="before"><circle cx="38" cy="98" r="11" fill="#78d8b8"/><text x="38" y="126" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">BEFORE</text></g><g id="intervention"><rect x="66" y="81" width="48" height="34" rx="7" fill="#294764" stroke="#83b7e8"/><text x="90" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">programme</text></g><g id="after"><circle cx="143" cy="98" r="6" fill="#83b7e8"/><text x="143" y="126" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">AFTER</text></g><text x="90" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#78d8b8">Starting measurement</text></g>
 <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
 <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Measures the</tspan><tspan x="90" dy="10.5">starting point</tspan></text>
 </svg>
