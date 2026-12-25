@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Intervention</tspan></text>
+  <g id="pb115-art-intervention"><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><circle cx="44" cy="84" r="12"/><path d="M26 121 Q26 98 44 98 Q62 98 62 121 Z"/><circle cx="137" cy="84" r="12"/><path d="M119 121 Q119 98 137 98 Q155 98 155 121 Z"/></g><path d="M65 102 H116 m-7 -7 l7 7 l-7 7" fill="none" stroke="#78d8b8" stroke-width="2.5"/><rect x="76" y="67" width="29" height="22" rx="5" fill="#263b52" stroke="#ac91d3" stroke-width="1.5"/><path d="M83 76 l6 6 l9 -11" fill="none" stroke="#ac91d3" stroke-width="2"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Action toward change</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">An action used in</tspan><tspan x="90" dy="10.5">treatment</tspan></text>
 </svg>
