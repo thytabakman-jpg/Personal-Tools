@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Social Learning</tspan></text>
+  <g id="pb108-art-social-learning"><g fill="#263b52" stroke="#83b7e8" stroke-width="1.8"><circle cx="42" cy="75" r="10"/><path d="M25 115 Q25 88 42 88 Q59 88 59 115 Z"/><circle cx="138" cy="75" r="10"/><path d="M121 115 Q121 88 138 88 Q155 88 155 115 Z"/></g><path d="M66 85 H114 m-8 -7 l8 7 l-8 7" fill="none" stroke="#78d8b8" stroke-width="2.5"/><path d="M90 102 l-7 10 l8 0 l-5 12" fill="none" stroke="#ac91d3" stroke-width="2"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Observe → imitate</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Aggression learned</tspan><tspan x="90" dy="10.5">through observation</tspan></text>
 </svg>
