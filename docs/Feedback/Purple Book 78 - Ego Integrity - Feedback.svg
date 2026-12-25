@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Ego Integrity</tspan></text>
+  <g id="pb78-art-ego-integrity"><path d="M26 112 Q55 72 90 91 T154 69" stroke="#78d8b8" stroke-width="2" fill="none"/><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><circle cx="112" cy="71" r="13"/><path d="M90 123 Q90 89 112 89 Q134 89 134 123 Z"/></g><path d="M103 72 h5 M116 72 h5 M105 79 Q112 86 120 79" stroke="#cce5ff" stroke-width="1.5" fill="none"/><path d="M45 102 l7 7 l15 -19" stroke="#78d8b8" stroke-width="3" fill="none"/><text x="60" y="137" fill="#cce5ff" font-size="9">Acceptance</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Looking back with</tspan><tspan x="90" dy="10.5">acceptance</tspan></text>
 </svg>
