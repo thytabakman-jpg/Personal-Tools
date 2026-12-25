@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 3093" font-family="system-ui,sans-serif">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="5" y="2" width="350" height="244" rx="8" fill="none" stroke="#b69ad7"/>
+  <rect x="5" y="251" width="350" height="129" rx="8" fill="none" stroke="#b69ad7"/>
+  <rect x="5" y="385" width="350" height="157" rx="8" fill="none" stroke="#b69ad7"/>
+  <rect x="120" y="95" width="120" height="58" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="180" y="120" text-anchor="middle" font-size="12" fill="#78d8b8" font-weight="700">DBT</text>
+  <text x="180" y="136" text-anchor="middle" font-size="12" fill="#e5eef8">Four modes</text>
+  <rect x="8" y="8" width="164" height="55" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="90" y="39.5" text-anchor="middle" font-size="12" fill="#e5eef8">Individual therapy</text>
+  <rect x="188" y="8" width="164" height="55" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="270" y="39.5" text-anchor="middle" font-size="12" fill="#e5eef8">Skills training</text>
+  <rect x="8" y="185" width="164" height="55" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="2"/>
+  <text x="90" y="216.5" text-anchor="middle" font-size="12" fill="#78d8b8" font-weight="700">Phone coaching</text>
+  <rect x="188" y="185" width="164" height="55" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="270" y="216.5" text-anchor="middle" font-size="12" fill="#e5eef8">Consultation team</text>
+  <path d="M90 63L145 95" stroke="#91a9bd" stroke-width="2" fill="none"/>
+  <path d="M270 63L215 95" stroke="#91a9bd" stroke-width="2" fill="none"/>
+  <path d="M145 153L90 185" stroke="#91a9bd" stroke-width="2" fill="none"/>
+  <path d="M215 153L270 185" stroke="#91a9bd" stroke-width="2" fill="none"/>
+  <text x="180" y="267" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">Four skills modules ≠ four treatment modes</text>
+  <rect x="8" y="280" width="166" height="42" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+  <text x="91" y="305" text-anchor="middle" font-size="12" fill="#e5b786" font-weight="700">Mindfulness</text>
+  <rect x="186" y="280" width="166" height="42" rx="8" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+  <text x="269" y="305" text-anchor="middle" font-size="12" fill="#83b7e8" font-weight="700">Distress tolerance</text>
+  <rect x="8" y="330" width="166" height="42" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="91" y="355" text-anchor="middle" font-size="12" fill="#78d8b8" font-weight="700">Emotion regulation</text>
+  <rect x="186" y="330" width="166" height="42" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+  <text x="269" y="348" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">Interpersonal</text>
+  <text x="269" y="362" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">effectiveness</text>
+  <text x="180" y="400" text-anchor="middle" font-size="13" fill="#78d8b8" font-weight="700">Between-session skills generalisation</text>
+  <rect x="8" y="415" width="105" height="55" rx="9" fill="#285b4a" stroke="#78d8b8"/>
+  <text x="60.5" y="438.5" text-anchor="middle" font-size="12" fill="#e5eef8">Real-life</text>
+  <text x="60.5" y="454.5" text-anchor="middle" font-size="12" fill="#e5eef8">challenge</text>
+  <path d="M113 442L127 442" stroke="#91a9bd" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="128" y="415" width="104" height="55" rx="9" fill="#285b4a" stroke="#78d8b8"/>
+  <text x="180" y="438.5" text-anchor="middle" font-size="12" fill="#e5eef8">Brief</text>
+  <text x="180" y="454.5" text-anchor="middle" font-size="12" fill="#e5eef8">coaching</text>
+  <path d="M232 442L246 442" stroke="#91a9bd" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="247" y="415" width="105" height="55" rx="9" fill="#285b4a" stroke="#78d8b8"/>
+  <text x="299.5" y="438.5" text-anchor="middle" font-size="12" fill="#e5eef8">Use a</text>
+  <text x="299.5" y="454.5" text-anchor="middle" font-size="12" fill="#e5eef8">skill</text>
+  <text x="180" y="500" text-anchor="middle" font-size="14" fill="#78d8b8">Acceptance + change</text>
+  <text x="180" y="525" text-anchor="middle" font-size="12" fill="#e5eef8">Adapted components may be DBT-informed.</text>
+  <rect x="5" y="562" width="350" height="133" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="580" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">DBT · ACCEPTANCE AND CHANGE</text>
+  <circle cx="105" cy="626" r="38" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+  <circle cx="165" cy="626" r="38" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M135 603Q147 626 135 649Q123 626 135 603" fill="#b69ad7" opacity=".55"/>
+  <text x="86" y="629" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Accept</text>
+  <text x="184" y="629" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Change</text>
+  <text x="274" y="607" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="400">Both can</text>
+  <text x="274" y="622" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="400">be true</text>
+  <text x="180" y="680" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Validate experience while building new behaviours.</text>
+  <rect x="5" y="707" width="350" height="132" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="725" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">BIOSOCIAL MODEL</text>
+  <rect x="12" y="735" width="164" height="38" rx="8" fill="#392e23" stroke="#e5b786"/>
+  <text x="94" y="751" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Emotional vulnerability</text>
+  <text x="94" y="767" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Sensitive, intense reactions</text>
+  <rect x="184" y="735" width="164" height="38" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+  <text x="266" y="751" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Invalidating environment</text>
+  <text x="266" y="767" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Dismisses emotional experience</text>
+  <path d="M94 775L155 800" stroke="#e5b786" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M266 775L205 800" stroke="#83b7e8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="180" y="820" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">Emotion dysregulation</text>
+  <rect x="5" y="851" width="350" height="145" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="869" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FOUR SKILLS · WHAT EACH DOES</text>
+  <rect x="12" y="878" width="164" height="49" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+  <text x="94" y="893" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Mindfulness</text>
+  <text x="94" y="911" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Notice the present</text>
+  <rect x="184" y="878" width="164" height="49" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+  <text x="266" y="893" text-anchor="middle" font-size="10" fill="#83b7e8" font-weight="700">Distress tolerance</text>
+  <text x="266" y="911" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Survive a crisis safely</text>
+  <rect x="12" y="932" width="164" height="49" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="94" y="947" text-anchor="middle" font-size="10" fill="#78d8b8" font-weight="700">Emotion regulation</text>
+  <text x="94" y="965" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Understand and change emotions</text>
+  <rect x="184" y="932" width="164" height="49" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+  <text x="266" y="947" text-anchor="middle" font-size="10" fill="#b69ad7" font-weight="700">Interpersonal effectiveness</text>
+  <text x="266" y="965" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Communicate needs and limits</text>
+  <rect x="5" y="1008" width="350" height="112" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="1026" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">DBT IN THE THERAPY FAMILY</text>
+  <rect x="12" y="1034" width="336" height="38" rx="8" fill="none" stroke="#83b7e8"/>
+  <text x="180" y="1050" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Cognitive behavioural therapy</text>
+  <text x="180" y="1066" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">DBT combines behavioural change and acceptance</text>
+  <text x="180" y="1090" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Originally developed for chronic suicidality</text>
+  <text x="180" y="1105" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">and borderline personality disorder.</text>
+  <!-- q6-related-therapies-distinct-mechanisms: RELATED THERAPIES · DISTINCT MECHANISMS -->
+  <g transform="translate(0 1128) scale(1)" id="q6-related-therapies-distinct-mechanisms">
+    <rect x="5" y="12" width="350" height="179" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="30" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">RELATED THERAPIES · DISTINCT MECHANISMS</text>
+    <rect x="12" y="39" width="336" height="43" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+    <circle cx="33" cy="60" r="9" stroke="#b69ad7" fill="none"/>
+    <text x="33" y="64" text-anchor="middle" font-size="10" fill="#b69ad7" font-weight="700">1</text>
+    <text x="190" y="54" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Reality therapy</text>
+    <text x="190" y="70" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Evaluate choices; plan effective behaviour</text>
+    <rect x="12" y="88" width="336" height="43" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <circle cx="33" cy="109" r="9" stroke="#83b7e8" fill="none"/>
+    <text x="33" y="113" text-anchor="middle" font-size="10" fill="#83b7e8" font-weight="700">2</text>
+    <text x="190" y="103" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">REBT</text>
+    <text x="190" y="119" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Identify and dispute rigid beliefs</text>
+    <rect x="12" y="137" width="336" height="43" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="33" cy="158" r="9" stroke="#e5b786" fill="none"/>
+    <text x="33" y="162" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">3</text>
+    <text x="190" y="152" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Systematic desensitization</text>
+    <text x="190" y="168" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Graded exposure paired with relaxation</text>
+    <rect x="5" y="203" width="350" height="228" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="221" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">DBT · TARGET PRIORITIES</text>
+    <rect x="12" y="230" width="336" height="43" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <circle cx="33" cy="251" r="9" stroke="#ef9a9a" fill="none"/>
+    <text x="33" y="255" text-anchor="middle" font-size="10" fill="#ef9a9a" font-weight="700">1</text>
+    <text x="190" y="245" text-anchor="middle" font-size="11" fill="#ef9a9a" font-weight="700">1 · Life-threatening</text>
+    <text x="190" y="261" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address immediate safety</text>
+    <rect x="12" y="279" width="336" height="43" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <circle cx="33" cy="300" r="9" stroke="#83b7e8" fill="none"/>
+    <text x="33" y="304" text-anchor="middle" font-size="10" fill="#83b7e8" font-weight="700">2</text>
+    <text x="190" y="294" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">2 · Therapy-interfering</text>
+    <text x="190" y="310" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address barriers to treatment</text>
+    <rect x="12" y="328" width="336" height="43" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <circle cx="33" cy="349" r="9" stroke="#8fd2ae" fill="none"/>
+    <text x="33" y="353" text-anchor="middle" font-size="10" fill="#8fd2ae" font-weight="700">3</text>
+    <text x="190" y="343" text-anchor="middle" font-size="11" fill="#8fd2ae" font-weight="700">3 · Quality-of-life</text>
+    <text x="190" y="359" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address harmful life patterns</text>
+    <rect x="12" y="377" width="336" height="43" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <circle cx="33" cy="398" r="9" stroke="#78d8b8" fill="none"/>
+    <text x="33" y="402" text-anchor="middle" font-size="10" fill="#78d8b8" font-weight="700">4</text>
+    <text x="190" y="392" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Skills acquisition</text>
+    <text x="190" y="408" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Build and generalise effective skills</text>
+  </g>
+  <!-- q6-four-modes-four-functions: FOUR MODES · FOUR FUNCTIONS -->
+  <g transform="translate(0 1571)" id="q6-four-modes-four-functions">
+    <rect x="5" y="5" width="350" height="178" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FOUR MODES · FOUR FUNCTIONS</text>
+    <rect x="13" y="40" width="162" height="60" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="94" y="57" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Individual therapy</text>
+    <text x="94" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Analyse behaviour; set targets</text>
+    <rect x="185" y="40" width="162" height="60" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="266" y="57" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Skills training</text>
+    <text x="266" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Learn and practise skills</text>
+    <rect x="13" y="108" width="162" height="60" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="94" y="125" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Phone coaching</text>
+    <text x="94" y="142" text-anchor="middle" font-size="9.5" fill="#e5eef8">Apply skills in daily life</text>
+    <rect x="185" y="108" width="162" height="60" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="266" y="125" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Consultation team</text>
+    <text x="266" y="142" text-anchor="middle" font-size="9.5" fill="#e5eef8">Support therapist effectiveness</text>
+  </g>
+  <!-- q6-acceptance-and-change-one-moment: ACCEPTANCE AND CHANGE · ONE MOMENT -->
+  <g transform="translate(0 1759)" id="q6-acceptance-and-change-one-moment">
+    <rect x="5" y="5" width="350" height="176" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">ACCEPTANCE AND CHANGE · ONE MOMENT</text>
+    <text x="180" y="43" text-anchor="middle" font-size="10" fill="#e5eef8">Client: “I feel overwhelmed and want to give up.”</text>
+    <rect x="13" y="55" width="162" height="75" rx="8" fill="#392e23" stroke="#e5b786"/>
+    <text x="94" y="72" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Acceptance</text>
+    <text x="94" y="89" text-anchor="middle" font-size="9.5" fill="#e5eef8">Your distress makes sense.</text>
+    <text x="94" y="102" text-anchor="middle" font-size="9.5" fill="#e5eef8">Notice it without judgement.</text>
+    <rect x="185" y="55" width="162" height="75" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="266" y="72" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Change</text>
+    <text x="266" y="89" text-anchor="middle" font-size="9.5" fill="#e5eef8">Choose a small next step.</text>
+    <text x="266" y="102" text-anchor="middle" font-size="9.5" fill="#e5eef8">Practise an effective skill.</text>
+    <path d="M94 130L150 148" fill="none" stroke="#e5b786" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M266 130L210 148" fill="none" stroke="#83b7e8" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="180" y="166" text-anchor="middle" font-size="10" fill="#b69ad7" font-weight="700">Validate the experience AND change the response.</text>
+  </g>
+  <!-- q6-biosocial-model-reciprocal-pattern: BIOSOCIAL MODEL · RECIPROCAL PATTERN -->
+  <g transform="translate(0 1945)" id="q6-biosocial-model-reciprocal-pattern">
+    <rect x="5" y="5" width="350" height="174" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">BIOSOCIAL MODEL · RECIPROCAL PATTERN</text>
+    <rect x="13" y="40" width="162" height="62" rx="8" fill="#392e23" stroke="#e5b786"/>
+    <text x="94" y="57" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Vulnerability</text>
+    <text x="94" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Intense emotional response</text>
+    <rect x="185" y="40" width="162" height="62" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="266" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Invalidation</text>
+    <text x="266" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Response is dismissed</text>
+    <path d="M175 58H185M185 85H175" stroke="#b69ad7" fill="none" marker-end="url(#a)"/>
+    <path d="M94 102L150 124" fill="none" stroke="#e5b786" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M266 102L210 124" fill="none" stroke="#83b7e8" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="70" y="125" width="220" height="43" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="142" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Dysregulation</text>
+    <text x="180" y="159" text-anchor="middle" font-size="9.5" fill="#e5eef8">Interaction can amplify distress</text>
+  </g>
+  <!-- q6-four-skills-practical-application: FOUR SKILLS · PRACTICAL APPLICATION -->
+  <g transform="translate(0 2129)" id="q6-four-skills-practical-application">
+    <rect x="5" y="5" width="350" height="208" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FOUR SKILLS · PRACTICAL APPLICATION</text>
+    <rect x="13" y="40" width="162" height="75" rx="8" fill="#392e23" stroke="#e5b786"/>
+    <text x="94" y="57" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Mindfulness</text>
+    <text x="94" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Notice a thought</text>
+    <text x="94" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">without judging it.</text>
+    <rect x="185" y="40" width="162" height="75" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="266" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Distress tolerance</text>
+    <text x="266" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Ride out an urge</text>
+    <text x="266" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">without acting on it.</text>
+    <rect x="13" y="123" width="162" height="75" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="94" y="140" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Emotion regulation</text>
+    <text x="94" y="157" text-anchor="middle" font-size="9.5" fill="#e5eef8">Identify the emotion;</text>
+    <text x="94" y="170" text-anchor="middle" font-size="9.5" fill="#e5eef8">choose an effective action.</text>
+    <rect x="185" y="123" width="162" height="75" rx="8" fill="#30263f" stroke="#b69ad7"/>
+    <text x="266" y="140" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Interpersonal effectiveness</text>
+    <text x="266" y="157" text-anchor="middle" font-size="9.5" fill="#e5eef8">Ask clearly for a need;</text>
+    <text x="266" y="170" text-anchor="middle" font-size="9.5" fill="#e5eef8">maintain self-respect.</text>
+  </g>
+  <!-- q6-target-priorities-what-comes-first: TARGET PRIORITIES · WHAT COMES FIRST? -->
+  <g transform="translate(0 2347)" id="q6-target-priorities-what-comes-first">
+    <rect x="5" y="5" width="350" height="194" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">TARGET PRIORITIES · WHAT COMES FIRST?</text>
+    <rect x="25" y="40" width="310" height="29" rx="8" fill="#402b35" stroke="#ef9a9a"/>
+    <text x="180" y="59" text-anchor="middle" font-size="11" fill="#ef9a9a" font-weight="700">1 · Life-threatening</text>
+    <rect x="45" y="77" width="270" height="29" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="180" y="96" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">2 · Therapy-interfering</text>
+    <rect x="65" y="114" width="230" height="29" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="133" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">3 · Quality-of-life</text>
+    <rect x="85" y="151" width="190" height="29" rx="8" fill="#30263f" stroke="#b69ad7"/>
+    <text x="180" y="170" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">4 · Skills acquisition</text>
+    <text x="180" y="190" text-anchor="middle" font-size="10" fill="#e5eef8">Address higher-priority targets first.</text>
+  </g>
+  <!-- q6-dbt-modes-different-activities: DBT MODES · DIFFERENT ACTIVITIES -->
+  <g transform="translate(0 2551)" id="q6-dbt-modes-different-activities">
+    <rect x="5" y="5" width="350" height="168" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">DBT MODES · DIFFERENT ACTIVITIES</text>
+    <circle cx="35" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M35 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="55" r="6" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M80 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#83b7e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M45 67L70 67" stroke="#78d8b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="58" y="105" text-anchor="middle" fill="#78d8b8" font-size="10">Individual</text>
+    <circle cx="138" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M138 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="168" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M168 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="198" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M198 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <text x="168" y="105" text-anchor="middle" fill="#78d8b8" font-size="10">Skills group</text>
+    <rect x="245" y="48" width="25" height="43" rx="5" stroke="#78d8b8" fill="none"/>
+    <path d="M250 55h15m-15 28h15" stroke="#78d8b8"/>
+    <text x="258" y="105" text-anchor="middle" fill="#78d8b8" font-size="10">Phone</text>
+    <circle cx="321" cy="65" r="19" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <circle cx="333" cy="65" r="4" stroke="#78d8b8" fill="#78d8b8" stroke-width="1.5"/>
+    <circle cx="315.0041064927261" cy="75.39467464856071" r="4" stroke="#78d8b8" fill="#78d8b8" stroke-width="1.5"/>
+    <circle cx="314.9917898250949" cy="54.61243962741172" r="4" stroke="#78d8b8" fill="#78d8b8" stroke-width="1.5"/>
+    <text x="321" y="105" text-anchor="middle" fill="#78d8b8" font-size="10">Team</text>
+    <path d="M58 113L180 143" stroke="#78d8b8" stroke-width="1.6" fill="none"/>
+    <path d="M168 113L180 143" stroke="#78d8b8" stroke-width="1.6" fill="none"/>
+    <path d="M258 113L180 143" stroke="#78d8b8" stroke-width="1.6" fill="none"/>
+    <path d="M321 113L180 143" stroke="#78d8b8" stroke-width="1.6" fill="none"/>
+    <text x="180" y="158" text-anchor="middle" fill="#78d8b8" font-size="10">Coordinated treatment</text>
+  </g>
+  <!-- q6-four-skills-visual-metaphors: FOUR SKILLS · VISUAL METAPHORS -->
+  <g transform="translate(0 2729)" id="q6-four-skills-visual-metaphors">
+    <rect x="5" y="5" width="350" height="182" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">FOUR SKILLS · VISUAL METAPHORS</text>
+    <circle cx="88" cy="65" r="23" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+    <circle cx="88" cy="65" r="10" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+    <circle cx="88" cy="65" r="3" stroke="#e5b786" fill="#e5b786" stroke-width="1.5"/>
+    <text x="88" y="99" text-anchor="middle" fill="#e5b786" font-size="10">Mindfulness · observe</text>
+    <path d="M198 69q15 -30 30 0t30 0t30 0t30 0" stroke="#83b7e8" fill="none" stroke-width="2"/>
+    <path d="M208 69h100" stroke="#83b7e8" stroke-dasharray="3 3"/>
+    <text x="266" y="99" text-anchor="middle" fill="#83b7e8" font-size="9">Distress tolerance · ride the wave</text>
+    <path d="M35 152L55 118L75 145L95 126L115 144L140 144" stroke="#78d8b8" fill="none" stroke-width="2"/>
+    <text x="88" y="172" text-anchor="middle" fill="#78d8b8" font-size="10">Emotion regulation</text>
+    <circle cx="235" cy="119" r="6" stroke="#b69ad7" fill="none" stroke-width="1.5"/>
+    <path d="M235 125v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#b69ad7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="297" cy="119" r="6" stroke="#b69ad7" fill="none" stroke-width="1.5"/>
+    <path d="M297 125v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#b69ad7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M245 131L287 131" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M287 139L245 139" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="266" y="172" text-anchor="middle" fill="#b69ad7" font-size="9">Interpersonal effectiveness</text>
+  </g>
+  <!-- q6-biosocial-model-feedback-loop: BIOSOCIAL MODEL · FEEDBACK LOOP -->
+  <g transform="translate(0 2921)" id="q6-biosocial-model-feedback-loop">
+    <rect x="5" y="5" width="350" height="162" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">BIOSOCIAL MODEL · FEEDBACK LOOP</text>
+    <circle cx="85" cy="79" r="35" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+    <circle cx="275" cy="79" r="35" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M120 65Q180 23 240 65M240 93Q180 135 120 93" fill="none" stroke="#b69ad7" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M60 88l12 -8 10 -24 10 29 15 -7" stroke="#e5b786" fill="none" stroke-width="2"/>
+    <text x="275" y="75" text-anchor="middle" fill="#83b7e8" font-size="10">“Stop</text>
+    <text x="275" y="89" text-anchor="middle" fill="#83b7e8" font-size="10">overreacting”</text>
+    <text x="85" y="128" text-anchor="middle" fill="#e5b786" font-size="10">Vulnerability</text>
+    <text x="275" y="128" text-anchor="middle" fill="#83b7e8" font-size="10">Invalidation</text>
+    <text x="180" y="150" text-anchor="middle" fill="#e5eef8" font-size="10">Repeated interaction can intensify dysregulation</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-dialectic-etymology desc-dialectic-etymology">
+  <title id="title-dialectic-etymology">Dialectic</title>
+  <desc id="desc-dialectic-etymology">Etymology diagram for Dialectic. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-dialectic-etymology" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="357" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Dialectic</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Acceptance and change can coexist.</text>
+    <g id="dialectic-etymology-connectors">
+    <path d="M 91 88 V 100 H 180 V 112" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+    <path d="M 269 88 V 100 H 180 V 112" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+    <path d="M 180 158 V 176" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+    <path d="M 180 222 V 237 H 59 V 252" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+    <path d="M 180 237 V 252" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+    <path d="M 180 237 H 301 V 252" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-dialectic-etymology)"/>
+  </g>
+  <g id="dialectic-etymology-component-1-dia-greek" class="quiz-blur">
+    <rect x="16" y="44" width="150" height="44" rx="8" fill="#173D55" stroke="#9DDCFF"/>
+    <text x="91" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">dia · <tspan fill="#9DDCFF">Greek</tspan></text>
+    <text x="91" y="76" text-anchor="middle" font-size="10" fill="#d1e1ed">across</text>
+  </g>
+  <g id="dialectic-etymology-component-2-legein-greek" class="quiz-blur">
+    <rect x="194" y="44" width="150" height="44" rx="8" fill="#173D55" stroke="#9DDCFF"/>
+    <text x="269" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">legein · <tspan fill="#9DDCFF">Greek</tspan></text>
+    <text x="269" y="76" text-anchor="middle" font-size="10" fill="#d1e1ed">to speak</text>
+  </g>
+  <g id="dialectic-etymology-component-3-dialegesthai-greek" class="quiz-blur">
+    <rect x="80" y="114" width="200" height="44" rx="8" fill="#173D55" stroke="#9DDCFF"/>
+    <text x="180" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">dialegesthai · <tspan fill="#9DDCFF">Greek</tspan></text>
+    <text x="180" y="146" text-anchor="middle" font-size="10" fill="#d1e1ed">to converse</text>
+  </g>
+  <g id="dialectic-etymology-component-4-dialectic-english" class="quiz-blur">
+    <rect x="80" y="178" width="200" height="44" rx="8" fill="#343E20" stroke="#D4E99A"/>
+    <text x="180" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">dialectic · <tspan fill="#D4E99A">English</tspan></text>
+    <text x="180" y="210" text-anchor="middle" font-size="10" fill="#d1e1ed">reason through tension</text>
+  </g>
+  <g id="dialectic-etymology-component-5-dialogue" class="quiz-blur">
+    <rect x="4" y="254" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="59" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">dialogue</text>
+    <text x="59" y="286" text-anchor="middle" font-size="10" fill="#d1e1ed">exchange views</text>
+  </g>
+  <g id="dialectic-etymology-component-6-dialectic" class="quiz-blur">
+    <rect x="125" y="254" width="110" height="44" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">DIALECTIC</text>
+    <text x="180" y="286" text-anchor="middle" font-size="10" fill="#d1e1ed">hold both truths</text>
+  </g>
+  <g id="dialectic-etymology-component-7-dialectical" class="quiz-blur">
+    <rect x="246" y="254" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="301" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">dialectical</text>
+    <text x="301" y="286" text-anchor="middle" font-size="10" fill="#d1e1ed">opposing ideas</text>
+  </g>
+  <g class="quiz-blur">
+  <rect x="12" y="298" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="339" text-anchor="middle" font-size="10" fill="currentColor" class="quiz-blur">Acceptance and change can coexist.</text>
+</svg>

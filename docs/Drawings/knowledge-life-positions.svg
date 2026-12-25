@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 560 366 169" role="img" aria-label="Transactional Analysis Life Positions" font-family="system-ui,sans-serif"><g id="q3-panel-5" transform="translate(0 568)">
+    <rect x="5" y="0" width="350" height="153" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">LIFE POSITIONS · SELF AND OTHER</text>
+    <rect x="12" y="28" width="164" height="51" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <circle cx="36" cy="40" r="5" stroke="#8fd2ae" fill="none" stroke-width="1.6"/>
+    <path d="M 36 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#8fd2ae" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="152" cy="40" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 152 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="94" y="47" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m OK</text>
+    <text x="94" y="62" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re OK</text>
+    <rect x="184" y="28" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="208" cy="40" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 208 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="324" cy="40" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 324 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="266" y="47" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m not OK</text>
+    <text x="266" y="62" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re OK</text>
+    <rect x="12" y="84" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="36" cy="96" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 36 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="152" cy="96" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 152 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="94" y="103" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m OK</text>
+    <text x="94" y="118" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re not OK</text>
+    <rect x="184" y="84" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="208" cy="96" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 208 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="324" cy="96" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 324 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="266" y="103" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m not OK</text>
+    <text x="266" y="118" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re not OK</text>
+  </g></svg>

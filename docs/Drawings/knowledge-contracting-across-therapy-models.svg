@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 366 130" role="img" aria-label="Contracting Across Therapy Models" font-family="system-ui,sans-serif"><defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs><g id="q3-panel-1" transform="translate(0 5)">
+    <rect x="5" y="0" width="350" height="114" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="17" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">CONTRACTING · SHARED THERAPEUTIC PROCESS</text>
+    <rect x="14" y="26" width="158" height="25" rx="5" fill="none" stroke="#e5b786"/>
+    <rect x="188" y="26" width="158" height="25" rx="5" fill="none" stroke="#83b7e8"/>
+    <text x="93" y="42" text-anchor="middle" font-size="10" fill="#e5b786">Transactional analysis</text>
+    <text x="267" y="42" text-anchor="middle" font-size="10" fill="#83b7e8">Behaviour therapy</text>
+    <path d="M 93 51 L 160 67" fill="none" stroke="#b69ad7" marker-end="url(#a)"/>
+    <path d="M 267 51 L 200 67" fill="none" stroke="#b69ad7" marker-end="url(#a)"/>
+    <path d="M 164 60 h 32 v 14 h -32 z M 169 64 h 22 m -22 5 h 15" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="85" text-anchor="middle" font-size="11" fill="#b69ad7">Agree on goals, actions and responsibilities</text>
+    <text x="180" y="101" text-anchor="middle" font-size="9" fill="#e5eef8">Review progress together · a process, not an ego state</text>
+  </g></svg>

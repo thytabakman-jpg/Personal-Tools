@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 797 366 104" role="img" aria-label="Cultural Encapsulation" font-family="system-ui,sans-serif"><g transform="translate(0 -167)" id="q2-wrenn-1962-cultural-encapsulation">
+    <rect x="5" y="972" width="350" height="88" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="990" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">WRENN (1962) · CULTURAL ENCAPSULATION</text>
+    <circle cx="54" cy="1020" r="24" stroke="#ef9a9a" stroke-width="3" fill="none"/>
+    <g stroke="#ef9a9a" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <circle cx="54" cy="1007" r="5"/>
+      <path d="M54 1012v14m-8 -8h16m-8 8l-6 9m6 -9l6 9"/>
+    </g>
+    <g stroke="#83b7e8" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <circle cx="115" cy="1007" r="5"/>
+      <path d="M115 1012v14m-8 -8h16m-8 8l-6 9m6 -9l6 9"/>
+    </g>
+    <path d="M78 1020h17" stroke="#ef9a9a" stroke-dasharray="3 3"/>
+    <text x="230" y="1014" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Counsellor trapped in own worldview</text>
+    <text x="230" y="1031" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Overlooks the client's cultural context</text>
+  </g></svg>

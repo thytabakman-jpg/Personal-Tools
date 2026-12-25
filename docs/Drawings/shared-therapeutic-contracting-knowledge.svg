@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1737" font-family="system-ui,sans-serif">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <!-- q3-panel-1: CONTRACTING · SHARED THERAPEUTIC PROCESS --><g id="q3-contracting-across-therapy-models" data-component="Contracting across therapy models" transform="translate(0 5)">
+    <rect x="5" y="0" width="350" height="114" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="17" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">CONTRACTING · SHARED THERAPEUTIC PROCESS</text>
+    <rect x="14" y="26" width="158" height="25" rx="5" fill="none" stroke="#e5b786"/>
+    <rect x="188" y="26" width="158" height="25" rx="5" fill="none" stroke="#83b7e8"/>
+    <text x="93" y="42" text-anchor="middle" font-size="10" fill="#e5b786">Transactional analysis</text>
+    <text x="267" y="42" text-anchor="middle" font-size="10" fill="#83b7e8">Behaviour therapy</text>
+    <path d="M 93 51 L 160 67" fill="none" stroke="#b69ad7" marker-end="url(#a)"/>
+    <path d="M 267 51 L 200 67" fill="none" stroke="#b69ad7" marker-end="url(#a)"/>
+    <path d="M 164 60 h 32 v 14 h -32 z M 169 64 h 22 m -22 5 h 15" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="85" text-anchor="middle" font-size="11" fill="#b69ad7">Agree on goals, actions and responsibilities</text>
+    <text x="180" y="101" text-anchor="middle" font-size="9" fill="#e5eef8">Review progress together · a process, not an ego state</text>
+  </g>
+  <!-- q3-panel-2: BERNE · TRANSACTIONAL ANALYSIS · EGO STATES --><g id="q3-ego-states" data-component="Transactional analysis ego states" transform="translate(0 131)">
+    <rect x="5" y="0" width="350" height="175" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">BERNE · TRANSACTIONAL ANALYSIS · EGO STATES</text>
+    <circle cx="50" cy="44" r="17" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <text x="50" y="48" text-anchor="middle" font-size="13" fill="#e5b786" font-weight="700">P</text>
+    <text x="213" y="42" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Parent · internalised messages</text>
+    <text x="213" y="56" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">“You must follow the rules.”</text>
+    <g stroke="#e5b786" fill="none">
+      <path d="M 84 35 h 22 v 17 H 84 z M 95 35 v 17 m -8 -12 h 5 m 6 0 h 5 m -16 5 h 5 m 6 0 h 5"/>
+    </g>
+    <circle cx="50" cy="87" r="17" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="50" y="91" text-anchor="middle" font-size="13" fill="#83b7e8" font-weight="700">A</text>
+    <text x="213" y="85" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Adult · here-and-now processing</text>
+    <text x="213" y="99" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">“What are the facts?”</text>
+    <g stroke="#83b7e8" fill="none">
+      <circle cx="95" cy="85" r="9"/>
+      <path d="M 101 92 l 8 8 m -18 -15 h 8 m -4 -4 v 8"/>
+    </g>
+    <circle cx="50" cy="130" r="17" stroke="#b69ad7" fill="none" stroke-width="1.6"/>
+    <text x="50" y="134" text-anchor="middle" font-size="13" fill="#b69ad7" font-weight="700">C</text>
+    <text x="213" y="128" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Child · childhood experience</text>
+    <text x="213" y="142" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">“I feel scared.”</text>
+    <path d="M 95 126 c -12 -10 -17 6 0 15 c 17 -9 12 -25 0 -15 z" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="164" text-anchor="middle" font-size="9" fill="#b69ad7">Three ego states within one person, not three ages.</text>
+  </g>
+  <!-- q3-panel-3: TRANSACTIONS · COMMUNICATION PATHS --><g id="q3-transaction-types" data-component="Complementary, crossed, and ulterior transactions" transform="translate(0 318)">
+    <rect x="5" y="0" width="350" height="156" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">TRANSACTIONS · COMMUNICATION PATHS</text>
+    <text x="62" y="35" text-anchor="middle" font-size="10" fill="#8fd2ae" font-weight="700">Complementary</text>
+    <circle cx="37" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="87" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="37" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="87" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="37" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="87" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 45 73 L 79 73" stroke="#8fd2ae" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 79 79 L 45 79" stroke="#8fd2ae" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="62" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Expected reply</text>
+    <text x="180" y="35" text-anchor="middle" font-size="10" fill="#ef9a9a" font-weight="700">Crossed</text>
+    <circle cx="155" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="205" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="155" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="205" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="155" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="205" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 164 76 L 196 53" stroke="#ef9a9a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 196 76 L 164 99" stroke="#ef9a9a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="180" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Unexpected reply</text>
+    <text x="298" y="35" text-anchor="middle" font-size="10" fill="#b69ad7" font-weight="700">Ulterior</text>
+    <circle cx="273" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="323" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="273" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="323" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="273" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="323" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 282 76 L 314 76" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 314 82 L 282 82" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 282 99 L 314 53" stroke="#b69ad7" stroke-dasharray="3 3"/>
+    <text x="298" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Hidden message</text>
+  </g>
+  <!-- q3-panel-4: STROKES · INTERPERSONAL RECOGNITION --><g id="q3-strokes-interpersonal-recognition" data-component="Strokes and interpersonal recognition" transform="translate(0 486)">
+    <rect x="5" y="0" width="350" height="70" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">STROKES · INTERPERSONAL RECOGNITION</text>
+    <circle cx="35" cy="34" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 35 39 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="75" cy="34" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 75 39 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <path d="M 45 42 L 65 42" stroke="#8fd2ae" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="224" y="43" text-anchor="middle" font-size="10" fill="#e5eef8">A unit of recognition from another person</text>
+    <text x="224" y="57" text-anchor="middle" font-size="9" fill="#8fd2ae">Example: a greeting or acknowledgement</text>
+  </g>
+  <!-- q3-panel-5: LIFE POSITIONS · SELF AND OTHER --><g id="q3-life-positions" data-component="Transactional analysis life positions" transform="translate(0 568)">
+    <rect x="5" y="0" width="350" height="153" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">LIFE POSITIONS · SELF AND OTHER</text>
+    <rect x="12" y="28" width="164" height="51" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <circle cx="36" cy="40" r="5" stroke="#8fd2ae" fill="none" stroke-width="1.6"/>
+    <path d="M 36 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#8fd2ae" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="152" cy="40" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 152 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="94" y="47" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m OK</text>
+    <text x="94" y="62" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re OK</text>
+    <rect x="184" y="28" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="208" cy="40" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 208 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="324" cy="40" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 324 45 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="266" y="47" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m not OK</text>
+    <text x="266" y="62" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re OK</text>
+    <rect x="12" y="84" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="36" cy="96" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 36 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="152" cy="96" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 152 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="94" y="103" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m OK</text>
+    <text x="94" y="118" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re not OK</text>
+    <rect x="184" y="84" width="164" height="51" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="208" cy="96" r="5" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <path d="M 208 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#e5b786" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <circle cx="324" cy="96" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <path d="M 324 101 v 13 m -8 -7 h 16 m -8 7 l -6 8 m 6 -8 l 6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <text x="266" y="103" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">I’m not OK</text>
+    <text x="266" y="118" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">You’re not OK</text>
+  </g>
+  <!-- q3-panel-6: GAMES AND LIFE SCRIPTS --><g id="q3-games-and-life-scripts" data-component="Games and life scripts" transform="translate(0 733)">
+    <rect x="5" y="0" width="350" height="86" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">GAMES AND LIFE SCRIPTS</text>
+    <g id="q3-games" data-component="Transactional games"><g stroke="#e5b786" fill="none" stroke-width="1.5">
+      <circle cx="35" cy="33" r="5"/>
+      <path d="M 35 38 v 12 m -7 -6 h 14 m -7 6 l -6 7 m 6 -7 l 6 7"/>
+    </g>
+    <g stroke="#83b7e8" fill="none" stroke-width="1.5">
+      <circle cx="91" cy="33" r="5"/>
+      <path d="M 91 38 v 12 m -7 -6 h 14 m -7 6 l -6 7 m 6 -7 l 6 7"/>
+    </g>
+    <path d="M 46 37 L 78 37" stroke="#e5b786" fill="none" marker-end="url(#a)"/>
+    <path d="M 78 46 L 46 46" stroke="#83b7e8" fill="none" marker-end="url(#a)"/>
+    <text x="220" y="46" text-anchor="middle" font-size="10" fill="#e5eef8">Games · repeated hidden exchanges</text></g>
+    <g id="q3-scripts" data-component="Life scripts"><path d="M 28 73 h 70" stroke="#83b7e8" marker-end="url(#a)"/>
+    <circle cx="35" cy="73" r="3" fill="#83b7e8"/>
+    <circle cx="59" cy="73" r="4" fill="#83b7e8"/>
+    <circle cx="83" cy="73" r="5" fill="#83b7e8"/>
+    <text x="220" y="76" text-anchor="middle" font-size="10" fill="#e5eef8">Scripts · early life patterns</text></g>
+  </g>
+  <!-- q3-panel-7: BEHAVIOUR THERAPY · LEARNING MECHANISMS --><g id="q3-behaviour-learning-mechanisms" data-component="Behaviour therapy learning mechanisms" transform="translate(0 831)">
+    <rect x="5" y="0" width="350" height="235" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">BEHAVIOUR THERAPY · LEARNING MECHANISMS</text>
+    <g id="q3-classical-conditioning" data-component="Pavlov classical conditioning"><rect x="12" y="27" width="336" height="64" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <text x="180" y="41" text-anchor="middle" font-size="11" fill="#e5b786">Pavlov · Classical conditioning</text>
+    <path d="M 42 61 h 15 l -3 -4 v -5 a 5 5 0 0 0 -10 0 v 5 z M 65 58 q 10 12 20 0 z" fill="none" stroke="#e5b786"/>
+    <text x="63" y="74" text-anchor="middle" font-size="8" fill="#e5eef8">Bell + food</text>
+    <path d="M 94 58 L 145 58" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <text x="180" y="62" text-anchor="middle" font-size="10" fill="#e5eef8">Association</text>
+    <path d="M 215 58 L 264 58" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <path d="M 275 61 h 15 l -3 -4 v -5 a 5 5 0 0 0 -10 0 v 5 z M 305 51 q -9 13 0 13 q 9 0 0 -13" fill="none" stroke="#e5b786"/>
+    <text x="296" y="74" text-anchor="middle" font-size="8" fill="#e5eef8">Bell → saliva</text>
+    <text x="180" y="86" text-anchor="middle" font-size="9" fill="#e5eef8">Learn an association between stimuli</text></g>
+    <g id="q3-operant-conditioning" data-component="Skinner operant conditioning"><rect x="12" y="96" width="336" height="64" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <text x="180" y="110" text-anchor="middle" font-size="11" fill="#83b7e8">Skinner · Operant conditioning</text>
+    <path d="M 42 128 h 24 l 12 -9 m -12 9 v 6" stroke="#83b7e8" fill="none"/>
+    <text x="65" y="140" text-anchor="middle" font-size="8" fill="#e5eef8">Lever press</text>
+    <path d="M 98 127 L 145 127" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <circle cx="180" cy="124" r="5" fill="#8fd2ae"/>
+    <text x="180" y="140" text-anchor="middle" font-size="8" fill="#e5eef8">Food</text>
+    <path d="M 205 127 L 245 127" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <path d="M 278 131 v -5 h 7 v 5 m 4 0 v -10 h 7 v 10 m 4 0 v -15 h 7 v 15" fill="none" stroke="#83b7e8"/>
+    <text x="294" y="140" text-anchor="middle" font-size="8" fill="#e5eef8">More presses</text>
+    <text x="180" y="154" text-anchor="middle" font-size="9" fill="#e5eef8">Consequences change future behaviour</text></g>
+    <g id="q3-observational-learning" data-component="Bandura observational learning"><rect x="12" y="165" width="336" height="62" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="179" text-anchor="middle" font-size="11" fill="#b69ad7">Bandura · Observational learning</text>
+    <g stroke="#b69ad7" fill="none" stroke-width="1.7">
+      <circle cx="65" cy="190" r="5"/>
+      <path d="M 65 195 v 15 m -9 -8 h 18 m -9 8 l -7 10 m 7 -10 l 7 10"/>
+    </g>
+    <path d="M 82 204 L 151 204" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <text x="180" y="198" text-anchor="middle" font-size="10" fill="#e5eef8">Observe</text>
+    <text x="180" y="211" text-anchor="middle" font-size="10" fill="#e5eef8">Learn</text>
+    <path d="M 209 204 L 277 204" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <g stroke="#83b7e8" fill="none" stroke-width="1.7">
+      <circle cx="294" cy="190" r="5"/>
+      <path d="M 294 195 v 15 m -9 -8 h 18 m -9 8 l -7 10 m 7 -10 l 7 10"/>
+    </g></g>
+  </g>
+  <!-- q3-panel-8: OPERANT CONDITIONING · CONSEQUENCE MATRIX --><g id="q3-operant-conditioning-consequences" data-component="Operant conditioning consequence matrix" transform="translate(0 1078)">
+    <rect x="5" y="0" width="350" height="220" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">OPERANT CONDITIONING · CONSEQUENCE MATRIX</text>
+    <text x="95" y="38" text-anchor="middle" font-size="10" fill="#e5eef8">+ Add stimulus</text>
+    <text x="265" y="38" text-anchor="middle" font-size="10" fill="#e5eef8">− Remove stimulus</text>
+    <rect x="12" y="48" width="166" height="60" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <text x="95" y="63" text-anchor="middle" font-size="10" fill="#8fd2ae">Positive reinforcement</text>
+    <text x="95" y="80" text-anchor="middle" font-size="9" fill="#e5eef8">Praise after practice</text>
+    <text x="95" y="96" text-anchor="middle" font-size="10" fill="#8fd2ae">↑ Behaviour increases</text>
+    <rect x="182" y="48" width="166" height="60" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <text x="265" y="63" text-anchor="middle" font-size="10" fill="#8fd2ae">Negative reinforcement</text>
+    <text x="265" y="80" text-anchor="middle" font-size="9" fill="#e5eef8">Alarm stops after buckling</text>
+    <text x="265" y="96" text-anchor="middle" font-size="10" fill="#8fd2ae">↑ Behaviour increases</text>
+    <rect x="12" y="116" width="166" height="60" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <text x="95" y="131" text-anchor="middle" font-size="10" fill="#ef9a9a">Positive punishment</text>
+    <text x="95" y="148" text-anchor="middle" font-size="9" fill="#e5eef8">Extra chore after rule breach</text>
+    <text x="95" y="164" text-anchor="middle" font-size="10" fill="#ef9a9a">↓ Behaviour decreases</text>
+    <rect x="182" y="116" width="166" height="60" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <text x="265" y="131" text-anchor="middle" font-size="10" fill="#ef9a9a">Negative punishment</text>
+    <text x="265" y="148" text-anchor="middle" font-size="9" fill="#e5eef8">Lose game access</text>
+    <text x="265" y="164" text-anchor="middle" font-size="10" fill="#ef9a9a">↓ Behaviour decreases</text>
+    <text x="180" y="194" text-anchor="middle" font-size="10" fill="#e5eef8">Extinction: discontinue maintaining reinforcement</text>
+    <text x="180" y="209" text-anchor="middle" font-size="9" fill="#e5eef8">Previously reinforced behaviour declines</text>
+  </g>
+  <!-- q3-panel-9: BEHAVIOUR MODIFICATION · SHAPING AND SCHEDULES --><g id="q3-shaping-and-reinforcement-schedules" data-component="Shaping and reinforcement schedules" transform="translate(0 1310)">
+    <rect x="5" y="0" width="350" height="200" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">BEHAVIOUR MODIFICATION · SHAPING AND SCHEDULES</text>
+    <g id="q3-shaping" data-component="Shaping successive approximations"><text x="180" y="39" text-anchor="middle" font-size="10" fill="#e5b786">Shaping · reinforce successive approximations</text>
+    <rect x="40" y="87" width="80" height="12" rx="3" fill="#e5b786" fill-opacity=".35" stroke="#e5b786"/>
+    <text x="80" y="113" text-anchor="middle" font-size="9" fill="#e5eef8">Say hello</text>
+    <rect x="140" y="75" width="80" height="24" rx="3" fill="#e5b786" fill-opacity=".35" stroke="#e5b786"/>
+    <text x="180" y="113" text-anchor="middle" font-size="9" fill="#e5eef8">Ask a question</text>
+    <rect x="240" y="63" width="80" height="36" rx="3" fill="#e5b786" fill-opacity=".35" stroke="#e5b786"/>
+    <text x="280" y="113" text-anchor="middle" font-size="9" fill="#e5eef8">Start conversation</text></g>
+    <g id="q3-reinforcement-schedules" data-component="Continuous and intermittent reinforcement schedules"><text x="180" y="135" text-anchor="middle" font-size="11" fill="#83b7e8">Reinforcement schedules</text>
+    <text x="75" y="155" text-anchor="middle" font-size="10" fill="#e5eef8">Continuous</text>
+    <text x="75" y="182" text-anchor="middle" font-size="10" fill="#e5eef8">Intermittent</text>
+    <circle cx="150" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="182" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="214" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="246" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="278" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="310" cy="151" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="150" cy="178" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="182" cy="178" r="6" stroke="#83b7e8" fill="none"/>
+    <circle cx="214" cy="178" r="6" stroke="#83b7e8" fill="none"/>
+    <circle cx="246" cy="178" r="6" stroke="#83b7e8" fill="#83b7e8"/>
+    <circle cx="278" cy="178" r="6" stroke="#83b7e8" fill="none"/>
+    <circle cx="310" cy="178" r="6" stroke="#83b7e8" fill="none"/></g>
+  </g>
+  <!-- q3-panel-10: RELATED COUNSELLING TECHNIQUES --><g id="q3-related-counselling-techniques" data-component="Related counselling techniques" transform="translate(0 1522)">
+    <rect x="5" y="0" width="350" height="210" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">RELATED COUNSELLING TECHNIQUES</text>
+    <g id="q3-empty-chair-technique" data-component="Empty-chair technique"><rect x="12" y="28" width="336" height="53" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <g stroke="#e5b786" fill="none" stroke-width="2">
+      <path d="M 32 43 v 20 h 22 V 43 M 32 55 h 22 M 32 63 v 10 m 22 -10 v 10 M 70 43 v 20 h 22 V 43 M 70 55 h 22 M 70 63 v 10 m 22 -10 v 10"/>
+    </g>
+    <text x="220" y="47" text-anchor="middle" font-size="11" fill="#e5b786">Empty chair · Gestalt</text>
+    <text x="220" y="65" text-anchor="middle" font-size="10" fill="#e5eef8">Speak to an imagined other</text>
+    <circle cx="43" cy="40" r="5" stroke="#e5b786" fill="none"/>
+    <path d="M 50 40 L 68 40" stroke="#e5b786" fill="none" marker-end="url(#a)"/></g>
+    <g id="q3-ego-state-analysis" data-component="Ego-state analysis"><rect x="12" y="87" width="336" height="53" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <circle cx="62" cy="98" r="7" stroke="#83b7e8" fill="none"/>
+    <text x="62" y="101" text-anchor="middle" font-size="8" fill="#83b7e8">P</text>
+    <circle cx="62" cy="113" r="7" stroke="#83b7e8" fill="none"/>
+    <text x="62" y="116" text-anchor="middle" font-size="8" fill="#83b7e8">A</text>
+    <circle cx="62" cy="128" r="7" stroke="#83b7e8" fill="none"/>
+    <text x="62" y="131" text-anchor="middle" font-size="8" fill="#83b7e8">C</text>
+    <text x="220" y="106" text-anchor="middle" font-size="11" fill="#83b7e8">Ego-state analysis · TA</text>
+    <text x="220" y="124" text-anchor="middle" font-size="10" fill="#e5eef8">Identify Parent, Adult and Child</text></g>
+    <g id="q3-assertiveness-training" data-component="Assertiveness training"><rect x="12" y="146" width="336" height="53" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <g stroke="#8fd2ae" fill="none" stroke-width="1.7">
+      <circle cx="36" cy="160" r="5"/>
+      <path d="M 36 165 v 15 m -9 -8 h 18 m -9 8 l -7 10 m 7 -10 l 7 10"/>
+    </g>
+    <g stroke="#8fd2ae" fill="none" stroke-width="1.7">
+      <circle cx="90" cy="160" r="5"/>
+      <path d="M 90 165 v 15 m -9 -8 h 18 m -9 8 l -7 10 m 7 -10 l 7 10"/>
+    </g>
+    <path d="M 48 175 L 78 175" stroke="#91a9bd" fill="none" marker-end="url(#a)"/>
+    <text x="220" y="165" text-anchor="middle" font-size="11" fill="#8fd2ae">Assertiveness training</text>
+    <text x="220" y="183" text-anchor="middle" font-size="10" fill="#e5eef8">Rehearse direct, respectful expression</text>
+    <path d="M 48 151 h 30 v 11 H 64 l -5 4 v -4 H 48 z" fill="none" stroke="#8fd2ae"/>
+    <text x="63" y="159" text-anchor="middle" font-size="7" fill="#8fd2ae">I need</text></g>
+  </g>
+</svg>

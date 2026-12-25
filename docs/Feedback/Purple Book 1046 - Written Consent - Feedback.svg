@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1-feedback-d-title q1-feedback-d-desc" font-family="system-ui,sans-serif">
+  <title id="q1-feedback-d-title">Written Consent</title>
+  <desc id="q1-feedback-d-desc">Simultaneous professional roles. Consent does not eliminate role conflict.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+    <g text-anchor="middle" font-size="10" id="q1-art-d">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Written Consent</text>
+        <text x="88" y="42" fill="#83b7e8">Simultaneous professional roles</text>
+        <circle cx="68" cy="91" r="32" fill="#527fa8" fill-opacity=".55" stroke="#83b7e8"/><circle cx="108" cy="91" r="32" fill="#774987" fill-opacity=".55" stroke="#c0a0e6"/><text x="55" y="94" text-anchor="middle" font-size="7" fill="#eef5ff">Supervisor</text><text x="121" y="94" text-anchor="middle" font-size="7" fill="#faebff">Therapist</text><text x="88" y="94" text-anchor="middle" font-size="7.5" fill="#fff">Dual</text><rect x="42" y="132" width="92" height="18" rx="5" fill="#57426d" stroke="#c0a0e6"/><text x="88" y="144" text-anchor="middle" font-size="8.5" fill="#e7d5ff">Signed agreement</text>
+        <text x="88" y="186" fill="#cce5ff">Consent does not eliminate</text>
+        <text x="88" y="199" fill="#cce5ff">role conflict</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

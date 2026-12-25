@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 2323" font-family="system-ui,sans-serif">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="5" y="5" width="350" height="237" rx="8" fill="none" stroke="#b69ad7"/>
+  <rect x="5" y="246" width="350" height="218" rx="8" fill="none" stroke="#b69ad7"/>
+  <text x="195" y="20" text-anchor="middle" font-size="13" fill="#e5eef8">Demandingness →</text>
+  <text x="117" y="42" text-anchor="middle" font-size="12" fill="#e5eef8">Low</text>
+  <text x="272" y="42" text-anchor="middle" font-size="12" fill="#e5eef8">High</text>
+  <text x="17" y="157" transform="rotate(-90 17 157)" text-anchor="middle" font-size="12" fill="#e5eef8">Responsiveness →</text>
+  <text x="42" y="89" text-anchor="middle" font-size="10" fill="#e5eef8">High</text>
+  <text x="42" y="190" text-anchor="middle" font-size="10" fill="#e5eef8">Low</text>
+  <rect x="62" y="55" width="137" height="85" rx="8" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+  <text x="130.5" y="85.5" text-anchor="middle" font-size="12" fill="#83b7e8" font-weight="700">Permissive</text>
+  <text x="130.5" y="101.5" text-anchor="middle" font-size="12" fill="#e5eef8">Few demands</text>
+  <text x="130.5" y="117.5" text-anchor="middle" font-size="12" fill="#e5eef8">High response</text>
+  <rect x="205" y="55" width="143" height="85" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+  <text x="276.5" y="85.5" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">Authoritative</text>
+  <text x="276.5" y="101.5" text-anchor="middle" font-size="12" fill="#e5eef8">Rules with</text>
+  <text x="276.5" y="117.5" text-anchor="middle" font-size="12" fill="#e5eef8">responsiveness</text>
+  <rect x="62" y="148" width="137" height="85" rx="8" fill="#142338" stroke="#7892b0" stroke-width="1"/>
+  <text x="130.5" y="178.5" text-anchor="middle" font-size="12" fill="#7892b0" font-weight="700">Uninvolved</text>
+  <text x="130.5" y="194.5" text-anchor="middle" font-size="12" fill="#e5eef8">Few demands</text>
+  <text x="130.5" y="210.5" text-anchor="middle" font-size="12" fill="#e5eef8">Low response</text>
+  <rect x="205" y="148" width="143" height="85" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="276.5" y="178.5" text-anchor="middle" font-size="12" fill="#78d8b8" font-weight="700">Authoritarian</text>
+  <text x="276.5" y="194.5" text-anchor="middle" font-size="12" fill="#e5eef8">Rules without</text>
+  <text x="276.5" y="210.5" text-anchor="middle" font-size="12" fill="#e5eef8">give-and-take</text>
+  <text x="180" y="260" text-anchor="middle" font-size="14" fill="#b69ad7" font-weight="700">Apply the dimensions to the case</text>
+  <rect x="45" y="275" width="270" height="45" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+  <text x="180" y="301.5" text-anchor="middle" font-size="12" fill="#e5eef8">Mother imposes a firm rule</text>
+  <path d="M180 320L180 340" stroke="#91a9bd" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="45" y="342" width="270" height="45" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+  <text x="180" y="368.5" text-anchor="middle" font-size="12" fill="#e5eef8">Mother refuses explanation / dialogue</text>
+  <path d="M180 387L180 405" stroke="#91a9bd" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="80" y="407" width="200" height="45" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="2"/>
+  <text x="180" y="433.5" text-anchor="middle" font-size="12" fill="#78d8b8" font-weight="700">Authoritarian</text>
+  <rect x="5" y="477" width="350" height="203" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="495" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">PARENTING STYLES · DIFFERENT RESPONSES</text>
+  <rect x="12" y="505" width="164" height="75" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+  <text x="94" y="520" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Authoritative</text>
+  <circle cx="55" cy="531" r="5" stroke="#b69ad7" fill="none" stroke-width="1.6"/>
+  <path d="M55 536v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#b69ad7" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <circle cx="132" cy="537" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M132 542v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M67 542L120 542" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M120 549L67 549" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="94" y="572" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">“Let’s discuss why.”</text>
+  <rect x="184" y="505" width="164" height="75" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+  <text x="266" y="520" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Authoritarian</text>
+  <circle cx="227" cy="531" r="5" stroke="#78d8b8" fill="none" stroke-width="1.6"/>
+  <path d="M227 536v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#78d8b8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <circle cx="304" cy="537" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M304 542v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M239 542L292 542" stroke="#78d8b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="266" y="572" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">“Because I said so.”</text>
+  <rect x="12" y="586" width="164" height="75" rx="8" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+  <text x="94" y="601" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Permissive</text>
+  <circle cx="55" cy="612" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M55 617v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <circle cx="132" cy="618" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M132 623v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M67 623L120 623" stroke="#83b7e8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="94" y="653" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">“Do whatever you want.”</text>
+  <rect x="184" y="586" width="164" height="75" rx="8" fill="#142338" stroke="#7892b0" stroke-width="1"/>
+  <text x="266" y="601" text-anchor="middle" font-size="11" fill="#7892b0" font-weight="700">Uninvolved</text>
+  <circle cx="227" cy="612" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M227 617v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <circle cx="304" cy="618" r="5" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+  <path d="M304 623v13m-8 -7h16m-8 7l-6 8m6 -8l6 8" stroke="#83b7e8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <text x="266" y="653" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">No guidance or response.</text>
+  <rect x="5" y="692" width="350" height="122" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="710" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">TWO DIMENSIONS · NOT ONE</text>
+  <text x="180" y="726" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="400">Demandingness · expectations and limits</text>
+  <path d="M35 742H325" stroke="#e5b786" stroke-width="3"/>
+  <circle cx="275" cy="742" r="6" fill="#e5b786"/>
+  <text x="180" y="767" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="400">Responsiveness · warmth and dialogue</text>
+  <path d="M35 783H325" stroke="#83b7e8" stroke-width="3"/>
+  <circle cx="275" cy="783" r="6" fill="#83b7e8"/>
+  <text x="180" y="803" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">High structure can coexist with high warmth.</text>
+  <rect x="5" y="826" width="350" height="104" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+  <text x="180" y="844" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">DEVELOPMENTAL CONNECTIONS</text>
+  <rect x="12" y="852" width="336" height="38" rx="8" fill="#30263f" stroke="#b69ad7"/>
+  <text x="180" y="868" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Authoritative</text>
+  <text x="180" y="884" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Structure + warmth → supports self-regulation</text>
+  <text x="180" y="913" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Outcomes vary with culture and temperament.</text>
+  <!-- q5-parenting-discipline-and-control: PARENTING · DISCIPLINE AND CONTROL -->
+  <g transform="translate(0 938) scale(1)" id="q5-parenting-discipline-and-control">
+    <rect x="5" y="12" width="350" height="179" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="30" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">PARENTING · DISCIPLINE AND CONTROL</text>
+    <rect x="12" y="39" width="336" height="43" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="33" cy="60" r="9" stroke="#e5b786" fill="none"/>
+    <text x="33" y="64" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">1</text>
+    <text x="190" y="54" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Behavioural control</text>
+    <text x="190" y="70" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Rules, monitoring and limits</text>
+    <rect x="12" y="88" width="336" height="43" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <circle cx="33" cy="109" r="9" stroke="#83b7e8" fill="none"/>
+    <text x="33" y="113" text-anchor="middle" font-size="10" fill="#83b7e8" font-weight="700">2</text>
+    <text x="190" y="103" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Psychological control</text>
+    <text x="190" y="119" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Guilt, shame or love withdrawal</text>
+    <rect x="12" y="137" width="336" height="43" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <circle cx="33" cy="158" r="9" stroke="#8fd2ae" fill="none"/>
+    <text x="33" y="162" text-anchor="middle" font-size="10" fill="#8fd2ae" font-weight="700">3</text>
+    <text x="190" y="152" text-anchor="middle" font-size="11" fill="#8fd2ae" font-weight="700">Inductive discipline</text>
+    <text x="190" y="168" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Explain effects of behaviour</text>
+    <rect x="5" y="203" width="350" height="130" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="221" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">RELATED DEVELOPMENTAL CONCEPTS</text>
+    <rect x="12" y="230" width="336" height="43" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="33" cy="251" r="9" stroke="#e5b786" fill="none"/>
+    <text x="33" y="255" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">1</text>
+    <text x="190" y="245" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Attachment</text>
+    <text x="190" y="261" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Child–caregiver security relationship</text>
+    <rect x="12" y="279" width="336" height="43" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <circle cx="33" cy="300" r="9" stroke="#83b7e8" fill="none"/>
+    <text x="33" y="304" text-anchor="middle" font-size="10" fill="#83b7e8" font-weight="700">2</text>
+    <text x="190" y="294" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Temperament</text>
+    <text x="190" y="310" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Individual patterns of emotional reactivity</text>
+  </g>
+  <!-- q5-from-external-to-internal-regulation: FROM EXTERNAL TO INTERNAL REGULATION -->
+  <g transform="translate(0 1283)" id="q5-from-external-to-internal-regulation">
+    <rect x="5" y="5" width="350" height="150" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FROM EXTERNAL TO INTERNAL REGULATION</text>
+    <rect x="13" y="40" width="100" height="73" rx="8" fill="#30263f" stroke="#b69ad7"/>
+    <text x="63" y="57" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Parent</text>
+    <text x="63" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Sets limits</text>
+    <text x="63" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">Explains why</text>
+    <rect x="130" y="40" width="100" height="73" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="180" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Practice</text>
+    <text x="180" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Child rehearses</text>
+    <text x="180" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">choices</text>
+    <rect x="247" y="40" width="100" height="73" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="297" y="57" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Child</text>
+    <text x="297" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Internalises</text>
+    <text x="297" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">self-control</text>
+    <path d="M113 76L129 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M230 76L246 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="180" y="138" text-anchor="middle" font-size="10" fill="#e5eef8">Supportive structure can help build autonomy.</text>
+  </g>
+  <!-- q5-same-misbehaviour-three-responses: SAME MISBEHAVIOUR · THREE RESPONSES -->
+  <g transform="translate(0 1443)" id="q5-same-misbehaviour-three-responses">
+    <rect x="5" y="5" width="350" height="200" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">SAME MISBEHAVIOUR · THREE RESPONSES</text>
+    <text x="180" y="43" text-anchor="middle" font-size="10" fill="#e5eef8">Example: a child hits a sibling.</text>
+    <rect x="13" y="55" width="334" height="42" rx="8" fill="#392e23" stroke="#e5b786"/>
+    <text x="180" y="72" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Behavioural control</text>
+    <text x="180" y="89" text-anchor="middle" font-size="9.5" fill="#e5eef8">Stop hitting. Hands stay to yourself.</text>
+    <rect x="13" y="104" width="334" height="42" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="180" y="121" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Psychological control</text>
+    <text x="180" y="138" text-anchor="middle" font-size="9.5" fill="#e5eef8">You make me ashamed to be your parent.</text>
+    <rect x="13" y="153" width="334" height="42" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="170" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Inductive discipline</text>
+    <text x="180" y="187" text-anchor="middle" font-size="9.5" fill="#e5eef8">Look how hurt your sibling feels. How can you repair it?</text>
+  </g>
+  <!-- q5-attachment-and-temperament: ATTACHMENT AND TEMPERAMENT -->
+  <g transform="translate(0 1653)" id="q5-attachment-and-temperament">
+    <rect x="5" y="5" width="350" height="174" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">ATTACHMENT AND TEMPERAMENT</text>
+    <rect x="13" y="40" width="162" height="100" rx="8" fill="#392e23" stroke="#e5b786"/>
+    <text x="94" y="57" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Attachment</text>
+    <text x="94" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Caregiver as secure base</text>
+    <text x="94" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">Explore → return</text>
+    <rect x="185" y="40" width="162" height="100" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="266" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Temperament</text>
+    <text x="266" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Individual reactivity</text>
+    <text x="266" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">Same event, different response</text>
+    <circle cx="45" cy="111" r="9" fill="none" stroke="#e5b786"/>
+    <circle cx="143" cy="111" r="5" fill="#e5b786"/>
+    <path d="M55 106Q94 78 136 106M136 117Q94 139 55 117" stroke="#e5b786" fill="none" marker-end="url(#a)"/>
+    <path d="M199 125L214 122L228 110L242 122L256 125M270 125L282 120L295 91L308 120L333 125" fill="none" stroke="#83b7e8" stroke-width="1.6"/>
+    <text x="180" y="162" text-anchor="middle" font-size="10" fill="#e5eef8">Relationship security ≠ individual reactivity.</text>
+  </g>
+  <!-- q5-two-independent-dimensions: TWO INDEPENDENT DIMENSIONS -->
+  <g transform="translate(0 1837)" id="q5-two-independent-dimensions">
+    <rect x="5" y="5" width="350" height="168" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">TWO INDEPENDENT DIMENSIONS</text>
+    <rect x="12" y="37" width="164" height="59" rx="6" stroke="#78d8b8" fill="none"/>
+    <text x="94" y="50" text-anchor="middle" fill="#78d8b8" font-size="10">Authoritarian</text>
+    <text x="39" y="67" text-anchor="middle" fill="#e5b786" font-size="8">Limits</text>
+    <text x="39" y="83" text-anchor="middle" fill="#83b7e8" font-size="8">Warmth</text>
+    <rect x="64" y="59" width="96" height="9" rx="3" fill="none" stroke="#e5b786"/>
+    <rect x="64" y="59" width="88" height="9" rx="3" fill="#e5b786"/>
+    <rect x="64" y="75" width="96" height="9" rx="3" fill="none" stroke="#83b7e8"/>
+    <rect x="64" y="75" width="15" height="9" rx="3" fill="#83b7e8"/>
+    <rect x="184" y="37" width="164" height="59" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="266" y="50" text-anchor="middle" fill="#b69ad7" font-size="10">Authoritative</text>
+    <text x="211" y="67" text-anchor="middle" fill="#e5b786" font-size="8">Limits</text>
+    <text x="211" y="83" text-anchor="middle" fill="#83b7e8" font-size="8">Warmth</text>
+    <rect x="236" y="59" width="96" height="9" rx="3" fill="none" stroke="#e5b786"/>
+    <rect x="236" y="59" width="88" height="9" rx="3" fill="#e5b786"/>
+    <rect x="236" y="75" width="96" height="9" rx="3" fill="none" stroke="#83b7e8"/>
+    <rect x="236" y="75" width="88" height="9" rx="3" fill="#83b7e8"/>
+    <rect x="12" y="102" width="164" height="59" rx="6" stroke="#7892b0" fill="none"/>
+    <text x="94" y="115" text-anchor="middle" fill="#7892b0" font-size="10">Uninvolved</text>
+    <text x="39" y="132" text-anchor="middle" fill="#e5b786" font-size="8">Limits</text>
+    <text x="39" y="148" text-anchor="middle" fill="#83b7e8" font-size="8">Warmth</text>
+    <rect x="64" y="124" width="96" height="9" rx="3" fill="none" stroke="#e5b786"/>
+    <rect x="64" y="124" width="15" height="9" rx="3" fill="#e5b786"/>
+    <rect x="64" y="140" width="96" height="9" rx="3" fill="none" stroke="#83b7e8"/>
+    <rect x="64" y="140" width="15" height="9" rx="3" fill="#83b7e8"/>
+    <rect x="184" y="102" width="164" height="59" rx="6" stroke="#83b7e8" fill="none"/>
+    <text x="266" y="115" text-anchor="middle" fill="#83b7e8" font-size="10">Permissive</text>
+    <text x="211" y="132" text-anchor="middle" fill="#e5b786" font-size="8">Limits</text>
+    <text x="211" y="148" text-anchor="middle" fill="#83b7e8" font-size="8">Warmth</text>
+    <rect x="236" y="124" width="96" height="9" rx="3" fill="none" stroke="#e5b786"/>
+    <rect x="236" y="124" width="15" height="9" rx="3" fill="#e5b786"/>
+    <rect x="236" y="140" width="96" height="9" rx="3" fill="none" stroke="#83b7e8"/>
+    <rect x="236" y="140" width="88" height="9" rx="3" fill="#83b7e8"/>
+  </g>
+  <!-- q5-discipline-what-is-being-influenced: DISCIPLINE · WHAT IS BEING INFLUENCED? -->
+  <g transform="translate(0 2015)" id="q5-discipline-what-is-being-influenced">
+    <rect x="5" y="5" width="350" height="148" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">DISCIPLINE · WHAT IS BEING INFLUENCED?</text>
+    <circle cx="55" cy="55" r="6" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+    <path d="M55 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#e5b786" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="180" cy="55" r="6" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M180 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#83b7e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="305" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M305 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M30 92L80 92" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <path d="M30 85L30 99" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <path d="M80 85L80 99" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <circle cx="180" cy="94" r="15" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <text x="180" y="98" text-anchor="middle" fill="#83b7e8" font-size="15">!</text>
+    <circle cx="290" cy="97" r="7" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <circle cx="320" cy="97" r="7" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M298 97L312 97" stroke="#78d8b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="55" y="126" text-anchor="middle" fill="#e5b786" font-size="10">Behaviour</text>
+    <text x="180" y="126" text-anchor="middle" fill="#83b7e8" font-size="10">Inner feelings</text>
+    <text x="305" y="126" text-anchor="middle" fill="#78d8b8" font-size="10">Consequences</text>
+    <text x="55" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Set a limit</text>
+    <text x="180" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Apply pressure</text>
+    <text x="305" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Build empathy</text>
+  </g>
+  <!-- q5-co-regulation-self-regulation: CO-REGULATION → SELF-REGULATION -->
+  <g transform="translate(0 2173)" id="q5-co-regulation-self-regulation">
+    <rect x="5" y="5" width="350" height="140" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">CO-REGULATION → SELF-REGULATION</text>
+    <circle cx="40" cy="55" r="6" stroke="#b69ad7" fill="none" stroke-width="1.5"/>
+    <path d="M40 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#b69ad7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="85" cy="65" r="6" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M85 71v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#83b7e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M48 67L77 72" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <circle cx="160" cy="65" r="6" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M160 71v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#83b7e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M145 105q15 -20 30 0" stroke="#78d8b8" fill="none"/>
+    <circle cx="285" cy="65" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M285 71v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="285" cy="105" r="10" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M280 105l4 4 7 -8" stroke="#78d8b8" fill="none"/>
+    <path d="M104 80L137 80" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M183 80L260 80" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="62" y="130" text-anchor="middle" fill="#b69ad7" font-size="10">Guidance</text>
+    <text x="160" y="130" text-anchor="middle" fill="#83b7e8" font-size="10">Practice</text>
+    <text x="285" y="130" text-anchor="middle" fill="#78d8b8" font-size="10">Independent use</text>
+  </g>
+</svg>

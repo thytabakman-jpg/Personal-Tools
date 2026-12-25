@@ -1,0 +1,117 @@
+<svg id="svg-q2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" role="img" aria-labelledby="title-q2 desc-q2" font-family="system-ui,sans-serif">
+  <title id="title-q2">Q2 Emic vs. Etic</title>
+  <desc id="desc-q2">Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness.</desc>
+  <defs>
+    <marker id="arr-q2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#C9A0E6"/>
+    </marker>
+  </defs>
+  <g id="aa-q2-culture-specific-meaning" data-component="Culture-specific meaning and research lenses"><rect x="0" y="0" width="360" height="760" rx="14" fill="#0f1c2e"/>
+  <rect x="35" y="10" width="290" height="36" rx="11" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+  <text x="180" y="33" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#eef5ff">EMIC VS. ETIC</text>
+  <path d="M180 46 V63" stroke="#83b7e8" stroke-width="1.5"/>
+  <rect x="60" y="63" width="240" height="44" rx="9" fill="#36253b" stroke="#c792ea" stroke-width="1.2"/>
+  <!-- q2-culture-specific-meaning: Culture-specific meaning -->
+  <g text-anchor="middle" id="q2-culture-specific-meaning">
+    <text x="180" y="82" font-size="11.5" font-weight="bold" fill="#eef5ff">Culture-specific meaning</text>
+    <text x="180" y="98" font-size="10" fill="#c792ea">Stem cue · choose the right lens</text>
+  </g></g>
+  <g id="aa-q2-emic-etic-comparison" data-component="Emic and etic comparison"><path d="M180 107 V136" stroke="#83b7e8" stroke-width="1.5"/>
+  <rect x="8" y="136" width="344" height="43" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+  <text x="180" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#c3f4e2">Cultural research lenses</text>
+  <text x="180" y="170" text-anchor="middle" font-size="9.5" fill="#78d8b8">Emic · insider     |     Etic · outsider</text>
+  <path d="M180 179 V190 M88.5 190 H271.5 M88.5 190 V198 M271.5 190 V198" stroke="#83b7e8" fill="none" stroke-width="1.3"/>
+  <rect data-color-role="emic-insider" x="8" y="198" width="161" height="208" rx="11" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+  <!-- q2-emic: Emic -->
+  <g text-anchor="middle" id="q2-emic">
+    <text x="88.5" y="218" font-size="12.5" font-weight="bold" fill="#c3f4e2">Emic</text>
+    <text x="88.5" y="233" font-size="9.5" fill="#78d8b8">Insider perspective</text>
+    <circle cx="88.5" cy="296" r="49" fill="#285b4a" fill-opacity="0.72" stroke="#78d8b8" stroke-width="1.3"/>
+    <text x="88.5" y="264" font-size="9.5" font-weight="bold" fill="#c3f4e2">Culture</text>
+    <circle cx="88.5" cy="304" r="29" fill="#e8b86d" fill-opacity="0.28" stroke="#e8b86d" stroke-width="1.3"/>
+    <text x="88.5" y="301" font-size="10" font-weight="bold" fill="#eef5ff">Local</text>
+    <text x="88.5" y="314" font-size="10" font-weight="bold" fill="#eef5ff">meaning</text>
+    <rect x="38" y="346" width="101" height="16" rx="5" fill="#285b4a"/>
+    <text x="88.5" y="357" font-size="8.5" font-weight="bold" fill="#c3f4e2">From inside</text>
+    <path d="M18 369 H159" stroke="#78d8b8" stroke-opacity="0.45"/>
+    <text x="88.5" y="384" font-size="9.5" font-weight="bold" fill="#c3f4e2">Phonemic → emic</text>
+    <text x="88.5" y="397" font-size="9.5" fill="#78d8b8">Culture-specific meaning</text>
+  </g>
+  <!-- q2-etic: Etic -->
+  <g transform="translate(183 -222)" id="q2-etic">
+    <rect data-color-role="etic-outsider" x="8" y="420" width="161" height="202" rx="11" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+    <g text-anchor="middle">
+      <text x="88.5" y="440" font-size="12.5" font-weight="bold" fill="#cce5ff">Etic</text>
+      <text x="88.5" y="455" font-size="9.5" fill="#83b7e8">Outsider comparison</text>
+      <rect x="17" y="468" width="66" height="66" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.1"/>
+      <text x="50" y="485" font-size="9" font-weight="bold" fill="#eef5ff">Culture A</text>
+      <line x1="29" y1="500" x2="71" y2="500" stroke="#83b7e8" stroke-width="1.3"/>
+      <circle cx="42" cy="500" r="2.8" fill="#cce5ff"/>
+      <line x1="29" y1="516" x2="71" y2="516" stroke="#83b7e8" stroke-width="1.3"/>
+      <circle cx="58" cy="516" r="2.8" fill="#cce5ff"/>
+      <rect x="94" y="468" width="66" height="66" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.1"/>
+      <text x="127" y="485" font-size="9" font-weight="bold" fill="#eef5ff">Culture B</text>
+      <line x1="106" y1="500" x2="148" y2="500" stroke="#83b7e8" stroke-width="1.3"/>
+      <circle cx="119" cy="500" r="2.8" fill="#cce5ff"/>
+      <line x1="106" y1="516" x2="148" y2="516" stroke="#83b7e8" stroke-width="1.3"/>
+      <circle cx="135" cy="516" r="2.8" fill="#cce5ff"/>
+      <path d="M50 534 V546 H127 V534" fill="none" stroke="#83b7e8" stroke-width="1.3"/>
+      <rect x="29" y="551" width="119" height="22" rx="5" fill="#24405c"/>
+      <text x="88.5" y="565" font-size="9" font-weight="bold" fill="#cce5ff">Shared analytic lens</text>
+      <path d="M18 584 H159" stroke="#83b7e8" stroke-opacity="0.45"/>
+      <text x="88.5" y="599" font-size="9.5" fill="#cce5ff">Compares across cultures</text>
+      <text x="88.5" y="612" font-size="9.5" fill="#83b7e8">from the outside</text>
+    </g>
+  </g></g>
+  <g id="aa-q2-unrelated-distractors" data-component="Unrelated distractors and answer distinction"><rect x="8" y="418" width="344" height="34" rx="8" fill="#3a2e1e" stroke="#e8b86d" stroke-width="1.2"/>
+  <text x="180" y="440" text-anchor="middle" font-size="11" font-weight="bold" fill="#eef5ff">UNRELATED DISTRACTORS</text>
+  <!-- q2-brown-v-board: Brown v. Board -->
+  <g transform="translate(-183 266)" id="q2-brown-v-board">
+    <rect data-color-role="brown-v-board" x="191" y="198" width="161" height="208" rx="11" fill="#36253b" stroke="#c792ea" stroke-width="1.2"/>
+    <g text-anchor="middle">
+      <text x="271.5" y="218" font-size="11.5" font-weight="bold" fill="#eef5ff">Brown v. Board</text>
+      <text x="271.5" y="233" font-size="9.5" fill="#c792ea">1954 legal history</text>
+      <rect x="218" y="248" width="107" height="28" rx="7" fill="#24405c" stroke="#c792ea"/>
+      <text x="271.5" y="267" font-size="14" font-weight="bold" fill="#eef5ff">1954</text>
+      <path d="M271.5 276 V288 M232 288 H311 M232 288 V296 M311 288 V296" stroke="#c792ea" fill="none" stroke-width="1.2"/>
+      <rect x="200" y="296" width="65" height="34" rx="6" fill="#4b3252"/>
+      <text x="232.5" y="311" font-size="9" font-weight="bold" fill="#eef5ff">School</text>
+      <text x="232.5" y="323" font-size="9" fill="#c792ea">segregation</text>
+      <rect x="278" y="296" width="65" height="34" rx="6" fill="#4b3252"/>
+      <text x="310.5" y="311" font-size="9" font-weight="bold" fill="#eef5ff">Equal</text>
+      <text x="310.5" y="323" font-size="9" fill="#c792ea">protection</text>
+      <rect x="214" y="340" width="115" height="20" rx="5" fill="#24405c"/>
+      <text x="271.5" y="353" font-size="9" fill="#eef5ff">U.S. Supreme Court</text>
+      <path d="M201 369 H342" stroke="#c792ea" stroke-opacity="0.45"/>
+      <text x="271.5" y="384" font-size="9.5" fill="#eef5ff">Segregated public schools</text>
+      <text x="271.5" y="397" font-size="9.5" font-weight="bold" fill="#c792ea">unconstitutional</text>
+    </g>
+  </g>
+  <!-- q2-rbt: RBT -->
+  <g transform="translate(0 44)" id="q2-rbt">
+    <rect x="191" y="420" width="161" height="208" rx="11" fill="#3a2e1e" stroke="#C9A0E6" stroke-width="1.2"/>
+    <g text-anchor="middle">
+      <text x="271.5" y="440" font-size="12.5" font-weight="bold" fill="#eef5ff">RBT</text>
+      <text x="271.5" y="455" font-size="9.5" fill="#C9A0E6">Albert Ellis · 1955</text>
+      <rect x="208" y="472" width="127" height="30" rx="7" fill="#442656" stroke="#C9A0E6"/>
+      <text x="271.5" y="491" font-size="10" font-weight="bold" fill="#eef5ff">Rational Therapy</text>
+      <path d="M271.5 502 V516" stroke="#C9A0E6" stroke-width="1.5" marker-end="url(#arr-q2)"/>
+      <rect x="208" y="518" width="127" height="30" rx="7" fill="#442656" stroke="#C9A0E6"/>
+      <text x="271.5" y="537" font-size="10" font-weight="bold" fill="#eef5ff">RET · 1959</text>
+      <rect x="208" y="556" width="127" height="19" rx="5" fill="#442656"/>
+      <text x="271.5" y="569" font-size="8.5" fill="#C9A0E6">REBT · 1993</text>
+      <path d="M201 584 H342" stroke="#C9A0E6" stroke-opacity="0.45"/>
+      <text x="271.5" y="599" font-size="9.5" fill="#eef5ff">Rational emotive</text>
+      <text x="271.5" y="612" font-size="9.5" fill="#C9A0E6">behaviour therapy</text>
+    </g>
+  </g>
+  <!-- q2-deciding-distinction: DECIDING DISTINCTION -->
+  <g transform="translate(0 50)" id="q2-deciding-distinction">
+    <rect x="8" y="636" width="344" height="62" rx="10" fill="#193e35" stroke="#78d8b8" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="180" y="655" font-size="10.5" font-weight="bold" fill="#78d8b8">DECIDING DISTINCTION</text>
+      <text x="180" y="673" font-size="10" font-weight="bold" fill="#eef5ff">Emic studies meaning from inside the culture;</text>
+      <text x="180" y="688" font-size="10" fill="#c3f4e2">etic compares across cultures from outside.</text>
+    </g>
+  </g></g>
+</svg>

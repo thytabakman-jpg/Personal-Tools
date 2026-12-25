@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 310 366 172" role="img" aria-label="Transactional Communication Types" font-family="system-ui,sans-serif"><defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs><g id="q3-panel-3" transform="translate(0 318)">
+    <rect x="5" y="0" width="350" height="156" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">TRANSACTIONS · COMMUNICATION PATHS</text>
+    <text x="62" y="35" text-anchor="middle" font-size="10" fill="#8fd2ae" font-weight="700">Complementary</text>
+    <circle cx="37" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="87" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="37" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="87" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="37" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="87" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="37" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="87" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 45 73 L 79 73" stroke="#8fd2ae" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 79 79 L 45 79" stroke="#8fd2ae" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="62" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Expected reply</text>
+    <text x="180" y="35" text-anchor="middle" font-size="10" fill="#ef9a9a" font-weight="700">Crossed</text>
+    <circle cx="155" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="205" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="155" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="205" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="155" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="205" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="155" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="205" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 164 76 L 196 53" stroke="#ef9a9a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 196 76 L 164 99" stroke="#ef9a9a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="180" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Unexpected reply</text>
+    <text x="298" y="35" text-anchor="middle" font-size="10" fill="#b69ad7" font-weight="700">Ulterior</text>
+    <circle cx="273" cy="53" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="53" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <text x="323" y="56" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">P</text>
+    <circle cx="273" cy="76" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="76" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <text x="323" y="79" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">A</text>
+    <circle cx="273" cy="99" r="8" stroke="#e5b786" fill="none" stroke-width="1.6"/>
+    <circle cx="323" cy="99" r="8" stroke="#83b7e8" fill="none" stroke-width="1.6"/>
+    <text x="273" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <text x="323" y="102" text-anchor="middle" font-size="8" fill="#e5eef8" font-weight="400">C</text>
+    <path d="M 282 76 L 314 76" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 314 82 L 282 82" stroke="#b69ad7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <path d="M 282 99 L 314 53" stroke="#b69ad7" stroke-dasharray="3 3"/>
+    <text x="298" y="135" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Hidden message</text>
+  </g></svg>

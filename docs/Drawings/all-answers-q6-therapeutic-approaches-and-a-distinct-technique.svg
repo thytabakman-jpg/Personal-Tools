@@ -1,0 +1,109 @@
+<svg id="svg-q6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-q6 desc-q6">
+  <title id="title-q6">Therapeutic approaches and a distinct technique</title>
+  <desc id="desc-q6">Three equal cards compare Reality Therapy, REBT, and DBT as therapeutic approaches. DBT highlights phone coaching among its four components. A separate full-width card illustrates systematic desensitisation as a behavioural technique.</desc>
+  <g id="aa-q6-approach-frame" data-component="Approaches and stem cue"><rect width="360" height="720" rx="14" fill="#0f1c2e"/>
+  <rect x="8" y="10" width="344" height="54" rx="11" fill="#24405c" stroke="#83b7e8"/>
+  <text x="180" y="32" font-size="13" font-weight="700" fill="#eef5ff" text-anchor="middle">APPROACHES AND TECHNIQUES</text>
+  <text x="180" y="51" font-size="10" fill="#cce5ff" text-anchor="middle">Stem cue: telephone coaching</text>
+  <rect x="8" y="76" width="344" height="30" rx="8" fill="#263b52" stroke="#7892b0"/>
+  <text x="180" y="95" font-size="10.5" font-weight="700" fill="#eef5ff" text-anchor="middle">THREE THERAPEUTIC APPROACHES</text></g>
+  <!-- Three aligned approaches: equal widths and equal heights -->
+  <!-- Each therapy is a complete, independently reusable card group. -->
+  <g id="q6-reality-therapy" data-component="Reality Therapy">
+    <rect data-color-role="reality-therapy" x="8" y="116" width="109" height="298" rx="9" fill="#401734" stroke="#DC93C0" stroke-width="1.3"/>
+    <g text-anchor="middle">
+      <text x="62.5" y="137" font-size="10" font-weight="700" fill="#eef5ff">REALITY</text>
+      <text x="62.5" y="150" font-size="10" font-weight="700" fill="#eef5ff">THERAPY</text>
+      <text x="62.5" y="167" font-size="9" fill="#DC93C0">William Glasser</text>
+    </g>
+    <path d="M19 177 H106" stroke="#7892b0" stroke-opacity=".65"/>
+    <circle cx="62.5" cy="241" r="37" fill="none" stroke="#DC93C0" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <g text-anchor="middle" font-size="10" font-weight="700" fill="#eef5ff">
+      <circle cx="62.5" cy="204" r="14" fill="#58304D" stroke="#DC93C0"/><text x="62.5" y="208">W</text>
+      <circle cx="99.5" cy="241" r="14" fill="#58304D" stroke="#DC93C0"/><text x="99.5" y="245">D</text>
+      <circle cx="62.5" cy="278" r="14" fill="#58304D" stroke="#DC93C0"/><text x="62.5" y="282">E</text>
+      <circle cx="25.5" cy="241" r="14" fill="#58304D" stroke="#DC93C0"/><text x="25.5" y="245">P</text>
+    </g>
+    <text x="62.5" y="244" text-anchor="middle" font-size="8.5" fill="#eef5ff">WDEP</text>
+    <rect x="19" y="309" width="87" height="35" rx="6" fill="#58304D"/>
+    <text x="62.5" y="323" font-size="9" fill="#eef5ff" text-anchor="middle">Evaluate choices</text>
+    <text x="62.5" y="335" font-size="9" fill="#eef5ff" text-anchor="middle">and plan</text>
+    <path d="M19 370 H106" stroke="#7892b0" stroke-opacity=".55"/>
+    <g text-anchor="middle" font-size="8.8" fill="#e5f2ff">
+      <text x="62.5" y="388">Choice and</text><text x="62.5" y="401">planning</text>
+    </g>
+  </g>
+  <g id="q6-rebt" data-component="Rational Emotive Behaviour Therapy">
+    <rect data-color-role="rebt" x="125.5" y="116" width="109" height="298" rx="9" fill="#2C0A3F" stroke="#BB88D9" stroke-width="1.3"/>
+    <g text-anchor="middle">
+      <text x="180" y="143" font-size="12" font-weight="700" fill="#DDB8F9">REBT</text>
+      <text x="180" y="167" font-size="9" fill="#BB88D9">Albert Ellis</text>
+    </g>
+    <path d="M137 177 H223" stroke="#7892b0" stroke-opacity=".65"/>
+    <g text-anchor="middle" font-size="10" font-weight="700" fill="#eef5ff">
+      <rect x="136" y="203" width="26" height="29" rx="6" fill="#442656" stroke="#BB88D9"/><text x="149" y="222">A</text>
+      <rect x="167" y="203" width="26" height="29" rx="6" fill="#442656" stroke="#BB88D9" stroke-width="1.8"/><text x="180" y="222">B</text>
+      <rect x="198" y="203" width="26" height="29" rx="6" fill="#442656" stroke="#BB88D9"/><text x="211" y="222">C</text>
+    </g>
+    <path d="M162 218 H167 M193 218 H198" stroke="#BB88D9" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="8" fill="#DDB8F9">
+      <text x="149" y="246">Event</text><text x="180" y="246">Belief</text><text x="211" y="246">Conseq.</text>
+    </g>
+    <path d="M180 258 V277" stroke="#BB88D9" stroke-width="1.5"/>
+    <rect x="139" y="277" width="82" height="30" rx="6" fill="#442656" stroke="#BB88D9"/>
+    <text x="180" y="296" font-size="9" text-anchor="middle" fill="#eef5ff">Dispute belief</text>
+    <text x="180" y="330" font-size="9" text-anchor="middle" fill="#DDB8F9">Beliefs mediate</text>
+    <text x="180" y="343" font-size="9" text-anchor="middle" fill="#DDB8F9">consequences</text>
+    <path d="M137 370 H223" stroke="#7892b0" stroke-opacity=".55"/>
+    <g text-anchor="middle" font-size="8.8" fill="#e5f2ff">
+      <text x="180" y="388">Cognitive</text><text x="180" y="401">restructuring</text>
+    </g>
+  </g>
+  <g id="q6-dbt" data-component="Dialectical Behaviour Therapy">
+    <rect data-color-role="dbt" x="243" y="116" width="109" height="298" rx="9" fill="#2D1900" stroke="#D09238" stroke-width="1.3"/>
+    <g text-anchor="middle">
+      <text x="297.5" y="143" font-size="12" font-weight="700" fill="#F2BF82">DBT</text>
+      <text x="297.5" y="167" font-size="9" fill="#D09238">Marsha Linehan</text>
+    </g>
+    <path d="M254 177 H341" stroke="#7892b0" stroke-opacity=".65"/>
+    <g text-anchor="middle" font-size="8.5" fill="#FFF0D9">
+      <rect x="252" y="193" width="42" height="43" rx="6" fill="#453017" stroke="#D09238"/>
+      <text x="273" y="210">Individual</text><text x="273" y="223">therapy</text>
+      <rect x="301" y="193" width="42" height="43" rx="6" fill="#453017" stroke="#D09238"/>
+      <text x="322" y="210">Skills</text><text x="322" y="223">training</text>
+      <rect x="252" y="272" width="42" height="43" rx="6" fill="#453017" stroke="#D09238"/>
+      <text x="273" y="289">Consult</text><text x="273" y="302">team</text>
+      <rect x="301" y="272" width="42" height="43" rx="6" fill="#614015" stroke="#D09238" stroke-width="2"/>
+      <text x="322" y="289" font-weight="700">Phone</text><text x="322" y="302" font-weight="700">coaching</text>
+    </g>
+    <path d="M273 236 L285 246 M322 236 L310 246 M273 272 L285 261 M322 272 L310 261" stroke="#D09238" stroke-width="1.2"/>
+    <rect x="279" y="244" width="37" height="20" rx="7" fill="#614015" stroke="#D09238"/>
+    <text x="297.5" y="257" text-anchor="middle" font-size="8" fill="#eef5ff">Skills</text>
+    <text x="297.5" y="342" font-size="9" font-weight="700" fill="#F2BF82" text-anchor="middle">Between-session</text>
+    <text x="297.5" y="355" font-size="9" fill="#F2BF82" text-anchor="middle">phone coaching</text>
+    <path d="M254 370 H341" stroke="#7892b0" stroke-opacity=".55"/>
+    <g text-anchor="middle" font-size="8.8" fill="#e5f2ff">
+      <text x="297.5" y="388">Skills in</text><text x="297.5" y="401">daily life</text>
+    </g>
+  </g>
+  <!-- A technique, not a fourth therapeutic modality -->
+  <g id="aa-q6-desensitisation-technique" data-component="Systematic desensitisation technique"><rect x="8" y="426" width="344" height="31" rx="8" fill="#263b52" stroke="#7892b0"/>
+  <text x="180" y="446" text-anchor="middle" font-size="10.5" font-weight="700" fill="#eef5ff">DISTINCT BEHAVIOURAL TECHNIQUE</text>
+  <rect data-color-role="systematic-desensitisation-technique" x="8" y="467" width="344" height="139" rx="9" fill="#3a2e1e" stroke="#e8b86d" stroke-width="1.3"/>
+  <text x="180" y="488" text-anchor="middle" font-size="11" font-weight="700" fill="#eef5ff">SYSTEMATIC DESENSITISATION</text>
+  <text x="180" y="503" text-anchor="middle" font-size="9.5" fill="#e8b86d">Joseph Wolpe · graded exposure paired with relaxation</text>
+  <rect x="28" y="518" width="304" height="68" rx="7" fill="#142338" stroke="#e8b86d" stroke-opacity=".5"/>
+  <polygon points="49,568 49,559 121,559 121,547 201,547 201,532 307,532 307,568" fill="#e8b86d" fill-opacity=".2"/>
+  <path d="M49 559 H121 V547 H201 V532 H307" fill="none" stroke="#e8b86d" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- q6-low: Low -->
+  <g text-anchor="middle" font-size="9" fill="#ffdfae" id="q6-low">
+    <text x="85" y="553">Low</text>
+    <text x="161" y="541">Medium</text>
+    <text x="254" y="526">High</text>
+    <text x="180" y="581">Gradual fear hierarchy + relaxation</text>
+  </g></g>
+  <g id="aa-q6-dbts-phone-coaching" data-component="DBT phone coaching distinction"><rect x="8" y="618" width="344" height="88" rx="9" fill="#193e35" stroke="#78d8b8" stroke-width="1.6"/>
+  <text x="180" y="641" text-anchor="middle" font-size="11" font-weight="700" fill="#a8ebd3">DECIDING DISTINCTION</text>
+  <text x="180" y="663" text-anchor="middle" font-size="10" fill="#e1fff4">Between-session phone coaching is a DBT</text>
+  <text x="180" y="679" text-anchor="middle" font-size="10" fill="#e1fff4">treatment component, not a separate modality.</text></g>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 808" font-family="system-ui,sans-serif" role="img" aria-labelledby="q1-title q1-desc">
+  <title id="q1-title">Supervisory boundaries and independent counselling</title>
+  <desc id="q1-desc">A distressed supervisee requests counselling. Two rows distinguish role-preserving crisis intervention and direct referral from written consent and role conversion, which risk overlapping or changing professional roles. Direct referral preserves separate supervisory and counselling relationships.</desc>
+  <g id="aa-q1-supervisory-situation" data-component="Supervisory situation and ethical response"><rect x="45" y="8" width="270" height="38" rx="12" fill="#263b52" stroke="#7892b0"/>
+  <text x="180" y="32" font-size="14" font-weight="bold" text-anchor="middle" fill="#eef5ff">SUPERVISORY BOUNDARIES</text>
+  <path d="M180 46 V63" stroke="#829ab2" stroke-width="1.5"/>
+  <rect x="65" y="63" width="230" height="52" rx="9" fill="#30263f" stroke="#ac91d3"/>
+  <!-- q1-supervisee-in-emotional-distress: Supervisee in emotional distress -->
+  <g text-anchor="middle" fill="#e7d5ff" id="q1-supervisee-in-emotional-distress">
+    <text x="180" y="83" font-size="12" font-weight="bold">Supervisee in emotional distress</text>
+    <text x="180" y="101" font-size="11">Requests personal counselling</text>
+  </g></g>
+  <g id="aa-q1-crisis-referral" data-component="Crisis intervention and independent referral"><path d="M180 115 V130" stroke="#829ab2" stroke-width="1.5"/>
+  <!-- Each row is a category; the two diagrams in that row are alternatives. -->
+  <rect data-color-role="ethical-boundary-preservation" x="7" y="130" width="346" height="52" rx="9" fill="#193e35" stroke="#78d8b8" stroke-width="1.5"/>
+  <text x="180" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#a8ebd3">PRESERVE ROLES</text>
+  <text x="180" y="168" text-anchor="middle" font-size="10" fill="#c3f4e2">Immediate support or independent counselling</text>
+  <path d="M180 182 V192 H88 V200 M180 192 H272 V200" fill="none" stroke="#78d8b8" stroke-width="1.3"/>
+  <rect x="7" y="200" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+  <rect x="190" y="200" width="163" height="204" rx="11" fill="#153a32" stroke="#78d8b8" stroke-width="2"/>
+  <!-- q1-crisis-intervention: Crisis intervention -->
+  <g text-anchor="middle" font-size="10" id="q1-crisis-intervention">
+    <g transform="translate(0 -6)">
+      <text x="88" y="226" font-size="13" font-weight="bold" fill="#cce5ff">Crisis intervention</text>
+      <text x="88" y="242" fill="#83b7e8">Immediate support + referral</text>
+      <rect x="43" y="254" width="90" height="27" rx="7" fill="#365a7d" stroke="#83b7e8"/>
+      <text x="88" y="271" fill="#fff">Supervisor</text>
+      <path d="M88 281 V292 M88 317 V333" stroke="#83b7e8"/>
+      <rect x="32" y="292" width="112" height="25" rx="6" fill="#355a7d"/>
+      <text x="88" y="308" fill="#e5f2ff">Crisis support</text>
+      <rect x="32" y="333" width="112" height="25" rx="6" fill="#285b4a" stroke="#78d8b8"/>
+      <text x="88" y="349" fill="#c3f4e2">External counsellor</text>
+      <path d="M18 370 H159" stroke="#476887"/>
+      <text x="88" y="386" fill="#cce5ff">Appropriate when crisis</text>
+      <text x="88" y="399" fill="#cce5ff">intervention is warranted</text>
+    </g>
+    <g transform="translate(183 -236)">
+      <text x="88" y="456" font-size="13" font-weight="bold" fill="#c3f4e2">Direct referral</text>
+      <text x="88" y="472" fill="#78d8b8">Preserve professional boundaries</text>
+      <circle cx="43" cy="510" r="23" fill="#294764" stroke="#83b7e8"/>
+      <circle cx="133" cy="510" r="23" fill="#285b4a" stroke="#78d8b8"/>
+      <text x="43" y="513" font-size="8" fill="#cce5ff" text-anchor="middle">Supervisor</text>
+      <text x="133" y="507" font-size="9" fill="#c3f4e2">External</text>
+      <text x="133" y="518" font-size="9" fill="#c3f4e2">therapist</text>
+      <path d="M66 510 H108 M102 506 L109 510 L102 514" fill="none" stroke="#78d8b8"/>
+      <text x="88" y="501" font-size="8" fill="#78d8b8">Refer</text>
+      <path d="M43 533 L88 568 L133 533" stroke="#a0bdb3" fill="none"/>
+      <circle cx="88" cy="568" r="21" fill="#285b4a" stroke="#78d8b8"/>
+      <text x="88" y="571" font-size="8" fill="#c3f4e2">Supervisee</text>
+      <path d="M18 600 H159" stroke="#42796d"/>
+      <text x="88" y="616" fill="#c3f4e2">Independent treatment</text>
+      <text x="88" y="629" fill="#c3f4e2">No overlapping roles</text>
+    </g>
+  </g></g>
+  <g id="aa-q1-role-conflict-consent" data-component="Role conflict and consent"><rect data-color-role="ethical-role-conflict" x="7" y="416" width="346" height="52" rx="9" fill="#442d36" stroke="#d995a5" stroke-width="1.3"/>
+  <text x="180" y="436" text-anchor="middle" font-size="12" font-weight="700" fill="#f3bac7">CHANGE / OVERLAP ROLES</text>
+  <text x="180" y="454" text-anchor="middle" font-size="10" fill="#f3d5dd">Consent or role transfer does not erase prior conflicts</text>
+  <path d="M180 468 V478 H88 V484 M180 478 H272 V484" fill="none" stroke="#d995a5" stroke-width="1.3"/>
+  <rect x="7" y="484" width="163" height="204" rx="11" fill="#30263f" stroke="#c0a0e6"/>
+  <rect x="190" y="484" width="163" height="204" rx="11" fill="#392e23" stroke="#dcb47a"/>
+  <!-- q1-written-consent: Written consent -->
+  <g text-anchor="middle" font-size="10" id="q1-written-consent">
+    <g transform="translate(-183 278)">
+      <text x="272" y="226" font-size="13" font-weight="bold" fill="#e7d5ff">Written consent</text>
+      <text x="272" y="242" fill="#c0a0e6">Simultaneous professional roles</text>
+      <circle cx="250" cy="300" r="37" fill="#527fa8" fill-opacity=".55" stroke="#83b7e8"/>
+      <circle cx="294" cy="300" r="37" fill="#774987" fill-opacity=".55" stroke="#c0a0e6"/>
+      <text x="237" y="303" text-anchor="middle" font-size="8" fill="#eef5ff">Supervisor</text>
+      <text x="306" y="303" font-size="9" fill="#faebff">Therapist</text>
+      <text x="272" y="304" font-size="8" fill="#fff">Dual</text>
+      <rect x="224" y="345" width="96" height="19" rx="5" fill="#57426d" stroke="#c0a0e6"/>
+      <text x="272" y="358" font-size="9" fill="#e7d5ff">Signed agreement</text>
+      <path d="M201 370 H342" stroke="#6e5789"/>
+      <text x="272" y="386" fill="#e7d5ff">Consent does not eliminate</text>
+      <text x="272" y="399" fill="#e7d5ff">the conflict of roles</text>
+    </g>
+    <g transform="translate(0 48)">
+      <text x="272" y="456" font-size="13" font-weight="bold" fill="#ffebc5">Role conversion</text>
+      <text x="272" y="472" fill="#dcb47a">Transfer supervision</text>
+      <rect x="216" y="488" width="112" height="28" rx="6" fill="#294764" stroke="#83b7e8"/>
+      <text x="272" y="506" fill="#cce5ff">Current supervisor</text>
+      <path d="M272 516 V530 H232 V544 M272 530 H312 V544" stroke="#dcb47a" fill="none"/>
+      <rect x="198" y="544" width="69" height="42" rx="6" fill="#59492c" stroke="#dcb47a"/>
+      <rect x="277" y="544" width="69" height="42" rx="6" fill="#294764" stroke="#83b7e8"/>
+      <text x="232" y="560" font-size="9" fill="#ffebc5">Becomes</text>
+      <text x="232" y="574" font-size="9" fill="#ffebc5">therapist</text>
+      <text x="312" y="560" font-size="9" fill="#cce5ff">New</text>
+      <text x="312" y="574" font-size="9" fill="#cce5ff">supervisor</text>
+      <path d="M201 600 H342" stroke="#806744"/>
+      <text x="272" y="616" fill="#ead8b7">Previous power relationship</text>
+      <text x="272" y="629" fill="#ead8b7">remains relevant</text>
+    </g>
+  </g></g>
+  <g id="aa-q1-independent-counselling" data-component="Independent counselling recommendation"><rect x="7" y="736" width="346" height="62" rx="9" fill="#193e35" stroke="#78d8b8"/>
+  <!-- q1-help-her-find-an-independent-counsellor: Help her find an independent counsellor -->
+  <g text-anchor="middle" fill="#e1fff4" id="q1-help-her-find-an-independent-counsellor">
+    <text x="180" y="754" font-size="12" font-weight="bold">Help her find an independent counsellor</text>
+    <text x="180" y="772" font-size="11">She asks for counselling. The supervisor can help</text>
+    <text x="180" y="787" font-size="11">her get care while keeping the roles separate.</text>
+  </g></g>
+</svg>

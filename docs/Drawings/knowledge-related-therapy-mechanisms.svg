@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1132 366 195" role="img" aria-label="Reality Therapy, REBT, and Systematic Desensitisation" font-family="system-ui,sans-serif"><g transform="translate(0 1128) scale(1)" id="q6-related-therapies-distinct-mechanisms">
+    <rect x="5" y="12" width="350" height="179" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="30" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">RELATED THERAPIES · DISTINCT MECHANISMS</text>
+    <rect x="12" y="39" width="336" height="43" rx="8" fill="#401734" stroke="#DC93C0" stroke-width="1"/>
+    <circle cx="33" cy="60" r="9" stroke="#DC93C0" fill="none"/>
+    <text x="33" y="64" text-anchor="middle" font-size="10" fill="#DC93C0" font-weight="700">1</text>
+    <text x="190" y="54" text-anchor="middle" font-size="11" fill="#DC93C0" font-weight="700">Reality therapy</text>
+    <text x="190" y="70" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Evaluate choices; plan effective behaviour</text>
+    <rect x="12" y="88" width="336" height="43" rx="8" fill="#2C0A3F" stroke="#BB88D9" stroke-width="1"/>
+    <circle cx="33" cy="109" r="9" stroke="#BB88D9" fill="none"/>
+    <text x="33" y="113" text-anchor="middle" font-size="10" fill="#BB88D9" font-weight="700">2</text>
+    <text x="190" y="103" text-anchor="middle" font-size="11" fill="#BB88D9" font-weight="700">REBT</text>
+    <text x="190" y="119" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Identify and dispute rigid beliefs</text>
+    <rect x="12" y="137" width="336" height="43" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <circle cx="33" cy="158" r="9" stroke="#e5b786" fill="none"/>
+    <text x="33" y="162" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">3</text>
+    <text x="190" y="152" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Systematic desensitization</text>
+    <text x="190" y="168" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Graded exposure paired with relaxation</text>
+    <rect x="5" y="203" width="350" height="228" rx="8" fill="none" stroke="#D09238" stroke-width="1"/>
+    <text x="180" y="221" text-anchor="middle" font-size="12" fill="#D09238" font-weight="700">DBT · TARGET PRIORITIES</text>
+    <rect x="12" y="230" width="336" height="43" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <circle cx="33" cy="251" r="9" stroke="#ef9a9a" fill="none"/>
+    <text x="33" y="255" text-anchor="middle" font-size="10" fill="#ef9a9a" font-weight="700">1</text>
+    <text x="190" y="245" text-anchor="middle" font-size="11" fill="#ef9a9a" font-weight="700">1 · Life-threatening</text>
+    <text x="190" y="261" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address immediate safety</text>
+    <rect x="12" y="279" width="336" height="43" rx="8" fill="#382511" stroke="#DEA763" stroke-width="1"/>
+    <circle cx="33" cy="300" r="9" stroke="#DEA763" fill="none"/>
+    <text x="33" y="304" text-anchor="middle" font-size="10" fill="#DEA763" font-weight="700">2</text>
+    <text x="190" y="294" text-anchor="middle" font-size="11" fill="#DEA763" font-weight="700">2 · Therapy-interfering</text>
+    <text x="190" y="310" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address barriers to treatment</text>
+    <rect x="12" y="328" width="336" height="43" rx="8" fill="#2D1900" stroke="#D09238" stroke-width="1"/>
+    <circle cx="33" cy="349" r="9" stroke="#DEA763" fill="none"/>
+    <text x="33" y="353" text-anchor="middle" font-size="10" fill="#DEA763" font-weight="700">3</text>
+    <text x="190" y="343" text-anchor="middle" font-size="11" fill="#DEA763" font-weight="700">3 · Quality-of-life</text>
+    <text x="190" y="359" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Address harmful life patterns</text>
+    <rect x="12" y="377" width="336" height="43" rx="8" fill="#2D1900" stroke="#D09238" stroke-width="1"/>
+    <circle cx="33" cy="398" r="9" stroke="#D09238" fill="none"/>
+    <text x="33" y="402" text-anchor="middle" font-size="10" fill="#D09238" font-weight="700">4</text>
+    <text x="190" y="392" text-anchor="middle" font-size="11" fill="#D09238" font-weight="700">Skills acquisition</text>
+    <text x="190" y="408" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">Build and generalise effective skills</text>
+  </g></svg>

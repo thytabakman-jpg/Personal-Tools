@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-standard-error-of-measurement-etymology desc-standard-error-of-measurement-etymology">
+  <title id="title-standard-error-of-measurement-etymology">Standard Error of Measurement</title>
+  <desc id="desc-standard-error-of-measurement-etymology">Etymology diagram for Standard Error of Measurement. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-standard-error-of-measurement-etymology" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="389" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Standard Error of Measurement</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Psychometric precision around an observed score.</text>
+  <path d="M180 50 V66" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+  <g class="quiz-blur">
+    <g id="standard-error-of-measurement-etymology-component-1-standard-error">
+      <rect x="16" y="68" width="150" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="91" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">standard error</text>
+      <text x="91" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="91" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >c. 1895–1900 stats</tspan></text>
+    </g>
+    <g id="standard-error-of-measurement-etymology-component-2-standard-deviation">
+      <rect x="194" y="68" width="150" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="269" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">standard deviation</text>
+      <text x="269" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="269" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >Karl Pearson, 1893</tspan></text>
+    </g>
+    <path d="M91 112 V124 H269 V112" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M180 124 V136" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+    <g id="standard-error-of-measurement-etymology-component-3-measure-ment">
+      <rect x="75" y="138" width="210" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="151" text-anchor="middle" font-size="11.5" font-weight="700"><tspan fill="#ffffff">measure</tspan><tspan fill="#a8e5ff">ment</tspan></text>
+      <text x="180" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="175" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >measure + -ment (1718)</tspan></text>
+    </g>
+    <path d="M180 182 V200" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+    <g id="standard-error-of-measurement-etymology-component-4-sem-psychometric-term">
+      <rect x="75" y="202" width="210" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">SEM · Psychometric term</text>
+      <text x="180" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="239" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >statistical band of </tspan><tspan fill="#9fffe0" text-decoration="underline">error</tspan></text>
+    </g>
+    <path d="M180 246 V261 H59 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+    <path d="M180 261 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+    <path d="M180 261 H301 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-standard-error-of-measurement-etymology)"/>
+    <g id="standard-error-of-measurement-etymology-component-5-observed-score">
+      <rect x="4" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="59" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">observed score</text>
+      <text x="59" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="59" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >test result</tspan></text>
+    </g>
+    <g id="standard-error-of-measurement-etymology-component-6-sem">
+      <rect x="125" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="2.4"/>
+      <text x="180" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">SEM</text>
+      <text x="180" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >score </tspan><tspan fill="#9fffe0" text-decoration="underline">error</tspan><tspan fill="#eef5ff" > estimate</tspan></text>
+    </g>
+    <g id="standard-error-of-measurement-etymology-component-7-reliability">
+      <rect x="246" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="301" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">reliability</text>
+      <text x="301" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="301" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >inverse link to SEM</tspan></text>
+    </g>
+  </g>
+  <g class="quiz-blur">
+    <rect x="12" y="330" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="364" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Psychometric precision around an observed score.</text>
+</svg>

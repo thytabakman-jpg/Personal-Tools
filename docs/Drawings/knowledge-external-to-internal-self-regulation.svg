@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1280 366 166" role="img" aria-label="From External Control to Self-Regulation" font-family="system-ui,sans-serif"><defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs><g transform="translate(0 1283)" id="q5-from-external-to-internal-regulation">
+    <rect x="5" y="5" width="350" height="150" rx="8" fill="none" stroke="#b69ad7"/>
+    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FROM EXTERNAL TO INTERNAL REGULATION</text>
+    <rect x="13" y="40" width="100" height="73" rx="8" fill="#30263f" stroke="#b69ad7"/>
+    <text x="63" y="57" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Parent</text>
+    <text x="63" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Sets limits</text>
+    <text x="63" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">Explains why</text>
+    <rect x="130" y="40" width="100" height="73" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+    <text x="180" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Practice</text>
+    <text x="180" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Child rehearses</text>
+    <text x="180" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">choices</text>
+    <rect x="247" y="40" width="100" height="73" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="297" y="57" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Child</text>
+    <text x="297" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Internalises</text>
+    <text x="297" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">self-control</text>
+    <path d="M113 76L129 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M230 76L246 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="180" y="138" text-anchor="middle" font-size="10" fill="#e5eef8">Supportive structure can help build autonomy.</text>
+  </g></svg>

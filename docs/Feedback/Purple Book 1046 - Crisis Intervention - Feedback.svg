@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1-feedback-a-title q1-feedback-a-desc" font-family="system-ui,sans-serif">
+  <title id="q1-feedback-a-title">Crisis Intervention</title>
+  <desc id="q1-feedback-a-desc">The supervisor offers immediate crisis support and refers the supervisee to an external counsellor, keeping treatment independent.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+    <g text-anchor="middle" font-size="10" id="q1-art-a">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Crisis Intervention</text>
+        <text x="88" y="42" fill="#83b7e8">Immediate support + referral</text>
+        <rect x="43" y="54" width="90" height="27" rx="7" fill="#365a7d" stroke="#83b7e8"/>
+        <text x="88" y="71" fill="#fff">Supervisor</text>
+        <path d="M88 81 V92 M88 117 V133" stroke="#83b7e8"/>
+        <rect x="32" y="92" width="112" height="25" rx="6" fill="#355a7d"/>
+        <text x="88" y="108" fill="#e5f2ff">Crisis support</text>
+        <rect x="32" y="133" width="112" height="25" rx="6" fill="#285b4a" stroke="#78d8b8"/>
+        <text x="88" y="149" fill="#c3f4e2">External counsellor</text>
+        <text x="88" y="186" fill="#cce5ff">Appropriate when crisis</text>
+        <text x="88" y="199" fill="#cce5ff">intervention is warranted</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

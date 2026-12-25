@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 2012 366 164" role="img" aria-label="What Discipline Changes" font-family="system-ui,sans-serif"><defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs><g transform="translate(0 2015)" id="q5-discipline-what-is-being-influenced">
+    <rect x="5" y="5" width="350" height="148" rx="6" stroke="#b69ad7" fill="none"/>
+    <text x="180" y="25" text-anchor="middle" fill="#b69ad7" font-size="12">DISCIPLINE · WHAT IS BEING INFLUENCED?</text>
+    <circle cx="55" cy="55" r="6" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+    <path d="M55 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#e5b786" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="180" cy="55" r="6" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <path d="M180 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#83b7e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="305" cy="55" r="6" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M305 61v16m-9 -9h18m-9 9l-7 10m7 -10l7 10" stroke="#78d8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M30 92L80 92" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <path d="M30 85L30 99" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <path d="M80 85L80 99" stroke="#e5b786" stroke-width="1.6" fill="none"/>
+    <circle cx="180" cy="94" r="15" stroke="#83b7e8" fill="none" stroke-width="1.5"/>
+    <text x="180" y="98" text-anchor="middle" fill="#83b7e8" font-size="15">!</text>
+    <circle cx="290" cy="97" r="7" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <circle cx="320" cy="97" r="7" stroke="#78d8b8" fill="none" stroke-width="1.5"/>
+    <path d="M298 97L312 97" stroke="#78d8b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+    <text x="55" y="126" text-anchor="middle" fill="#e5b786" font-size="10">Behaviour</text>
+    <text x="180" y="126" text-anchor="middle" fill="#83b7e8" font-size="10">Inner feelings</text>
+    <text x="305" y="126" text-anchor="middle" fill="#78d8b8" font-size="10">Consequences</text>
+    <text x="55" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Set a limit</text>
+    <text x="180" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Apply pressure</text>
+    <text x="305" y="141" text-anchor="middle" fill="#e5eef8" font-size="9">Build empathy</text>
+  </g></svg>

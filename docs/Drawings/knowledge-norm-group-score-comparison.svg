@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.168 2632.482 349.771 368.844" role="img" aria-label="Same Score Across Different Norm Groups" font-family="system-ui,sans-serif"><g transform="scale(0.8571428571428571)" id="q4-standard-error-of-measurement-sem"><g transform="translate(0 -68)" id="q4-standard-error-of-measurement-sem-2"><g transform="translate(0 872)" id="q4-reliability-overview"><g transform="translate(0 126)" id="q4-spearman-brown-test-length"><g transform="translate(0 942)"><g transform="translate(9.8 1203) scale(1.1125714286)">
+              <rect x="5" y="5" width="350" height="370" rx="9" fill="#193e35" stroke="#78d8b8"/>
+              <g text-anchor="middle" font-size="11" fill="#e5eef8">
+                <text x="180" y="26" font-size="12" font-weight="700" fill="#78d8b8">NORMS · SCORE INTERPRETATION</text>
+                <text x="180" y="45">Same score. Different reference groups.</text>
+                <rect x="130" y="58" width="100" height="38" rx="7" fill="#285b4a" stroke="#78d8b8"/>
+                <text x="180" y="73" font-size="9">Raw score</text>
+                <text x="180" y="89" font-size="15" font-weight="700">115</text>
+                <path d="M180 96V107H90V119 M180 107H270V119" stroke="#78d8b8" fill="none"/>
+                <g transform="translate(13 119)">
+                  <rect width="162" height="145" rx="8" fill="#24443f" stroke="#78d8b8"/>
+                  <text x="81" y="19" font-weight="700">Norm group A</text>
+                  <text x="81" y="35" font-size="10">Mean = 100 · SD = 15</text>
+                  <path d="M12 90 C42 90 45 48 81 48 C117 48 120 90 150 90 Z" fill="#78d8b8" fill-opacity=".12" stroke="#78d8b8"/>
+                  <path d="M112 48V95" stroke="#e5b786" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="112" y="105" fill="#e5b786" font-size="9">115</text>
+                  <text x="81" y="122" font-weight="700">z = +1</text>
+                  <text x="81" y="137" font-size="10">84th percentile</text>
+                </g>
+                <g transform="translate(185 119)">
+                  <rect width="162" height="145" rx="8" fill="#24443f" stroke="#78d8b8"/>
+                  <text x="81" y="19" font-weight="700">Norm group B</text>
+                  <text x="81" y="35" font-size="10">Mean = 115 · SD = 15</text>
+                  <path d="M12 90 C42 90 45 48 81 48 C117 48 120 90 150 90 Z" fill="#78d8b8" fill-opacity=".12" stroke="#78d8b8"/>
+                  <path d="M81 48V95" stroke="#e5b786" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="81" y="105" fill="#e5b786" font-size="9">115</text>
+                  <text x="81" y="122" font-weight="700">z = 0</text>
+                  <text x="81" y="137" font-size="10">50th percentile</text>
+                </g>
+                <text x="180" y="282" font-size="11" font-weight="700" fill="#78d8b8">What question does each concept answer?</text>
+                <rect x="13" y="295" width="106" height="62" rx="7" fill="#30263f" stroke="#b69ad7"/>
+                <text x="66" y="313" fill="#b69ad7" font-weight="700">SEM</text>
+                <text x="66" y="331" font-size="10">How precise</text>
+                <text x="66" y="345" font-size="10">is the score?</text>
+                <rect x="127" y="295" width="106" height="62" rx="7" fill="#1b3049" stroke="#83b7e8"/>
+                <text x="180" y="313" fill="#83b7e8" font-weight="700">Validity</text>
+                <text x="180" y="331" font-size="10">Is its meaning</text>
+                <text x="180" y="345" font-size="10">supported?</text>
+                <rect x="241" y="295" width="106" height="62" rx="7" fill="#285b4a" stroke="#78d8b8"/>
+                <text x="294" y="313" fill="#78d8b8" font-weight="700">Norms</text>
+                <text x="294" y="331" font-size="10">How does it</text>
+                <text x="294" y="345" font-size="10">compare?</text>
+                <text x="180" y="369" font-size="8" fill="#b9cddd">Illustrative normal distributions.</text>
+              </g>
+            </g></g></g></g></g></g></svg>

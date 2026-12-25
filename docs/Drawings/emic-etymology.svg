@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-emic-etymology desc-emic-etymology">
+  <title id="title-emic-etymology">Emic</title>
+  <desc id="desc-emic-etymology">Etymology diagram for Emic. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-emic-etymology" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="357" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Emic</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Understand categories from within a culture.</text>
+    <g id="emic-etymology-connectors">
+    <path d="M 180 88 V 102" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-emic-etymology)"/>
+    <path d="M 180 148 V 162" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-emic-etymology)"/>
+    <path d="M 180 208 V 226 H 59 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-emic-etymology)"/>
+    <path d="M 180 226 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-emic-etymology)"/>
+    <path d="M 180 226 H 301 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-emic-etymology)"/>
+  </g>
+  <g id="emic-etymology-component-1-phone-greek" class="quiz-blur">
+    <rect x="90" y="44" width="180" height="44" rx="8" fill="#173D55" stroke="#9DDCFF"/>
+    <text x="180" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">phōnē · <tspan fill="#9DDCFF">Greek</tspan></text>
+    <text x="180" y="76" text-anchor="middle" font-size="10" fill="#d1e1ed">voice / sound</text>
+  </g>
+  <g id="emic-etymology-component-2-phoneme-linguistics" class="quiz-blur">
+    <rect x="90" y="104" width="180" height="44" rx="8" fill="#203A55" stroke="#83B7E8"/>
+    <text x="180" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#E0F0FF">phoneme · linguistics</text>
+    <text x="180" y="136" text-anchor="middle" font-size="10" fill="#d1e1ed">meaningful sound unit</text>
+  </g>
+  <g id="emic-etymology-component-3-phonemic-pike" class="quiz-blur">
+    <rect x="90" y="164" width="180" height="44" rx="8" fill="#173D35" stroke="#63D4B0"/>
+    <text x="180" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#D7FFF0">phonemic · Pike</text>
+    <text x="180" y="196" text-anchor="middle" font-size="10" fill="#d1e1ed">within a language</text>
+  </g>
+  <g id="emic-etymology-component-4-phonetics" class="quiz-blur">
+    <rect x="4" y="244" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="59" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">phonetics</text>
+    <text x="59" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">sound description</text>
+  </g>
+  <g id="emic-etymology-component-5-emic" class="quiz-blur">
+    <rect x="125" y="244" width="110" height="44" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">EMIC</text>
+    <text x="180" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">insider meanings</text>
+  </g>
+  <g id="emic-etymology-component-6-phonology" class="quiz-blur">
+    <rect x="246" y="244" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="301" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">phonology</text>
+    <text x="301" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">sound system</text>
+  </g>
+  <g class="quiz-blur">
+  <rect x="12" y="298" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="339" text-anchor="middle" font-size="10" fill="currentColor" class="quiz-blur">Understand categories from within a culture.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" role="img" aria-label="Crisis Intervention and Referral" font-family="system-ui,sans-serif" text-anchor="middle"><g transform="translate(0 -376)" id="q1-crisis-intervention-and-referral">
+    <rect x="6" y="376" width="348" height="174" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="395" font-size="12" font-weight="700" fill="#b69ad7">Crisis intervention and referral</text>
+    <rect x="100" y="407" width="160" height="30" rx="7" fill="#263b52" stroke="#83b7e8"/>
+    <text x="180" y="426" font-size="11" fill="#eef5ff">◇ Assess immediate safety</text>
+    <path d="M180 437 V448 H88 V457" fill="none" stroke="#91a9bd" stroke-width="1.5"/>
+    <path d="M180 448 H272 V457" fill="none" stroke="#91a9bd" stroke-width="1.5"/>
+    <rect x="14" y="457" width="148" height="54" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <text x="88" y="473" font-weight="700" font-size="10" fill="#eef5ff">⚠ Crisis identified</text>
+    <path d="M26 479 H150" fill="none" stroke="#83b7e8" stroke-opacity=".55"/>
+    <text x="88" y="493" font-size="11" fill="#eef5ff">Immediate stabilization</text>
+    <text x="88" y="505" font-size="10" fill="#cce5ff">Then independent care</text>
+    <rect x="198" y="457" width="148" height="54" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <text x="272" y="473" font-weight="700" font-size="10" fill="#c3f4e2">✓ No crisis established</text>
+    <path d="M210 479 H334" fill="none" stroke="#78d8b8" stroke-opacity=".55"/>
+    <text x="272" y="493" font-size="11" fill="#c3f4e2">Independent referral</text>
+    <text x="272" y="505" font-size="10" fill="#c3f4e2">Maintain boundaries</text>
+    <text x="180" y="535" font-size="11" fill="#e5eef8">Distress alone does not establish a crisis.</text>
+    </g></svg>

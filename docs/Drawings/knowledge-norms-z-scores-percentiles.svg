@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.114 2262.571 349.771 376.857" role="img" aria-label="Norms, Z-Scores, and Percentiles" font-family="system-ui,sans-serif"><g transform="scale(0.8571428571428571)" id="q4-standard-error-of-measurement-sem"><g transform="translate(0 -68)" id="q4-standard-error-of-measurement-sem-2"><g transform="translate(0 872)" id="q4-reliability-overview"><g transform="translate(0 126)" id="q4-spearman-brown-test-length"><g transform="translate(30 1716)">
+            <rect x="-14.7" y="3" width="389.4" height="421" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+            <text x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#b69ad7">NORMS AND STANDARD SCORES</text>
+            <rect x="13" y="38" width="334" height="93" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+            <text x="180" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">1. Norm group</text>
+            <g transform="translate(34 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(60.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(87 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(113.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(140 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(166.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(193 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(219.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(246 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(272.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(299 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(325.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <text x="180" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">Reference sample for score interpretation</text>
+            <text x="180" y="121" text-anchor="middle" font-size="10" font-weight="400" fill="#e5b786">Mean = 100 · SD = 15</text>
+            <rect x="13" y="141" width="334" height="169" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="180" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#83b7e8">2. Standard score (z-score)</text>
+            <path d="M30 229C82 229 111 222 135 193C160 163 200 163 225 193C249 222 278 229 330 229Z" fill="none" stroke="#83b7e8"/>
+            <path d="M180 176V229" fill="none" stroke="#e5eef8"/>
+            <path d="M230 199V229" fill="none" stroke="#e5b786"/>
+            <circle cx="230" cy="199" r="3.5" fill="#e5b786"/>
+            <text x="30" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">55</text>
+            <text x="30" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-3</text>
+            <text x="80" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">70</text>
+            <text x="80" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-2</text>
+            <text x="130" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">85</text>
+            <text x="130" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-1</text>
+            <text x="180" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">100</text>
+            <text x="180" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">0</text>
+            <text x="230" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5b786">115</text>
+            <text x="230" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">1</text>
+            <text x="280" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">130</text>
+            <text x="280" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">2</text>
+            <text x="330" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">145</text>
+            <text x="330" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">3</text>
+            <text x="180" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#e5eef8">z = (115 − 100) / 15 = +1</text>
+            <text x="180" y="289" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">A z-score tells how many SDs a score is from the mean.</text>
+            <text x="180" y="302" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">Positive = above · Negative = below · Zero = mean</text>
+            <rect x="13" y="320" width="334" height="88" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+            <text x="180" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#78d8b8">3. Percentile rank</text>
+            <rect x="30" y="350" width="300" height="19" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="30" y="350" width="252" height="19" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="156" y="364" text-anchor="middle" font-size="10" font-weight="400" fill="#172334">84%</text>
+            <path d="M282 346V373" fill="none" stroke="#e5b786"/>
+            <text x="180" y="386" text-anchor="middle" font-size="11" font-weight="400" fill="#78d8b8">Approximately 84th percentile</text>
+            <text x="180" y="400" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Assuming a normal distribution</text>
+          </g></g></g></g></g></svg>

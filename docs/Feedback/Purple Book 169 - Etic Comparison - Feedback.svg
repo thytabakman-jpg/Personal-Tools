@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q2-feedback-b-title q2-feedback-b-desc" font-family="system-ui,sans-serif">
+  <title id="q2-feedback-b-title">Etic Comparison</title>
+  <desc id="q2-feedback-b-desc">Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+    <g text-anchor="middle" font-size="10" id="q2-art-b">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Etic</text>
+        <text x="88" y="42" fill="#83b7e8">Outsider comparison</text>
+        <g transform="translate(-157.544118 -171.617647) scale(0.911764706)">
+        <g transform="translate(183 -222)" id="q2-etic">
+        <g text-anchor="middle">
+        <rect x="17" y="468" width="66" height="66" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.1"/>
+        <text x="50" y="485" font-size="9" font-weight="bold" fill="#eef5ff">Culture A</text>
+        <line x1="29" y1="500" x2="71" y2="500" stroke="#83b7e8" stroke-width="1.3"/>
+        <circle cx="42" cy="500" r="2.8" fill="#cce5ff"/>
+        <line x1="29" y1="516" x2="71" y2="516" stroke="#83b7e8" stroke-width="1.3"/>
+        <circle cx="58" cy="516" r="2.8" fill="#cce5ff"/>
+        <rect x="94" y="468" width="66" height="66" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.1"/>
+        <text x="127" y="485" font-size="9" font-weight="bold" fill="#eef5ff">Culture B</text>
+        <line x1="106" y1="500" x2="148" y2="500" stroke="#83b7e8" stroke-width="1.3"/>
+        <circle cx="119" cy="500" r="2.8" fill="#cce5ff"/>
+        <line x1="106" y1="516" x2="148" y2="516" stroke="#83b7e8" stroke-width="1.3"/>
+        <circle cx="135" cy="516" r="2.8" fill="#cce5ff"/>
+        <path d="M50 534 V546 H127 V534" fill="none" stroke="#83b7e8" stroke-width="1.3"/>
+        <rect x="29" y="551" width="119" height="22" rx="5" fill="#24405c"/>
+        <text x="88.5" y="565" font-size="9" font-weight="bold" fill="#cce5ff">Shared analytic lens</text>
+        </g>
+        </g>
+        </g>
+        <text x="88" y="186" fill="#cce5ff">Compares across cultures</text>
+        <text x="88" y="199" fill="#cce5ff">from the outside</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

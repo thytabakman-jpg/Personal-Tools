@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q3-feedback-c-title q3-feedback-c-desc" font-family="system-ui,sans-serif">
+  <title id="q3-feedback-c-title">Contracting</title>
+  <desc id="q3-feedback-c-desc">Therapist and client come together to agree on goals and tasks in a collaborative agreement.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+    <g text-anchor="middle" font-size="10" id="q3-art-c">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Contracting</text>
+        <text x="88" y="42" fill="#83b7e8">Shared by both</text>
+        <circle cx="53" cy="70" r="7" fill="#365a7d" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M39 91 Q40 79 53 79 Q66 79 67 91" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="123" cy="70" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M109 91 Q110 79 123 79 Q136 79 137 91" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="53" y="105" text-anchor="middle" font-size="8.5" fill="#cce5ff">Therapist</text>
+        <text x="123" y="105" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Client</text>
+        <path d="M53 109 V116 H88 V122 M123 109 V116 H88" fill="none" stroke="#78d8b8" stroke-width="1.4"/>
+        <path d="M84 117 L88 123 L92 117" fill="none" stroke="#78d8b8" stroke-width="1.4"/>
+        <rect x="34" y="126" width="108" height="35" rx="7" fill="#24443f" stroke="#78d8b8"/>
+        <path d="M45 138 L49 142 L56 134" fill="none" stroke="#a8ebd3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="94" y="141" text-anchor="middle" font-size="8.8" fill="#e1fff4">Agree goals</text>
+        <text x="88" y="154" text-anchor="middle" font-size="8.8" fill="#e1fff4">and tasks</text>
+        <text x="88" y="186" fill="#cce5ff">Collaborative</text>
+        <text x="88" y="199" fill="#cce5ff">agreement</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

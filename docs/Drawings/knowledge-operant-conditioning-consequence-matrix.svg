@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1070 366 236" role="img" aria-label="Operant Conditioning Consequence Matrix" font-family="system-ui,sans-serif"><g id="q3-panel-8" transform="translate(0 1078)">
+    <rect x="5" y="0" width="350" height="220" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">OPERANT CONDITIONING · CONSEQUENCE MATRIX</text>
+    <text x="95" y="38" text-anchor="middle" font-size="10" fill="#e5eef8">+ Add stimulus</text>
+    <text x="265" y="38" text-anchor="middle" font-size="10" fill="#e5eef8">− Remove stimulus</text>
+    <rect x="12" y="48" width="166" height="60" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <text x="95" y="63" text-anchor="middle" font-size="10" fill="#8fd2ae">Positive reinforcement</text>
+    <text x="95" y="80" text-anchor="middle" font-size="9" fill="#e5eef8">Praise after practice</text>
+    <text x="95" y="96" text-anchor="middle" font-size="10" fill="#8fd2ae">↑ Behaviour increases</text>
+    <rect x="182" y="48" width="166" height="60" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+    <text x="265" y="63" text-anchor="middle" font-size="10" fill="#8fd2ae">Negative reinforcement</text>
+    <text x="265" y="80" text-anchor="middle" font-size="9" fill="#e5eef8">Alarm stops after buckling</text>
+    <text x="265" y="96" text-anchor="middle" font-size="10" fill="#8fd2ae">↑ Behaviour increases</text>
+    <rect x="12" y="116" width="166" height="60" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <text x="95" y="131" text-anchor="middle" font-size="10" fill="#ef9a9a">Positive punishment</text>
+    <text x="95" y="148" text-anchor="middle" font-size="9" fill="#e5eef8">Extra chore after rule breach</text>
+    <text x="95" y="164" text-anchor="middle" font-size="10" fill="#ef9a9a">↓ Behaviour decreases</text>
+    <rect x="182" y="116" width="166" height="60" rx="8" fill="#402b35" stroke="#ef9a9a" stroke-width="1"/>
+    <text x="265" y="131" text-anchor="middle" font-size="10" fill="#ef9a9a">Negative punishment</text>
+    <text x="265" y="148" text-anchor="middle" font-size="9" fill="#e5eef8">Lose game access</text>
+    <text x="265" y="164" text-anchor="middle" font-size="10" fill="#ef9a9a">↓ Behaviour decreases</text>
+    <text x="180" y="194" text-anchor="middle" font-size="10" fill="#e5eef8">Extinction: discontinue maintaining reinforcement</text>
+    <text x="180" y="209" text-anchor="middle" font-size="9" fill="#e5eef8">Previously reinforced behaviour declines</text>
+  </g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q6-feedback-d-title q6-feedback-d-desc" font-family="system-ui,sans-serif">
+<title id="q6-feedback-d-title">Systematic Desensitisation</title><desc id="q6-feedback-d-desc">A clearer visual explanation for Systematic Desensitisation.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+<g text-anchor="middle" font-size="10"><g transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Systematic Desensitisation</text><text x="88" y="42" fill="#83b7e8">Graded exposure with relaxation</text>
+<g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="90" y="63" font-size="8" fill="#ffdfae">EXPOSURE IN SMALL STEPS</text>
+<path d="M25 127 H155" stroke="#8c795c" stroke-width="1.2"/>
+<rect x="30" y="108" width="36" height="19" rx="3" fill="#594a35" stroke="#e8b86d"/><rect x="72" y="91" width="36" height="36" rx="3" fill="#594a35" stroke="#e8b86d"/><rect x="114" y="74" width="36" height="53" rx="3" fill="#594a35" stroke="#e8b86d"/>
+<g fill="#ffdfae" font-size="8"><text x="48" y="121">LOW</text><text x="90" y="112">MEDIUM</text><text x="132" y="103">HIGH</text></g>
+<path d="M29 141 Q39 135 49 141 T69 141 T89 141 T109 141 T129 141 T151 141" fill="none" stroke="#78d8b8" stroke-width="1.5"/>
+<text x="90" y="155" font-size="8" fill="#c3f4e2">relaxation practiced at each step</text></g>
+<text x="88" y="186" fill="#cce5ff">Gradual fear hierarchy</text><text x="88" y="199" fill="#cce5ff">+ relaxation</text>
+</g></g></g><path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/></svg>

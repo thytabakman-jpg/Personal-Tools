@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1091 366 170" role="img" aria-label="Alloplastic and Autoplastic Coping" font-family="system-ui,sans-serif"><g transform="translate(0 652)" id="q2-coping-with-the-environment">
+    <rect x="5" y="447" width="350" height="154" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+    <text x="180" y="465" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">COPING WITH THE ENVIRONMENT</text>
+    <rect x="12" y="475" width="164" height="117" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+    <rect x="184" y="475" width="164" height="117" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+    <text x="94" y="492" text-anchor="middle" font-size="12" fill="#83b7e8" font-weight="700">Alloplastic</text>
+    <text x="266" y="492" text-anchor="middle" font-size="12" fill="#e5b786" font-weight="700">Autoplastic</text>
+    <rect x="49" y="500" width="90" height="57" rx="12" stroke="#83b7e8" stroke-dasharray="4 3" fill="none"/>
+    <g stroke="#83b7e8" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <circle cx="94" cy="511" r="5"/>
+      <path d="M94 516v14m-8 -8h16m-8 8l-6 9m6 -9l6 9"/>
+    </g>
+    <rect x="221" y="500" width="90" height="57" rx="12" stroke="#e5b786" stroke-dasharray="4 3" fill="none"/>
+    <g stroke="#e5b786" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <circle cx="266" cy="511" r="5"/>
+      <path d="M266 516v14m-8 -8h16m-8 8l-6 9m6 -9l6 9"/>
+    </g>
+    <path d="M76 528H37l7 -5m-7 5l7 5M112 528h39l-7 -5m7 5l-7 5" stroke="#83b7e8" stroke-width="2" fill="none"/>
+    <path d="M216 528h32l-7 -5m7 5l-7 5M316 528h-32l7 -5m-7 5l7 5" stroke="#e5b786" stroke-width="2" fill="none"/>
+    <text x="94" y="572" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Change the environment</text>
+    <text x="266" y="572" text-anchor="middle" font-size="10" fill="#e5eef8" font-weight="400">Change oneself</text>
+    <text x="94" y="584" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">e.g. challenge discrimination</text>
+    <text x="266" y="584" text-anchor="middle" font-size="9" fill="#e5eef8" font-weight="400">e.g. change coping response</text>
+  </g></svg>

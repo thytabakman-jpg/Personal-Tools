@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q3-feedback-a-title q3-feedback-a-desc" font-family="system-ui,sans-serif">
+  <title id="q3-feedback-a-title">Empty-Chair Technique</title>
+  <desc id="q3-feedback-a-desc">The client speaks toward an empty chair as if addressing an imagined other, creating an experiential dialogue.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    
+    <g text-anchor="middle" font-size="10" id="q3-art-a">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Empty-Chair Technique</text>
+        <text x="88" y="42" fill="#83b7e8">Imagined dialogue</text>
+        <circle cx="48" cy="73" r="6" fill="#c0a0e6"/>
+        <path d="M48 80 V98 M39 87 Q48 82 57 87 M48 98 L41 108 M48 98 L55 108" fill="none" stroke="#e4d2fa" stroke-width="2" stroke-linecap="round"/>
+        <path d="M119 88 V65 H127 V86 H145 V92 H119 Z M123 92 V108 M141 92 V108" fill="none" stroke="#c0a0e6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M62 78 H104 M98 74 L104 78 L98 82 M104 87 H62 M68 83 L62 87 L68 91" fill="none" stroke="#c0a0e6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="48" y="124" text-anchor="middle" font-size="8.5" fill="#eef5ff">Client speaks</text>
+        <text x="132" y="124" text-anchor="middle" font-size="8.5" fill="#eef5ff">Empty chair</text>
+        <text x="88" y="143" text-anchor="middle" font-size="9" fill="#d7bdf1">Imagined other in dialogue</text>
+        <text x="88" y="186" fill="#cce5ff">Experiential dialogue</text>
+        <text x="88" y="199" fill="#cce5ff">Sometimes integrated into TA</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

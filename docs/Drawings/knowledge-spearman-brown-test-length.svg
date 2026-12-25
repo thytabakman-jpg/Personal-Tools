@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.114 1825.429 349.771 440.286" role="img" aria-label="Spearman–Brown Test-Length Formula" font-family="system-ui,sans-serif"><g transform="scale(0.8571428571428571)" id="q4-standard-error-of-measurement-sem"><g transform="translate(0 -68)" id="q4-standard-error-of-measurement-sem-2"><g transform="translate(0 872)" id="q4-reliability-overview"><g transform="translate(0 126)" id="q4-spearman-brown-test-length"><g transform="translate(30 1206)">
+            <rect x="-14.7" y="3" width="389.4" height="495" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+            <text x="180" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#b69ad7">TEST LENGTH · SPEARMAN–BROWN</text>
+            <text x="180" y="42" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">How does changing test length affect reliability?</text>
+            <rect x="13" y="54" width="162" height="110" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+            <text x="94" y="72" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">10 questions</text>
+            <rect x="26" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="40" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="54" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="68" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="82" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="96" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="110" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="124" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="138" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="152" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="27" y="119" width="134" height="15" rx="5" fill="#e5b786" stroke="#e5b786"/>
+            <rect x="27" y="119" width="80.39999999999999" height="15" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="94" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#78d8b8">r = .60</text>
+            <rect x="185" y="54" width="162" height="110" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+            <text x="266" y="72" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">20 questions</text>
+            <rect x="198" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="212" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="226" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="240" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="254" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="268" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="282" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="296" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="310" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="324" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="198" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="212" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="226" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="240" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="254" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="268" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="282" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="296" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="310" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="324" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="199" y="119" width="134" height="15" rx="5" fill="#e5b786" stroke="#e5b786"/>
+            <rect x="199" y="119" width="100.5" height="15" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="266" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#78d8b8">r = .75</text>
+            <rect x="25" y="177" width="310" height="52" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="2"/>
+            <text x="118" y="207" text-anchor="middle" font-size="15" font-weight="400" fill="#e5eef8">r(new) =</text>
+            <text x="221" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#83b7e8">kr</text>
+            <path d="M166 200H276" fill="none" stroke="#e5eef8"/>
+            <text x="221" y="217" text-anchor="middle" font-size="14" font-weight="400" fill="#e5eef8">1 + (k − 1)r</text>
+            <text x="180" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Understanding each part</text>
+            <rect x="13" y="256" width="162" height="60" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="94" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="#83b7e8">k · Length multiplier</text>
+            <text x="94" y="289" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">20 ÷ 10 = 2</text>
+            <text x="94" y="305" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">New length ÷ old length</text>
+            <rect x="185" y="256" width="162" height="60" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="266" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="#83b7e8">r · Original reliability</text>
+            <text x="266" y="289" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">.60 = 60%</text>
+            <text x="266" y="305" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">True-score variance proportion</text>
+            <rect x="13" y="322" width="162" height="60" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+            <text x="94" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#e5b786">kr · Numerator</text>
+            <text x="94" y="355" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">2 × .60 = 1.20</text>
+            <text x="94" y="371" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">Scales the original reliability</text>
+            <rect x="185" y="322" width="162" height="60" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+            <text x="266" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#e5b786">1 + (k − 1)r</text>
+            <text x="266" y="355" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">1 + (2 − 1).60 = 1.60</text>
+            <text x="266" y="371" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">Adjusts for shared true-score variance</text>
+            <text x="180" y="398" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Why the denominator?</text>
+            <text x="180" y="413" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Averaging comparable items reduces random error,</text>
+            <text x="180" y="426" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">not the shared true-score variance.</text>
+            <text x="180" y="440" text-anchor="middle" font-size="10" font-weight="400" fill="#83b7e8">Equivalent form: r(new) = r / [r + (1 − r)/k]</text>
+            <rect x="25" y="449" width="310" height="25" rx="5" fill="#30263f" stroke="#b69ad7"/>
+            <text x="180" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#e5eef8">1.20 ÷ 1.60 = .75</text>
+            <text x="180" y="488" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Assumes comparable items with uncorrelated errors.</text>
+          </g></g></g></g></g></svg>

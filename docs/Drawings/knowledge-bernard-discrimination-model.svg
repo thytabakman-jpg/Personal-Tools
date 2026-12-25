@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 497" role="img" aria-label="Bernard’s Discrimination Model" font-family="system-ui,sans-serif" text-anchor="middle"><g transform="translate(0 -1058)" id="q1-bernard-s-discrimination-model">
+      <rect x="6" y="1058" width="348" height="497" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+      <text x="180" y="1081" font-size="12" fill="#b69ad7" font-weight="700">BERNARD'S DISCRIMINATION MODEL</text>
+      <text x="180" y="1100" font-size="9.6" fill="#d8eeff" font-weight="500">Two independent dimensions · nine combinations</text>
+      <rect x="19" y="1114" width="322" height="53" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+      <text x="180" y="1132" font-size="9.5" fill="#c5e9ff" font-weight="700">SUPERVISEE'S CONCERN</text>
+      <text x="180" y="1151" font-size="10" fill="#fff" font-weight="500">“How do I make sense of the invitation?”</text>
+      <text x="227" y="1185" font-size="11" fill="#c5e9ff" font-weight="700">ROLE · How do I help?</text>
+      <text x="57" y="1200" font-size="10" fill="#d7baf7" font-weight="700">FOCUS ↓</text>
+      <text x="57" y="1213" font-size="8" fill="#fff" font-weight="500">What needs</text>
+      <text x="57" y="1224" font-size="8" fill="#fff" font-weight="500">attention?</text>
+      <rect x="103" y="1193" width="75" height="36" rx="5" fill="#304c63" stroke="#83b7e8"/>
+      <text x="140.5" y="1207" font-size="9" fill="#fff" font-weight="700">Teacher</text>
+      <text x="140.5" y="1220" font-size="8.5" fill="#c5e9ff" font-weight="500">Instruct</text>
+      <rect x="183" y="1193" width="75" height="36" rx="5" fill="#304c63" stroke="#83b7e8"/>
+      <text x="220.5" y="1207" font-size="9" fill="#fff" font-weight="700">Counsellor</text>
+      <text x="220.5" y="1220" font-size="8.5" fill="#c5e9ff" font-weight="500">Explore</text>
+      <rect x="263" y="1193" width="75" height="36" rx="5" fill="#304c63" stroke="#83b7e8"/>
+      <text x="300.5" y="1207" font-size="9" fill="#fff" font-weight="700">Consultant</text>
+      <text x="300.5" y="1220" font-size="8.5" fill="#c5e9ff" font-weight="500">Collaborate</text>
+      <rect x="12" y="1236" width="86" height="57" rx="5" fill="#392e4c" stroke="#b69ad7"/>
+      <text x="55" y="1261" font-size="8.3" fill="#fff" font-weight="700">Intervention</text>
+      <text x="55" y="1275" font-size="8.4" fill="#eadcff" font-weight="500">Clinical skills</text>
+      <g id="bernard-cell-1236-103"><rect x="103" y="1236" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="140.5" y="1261.5" font-size="8.3" fill="#fff" font-weight="500">Demonstrate</text>
+      <text x="140.5" y="1272.5" font-size="8.3" fill="#fff" font-weight="500">a technique</text>
+      </g><g id="bernard-cell-1236-183"><rect x="183" y="1236" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="220.5" y="1261.5" font-size="8.3" fill="#fff" font-weight="500">Explore anxiety</text>
+      <text x="220.5" y="1272.5" font-size="8.3" fill="#fff" font-weight="500">using a skill</text>
+      </g><g id="bernard-cell-1236-263"><rect x="263" y="1236" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="300.5" y="1261.5" font-size="7.1" fill="#fff" font-weight="500">Discuss alternative</text>
+      <text x="300.5" y="1272.5" font-size="8.3" fill="#fff" font-weight="500">techniques</text>
+      </g><rect x="12" y="1299" width="86" height="57" rx="5" fill="#392e4c" stroke="#b69ad7"/>
+      <text x="55" y="1324" font-size="8.3" fill="#fff" font-weight="700">Conceptualisation</text>
+      <text x="55" y="1338" font-size="8.4" fill="#eadcff" font-weight="500">Understanding</text>
+      <g id="bernard-cell-1299-103"><rect x="103" y="1299" width="75" height="57" rx="5" fill="#527e9f" stroke="#d8eeff" stroke-width="2.5"/>
+      <text x="140.5" y="1324.5" font-size="8.3" fill="#fff" font-weight="500">Explain a</text>
+      <text x="140.5" y="1335.5" font-size="8.3" fill="#fff" font-weight="500">clinical concept</text>
+      </g><g id="bernard-cell-1299-183"><rect x="183" y="1299" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="220.5" y="1324.5" font-size="8.3" fill="#fff" font-weight="500">Explore personal</text>
+      <text x="220.5" y="1335.5" font-size="8.3" fill="#fff" font-weight="500">assumptions</text>
+      </g><g id="bernard-cell-1299-263"><rect x="263" y="1299" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="300.5" y="1319" font-size="8.3" fill="#fff" font-weight="500">Develop a case</text>
+      <text x="300.5" y="1330" font-size="8.3" fill="#fff" font-weight="500">formulation</text>
+      <text x="300.5" y="1341" font-size="8.3" fill="#fff" font-weight="500">together</text>
+      </g><rect x="12" y="1362" width="86" height="57" rx="5" fill="#392e4c" stroke="#b69ad7"/>
+      <text x="55" y="1387" font-size="8.3" fill="#fff" font-weight="700">Personalisation</text>
+      <text x="55" y="1401" font-size="8.4" fill="#eadcff" font-weight="500">Self-awareness</text>
+      <g id="bernard-cell-1362-103"><rect x="103" y="1362" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="140.5" y="1387.5" font-size="8.3" fill="#fff" font-weight="500">Teach about</text>
+      <text x="140.5" y="1398.5" font-size="7.1" fill="#fff" font-weight="500">countertransference</text>
+      </g><g id="bernard-cell-1362-183"><rect x="183" y="1362" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="220.5" y="1387.5" font-size="8.3" fill="#fff" font-weight="500">Explore emotional</text>
+      <text x="220.5" y="1398.5" font-size="8.3" fill="#fff" font-weight="500">reactions</text>
+      </g><g id="bernard-cell-1362-263"><rect x="263" y="1362" width="75" height="57" rx="5" fill="#263b52" stroke="#52728e"/>
+      <text x="300.5" y="1387.5" font-size="8.3" fill="#fff" font-weight="500">Discuss managing</text>
+      <text x="300.5" y="1398.5" font-size="8.3" fill="#fff" font-weight="500">personal reactions</text>
+      <text x="180" y="1430" font-size="9.5" fill="#c5e9ff" font-weight="600">3 focuses × 3 roles = 9 combinations</text>
+      </g><path d="M180 1438 V1450 M175 1444 L180 1450 L185 1444" fill="none" stroke="#a9d5f2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="19" y="1455" width="322" height="72" rx="8" fill="#263b52" stroke="#d8eeff" stroke-width="2"/>
+      <text x="180" y="1473" font-size="9.9" fill="#d8eeff" font-weight="700">CONCEPTUALISATION × TEACHER</text>
+      <text x="180" y="1494" font-size="9.6" fill="#fff" font-weight="500">Supervisor explains how the invitation may</text>
+      <text x="180" y="1510" font-size="9.6" fill="#fff" font-weight="500">affect boundaries and therapeutic roles.</text>
+      <text x="180" y="1543" font-size="9.2" fill="#d8eeff" font-weight="500">Change either axis → change the intervention.</text>
+    </g></svg>
