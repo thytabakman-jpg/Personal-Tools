@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Egocentrism</tspan></text>
+  <g id="pb12-art-egocentrism"><g stroke-width="1.7"><circle cx="45" cy="80" r="12" fill="#365a7d" stroke="#83b7e8"/><path d="M26 119 Q26 94 45 94 Q64 94 64 119" fill="#365a7d" stroke="#83b7e8"/><circle cx="136" cy="80" r="12" fill="#473d68" stroke="#ac91d3"/><path d="M117 119 Q117 94 136 94 Q155 94 155 119" fill="#473d68" stroke="#ac91d3"/></g><path d="M62 73 Q90 51 119 73" fill="none" stroke="#83b7e8" stroke-width="2" stroke-dasharray="3 3"/><path d="M84 67 l7 6 l-8 3" fill="none" stroke="#83b7e8" stroke-width="2"/><path d="M76 103 H106" stroke="#ac91d3" stroke-width="2" stroke-dasharray="3 3"/><path d="M85 98 l-7 5 l7 5" stroke="#ac91d3" fill="none" stroke-width="2"/><text x="90" y="138" text-anchor="middle" font-size="9" fill="#cce5ff">My view ≠ your view</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Difficulty taking another</tspan><tspan x="90" dy="10.5">perspective</tspan></text>
 </svg>
