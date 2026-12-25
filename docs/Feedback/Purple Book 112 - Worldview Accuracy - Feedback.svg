@@ -5,6 +5,7 @@
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
   <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Worldview Accuracy</tspan></text>
+  <g id="pb112-art-worldview-accuracy"><g fill="none" stroke="#83b7e8" stroke-width="2"><circle cx="90" cy="92" r="32"/><ellipse cx="90" cy="92" rx="13" ry="32"/><path d="M58 92 H122 M64 76 H116 M64 108 H116"/></g><g fill="#263b52" stroke="#ac91d3" stroke-width="1.8"><circle cx="37" cy="90" r="10"/><circle cx="143" cy="90" r="10"/></g><path d="M48 90 H58 M122 90 H132" stroke="#78d8b8" stroke-width="2" stroke-dasharray="3 2"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Different perspectives</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
   <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">A claim about the</tspan><tspan x="90" dy="10.5">accuracy of worldview</tspan></text>
 </svg>
