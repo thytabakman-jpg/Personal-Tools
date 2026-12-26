@@ -1,0 +1,33 @@
+# Drawing Library: AI navigation
+
+These instructions apply to the Drawing Library in this directory. Follow the user's current request and inspect the actual files before making changes.
+
+## Find only what the task needs
+
+- Start with filenames and targeted searches. Open the relevant SVG and only the small number of examples needed to establish the applicable template.
+- Use `rg --files docs/Drawings docs/Feedback` and filter by a person's name, concept, or Purple Book question number. Quote paths containing spaces.
+- Search for a particular record or function in the catalogue or app, then read the surrounding lines. Avoid loading entire large files into the conversation when a targeted search answers the question. Expand the search when needed for correctness.
+- For a whole-library audit, use scripts or focused searches to collect counts and exceptions. Inspect representative content, and report the actual scope of inspection.
+- This repository contains other tools and a separate exposure workshop. Open those only when relevant to the task.
+
+## Map
+
+- `docs/README.md`: library overview, source rules, naming guidance and local checks. Its Q3 instruction to search `index.html` may be stale; locate the current SVG by searching.
+- `docs/index.html`: page structure and script references.
+- `docs/Library Styles v1.css`: site styling.
+- `docs/Library App v1.js`: site behaviour, filters, SVG loading, browser-local editing and filename migrations.
+- `docs/Library Catalogue v1.js`: drawing and feedback records, titles, search text and source URLs. Search for the exact filename, person or question; inspect the complete relevant record before editing.
+- `docs/Drawings/`: individual People, Theory and Concepts, and other drawing SVGs. Search filenames for the subject or category.
+- `docs/Feedback/`: individual Feedback SVGs, generally named with the Purple Book question number and concept. Match both identifiers.
+- `docs/Feedback Templates/Stop Sign Template v1.svg`: stop-sign template. Use it when the requested card calls for that design, not as a universal template.
+- `docs/Check Library v1.py`: local reference and SVG syntax checks; run with Python and Node from a complete checkout when relevant.
+
+## Editing and verification
+
+- The committed files in `docs/` are the permanent source. Browser-local SVG edits are previews, not repository changes.
+- For People cards, inspect the target and an appropriate existing People card before changing artwork or data. Preserve existing facts and design unless the task calls for a change; do not invent missing information.
+- For Feedback cards, check the specific question and concept, the existing SVG, and any applicable template. Avoid assuming answer correctness from a filename or colour.
+- Preserve filenames, catalogue references, existing browser data migrations and links unless a requested change requires otherwise. Confirm references when adding, moving or renaming an SVG.
+- Keep SVG elements independently editable when practical, with descriptive group IDs for meaningful components. Preserve viewBox, transforms, definitions and visual appearance unless the task requires a change.
+- Check the relevant output and run appropriate local checks. Explain what was verified and any limitations.
+- Do not consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Inspect workflow triggers before pushes or pull requests; use a verified self-hosted runner or local checks when appropriate.
