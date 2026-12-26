@@ -8,8 +8,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Crisis Intervention",
       "words": "Crisis intervention The supervisor offers immediate crisis support and refers the supervisee to an external counsellor, keeping treatment independent. Crisis intervention Immediate support + referral Supervisor Crisis support External counsellor Appropriate when crisis intervention is warranted A · Crisis intervention",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Crisis%20Intervention%20-%20Feedback.svg"
+      "questions": [
+        1
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Crisis%20Intervention%20-%20Feedback.svg",
+      "bookQuestion": 1046,
+      "optionIndex": 0
     }
   ],
   [
@@ -20,8 +24,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Role Conversion",
       "words": "Role conversion Transfer supervision. Previous power relationship remains relevant. Role conversion Transfer supervision Current supervisor Becomes therapist New supervisor Previous power relationship remains relevant B · Role conversion",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Role%20Conversion%20-%20Feedback.svg"
+      "questions": [
+        1
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Role%20Conversion%20-%20Feedback.svg",
+      "bookQuestion": 1046,
+      "optionIndex": 1
     }
   ],
   [
@@ -32,8 +40,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Direct Referral",
       "words": "Direct referral Preserve professional boundaries. Independent treatment · no overlapping roles. Direct referral Preserve professional boundaries Supervisor External therapist Refer Supervisee Independent treatment no overlapping roles C · Direct referral",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Direct%20Referral%20-%20Feedback.svg"
+      "questions": [
+        1
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Direct%20Referral%20-%20Feedback.svg",
+      "bookQuestion": 1046,
+      "optionIndex": 2
     }
   ],
   [
@@ -44,8 +56,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Written Consent",
       "words": "Written consent Simultaneous professional roles. Consent does not eliminate role conflict. Written consent Simultaneous professional roles Supervisor Therapist Dual Signed agreement Consent does not eliminate role conflict D · Written consent",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Written%20Consent%20-%20Feedback.svg"
+      "questions": [
+        1
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Written%20Consent%20-%20Feedback.svg",
+      "bookQuestion": 1046,
+      "optionIndex": 3
     }
   ],
   [
@@ -56,8 +72,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Standard Error of Measurement (SEM)",
       "words": "Standard Error of Measurement (SEM) A clearer, aligned centre diagram for SEM. SEM Individual score error OBSERVED SCORE 50 ± 6 44 50 56 score ± measurement error SEM = 6 points one standard error A · Standard error of measurement",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Standard%20Error%20of%20Measurement%20(SEM)%20-%20Feedback.svg"
+      "questions": [
+        4
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Standard%20Error%20of%20Measurement%20(SEM)%20-%20Feedback.svg",
+      "bookQuestion": 679,
+      "optionIndex": 0
     }
   ],
   [
@@ -68,8 +88,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Population Fit",
       "words": "Population Fit A clearer visual explanation for Population Fit. Population Fit Validity evidence NORM SAMPLE CLIENT Compare client scores with a reference Population fit? B · Population suitability",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Population%20Fit%20-%20Feedback.svg"
+      "questions": [
+        4
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Population%20Fit%20-%20Feedback.svg",
+      "bookQuestion": 679,
+      "optionIndex": 1
     }
   ],
   [
@@ -80,8 +104,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Social Loafing",
       "words": "Social Loafing Refined centre diagram for Social Loafing. Social Loafing Lower effort in groups INDIVIDUAL GROUP TASK EFFORT PER PERSON Alone Group Illustration: group size rises; Individual effort may fall. C · Social loafing",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Social%20Loafing%20-%20Feedback.svg"
+      "questions": [
+        4
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Social%20Loafing%20-%20Feedback.svg",
+      "bookQuestion": 679,
+      "optionIndex": 2
     }
   ],
   [
@@ -92,8 +120,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Norm Sample",
       "words": "Norm Sample Refined centre diagram for Norm Sample. Norm Sample Standardisation NORM SAMPLE STANDARD SCORES low average high sample → reference scores n = sample size D · Norm sample size",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Norm%20Sample%20-%20Feedback.svg"
+      "questions": [
+        4
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Norm%20Sample%20-%20Feedback.svg",
+      "bookQuestion": 679,
+      "optionIndex": 3
     }
   ],
   [
@@ -104,8 +136,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Authoritative",
       "words": "Authoritative A clearer, aligned centre diagram for Authoritative. Authoritative High warmth, high demands WARMTH HIGH LOW DEMANDS / LIMITS Permissive Authoritative warm + firm Uninvolved Authoritarian LOW HIGH Responsive guidance Clear boundaries A · Authoritative",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritative%20-%20Feedback.svg"
+      "questions": [
+        5
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritative%20-%20Feedback.svg",
+      "bookQuestion": 1051,
+      "optionIndex": 0
     }
   ],
   [
@@ -116,8 +152,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Authoritarian",
       "words": "Authoritarian A clearer, aligned centre diagram for Authoritarian. Authoritarian Low warmth, high demands WARMTH HIGH LOW DEMANDS / LIMITS Permissive Authoritative Uninvolved Authoritarian low warmth LOW HIGH Firm control Little dialogue B · Authoritarian",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritarian%20-%20Feedback.svg"
+      "questions": [
+        5
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritarian%20-%20Feedback.svg",
+      "bookQuestion": 1051,
+      "optionIndex": 1
     }
   ],
   [
@@ -128,8 +168,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Permissive",
       "words": "Permissive A clearer, aligned centre diagram for Permissive. Permissive High warmth, low demands WARMTH HIGH LOW DEMANDS / LIMITS Permissive warm, few limits Authoritative Uninvolved Authoritarian LOW HIGH Responsive care Few demands C · Permissive",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Permissive%20-%20Feedback.svg"
+      "questions": [
+        5
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Permissive%20-%20Feedback.svg",
+      "bookQuestion": 1051,
+      "optionIndex": 2
     }
   ],
   [
@@ -140,8 +184,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Nonpunitive",
       "words": "Nonpunitive Refined centre diagram for Nonpunitive. Nonpunitive Discipline method, not style ADULT RESPONSE TO BEHAVIOUR GUIDE PUNISH discipline method Guidance and limits without punishment D · Nonpunitive",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Nonpunitive%20-%20Feedback.svg"
+      "questions": [
+        5
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Nonpunitive%20-%20Feedback.svg",
+      "bookQuestion": 1051,
+      "optionIndex": 3
     }
   ],
   [
@@ -152,8 +200,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Empty-Chair Technique",
       "words": "Empty-chair technique The client speaks toward an empty chair as if addressing an imagined other, creating an experiential dialogue. Empty-chair technique Imagined dialogue Client speaks Empty chair Imagined other in dialogue Experiential dialogue Sometimes integrated into TA A · Empty-chair technique",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Empty-Chair%20Technique%20-%20Feedback.svg"
+      "questions": [
+        3
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Empty-Chair%20Technique%20-%20Feedback.svg",
+      "bookQuestion": 361,
+      "optionIndex": 0
     }
   ],
   [
@@ -164,8 +216,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Ego-State Analysis",
       "words": "Ego-state analysis Transactional analysis groups Parent, Adult, and Child as three distinct ego states within one model. Ego-state analysis Transactional analysis P Parent A Adult C Child Three distinct states · one model Parent · Adult Child B · Ego-state analysis",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Ego-State%20Analysis%20-%20Feedback.svg"
+      "questions": [
+        3
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Ego-State%20Analysis%20-%20Feedback.svg",
+      "bookQuestion": 361,
+      "optionIndex": 1
     }
   ],
   [
@@ -176,8 +232,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Contracting",
       "words": "Contracting Therapist and client come together to agree on goals and tasks in a collaborative agreement. Contracting Shared by both Therapist Client Agree goals and tasks Collaborative agreement C · Contracting",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Contracting%20-%20Feedback.svg"
+      "questions": [
+        3
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Contracting%20-%20Feedback.svg",
+      "bookQuestion": 361,
+      "optionIndex": 2
     }
   ],
   [
@@ -188,8 +248,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Assertiveness Training",
       "words": "Assertiveness training Practise a response, receive feedback, then rehearse and refine the behaviour. Assertiveness training Practise, then review Practise response Get feedback Rehearse + refine effective behaviour D · Assertiveness training",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Assertiveness%20Training%20-%20Feedback.svg"
+      "questions": [
+        3
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Assertiveness%20Training%20-%20Feedback.svg",
+      "bookQuestion": 361,
+      "optionIndex": 3
     }
   ],
   [
@@ -200,8 +264,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Reality Therapy",
       "words": "Reality Therapy A clearer, aligned centre diagram for Reality Therapy. Reality Therapy William Glasser WDEP · A CHOICE-FOCUSED PROCESS W D E P Want Doing Evaluate Plan What do I want? Choose a workable next step Choice and planning A · Reality therapy",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Reality%20Therapy%20-%20Feedback.svg"
+      "questions": [
+        6
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Reality%20Therapy%20-%20Feedback.svg",
+      "bookQuestion": 1095,
+      "optionIndex": 0
     }
   ],
   [
@@ -212,8 +280,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "REBT",
       "words": "REBT A clearer, aligned centre diagram for REBT. REBT Albert Ellis ABC · BELIEF MEDIATES RESPONSE A · EVENT B · BELIEF C · RESULT what happened meaning assigned feeling or action D · DISPUTE E · EFFECTIVE Cognitive restructuring B · REBT",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20REBT%20-%20Feedback.svg"
+      "questions": [
+        6
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20REBT%20-%20Feedback.svg",
+      "bookQuestion": 1095,
+      "optionIndex": 1
     }
   ],
   [
@@ -224,8 +296,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "DBT",
       "words": "DBT A clearer visual explanation for DBT. DBT Marsha Linehan DBT TREATMENT MODES Individual therapy Skills training Consultation team Phone coaching skills carry into daily life Skills in daily life C · DBT",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20DBT%20-%20Feedback.svg"
+      "questions": [
+        6
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20DBT%20-%20Feedback.svg",
+      "bookQuestion": 1095,
+      "optionIndex": 2
     }
   ],
   [
@@ -236,8 +312,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Systematic Desensitisation",
       "words": "Systematic Desensitisation A clearer visual explanation for Systematic Desensitisation. Systematic Desensitisation Graded exposure with relaxation EXPOSURE IN SMALL STEPS LOW MEDIUM HIGH relaxation practiced at each step Gradual fear hierarchy + relaxation D · Systematic desensitisation",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Systematic%20Desensitisation%20-%20Feedback.svg"
+      "questions": [
+        6
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Systematic%20Desensitisation%20-%20Feedback.svg",
+      "bookQuestion": 1095,
+      "optionIndex": 3
     }
   ],
   [
@@ -248,8 +328,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Legal History",
       "words": "Legal history Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness. Brown v. Board 1954 legal history 1954 School segregation Equal protection U.S. Supreme Court Segregated public schools unconstitutional A · Legal history",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Legal%20History%20-%20Feedback.svg"
+      "questions": [
+        2
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Legal%20History%20-%20Feedback.svg",
+      "bookQuestion": 169,
+      "optionIndex": 0
     }
   ],
   [
@@ -260,8 +344,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Etic Comparison",
       "words": "Etic comparison Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness. Etic Outsider comparison Culture A Culture B Shared analytic lens Compares across cultures from the outside B · Etic comparison",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Etic%20Comparison%20-%20Feedback.svg"
+      "questions": [
+        2
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Etic%20Comparison%20-%20Feedback.svg",
+      "bookQuestion": 169,
+      "optionIndex": 1
     }
   ],
   [
@@ -272,8 +360,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Rational Behaviour Therapy",
       "words": "Rational behaviour therapy Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness. RBT Albert Ellis · 1955 Rational Therapy RET · 1959 REBT · 1993 Rational emotive behaviour therapy C · Rational behaviour therapy",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Rational%20Behaviour%20Therapy%20-%20Feedback.svg"
+      "questions": [
+        2
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Rational%20Behaviour%20Therapy%20-%20Feedback.svg",
+      "bookQuestion": 169,
+      "optionIndex": 2
     }
   ],
   [
@@ -284,8 +376,12 @@ const LIBRARY_FEEDBACK_DRAWINGS = [
       "title": "Emic Perspective",
       "words": "Emic perspective Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness. Emic Insider perspective Culture Local meaning From inside Phonemic → emic Culture-specific meaning D · Emic perspective",
       "svg": null,
-      "questions": null,
-      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Emic%20Perspective%20-%20Feedback.svg"
+      "questions": [
+        2
+      ],
+      "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Emic%20Perspective%20-%20Feedback.svg",
+      "bookQuestion": 169,
+      "optionIndex": 3
     }
   ]
 ];
@@ -1052,58 +1148,6 @@ const LIBRARY_FEEDBACK = [
     "optionIndex": 3
   },
   {
-    "file": "Purple Book 1046 - Crisis Intervention Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Crisis Intervention",
-    "words": "Purple Book 1046 Crisis Intervention answer 1 feedback",
-    "svg": null,
-    "questions": [
-      1
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Crisis%20Intervention%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1046,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 1046 - Role Conversion Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Role Conversion",
-    "words": "Purple Book 1046 Role Conversion answer 2 feedback",
-    "svg": null,
-    "questions": [
-      1
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Role%20Conversion%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1046,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 1046 - Direct Referral Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Direct Referral",
-    "words": "Purple Book 1046 Direct Referral answer 3 feedback",
-    "svg": null,
-    "questions": [
-      1
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Direct%20Referral%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1046,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 1046 - Written Consent Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Written Consent",
-    "words": "Purple Book 1046 Written Consent answer 4 feedback",
-    "svg": null,
-    "questions": [
-      1
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201046%20-%20Written%20Consent%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1046,
-    "optionIndex": 3
-  },
-  {
     "file": "Purple Book 451 - Ground Rules - Feedback.svg",
     "source": "By Question",
     "title": "Ground Rules",
@@ -1552,58 +1596,6 @@ const LIBRARY_FEEDBACK = [
     "questions": [],
     "sourceUrl": "Feedback/Purple%20Book%20634%20-%20Inter%20Rater%20Reliability%20-%20Feedback.svg",
     "bookQuestion": 634,
-    "optionIndex": 3
-  },
-  {
-    "file": "Purple Book 679 - Standard Error of Measurement - Feedback.svg",
-    "source": "By Question",
-    "title": "Standard Error of Measurement",
-    "words": "Purple Book 679 Standard Error of Measurement answer 1 feedback",
-    "svg": null,
-    "questions": [
-      4
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Standard%20Error%20of%20Measurement%20-%20Feedback.svg",
-    "bookQuestion": 679,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 679 - Population Fit Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Population Fit",
-    "words": "Purple Book 679 Population Fit answer 2 feedback",
-    "svg": null,
-    "questions": [
-      4
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Population%20Fit%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 679,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 679 - Social Loafing Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Social Loafing",
-    "words": "Purple Book 679 Social Loafing answer 3 feedback",
-    "svg": null,
-    "questions": [
-      4
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Social%20Loafing%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 679,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 679 - Norm Sample Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Norm Sample",
-    "words": "Purple Book 679 Norm Sample answer 4 feedback",
-    "svg": null,
-    "questions": [
-      4
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20679%20-%20Norm%20Sample%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 679,
     "optionIndex": 3
   },
   {
@@ -2487,58 +2479,6 @@ const LIBRARY_FEEDBACK = [
     "optionIndex": 3
   },
   {
-    "file": "Purple Book 1051 - Authoritative Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Authoritative",
-    "words": "Purple Book 1051 Authoritative answer 1 feedback",
-    "svg": null,
-    "questions": [
-      5
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritative%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1051,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 1051 - Authoritarian Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Authoritarian",
-    "words": "Purple Book 1051 Authoritarian answer 2 feedback",
-    "svg": null,
-    "questions": [
-      5
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Authoritarian%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1051,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 1051 - Permissive Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Permissive",
-    "words": "Purple Book 1051 Permissive answer 3 feedback",
-    "svg": null,
-    "questions": [
-      5
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Permissive%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1051,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 1051 - Nonpunitive Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Nonpunitive",
-    "words": "Purple Book 1051 Nonpunitive answer 4 feedback",
-    "svg": null,
-    "questions": [
-      5
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201051%20-%20Nonpunitive%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1051,
-    "optionIndex": 3
-  },
-  {
     "file": "Purple Book 139 - Gerontology Specialty Supply - Feedback.svg",
     "source": "By Question",
     "title": "Gerontology Specialty Supply",
@@ -3020,58 +2960,6 @@ const LIBRARY_FEEDBACK = [
     "questions": [],
     "sourceUrl": "Feedback/Purple%20Book%20116%20-%20Transference%20-%20Feedback.svg",
     "bookQuestion": 116,
-    "optionIndex": 3
-  },
-  {
-    "file": "Purple Book 361 - Empty Chair Technique - Feedback.svg",
-    "source": "By Question",
-    "title": "Empty Chair Technique",
-    "words": "Purple Book 361 Empty Chair Technique answer 1 feedback",
-    "svg": null,
-    "questions": [
-      3
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Empty%20Chair%20Technique%20-%20Feedback.svg",
-    "bookQuestion": 361,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 361 - Ego State Analysis - Feedback.svg",
-    "source": "By Question",
-    "title": "Ego State Analysis",
-    "words": "Purple Book 361 Ego State Analysis answer 2 feedback",
-    "svg": null,
-    "questions": [
-      3
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Ego%20State%20Analysis%20-%20Feedback.svg",
-    "bookQuestion": 361,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 361 - Contracting Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Contracting",
-    "words": "Purple Book 361 Contracting answer 3 feedback",
-    "svg": null,
-    "questions": [
-      3
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Contracting%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 361,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 361 - Assertiveness Training Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Assertiveness Training",
-    "words": "Purple Book 361 Assertiveness Training answer 4 feedback",
-    "svg": null,
-    "questions": [
-      3
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20361%20-%20Assertiveness%20Training%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 361,
     "optionIndex": 3
   },
   {
@@ -4175,58 +4063,6 @@ const LIBRARY_FEEDBACK = [
     "optionIndex": 3
   },
   {
-    "file": "Purple Book 1095 - Reality Therapy Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Reality Therapy",
-    "words": "Purple Book 1095 Reality Therapy answer 1 feedback",
-    "svg": null,
-    "questions": [
-      6
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Reality%20Therapy%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1095,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 1095 - REBT Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "REBT",
-    "words": "Purple Book 1095 REBT answer 2 feedback",
-    "svg": null,
-    "questions": [
-      6
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201095%20-%20REBT%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1095,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 1095 - DBT Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "DBT",
-    "words": "Purple Book 1095 DBT answer 3 feedback",
-    "svg": null,
-    "questions": [
-      6
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201095%20-%20DBT%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1095,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 1095 - Systematic Desensitisation Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Systematic Desensitisation",
-    "words": "Purple Book 1095 Systematic Desensitisation answer 4 feedback",
-    "svg": null,
-    "questions": [
-      6
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%201095%20-%20Systematic%20Desensitisation%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 1095,
-    "optionIndex": 3
-  },
-  {
     "file": "Purple Book 1097 - Second Wave CBT - Feedback.svg",
     "source": "By Question",
     "title": "Second Wave CBT",
@@ -4785,58 +4621,6 @@ const LIBRARY_FEEDBACK = [
     "questions": [],
     "sourceUrl": "Feedback/Purple%20Book%20165%20-%20Confounding%20Variable%20-%20Feedback.svg",
     "bookQuestion": 165,
-    "optionIndex": 3
-  },
-  {
-    "file": "Purple Book 169 - Legal History Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Legal History",
-    "words": "Purple Book 169 Legal History answer 1 feedback",
-    "svg": null,
-    "questions": [
-      2
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Legal%20History%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 169,
-    "optionIndex": 0
-  },
-  {
-    "file": "Purple Book 169 - Etic Comparison Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Etic Comparison",
-    "words": "Purple Book 169 Etic Comparison answer 2 feedback",
-    "svg": null,
-    "questions": [
-      2
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Etic%20Comparison%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 169,
-    "optionIndex": 1
-  },
-  {
-    "file": "Purple Book 169 - Rational Behaviour Therapy Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Rational Behaviour Therapy",
-    "words": "Purple Book 169 Rational Behaviour Therapy answer 3 feedback",
-    "svg": null,
-    "questions": [
-      2
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Rational%20Behaviour%20Therapy%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 169,
-    "optionIndex": 2
-  },
-  {
-    "file": "Purple Book 169 - Emic Perspective Placeholder - Feedback.svg",
-    "source": "By Question",
-    "title": "Emic Perspective",
-    "words": "Purple Book 169 Emic Perspective answer 4 feedback",
-    "svg": null,
-    "questions": [
-      2
-    ],
-    "sourceUrl": "Feedback/Purple%20Book%20169%20-%20Emic%20Perspective%20Placeholder%20-%20Feedback.svg",
-    "bookQuestion": 169,
     "optionIndex": 3
   },
   {
