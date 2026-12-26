@@ -4,7 +4,7 @@ This directory contains the live page and the canonical source for the drawing l
 
 ## Permanent repair rule
 
-Permanent changes must be made to the relevant files in this directory and committed to GitHub. The page structure lives in [index.html](index.html), styles in [Library Styles v1.css](Library%20Styles%20v1.css), catalogue records in [Library Catalogue v1.js](Library%20Catalogue%20v1.js), and site behaviour in [Library App v1.js](Library%20App%20v1.js). SVG artwork lives in Drawings and Feedback. Do not treat edits stored in browser local storage as permanent source changes. Browser-local edits are local previews only.
+Permanent changes must be made to the relevant files in this directory and committed to GitHub. The page structure lives in [index.html](index.html), styles in [Library Styles v1.css](Library%20Styles%20v1.css), catalogue records in [Library Catalogue v1.js](Library%20Catalogue%20v1.js), [People Catalogue v1.js](People%20Catalogue%20v1.js), and [Feedback Catalogue v1.js](Feedback%20Catalogue%20v1.js), and site behaviour in [Library App v1.js](Library%20App%20v1.js). SVG artwork lives in Drawings and Feedback. Do not treat edits stored in browser local storage as permanent source changes. Browser-local edits are local previews only.
 
 After a repair is committed, refresh the live page after GitHub Pages has finished publishing the commit.
 

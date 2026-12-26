@@ -1,6 +1,8 @@
 
 
 const QUESTION_BY_SG={1046:1,169:2,361:3,679:4,1051:5,1095:6};
+const LIBRARY_DRAWINGS = [...LIBRARY_OTHER_DRAWINGS, ...LIBRARY_PEOPLE_DRAWINGS, ...LIBRARY_FEEDBACK_DRAWINGS]
+  .sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const ITEMS = LIBRARY_DRAWINGS.map(item => ({...item, migrated: true}));
 // Each placeholder is backed by its own SVG file; optionIndex uses the book's original answer order.
 ITEMS.push(...LIBRARY_FEEDBACK);

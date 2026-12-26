@@ -7,9 +7,9 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 root = pathlib.Path(__file__).resolve().parent
-catalogue = root / 'Library Catalogue v1.js'
-code = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';globalThis.records=[...LIBRARY_DRAWINGS,...LIBRARY_FEEDBACK]',c);console.log(JSON.stringify(c.records));"
-records = json.loads(subprocess.check_output(['node', '-e', code, str(catalogue)], text=True))
+catalogues = [root / name for name in ('Library Catalogue v1.js', 'People Catalogue v1.js', 'Feedback Catalogue v1.js')]
+code = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});for(const p of process.argv.slice(1))vm.runInContext(fs.readFileSync(p,'utf8'),c);vm.runInContext('globalThis.records=[...LIBRARY_OTHER_DRAWINGS,...LIBRARY_PEOPLE_DRAWINGS,...LIBRARY_FEEDBACK_DRAWINGS].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).concat(LIBRARY_FEEDBACK)',c);console.log(JSON.stringify(c.records));"
+records = json.loads(subprocess.check_output(['node', '-e', code, *map(str, catalogues)], text=True))
 errors = []
 paths = set()
 seen = set()

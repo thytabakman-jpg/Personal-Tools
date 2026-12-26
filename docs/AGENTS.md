@@ -16,7 +16,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - `docs/index.html`: page structure and script references.
 - `docs/Library Styles v1.css`: site styling.
 - `docs/Library App v1.js`: site behaviour, filters, SVG loading, browser-local editing and filename migrations.
-- `docs/Library Catalogue v1.js`: drawing and feedback records, titles, search text and source URLs. Search for the exact filename, person or question; inspect the complete relevant record before editing.
+- `docs/Library Catalogue v1.js`: other drawing records. `docs/People Catalogue v1.js`: People records. `docs/Feedback Catalogue v1.js`: Feedback records. Records include titles, search text and source URLs. Search for the exact filename, person or question; inspect the complete relevant record before editing. The indexed drawing entries preserve their original display order.
 - `docs/Drawings/`: individual People, Theory and Concepts, and other drawing SVGs. Search filenames for the subject or category.
 - `docs/Feedback/`: individual Feedback SVGs, generally named with the Purple Book question number and concept. Match both identifiers.
 - `docs/Feedback Templates/Stop Sign Template v1.svg`: stop-sign template. Use it when the requested card calls for that design, not as a universal template.
