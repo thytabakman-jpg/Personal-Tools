@@ -63,7 +63,7 @@ Follow the exact source and editing contract before changing anything. Separate 
 
 ---
 
-#### NCE Visual Learning System: Project Orientation (consolidated)
+## NCE Visual Learning System: Project Orientation
 
 This section is a **context map**, not an active task request, implementation plan, or instruction to read every linked file. It helps Claude understand the Drawing Library work without a second CLAUDE.md. Read a linked source only when the user's **specific next task** requires it. Do not launch audits, bulk generation, tests, or GitHub Actions merely because this file exists.
 
@@ -150,7 +150,7 @@ These are **bookmarks for future task-specific work**, not required onboarding r
 - [Personal Tools root CLAUDE.md](CLAUDE.md) — repository-wide agent context.
 - [Personal Tools Knowledge Web](Documentation/Knowledge%20Web.md) — architecture and file relationships.
 - [Personal Tools documentation index](Documentation/README.md) — tool and specification index.
-- [Personal Tools repository README](../README.md) — repository purpose and structure.
+- [Personal Tools repository README](README.md) — repository purpose and structure.
 - [ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md) — cross-repository orientation.
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) — Study Guide ownership and relationships.
 - [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md) — project entry point.
