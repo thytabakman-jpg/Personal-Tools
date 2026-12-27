@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 204" width="163" height="204" role="img" aria-label="Blank feedback card awaiting educational content"><rect x=".5" y=".5" width="162" height="203" rx="8" fill="#111c2e" stroke="#9e8ac6"/><rect x="8" y="9" width="147" height="34" rx="5" fill="none" stroke="#776b91"/><rect x="8" y="52" width="147" height="96" rx="5" fill="none" stroke="#526078" stroke-dasharray="3 4"/><path d="M8 153H155" stroke="#9e8ac6"/><rect x="8" y="161" width="147" height="31" rx="4" fill="none" stroke="#526078"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-label="Blank Feedback card" font-family="system-ui,sans-serif">
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
