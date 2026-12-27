@@ -1,12 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Harry Gelatt</title>
-<desc id="desc">Harry Gelatt. Blank thinker card.</desc>
+<desc id="desc">Harry Gelatt. Decision model with three systems. Predictive: odds of each outcome. Value: likes and dislikes. Decision: personal rules. Neutral outline, behind a choice that branches to three outcomes; a thicker branch is a more likely outcome.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
-<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Harry Gelatt</text>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Harry Gelatt</text></g>
+<g id="portrait" transform="translate(17 48)">
+<path id="neutral-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="likely-outcomes"><rect x="6" y="74" width="48" height="35" rx="3" fill="#14263a" stroke="#cce5ff" stroke-width="1.1"/>
+<g id="branches" fill="none" stroke="#83b7e8" stroke-linecap="round"><path d="M15 91.5 Q28 91.5 40 82" stroke-width="4"/><path d="M15 91.5 H40" stroke-width="2.2"/><path d="M15 91.5 Q28 91.5 40 101" stroke-width="1"/></g>
+<circle id="choice-now" cx="15" cy="91.5" r="4.2" fill="#cce5ff"/><g id="possible-outcomes" fill="#294764" stroke="#cce5ff" stroke-width="1"><circle cx="43.5" cy="81.8" r="4"/><circle cx="43.5" cy="91.5" r="3.4"/><circle cx="43.5" cy="101.2" r="3"/></g></g>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Decision model</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Predictive: </tspan><tspan x="10" dy="11">odds of each </tspan><tspan x="10" dy="11">outcome</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="64" r="2.3" fill="#83b7e8"/><text x="10" y="67" font-size="9" fill="#e5f2ff"><tspan x="10">Value: likes </tspan><tspan x="10" dy="11">and dislikes</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="92" r="2.3" fill="#83b7e8"/><text x="10" y="95" font-size="9" fill="#e5f2ff"><tspan x="10">Decision: </tspan><tspan x="10" dy="11">personal rules</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Information fuels a decision,</text><text x="88" y="193">sorted into three systems</text></g>
 </g></svg>

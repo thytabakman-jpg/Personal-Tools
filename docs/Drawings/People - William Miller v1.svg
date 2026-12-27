@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">William Miller</title>
-<desc id="desc">William Miller, 1947–. Blank thinker card.</desc>
+<desc id="desc">William Miller, born 1947. Co-developed motivational interviewing with Stephen Rollnick. OARS: open questions, affirmations, reflections and summaries. Evoke the client's own motivation; do not confront. It began in addiction treatment. Neutral outline, not a likeness, with a large client speech bubble and a small counsellor one.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William Miller</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1947–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="miller-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
+<g id="miller-client-change-talk"><path d="M24 69 H46 Q49 69 49 72 V81 Q49 84 46 84 H43 L44 89 L38 84 H24 Q21 84 21 81 V72 Q21 69 24 69Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M29 81 V75 M29 75 L26 78 M29 75 L32 78 M37 81 V73 M37 73 L34 76 M37 73 L40 76" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 82 H16 Q18 82 18 84 V87 Q18 89 16 89 H13 L10 92 V89 Q8 89 8 87 V84 Q8 82 10 82Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="-1">Motivational </tspan><tspan x="0" y="10">interviewing</tspan></text>
+<path d="M0 15 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="27" r="2.3" fill="#83b7e8"/><text x="10" y="30" font-size="9" fill="#e5f2ff"><tspan x="10">OARS: open </tspan><tspan x="10" dy="11">questions, </tspan><tspan x="10" dy="11">affirm, reflect, </tspan><tspan x="10" dy="11">summarise</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="75" r="2.3" fill="#83b7e8"/><text x="10" y="78" font-size="9" fill="#e5f2ff">Do not confront</text></g>
+<g id="concept-3"><circle cx="3" cy="90" r="2.3" fill="#83b7e8"/><text x="10" y="93" font-size="9" fill="#e5f2ff"><tspan x="10">MI began in </tspan><tspan x="10" dy="11">addiction work</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Rollnick, drew out</text><text x="88" y="193">the client's reasons to change</text></g>
 </g></svg>

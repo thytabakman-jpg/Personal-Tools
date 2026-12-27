@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Diana Baumrind</title>
-<desc id="desc">Diana Baumrind, 1927–2018. Blank thinker card.</desc>
+<desc id="desc">Diana Baumrind, 1927–2018. Parenting styles. Authoritarian parents are strict, less warm and give few reasons; authoritative parents combine limits with warmth and reasons; permissive parents make few demands. The portrait is a neutral outline, not a likeness.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Diana Baumrind</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1927–2018</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Parenting styles</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25.0" r="2.3" fill="#83b7e8"/><text x="10" y="28.0" font-size="9" fill="#e5f2ff"><tspan x="10">Authoritarian: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">strict, less warm</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="53.5" r="2.3" fill="#83b7e8"/><text x="10" y="56.5" font-size="9" fill="#e5f2ff"><tspan x="10">Authoritative: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">warm, limits </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">and reasons</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="92.5" r="2.3" fill="#83b7e8"/><text x="10" y="95.5" font-size="9" fill="#e5f2ff"><tspan x="10">Permissive: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">few demands</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Parenting styles differ in</text><text x="88" y="193">control, warmth and reasons</text></g>
 </g></svg>

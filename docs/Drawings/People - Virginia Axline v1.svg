@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Virginia Axline</title>
-<desc id="desc">Virginia Axline, 1911–1988. Blank thinker card.</desc>
+<desc id="desc">Virginia Axline, 1911–1988. Created child-centred play therapy from Carl Rogers's principles: the child leads, the therapist follows, with acceptance and clear limits. Wrote Dibs in Search of Self. Neutral outline, not a likeness, with a toy house and ball.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Virginia Axline</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1911–1988</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="axline-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
+<g id="axline-play-toys"><path d="M14 88 V77 L22 70 L30 77 V88Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M20 88 V81 H24 V88Z" fill="#c3f4e2"/><circle cx="39" cy="82.5" r="5.5" fill="#294764" stroke="#cce5ff"/><path d="M34 80.5 Q39 84 44 80.5" fill="none" stroke="#cce5ff"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="-1">Child-centred </tspan><tspan x="0" y="10">play therapy</tspan></text>
+<path d="M0 15 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="28" r="2.3" fill="#83b7e8"/><text x="10" y="31" font-size="9" fill="#e5f2ff"><tspan x="10">Child leads, </tspan><tspan x="10" dy="11">therapist follows</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Acceptance, </tspan><tspan x="10" dy="11">with clear limits</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="80" r="2.3" fill="#83b7e8"/><text x="10" y="83" font-size="9" fill="#e5f2ff"><tspan x="10">Wrote Dibs in </tspan><tspan x="10" dy="11">Search of Self</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Created it by applying</text><text x="88" y="193">Carl Rogers's ideas to play</text></g>
 </g></svg>

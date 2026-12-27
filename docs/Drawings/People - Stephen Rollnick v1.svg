@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Stephen Rollnick</title>
-<desc id="desc">Stephen Rollnick, 1952–. Blank thinker card.</desc>
+<desc id="desc">Stephen Rollnick, born 1952. Co-developed motivational interviewing with William Miller. Four processes in order: engage, focus, evoke, plan. The counsellor is a partner, not the expert. Used in healthcare. Neutral outline, not a likeness, with four rising steps for the four processes.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Stephen Rollnick</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1952–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="rollnick-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
+<g id="rollnick-four-process-steps"><path d="M12 90 V84 H21 V79 H30 V74 H39 V69 H48 V90Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/><circle cx="16.5" cy="80.5" r="2" fill="#78d8b8"/><circle cx="25.5" cy="75.5" r="2" fill="#78d8b8"/><circle cx="34.5" cy="70.5" r="2" fill="#78d8b8"/><circle cx="43.5" cy="65.5" r="2" fill="#78d8b8"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="-1">Motivational </tspan><tspan x="0" y="10">interviewing</tspan></text>
+<path d="M0 15 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="28" r="2.3" fill="#83b7e8"/><text x="10" y="31" font-size="9" fill="#e5f2ff"><tspan x="10">Engage, focus, </tspan><tspan x="10" dy="11">evoke, plan</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Partner, not </tspan><tspan x="10" dy="11">the expert</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="80" r="2.3" fill="#83b7e8"/><text x="10" y="83" font-size="9" fill="#e5f2ff"><tspan x="10">MI is also used </tspan><tspan x="10" dy="11">in healthcare</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With William Miller, made talk</text><text x="88" y="193">about change a partnership</text></g>
 </g></svg>

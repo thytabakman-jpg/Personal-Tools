@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Allen Ivey</title>
-<desc id="desc">Allen Ivey, 1933–. Blank thinker card.</desc>
+<desc id="desc">Allen Ivey, born 1933. Three types of empathy: subtractive misses some of the client's meaning, basic matches the client's level, and additive adds awareness. Attending skills include verbal tracking. Neutral outline, not a likeness, with three speech bubbles that grow from minus to equals to plus: more understanding at each level.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Allen Ivey</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1933–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="ivey-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
+<g id="ivey-empathy-levels"><path d="M11 75H16Q18 75 18 77V81Q18 83 16 83H14L11 86V83Q9 83 9 81V77Q9 75 11 75Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M11.5 79.0H15.5" stroke="#c3f4e2" stroke-width="1.2"/><path d="M23 72H31Q33 72 33 74V81Q33 83 31 83H26L23 86V83Q21 83 21 81V74Q21 72 23 72Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M24.8 76.3H29.2M24.8 78.7H29.2" stroke="#c3f4e2" stroke-width="1.2"/><path d="M38 68H50Q52 68 52 70V81Q52 83 50 83H41L38 86V83Q36 83 36 81V70Q36 68 38 68Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M41.0 75.5H47.0M44.0 72.5V78.5" stroke="#c3f4e2" stroke-width="1.2"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="-1">Three types </tspan><tspan x="0" y="10">of empathy</tspan></text>
+<path d="M0 15 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="28" r="4" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M1 28 H5" stroke="#cce5ff" stroke-width="1"/><text x="10" y="31" font-size="9" fill="#e5f2ff"><tspan x="10">Subtractive: </tspan><tspan x="10" dy="11">misses meaning</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="54" r="4" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M1 53 H5 M1 55 H5" stroke="#cce5ff" stroke-width="1"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Basic: matches </tspan><tspan x="10" dy="11">the client</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="80" r="4" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M1 80 H5 M3 78 V82" stroke="#cce5ff" stroke-width="1"/><text x="10" y="83" font-size="9" fill="#e5f2ff"><tspan x="10">Additive: adds </tspan><tspan x="10" dy="11">awareness</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Taught attending skills,</text><text x="88" y="193">including verbal tracking</text></g>
 </g></svg>

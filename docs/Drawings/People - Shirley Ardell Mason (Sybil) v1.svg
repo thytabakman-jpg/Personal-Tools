@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Shirley Ardell Mason (Sybil)</title>
-<desc id="desc">Shirley Ardell Mason (Sybil), 1923–1998. Blank thinker card.</desc>
+<desc id="desc">Shirley Ardell Mason (Sybil), 1923–1998. The person behind the published Sybil case. The case was labelled multiple personality disorder; the present term is dissociative identity disorder (DID). The case account is contested. Neutral outline, not a likeness, with a palette, because she was also an artist.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff" textLength="145" lengthAdjust="spacingAndGlyphs">Shirley Ardell Mason (Sybil)</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1923–1998</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path id="outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="motif-artist-palette"><path d="M29 68 C17 68 13 75 14 81 C15 88 23 91 28 90 C32 89 28 85 31 83 C35 81 44 85 45 78 C46 72 38 68 29 68Z" fill="#41658b" stroke="#cce5ff"/><circle cx="20" cy="77" r="2" fill="#78d8b8"/><circle cx="26" cy="73" r="2" fill="#e3b264"/><circle cx="34" cy="73" r="2" fill="#c49be6"/><circle cx="20" cy="84" r="2" fill="#83b7e8"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">“Sybil” case</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Then: multiple </tspan><tspan x="10" dy="11">personality </tspan><tspan x="10" dy="11">disorder (MPD)</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="63" r="2.3" fill="#83b7e8"/><text x="10" y="66" font-size="9" fill="#e5f2ff"><tspan x="10">Today: DID, a </tspan><tspan x="10" dy="11">dissociative </tspan><tspan x="10" dy="11">disorder</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="101" r="2.3" fill="#83b7e8"/><text x="10" y="104" font-size="9" fill="#e5f2ff">Contested case</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">MPD is now called</text><text x="88" y="193">dissociative identity disorder</text></g>
 </g></svg>

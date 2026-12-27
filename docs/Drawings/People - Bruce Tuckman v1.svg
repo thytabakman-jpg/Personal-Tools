@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Bruce Tuckman</title>
-<desc id="desc">Bruce Tuckman, 1938–2016. Blank thinker card.</desc>
+<desc id="desc">Bruce Tuckman, 1938–2016. Group stages: forming, storming, norming, performing and, added with Mary Ann Jensen, adjourning. Neutral outline, not a likeness, with a group circle that one member leaves.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Bruce Tuckman</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1938–2016</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path id="outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="motif-group-with-one-leaving"><path d="M31.5 71 A10.5 10.5 0 1 0 33 86" fill="none" stroke="#83b7e8" stroke-width=".9"/><circle cx="24" cy="68.5" r="2.8" fill="#285b4a" stroke="#78d8b8"/><circle cx="15" cy="75" r="2.8" fill="#285b4a" stroke="#78d8b8"/><circle cx="17" cy="85.5" r="2.8" fill="#285b4a" stroke="#78d8b8"/><circle cx="27.5" cy="89" r="2.8" fill="#285b4a" stroke="#78d8b8"/><path d="M35 78.5 H42 M39.5 76 L42 78.5 L39.5 81" fill="none" stroke="#e3b264" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47.5" cy="78.5" r="2.8" fill="#54452f" stroke="#e3b264"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group stages</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Forming, then </tspan><tspan x="10" dy="11">storming</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="52" r="2.3" fill="#83b7e8"/><text x="10" y="55" font-size="9" fill="#e5f2ff"><tspan x="10">Norming, then </tspan><tspan x="10" dy="11">performing</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="79" r="2.3" fill="#83b7e8"/><text x="10" y="82" font-size="9" fill="#e5f2ff"><tspan x="10">Adjourning </tspan><tspan x="10" dy="11">(with Jensen): </tspan><tspan x="10" dy="11">breaking away</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Groups often grow in stages,</text><text x="88" y="193">not always in strict order</text></g>
 </g></svg>

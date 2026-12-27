@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Cheryl White</title>
-<desc id="desc">Cheryl White. Blank thinker card.</desc>
+<desc id="desc">Cheryl White. Narrative therapy: co-founder of the Dulwich Centre, with publishing, editing and community work. Neutral outline, not a likeness, with an open book.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Cheryl White</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path id="outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="motif-open-book"><path d="M30 73 Q22 68 13 71 V87 Q22 84 30 89 Q38 84 47 87 V71 Q38 68 30 73Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/><path d="M30 73 V89 M17 75 Q22 74 26 76 M17 79.5 Q22 78.5 26 80.5 M34 76 Q38 74 43 75 M34 80.5 Q38 78.5 43 79.5" fill="none" stroke="#78d8b8" stroke-linecap="round"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 51)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" dy="0">Narrative </tspan><tspan x="0" dy="11">therapy</tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="30" r="2.3" fill="#83b7e8"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Co-founded the </tspan><tspan x="10" dy="11">Dulwich Centre</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="57" r="2.3" fill="#83b7e8"/><text x="10" y="60" font-size="9" fill="#e5f2ff"><tspan x="10">Publishing </tspan><tspan x="10" dy="11">and editing</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="84" r="2.3" fill="#83b7e8"/><text x="10" y="87" font-size="9" fill="#e5f2ff"><tspan x="10">Community </tspan><tspan x="10" dy="11">work</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Helped develop and spread</text><text x="88" y="193">narrative practice</text></g>
 </g></svg>

@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Fritz Heider</title>
-<desc id="desc">Fritz Heider, 1896–1988. Blank thinker card.</desc>
+<desc id="desc">Fritz Heider, 1896–1988. Attribution theory: dispositional causes lie in the person and situational causes lie in the setting. Later research linked depression with self-blame. Neutral outline, not a likeness, with a person on one side and a building on the other.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Fritz Heider</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1896–1988</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path id="outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="motif-person-or-setting"><g transform="translate(17 86) scale(1.15)"><circle cy="-6" r="3" fill="#294764" stroke="#cce5ff"/><path d="M-5 4 Q-5 -2 0 -2 Q5 -2 5 4Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/></g><path d="M30 70 V90" stroke="#83b7e8" stroke-dasharray="2 2"/><path d="M35 90 V79 L42.5 73 L50 79 V90Z" fill="#54452f" stroke="#e3b264" stroke-linejoin="round"/><path d="M40.5 90 V83 H44.5 V90" fill="none" stroke="#e3b264"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 51)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" dy="0">Attribution </tspan><tspan x="0" dy="11">theory</tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="30" r="2.3" fill="#83b7e8"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Dispositional: </tspan><tspan x="10" dy="11">the person</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Situational: </tspan><tspan x="10" dy="11">the setting</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="78" r="2.3" fill="#83b7e8"/><text x="10" y="81" font-size="9" fill="#e5f2ff"><tspan x="10">Later research: </tspan><tspan x="10" dy="11">depression and </tspan><tspan x="10" dy="11">self-blame</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Is the cause in the person</text><text x="88" y="193">or in the situation?</text></g>
 </g></svg>

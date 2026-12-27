@@ -270,7 +270,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Ivan Pavlov v1.svg",
       "source": "People",
       "title": "Ivan Pavlov",
-      "words": "Ivan Pavlov 1849–1936 thinker people",
+      "words": "Ivan Pavlov 1849–1936 Classical conditioning Food (UCS): no learning needed Bell (CS): a learned signal Extinction: bell without food Paired with food, a neutral signal can trigger a reflex thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Ivan%20Pavlov%20v1.svg"
@@ -306,7 +306,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Sigmund Freud v1.svg",
       "source": "People",
       "title": "Sigmund Freud",
-      "words": "Sigmund Freud 1856–1939 thinker people",
+      "words": "Sigmund Freud 1856–1939 Psychoanalysis Free association: say anything Transference: past feelings onto therapist Repression: involuntary Id, ego and superego conflict, often outside awareness thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Sigmund%20Freud%20v1.svg"
@@ -402,7 +402,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Alfred Adler v1.svg",
       "source": "People",
       "title": "Alfred Adler",
-      "words": "Alfred Adler 1870–1937 thinker people",
+      "words": "Alfred Adler 1870–1937 Individual psychology Teleology: goals guide behaviour Inferiority and compensation Birth order and sibling rivalry People strive to belong and to overcome inferiority feelings thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Alfred%20Adler%20v1.svg"
@@ -498,7 +498,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Martin Buber v1.svg",
       "source": "People",
       "title": "Martin Buber",
-      "words": "Martin Buber 1878–1965 thinker people",
+      "words": "Martin Buber 1878–1965 Existentialism I–Thou: meet as persons I–It: treat as an object I–Thou is horizontal Meet the client as a person, not from above as the expert thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Martin%20Buber%20v1.svg"
@@ -570,7 +570,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Hermann Rorschach v1.svg",
       "source": "People",
       "title": "Hermann Rorschach",
-      "words": "Hermann Rorschach 1884–1922 thinker people",
+      "words": "Hermann Rorschach 1884–1922 Projective test Ten inkblot cards TAT differs: uses pictures Best given by a clinical psychologist Answers to unclear shapes may reflect inner themes thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Hermann%20Rorschach%20v1.svg"
@@ -690,7 +690,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Fritz Perls v1.svg",
       "source": "People",
       "title": "Fritz Perls",
-      "words": "Fritz Perls 1893–1970 thinker people",
+      "words": "Fritz Perls 1893–1970 Gestalt therapy Stay with the feeling, now Unfinished business Empty chair: top dog, underdog With Laura Perls, developed a therapy of present awareness thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Fritz%20Perls%20v1.svg"
@@ -702,7 +702,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Henry Murray v1.svg",
       "source": "People",
       "title": "Henry Murray",
-      "words": "Henry Murray 1893–1988 thinker people",
+      "words": "Henry Murray 1893–1988 Personology TAT: stories about pictures Needs and environmental press Hoppock built on his ideas Co-created the TAT, a projective test with pictures thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Henry%20Murray%20v1.svg"
@@ -726,7 +726,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Anna Freud v1.svg",
       "source": "People",
       "title": "Anna Freud",
-      "words": "Anna Freud 1895–1982 thinker people",
+      "words": "Anna Freud 1895–1982 Ego psychology Ego defences: reduce anxiety Repression: automatic; suppression: deliberate Child analysis Showed how the ego defends itself against anxiety thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Anna%20Freud%20v1.svg"
@@ -738,7 +738,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Jean Piaget v1.svg",
       "source": "People",
       "title": "Jean Piaget",
-      "words": "Jean Piaget 1896–1980 thinker people",
+      "words": "Jean Piaget 1896–1980 Cognitive development Egocentrism: own view only Conservation: amount stays the same Assimilation and accommodation Children’s thinking develops through four ordered stages thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Jean%20Piaget%20v1.svg"
@@ -942,7 +942,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Erik Erikson v1.svg",
       "source": "People",
       "title": "Erik Erikson",
-      "words": "Erik Erikson 1902–1994 thinker people",
+      "words": "Erik Erikson 1902–1994 Psychosocial Eight stages: whole lifespan Identity crisis: who am I? Ego integrity: few regrets Each stage of life brings a psychosocial conflict thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Erik%20Erikson%20v1.svg"
@@ -954,7 +954,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Carl Rogers v1.svg",
       "source": "People",
       "title": "Carl Rogers",
-      "words": "Carl Rogers 1902–1987 thinker people",
+      "words": "Carl Rogers 1902–1987 Person-centred Empathy: grasp client's world Congruence: being genuine Unconditional positive regard An accepting relationship helps the client grow thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Carl%20Rogers%20v1.svg"
@@ -1026,7 +1026,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - B. F. Skinner v1.svg",
       "source": "People",
       "title": "B. F. Skinner",
-      "words": "B. F. Skinner 1904–1990 thinker people",
+      "words": "B. F. Skinner 1904–1990 Operant conditioning Reinforcement: behaviour rises Positive adds, negative removes Punishment: behaviour falls Consequences change how often a behaviour happens thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20B.%20F.%20Skinner%20v1.svg"
@@ -1158,7 +1158,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Bowlby v1.svg",
       "source": "People",
       "title": "John Bowlby",
-      "words": "John Bowlby 1907–1990 thinker people",
+      "words": "John Bowlby 1907–1990 Attachment Bonding: has survival value Loss: protest, despair, then detachment Inner working models Early bonds with caregivers can shape later relationships thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Bowlby%20v1.svg"
@@ -1194,7 +1194,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nathan Ackerman v1.svg",
       "source": "People",
       "title": "Nathan Ackerman",
-      "words": "Nathan Ackerman 1908–1971 thinker people",
+      "words": "Nathan Ackerman 1908–1971 Psychodynamic family therapy Whole family, not only the child Inner feelings and family ties Freud: countertransference Brought psychoanalytic ideas into work with whole families thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nathan%20Ackerman%20v1.svg"
@@ -1242,7 +1242,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Eric Berne v1.svg",
       "source": "People",
       "title": "Eric Berne",
-      "words": "Eric Berne 1910–1970 thinker people",
+      "words": "Eric Berne 1910–1970 Transactional analysis (TA) Parent, Adult, Child ego states Nurturing and Critical Parent Contracts with clients Named three ego states that explain how people interact thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Eric%20Berne%20v1.svg"
@@ -1266,7 +1266,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Virginia Axline v1.svg",
       "source": "People",
       "title": "Virginia Axline",
-      "words": "Virginia Axline 1911–1988 thinker people",
+      "words": "Virginia Axline 1911–1988 Child-centred play therapy Child leads, therapist follows Acceptance, with clear limits Wrote Dibs in Search of Self Created it by applying Carl Rogers's ideas to play thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Virginia%20Axline%20v1.svg"
@@ -1338,7 +1338,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Murray Bowen v1.svg",
       "source": "People",
       "title": "Murray Bowen",
-      "words": "Murray Bowen 1913–1990 thinker people",
+      "words": "Murray Bowen 1913–1990 Family systems Differentiation: thought apart from emotion Triangulation: third person drawn in Genogram: 3+ generations Family emotional patterns can pass down the generations thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Murray%20Bowen%20v1.svg"
@@ -1374,7 +1374,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Joseph Wolpe v1.svg",
       "source": "People",
       "title": "Joseph Wolpe",
-      "words": "Joseph Wolpe 1915–1997 thinker people",
+      "words": "Joseph Wolpe 1915–1997 Behaviour therapy Systematic desensitisation Hierarchy: least feared item first SUDS: client rates distress Reciprocal inhibition: relaxation counters anxiety thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Joseph%20Wolpe%20v1.svg"
@@ -1470,7 +1470,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Holland v1.svg",
       "source": "People",
       "title": "John Holland",
-      "words": "John Holland 1919–2008 thinker people",
+      "words": "John Holland 1919–2008 R I A S E C Career theory Six types: RIASEC Congruence: work suits type SDS: three highest types as a code Personality approach: people seek work that fits their type thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Holland%20v1.svg"
@@ -1674,7 +1674,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Albert Bandura v1.svg",
       "source": "People",
       "title": "Albert Bandura",
-      "words": "Albert Bandura 1925–2021 thinker people",
+      "words": "Albert Bandura 1925–2021 Social learning Modelling: learn by observing Bobo doll: children copied aggression Self-efficacy: belief in ability People can learn by watching, not only by direct reward thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Albert%20Bandura%20v1.svg"
@@ -1818,7 +1818,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Irvin Yalom v1.svg",
       "source": "People",
       "title": "Irvin Yalom",
-      "words": "Irvin Yalom 1931– thinker people",
+      "words": "Irvin Yalom 1931– Existential and group therapy Universality: not the only one Cohesion: a sense of “we” Facing death anxiety Described the factors that make groups therapeutic thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Irvin%20Yalom%20v1.svg"
@@ -1962,7 +1962,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Bruce Tuckman v1.svg",
       "source": "People",
       "title": "Bruce Tuckman",
-      "words": "Bruce Tuckman 1938–2016 thinker people",
+      "words": "Bruce Tuckman 1938–2016 Group stages Forming, then storming Norming, then performing Adjourning (with Jensen): breaking away Groups often grow in stages, not always in strict order thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Bruce%20Tuckman%20v1.svg"
@@ -1974,7 +1974,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Allen Ivey v1.svg",
       "source": "People",
       "title": "Allen Ivey",
-      "words": "Allen Ivey 1933– thinker people",
+      "words": "Allen Ivey 1933– Three types of empathy Subtractive: misses meaning Basic: matches the client Additive: adds awareness Taught attending skills, including verbal tracking thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Allen%20Ivey%20v1.svg"
@@ -2070,7 +2070,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Marsha Linehan v1.svg",
       "source": "People",
       "title": "Marsha Linehan",
-      "words": "Marsha Linehan 1943– thinker people",
+      "words": "Marsha Linehan 1943– DBT Phone skills coaching Skills such as mindfulness Began with suicidal clients Dialectical behaviour therapy: acceptance and change thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Marsha%20Linehan%20v1.svg"
@@ -2106,7 +2106,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Epston v1.svg",
       "source": "People",
       "title": "David Epston",
-      "words": "David Epston 1944– thinker people",
+      "words": "David Epston 1944– Narrative therapy Letters to clients Externalise the problem Preferred stories Co-developed narrative therapy with Michael White thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Epston%20v1.svg"
@@ -2178,7 +2178,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William Miller v1.svg",
       "source": "People",
       "title": "William Miller",
-      "words": "William Miller 1947– thinker people",
+      "words": "William Miller 1947– Motivational interviewing OARS: open questions, affirm, reflect, summarise Do not confront MI began in addiction work With Rollnick, drew out the client's reasons to change thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20Miller%20v1.svg"
@@ -2214,7 +2214,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Michael White v1.svg",
       "source": "People",
       "title": "Michael White",
-      "words": "Michael White 1948–2008 thinker people",
+      "words": "Michael White 1948–2008 Narrative therapy Externalise: person is not the problem Unique outcomes Re-authoring With Epston: people re-author the stories they live by thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Michael%20White%20v1.svg"
@@ -2274,7 +2274,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Stephen Rollnick v1.svg",
       "source": "People",
       "title": "Stephen Rollnick",
-      "words": "Stephen Rollnick 1952– thinker people",
+      "words": "Stephen Rollnick 1952– Motivational interviewing Engage, focus, evoke, plan Partner, not the expert MI is also used in healthcare With William Miller, made talk about change a partnership thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Stephen%20Rollnick%20v1.svg"
@@ -2286,7 +2286,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Diana Baumrind v1.svg",
       "source": "People",
       "title": "Diana Baumrind",
-      "words": "Diana Baumrind 1927–2018 thinker people",
+      "words": "Diana Baumrind 1927–2018 Parenting styles Authoritarian: strict, less warm Authoritative: warm, limits and reasons Permissive: few demands Parenting styles differ in control, warmth and reasons thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Diana%20Baumrind%20v1.svg"
@@ -2298,7 +2298,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Fritz Heider v1.svg",
       "source": "People",
       "title": "Fritz Heider",
-      "words": "Fritz Heider 1896–1988 thinker people",
+      "words": "Fritz Heider 1896–1988 Attribution theory Dispositional: the person Situational: the setting Later research: depression and self-blame Is the cause in the person or in the situation? thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Fritz%20Heider%20v1.svg"
@@ -2490,7 +2490,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Shirley Ardell Mason (Sybil) v1.svg",
       "source": "People",
       "title": "Shirley Ardell Mason (Sybil)",
-      "words": "Shirley Ardell Mason (Sybil) 1923–1998 thinker people",
+      "words": "Shirley Ardell Mason (Sybil) 1923–1998 “Sybil” case Then: multiple personality disorder (MPD) Today: DID, a dissociative disorder Contested case MPD is now called dissociative identity disorder thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Shirley%20Ardell%20Mason%20(Sybil)%20v1.svg"
@@ -2574,7 +2574,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Harry Gelatt v1.svg",
       "source": "People",
       "title": "Harry Gelatt",
-      "words": "Harry Gelatt  thinker people",
+      "words": "Harry Gelatt Decision model Predictive: odds of each outcome Value: likes and dislikes Decision: personal rules Information fuels a decision, sorted into three systems thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Harry%20Gelatt%20v1.svg"
@@ -2742,7 +2742,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Cheryl White v1.svg",
       "source": "People",
       "title": "Cheryl White",
-      "words": "Cheryl White  thinker people",
+      "words": "Cheryl White Narrative therapy Co-founded the Dulwich Centre Publishing and editing Community work Helped develop and spread narrative practice thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Cheryl%20White%20v1.svg"
@@ -2766,10 +2766,70 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Dibs v1.svg",
       "source": "People",
       "title": "Dibs",
-      "words": "Dibs  thinker people",
+      "words": "Dibs Child in a case history Axline's case Child in a book, not a theorist Therapist: Virginia Axline Child leads, through play This case history shows child-centred play therapy thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Dibs%20v1.svg"
+    }
+  ],
+  [
+    380,
+    {
+      "file": "People - Christiana Morgan v1.svg",
+      "source": "People",
+      "title": "Christiana Morgan",
+      "words": "Christiana Morgan 1897–1967 Projective test TAT: pictures, not inkblots Client tells a story for each picture Worked with Henry Murray Co-created the TAT and drew some of its pictures Christina thinker people",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Christiana%20Morgan%20v1.svg"
+    }
+  ],
+  [
+    381,
+    {
+      "file": "People - Egon Pearson v1.svg",
+      "source": "People",
+      "title": "Egon Pearson",
+      "words": "Egon Pearson 1895–1980 α β Statistics Type I = alpha Type II = beta Lower alpha, higher beta (all else equal) Power is 1 minus beta With Neyman, weighed two errors. Son of Karl Pearson thinker people",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Egon%20Pearson%20v1.svg"
+    }
+  ],
+  [
+    382,
+    {
+      "file": "People - Jerzy Neyman v1.svg",
+      "source": "People",
+      "title": "Jerzy Neyman",
+      "words": "Jerzy Neyman 1894–1981 β α H0 H1 Statistics Type I = alpha: true null rejected Type II = beta: false null accepted Power: 1 − beta With Egon Pearson, showed a test can err in two ways thinker people",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Jerzy%20Neyman%20v1.svg"
+    }
+  ],
+  [
+    383,
+    {
+      "file": "People - Kurt Lewin v1.svg",
+      "source": "People",
+      "title": "Kurt Lewin",
+      "words": "Kurt Lewin 1890–1947 Field theory Approach and avoidance Leaders: autocratic, democratic, laissez-faire Cohesiveness One goal attracts and repels: approach–avoidance conflict thinker people",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Kurt%20Lewin%20v1.svg"
+    }
+  ],
+  [
+    384,
+    {
+      "file": "People - Steven C. Hayes v1.svg",
+      "source": "People",
+      "title": "Steven C. Hayes",
+      "words": "Steven C. Hayes 1948– Third-wave CBT 1st: conditioning (Skinner, Pavlov) 2nd: thoughts (Ellis, Beck) 3rd: acceptance (ACT, DBT) Created ACT: acceptance and commitment therapy thinker people",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Steven%20C.%20Hayes%20v1.svg"
     }
   ]
 ];

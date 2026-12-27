@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">David Epston</title>
-<desc id="desc">David Epston, 1944–. Blank thinker card.</desc>
+<desc id="desc">David Epston, 1944–. Narrative therapy: therapeutic letters, externalising the problem and preferred stories. Neutral outline, not a likeness, with a letter in an envelope.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Epston</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1944–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path id="outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/><g id="motif-letter"><path d="M18 78 V67 H42 V78" fill="#cce5ff" stroke="#83b7e8"/><path d="M22 71 H38 M22 74.5 H34" stroke="#41658b" stroke-linecap="round"/><path d="M14 75 L30 84 L46 75 V91 H14Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/><path d="M14 91 L25.5 81.5 M46 91 L34.5 81.5" stroke="#cce5ff"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 51)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" dy="0">Narrative </tspan><tspan x="0" dy="11">therapy</tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="30" r="2.3" fill="#83b7e8"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Letters to </tspan><tspan x="10" dy="11">clients</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="57" r="2.3" fill="#83b7e8"/><text x="10" y="60" font-size="9" fill="#e5f2ff"><tspan x="10">Externalise </tspan><tspan x="10" dy="11">the problem</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="84" r="2.3" fill="#83b7e8"/><text x="10" y="87" font-size="9" fill="#e5f2ff"><tspan x="10">Preferred </tspan><tspan x="10" dy="11">stories</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Co-developed narrative</text><text x="88" y="193">therapy with Michael White</text></g>
 </g></svg>
