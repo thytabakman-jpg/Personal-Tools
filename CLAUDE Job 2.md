@@ -32,10 +32,33 @@ Preserve accurate educational meaning, editable source artwork, card ownership a
 
 **Outcome:** Establish how canonical People, Feedback and Theory & Concepts SVGs can be assembled as reusable components in question-specific presentations.
 
-1. Find the earlier Claude-created example reportedly containing “Change SVG 1”; its path and behaviour remain unverified. Examine it before rebuilding a demonstration.
+1. Find and examine the earlier Claude-created example containing “Change SVG 1” (done; see the result below).
 2. Test the relevant embedding or composition approach in the actual Drawing Library and, when separately authorised and accessible, the Study Guide. Check sizing, rendering, clipping, colour, editable structure and accessibility.
 3. Change a representative source and verify what appears in the composition. Record whether the relationship is live, build-time or manually updated; record limitations and fallback behaviour.
 4. Keep source identities and revision relationships traceable. Test more than one reused component and avoid assuming that an approach valid in one renderer works in another.
+
+### 2A result (tested 27 December 2026)
+
+**Method: source slots, refreshed by one command.** A composition names each source card in a slot. `python3 "docs/Compose Drawings v1.py"` copies the current cards into the slots. The slot format is described at the top of that file. The example is `docs/Composition Templates/Reuse Example v1.svg`: a technical example, not a teaching layout, and not shown on the site.
+
+**The relationship is build-time, not live.** After a card changes, run the command and commit the changed compositions. `docs/Check Library v1.py` fails if a composition does not match its cards. The live site can show an old copy for a short time because of the browser cache.
+
+The "Change SVG 1" example is a private Claude design of the owner, named "Linked SVG demo". It links cards with `<image href>`, and its own text says that it is a simulation. Tests with real cards in a local copy of the library (Chromium):
+
+| Method | Library card (`<img>`) | SVG placed directly in a page | After a source card changes |
+|---|---|---|---|
+| Linked `<image href="card.svg">` (the demo) | Blank: browsers block external files here | Works | Live when the page loads again |
+| Linked `<use href="card.svg#id">` | Blank | Works, but each card needs a root ID | Not tested |
+| Card stored as a data URI | Works | Works | Old copy; text and shapes are not editable |
+| **Source slot** | **Works** | **Works** | **Correct after the command** |
+
+- **Fidelity:** all 874 authored SVGs were put in a slot and compared by pixels with the original. 873 matched. `demandingness-structure-comparison.svg` differs only because it names no font, so it takes the font of the composition.
+- **IDs:** 278 cards use the same ID, `title`. The command adds the slot name to each ID, so one card can appear more than once.
+- **Traceability:** each slot stores the source path and the Git blob ID of the card revision.
+- **Partial cards:** `data-view` shows part of a tall drawing, such as the parenting styles matrix.
+- **Limits:** a composition cannot be a source for another one. Cards with `style`, `script` or `foreignObject` are refused (none have them now). Edits saved only in the browser do not reach compositions. The site recolours some words on the two Purple Book 1095 cards (Reality Therapy and REBT); compositions show the colours in the file. Inside an `<img>`, assistive technology gets only the card title.
+- **Not tested:** the Study Guide (needs authorised `ICC-System` access), and browsers other than Chromium.
+- **Fully live alternative:** the site code could fill the slots when a page loads. This is not built. It would work only in the library, so the Study Guide and downloads would still need the command.
 
 This technical capability supports the All Answers and People layouts in 2B. A successful experiment is not evidence that all layouts or destinations are already converted.
 
@@ -84,4 +107,4 @@ The Drawing Library and existing drawings already exist. Inspect them, preserve 
 
 ## Open decisions
 
-The precise initial batch, composition format, whether updates can propagate across both renderers, the People-by-question interface, and any automated variation selection remain to be decided and tested. Do not equate this design document with a completed implementation.
+The precise initial batch, composition format, whether updates can propagate to the Study Guide, the People-by-question interface, and any automated variation selection remain to be decided and tested. Do not equate this design document with a completed implementation.

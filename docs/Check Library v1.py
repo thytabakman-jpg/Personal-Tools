@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Check catalogue references and SVG syntax from a complete repository checkout."""
+import importlib.util
 import json
 import pathlib
 import subprocess
+import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 
+sys.dont_write_bytecode = True
 root = pathlib.Path(__file__).resolve().parent
 catalogues = [root / name for name in ('Library Catalogue v1.js', 'People Catalogue v1.js', 'Feedback Catalogue v1.js')]
 code = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});for(const p of process.argv.slice(1))vm.runInContext(fs.readFileSync(p,'utf8'),c);vm.runInContext('globalThis.records=[...LIBRARY_OTHER_DRAWINGS,...LIBRARY_PEOPLE_DRAWINGS,...LIBRARY_FEEDBACK_DRAWINGS].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).concat(LIBRARY_FEEDBACK)',c);console.log(JSON.stringify(c.records));"
@@ -36,7 +39,13 @@ for path in sorted(paths):
             errors.append(f'Not an SVG root: {path.relative_to(root)}')
     except ET.ParseError as exc:
         errors.append(f'Invalid SVG {path.relative_to(root)}: {exc}')
+spec = importlib.util.spec_from_file_location('compose_drawings', root / 'Compose Drawings v1.py')
+composer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(composer)
+compositions, stale, compose_errors = composer.refresh(check=True)
+errors += [f'Out of date, run "Compose Drawings v1.py": {name}' for name in stale] + compose_errors
 print(f'Checked {len(records)} catalogue entries and {len(paths)} distinct SVG files.')
+print(f'Checked {compositions} compositions against their source cards.')
 for error in errors:
     print(error)
 if errors:

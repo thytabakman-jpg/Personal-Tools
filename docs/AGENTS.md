@@ -20,6 +20,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - `docs/Drawings/`: individual People, Theory and Concepts, and other drawing SVGs. Search filenames for the subject or category.
 - `docs/Feedback/`: individual Feedback SVGs, generally named with the Purple Book question number and concept. Match both identifiers.
 - `docs/Feedback Templates/Stop Sign Template v1.svg`: stop-sign template. Use it when the requested card calls for that design, not as a universal template.
+- `docs/Compose Drawings v1.py`: copies current cards into the source slots of composed SVGs. Run it after a change to any card. Do not edit inside a slot (`<svg data-source=...>`).
 - `docs/Check Library v1.py`: local reference and SVG syntax checks; run with Python and Node from a complete checkout when relevant.
 
 ## Editing and verification
