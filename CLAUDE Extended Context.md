@@ -101,18 +101,33 @@ Full Job 1 details, including **1A. People** and **1B. Feedback**, priority list
 
 #### Job 2: Compose canonical SVGs into question-specific presentations
 
-#### 2A. Feedback / Theory & Concepts → All Answers
+#### 2A. Design All Answers and reuse source visuals
 
-All Answers assembles relevant source visuals into a question-level teaching display. The appropriate sources may be Feedback cards or Theory & Concepts drawings. Preserve the quality of existing layouts: some ideas benefit from four separate answer cards; others from one integrated conceptual diagram. The existing six All Answers SVGs are standalone compositions; do not assume they already use live linked assets.
+**Purpose:** All Answers is a visual teaching space that brings together the concepts relevant to a question. Organise the information around what helps the learner understand it. Source pieces may come from Feedback, Theory & Concepts, or both; choose the clearest educational presentation for each topic.
+
+This work contains two connected but distinct tasks:
+
+1. **Reusable SVGs:** Determine how to place existing canonical SVGs or appropriate reusable pieces into an All Answers composition. Investigate whether and how source updates can be reflected in the composition, including compatibility with the Drawing Library and Study Guide. The existing six All Answers SVGs are standalone compositions; live links or automatic updates are not established. An earlier Claude-created demo reportedly includes “Change SVG 1”; its path is unverified. Look for it before rebuilding a proof of concept.
+2. **Teaching design:** Identify the concepts relevant to a question, group related information, choose the most useful visuals, and arrange them so relationships are clear. Some topics benefit from separate answer visuals; others are clearer as an integrated matrix, comparison, process, or a combination of pieces. Do not force every question into four Feedback cards or one fixed layout.
+
+**Choosing source visuals:** Use Feedback when an individual answer visual clearly teaches a concept needed in the larger view. Use Theory & Concepts when a broader relationship, matrix, process or comparison communicates the idea better. Combine sources when each adds useful information. These are working guidelines, not rigid rules; avoid duplicating information merely to include every card. If a suitable source is missing or unfinished, identify the gap rather than assume it exists or is approved.
+
+**Keep Feedback and All Answers distinct:** Feedback remains the response shown when a learner selects a specific answer, whether or not that card appears in All Answers. All Answers is organised around the concepts being taught, rather than automatically mirroring answer options. Retain accurate mapping to the original answer text, independent of shuffled answer positions.
+
+**Question variations and context:** Compose reusable, movable concept pieces that can be selected and rearranged for different questions and variations. Put context with the concept it explains, as a reusable piece where appropriate, rather than fixing a generic Key Context or Deciding Distinction block to the bottom of every composition. A variation may need a different combination of concepts. This is a design goal, not a claim that variation-driven composition or automatic syncing already works.
+
+**Examples for design discussion:**
+
+- **Q4, Kinds of Information:** The current drawing groups measurement, validity and sampling, followed by Deciding Distinction and Social Loafing. Explore using the relevant Feedback pieces within the three information groups, removing the separate Deciding Distinction section, and presenting Social Loafing as its own reusable conceptual piece. A Social Loafing Feedback card exists; whether an appropriate Theory & Concepts source exists or needs to be created remains to be checked.
+- **Q5, Parenting Styles:** Explore an All Answers composition built from two conceptual pieces: a parenting styles matrix and a discipline methods visual, using appropriate Theory & Concepts resources. Remove the separate Deciding Distinction block where its information is already conveyed. Individual answer Feedback cards still serve their normal role when selected; they need not all appear in the All Answers composition. Review the existing source visuals and their boundaries before choosing them.
 
 **Reference pointers:**
 - [Q4: Kinds of Information](docs/Drawings/all-answers-q4-kinds-of-information.svg)
 - [Q5: Parenting Styles](docs/Drawings/all-answers-q5-parenting-styles.svg)
+- [Parenting styles resource](docs/Drawings/parenting-styles-matrix-knowledge.svg)
 - [Drawings including Theory & Concepts](docs/Drawings/)
 - [Feedback assets](docs/Feedback/)
 - [Library application](docs/Library%20App%20v1.js)
-
-An existing Claude-created **linked SVG demo** reportedly contains **“Change SVG 1”** and demonstrates nested/linked SVG reuse. Its exact path remains **unverified**. Recover that prior work when a future task requires embedding; do not automatically rebuild the proof of concept.
 
 #### 2B. People → People by Question
 
