@@ -23,12 +23,16 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | 2G Fast publishing | Minimal-step live updates without ordinary site redeployment | Existing live editing capabilities; unified bridge open |
 | 2H Legacy retirement | Replace superseded art; eliminate stale active references and reintroduction paths | Targeted prior work; complete inventory and cleanup open |
 | 2I Verification | Automated checks and end-to-end readback/render/reconciliation | Existing local checks; integrated regression evidence open |
+| 2J Documentation reconciliation | Refresh dated inventories, links, technical contracts and ownership after verified infrastructure changes | Study Guide Knowledge Web inventory dated 2026-12-24; current revalidation open |
 
 ## Priority and dependency order
 - Finish 2A's documented limitations and establish the exact Study Guide renderer contract (2D); use the known reference-slot demo rather than recreating it.
 - Specify 2B and 2C before broad transfers. Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
+- In 2B, define canonical identity across rename/delete/replacement, reverse dependencies and revision history. In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
+- In 2H, separate historical copied `<g>` components and obsolete All Answers documentation from live-slot composition; preserve useful existing standalone artwork until verified replacement, and update README guidance without implying conversion is already complete.
 - Pilot 2E–2G on a small representative approved set, including Feedback, All Answers/Companion and a combined People composition. Determine whether live references or deterministic materialised snapshots are supported at each destination. Do not promise automatic sync unless demonstrated.
 - Apply 2H only after replacement readback, dependency checks and safe retirement planning. 2I is a gate on every stage, not just the last step.
+- As part of 2J, refresh the Study Guide Knowledge Web's dated inventory against its current authoritative branch, reconcile cross-repository documentation links and examples, and record the exact verified revision and remaining unknowns. Documentation updates follow verified implementation, not assumed success.
 - Expand from first-six pilots to the priority 120, then in bounded changed-family batches as mapping and approval allow. Respect existing API/batch limits, revision conflicts, private-source boundaries and budget.
 
 ## Definition of done
