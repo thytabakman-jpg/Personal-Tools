@@ -18,6 +18,7 @@ const TABS=[
   {id:'theory',label:'Theory and Concepts'},
   {id:'knowledge-sources',label:'Original Knowledge Sources'},
   {id:'people',label:'People'},
+  {id:'combined-people',label:'Combined People'},
   {id:'triangle-learn',label:'Triangle Learn'},
   {id:'triangle-explore',label:'Triangle Explore'},
   {id:'triangle-etymology',label:'Triangle Etymology'},
@@ -868,7 +869,8 @@ function matches(item,tab){
   if(tab==='etymology')return /etymology|2-term/.test(f)&&!isTriangle(item);
   if(tab==='theory')return /knowledge/.test(f)&&!isTriangle(item)&&!isOriginalKnowledge(item);
   if(tab==='knowledge-sources')return isOriginalKnowledge(item);
-  if(tab==='people')return /people/.test(f)&&!isTriangle(item);
+  if(tab==='people')return /people/.test(f)&&!isTriangle(item)&&!/combined-people|people-by-question/i.test(f);
+  if(tab==='combined-people')return /combined-people|people-by-question/i.test(f)&&!isTriangle(item);
   if(tab==='triangle-learn')return triangleView(item)==='triangle-learn';
   if(tab==='triangle-explore')return triangleView(item)==='triangle-explore'&&!/compare|comparison candidate/i.test(f+' '+item.title);
   if(tab==='triangle-etymology')return isTriangle(item)&&/etymology/i.test(f+' '+item.title);
@@ -1011,7 +1013,7 @@ function render(){
   for(const b of fl.children){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
-  const hint=active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
+  const hint=active==='combined-people'?'Combined People is reserved for question-specific compositions that reuse existing People cards. Individual People cards remain in People; no cards have been moved or duplicated.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
