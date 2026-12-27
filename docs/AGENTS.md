@@ -12,7 +12,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 ## Map
 
-- `docs/README.md`: library overview, source rules, naming guidance and local checks. Its Q3 instruction to search `index.html` may be stale; locate the current SVG by searching.
+- `docs/README.md`: library overview, source rules, naming guidance and local checks. For Q3 All Answers, the current source is `docs/Drawings/all-answers-q3-find-common-therapeutic-ground.svg`; the old `index.html` panel identifiers are not current.
 - `docs/index.html`: page structure and script references.
 - `docs/Library Styles v1.css`: site styling.
 - `docs/Library App v1.js`: site behaviour, filters, SVG loading, browser-local editing and filename migrations.

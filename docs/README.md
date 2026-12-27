@@ -1,5 +1,7 @@
 # My Drawing Library
 
+**Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
+
 This directory contains the live page and the canonical source for the drawing library.
 
 ## Permanent repair rule
@@ -24,9 +26,9 @@ Each of the six All Answers SVGs contains stable, non-transforming `<g>` wrapper
 
 Copy a complete component `<g>` when reusing it. Check the copied block for references such as `url(#marker-id)`; if present, copy the matching definition from that SVG's `<defs>` as well. Keep the source SVG's viewBox or adapt it only when placing the component into a different canvas.
 
-### Original Knowledge Sources · Question 3
+### Question 3: current All Answers source
 
-The Q3 composite uses descriptive `q3-*` IDs for its ten topic panels. Panels that contain multiple diagrams also have smaller named groups, including `q3-games`, `q3-scripts`, `q3-classical-conditioning`, `q3-operant-conditioning`, `q3-observational-learning`, `q3-shaping`, and `q3-reinforcement-schedules`. Search these IDs in `docs/index.html` to find and copy the relevant source block. The groups keep the original transforms and child elements; they only add handles for locating sections.
+The current Q3 All Answers composition is [Find Common Therapeutic Ground](Drawings/all-answers-q3-find-common-therapeutic-ground.svg). The former description of ten `q3-*` panels in `docs/index.html` is historical and does **not** match the current page or current Q3 SVG. Inspect the actual SVG and its IDs when reusing components; do not rely on the old panel names.
 
 ## Local checks
 
@@ -34,7 +36,7 @@ From a complete repository checkout, run `python3 "docs/Check Library v1.py"` to
 
 ## Blank Feedback coverage
 
-The 1,100 original Purple Book questions each have four answer options. The existing 120 question families (491 authored SVG files) remain untouched. For the other 980 question families, 3,920 blank 163 × 204 SVG cards are stored in `Feedback/` as `Purple Book N - Option A - Feedback.svg` through Option D. The `Blank Feedback Catalogue v1.js` file registers these as `artworkStatus: 'blank'`; the site loads it before `Library App v1.js`. Do not mistake blank placeholders for completed teaching art. The 120 pre-existing question families are deliberately excluded even if their existing file counts differ from four; audit those separately before generating additional options. Re-running generation must not overwrite existing SVGs.
+The 1,100 original Purple Book questions each have four answer options. The original 120 question families (491 authored SVG files at the documented blank-generation baseline) were preserved when the additional blanks were created. For the other 980 question families, 3,920 blank 163 × 204 SVG cards are stored in `Feedback/` as `Purple Book N - Option A - Feedback.svg` through Option D. The `Blank Feedback Catalogue v1.js` file registers these as `artworkStatus: 'blank'`; the site loads it before `Library App v1.js`. Do not mistake blank placeholders for completed teaching art. The 120 pre-existing question families are deliberately excluded even if their existing file counts differ from four; audit those separately before generating additional options. Re-running generation must not overwrite existing SVGs.
 
 ## Blank Feedback template correction
 
