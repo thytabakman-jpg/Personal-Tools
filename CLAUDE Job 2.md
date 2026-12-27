@@ -14,7 +14,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 | Subjob | Outcome | Evidence/status |
 |---|---|---|
-| 2A Live SVG references | Establish and test reusable source slots | Library Chromium test documented; Study Guide and live parity open |
+| ~~2A Live SVG references~~ | ~~Establish and test reusable source slots~~ | **DONE (Library scope)**: source-slot implementation, reusable fixture and Chromium evidence verified. Cross-application parity belongs to 2D–2G. |
 | 2B Asset identity/dependencies | Resolve stable canonical IDs, revisions and dependency graph | Path references and catalogue checks exist; rename/revision contract open |
 | 2C Destination mapping | Connect original question/answer/concept/variation to exact tab or resource | Existing data and mappings; full verified crosswalk open |
 | 2D Renderer compatibility | Verify fidelity and source-slot/export behaviour across Library and Study Guide | Library evidence only; renderer integration open |
@@ -30,8 +30,8 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 
 | Subjob | Done | Status at documentation review (2026-12-27) | Evidence needed to check off |
 |---|---|---|---|
-| 2A Library source slots | [x] | VERIFIED, Chromium local test only | Existing 874-card comparison and source-change reload evidence in extended context |
-| 2A Study Guide/published parity | [ ] | OPEN | Published Library and Study Guide readback/render tests |
+| ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
+| 2D Published Library / Study Guide parity | [ ] | OPEN, integration verification outside completed 2A Library scope | Published Library and Study Guide readback/render tests |
 | 2B Identity and dependencies | [ ] | OPEN | Stable ID/rename/delete migration and reverse dependency tests |
 | 2C Destination crosswalk | [ ] | OPEN | Verified original-answer/variation/target mapping sample and unresolved counts |
 | 2D Renderer compatibility | [ ] | PARTIAL | Target-specific visual, export, font, colour and accessibility tests |
@@ -51,14 +51,14 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
-- Last documentation review: 2026-12-27; Library local source-slot evidence retained from the extended context.
+- Last documentation review: 2026-12-27; **2A DONE (Library scope)**. Library source-slot code and reusable fixture re-inspected; historical Chromium evidence retained in extended context. Study Guide and published parity remain open under 2D–2G.
 - Current confirmed capability: Library page resolves `data-source` slots; exported composites are snapshots.
 - Not confirmed: cross-repository automatic propagation, Study Guide slot support, production parity, source reconciliation automation.
 - Next task: build and verify the target-capability table and reconciliation route, then prepare a three-family dry-run pilot.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
 ## Priority and dependency order
-- Finish 2A's documented limitations and establish the exact Study Guide renderer contract (2D); use the known reference-slot demo rather than recreating it.
+- **2A DONE for Library reusable source slots.** Do not redo the known reference-slot demo. Carry published parity, Study Guide renderer compatibility and exported-snapshot limitations into 2D–2G.
 - Specify 2B and 2C before broad transfers. Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
 - In 2B, define canonical identity across rename/delete/replacement, reverse dependencies and revision history. In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
 - In 2H, separate historical copied `<g>` components and obsolete All Answers documentation from live-slot composition; preserve useful existing standalone artwork until verified replacement, and update README guidance without implying conversion is already complete.
