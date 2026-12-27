@@ -20,7 +20,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - `docs/Drawings/`: individual People, Theory and Concepts, and other drawing SVGs. Search filenames for the subject or category.
 - `docs/Feedback/`: individual Feedback SVGs, generally named with the Purple Book question number and concept. Match both identifiers.
 - `docs/Feedback Templates/Stop Sign Template v1.svg`: stop-sign template. Use it when the requested card calls for that design, not as a universal template.
-- Composed drawings: `<svg data-source="Feedback/Card.svg" x y width height/>` is a live slot. The library page fills it with the current card, so do not paste card artwork into it. Details: `CLAUDE Job 2.md`, section 2A.
+- Composed drawings: `<svg data-source="Feedback/Card.svg" x y width height/>` is a live slot. The library page fills it with the current card, so do not paste card artwork into it. Technical contract and test limitations: [Job 2 extended context](../CLAUDE%20Job%202%20Extended%20Context.md#2a-verify-reusable-svg-embedding), section 2A; [Job 2](../CLAUDE%20Job%202.md) is the short work plan.
 - `docs/Check Library v1.py`: local reference and SVG syntax checks; run with Python and Node from a complete checkout when relevant.
 
 ## Editing and verification
