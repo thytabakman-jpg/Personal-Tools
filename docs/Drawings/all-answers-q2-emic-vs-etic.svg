@@ -92,16 +92,16 @@
     <rect x="191" y="420" width="161" height="208" rx="11" fill="#3a2e1e" stroke="#C9A0E6" stroke-width="1.2"/>
     <g text-anchor="middle">
       <text x="271.5" y="440" font-size="12.5" font-weight="bold" fill="#eef5ff">RBT</text>
-      <text x="271.5" y="455" font-size="9.5" fill="#C9A0E6">Albert Ellis · 1955</text>
+      <text x="271.5" y="455" font-size="9.5" fill="#C9A0E6">Maxie Maultsby</text>
       <rect x="208" y="472" width="127" height="30" rx="7" fill="#442656" stroke="#C9A0E6"/>
-      <text x="271.5" y="491" font-size="10" font-weight="bold" fill="#eef5ff">Rational Therapy</text>
+      <text x="271.5" y="491" font-size="10" font-weight="bold" fill="#eef5ff">REBT · Albert Ellis</text>
       <path d="M271.5 502 V516" stroke="#C9A0E6" stroke-width="1.5" marker-end="url(#arr-q2)"/>
       <rect x="208" y="518" width="127" height="30" rx="7" fill="#442656" stroke="#C9A0E6"/>
-      <text x="271.5" y="537" font-size="10" font-weight="bold" fill="#eef5ff">RET · 1959</text>
+      <text x="271.5" y="537" font-size="10" font-weight="bold" fill="#eef5ff">RBT · Maxie Maultsby</text>
       <rect x="208" y="556" width="127" height="19" rx="5" fill="#442656"/>
-      <text x="271.5" y="569" font-size="8.5" fill="#C9A0E6">REBT · 1993</text>
+      <text x="271.5" y="569" font-size="8.5" fill="#C9A0E6">Rational self-counselling</text>
       <path d="M201 584 H342" stroke="#C9A0E6" stroke-opacity="0.45"/>
-      <text x="271.5" y="599" font-size="9.5" fill="#eef5ff">Rational emotive</text>
+      <text x="271.5" y="599" font-size="9.5" fill="#eef5ff">Rational</text>
       <text x="271.5" y="612" font-size="9.5" fill="#C9A0E6">behaviour therapy</text>
     </g>
   </g>
