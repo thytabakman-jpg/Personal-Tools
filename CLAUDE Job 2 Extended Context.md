@@ -77,13 +77,15 @@ The owner chose the live link. A Study Guide drawing with `data-library-source="
 
 **Branches in `ICC-System`**
 1. `claude/live-library-cards`, `b2142e2`: the link, and links for the drawings that the Study Guide already had. Merged into `study-guide-source-recovery`; publication not confirmed here.
-2. `claude/library-feedback-120`, `5d8ab93`: not released. It adds library Feedback cards for 113 more questions (119 in total), refreshes the stored copies, links the last two drawings (questions 1046 and 1095) and keeps the answer explanation in All Answers. All 476 answers were checked in the built page against the library files. An answer with more than one concept shows its cards one below the other.
+2. `claude/library-feedback-120`, `5f54417`: contains branch 1. Not released; see ICC-System issue 44. It adds library Feedback cards for 114 more questions (120 in total), refreshes the stored copies, links the last two drawings (questions 1046 and 1095) and keeps the answer explanation in All Answers. All 480 answers were checked in the built page against the library files. An answer with more than one concept shows its cards one below the other.
 
-**Mapping rule (2C):** the original answer position in the card (`data-answer-index`), checked against the original answer text. Nine questions have answers with more than one card, or cards that name no answer; their list is in `Deployment/tools/link_library_sources.py`. Question 666 is not mapped: its cards (Aptitude, Achievement) do not fit answers C and D. Library cards show for original questions only, not for variations.
+**Mapping rule (2C):** the original answer position in the card (`data-answer-index`), checked against the original answer text. Ten questions have answers with more than one card, or cards that name no answer; their list is in `Deployment/tools/link_library_sources.py`. A combined answer shows one card for each concept. An answer that can never be right shows a stop sign card (example: question 666, "Aptitude Twice").
+
+**Variations (owner's rule, 2026-12-27):** the four answers keep the same text. Only the question changes, so that a different answer is correct. Each answer keeps its Feedback card, and the other tabs stay the same. The Study Guide now does this for each variation with the same four answers. Of 164 variations for the 120 questions, 79 follow the rule fully. 35 have the same answers but also the same correct answer as the original. 50 have different answers, so they cannot use the cards. No variation text was changed.
 
 **After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
 
-**Old drawings that remain (2H):** 476 `Knowledge` and 476 `Decisive Wording` drawings for the same 119 questions, and 48 older `Feedback` and `All Answers` drawings, are still in the Study Guide source. Other tabs can use them. Do not delete them without a check of each use and approval from the owner.
+**Old drawings that remain (2H):** 476 `Knowledge` and 476 `Decisive Wording` drawings for the 120 questions (the count does not include question 666), and 48 older `Feedback` and `All Answers` drawings, are still in the Study Guide source. Other tabs can use them. Do not delete them without a check of each use and approval from the owner.
 
 ### Card addresses, renames and replacement (2B; done 2026-12-27)
 - **The path of a card is its permanent address.** No separate ID or registry is needed. The catalogue holds the card, and Git holds its history.
