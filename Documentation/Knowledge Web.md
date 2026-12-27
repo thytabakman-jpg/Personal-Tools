@@ -47,11 +47,12 @@ The registry covers every tracked file in the inspected main tree, including thi
 
 The registry preserves the earlier navigation content and includes all paths on the current inspected source tree. A path-derived subject is not an independently verified semantic or runtime relationship. Use §5 for the bounded explicit import evidence.
 
-### Root files (7)
+### Root files (8)
 
 | File | Responsibility / navigation subject | Primary relationships or review route |
 |---|---|---|
 | [.gitignore](../.gitignore) | Excludes Python caches, compiled files and virtual environments from tracking | Repository-wide Git configuration; no runtime dependency. |
+| [CLAUDE.md](../CLAUDE.md) | Claude Code repository onboarding entry | Routes agents to this Knowledge Web, governing documentation and scoped verification without replacing them. |
 | [Batch Execution v1.py](../Batch%20Execution%20v1.py) | Original local batch adapter | Reads a profile and JSON arguments for a private packet. |
 | [Batch Execution v1.1.py](../Batch%20Execution%20v1.1.py) | Revised local batch adapter | Check compatibility with the extracted tool release before use. |
 | [Private Batch v1.py](../Private%20Batch%20v1.py) | Local jobs processor | Reads jobs from standard input and writes to a new private output directory. |
