@@ -24,3 +24,11 @@ Track origin, action, target, reverse action, expected/observed state, repeat/ra
 ## Execution checklist and evidence
 
 Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Document exact source revision and deployment identity; do not infer live publication from a commit.
+
+## Conversation reconciliation: distinctive behaviour to preserve
+
+The Triangle's holographic, transparent, per-object glow is a desired feature, not a technical defect to remove. Avoid full-screen blur, opaque backgrounds and unwanted boxes. For OBS, preserve the possibility of a transparent Browser Source and a mirror/navigation view without replacing the primary Browser Source + Interact workflow.
+
+Keyboard intent includes Up deeper, Down back, Left/Right rotation within the level, repeatable wraparound and alternate Ctrl+Alt+W/A/S/D controls without losing arrow keys. Audit the known Thoughts/Feelings/Behaviours wraparound concern and distinguish it from the Intentional/Reactive/Habitual ring, previously reported to work. Verify against current code and actual browser input.
+
+A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
