@@ -1,13 +1,15 @@
 # Claude Code repository guide
 
-This file is a small entry point, not a replacement for maintained specifications or a transcript of earlier chats.
+**Purpose: persistent orientation only.** This file gives every new Claude conversation the same baseline understanding of the repositories, systems, ongoing workstreams, and where deeper information can be found. **Reading this file is not a task request. Do not follow, open, fetch, search, or read any of its links automatically. Do not open the README, Knowledge Web, AGENTS files, specifications, or other references merely because they are listed here. Do not begin either project job, audit files, run commands or tests, edit anything, commit, deploy, or trigger GitHub Actions on the basis of this file.** Wait for the user's specific request. The user can later direct you to a particular link or task; only then consult the minimum references needed for that request.
 
-## Navigation and authority
-- Start at [README.md](README.md) for purpose, source status, and operational guidance.
-- Use [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) to find the file that owns a task, its relationships, and verification evidence. Its relationship/semantic qualification remains OPEN; do not treat the index as a runtime guarantee.
-- Consult [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md), [Documentation/README.md](Documentation/README.md), and the applicable [tool specification](Documentation/Tool%20Specifications/) before changing a tool.
-- For the Drawing Library, read [docs/AGENTS.md](docs/AGENTS.md) and [docs/README.md](docs/README.md). Its committed SVGs and catalogues, not browser-local previews, are source.
-- For the separate combined Study Guide/Triangles application, follow the project README on the `study-guide-source-recovery` branch of the private [ICC-System repository](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide). Do not assume ICC-System main is the website source.
+The links and descriptions below are **bookmarks with explanations**, not a reading sequence, checklist, kickoff plan, or instruction to expand context. Understand the project from the text already in this file. No additional discovery is required at conversation start.
+
+## Navigation and authority (reference map, not startup instructions)
+- [README.md](README.md) describes repository purpose, source status, and operational guidance; **do not open it on startup**.
+- [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) maps file ownership and relationships. Its relationship/semantic qualification remains OPEN; it is not a runtime guarantee.
+- [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md), [Documentation/README.md](Documentation/README.md), and [tool specifications](Documentation/Tool%20Specifications/) are optional references for a later tool-specific assignment.
+- [docs/AGENTS.md](docs/AGENTS.md) and [docs/README.md](docs/README.md) describe Drawing Library conventions and source ownership. Committed SVGs and catalogues, not browser-local previews, are canonical.
+- The combined Study Guide/Triangles application lives in the private [ICC-System project](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) on `study-guide-source-recovery`, not repository `main`. Its project documentation is available if a later task concerns that application.
 
 ## Working method
 1. Identify the actual owning repository, branch, file, and applicable contract; use targeted search rather than loading the whole repository.
