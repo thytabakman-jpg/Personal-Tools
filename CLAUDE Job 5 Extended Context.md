@@ -24,3 +24,11 @@ For each visual, record stable identity, authoritative source location, renderer
 ## Execution checklist and evidence
 
 Inventory each current Drawing Library Triangle-related tab and its actual content before designing new controls. For every item, record source location, object type (static SVG, JavaScript, Canvas, 3D or composite), renderer ownership, inputs, dependencies, preview capability, publication status and verified behaviour. An image of a Triangle is not equivalent to an interactive Triangle. Prefer reuse or a thin adapter to the existing ICC-System runtime rather than copying its engine into the public library. Keep the user-facing catalogue organised by meaningful object identity, not duplicate exported variants. Verify a real preview, navigation controls, source revisions and mobile/desktop constraints before marking an object supported.
+
+## Conversation reconciliation: library scope
+
+The requested result is discoverable, usable tabs or catalogue entries for **each actual interactive 3D Triangle visual**, not merely a gallery of screenshots or another copy of the production Triangle engine. Audit what the four reported Triangle-related tabs contain before creating more. Distinguish real 3D objects, SVGs, Canvas scenes, JavaScript-driven interactions and static captures.
+
+Keep My Drawing Library v2 as the existing authoring/catalogue site. Prefer references or adapters to the authoritative ICC-System implementation, with explicit cross-origin, security, private-source and publication constraints. If a preview cannot run interactively in the public library, label it accurately rather than implying that a static SVG is functional.
+
+Record object name, stable ID, source revision, dependency graph, controls, intended use, preview mode, owner approval and actual tested browser behaviour. Preserve Triangle colour semantics and the per-object hologram look. Do not modify the production Triangle to solve a catalogue-only problem; that is Job 4.
