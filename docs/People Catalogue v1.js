@@ -2843,5 +2843,17 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "questions": [2],
       "sourceUrl": "Drawings/People%20-%20Kenneth%20Pike%20v1.svg"
     }
+  ],
+  [
+    386,
+    {
+      "file": "People - Elisabeth Kübler-Ross v1.svg",
+      "source": "People",
+      "title": "Elisabeth Kübler-Ross",
+      "words": "Elisabeth Kübler-Ross 1926–2004 Death and dying Five stages: denial, anger, bargaining, depression, acceptance Order can vary On Death and Dying (1969) Described how terminally ill patients respond to dying Kubler-Ross grief thinker people",
+      "svg": null,
+      "questions": [],
+      "sourceUrl": "Drawings/People%20-%20Elisabeth%20K%C3%BCbler-Ross%20v1.svg"
+    }
   ]
 ];
