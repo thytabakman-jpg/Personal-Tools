@@ -2,6 +2,10 @@
 
 Short guide, loaded in every session. The full background is in [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). **This file is orientation, not a task.** Wait for the user's request, then open only what that request needs. Do not open links just because they are listed here.
 
+## Messages to the owner
+
+Applies to all work, in every session. Send only (1) a question that needs an answer, or (2) finished work. No progress, no "still working", no notes on what was checked. If there is neither, say nothing.
+
 ## What this repository is
 
 - **My Drawing Library** (`docs/`): SVG teaching cards for the NCE exam, tied to the 1,100 Purple Book questions. This is the usual work area. [Live site](https://thytabakman-jpg.github.io/Personal-Tools/), published from `main`, folder `/docs`.
@@ -74,7 +78,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 - After a change in `docs/`: run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
 - Python tools: use Python 3.12, as the workflows do, and run only the related tests in `Tests/`.
-- **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work without progress feedback. Ask only if there is a real question. Run the checks, commit to `main`, then reply with a short list of what was done.
+- **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work, run the checks, commit to `main`, then reply with a short list of what was done.
 - Other work: use a branch and show the diff. Push or merge only when the user says so.
 
 ## Upkeep
