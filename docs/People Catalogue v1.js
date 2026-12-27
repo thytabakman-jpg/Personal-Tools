@@ -102,7 +102,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Socrates v1.svg",
       "source": "People",
       "title": "Socrates",
-      "words": "Socrates c. 470–399 BCE thinker people",
+      "words": "Socrates c. 470–399 BCE Classical Greek Socratic questioning Examined life Kohlberg postconventional example Questions that test beliefs, now used in cognitive therapy thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Socrates%20v1.svg"
@@ -114,7 +114,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Plato v1.svg",
       "source": "People",
       "title": "Plato",
-      "words": "Plato c. 428–348 BCE thinker people",
+      "words": "Plato c. 428–348 BCE Platonism Theory of Forms Tripartite soul Not an existentialist Socrates’ student: Forms lie beyond appearances thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Plato%20v1.svg"
