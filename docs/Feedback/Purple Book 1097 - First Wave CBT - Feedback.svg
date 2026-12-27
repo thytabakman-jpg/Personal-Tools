@@ -1,10 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1097" data-answer-index="2">
-  <title id="title">First Wave CBT</title>
-  <desc id="desc">Purple Book 1097, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1097-c-title q1097-c-desc" data-purple-book-question="1097" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q1097-c-title">First Wave CBT</title>
+  <desc id="q1097-c-desc">Three waves with the first one highlighted. Below, two learning models. Classical, Pavlov: a bell is paired with food, and later the bell alone brings saliva. Operant, Skinner: a lever press brings food, so the animal presses more.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
-    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q1097-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">First Wave CBT</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Behaviour is learned</text>
+        <g id="q1097-c-three-waves">
+          <path d="M22 80 C31 79 33 57 51 57 C57 57 60 61 60 65 C55 61 50 64 51 70 C52 76 58 80 66 80 Z" fill="#5a4230" stroke="#DB9046" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="42" y="76" font-size="9" font-weight="bold" fill="#ffffff">1</text>
+          <path d="M66 80 C75 79 77 57 95 57 C101 57 104 61 104 65 C99 61 94 64 95 70 C96 76 102 80 110 80 Z" fill="#22394f" stroke="#58779a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="86" y="76" font-size="9" fill="#a9c3de">2</text>
+          <path d="M110 80 C119 79 121 57 139 57 C145 57 148 61 148 65 C143 61 138 64 139 70 C140 76 146 80 154 80 Z" fill="#22394f" stroke="#58779a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="130" y="76" font-size="9" fill="#a9c3de">3</text>
+        </g>
+        <g id="q1097-c-classical">
+          <rect x="15" y="87" width="71" height="78" rx="5" fill="#22394f" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50.5" y="99" font-size="8.5" font-weight="bold" fill="#cce5ff">Classical</text>
+          <g transform="translate(33 112)"><path d="M-7 5 Q-5 3 -5 -1 Q-5 -7 0 -7 Q5 -7 5 -1 Q5 3 7 5 Z M-2 8 Q0 9.5 2 8 M0 -7 V-9" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <text x="48" y="115" font-size="10" fill="#cce5ff">+</text>
+          <g transform="translate(65 113)"><path d="M-7 -1 Q-4 -6 0 -6 Q4 -6 7 -1" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-9 -1 H9 L7 6 H-7 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <path d="M50.5 122 V129 M47.0 125.5 L50.5 129 L54.0 125.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(27 141)"><path d="M-7 5 Q-5 3 -5 -1 Q-5 -7 0 -7 Q5 -7 5 -1 Q5 3 7 5 Z M-2 8 Q0 9.5 2 8 M0 -7 V-9" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <path d="M37 141 H46 M42 137 L46 141 L42 145" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M53 136 Q58 143 53 146 Q48 143 53 136 Z" fill="#5a4230" stroke="#DB9046" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="70" y="144.5" font-size="8" fill="#cce5ff">saliva</text>
+          <text x="50.5" y="160" font-size="8.5" fill="#83b7e8">Pavlov</text>
+        </g>
+        <g id="q1097-c-operant">
+          <rect x="90" y="87" width="71" height="78" rx="5" fill="#22394f" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="125.5" y="99" font-size="8.5" font-weight="bold" fill="#cce5ff">Operant</text>
+          <path d="M98 120 H118 M108 120 V114 M99 110 L116 116" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M100 101 V107 M97 104 L100 107 L103 104" fill="none" stroke="#DB9046" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M121 113 H131 M127 109 L131 113 L127 117" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(145 113)"><path d="M-7 -1 Q-4 -6 0 -6 Q4 -6 7 -1" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-9 -1 H9 L7 6 H-7 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <path d="M125.5 122 V129 M122.0 125.5 L125.5 129 L129.0 125.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M98 149 H118 M108 149 V143 M99 139 L116 145" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M100 130 V136 M97 133 L100 136 L103 133" fill="none" stroke="#DB9046" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M121 142 H131 M127 138 L131 142 L127 146" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="145" y="145" font-size="8.5" fill="#cce5ff">more</text>
+          <text x="125.5" y="160" font-size="8.5" fill="#83b7e8">Skinner</text>
+        </g>
+        <g id="q1097-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Focus: conditioning,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not thoughts</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">First Wave CBT</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Behavioural learning</tspan><tspan x="90" dy="10.5">approaches</tspan></text>
 </svg>

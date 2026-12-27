@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="961" data-answer-index="0">
-  <title id="title">Thinking and Emotion</title>
-  <desc id="desc">Purple Book 961, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q961-a-title q961-a-desc" data-purple-book-question="961" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q961-a-title">Thinking and Emotion</title>
+  <desc id="q961-a-desc">One person has a purple head for thinking and a separate teal chest for feeling. A teal speech bubble says I feel hurt, and a purple bubble says I can still think it through. Both are present, and the person can tell them apart.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q961-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Thinking and Emotion</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Differentiation of self</text>
+          <g id="q961-a-thinking">
+            <circle cx="50" cy="81" r="23" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2"/>
+            <text x="50" y="84" font-size="8.5" fill="#e2d3fa">Thinking</text>
+          </g>
+          <g id="q961-a-feeling">
+            <path d="M17 162 V131 Q17 113 35 113 H65 Q83 113 83 131 V162 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round"/>
+            <path transform="translate(50 129) scale(1)" d="M0 9 C-14 -1 -8 -10 0 -4 C8 -10 14 -1 0 9 Z" fill="#00BCAA"/>
+            <text x="50" y="151" font-size="8.5" fill="#bdf3ec">Feeling</text>
+          </g>
+          <g id="q961-a-separate">
+            <path d="M18 108.5 H82" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          </g>
+          <g id="q961-a-thinking-voice">
+            <path d="M96 65 H156 Q161 65 161 70 V92 Q161 97 156 97 H96 Q91 97 91 92 V85 L77 81 L91 77 V70 Q91 65 96 65 Z" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="126" y="78" font-size="8.5" fill="#e2d3fa">“I can still</text>
+            <text x="126" y="89" font-size="8.5" fill="#e2d3fa">think it over”</text>
+          </g>
+          <g id="q961-a-feeling-voice">
+            <path d="M99 122 H156 Q161 122 161 127 V141 Q161 146 156 146 H99 Q94 146 94 141 V138 L86 134 L94 130 V127 Q94 122 99 122 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="127.5" y="137" font-size="8.5" fill="#bdf3ec">“I feel hurt”</text>
+          </g>
+          <text x="125" y="112" font-size="8.5" font-weight="bold" fill="#cce5ff">Told apart</text>
+        <g id="q961-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Feel strongly and still</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">think clearly</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Thinking and Emotion</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Distinguish thinking from</tspan><tspan x="90" dy="10.5">emotion</tspan></text>
 </svg>

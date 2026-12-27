@@ -1,10 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="290" data-answer-index="1">
-  <title id="title">Selective Empathy</title>
-  <desc id="desc">Purple Book 290, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q290-b-title q290-b-desc" data-purple-book-question="290" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q290-b-title">Selective Empathy</title>
+  <desc id="q290-b-desc">A client shows three feelings: anger, fear and sadness. A solid line carries only the fear to the counsellor. Dashed lines for anger and sadness stop before they reach the counsellor.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q290-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q290-b-heading"><text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Selective Empathy</text><text x="88" y="42" font-size="10" fill="#83b7e8">Only part is understood</text></g>
+        <g id="q290-b-client">
+          <g transform="translate(28 101) scale(1.15)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="28" y="129" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q290-b-client-feelings">
+          <rect x="49" y="61" width="46" height="22" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="72" y="75" font-size="9" fill="#dfc3f5">Anger</text>
+          <rect x="49" y="97" width="46" height="22" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="72" y="111" font-size="9" fill="#c3f4e2">Fear</text>
+          <rect x="49" y="133" width="46" height="22" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="72" y="147" font-size="9" fill="#dfc3f5">Sadness</text>
+        </g>
+        <g id="q290-b-understood">
+          <path d="M99 108 H126 M121.5 103.5 L126.5 108 L121.5 112.5" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q290-b-missed">
+          <path d="M99 72 H108 M99 144 H108" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M112 68.5 L119 75.5 M119 68.5 L112 75.5 M112 140.5 L119 147.5 M119 140.5 L112 147.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="139" y="75" font-size="8.5" fill="#ffe3b0">Missed</text>
+          <text x="139" y="147" font-size="8.5" fill="#ffe3b0">Missed</text>
+        </g>
+        <g id="q290-b-counsellor">
+          <g transform="translate(142 101) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="140" y="129" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q290-b-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Empathy is about the client;</text><text x="88" y="199" font-size="10" fill="#cce5ff">genuineness, the counsellor</text></g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Selective Empathy</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Empathy applied</tspan><tspan x="90" dy="10.5">selectively</tspan></text>
 </svg>

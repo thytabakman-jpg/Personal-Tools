@@ -1,10 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1077" data-answer-index="1">
-  <title id="title">Gestalt Therapy</title>
-  <desc id="desc">Purple Book 1077, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1077-b-title q1077-b-desc" data-purple-book-question="1077" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q1077-b-title">Gestalt Therapy</title>
+  <desc id="q1077-b-desc">A client speaks to an empty chair and imagines another person there. The counsellor sits nearby and directs attention to present awareness.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1077-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Gestalt Therapy</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Fritz Perls: here and now</text>
+        <g id="q1077-b-client">
+          <circle cx="38" cy="88" r="7.8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M23.7 114 Q25 99.7 38 99.7 Q51 99.7 52.3 114 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="38" y="127" font-size="8.5" fill="#c3f4e2">Client</text>
+        </g>
+        <g id="q1077-b-client-speaks">
+          <path d="M34 54 H96 Q100 54 100 58 V69 Q100 73 96 73 H58 L51 80 L51 73 H34 Q30 73 30 69 V58 Q30 54 34 54 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="65" y="66.5" font-size="8.5" fill="#c3f4e2">“I miss you”</text>
+        </g>
+        <g id="q1077-b-empty-chair">
+          <path d="M60 102 H102 M98 98 L102 102 L98 106" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M141 74 V118 M141 98 H117 V118" fill="none" stroke="#e3b264" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="127" cy="70" r="6.5" fill="none" stroke="#e3b264" stroke-width="1" stroke-dasharray="2 2"/><path d="M117 94 Q117 80 127 80 Q135 80 136 94" fill="none" stroke="#e3b264" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="129" y="127" font-size="8.5" fill="#ffe3b0">Empty chair</text>
+        </g>
+        <g id="q1077-b-counsellor-prompt">
+          <circle cx="28" cy="143" r="5.1" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M18.65 160 Q19.5 150.65 28 150.65 Q36.5 150.65 37.35 160 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M52 138 H154 Q158 138 158 142 V157 Q158 161 154 161 H52 Q48 161 48 157 V153 L42 150 L48 147 V142 Q48 138 52 138 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="103" y="152.5" font-size="8" fill="#cce5ff">“What are you aware of?”</text>
+        </g>
+        <g id="q1077-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Experiments build awareness;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">OARS is not its core skill set</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Gestalt Therapy</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Perls's experiential</tspan><tspan x="90" dy="10.5">approach</tspan></text>
 </svg>

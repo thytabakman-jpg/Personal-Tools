@@ -1,10 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1077" data-answer-index="3">
-  <title id="title">Directive Career Counselling</title>
-  <desc id="desc">Purple Book 1077, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1077-d-title q1077-d-desc" data-purple-book-question="1077" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q1077-d-title">Directive Career Counselling</title>
+  <desc id="q1077-d-desc">The counsellor uses a client’s test results and points to one job as a suitable match. The client receives advice.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1077-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Directive Career</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Counselling</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The counsellor leads the way</text>
+        <g id="q1077-d-test-results">
+          <rect x="16" y="60" width="44" height="46" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="71" font-size="8.5" fill="#cce5ff">Tests</text>
+          <path d="M22 78 H34 M22 86 H34 M22 94 H34" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="76" width="17" height="4" rx="1" fill="#78d8b8"/>
+          <rect x="38" y="84" width="8" height="4" rx="1" fill="#78d8b8"/>
+          <rect x="38" y="92" width="13" height="4" rx="1" fill="#78d8b8"/>
+        </g>
+        <g id="q1077-d-counsellor-advises">
+          <path d="M63 83 H74 M70 79 L74 83 L70 87" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="89" cy="71" r="6.6" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M76.9 93 Q78 80.9 89 80.9 Q100 80.9 101.1 93 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="89" y="105" font-size="8.5" fill="#cce5ff">Counsellor</text>
+          <path d="M104 83 H115 M111 79 L115 83 L111 87" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1077-d-job-match">
+          <rect x="118" y="60" width="44" height="46" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="140" y="71" font-size="8.5" fill="#ffe3b0">Job</text>
+          <rect x="127" y="82" width="26" height="17" rx="2" fill="#1b3049" stroke="#e3b264" stroke-width="1.3"/>
+          <path d="M135 82 V78 H145 V82 M127 90 H153 M140 88 V92" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1077-d-advice-to-client">
+          <path d="M89 109 V121 M85 117 L89 121 L93 117" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="47" y="124" width="84" height="17" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="89" y="135.5" font-size="8.5" fill="#cce5ff">“I advise this job”</text>
+          <circle cx="30" cy="136" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M19 156 Q20 145 30 145 Q40 145 41 156 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="47" y="158" font-size="8.5" text-anchor="start" fill="#c3f4e2">Client receives advice</text>
+        </g>
+        <g id="q1077-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Advice comes first; MI draws</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">out the client’s own reasons</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Directive Career</tspan><tspan x="90" dy="12">Counselling</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">A directive vocational</tspan><tspan x="90" dy="10.5">approach</tspan></text>
 </svg>
