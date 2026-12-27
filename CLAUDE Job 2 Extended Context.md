@@ -4,6 +4,63 @@
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
+## Agent operational map and single-source-of-truth rules
+
+This section is the **operational index**. The original 2A experimental report below remains historical evidence. Other historical descriptions and previous-job migration notes are context, not a fresh mandate. Do not repeat the architecture contract in new sections; link to this index and the implementation handoff.
+
+| Source or owner | Purpose | Edit boundary |
+|---|---|---|
+| [Library App](docs/Library%20App%20v1.js), `fillSlots` | Library-only runtime slot resolution | Job 2 implementation; verify current code |
+| [Library Catalogue](docs/Library%20Catalogue%20v1.js), [People Catalogue](docs/People%20Catalogue%20v1.js), [Feedback Catalogue](docs/Feedback%20Catalogue%20v1.js) | Registered canonical artwork paths | Preserve IDs and references; migration requires reverse dependency scan |
+| [Feedback SVGs](docs/Feedback/), [Drawings](docs/Drawings/) | Individual canonical artwork and compositions | Job 1 approves originals; Job 3 approves composition layouts |
+| [Reuse Example](docs/Composition%20Templates/Reuse%20Example%20v1.svg) | Technical source-slot fixture | Not an approved teaching composition |
+| [Library validator](docs/Check%20Library%20v1.py) | Catalogue, SVG syntax and non-nested slot validation | Existing check, not a cross-repo test |
+| [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) | Private target navigation | Verify current authoritative branch; no private data in this public repo |
+| [Content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) | Original-answer rich SVG and question-family batches | Exact original answer identity, revisioned native edit |
+| [Companion editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) | Authored tabs and independent blocks | Select `replace_tab_svg`, `replace_tab_content` or `set_tab_svg` by target |
+| [Companion source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/data/companion-tabs.json) | Deployable Companion default/override state | Reconcile exact target, never overwrite unrelated entries |
+| [Static resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md) | Static SVG literals owned by modules | Staging/export path, not native Companion or Feedback editor |
+
+### Status and evidence register
+Use `[CLAUDE Job 2.md](CLAUDE%20Job%202.md)` as the persistent checklist. On completing an acceptance test, record `subjob | test | source commit | target revision | runtime | observed result | evidence path | verified date | remaining limitations` here, then check the corresponding box in Job 2. Never replace a prior passing result with an unqualified claim. Re-run only when the relevant source, renderer, contract or deployment changed, or a regression was observed.
+
+**Baseline evidence, not an integrated completion claim:** 2A local Chromium slot comparison and source-change reload described below; exact historical source commit not recorded here. All other subjob boxes remain open or partial pending their own evidence.
+
+### Proposed canonical identity contract (2B; not implemented)
+- Assign an immutable logical `asset_id` independent of filename, question number and catalogue ordering; preserve the existing `data-source` filename as a backwards-compatible resolver during migration.
+- Registry entry proposal: `asset_id, type, canonical_path, source_sha, approval_state, aliases, retired_at`. A composition dependency edge stores `composition_id, asset_id, slot_id, placement, expected_source_sha`; destination edges additionally store target kind, target ID and verified revision.
+- Migration sequence: inventory existing paths and incoming references; generate deterministic candidate IDs and collision report; dry-run alias resolution; migrate references in bounded batches; verify unchanged rendered output; retain aliases until every consumer is migrated; tombstone removed IDs rather than silently reassigning them.
+- Never infer identity from A/B/C/D display position. A rename is not a new card; replacement with different educational meaning requires explicit approval. **Decision still open:** exact registry format/location and whether the current catalogue can hold stable IDs without introducing another content store.
+
+### Worked-example templates (2C/2E; NOT yet proven end to end)
+These are **starting records, not claims of a successful transfer**. Fill exact destination ID, source SHA, approved state, revision and visual evidence only after inspection:
+1. **Feedback:** `docs/Feedback/Purple Book 679 - Norm Sample - Feedback.svg` appears as the existing `data-source` fixture. Inspect the original Purple Book 679 answer text in the private Study Guide, map the correct original answer identity to its rich-answer destination, then dry-run `update_content` or validated `content_batch.mjs`. Do not assume the source card is approved or the target mapping is correct.
+2. **People:** choose one of the three currently registered Combined People compositions; enumerate its actual People slots, inspect each catalogue source, and identify the matching Companion/People target. Do not fabricate a missing person's portrait or substitute a placeholder for approved artwork.
+3. **Theory & Concepts:** choose an existing approved concept SVG from the catalogue; inspect whether its intended target is an original-answer Feedback tile, authored Companion tab or static module. Use the route dictated by the actual target. No verified source/target pair is recorded yet.
+
+For each example retain: source path and SHA; asset approval; composition path and slots; exact question/answer/variation mapping; destination kind/ID; read revision; planned operation; no-change/conflict result; actual readback; rendered result; reconciled Git SHA; rollback state. A template is not a completed acceptance test.
+
+### Reconciliation information already present in private Study Guide docs (2F/2G/2H)
+**Verified as documented procedures, not verified as a deployed automatic bridge.** `CONTENT_EDITING.md` describes preparing `content_batch.mjs` plans, `NO_CHANGE` and `READY`, up to 120 changed families per validated batch, sequential writes against a shared revision, receipt plus family readback, and `get_content_delta` pagination before source reconciliation. `COMPANION_TAB_EDITING.md` describes exact target readback, revision and component-hash comparison, and a three-way source check: if Git source equals `previous_tabs`, apply confirmed `tabs`; if Git already equals `tabs`, no-op; otherwise halt with conflict. It identifies `Resources/shared/data/companion-tabs.json` as Companion source. The content-editing guide also warns that bundled opener Feedback must fill missing rich answers only, never overwrite newer revisioned edits during startup. `SVG_RESOURCES.md` stages candidate module changes and receipts without publishing them.
+
+**Remaining investigation, explicitly part of Job 2:** confirm current authoritative branch, live connector availability and permissions, exact content-delta reconciliation helper and its coverage, which targets require snapshots, precedence on actual deployment, and whether a single source-change trigger can safely regenerate and propagate affected targets. Do not mark 2F/2G/2H complete from these documents alone.
+
+**Proposed recovery contract:** keep pre-write target revision, original payload/hash, source SHA and native receipt; if write outcome is uncertain, read current target before retry; if current content matches desired payload, record no-op/readback; if it matches previous payload, reprepare at current revision; otherwise stop and report conflict. For partial batches, verify each changed family independently, resume only pending IDs against fresh revision, and reconcile Git only from confirmed receipts. Never automatically roll back over newer third-party edits.
+
+### Acceptance matrix by subjob
+| Subjob | Evidence required before marking done |
+|---|---|
+| 2A | Local Library slot source change/reload (already evidenced); separate published/Study Guide parity evidence remains open |
+| 2B | Stable ID lookup, duplicate slot, rename alias, tombstone and reverse dependency tests |
+| 2C | Correct original answer and variation mapping, missing/ambiguous-target rejection, target inventory |
+| 2D | Actual Library and Study Guide render comparison, snapshot behaviour, colour/font/clipping/ID/accessibility |
+| 2E | Approved native transfer, expected revision, receipt, exact readback and visual verification |
+| 2F | Dependency change propagation, unchanged-repeat no-op, conflicting revision and partial retry |
+| 2G | Confirmed live update without routine redeploy, Git reconciliation and later reload safety |
+| 2H | Complete incoming dependency scan, no stale active override or fallback, rebuild/redeploy evidence |
+| 2I | All applicable regression matrix cases with evidence and negative-case results |
+| 2J | Current file links, branch/commit inventory, documentation ownership and dated handoff verified |
+
 ## 2A. Verify reusable SVG embedding
 
 **Outcome:** Establish how canonical People, Feedback and Theory & Concepts SVGs can be assembled as reusable components in question-specific presentations.
