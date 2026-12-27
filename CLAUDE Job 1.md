@@ -5,6 +5,8 @@ This is the detailed Job 1 reference extracted from [CLAUDE Extended Context.md]
 
 #### 1A. People
 
+**Card colour guidance:** Consult [Study Guide Card Colour System v1.1.md](Study%20Guide%20Card%20Colour%20System%20v1.1.md) for proposed semantic colours, restrained borders and accents, neutral cases, and card-specific exceptions. Preserve existing artwork until a specific change is requested.
+
 **People priority work queues (40 mapped identities):**
 
 **Group 1 — artwork present; recheck before marking complete (1):**
@@ -107,6 +109,8 @@ Existing People cards include completed, partial, and template-only profiles. Fu
 - [Original Purple Book questions (1,100), JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
 
 #### 1B. Feedback
+
+**Card colour guidance:** Consult [Study Guide Card Colour System v1.1.md](Study%20Guide%20Card%20Colour%20System%20v1.1.md) for proposed semantic colours, restrained borders and accents, neutral cases, and card-specific exceptions. Preserve existing artwork until a specific change is requested.
 
 **Feedback priority work queues (120 question families; 491 catalogue cards):**
 
