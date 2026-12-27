@@ -1830,7 +1830,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Arnold Lazarus v1.svg",
       "source": "People",
       "title": "Arnold Lazarus",
-      "words": "Arnold Lazarus 1932–2013 thinker people",
+      "words": "Arnold Lazarus 1932–2013 Multimodal therapy BASIC I.D. seven modalities technical eclecticism match techniques to client needs thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Arnold%20Lazarus%20v1.svg"
@@ -1842,7 +1842,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Maxie Maultsby v1.svg",
       "source": "People",
       "title": "Maxie Maultsby",
-      "words": "Maxie Maultsby 1932–2016 thinker people",
+      "words": "Maxie Maultsby 1932–2016 Rational Behaviour Therapy RBT rational beliefs self-counselling five criteria thinker people",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Maxie%20Maultsby%20v1.svg"
@@ -2830,6 +2830,18 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Steven%20C.%20Hayes%20v1.svg"
+    }
+  ],
+  [
+    385,
+    {
+      "file": "People - Kenneth Pike v1.svg",
+      "source": "People",
+      "title": "Kenneth Pike",
+      "words": "Kenneth Pike 1912–2000 emic etic linguistics culture insider meaning comparative perspective thinker people",
+      "svg": null,
+      "questions": [2],
+      "sourceUrl": "Drawings/People%20-%20Kenneth%20Pike%20v1.svg"
     }
   ]
 ];
