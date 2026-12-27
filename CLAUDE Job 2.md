@@ -4,7 +4,7 @@ This document describes the intended work. It is not an instruction to start imp
 
 ## Foundation
 
-**Identity:** A Drawing Library composition workstream for creating question-specific presentations from canonical educational SVGs.
+**Identity:** A composition workstream within the existing My Drawing Library v2. The library, its cards and several question-specific drawings already exist; inspect and improve them rather than build the library again.
 
 **Mission:** Help learners see relationships among answers, concepts and people by arranging existing educational visuals into clear, reusable teaching presentations.
 
@@ -37,19 +37,15 @@ Preserve accurate educational meaning, editable source artwork, card ownership a
 3. Change a representative source and verify what appears in the composition. Record whether the relationship is live, build-time or manually updated; record limitations and fallback behaviour.
 4. Keep source identities and revision relationships traceable. Test more than one reused component and avoid assuming that an approach valid in one renderer works in another.
 
-This technical capability supports both 2B and 2C. A successful experiment is not evidence that all layouts or destinations are already converted.
+This technical capability supports the All Answers and People layouts in 2B. A successful experiment is not evidence that all layouts or destinations are already converted.
 
-## 2B. Design People by Question layouts
+## 2B. Design layouts using reusable components
 
-**Outcome:** Create question-specific teaching layouts that assemble relevant canonical People cards and communicate useful relationships, contrasts or context.
+**Outcome:** Develop and test visual structures that arrange existing source pieces into clear, useful teaching presentations. Design All Answers first, then People by Question.
 
-- Select people based on the question and its teaching context; use source evidence and flag uncertain links.
-- Reuse canonical individual People visuals. Arrange them around the relationship being taught, without duplicating source artwork or displaying the entire People library for every question.
-- Choose layouts to suit the people and relationship involved. Add context as a movable, reusable piece where useful.
-- People by Question is a proposed Drawing Library view; do not describe it as implemented without verification.
-- Demonstrate the design on representative questions and record where a People card is missing or unfinished.
+The Drawing Library and existing drawings already exist. Inspect them, preserve useful ideas and improve what is weak. There is no approved ideal model yet: use representative examples and iterative review to discover effective layouts rather than assume the existing compositions are final templates. The technical work in 2A and the design work here support each other; a working embedding method alone does not establish an effective educational layout.
 
-## 2C. Design All Answers layouts
+### 2B-A. All Answers layouts
 
 **Outcome:** Create question-specific visual teaching presentations that group relevant concepts in a useful and flexible way.
 
@@ -59,11 +55,21 @@ This technical capability supports both 2B and 2C. A successful experiment is no
 - Allow different questions and variations to use different combinations of concepts. Verify actual behaviour rather than implying this is already automatic.
 - Preserve useful existing layouts, and improve the teaching design rather than mechanically fitting all subjects into one template.
 
-### Examples
+#### Examples
 
 **Kinds of Information, Purple Book 679:** Explore grouping the relevant Feedback pieces under measurement, validity and sampling. Remove the separate Deciding Distinction block in this proposed layout and present Social Loafing as a separate conceptual piece. A Social Loafing Feedback card exists; check whether a suitable Theory & Concepts source exists before creating one.
 
 **Parenting Styles, Purple Book 1051:** Explore a composition with a parenting styles matrix and a discipline methods visual sourced from appropriate Theory & Concepts artwork. Individual Feedback cards remain available when an answer is selected; they do not all need to appear in All Answers. Review existing source boundaries before selecting or splitting artwork.
+
+### 2B-B. People by Question layouts
+
+**Outcome:** Create question-specific teaching layouts that assemble relevant canonical People cards and communicate useful relationships, contrasts or context.
+
+- Select people based on the question and its teaching context; use source evidence and flag uncertain links.
+- Reuse canonical individual People visuals. Arrange them around the relationship being taught, without duplicating source artwork or displaying the entire People library for every question.
+- Choose layouts to suit the people and relationship involved. Add context as a movable, reusable piece where useful.
+- People by Question is a proposed Drawing Library view; do not describe it as implemented without verification.
+- Examine [Professional Boundaries and Related Theorists](docs/Drawings/professional-boundaries-people.svg) for useful ideas, without treating it as an ideal template. The current Question 3, 4 and 5 people examples also contain ideas worth examining, but the owner considers the current results poor overall. Identify useful elements and opportunities to improve them.\n- Demonstrate the design on representative questions and record where a People card is missing or unfinished.
 
 ## Reference points
 
@@ -72,7 +78,7 @@ This technical capability supports both 2B and 2C. A successful experiment is no
 - [Parenting styles resource](docs/Drawings/parenting-styles-matrix-knowledge.svg)
 - [Theory & Concepts drawings](docs/Drawings/)
 - [Feedback assets](docs/Feedback/)
-- [People catalogue](docs/People%20Catalogue%20v1.js)
+- [Professional Boundaries and Related Theorists](docs/Drawings/professional-boundaries-people.svg)\n- [People catalogue](docs/People%20Catalogue%20v1.js)
 - [Library application](docs/Library%20App%20v1.js)
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)
 
