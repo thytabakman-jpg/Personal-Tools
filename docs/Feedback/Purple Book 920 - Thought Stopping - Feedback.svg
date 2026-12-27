@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q920-b-title q920-b-desc" data-purple-book-question="920" data-answer-index="1" font-family="system-ui,sans-serif">
   <title id="q920-b-title">Thought Stopping</title>
-  <desc id="q920-b-desc">A client has a repeated worry in two thought bubbles. A bar marked Stop cuts the chain, and the next bubble is only a faint empty outline. Below, a tingling hand: the sensation is not explored.</desc>
+  <desc id="q920-b-desc">A client has a repeated worry in two thought bubbles. A bar marked Stop cuts the chain, and the next bubble is only a faint empty outline. Below, a strip says that the aim is fewer worries.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
     <g id="q920-b-art" text-anchor="middle" font-size="10">
@@ -26,14 +26,13 @@
         <g id="q920-b-thought-does-not-continue">
           <path d="M126 128 Q119 127 120 119 Q121 113 127 113 Q130 105 140 106 Q151 104 154 113 Q161 114 160 121 Q160 128 153 128 Z" fill="none" stroke="#B38FE5" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="3 3"/>
         </g>
-        <g id="q920-b-tingling-hand">
+        <g id="q920-b-aim">
           <rect x="16" y="143" width="144" height="24" rx="5" fill="#22394f" stroke="#83b7e8" stroke-width="1.2"/>
-          <g transform="translate(33 155.5) scale(0.4)" stroke-linecap="round" fill="none"><path d="M-8.2 5 V-9 M-2.8 5 V-15 M2.8 5 V-14 M8.2 5 V-8 M8 17 L16 6" stroke="#83b7e8" stroke-width="6.4"/><rect x="-11.4" y="0" width="22.8" height="23" rx="6" fill="#83b7e8"/><path d="M-8.2 5 V-9 M-2.8 5 V-15 M2.8 5 V-14 M8.2 5 V-8 M8 17 L16 6" stroke="#355a7d" stroke-width="4"/><rect x="-10.2" y="1.2" width="20.4" height="20.6" rx="5" fill="#355a7d"/><path d="M-17 -7 l-3 -3 l3 -3 l-3 -3 M-8 -18 l-2 -3 l3 -2 l-2 -3 M7 -18 l2 -3 l-2 -2 l3 -3 M15 -5 l3 -3 l-2 -3 l4 -3" stroke="#00BCAA" stroke-width="1.8" stroke-linejoin="round"/></g>
-          <text x="97" y="158.3" font-size="8.5" fill="#cce5ff">Sensation not explored</text>
+          <text x="88" y="158.3" font-size="8.5" fill="#cce5ff">Aim: fewer worries</text>
         </g>
         <g id="q920-b-takeaway" data-component="takeaway">
           <text x="88" y="186" font-size="10" fill="#cce5ff">It blocks a thought;</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">Gestalt explores the feeling</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">it is not an exchange</text>
         </g>
       </g>
     </g>
