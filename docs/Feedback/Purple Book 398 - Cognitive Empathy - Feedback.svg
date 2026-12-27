@@ -1,8 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="398" data-concept-id="cognitive-empathy">
-<title id="title">Cognitive Empathy</title><desc id="desc">Cognitive Empathy. Visual illustration of the concept and its takeaway.</desc>
-<g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
-<text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Cognitive Empathy</tspan></text>
-<g id="artwork" data-component="artwork"><g><circle cx="48" cy="91" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/><path d="M32 124 Q32 104 48 104 T64 124" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/></g><g><circle cx="132" cy="91" r="9" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/><path d="M116 124 Q116 104 132 104 T148 124" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/></g><g id="perspective"><g><rect x="65" y="57" width="52" height="29" rx="9" fill="#294764" stroke="#78d8b8"/><path d="M77 86 l-3 5 9-5" fill="#294764" stroke="#78d8b8"/><text x="91" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">perspective</text></g><path d="M76 91 Q90 76 104 91" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="90" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">Understand their viewpoint</text></g>
-<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-<text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Understanding another</tspan><tspan x="90" dy="10.5">person's perspective</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q398-cognitive-empathy-title q398-cognitive-empathy-desc" data-purple-book-question="398" data-answer-index="0" data-concept-id="cognitive-empathy" font-family="system-ui,sans-serif">
+  <title id="q398-cognitive-empathy-title">Cognitive Empathy</title>
+  <desc id="q398-cognitive-empathy-desc">A client and a counsellor stand on opposite sides of a number on the ground. The client sees a 6. The counsellor thinks: I see a 9, but from your side it is a 6.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+  <text x="90" y="21" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Cognitive Empathy</text>
+  <text x="90" y="35" text-anchor="middle" font-size="10" fill="#83b7e8">Takes the other’s viewpoint</text>
+  <g id="q398-cognitive-empathy-artwork" data-component="artwork">
+    <g id="q398-cognitive-empathy-number-on-the-ground">
+      <ellipse cx="90" cy="122" rx="30" ry="15" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+      <g transform="translate(90 122) rotate(90)"><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="bold" fill="#e3b264">6</text></g>
+    </g>
+    <g id="q398-cognitive-empathy-client">
+      <g transform="translate(36 109) scale(1.15)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text x="36" y="145" text-anchor="middle" font-size="8.5" fill="#cce5ff">Client</text>
+      <rect x="22" y="56" width="42" height="30" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+      <path d="M33 86 L36 94 L41 86" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+      <text x="43" y="68" text-anchor="middle" font-size="8.5" fill="#cce5ff">I see</text>
+      <text x="43" y="80" text-anchor="middle" font-size="8.5" fill="#cce5ff">a 6.</text>
+    </g>
+    <g id="q398-cognitive-empathy-counsellor-takes-client-view">
+      <g transform="translate(144 109) scale(1.15)"><circle r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text x="138" y="145" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Counsellor</text>
+      <rect x="74" y="45" width="84" height="41" rx="12" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+      <circle cx="141" cy="91" r="2.500" fill="#285b4a" stroke="#78d8b8"/><circle cx="143" cy="97" r="1.500" fill="#285b4a" stroke="#78d8b8"/>
+      <text x="116" y="58" text-anchor="middle" font-size="8.5" fill="#c3f4e2">I see a 9, but</text>
+      <text x="116" y="68.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">from your side</text>
+      <text x="116" y="79" text-anchor="middle" font-size="8.5" fill="#c3f4e2">it is a 6.</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="q398-cognitive-empathy-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">Understands the view; need</tspan><tspan x="90" dy="12">not share the feeling</tspan></text>
 </svg>

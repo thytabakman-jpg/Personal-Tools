@@ -1,11 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="15" data-answer-index="2">
-  <title id="title">Adler</title>
-  <desc id="desc">Purple Book 15, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q15-c-title q15-c-desc" data-purple-book-question="15" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q15-c-title">Adler</title>
+  <desc id="q15-c-desc">A small person at the foot of a staircase feels inferior. An arrow follows the steps up to a second person beside a flag, labelled striving. A box at the foot says that being stuck there is the inferiority complex.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q15-c-art" text-anchor="middle" font-size="10">
+      <text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Adler</text>
+      <text x="88" y="36" font-size="10" fill="#83b7e8">Individual psychology</text>
+      <g id="q15-c-steps">
+        <path d="M62 132 V118 H86 V104 H110 V90 H160 V132 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 132 H62" stroke="#83b7e8" stroke-width="1.3"/>
+      </g>
+      <g id="q15-c-feels-inferior">
+        <circle cx="36" cy="120.5" r="3.83" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M29.11 131.97 Q29.88 125.86 36 125.86 Q42.12 125.86 42.88 131.97 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="36" y="99" font-size="8.5" fill="#ffe3b0">Feels</text>
+        <text x="36" y="109" font-size="8.5" fill="#ffe3b0">inferior</text>
+      </g>
+      <g id="q15-c-striving">
+        <path d="M58 106 L103 76 M96.5 76 L104 75.3 L100.5 82" fill="none" stroke="#78d8b8" stroke-width="1.8"/>
+        <text x="67" y="81" font-size="8.5" font-weight="bold" fill="#c3f4e2">Striving</text>
+        <circle cx="126" cy="71.5" r="5.95" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M115.29 89.35 Q116.48 79.83 126 79.83 Q135.52 79.83 136.71 89.35 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M147 90 V53 L160 59 L147 65" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/>
+      </g>
+      <g id="q15-c-stuck">
+        <path d="M32 141 L36 135.5 L40 141 H156 Q160 141 160 145 V153 Q160 157 156 157 H20 Q16 157 16 153 V145 Q16 141 20 141 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="88" y="152" font-size="8.5" fill="#ffe3b0">Stuck here: inferiority complex</text>
+      </g>
+      <g id="q15-c-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Feeling inferior can drive</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">growth, or hold us back</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Adler</tspan></text>
-  <g id="pb15-art-adler"><path d="M90 92 L43 110 M90 92 L137 110" stroke="#83b7e8" stroke-width="2"/><circle cx="90" cy="68" r="18" fill="#263b52" stroke="#83b7e8" stroke-width="2"/><text x="90" y="71" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#83b7e8">1</text><text x="90" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">Belonging</text><circle cx="43" cy="110" r="18" fill="#263b52" stroke="#78d8b8" stroke-width="2"/><text x="43" y="113" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#78d8b8">2</text><text x="43" y="139" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">Purpose</text><circle cx="137" cy="110" r="18" fill="#263b52" stroke="#ac91d3" stroke-width="2"/><text x="137" y="113" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#ac91d3">3</text><text x="137" y="139" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">Contribution</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Known for individual</tspan><tspan x="90" dy="10.5">psychology</tspan></text>
 </svg>

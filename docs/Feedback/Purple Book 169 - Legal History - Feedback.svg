@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q2-feedback-a-title q2-feedback-a-desc" font-family="system-ui,sans-serif">
+<svg data-purple-book-question="169" data-answer-index="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q2-feedback-a-title q2-feedback-a-desc" font-family="system-ui,sans-serif">
   <title id="q2-feedback-a-title">Legal History</title>
-  <desc id="q2-feedback-a-desc">Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness.</desc>
+  <desc id="q2-feedback-a-desc">In 1954 the U.S. Supreme Court decided Brown v. Board of Education. It held that segregated public schools were unconstitutional under equal protection.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     

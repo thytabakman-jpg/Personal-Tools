@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q2-feedback-b-title q2-feedback-b-desc" font-family="system-ui,sans-serif">
+<svg data-purple-book-question="169" data-answer-index="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q2-feedback-b-title q2-feedback-b-desc" font-family="system-ui,sans-serif">
   <title id="q2-feedback-b-title">Etic Comparison</title>
-  <desc id="q2-feedback-b-desc">Emic and Etic compared side by side above two unrelated distractors Brown v. Board and RBT. Emic and etic use distinct concept colours, while Brown v. Board and RBT are separate distractor concepts; no colour denotes answer correctness.</desc>
+  <desc id="q2-feedback-b-desc">Two cultures are viewed through the same shared lens. The etic view looks from outside for what people have in common across cultures.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     
@@ -29,8 +29,8 @@
         </g>
         </g>
         </g>
-        <text x="88" y="186" fill="#cce5ff">Compares across cultures</text>
-        <text x="88" y="199" fill="#cce5ff">from the outside</text>
+        <text x="88" y="186" fill="#cce5ff">Universal view: looks for</text>
+        <text x="88" y="199" fill="#cce5ff">what all people share</text>
       </g>
     </g>
   </g>

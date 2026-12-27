@@ -1,11 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="12" data-answer-index="2">
-  <title id="title">Centration</title>
-  <desc id="desc">Purple Book 12, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q12-c-title q12-c-desc" data-purple-book-question="12" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q12-c-title">Centration</title>
+  <desc id="q12-c-desc">A child compares a wide glass and a tall, narrow glass that hold the same amount of water. Bold amber arrows mark the height, which the child notices. Faint dashed lines mark the width, which the child misses. The child says that the tall one has more.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q12-c-art" text-anchor="middle" font-size="10">
+      <text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Centration</text>
+      <text x="88" y="36" font-size="10" fill="#83b7e8">Only one feature counts</text>
+      <g id="q12-c-child">
+        <circle cx="28" cy="82" r="5.74" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M17.67 99.21 Q18.82 90.03 28 90.03 Q37.18 90.03 38.33 99.21 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M37 49 H109 Q113 49 113 53 V62 Q113 66 109 66 H44 L34 73 L36 66 Q33 66 33 62 V53 Q33 49 37 49 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="73" y="60.5" font-size="8.5" fill="#ffe3b0">Tall has more!</text>
+      </g>
+      <g id="q12-c-wide-glass">
+        <rect x="60" y="99" width="44" height="21" fill="#4a7ba6"/>
+        <path d="M60 87 V120 H104 V87" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g id="q12-c-tall-glass">
+        <rect x="133" y="78" width="22" height="42" fill="#4a7ba6"/>
+        <path d="M133 58 V120 H155 V58" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g id="q12-c-height-noticed">
+        <path d="M53 99 V120 M50 103 L53 99 L56 103 M50 116 L53 120 L56 116" fill="none" stroke="#e3b264" stroke-width="1.8"/>
+        <path d="M125 78 V120 M122 82 L125 78 L128 82 M122 116 L125 120 L128 116" fill="none" stroke="#e3b264" stroke-width="1.8"/>
+      </g>
+      <g id="q12-c-width-missed">
+        <path d="M60 127 H104" fill="none" stroke="#93a9bf" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M60 124 V130 M104 124 V130" stroke="#93a9bf" stroke-width="1.4"/>
+        <path d="M133 127 H155" fill="none" stroke="#93a9bf" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M133 124 V130 M155 124 V130" stroke="#93a9bf" stroke-width="1.4"/>
+      </g>
+      <g id="q12-c-key">
+        <circle cx="18" cy="142" r="3" fill="#e3b264"/>
+        <text x="24" y="145" font-size="8.5" text-anchor="start" fill="#ffe3b0">Height: noticed</text>
+        <circle cx="98" cy="142" r="3" fill="none" stroke="#93a9bf" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+        <text x="104" y="145" font-size="8.5" text-anchor="start" fill="#b9c8d8">Width: missed</text>
+      </g>
+      <g id="q12-c-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Focuses on one feature and</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">overlooks the others</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Centration</tspan></text>
-  <g id="pb12-art-centration"><g fill="none" stroke="#83b7e8" stroke-width="2"><rect x="29" y="65" width="48" height="55" rx="5"/><rect x="107" y="65" width="48" height="55" rx="5"/></g><g fill="#365a7d"><rect x="33" y="93" width="40" height="23"/><rect x="111" y="73" width="40" height="43"/></g><circle cx="131" cy="72" r="16" fill="none" stroke="#e7c46a" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M82 91 H101 m-6 -5 l6 5 l-6 5" stroke="#e7c46a" stroke-width="2" fill="none"/><text x="90" y="139" font-size="9" text-anchor="middle" fill="#cce5ff">Only height gets noticed</text></g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="175" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Focusing on one feature</tspan></text>
 </svg>

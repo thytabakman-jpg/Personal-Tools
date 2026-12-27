@@ -1,11 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="116" data-answer-index="0">
-  <title id="title">Recommendations</title>
-  <desc id="desc">Purple Book 116, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q116-a-title q116-a-desc" data-purple-book-question="116" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q116-a-title">Recommendations</title>
+  <desc id="q116-a-desc">A counsellor says I recommend and presents a treatment plan. It lists weekly sessions, coping skills and a progress review. The boxes are empty because the steps are still to come.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Recommendations</tspan></text>
-  <g id="pb116-art-recommendations"><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><rect x="40" y="52" width="99" height="84" rx="5"/><path d="M61 71 H122 M61 94 H122 M61 117 H122"/></g><g fill="none" stroke="#78d8b8" stroke-width="2.5"><path d="M47 70 l5 5 l7 -10 M47 93 l5 5 l7 -10 M47 116 l5 5 l7 -10"/></g><path d="M124 128 l7 7 l13 -15" stroke="#ac91d3" stroke-width="2" fill="none"/><text x="90" y="146" text-anchor="middle" font-size="9" fill="#cce5ff">Plan next steps</text></g>
+  <text x="90" y="22" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Recommendations</text>
+  <text x="90" y="37" text-anchor="middle" font-size="10" fill="#83b7e8">What should happen next</text>
+  <g id="q116-a-art">
+    <g id="q116-a-counsellor">
+      <g transform="translate(42 98) scale(1)" fill="#294764" stroke="#83b7e8" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="0" r="9"/><path d="M-15 28 Q-14 12 0 12 Q14 12 15 28 Z"/></g>
+      <text x="42" y="142" text-anchor="middle" font-size="8.5" fill="#cce5ff">Counsellor</text>
+    </g>
+    <g id="q116-a-speech">
+      <path d="M25 53 H60 Q64 53 64 57 V73 Q64 77 60 77 H50 L45 84 V77 H25 Q21 77 21 73 V57 Q21 53 25 53 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+      <text x="42" y="68" text-anchor="middle" font-size="8.5" fill="#cce5ff">I advise</text>
+    </g>
+    <g id="q116-a-treatment-plan">
+      <rect x="71" y="52" width="88" height="90" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+      <text x="115" y="67" text-anchor="middle" font-size="9" font-weight="bold" fill="#c3f4e2">Treatment plan</text>
+      <path d="M78 73 H152" stroke="#78d8b8" stroke-opacity=".6"/>
+      <rect x="77" y="80" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1.3"/><text x="90" y="87.6" text-anchor="start" font-size="8" fill="#c3f4e2">Weekly sessions</text>
+      <rect x="77" y="99" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1.3"/><text x="90" y="106.6" text-anchor="start" font-size="8" fill="#c3f4e2">Coping skills</text>
+      <rect x="77" y="118" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1.3"/><text x="90" y="125.6" text-anchor="start" font-size="8" fill="#c3f4e2">Progress review</text>
+    </g>
+  </g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Proposed next steps in</tspan><tspan x="90" dy="10.5">care</tspan></text>
+  <text id="q116-a-takeaway" data-component="takeaway" x="90" y="166" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">What the counsellor believes</tspan><tspan x="90" dy="12">the treatment should include</tspan></text>
 </svg>

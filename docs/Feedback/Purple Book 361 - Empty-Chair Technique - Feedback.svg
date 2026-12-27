@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q3-feedback-a-title q3-feedback-a-desc" font-family="system-ui,sans-serif">
+<svg data-purple-book-question="361" data-answer-index="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q3-feedback-a-title q3-feedback-a-desc" font-family="system-ui,sans-serif">
   <title id="q3-feedback-a-title">Empty-Chair Technique</title>
   <desc id="q3-feedback-a-desc">The client speaks toward an empty chair as if addressing an imagined other, creating an experiential dialogue.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
@@ -15,8 +15,8 @@
         <text x="48" y="124" text-anchor="middle" font-size="8.5" fill="#eef5ff">Client speaks</text>
         <text x="132" y="124" text-anchor="middle" font-size="8.5" fill="#eef5ff">Empty chair</text>
         <text x="88" y="143" text-anchor="middle" font-size="9" fill="#d7bdf1">Imagined other in dialogue</text>
-        <text x="88" y="186" fill="#cce5ff">Experiential dialogue</text>
-        <text x="88" y="199" fill="#cce5ff">Sometimes integrated into TA</text>
+        <text x="88" y="186" fill="#cce5ff">Used in Gestalt therapy</text>
+        <text x="88" y="199" fill="#cce5ff">and in TA</text>
       </g>
     </g>
   </g>

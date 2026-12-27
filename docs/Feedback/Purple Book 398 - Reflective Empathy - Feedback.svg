@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="398" data-concept-id="reflective-empathy">
-<title id="title">Reflective Empathy</title><desc id="desc">Reflective Empathy. Visual illustration of the concept and its takeaway.</desc>
-<g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
-<text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Reflective Empathy</tspan></text>
-<g id="artwork" data-component="artwork"><g id="client"><g><circle cx="42" cy="99" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/><path d="M26 132 Q26 112 42 112 T58 132" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/></g><g><rect x="25" y="52" width="52" height="29" rx="9" fill="#294764" stroke="#83b7e8"/><path d="M37 81 l-3 5 9-5" fill="#294764" stroke="#83b7e8"/><text x="51" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">I feel...</text></g><text x="42" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">Client</text></g><g id="counsellor"><g><circle cx="137" cy="99" r="9" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/><path d="M121 132 Q121 112 137 112 T153 132" fill="#294764" stroke="#78d8b8" stroke-width="1.5"/></g><g><rect x="103" y="52" width="52" height="29" rx="9" fill="#294764" stroke="#78d8b8"/><path d="M115 81 l-3 5 9-5" fill="#294764" stroke="#78d8b8"/><text x="129" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">You feel...</text></g><text x="137" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">Counsellor</text></g><g id="meaning"><path d="M82 91 L106 91 m-5 -4 l5 4 l-5 4" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="113" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cce5ff">matches</text></g></g>
-<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-<text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Reflects the client's</tspan><tspan x="90" dy="10.5">expressed experience</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q398-reflective-empathy-title q398-reflective-empathy-desc" data-purple-book-question="398" data-answer-index="1" data-concept-id="reflective-empathy" font-family="system-ui,sans-serif">
+  <title id="q398-reflective-empathy-title">Reflective Empathy</title>
+  <desc id="q398-reflective-empathy-desc">A client says: I’m hurt. The counsellor’s reply is drawn as a mirror that shows the client and the words: You feel hurt. Arrows show the feeling going to the mirror and coming back.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+  <text x="90" y="21" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Reflective Empathy</text>
+  <text x="90" y="35" text-anchor="middle" font-size="10" fill="#83b7e8">Mirrors the feeling back</text>
+  <g id="q398-reflective-empathy-artwork" data-component="artwork">
+    <g id="q398-reflective-empathy-client">
+      <g transform="translate(38 102) scale(1.35)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text x="38" y="143" text-anchor="middle" font-size="8.5" fill="#cce5ff">Client</text>
+      <rect x="21" y="55" width="44" height="28" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+      <path d="M35 83 L38 90 L42 83" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+      <text x="43" y="72" text-anchor="middle" font-size="8.5" fill="#cce5ff">I’m hurt.</text>
+    </g>
+    <g id="q398-reflective-empathy-counsellor-as-mirror">
+      <ellipse cx="120" cy="89" rx="35" ry="43" fill="#285b4a" stroke="#78d8b8" stroke-width="2.2"/>
+      <path d="M146 98 Q142 114 131 121" fill="none" stroke="#c3f4e2" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      <text x="120" y="68" text-anchor="middle" font-size="8.5" fill="#c3f4e2">You feel</text>
+      <text x="120" y="78" text-anchor="middle" font-size="8.5" fill="#c3f4e2">hurt.</text>
+      <g transform="translate(120 94) scale(1)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text x="120" y="143" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Counsellor’s reply</text>
+    </g>
+    <g id="q398-reflective-empathy-feeling-sent-and-returned">
+      <path d="M68 64 H82 M78 60.500 L82.500 64 L78 67.500" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M82 108 H63 M67 104.500 L62.500 108 L67 111.500" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="q398-reflective-empathy-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">Reflecting is a skill, not one</tspan><tspan x="90" dy="12">of Ivey’s three types</tspan></text>
 </svg>

@@ -1,11 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="115" data-answer-index="2">
-  <title id="title">Intervention</title>
-  <desc id="desc">Purple Book 115, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q115-c-title q115-c-desc" data-purple-book-question="115" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q115-c-title">Intervention</title>
+  <desc id="q115-c-desc">A counsellor suggests slow breathing. An arrow leads to the client, who practises it: curved lines show the breath in and out.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Intervention</tspan></text>
-  <g id="pb115-art-intervention"><g fill="#263b52" stroke="#83b7e8" stroke-width="2"><circle cx="44" cy="84" r="12"/><path d="M26 121 Q26 98 44 98 Q62 98 62 121 Z"/><circle cx="137" cy="84" r="12"/><path d="M119 121 Q119 98 137 98 Q155 98 155 121 Z"/></g><path d="M65 102 H116 m-7 -7 l7 7 l-7 7" fill="none" stroke="#78d8b8" stroke-width="2.5"/><rect x="76" y="67" width="29" height="22" rx="5" fill="#263b52" stroke="#ac91d3" stroke-width="1.5"/><path d="M83 76 l6 6 l9 -11" fill="none" stroke="#ac91d3" stroke-width="2"/><text x="90" y="141" text-anchor="middle" font-size="9" fill="#cce5ff">Action toward change</text></g>
+  <text x="90" y="22" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Intervention</text>
+  <text x="90" y="37" text-anchor="middle" font-size="10" fill="#83b7e8">What the counsellor does</text>
+  <g id="q115-c-art">
+    <g id="q115-c-counsellor">
+      <g transform="translate(43 98) scale(1)" fill="#294764" stroke="#83b7e8" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="0" r="9"/><path d="M-15 28 Q-14 12 0 12 Q14 12 15 28 Z"/></g>
+      <text x="43" y="142" text-anchor="middle" font-size="8.5" fill="#cce5ff">Counsellor</text>
+    </g>
+    <g id="q115-c-technique">
+      <path d="M25 50 H87 Q91 50 91 54 V74 Q91 78 87 78 H56 L49 85 V78 H25 Q21 78 21 74 V54 Q21 50 25 50 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+      <text x="56" y="62" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Let us practise</text>
+      <text x="56" y="73" text-anchor="middle" font-size="8.5" fill="#c3f4e2">slow breathing</text>
+    </g>
+    <g id="q115-c-action">
+      <path d="M64 112 H107 M101 106.5 L107.5 112 L101 117.5" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="q115-c-client-practises">
+      <g transform="translate(130 98) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="0" r="9"/><path d="M-15 28 Q-14 12 0 12 Q14 12 15 28 Z"/></g>
+      <path d="M118 55 Q112 61 118 67 Q124 73 118 80 M142 80 Q148 73 142 67 Q136 61 142 55 M114.5 76.5 L118 80.5 L121.5 76.5 M138.5 58.5 L142 54.5 L145.5 58.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="111" y="70" text-anchor="end" font-size="8.5" fill="#c3f4e2">In</text>
+      <text x="146" y="70" text-anchor="start" font-size="8" fill="#c3f4e2">Out</text>
+      <text x="130" y="142" text-anchor="middle" font-size="8.5" fill="#dfc3f5">Client</text>
+    </g>
+  </g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">An action used in</tspan><tspan x="90" dy="10.5">treatment</tspan></text>
+  <text id="q115-c-takeaway" data-component="takeaway" x="90" y="166" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">An action in treatment to</tspan><tspan x="90" dy="12">help the client change</tspan></text>
 </svg>
