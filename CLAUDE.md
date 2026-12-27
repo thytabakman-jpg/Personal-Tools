@@ -256,3 +256,55 @@ This is a **static map for future conversations**, not a task list. Each destina
 
 **[Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
 
+
+## GitHub repository directory (reference only)
+
+The following are the 12 repositories visible in the connected GitHub account at the time this index was written. Each has exactly three descriptive sentences explaining its purpose and relationship to the two Drawing Library jobs. **This is not a startup reading list, permission to fetch private repositories, or an instruction to inspect, execute, modify, or synchronise anything.** Private repositories are identified only at a high level; do not copy their contents into this public repository. The user chooses whether and when to explore any repository.
+
+### [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools)
+
+This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1, creating and enriching canonical cards, and the Drawing Library side of Job 2, composing those cards into question-level views. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
+
+### [ICC-System](https://github.com/thytabakman-jpg/ICC-System)
+
+This private repository contains the combined Study Guide and Triangles project, with its active website source on the study-guide-source-recovery branch rather than main. Its Purple Book question bank, teaching presentations, and Triangle conventions provide important context for both jobs, especially mapping canonical cards to question-specific compositions. It is a separate source and publication boundary; Drawing Library changes do not automatically update the Study Guide.
+
+### [Reaserch](https://github.com/thytabakman-jpg/Reaserch)
+
+This private repository preserves legacy research material and earlier system work as a historical reference collection. It may provide background for pedagogical or conceptual decisions in either job, but it is not the canonical Drawing Library or Study Guide source. Use it only if you request historical research or provenance.
+
+### [Research-System](https://github.com/thytabakman-jpg/Research-System)
+
+This private repository is a newer research and project-knowledge architecture, with some migrated research authority and other migration work still open. It is indirectly relevant when a card or composition needs support from a separate research project, not for routine SVG authoring. Its current owner documents take precedence over historical copies when a task explicitly calls for research evidence.
+
+### [Take-2](https://github.com/thytabakman-jpg/Take-2)
+
+This public repository is an experimental clean-room research operating kernel with controlled capability promotion. It is not an owner of People, Feedback, All Answers, or People by Question content, though its experimental methods may inform a separately assigned tooling task. Treat its experiments as optional background rather than required onboarding.
+
+### [Take-3](https://github.com/thytabakman-jpg/Take-3)
+
+This public repository records a retired system experiment, with its historical collection also referenced from Reaserch. It has no direct operational role in the two Drawing Library jobs. Consult it only for an explicitly requested historical comparison.
+
+### [Take-4](https://github.com/thytabakman-jpg/Take-4)
+
+This public repository records another retired system experiment, preserving its historical revision and provenance. It has no direct operational role in either Drawing Library job. Its contents are optional historical evidence rather than current implementation guidance.
+
+### [Take-5](https://github.com/thytabakman-jpg/Take-5)
+
+This public repository documents a working controller-stack lineage and its authority boundaries. It may be relevant to separately assigned automation or agent-workflow research, but it does not own the two educational SVG jobs. Do not treat its controller documentation as an instruction to execute tasks during onboarding.
+
+### [Local-File-Renamer](https://github.com/thytabakman-jpg/Local-File-Renamer)
+
+This public repository contains a Windows utility for file naming, folder organisation, duplicate review, and recoverable filesystem operations. It may assist a separately assigned asset-naming or duplicate-cleanup task in the Drawing Library, but it does not define card content or teaching compositions. Using it is optional and never implied by the existence of SVG filenames.
+
+### [Limits-of-Justification](https://github.com/thytabakman-jpg/Limits-of-Justification)
+
+This private repository contains a philosophical and formal research programme about justification, authority, truth, and related models. It is only indirectly relevant when a particular People card or educational composition draws on that research. It is not a source of Purple Book question identities or Drawing Library publishing rules.
+
+### [PaperForge](https://github.com/thytabakman-jpg/PaperForge)
+
+This public repository develops a local desktop PDF editor with document-management improvements. It may be useful for a separately requested PDF preparation or source-document workflow, not for ordinary People or Feedback SVG editing. Its development status does not imply a ready integration with the Drawing Library.
+
+### [AI-Conversation-Exporter](https://github.com/thytabakman-jpg/AI-Conversation-Exporter)
+
+This public repository maintains a local-first browser extension for exporting and transferring AI conversations. It may help preserve discussion context or handoffs when you explicitly request that workflow, but CLAUDE.md itself provides the shared project orientation for new chats. It is not required for either SVG job and must not be run automatically.
