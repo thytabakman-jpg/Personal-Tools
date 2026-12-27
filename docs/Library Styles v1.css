@@ -343,3 +343,8 @@ header{top:env(safe-area-inset-top,0px)}
   .edit-box textarea{flex:1;min-height:180px;width:100%;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
   .edit-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
   @media(max-width:700px){header{position:sticky}.filters{margin-right:-16px}}
+
+/* Combined People diagrams need room for relationships and the source cards. */
+#g .c[data-file^="combined-people-"] { grid-column: 1 / -1; width: 100%; max-width: 760px; box-sizing: border-box; }
+#g .c[data-file^="combined-people-"] .svg-stage img { width: 100%; height: auto; display: block; }
+#g.checker-preview .c[data-file^="combined-people-"] .svg-stage { background-color: #111d2e; background-image: none; }
