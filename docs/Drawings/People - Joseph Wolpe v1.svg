@@ -2,7 +2,7 @@
 <title id="title">Joseph Wolpe</title>
 <desc id="desc">Joseph Wolpe, 1915–1997. Behaviour therapy: systematic desensitisation, a hierarchy that starts with the least feared item, and SUDS ratings of distress. In reciprocal inhibition, relaxation counters anxiety. Portrait: bald crown, grey side hair, heavy glasses, suit and tie.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Joseph Wolpe</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1915–1997</text></g>
 <g id="portrait" transform="translate(17 48)">
@@ -29,9 +29,9 @@
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Behaviour </tspan><tspan x="0" dy="11.5">therapy</tspan></text>
 <path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
-<g id="concept-1"><circle cx="3" cy="32" r="2.3" fill="#83b7e8"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Systematic </tspan><tspan x="10" dy="11">desensitisation</tspan></text></g>
-<g id="concept-2"><circle cx="3" cy="59" r="2.3" fill="#83b7e8"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Hierarchy: least </tspan><tspan x="10" dy="11">feared item first</tspan></text></g>
-<g id="concept-3"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">SUDS: client </tspan><tspan x="10" dy="11">rates distress</tspan></text></g>
+<g id="concept-1"><circle cx="3" cy="32" r="2.3" fill="#DB9046"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Systematic </tspan><tspan x="10" dy="11">desensitisation</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="59" r="2.3" fill="#DB9046"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Hierarchy: least </tspan><tspan x="10" dy="11">feared item first</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="86" r="2.3" fill="#DB9046"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">SUDS: client </tspan><tspan x="10" dy="11">rates distress</tspan></text></g>
 </g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
 <g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Reciprocal inhibition:</text><text x="88" y="193">relaxation counters anxiety</text></g>

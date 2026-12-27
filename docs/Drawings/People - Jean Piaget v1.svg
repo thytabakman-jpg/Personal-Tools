@@ -2,7 +2,7 @@
 <title id="title">Jean Piaget</title>
 <desc id="desc">Jean Piaget, 1896–1980. Cognitive stages. Egocentrism is difficulty seeing another viewpoint, not selfishness. Conservation, mastered in concrete operations, means that the amount stays the same when the shape changes. Assimilation and accommodation adapt schemas. Portrait: beret, white side hair, round glasses and pipe.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jean Piaget</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1896–1980</text></g>
 <g id="portrait" transform="translate(17 48)">
@@ -18,9 +18,9 @@
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Cognitive </tspan><tspan x="0" dy="11.5">development</tspan></text>
 <path d="M0 17.5 H71" stroke="#83b7e8" stroke-opacity=".35"/>
-<g id="concept-1"><circle cx="3" cy="32.5" r="2.3" fill="#83b7e8"/><text x="10" y="35.5" font-size="9" fill="#e5f2ff"><tspan x="10">Egocentrism: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">own view only</tspan></text></g>
-<g id="concept-2"><circle cx="3" cy="58.2" r="2.3" fill="#83b7e8"/><text x="10" y="61.2" font-size="9" fill="#e5f2ff"><tspan x="10">Conservation: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">amount stays </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">the same</tspan></text></g>
-<g id="concept-3"><circle cx="3" cy="94.5" r="2.3" fill="#83b7e8"/><text x="10" y="97.5" font-size="9" fill="#e5f2ff"><tspan x="10">Assimilation and </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">accommodation</tspan></text></g>
+<g id="concept-1"><circle cx="3" cy="32.5" r="2.3" fill="#B38FE5"/><text x="10" y="35.5" font-size="9" fill="#e5f2ff"><tspan x="10">Egocentrism: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">own view only</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="58.2" r="2.3" fill="#B38FE5"/><text x="10" y="61.2" font-size="9" fill="#e5f2ff"><tspan x="10">Conservation: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">amount stays </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">the same</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="94.5" r="2.3" fill="#B38FE5"/><text x="10" y="97.5" font-size="9" fill="#e5f2ff"><tspan x="10">Assimilation and </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">accommodation</tspan></text></g>
 </g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
 <g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Children’s thinking develops</text><text x="88" y="193">through four ordered stages</text></g>
