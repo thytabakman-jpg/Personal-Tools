@@ -77,11 +77,16 @@ The owner chose the live link. A Study Guide drawing with `data-library-source="
 
 **Branches in `ICC-System`**
 1. `claude/live-library-cards`, `b2142e2`: the link, and links for the drawings that the Study Guide already had. Merged into `study-guide-source-recovery`; publication not confirmed here.
-2. `claude/library-feedback-120`, `5f54417`: contains branch 1. Not released; see ICC-System issue 44. It adds library Feedback cards for 114 more questions (120 in total), refreshes the stored copies, links the last two drawings (questions 1046 and 1095) and keeps the answer explanation in All Answers. All 480 answers were checked in the built page against the library files. An answer with more than one concept shows its cards one below the other.
+2. `claude/library-feedback-120`, `4ff6590`: contains branch 1. Not released; see ICC-System issue 44. It adds library Feedback cards for 114 more questions (120 in total), refreshes the stored copies, links the last two drawings (questions 1046 and 1095) and keeps the answer explanation in All Answers. All 480 answers were checked in the built page against the library files. An answer with more than one concept shows its cards one below the other.
 
 **Mapping rule (2C):** the original answer position in the card (`data-answer-index`), checked against the original answer text. Ten questions have answers with more than one card, or cards that name no answer; their list is in `Deployment/tools/link_library_sources.py`. A combined answer shows one card for each concept. An answer that can never be right shows a stop sign card (example: question 666, "Aptitude Twice").
 
-**Variations (owner's rule, 2026-12-27):** the four answers keep the same text. Only the question changes, so that a different answer is correct. Each answer keeps its Feedback card, and the other tabs stay the same. The Study Guide now does this for each variation with the same four answers. Of 164 variations for the 120 questions, 79 follow the rule fully. 35 have the same answers but also the same correct answer as the original. 50 have different answers, so they cannot use the cards. No variation text was changed.
+**Variations (owner's rule, 2026-12-27):** the purpose is that the learner can understand and use the idea of the Purple Book question. The normal form keeps the four answers and changes the question, so that a different answer is correct. For a paired answer, the order can be reversed. An answer that can never be right gets no variation. A new real-life question with the same correct answer is good if it adds quality. Every variation must come from its Purple Book question.
+
+- 114 variations have the original answers and show the original cards and tabs. 35 of them have the same correct answer; 8 weak ones have new wording.
+- 50 variations have other answers. Each answer shows the library card for its concept or person. `VARIATION_CARDS` in the link tool connects the text to the card. 33 cards were made for them; they have no `data-answer-index`.
+- In the learning data of question 985, one variation that is not in the question bank has two answers without a card.
+- 80 draft questions wait for approval in ICC-System issue 45 (private). The drafts are not in the Study Guide.
 
 **After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
 

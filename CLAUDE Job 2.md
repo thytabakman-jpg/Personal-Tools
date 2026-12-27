@@ -16,7 +16,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 |---|---|---|
 | ~~2A Live SVG references~~ | ~~Establish and test reusable source slots~~ | **DONE (Library scope)**: source-slot implementation, reusable fixture and Chromium evidence verified. Cross-application parity belongs to 2D–2G. |
 | ~~2B Asset identity/dependencies~~ | ~~Resolve stable card addresses, renames and dependencies~~ | **DONE**: the card path is the permanent address; `docs/Card Links v1.py` finds uses, renames and replaces |
-| 2C Destination mapping | Connect original question/answer/concept/variation to exact tab or resource | 120 of 120 questions mapped to original answers; some variations need repair |
+| 2C Destination mapping | Connect original question/answer/concept/variation to exact tab or resource | 120 of 120 questions mapped to original answers; all 164 variations show library cards |
 | 2D Renderer compatibility | Verify fidelity and source-slot/export behaviour across Library and Study Guide | Passed in a local build; live check open |
 | 2E Transfer | Put library cards in the Study Guide | The live link replaces routine transfer; release open |
 | 2F Synchronisation | A changed card shows in every place that uses it | Live link at page load, tested locally; live check open |
@@ -33,7 +33,7 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
 | 2D Published Library / Study Guide parity | [ ] | OPEN: after the release, compare the live Study Guide with the published library | Published Library and Study Guide readback/render tests |
 | ~~2B Identity and dependencies~~ | [x] | **DONE** 2026-12-27 | Rename, second rename, replace, refused cases and reverse lookup tested on a full copy of the library |
-| 2C Destination crosswalk | [ ] | PARTIAL: all 120 questions mapped and checked; variations with the same answers use the same cards; 85 variations do not follow the owner's rule | Owner decision on those variations |
+| 2C Destination crosswalk | [ ] | PARTIAL: all 120 questions mapped and checked; variations with the same answers use the same cards; the 50 variations with other answers have their own cards | Owner approval of the new variation questions |
 | 2D Renderer compatibility | [ ] | PARTIAL: passed in a local build, including cards with more than one part | Same check on the live site |
 | 2E Transfer | [ ] | PARTIAL: one combined release is ready (ICC-System issue 44); not published | Release receipt and live check |
 | 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Change one published card and see it in the live Study Guide |
@@ -45,16 +45,16 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 ## Next executable task
 The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
 
-1. The owner releases `claude/library-feedback-120` (`5f54417`) through ChatGPT: ICC-System issue 44. It contains the first branch too.
+1. The owner releases `claude/library-feedback-120` (`4ff6590`) through ChatGPT: ICC-System issue 44. It contains the first branch too.
 2. After the release, do the live checks in that issue, and change one published card to confirm that the live Study Guide shows it.
 3. Prepare a list of old drawings that nothing uses, and ask before deletion.
-4. **Owner decision:** repair the variations that do not follow the owner's rule (see "Variations" in the extended context).
+4. **Owner decision:** approve the 80 draft variation questions in ICC-System issue 45. Then add them to the Study Guide in a new release.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
 - Last review: 2026-12-27. **2A and 2B are done.** 2C to 2I have local evidence and wait for the live check.
-- Study Guide branch: `claude/library-feedback-120` (`5f54417`), not released. `study-guide-source-recovery` has only the first part (`b2142e2`).
+- Study Guide branch: `claude/library-feedback-120` (`4ff6590`), not released. `study-guide-source-recovery` has only the first part (`b2142e2`).
 - Not confirmed: publication and the state of the live site. This session has no access to the live Study Guide.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
