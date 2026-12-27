@@ -31,3 +31,7 @@ The Q3 composite uses descriptive `q3-*` IDs for its ten topic panels. Panels th
 ## Local checks
 
 From a complete repository checkout, run `python3 "docs/Check Library v1.py"` to check catalogue references, duplicate filenames, and SVG syntax. Node.js is required to read the catalogue. Run the site through a local web server when testing changes because the browser loads SVG files separately.
+
+## Blank Feedback coverage
+
+The 1,100 original Purple Book questions each have four answer options. The existing 120 question families (491 authored SVG files) remain untouched. For the other 980 question families, 3,920 blank 163 × 204 SVG cards are stored in `Feedback/` as `Purple Book N - Option A - Feedback.svg` through Option D. The `Blank Feedback Catalogue v1.js` file registers these as `artworkStatus: 'blank'`; the site loads it before `Library App v1.js`. Do not mistake blank placeholders for completed teaching art. The 120 pre-existing question families are deliberately excluded even if their existing file counts differ from four; audit those separately before generating additional options. Re-running generation must not overwrite existing SVGs.

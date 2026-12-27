@@ -5,7 +5,7 @@ const LIBRARY_DRAWINGS = [...LIBRARY_OTHER_DRAWINGS, ...LIBRARY_PEOPLE_DRAWINGS,
   .sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const ITEMS = LIBRARY_DRAWINGS.map(item => ({...item, migrated: true}));
 // Each placeholder is backed by its own SVG file; optionIndex uses the book's original answer order.
-ITEMS.push(...LIBRARY_FEEDBACK);
+ITEMS.push(...LIBRARY_FEEDBACK, ...LIBRARY_BLANK_FEEDBACK);
 // Load the current titled-card revision instead of a stale browser-cached SVG.
 for(const item of ITEMS)if(item.bookQuestion&&item.sourceUrl)item.sourceUrl+=(item.sourceUrl.includes('?')?'&':'?')+'v=707-concepts-1';
 const TABS=[
