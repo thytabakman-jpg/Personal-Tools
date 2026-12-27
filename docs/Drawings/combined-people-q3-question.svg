@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 839" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Therapeutic approaches: roots and shared method</title><desc id="desc">Birth order is read from top to bottom. Historical psychoanalysis branches towards Perls and Anna Freud. Anna Freud trained Erikson, who in turn trained Berne. Skinner represents the separate behavioural tradition. A live excerpt of the Contracting Across Therapy Models card visually connects Berne and Skinner.</desc><metadata>https://psychology.fas.harvard.edu/people/erik-erikson; https://oac.cdlib.org/findaid/ark:/13030/c84j0h82; https://gestalt.org/yontef.htm; Question 3 All Answers and Theory and Concepts.</metadata><defs><marker id="history-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#cbb2e9"/></marker><clipPath id="concept-excerpt-clip"><rect x="275" y="589" width="260" height="191.8293" rx="9"/></clipPath></defs><rect id="outer-frame" x="6" y="6" width="768" height="827" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
 <text id="layout-text-1" x="390" y="36" font-size="21" font-weight="700" fill="#e5eef8" text-anchor="middle">THERAPEUTIC APPROACHES</text>
-<text id="layout-text-2" x="390" y="60" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Where did the ideas come from, and where do they overlap?</text>
+<text id="layout-text-2" x="390" y="60" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Two historical branches meet at a shared clinical process.</text>
 <path d="M26 77H754" fill="none" stroke="#7892b0" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 <text id="layout-text-3" x="45" y="95" font-size="10" font-weight="700" fill="#b9cadd" text-anchor="middle">BORN</text>
 <path d="M65 115V760" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,7 +33,7 @@
 <text id="layout-text-16" x="633" y="548" font-size="12" font-weight="700" fill="#83b7e8" text-anchor="middle">BEHAVIOURAL TRADITION</text>
 <svg id="component-b-f-skinner" data-source="Drawings/People - B. F. Skinner v1.svg" x="538" y="553" width="190" height="200.5556"/>
 <svg id="component-eric-berne" data-source="Drawings/People - Eric Berne v1.svg" x="85" y="580" width="190" height="200.5556"/>
-<text id="layout-text-17" x="390" y="574" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">SHARED THERAPEUTIC METHOD</text>
+<text id="layout-text-17" x="390" y="574" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">CONCEPTUAL BRIDGE · CONTRACTING</text>
 <path d="M260 671H275" fill="none" stroke="#f0c36d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M535 671H554" fill="none" stroke="#f0c36d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <g clip-path="url(#concept-excerpt-clip)">
@@ -41,6 +41,6 @@
 </g>
 <text id="layout-text-18" x="180" y="800" font-size="11" font-weight="700" fill="#83b7e8" text-anchor="middle">TRANSACTIONAL ANALYSIS</text>
 <text id="layout-text-19" x="633" y="772" font-size="11" font-weight="700" fill="#83b7e8" text-anchor="middle">BEHAVIOUR THERAPY</text>
-<text id="layout-text-20" x="390" y="800" font-size="10" font-weight="600" fill="#f0c36d" text-anchor="middle">Gold: shared method</text>
-<text id="layout-text-21" x="390" y="820" font-size="10" font-weight="400" fill="#b9cadd" text-anchor="middle">Purple arrows: intellectual history · Birth order is ordinal, not to scale.</text>
+<text id="layout-text-20" x="390" y="800" font-size="10" font-weight="600" fill="#f0c36d" text-anchor="middle">Gold: conceptual overlap</text>
+<text id="layout-text-21" x="390" y="820" font-size="10" font-weight="400" fill="#b9cadd" text-anchor="middle">Purple: documented intellectual connections. Gold: shared process, not influence.</text>
 </svg>
