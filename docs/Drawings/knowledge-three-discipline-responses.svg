@@ -1,14 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1440 366 216" role="img" aria-label="Three Responses to the Same Misbehaviour" font-family="system-ui,sans-serif"><g transform="translate(0 1443)" id="q5-same-misbehaviour-three-responses">
-    <rect x="5" y="5" width="350" height="200" rx="8" fill="none" stroke="#b69ad7"/>
-    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">SAME MISBEHAVIOUR · THREE RESPONSES</text>
-    <text x="180" y="43" text-anchor="middle" font-size="10" fill="#e5eef8">Example: a child hits a sibling.</text>
-    <rect x="13" y="55" width="334" height="42" rx="8" fill="#392e23" stroke="#e5b786"/>
-    <text x="180" y="72" text-anchor="middle" font-size="11" fill="#e5b786" font-weight="700">Behavioural control</text>
-    <text x="180" y="89" text-anchor="middle" font-size="9.5" fill="#e5eef8">Stop hitting. Hands stay to yourself.</text>
-    <rect x="13" y="104" width="334" height="42" rx="8" fill="#1b3049" stroke="#83b7e8"/>
-    <text x="180" y="121" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Psychological control</text>
-    <text x="180" y="138" text-anchor="middle" font-size="9.5" fill="#e5eef8">You make me ashamed to be your parent.</text>
-    <rect x="13" y="153" width="334" height="42" rx="8" fill="#193e35" stroke="#78d8b8"/>
-    <text x="180" y="170" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Inductive discipline</text>
-    <text x="180" y="187" text-anchor="middle" font-size="9.5" fill="#e5eef8">Look how hurt your sibling feels. How can you repair it?</text>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 652" role="img" aria-labelledby="three-responses-title three-responses-desc" font-family="system-ui,sans-serif">
+<title id="three-responses-title">Three Responses to the Same Misbehaviour</title>
+<desc id="three-responses-desc">At the top a child hits his brother. Below are three possible replies from the same parent, with the thought that the child may take away. Behavioural control: stop, keep your hands to yourself. The child thinks: I must not hit. Psychological control: you make me ashamed to be your parent. The child thinks: I am bad. Inductive discipline, in gold: look, that hurt him, how can you repair it? The child thinks: I hurt him, I can help.</desc>
+<rect id="three-responses-frame" x="6" y="2" width="348" height="648" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="three-responses-card-title"><text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Three Responses to</text>
+<text x="180" y="58" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">the Same Misbehaviour</text>
+<text x="180" y="80" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">Different words teach different lessons</text></g>
+<g id="three-responses-event" transform="translate(0 94)"><rect x="16" y="0" width="328" height="134" rx="12" fill="#16283d" />
+<text x="180" y="22" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">A child hits his brother.</text>
+<path d="M60 122 H300" fill="none" stroke="#294764" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(132 120) scale(1.2)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-16 -22 M8 -37 L37 -42" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-3.5 -51.5 h7" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g transform="translate(214 120) scale(1.05)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#cce5ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#cce5ff" /><path d="M-8 -37 L-15 -53 M8 -37 L16 -22" fill="none" stroke="#cce5ff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#cce5ff"/><path d="M-6.5 -58.5 q2.2 2.4 4.4 0 M2.1 -58.5 q2.2 2.4 4.4 0" fill="none" stroke="#1b3049" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="0" cy="-51.5" rx="3.6" ry="3" fill="#1b3049"/><path d="M-9 -56 q-3 5 0 6 q3 -1 0 -6 Z M9 -56 q-3 5 0 6 q3 -1 0 -6 Z" fill="#ffffff" /></g>
+<path d="M184 56 l-7 -7 M190 51 v-10 M181 78 l-7 7" fill="none" stroke="#f0c36d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g id="three-responses-columns"><text x="120" y="247" font-size="12.5" font-weight="700" fill="#83b7e8" text-anchor="middle">Parent says</text>
+<text x="262" y="247" font-size="12.5" font-weight="700" fill="#83b7e8" text-anchor="middle">Child may learn</text></g>
+<g id="three-responses-behavioural" transform="translate(0 256)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" />
+<text x="180" y="22" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Behavioural control</text>
+<g id="three-responses-behavioural-parent"><g transform="translate(44 81) scale(0.82)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#83b7e8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-3.5 -14.5 h7" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<rect x="72" y="34" width="122" height="54" rx="9" fill="#ffffff" /><path d="M75 58 L62 66 L75 70 Z" fill="#ffffff" />
+<text x="133" y="50" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">“Stop. Keep</text>
+<text x="133" y="66" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">your hands to</text>
+<text x="133" y="82" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">yourself.”</text></g>
+<g id="three-responses-behavioural-child"><g transform="translate(318 82) scale(0.76)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#78d8b8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-3.5 -14.5 h7" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<rect x="203" y="34" width="90" height="54" rx="14" fill="#16283d" stroke="#cce5ff" stroke-width="1.8"/>
+<circle cx="297.500" cy="75" r="2.6" fill="#cce5ff"/>
+<text x="248" y="57" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">“I must</text>
+<text x="248" y="73" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">not hit.”</text></g></g>
+<g id="three-responses-psychological" transform="translate(0 368)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" />
+<text x="180" y="22" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Psychological control</text>
+<g id="three-responses-psychological-parent"><g transform="translate(44 81) scale(0.82)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#83b7e8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-3.5 -14.5 h7" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<rect x="72" y="34" width="122" height="54" rx="9" fill="#ffffff" /><path d="M75 58 L62 66 L75 70 Z" fill="#ffffff" />
+<text x="133" y="50" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">“You make me</text>
+<text x="133" y="66" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">ashamed to be</text>
+<text x="133" y="82" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">your parent.”</text></g>
+<g id="three-responses-psychological-child"><g transform="translate(318 82) scale(0.76)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#78d8b8"/><path d="M-6.5 -21.5 q2.2 2.4 4.4 0 M2.1 -21.5 q2.2 2.4 4.4 0" fill="none" stroke="#1b3049" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="0" cy="-14.5" rx="3.6" ry="3" fill="#1b3049"/><path d="M-9 -19 q-3 5 0 6 q3 -1 0 -6 Z M9 -19 q-3 5 0 6 q3 -1 0 -6 Z" fill="#ffffff" /></g>
+<rect x="203" y="34" width="90" height="54" rx="14" fill="#16283d" stroke="#cce5ff" stroke-width="1.8"/>
+<circle cx="297.500" cy="75" r="2.6" fill="#cce5ff"/>
+<text x="248" y="57" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">“I am</text>
+<text x="248" y="73" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">bad.”</text></g></g>
+<g id="three-responses-inductive" transform="translate(0 480)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" stroke="#f0c36d" stroke-width="2"/>
+<text x="180" y="22" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Inductive discipline</text>
+<g id="three-responses-inductive-parent"><g transform="translate(44 81) scale(0.82)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#83b7e8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-4 -16 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<rect x="72" y="34" width="122" height="54" rx="9" fill="#ffffff" /><path d="M75 58 L62 66 L75 70 Z" fill="#ffffff" />
+<text x="133" y="50" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">“Look, that hurt</text>
+<text x="133" y="66" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">him. How can you</text>
+<text x="133" y="82" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">repair it?”</text></g>
+<g id="three-responses-inductive-child"><g transform="translate(318 82) scale(0.76)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#78d8b8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-4 -16 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<rect x="203" y="34" width="90" height="54" rx="14" fill="#16283d" stroke="#f0c36d" stroke-width="1.8"/>
+<circle cx="297.500" cy="75" r="2.6" fill="#f0c36d"/>
+<text x="248" y="57" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="middle">“I hurt him.</text>
+<text x="248" y="73" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="middle">I can help.”</text></g></g>
+<g id="three-responses-footer"><text x="180" y="616" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Limits and reasons can work together.</text><text x="180" y="635" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Shame attacks the child, not the act.</text></g>
+</svg>

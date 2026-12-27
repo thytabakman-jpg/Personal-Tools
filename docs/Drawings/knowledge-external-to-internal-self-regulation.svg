@@ -1,23 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 1280 366 166" role="img" aria-label="From External Control to Self-Regulation" font-family="system-ui,sans-serif"><defs>
-    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
-    </marker>
-  </defs><g transform="translate(0 1283)" id="q5-from-external-to-internal-regulation">
-    <rect x="5" y="5" width="350" height="150" rx="8" fill="none" stroke="#b69ad7"/>
-    <text x="180" y="25" text-anchor="middle" font-size="12" fill="#b69ad7" font-weight="700">FROM EXTERNAL TO INTERNAL REGULATION</text>
-    <rect x="13" y="40" width="100" height="73" rx="8" fill="#30263f" stroke="#b69ad7"/>
-    <text x="63" y="57" text-anchor="middle" font-size="11" fill="#b69ad7" font-weight="700">Parent</text>
-    <text x="63" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Sets limits</text>
-    <text x="63" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">Explains why</text>
-    <rect x="130" y="40" width="100" height="73" rx="8" fill="#1b3049" stroke="#83b7e8"/>
-    <text x="180" y="57" text-anchor="middle" font-size="11" fill="#83b7e8" font-weight="700">Practice</text>
-    <text x="180" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Child rehearses</text>
-    <text x="180" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">choices</text>
-    <rect x="247" y="40" width="100" height="73" rx="8" fill="#193e35" stroke="#78d8b8"/>
-    <text x="297" y="57" text-anchor="middle" font-size="11" fill="#78d8b8" font-weight="700">Child</text>
-    <text x="297" y="74" text-anchor="middle" font-size="9.5" fill="#e5eef8">Internalises</text>
-    <text x="297" y="87" text-anchor="middle" font-size="9.5" fill="#e5eef8">self-control</text>
-    <path d="M113 76L129 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
-    <path d="M230 76L246 76" fill="none" stroke="#b69ad7" stroke-width="1.5" marker-end="url(#a)"/>
-    <text x="180" y="138" text-anchor="middle" font-size="10" fill="#e5eef8">Supportive structure can help build autonomy.</text>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" role="img" aria-labelledby="internal-regulation-title internal-regulation-desc" font-family="system-ui,sans-serif">
+<title id="internal-regulation-title">From External Control to Self-Regulation</title>
+<desc id="internal-regulation-desc">The gold label, ask first, moves through three pictures. First the parent says the rule and the reason. Next the child practises and says the rule aloud while the parent is there. Last, the rule is inside the head of the child. Below is a test with nobody watching. If the rule is still outside, the child asks: will I get caught? If the rule is now inside, the child thinks: it is hers, I will ask first.</desc>
+<rect id="internal-regulation-frame" x="6" y="2" width="348" height="656" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="internal-regulation-card-title"><text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">From External Control</text>
+<text x="180" y="58" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">to Self-Regulation</text>
+<text x="180" y="80" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">How a rule moves inside the child</text></g>
+<g id="internal-regulation-rule" transform="translate(0 94)"><rect x="16" y="0" width="328" height="34" rx="10" fill="#16283d" />
+<text x="180" y="22" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan font-weight="700" fill="#f0c36d">Rule:</tspan> ask first. <tspan font-weight="700" fill="#f0c36d">Reason:</tspan> it is your sister’s bike.</text></g>
+<g id="internal-regulation-parent" transform="translate(16 142)"><rect x="0" y="0" width="104" height="216" rx="10" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+<text x="52" y="22" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Parent</text>
+<rect x="6" y="32" width="92" height="122" rx="8" fill="#16283d" />
+<g transform="translate(40 48) scale(1)"><rect x="-29" y="-11" width="58" height="22" rx="6" fill="#f0c36d" /><text x="0" y="4.5" font-size="11" font-weight="700" fill="#1b3049" text-anchor="middle">Ask first</text></g><path d="M32 58 h10 l-6 9 Z" fill="#f0c36d" /><g transform="translate(34 150) scale(1.05)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#83b7e8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#83b7e8" /><path d="M-8 -37 L-13 -20 M8 -37 L20 -34" fill="none" stroke="#83b7e8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#83b7e8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-4 -53 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(76 150) scale(0.74)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-17 -20 M8 -37 L17 -20" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-3.5 -51.5 h7" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="52" y="172" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Sets the limit</text>
+<text x="52" y="187" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">and explains</text>
+<text x="52" y="202" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">why</text></g>
+<g id="internal-regulation-practice" transform="translate(128 142)"><rect x="0" y="0" width="104" height="216" rx="10" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+<text x="52" y="22" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Practice</text>
+<rect x="6" y="32" width="92" height="122" rx="8" fill="#16283d" />
+<g transform="translate(24 150) scale(0.95)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#83b7e8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#83b7e8" /><path d="M-8 -37 L-10 -20 M8 -37 L13 -18" fill="none" stroke="#83b7e8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#83b7e8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-4 -53 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(64 62) scale(1)"><rect x="-29" y="-11" width="58" height="22" rx="6" fill="#f0c36d" /><text x="0" y="4.5" font-size="11" font-weight="700" fill="#1b3049" text-anchor="middle">Ask first</text></g><path d="M62 72 h10 l-2 10 Z" fill="#f0c36d" /><g transform="translate(70 150) scale(0.8)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-17 -20 M8 -37 L17 -20" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-4 -53 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="52" y="172" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Child says it</text>
+<text x="52" y="187" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">and tries it,</text>
+<text x="52" y="202" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">with support</text></g>
+<g id="internal-regulation-child" transform="translate(240 142)"><rect x="0" y="0" width="104" height="216" rx="10" fill="#294764" stroke="#f0c36d" stroke-width="2.4"/>
+<text x="52" y="22" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Child</text>
+<rect x="6" y="32" width="92" height="122" rx="8" fill="#16283d" />
+<g transform="translate(52 150)"><path d="M-34 0 V-6 Q-34 -28 -10 -28 V-36 H10 V-28 Q34 -28 34 -6 V0 Z" fill="#78d8b8" /><circle cx="0" cy="-66" r="35" fill="#78d8b8"/><circle cx="-11" cy="-54" r="3.2" fill="#1b3049"/><circle cx="11" cy="-54" r="3.2" fill="#1b3049"/><path d="M-8 -43 q8 7 16 0" fill="none" stroke="#1b3049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(52 72) scale(1)"><rect x="-29" y="-11" width="58" height="22" rx="6" fill="#f0c36d" /><text x="0" y="4.5" font-size="11" font-weight="700" fill="#1b3049" text-anchor="middle">Ask first</text></g>
+<text x="52" y="172" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Recalls the rule</text>
+<text x="52" y="187" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">and uses it</text>
+<text x="52" y="202" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">alone</text></g>
+<g id="internal-regulation-arrows"><path d="M119 238 l11 8 l-11 8 Z" fill="#f0c36d" stroke="#1b3049" stroke-width="2"/>
+<path d="M231 238 l11 8 l-11 8 Z" fill="#f0c36d" stroke="#1b3049" stroke-width="2"/></g>
+<g id="internal-regulation-test" transform="translate(0 372)"><rect x="16" y="0" width="328" height="226" rx="12" fill="#294764" />
+<text x="180" y="24" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Now nobody is watching</text>
+<text x="180" y="42" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">His sister’s bike is right there.</text>
+<path d="M180 54 V214" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<g id="internal-regulation-still-external"><rect x="28" y="56" width="140" height="42" rx="12" fill="#cce5ff" /><text x="98.0" y="74" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">“Will I get</text><text x="98.0" y="89" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">caught?”</text><circle cx="92" cy="104" r="3.6" fill="#cce5ff"/><circle cx="94" cy="112" r="2.3" fill="#cce5ff"/>
+<g transform="translate(94 196) scale(0.95)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-17 -20 M8 -37 L17 -20" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-6" cy="-58" r="1.7" fill="#1b3049"/><circle cx="1.5" cy="-58" r="1.7" fill="#1b3049"/><path d="M-5 -51.5 h5" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="98" y="214" font-size="12.5" font-weight="700" fill="#cce5ff" text-anchor="middle">Rule still outside</text></g>
+<g id="internal-regulation-now-internal"><rect x="192" y="56" width="140" height="42" rx="12" fill="#f0c36d" /><text x="262.0" y="74" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">“It is hers.</text><text x="262.0" y="89" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">I will ask first.”</text><circle cx="256" cy="104" r="3.6" fill="#f0c36d"/><circle cx="258" cy="112" r="2.3" fill="#f0c36d"/>
+<g transform="translate(262 196) scale(0.95)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-17 -20 M8 -37 L17 -20" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-4 -53 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="262" y="214" font-size="12.5" font-weight="700" fill="#f0c36d" text-anchor="middle">Rule now inside</text></g></g>
+<g id="internal-regulation-footer"><text x="180" y="624" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Reasons and practice help a rule move in.</text><text x="180" y="643" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Supportive structure can build autonomy.</text></g>
+</svg>
