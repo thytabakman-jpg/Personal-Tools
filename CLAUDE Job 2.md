@@ -32,10 +32,30 @@ Preserve accurate educational meaning, editable source artwork, card ownership a
 
 **Outcome:** Establish how canonical People, Feedback and Theory & Concepts SVGs can be assembled as reusable components in question-specific presentations.
 
-1. Find the earlier Claude-created example reportedly containing “Change SVG 1”; its path and behaviour remain unverified. Examine it before rebuilding a demonstration.
+1. Find and examine the earlier Claude-created example containing “Change SVG 1” (done; see the result below).
 2. Test the relevant embedding or composition approach in the actual Drawing Library and, when separately authorised and accessible, the Study Guide. Check sizing, rendering, clipping, colour, editable structure and accessibility.
 3. Change a representative source and verify what appears in the composition. Record whether the relationship is live, build-time or manually updated; record limitations and fallback behaviour.
 4. Keep source identities and revision relationships traceable. Test more than one reused component and avoid assuming that an approach valid in one renderer works in another.
+
+### 2A result (tested 27 December 2026)
+
+**Method: live source slots.** A composed drawing names each card in a slot, and the library page fills the slots with the current cards when it loads (`fillSlots` in `docs/Library App v1.js`):
+
+`<svg id="norm-sample" data-source="Feedback/Purple Book 679 - Norm Sample - Feedback.svg" x="0" y="0" width="180" height="190"/>`
+
+Optional: `data-view` shows part of a tall card (a viewBox), and `data-label` replaces the accessible name. The example is `docs/Composition Templates/Reuse Example v1.svg`: a technical example, not a teaching layout, and not shown on the site.
+
+**The relationship is live.** Change a card once; every drawing that uses it shows the change at the next page load, after GitHub Pages has published the commit. No command is necessary. A card edited only in the browser also shows in that browser's composed drawings. `docs/Check Library v1.py` fails if a slot names a card that is not in a catalogue.
+
+The "Change SVG 1" example is a private Claude design of the owner, named "Linked SVG demo". It links cards with `<image href>`, and its own text says that it is a simulation. In the library, `<image href>` and `<use href>` links to other files are blank, because browsers block external files inside an `<img>`. Slots give the same live result without that problem.
+
+Tested in Chromium with a local copy of the library:
+
+- **Source change:** after a card file changed, an ordinary reload showed the change in both places that used it.
+- **Fidelity:** all 874 authored cards were put in a slot and compared by pixels with their files. 871 matched. The two Purple Book 1095 cards (Reality Therapy, REBT) differ because slots also use the site's concept colours. `demandingness-structure-comparison.svg` names no font, so it takes the font of the composed drawing.
+- **IDs:** 278 cards use the same ID, `title`. The page adds the slot name to each ID, so one card can appear more than once.
+- **Limits:** a composed drawing cannot be a source for another one. The file itself has empty slots, so it is blank outside the library page. Download SVG and Copy SVG give the complete drawing; use one of them for the Study Guide. That copy does not update. Inside an `<img>`, assistive technology gets only the card title.
+- **Not tested:** the Study Guide (needs authorised `ICC-System` access), the published site, and browsers other than Chromium.
 
 This technical capability supports the All Answers and People layouts in 2B. A successful experiment is not evidence that all layouts or destinations are already converted.
 
@@ -84,4 +104,4 @@ The Drawing Library and existing drawings already exist. Inspect them, preserve 
 
 ## Open decisions
 
-The precise initial batch, composition format, whether updates can propagate across both renderers, the People-by-question interface, and any automated variation selection remain to be decided and tested. Do not equate this design document with a completed implementation.
+The precise initial batch, composition format, whether updates can propagate to the Study Guide, the People-by-question interface, and any automated variation selection remain to be decided and tested. Do not equate this design document with a completed implementation.
