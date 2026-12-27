@@ -1,10 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="289" data-answer-index="1">
-  <title id="title">Biofeedback</title>
-  <desc id="desc">Purple Book 289, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q289-b-title q289-b-desc" data-purple-book-question="289" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q289-b-title">Biofeedback</title>
+  <desc id="q289-b-desc">A loop of three parts. A sensor on the client sends a body signal to a live display, the client sees the display and relaxes, and the body signal changes.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q289-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Biofeedback</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">See the body, learn control</text>
+        <g id="q289-b-client-with-sensor">
+          <circle cx="44" cy="67.67" r="9.77" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M26.41 97 Q28.34 81.36 44 81.36 Q59.66 81.36 61.59 97 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="87" width="12" height="7" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="44" y="109" font-size="8.5" fill="#c3f4e2">Sensor</text>
+        </g>
+        <g id="q289-b-signal">
+          <path d="M50 90.5 H66 Q71 90.5 71 85.5 V81 Q71 76 76 76 H92 M87.5 72 L92.5 76 L87.5 80" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q289-b-live-display">
+          <rect x="98" y="54" width="60" height="42" rx="4" fill="#152538" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M103 76 H111 L114 66 L119 86 L123 72 L126 76 H153" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M128 96 V100 M119 100.5 H137" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="128" y="112" font-size="8.5" fill="#c3f4e2">Live display</text>
+        </g>
+        <g id="q289-b-client-adjusts">
+          <rect x="42" y="136" width="92" height="24" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="151" font-size="9" fill="#cce5ff">Client relaxes</text>
+        </g>
+        <g id="q289-b-loop">
+          <path d="M150 118 V143 Q150 148 145 148 H138.5 M143 144 L138 148 L143 152" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 148 H31 Q26 148 26 143 V118 M22 122.5 L26 117.5 L30 122.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="130" font-size="8.5" fill="#83b7e8">Sees it and adjusts</text>
+        </g>
+        <g id="q289-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Live body signals help</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a client learn self-control</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Biofeedback</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Feedback about bodily</tspan><tspan x="90" dy="10.5">activity</tspan></text>
 </svg>

@@ -1,10 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1043" data-answer-index="0">
-  <title id="title">Required Physician Contact</title>
-  <desc id="desc">Purple Book 1043, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1043-a-title q1043-a-desc" data-purple-book-question="1043" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1043-a-title">Required Physician Contact</title>
+  <desc id="q1043-a-desc">A client with a headache sits beside a primary care physician, or PCP. The link from that visit down to a must-contact duty for the counsellor is broken. The visit alone creates no duty to contact.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1043-a-art" text-anchor="middle" transform="translate(0 -6)">
+      <g id="q1043-a-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Required Physician</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Contact</text><text x="88" y="49" font-size="10" fill="#83b7e8">No automatic duty</text></g>
+      <g id="q1043-a-client-visits-pcp"><rect x="26" y="57" width="124" height="43" rx="7" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="41" cy="70" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M29.52 89.12 Q30.79 78.92 41 78.92 Q51.21 78.92 52.48 89.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M57 59 L52 66 H56 L54 72 L59 64 H55 Z" fill="#e3b264"/><circle cx="127" cy="70" r="6.38" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M115.53 89.12 Q116.79 78.92 127 78.92 Q137.21 78.92 138.47 89.12 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="142" cy="67" r="5.5" fill="#cce5ff"/><path d="M142 63.8 V70.2 M138.8 67 H145.2" fill="none" stroke="#294764" stroke-width="2"/><text x="87" y="79" font-size="8.5" fill="#cce5ff">Client sees</text><text x="87" y="90" font-size="8.5" fill="#cce5ff">a PCP</text></g>
+      <g id="q1043-a-broken-link"><path d="M88 102 V109 M88 127 V134" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 130.5 L88 134.5 L92 130.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 113 L93 123 M93 113 L83 123" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="127" y="121" font-size="8.5" fill="#ffe3b0">not automatic</text></g>
+      <g id="q1043-a-no-duty"><rect x="26" y="138" width="124" height="26" rx="7" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 3.5"/><circle cx="44" cy="145" r="4.46" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M35.97 158.39 Q36.85 151.25 44 151.25 Q51.15 151.25 52.03 158.39 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="98" y="154" font-size="8.5" fill="#ffe3b0">“Must contact PCP”</text></g>
+      <g id="q1043-a-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Seeing a PCP does not by</text><text x="88" y="199" font-size="10" fill="#cce5ff">itself require contact</text></g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Required Physician</tspan><tspan x="90" dy="12">Contact</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Treats contact as</tspan><tspan x="90" dy="10.5">mandatory</tspan></text>
 </svg>

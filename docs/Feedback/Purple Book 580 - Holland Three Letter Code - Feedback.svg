@@ -1,10 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="580" data-answer-index="2">
-  <title id="title">Holland Three Letter Code</title>
-  <desc id="desc">Purple Book 580, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q580-c-title q580-c-desc" data-purple-book-question="580" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q580-c-title">Holland Three Letter Code</title>
+  <desc id="q580-c-desc">An example profile has a score bar for each of the six Holland types. The three longest bars, Social, Artistic and Investigative, give the code S A I, in order from the highest. The code then guides the search for matching jobs.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q580-c-art" text-anchor="middle" font-size="10">
+        <text x="88" y="17" font-size="12" font-weight="bold" fill="#cce5ff">Holland Three-Letter</text>
+        <text x="88" y="30" font-size="12" font-weight="bold" fill="#cce5ff">Code</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Three highest scores</text>
+        <g id="q580-c-type-realistic">
+          <text x="68" y="60.2" font-size="8.5" text-anchor="end" fill="#cce5ff">Realistic</text>
+          <rect x="72" y="52.0" width="13" height="10.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-type-investigative">
+          <text x="68" y="74.7" font-size="8.5" font-weight="bold" text-anchor="end" fill="#c3f4e2">Investigative</text>
+          <rect x="72" y="66.5" width="31" height="10.5" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-type-artistic">
+          <text x="68" y="89.2" font-size="8.5" font-weight="bold" text-anchor="end" fill="#c3f4e2">Artistic</text>
+          <rect x="72" y="81.0" width="40" height="10.5" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-type-social">
+          <text x="68" y="103.7" font-size="8.5" font-weight="bold" text-anchor="end" fill="#c3f4e2">Social</text>
+          <rect x="72" y="95.5" width="47" height="10.5" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-type-enterprising">
+          <text x="68" y="118.2" font-size="8.5" text-anchor="end" fill="#cce5ff">Enterprising</text>
+          <rect x="72" y="110.0" width="20" height="10.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-type-conventional">
+          <text x="68" y="132.7" font-size="8.5" text-anchor="end" fill="#cce5ff">Conventional</text>
+          <rect x="72" y="124.5" width="9" height="10.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q580-c-three-letter-code">
+          <text x="142.5" y="59" font-size="8.5" font-weight="bold" fill="#78d8b8">Example</text>
+          <rect x="134" y="64.0" width="20" height="20" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="144" y="78.0" font-size="12" font-weight="bold" fill="#e1fff4">S</text>
+          <rect x="134" y="88.5" width="20" height="20" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="144" y="102.5" font-size="12" font-weight="bold" fill="#e1fff4">A</text>
+          <rect x="134" y="113.0" width="20" height="20" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="144" y="127.0" font-size="12" font-weight="bold" fill="#e1fff4">I</text>
+        </g>
+        <g id="q580-c-occupational-finder">
+          <rect x="20" y="141" width="136" height="17" rx="4" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M27 145 H33 V154 H27 Z M33 145 H39 V154 H33 Z" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="45" y="152.7" font-size="8.5" text-anchor="start" fill="#c3f4e2">Code guides job matches</text>
+        </g>
+        <g id="q580-c-takeaway" data-component="takeaway"><text x="88" y="180" font-size="10" fill="#cce5ff">SDS code: the three types</text><text x="88" y="193" font-size="10" fill="#cce5ff">you are most like</text></g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Holland Three Letter</tspan><tspan x="90" dy="12">Code</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Identifies three Holland</tspan><tspan x="90" dy="10.5">themes</tspan></text>
 </svg>

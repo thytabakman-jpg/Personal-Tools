@@ -1,10 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="835" data-answer-index="2">
-  <title id="title">Clinical Psychologist</title>
-  <desc id="desc">Purple Book 835, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q835-c-title q835-c-desc" data-purple-book-question="835" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q835-c-title">Clinical Psychologist</title>
+  <desc id="q835-c-desc">A wide umbrella held by a clinical psychologist covers three areas: testing, diagnosis and therapy. The student who uses a wheelchair could be helped here, but a dashed strip shows that disability training varies.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q835-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q835-c-heading"><text x="88" y="24" font-size="13" fill="#cce5ff" font-weight="bold">Clinical Psychologist</text>
+          <text x="88" y="40" font-size="10" fill="#83b7e8">Broad mental health scope</text>
+          </g>
+        <g id="q835-c-broad-scope-umbrella"><path d="M24 91 Q28 52 88 49 Q148 52 152 91 Q141 83 130.5 91 Q109 81 88 91 Q67 81 45.5 91 Q35 83 24 91 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/><path d="M88 49 Q55 62 45.5 91 M88 49 Q121 62 130.5 91" fill="none" stroke="#83b7e8" stroke-opacity=".45"/><path d="M88 91 V112" stroke="#83b7e8" stroke-width="1.8"/><text x="88" y="76" font-size="9" fill="#cce5ff" font-weight="bold">Mental health</text>
+          </g>
+        <g id="q835-c-psychologist"><g transform="translate(88 117) scale(1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><text x="89" y="142" font-size="8.5" fill="#cce5ff">Psychologist</text>
+          </g>
+        <g id="q835-c-areas-of-work"><circle cx="107" cy="99" r="2" fill="#83b7e8"/><text x="112" y="102" font-size="8.5" fill="#cce5ff" text-anchor="start">Testing</text>
+          <circle cx="107" cy="112" r="2" fill="#83b7e8"/><text x="112" y="115" font-size="8.5" fill="#cce5ff" text-anchor="start">Diagnosis</text>
+          <circle cx="107" cy="125" r="2" fill="#83b7e8"/><text x="112" y="128" font-size="8.5" fill="#cce5ff" text-anchor="start">Therapy</text>
+          </g>
+        <g id="q835-c-student"><g transform="translate(38 141) rotate(0) scale(0.95)" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-9" r="9" stroke-width="1.5"/><circle cx="0" cy="-9" r="1.4" fill="#c49be6"/><circle cx="16" cy="-2.6" r="2.6" stroke-width="1.4"/><path d="M-10 -28 H-7 L-5 -13 H11 L16 -5" stroke-width="1.4"/><path d="M-1 -25 L0 -15.5 H9 L12.5 -6 H16" stroke="#dfc3f5" stroke-width="3.4"/><path d="M-1 -23 L7 -19" stroke="#dfc3f5" stroke-width="2.2"/><circle cx="-1" cy="-32" r="4.4" fill="#4d3a63" stroke-width="1.4"/></g></g>
+        <g id="q835-c-disability-training"><rect x="22" y="148" width="132" height="16" rx="5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="3.5 2.5"/><text x="88" y="159" font-size="8.5" fill="#c3f4e2">Disability training: varies</text>
+          </g>
+        <g id="q835-c-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Can help, but disability is not</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the defining specialty</text>
+          </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Clinical Psychologist</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Psychology professional</tspan><tspan x="90" dy="10.5">credential</tspan></text>
 </svg>

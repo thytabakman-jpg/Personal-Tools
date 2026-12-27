@@ -1,10 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="223" data-answer-index="0">
-  <title id="title">Strength of Suppression</title>
-  <desc id="desc">Purple Book 223, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q223-a-title q223-a-desc" data-purple-book-question="223" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q223-a-title">Strength of Suppression</title>
+  <desc id="q223-a-desc">A person chooses to move a worry out of mind into an open box marked set aside. A dashed arrow shows that the worry can be brought back later. Below, choice is ticked as the feature that sets suppression apart, and strength is crossed out.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q223-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Strength of</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Suppression</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Chosen, not stronger</text>
+        <g id="q223-a-person">
+          <circle cx="38" cy="92.69" r="7.44" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M24.61 115 Q26.09 103.10 38 103.10 Q49.91 103.10 51.39 115 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q223-a-worry">
+          <ellipse cx="38" cy="69" rx="19" ry="10" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="38" cy="82.5" r="1.6" fill="#54452f" stroke="#e3b264" stroke-width="1"/>
+          <text x="38" y="72" font-size="8.5" fill="#ffe3b0">Worry</text>
+        </g>
+        <g id="q223-a-chooses-to-set-aside">
+          <text x="83" y="66" font-size="8.5" fill="#cce5ff">I choose</text>
+          <path d="M62 72 H102 M97.5 68 L102.5 72 L97.5 76" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q223-a-set-aside-box">
+          <ellipse cx="133" cy="72" rx="16" ry="9" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="133" y="74" font-size="8" fill="#ffe3b0">Worry</text>
+          <path d="M109 78 H157 V106 Q157 109 154 109 H112 Q109 109 109 106 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="133" y="97" font-size="8.5" fill="#cce5ff">Set aside</text>
+        </g>
+        <g id="q223-a-can-return">
+          <path d="M104 95 H66" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M68.5 91 L63.5 95 L68.5 99" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="83" y="109" font-size="8.5" fill="#cce5ff">Back later</text>
+        </g>
+        <g id="q223-a-what-sets-it-apart">
+          <text x="88" y="130" font-size="8.5" font-weight="bold" fill="#83b7e8">What sets it apart?</text>
+          <rect x="20" y="137" width="64" height="24" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M28 149 L31 152.5 L36.5 145" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="58" y="152" font-size="9" fill="#c3f4e2">Choice</text>
+          <rect x="92" y="137" width="64" height="24" rx="5" fill="#24384f" stroke="#7892b0" stroke-width="1.2"/>
+          <path d="M99.5 145.5 L106.5 152.5 M106.5 145.5 L99.5 152.5" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="130" y="152" font-size="9" fill="#cce5ff">Strength</text>
+        </g>
+        <g id="q223-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Suppression is a deliberate</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">act, not a stronger force</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Strength of Suppression</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Claims suppression is</tspan><tspan x="90" dy="10.5">stronger</tspan></text>
 </svg>

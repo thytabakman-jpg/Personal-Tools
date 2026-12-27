@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1043" data-answer-index="2">
-  <title id="title">Mental Health Complaint Exception</title>
-  <desc id="desc">Purple Book 1043, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1043-c-title q1043-c-desc" data-purple-book-question="1043" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q1043-c-title">Mental Health Complaint Exception</title>
+  <desc id="q1043-c-desc">One client has a headache and another has a mental health complaint. Both paths lead to the same step, asking for the client's consent, before contact with the primary care physician, or PCP.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1043-c-art" text-anchor="middle" transform="translate(0 -6)">
+      <g id="q1043-c-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Mental Health</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Complaint Exception</text><text x="88" y="49" font-size="10" fill="#83b7e8">Same rule for both complaints</text></g>
+      <g id="q1043-c-headache-client"><circle cx="45" cy="68" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M33.52 87.12 Q34.79 76.92 45 76.92 Q55.21 76.92 56.48 87.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M61 57 L56 64 H60 L58 70 L63 62 H59 Z" fill="#e3b264"/><text x="45" y="98" font-size="8.5" fill="#dfc3f5">Headache</text></g>
+      <g id="q1043-c-mental-health-client"><circle cx="131" cy="68" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M119.53 87.12 Q120.79 76.92 131 76.92 Q141.21 76.92 142.47 87.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M141 65 Q137 64 139 60 Q140 56 145 57 Q149 53 152 58 Q157 59 155 63 Q154 65 152 65 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="131" y="98" font-size="8.5" fill="#dfc3f5">Mental health</text></g>
+      <g id="q1043-c-paths-meet"><path d="M45 102 V109 H131 V102 M88 109 V115" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 112 L88 116 L92 112" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="q1043-c-same-consent-step"><rect x="40" y="119" width="96" height="18" rx="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="131" font-size="8.5" fill="#c3f4e2" font-weight="bold">Ask client consent</text></g>
+      <g id="q1043-c-pcp"><path d="M88 139 V143" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 140 L88 144 L92 140" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="147" width="60" height="18" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="70" cy="156" r="5.5" fill="#cce5ff"/><path d="M70 152.8 V159.2 M66.8 156 H73.2" fill="none" stroke="#294764" stroke-width="2"/><text x="94" y="159" font-size="8.5" fill="#cce5ff" font-weight="bold">PCP</text></g>
+      <g id="q1043-c-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">The type of complaint does</text><text x="88" y="199" font-size="10" fill="#cce5ff">not create a duty</text></g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Mental Health Complaint</tspan><tspan x="90" dy="12">Exception</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Links contact to</tspan><tspan x="90" dy="10.5">complaint type</tspan></text>
 </svg>

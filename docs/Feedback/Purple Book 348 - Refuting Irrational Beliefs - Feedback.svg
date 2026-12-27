@@ -1,10 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="348" data-answer-index="0">
-  <title id="title">Refuting Irrational Beliefs</title>
-  <desc id="desc">Purple Book 348, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q348-a-title q348-a-desc" data-purple-book-question="348" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q348-a-title">Refuting Irrational Beliefs</title>
+  <desc id="q348-a-desc">Two heads show the same person. Over the first, an amber thought bubble says I must never fail and is marked with a cross. A dispute arrow marked Is it true leads to the second head, where a green bubble holds the rational replacement: I can fail and still cope. The first face is sad and the second is calm.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
-    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q348-a-art" text-anchor="middle" font-size="10">
+      <g id="q348-a-heading">
+        <text x="88.5" y="16.5" font-size="12" font-weight="bold" fill="#cce5ff">Refuting Irrational</text><text x="88.5" y="29.5" font-size="12" font-weight="bold" fill="#cce5ff">Beliefs</text>
+        <text x="88.5" y="43" font-size="10" fill="#83b7e8">Dispute it, then replace it</text>
+      </g>
+      <g id="q348-a-irrational-thought">
+        <rect x="14" y="52" width="62" height="38" rx="9" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/><circle cx="42" cy="94.5" r="2.4" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><circle cx="45" cy="100" r="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1"/>
+        <text x="45" y="67.5" font-size="9" fill="#ffe3b0">“I must</text>
+        <text x="45" y="80" font-size="9" fill="#ffe3b0">never fail”</text>
+        <circle cx="75" cy="54" r="6" fill="#1b3049" stroke="#B38FE5" stroke-width="1.4"/>
+        <path d="M72.4 51.4 L77.6 56.6 M77.6 51.4 L72.4 56.6" fill="none" stroke="#B38FE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q348-a-rational-thought">
+        <rect x="101" y="52" width="62" height="38" rx="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><circle cx="129" cy="94.5" r="2.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><circle cx="132" cy="100" r="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1"/>
+        <text x="132" y="67.5" font-size="9" fill="#c3f4e2">“I can fail</text>
+        <text x="132" y="80" font-size="9" fill="#c3f4e2">and cope”</text>
+      </g>
+      <g id="q348-a-person-before">
+        <circle cx="45" cy="124" r="17" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+        <circle cx="39" cy="120" r="1.6" fill="#cce5ff"/><circle cx="51" cy="120" r="1.6" fill="#cce5ff"/>
+        <path d="M38 132 Q45 125 52 132" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="45" y="154" font-size="8.5" fill="#ffe3b0">Irrational</text>
+      </g>
+      <g id="q348-a-person-after">
+        <circle cx="132" cy="124" r="17" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+        <circle cx="126" cy="120" r="1.6" fill="#cce5ff"/><circle cx="138" cy="120" r="1.6" fill="#cce5ff"/>
+        <path d="M126 130 Q132 134 138 130" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="132" y="154" font-size="8.5" fill="#c3f4e2">Rational</text>
+      </g>
+      <g id="q348-a-dispute">
+        <path d="M67 124 H110 M106 120.5 L110 124 L106 127.5" fill="none" stroke="#B38FE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88.5" y="115" font-size="8.5" font-weight="bold" fill="#e3d3fa">Dispute</text>
+        <text x="88.5" y="138" font-size="8" fill="#e3d3fa">Is it true?</text>
+      </g>
+      <g id="q348-a-takeaway" data-component="takeaway">
+        <text x="88.5" y="180" font-size="10" fill="#cce5ff">Change the thought, and the</text>
+        <text x="88.5" y="193" font-size="10" fill="#cce5ff">feeling can change too</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Refuting Irrational</tspan><tspan x="90" dy="12">Beliefs</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Challenge and replace</tspan><tspan x="90" dy="10.5">unhelpful beliefs</tspan></text>
 </svg>

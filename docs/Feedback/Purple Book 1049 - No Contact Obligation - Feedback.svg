@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1049" data-answer-index="3">
-  <title id="title">No Contact Obligation</title>
-  <desc id="desc">Purple Book 1049, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1049-d-title q1049-d-desc" data-purple-book-question="1049" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q1049-d-title">No Contact Obligation</title>
+  <desc id="q1049-d-desc">The departing counsellor and the custodian stand on two cliffs. The client is alone in the gap between them and asks who has the record. No line reaches the client from either side.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1049-d-art" text-anchor="middle" transform="translate(0 -6)">
+      <g id="q1049-d-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">No Contact Obligation</text><text x="88" y="43" font-size="10" fill="#83b7e8">A gap in the handover</text></g>
+      <g id="q1049-d-departing-counsellor"><circle cx="38" cy="73" r="6.38" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M26.52 92.12 Q27.79 81.92 38 81.92 Q48.21 81.92 49.48 92.12 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="38" y="61" font-size="8.5" fill="#cce5ff">Leaving</text></g>
+      <g id="q1049-d-custodian"><circle cx="138" cy="73" r="6.38" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M126.53 92.12 Q127.79 81.92 138 81.92 Q148.21 81.92 149.47 92.12 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="138" y="61" font-size="8.5" fill="#c3f4e2">Custodian</text></g>
+      <g id="q1049-d-two-cliffs"><path d="M15 94 H61 L57 108 L61 122 L56 142 H15 Z M161 94 H115 L119 108 L115 122 L120 142 H161 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M127 108 V105 H135 L138 108 H149 V122 H127 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M132 113 H144 M132 117 H140" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="134" font-size="8.5" fill="#c3f4e2">Records</text></g>
+      <g id="q1049-d-no-contact"><path d="M55 82 H67 M121 82 H109" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3.5"/><path d="M70 78 L78 86 M78 78 L70 86" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 78 L106 86 M106 78 L98 86" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="71" font-size="8.5" fill="#ffe3b0">No contact</text></g>
+      <g id="q1049-d-client-in-gap"><circle cx="88" cy="119" r="6.16" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M76.91 137.49 Q78.13 127.63 88 127.63 Q97.87 127.63 99.09 137.49 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="88" y="150" font-size="8.5" fill="#dfc3f5" font-weight="bold">Client</text><text x="88" y="108" font-size="13" fill="#ffe3b0" font-weight="bold">?</text><text x="88" y="163" font-size="8.5" fill="#ffe3b0">Who has my record?</text></g>
+      <g id="q1049-d-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">The custodian still needs to</text><text x="88" y="199" font-size="10" fill="#cce5ff">contact each client</text></g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">No Contact Obligation</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Neither professional</tspan><tspan x="90" dy="10.5">contacts clients</tspan></text>
 </svg>
