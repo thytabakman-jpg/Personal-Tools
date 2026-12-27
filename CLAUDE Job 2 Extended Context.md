@@ -26,6 +26,47 @@ Use `[CLAUDE Job 2.md](CLAUDE%20Job%202.md)` as the persistent checklist. On com
 
 **Baseline evidence, not an integrated completion claim:** 2A local Chromium slot comparison and source-change reload described below; exact historical source commit not recorded here. All other subjob boxes remain open or partial pending their own evidence.
 
+### Study Guide capability and local pilot (tested 2026-12-27)
+
+Sources: Library `b3e7dbc`; Study Guide `study-guide-source-recovery` at `128f349`. The Study Guide was built in a scratch copy and run with its own test harness: real server code, isolated storage, Chromium. **No live write, no deployment, no change in `ICC-System`.** The live connector was not available in that session, so the live content and revision were not read.
+
+**What each Study Guide target supports**
+
+| Target | Live source slot | Revisioned native edit | What it stores |
+|---|---|---|---|
+| Original-answer Feedback | No | Yes: `content_batch.mjs`, then `batch_update` | Exact copy |
+| Companion tab (All Answers, Etymology, Theory & Concepts, People) | No | Yes: `replace_tab_svg`, or `replace_tab_content` for a tab with several blocks | Exact copy |
+| Independent SVG block | No | Yes: `set_tab_svg` | Exact copy |
+| Static SVG in a module | No | No: staged file, then a software release | Exact copy |
+
+Each drawing shows in a sandboxed frame that blocks network access, so a link inside an SVG cannot load. The app has no `data-source` support. A composed drawing must be sent in its filled form (Download SVG).
+
+**Library files against the Study Guide validator**
+- 863 of 875 cards pass as they are. The other 12 fail only because of XML comments, which the validator refuses. They are the six All Answers files and six `-knowledge.svg` files.
+- The three filled Combined People drawings pass.
+
+**What is out of date in the Study Guide source** (compared by content; the live site can differ)
+- Companion tabs: 983 stored drawings. 946 match a current library file (spaces and comments ignored). 35 match by title only, so the library version changed: 34 Theory & Concepts drawings and the All Answers drawing for question 169. 2 have no library match by title (questions 1046 and 1095).
+- Feedback, first six questions: 24 stored cards. 2 have the same art; 22 differ from the library. The answer positions agree with the library for all 24.
+- One library file can have many targets: `counselling-etymology.svg` is stored 358 times.
+
+**Pilot on Purple Book 1046:** four Feedback cards, one Theory & Concepts drawing (block 4 of 7) and one filled Combined People drawing.
+
+| Check | Result |
+|---|---|
+| Write and read back | Confirmed for all three types; the other tabs did not change |
+| Same write again | `NO_CHANGE` / `UNCHANGED` |
+| Write with an old revision | Refused |
+| SVG with a comment | Refused (`invalid_native_svg`) |
+| Real page, correct and incorrect answer, two loads | New drawings shown; the unedited build did not show them |
+| Reconcile to source, rebuild, load again | Feedback reconciliation `EXACT`; new drawings kept after the rebuild |
+
+**Two points for the Study Guide documentation (2J):** `CONTENT_EDITING.md` says in one place that the bundled first-six Feedback overlay overrides `learning.json`; the current startup code and its test do the opposite (a direct edit wins). Its `CLAUDE.md` still says that the "Change SVG 1" demo is not found.
+
+**Two possible routes for 2F/2G (owner decision)**
+1. **Live link:** the Study Guide gets the current card from the published library at page load. This fits the owner's stated wish for the Library. GitHub Pages permits cross-site reads (`access-control-allow-origin: *`), but this was not built or tested. It needs one software release, a stored copy for when the library is not available, and removal of comments. A library change then shows in the Study Guide without a separate approval.
+2. **Copy and push:** after a card changes, a tool finds the targets and writes them with the native editor. This works now, with no release, but it needs a run for each change and a Git reconciliation each time.
+
 ### Proposed canonical identity contract (2B; not implemented)
 - Assign an immutable logical `asset_id` independent of filename, question number and catalogue ordering; preserve the existing `data-source` filename as a backwards-compatible resolver during migration.
 - Registry entry proposal: `asset_id, type, canonical_path, source_sha, approval_state, aliases, retired_at`. A composition dependency edge stores `composition_id, asset_id, slot_id, placement, expected_source_sha`; destination edges additionally store target kind, target ID and verified revision.

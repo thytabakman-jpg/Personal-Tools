@@ -33,28 +33,29 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
 | 2D Published Library / Study Guide parity | [ ] | OPEN, integration verification outside completed 2A Library scope | Published Library and Study Guide readback/render tests |
 | 2B Identity and dependencies | [ ] | OPEN | Stable ID/rename/delete migration and reverse dependency tests |
-| 2C Destination crosswalk | [ ] | OPEN | Verified original-answer/variation/target mapping sample and unresolved counts |
-| 2D Renderer compatibility | [ ] | PARTIAL | Target-specific visual, export, font, colour and accessibility tests |
-| 2E Revision-aware transfer | [ ] | OPEN | Authorised dry run, native write, receipt and readback |
-| 2F Synchronisation | [ ] | OPEN | Changed-source propagation, idempotence and conflict evidence |
+| 2C Destination crosswalk | [ ] | PARTIAL: first-six Feedback and all Companion drawings compared with the library; variations open | Verified original-answer/variation/target mapping sample and unresolved counts |
+| 2D Renderer compatibility | [ ] | PARTIAL: capability table done; 863 of 875 cards pass the Study Guide validator, 12 need comments removed | Target-specific visual, export, font, colour and accessibility tests |
+| 2E Revision-aware transfer | [ ] | PARTIAL: local pilot passed for three types; no live write | Authorised dry run, native write, receipt and readback |
+| 2F Synchronisation | [ ] | PARTIAL: local repeat and conflict checks passed; **BLOCKED** on the choice of live link or copy and push | Changed-source propagation, idempotence and conflict evidence |
 | 2G Fast publishing | [ ] | OPEN | Confirmed live activation without routine redeploy, plus reconciliation |
 | 2H Legacy retirement | [ ] | OPEN | Dependency audit, effective-view and redeploy fallback checks |
 | 2I Integrated verification | [ ] | OPEN | Regression matrix evidence, including failure recovery |
 | 2J Documentation reconciliation | [ ] | PARTIAL | Link/branch/source inventory verified and dated after implementation |
 
-## Next executable task (documentation-only work is authorised in this request)
-1. **Read** the 2A result and the operational source map in the extended context. Inspect current `docs/Library App v1.js`, the slot validator, and the actual Study Guide renderer/editing contracts. Do not recreate the already-tested Library demo.
-2. **Produce** a target-capability table: Feedback original answer, Companion authored tab, independent SVG block, and static SVG resource; mark whether each supports live source slots, revisioned native content, or materialised snapshots. Record exact current branch and source revision.
-3. **Investigate** the documented live-to-Git reconciliation algorithm and fallback precedence in Study Guide source. Report verified steps, missing bridge pieces, and a proposed minimal pilot. No live writes or deployment merely from reading this job.
-4. **Finish** by updating the progress table, evidence register and handoff. If a task is already verified with applicable evidence, do not rerun it without a reason.
+## Next executable task
+The capability table, reconciliation check and three-type local pilot are done (2026-12-27). See "Study Guide capability and local pilot" in the extended context. Do not repeat them unless a source or contract changed.
+
+1. **Owner decision:** live link, or copy and push (both are described there).
+2. If live link: design the smallest Study Guide change, test it locally, and stop before the software release.
+3. If copy and push: read the live revisions through the Study Guide connector, prepare the 22 changed Feedback cards and 35 changed Companion drawings as a dry run, and stop before the live write.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
 - Last documentation review: 2026-12-27; **2A DONE (Library scope)**. Library source-slot code and reusable fixture re-inspected; historical Chromium evidence retained in extended context. Study Guide and published parity remain open under 2D–2G.
 - Current confirmed capability: Library page resolves `data-source` slots; exported composites are snapshots.
-- Not confirmed: cross-repository automatic propagation, Study Guide slot support, production parity, source reconciliation automation.
-- Next task: build and verify the target-capability table and reconciliation route, then prepare a three-family dry-run pilot.
+- Confirmed absent: Study Guide slot support. Not confirmed: cross-repository automatic propagation, production parity.
+- Next task: owner decision on live link or copy and push, then the matching step above. Live, Git and rendered states were not compared; only the Git source and a local build were checked.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
 ## Priority and dependency order
