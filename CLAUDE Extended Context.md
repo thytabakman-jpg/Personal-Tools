@@ -99,6 +99,51 @@ This section is a **context map**, not an active task request, implementation pl
 
 #### 1A. People
 
+**Priority People for the first 120 selected Purple Book questions:** The following **40 unique mapped people/subjects** are linked to that 120-question priority set by the Study Guide's existing `bookMappings.json` `people` field, resolved through `peopleData.json`. These are **priorities for reviewing and filling the existing People cards**, not instructions to create duplicates or a claim that every card is unfinished. Some names differ from the Drawing Library's shorter filenames; match identities rather than literal names. A missing mapping is not proof that a question has no relevant person. Retain the source question references when editing.
+
+- **Diana Baumrind** (PX213): Purple Book 1051.
+- **Eric Berne** (P022): Purple Book 361, 355.
+- **Marsha M. Linehan** (P054): Purple Book 1095.
+- **Jerzy Neyman** (PX177): Purple Book 721.
+- **Egon Pearson** (PX178): Purple Book 721.
+- **Henry A. Murray** (P065): Purple Book 667.
+- **Hermann Rorschach** (P135): Purple Book 667.
+- **Christina Morgan** (PX180): Purple Book 667.
+- **Jean Piaget** (P005): Purple Book 12.
+- **Erik Erikson** (P002): Purple Book 15, 78.
+- **John Bowlby** (P012): Purple Book 25, 70.
+- **Alfred Adler** (P009): Purple Book 72, 1100.
+- **Albert Bandura** (P070): Purple Book 108.
+- **Kurt Lewin** (PX174): Purple Book 191.
+- **Fritz Heider** (PX179): Purple Book 1094.
+- **Shirley Ardell Mason** (PX211): Purple Book 1027.
+- **Bruce W. Tuckman** (P152): Purple Book 481.
+- **B. F. Skinner** (P017): Purple Book 434, 289.
+- **H. B. Gelatt** (P072): Purple Book 557.
+- **John L. Holland** (P057): Purple Book 580.
+- **Stephen Rollnick** (P140): Purple Book 1078, 1077.
+- **William R. Miller** (P139): Purple Book 1078, 1077.
+- **Sigmund Freud** (P001): Purple Book 209, 213, 223, 935.
+- **Anna Freud** (P115): Purple Book 223.
+- **Joseph Wolpe** (P014): Purple Book 305.
+- **Ivan Pavlov** (P040): Purple Book 305.
+- **Albert Ellis** (P015): Purple Book 341, 348.
+- **Steven C. Hayes** (PX233): Purple Book 1097.
+- **Fritz Perls** (P034): Purple Book 369.
+- **Michael White** (P105): Purple Book 978.
+- **Cheryl White** (P106): Purple Book 978.
+- **David Epston** (P107): Purple Book 978.
+- **Carl Rogers** (P016): Purple Book 1055, 290, 291, 319, 385.
+- **Virginia M. Axline** (P113): Purple Book 1055.
+- **Dibs** (PX238): Purple Book 1055.
+- **Murray Bowen** (P091): Purple Book 961.
+- **Martin Buber** (P044): Purple Book 319.
+- **Allen E. Ivey** (PX216): Purple Book 394, 398.
+- **Nathan W. Ackerman** (P092): Purple Book 935.
+- **Irvin D. Yalom** (P035): Purple Book 435.
+
+**Mapping scope:** 43 of the 120 questions have explicit `people` links in the current mapping; the other 77 require a separate content review before declaring the priority list exhaustive. Sources: [Study Guide question-to-people mappings](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json) and [People identity records](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/peopleData.json).
+
 Existing People cards include completed, partial, and template-only profiles. Future work selects relevant facts about thinkers, theorists, researchers, concepts and contributions from the existing Purple Book question context and verified sources. A person has one canonical card, not one duplicated profile per question. Do not invent information to fill space.
 
 **Reference pointers, not a reading list:**
