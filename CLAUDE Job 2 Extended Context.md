@@ -1,0 +1,94 @@
+# Job 2 extended context: SVG infrastructure
+
+[Job 2](CLAUDE%20Job%202.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+
+Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
+
+## 2A. Verify reusable SVG embedding
+
+**Outcome:** Establish how canonical People, Feedback and Theory & Concepts SVGs can be assembled as reusable components in question-specific presentations.
+
+1. Find and examine the earlier Claude-created example containing “Change SVG 1” (done; see the result below).
+2. Test the relevant embedding or composition approach in the actual Drawing Library and, when separately authorised and accessible, the Study Guide. Check sizing, rendering, clipping, colour, editable structure and accessibility.
+3. Change a representative source and verify what appears in the composition. Record whether the relationship is live, build-time or manually updated; record limitations and fallback behaviour.
+4. Keep source identities and revision relationships traceable. Test more than one reused component and avoid assuming that an approach valid in one renderer works in another.
+
+### 2A result (tested 27 December 2026)
+
+**Method: live source slots.** A composed drawing names each card in a slot, and the library page fills the slots with the current cards when it loads (`fillSlots` in `docs/Library App v1.js`):
+
+`<svg id="norm-sample" data-source="Feedback/Purple Book 679 - Norm Sample - Feedback.svg" x="0" y="0" width="180" height="190"/>`
+
+Optional: `data-view` shows part of a tall card (a viewBox), and `data-label` replaces the accessible name. The example is `docs/Composition Templates/Reuse Example v1.svg`: a technical example, not a teaching layout, and not shown on the site.
+
+**The relationship is live.** Change a card once; every drawing that uses it shows the change at the next page load, after GitHub Pages has published the commit. No command is necessary. A card edited only in the browser also shows in that browser's composed drawings. `docs/Check Library v1.py` fails if a slot names a card that is not in a catalogue.
+
+The "Change SVG 1" example is a private Claude design of the owner, named "Linked SVG demo". It links cards with `<image href>`, and its own text says that it is a simulation. In the library, `<image href>` and `<use href>` links to other files are blank, because browsers block external files inside an `<img>`. Slots give the same live result without that problem.
+
+Tested in Chromium with a local copy of the library:
+
+- **Source change:** after a card file changed, an ordinary reload showed the change in both places that used it.
+- **Fidelity:** all 874 authored cards were put in a slot and compared by pixels with their files. 871 matched. The two Purple Book 1095 cards (Reality Therapy, REBT) differ because slots also use the site's concept colours. `demandingness-structure-comparison.svg` names no font, so it takes the font of the composed drawing.
+- **IDs:** 278 cards use the same ID, `title`. The page adds the slot name to each ID, so one card can appear more than once.
+- **Limits:** a composed drawing cannot be a source for another one. The file itself has empty slots, so it is blank outside the library page. Download SVG and Copy SVG give the complete drawing; use one of them for the Study Guide. That copy does not update. Inside an `<img>`, assistive technology gets only the card title.
+- **Not tested:** the Study Guide (needs authorised `ICC-System` access), the published site, and browsers other than Chromium.
+
+This technical capability supports the All Answers and People layouts in Job 3. A successful experiment is not evidence that all layouts or destinations are already converted.
+
+
+## System lifecycle and ownership
+
+| Object | Authority | Minimum traceability |
+|---|---|---|
+| Canonical artwork | Committed Drawing Library SVG and catalogue; Job 1 approval | Stable asset ID/path, type, revision, approval |
+| Composition | Drawing Library composition SVG/manifest; Job 3 approval | Ordered source slots, placement and labels, dependency IDs |
+| Question/answer mapping | Existing Study Guide original dataset and mapping records | Original question ID, exact original answer identity, concept, variation, destination |
+| Target content | Study Guide native revisioned editor or documented static source | Target type/ID, stored revision, last source revision, effective precedence |
+| Sync evidence | Small tracking ledger linked to existing source, not competing content | Last verified source/target, result, conflict, render and reconciliation state |
+
+Resolve rename/deletion dependencies, repeated slots, ID collisions, nested references (currently unsupported), accessibility, colour/fidelity, viewBox and clipping before promising generality. Test local browser source edits separately from published revisions. A downloadable flattened SVG can be a valid transport but is not a live dependency; record it as materialised and regenerate deterministically on approved source changes.
+
+## Workflow design under evaluation
+
+1. Select approved source and canonical revision; resolve affected compositions and targets.
+2. Prepare dry-run delta using original answer text rather than shuffle position, target kind, source/destination revisions and existing renderer constraints. Permit one concept to serve several options, and one option to use several concepts. Report unmapped or ambiguous targets instead of guessing.
+3. Validate SVG, catalogue, dependencies, batch size and destination revision. Skip unchanged targets; stop on conflicts; preserve prior revision for recovery.
+4. Apply via current native editor, only with authorisation. Read back exact target and revision, verify displayed rendering on reload and shuffled/variation views, reconcile to Git-tracked deployment source.
+5. Audit stale fallback/legacy references, retire only proven unused resources, verify subsequent reload/rebuild cannot restore them. Record each stage separately and make failed or partial batches resumable.
+
+Pilot representative correct and incorrect options, paired concepts, repeated source slots, a Companion composition, no-change repeat, source revision change, failure/conflict, rename and fallback cases. Check fidelity including the documented colour/font discrepancies, repeated IDs, accessibility and unsupported nesting. Keep user approval distinct from technical validation; do not create duplicate stores or assume a Git commit activates live content. Fast publishing is a user-experience goal, not evidence that an automatic bridge exists.
+
+## Existing transfer requirements (formerly Job 3)
+
+**Goal:** Make the Drawing Library the canonical authoring source for educational SVG artwork used by the Study Guide, with a reliable, traceable transfer process and a clean Study Guide that does not accumulate obsolete outlines, duplicate cards, stale catalogue entries or superseded SVG copies. This is a **future workstream description, not authorisation to execute it**. Do not inspect links, transfer assets, delete files, deploy or run workflows merely because this guide was opened.
+
+**2B–2C. Identify and map approved assets.** Select the latest approved, quality-checked canonical SVG from the Drawing Library; exclude unfinished blank placeholders, obsolete revisions and unapproved artwork. Map its stable identity to the original Purple Book question, **exact original answer text** (not shuffled A/B/C/D display position), underlying concept(s), destination and source revision. Paired or combined-answer concepts can legitimately reuse the same accurate individual cards while the question-level composition conveys ordering, relationship and option correctness. Identify whether the target is an original-answer Feedback tile, an All Answers/Companion tab, or a separately owned static SVG resource; these have different editing routes.
+
+**2E–2F. Transfer and maintain synchronisation.** Reuse exact SVG markup rather than redrawing it. Prefer the existing Study Guide native rich-answer and Companion editing routes, their revision checks and validated batch preparation where applicable; do not invent a second competing content store. Maintain a small mapping/status record of canonical asset, target, last transferred source revision, destination revision and verification state, so approved changes can be detected and propagated without blind overwrites. Treat automatic synchronisation as a design goal to evaluate, not an existing verified capability.
+
+**2G. Fast, deployment-free SVG updates through connected tools.** The intended user experience is to select an approved Drawing Library SVG and update its exact Study Guide destination with very little manual effort, ideally using the existing GitHub connection as the familiar entry point. **A GitHub commit alone does not update the live Study Guide**: use the existing revision-aware live content-editing API/connector for supported SVG and rich-answer changes, then reconcile the confirmed live state into authoritative Git-tracked source so a later deployment cannot restore an older copy. Where direct GitHub-triggered editing is technically supported, design a safe bridge that uses the same validated live editor and explicit target mapping, rather than relying on a routine website redeployment or creating a competing data store. Respect the current editing tool's revision checks, exact original answer text, source ownership and renderer restrictions. A change is complete only after live read-back, actual visible rendering and Git reconciliation are verified; never equate a successful GitHub write with live activation. Assess whether a one-click or batch transfer interface is feasible, but do not describe one as already implemented. Do not run GitHub Actions, deploy, or initiate updates without a specific user instruction and the applicable runner authorisation.
+
+**2H. Replace and remove old garbage, not stack copies.** Before writing, inventory the **effective live Study Guide content and the Git-tracked source** for the target, including legacy outlines, bundled fallback artwork, duplicate assets, catalogue/index references and historical overrides. After a replacement is verified, remove or retire superseded active entries, unused old SVG files and stale references so a reload, fallback, rebuild or redeploy cannot resurrect them. Do not merely hide duplicates or leave old garbage active underneath a newer layer. Delete only after a dependency/reference check confirms the material is no longer needed by another question, variation, view or application; preserve protected original questions, assessment data, valid shared resources and necessary provenance. Where a runtime fallback is required, make its precedence explicit and ensure it cannot overwrite newer revisioned content.
+
+**2I. Verify end to end and reconcile.** Check correct question-family and answer-text matching, original-versus-shuffled option behaviour, correct and incorrect Feedback rendering, SVG fidelity, educational content, and Companion layout where applicable. Confirm stored revision/read-back, actual visible rendering after reload, absence of obsolete material in the effective view, and reconciliation back into the authoritative Git source. Verify that the deployment/source path cannot reintroduce retired artwork. Record independently what is storage-verified, visually verified, source-reconciled and still pending; a successful write or Git commit alone does not prove the live study session is current.
+
+**Relevant reference routes (optional, not startup instructions):**
+- [Drawing Library Feedback SVGs](docs/Feedback/) and [authored catalogue](docs/Feedback%20Catalogue%20v1.js).
+- [Study Guide question/answer editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md), including rich-answer overrides and validated batch updates.
+- [Study Guide Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md).
+- [Study Guide static SVG resource editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md).
+- [Study Guide existing rich-answer source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/feedback-rich-answers.json).
+
+**Definition of done for an assigned transfer:** The approved artwork appears in the intended study-session location with correct mapping and rendering; obsolete replaced material is absent from both effective live content and authoritative deployable source, with no dangling references or reintroduction path; verification results are recorded. No blanket deletion or automatic work is authorised by this definition.
+
+
+## Existing implementation references
+
+- [Library app](docs/Library%20App%20v1.js): search for `fillSlots`; [Library README](docs/README.md) and [local catalogue/SVG check](docs/Check%20Library%20v1.py).
+- [Technical reuse example](docs/Composition%20Templates/Reuse%20Example%20v1.svg).
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) points to the actual owning paths. Verify exact branch, revision-aware endpoints, batch limits and reconciliation contract before implementation. Previous inspection noted validated batches of up to 120 changed question families; confirm against current native tools before use.
+- The Study Guide is private. Never transfer its private dataset, payloads, credentials or private source into this public repository.
+
+## Status and unresolved decisions
+
+Library-side reuse is tested; three Combined People examples use slots per prior inspection, while six existing All Answers examples were standalone at that baseline. Recheck current source because design work is ongoing. Study Guide compatibility, stable ID strategy, mapping persistence, sync trigger, snapshot versus direct reference, conflict/recovery policy and live publishing UX remain to be verified. Existing capabilities are building blocks, not proof of an integrated system.

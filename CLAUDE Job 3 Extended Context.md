@@ -1,0 +1,84 @@
+# Job 3 extended context: All Answers, Combined People and variations
+
+[Job 3](CLAUDE%20Job%203.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+
+Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
+
+## Foundation
+
+**Identity:** A composition workstream within the existing My Drawing Library v2. The library, its cards and several question-specific drawings already exist; inspect and improve them rather than build the library again.
+
+**Mission:** Help learners see relationships among answers, concepts and people by arranging existing educational visuals into clear, reusable teaching presentations.
+
+**Vision:** A flexible Study Guide where a concept or person can be taught in multiple question contexts and variations without independently redrawing the same source artwork. The wider learning outcome depends on content quality and the Study Guide's actual capabilities.
+
+**Goal:** Design question-specific People and All Answers layouts that communicate relevant relationships using Job 2’s verified reuse methods. Begin with the flagship first six, then the priority 120 question families in the working order in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md); expand according to verified coverage and owner priorities.
+
+**For the learner:** Make it easier to recognise individual ideas, understand how they relate, and apply those distinctions in a question or variation. Treat demonstrated learning as an outcome to evaluate, not something a completed SVG proves.
+
+## Success evidence
+
+- Use the verified Job 2 reuse method; record rendering and flag infrastructure gaps to Job 2 rather than rebuilding the technical system.
+- People-by-question layouts use relevant canonical person cards and make meaningful connections or comparisons clear.
+- All Answers layouts show the relevant concepts and relationships, using appropriate Feedback and Theory & Concepts visuals without requiring one card per answer.
+- Representative original questions and variations render correctly; explain how different combinations of reusable pieces are selected. Do not claim automatic variation selection unless demonstrated.
+- A reviewer can distinguish visually reviewed work, technical checks, outstanding gaps and proposed features. Finished source files alone do not prove the Study Guide or live site has updated.
+
+## Boundaries and dependencies
+
+Job 1 creates, completes and repairs canonical People, Feedback and Theory & Concepts cards. Job 3 reuses and composes them; a missing, incomplete or unsuitable source is a Job 1 gap, not permission to silently recreate it. Job 2 covers the technical reference and transfer infrastructure.
+
+Preserve accurate educational meaning, editable source artwork, card ownership and existing functional layouts. Use the [Study Guide Card Colour System v1.1](Study%20Guide%20Card%20Colour%20System%20v1.1.md), the Triangle palette it references, and the pedagogy guidance linked in [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). Treat proposed colour choices as proposals where that document leaves them open. Do not use colour alone to communicate meaning.
+
+## Design layouts using reusable components
+
+**Outcome:** Develop and test visual structures that arrange existing source pieces into clear, useful teaching presentations. Design All Answers first, then People by Question.
+
+The Drawing Library and existing drawings already exist. Inspect them, preserve useful ideas and improve what is weak. There is no approved ideal model yet: use representative examples and iterative review to discover effective layouts rather than assume the existing compositions are final templates. The technical work in Job 2A and the design work here support each other; a working embedding method alone does not establish an effective educational layout.
+
+### 3A. All Answers layouts
+
+**Outcome:** Create question-specific visual teaching presentations that group relevant concepts in a useful and flexible way.
+
+- Choose Feedback cards when they clearly teach an individual concept; choose Theory & Concepts visuals when an integrated comparison, relationship, process or matrix teaches it better. Combine them when each contributes. Do not force every answer into its own card.
+- Feedback continues to explain an individual answer when selected, even when its visual is not displayed in All Answers. Match answer identities to original answer text rather than shuffled positions.
+- Organise pieces around the concepts being taught. Keep related context with its concept as a movable or reusable piece; do not attach a fixed generic Key Context or Deciding Distinction section to every layout.
+- Allow different questions and variations to use different combinations of concepts. Verify actual behaviour rather than implying this is already automatic.
+- Preserve useful existing layouts, and improve the teaching design rather than mechanically fitting all subjects into one template.
+
+#### Examples
+
+**Kinds of Information, Purple Book 679:** Explore grouping the relevant Feedback pieces under measurement, validity and sampling. Remove the separate Deciding Distinction block in this proposed layout and present Social Loafing as a separate conceptual piece. A Social Loafing Feedback card exists; check whether a suitable Theory & Concepts source exists before creating one.
+
+**Parenting Styles, Purple Book 1051:** Explore a composition with a parenting styles matrix and a discipline methods visual sourced from appropriate Theory & Concepts artwork. Individual Feedback cards remain available when an answer is selected; they do not all need to appear in All Answers. Review existing source boundaries before selecting or splitting artwork.
+
+### 3B. People by Question layouts
+
+**Outcome:** Create question-specific teaching layouts that assemble relevant canonical People cards and communicate useful relationships, contrasts or context.
+
+- Select people based on the question and its teaching context; use source evidence and flag uncertain links.
+- Reuse canonical individual People visuals. Arrange them around the relationship being taught, without duplicating source artwork or displaying the entire People library for every question.
+- Choose layouts to suit the people and relationship involved. Add context as a movable, reusable piece where useful.
+- Combined People (People by Question) now has example compositions using live slots; verify the current source and live rendering, and do not assume full coverage.
+- Examine [Professional Boundaries and Related Theorists](docs/Drawings/professional-boundaries-people.svg) for useful ideas, without treating it as an ideal template. The current Question 3, 4 and 5 people examples also contain ideas worth examining, but the owner considers the current results poor overall. Identify useful elements and opportunities to improve them.
+- Demonstrate the design on representative questions and record where a People card is missing or unfinished.
+
+## Reference points
+
+- [Kinds of Information All Answers](docs/Drawings/all-answers-q4-kinds-of-information.svg)
+- [Parenting Styles All Answers](docs/Drawings/all-answers-q5-parenting-styles.svg)
+- [Parenting styles resource](docs/Drawings/parenting-styles-matrix-knowledge.svg)
+- [Theory & Concepts drawings](docs/Drawings/)
+- [Feedback assets](docs/Feedback/)
+- [Professional Boundaries and Related Theorists](docs/Drawings/professional-boundaries-people.svg)
+- [People catalogue](docs/People%20Catalogue%20v1.js)
+- [Library application](docs/Library%20App%20v1.js)
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)
+
+## Open decisions
+
+The composition formats, People-by-question teaching layouts, and variation selection requirements remain to be decided and tested. Update propagation to the Study Guide belongs to Job 2. Do not equate this design document with a completed implementation.
+
+## 3C–3D. Relationship and variation review
+
+For each question, state what the learner needs to distinguish, compare, order or apply. Make that relationship visible using actual position, proximity, chronology, connection or a shared relevant concept; labels explain a relationship only when needed. For Combined People, preserve the original canonical cards and edit the composition around them. Chronological location needs to convey year meaningfully without implying unsupported influence. Recent Q3 work uses People and theory slots around a shared concept (commit [8c63c9e](https://github.com/thytabakman-jpg/Personal-Tools/commit/8c63c9ec01a38023ba57b87b8939c35f347ab1f3)); it is not proof the owner has approved the design. Review first-six questions and meaningful variation contexts before expanding. Use the [pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), [card colour system](Study%20Guide%20Card%20Colour%20System%20v1.1.md), and shared visual design authority.

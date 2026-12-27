@@ -1,0 +1,243 @@
+# Job 1 extended context: Canonical educational cards
+
+[Job 1](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+
+Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
+
+## Priority work queues and design instructions (retained from previous Job 1)
+
+The lists below are historical triage, not a fresh completeness audit. Do not recreate existing mappings or cards. The first 120 selected families are not necessarily Purple Book 1–120.
+
+## 1A. People
+
+**Card colour guidance:** Consult [Study Guide Card Colour System v1.1.md](Study%20Guide%20Card%20Colour%20System%20v1.1.md) for proposed semantic colours, restrained borders and accents, neutral cases, and card-specific exceptions. Preserve existing artwork until a specific change is requested.
+
+**People priority work queues (40 mapped identities):**
+
+**Group 1 — artwork present; recheck before marking complete (1):**
+- **Albert Ellis** (P015; Purple Book 341, 348.) — populated portrait, theory/concepts and defining contribution; verify accuracy, layout and pedagogical quality.
+
+**Group 2 — artwork/content not complete; finish or resolve the canonical card (39):**
+- **Diana Baumrind** (PX213; Purple Book 1051.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Eric Berne** (P022; Purple Book 361, 355.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Marsha M. Linehan** (P054; Purple Book 1095.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Jerzy Neyman** (PX177; Purple Book 721.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Egon Pearson** (PX178; Purple Book 721.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Henry A. Murray** (P065; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Hermann Rorschach** (P135; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Christina Morgan** (PX180; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Jean Piaget** (P005; Purple Book 12.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Erik Erikson** (P002; Purple Book 15, 78.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **John Bowlby** (P012; Purple Book 25, 70.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Alfred Adler** (P009; Purple Book 72, 1100.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Albert Bandura** (P070; Purple Book 108.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Kurt Lewin** (PX174; Purple Book 191.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Fritz Heider** (PX179; Purple Book 1094.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Shirley Ardell Mason** (PX211; Purple Book 1027.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Bruce W. Tuckman** (P152; Purple Book 481.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **B. F. Skinner** (P017; Purple Book 434, 289.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **H. B. Gelatt** (P072; Purple Book 557.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **John L. Holland** (P057; Purple Book 580.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Stephen Rollnick** (P140; Purple Book 1078, 1077.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **William R. Miller** (P139; Purple Book 1078, 1077.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Sigmund Freud** (P001; Purple Book 209, 213, 223, 935.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Anna Freud** (P115; Purple Book 223.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Joseph Wolpe** (P014; Purple Book 305.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Ivan Pavlov** (P040; Purple Book 305.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Steven C. Hayes** (PX233; Purple Book 1097.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Fritz Perls** (P034; Purple Book 369.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Michael White** (P105; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Cheryl White** (P106; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **David Epston** (P107; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Carl Rogers** (P016; Purple Book 1055, 290, 291, 319, 385.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Virginia M. Axline** (P113; Purple Book 1055.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Dibs** (PX238; Purple Book 1055.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Murray Bowen** (P091; Purple Book 961.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Martin Buber** (P044; Purple Book 319.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Allen E. Ivey** (PX216; Purple Book 394, 398.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Nathan W. Ackerman** (P092; Purple Book 935.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Irvin D. Yalom** (P035; Purple Book 435.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+
+**People audit basis:** The individual `docs/Drawings/People - ... v1.svg` cards inspected by inventory are mostly name-and-years-only shells with empty `portrait`, `theory-and-concepts` and `defining-contribution` groups. Albert Ellis is a populated exception. Some names have alternate file spellings or no exact-match individual file, so Group 2 means **not yet confirmed complete**, not necessarily nonexistent. Do not confuse existing combined People diagrams with a completed individual People card. This is a source-code inspection, not a live-render or educational sign-off.
+
+**Priority People for the first 120 selected Purple Book questions:** The following **40 unique mapped people/subjects** are linked to that 120-question priority set by the Study Guide's existing `bookMappings.json` `people` field, resolved through `peopleData.json`. These are **priorities for reviewing and filling the existing People cards**, not instructions to create duplicates or a claim that every card is unfinished. Some names differ from the Drawing Library's shorter filenames; match identities rather than literal names. A missing mapping is not proof that a question has no relevant person. Retain the source question references when editing.
+
+- **Diana Baumrind** (PX213): Purple Book 1051.
+- **Eric Berne** (P022): Purple Book 361, 355.
+- **Marsha M. Linehan** (P054): Purple Book 1095.
+- **Jerzy Neyman** (PX177): Purple Book 721.
+- **Egon Pearson** (PX178): Purple Book 721.
+- **Henry A. Murray** (P065): Purple Book 667.
+- **Hermann Rorschach** (P135): Purple Book 667.
+- **Christina Morgan** (PX180): Purple Book 667.
+- **Jean Piaget** (P005): Purple Book 12.
+- **Erik Erikson** (P002): Purple Book 15, 78.
+- **John Bowlby** (P012): Purple Book 25, 70.
+- **Alfred Adler** (P009): Purple Book 72, 1100.
+- **Albert Bandura** (P070): Purple Book 108.
+- **Kurt Lewin** (PX174): Purple Book 191.
+- **Fritz Heider** (PX179): Purple Book 1094.
+- **Shirley Ardell Mason** (PX211): Purple Book 1027.
+- **Bruce W. Tuckman** (P152): Purple Book 481.
+- **B. F. Skinner** (P017): Purple Book 434, 289.
+- **H. B. Gelatt** (P072): Purple Book 557.
+- **John L. Holland** (P057): Purple Book 580.
+- **Stephen Rollnick** (P140): Purple Book 1078, 1077.
+- **William R. Miller** (P139): Purple Book 1078, 1077.
+- **Sigmund Freud** (P001): Purple Book 209, 213, 223, 935.
+- **Anna Freud** (P115): Purple Book 223.
+- **Joseph Wolpe** (P014): Purple Book 305.
+- **Ivan Pavlov** (P040): Purple Book 305.
+- **Albert Ellis** (P015): Purple Book 341, 348.
+- **Steven C. Hayes** (PX233): Purple Book 1097.
+- **Fritz Perls** (P034): Purple Book 369.
+- **Michael White** (P105): Purple Book 978.
+- **Cheryl White** (P106): Purple Book 978.
+- **David Epston** (P107): Purple Book 978.
+- **Carl Rogers** (P016): Purple Book 1055, 290, 291, 319, 385.
+- **Virginia M. Axline** (P113): Purple Book 1055.
+- **Dibs** (PX238): Purple Book 1055.
+- **Murray Bowen** (P091): Purple Book 961.
+- **Martin Buber** (P044): Purple Book 319.
+- **Allen E. Ivey** (PX216): Purple Book 394, 398.
+- **Nathan W. Ackerman** (P092): Purple Book 935.
+- **Irvin D. Yalom** (P035): Purple Book 435.
+
+**Mapping scope:** 43 of the 120 questions have explicit `people` links in the current mapping; the other 77 require a separate content review before declaring the priority list exhaustive. Sources: [Study Guide question-to-people mappings](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json) and [People identity records](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/peopleData.json).
+
+Existing People cards include completed, partial, and template-only profiles. Future work selects relevant facts about thinkers, theorists, researchers, concepts and contributions from the existing Purple Book question context and verified sources. A person has one canonical card, not one duplicated profile per question. Do not invent information to fill space.
+
+**Reference pointers, not a reading list:**
+- [People catalogue](docs/People%20Catalogue%20v1.js)
+- [People SVG drawings](docs/Drawings/)
+- [Existing thinker template](docs/Drawings/People%20-%20Thinker%20Template%20v1.svg)
+- [Original Purple Book questions (1,100), JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
+
+## 1B. Feedback
+
+**Card colour guidance:** Consult [Study Guide Card Colour System v1.1.md](Study%20Guide%20Card%20Colour%20System%20v1.1.md) for proposed semantic colours, restrained borders and accents, neutral cases, and card-specific exceptions. Preserve existing artwork until a specific change is requested.
+
+**Feedback priority work queues (120 question families; 491 catalogue cards):**
+
+**Group 1 — artwork appears present on every card; recheck and repair before approval (22 questions):**
+
+1046, 679, 1051, 361, 1095, 169, 707, 811, 12, 15, 25, 70, 78, 72, 87, 108, 115, 116, 112, 666, 355, 398.
+
+**Group 2 — at least one card's artwork is missing or incomplete; finish artwork and then quality-check (98 questions):**
+
+721, 845, 863, 448, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500.
+
+**Classification and limitations:** This is a **provisional triage**, not an approved/completed audit. It uses the actual authored Feedback catalogue and Git-tracked SVG inventory, file-size screening (all cards in Group 1 at least 1,250 bytes), and representative source inspection. Source inspection confirmed explicit `Illustration to be added` placeholders in examples from Group 2. File size is only a screening heuristic: Group 1 may still contain thin, inaccurate or incomplete artwork, and Group 2 may contain already illustrated cards. For each of the 491 individual SVGs, confirm artwork exists and communicates the concept, the title/takeaway are correct, the Purple Book answer mapping is exact, and geometry/colour/rendering meet the template. Reclassify only after per-card inspection. Keep the existing working-order question set and do not delete or duplicate cards during triage.
+
+**Priority first 120 Purple Book question families (canonical working order):** These are the 120 selected for Feedback artwork, not printed Purple Book questions 1–120. Preserve this exact membership and order for priority work. The list was derived from the first occurrence of each `bookQuestion` in the [authored Feedback catalogue](docs/Feedback%20Catalogue%20v1.js), excluding blank placeholders. IDs:
+
+1046, 679, 1051, 361, 1095, 169, 707, 721, 845, 863, 448, 811, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 12, 15, 25, 70, 78, 72, 87, 108, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 115, 116, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 112, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500, 666, 355, 398.
+
+This work has **two distinct tracks: creating missing teaching content and quality-assuring/repairing already-authored cards**. Neither track begins merely because this file is read.
+
+Existing authored Feedback SVGs coexist with **3,920 intentionally blank** answer-option SVGs covering 980 additional question families. Blank files are not completed artwork. Future work fills them with accurate explanations and teaching visuals grounded in the existing question, correct answer, and distractors. Preserve established templates and completed artwork.
+
+**Existing-card quality audit and repair:** Review completed cards for mathematical and statistical correctness (including formulas, labels, quantities and conceptual claims), accuracy of educational explanations, SVG geometry and viewBox/frame dimensions, object alignment and spacing, legibility, visual hierarchy, title/subtitle/footer layout, colour semantics, and consistency with the established pedagogy specification. Check whether a visual actually teaches the distinction to someone unfamiliar with it, not merely whether it looks attractive. Identify duplicate, stale or misleading artwork and broken catalogue links; fix verified defects without casually replacing sound completed art. Prior examples of targeted repair include Direct Referral sizing, Written Consent circle geometry, and Standard Error of Measurement colour/accuracy issues. Audit findings and fixes are separate from the creation of missing cards; report what was actually checked and verified, and do not claim a full audit from a few examples.
+
+**Reference pointers:**
+- [Feedback SVG directory](docs/Feedback/)
+- [Authored Feedback catalogue](docs/Feedback%20Catalogue%20v1.js)
+- [Blank Feedback catalogue](docs/Blank%20Feedback%20Catalogue%20v1.js)
+- [Drawing Library instructions](docs/AGENTS.md)
+- [Original Purple Book JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
+
+The question bank and its mapping already exist. Do not regenerate them as an onboarding step.
+
+## 1C. Theory & Concepts
+
+**Goal:** Complete and improve the Theory & Concepts cards in My Drawing Library v2 so that each card teaches its subject clearly, accurately and visually.
+
+This work has two tracks:
+
+1. **Unfinished cards:** Develop the educational design and artwork for cards that are blank or incomplete.
+2. **Existing artwork:** Review the cards that already have artwork. Preserve effective elements, repair weaknesses and redesign cards where the current visual does not teach the concept well.
+
+A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
+
+##### Review and work queues
+
+Review the Theory & Concepts cards in My Drawing Library v2 and sort them into two groups:
+
+- **Artwork present:** Review for accuracy, clarity and teaching quality; identify cards to keep, refine or redesign.
+- **Artwork missing or incomplete:** Develop the visual and educational design, then create the missing artwork.
+
+Use the first 120 selected Purple Book questions as the initial priority. Compare what those questions teach against the Theory & Concepts cards that already exist. Identify concepts that need a card, but check the existing library and relevant Feedback visuals before creating a duplicate.
+
+##### Pedagogy and visual design
+
+Use these documents together:
+
+- [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
+- [Study Guide Pedagogy Profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)
+- [Study Guide Card Colour System](Study%20Guide%20Card%20Colour%20System%20v1.1.md), including its linked Triangle colour rules
+
+Before designing a card, identify what the learner needs to understand, distinguish or apply. Select a visual arrangement that communicates that idea, such as a sequence, comparison, matrix, process or relationship.
+
+**The layout is part of the teaching.** Related kinds of information can use a recognisable shared visual pattern, so that a learner can move between cards and understand how to read them. Standardise the pattern where it helps learning, while adapting the content to each theory.
+
+##### Developmental stage cards
+
+The Freud, Erikson and Piaget cards are an important example of this principle. They all describe stages of development, so develop a **consistent visual system for developmental stages** across the three cards.
+
+The existing cards are on the right track, but their current designs need improvement:
+
+- Keep the idea of a **number for each stage**.
+- Keep the use of a **symbol for each stage**, while improving the symbols where they do not clearly teach the idea.
+- Improve how **ages** are represented and integrated into each stage.
+- Make the stage’s name and defining idea clear, and arrange the stages so their progression is easy to follow.
+- Apply the same overall visual pattern across Freud, Erikson and Piaget, while accurately representing the differences between their theories.
+
+The existing designs are starting points, not finished templates to copy unchanged.
+
+##### Card structure and colour
+
+- Use the agreed **standard width**, thin rounded border and centred title treatment based on the existing Feedback and People cards.
+- Card **height can vary** to fit the information and preserve legibility.
+- Match the **displayed width**, accounting for the SVG viewBox and scaling.
+- Follow the pedagogy and colour documents. Use colour to communicate meaningful distinctions, with neutral treatment where a concept colour does not clearly apply.
+- Keep useful artwork and meaningful elements independently editable. Do not compress a complex diagram until it becomes difficult to read merely to fit a frame.
+
+##### Design references
+
+- **Forester–Miller and Davis Seven-Step Ethical Decision Model:** a strong example of the desired educational design. Study its grouping, sequence and visual organisation.
+- **Existing ethics card:** generally effective, with some room for improvement.
+- **Bernard’s Discrimination Model:** an acceptable starting point that can be improved.
+- **Freud, Erikson and Piaget:** develop their shared stage-based layout into a stronger and more consistent teaching system.
+
+These examples are design references, not instructions to make every concept use the same internal layout.
+
+##### Review for completion
+
+Review each card for:
+
+- Accurate content and clear teaching purpose.
+- Artwork that helps explain the concept.
+- Legible text, spacing and visual hierarchy at its displayed size.
+- Consistency with the standard width, title, pedagogy and colour guidance.
+- A coherent relationship with other cards in the same visual family.
+- Editable SVG structure and correct placement in My Drawing Library v2.
+
+Record whether a card is unfinished, ready for review, or reviewed and approved. An empty frame is a placeholder, not a finished card.
+
+
+## Feedback card design decisions (context, not a task request)
+
+These are existing design decisions to preserve when the user later assigns Feedback work; **do not start creating or modifying cards on startup**.
+
+- **Canonical source, not duplicate outlines:** Each completed answer/concept card has one authoritative SVG and catalogue reference. An empty frame or generated option placeholder is not a completed card and must not be presented alongside authored artwork as if it were another finished version. Avoid retaining legacy, obsolete, or duplicated cards in the visible teaching catalogue after a verified replacement. Distinguish archival/unfinished source files from published cards.
+- **Always-wrong answers:** Use the established [stop-sign SVG template](docs/Feedback%20Templates/Stop%20Sign%20Template%20v1.svg) when the answer represents a practice that is categorically wrong, rather than forcing it into the normal rectangular Feedback layout. The stop sign is a red octagon with a white border; retain the title, omit the usual middle divider, and use the interior to communicate the prohibition. This is a semantic category, not a blanket treatment of every incorrect multiple-choice option.
+- **Concept-pair resolution (confirmed prior decisions):** The problem was not merely that concepts were related: some multiple-choice options contain the *same correct concepts in different orders or combinations*. For Purple Book **#707**, create one Independent Variable card and one Dependent Variable card, then present them side by side in the option's order: **IV → DV** versus **DV → IV**. Both underlying concept cards can be factually correct while only one ordering answers the question correctly. For **#619**, keep Validity and Reliability as distinct reusable concepts and display them together when an option refers to both, rather than fabricating different explanations for each permutation. For **#721**, use reusable Type I and Type II error concepts rather than treating every numeric/letter combination as a new concept. This arrangement can show two correct concept cards beside each other even for an incorrect option; **correctness of the option is judged at the question/relationship level, not by whether an individual concept card is true**. Use the same logic for other genuine pair cases (for example DSM/ICD), but verify each question rather than assuming all pairs follow identical rules.
+- **Combined answer options:** Multiple-choice options such as “A and B,” “B and C,” or “all of the above” describe combinations, not independent new concepts. Map the actual concepts and their relationships first; reuse canonical concept cards in the question-level composition rather than inventing duplicate artwork for the combination label.
+- **Question-specific versus reusable knowledge:** Feedback cards explain the answer or concept, while All Answers and the proposed People by Question view arrange existing cards around the question's teaching context. A question's four lettered options are not always the correct boundaries for reusable educational visuals. Do not let original answer order dictate card ontology when that would damage clarity.
+- **Established frame:** Ordinary Feedback cards use the established 163 × 204 frame proportions and consistent title/subtitle/footer conventions. The stop-sign category is an intentional exception. Existing completed artwork is preserved unless a specific replacement is authorised.
+- **Current limitation:** A large batch of generated blank Option A-D placeholders exists in `docs/Feedback/` and the blank catalogue. These are unfinished scaffolds, not teaching artwork. Their presence is not evidence that the corresponding question families have been completed; no claim is made here that all placeholders have been physically deleted.
+
+
+## 1D–1E. Coverage and continuation
+
+Use the canonical [1,100-question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json), existing People mappings and catalogue, Feedback/blank catalogues and Theory & Concepts drawings. The previous inspection reported 555 explicit People mappings, 246 identities, 230 People SVGs including templates, 491 authored Feedback records in the priority cohort, 3,920 placeholders outside it and 59 explicitly classified Theory & Concepts catalogue entries; these are baseline observations, not counts of completed artwork. Recount from source when needed. A ledger row represents question family and asset relationship, not an obligation to make a separate card per answer. Track mapping completeness independently of art approval. Retain original queue ordering and continue from the first unresolved item when resources permit.

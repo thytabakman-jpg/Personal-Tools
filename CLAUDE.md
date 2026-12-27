@@ -10,7 +10,7 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 
 - **My Drawing Library** (`docs/`): SVG teaching cards for the NCE exam, tied to the 1,100 Purple Book questions. This is the usual work area. [Live site](https://thytabakman-jpg.github.io/Personal-Tools/), published from `main`, folder `/docs`.
 - **Python tool system** (`Tools/`, `Core/`, `ICC/`, `Tests/`, `Maintenance/`, `Documentation/`): a separate system that the owner runs with ChatGPT and GitHub Actions. Leave it alone unless the task names it.
-- **Not here:** the Study Guide and Triangles app is in the private `ICC-System` repository, branch `study-guide-source-recovery`. The Ma Tovu Teleprompter is a separate live system. Nothing synchronises between them automatically.
+- **Not here:** the Study Guide and Triangles app is in the private `ICC-System` repository, branch `study-guide-source-recovery`. The Ma Tovu Teleprompter is a separate live system. Do not assume automatic synchronization between them; Job 2 defines the verified technical workflow.
 
 ## Hard rules
 
@@ -29,17 +29,19 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 |---|---|
 | Make, fill in or repair cards | The `make-cards` skill (`.claude/skills/make-cards/`) |
 | Edit or add any card | [docs/AGENTS.md](docs/AGENTS.md) (short), then the one SVG and its catalogue record |
-| People cards | [Job 1](CLAUDE%20Job%201.md): `1A. People`. Template: `docs/Drawings/People - Thinker Template v1.svg` |
-| Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1B. Feedback`; Context: `Feedback card design decisions` |
+| People cards | [Job 1](CLAUDE%20Job%201.md): `1A. People`; detailed queues in its linked extended context. Template: `docs/Drawings/People - Thinker Template v1.svg` |
+| Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1B. Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
 | Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1C. Theory & Concepts` |
-| Reusable SVG embedding, People by Question or All Answers | [Job 2](CLAUDE%20Job%202.md): `2A` for SVG reuse and `2B` for layouts (`2B-A` All Answers, `2B-B` People). `docs/README.md`: `Reusable All Answers components` |
-| Move artwork to the Study Guide | Context: `Job 3`. Needs `ICC-System` access |
-| Triangle transitions | Context: `Job 4`. Needs `ICC-System` access |
-| 3D Triangle tabs in the library | Context: `Job 5` |
+| SVG references, mapping, transfer, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (2A–2I); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
+| All Answers, Combined People, question/variation compositions | [Job 3](CLAUDE%20Job%203.md) (3A–3D); [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
+| Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
+| 3D Triangle tabs in the library | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
 | Site behaviour, tabs, filters | `docs/Library App v1.js`, by function name |
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
 | What a linked file or another repository is for | Context: search for its name |
+
+Open the assigned job's short plan first, then only the relevant section of its linked extended context. Historical job numbers are cross-referenced in shared context. No job is assigned by this guide.
 
 ## Find things without loading large files
 
@@ -83,4 +85,4 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 ## Upkeep
 
-Keep this file under about 8 KB, because every session pays for it. Put new detail in `CLAUDE Extended Context.md`, and add a line here only if every session needs it.
+Keep this file under about 8 KB, because every session pays for it. Put job-specific details and queues in each linked job extended-context file, shared details in `CLAUDE Extended Context.md`, and add a line here only if every session needs it.

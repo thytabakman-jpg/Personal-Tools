@@ -1,0 +1,22 @@
+# Job 5 extended context: Interactive Triangle objects
+
+[Job 5](CLAUDE%20Job%205.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+
+Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
+
+## Preserved interactive visual requirements
+
+**Goal:** Expand My Drawing Library with dedicated, discoverable tabs and appropriate previews/containers for the user's Triangle 3D visual objects, rather than forcing them into the static educational-card model. This is a **future design and implementation job**, not an instruction to add tabs when this file is read.
+
+- **Inventory and classify when assigned:** Identify each existing Triangle visual/object and its actual runtime source, data/state dependencies and supported interactions. Distinguish static SVG assets from dynamic Canvas, 3D, JavaScript or composite visualisations. Determine meaningful tab categories based on real objects rather than inventing duplicate source art.
+- **Design the library experience:** Provide tabs or grouped views that can list, locate, preview and inspect each Triangle visual, with clear identity, state, ownership and source references. Where feasible, offer an interactive preview with the same controls and transition behaviour as its authoritative renderer; where not feasible, label static thumbnails as previews rather than functioning 3D objects.
+- **Author once, reuse:** Prefer a shared renderer or source-linked representation over copying 3D implementations into the Drawing Library. If cross-repository runtime reuse is technically unsuitable, specify a versioned adapter or snapshot contract with explicit synchronisation limits. Avoid maintaining two diverging interactive Triangle systems.
+- **Keep systems distinct:** The Drawing Library is a catalogue/authoring interface, not automatically the production Triangle runtime. Preserve keyboard interactions, navigation state, geometry, per-object glow, colours and established transition behaviour when integrating interactive previews. Do not disturb existing Feedback, People or All Answers tabs.
+- **Verify:** Confirm each intended visual is discoverable in the correct tab, its preview accurately represents the source, interactive controls work where supported, and no obsolete duplicate implementations or stale references are introduced. Document any unsupported behaviours and check both mobile and desktop presentation where relevant.
+
+**Optional reference pointers:** [Drawing Library application](docs/Library%20App%20v1.js), [Drawing Library documentation](docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+
+
+## Inventory record
+
+For each visual, record stable identity, authoritative source location, renderer type, state/data dependencies, supported input, preview mode, catalogue/tab, colour and geometry constraints, source revision and verified compatibility. Determine which already exist and work before proposing new tabs. Keep static captures clearly distinguished from functional previews.

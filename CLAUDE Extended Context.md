@@ -10,10 +10,7 @@ grep -n '^#' "CLAUDE Extended Context.md"
 
 To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_EDITING' "CLAUDE Extended Context.md"`.
 
-**Origin:** everything below the line is the text of CLAUDE.md at commit `6b9c635` (2026-12-27), moved here unchanged. Where it says "this file", it means that earlier CLAUDE.md. Its rules still apply. Where it says "two jobs", read the Job 1 to Job 5 sections: Jobs 3 to 5 were added later.
-
-**Upkeep:** keep Job 1 details in [CLAUDE Job 1.md](CLAUDE%20Job%201.md); add other job descriptions, design decisions and history here, under the matching heading. Add a line to CLAUDE.md only if every session needs it.
-
+**Upkeep:** Keep this shared context as a reference map. Job-specific details belong in the five Job files and their linked extended contexts. Do not read them automatically.
 ---
 
 # Claude Code repository guide
@@ -93,62 +90,21 @@ This section is a **context map**, not an active task request, implementation pl
 - This root file contains the repository-wide guidance; [Drawing Library AGENTS.md](docs/AGENTS.md) contains the library-specific operating contract.
 - [Drawing Library Knowledge Web](Documentation/Knowledge%20Web.md) and [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) locate ownership and relationships.
 
-**Core distinction:** Job 1 creates canonical educational content. Job 2 composes that existing content into question-specific presentations. These are independent jobs; no task is assigned by this file.
+#### Five-job workstream map
 
-#### Job 1: Populate canonical educational cards
+**Core distinction:** Job 1 creates canonical educational content; Job 2 provides technical reference, transfer and synchronization; Job 3 composes teaching layouts; Job 4 improves Triangle navigation; Job 5 catalogues interactive Triangle objects. These are independent but related workstreams, not startup assignments.
 
-Full Job 1 details, including **1A. People**, **1B. Feedback**, and **1C. Theory & Concepts**, priority lists and artwork review/completion queues, are in [CLAUDE Job 1.md](CLAUDE%20Job%201.md). Open that file only for Job 1 work. This section is a pointer, not an instruction to execute the job.
+| Job | Workstream | Detailed context |
+|---|---|---|
+| [Job 1](CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
+| [Job 2](CLAUDE%20Job%202.md) | Technical infrastructure | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
+| [Job 3](CLAUDE%20Job%203.md) | Educational compositions | [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
+| [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
+| [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 
-#### Job 2: Compose canonical SVGs into question-specific presentations
+The priority is to finish Job 2A and investigate the remaining infrastructure, continue Job 3 teaching layouts and complete Job 1's priority 120; map all 1,100 and expand in bounded batches as resources permit. Jobs 1–3 may progress together. Jobs 4–5 remain separate. Only execute the task assigned by the owner.
 
-Full Job 2 details, including **2A. Reusable SVG embedding** and **2B. Layout design**, including **2B-A. All Answers** and **2B-B. People by Question**, are in [CLAUDE Job 2.md](CLAUDE%20Job%202.md). Open that file only for Job 2 work. This section is a pointer, not an instruction to execute the job.
-
-#### Job 3: Transfer approved Drawing Library artwork into the Study Guide and remove superseded material
-
-**Goal:** Make the Drawing Library the canonical authoring source for educational SVG artwork used by the Study Guide, with a reliable, traceable transfer process and a clean Study Guide that does not accumulate obsolete outlines, duplicate cards, stale catalogue entries or superseded SVG copies. This is a **future workstream description, not authorisation to execute it**. Do not inspect links, transfer assets, delete files, deploy or run workflows merely because this guide was opened.
-
-**3A. Identify and map approved assets.** Select the latest approved, quality-checked canonical SVG from the Drawing Library; exclude unfinished blank placeholders, obsolete revisions and unapproved artwork. Map its stable identity to the original Purple Book question, **exact original answer text** (not shuffled A/B/C/D display position), underlying concept(s), destination and source revision. Paired or combined-answer concepts can legitimately reuse the same accurate individual cards while the question-level composition conveys ordering, relationship and option correctness. Identify whether the target is an original-answer Feedback tile, an All Answers/Companion tab, or a separately owned static SVG resource; these have different editing routes.
-
-**3B. Transfer and maintain synchronisation.** Reuse exact SVG markup rather than redrawing it. Prefer the existing Study Guide native rich-answer and Companion editing routes, their revision checks and validated batch preparation where applicable; do not invent a second competing content store. Maintain a small mapping/status record of canonical asset, target, last transferred source revision, destination revision and verification state, so approved changes can be detected and propagated without blind overwrites. Treat automatic synchronisation as a design goal to evaluate, not an existing verified capability.
-
-**3E. Fast, deployment-free SVG updates through connected tools.** The intended user experience is to select an approved Drawing Library SVG and update its exact Study Guide destination with very little manual effort, ideally using the existing GitHub connection as the familiar entry point. **A GitHub commit alone does not update the live Study Guide**: use the existing revision-aware live content-editing API/connector for supported SVG and rich-answer changes, then reconcile the confirmed live state into authoritative Git-tracked source so a later deployment cannot restore an older copy. Where direct GitHub-triggered editing is technically supported, design a safe bridge that uses the same validated live editor and explicit target mapping, rather than relying on a routine website redeployment or creating a competing data store. Respect the current editing tool's revision checks, exact original answer text, source ownership and renderer restrictions. A change is complete only after live read-back, actual visible rendering and Git reconciliation are verified; never equate a successful GitHub write with live activation. Assess whether a one-click or batch transfer interface is feasible, but do not describe one as already implemented. Do not run GitHub Actions, deploy, or initiate updates without a specific user instruction and the applicable runner authorisation.
-
-**3C. Replace and remove old garbage, not stack copies.** Before writing, inventory the **effective live Study Guide content and the Git-tracked source** for the target, including legacy outlines, bundled fallback artwork, duplicate assets, catalogue/index references and historical overrides. After a replacement is verified, remove or retire superseded active entries, unused old SVG files and stale references so a reload, fallback, rebuild or redeploy cannot resurrect them. Do not merely hide duplicates or leave old garbage active underneath a newer layer. Delete only after a dependency/reference check confirms the material is no longer needed by another question, variation, view or application; preserve protected original questions, assessment data, valid shared resources and necessary provenance. Where a runtime fallback is required, make its precedence explicit and ensure it cannot overwrite newer revisioned content.
-
-**3D. Verify end to end and reconcile.** Check correct question-family and answer-text matching, original-versus-shuffled option behaviour, correct and incorrect Feedback rendering, SVG fidelity, educational content, and Companion layout where applicable. Confirm stored revision/read-back, actual visible rendering after reload, absence of obsolete material in the effective view, and reconciliation back into the authoritative Git source. Verify that the deployment/source path cannot reintroduce retired artwork. Record independently what is storage-verified, visually verified, source-reconciled and still pending; a successful write or Git commit alone does not prove the live study session is current.
-
-**Relevant reference routes (optional, not startup instructions):**
-- [Drawing Library Feedback SVGs](docs/Feedback/) and [authored catalogue](docs/Feedback%20Catalogue%20v1.js).
-- [Study Guide question/answer editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md), including rich-answer overrides and validated batch updates.
-- [Study Guide Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md).
-- [Study Guide static SVG resource editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md).
-- [Study Guide existing rich-answer source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/feedback-rich-answers.json).
-
-**Definition of done for an assigned transfer:** The approved artwork appears in the intended study-session location with correct mapping and rendering; obsolete replaced material is absent from both effective live content and authoritative deployable source, with no dangling references or reintroduction path; verification results are recorded. No blanket deletion or automatic work is authorised by this definition.
-
-#### Job 4: Audit and improve every Triangle transition
-
-**Goal:** Systematically verify the transition experience for every valid combination of Triangle states and navigation actions, then repair defects without destroying the intentional animation, visual character or interaction model. This is an **assigned-workstream description, not permission to start a scan, edit, deploy or test on entry**.
-
-- **Build the transition matrix when assigned:** Identify the actual state graph and all permitted state-to-state transitions, including navigation between levels, movement among Thoughts/Feelings/Behaviours, Is/Ought/Want, other nested axes or concepts, forward/back depth, rotation, wraparound and direct selection where implemented. Do not assume a simple Cartesian product if some transitions are intentionally disallowed. Include reversals, repeated commands, fast input, starting and ending states, and alternate keyboard shortcuts where applicable.
-- **Check function and feel separately:** Verify the correct destination, state consistency, key mapping, uninterrupted navigation, reversibility and infinite wrap where specified. Also inspect continuity, orientation, spatial movement, easing, timing, camera behaviour, object glow, labels and the distinctive animation quality the user values. A transition that merely reaches the correct state is not automatically acceptable.
-- **Preserve intentional effects:** Existing 3D movement, spatial staging and per-object glow are design features, not technical debt to flatten, simplify or remove. Avoid full-screen blur, background panels or replacing 3D transitions with abrupt static swaps unless the user explicitly requests such a change.
-- **Verify real rendering:** Test the actual Triangle renderer and its keyboard interactions rather than judging solely from static SVGs or code inspection. Record each tested transition, expected versus observed behaviour, visual issues and the exact source/release verified. Distinguish defects from intentional restrictions; do not claim complete coverage without enumerating and checking the full valid matrix.
-- **Source boundaries:** The combined Triangle/Study Guide application's active source is in the private ICC-System `study-guide-source-recovery` branch; the Drawing Library and teleprompter have separate editing and rendering contracts. Changes to one do not imply synchronisation to another.
-
-**Optional reference pointers:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md).
-
-#### Job 5: Add Drawing Library tabs for interactive 3D Triangle visuals
-
-**Goal:** Expand My Drawing Library with dedicated, discoverable tabs and appropriate previews/containers for the user's Triangle 3D visual objects, rather than forcing them into the static educational-card model. This is a **future design and implementation job**, not an instruction to add tabs when this file is read.
-
-- **Inventory and classify when assigned:** Identify each existing Triangle visual/object and its actual runtime source, data/state dependencies and supported interactions. Distinguish static SVG assets from dynamic Canvas, 3D, JavaScript or composite visualisations. Determine meaningful tab categories based on real objects rather than inventing duplicate source art.
-- **Design the library experience:** Provide tabs or grouped views that can list, locate, preview and inspect each Triangle visual, with clear identity, state, ownership and source references. Where feasible, offer an interactive preview with the same controls and transition behaviour as its authoritative renderer; where not feasible, label static thumbnails as previews rather than functioning 3D objects.
-- **Author once, reuse:** Prefer a shared renderer or source-linked representation over copying 3D implementations into the Drawing Library. If cross-repository runtime reuse is technically unsuitable, specify a versioned adapter or snapshot contract with explicit synchronisation limits. Avoid maintaining two diverging interactive Triangle systems.
-- **Keep systems distinct:** The Drawing Library is a catalogue/authoring interface, not automatically the production Triangle runtime. Preserve keyboard interactions, navigation state, geometry, per-object glow, colours and established transition behaviour when integrating interactive previews. Do not disturb existing Feedback, People or All Answers tabs.
-- **Verify:** Confirm each intended visual is discoverable in the correct tab, its preview accurately represents the source, interactive controls work where supported, and no obsolete duplicate implementations or stale references are introduced. Document any unsupported behaviours and check both mobile and desktop presentation where relevant.
-
-**Optional reference pointers:** [Drawing Library application](docs/Library%20App%20v1.js), [Drawing Library documentation](docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+Historical numbering: former Job 2A remains 2A; former 2B-A/2B-B are now 3A/3B; former 3A is 2B–2C, 3B is 2E–2F, 3E is 2G, 3C is 2H, 3D is 2I. Former Job 4 and 5 remain unchanged. See job-specific extended context for preserved decisions and evidence.
 
 #### Shared visual design authority
 
@@ -165,17 +121,9 @@ The first six Study Guide questions are particularly important polished teaching
 
 This document supplies vocabulary and file locations only. **No work is requested by reading it.** Do not scan the 1,100-question JSON, enumerate thousands of SVGs, audit the repositories, plan every workstream, or modify files just to onboard. Wait for the user's specific task, then open the smallest relevant set of linked sources. Do not consume GitHub Actions runner minutes without explicit, task-specific permission.
 
-#### Feedback card design decisions (context, not a task request)
+#### Feedback card design decisions
 
-These are existing design decisions to preserve when the user later assigns Feedback work; **do not start creating or modifying cards on startup**.
-
-- **Canonical source, not duplicate outlines:** Each completed answer/concept card has one authoritative SVG and catalogue reference. An empty frame or generated option placeholder is not a completed card and must not be presented alongside authored artwork as if it were another finished version. Avoid retaining legacy, obsolete, or duplicated cards in the visible teaching catalogue after a verified replacement. Distinguish archival/unfinished source files from published cards.
-- **Always-wrong answers:** Use the established [stop-sign SVG template](docs/Feedback%20Templates/Stop%20Sign%20Template%20v1.svg) when the answer represents a practice that is categorically wrong, rather than forcing it into the normal rectangular Feedback layout. The stop sign is a red octagon with a white border; retain the title, omit the usual middle divider, and use the interior to communicate the prohibition. This is a semantic category, not a blanket treatment of every incorrect multiple-choice option.
-- **Concept-pair resolution (confirmed prior decisions):** The problem was not merely that concepts were related: some multiple-choice options contain the *same correct concepts in different orders or combinations*. For Purple Book **#707**, create one Independent Variable card and one Dependent Variable card, then present them side by side in the option's order: **IV → DV** versus **DV → IV**. Both underlying concept cards can be factually correct while only one ordering answers the question correctly. For **#619**, keep Validity and Reliability as distinct reusable concepts and display them together when an option refers to both, rather than fabricating different explanations for each permutation. For **#721**, use reusable Type I and Type II error concepts rather than treating every numeric/letter combination as a new concept. This arrangement can show two correct concept cards beside each other even for an incorrect option; **correctness of the option is judged at the question/relationship level, not by whether an individual concept card is true**. Use the same logic for other genuine pair cases (for example DSM/ICD), but verify each question rather than assuming all pairs follow identical rules.
-- **Combined answer options:** Multiple-choice options such as “A and B,” “B and C,” or “all of the above” describe combinations, not independent new concepts. Map the actual concepts and their relationships first; reuse canonical concept cards in the question-level composition rather than inventing duplicate artwork for the combination label.
-- **Question-specific versus reusable knowledge:** Feedback cards explain the answer or concept, while All Answers and the proposed People by Question view arrange existing cards around the question's teaching context. A question's four lettered options are not always the correct boundaries for reusable educational visuals. Do not let original answer order dictate card ontology when that would damage clarity.
-- **Established frame:** Ordinary Feedback cards use the established 163 × 204 frame proportions and consistent title/subtitle/footer conventions. The stop-sign category is an intentional exception. Existing completed artwork is preserved unless a specific replacement is authorised.
-- **Current limitation:** A large batch of generated blank Option A-D placeholders exists in `docs/Feedback/` and the blank catalogue. These are unfinished scaffolds, not teaching artwork. Their presence is not evidence that the corresponding question families have been completed; no claim is made here that all placeholders have been physically deleted.
+Preserved in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) under Feedback card design decisions.
 
 ## Annotated reference directory: one entry per unique destination
 
@@ -296,7 +244,7 @@ The following are the 12 repositories visible in the connected GitHub account at
 
 ### [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools)
 
-This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1, creating and enriching canonical cards, and the Drawing Library side of Job 2, composing those cards into question-level views. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
+This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1 (canonical cards), the Drawing Library side of Job 2 (technical infrastructure), Job 3 (compositions), and the library side of Job 5. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
 
 ### [ICC-System](https://github.com/thytabakman-jpg/ICC-System)
 
