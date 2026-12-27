@@ -1,0 +1,81 @@
+# Job 2: Compose reusable educational visuals
+
+This document describes the intended work. It is not an instruction to start implementation, create a tab, modify cards, deploy, or run workflows. Apply repository guidance in [CLAUDE.md](CLAUDE.md) and [Drawing Library guidance](docs/AGENTS.md) when a specific task is assigned.
+
+## Foundation
+
+**Identity:** A Drawing Library composition workstream for creating question-specific presentations from canonical educational SVGs.
+
+**Mission:** Help learners see relationships among answers, concepts and people by arranging existing educational visuals into clear, reusable teaching presentations.
+
+**Vision:** A flexible Study Guide where a concept or person can be taught in multiple question contexts and variations without independently redrawing the same source artwork. The wider learning outcome depends on content quality and the Study Guide's actual capabilities.
+
+**Goal:** Establish and verify a practical way to reuse canonical visuals, and design question-specific People and All Answers layouts that communicate the relevant relationships. Work begins with the first 120 selected question families in the working order in [CLAUDE Job 1.md](CLAUDE%20Job%201.md); exact expansion, sequencing and completion targets remain open.
+
+**For the learner:** Make it easier to recognise individual ideas, understand how they relate, and apply those distinctions in a question or variation. Treat demonstrated learning as an outcome to evaluate, not something a completed SVG proves.
+
+## Success evidence
+
+- A tested reuse method places source visuals correctly in each relevant environment. Record whether source changes propagate automatically, through a build, or through an explicit update; verify the actual result rather than assume synchronisation.
+- People-by-question layouts use relevant canonical person cards and make meaningful connections or comparisons clear.
+- All Answers layouts show the relevant concepts and relationships, using appropriate Feedback and Theory & Concepts visuals without requiring one card per answer.
+- Representative original questions and variations render correctly; explain how different combinations of reusable pieces are selected. Do not claim automatic variation selection unless demonstrated.
+- A reviewer can distinguish visually reviewed work, technical checks, outstanding gaps and proposed features. Finished source files alone do not prove the Study Guide or live site has updated.
+
+## Boundaries and dependencies
+
+Job 1 creates, completes and repairs canonical People, Feedback and Theory & Concepts cards. Job 2 reuses and composes them; a missing, incomplete or unsuitable source is a Job 1 gap, not permission to silently recreate it. Job 3 covers separately authorised transfer and reconciliation into the Study Guide.
+
+Preserve accurate educational meaning, editable source artwork, card ownership and existing functional layouts. Use the [Study Guide Card Colour System v1.1](Study%20Guide%20Card%20Colour%20System%20v1.1.md), the Triangle palette it references, and the pedagogy guidance linked in [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). Treat proposed colour choices as proposals where that document leaves them open. Do not use colour alone to communicate meaning.
+
+## 2A. Verify reusable SVG embedding
+
+**Outcome:** Establish how canonical People, Feedback and Theory & Concepts SVGs can be assembled as reusable components in question-specific presentations.
+
+1. Find the earlier Claude-created example reportedly containing “Change SVG 1”; its path and behaviour remain unverified. Examine it before rebuilding a demonstration.
+2. Test the relevant embedding or composition approach in the actual Drawing Library and, when separately authorised and accessible, the Study Guide. Check sizing, rendering, clipping, colour, editable structure and accessibility.
+3. Change a representative source and verify what appears in the composition. Record whether the relationship is live, build-time or manually updated; record limitations and fallback behaviour.
+4. Keep source identities and revision relationships traceable. Test more than one reused component and avoid assuming that an approach valid in one renderer works in another.
+
+This technical capability supports both 2B and 2C. A successful experiment is not evidence that all layouts or destinations are already converted.
+
+## 2B. Design People by Question layouts
+
+**Outcome:** Create question-specific teaching layouts that assemble relevant canonical People cards and communicate useful relationships, contrasts or context.
+
+- Select people based on the question and its teaching context; use source evidence and flag uncertain links.
+- Reuse canonical individual People visuals. Arrange them around the relationship being taught, without duplicating source artwork or displaying the entire People library for every question.
+- Choose layouts to suit the people and relationship involved. Add context as a movable, reusable piece where useful.
+- People by Question is a proposed Drawing Library view; do not describe it as implemented without verification.
+- Demonstrate the design on representative questions and record where a People card is missing or unfinished.
+
+## 2C. Design All Answers layouts
+
+**Outcome:** Create question-specific visual teaching presentations that group relevant concepts in a useful and flexible way.
+
+- Choose Feedback cards when they clearly teach an individual concept; choose Theory & Concepts visuals when an integrated comparison, relationship, process or matrix teaches it better. Combine them when each contributes. Do not force every answer into its own card.
+- Feedback continues to explain an individual answer when selected, even when its visual is not displayed in All Answers. Match answer identities to original answer text rather than shuffled positions.
+- Organise pieces around the concepts being taught. Keep related context with its concept as a movable or reusable piece; do not attach a fixed generic Key Context or Deciding Distinction section to every layout.
+- Allow different questions and variations to use different combinations of concepts. Verify actual behaviour rather than implying this is already automatic.
+- Preserve useful existing layouts, and improve the teaching design rather than mechanically fitting all subjects into one template.
+
+### Examples
+
+**Kinds of Information, Purple Book 679:** Explore grouping the relevant Feedback pieces under measurement, validity and sampling. Remove the separate Deciding Distinction block in this proposed layout and present Social Loafing as a separate conceptual piece. A Social Loafing Feedback card exists; check whether a suitable Theory & Concepts source exists before creating one.
+
+**Parenting Styles, Purple Book 1051:** Explore a composition with a parenting styles matrix and a discipline methods visual sourced from appropriate Theory & Concepts artwork. Individual Feedback cards remain available when an answer is selected; they do not all need to appear in All Answers. Review existing source boundaries before selecting or splitting artwork.
+
+## Reference points
+
+- [Kinds of Information All Answers](docs/Drawings/all-answers-q4-kinds-of-information.svg)
+- [Parenting Styles All Answers](docs/Drawings/all-answers-q5-parenting-styles.svg)
+- [Parenting styles resource](docs/Drawings/parenting-styles-matrix-knowledge.svg)
+- [Theory & Concepts drawings](docs/Drawings/)
+- [Feedback assets](docs/Feedback/)
+- [People catalogue](docs/People%20Catalogue%20v1.js)
+- [Library application](docs/Library%20App%20v1.js)
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)
+
+## Open decisions
+
+The precise initial batch, composition format, whether updates can propagate across both renderers, the People-by-question interface, and any automated variation selection remain to be decided and tested. Do not equate this design document with a completed implementation.
