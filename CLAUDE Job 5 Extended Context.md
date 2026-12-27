@@ -20,3 +20,7 @@ Read only the sections needed for an assigned task. Historical findings are not 
 ## Inventory record
 
 For each visual, record stable identity, authoritative source location, renderer type, state/data dependencies, supported input, preview mode, catalogue/tab, colour and geometry constraints, source revision and verified compatibility. Determine which already exist and work before proposing new tabs. Keep static captures clearly distinguished from functional previews.
+
+## Execution checklist and evidence
+
+Inventory each current Drawing Library Triangle-related tab and its actual content before designing new controls. For every item, record source location, object type (static SVG, JavaScript, Canvas, 3D or composite), renderer ownership, inputs, dependencies, preview capability, publication status and verified behaviour. An image of a Triangle is not equivalent to an interactive Triangle. Prefer reuse or a thin adapter to the existing ICC-System runtime rather than copying its engine into the public library. Keep the user-facing catalogue organised by meaningful object identity, not duplicate exported variants. Verify a real preview, navigation controls, source revisions and mobile/desktop constraints before marking an object supported.
