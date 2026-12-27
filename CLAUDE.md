@@ -25,8 +25,8 @@ Short guide, loaded in every session. The full background is in [CLAUDE Extended
 |---|---|
 | Make, fill in or repair cards | The `make-cards` skill (`.claude/skills/make-cards/`) |
 | Edit or add any card | [docs/AGENTS.md](docs/AGENTS.md) (short), then the one SVG and its catalogue record |
-| People cards | Context: `1A. People`. Template: `docs/Drawings/People - Thinker Template v1.svg` |
-| Feedback cards, new or repair | Context: `1B. Feedback` and `Feedback card design decisions` |
+| People cards | [Job 1](CLAUDE%20Job%201.md): `1A. People`. Template: `docs/Drawings/People - Thinker Template v1.svg` |
+| Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1B. Feedback`; Context: `Feedback card design decisions` |
 | All Answers | Context: `2A. Feedback / Theory`. `docs/README.md`: `Reusable All Answers components` |
 | People by Question (proposed, not built) | Context: `2B. People` |
 | Move artwork to the Study Guide | Context: `Job 3`. Needs `ICC-System` access |
