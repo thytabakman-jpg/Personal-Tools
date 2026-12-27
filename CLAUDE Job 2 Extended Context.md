@@ -48,6 +48,13 @@ This technical capability supports the All Answers and People layouts in Job 3. 
 
 Resolve rename/deletion dependencies, repeated slots, ID collisions, nested references (currently unsupported), accessibility, colour/fidelity, viewBox and clipping before promising generality. Test local browser source edits separately from published revisions. A downloadable flattened SVG can be a valid transport but is not a live dependency; record it as materialised and regenerate deterministically on approved source changes.
 
+## Outstanding contracts to implement and document (2B, 2D–2F, 2H, 2J)
+
+- **2B canonical identity and dependencies:** Define an immutable logical asset ID independent of filename, canonical path and catalogue record; source revision/hash, rename aliases, deletion/tombstone policy, reverse dependency lookup, duplicate references and safe migration checks. Existing path-based references are not proof this contract exists. Confirm all consumers before retirement.
+- **2D–2F live reference versus snapshot:** A Library `data-source` slot resolves at Library page load. Download/Copy SVG materialises an assembled snapshot; a Study Guide upload of that markup has no automatic live link. Investigate destination renderer support for direct references; otherwise specify deterministic re-materialisation, revision-aware transfer, source-to-target ledger, verification and reconciliation after each approved source change. Never describe automatic cross-site synchronization as implemented without a tested bridge.
+- **2H legacy component documentation:** The six standalone All Answers files contain reusable internal `<g>` groups, but copying groups is not a live dependency. Keep the older README instructions clearly marked as standalone/historical, distinguish them from source slots, and retire stale guidance only after confirming the current SVGs and consumers. Do not discard useful art solely because it predates slots.
+- **2J documentation reconciliation:** Once implementation and source inventories are verified, update Job 2, its extended context, `docs/README.md`, `docs/AGENTS.md`, cross-job navigation and the Study Guide Knowledge Web as appropriate. The Study Guide Knowledge Web currently labels its navigation inventory as verified on 2026-12-24 against a particular commit; re-inventory the current authoritative branch, record revision/date and repair stale links or descriptions. Do not silently convert historical test evidence into a current claim. The Study Guide is privately owned: make its documentation edits only through an authorised route in its repository.
+
 ## Workflow design under evaluation
 
 1. Select approved source and canonical revision; resolve affected compositions and targets.
