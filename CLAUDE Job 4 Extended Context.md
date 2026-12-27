@@ -20,3 +20,7 @@ Read only the sections needed for an assigned task. Historical findings are not 
 ## Audit record
 
 Track origin, action, target, reverse action, expected/observed state, repeat/rapid input behaviour, visual continuity, renderer version, test result and repair status. Separate functional failures from aesthetic concerns and intentional restrictions. Verify known arrow and alternate keyboard behaviour against current authoritative source; do not treat a previous fix as proof of current live behaviour.
+
+## Execution checklist and evidence
+
+Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Document exact source revision and deployment identity; do not infer live publication from a commit.
