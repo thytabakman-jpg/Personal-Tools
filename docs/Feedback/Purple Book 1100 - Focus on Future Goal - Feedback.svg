@@ -1,10 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1100" data-answer-index="3">
-  <title id="title">Focus on Future Goal</title>
-  <desc id="desc">Purple Book 1100, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1100-d-title q1100-d-desc" data-purple-book-question="1100" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q1100-d-title">Focus on Future Goal</title>
+  <desc id="q1100-d-desc">On a timeline, the client studies now, a degree comes next and a career goal stands in the future. A dashed arrow runs from the goal back to the client, because the goal guides what she does today.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1100-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Focus on Future Goal</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The teleological approach</text>
+        <g id="q1100-d-timeline">
+          <path d="M17 143 H159 M154 139 L159 143 L154 147" fill="none" stroke="#7892b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="143" r="3.5" fill="#24374d" stroke="#7892b0" stroke-width="1.2"/>
+          <text x="26" y="160" font-size="9" fill="#b4c6da">Past</text>
+          <circle cx="62" cy="143" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="62" y="160" font-size="9" font-weight="bold" fill="#cce5ff">Now</text>
+          <circle cx="137" cy="143" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="137" y="160" font-size="9" font-weight="bold" fill="#c3f4e2">Future</text>
+        </g>
+        <g id="q1100-d-client-studies">
+          <g transform="translate(62 103) scale(1.6)" fill="#294764" stroke="#83b7e8" stroke-width="0.75" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M62 127 Q55 122 48 124 V134 Q55 132 62 137 Q69 132 76 134 V124 Q69 122 62 127 Z M62 127 V137" fill="#294764" stroke="#cce5ff" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="36" y="116" font-size="8.5" fill="#cce5ff">Study</text>
+        </g>
+        <g id="q1100-d-degree">
+          <path d="M100 105 L114 111 L100 117 L86 111 Z M92 114 V121 Q100 126 108 121 V114 M114 111 V121" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="100" y="135" font-size="8.5" fill="#cce5ff">Degree</text>
+        </g>
+        <g id="q1100-d-career-goal">
+          <circle cx="137" cy="97" r="17" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="137" cy="97" r="10.2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="137" cy="97" r="3.74" fill="#c3f4e2"/>
+          <path d="M137 114 V138" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="120" y="120" width="34" height="12" fill="#1b3049"/><text x="137" y="129" font-size="8.5" fill="#c3f4e2">Career</text>
+        </g>
+        <g id="q1100-d-goal-guides-now">
+          <path d="M124 80 Q92 52 66 91" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3.5"/><path d="M66.5 84 L66 91 L72.5 88.5" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="60" font-size="9" fill="#c3f4e2">Goal guides today</text>
+        </g>
+        <g id="q1100-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Teleology: a future aim helps</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">to explain behaviour now</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Focus on Future Goal</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Focus on a future career</tspan><tspan x="90" dy="10.5">goal</tspan></text>
 </svg>

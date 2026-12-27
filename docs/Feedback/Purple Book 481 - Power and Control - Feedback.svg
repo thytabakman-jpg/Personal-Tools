@@ -1,10 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="481" data-answer-index="1">
-  <title id="title">Power and Control</title>
-  <desc id="desc">Purple Book 481, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q481-b-title q481-b-desc" data-purple-book-question="481" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q481-b-title">Power and Control</title>
+  <desc id="q481-b-desc">Two pairs of members pull a rope in opposite directions, and each side wants its own way. The leader sits in between. A timeline marks a point after the early part of the group, before the final part.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q481-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Power and Control</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Who has influence here?</text>
+        <g id="q481-b-tug-of-war">
+          <path d="M25 107 H151" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 100 V114" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 101 L68 107 L74 113 M102 101 L108 107 L102 113" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q481-b-members-pulling">
+          <circle cx="27" cy="98" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M19.35 110.75 Q20.2 103.95 27 103.95 Q33.8 103.95 34.65 110.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="45" cy="98" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M37.35 110.75 Q38.2 103.95 45 103.95 Q51.8 103.95 52.65 110.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="131" cy="98" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M123.35 110.75 Q124.2 103.95 131 103.95 Q137.8 103.95 138.65 110.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149" cy="98" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M141.35 110.75 Q142.2 103.95 149 103.95 Q155.8 103.95 156.65 110.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M20 71 H52 Q56 71 56 75 V82 Q56 86 52 86 H48 L45 91 L42 86 H20 Q16 86 16 82 V75 Q16 71 20 71 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="36" y="81.5" font-size="8.5" fill="#dfc3f5">My way</text>
+          <path d="M124 71 H156 Q160 71 160 75 V82 Q160 86 156 86 H134 L131 91 L128 86 H124 Q120 86 120 82 V75 Q120 71 124 71 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="140" y="81.5" font-size="8.5" fill="#dfc3f5">My way</text>
+        </g>
+        <g id="q481-b-contested-question">
+          <text x="88" y="71" font-size="9" font-weight="bold" fill="#ffe3b0">Who</text>
+          <text x="88" y="82" font-size="9" font-weight="bold" fill="#ffe3b0">decides?</text>
+        </g>
+        <g id="q481-b-leader">
+          <circle cx="88" cy="122" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M80.35 134.75 Q81.2 127.95 88 127.95 Q94.8 127.95 95.65 134.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="112" y="134" font-size="8.5" fill="#cce5ff">Leader</text>
+        </g>
+        <g id="q481-b-group-timeline">
+          <path d="M36 151 H140" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="70.67" cy="151" r="5" fill="#c49be6" stroke="#ffffff" stroke-width="1.2"/>
+          <circle cx="105.33" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="140" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="165" font-size="8.5" fill="#cce5ff">Early</text>
+          <text x="140" y="165" font-size="8.5" fill="#cce5ff">Final</text>
+        </g>
+        <g id="q481-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A struggle to work through</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">before closeness and endings</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Power and Control</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Address authority and</tspan><tspan x="90" dy="10.5">control</tspan></text>
 </svg>

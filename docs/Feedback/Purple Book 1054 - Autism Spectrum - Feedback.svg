@@ -1,10 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1054" data-answer-index="2">
-  <title id="title">Autism Spectrum</title>
-  <desc id="desc">Purple Book 1054, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1054-c-title q1054-c-desc" data-purple-book-question="1054" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q1054-c-title">Autism Spectrum</title>
+  <desc id="q1054-c-desc">Two autistic people, a green circle and a purple diamond, each have markers at different places on three tracks: social communication, routines and interests, and sensory differences. Their profiles differ. A label says that IS PATH WARM? is about suicide risk.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1054-c-art" text-anchor="middle" font-size="10">
+      <text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Autism Spectrum</text>
+      <text x="88" y="37" font-size="10" fill="#83b7e8">More than mild to severe</text>
+      <g id="q1054-c-person-one">
+        <circle cx="51" cy="48" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M42.9 61.5 Q43.7 54.3 51 54.3 Q58.3 54.3 59.1 61.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="68" cy="55" r="4.200" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+      </g>
+      <g id="q1054-c-person-two">
+        <circle cx="108" cy="48" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M99.9 61.5 Q100.7 54.3 108 54.3 Q115.3 54.3 116.1 61.5 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="121.500" y="51.500" width="7" height="7" transform="rotate(45 125 55)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+      </g>
+      <g id="q1054-c-social">
+        <text x="88" y="75" font-size="8.5" fill="#cce5ff">Social communication</text>
+        <path d="M26 82.5 H150" stroke="#83b7e8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="46" cy="82.5" r="4.200" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+        <rect x="116.5" y="79" width="7" height="7" transform="rotate(45 120 82.5)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+      </g>
+      <g id="q1054-c-routines">
+        <text x="88" y="98" font-size="8.5" fill="#cce5ff">Routines and interests</text>
+        <path d="M26 105.5 H150" stroke="#83b7e8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="132" cy="105.5" r="4.200" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+        <rect x="66.5" y="102" width="7" height="7" transform="rotate(45 70 105.5)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+      </g>
+      <g id="q1054-c-sensory">
+        <text x="88" y="121" font-size="8.5" fill="#cce5ff">Sensory differences</text>
+        <path d="M26 128.5 H150" stroke="#83b7e8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="92" cy="128.5" r="4.200" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+        <rect x="36.5" y="125" width="7" height="7" transform="rotate(45 40 128.5)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+      </g>
+      <g id="q1054-c-mnemonic-use">
+        <rect x="18" y="141" width="140" height="16" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="88" y="152" font-size="8" fill="#ffe3b0">IS PATH WARM? is for suicide risk</text>
+      </g>
+      <g id="q1054-c-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">A neurodevelopmental profile,</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">different in each person</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Autism Spectrum</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">A neurodevelopmental</tspan><tspan x="90" dy="10.5">condition</tspan></text>
 </svg>

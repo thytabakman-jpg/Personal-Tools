@@ -1,10 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1029" data-answer-index="0">
-  <title id="title">Invalid Diagnosis Claim</title>
-  <desc id="desc">Purple Book 1029, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1029-a-title q1029-a-desc" data-purple-book-question="1029" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1029-a-title">Invalid Diagnosis Claim</title>
+  <desc id="q1029-a-desc">Two manuals side by side. In DSM-IV, a dashed plate for binge-eating disorder sits in the section for further study. An arrow leads to DSM-5, where a solid plate sits in the eating disorders chapter beside anorexia and bulimia.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1029-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Invalid Diagnosis</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Claim</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">BED has its own entry</text>
+        <g id="q1029-a-dsm-iv-further-study">
+          <rect x="15" y="60" width="58" height="104" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <path d="M21 60 V164" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="47" y="74" font-size="9" fill="#cce5ff" font-weight="bold">DSM-IV</text>
+          <circle cx="47" cy="101" r="17" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <text x="47" y="104" font-size="9" fill="#ffe3b0" font-weight="bold">BED</text>
+          <text x="47" y="134" font-size="8.5" fill="#cce5ff">Listed for</text>
+          <text x="47" y="145" font-size="8.5" fill="#cce5ff">further</text>
+          <text x="47" y="156" font-size="8.5" fill="#cce5ff">study</text>
+        </g>
+        <g id="q1029-a-change">
+          <path d="M76 111 H88 M84 107 L88.5 111 L84 115" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q1029-a-dsm-5-diagnosis">
+          <rect x="92" y="60" width="69" height="104" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <path d="M98 60 V164" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="129.5" y="74" font-size="9" fill="#cce5ff" font-weight="bold">DSM-5</text>
+          <circle cx="129.5" cy="99" r="17" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/>
+          <circle cx="129.5" cy="99" r="11.6" fill="none" stroke="#e3b264" stroke-opacity=".6"/>
+          <text x="129.5" y="102" font-size="9" fill="#ffe3b0" font-weight="bold">BED</text>
+          <text x="129.5" y="127" font-size="8" fill="#ffe3b0" font-weight="bold">Full diagnosis</text>
+          <path d="M104 133 H155" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="129.5" y="145" font-size="8" fill="#cce5ff">with anorexia</text>
+          <text x="129.5" y="156" font-size="8" fill="#cce5ff">and bulimia</text>
+        </g>
+        <g id="q1029-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">DSM-5 lists binge-eating</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">disorder as a diagnosis</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Invalid Diagnosis Claim</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Claims BED is not a</tspan><tspan x="90" dy="10.5">diagnosis</tspan></text>
 </svg>

@@ -1,10 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="499" data-answer-index="2">
-  <title id="title">Speak Softly</title>
-  <desc id="desc">Purple Book 499, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q499-c-title q499-c-desc" data-purple-book-question="499" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q499-c-title">Speak Softly</title>
+  <desc id="q499-c-desc">The leader says shh to a group of children. A dashed bubble shows what is held back: play, worries and joy. Below, a volume control is fixed at a low level.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q499-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Speak Softly</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Quiet at all times</text>
+        <g id="q499-c-children-group">
+          <circle cx="47" cy="103" r="34" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+          <circle cx="47" cy="77" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M39.35 89.75 Q40.2 82.95 47 82.95 Q53.8 82.95 54.65 89.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="47" y="99" font-size="8" fill="#cce5ff">Leader</text>
+          <circle cx="30" cy="107" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.26 116.56 Q24.9 111.46 30 111.46 Q35.1 111.46 35.74 116.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="47" cy="110" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M41.26 119.56 Q41.9 114.46 47 114.46 Q52.1 114.46 52.74 119.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="64" cy="107" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M58.26 116.56 Q58.9 111.46 64 111.46 Q69.1 111.46 69.74 116.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="47" y="130" font-size="8" fill="#dfc3f5">Children</text>
+        </g>
+        <g id="q499-c-quiet-reminder">
+          <path d="M71 61 H97 Q101 61 101 65 V73 Q101 77 97 77 H71 Q67 77 67 74 L58 78 L67 69 V65 Q67 61 71 61 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="84" y="72" font-size="9" font-weight="bold" fill="#ffe3b0">Shh!</text>
+        </g>
+        <g id="q499-c-held-back-expression">
+          <path d="M112 82 H154 Q161 82 161 89 V128 Q161 135 154 135 H112 Q105 135 105 128 V120 L85 114 L105 111 V89 Q105 82 112 82 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="133" y="95" font-size="9" font-weight="bold" fill="#dfc3f5">Held back</text>
+          <text x="133" y="107" font-size="8.5" fill="#dfc3f5">Play</text>
+          <text x="133" y="118" font-size="8.5" fill="#dfc3f5">Worries</text>
+          <text x="133" y="129" font-size="8.5" fill="#dfc3f5">Joy</text>
+        </g>
+        <g id="q499-c-fixed-low-volume">
+          <path d="M20 150.5 H24 L29 146.5 V159.5 L24 155.5 H20 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M38 153 H94" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="153" r="5" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/>
+          <text x="130" y="156" font-size="8.5" fill="#ffe3b0">Always low</text>
+        </g>
+        <g id="q499-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Young children need room</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">for play and expression</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Speak Softly</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Ask children to remain</tspan><tspan x="90" dy="10.5">quiet</tspan></text>
 </svg>

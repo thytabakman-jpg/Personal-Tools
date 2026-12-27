@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="434" data-answer-index="3">
-  <title id="title">Describing Closed Posture</title>
-  <desc id="desc">Purple Book 434, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q434-d-title q434-d-desc" data-purple-book-question="434" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q434-d-title">Describing Closed Posture</title>
+  <desc id="q434-d-desc">A member sits with open arms. When a sensitive topic comes up, the same member crosses the arms. Below, the group leader describes this change to the member. The Process label is highlighted.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q434-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Describing Closed</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Posture</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Process: here and now</text>
+        <g id="q434-d-open-posture">
+          <circle cx="46" cy="67" r="7.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M33 111 V89 Q33 78 46 78 Q59 78 59 89 V111 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M33 87 L25 99 L21 111" fill="none" stroke="#c49be6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M33 87 L25 99 L21 111" fill="none" stroke="#7a5c99" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M59 87 L67 99 L71 111" fill="none" stroke="#c49be6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M59 87 L67 99 L71 111" fill="none" stroke="#7a5c99" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-d-topic-comes-up">
+          <text x="87" y="77" font-size="8.5" fill="#ffe3b0">Topic</text>
+          <path d="M79 84 H96 M92 80 L96.5 84 L92 88" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-d-crossed-arms">
+          <circle cx="130" cy="67" r="7.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M117 111 V89 Q117 78 130 78 Q143 78 143 89 V111 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M143 86 L147 100 L122 93" fill="none" stroke="#c49be6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M143 86 L147 100 L122 93" fill="none" stroke="#7a5c99" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M117 86 L113 100 L138 93" fill="none" stroke="#c49be6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M117 86 L113 100 L138 93" fill="none" stroke="#7a5c99" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-d-leader-describes">
+          <g transform="translate(28 124) scale(0.95)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-11 18 Q-10 8.5 0 8.5 Q10 8.5 11 18 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M50 119 H156 Q160 119 160 123 V137 Q160 141 156 141 H50 Q46 141 46 137 V134 L40 131 L46 128 V123 Q46 119 50 119 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="103" y="133" font-size="8.5" fill="#cce5ff">I notice your arms cross</text>
+        </g>
+        <g id="q434-d-focus-strip">
+          <rect x="17.0" y="148" width="70.0" height="16" rx="8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+          <text x="52.0" y="159" font-size="8" font-weight="bold" fill="#dfc3f5">Process</text>
+          <rect x="90.0" y="148" width="70.0" height="16" rx="8" fill="none" stroke="#5b7590" stroke-width="1"/>
+          <text x="125.0" y="159" font-size="8" fill="#a3b8cd">Product</text>
+        </g>
+        <g id="q434-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Tells the member what</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">their body is showing</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Describing Closed</tspan><tspan x="90" dy="12">Posture</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Describes a bodily</tspan><tspan x="90" dy="10.5">response</tspan></text>
 </svg>

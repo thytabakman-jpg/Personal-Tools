@@ -1,10 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="557" data-answer-index="2">
-  <title id="title">Alternatives and Outcomes</title>
-  <desc id="desc">Purple Book 557, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q557-c-title q557-c-desc" data-purple-book-question="557" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q557-c-title">Alternatives and Outcomes</title>
+  <desc id="q557-c-desc">One choice branches into two options. Each option branches into possible outcomes. Bars show how probable each outcome is: likely and unlikely for the first option, an even chance for the second. The Predictive label is highlighted among the three systems.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q557-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Alternatives and</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Outcomes</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">What could happen?</text>
+        <g id="q557-c-branches">
+          <path d="M38 101 L52 79 M38 101 L52 123 M96 79 L105 70 M96 79 L105 88 M96 123 L105 114 M96 123 L105 132" fill="none" stroke="#7892b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q557-c-choice">
+          <circle cx="29" cy="101" r="11" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="29" y="105" font-size="12" font-weight="bold" fill="#cce5ff">?</text>
+        </g>
+        <g id="q557-c-alternatives">
+          <rect x="52" y="69" width="44" height="20" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="74" y="82" font-size="8.5" fill="#cce5ff">Option 1</text>
+          <rect x="52" y="113" width="44" height="20" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="74" y="126" font-size="8.5" fill="#cce5ff">Option 2</text>
+        </g>
+        <g id="q557-c-outcome-probability">
+          <text x="109" y="67" font-size="8" text-anchor="start" fill="#cce5ff">Likely</text><rect x="109" y="70" width="50" height="5" rx="2.5" fill="#24405c"/><rect x="109" y="70" width="42" height="5" rx="2.5" fill="#83b7e8"/>
+          <text x="109" y="87" font-size="8" text-anchor="start" fill="#cce5ff">Unlikely</text><rect x="109" y="90" width="50" height="5" rx="2.5" fill="#24405c"/><rect x="109" y="90" width="9" height="5" rx="2.5" fill="#83b7e8"/>
+          <text x="109" y="111" font-size="8" text-anchor="start" fill="#cce5ff">Even chance</text><rect x="109" y="114" width="50" height="5" rx="2.5" fill="#24405c"/><rect x="109" y="114" width="25" height="5" rx="2.5" fill="#83b7e8"/>
+          <text x="109" y="131" font-size="8" text-anchor="start" fill="#cce5ff">Even chance</text><rect x="109" y="134" width="50" height="5" rx="2.5" fill="#24405c"/><rect x="109" y="134" width="25" height="5" rx="2.5" fill="#83b7e8"/>
+        </g>
+        <g id="q557-c-gelatt-systems">
+          <rect x="17.0" y="148" width="54.0" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <text x="44.0" y="159" font-size="8" font-weight="bold" fill="#cce5ff">Predictive</text>
+          <rect x="74.0" y="148" width="38.0" height="16" rx="8" fill="none" stroke="#5b7590" stroke-width="1"/>
+          <text x="93.0" y="159" font-size="8" fill="#a3b8cd">Value</text>
+          <rect x="115.0" y="148" width="45.0" height="16" rx="8" fill="none" stroke="#5b7590" stroke-width="1"/>
+          <text x="137.5" y="159" font-size="8" fill="#a3b8cd">Decision</text>
+        </g>
+        <g id="q557-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Lists the options and how</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">probable each outcome is</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Alternatives and</tspan><tspan x="90" dy="12">Outcomes</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Possible outcomes and</tspan><tspan x="90" dy="10.5">likelihoods</tspan></text>
 </svg>
