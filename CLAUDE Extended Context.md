@@ -101,7 +101,7 @@ Full Job 1 details, including **1A. People**, **1B. Feedback**, and **1C. Theory
 
 #### Job 2: Compose canonical SVGs into question-specific presentations
 
-Full Job 2 details, including **2A. Reusable SVG embedding**, **2B. People by Question layouts**, and **2C. All Answers layouts**, are in [CLAUDE Job 2.md](CLAUDE%20Job%202.md). Open that file only for Job 2 work. This section is a pointer, not an instruction to execute the job.
+Full Job 2 details, including **2A. Reusable SVG embedding** and **2B. Layout design**, including **2B-A. All Answers** and **2B-B. People by Question**, are in [CLAUDE Job 2.md](CLAUDE%20Job%202.md). Open that file only for Job 2 work. This section is a pointer, not an instruction to execute the job.
 
 #### Job 3: Transfer approved Drawing Library artwork into the Study Guide and remove superseded material
 
