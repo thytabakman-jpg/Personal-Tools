@@ -1,121 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 335" role="img" aria-labelledby="combined-title combined-desc" font-family="system-ui,sans-serif">
-<title id="combined-title">Question 3: Therapeutic Approaches</title><desc id="combined-desc">A question-specific arrangement of existing People cards. The cards are snapshots of the source SVGs.</desc>
-<text x="300" y="26" text-anchor="middle" font-size="19" font-weight="700" fill="#e5eef8">THERAPEUTIC APPROACHES</text>
-<text x="300" y="48" text-anchor="middle" font-size="12" fill="#b8c9d9">Different approaches discussed around a case</text>
-<path d="M40 61 H560" fill="none" stroke="#829ab2" stroke-opacity=".55"/>
-<g id="person-1" data-source="People - Eric Berne v1.svg"><text x="102" y="87" text-anchor="middle" font-size="11" font-weight="600" fill="#b7c9d9">Transactional analysis</text><svg x="12" y="101" width="180" height="190" viewBox="0 0 180 190">
-<title id="q3p0-title">Eric Berne</title>
-<desc id="q3p0-desc">Eric Berne, 1910–1970. Transactional analysis: the Parent, Adult and Child ego states, the Nurturing and Critical sides of the Parent, and contracts with clients. Portrait: high forehead, dark swept-back hair, dark-framed glasses, suit and tie.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 814" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Question 3: THERAPEUTIC APPROACHES</title><desc id="desc">A training link and a shared clinical technique. Source cards are embedded snapshots, ordered by birth year.</desc><metadata>Sources: https://oac.cdlib.org/findaid/ark:/13030/c84j0h82</metadata><rect id="outer-frame" x="5" y="5" width="530" height="804" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/><text x="270" y="32" text-anchor="middle" fill="#e5eef8" font-size="20" font-weight="700">THERAPEUTIC APPROACHES</text><text x="270" y="52" text-anchor="middle" fill="#b8c9d9" font-size="12">A training link and a shared clinical technique</text><path d="M24 66 H516" stroke="#829ab2" stroke-opacity=".5"/><g id="person-1"><svg x="24" y="94" width="180" height="190" viewBox="0 0 180 190">
+<title id="q3n0-title">Erik Erikson</title>
+<desc id="q3n0-desc">Erik Erikson, 1902–1994. Psychosocial theory. Eight stages cover the whole lifespan. The identity crisis belongs to identity versus role confusion. Ego integrity, a life accepted with few regrets, contrasts with despair. Portrait: swept-back white hair and white moustache.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="q3p0-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
-<g id="q3p0-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Eric Berne</text>
-<text x="88" y="36" font-size="10" fill="#83b7e8">1910–1970</text></g>
-<g id="q3p0-portrait" transform="translate(17 48)">
-<g id="q3p0-clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22.5 50 H37.5 V67 Q30 74 22.5 67Z" fill="#8fb1d2"/>
-<path d="M22.5 64 L30 74 L37.5 64 L40 68 L31.5 93 H28.5 L20 68Z" fill="#edf6ff"/>
-<path d="M20.5 66.5 L13.5 71 L18 79 L15.5 81 L28 93 L23 78Z M39.5 66.5 L46.5 71 L42 79 L44.5 81 L32 93 L37 78Z" fill="#6488ad" stroke="#9cc3e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M28 73.5 H32 L31.5 77 L33.5 88 L30 93 L26.5 88 L28.5 77Z" fill="#34587d" stroke="#9cc3e8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22.5 64 L30 74 L25.5 78 L20.5 67Z M37.5 64 L30 74 L34.5 78 L39.5 67Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p0-head-and-face" transform="translate(0 3)"><path d="M11.8 27 Q6.5 25 7 32 Q8 38 12.6 38Z M48.2 27 Q53.5 25 53 32 Q52 38 47.4 38Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="q3p0-head"><path d="M11.5 28 C8 10 17 2 30 2 C43 2 52 10 48.5 28 L45.5 45 Q39 60 30 60 Q21 60 14.5 45Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M37 5 C46 8 50.5 17 48.3 31 L46.5 45 Q43 53 36 56.5 Q44 44 43 27 Q42 12 37 5Z" fill="#8fb1d2" fill-opacity=".6"/></g>
-<g id="q3p0-hair"><path d="M11 28 Q7 12 16 5.5 Q23 -.5 32 .8 Q45 1 49 12 Q51 20 49 28 L47 27 Q47.5 19 44.5 14.5 Q41 8.5 35 9.5 Q30 6 24 9.5 Q17 11 15.5 17 Q13.5 21 13 27Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17 13 Q20 5 28 3.5 M24 9 Q28 4 35 4 M36 9 Q41 5.5 45 11" fill="none" stroke="#83b7e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p0-face"><path d="M21 17 Q30 15 39 17" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.5 30.4 Q22 27.4 26 30.8 Q22 32.8 17.5 30.4Z M42.5 30.4 Q38 27.4 34 30.8 Q38 32.8 42.5 30.4Z" fill="#eaf4ff" stroke="#34587d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="22" cy="30.2" r="1.3" fill="#24435f"/><circle cx="38" cy="30.2" r="1.3" fill="#24435f"/>
-<path d="M16 25.8 Q21 22.6 26.5 25 M44 25.8 Q39 22.6 33.5 25" fill="none" stroke="#34587d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M28.3 31 Q28 35 26.2 37.4 Q25 39.8 27.4 40 Q30 41.4 32.6 40 Q35 39.8 33.8 37.4" fill="none" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22 41 Q19 44 19.6 48 M38 41 Q41 44 40.4 48" fill="none" stroke="#7397bc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.5 49 Q30 50.92 36.5 49 Q30 49.6 23.5 49Z" fill="#5a7fa6" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p0-glasses" fill="#eaf4ff" fill-opacity=".16" stroke="#24435f" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 25 H27.4 L26.8 34 Q26 36 23.5 36 H18.5 Q15.8 36 15.2 33.5Z M45.5 25 H32.6 L33.2 34 Q34 36 36.5 36 H41.5 Q44.2 36 44.8 33.5Z"/><path d="M27.4 29.5 Q30 28 32.6 29.5 M15 28.5 L10.5 27.5 M45 28.5 L49.5 27.5" fill="none"/></g></g></g>
-<g id="q3p0-theory-and-concepts" transform="translate(81 49)">
-<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Transactional </tspan><tspan x="0" dy="11.5">analysis (TA)</tspan></text>
-<path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
-<g id="q3p0-concept-1"><circle cx="3" cy="32" r="2.3" fill="#83b7e8"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Parent, Adult, </tspan><tspan x="10" dy="11">Child ego states</tspan></text></g>
-<g id="q3p0-concept-2"><circle cx="3" cy="59" r="2.3" fill="#83b7e8"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Nurturing and </tspan><tspan x="10" dy="11">Critical Parent</tspan></text></g>
-<g id="q3p0-concept-3"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">Contracts with </tspan><tspan x="10" dy="11">clients</tspan></text></g>
+<rect id="q3n0-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q3n0-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Erik Erikson</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1902–1994</text></g>
+<g id="q3n0-portrait" transform="translate(17 48)">
+<g id="q3n0-shoulders-and-clothing"><path d="M22 52 H38 V65 L30 74 L22 65Z" fill="#86a9cc"/><path d="M2 93 Q3 75 15 69 L22 63 L30 72 L38 63 L45 69 Q57 75 58 93Z" fill="#4a6f96" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 63 L30 71 L39 63 L41 72 L31 93 H29 L19 72Z" fill="#e3effb"/><path d="M27.6 70.5 H32.4 L31.6 75 L33.6 88 L30 93 L26.4 88 L28.4 75Z" fill="#83b7e8" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 62 L30 71.5 L25 77 L18.5 66Z M39 62 L30 71.5 L35 77 L41.5 66Z" fill="#e3effb" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 66 L14.5 71 L18 76 L16 79 L28.5 93 H20 Q8 80 13 70Z M41.5 66 L45.5 71 L42 76 L44 79 L31.5 93 H40 Q52 80 47 70Z" fill="#3b5e83" stroke="#83b7e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n0-back-hair"><path d="M13 36 Q4 34 6 25 Q3 14 12 8 Q18 -1 31 0 Q45 -1 49 9 Q57 15 54 25 Q56 34 47 36Z" fill="#e3effb" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n0-head"><path d="M12 26 Q6.5 24 7 31 Q8 39 13 39Z M48 26 Q53.5 24 53 31 Q52 39 47 39Z" fill="#86a9cc" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 28 C12 14 19 9.5 30 9.5 C41 9.5 48 14 47 28 L46 43 Q40.5 57 30 57 Q19.5 57 14 43Z" fill="#abc8e4" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 11 C47 14 48 20 47 28 L46 43 Q43 50 37.5 54 Q43 42 42.5 27 Q43 17 41 11Z" fill="#86a9cc" fill-opacity=".6"/></g>
+<g id="q3n0-swept-hair"><path d="M13.5 29 Q12.5 20 17 16 Q24 13 30 11.5 Q39 12.5 43 16 Q47.5 20 46.5 29 Q53 25 50.5 17 Q49 7 39 4 Q29 0 19 5 Q9 9 9.5 18 Q8 25 13.5 29Z" fill="#e3effb" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14 Q16 8 23 4.5 M24 12 Q24 7 30 3 M33 11 Q35 7 34 3.5 M41 14 Q44 10 41 6 M11.5 23 Q11 17 14 12 M48.5 23 Q49.5 17 46.5 12" fill="none" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n0-face"><path d="M22 19.5 Q30 17.5 38 19.5" fill="none" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 26 Q21 21.5 27 25 L27 27.4 Q21 24.5 16.5 26Z M43.5 26 Q39 21.5 33 25 L33 27.4 Q39 24.5 43.5 26Z" fill="#e3effb" stroke="#5a7fa6" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 30.5 Q22 27.3 26 30.8 Q22 33.1 18 30.5Z" fill="#eef6ff" stroke="#24435f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="30.3" r="1.35" fill="#24435f"/><path d="M34 30.5 Q38 27.3 42 30.8 Q38 33.1 34 30.5Z" fill="#eef6ff" stroke="#24435f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="30.3" r="1.35" fill="#24435f"/><path d="M16 34.5 Q21 36.5 25 34.5 M44 34.5 Q39 36.5 35 34.5" fill="none" stroke="#5a7fa6" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.2 30 Q28 35 26.400000000000002 37.6 Q25.2 40.4 28.400000000000002 40.6 Q30 42.4 31.6 40.6 Q34.800000000000004 40.4 33.6 37.6" fill="#bdd5ec" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.5 48.5 Q30 51.5 34.5 48.5Z" fill="#5a7fa6"/><path d="M30 42.3 Q23.5 40.8 19.5 46 Q18.2 48 17.5 49.5 Q24 51.2 30 47.8 Q36 51.2 42.5 49.5 Q41.8 48 40.5 46 Q36.5 40.8 30 42.3Z" fill="#e3effb" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 46 L21 49 M26.5 44.5 L25.8 48 M33.5 44.5 L34.2 48 M37.5 46 L39 49" fill="none" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 53.5 Q30 54.5 32.5 53.5" fill="none" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
-<path id="q3p0-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="q3p0-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Named three ego states that</text><text x="88" y="193">explain how people interact</text></g>
-</g></svg></g>
-<g id="person-2" data-source="People - B. F. Skinner v1.svg"><text x="294" y="87" text-anchor="middle" font-size="11" font-weight="600" fill="#b7c9d9">Behaviourism</text><svg x="204" y="101" width="180" height="190" viewBox="0 0 180 190">
-<title id="q3p1-title">B. F. Skinner</title>
-<desc id="q3p1-desc">B. F. Skinner, 1904–1990. Operant conditioning: reinforcement increases behaviour, by adding something (positive) or removing something (negative); punishment decreases behaviour. Portrait: very high forehead, thin white hair, large glasses, suit and tie.</desc>
+<g id="q3n0-theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Psychosocial</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="q3n0-concept-1"><circle cx="3" cy="25.0" r="2.3" fill="#83b7e8"/><text x="10" y="28.0" font-size="9" fill="#e5f2ff"><tspan x="10">Eight stages: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">whole lifespan</tspan></text></g>
+<g id="q3n0-concept-2"><circle cx="3" cy="53.5" r="2.3" fill="#83b7e8"/><text x="10" y="56.5" font-size="9" fill="#e5f2ff"><tspan x="10">Identity crisis: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">who am I?</tspan></text></g>
+<g id="q3n0-concept-3"><circle cx="3" cy="82.0" r="2.3" fill="#83b7e8"/><text x="10" y="85.0" font-size="9" fill="#e5f2ff"><tspan x="10">Ego integrity: </tspan><tspan x="10" dy="10.5" fill="#a9cdf0">few regrets</tspan></text></g>
+</g>
+<path id="q3n0-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="q3n0-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Each stage of life brings</text><text x="88" y="193">a psychosocial conflict</text></g>
+</g></svg><text x="222" y="136" fill="#d6c1ec" font-size="15" font-weight="700">Psychoanalytic training</text><text x="222" y="162" fill="#e5eef8" font-size="13">Erikson worked with</text><text x="222" y="182" fill="#e5eef8" font-size="13">Berne as his analyst.</text></g>
+<g id="person-2"><svg x="24" y="312" width="180" height="190" viewBox="0 0 180 190">
+<title id="q3n1-title">B. F. Skinner</title>
+<desc id="q3n1-desc">B. F. Skinner, 1904–1990. Operant conditioning: reinforcement increases behaviour, by adding something (positive) or removing something (negative); punishment decreases behaviour. Portrait: very high forehead, thin white hair, large glasses, suit and tie.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="q3p1-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
-<g id="q3p1-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">B. F. Skinner</text>
+<rect id="q3n1-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+<g id="q3n1-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">B. F. Skinner</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1904–1990</text></g>
-<g id="q3p1-portrait" transform="translate(17 48)">
-<g id="q3p1-clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n1-portrait" transform="translate(17 48)">
+<g id="q3n1-clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M22.5 50 H37.5 V67 Q30 74 22.5 67Z" fill="#8fb1d2"/>
 <path d="M22.5 64 L30 74 L37.5 64 L40 68 L31.5 93 H28.5 L20 68Z" fill="#edf6ff"/>
 <path d="M20.5 66.5 L13.5 71 L18 79 L15.5 81 L28 93 L23 78Z M39.5 66.5 L46.5 71 L42 79 L44.5 81 L32 93 L37 78Z" fill="#6488ad" stroke="#9cc3e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M28 73.5 H32 L31.5 77 L33.5 88 L30 93 L26.5 88 L28.5 77Z" fill="#6488ad" stroke="#9cc3e8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M22.5 64 L30 74 L25.5 78 L20.5 67Z M37.5 64 L30 74 L34.5 78 L39.5 67Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p1-head-and-face" transform="translate(0 3)"><path d="M11.8 29 Q6.5 27 7 34 Q8 40 12.6 40Z M48.2 29 Q53.5 27 53 34 Q52 40 47.4 40Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="q3p1-head"><path d="M11 27 C6 8 17 1 30 1 C43 1 54 8 49 27 L45.6 44 Q39 60 30 60 Q21 60 14.4 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n1-head-and-face" transform="translate(0 3)"><path d="M11.8 29 Q6.5 27 7 34 Q8 40 12.6 40Z M48.2 29 Q53.5 27 53 34 Q52 40 47.4 40Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n1-head"><path d="M11 27 C6 8 17 1 30 1 C43 1 54 8 49 27 L45.6 44 Q39 60 30 60 Q21 60 14.4 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M38 3 C49 7 52 16 49 27 L45.6 44 Q42 53 35.5 58 Q43 45 43 27 Q43 12 38 3Z" fill="#8fb1d2" fill-opacity=".6"/></g>
-<g id="q3p1-side-hair"><path d="M12 9 Q5 13 6.5 21 Q5.5 28 9.6 32 L12.5 31 Q14 26 12.2 21 Q14 15 12 9Z M48 9 Q55 13 53.5 21 Q54.5 28 50.4 32 L47.5 31 Q46 26 47.8 21 Q46 15 48 9Z" fill="#dcebfa" stroke="#6b90b6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n1-side-hair"><path d="M12 9 Q5 13 6.5 21 Q5.5 28 9.6 32 L12.5 31 Q14 26 12.2 21 Q14 15 12 9Z M48 9 Q55 13 53.5 21 Q54.5 28 50.4 32 L47.5 31 Q46 26 47.8 21 Q46 15 48 9Z" fill="#dcebfa" stroke="#6b90b6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M14.5 8 Q21 1 31 2.8 M16.5 10 Q23 3.5 33 4.6 M20 4.5 Q30 -.5 41 5" fill="none" stroke="#edf6ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p1-face"><path d="M21 14 Q30 12 39 14 M21 18 Q30 16 39 18 M21 22 Q30 20 39 22" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n1-face"><path d="M21 14 Q30 12 39 14 M21 18 Q30 16 39 18 M21 22 Q30 20 39 22" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.5 33.4 Q22 30.4 26 33.8 Q22 35.8 17.5 33.4Z M42.5 33.4 Q38 30.4 34 33.8 Q38 35.8 42.5 33.4Z" fill="#eaf4ff" stroke="#34587d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="22" cy="33.2" r="1.3" fill="#24435f"/><circle cx="38" cy="33.2" r="1.3" fill="#24435f"/>
 <path d="M16 28.8 Q21 25.6 26.5 28 M44 28.8 Q39 25.6 33.5 28" fill="none" stroke="#7397bc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M28.3 34 Q28 38 26.2 40.4 Q25 42.8 27.4 43 Q30 44.4 32.6 43 Q35 42.8 33.8 40.4" fill="none" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M22 44 Q19 47 19.6 51 M38 44 Q41 47 40.4 51" fill="none" stroke="#7397bc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M23.5 51 Q30 53.4 36.5 51 Q30 51.75 23.5 51Z" fill="#5a7fa6" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p1-glasses" fill="#eaf4ff" fill-opacity=".16" stroke="#24435f" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 28 H27.4 L26.8 37 Q26 39 23.5 39 H18.5 Q15.8 39 15.2 36.5Z M45.5 28 H32.6 L33.2 37 Q34 39 36.5 39 H41.5 Q44.2 39 44.8 36.5Z"/><path d="M27.4 32.5 Q30 31 32.6 32.5 M15 31.5 L10.5 30.5 M45 31.5 L49.5 30.5" fill="none"/></g></g></g>
-<g id="q3p1-theory-and-concepts" transform="translate(81 49)">
+<g id="q3n1-glasses" fill="#eaf4ff" fill-opacity=".16" stroke="#24435f" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 28 H27.4 L26.8 37 Q26 39 23.5 39 H18.5 Q15.8 39 15.2 36.5Z M45.5 28 H32.6 L33.2 37 Q34 39 36.5 39 H41.5 Q44.2 39 44.8 36.5Z"/><path d="M27.4 32.5 Q30 31 32.6 32.5 M15 31.5 L10.5 30.5 M45 31.5 L49.5 30.5" fill="none"/></g></g></g>
+<g id="q3n1-theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Operant </tspan><tspan x="0" dy="11.5">conditioning</tspan></text>
 <path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
-<g id="q3p1-concept-1"><circle cx="3" cy="30" r="2.3" fill="#DB9046"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Reinforcement: </tspan><tspan x="10" dy="11">behaviour rises</tspan></text></g>
-<g id="q3p1-concept-2"><circle cx="3" cy="55" r="2.3" fill="#DB9046"/><text x="10" y="58" font-size="9" fill="#e5f2ff"><tspan x="10">Positive adds, </tspan><tspan x="10" dy="11">negative </tspan><tspan x="10" dy="11">removes</tspan></text></g>
-<g id="q3p1-concept-3"><circle cx="3" cy="91" r="2.3" fill="#DB9046"/><text x="10" y="94" font-size="9" fill="#e5f2ff"><tspan x="10">Punishment: </tspan><tspan x="10" dy="11">behaviour falls</tspan></text></g>
+<g id="q3n1-concept-1"><circle cx="3" cy="30" r="2.3" fill="#DB9046"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Reinforcement: </tspan><tspan x="10" dy="11">behaviour rises</tspan></text></g>
+<g id="q3n1-concept-2"><circle cx="3" cy="55" r="2.3" fill="#DB9046"/><text x="10" y="58" font-size="9" fill="#e5f2ff"><tspan x="10">Positive adds, </tspan><tspan x="10" dy="11">negative </tspan><tspan x="10" dy="11">removes</tspan></text></g>
+<g id="q3n1-concept-3"><circle cx="3" cy="91" r="2.3" fill="#DB9046"/><text x="10" y="94" font-size="9" fill="#e5f2ff"><tspan x="10">Punishment: </tspan><tspan x="10" dy="11">behaviour falls</tspan></text></g>
 </g>
-<path id="q3p1-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="q3p1-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Consequences change how</text><text x="88" y="193">often a behaviour happens</text></g>
-</g></svg></g>
-<g id="person-3" data-source="People - Fritz Perls v1.svg"><text x="486" y="87" text-anchor="middle" font-size="11" font-weight="600" fill="#b7c9d9">Gestalt therapy</text><svg x="396" y="101" width="180" height="190" viewBox="0 0 180 190">
-<title id="q3p2-title">Fritz Perls</title>
-<desc id="q3p2-desc">Fritz Perls, 1893–1970. Gestalt therapy, developed with Laura Perls and others: staying with the feeling in the here and now, unfinished business, and empty-chair dialogue between top dog and underdog. Portrait: bald crown, long wild white hair, large white beard and beads.</desc>
+<path id="q3n1-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="q3n1-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Consequences change how</text><text x="88" y="193">often a behaviour happens</text></g>
+</g></svg><text x="222" y="354" fill="#d6c1ec" font-size="15" font-weight="700">Behaviourism</text><text x="222" y="380" fill="#e5eef8" font-size="13">Focus on behaviour</text><text x="222" y="400" fill="#e5eef8" font-size="13">and its consequences.</text></g>
+<g id="person-3"><svg x="24" y="530" width="180" height="190" viewBox="0 0 180 190">
+<title id="q3n2-title">Eric Berne</title>
+<desc id="q3n2-desc">Eric Berne, 1910–1970. Transactional analysis: the Parent, Adult and Child ego states, the Nurturing and Critical sides of the Parent, and contracts with clients. Portrait: high forehead, dark swept-back hair, dark-framed glasses, suit and tie.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="q3p2-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
-<g id="q3p2-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Fritz Perls</text>
-<text x="88" y="36" font-size="10" fill="#83b7e8">1893–1970</text></g>
-<g id="q3p2-portrait" transform="translate(17 48)">
-<g id="q3p2-hair-back"><path d="M15 9 Q5 11 6 19 Q1 25 4 32 Q0 39 4 46 Q2 54 8 59 Q10 65 17 64 L43 64 Q50 65 52 59 Q58 54 56 46 Q60 39 56 32 Q59 25 54 19 Q55 11 45 9Z" fill="#9cb9d6" stroke="#dcebfa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M9 21 Q6 30 9 38 M7 42 Q6 50 11 56 M51 21 Q54 30 51 38 M53 42 Q54 50 49 56" fill="none" stroke="#6488ad" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p2-clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#6488ad" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M15 72 Q22 90 30 91 Q38 90 45 72" fill="none" stroke="#edf6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 3.4"/>
-<path d="M30 80 V93" fill="none" stroke="#34587d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p2-head"><path d="M11.7 30 C9 12 17 3.5 30 3.5 C43 3.5 51 12 48.3 30 L46.8 44 Q41 58.5 30 58.5 Q19 58.5 13.2 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect id="q3n2-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q3n2-identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Eric Berne</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1910–1970</text></g>
+<g id="q3n2-portrait" transform="translate(17 48)">
+<g id="q3n2-clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.5 50 H37.5 V67 Q30 74 22.5 67Z" fill="#8fb1d2"/>
+<path d="M22.5 64 L30 74 L37.5 64 L40 68 L31.5 93 H28.5 L20 68Z" fill="#edf6ff"/>
+<path d="M20.5 66.5 L13.5 71 L18 79 L15.5 81 L28 93 L23 78Z M39.5 66.5 L46.5 71 L42 79 L44.5 81 L32 93 L37 78Z" fill="#6488ad" stroke="#9cc3e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 73.5 H32 L31.5 77 L33.5 88 L30 93 L26.5 88 L28.5 77Z" fill="#34587d" stroke="#9cc3e8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.5 64 L30 74 L25.5 78 L20.5 67Z M37.5 64 L30 74 L34.5 78 L39.5 67Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n2-head-and-face" transform="translate(0 3)"><path d="M11.8 27 Q6.5 25 7 32 Q8 38 12.6 38Z M48.2 27 Q53.5 25 53 32 Q52 38 47.4 38Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n2-head"><path d="M11.5 28 C8 10 17 2 30 2 C43 2 52 10 48.5 28 L45.5 45 Q39 60 30 60 Q21 60 14.5 45Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M37 5 C46 8 50.5 17 48.3 31 L46.5 45 Q43 53 36 56.5 Q44 44 43 27 Q42 12 37 5Z" fill="#8fb1d2" fill-opacity=".6"/></g>
-<path d="M20 8 Q24 5 30 5.3" fill="none" stroke="#edf6ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="q3p2-hair-front"><path d="M14.5 10 Q8.5 14 9.5 21 Q7.5 28 10.5 36 L14 35 Q15.5 28 13.8 23 Q16 16 14.5 10Z M45.5 10 Q51.5 14 50.5 21 Q52.5 28 49.5 36 L46 35 Q44.5 28 46.2 23 Q44 16 45.5 10Z" fill="#dcebfa" stroke="#6b90b6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p2-beard"><path d="M12 34 Q7 41 9.5 47 Q6 54 11 60 Q10 68 17 71 Q19 79 25 78 Q30 83 35 78 Q41 79 43 71 Q50 68 49 60 Q54 54 50.5 47 Q53 41 48 34 Q46 41 41 41 Q30 38.5 19 41 Q14 41 12 34Z" fill="#dcebfa" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M13 45 Q17 48 15 53 M14 57 Q19 58 18 64 M20 53 Q24 57 21 62 M23 66 Q27 67 26 73 M47 45 Q43 48 45 53 M46 57 Q41 58 42 64 M40 53 Q36 57 39 62 M37 66 Q33 67 34 73 M30 55 Q27 60 30 65 Q33 70 30 75" fill="none" stroke="#7da2c7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="q3p2-face"><path d="M21 15 Q30 13 39 15 M21 19 Q30 17 39 19" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="q3n2-hair"><path d="M11 28 Q7 12 16 5.5 Q23 -.5 32 .8 Q45 1 49 12 Q51 20 49 28 L47 27 Q47.5 19 44.5 14.5 Q41 8.5 35 9.5 Q30 6 24 9.5 Q17 11 15.5 17 Q13.5 21 13 27Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 13 Q20 5 28 3.5 M24 9 Q28 4 35 4 M36 9 Q41 5.5 45 11" fill="none" stroke="#83b7e8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n2-face"><path d="M21 17 Q30 15 39 17" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.5 30.4 Q22 27.4 26 30.8 Q22 32.8 17.5 30.4Z M42.5 30.4 Q38 27.4 34 30.8 Q38 32.8 42.5 30.4Z" fill="#eaf4ff" stroke="#34587d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="22" cy="30.2" r="1.3" fill="#24435f"/><circle cx="38" cy="30.2" r="1.3" fill="#24435f"/>
-<path d="M16 25.8 Q21 22.6 26.5 25 M44 25.8 Q39 22.6 33.5 25" fill="none" stroke="#dcebfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.5 30.4 Q22 27.4 26 30.8 Q22 32.8 17.5 30.4Z M42.5 30.4 Q38 27.4 34 30.8 Q38 32.8 42.5 30.4Z" fill="#eaf4ff" stroke="#34587d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="22" cy="30.2" r="1.3" fill="#24435f"/><circle cx="38" cy="30.2" r="1.3" fill="#24435f"/>
-<path d="M16 25.8 Q21 22.6 26.5 25 M44 25.8 Q39 22.6 33.5 25" fill="none" stroke="#5a7fa6" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.5 33.8 Q21.5 36 25.5 34 M42.5 33.8 Q38.5 36 34.5 34" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M28.3 31 Q28 35 25.2 37.4 Q24 39.8 27.4 40 Q30 41.4 32.6 40 Q36 39.8 34.8 37.4" fill="none" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M25 48.5 Q30 52 35 48.5 Q30 47 25 48.5Z" fill="#5a7fa6"/>
-<path d="M30 42 Q24 39.5 19 45 Q17 48.5 13.5 49 Q19 53 25 49.5 Q28.5 48.3 30 46.5 Q31.5 48.3 35 49.5 Q41 53 46.5 49 Q43 48.5 41 45 Q36 39.5 30 42Z" fill="#edf6ff" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-<g id="q3p2-theory-and-concepts" transform="translate(81 49)">
-<text font-size="10" fill="#cce5ff" font-weight="700">Gestalt therapy</text>
-<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
-<g id="q3p2-concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Stay with the </tspan><tspan x="10" dy="11">feeling, now</tspan></text></g>
-<g id="q3p2-concept-2"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Unfinished </tspan><tspan x="10" dy="11">business</tspan></text></g>
-<g id="q3p2-concept-3"><circle cx="3" cy="83" r="2.3" fill="#83b7e8"/><text x="10" y="86" font-size="9" fill="#e5f2ff"><tspan x="10">Empty chair: top </tspan><tspan x="10" dy="11">dog, underdog</tspan></text></g>
+<path d="M16 25.8 Q21 22.6 26.5 25 M44 25.8 Q39 22.6 33.5 25" fill="none" stroke="#34587d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.3 31 Q28 35 26.2 37.4 Q25 39.8 27.4 40 Q30 41.4 32.6 40 Q35 39.8 33.8 37.4" fill="none" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 41 Q19 44 19.6 48 M38 41 Q41 44 40.4 48" fill="none" stroke="#7397bc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.5 49 Q30 50.92 36.5 49 Q30 49.6 23.5 49Z" fill="#5a7fa6" stroke="#5a7fa6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="q3n2-glasses" fill="#eaf4ff" fill-opacity=".16" stroke="#24435f" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 25 H27.4 L26.8 34 Q26 36 23.5 36 H18.5 Q15.8 36 15.2 33.5Z M45.5 25 H32.6 L33.2 34 Q34 36 36.5 36 H41.5 Q44.2 36 44.8 33.5Z"/><path d="M27.4 29.5 Q30 28 32.6 29.5 M15 28.5 L10.5 27.5 M45 28.5 L49.5 27.5" fill="none"/></g></g></g>
+<g id="q3n2-theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Transactional </tspan><tspan x="0" dy="11.5">analysis (TA)</tspan></text>
+<path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="q3n2-concept-1"><circle cx="3" cy="32" r="2.3" fill="#83b7e8"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Parent, Adult, </tspan><tspan x="10" dy="11">Child ego states</tspan></text></g>
+<g id="q3n2-concept-2"><circle cx="3" cy="59" r="2.3" fill="#83b7e8"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Nurturing and </tspan><tspan x="10" dy="11">Critical Parent</tspan></text></g>
+<g id="q3n2-concept-3"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">Contracts with </tspan><tspan x="10" dy="11">clients</tspan></text></g>
 </g>
-<path id="q3p2-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="q3p2-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Laura Perls, developed a</text><text x="88" y="193">therapy of present awareness</text></g>
-</g></svg></g>
-<text x="300" y="320" text-anchor="middle" font-size="11" fill="#b8c9d9">Compare approaches; contracting connects the first two</text>
-</svg>
+<path id="q3n2-footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="q3n2-defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Named three ego states that</text><text x="88" y="193">explain how people interact</text></g>
+</g></svg><text x="222" y="572" fill="#d6c1ec" font-size="15" font-weight="700">Transactional analysis</text><text x="222" y="598" fill="#e5eef8" font-size="13">Examined ego states</text><text x="222" y="618" fill="#e5eef8" font-size="13">and transactions.</text></g><path d="M112 284 v22" stroke="#a99ac8" stroke-width="2" fill="none"/><circle cx="112" cy="295" r="3" fill="#c8a6e7"/><text x="222" y="294" font-size="11" fill="#c8a6e7" font-weight="700">HISTORICAL LINK</text><text x="222" y="311" font-size="11" fill="#c4d1de">Erikson trained Berne.</text><text x="222" y="326" font-size="11" fill="#c4d1de">Link continues below.</text><path d="M112 502 v22" stroke="#a99ac8" stroke-width="2" fill="none"/><circle cx="112" cy="513" r="3" fill="#c8a6e7"/><text x="222" y="512" font-size="11" fill="#c8a6e7" font-weight="700">QUESTION CONNECTION</text><text x="222" y="529" font-size="11" fill="#c4d1de">Behavioural practice and TA</text><text x="222" y="544" font-size="11" fill="#c4d1de">can both use contracts.</text><text x="270" y="785" text-anchor="middle" fill="#b8c9d9" font-size="10">Chronological by birth · training is not shown as influence from Skinner</text></svg>
