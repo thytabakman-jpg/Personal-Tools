@@ -1040,7 +1040,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-crisis-intervention-and-referral.svg",
       "source": "Theory and Concepts",
       "title": "Crisis Intervention and Referral",
-      "words": "Crisis Intervention and Referral Crisis Intervention and Referral When a supervisee is in distress Supervisee Supervisor “He broke up with me. I cannot stop crying.” Strong distress Is anyone in immediate danger? Yes No Safety first Do not leave them alone. Bring in crisis or emergency services. Listen with care Distress alone does not prove that there is a crisis. Refer to an independent counsellor Supervisee counselling outside supervision Counsellor The supervisor does not become the counsellor. Danger changes what comes first. It does not change who does the counselling.",
+      "words": "Crisis Intervention and Referral Crisis intervention and referral ◇ Assess immediate safety ⚠ Crisis identified Immediate stabilization Then independent care ✓ No crisis established Independent referral Maintain boundaries Distress alone does not establish a crisis.",
       "svg": null,
       "questions": [
         1
@@ -1053,8 +1053,8 @@ const LIBRARY_OTHER_DRAWINGS = [
     {
       "file": "knowledge-forester-miller-davis-decision-model.svg",
       "source": "Theory and Concepts",
-      "title": "Forester-Miller and Davis Seven-Step Ethical Decision Model",
-      "words": "Forester-Miller and Davis Seven-Step Ethical Decision Model Seven-Step Ethical Decision Model Forester-Miller and Davis, 1996 Understand What matters? 1 Identify the problem ? 2 Apply the ACA Code 3 Study all its sides Facts + obligations Deliberate What can be done? 4 Generate options 5 Weigh results and choose 6 Evaluate the choice Options + judgement Example: a client invites you to a wedding Step 5: weigh two possible actions Attend Risk: blurred role Decline Risk: client feels hurt Step 6: test the choice Justice Same for each client? Publicity Fine if it is in the news? Universality Advise others to do it? 7 Act Implement. Record your reasons. Ontario (CRPO): at step 2, use the CRPO Code of Ethics and Practice Standards. Consult a colleague or supervisor on the way. Two good counsellors can still decide differently.",
+      "title": "Forester–Miller and Davis Seven-Step Ethical Decision Model",
+      "words": "Forester–Miller and Davis (1996): identify the dilemma, apply the ACA Code, examine context, generate options, weigh outcomes, evaluate the choice, and implement the selected action.",
       "svg": null,
       "questions": [
         1
@@ -1082,7 +1082,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-kitchener-five-ethical-principles.svg",
       "source": "Theory and Concepts",
       "title": "Kitchener’s Five Ethical Principles",
-      "words": "Kitchener’s Five Ethical Principles Kitchener’s Five Ethical Principles Five lenses, one dilemma Autonomy Respect choice She chooses her own counsellor Fidelity Keep trust Keep the role you agreed: be her supervisor Nonmaleficence Avoid harm Two roles could cloud your judgement Justice Act fairly Assess her by the same standard as others Beneficence Do good She is in distress: help her find support Dilemma Supervisee asks you for counselling Weigh all five together Help her find another counsellor. ACA Code 2014: these five + veracity Veracity means: be truthful. Ontario (CRPO): the CRPO Code has its own list. It also names autonomy and justice. No principle wins automatically. Her consent alone does not make it ethical.",
+      "words": "Kitchener’s Five Ethical Principles KITCHENER'S FIVE PRINCIPLES Five lenses · one ethical dilemma ETHICAL DILEMMA Autonomy Respect choice Nonmaleficence Avoid harm Beneficence Promote welfare Justice Act fairly Fidelity Keep trust Consider all five; consent alone is not enough.",
       "svg": null,
       "questions": [
         1
@@ -1096,7 +1096,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-proctor-supervision-functions.svg",
       "source": "Theory and Concepts",
       "title": "Proctor’s Three Functions of Supervision",
-      "words": "Proctor’s Three Functions of Supervision Proctor’s Three Functions of Supervision One case, three kinds of help Supervisee says “My client is at risk, and I cannot sleep.” Supervisor Supervisee Formative Teach Can you do it? Build knowledge and clinical skill. “Let’s practise a risk assessment.” Normative Monitor Is it safe and ethical? Protect clients and keep standards. “Let’s check the safety plan and your notes.” Restorative Support How are you coping? Attend to the emotional load of the work. “This case is heavy. What would help you?” Restorative is not therapy Support the supervisee in the work. For personal counselling, help them find another counsellor. One session can use all three functions. They are not stages. The need sets the balance.",
+      "words": "Proctor’s Three Functions of Supervision PROCTOR · THREE FUNCTIONS Same situation: a supervisee struggles with a case. FORMATIVE · Teach Build clinical skill. “Let’s practise assessing risk together.” NORMATIVE · Review Protect standards and clients. “Let’s check the safety plan and documentation.” RESTORATIVE · Support Attend to emotional impact. “How is this affecting you? What support would help?”",
       "svg": null,
       "questions": [
         1
@@ -1110,7 +1110,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-supervision-ethical-safeguards.svg",
       "source": "Theory and Concepts",
       "title": "Ethical Safeguards in Supervision",
-      "words": "Ethical Safeguards in Supervision Ethical Safeguards in Supervision Three duties protect the client Confidentiality Who may see the client’s information? Client Supervisee Supervisor Tell the client that a supervisor may see the record. Protect it. Legal limits still apply. Informed Consent Two agreements, before the work starts Client + supervisee “I am supervised. Here is what that means for you.” Supervisee + supervisor Policies, evaluation and how to appeal Gatekeeping Is the supervisee ready to serve clients? 1. Evaluate Regular, fair feedback 2. Remediate Extra help if needed 3. Close gate Only if still not competent “Will you be my counsellor too?” Consent does not remove this conflict. Help the supervisee find another counsellor. Ontario (CRPO): a written, signed agreement is expected. Supervisors must report unsafe practice. The supervisor protects the client and is fair to the supervisee.",
+      "words": "Ethical Safeguards in Supervision ETHICAL SAFEGUARDS CONFIDENTIALITY Protect private information. Explain who may access it. Limit: lawful disclosures. INFORMED CONSENT Explain roles, risks and limits. Support informed choice. Limit: conflicts can remain. GATEKEEPING Assess competence and respond. Protect clients and standards. Limit: assessment must be fair.",
       "svg": null,
       "questions": [
         1
@@ -1124,7 +1124,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-emic-etic-cultural-lenses.svg",
       "source": "Theory and Concepts",
       "title": "Emic and Etic Cultural Lenses",
-      "words": "Emic and Etic Cultural Lenses Emic and Etic Cultural Lenses Kenneth Pike (1954) Emic From the inside One culture, on its own terms Etic From the outside Many cultures, with one common measure Topic: duty to family “What does duty “How does duty mean here?” compare?” In counselling Adapt the help to Use principles that the client’s culture fit all people Word origin phonEMIC: sounds phonETIC: sounds that matter in described across one language languages Use both lenses Learn the local meaning. Compare fairly. Memory aid: eMic = Member’s view. Neither lens says that one culture is better.",
+      "words": "Emic and Etic Cultural Lenses PIKE (1954) · EMIC AND ETIC EMIC · inside What does duty mean here? Local language and context ETIC · across groups How does duty compare? Comparable measures Integrate both perspectives Understand local meaning; compare fairly. Different lenses, not competing cultures · avoid stereotypes",
       "svg": null,
       "questions": [
         2
@@ -1138,7 +1138,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-cultural-specificity-universals.svg",
       "source": "Theory and Concepts",
       "title": "Cultural Specificity and Universals",
-      "words": "Cultural Specificity and Universals Cultural Specificity and Universals Shared pattern, varied forms Culturally specific: many forms Live together in one home Visit and help each week Send money from far away Universal: one shared pattern Caring for older parents Each client is all three All people My groups Like all people Needs safety and care Like some people Shares group customs Like no one else Has a personal story Only the universal Culture is overlooked Only the specific A person becomes a stereotype Ask: what is shared, and what is local? Families differ within every culture too.",
+      "words": "Cultural Specificity and Universals CULTURAL SPECIFICITY AND UNIVERSALS Specificity Living with parents One local expression of duty Universals Caregiving across cultures Shared pattern, varied forms",
       "svg": null,
       "questions": [
         2
@@ -1152,7 +1152,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-ethnocentrism-cultural-relativism.svg",
       "source": "Theory and Concepts",
       "title": "Ethnocentrism and Cultural Relativism",
-      "words": "Ethnocentrism and Cultural Relativism Ethnocentrism and Cultural Relativism Two ways to see a difference Same event A client brings her aunt to the first session. Ethnocentrism My culture is the yardstick Counsellor My norm “She is too dependent.” Difference is seen as a fault Cultural relativism The client’s culture gives the meaning Counsellor Her family context “What does her support mean?” Understand first, then assess Understanding is not automatic approval Safety, law and ethics still apply. Ask: whose standard am I using? Assess behaviour in its cultural context.",
+      "words": "Ethnocentrism and Cultural Relativism HOW WE INTERPRET DIFFERENCE Ethnocentrism Judge by my own norms My standard → everyone Cultural relativism Interpret within context Understand before judging",
       "svg": null,
       "questions": [
         2
@@ -1166,7 +1166,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-cultural-beliefs-attitudes-actions.svg",
       "source": "Theory and Concepts",
       "title": "Cultural Beliefs, Attitudes, and Actions",
-      "words": "Cultural Beliefs, Attitudes, and Actions Cultural Beliefs, Attitudes, and Actions Think it, feel it, or do it Example Two people apply for one job. They are equally qualified. Belief: a thought Stereotype A fixed, general belief about a whole group “People like that are all unreliable.” Attitude with feeling Prejudice A negative view of a group before the facts “I do not want to work with them.” Action: a behaviour Discrimination Unequal treatment because of the group One application is rejected unread. Ask: is this a belief, an attitude or an action? They often go together, but one can occur alone.",
+      "words": "Cultural Beliefs, Attitudes, and Actions CULTURAL ATTITUDES AND ACTIONS Belief Stereotype Generalised belief about a group Attitude Prejudice Attitude or evaluation of a group Action Discrimination Unequal treatment or action",
       "svg": null,
       "questions": [
         2
@@ -1180,7 +1180,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-cultural-encapsulation.svg",
       "source": "Theory and Concepts",
       "title": "Cultural Encapsulation",
-      "words": "Cultural Encapsulation Cultural Encapsulation Gilbert Wrenn (1962) Inside the capsule The counsellor sees only one worldview My way is the way Family Faith Language History Counsellor Client Context goes unseen One standard is used to judge everyone. Client says “I must ask my parents before I decide.” Encapsulated Imposes own goal “You are an adult. Decide alone.” Culturally aware Asks about context “How does your family decide?” Way out: question your own assumptions. Then learn what the choice means to this client.",
+      "words": "Cultural Encapsulation WRENN (1962) · CULTURAL ENCAPSULATION Counsellor trapped in own worldview Overlooks the client's cultural context",
       "svg": null,
       "questions": [
         2
@@ -1194,7 +1194,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-cultural-adaptation.svg",
       "source": "Theory and Concepts",
       "title": "Acculturation, Assimilation, and Cultural Pluralism",
-      "words": "Acculturation, Assimilation, and Cultural Pluralism Cultural Adaptation Acculturation, assimilation and pluralism Acculturation Culture changes through contact influence influence Heritage culture Wider culture Four ways a person can acculturate Keeps heritage culture? Yes No Joins wider culture? Yes No Integration Both cultures are part of daily life Assimilation Takes on the wider culture, loses own Separation Keeps to the heritage culture Marginalisation Cut off from both, often by exclusion Cultural pluralism Many cultures in one shared society Groups keep their values and still take part. Acculturation: a process. Assimilation: one of four ways. Pluralism: a society of many cultures.",
+      "words": "Acculturation, Assimilation, and Cultural Pluralism RELATED CONCEPTS · CULTURAL ADAPTATION Acculturation Cultural change through contact Assimilation Adopt dominant culture; lose distinct identity Cultural pluralism Distinct cultures coexist",
       "svg": null,
       "questions": [
         2
@@ -1208,7 +1208,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-alloplastic-autoplastic-coping.svg",
       "source": "Theory and Concepts",
       "title": "Alloplastic and Autoplastic Coping",
-      "words": "Alloplastic and Autoplastic Coping Alloplastic and Autoplastic Coping Where does the change happen? One client says “People at work mock my accent.” Alloplastic Change the environment change Client Workplace “I will report it and ask for fair rules.” Allo- means other: the world outside. Autoplastic Change oneself change inside Client Workplace “I will use a new way to stay calm.” Auto- means self: thoughts and behaviour. Often, a mix works best both Environment only Self only Ask: what needs to change? Unfair treatment needs more than self-change.",
+      "words": "Alloplastic and Autoplastic Coping COPING WITH THE ENVIRONMENT Alloplastic Autoplastic Change the environment Change oneself e.g. challenge discrimination e.g. change coping response",
       "svg": null,
       "questions": [
         2
@@ -1222,7 +1222,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-contracting-across-therapy-models.svg",
       "source": "Theory and Concepts",
       "title": "Contracting Across Therapy Models",
-      "words": "Contracting Across Therapy Models Contracting Across Therapy Models One tool, two different models Transactional analysis P A C Ego states Behaviour therapy Reinforcement schedules Contracting both use it Adult-to-Adult agreement Clear, observable goals What a contract says Goal Say no to one extra task a week Client does Practises, then keeps a record Counsellor does Teaches the skill and gives feedback Review Checks progress together in four weeks Client and counsellor agree together. A contract is an agreement, not an ego state.",
+      "words": "Contracting Across Therapy Models CONTRACTING · SHARED THERAPEUTIC PROCESS Transactional analysis Behaviour therapy Agree on goals, actions and responsibilities Review progress together · a process, not an ego state",
       "svg": null,
       "questions": [
         3
@@ -1236,7 +1236,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-transactional-analysis-ego-states.svg",
       "source": "Theory and Concepts",
       "title": "Transactional Analysis Ego States",
-      "words": "Transactional Analysis Ego States Transactional Analysis Ego States Eric Berne: three parts in one person One event, three possible voices “Your friend cancels dinner.” P A C Parent like superego Rules and care learned from others Critical “You should keep your promises!” Nurturing “You must be tired. Get some rest.” Adult like ego Facts, here and now “Which day next week is free?” Child like id Feelings and habits from childhood Natural spontaneous “No fair! I was so excited!” Adapted complies “It’s fine. I won’t complain.” Little Professor intuitive “My hunch: it’s a surprise!” Three states in one person, not three ages. Structural analysis: find the state in use.",
+      "words": "Transactional Analysis Ego States BERNE · TRANSACTIONAL ANALYSIS · EGO STATES P Parent · internalised messages “You must follow the rules.” A Adult · here-and-now processing “What are the facts?” C Child · childhood experience “I feel scared.” Three ego states within one person, not three ages.",
       "svg": null,
       "questions": [
         3
@@ -1250,7 +1250,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-transaction-types.svg",
       "source": "Theory and Concepts",
       "title": "Transactional Communication Types",
-      "words": "Transactional Communication Types Transactional Communication Types Berne: which ego states are talking? Complementary Arrows run parallel P A C P A C Adult to Adult “What time is it?” Adult to Adult “Three o’clock.” Expected reply Crossed Arrows cross P A C P A C Adult to Adult “What time is it?” Parent to Child “Buy a watch!” Unexpected reply Ulterior A hidden message below P A C P A C Open: Adult to Adult “Working late?” “Yes. You too?” Hidden: Child to Child “I like you.” “I like you too.” Parallel is not only Adult to Adult. Parent to Child, then Child to Parent, is parallel too.",
+      "words": "Transactional Communication Types TRANSACTIONS · COMMUNICATION PATHS Complementary P P A A C C Expected reply Crossed P P A A C C Unexpected reply Ulterior P P A A C C Hidden message",
       "svg": null,
       "questions": [
         3
@@ -1264,7 +1264,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-strokes-interpersonal-recognition.svg",
       "source": "Theory and Concepts",
       "title": "Strokes and Interpersonal Recognition",
-      "words": "Strokes and Interpersonal Recognition Strokes and Interpersonal Recognition Transactional Analysis: Eric Berne “Good morning!” A stroke One unit of recognition from another person Positive stroke feels welcome Conditional for what you do “Great work today.” Unconditional for who you are “I’m glad you’re here.” Negative stroke hurts, but is still attention Conditional for what you do “Your report is late.” Unconditional for who you are “I don’t like you.” No stroke ignored No greeting, no look, no reply Any stroke can feel better than none. So a person can seek negative attention.",
+      "words": "Strokes and Interpersonal Recognition STROKES · INTERPERSONAL RECOGNITION A unit of recognition from another person Example: a greeting or acknowledgement",
       "svg": null,
       "questions": [
         3
@@ -1278,7 +1278,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-life-positions.svg",
       "source": "Theory and Concepts",
       "title": "Transactional Analysis Life Positions",
-      "words": "Transactional Analysis Life Positions Transactional Analysis Life Positions Thomas Harris: I’m OK – You’re OK One event, four views of self and other “Our project failed.” You’re OK You’re not OK I’m OK I’m not OK I You Healthy “We can fix this together.” Respects both I You Blames others “This is all your fault.” Distrusts you I You Blames self “I ruin things. You never do.” Feels less than you I You Hopeless “We both fail. Why try?” Gives up on both The healthy position accepts both people. A position shapes how people seek strokes.",
+      "words": "Transactional Analysis Life Positions LIFE POSITIONS · SELF AND OTHER I’m OK You’re OK I’m not OK You’re OK I’m OK You’re not OK I’m not OK You’re not OK",
       "svg": null,
       "questions": [
         3
@@ -1292,7 +1292,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-operant-conditioning-consequence-matrix.svg",
       "source": "Theory and Concepts",
       "title": "Operant Conditioning Consequence Matrix",
-      "words": "Operant Conditioning Consequence Matrix Operant Conditioning Consequences B. F. Skinner: what follows a behaviour Positive add something Negative remove something Reinforcement: the behaviour happens more Positive reinforcement Well done! Child practises, then gets praise Practises more Negative reinforcement Driver buckles up, and the alarm stops Buckles up more Punishment: the behaviour happens less Positive punishment Child breaks a rule, then gets a chore Breaks rule less Negative punishment Child breaks a rule, then loses the game Breaks rule less Extinction The usual reward stops coming. The behaviour slowly fades. Example: jokes get no laughs. Negative does not mean bad. It means removed. Ask: added or removed? Then: more or less?",
+      "words": "Operant Conditioning Consequence Matrix OPERANT CONDITIONING · CONSEQUENCE MATRIX + Add stimulus − Remove stimulus Positive reinforcement Praise after practice ↑ Behaviour increases Negative reinforcement Alarm stops after buckling ↑ Behaviour increases Positive punishment Extra chore after rule breach ↓ Behaviour decreases Negative punishment Lose game access ↓ Behaviour decreases Extinction: discontinue maintaining reinforcement Previously reinforced behaviour declines",
       "svg": null,
       "questions": [
         3
@@ -1306,7 +1306,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-validity-and-reliability.svg",
       "source": "Theory and Concepts",
       "title": "Validity and Reliability",
-      "words": "Validity and Reliability Validity and Reliability Meaning and consistency of scores Scores scatter, off target Not reliable Not valid Same place, but off target Reliable Not valid Same place, on target Reliable Valid Gold centre: what the test should measure Reliability Are the scores consistent? Test–retest A A wait Stability over time Alternate forms A B Equivalence of versions Internal consistency odd even Split-half, Cronbach’s α Inter-rater Two scorers agree Evidence in numbers Reliability coefficient, SEM Weakened by random error uneven administration uneven scoring Validity Do they mean what we say they mean? Content Covers the whole subject Criterion: concurrent Test Now Fits a measure taken now Criterion: predictive Test Later Forecasts a later result Construct Test related unrelated Convergent, discriminant Evidence in numbers Correlation, factor analysis Weakened by incomplete coverage measuring something else a poor criterion A reliable test is not always valid. Low reliability limits validity.",
+      "words": "Validity and reliability measurement consistency of scores meaning interpretation reliability evidence methods validity evidence methods test retest equivalence internal consistency interrater agreement content criterion construct convergent discriminant measurement error threats",
       "svg": null,
       "questions": [
         4
@@ -1320,7 +1320,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-spearman-brown-test-length.svg",
       "source": "Theory and Concepts",
       "title": "Spearman–Brown Test-Length Formula",
-      "words": "Spearman–Brown Test-Length Formula Spearman–Brown Test-Length Formula How does test length change reliability? 10 questions r = .60 original test × 2 20 questions r = .75 more reliable new r = k × r 1 + ( k − 1) × r k : times longer new 20 ÷ old 10 = 2 r : original reliability 60% true-score variance 2 × .60 1 + (1 × .60) = 1.20 1.60 = .75 Longer helps, but each gain is smaller .43 5 .60 10 .75 20 .82 30 .86 40 new r items A shorter test is less reliable. Why does it work? More items average out random error. The shared true-score part stays. Same formula: new r = r ÷ [r + (1 − r) ÷ k] Split-half: each half is short. Use k = 2 to estimate the reliability of the full test. Assumes comparable items, uncorrelated errors.",
+      "words": "Spearman–Brown Test-Length Formula TEST LENGTH · SPEARMAN–BROWN How does changing test length affect reliability? 10 questions r = .60 20 questions r = .75 r(new) = kr 1 + (k − 1)r Understanding each part k · Length multiplier 20 ÷ 10 = 2 New length ÷ old length r · Original reliability .60 = 60% True-score variance proportion kr · Numerator 2 × .60 = 1.20 Scales the original reliability 1 + (k − 1)r 1 + (2 − 1).60 = 1.60 Adjusts for shared true-score variance Why the denominator? Averaging comparable items reduces random error, not the shared true-score variance. Equivalent form: r(new) = r / [r + (1 − r)/k] 1.20 ÷ 1.60 = .75 Assumes comparable items with uncorrelated errors.",
       "svg": null,
       "questions": [
         4
@@ -1334,7 +1334,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-norms-z-scores-percentiles.svg",
       "source": "Theory and Concepts",
       "title": "Norms, Z-Scores, and Percentiles",
-      "words": "Norms, Z-Scores, and Percentiles Norms, Z-Scores, and Percentiles Three steps to understand a score of 115 1 Norm group People who took the test before Mean 100, SD 15 100 115 2 Standard score (z-score) How many SDs from the mean? 1 SD above Score 55 70 85 100 115 130 145 z-score −3 −2 −1 0 +1 +2 +3 Percentile 0.1 2 16 50 84 98 99.9 z = (115 − 100) ÷ 15 = +1 Above the mean: plus · Below: minus · At the mean: 0 3 Percentile rank How many people score the same or lower? About 84 of 100 people: 84th percentile The outlined circles are the 16 who score higher. A percentile is not a percentage correct. Percentiles here assume a normal distribution.",
+      "words": "Norms, Z-Scores, and Percentiles NORMS AND STANDARD SCORES 1. Norm group Reference sample for score interpretation Mean = 100 · SD = 15 2. Standard score (z-score) 55 -3 70 -2 85 -1 100 0 115 1 130 2 145 3 z = (115 − 100) / 15 = +1 A z-score tells how many SDs a score is from the mean. Positive = above · Negative = below · Zero = mean 3. Percentile rank 84% Approximately 84th percentile Assuming a normal distribution",
       "svg": null,
       "questions": [
         4
@@ -1348,7 +1348,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-norm-group-score-comparison.svg",
       "source": "Theory and Concepts",
       "title": "Same Score Across Different Norm Groups",
-      "words": "Same Score Across Different Norm Groups Same Score, Different Norm Groups A score needs a comparison group Score: 115 One client, one result Norm group A Mean 100, SD 15 z = +1 84th percentile 70 85 100 115 130 145 Blue area: people at or below the score Norm group B Mean 115, SD 15 z = 0 50th percentile 70 85 100 115 130 145 Each tool answers a different question Norms How does it compare? SEM How precise is the score? Validity Is its meaning supported? The score did not change. The group did. Normal distributions, for illustration.",
+      "words": "Same Score Across Different Norm Groups NORMS · SCORE INTERPRETATION Same score. Different reference groups. Raw score 115 Norm group A Mean = 100 · SD = 15 115 z = +1 84th percentile Norm group B Mean = 115 · SD = 15 115 z = 0 50th percentile What question does each concept answer? SEM How precise is the score? Validity Is its meaning supported? Norms How does it compare? Illustrative normal distributions.",
       "svg": null,
       "questions": [
         4
@@ -1362,7 +1362,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-parenting-discipline-and-control.svg",
       "source": "Theory and Concepts",
       "title": "Behavioural Control, Psychological Control, and Inductive Discipline",
-      "words": "Behavioural Control, Psychological Control, and Inductive Discipline Parenting: Discipline and Control Limits, pressure or reasons? Behavioural control Rules, monitoring and limits on what a child does Guides the action Psychological control Guilt, shame or withdrawal of love to get obedience Often linked with distress because… Inductive discipline Explains how behaviour affects other people Gives reasons Baumrind’s styles mix them differently Authoritative firm limits + reasons Authoritarian strict limits few reasons Permissive few limits rarely says no Same firmness? Listen for the reasons. Authoritative explains. Authoritarian commands.",
+      "words": "Behavioural Control, Psychological Control, and Inductive Discipline PARENTING · DISCIPLINE AND CONTROL 1 Behavioural control Rules, monitoring and limits 2 Psychological control Guilt, shame or love withdrawal 3 Inductive discipline Explain effects of behaviour RELATED DEVELOPMENTAL CONCEPTS 1 Attachment Child–caregiver security relationship 2 Temperament Individual patterns of emotional reactivity",
       "svg": null,
       "questions": [
         5
@@ -1376,7 +1376,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-external-to-internal-self-regulation.svg",
       "source": "Theory and Concepts",
       "title": "From External Control to Self-Regulation",
-      "words": "From External Control to Self-Regulation From External Control to Self-Regulation How a rule moves inside the child Rule: ask first. Reason: it is your sister’s bike. Parent Ask first Sets the limit and explains why Practice Ask first Child says it and tries it, with support Child Ask first Recalls the rule and uses it alone Now nobody is watching His sister’s bike is right there. “Will I get caught?” Rule still outside “It is hers. I will ask first.” Rule now inside Reasons and practice help a rule move in. Supportive structure can build autonomy.",
+      "words": "From External Control to Self-Regulation FROM EXTERNAL TO INTERNAL REGULATION Parent Sets limits Explains why Practice Child rehearses choices Child Internalises self-control Supportive structure can help build autonomy.",
       "svg": null,
       "questions": [
         5
@@ -1390,7 +1390,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-three-discipline-responses.svg",
       "source": "Theory and Concepts",
       "title": "Three Responses to the Same Misbehaviour",
-      "words": "Three Responses to the Same Misbehaviour Three Responses to the Same Misbehaviour Different words teach different lessons A child hits his brother. Parent says Child may learn Behavioural control “Stop. Keep your hands to yourself.” “I must not hit.” Psychological control “You make me ashamed to be your parent.” “I am bad.” Inductive discipline “Look, that hurt him. How can you repair it?” “I hurt him. I can help.” Limits and reasons can work together. Shame attacks the child, not the act.",
+      "words": "Three Responses to the Same Misbehaviour SAME MISBEHAVIOUR · THREE RESPONSES Example: a child hits a sibling. Behavioural control Stop hitting. Hands stay to yourself. Psychological control You make me ashamed to be your parent. Inductive discipline Look how hurt your sibling feels. How can you repair it?",
       "svg": null,
       "questions": [
         5
@@ -1404,7 +1404,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-attachment-and-temperament.svg",
       "source": "Theory and Concepts",
       "title": "Attachment and Temperament",
-      "words": "Attachment and Temperament Attachment and Temperament A relationship, or the child’s own style? Attachment A bond between child and caregiver secure base explores returns She plays, gets a fright, then runs back. Temperament An early, built-in style in one child Bang! same event Small reaction Big reaction reactivity Children differ in how strongly they react. Where they meet: goodness of fit Care that suits this child’s temperament Relationship security is not reactivity. A child who cries easily can be securely attached.",
+      "words": "Attachment and Temperament ATTACHMENT AND TEMPERAMENT Attachment Caregiver as secure base Explore → return Temperament Individual reactivity Same event, different response Relationship security ≠ individual reactivity.",
       "svg": null,
       "questions": [
         5
@@ -1418,7 +1418,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-discipline-targets.svg",
       "source": "Theory and Concepts",
       "title": "What Discipline Changes",
-      "words": "What Discipline Changes What Discipline Changes Three places a parent can aim He grabs his sister’s toy. 1 2 3 1 His behaviour Behavioural control sets a limit “Give the toy back.” 2 His feelings about himself Psychological control adds guilt or shame “Nobody could love a boy like you.” 3 His effect on others Inductive discipline builds empathy “She is crying. She was using it.” Aim at the act and its effect, not at the child’s sense of worth.",
+      "words": "What Discipline Changes DISCIPLINE · WHAT IS BEING INFLUENCED? ! Behaviour Inner feelings Consequences Set a limit Apply pressure Build empathy",
       "svg": null,
       "questions": [
         5
@@ -1432,7 +1432,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-co-regulation-self-regulation.svg",
       "source": "Theory and Concepts",
       "title": "Co-Regulation to Self-Regulation",
-      "words": "Co-Regulation to Self-Regulation Co-Regulation to Self-Regulation Learning to calm strong feelings What changes: who does the calming Guidance “I am here. Let’s breathe slowly.” Adult lends calm Adult Child Practice “What helps you to feel calm?” They do it together Adult Child Independent use “I will take slow breaths.” Child uses the skill; adult stays available Adult Child Support fades as the skill grows. We all still need other people’s calm at times.",
+      "words": "Co-Regulation to Self-Regulation CO-REGULATION → SELF-REGULATION Guidance Practice Independent use",
       "svg": null,
       "questions": [
         5
@@ -1445,8 +1445,8 @@ const LIBRARY_OTHER_DRAWINGS = [
     {
       "file": "knowledge-related-therapy-mechanisms.svg",
       "source": "Theory and Concepts",
-      "title": "Reality Therapy, REBT and Systematic Desensitisation",
-      "words": "Reality Therapy, REBT and Systematic Desensitisation Reality Therapy, REBT and Systematic Desensitisation What does each one work on? One client says “I am too afraid to speak in class.” Reality Therapy William Glasser Ask one question Stay silent I want to take part Works on behaviour Does this choice help? Plan a better one. REBT Albert Ellis “I must be perfect.” “I can make a mistake and cope.” dispute Rigid belief Flexible belief Works on thoughts Test the rigid belief. Build a flexible one. Systematic Desensitisation Joseph Wolpe Ask a friend Speak in a small group Speak to the class Relax at each step Works on feelings: fear Pair relaxation with small steps, low fear to high. Same client, three mechanisms. Ask: action, belief or fear?",
+      "title": "Reality Therapy, REBT, and Systematic Desensitisation",
+      "words": "Reality Therapy, REBT, and Systematic Desensitisation RELATED THERAPIES · DISTINCT MECHANISMS 1 Reality therapy Evaluate choices; plan effective behaviour 2 REBT Identify and dispute rigid beliefs 3 Systematic desensitization Graded exposure paired with relaxation DBT · TARGET PRIORITIES 1 1 · Life-threatening Address immediate safety 2 2 · Therapy-interfering Address barriers to treatment 3 3 · Quality-of-life Address harmful life patterns 4 Skills acquisition Build and generalise effective skills",
       "svg": null,
       "questions": [
         6
@@ -1460,7 +1460,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-dbt-treatment-modes-functions.svg",
       "source": "Theory and Concepts",
       "title": "DBT Treatment Modes and Their Functions",
-      "words": "DBT Treatment Modes and Their Functions DBT Treatment Modes and Their Functions Four modes, each with its own job Three modes work with the client Individual therapy Motivate Set targets, study behaviour Skills training Learn Learn new skills, often in a group Phone coaching Apply Use the skills in daily life One mode works with the therapist Consultation team Support Helps therapists stay effective Phone coaching between sessions Strong urge at home Brief call to therapist Client uses a skill Standard DBT all four modes DBT-informed only some of the modes Modes are how DBT is delivered. Skills, such as mindfulness, are what is taught.",
+      "words": "DBT Treatment Modes and Their Functions FOUR MODES · FOUR FUNCTIONS Individual therapy Analyse behaviour; set targets Skills training Learn and practise skills Phone coaching Apply skills in daily life Consultation team Support therapist effectiveness",
       "svg": null,
       "questions": [
         6
@@ -1474,7 +1474,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-dbt-acceptance-change-in-practice.svg",
       "source": "Theory and Concepts",
       "title": "DBT Acceptance and Change in Practice",
-      "words": "DBT Acceptance and Change in Practice DBT Acceptance and Change in Practice Two truths at the same time Client says “I am overwhelmed. I want to quit my course.” Acceptance Change I see why “Your distress makes sense.” What next? “Let us plan one small step.” AND Skills that accept Mindfulness Distress tolerance Skills that change Emotion regulation Interpersonal effectiveness One side alone is out of balance Only acceptance Client feels heard but can stay stuck Only change Client can feel judged or not heard Therapist says both “Of course you feel overwhelmed, AND we can work on what to do.” Say “and”, not “but”. Dialectical: two opposites can both be true.",
+      "words": "DBT Acceptance and Change in Practice ACCEPTANCE AND CHANGE · ONE MOMENT Client: “I feel overwhelmed and want to give up.” Acceptance Your distress makes sense. Notice it without judgement. Change Choose a small next step. Practise an effective skill. Validate the experience AND change the response.",
       "svg": null,
       "questions": [
         6
@@ -1488,7 +1488,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-dbt-biosocial-reciprocal-pattern.svg",
       "source": "Theory and Concepts",
       "title": "Biosocial Model: Reciprocal Pattern",
-      "words": "Biosocial Model: Reciprocal Pattern Biosocial Model: Reciprocal Pattern How DBT explains emotion dysregulation Emotional vulnerability Bio: the person’s temperament Person strong, fast reaction slow to calm Emotion time typical Feels quickly, feels strongly, calms slowly Strong reaction draws criticism Dismissal makes emotion rise Invalidating environment Social: how others respond “I am scared.” “Stop overreacting!” Feelings are ignored, denied or punished over time Emotion dysregulation Hard to name feelings, trust them, or calm down Can grow when the pattern repeats Not one cause, and not blame. Biology and environment shape each other.",
+      "words": "Biosocial Model: Reciprocal Pattern BIOSOCIAL MODEL · RECIPROCAL PATTERN Vulnerability Intense emotional response Invalidation Response is dismissed Dysregulation Interaction can amplify distress",
       "svg": null,
       "questions": [
         6
@@ -1502,7 +1502,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-dbt-skills-in-practice.svg",
       "source": "Theory and Concepts",
       "title": "DBT Skills in Practice",
-      "words": "DBT Skills in Practice DBT Skills in Practice Four skills for one hard evening What happened A friend cancels at the last minute. Accept this moment as it is a thought Mindfulness Notice the present without judging it “I notice the thought: she hates me.” Distress tolerance Get through a crisis without making it worse “I ride out the urge to send angry texts.” Change what can be changed Emotion regulation Name the emotion, then act to shift it “This is hurt. A walk will help me calm.” I need… Interpersonal effectiveness Ask clearly, keep respect “I felt hurt. Please call if plans change.” What does this moment need? Pick one skill, or use several together.",
+      "words": "DBT Skills in Practice FOUR SKILLS · PRACTICAL APPLICATION Mindfulness Notice a thought without judging it. Distress tolerance Ride out an urge without acting on it. Emotion regulation Identify the emotion; choose an effective action. Interpersonal effectiveness Ask clearly for a need; maintain self-respect.",
       "svg": null,
       "questions": [
         6
@@ -1516,7 +1516,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-dbt-target-priorities.svg",
       "source": "Theory and Concepts",
       "title": "DBT Target Priorities",
-      "words": "DBT Target Priorities DBT Target Priorities What does the session treat first? This week Order of work Missed a session Rent not paid again Self-harm on Tuesday No Wants to say no calmly 1 Life-threatening Suicidal acts, self-harm, urges 2 Therapy-interfering Missed sessions, no homework 3 Quality of life Serious problems with work, home or money 4 Skills to increase Learn and use better responses “Can we talk about rent?” “Yes, today. First, tell me about Tuesday.” Safety first, then therapy, then quality of life. A diary card shows which targets came up.",
+      "words": "DBT Target Priorities TARGET PRIORITIES · WHAT COMES FIRST? 1 · Life-threatening 2 · Therapy-interfering 3 · Quality-of-life 4 · Skills acquisition Address higher-priority targets first.",
       "svg": null,
       "questions": [
         6
@@ -1530,7 +1530,7 @@ const LIBRARY_OTHER_DRAWINGS = [
       "file": "knowledge-therapeutic-modalities.svg",
       "source": "Theory and Concepts",
       "title": "Therapeutic Modalities",
-      "words": "Therapeutic Modalities Therapeutic Modalities Know each therapy by its framework Reality Therapy William Glasser W ant What do I want? D oing What am I doing? E valuate Does it help? P lan What do I do next? WDEP steps come from Robert Wubbolding. REBT Albert Ellis A Event Friend does not reply B Belief “Nobody likes me.” C Consequence Sad, stays at home D Dispute “Is that really true?” E New effect DBT Marsha Linehan Individual therapy Skills training Consultation team Phone coaching Phone coaching: use a skill between sessions Phone coaching points to DBT. WDEP: reality therapy. ABC: REBT.",
+      "words": "Reality Therapy William Glasser WDEP choice planning REBT Albert Ellis ABC Event Belief Consequence dispute beliefs DBT Marsha Linehan individual therapy skills training consultation team phone coaching",
       "svg": null,
       "questions": [],
       "sourceUrl": "Drawings/knowledge-therapeutic-modalities.svg"
@@ -1572,26 +1572,26 @@ const LIBRARY_OTHER_DRAWINGS = [
       "sourceUrl": "Drawings/knowledge-piaget-cognitive-development.svg"
     }
   ],
-  [10000,{"file":"knowledge-independent-and-dependent-variables.svg","source":"Theory and Concepts","title":"Independent and Dependent Variables","words":"Independent and Dependent Variables Independent and Dependent Variables What is changed, what is measured Research question Does relaxation practice lower anxiety? IV Independent variable Set by the researcher DV Dependent variable Measured as the result Group 1 Relaxation practice Anxiety score Lower Group 2 No practice Anxiety score Higher Keep other things equal Random groups Same test Same length Then the IV is the likely reason for a difference. I for IV I change it D for DV Data that I collect Ask: what was changed? That is the IV. What was measured to see the effect? The DV. Purple Book 707","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-independent-and-dependent-variables.svg"}],
-  [10001,{"file":"knowledge-type-i-and-type-ii-errors.svg","source":"Theory and Concepts","title":"Type I and Type II Errors","words":"Type I and Type II Errors Type I and Type II Errors Two ways to be wrong about H₀ The null hypothesis, H₀, says “This therapy has no effect.” What is really true? H₀ is true no real effect H₀ is false a real effect Your decision Reject H₀ Do not reject H₀ Type I error False alarm α alpha Correct Effect found Power = 1 − β Correct No false claim H₀ is not rejected Type II error Missed effect β beta α β A stricter α, .05 to .01 Fewer false alarms, but more missed effects. A larger sample lowers β. Type I: “It works.” It does not. Type II: “No evidence that it works.” It does. Purple Book 721","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-type-i-and-type-ii-errors.svg"}],
-  [10002,{"file":"knowledge-research-participation-and-consent.svg","source":"Theory and Concepts","title":"Research Participation and Consent","words":"Research Participation and Consent Research Participation and Consent Informed, free and without penalty 1 Tell the person first Why it is done What happens Risks and benefits What stays private “Can I ask questions?” 2 Let the person choose freely Yes, I join can stop at any time No, thank you no need to justify Either choice: no penalty to you Student Grades and academic standing stay the same Client Services continue as before 3 After the study Explain it and clear up mistakes Protect each person’s identity Free to say no, with no penalty. If students need the credit, offer another task. Purple Book 845","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-research-participation-and-consent.svg"}],
-  [10003,{"file":"knowledge-objective-and-projective-tests.svg","source":"Theory and Concepts","title":"Objective and Projective Tests","words":"Objective and Projective Tests Objective and Projective Tests Who supplies the possible answers? Objective Test Clear items, fixed answers True False I sleep well. I like crowds. I worry a lot. Score profile The client picks an answer. A key gives the score. MMPI-2: true, false or cannot say Projective Test Unclear image, open answer “A moth.” “Two dancers.” The client gives the image a personal meaning. Rorschach 10 inkblot cards TAT picture cards, client tells story I like RISB sentences for client to finish Scoring needs more judgement. Objective: the test. Projective: the client. “Objective” describes the scoring, not the truth. Purple Book 660 667","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-objective-and-projective-tests.svg"}],
-  [10004,{"file":"knowledge-response-biases.svg","source":"Theory and Concepts","title":"Response Biases","words":"Response Biases Response Biases A habit moves the answer from the true view true view answer given Disagree Agree Social desirability Chooses what looks good to others “I always help others” “I never lose my temper” Acquiescence Agrees with everything, even opposites “I like crowds” “I hate crowds” Deviation Gives unusual answers, unlike most people “I like to feel safe” “Good news upsets me” Central tendency Stays in the middle, avoids both ends “I enjoy parties” “I like a clear plan” Not a response bias Cultural bias is in the test Standard error is chance variation The score then shows the habit, not only the trait that the test measures. Purple Book 676","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-response-biases.svg"}],
-  [10005,{"file":"knowledge-within-subject-and-between-subject-designs.svg","source":"Theory and Concepts","title":"Within-Subject and Between-Subject Designs","words":"Within-Subject and Between-Subject Designs Within-Subject and Between-Subject Designs Who is compared with whom? Research question Does therapy lower depression? Within-subject or repeated measures Before After 1 1 2 2 3 3 therapy Same people, measured twice Between-subject or between groups Therapy No therapy 1 4 2 5 3 6 vs Different people in each group Strength Each person is their own control No carry-over from one condition to the next Watch for Time, practice and order effects Groups that differ from the start What helps Vary the order of two or more conditions Assign people at random t test for this design Related (paired) t test for this design Independent Ask: same people, or different people? Same: within. Different: between. Purple Book 985","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-within-subject-and-between-subject-designs.svg"}],
-  [10006,{"file":"knowledge-aptitude-and-achievement.svg","source":"Theory and Concepts","title":"Aptitude and Achievement","words":"Aptitude and Achievement Aptitude and Achievement One learner, two kinds of test Before Now Later lessons learner and test with training Achievement looks back Aptitude looks forward Achievement “What have you learned?” Shows knowledge and skills at this time Example the NCE, or a school final exam Check first content validity: does it cover what was taught? Aptitude “How well could you learn this?” Predicts potential, given training and practice Example music aptitude test before any lessons Check first predictive validity: does it forecast later success? High aptitude does not mean skilled now. Potential still needs training and practice. Purple Book 666","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-aptitude-and-achievement.svg"}],
-  [10007,{"file":"knowledge-social-learning.svg","source":"Theory and Concepts","title":"Social Learning","words":"Social Learning Social Learning Albert Bandura: we learn by watching Adult model Child copies Child watches Later, the child hits a doll in the same way. No one taught or rewarded the child. Four things must happen 1. Attention Looks closely at the model 2. Retention Remembers what it saw 3. Reproduction Is able to do the action 4. Motivation Has a reason to do it Copying is more likely when the model is admired powerful well liked Instinct theories Aggression is inborn: it comes from within Social learning Aggression is learned: it comes from models Also called observational learning. It applies to helpful behaviour too. Purple Book 108","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-social-learning.svg"}],
-  [10008,{"file":"knowledge-approach-and-avoidance-conflicts.svg","source":"Theory and Concepts","title":"Approach and Avoidance Conflicts","words":"Approach and Avoidance Conflicts Approach and Avoidance Conflicts Kurt Lewin: pulled, pushed or both Approach–approach Wants both options Beach trip Hill trip “Both look great. Which one?” Usually the easiest: often do one, then the other Avoidance–avoidance Wants neither option Hated job 0 No income “I hate this job, but I need the pay.” To escape one is to face the other Approach–avoidance Wants and fears the same option better pay far from home approach avoid “I want this job, but I would have to move.” Often the hardest: one option pulls and pushes Ask: how many options? Pull or push? Double approach–avoidance: two options, and each has a good side and a bad side. Purple Book 191","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-approach-and-avoidance-conflicts.svg"}],
-  [10009,{"file":"knowledge-employment-status.svg","source":"Theory and Concepts","title":"Employment Status","words":"Employment Status Employment Status Two questions, four answers One trained engineer in four situations Has a job Does it fit the skills and hours? Yes Skills Job Employed, good fit Works as an engineer No Skills Job Underemployed Works as a cashier: skill is not used Has no job Looking for work, and available? Yes 0 Skills Job Unemployed Applies for jobs, but has none yet No 0 Skills Job Not in labour force Is retired, and does not look for work Underemployed is not unemployed There is a job, but it is below the skill level. Many trained people and few skilled jobs can cause it. Some definitions also count too few hours. Purple Book 567","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-employment-status.svg"}],
-  [10010,{"file":"knowledge-work-and-personal-life.svg","source":"Theory and Concepts","title":"Work and Personal Life","words":"Work and Personal Life Work and Personal Life How the job and free time connect One florist, three patterns Spillover Free time is like the job At work Arranges flowers Free time Arranges flowers at home too same Work flows into free time. Compensatory effect Free time makes up for the job At work Works alone in quiet Free time Sings in a loud band opposite Free time gives what the job does not. Segmentation Work and home are kept apart At work Work stays at work Free time No work tasks or work talk A clear line separates the two parts of life. Ask: same, opposite or separate? Do not confuse: in the contrast effect, an interviewer judges you against the applicants before you. Purple Book 572","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-work-and-personal-life.svg"}],
-  [10011,{"file":"knowledge-group-stages.svg","source":"Theory and Concepts","title":"Group Stages","words":"Group Stages Group Stages Tuckman and Jensen: five stages What changes: how members relate Planning starts before the group Is a group the right help? Choose the aim, members, leaders and place Planning continues in every stage 1 ? Forming Members meet and feel unsure. They want to belong, but fear it Also: initial, orientation 2 Storming Conflict over power and control. Some challenge the leader Also: transition, conflict 3 Norming Members agree how to behave. Trust and unity grow Also: cohesion 4 Performing Members work on their goals and help each other to change Also: working stage 5 Adjourning Breaking away: say goodbye and plan for life after the group Also: final, termination Not every group passes through every stage. The line between two stages is not always clear. Purple Book 480 481","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-group-stages.svg"}],
-  [10012,{"file":"knowledge-open-and-closed-groups.svg","source":"Theory and Concepts","title":"Open and Closed Groups","words":"Open and Closed Groups Open and Closed Groups Can a new member join later? Open group New members may join after the start Session 1 Session 10 6 members 6 members Can join Numbers stay steady: places are filled again A newcomer has missed earlier sessions Closed group No new members after the start Session 1 Session 10 6 members 4 members Cannot join Stable membership: often more trust and unity When members leave, the group gets smaller In both types, a member may leave The leader talks about the decision. No one forces or pressures the member to stay. Memory aid: closed group, closed door. Court-ordered? Leaving can have legal results. Purple Book 425 450","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-open-and-closed-groups.svg"}],
-  [10013,{"file":"knowledge-group-leadership-skills.svg","source":"Theory and Concepts","title":"Group Leadership Skills","words":"Group Leadership Skills Group Leadership Skills What does the leader do to help? RULES Set ground rules The leader explains them at the start. “No smoking and no insults here.” Rule becomes usual Norm Leader Member The skill Linking joins what is alike “You both feel alone since you moved.” Blocking stops harm “I will stop you there. No insults.” Clarifying checks the meaning “Do you mean that you feel left out?” Summarising collects the main points “What has each of you learned today?” Linking can build unity. Blocking protects members. The leader or the members can give a summary. Purple Book 483 485","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-group-leadership-skills.svg"}],
-  [10014,{"file":"knowledge-motivational-interviewing.svg","source":"Theory and Concepts","title":"Motivational Interviewing","words":"Motivational Interviewing Motivational Interviewing Miller and Rollnick Aim: the client’s own reasons to change Ambivalence: two sides at once “Drinking helps me to relax.” “I want to be well for my children.” Client Reason to stay the same Reason to change: “change talk” Four processes , in this order 1 Engaging Build a partnership 2 Focusing Choose the change goal 3 Evoking Draw out own reasons 4 Planning Agree the next steps OARS: skills for the whole journey O Open questions “How does drinking affect your week?” A Affirmations “You kept two days free of alcohol.” R Reflections “You want energy for your children.” S Summaries “It relaxes you, but you want change.” The counsellor is a partner and guide. No lectures, threats or arguments for change. Purple Book 1077 1078","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-motivational-interviewing.svg"}],
+  [10000,{"file":"knowledge-independent-and-dependent-variables.svg","source":"Theory and Concepts","title":"Independent and Dependent Variables","words":"Independent and Dependent Variables unfinished placeholder Purple Book 707","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-independent-and-dependent-variables.svg"}],
+  [10001,{"file":"knowledge-type-i-and-type-ii-errors.svg","source":"Theory and Concepts","title":"Type I and Type II Errors","words":"Type I and Type II Errors unfinished placeholder Purple Book 721","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-type-i-and-type-ii-errors.svg"}],
+  [10002,{"file":"knowledge-research-participation-and-consent.svg","source":"Theory and Concepts","title":"Research Participation and Consent","words":"Research Participation and Consent unfinished placeholder Purple Book 845","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-research-participation-and-consent.svg"}],
+  [10003,{"file":"knowledge-objective-and-projective-tests.svg","source":"Theory and Concepts","title":"Objective and Projective Tests","words":"Objective and Projective Tests unfinished placeholder Purple Book 660 667","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-objective-and-projective-tests.svg"}],
+  [10004,{"file":"knowledge-response-biases.svg","source":"Theory and Concepts","title":"Response Biases","words":"Response Biases unfinished placeholder Purple Book 676","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-response-biases.svg"}],
+  [10005,{"file":"knowledge-within-subject-and-between-subject-designs.svg","source":"Theory and Concepts","title":"Within-Subject and Between-Subject Designs","words":"Within-Subject and Between-Subject Designs unfinished placeholder Purple Book 985","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-within-subject-and-between-subject-designs.svg"}],
+  [10006,{"file":"knowledge-aptitude-and-achievement.svg","source":"Theory and Concepts","title":"Aptitude and Achievement","words":"Aptitude and Achievement unfinished placeholder Purple Book 666","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-aptitude-and-achievement.svg"}],
+  [10007,{"file":"knowledge-social-learning.svg","source":"Theory and Concepts","title":"Social Learning","words":"Social Learning unfinished placeholder Purple Book 108","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-social-learning.svg"}],
+  [10008,{"file":"knowledge-approach-and-avoidance-conflicts.svg","source":"Theory and Concepts","title":"Approach and Avoidance Conflicts","words":"Approach and Avoidance Conflicts unfinished placeholder Purple Book 191","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-approach-and-avoidance-conflicts.svg"}],
+  [10009,{"file":"knowledge-employment-status.svg","source":"Theory and Concepts","title":"Employment Status","words":"Employment Status unfinished placeholder Purple Book 567","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-employment-status.svg"}],
+  [10010,{"file":"knowledge-work-and-personal-life.svg","source":"Theory and Concepts","title":"Work and Personal Life","words":"Work and Personal Life unfinished placeholder Purple Book 572","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-work-and-personal-life.svg"}],
+  [10011,{"file":"knowledge-group-stages.svg","source":"Theory and Concepts","title":"Group Stages","words":"Group Stages unfinished placeholder Purple Book 480 481","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-group-stages.svg"}],
+  [10012,{"file":"knowledge-open-and-closed-groups.svg","source":"Theory and Concepts","title":"Open and Closed Groups","words":"Open and Closed Groups unfinished placeholder Purple Book 425 450","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-open-and-closed-groups.svg"}],
+  [10013,{"file":"knowledge-group-leadership-skills.svg","source":"Theory and Concepts","title":"Group Leadership Skills","words":"Group Leadership Skills unfinished placeholder Purple Book 483 485","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-group-leadership-skills.svg"}],
+  [10014,{"file":"knowledge-motivational-interviewing.svg","source":"Theory and Concepts","title":"Motivational Interviewing","words":"Motivational Interviewing unfinished placeholder Purple Book 1077 1078","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-motivational-interviewing.svg"}],
   [10015,{"file":"knowledge-transference-and-countertransference.svg","source":"Theory and Concepts","title":"Transference and Countertransference","words":"Transference and Countertransference Transference and Countertransference Old feelings, opposite directions Transference From client to counsellor Client’s past seen as the father Client Counsellor old feelings “You judge me, just like my father.” A past relationship shapes the client’s view. Countertransference From counsellor to client Counsellor’s past seen as the mother Client Counsellor old feelings “She reminds me of my mother.” Own unresolved issues can affect treatment. Ask: whose past enters the room? If it is the counsellor’s, supervision can help. Purple Book 213 935","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-transference-and-countertransference.svg"}],
-  [10016,{"file":"knowledge-suppression-and-repression.svg","source":"Theory and Concepts","title":"Suppression and Repression","words":"Suppression and Repression Suppression and Repression One painful memory, two ways to push it away A painful memory comes up Suppression On purpose Aware Not aware later It does not sink out of reach Repression Automatic Aware Not aware ? Hidden and active Who decides? The person chooses No choice is made Does the person know it is there? Yes No What does the person say? “I’ll think about it after work.” “I don’t remember that.” Suppression is a choice. Repression is not. Denial: refusing a fact. A few exams mix them up. Purple Book 223","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-suppression-and-repression.svg"}],
-  [10017,{"file":"knowledge-bowen-differentiation.svg","source":"Theory and Concepts","title":"Bowen Differentiation","words":"Bowen Differentiation Bowen Differentiation Be yourself and stay connected Low: fusion High: differentiated Inside one person mixed Thoughts Feelings Feelings take over the thinking Thoughts Feelings Can feel strongly and still think clearly Between family members “we” No clear line between self and other “I” “you” Two separate selves, still connected Example: a mother says “Move back home. I need you.” “I have to move back. She will fall apart without me.” “I love you, Mum. I will stay here and call you on Sunday.” Cutting off family is not differentiation. A key goal of Bowen family therapy Everyone is somewhere on the scale. Purple Book 961","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-bowen-differentiation.svg"}],
-  [10018,{"file":"knowledge-person-centred-core-conditions.svg","source":"Theory and Concepts","title":"Person-Centred Core Conditions","words":"Person-Centred Core Conditions Person-Centred Core Conditions Carl Rogers: three core conditions Client says “She left me. I am worthless.” Congruence (genuineness) The counsellor is real A false front Hides behind an expert role Real “I feel sad as I listen to you.” Unconditional positive regard The counsellor accepts the person if… With conditions “I respect you if you cope well.” No conditions “You have worth, even when you feel this low.” Empathy Understands the client’s world and says so Sympathy Pity from outside: “Oh, you poor thing!” Accurate empathy “You feel rejected and not good enough.” A climate for growth Rogers: people have a natural drive to grow, called self-actualisation. Acceptance of a person is not approval of every act. Research on their effect is mixed. Purple Book 290 291 313 385","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-person-centred-core-conditions.svg"}],
-  [20001,{"file":"combined-people-q1-question.svg","source":"By Question","title":"Question 1: Professional Boundaries","words":"Combined People Q1 Professional Boundaries Sigmund Freud Carl Rogers Arnold Lazarus analytic frame empathy boundary flexibility","svg":null,"questions":[1],"sourceUrl":"Drawings/combined-people-q1-question.svg?v=pedagogy-1"}],
-  [20002,{"file":"combined-people-q2-question.svg","source":"By Question","title":"Question 2: Culture and Counselling","words":"Combined People Q2 Culture and Counselling Kenneth Pike Albert Ellis Maxie Maultsby emic etic REBT RBT cultural lens","svg":null,"questions":[2],"sourceUrl":"Drawings/combined-people-q2-question.svg?v=pedagogy-1"}],
-  [20003,{"file":"combined-people-q3-question.svg","source":"By Question","title":"Question 3: Therapeutic Approaches","words":"Combined People Q3 Therapeutic Approaches Erik Erikson B. F. Skinner Eric Berne training transactional analysis behaviourism contracting","svg":null,"questions":[3],"sourceUrl":"Drawings/combined-people-q3-question.svg?v=pedagogy-1"}]
+  [10016,{"file":"knowledge-suppression-and-repression.svg","source":"Theory and Concepts","title":"Suppression and Repression","words":"Suppression and Repression unfinished placeholder Purple Book 223","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-suppression-and-repression.svg"}],
+  [10017,{"file":"knowledge-bowen-differentiation.svg","source":"Theory and Concepts","title":"Bowen Differentiation","words":"Bowen Differentiation unfinished placeholder Purple Book 961","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-bowen-differentiation.svg"}],
+  [10018,{"file":"knowledge-person-centred-core-conditions.svg","source":"Theory and Concepts","title":"Person-Centred Core Conditions","words":"Person-Centred Core Conditions unfinished placeholder Purple Book 290 291 313 385","svg":null,"questions":[],"sourceUrl":"Drawings/knowledge-person-centred-core-conditions.svg"}],
+  [20001,{"file":"combined-people-q1-question.svg","source":"By Question","title":"Question 1: Professional Boundaries","words":"Combined People Question 1 Professional Boundaries Sigmund Freud Carl Rogers Arnold Lazarus analytic frame empathy context professional limits comparison","svg":null,"questions":[1],"sourceUrl":"Drawings/combined-people-q1-question.svg?v=idea-map-1"}],
+  [20002,{"file":"combined-people-q2-question.svg","source":"By Question","title":"Question 2: Culture and Counselling","words":"Combined People Question 2 Emic Etic Kenneth Pike Albert Ellis Maxie Maultsby REBT RBT cognitive therapy influence ABC","svg":null,"questions":[2],"sourceUrl":"Drawings/combined-people-q2-question.svg?v=idea-map-1"}],
+  [20003,{"file":"combined-people-q3-question.svg","source":"By Question","title":"Question 3: Therapeutic Approaches","words":"Combined People Question 3 Fritz Perls B F Skinner Eric Berne Gestalt behaviourism transactional analysis contracting empty chair","svg":null,"questions":[3],"sourceUrl":"Drawings/combined-people-q3-question.svg?v=idea-map-1"}]
 ];
