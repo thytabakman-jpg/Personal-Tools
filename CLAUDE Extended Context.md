@@ -109,6 +109,10 @@ Existing People cards include completed, partial, and template-only profiles. Fu
 
 #### 1B. Feedback
 
+**Priority first 120 Purple Book question families (canonical working order):** These are the 120 selected for Feedback artwork, not printed Purple Book questions 1–120. Preserve this exact membership and order for priority work. The list was derived from the first occurrence of each `bookQuestion` in the [authored Feedback catalogue](docs/Feedback%20Catalogue%20v1.js), excluding blank placeholders. IDs:
+
+1046, 679, 1051, 361, 1095, 169, 707, 721, 845, 863, 448, 811, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 12, 15, 25, 70, 78, 72, 87, 108, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 115, 116, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 112, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500, 666, 355, 398.
+
 This work has **two distinct tracks: creating missing teaching content and quality-assuring/repairing already-authored cards**. Neither track begins merely because this file is read.
 
 Existing authored Feedback SVGs coexist with **3,920 intentionally blank** answer-option SVGs covering 980 additional question families. Blank files are not completed artwork. Future work fills them with accurate explanations and teaching visuals grounded in the existing question, correct answer, and distractors. Preserve established templates and completed artwork.
