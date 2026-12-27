@@ -76,3 +76,48 @@ The first six Study Guide questions are particularly important polished teaching
 ## On entry
 
 This document supplies vocabulary and file locations only. **No work is requested by reading it.** Do not scan the 1,100-question JSON, enumerate thousands of SVGs, audit the repositories, plan every workstream, or modify files just to onboard. Wait for the user's specific task, then open the smallest relevant set of linked sources. Do not consume GitHub Actions runner minutes without explicit, task-specific permission.
+
+## Additional reference files (optional navigation only)
+
+These are **bookmarks for future task-specific work**, not required onboarding reading. Do not open them in bulk, recursively follow their links, or inspect their contents unless the user's next assignment makes a particular reference relevant. Some links lead to large directories or JSON files.
+
+### Cross-repository orientation and knowledge webs
+- [Personal Tools root CLAUDE.md](../CLAUDE.md) — repository-wide agent context.
+- [Personal Tools Knowledge Web](../Documentation/Knowledge%20Web.md) — architecture and file relationships.
+- [Personal Tools documentation index](../Documentation/README.md) — tool and specification index.
+- [Personal Tools repository README](../README.md) — repository purpose and structure.
+- [ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md) — cross-repository orientation.
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) — Study Guide ownership and relationships.
+- [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md) — project entry point.
+- [Study Guide AGENTS.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md) — project-scoped operating context.
+
+### Study Guide and Purple Book
+- [Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md) — source resource map.
+- [Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md) — question-bank resource entry.
+- [Purple Book data README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md) — data directory guidance.
+- [Original Purple Book question JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json) — large authoritative question source; open only for targeted work.
+- [Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md) — deployment ownership, not an instruction to deploy.
+- [Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md) — presentation-side source navigation.
+
+### Triangle and shared educational architecture
+- [Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md) — Triangle source overview.
+- [Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md) — semantic/model entry.
+- [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md) — authoritative semantic colour reference.
+- [Triangle presentation README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md) — presentation-side Triangle entry.
+- [Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md) — shared educational source overview.
+- [Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md) — study-specific pedagogy context.
+- [Personal Tools Pedagogy Specification](../Documentation/Tool%20Specifications/Pedagogy%20Specification.md) — general visual teaching authority.
+- [Visual Output Specification](../Documentation/Visual%20Output%20Specification%20v1.0.md) — related visual output contract.
+
+### Drawing Library implementation and maintenance
+- [Drawing Library README](README.md) — library-specific entry.
+- [Drawing Library AGENTS.md](AGENTS.md) — local development guidance.
+- [Drawing Library application](Library%20App%20v1.js) — current app implementation reference.
+- [People SVG drawings](Drawings/) — individual and composed artwork.
+- [Feedback SVGs](Feedback/) — canonical answer-option cards.
+- [Authored Feedback catalogue](Feedback%20Catalogue%20v1.js) — existing authored card index.
+- [Blank Feedback catalogue](Blank%20Feedback%20Catalogue%20v1.js) — generated blank-card index.
+- [People catalogue](People%20Catalogue%20v1.js) — People asset index.
+- [Knowledge Web Explorer Specification](../Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md) — navigation tooling, only if a future task requires it.
+
+**Navigation rule:** choose the relevant job above, then consult only the reference that resolves the next concrete question. The existence of this index does not authorise a repository audit, bulk file reading, implementation, or GitHub Actions.
