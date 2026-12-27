@@ -4,8 +4,10 @@ const QUESTION_BY_SG={1046:1,169:2,361:3,679:4,1051:5,1095:6};
 const LIBRARY_DRAWINGS = [...LIBRARY_OTHER_DRAWINGS, ...LIBRARY_PEOPLE_DRAWINGS, ...LIBRARY_FEEDBACK_DRAWINGS]
   .sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const ITEMS = LIBRARY_DRAWINGS.map(item => ({...item, migrated: true}));
-// Each placeholder is backed by its own SVG file; optionIndex uses the book's original answer order.
-ITEMS.push(...LIBRARY_FEEDBACK, ...LIBRARY_BLANK_FEEDBACK);
+// Show authored Feedback only. Generated blank Option A-D frames are unfinished scaffolds,
+// not teaching cards; keeping them out of the visible catalogue prevents duplicate outlines.
+// The blank SVG source files remain on disk until a separate, verified cleanup is authorised.
+ITEMS.push(...LIBRARY_FEEDBACK);
 // Load the current titled-card revision instead of a stale browser-cached SVG.
 for(const item of ITEMS)if(item.bookQuestion&&item.sourceUrl)item.sourceUrl+=(item.sourceUrl.includes('?')?'&':'?')+'v=707-concepts-1';
 const TABS=[

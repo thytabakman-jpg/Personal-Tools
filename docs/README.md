@@ -45,3 +45,7 @@ The generated 3,920 Option A-D placeholders use only the established Feedback ca
 ## Reusable All Answers composition (design target)
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
+
+## Visible Feedback catalogue and unfinished scaffolds
+
+The live Drawing Library lists authored Feedback records, not the 3,920 generated blank Option A-D placeholder records. The blank SVG files and their catalogue remain in the repository as unfinished scaffolds, but they are not shown as teaching cards. For example, `Purple Book 147 - Option C - Feedback.svg` is a blank frame, not an authored explanation. The established stop-sign template applies to categorically wrong practices, while paired concepts and combined answer choices may be better represented by reusable concept cards rather than a literal one-card-per-letter structure. See the root [CLAUDE.md](../CLAUDE.md) for the design decisions; no new work is implied by reading them.

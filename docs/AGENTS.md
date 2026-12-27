@@ -31,3 +31,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - Keep SVG elements independently editable when practical, with descriptive group IDs for meaningful components. Preserve viewBox, transforms, definitions and visual appearance unless the task requires a change.
 - Check the relevant output and run appropriate local checks. Explain what was verified and any limitations.
 - Do not consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Inspect workflow triggers before pushes or pull requests; use a verified self-hosted runner or local checks when appropriate.
+
+## Feedback visibility
+
+The application intentionally excludes `LIBRARY_BLANK_FEEDBACK` from the visible card list. The generated Option A-D SVG frames remain unfinished scaffolds in source and are not evidence of completed artwork. Do not restore the blank catalogue to the displayed ITEMS merely to increase coverage counts; consult the root CLAUDE.md for the established stop-sign, paired-concept and combined-option rules.
