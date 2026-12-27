@@ -947,10 +947,55 @@ function stripFeedbackOuterPlate(svg){
  }
  return removed?new XMLSerializer().serializeToString(doc.documentElement):svg;
 }
+// Composed drawings: a slot such as <svg data-source="Feedback/Card.svg" x y width height/>
+// shows the current version of another library card, so a changed card appears in every
+// drawing that uses it at the next page load. Optional slot attributes: id, data-view
+// (part of the card, as a viewBox) and data-label (accessible name).
+const SLOT_ATTRIBUTES=new Set(['id','x','y','width','height','data-source','data-view','data-label']);
+const itemBySource=new Map(ITEMS.filter(item=>item.sourceUrl).map(item=>[decodeURIComponent(item.sourceUrl.split('?')[0]),item]));
+function hasSlots(svg){return Boolean(svg)&&svg.includes('data-source=')}
+function slotSources(svg){
+ if(!hasSlots(svg))return [];
+ const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+ return [...new Set([...doc.querySelectorAll('svg[data-source]')].map(slot=>itemBySource.get(slot.getAttribute('data-source'))).filter(Boolean))];
+}
+function fillSlots(svg){
+ if(!hasSlots(svg))return svg;
+ const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+ if(doc.querySelector('parsererror'))return svg;
+ [...doc.querySelectorAll('svg[data-source]')].forEach((slot,index)=>{
+   const item=itemBySource.get(slot.getAttribute('data-source')),raw=item&&(edits[item.file]||item.svg);
+   const card=raw&&!hasSlots(raw)?new DOMParser().parseFromString(currentSvg(item),'image/svg+xml').documentElement:null;
+   slot.replaceChildren();
+   if(!card||card.localName!=='svg'||card.querySelector('parsererror')){
+     const note=doc.createElementNS('http://www.w3.org/2000/svg','text');
+     note.setAttribute('x','8');note.setAttribute('y','20');note.setAttribute('font-size','10');note.setAttribute('fill','#e06c75');
+     note.textContent='Card not available';slot.append(note);return;
+   }
+   // Cards share IDs such as "title", so make each ID unique to its slot.
+   const prefix=(slot.id||'slot-'+(index+1))+'--',ids=new Set([...card.querySelectorAll('[id]')].map(node=>node.id));
+   for(const node of [card,...card.querySelectorAll('*')])for(const attr of [...node.attributes]){
+     if(attr.name==='id')attr.value=prefix+attr.value;
+     else if(/^aria-(labelledby|describedby)$/.test(attr.name))attr.value=attr.value.split(/\s+/).map(id=>ids.has(id)?prefix+id:id).join(' ');
+     else if(/href$/.test(attr.name)&&ids.has(attr.value.slice(1))&&attr.value[0]==='#')attr.value='#'+prefix+attr.value.slice(1);
+     else if(attr.value.includes('url(#'))attr.value=attr.value.replace(/url\(#([^)]+)\)/g,(all,id)=>ids.has(id)?`url(#${prefix}${id})`:all);
+   }
+   for(const attr of card.attributes)if(!SLOT_ATTRIBUTES.has(attr.name)&&!attr.name.startsWith('xmlns'))slot.setAttribute(attr.name,attr.value);
+   if(slot.hasAttribute('data-view'))slot.setAttribute('viewBox',slot.getAttribute('data-view'));
+   if(slot.hasAttribute('data-label')){slot.removeAttribute('aria-labelledby');slot.setAttribute('aria-label',slot.getAttribute('data-label'))}
+   slot.append(...[...card.childNodes].map(node=>doc.importNode(node,true)));
+ });
+ return new XMLSerializer().serializeToString(doc.documentElement);
+}
 async function ensureSvg(item){
+ await loadSvg(item);
+ await Promise.allSettled(slotSources(edits[item.file]||item.svg).map(loadSvg));
+}
+async function loadSvg(item){
  if(item.svg!==null)return;
  if(!item.svgLoad){
-   item.svgLoad=fetch(item.sourceUrl).then(response=>{
+   // no-cache: ask the server for the current version on each page load.
+   item.svgLoad=fetch(item.sourceUrl,{cache:'no-cache'}).then(response=>{
      if(!response.ok)throw new Error('Could not load the SVG file');
      return response.text();
    }).then(svg=>{item.svg=svg}).finally(()=>{item.svgLoad=null});
@@ -959,6 +1004,7 @@ async function ensureSvg(item){
 }
 function currentSvg(item){
  const original=edits[item.file]||item.svg;
+ if(hasSlots(original))return fillSlots(original);
  if(!/feedback\.svg$/i.test(item.file))return original;
  return applyFeedbackConceptColours(item.file,stripFeedbackOuterPlate(original));
 }
@@ -997,7 +1043,7 @@ function render(){
   for(const item of ITEMS){
     const p=status[item.file]||'';const match=matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del');
     item.card.hidden=!match;if(match)shown++;
-    if(item.migrated && !edits[item.file] && item.svg===null){
+    if(item.migrated && item.svg===null && (!edits[item.file] || hasSlots(edits[item.file]))){
       item.img.src=item.sourceUrl;
       if(match && !item.previewLoad){
         item.previewLoad=ensureSvg(item).then(()=>{
@@ -1026,10 +1072,10 @@ const panel=el('div','edit-panel'),box=el('section','edit-box'),editorTitle=el('
 const editorHint=el('p','view-help','Edits are saved in this browser and shared by every tab that shows this SVG.');editorHint.style.margin='0';
 const textarea=el('textarea');textarea.setAttribute('aria-label','SVG markup');const editorActions=el('div','edit-actions');
 const cancel=el('button','btn','Cancel'),reset=el('button','btn','Restore original'),save=el('button','btn','Save SVG');editorActions.append(reset,cancel,save);box.append(editorTitle,editorHint,textarea,editorActions);panel.append(box);document.body.append(panel);let editing=null;
-function openEditor(item){editing=item;editorTitle.textContent='Edit SVG · '+item.title;textarea.value=currentSvg(item);panel.classList.add('open');textarea.focus()}
+function openEditor(item){editing=item;editorTitle.textContent='Edit SVG · '+item.title;const raw=edits[item.file]||item.svg;textarea.value=hasSlots(raw)?raw:currentSvg(item);panel.classList.add('open');textarea.focus()}
 function closeEditor(){panel.classList.remove('open');editing=null}
 cancel.onclick=closeEditor;panel.onclick=e=>{if(e.target===panel)closeEditor()};
 reset.onclick=()=>{if(!editing)return;textarea.value=editing.svg};
-save.onclick=()=>{if(!editing)return;const value=textarea.value.trim();let doc;try{doc=new DOMParser().parseFromString(value,'image/svg+xml')}catch(e){alert('This SVG could not be parsed.');return}if(doc.querySelector('parsererror')||doc.documentElement?.localName!=='svg'){alert('Please provide valid SVG markup with an <svg> root element.');return}const previous=edits[editing.file];edits[editing.file]=value;if(!persistEdits()){if(previous===undefined)delete edits[editing.file];else edits[editing.file]=previous;return}const file=editing.file;closeEditor();render();const card=cardByFile.get(file);if(card)card.scrollIntoView({block:'center',behavior:'smooth'})};
+save.onclick=()=>{if(!editing)return;const value=textarea.value.trim();let doc;try{doc=new DOMParser().parseFromString(value,'image/svg+xml')}catch(e){alert('This SVG could not be parsed.');return}if(doc.querySelector('parsererror')||doc.documentElement?.localName!=='svg'){alert('Please provide valid SVG markup with an <svg> root element.');return}const previous=edits[editing.file];edits[editing.file]=value;if(!persistEdits()){if(previous===undefined)delete edits[editing.file];else edits[editing.file]=previous;return}const file=editing.file;closeEditor();render();if(hasSlots(value))ensureSvg(ITEMS.find(i=>i.file===file)).then(render,()=>{});const card=cardByFile.get(file);if(card)card.scrollIntoView({block:'center',behavior:'smooth'})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeEditor()});
 bk.onchange();

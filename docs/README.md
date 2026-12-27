@@ -44,7 +44,7 @@ The generated 3,920 Option A-D placeholders use only the established Feedback ca
 
 ## Reusable All Answers composition (design target)
 
-The reuse method now exists: source slots filled by `python3 "docs/Compose Drawings v1.py"`. Test results and limits are in [Job 2](../CLAUDE%20Job%202.md), section 2A. The six existing All Answers SVGs do not use it yet.
+The reuse method now exists: live source slots, filled by the library page when it loads. Test results and limits are in [Job 2](../CLAUDE%20Job%202.md), section 2A. The six existing All Answers SVGs do not use it yet.
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
 

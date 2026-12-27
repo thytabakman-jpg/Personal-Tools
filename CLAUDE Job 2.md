@@ -39,26 +39,23 @@ Preserve accurate educational meaning, editable source artwork, card ownership a
 
 ### 2A result (tested 27 December 2026)
 
-**Method: source slots, refreshed by one command.** A composition names each source card in a slot. `python3 "docs/Compose Drawings v1.py"` copies the current cards into the slots. The slot format is described at the top of that file. The example is `docs/Composition Templates/Reuse Example v1.svg`: a technical example, not a teaching layout, and not shown on the site.
+**Method: live source slots.** A composed drawing names each card in a slot, and the library page fills the slots with the current cards when it loads (`fillSlots` in `docs/Library App v1.js`):
 
-**The relationship is build-time, not live.** After a card changes, run the command and commit the changed compositions. `docs/Check Library v1.py` fails if a composition does not match its cards. The live site can show an old copy for a short time because of the browser cache.
+`<svg id="norm-sample" data-source="Feedback/Purple Book 679 - Norm Sample - Feedback.svg" x="0" y="0" width="180" height="190"/>`
 
-The "Change SVG 1" example is a private Claude design of the owner, named "Linked SVG demo". It links cards with `<image href>`, and its own text says that it is a simulation. Tests with real cards in a local copy of the library (Chromium):
+Optional: `data-view` shows part of a tall card (a viewBox), and `data-label` replaces the accessible name. The example is `docs/Composition Templates/Reuse Example v1.svg`: a technical example, not a teaching layout, and not shown on the site.
 
-| Method | Library card (`<img>`) | SVG placed directly in a page | After a source card changes |
-|---|---|---|---|
-| Linked `<image href="card.svg">` (the demo) | Blank: browsers block external files here | Works | Live when the page loads again |
-| Linked `<use href="card.svg#id">` | Blank | Works, but each card needs a root ID | Not tested |
-| Card stored as a data URI | Works | Works | Old copy; text and shapes are not editable |
-| **Source slot** | **Works** | **Works** | **Correct after the command** |
+**The relationship is live.** Change a card once; every drawing that uses it shows the change at the next page load, after GitHub Pages has published the commit. No command is necessary. A card edited only in the browser also shows in that browser's composed drawings. `docs/Check Library v1.py` fails if a slot names a card that is not in a catalogue.
 
-- **Fidelity:** all 874 authored SVGs were put in a slot and compared by pixels with the original. 873 matched. `demandingness-structure-comparison.svg` differs only because it names no font, so it takes the font of the composition.
-- **IDs:** 278 cards use the same ID, `title`. The command adds the slot name to each ID, so one card can appear more than once.
-- **Traceability:** each slot stores the source path and the Git blob ID of the card revision.
-- **Partial cards:** `data-view` shows part of a tall drawing, such as the parenting styles matrix.
-- **Limits:** a composition cannot be a source for another one. Cards with `style`, `script` or `foreignObject` are refused (none have them now). Edits saved only in the browser do not reach compositions. The site recolours some words on the two Purple Book 1095 cards (Reality Therapy and REBT); compositions show the colours in the file. Inside an `<img>`, assistive technology gets only the card title.
-- **Not tested:** the Study Guide (needs authorised `ICC-System` access), and browsers other than Chromium.
-- **Fully live alternative:** the site code could fill the slots when a page loads. This is not built. It would work only in the library, so the Study Guide and downloads would still need the command.
+The "Change SVG 1" example is a private Claude design of the owner, named "Linked SVG demo". It links cards with `<image href>`, and its own text says that it is a simulation. In the library, `<image href>` and `<use href>` links to other files are blank, because browsers block external files inside an `<img>`. Slots give the same live result without that problem.
+
+Tested in Chromium with a local copy of the library:
+
+- **Source change:** after a card file changed, an ordinary reload showed the change in both places that used it.
+- **Fidelity:** all 874 authored cards were put in a slot and compared by pixels with their files. 871 matched. The two Purple Book 1095 cards (Reality Therapy, REBT) differ because slots also use the site's concept colours. `demandingness-structure-comparison.svg` names no font, so it takes the font of the composed drawing.
+- **IDs:** 278 cards use the same ID, `title`. The page adds the slot name to each ID, so one card can appear more than once.
+- **Limits:** a composed drawing cannot be a source for another one. The file itself has empty slots, so it is blank outside the library page. Download SVG and Copy SVG give the complete drawing; use one of them for the Study Guide. That copy does not update. Inside an `<img>`, assistive technology gets only the card title.
+- **Not tested:** the Study Guide (needs authorised `ICC-System` access), the published site, and browsers other than Chromium.
 
 This technical capability supports the All Answers and People layouts in 2B. A successful experiment is not evidence that all layouts or destinations are already converted.
 
