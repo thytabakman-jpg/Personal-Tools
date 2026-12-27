@@ -1,10 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="1034" data-answer-index="0">
-  <title id="title">No Answering Machines</title>
-  <desc id="desc">Purple Book 1034, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1034-a-title q1034-a-desc" data-purple-book-question="1034" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1034-a-title">No Answering Machines</title>
+  <desc id="q1034-a-desc">Two views of the same answering machine. On the left, a dashed ban sign over the machine is labelled as not the rule. On the right, the same machine has a lock, because the duty is to protect the messages.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1034-a-art" data-component="artwork" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">No Answering</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Machines</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The codes set no such ban</text>
+        <g id="q1034-a-ban-on-the-tool">
+          <text x="47" y="68" font-size="9" font-weight="bold" fill="#cce5ff">Ban the tool</text>
+          <g transform="translate(47 101) scale(1.05)">
+          <rect x="-24" y="-16" width="48" height="32" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="-19" y="-11" width="38" height="16" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+          <circle cx="-11" cy="-3" r="5" fill="#294764" stroke="#83b7e8"/>
+          <circle cx="-11" cy="-3" r="1.4" fill="#83b7e8"/>
+          <circle cx="11" cy="-3" r="5" fill="#294764" stroke="#83b7e8"/>
+          <circle cx="11" cy="-3" r="1.4" fill="#83b7e8"/>
+          <path d="M-6 2 H6" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-19" y="8.5" width="8" height="4" rx="1" fill="#83b7e8"/>
+          <rect x="-8" y="8.5" width="8" height="4" rx="1" fill="#83b7e8"/>
+          <circle cx="16" cy="10.5" r="2.2" fill="#e3b264"/>
+          </g>
+          <path d="M47 74 A27 27 0 1 1 46.9 74 M28 82 L66 120" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <text x="47" y="146" font-size="9" fill="#cce5ff">Not the rule</text>
+        </g>
+        <g id="q1034-a-divider">
+          <path d="M88 62 V154" fill="none" stroke="#7892b0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1034-a-duty-to-protect">
+          <text x="129" y="68" font-size="9" font-weight="bold" fill="#c3f4e2">Protect it</text>
+          <g transform="translate(129 101) scale(1.05)">
+          <rect x="-24" y="-16" width="48" height="32" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="-19" y="-11" width="38" height="16" rx="8" fill="#1b3049" stroke="#83b7e8"/>
+          <circle cx="-11" cy="-3" r="5" fill="#294764" stroke="#83b7e8"/>
+          <circle cx="-11" cy="-3" r="1.4" fill="#83b7e8"/>
+          <circle cx="11" cy="-3" r="5" fill="#294764" stroke="#83b7e8"/>
+          <circle cx="11" cy="-3" r="1.4" fill="#83b7e8"/>
+          <path d="M-6 2 H6" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-19" y="8.5" width="8" height="4" rx="1" fill="#83b7e8"/>
+          <rect x="-8" y="8.5" width="8" height="4" rx="1" fill="#83b7e8"/>
+          <circle cx="16" cy="10.5" r="2.2" fill="#e3b264"/>
+          </g>
+          <g transform="translate(146 117) scale(1.15)">
+          <path d="M-4 -1 V-4 Q-4 -8 0 -8 Q4 -8 4 -4 V-1" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-7" y="-1" width="14" height="11" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="0" cy="3.6" r="1.5" fill="#c3f4e2"/>
+          <path d="M0 4 V6.5" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="129" y="146" font-size="9" fill="#c3f4e2">The real duty</text>
+        </g>
+        <g id="q1034-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The machine may be used;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">its messages need protection</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">No Answering Machines</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Prohibits answering</tspan><tspan x="90" dy="10.5">machines</tspan></text>
 </svg>

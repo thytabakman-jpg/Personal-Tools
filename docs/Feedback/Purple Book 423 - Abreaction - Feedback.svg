@@ -1,10 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="423" data-answer-index="2">
-  <title id="title">Abreaction</title>
-  <desc id="desc">Purple Book 423, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q423-c-title q423-c-desc" data-purple-book-question="423" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q423-c-title">Abreaction</title>
+  <desc id="q423-c-desc">A dashed memory frame on the left shows the client at a painful past event, under a storm. An arrow brings the memory to the client now, sitting in the present, who feels the same storm of emotion again.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
-    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#00BCAA"/>
+    <g id="q423-c-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Abreaction</text>
+      <text x="88.5" y="34" font-size="10" fill="#83b7e8">Reliving a past event</text>
+      <g id="q423-c-past-event">
+        <rect x="14" y="52" width="54" height="82" rx="6" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="41" y="64" font-size="9" font-weight="bold" fill="#83b7e8">Then</text>
+        <g transform="translate(-4 0)"><path d="M34 86 Q27 86 28 79.500 Q30 74 36 75.500 Q39 68 47 71 Q53 71 54 76 Q62 76 62 82 Q61 86 56 86 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M47 87 L43 93.500 H48 L44.500 100" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="45" cy="109" r="4.89" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M36.2 123.66 Q37.18 115.84 45 115.84 Q52.82 115.84 53.8 123.66 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+      </g>
+      <g id="q423-c-memory-returns">
+        <path d="M75 93 H101 M97 89.5 L101 93 L97 96.5" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="88" y="84" font-size="7.5" fill="#cce5ff">Relived</text>
+      </g>
+      <g id="q423-c-client-now">
+        <rect x="108" y="52" width="55" height="82" rx="6" fill="#294764" stroke="#cce5ff" stroke-width="1.4"/>
+        <text x="135.5" y="64" font-size="9" font-weight="bold" fill="#cce5ff">Now</text>
+        <circle cx="135.5" cy="86" r="8.93" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M119.44 112.78 Q121.22 98.5 135.5 98.5 Q149.78 98.5 151.56 112.78 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M127.45 108.8 L130.9 100.75 L134.35 111.1 L137.8 100.75 L141.25 111.1 L143.55 104.2" fill="none" stroke="#00BCAA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M118.8 84.6 L113.0 83.4" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M122.8 76.8 L118.2 72.8" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M148.2 76.8 L152.8 72.8" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M152.2 84.6 L158.0 83.4" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M119 106 L114 108 M152 106 L157 108" fill="none" stroke="#00BCAA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="q423-c-same-emotion">
+        <text x="88.5" y="150" font-size="9" font-weight="bold" fill="#00BCAA">The same emotion, felt again</text>
+      </g>
+      <g id="q423-c-takeaway" data-component="takeaway">
+        <text x="88.5" y="179.5" font-size="10" fill="#cce5ff">Buried feelings surface when</text>
+        <text x="88.5" y="192.5" font-size="10" fill="#cce5ff">the event is relived</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Abreaction</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Emotional reliving of an</tspan><tspan x="90" dy="10.5">experience</tspan></text>
 </svg>

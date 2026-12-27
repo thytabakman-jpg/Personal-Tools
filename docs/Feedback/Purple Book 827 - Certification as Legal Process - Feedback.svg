@@ -1,10 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="827" data-answer-index="3">
-  <title id="title">Certification as Legal Process</title>
-  <desc id="desc">Purple Book 827, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q827-d-title q827-d-desc" data-purple-book-question="827" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q827-d-title">Certification as Legal Process</title>
+  <desc id="q827-d-desc">Two separate routes run side by side. On the left, a professional body awards a certificate that lets a person use a title. On the right, state law, shown as scales, grants a licence that gives permission to practise.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q827-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Certification as</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Legal Process</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Confuses two credentials</text>
+        <g id="q827-d-divider">
+          <path d="M88.5 58 V163" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" stroke-opacity=".6"/>
+        </g>
+        <g id="q827-d-certification-route">
+          <g transform="translate(-3 0)">
+          <circle cx="41" cy="64" r="4.0375" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M33.7325 76.1125 Q34.54 69.6525 41 69.6525 Q47.46 69.6525 48.2675 76.1125 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="65" cy="64" r="4.0375" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M57.7325 76.1125 Q58.54 69.6525 65 69.6525 Q71.46 69.6525 72.2675 76.1125 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="53" cy="67" r="4.4625" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M44.9675 80.3875 Q45.86 73.2475 53 73.2475 Q60.14 73.2475 61.0325 80.3875 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="53" y="92" font-size="8" fill="#c3f4e2">Professional body</text>
+          <path d="M53 96 V105 M49.5 102 L53 105.5 L56.5 102" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="34" y="109" width="38" height="28" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+          <path d="M40 116 H66 M40 121.5 H56" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="62" cy="129" r="4" fill="#24443f" stroke="#c3f4e2" stroke-width="1.3"/>
+          <text x="53" y="149" font-size="8.5" font-weight="bold" fill="#c3f4e2">Certification</text>
+          <text x="53" y="160" font-size="8.5" fill="#c3f4e2">use of a title</text>
+          </g>
+        </g>
+        <g id="q827-d-licensure-route">
+          <g transform="translate(2 0)">
+          <path d="M123 60 V81 M115 81 H131 M109 64 H137" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M109 64 L104 74 H114 Z M137 64 L132 74 H142 Z" fill="none" stroke="#c49be6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="123" y="92" font-size="8" fill="#dfc3f5">State law</text>
+          <path d="M123 96 V105 M119.5 102 L123 105.5 L126.5 102" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="104" y="109" width="38" height="28" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <rect x="116" y="121" width="14" height="11" rx="1.5" fill="#1b3049" stroke="#dfc3f5" stroke-width="1.3"/>
+          <path d="M119 121 V118 Q119 114 123 114 Q127 114 127 118 V121" fill="none" stroke="#dfc3f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="123" y="149" font-size="8.5" font-weight="bold" fill="#dfc3f5">Licensure</text>
+          <text x="123" y="160" font-size="8.5" fill="#dfc3f5">right to practise</text>
+          </g>
+        </g>
+        <g id="q827-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Certification is recognition;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">licensure is the legal route</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Certification as Legal</tspan><tspan x="90" dy="12">Process</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Treats certification as a</tspan><tspan x="90" dy="10.5">legal process</tspan></text>
 </svg>

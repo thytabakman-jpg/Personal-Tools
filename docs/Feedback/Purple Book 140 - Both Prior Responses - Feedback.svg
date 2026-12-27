@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="140" data-answer-index="2">
-  <title id="title">Both Prior Responses</title>
-  <desc id="desc">Purple Book 140, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q140-c-title q140-c-desc" data-purple-book-question="140" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q140-c-title">Both Prior Responses</title>
+  <desc id="q140-c-desc">Two small cards face each other. The red stop sign shows a diagnosis cut off from culture. The green card shows a person and a diagnosis inside a ring of culture. A not-equal sign between them shows that the two claims contradict each other.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q140-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Both Prior Responses</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Two claims that clash</text>
+        <g id="q140-c-culture-left-out">
+          <path d="M31 64 H57 L76 83 V109 L57 128 H31 L12 109 V83 Z" fill="#c91423" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" transform="translate(2 0)"/>
+          <circle cx="31" cy="87" r="4.25" fill="none" stroke="#ffffff" stroke-width="1.4"/><path d="M24 100 Q24 93 31 93 Q38 93 38 100" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M43 90 L50 100 M50 90 L43 100" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54 83 h13 l5 5 v18 h-18 z" fill="#ffe7e7" stroke="#ffffff" stroke-width="1"/><path d="M67 83 v5 h5 M58 93 h10 M58 97 h10 M58 101 h7" fill="none" stroke="#b01020" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q140-c-culture-included">
+          <rect x="98" y="60" width="64" height="72" rx="7" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <ellipse cx="130" cy="96" rx="28" ry="25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <circle cx="118" cy="89" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M110.35 101.75 Q111.2 94.95 118 94.95 Q124.8 94.95 125.65 101.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M127.500 97 H132" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M134 85 h13 l5 5 v18 h-18 z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M147 85 v5 h5 M138 95 h10 M138 99 h10 M138 103 h7" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q140-c-contradiction">
+          <circle cx="88.5" cy="96" r="7.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M85 94 H92 M85 98 H92 M90.500 91.500 L86.500 100.500" fill="none" stroke="#ffe3b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q140-c-labels">
+          <text x="46" y="57.5" font-size="8.5" fill="#cce5ff">Ignore culture</text>
+          <text x="130" y="57.5" font-size="8.5" fill="#c3f4e2">Include culture</text>
+          <text x="88" y="152" font-size="9" font-weight="bold" fill="#ffe3b0">One rules out the other</text>
+        </g>
+        <g id="q140-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Culture cannot be both</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">ignored and considered</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Both Prior Responses</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Combines the first two</tspan><tspan x="90" dy="10.5">choices</tspan></text>
 </svg>

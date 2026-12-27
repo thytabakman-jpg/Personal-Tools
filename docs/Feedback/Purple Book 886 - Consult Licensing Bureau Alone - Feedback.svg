@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="886" data-answer-index="3">
-  <title id="title">Consult Licensing Bureau Alone</title>
-  <desc id="desc">Purple Book 886, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q886-d-title q886-d-desc" data-purple-book-question="886" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q886-d-title">Consult Licensing Bureau Alone</title>
+  <desc id="q886-d-desc">A counsellor stands on a solid lower step, the state licensing rules. The upper step, how colleagues handle similar cases, is a dashed outline with dashed figures because the counsellor has not consulted them.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q886-d-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Consult Licensing</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Bureau Alone</text>
+      <text x="88" y="48" font-size="10" fill="#83b7e8">Rules are only the base</text>
+      <g id="q886-d-licensing-rules"><rect x="17" y="129" width="142" height="35" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="143" font-size="8.5" font-weight="bold" fill="#78d8b8">State licensing bureau</text><text x="88" y="156" font-size="8.5" fill="#c3f4e2">What the rules require</text></g>
+      <g id="q886-d-counsellor"><circle cx="41" cy="108" r="5.74" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M30.67 125.21 Q31.82 116.03 41 116.03 Q50.18 116.03 51.33 125.21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="41" y="97" font-size="8.5" fill="#cce5ff">Counsellor</text></g>
+      <g id="q886-d-colleagues-step"><rect x="75" y="86" width="84" height="37" rx="4" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="3 2.5"/><text x="117" y="101" font-size="8.5" font-weight="bold" fill="#c49be6">Colleagues</text><text x="117" y="114" font-size="8.5" fill="#dfc3f5">What peers do</text><circle cx="100" cy="64" r="4.25" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="2 1.6"/><path d="M92.35 76.75 Q93.2 69.95 100 69.95 Q106.8 69.95 107.65 76.75 Z" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="2 1.6"/><circle cx="117" cy="64" r="4.25" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="2 1.6"/><path d="M109.35 76.75 Q110.2 69.95 117 69.95 Q123.8 69.95 124.65 76.75 Z" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="2 1.6"/><circle cx="134" cy="64" r="4.25" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="2 1.6"/><path d="M126.35 76.75 Q127.2 69.95 134 69.95 Q140.8 69.95 141.65 76.75 Z" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="2 1.6"/></g>
+      <g id="q886-d-step-not-taken"><path d="M41 87 V78 Q41 74 45 74 H78" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><path d="M78.5 69.5 L83 74 L78.5 78.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="65" font-size="8.5" font-weight="bold" fill="#e3b264">Not asked</text></g>
+      <g id="q886-d-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">The bureau explains the rules;</text><text x="88" y="199" font-size="10" fill="#cce5ff">peers show usual practice</text></g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Consult Licensing</tspan><tspan x="90" dy="12">Bureau Alone</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Consult the licensing</tspan><tspan x="90" dy="10.5">body alone</tspan></text>
 </svg>

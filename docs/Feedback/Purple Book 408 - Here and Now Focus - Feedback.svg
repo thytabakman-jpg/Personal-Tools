@@ -1,10 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="408" data-answer-index="1">
-  <title id="title">Here and Now Focus</title>
-  <desc id="desc">Purple Book 408, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q408-b-title q408-b-desc" data-purple-book-question="408" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q408-b-title">Here and Now Focus</title>
+  <desc id="q408-b-desc">On a line from past to future, a spotlight marks now. In it a counsellor and a client talk about what is happening between them at this moment. Below, primary, secondary and tertiary groups are all shown, because the skill does not mark one group level.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q408-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Here and Now Focus</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The skill of immediacy</text>
+        <g id="q408-b-timeline">
+          <path d="M16 113 H158 M153.500 109 L158.500 113 L153.500 117" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="25" y="107" font-size="8.5" fill="#83b7e8">Past</text>
+          <text x="149" y="107" font-size="8.5" fill="#83b7e8">Future</text>
+        </g>
+        <g id="q408-b-now-spotlight">
+          <rect x="40" y="51" width="92" height="70" rx="8" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="86" y="117" font-size="9.5" font-weight="bold" fill="#78d8b8">Now</text>
+        </g>
+        <g id="q408-b-counsellor-and-client">
+          <circle cx="64" cy="75" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M56.35 87.75 Q57.2 80.95 64 80.95 Q70.8 80.95 71.65 87.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="110" cy="75" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M102.35 87.75 Q103.2 80.95 110 80.95 Q116.8 80.95 117.65 87.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M77 80 H97 M80 77 L76.500 80 L80 83 M94 77 L97.500 80 L94 83" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="86" y="64" font-size="8.5" font-weight="bold" fill="#c3f4e2">Between us</text>
+          <text x="66" y="100" font-size="8.5" fill="#cce5ff">Counsellor</text>
+          <text x="110" y="100" font-size="8.5" fill="#c3f4e2">Client</text>
+        </g>
+        <g id="q408-b-group-levels">
+          <text x="88" y="136" font-size="8.5" fill="#cce5ff">Can be used at any level</text>
+          <rect x="14" y="143" width="45" height="15" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36.5" y="153.5" font-size="8.5" fill="#cce5ff">Primary</text>
+          <rect x="62" y="143" width="53" height="15" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88.5" y="153.5" font-size="8.5" fill="#ffe3b0">Secondary</text>
+          <rect x="118" y="143" width="44" height="15" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="140" y="153.5" font-size="8.5" fill="#dfc3f5">Tertiary</text>
+        </g>
+        <g id="q408-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Immediacy is a skill, not</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a sign of a tertiary group</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Here and Now Focus</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Greater focus on present</tspan><tspan x="90" dy="10.5">interactions</tspan></text>
 </svg>

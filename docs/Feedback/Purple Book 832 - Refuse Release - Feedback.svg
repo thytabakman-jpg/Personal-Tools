@@ -1,10 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="832" data-answer-index="1">
-  <title id="title">Refuse Release</title>
-  <desc id="desc">Purple Book 832, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q832-b-title q832-b-desc" data-purple-book-question="832" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q832-b-title">Refuse Release</title>
+  <desc id="q832-b-desc">A confidential record is closed with a lock. The client holds a green key labelled consent that fits it. Two rows below show the rule: without consent the record stays closed, and with consent it may be released.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q832-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Refuse Release</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The client holds the key</text>
+        <g id="q832-b-confidential-record">
+          <g transform="translate(19 55) scale(1.75)"><path d="M0 3 Q0 0 3 0 H11 L15 4 H29 Q32 4 32 7 V21 Q32 24 29 24 H3 Q0 24 0 21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <g transform="translate(47 85) scale(1.25)"><path d="M-3.5 -4.5 V-8 Q-3.5 -11.5 0 -11.5 Q3.5 -11.5 3.5 -8 V-4.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round"/><rect x="-6.5" y="-4.5" width="13" height="10" rx="1.8" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><circle cy="0.5" r="1.4" fill="#cce5ff"/></g>
+          <text x="47" y="110" font-size="8.5" fill="#cce5ff">Private record</text>
+        </g>
+        <g id="q832-b-consent-key">
+          <circle cx="107" cy="79" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="2.2"/>
+          <path d="M100 79 H82 M87 79 V84 M82 79 V84" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="96" y="67" font-size="9" font-weight="bold" fill="#c3f4e2">Consent</text>
+        </g>
+        <g id="q832-b-client">
+          <circle cx="138" cy="73" r="7.22" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M125.0 94.67 Q126.43 83.11 138 83.11 Q149.57 83.11 151.0 94.67 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M126 85 Q120 85 115 81" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="138" y="110" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q832-b-without-consent">
+          <rect x="20" y="117" width="136" height="21" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <g transform="translate(34 130) scale(0.9)"><path d="M-3.5 -4.5 V-8 Q-3.5 -11.5 0 -11.5 Q3.5 -11.5 3.5 -8 V-4.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round"/><rect x="-6.5" y="-4.5" width="13" height="10" rx="1.8" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><circle cy="0.5" r="1.4" fill="#cce5ff"/></g>
+          <text x="98" y="130.5" font-size="8.5" fill="#cce5ff">No consent: stays closed</text>
+        </g>
+        <g id="q832-b-with-consent">
+          <rect x="20" y="142" width="136" height="21" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <g transform="translate(34 155) scale(0.9)"><path d="M3.5 -4.5 V-8 Q3.5 -11.5 7 -11.5 Q10.5 -11.5 10.5 -8 V-6.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round"/><rect x="-6.5" y="-4.5" width="13" height="10" rx="1.8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><circle cy="0.5" r="1.4" fill="#c3f4e2"/></g>
+          <text x="98" y="155.5" font-size="8.5" fill="#c3f4e2">Consent: may be sent</text>
+        </g>
+        <g id="q832-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Ethics codes protect privacy</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">but allow release by consent</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Refuse Release</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Decline the requested</tspan><tspan x="90" dy="10.5">release</tspan></text>
 </svg>
