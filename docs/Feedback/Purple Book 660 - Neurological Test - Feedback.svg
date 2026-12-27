@@ -1,10 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="660" data-answer-index="1">
-  <title id="title">Neurological Test</title>
-  <desc id="desc">Purple Book 660, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q660-b-title q660-b-desc" data-purple-book-question="660" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q660-b-title">Neurological Test</title>
+  <desc id="q660-b-desc">A brain is linked to three kinds of task: memory, copying a drawing and movement. Performance on the tasks gives clues about brain function. The Halstead-Reitan battery is an example.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q660-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Neurological Test</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">How is the brain working?</text>
+          <g id="q660-b-brain">
+            <path d="M27 92 C19 86 21 74 30 72 C31 62 43 58 50 63 C58 57 71 62 72 71 C81 74 82 87 75 91 C74 98 66 101 60 98 L62 110 H53 L51 99 C43 104 30 101 27 92 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M50 63 C48 70 54 73 50 79 M30 72 C36 71 40 75 38 80 M72 71 C65 71 62 76 66 81 M27 92 C34 92 36 88 42 90 M60 98 C60 92 66 90 70 91" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="51" y="125" font-size="8.5" font-weight="bold" fill="#c3f4e2">Brain function</text>
+          </g>
+          <g id="q660-b-tasks-give-clues">
+            <path d="M88 66 L78 71 M88 95 H81 M88 124 L72 107" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          </g>
+          <g id="q660-b-memory-task">
+            <rect x="89" y="53" width="67" height="24" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><g transform="translate(-5 0)"><rect x="100" y="58" width="8" height="10" rx="1.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/><rect x="104" y="62" width="8" height="10" rx="1.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/></g><text x="111.5" y="68.2" font-size="8" text-anchor="start" fill="#cce5ff">Memory</text>
+          </g>
+          <g id="q660-b-copying-task">
+            <rect x="89" y="83" width="67" height="24" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><g transform="translate(-5 0)"><path d="M100 90 H109 V99 H100 Z M104.5 94.5 L113 89 V101 Z" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linejoin="round"/></g><text x="111.5" y="98.2" font-size="8" text-anchor="start" fill="#cce5ff">Copying</text>
+          </g>
+          <g id="q660-b-movement-task">
+            <rect x="89" y="113" width="67" height="24" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><g transform="translate(-5 0)"><path d="M104 133 C100 129 99 127 101 126 L104 128 V119.5 Q105.5 117.5 107 119.5 V125 L112 126.5 Q113 129 111 133 Z" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="111.5" y="128.2" font-size="8" text-anchor="start" fill="#cce5ff">Movement</text>
+          </g>
+          <g id="q660-b-example">
+            <rect x="20" y="146" width="136" height="17" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+            <text x="88" y="157.5" font-size="8.5" fill="#cce5ff">Halstead–Reitan battery</text>
+          </g>
+        <g id="q660-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Checks brain function,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not personality</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Neurological Test</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Assesses neurological</tspan><tspan x="90" dy="10.5">functioning</tspan></text>
 </svg>

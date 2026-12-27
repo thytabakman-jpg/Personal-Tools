@@ -1,10 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="660" data-answer-index="2">
-  <title id="title">Projective Personality Test</title>
-  <desc id="desc">Purple Book 660, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q660-c-title q660-c-desc" data-purple-book-question="660" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q660-c-title">Projective Personality Test</title>
+  <desc id="q660-c-desc">An invented, ambiguous inkblot is shown to a client. The client may answer in any way, and thought bubbles show two different meanings, a moth or two dancers. The answer is open and has no fixed choices. The Rorschach and the TAT are examples.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q660-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Projective</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Personality Test</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Unclear image, open answer</text>
+          <g id="q660-c-ambiguous-picture">
+            <rect x="20" y="56" width="62" height="52" rx="4" fill="#cce5ff" stroke="#83b7e8" stroke-width="1.2"/>
+            <g transform="translate(0 3)"><path d="M51 62 C44 58 41 66 35 63 C28 60 26 69 32 73 C24 75 25 85 32 84 C29 91 36 97 41 91 C43 97 47 98 51 93 V62 Z" fill="#294764" stroke="#294764" stroke-width=".8"/><path d="M51 66 L47.5 73 L51 80 Z M51 86 L49 89 L51 92 Z" fill="#cce5ff"/><circle cx="29" cy="97" r="1.8" fill="#294764"/></g>
+            <g transform="translate(102 3) scale(-1 1)"><path d="M51 62 C44 58 41 66 35 63 C28 60 26 69 32 73 C24 75 25 85 32 84 C29 91 36 97 41 91 C43 97 47 98 51 93 V62 Z" fill="#294764" stroke="#294764" stroke-width=".8"/><path d="M51 66 L47.5 73 L51 80 Z M51 86 L49 89 L51 92 Z" fill="#cce5ff"/><circle cx="29" cy="97" r="1.8" fill="#294764"/></g>
+            <text x="51" y="140" font-size="8.5" fill="#cce5ff">Unclear image</text>
+          </g>
+          <g id="q660-c-client-looks">
+            <path d="M116 127 H51 V113 M47.5 116.5 L51 112.5 L54.5 116.5" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="q660-c-client">
+            <g transform="translate(128 117) scale(0.95)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <text x="128" y="142" font-size="8.5" fill="#dfc3f5">Client</text>
+          </g>
+          <g id="q660-c-open-answers">
+            <ellipse cx="124" cy="68" rx="31" ry="11" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+            <text x="124" y="71" font-size="8.5" fill="#dfc3f5">“A moth?”</text>
+            <ellipse cx="124" cy="93" rx="31" ry="11" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+            <text x="124" y="96" font-size="8.5" fill="#dfc3f5">“Dancers?”</text>
+            <circle cx="128" cy="107.8" r="2" fill="#4d3a63" stroke="#c49be6"/>
+          </g>
+          <g id="q660-c-examples">
+            <rect x="20" y="146" width="136" height="17" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+            <text x="88" y="157.5" font-size="8.5" fill="#cce5ff">Rorschach, TAT</text>
+          </g>
+        <g id="q660-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The client’s own meaning</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">may reveal personality</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Projective Personality</tspan><tspan x="90" dy="12">Test</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Uses ambiguous projective</tspan><tspan x="90" dy="10.5">stimuli</tspan></text>
 </svg>

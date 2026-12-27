@@ -1,10 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="139" data-answer-index="0">
-  <title id="title">Gerontology Specialty Supply</title>
-  <desc id="desc">Purple Book 139, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q139-a-title q139-a-desc" data-purple-book-question="139" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q139-a-title">Gerontology Specialty Supply</title>
+  <desc id="q139-a-desc">A balance scale. The heavy, lower pan holds many older adults who need counselling. The light, higher pan holds only one counsellor who specialises in gerontology. A label says that the over-65 share of the US population is growing.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q139-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Gerontology</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Specialty Supply</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">More demand than specialists</text>
+        <g id="q139-a-balance">
+          <path d="M88 65 V132 M74 132 H102" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M46 81 L130 63" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="88" cy="72" r="3.2" fill="#83b7e8"/>
+          <path d="M46 81 L20 123 M46 81 L74 123 M130 63 L108 98 M130 63 L152 98" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q139-a-many-older-adults">
+          <g transform="translate(40 96) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 1.5 Q-6.8 -4 -4 -5 Q-4.4 -1.5 -4.8 1.5 Z M6 1.5 Q6.8 -4 4 -5 Q4.4 -1.5 4.8 1.5 Z" fill="#e4e9ef"/><path d="M-2.4 3 Q0 4.6 2.4 3" fill="none" stroke="#e4e9ef" stroke-width="1"/></g>
+          <g transform="translate(54 96) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 0 Q-4 -3.6 0 -3.8 Q4 -3.6 6 0 Q8 -8 0 -8 Q-8 -8 -6 0 Z" fill="#e4e9ef"/><circle cx="0" cy="-8.6" r="2.6" fill="#e4e9ef"/><circle cx="-2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/><circle cx="2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/></g>
+          <g transform="translate(33 108) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 0 Q-4 -3.6 0 -3.8 Q4 -3.6 6 0 Q8 -8 0 -8 Q-8 -8 -6 0 Z" fill="#e4e9ef"/><circle cx="0" cy="-8.6" r="2.6" fill="#e4e9ef"/><circle cx="-2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/><circle cx="2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/></g>
+          <g transform="translate(47 108) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 1.5 Q-6.8 -4 -4 -5 Q-4.4 -1.5 -4.8 1.5 Z M6 1.5 Q6.8 -4 4 -5 Q4.4 -1.5 4.8 1.5 Z" fill="#e4e9ef"/><path d="M-2.4 3 Q0 4.6 2.4 3" fill="none" stroke="#e4e9ef" stroke-width="1"/></g>
+          <g transform="translate(61 108) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 0 Q-4 -3.6 0 -3.8 Q4 -3.6 6 0 Q8 -8 0 -8 Q-8 -8 -6 0 Z" fill="#e4e9ef"/><circle cx="0" cy="-8.6" r="2.6" fill="#e4e9ef"/><circle cx="-2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/><circle cx="2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/></g>
+          <path d="M17 123 H77 Q72 131 47 131 Q22 131 17 123 Z" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="47" y="142" font-size="8.5" fill="#c3f4e2">Older adults</text>
+        </g>
+        <g id="q139-a-few-specialists">
+          <g transform="translate(130 83) scale(0.72)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-6 -1 Q-3 -3.4 6 -2 Q6 -7.8 0 -7.8 Q-6.4 -7.8 -6 -1 Z" fill="#83b7e8"/></g>
+          <path d="M105 98 H155 Q150 106 130 106 Q110 106 105 98 Z" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="130" y="118" font-size="8.5" fill="#cce5ff">Gerontology</text>
+          <text x="130" y="128" font-size="8.5" fill="#cce5ff">counsellors</text>
+        </g>
+        <g id="q139-a-population-trend">
+          <rect x="19" y="148" width="138" height="16" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M27 160 L33 156 L36 158 L43 152 M39 152 H43 V156" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="100" y="159" font-size="8.5" fill="#ffe3b0">US over-65 share: rising</text>
+        </g>
+        <g id="q139-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">An ageing population needs</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">more gerontology counsellors</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Gerontology Specialty</tspan><tspan x="90" dy="12">Supply</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Counsellor supply in</tspan><tspan x="90" dy="10.5">gerontology</tspan></text>
 </svg>

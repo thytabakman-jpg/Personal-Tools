@@ -1,10 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="696" data-answer-index="3">
-  <title id="title">Avoid Scoring Tests</title>
-  <desc id="desc">Purple Book 696, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q696-d-title q696-d-desc" data-purple-book-question="696" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q696-d-title">Avoid Scoring Tests</title>
+  <desc id="q696-d-desc">A completed answer sheet can take either of two paths to a score. A trained counsellor scores it with a scoring key, or a computer scores it. Both paths lead to the same place: a score that the counsellor then interprets.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q696-d-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Avoid Scoring Tests</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">No need for a blanket ban</text>
+      <g id="q696-d-completed-test">
+        <path d="M23 84 H47 L54 91 V127 Q54 130 51 130 H23 Q20 130 20 127 V87 Q20 84 23 84 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M47 84 V91 H54" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28" cy="98" r="2.6" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="37" cy="98" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="46" cy="98" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="28" cy="108" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="37" cy="108" r="2.6" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="46" cy="108" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="28" cy="118" r="2.6" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="37" cy="118" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <circle cx="46" cy="118" r="2.6" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+        <text x="37" y="143" font-size="8.5" fill="#cce5ff">Answers</text>
+      </g>
+      <g id="q696-d-two-scoring-paths">
+        <path d="M57 100 L67 88 M62 89 L67.5 87.5 L67.5 93 M57 114 L67 126 M62 125 L67.5 126.5 L67.5 121" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M123 86 L130 94 M125 93.5 L130.5 94.5 L130.5 89 M123 128 L130 120 M125 120.5 L130.5 119.5 L130.5 125" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q696-d-counsellor-scores">
+        <rect x="69" y="54" width="51" height="51" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <circle cx="85" cy="64" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M77.35 76.75 Q78.2 69.95 85 69.95 Q91.8 69.95 92.65 76.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="97" y="60" width="12" height="17" rx="1.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M99.5 69 l2.5 2.8 l4.5 -6" fill="none" stroke="#c3f4e2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="93.5" y="89" font-size="8.5" fill="#c3f4e2">Trained</text>
+        <text x="93.5" y="99.5" font-size="8.5" fill="#c3f4e2">counsellor</text>
+      </g>
+      <g id="q696-d-computer-scores">
+        <rect x="69" y="111" width="51" height="51" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <rect x="81" y="117" width="25" height="17" rx="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M93.5 134 V138 M87 138.5 H100" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M86 129 V126 M91 129 V122 M96 129 V124.5 M101 129 V121" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="93.5" y="153" font-size="8.5" fill="#cce5ff">Computer</text>
+      </g>
+      <g id="q696-d-score">
+        <circle cx="143" cy="107" r="15" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+        <text x="143" y="110.2" font-size="9" font-weight="bold" fill="#c3f4e2">Score</text>
+      </g>
+      <g id="q696-d-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Score it if you are trained;</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">follow the test's instructions</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Avoid Scoring Tests</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Avoid scoring the test</tspan><tspan x="90" dy="10.5">personally</tspan></text>
 </svg>

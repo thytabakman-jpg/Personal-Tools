@@ -1,10 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="667" data-answer-index="1">
-  <title id="title">Verbal and Performance Scales</title>
-  <desc id="desc">Purple Book 667, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q667-b-title q667-b-desc" data-purple-book-question="667" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q667-b-title">Verbal and Performance Scales</title>
+  <desc id="q667-b-desc">Two kinds of intelligence task stand side by side. The verbal task asks what a word means. The performance task copies a pattern with blocks. Both are scored and lead to IQ scores.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q667-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Verbal and</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Performance Scales</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Intelligence, not projective</text>
+        <g id="q667-b-verbal-task">
+          <rect x="18" y="57" width="66" height="65" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="51" y="69" font-size="8.5" font-weight="bold" fill="#cce5ff">Verbal</text>
+          <rect x="24" y="76" width="54" height="40" rx="5" fill="#dbe8f5" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="51" y="88" font-size="8.5" fill="#24364b">What does</text>
+          <text x="51" y="99" font-size="8.5" font-weight="bold" fill="#24364b">“brave”</text>
+          <text x="51" y="110" font-size="8.5" fill="#24364b">mean?</text>
+        </g>
+        <g id="q667-b-performance-task">
+          <rect x="92" y="57" width="66" height="65" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="125" y="69" font-size="8.5" font-weight="bold" fill="#cce5ff">Performance</text>
+          <g transform="translate(1.500 -4)"><rect x="107" y="82" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><path d="M107 93 L118 82 L118 93 Z" fill="#5f93c4"/><rect x="118" y="82" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><rect x="118" y="82" width="11" height="11" fill="#5f93c4" stroke="#1b3049" stroke-width=".8"/><rect x="129" y="82" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><path d="M129 82 L140 93 L129 93 Z" fill="#5f93c4"/><rect x="107" y="93" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><rect x="107" y="93" width="11" height="11" fill="#5f93c4" stroke="#1b3049" stroke-width=".8"/><rect x="118" y="93" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><rect x="118" y="93" width="11" height="11" fill="#5f93c4" stroke="#1b3049" stroke-width=".8"/><rect x="129" y="93" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><rect x="129" y="93" width="11" height="11" fill="#5f93c4" stroke="#1b3049" stroke-width=".8"/><rect x="107" y="104" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><path d="M107 104 L118 104 L118 115 Z" fill="#5f93c4"/><rect x="118" y="104" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><rect x="118" y="104" width="11" height="11" fill="#5f93c4" stroke="#1b3049" stroke-width=".8"/><rect x="129" y="104" width="11" height="11" fill="#e8f1fa" stroke="#1b3049" stroke-width=".8"/><path d="M129 104 L140 104 L129 115 Z" fill="#5f93c4"/></g>
+        </g>
+        <g id="q667-b-scored-to-iq">
+          <path d="M51 123 V130 H125 V123 M88 130 V137 M84.500 133.500 L88 137.500 L91.500 133.500" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="140" width="100" height="18" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="152" font-size="8.5" font-weight="bold" fill="#ffe3b0">Scored answers: IQ</text>
+        </g>
+        <g id="q667-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Older Wechsler tests gave</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">verbal and performance IQs</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Verbal and Performance</tspan><tspan x="90" dy="12">Scales</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Separate verbal and</tspan><tspan x="90" dy="10.5">performance scales</tspan></text>
 </svg>

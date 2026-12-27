@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="631" data-answer-index="1">
-  <title id="title">Equivalent Forms Reliability</title>
-  <desc id="desc">Purple Book 631, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q631-b-title q631-b-desc" data-purple-book-question="631" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q631-b-title">Equivalent Forms Reliability</title>
+  <desc id="q631-b-desc">Form A and Form B stand side by side. Lines join them to show the same content, difficulty and format, with different questions. Scores on the two forms are correlated.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q631-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q631-b-heading"><text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Equivalent Forms</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Reliability</text><text x="88" y="49" font-size="10" fill="#83b7e8">Two matched versions</text></g>
+        <g id="q631-b-form-a"><rect x="16" y="58" width="40" height="80" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="36" y="71" font-size="8" font-weight="bold" fill="#cce5ff">Form A</text><circle cx="36" cy="88" r="5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.4"/><circle cx="36" cy="106" r="5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.4"/><circle cx="36" cy="124" r="5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.4"/></g>
+        <g id="q631-b-form-b"><rect x="120" y="58" width="40" height="80" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="140" y="71" font-size="8" font-weight="bold" fill="#ffe3b0">Form B</text><circle cx="140" cy="88" r="5" fill="#1b3049" stroke="#e3b264" stroke-width="1.4"/><circle cx="140" cy="106" r="5" fill="#1b3049" stroke="#e3b264" stroke-width="1.4"/><circle cx="140" cy="124" r="5" fill="#1b3049" stroke="#e3b264" stroke-width="1.4"/></g>
+        <g id="q631-b-matched-features"><path d="M56 88 H120" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="84" font-size="7.8" fill="#c3f4e2">Same content</text><path d="M56 106 H120" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="102" font-size="7.8" fill="#c3f4e2">Same difficulty</text><path d="M56 124 H120" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="120" font-size="7.8" fill="#c3f4e2">Same format</text></g>
+        <g id="q631-b-correlate"><path d="M36 142 V155 H140 V142" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="57" y="147" width="62" height="16" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="158" font-size="8.5" font-weight="bold" fill="#c3f4e2">Correlate</text></g>
+        <g id="q631-b-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Different questions,</text><text x="88" y="199" font-size="10" fill="#cce5ff">built to match</text></g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Equivalent Forms</tspan><tspan x="90" dy="12">Reliability</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Compare two equivalent</tspan><tspan x="90" dy="10.5">versions</tspan></text>
 </svg>

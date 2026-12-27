@@ -1,10 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="498" data-answer-index="1">
-  <title id="title">Follow Up Session</title>
-  <desc id="desc">Purple Book 498, answer 2 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q498-b-title q498-b-desc" data-purple-book-question="498" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q498-b-title">Follow-Up Session</title>
+  <desc id="q498-b-desc">On the left the group ends. After a gap of time, the same members meet again on the right and share their experiences of what has lasted. The evidence is still what members say about themselves.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q498-b-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Follow-Up Session</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">Meet again some time later</text>
+      <g id="q498-b-group-ends">
+        <ellipse cx="43" cy="85" rx="27" ry="28" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+        <circle cx="43" cy="65.5" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M35.35 78.25 Q36.2 71.45 43 71.45 Q49.8 71.45 50.65 78.25 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="29" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M21.35 94.75 Q22.2 87.95 29 87.95 Q35.8 87.95 36.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="57" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M49.35 94.75 Q50.2 87.95 57 87.95 Q63.8 87.95 64.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="43" cy="92" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M35.35 104.75 Q36.2 97.95 43 97.95 Q49.8 97.95 50.65 104.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="43" y="125" font-size="8.5" fill="#cce5ff">Group ends</text>
+      </g>
+      <g id="q498-b-time-passes">
+        <path d="M73 85 H100" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3.5"/>
+        <path d="M99 81 L103 85 L99 89" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88" y="77" font-size="8.5" fill="#cce5ff">Time</text>
+        <text x="88" y="99" font-size="8.5" fill="#cce5ff">passes</text>
+      </g>
+      <g id="q498-b-follow-up-session">
+        <ellipse cx="133" cy="85" rx="27" ry="28" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+        <circle cx="133" cy="65.5" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M125.35 78.25 Q126.2 71.45 133 71.45 Q139.8 71.45 140.65 78.25 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="119" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M111.35 94.75 Q112.2 87.95 119 87.95 Q125.8 87.95 126.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="147" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M139.35 94.75 Q140.2 87.95 147 87.95 Q153.8 87.95 154.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="133" cy="92" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.35 104.75 Q126.2 97.95 133 97.95 Q139.8 97.95 140.65 104.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="133" y="125" font-size="8.5" font-weight="bold" fill="#dfc3f5">Follow-up</text>
+      </g>
+      <g id="q498-b-members-share">
+        <path d="M26 138 H128 L133 132.5 L138 138 H150 Q155 138 155 143 V158 Q155 163 150 163 H26 Q21 163 21 158 V143 Q21 138 26 138 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="88" y="154" font-size="9" fill="#dfc3f5">“What has stayed with me”</text>
+      </g>
+      <g id="q498-b-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Shows what lasted, but still</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">in the members' own words</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Follow Up Session</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Review experiences after</tspan><tspan x="90" dy="10.5">the group</tspan></text>
 </svg>

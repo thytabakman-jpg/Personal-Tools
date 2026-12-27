@@ -1,10 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="696" data-answer-index="2">
-  <title id="title">Avoid Culture Free Tests</title>
-  <desc id="desc">Purple Book 696, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q696-c-title q696-c-desc" data-purple-book-question="696" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q696-c-title">Avoid Culture-Free Tests</title>
+  <desc id="q696-c-desc">A scale shows how much culture affects a test, from a lot on the left to none on the right. Two real test sheets sit along the scale, the second with less cultural content. At the culture-free end there is only a dashed outline, because it is an ideal that most experts say has not been reached.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q696-c-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Avoid Culture-Free</text>
+      <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Tests</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">An ideal, not a hazard</text>
+      <g id="q696-c-tests-on-the-scale">
+        <path d="M25 69 H49 L56 76 V108 Q56 111 53 111 H25 Q22 111 22 108 V72 Q22 69 25 69 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M49 69 V76 H56" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 79 H42 M28 87 H50 M28 95 H50 M28 103 H44" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M74 69 H98 L105 76 V108 Q105 111 102 111 H74 Q71 111 71 108 V72 Q71 69 74 69 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M98 69 V76 H105" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M77 79 H91 M77 87 H99 M77 95 H99 M77 103 H93" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="63.5" y="63" font-size="9" font-weight="bold" fill="#cce5ff">Real tests</text>
+      </g>
+      <g id="q696-c-culture-free-ideal">
+        <path d="M123 69 H147 L154 76 V108 Q154 111 151 111 H123 Q120 111 120 108 V72 Q120 69 123 69 Z" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <text x="137" y="94" font-size="15" font-weight="bold" fill="#78d8b8">?</text>
+        <text x="137" y="63" font-size="9" font-weight="bold" fill="#78d8b8">Ideal</text>
+      </g>
+      <g id="q696-c-culture-scale">
+        <path d="M22 123 L154 129 L22 135 Z" fill="#83b7e8" fill-opacity=".45" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="88" y="121" font-size="8.5" fill="#cce5ff">Effect of culture</text>
+        <text x="39" y="148" font-size="8.5" fill="#cce5ff">Strong</text>
+        <text x="88" y="148" font-size="8.5" fill="#cce5ff">Reduced</text>
+        <text x="137" y="148" font-size="8.5" fill="#c3f4e2">None</text>
+        <text x="88" y="161" font-size="8.5" fill="#cce5ff">Culture-fair tests only reduce it</text>
+      </g>
+      <g id="q696-c-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Nothing to avoid: most</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">experts say none exists yet</text>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Avoid Culture Free</tspan><tspan x="90" dy="12">Tests</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Avoid culture-free</tspan><tspan x="90" dy="10.5">measures</tspan></text>
 </svg>

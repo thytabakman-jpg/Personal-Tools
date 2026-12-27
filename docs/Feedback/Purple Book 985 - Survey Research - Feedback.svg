@@ -1,10 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="985" data-answer-index="3">
-  <title id="title">Survey Research</title>
-  <desc id="desc">Purple Book 985, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q985-d-title q985-d-desc" data-purple-book-question="985" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q985-d-title">Survey Research</title>
+  <desc id="q985-d-desc">One questionnaire is given to many people. Their answers are collected and summarised in a bar chart. There is no treatment step.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q985-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="25" font-size="13" font-weight="bold" fill="#cce5ff">Survey Research</text>
+        <text x="88" y="40" font-size="10" fill="#83b7e8">Ask people, then summarise</text>
+        <g id="q985-d-questionnaire">
+          <path d="M20 54 H61 L66 59 V106 H20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M61 54 V59 H66" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="43" y="66" font-size="7.5" fill="#cce5ff">Questions</text>
+          <path d="M28 72 H57" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="78.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="39" cy="78.5" r="2.5" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="47" cy="78.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="55" cy="78.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <path d="M28 86 H57" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="92.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="39" cy="92.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="47" cy="92.5" r="2.5" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="55" cy="92.5" r="2.5" fill="none" stroke="#83b7e8" stroke-width="1.1"/>
+          <path d="M70 80 H80 M76 76.5 L80 80 L76 83.5" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q985-d-many-respondents">
+          <rect x="84" y="54" width="72" height="52" rx="4" fill="#36304f" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="96" cy="63" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M89.44 75.3 Q89.85 67.92 96 67.92 Q102.15 67.92 102.56 75.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="112" cy="63" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M105.44 75.3 Q105.85 67.92 112 67.92 Q118.15 67.92 118.56 75.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="128" cy="63" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M121.44 75.3 Q121.85 67.92 128 67.92 Q134.15 67.92 134.56 75.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="144" cy="63" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M137.44 75.3 Q137.85 67.92 144 67.92 Q150.15 67.92 150.56 75.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="96" cy="86" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M89.44 98.3 Q89.85 90.92 96 90.92 Q102.15 90.92 102.56 98.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="112" cy="86" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M105.44 98.3 Q105.85 90.92 112 90.92 Q118.15 90.92 118.56 98.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="128" cy="86" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M121.44 98.3 Q121.85 90.92 128 90.92 Q134.15 90.92 134.56 98.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="144" cy="86" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M137.44 98.3 Q137.85 90.92 144 90.92 Q150.15 90.92 150.56 98.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q985-d-answers-collected">
+          <path d="M120 109 V117 M116.5 113 L120 117 L123.5 113" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q985-d-results">
+          <rect x="20" y="121" width="136" height="40" rx="4" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="52" y="138" font-size="9" font-weight="bold" fill="#cce5ff">Answers</text>
+          <text x="52" y="150" font-size="8.5" fill="#cce5ff">summarised</text>
+          <path d="M88 155 H148" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="92" y="145" width="9" height="10" rx="1" fill="#c49be6"/>
+          <rect x="106" y="129" width="9" height="26" rx="1" fill="#c49be6"/>
+          <rect x="120" y="137" width="9" height="18" rx="1" fill="#c49be6"/>
+          <rect x="134" y="148" width="9" height="7" rx="1" fill="#c49be6"/>
+        </g>
+        <g id="q985-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Describes what people report;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a survey is not a treatment</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Survey Research</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Collects responses</tspan><tspan x="90" dy="10.5">through a survey</tspan></text>
 </svg>
