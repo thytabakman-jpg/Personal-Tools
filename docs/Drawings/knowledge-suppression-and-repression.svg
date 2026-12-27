@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Suppression and Repression</title>
+<desc id="desc">Unfinished Theory and Concepts card. Artwork and teaching content are not yet added.</desc>
+<g id="concept-card"><rect id="frame" x="8.5" y="8" width="163" height="204" rx="11" fill="none" stroke="#b69ad7" stroke-width="1"/>
+<text id="card-title" x="90" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#d8c4ed">Suppression and Repression</text>
+<g id="artwork"></g><g id="teaching-content"></g>
+<text id="status" x="90" y="195" text-anchor="middle" font-size="9" fill="#b69ad7">Artwork to be added</text></g>
+</svg>
