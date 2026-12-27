@@ -5350,6 +5350,17 @@ const LIBRARY_FEEDBACK = [
     "conceptId": "achievement"
   },
   {
+    "file": "Purple Book 666 - Aptitude Twice - Feedback.svg",
+    "source": "By Question",
+    "title": "Aptitude Twice",
+    "words": "Purple Book 666 Aptitude Twice One idea for both tests Aptitude Achievement Potential Aptitude looks ahead. An achievement test shows what was learned. feedback",
+    "svg": null,
+    "questions": [],
+    "sourceUrl": "Feedback/Purple%20Book%20666%20-%20Aptitude%20Twice%20-%20Feedback.svg",
+    "bookQuestion": 666,
+    "optionIndex": 2
+  },
+  {
     "file": "Purple Book 355 - Nurturing Parent - Feedback.svg",
     "source": "By Question",
     "title": "Nurturing Parent",
