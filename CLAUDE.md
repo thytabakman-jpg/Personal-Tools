@@ -135,6 +135,27 @@ The full standalone People library is not intended to appear wholesale in the St
 - [Library application](docs/Library%20App%20v1.js)
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)
 
+#### Job 3: Transfer approved Drawing Library artwork into the Study Guide and remove superseded material
+
+**Goal:** Make the Drawing Library the canonical authoring source for educational SVG artwork used by the Study Guide, with a reliable, traceable transfer process and a clean Study Guide that does not accumulate obsolete outlines, duplicate cards, stale catalogue entries or superseded SVG copies. This is a **future workstream description, not authorisation to execute it**. Do not inspect links, transfer assets, delete files, deploy or run workflows merely because this guide was opened.
+
+**3A. Identify and map approved assets.** Select the latest approved, quality-checked canonical SVG from the Drawing Library; exclude unfinished blank placeholders, obsolete revisions and unapproved artwork. Map its stable identity to the original Purple Book question, **exact original answer text** (not shuffled A/B/C/D display position), underlying concept(s), destination and source revision. Paired or combined-answer concepts can legitimately reuse the same accurate individual cards while the question-level composition conveys ordering, relationship and option correctness. Identify whether the target is an original-answer Feedback tile, an All Answers/Companion tab, or a separately owned static SVG resource; these have different editing routes.
+
+**3B. Transfer and maintain synchronisation.** Reuse exact SVG markup rather than redrawing it. Prefer the existing Study Guide native rich-answer and Companion editing routes, their revision checks and validated batch preparation where applicable; do not invent a second competing content store. Maintain a small mapping/status record of canonical asset, target, last transferred source revision, destination revision and verification state, so approved changes can be detected and propagated without blind overwrites. Treat automatic synchronisation as a design goal to evaluate, not an existing verified capability.
+
+**3C. Replace and remove old garbage, not stack copies.** Before writing, inventory the **effective live Study Guide content and the Git-tracked source** for the target, including legacy outlines, bundled fallback artwork, duplicate assets, catalogue/index references and historical overrides. After a replacement is verified, remove or retire superseded active entries, unused old SVG files and stale references so a reload, fallback, rebuild or redeploy cannot resurrect them. Do not merely hide duplicates or leave old garbage active underneath a newer layer. Delete only after a dependency/reference check confirms the material is no longer needed by another question, variation, view or application; preserve protected original questions, assessment data, valid shared resources and necessary provenance. Where a runtime fallback is required, make its precedence explicit and ensure it cannot overwrite newer revisioned content.
+
+**3D. Verify end to end and reconcile.** Check correct question-family and answer-text matching, original-versus-shuffled option behaviour, correct and incorrect Feedback rendering, SVG fidelity, educational content, and Companion layout where applicable. Confirm stored revision/read-back, actual visible rendering after reload, absence of obsolete material in the effective view, and reconciliation back into the authoritative Git source. Verify that the deployment/source path cannot reintroduce retired artwork. Record independently what is storage-verified, visually verified, source-reconciled and still pending; a successful write or Git commit alone does not prove the live study session is current.
+
+**Relevant reference routes (optional, not startup instructions):**
+- [Drawing Library Feedback SVGs](docs/Feedback/) and [authored catalogue](docs/Feedback%20Catalogue%20v1.js).
+- [Study Guide question/answer editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md), including rich-answer overrides and validated batch updates.
+- [Study Guide Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md).
+- [Study Guide static SVG resource editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md).
+- [Study Guide existing rich-answer source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/feedback-rich-answers.json).
+
+**Definition of done for an assigned transfer:** The approved artwork appears in the intended study-session location with correct mapping and rendering; obsolete replaced material is absent from both effective live content and authoritative deployable source, with no dangling references or reintroduction path; verification results are recorded. No blanket deletion or automatic work is authorised by this definition.
+
 #### Shared visual design authority
 
 Consult only when the assigned task involves educational content or visual design:
