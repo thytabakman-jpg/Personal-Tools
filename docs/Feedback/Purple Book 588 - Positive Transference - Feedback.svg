@@ -1,10 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="588" data-answer-index="0">
-  <title id="title">Positive Transference</title>
-  <desc id="desc">Purple Book 588, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q588-a-title q588-a-desc" data-purple-book-question="588" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q588-a-title">Positive Transference</title>
+  <desc id="q588-a-desc">Two panels. Then: the client feels warmth, shown as hearts, towards a loved one. An arrow shows the feelings carried over. Now: the same client directs the same hearts to the counsellor.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q588-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Positive Transference</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The client's warm feelings</text>
+        <g id="q588-a-then">
+          <rect x="16" y="54" width="144" height="46" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M35.28 72 Q33.6 58.08 42 58.08 Q50.4 58.08 48.72 72 Z" fill="#c49be6"/><circle cx="42" cy="66" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M32.82 81.3 Q33.84 73.14 42 73.14 Q50.16 73.14 51.18 81.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="42" y="94" font-size="8.5" fill="#dfc3f5">Client</text>
+          <circle cx="131" cy="66" r="5.1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M121.82 81.3 Q122.84 73.14 131 73.14 Q139.16 73.14 140.18 81.3 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="131" y="94" font-size="8.5" fill="#ffe3b0">Loved one</text>
+          <text x="81" y="66" font-size="9" font-weight="bold" fill="#cce5ff">Then</text>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(68 76) scale(1)" fill="#00BCAA"/>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(81 76) scale(1)" fill="#00BCAA"/>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(94 76) scale(1)" fill="#00BCAA"/>
+          <path d="M63 87 H98 M94.5 83.5 L98.5 87 L94.5 90.5" fill="none" stroke="#00BCAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q588-a-carried-over">
+          <path d="M32 102.5 V113.5 M28.5 110.5 L32 114.2 L35.5 110.5" fill="none" stroke="#00BCAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="92" y="111.5" font-size="8" fill="#cce5ff">same feelings carried over</text>
+        </g>
+        <g id="q588-a-now">
+          <rect x="16" y="117" width="144" height="46" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M35.28 135 Q33.6 121.08 42 121.08 Q50.4 121.08 48.72 135 Z" fill="#c49be6"/><circle cx="42" cy="129" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M32.82 144.3 Q33.84 136.14 42 136.14 Q50.16 136.14 51.18 144.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="42" y="157" font-size="8.5" fill="#dfc3f5">Client</text>
+          <circle cx="131" cy="129" r="5.1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M121.82 144.3 Q122.84 136.14 131 136.14 Q139.16 136.14 140.18 144.3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="131" y="157" font-size="8.5" fill="#cce5ff">Counsellor</text>
+          <text x="81" y="129" font-size="9" font-weight="bold" fill="#cce5ff">Now</text>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(68 139) scale(1)" fill="#00BCAA"/>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(81 139) scale(1)" fill="#00BCAA"/>
+          <path d="M0 5 C-8 -1 -4 -6 0 -2 C4 -6 8 -1 0 5 Z" transform="translate(94 139) scale(1)" fill="#00BCAA"/>
+          <path d="M63 150 H98 M94.5 146.5 L98.5 150 L94.5 153.5" fill="none" stroke="#00BCAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q588-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Old affection is redirected</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">onto the counsellor</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Positive Transference</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Positive feelings toward</tspan><tspan x="90" dy="10.5">counsellor</tspan></text>
 </svg>

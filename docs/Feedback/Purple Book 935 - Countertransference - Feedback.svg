@@ -1,10 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="935" data-answer-index="2">
-  <title id="title">Countertransference</title>
-  <desc id="desc">Purple Book 935, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q935-c-title q935-c-desc" data-purple-book-question="935" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q935-c-title">Countertransference</title>
+  <desc id="q935-c-desc">Counsellor and family in the room now. In a thought cloud the counsellor remembers childhood with a mother who looks like the older client. An amber arrow goes from the counsellor to that client: an old reaction is directed at a person in the present.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q935-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="30" font-size="13" font-weight="bold" fill="#cce5ff">Countertransference</text>
+        <text x="88" y="45" font-size="10" fill="#83b7e8">The counsellor's reaction</text>
+        <g id="q935-c-counsellor-past">
+          <rect x="15" y="56" width="92" height="46" rx="16" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="37" cy="107" r="2.8" fill="#54452f" stroke="#e3b264"/>
+          <circle cx="36" cy="113.5" r="1.7" fill="#54452f" stroke="#e3b264"/>
+          <text x="61" y="67.5" font-size="8.5" font-weight="bold" fill="#e3b264">Own childhood</text>
+          <path d="M28.1 98.0 Q29.2 89.2 38 89.2 Q46.8 89.2 47.9 98.0 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="38" cy="74.6" r="2.5" fill="#d5dde6"/>
+          <circle cx="38" cy="81.5" r="5.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M32.5 81.5 A5.5 5.5 0 0 1 43.5 81.5 Q38 76.5 32.5 81.5 Z" fill="#d5dde6"/>
+          <path d="M49.8 98.0 Q50.6 91.6 57 91.6 Q63.4 91.6 64.2 98.0 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="57" cy="86" r="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="83" y="87" font-size="8.5" fill="#ffe3b0">Mother</text>
+          <text x="83" y="97" font-size="8.5" fill="#ffe3b0">and me</text>
+        </g>
+        <g id="q935-c-reminder">
+          <path d="M109 80 Q133 80 133 101" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="137" y="76" font-size="8.5" fill="#ffe3b0">Similar</text>
+        </g>
+        <g id="q935-c-family-now">
+          <path d="M105.0 145.0 Q106.0 137.0 114 137.0 Q122.0 137.0 123.0 145.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="114" cy="130" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M146.0 145.0 Q147.0 137.0 155 137.0 Q163.0 137.0 164.0 145.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="155" cy="130" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M119.6 147.0 Q121.2 134.2 134 134.2 Q146.8 134.2 148.4 147.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="134" cy="113.0" r="3.6" fill="#d5dde6"/>
+          <circle cx="134" cy="123" r="8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M126.0 123 A8 8 0 0 1 142.0 123 Q134 115.8 126.0 123 Z" fill="#d5dde6"/>
+          <text x="134" y="160" font-size="8.5" font-weight="bold" fill="#dfc3f5">Client, 72</text>
+        </g>
+        <g id="q935-c-counsellor-now">
+          <path d="M22.5 146.5 Q24.0 134.5 36 134.5 Q48.0 134.5 49.5 146.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="36" cy="124" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="160" font-size="8.5" font-weight="bold" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q935-c-reaction-to-client">
+          <path d="M54 134 H100 M95.5 130 L100.5 134 L95.5 138" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="77" y="126" font-size="8.5" fill="#ffe3b0">Reaction</text>
+        </g>
+        <g id="q935-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Old issues shape how the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">counsellor sees the client</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Countertransference</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Counsellor's reactions</tspan><tspan x="90" dy="10.5">linked to own history</tspan></text>
 </svg>

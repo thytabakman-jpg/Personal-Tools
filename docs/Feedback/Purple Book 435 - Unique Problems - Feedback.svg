@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="435" data-answer-index="0">
-  <title id="title">Unique Problems</title>
-  <desc id="desc">Purple Book 435, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q435-a-title q435-a-desc" data-purple-book-question="435" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q435-a-title">Unique Problems</title>
+  <desc id="q435-a-desc">Four people stand in separate walled boxes. Each one has a differently shaped problem in a thought bubble and thinks that nobody else has it.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q435-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Unique Problems</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Each seen as one of a kind</text>
+        <g id="q435-a-person-1"><rect x="17" y="60" width="32" height="70" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="33" cy="78" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M33 72.5 L38.72 82.4 H27.28 Z" fill="#e3b264"/>
+          <circle cx="33" cy="94" r="1.6" fill="#e3b264"/>
+          <circle cx="33" cy="105" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M23.82 120.3 Q24.84 112.14 33 112.14 Q41.16 112.14 42.18 120.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q435-a-person-2"><rect x="54" y="60" width="32" height="70" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="70" cy="78" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="70" cy="78" r="4.84" fill="#e3b264"/>
+          <circle cx="70" cy="94" r="1.6" fill="#e3b264"/>
+          <circle cx="70" cy="105" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M60.82 120.3 Q61.84 112.14 70 112.14 Q78.16 112.14 79.18 120.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q435-a-person-3"><rect x="91" y="60" width="32" height="70" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="107" cy="78" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <rect x="102.6" y="73.6" width="8.8" height="8.8" fill="#e3b264"/>
+          <circle cx="107" cy="94" r="1.6" fill="#e3b264"/>
+          <circle cx="107" cy="105" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M97.82 120.3 Q98.84 112.14 107 112.14 Q115.16 112.14 116.18 120.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q435-a-person-4"><rect x="128" y="60" width="32" height="70" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="144" cy="78" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M144 71.84 L148.84 78 L144 84.16 L139.16 78 Z" fill="#e3b264"/>
+          <circle cx="144" cy="94" r="1.6" fill="#e3b264"/>
+          <circle cx="144" cy="105" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M134.82 120.3 Q135.84 112.14 144 112.14 Q152.16 112.14 153.18 120.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q435-a-caption"><text x="88.5" y="149" font-size="9" font-weight="bold" fill="#ffe3b0">“Nobody else has this”</text></g>
+        <g id="q435-a-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">This stresses difference;</text><text x="88" y="199" font-size="10" fill="#cce5ff">universality stresses sharing</text></g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Unique Problems</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Each person's problems</tspan><tspan x="90" dy="10.5">are unique</tspan></text>
 </svg>

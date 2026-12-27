@@ -1,10 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="394" data-answer-index="2">
-  <title id="title">Reflection</title>
-  <desc id="desc">Purple Book 394, answer 3 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q394-c-title q394-c-desc" data-purple-book-question="394" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q394-c-title">Reflection</title>
+  <desc id="q394-c-desc">A sad client says that no one came. A mirror shows the same face and the same feeling, marked by a heart. Below the mirror the counsellor puts the feeling into words: You feel lonely.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q394-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="30" font-size="13" font-weight="bold" fill="#cce5ff">Reflection</text>
+        <text x="88" y="45" font-size="10" fill="#83b7e8">Mirror the feeling</text>
+        <g id="q394-c-client">
+          <rect x="13" y="57" width="72" height="20" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M42 77 L45 82 L49 77" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="49" y="70" font-size="8" fill="#dfc3f5">“No one came.”</text>
+          <path d="M27.2 132.0 Q29.4 114.4 47 114.4 Q64.6 114.4 66.8 132.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="47" cy="99" r="11" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M43.1 104.0 Q47 98.5 50.9 104.0" fill="none" stroke="#dfc3f5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="43.1" cy="97.9" r=".9" fill="#dfc3f5"/>
+          <circle cx="50.9" cy="97.9" r=".9" fill="#dfc3f5"/>
+          <path d="M47 127 C39.0 121.5 42.5 116.5 47 120.5 C51.5 116.5 55.0 121.5 47 127 Z" fill="#00BCAA"/>
+          <text x="47" y="146" font-size="8.5" font-weight="bold" fill="#c49be6">Client</text>
+        </g>
+        <g id="q394-c-mirror">
+          <ellipse cx="126" cy="99" rx="29" ry="41" fill="#24405c" stroke="#83b7e8" stroke-width="2.4"/>
+          <path d="M104 88 Q107 72 117 66" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/>
+          <path d="M106.2 123.0 Q108.4 105.4 126 105.4 Q143.6 105.4 145.8 123.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="126" cy="90" r="11" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M122.2 95.0 Q126 89.5 129.8 95.0" fill="none" stroke="#dfc3f5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="122.2" cy="88.9" r=".9" fill="#dfc3f5"/>
+          <circle cx="129.8" cy="88.9" r=".9" fill="#dfc3f5"/>
+          <path d="M126 118 C118.0 112.5 121.5 107.5 126 111.5 C130.5 107.5 134.0 112.5 126 118 Z" fill="#00BCAA"/>
+        </g>
+        <g id="q394-c-counsellor-words">
+          <path d="M66 107 H88 M84 103 L88.5 107 L84 111" fill="none" stroke="#00BCAA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="76" y="99" font-size="8.5" fill="#00BCAA">feeling</text>
+          <rect x="84" y="140" width="80" height="25" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="124" y="150" font-size="8" font-weight="bold" fill="#83b7e8">Counsellor</text>
+          <text x="124" y="160.5" font-size="8.5" fill="#cce5ff">“You feel lonely.”</text>
+        </g>
+        <g id="q394-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The counsellor says back the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">feeling behind the words</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Reflection</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Respond to a client's</tspan><tspan x="90" dy="10.5">meaning or feeling</tspan></text>
 </svg>

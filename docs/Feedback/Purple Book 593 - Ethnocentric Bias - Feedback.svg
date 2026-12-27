@@ -1,10 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="593" data-answer-index="0">
-  <title id="title">Ethnocentric Bias</title>
-  <desc id="desc">Purple Book 593, answer 1 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q593-a-title q593-a-desc" data-purple-book-question="593" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q593-a-title">Ethnocentric Bias</title>
+  <desc id="q593-a-desc">A counsellor looks at a client through an amber lens marked my norms. A green box below points up to the lens and asks what do I assume.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q593-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ethnocentric Bias</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Own culture as the yardstick</text>
+        <g id="q593-a-counsellor">
+          <circle cx="36" cy="84" r="8.07" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.46 108.22 Q23.08 95.31 36 95.31 Q48.92 95.31 50.53 108.22 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="38" y="121" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q593-a-client">
+          <circle cx="140" cy="84" r="8.07" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.47 108.22 Q127.08 95.31 140 95.31 Q152.92 95.31 154.53 108.22 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="140" y="121" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q593-a-cultural-lens">
+          <path d="M54 92 H66 M110 92 H121 M117.5 88.5 L121.5 92 L117.5 95.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="92" r="21" fill="#54452f" stroke="#e3b264" stroke-width="2.4"/>
+          <text x="88" y="90" font-size="9" fill="#ffe3b0">My</text>
+          <text x="88" y="101" font-size="9" fill="#ffe3b0">norms</text>
+          <text x="88" y="62" font-size="8.5" fill="#ffe3b0">A lens that tints the view</text>
+        </g>
+        <g id="q593-a-self-check">
+          <path d="M88 138 V119 M84 123 L88 118.5 L92 123" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="20" y="139" width="136" height="21" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="153" font-size="8.5" fill="#c3f4e2">First ask: what do I assume?</text>
+        </g>
+        <g id="q593-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Self-awareness comes before</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">advice across cultures</text>
+        </g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Ethnocentric Bias</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Examine one's own</tspan><tspan x="90" dy="10.5">cultural assumptions</tspan></text>
 </svg>

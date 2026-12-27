@@ -1,10 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="485" data-answer-index="3">
-  <title id="title">Linking</title>
-  <desc id="desc">Purple Book 485, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q485-d-title q485-d-desc" data-purple-book-question="485" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q485-d-title">Linking</title>
+  <desc id="q485-d-desc">Group members sit in a circle with the leader. Two members across the circle say I miss home and I feel far away. A green link joins them, and the leader names what they have in common.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Linking</tspan></text>
+  <text x="90" y="19" text-anchor="middle" font-weight="bold" font-size="12" fill="#cce5ff">Linking</text>
+  <text x="90" y="32" text-anchor="middle" font-size="9.5" fill="#83b7e8">What do they share?</text>
+  <g id="q485-d-art" data-component="artwork" text-anchor="middle">
+    <g id="q485-d-group-circle">
+      <ellipse cx="90" cy="104" rx="51" ry="27" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-opacity=".6"/>
+    </g>
+    <g id="q485-d-shared-experience-link">
+      <path d="M52 97 H128" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="62" y="88" width="56" height="17" rx="8.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+      <text x="90" y="99.5" font-size="8.3" fill="#c3f4e2">In common</text>
+    </g>
+    <g id="q485-d-two-members">
+      <path d="M26 46 H66 Q71 46 71 51 V68 Q71 73 66 73 H43 L40 79 L37 73 H26 Q21 73 21 68 V51 Q21 46 26 46 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+      <text x="46" y="57" font-size="8.3" fill="#dfc3f5">I miss</text>
+      <text x="46" y="67" font-size="8.3" fill="#dfc3f5">home</text>
+      <circle cx="40" cy="89" r="5.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M30.1 106.6 Q31.2 97.25 40 97.25 Q48.8 97.25 49.9 106.6 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M114 46 H154 Q159 46 159 51 V68 Q159 73 154 73 H143 L140 79 L137 73 H114 Q109 73 109 68 V51 Q109 46 114 46 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+      <text x="134" y="57" font-size="8.3" fill="#dfc3f5">I feel</text>
+      <text x="134" y="67" font-size="8.3" fill="#dfc3f5">far away</text>
+      <circle cx="140" cy="89" r="5.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M130.1 106.6 Q131.2 97.25 140 97.25 Q148.8 97.25 149.9 106.6 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+    </g>
+    <g id="q485-d-other-members">
+      <circle cx="90" cy="65" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M82.35 78.6 Q83.2 71.38 90 71.38 Q96.8 71.38 97.65 78.6 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="50" cy="118" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M42.35 131.6 Q43.2 124.38 50 124.38 Q56.8 124.38 57.65 131.6 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="130" cy="118" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M122.35 131.6 Q123.2 124.38 130 124.38 Q136.8 124.38 137.65 131.6 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+    </g>
+    <g id="q485-d-leader">
+      <circle cx="90" cy="115" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M81 131 Q82 122.5 90 122.5 Q98 122.5 99 131 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M90 109 V107" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="145" font-size="8.5" fill="#cce5ff">Leader: "You both..."</text>
+    </g>
+  </g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Connect members' shared</tspan><tspan x="90" dy="10.5">experiences</tspan></text>
+  <text id="q485-d-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Point out what is alike</tspan><tspan x="90" dy="11.5">between members</tspan></text>
 </svg>

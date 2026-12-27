@@ -1,10 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="500" data-answer-index="3">
-  <title id="title">Put Adolescent on Hot Seat</title>
-  <desc id="desc">Purple Book 500, answer 4 in the original answer order. Illustration to be added.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q500-d-title q500-d-desc" data-purple-book-question="500" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q500-d-title">Put Adolescent on Hot Seat</title>
+  <desc id="q500-d-desc">One adolescent sits alone on a chair in the middle, with small flames under the seat. Four people around the chair all direct their attention at the adolescent through arrows.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q500-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Put Adolescent on</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Hot Seat</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Too much focus, too soon</text>
+        <g id="q500-d-hot-seat"><circle cx="88" cy="106" r="31" fill="#54452f" fill-opacity=".55" stroke="#e3b264" stroke-width="1.2"/>
+          <rect x="74" y="84" width="28" height="30" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="88" cy="92" r="6.16" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M76.91 110.49 Q78.14 100.63 88 100.63 Q97.86 100.63 99.09 110.49 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="70" y="111" width="36" height="6" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M74 117 V130 M102 117 V130" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M81 130 Q76 126 81 119.5 Q86 126 81 130 Z" fill="#e3b264"/>
+          <path d="M88 130 Q83 126 88 119.5 Q93 126 88 130 Z" fill="#e3b264"/>
+          <path d="M95 130 Q90 126 95 119.5 Q100 126 95 130 Z" fill="#e3b264"/></g>
+        <g id="q500-d-people-around"><circle cx="28" cy="72" r="5.53" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M18.05 88.58 Q19.16 79.73 28 79.73 Q36.84 79.73 37.95 88.58 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="148" cy="72" r="5.53" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M138.06 88.58 Q139.16 79.73 148 79.73 Q156.84 79.73 157.94 88.58 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="28" cy="121" r="5.53" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M18.05 137.57 Q19.16 128.74 28 128.74 Q36.84 128.74 37.95 137.57 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="148" cy="121" r="5.53" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M138.06 137.57 Q139.16 128.74 148 128.74 Q156.84 128.74 157.94 137.57 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q500-d-attention"><path d="M41 82 L58 90 M54.5 83.8 L58 90 L51.5 91.2" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M135 82 L118 90 M121.5 83.8 L118 90 L124.5 91.2" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 129 L58 121 M54.5 127.2 L58 121 L51.5 119.8" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M135 129 L118 121 M121.5 127.2 L118 121 L124.5 119.8" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q500-d-labels"><text x="148" y="102" font-size="8.5" fill="#cce5ff">Group</text>
+          <text x="28" y="102" font-size="8.5" fill="#cce5ff">Group</text>
+          <text x="88" y="151" font-size="9" font-weight="bold" fill="#dfc3f5">Adolescent</text>
+          <text x="88" y="163" font-size="8.5" fill="#ffe3b0">All eyes on one person</text></g>
+        <g id="q500-d-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Sudden pressure may lead</text><text x="88" y="199" font-size="10" fill="#cce5ff">to defence, not insight</text></g>
+      </g>
+    </g>
   </g>
-  <text x="90" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Put Adolescent on Hot</tspan><tspan x="90" dy="12">Seat</tspan></text>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
-  <text id="feedback-takeaway" data-component="takeaway" x="90" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#cce5ff"><tspan x="90" dy="0">Put the adolescent on the</tspan><tspan x="90" dy="10.5">spot</tspan></text>
 </svg>
