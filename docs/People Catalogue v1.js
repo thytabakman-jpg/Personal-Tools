@@ -774,7 +774,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Sol Ginsburg v1.svg",
       "source": "People",
       "title": "Sol Ginsburg",
-      "words": "Sol Ginsburg Sol Ginsburg 1896–1976 Developmental Left the old matching model Fantasy, then tentative, then realistic Ginzberg economist Ginsburg psychiatrist Axelrad sociologist Herma psychologist With Ginzberg: career choice develops over time",
+      "words": "Sol Ginsburg Sol Ginsburg 1899–1960 Developmental Left the old matching model Fantasy, then tentative, then realistic Ginzberg economist Ginsburg psychiatrist Axelrad sociologist Herma psychologist With Ginzberg: career choice develops over time",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Sol%20Ginsburg%20v1.svg"
@@ -822,7 +822,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Floyd Henry Allport v1.svg",
       "source": "People",
       "title": "Floyd Henry Allport",
-      "words": "Floyd Henry Allport Floyd Henry Allport 1890–1979 Social facilitation alone with others Others present: we may do better Zajonc: mainly on well-learned tasks The presence of other people can improve performance",
+      "words": "Floyd Henry Allport Floyd Henry Allport 1890–1978 Social facilitation alone with others Others present: we may do better Zajonc: mainly on well-learned tasks The presence of other people can improve performance",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Floyd%20Henry%20Allport%20v1.svg"
@@ -966,7 +966,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Glidden Ross Benefield v1.svg",
       "source": "People",
       "title": "Glidden Ross Benefield",
-      "words": "Glidden Ross Benefield Glidden Ross Benefield 1902–1994 Vocations With Proctor and Wrenn Guidance 1931 Counselling Co-wrote the 1931 book Workbook in Vocations",
+      "words": "Glidden Ross Benefield Glidden Ross Benefield Active 1931 Vocations With Proctor and Wrenn Guidance 1931 Counselling Co-wrote the 1931 book Workbook in Vocations",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Glidden%20Ross%20Benefield%20v1.svg"
@@ -1602,7 +1602,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Thomas Stampfl v1.svg",
       "source": "People",
       "title": "Thomas Stampfl",
-      "words": "Thomas Stampfl Thomas Stampfl 1923–1995 Implosive therapy In imagination Flooding: usually real Implosive begins with I: always in the imagination",
+      "words": "Thomas Stampfl Thomas Stampfl c. 1924–2005 Implosive therapy In imagination Flooding: usually real Implosive begins with I: always in the imagination",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Thomas%20Stampfl%20v1.svg"
@@ -1950,7 +1950,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Stephen Karpman v1.svg",
       "source": "People",
       "title": "Stephen Karpman",
-      "words": "Stephen Karpman Stephen Karpman 1937– Drama triangle persecutor rescuer victim switch TA: a drama is like a game, but players switch roles",
+      "words": "Stephen Karpman Stephen Karpman Born 1930s Drama triangle persecutor rescuer victim switch TA: a drama is like a game, but players switch roles",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Stephen%20Karpman%20v1.svg"
@@ -2418,7 +2418,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Duncan v1.svg",
       "source": "People",
       "title": "David Duncan",
-      "words": "David Duncan David Duncan 1916–2002 Post hoc test Multiple-range test same? different? group means After a significant ANOVA F: which group means differ?",
+      "words": "David Duncan David Duncan 1916–2006 Post hoc test Multiple-range test same? different? group means After a significant ANOVA F: which group means differ?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Duncan%20v1.svg"
