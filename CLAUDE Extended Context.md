@@ -99,6 +99,54 @@ This section is a **context map**, not an active task request, implementation pl
 
 #### 1A. People
 
+**People priority work queues (40 mapped identities):**
+
+**Group 1 — artwork present; recheck before marking complete (1):**
+- **Albert Ellis** (P015; Purple Book 341, 348.) — populated portrait, theory/concepts and defining contribution; verify accuracy, layout and pedagogical quality.
+
+**Group 2 — artwork/content not complete; finish or resolve the canonical card (39):**
+- **Diana Baumrind** (PX213; Purple Book 1051.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Eric Berne** (P022; Purple Book 361, 355.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Marsha M. Linehan** (P054; Purple Book 1095.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Jerzy Neyman** (PX177; Purple Book 721.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Egon Pearson** (PX178; Purple Book 721.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Henry A. Murray** (P065; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Hermann Rorschach** (P135; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Christina Morgan** (PX180; Purple Book 667.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Jean Piaget** (P005; Purple Book 12.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Erik Erikson** (P002; Purple Book 15, 78.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **John Bowlby** (P012; Purple Book 25, 70.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Alfred Adler** (P009; Purple Book 72, 1100.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Albert Bandura** (P070; Purple Book 108.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Kurt Lewin** (PX174; Purple Book 191.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Fritz Heider** (PX179; Purple Book 1094.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Shirley Ardell Mason** (PX211; Purple Book 1027.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Bruce W. Tuckman** (P152; Purple Book 481.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **B. F. Skinner** (P017; Purple Book 434, 289.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **H. B. Gelatt** (P072; Purple Book 557.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **John L. Holland** (P057; Purple Book 580.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Stephen Rollnick** (P140; Purple Book 1078, 1077.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **William R. Miller** (P139; Purple Book 1078, 1077.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Sigmund Freud** (P001; Purple Book 209, 213, 223, 935.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Anna Freud** (P115; Purple Book 223.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Joseph Wolpe** (P014; Purple Book 305.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Ivan Pavlov** (P040; Purple Book 305.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Steven C. Hayes** (PX233; Purple Book 1097.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Fritz Perls** (P034; Purple Book 369.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Michael White** (P105; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Cheryl White** (P106; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **David Epston** (P107; Purple Book 978.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Carl Rogers** (P016; Purple Book 1055, 290, 291, 319, 385.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Virginia M. Axline** (P113; Purple Book 1055.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Dibs** (PX238; Purple Book 1055.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Murray Bowen** (P091; Purple Book 961.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Martin Buber** (P044; Purple Book 319.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Allen E. Ivey** (PX216; Purple Book 394, 398.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Nathan W. Ackerman** (P092; Purple Book 935.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+- **Irvin D. Yalom** (P035; Purple Book 435.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
+
+**People audit basis:** The individual `docs/Drawings/People - ... v1.svg` cards inspected by inventory are mostly name-and-years-only shells with empty `portrait`, `theory-and-concepts` and `defining-contribution` groups. Albert Ellis is a populated exception. Some names have alternate file spellings or no exact-match individual file, so Group 2 means **not yet confirmed complete**, not necessarily nonexistent. Do not confuse existing combined People diagrams with a completed individual People card. This is a source-code inspection, not a live-render or educational sign-off.
+
 **Priority People for the first 120 selected Purple Book questions:** The following **40 unique mapped people/subjects** are linked to that 120-question priority set by the Study Guide's existing `bookMappings.json` `people` field, resolved through `peopleData.json`. These are **priorities for reviewing and filling the existing People cards**, not instructions to create duplicates or a claim that every card is unfinished. Some names differ from the Drawing Library's shorter filenames; match identities rather than literal names. A missing mapping is not proof that a question has no relevant person. Retain the source question references when editing.
 
 - **Diana Baumrind** (PX213): Purple Book 1051.
@@ -153,6 +201,18 @@ Existing People cards include completed, partial, and template-only profiles. Fu
 - [Original Purple Book questions (1,100), JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
 
 #### 1B. Feedback
+
+**Feedback priority work queues (120 question families; 491 catalogue cards):**
+
+**Group 1 — artwork appears present on every card; recheck and repair before approval (22 questions):**
+
+1046, 679, 1051, 361, 1095, 169, 707, 811, 12, 15, 25, 70, 78, 72, 87, 108, 115, 116, 112, 666, 355, 398.
+
+**Group 2 — at least one card's artwork is missing or incomplete; finish artwork and then quality-check (98 questions):**
+
+721, 845, 863, 448, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500.
+
+**Classification and limitations:** This is a **provisional triage**, not an approved/completed audit. It uses the actual authored Feedback catalogue and Git-tracked SVG inventory, file-size screening (all cards in Group 1 at least 1,250 bytes), and representative source inspection. Source inspection confirmed explicit `Illustration to be added` placeholders in examples from Group 2. File size is only a screening heuristic: Group 1 may still contain thin, inaccurate or incomplete artwork, and Group 2 may contain already illustrated cards. For each of the 491 individual SVGs, confirm artwork exists and communicates the concept, the title/takeaway are correct, the Purple Book answer mapping is exact, and geometry/colour/rendering meet the template. Reclassify only after per-card inspection. Keep the existing working-order question set and do not delete or duplicate cards during triage.
 
 **Priority first 120 Purple Book question families (canonical working order):** These are the 120 selected for Feedback artwork, not printed Purple Book questions 1–120. Preserve this exact membership and order for priority work. The list was derived from the first occurrence of each `bookQuestion` in the [authored Feedback catalogue](docs/Feedback%20Catalogue%20v1.js), excluding blank placeholders. IDs:
 
