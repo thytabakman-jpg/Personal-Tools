@@ -27,8 +27,8 @@ Short guide, loaded in every session. The full background is in [CLAUDE Extended
 | Edit or add any card | [docs/AGENTS.md](docs/AGENTS.md) (short), then the one SVG and its catalogue record |
 | People cards | [Job 1](CLAUDE%20Job%201.md): `1A. People`. Template: `docs/Drawings/People - Thinker Template v1.svg` |
 | Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1B. Feedback`; Context: `Feedback card design decisions` |
-| All Answers | Context: `2A. Feedback / Theory`. `docs/README.md`: `Reusable All Answers components` |
-| People by Question (proposed, not built) | Context: `2B. People` |
+| Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1C. Theory & Concepts` |
+| Reusable SVG embedding, People by Question or All Answers | [Job 2](CLAUDE%20Job%202.md): sections `2A`, `2B` and `2C`. `docs/README.md`: `Reusable All Answers components` |
 | Move artwork to the Study Guide | Context: `Job 3`. Needs `ICC-System` access |
 | Triangle transitions | Context: `Job 4`. Needs `ICC-System` access |
 | 3D Triangle tabs in the library | Context: `Job 5` |

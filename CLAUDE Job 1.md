@@ -142,3 +142,79 @@ Existing authored Feedback SVGs coexist with **3,920 intentionally blank** answe
 - [Original Purple Book JSON](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
 
 The question bank and its mapping already exist. Do not regenerate them as an onboarding step.
+
+#### 1C. Theory & Concepts
+
+**Goal:** Complete and improve the Theory & Concepts cards in My Drawing Library v2 so that each card teaches its subject clearly, accurately and visually.
+
+This work has two tracks:
+
+1. **Unfinished cards:** Develop the educational design and artwork for cards that are blank or incomplete.
+2. **Existing artwork:** Review the cards that already have artwork. Preserve effective elements, repair weaknesses and redesign cards where the current visual does not teach the concept well.
+
+A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
+
+##### Review and work queues
+
+Review the Theory & Concepts cards in My Drawing Library v2 and sort them into two groups:
+
+- **Artwork present:** Review for accuracy, clarity and teaching quality; identify cards to keep, refine or redesign.
+- **Artwork missing or incomplete:** Develop the visual and educational design, then create the missing artwork.
+
+Use the first 120 selected Purple Book questions as the initial priority. Compare what those questions teach against the Theory & Concepts cards that already exist. Identify concepts that need a card, but check the existing library and relevant Feedback visuals before creating a duplicate.
+
+##### Pedagogy and visual design
+
+Use these documents together:
+
+- [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
+- [Study Guide Pedagogy Profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)
+- [Study Guide Card Colour System](Study%20Guide%20Card%20Colour%20System%20v1.1.md), including its linked Triangle colour rules
+
+Before designing a card, identify what the learner needs to understand, distinguish or apply. Select a visual arrangement that communicates that idea, such as a sequence, comparison, matrix, process or relationship.
+
+**The layout is part of the teaching.** Related kinds of information can use a recognisable shared visual pattern, so that a learner can move between cards and understand how to read them. Standardise the pattern where it helps learning, while adapting the content to each theory.
+
+##### Developmental stage cards
+
+The Freud, Erikson and Piaget cards are an important example of this principle. They all describe stages of development, so develop a **consistent visual system for developmental stages** across the three cards.
+
+The existing cards are on the right track, but their current designs need improvement:
+
+- Keep the idea of a **number for each stage**.
+- Keep the use of a **symbol for each stage**, while improving the symbols where they do not clearly teach the idea.
+- Improve how **ages** are represented and integrated into each stage.
+- Make the stage’s name and defining idea clear, and arrange the stages so their progression is easy to follow.
+- Apply the same overall visual pattern across Freud, Erikson and Piaget, while accurately representing the differences between their theories.
+
+The existing designs are starting points, not finished templates to copy unchanged.
+
+##### Card structure and colour
+
+- Use the agreed **standard width**, thin rounded border and centred title treatment based on the existing Feedback and People cards.
+- Card **height can vary** to fit the information and preserve legibility.
+- Match the **displayed width**, accounting for the SVG viewBox and scaling.
+- Follow the pedagogy and colour documents. Use colour to communicate meaningful distinctions, with neutral treatment where a concept colour does not clearly apply.
+- Keep useful artwork and meaningful elements independently editable. Do not compress a complex diagram until it becomes difficult to read merely to fit a frame.
+
+##### Design references
+
+- **Forester–Miller and Davis Seven-Step Ethical Decision Model:** a strong example of the desired educational design. Study its grouping, sequence and visual organisation.
+- **Existing ethics card:** generally effective, with some room for improvement.
+- **Bernard’s Discrimination Model:** an acceptable starting point that can be improved.
+- **Freud, Erikson and Piaget:** develop their shared stage-based layout into a stronger and more consistent teaching system.
+
+These examples are design references, not instructions to make every concept use the same internal layout.
+
+##### Review for completion
+
+Review each card for:
+
+- Accurate content and clear teaching purpose.
+- Artwork that helps explain the concept.
+- Legible text, spacing and visual hierarchy at its displayed size.
+- Consistency with the standard width, title, pedagogy and colour guidance.
+- A coherent relationship with other cards in the same visual family.
+- Editable SVG structure and correct placement in My Drawing Library v2.
+
+Record whether a card is unfinished, ready for review, or reviewed and approved. An empty frame is a placeholder, not a finished card.
