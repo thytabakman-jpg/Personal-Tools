@@ -63,15 +63,34 @@ Each drawing shows in a sandboxed frame that blocks network access, so a link in
 
 **Two points for the Study Guide documentation (2J):** `CONTENT_EDITING.md` says in one place that the bundled first-six Feedback overlay overrides `learning.json`; the current startup code and its test do the opposite (a direct edit wins). Its `CLAUDE.md` still says that the "Change SVG 1" demo is not found.
 
-**Two possible routes for 2F/2G (owner decision)**
-1. **Live link:** the Study Guide gets the current card from the published library at page load. This fits the owner's stated wish for the Library. GitHub Pages permits cross-site reads (`access-control-allow-origin: *`), but this was not built or tested. It needs one software release, a stored copy for when the library is not available, and removal of comments. A library change then shows in the Study Guide without a separate approval.
-2. **Copy and push:** after a card changes, a tool finds the targets and writes them with the native editor. This works now, with no release, but it needs a run for each change and a Git reconciliation each time.
+**Route for 2F/2G:** the owner chose the live link, see the next section.
 
-### Proposed canonical identity contract (2B; not implemented)
-- Assign an immutable logical `asset_id` independent of filename, question number and catalogue ordering; preserve the existing `data-source` filename as a backwards-compatible resolver during migration.
-- Registry entry proposal: `asset_id, type, canonical_path, source_sha, approval_state, aliases, retired_at`. A composition dependency edge stores `composition_id, asset_id, slot_id, placement, expected_source_sha`; destination edges additionally store target kind, target ID and verified revision.
-- Migration sequence: inventory existing paths and incoming references; generate deterministic candidate IDs and collision report; dry-run alias resolution; migrate references in bounded batches; verify unchanged rendered output; retain aliases until every consumer is migrated; tombstone removed IDs rather than silently reassigning them.
-- Never infer identity from A/B/C/D display position. A rename is not a new card; replacement with different educational meaning requires explicit approval. **Decision still open:** exact registry format/location and whether the current catalogue can hold stable IDs without introducing another content store.
+### Live link (2D to 2G; built and tested locally 2026-12-27)
+
+The owner chose the live link. A Study Guide drawing with `data-library-source="Drawings/Card.svg"` (or `Feedback/Card.svg`) shows its stored copy, then the current card from the published library. One function does this for all tabs: `sgNativeSvgFrame` in the Study Guide file `Deployment/src/shared/diagram-spec.js`.
+
+| Case (`Deployment/tests/test_library_link.mjs`) | Result |
+|---|---|
+| Changed card, composed drawing with slots, same card used twice, forwarding file, XML comment | Current card shows; IDs stay unique |
+| Library offline, file missing, unsafe file, web page in place of a card, nested composition | Stored copy stays |
+| Requests | One for each file in one page load |
+
+**Branches in `ICC-System`**
+1. `claude/live-library-cards`, `b2142e2`: the link, and links for the drawings that the Study Guide already had. Merged into `study-guide-source-recovery`; publication not confirmed here.
+2. `claude/library-feedback-120`, `5d8ab93`: not released. It adds library Feedback cards for 113 more questions (119 in total), refreshes the stored copies, links the last two drawings (questions 1046 and 1095) and keeps the answer explanation in All Answers. All 476 answers were checked in the built page against the library files. An answer with more than one concept shows its cards one below the other.
+
+**Mapping rule (2C):** the original answer position in the card (`data-answer-index`), checked against the original answer text. Nine questions have answers with more than one card, or cards that name no answer; their list is in `Deployment/tools/link_library_sources.py`. Question 666 is not mapped: its cards (Aptitude, Achievement) do not fit answers C and D. Library cards show for original questions only, not for variations.
+
+**After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
+
+**Old drawings that remain (2H):** 476 `Knowledge` and 476 `Decisive Wording` drawings for the same 119 questions, and 48 older `Feedback` and `All Answers` drawings, are still in the Study Guide source. Other tabs can use them. Do not delete them without a check of each use and approval from the owner.
+
+### Card addresses, renames and replacement (2B; done 2026-12-27)
+- **The path of a card is its permanent address.** No separate ID or registry is needed. The catalogue holds the card, and Git holds its history.
+- Do not rename or delete a card by hand. Use `docs/Card Links v1.py`: `uses` lists the drawings that show the card; `rename` and `replace` update the catalogue, the live slots and the saved status in the browser.
+- The old path becomes a small forwarding drawing that shows the current card. So a Study Guide link to an old path continues to work without a release. A second rename also updates the first forwarding file.
+- The tool refuses a rename that changes the tab, a target that does not exist, and a composed drawing. For a card with no replacement, ask the owner: the Study Guide would continue to show its stored copy.
+- Tested on a full copy of the library: two renames of a card in a composed drawing, one replacement and three refused cases. The library check passed, and the page kept the saved status and showed all slots.
 
 ### Worked-example templates (2C/2E; NOT yet proven end to end)
 These are **starting records, not claims of a successful transfer**. Fill exact destination ID, source SHA, approved state, revision and visual evidence only after inspection:
@@ -148,7 +167,7 @@ Resolve rename/deletion dependencies, repeated slots, ID collisions, nested refe
 
 ## Outstanding contracts to implement and document (2B, 2D–2F, 2H, 2J)
 
-- **2B canonical identity and dependencies:** Define an immutable logical asset ID independent of filename, canonical path and catalogue record; source revision/hash, rename aliases, deletion/tombstone policy, reverse dependency lookup, duplicate references and safe migration checks. Existing path-based references are not proof this contract exists. Confirm all consumers before retirement.
+- **2B canonical identity and dependencies: DONE, see "Card addresses, renames and replacement" above. The earlier request was:** Define an immutable logical asset ID independent of filename, canonical path and catalogue record; source revision/hash, rename aliases, deletion/tombstone policy, reverse dependency lookup, duplicate references and safe migration checks. Existing path-based references are not proof this contract exists. Confirm all consumers before retirement.
 - **2D–2F live reference versus snapshot:** A Library `data-source` slot resolves at Library page load. Download/Copy SVG materialises an assembled snapshot; a Study Guide upload of that markup has no automatic live link. Investigate destination renderer support for direct references; otherwise specify deterministic re-materialisation, revision-aware transfer, source-to-target ledger, verification and reconciliation after each approved source change. Never describe automatic cross-site synchronization as implemented without a tested bridge.
 - **2H legacy component documentation:** The six standalone All Answers files contain reusable internal `<g>` groups, but copying groups is not a live dependency. Keep the older README instructions clearly marked as standalone/historical, distinguish them from source slots, and retire stale guidance only after confirming the current SVGs and consumers. Do not discard useful art solely because it predates slots.
 - **2J documentation reconciliation:** Once implementation and source inventories are verified, update Job 2, its extended context, `docs/README.md`, `docs/AGENTS.md`, cross-job navigation and the Study Guide Knowledge Web as appropriate. The Study Guide Knowledge Web currently labels its navigation inventory as verified on 2026-12-24 against a particular commit; re-inventory the current authoritative branch, record revision/date and repair stale links or descriptions. Do not silently convert historical test evidence into a current claim. The Study Guide is privately owned: make its documentation edits only through an authorised route in its repository.

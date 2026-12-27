@@ -15,14 +15,14 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | Subjob | Outcome | Evidence/status |
 |---|---|---|
 | ~~2A Live SVG references~~ | ~~Establish and test reusable source slots~~ | **DONE (Library scope)**: source-slot implementation, reusable fixture and Chromium evidence verified. Cross-application parity belongs to 2D–2G. |
-| 2B Asset identity/dependencies | Resolve stable canonical IDs, revisions and dependency graph | Path references and catalogue checks exist; rename/revision contract open |
-| 2C Destination mapping | Connect original question/answer/concept/variation to exact tab or resource | Existing data and mappings; full verified crosswalk open |
-| 2D Renderer compatibility | Verify fidelity and source-slot/export behaviour across Library and Study Guide | Library evidence only; renderer integration open |
-| 2E Transfer | Use existing revision-aware rich-answer, Companion and resource editing routes | Existing tools; end-to-end workflow open |
-| 2F Synchronisation | Detect changed approved assets and propagate only affected destinations | Open; investigate rather than assert automatic sync |
-| 2G Fast publishing | Minimal-step live updates without ordinary site redeployment | Existing live editing capabilities; unified bridge open |
-| 2H Legacy retirement | Replace superseded art; eliminate stale active references and reintroduction paths | Targeted prior work; complete inventory and cleanup open |
-| 2I Verification | Automated checks and end-to-end readback/render/reconciliation | Existing local checks; integrated regression evidence open |
+| ~~2B Asset identity/dependencies~~ | ~~Resolve stable card addresses, renames and dependencies~~ | **DONE**: the card path is the permanent address; `docs/Card Links v1.py` finds uses, renames and replaces |
+| 2C Destination mapping | Connect original question/answer/concept/variation to exact tab or resource | 119 of 120 questions mapped to original answers; variations open |
+| 2D Renderer compatibility | Verify fidelity and source-slot/export behaviour across Library and Study Guide | Passed in a local build; live check open |
+| 2E Transfer | Put library cards in the Study Guide | The live link replaces routine transfer; release open |
+| 2F Synchronisation | A changed card shows in every place that uses it | Live link at page load, tested locally; live check open |
+| 2G Fast publishing | Minimal-step live updates without ordinary site redeployment | After the first release, a library change needs no Study Guide release; live check open |
+| 2H Legacy retirement | Replace superseded art; eliminate stale active references and reintroduction paths | Stored copies refreshed on a branch; removal of unused old drawings open |
+| 2I Verification | Automated checks and end-to-end readback/render/reconciliation | Automated link test added; live check open |
 | 2J Documentation reconciliation | Refresh dated inventories, links, technical contracts and ownership after verified infrastructure changes | Study Guide Knowledge Web inventory dated 2026-12-24; current revalidation open |
 
 ## Persistent progress and evidence (update after every assigned task)
@@ -31,37 +31,37 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | Subjob | Done | Status at documentation review (2026-12-27) | Evidence needed to check off |
 |---|---|---|---|
 | ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
-| 2D Published Library / Study Guide parity | [ ] | OPEN, integration verification outside completed 2A Library scope | Published Library and Study Guide readback/render tests |
-| 2B Identity and dependencies | [ ] | OPEN | Stable ID/rename/delete migration and reverse dependency tests |
-| 2C Destination crosswalk | [ ] | PARTIAL: first-six Feedback and all Companion drawings compared with the library; variations open | Verified original-answer/variation/target mapping sample and unresolved counts |
-| 2D Renderer compatibility | [ ] | PARTIAL: capability table done; 863 of 875 cards pass the Study Guide validator, 12 need comments removed | Target-specific visual, export, font, colour and accessibility tests |
-| 2E Revision-aware transfer | [ ] | PARTIAL: local pilot passed for three types; no live write | Authorised dry run, native write, receipt and readback |
-| 2F Synchronisation | [ ] | PARTIAL: local repeat and conflict checks passed; **BLOCKED** on the choice of live link or copy and push | Changed-source propagation, idempotence and conflict evidence |
-| 2G Fast publishing | [ ] | OPEN | Confirmed live activation without routine redeploy, plus reconciliation |
-| 2H Legacy retirement | [ ] | OPEN | Dependency audit, effective-view and redeploy fallback checks |
-| 2I Integrated verification | [ ] | OPEN | Regression matrix evidence, including failure recovery |
+| 2D Published Library / Study Guide parity | [ ] | OPEN: after the release, compare the live Study Guide with the published library | Published Library and Study Guide readback/render tests |
+| ~~2B Identity and dependencies~~ | [x] | **DONE** 2026-12-27 | Rename, second rename, replace, refused cases and reverse lookup tested on a full copy of the library |
+| 2C Destination crosswalk | [ ] | PARTIAL: original answers of 119 questions mapped and checked; question 666 has no card for answers C and D; variations show no library card | Owner decision on variations; card or rule for question 666 |
+| 2D Renderer compatibility | [ ] | PARTIAL: passed in a local build, including cards with more than one part | Same check on the live site |
+| 2E Transfer | [ ] | PARTIAL: first release merged in the Study Guide source; publication not confirmed here. Second branch ready | Release receipt and live check |
+| 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Change one published card and see it in the live Study Guide |
+| 2G Fast publishing | [ ] | PARTIAL: same evidence as 2F | Same live check, without a Study Guide release |
+| 2H Legacy retirement | [ ] | PARTIAL: all linked stored copies are current on the second branch; old answer drawings remain in the source | Release, then owner approval for a deletion list |
+| 2I Integrated verification | [ ] | PARTIAL: `test_library_link.mjs` and 476 answer checks pass locally | Live check after each release |
 | 2J Documentation reconciliation | [ ] | PARTIAL | Link/branch/source inventory verified and dated after implementation |
 
 ## Next executable task
-The capability table, reconciliation check and three-type local pilot are done (2026-12-27). See "Study Guide capability and local pilot" in the extended context. Do not repeat them unless a source or contract changed.
+The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
 
-1. **Owner decision:** live link, or copy and push (both are described there).
-2. If live link: design the smallest Study Guide change, test it locally, and stop before the software release.
-3. If copy and push: read the live revisions through the Study Guide connector, prepare the 22 changed Feedback cards and 35 changed Companion drawings as a dry run, and stop before the live write.
+1. After the first release (ICC-System issue 43), check question 1046 on the live site: Feedback, All Answers, Theory & Concepts and People load their cards from the library.
+2. **Owner decision:** release the second branch, `claude/library-feedback-120`. It shows library Feedback cards for 113 more questions.
+3. **Owner decision:** must question variations also show the library cards of the original question?
+4. After the second release, prepare a list of old drawings that nothing uses, and ask before deletion.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
-- Last documentation review: 2026-12-27; **2A DONE (Library scope)**. Library source-slot code and reusable fixture re-inspected; historical Chromium evidence retained in extended context. Study Guide and published parity remain open under 2D–2G.
-- Current confirmed capability: Library page resolves `data-source` slots; exported composites are snapshots.
-- Confirmed absent: Study Guide slot support. Not confirmed: cross-repository automatic propagation, production parity.
-- Next task: owner decision on live link or copy and push, then the matching step above. Live, Git and rendered states were not compared; only the Git source and a local build were checked.
+- Last review: 2026-12-27. **2A and 2B are done.** 2C to 2I have local evidence and wait for the live check.
+- Study Guide branches: `claude/live-library-cards` (`b2142e2`, merged into `study-guide-source-recovery`) and `claude/library-feedback-120` (`5d8ab93`, not released).
+- Not confirmed: publication and the state of the live site. This session has no access to the live Study Guide.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
 ## Priority and dependency order
 - **2A DONE for Library reusable source slots.** Do not redo the known reference-slot demo. Carry published parity, Study Guide renderer compatibility and exported-snapshot limitations into 2D–2G.
-- Specify 2B and 2C before broad transfers. Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
-- In 2B, define canonical identity across rename/delete/replacement, reverse dependencies and revision history. In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
+- Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
+- In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
 - In 2H, separate historical copied `<g>` components and obsolete All Answers documentation from live-slot composition; preserve useful existing standalone artwork until verified replacement, and update README guidance without implying conversion is already complete.
 - Pilot 2E–2G on a small representative approved set, including Feedback, All Answers/Companion and a combined People composition. Determine whether live references or deterministic materialised snapshots are supported at each destination. Do not promise automatic sync unless demonstrated.
 - Apply 2H only after replacement readback, dependency checks and safe retirement planning. 2I is a gate on every stage, not just the last step.

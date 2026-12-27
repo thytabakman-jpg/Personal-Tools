@@ -21,6 +21,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - `docs/Feedback/`: individual Feedback SVGs, generally named with the Purple Book question number and concept. Match both identifiers.
 - `docs/Feedback Templates/Stop Sign Template v1.svg`: stop-sign template. Use it when the requested card calls for that design, not as a universal template.
 - Composed drawings: `<svg data-source="Feedback/Card.svg" x y width height/>` is a live slot. The library page fills it with the current card, so do not paste card artwork into it. Technical contract and test limitations: [Job 2 extended context](../CLAUDE%20Job%202%20Extended%20Context.md#2a-verify-reusable-svg-embedding), section 2A; [Job 2](../CLAUDE%20Job%202.md) is the short work plan.
+- `docs/Card Links v1.py`: find where a card is used, rename it or replace it. The Study Guide links to card paths, so do not rename or delete a card by hand. A small SVG with `data-moved="true"` is a forwarding file for an old path; do not delete it or draw in it.
 - `docs/Check Library v1.py`: local reference and SVG syntax checks; run with Python and Node from a complete checkout when relevant.
 
 ## Editing and verification
