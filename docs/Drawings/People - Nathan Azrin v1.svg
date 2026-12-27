@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Nathan Azrin</title>
-<desc id="desc">Nathan Azrin, 1930–2013. Blank thinker card.</desc>
+<desc id="desc">Nathan Azrin, 1930–2013. Job club: members share job leads and practise skills such as interviews. Token economy: a token is exchanged for a reward. Both are behavioural and use reinforcement. Portrait is the template outline. Behaviour-colour frame.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Nathan Azrin</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1930–2013</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Job club</tspan></text>
+<path d="M0 7 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="job-club-members-share-leads"><g transform="translate(3 18) scale(0.95)"><g class="person"><circle cx="7" cy="5" r="5" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M-1 21 Q-1 11.5 7 11.5 Q15 11.5 15 21Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/></g></g><g transform="translate(33 18) scale(0.95)"><g class="person"><circle cx="7" cy="5" r="5" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M-1 21 Q-1 11.5 7 11.5 Q15 11.5 15 21Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/></g></g><g transform="translate(63 18) scale(0.95)"><g class="person"><circle cx="7" cy="5" r="5" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M-1 21 Q-1 11.5 7 11.5 Q15 11.5 15 21Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/></g></g><path d="M0 41 H80" stroke="#9cc3e8" stroke-width="3" stroke-linecap="round"/><path d="M19 27 H27 M21 25 L19 27 L21 29 M25 25 L27 27 L25 29 M49 27 H57 M51 25 L49 27 L51 29 M55 25 L57 27 L55 29" fill="none" stroke="#DB9046" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g id="concept-1"><circle cx="3" cy="54" r="2.3" fill="#DB9046"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10" y="57">Share job leads, </tspan><tspan x="10" y="68">practise skills</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="80" r="2.3" fill="#DB9046"/><text x="10" y="83" font-size="9" fill="#e5f2ff"><tspan x="10" y="83">Token economy:</tspan></text></g>
+<g id="token-exchanged-for-reward"><g transform="translate(12 89) scale(1)"><circle cx="8" cy="8" r="8" fill="#DB9046" stroke="#f3d3ac" stroke-width="1"/><path d="M8 3.2 L9.5 6.5 L13 6.8 L10.3 9.1 L11.2 12.6 L8 10.7 L4.8 12.6 L5.7 9.1 L3 6.8 L6.5 6.5Z" fill="#1b3049"/></g><path d="M33 97 H44 M41 94.5 L44 97 L41 99.5" fill="none" stroke="#e5f2ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(50 90) scale(1)"><path d="M8 4 Q3 1 1 5 Q-1 12 5 15 Q8 14 11 15 Q17 12 15 5 Q13 1 8 4Z" fill="#c96f6f" stroke="#f0c0c0" stroke-width=".6"/><path d="M8 4 Q8 0 11 -1.5" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round"/></g></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Behavioural job search built on</text><text x="88" y="193">support and reinforcement</text></g>
 </g></svg>

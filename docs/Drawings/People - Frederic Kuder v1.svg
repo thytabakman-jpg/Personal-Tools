@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Frederic Kuder</title>
-<desc id="desc">Frederic Kuder, 1903–2000. Blank thinker card.</desc>
+<desc id="desc">Frederic Kuder, 1903–2000. Three linked test items in one whole test. Kuder–Richardson formulas KR-20 and KR-21 estimate internal consistency without splitting the test in halves. Kuder interest tests are often called ipsative: they compare interests within one person.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Frederic Kuder</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1903–2000</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="template-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Test reliability</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><rect x="2" y="14" width="78" height="38" rx="4" fill="none" stroke="#83b7e8" stroke-opacity=".6"/><path d="M14 25 H68 M14 25 L41 42 L68 25" stroke="#78d8b8" stroke-width="1.4" fill="none"/><circle cx="14" cy="25" r="7.5" fill="#285b4a" stroke="#78d8b8"/><text x="14" y="27.9" font-size="8" fill="#c3f4e2" text-anchor="middle">1</text><circle cx="41" cy="42" r="7.5" fill="#285b4a" stroke="#78d8b8"/><text x="41" y="44.9" font-size="8" fill="#c3f4e2" text-anchor="middle">3</text><circle cx="68" cy="25" r="7.5" fill="#285b4a" stroke="#78d8b8"/><text x="68" y="27.9" font-size="8" fill="#c3f4e2" text-anchor="middle">2</text></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">Internal </tspan><tspan x="7" dy="10">consistency: </tspan><tspan x="7" dy="10">KR-20 and KR-21</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="95.5" r="2" fill="#83b7e8"/><text x="7" y="98.5" font-size="8" fill="#e5f2ff"><tspan x="7">His interest tests: </tspan><tspan x="7" dy="10">often ipsative (self)</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Kuder–Richardson: do items all</text><text x="88" y="193">measure the same thing?</text></g>
 </g></svg>

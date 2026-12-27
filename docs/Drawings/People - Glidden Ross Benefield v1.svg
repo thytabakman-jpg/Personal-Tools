@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Glidden Ross Benefield</title>
-<desc id="desc">Glidden Ross Benefield, 1902–1994. Blank thinker card.</desc>
+<desc id="desc">Glidden Ross Benefield, 1902–1994. Co-author, with William Proctor and Gilbert Wrenn, of Workbook in Vocations (1931). Picture: the usual word moves from guidance towards counselling after 1931. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff" textLength="145" lengthAdjust="spacingAndGlyphs">Glidden Ross Benefield</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1902–1994</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Vocations</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">With Proctor </tspan><tspan x="10" dy="10.5">and Wrenn</tspan></text></g>
+<g id="idea-picture"><rect x="8" y="55" width="62" height="17" rx="8.5" fill="none" stroke="#83b7e8" stroke-dasharray="3 2"/><text x="39" y="67" font-size="9" text-anchor="middle" fill="#83b7e8">Guidance</text><path d="M39 73.5 V87 M35.5 83.5 L39 87 L42.5 83.5" fill="none" stroke="#cce5ff" stroke-width="1.4"/><text x="45" y="83" font-size="8" text-anchor="start" fill="#e5f2ff">1931</text><rect x="4" y="90" width="70" height="18" rx="9" fill="#41658b" stroke="#cce5ff"/><text x="39" y="102.5" font-size="9" text-anchor="middle" fill="#e5f2ff" font-weight="700">Counselling</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Co-wrote the 1931 book</text><text x="88" y="193">Workbook in Vocations</text></g>
 </g></svg>

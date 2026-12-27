@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Floyd Henry Allport</title>
-<desc id="desc">Floyd Henry Allport, 1890–1979. Blank thinker card.</desc>
+<desc id="desc">Floyd Henry Allport, 1890–1979. Social facilitation: a person alone completes less, and the same person with others present completes more. Zajonc later showed that this applies mainly to well-learned tasks. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Floyd Henry Allport</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1890–1979</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="9.3" fill="#cce5ff" font-weight="700">Social facilitation</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="idea-picture"><g transform="translate(7 28) scale(1)"><circle r="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><path d="M-5 12 Q-5 4.5 0 4.5 Q5 4.5 5 12Z" fill="#294764" stroke="#83b7e8" stroke-width=".9"/></g><rect x="15" y="39.0" width="11" height="3.2" rx=".8" fill="#83b7e8"/><rect x="15" y="34.4" width="11" height="3.2" rx=".8" fill="#83b7e8"/><path d="M33 17 V44" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/><g transform="translate(45 24) scale(0.8)"><circle r="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><path d="M-5 12 Q-5 4.5 0 4.5 Q5 4.5 5 12Z" fill="#294764" stroke="#83b7e8" stroke-width=".9"/></g><g transform="translate(62 24) scale(0.8)"><circle r="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><path d="M-5 12 Q-5 4.5 0 4.5 Q5 4.5 5 12Z" fill="#294764" stroke="#83b7e8" stroke-width=".9"/></g><g transform="translate(53.5 29) scale(1)"><circle r="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><path d="M-5 12 Q-5 4.5 0 4.5 Q5 4.5 5 12Z" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/></g><rect x="70" y="39.0" width="11" height="3.2" rx=".8" fill="#78d8b8"/><rect x="70" y="34.4" width="11" height="3.2" rx=".8" fill="#78d8b8"/><rect x="70" y="29.8" width="11" height="3.2" rx=".8" fill="#78d8b8"/><rect x="70" y="25.2" width="11" height="3.2" rx=".8" fill="#78d8b8"/><rect x="70" y="20.6" width="11" height="3.2" rx=".8" fill="#78d8b8"/><text x="13" y="54" font-size="8" fill="#cce5ff" text-anchor="middle">alone</text><text x="60" y="54" font-size="8" fill="#cce5ff" text-anchor="middle">with others</text></g>
+<g id="concept-1"><circle cx="2" cy="67" r="1.8" fill="#83b7e8"/><text x="7" y="70" font-size="8.3" fill="#e5f2ff"><tspan x="7">Others present: </tspan><tspan x="7" dy="10">we may do better</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="91" r="1.8" fill="#83b7e8"/><text x="7" y="94" font-size="8.3" fill="#e5f2ff"><tspan x="7">Zajonc: mainly on </tspan><tspan x="7" dy="10">well-learned tasks</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The presence of other people</text><text x="88" y="193">can improve performance</text></g>
 </g></svg>

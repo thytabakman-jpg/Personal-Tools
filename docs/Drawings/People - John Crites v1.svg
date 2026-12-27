@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">John Crites</title>
-<desc id="desc">John Crites, 1928–2007. Blank thinker card.</desc>
+<desc id="desc">John Crites, 1928–2007. Career maturity. A clipboard shows the Career Maturity Inventory (CMI) with two example meters, attitudes and competencies: is the person ready to make a career choice? The meters are a drawing, not real scores. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Crites</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1928–2007</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Career maturity</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="career-maturity-inventory"><rect x="1" y="20" width="70" height="60" rx="4" fill="#294764" stroke="#83b7e8"/><rect x="27" y="16.5" width="18" height="6.5" rx="2" fill="#8fb1d2" stroke="#cce5ff" stroke-width=".7"/><text x="36" y="35" font-size="10" fill="#cce5ff" text-anchor="middle" font-weight="700">CMI</text><text x="8" y="47" font-size="8.5" fill="#e5f2ff">attitudes</text><rect x="8" y="50" width="56" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/><rect x="8" y="50" width="34" height="6" rx="3" fill="#83b7e8"/><text x="8" y="67" font-size="8.5" fill="#e5f2ff">competencies</text><rect x="8" y="70" width="56" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/><rect x="8" y="70" width="26" height="6" rx="3" fill="#83b7e8"/></g><g id="concept-1"><circle cx="3" cy="91" r="2.3" fill="#83b7e8"/><text x="10" y="94" font-size="9" fill="#e5f2ff"><tspan x="10">Ready to make </tspan><tspan x="10" dy="11">a choice?</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Career Maturity Inventory:</text><text x="88" y="193">attitudes and competencies</text></g>
 </g></svg>

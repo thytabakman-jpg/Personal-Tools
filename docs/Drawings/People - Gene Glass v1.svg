@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gene Glass</title>
-<desc id="desc">Gene Glass, 1940–. Blank thinker card.</desc>
+<desc id="desc">Gene Glass, 1940–. Meta-analysis, a term that Glass coined: many separate studies are combined into one overall effect size (ES). Picture: five study papers go through a funnel and become one ES. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gene Glass</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1940–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Meta-analysis</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Coined the term</tspan></text></g><g id="concept-2"><circle cx="3" cy="35" r="2.3" fill="#83b7e8"/><text x="10" y="38" font-size="9" fill="#e5f2ff"><tspan x="10">Effect size (ES)</tspan></text></g><g id="glass-many-studies-to-one-result"><rect x="8" y="48" width="9" height="11" rx="1.2" fill="#dcebfa" stroke="#6b90b6" stroke-width=".6"/><path d="M10 51 h5 M10 53.5 h5 M10 56 h3" stroke="#41658b" stroke-width=".8"/><rect x="21" y="46" width="9" height="11" rx="1.2" fill="#dcebfa" stroke="#6b90b6" stroke-width=".6"/><path d="M23 49 h5 M23 51.5 h5 M23 54 h3" stroke="#41658b" stroke-width=".8"/><rect x="34" y="48" width="9" height="11" rx="1.2" fill="#dcebfa" stroke="#6b90b6" stroke-width=".6"/><path d="M36 51 h5 M36 53.5 h5 M36 56 h3" stroke="#41658b" stroke-width=".8"/><rect x="47" y="46" width="9" height="11" rx="1.2" fill="#dcebfa" stroke="#6b90b6" stroke-width=".6"/><path d="M49 49 h5 M49 51.5 h5 M49 54 h3" stroke="#41658b" stroke-width=".8"/><rect x="60" y="48" width="9" height="11" rx="1.2" fill="#dcebfa" stroke="#6b90b6" stroke-width=".6"/><path d="M62 51 h5 M62 53.5 h5 M62 56 h3" stroke="#41658b" stroke-width=".8"/><path d="M8 63 H69 L46 79 V86 H31 V79Z" fill="#294764" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/><text x="38.5" y="72" font-size="8" fill="#cce5ff" text-anchor="middle">combine</text><rect x="13" y="91" width="51" height="16" rx="4" fill="#285b4a" stroke="#78d8b8"/><text x="38.5" y="102.2" font-size="9" fill="#c3f4e2" text-anchor="middle" font-weight="700">one ES</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Statistics that combine</text><text x="88" y="193">the results of many studies</text></g>
 </g></svg>

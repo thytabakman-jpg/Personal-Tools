@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Donald R. Whitney</title>
-<desc id="desc">Donald R. Whitney, 1915–2007. Blank thinker card.</desc>
+<desc id="desc">Donald R. Whitney, 1915–2007. Mann–Whitney U test, with Henry Mann: the scores of two unmatched groups are ranked in one list, shown as six bars in two colours with ranks 1 to 6. A nonparametric test. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Donald R. Whitney</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1915–2007</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="9.3" fill="#cce5ff" font-weight="700">Mann–Whitney U</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="whitney-picture"><rect x="1" y="36" width="10" height="8" rx="1" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="6" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">1</text><rect x="13" y="32" width="10" height="12" rx="1" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="18" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">2</text><rect x="25" y="28" width="10" height="16" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="30" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">3</text><rect x="37" y="24" width="10" height="20" rx="1" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="42" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">4</text><rect x="49" y="20" width="10" height="24" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="54" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">5</text><rect x="61" y="16" width="10" height="28" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="66" y="54" font-size="8" fill="#e5f2ff" text-anchor="middle">6</text></g>
+<g id="concept-1"><circle cx="3" cy="65" r="2.3" fill="#83b7e8"/><text x="10" y="68" font-size="9" fill="#e5f2ff"><tspan x="10">Rank all scores </tspan><tspan x="10" dy="11">in one list</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="89" r="2.3" fill="#83b7e8"/><text x="10" y="92" font-size="9" fill="#e5f2ff"><tspan x="10">Nonparametric: </tspan><tspan x="10" dy="11">uses ranks</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Does one unmatched group</text><text x="88" y="193">tend to rank higher?</text></g>
 </g></svg>

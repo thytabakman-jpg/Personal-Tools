@@ -1,12 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">William Perry</title>
-<desc id="desc">William Perry, 1913–1998. Blank thinker card.</desc>
+<desc id="desc">William Perry, 1913–1998. Four picture rows show how the thinking of college students develops: dualism (right or wrong), multiplicity (many opinions), relativism (it depends) and commitment (own stand). Outline portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William Perry</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1913–1998</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Adult cognition</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1">
+<g transform="translate(0 16)"><rect x="1" y="1" width="8" height="16" fill="#eaf4ff"/><rect x="9" y="1" width="8" height="16" fill="#0d1c2b"/><rect x="1" y="1" width="16" height="16" rx="1" fill="none" stroke="#83b7e8"/></g><text x="24" y="24" font-size="9" fill="#ffffff" font-weight="700">Dualism</text><text x="24" y="34" font-size="8.5" fill="#e5f2ff">right or wrong</text></g>
+<g id="concept-2">
+<g transform="translate(0 40)">
+<g fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".6"><path d="M0 1 H9 V7 H5 L2.5 9.5 V7 H0Z"/><path d="M11 3 H18 V9 H16 V11.5 L13.5 9 H11Z"/><path d="M4 11 H13 V16 H9 L6.5 18.5 V16 H4Z"/></g></g><text x="24" y="48" font-size="9" fill="#ffffff" font-weight="700">Multiplicity</text><text x="24" y="58" font-size="8.5" fill="#e5f2ff">many opinions</text></g>
+<g id="concept-3">
+<g transform="translate(0 64)"><path d="M9 18 V10 M9 11 L2 3 M9 11 L16 3 M2 7 V3 H6 M12 3 H16 V7" fill="none" stroke="#cce5ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="72" font-size="9" fill="#ffffff" font-weight="700">Relativism</text><text x="24" y="82" font-size="8.5" fill="#e5f2ff">it depends</text></g>
+<g id="concept-4">
+<g transform="translate(0 88)"><path d="M4 18 V1" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round"/><path d="M4 2 H17 L13.5 6 L17 10 H4Z" fill="#83b7e8" stroke="#e5f2ff" stroke-width=".7" stroke-linejoin="round"/></g><text x="24" y="96" font-size="9" fill="#ffffff" font-weight="700">Commitment</text><text x="24" y="106" font-size="8.5" fill="#e5f2ff">own stand</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">College students move beyond</text><text x="88" y="193">black-and-white thinking</text></g>
 </g></svg>

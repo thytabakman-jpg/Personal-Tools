@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Emory Bogardus</title>
-<desc id="desc">Emory Bogardus, 1882–1973. Blank thinker card.</desc>
+<desc id="desc">Emory Bogardus, 1882–1973. Social distance scale, 1920s: four example steps from close to far - family, neighbour, visitor, keep out. It measures how a person feels toward other ethnic groups. A wish for more distance can show prejudice. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Emory Bogardus</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1882–1973</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Social distance</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="idea-picture"><g transform="translate(5 28) scale(1)"><circle r="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><path d="M-5 12 Q-5 4.5 0 4.5 Q5 4.5 5 12Z" fill="#294764" stroke="#83b7e8" stroke-width=".9"/></g><circle cx="16" cy="18" r="2.2" fill="#294764" stroke="#cce5ff"/><text x="21" y="20.8" font-size="8" fill="#cce5ff" text-anchor="start">family</text><path d="M13 29 H20" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 2"/><circle cx="23" cy="29" r="2.2" fill="#294764" stroke="#cce5ff"/><text x="28" y="31.8" font-size="8" fill="#cce5ff" text-anchor="start">neighbour</text><path d="M13 40 H27" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 2"/><circle cx="30" cy="40" r="2.2" fill="#294764" stroke="#cce5ff"/><text x="35" y="42.8" font-size="8" fill="#cce5ff" text-anchor="start">visitor</text><path d="M13 51 H34" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 2"/><circle cx="37" cy="51" r="2.2" fill="#294764" stroke="#cce5ff"/><text x="42" y="53.8" font-size="8" fill="#cce5ff" text-anchor="start">keep out</text></g>
+<g id="concept-1"><circle cx="2" cy="67" r="1.8" fill="#83b7e8"/><text x="7" y="70" font-size="8.3" fill="#e5f2ff"><tspan x="7">Attitude scale </tspan><tspan x="7" dy="10">from the 1920s</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="91" r="1.8" fill="#83b7e8"/><text x="7" y="94" font-size="8.3" fill="#e5f2ff"><tspan x="7">More distance can </tspan><tspan x="7" dy="10">show prejudice</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">How close would a person let</text><text x="88" y="193">another ethnic group come?</text></g>
 </g></svg>

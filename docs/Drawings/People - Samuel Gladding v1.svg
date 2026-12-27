@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Samuel Gladding</title>
-<desc id="desc">Samuel Gladding, 1945–2021. Blank thinker card.</desc>
+<desc id="desc">Samuel Gladding, 1945–2021. Group work: groups are a natural place for adolescents to learn. Career groups let them identify with peers and are cost effective. Picture: four teenagers in a group; one says “Me too!”. What they learn also helps in other parts of life. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Samuel Gladding</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1945–2021</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group work</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Teens learn </tspan><tspan x="10" dy="11">well in groups</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="47" r="2.3" fill="#83b7e8"/><text x="10" y="50" font-size="9" fill="#e5f2ff"><tspan x="10">Career groups: </tspan><tspan x="10" dy="11">peers + low cost</tspan></text></g>
+<g id="gladding-teen-group"><g transform="translate(9 98) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(27 98) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(45 98) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(63 98) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g></g>
+<g id="gladding-peer-talk"><path d="M7 73 H65 Q69 73 69 77 V84 Q69 88 65 88 H33 L28 92 L26 88 H7 Q3 88 3 84 V77 Q3 73 7 73Z" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="36" y="83.5" font-size="9" fill="#c3f4e2" text-anchor="middle">“Me too!”</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Lessons from a career group</text><text x="88" y="193">help in the rest of life</text></g>
 </g></svg>

@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Urie Bronfenbrenner</title>
-<desc id="desc">Urie Bronfenbrenner, 1917–2005. Blank thinker card.</desc>
+<desc id="desc">Urie Bronfenbrenner, 1917–2005. Ecological systems theory, not a stage theory. Nested boxes surround a child and family: microsystem (close relationships), mesosystem (links between home and school), exosystem (such as a parent’s job) and macrosystem (culture and laws). Co-developer of Head Start. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Urie Bronfenbrenner</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1917–2005</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait-note"><text x="47" y="151" font-size="8" fill="#83b7e8" text-anchor="middle">Helped create</text><text x="47" y="160" font-size="8" fill="#83b7e8" text-anchor="middle">Head Start</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Ecological<tspan x="0" y="11">systems theory</tspan></text><g id="nested-systems"><g id="macrosystem"><rect x="0" y="16" width="80" height="95.0" rx="8" fill="#22405c" stroke="#83b7e8" stroke-width=".8"/><text x="40" y="25" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">Macrosystem</text><text x="40" y="34" font-size="8" fill="#e5f2ff" text-anchor="middle">culture, laws</text></g><g id="exosystem"><rect x="4" y="37" width="72" height="72.5" rx="8" fill="#294d6e" stroke="#83b7e8" stroke-width=".8"/><text x="40" y="46" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">Exosystem</text><text x="40" y="55" font-size="8" fill="#e5f2ff" text-anchor="middle">parent’s job</text></g><g id="mesosystem"><rect x="8" y="58" width="64" height="50.0" rx="8" fill="#32608a" stroke="#83b7e8" stroke-width=".8"/><text x="40" y="67" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">Mesosystem</text><text x="40" y="76" font-size="8" fill="#e5f2ff" text-anchor="middle">home + school</text></g><g id="microsystem"><rect x="12" y="79" width="56" height="27.5" rx="8" fill="#3f77a8" stroke="#83b7e8" stroke-width=".8"/><text x="40" y="88" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">Microsystem</text></g><g id="child-with-family"><g fill="#cce5ff"><circle cx="28" cy="94.0" r="2.5"/><path d="M25.0 104 V100.0 Q25.0 97.0 28 97.0 Q31.0 97.0 31.0 100.0 V104Z"/></g><g fill="#ffffff"><circle cx="40" cy="96.8" r="1.8"/><path d="M37.8 104 V101.1 Q37.8 99.0 40 99.0 Q42.2 99.0 42.2 101.1 V104Z"/></g><g fill="#cce5ff"><circle cx="52" cy="94.0" r="2.5"/><path d="M49.0 104 V100.0 Q49.0 97.0 52 97.0 Q55.0 97.0 55.0 100.0 V104Z"/></g></g></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Not a stage theory: a child</text><text x="88" y="193">develops in nested settings</text></g>
 </g></svg>

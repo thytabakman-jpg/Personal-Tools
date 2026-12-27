@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Sidney Axelrad</title>
-<desc id="desc">Sidney Axelrad. Blank thinker card.</desc>
+<desc id="desc">Sidney Axelrad. Sociologist. Worked with Ginzberg, Ginsburg and Herma on the early developmental theory of occupational choice; in their first view, choice took 6–10 years. Picture: the matching model shows one choice at one point; the developmental view shows a path of many steps. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Sidney Axelrad</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(21.5 48) scale(0.85)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">Sociologist</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="31" r="2.3" fill="#83b7e8"/><text x="10" y="34" font-size="9" fill="#e5f2ff"><tspan x="10">With Ginzberg, </tspan><tspan x="10" dy="11">Ginsburg, Herma</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">Early view: takes </tspan><tspan x="10" dy="11">6–10 years</tspan></text></g>
+</g>
+<g id="key-idea-picture"><text x="14" y="140" font-size="8" fill="#cce5ff" text-anchor="start">Matching</text><path d="M68 137 H157" fill="none" stroke="#6488ad" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="137" r="4.2" fill="#83b7e8"/><text x="123" y="133.5" font-size="8" fill="#83b7e8" text-anchor="start">once</text><text x="14" y="156" font-size="8" fill="#cce5ff" text-anchor="start">Process</text><path d="M64 158 L84 155 L104 151 L124 148 L147 144" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="158" r="3" fill="#285b4a" stroke="#78d8b8"/><circle cx="84" cy="155" r="3" fill="#285b4a" stroke="#78d8b8"/><circle cx="104" cy="151" r="3" fill="#285b4a" stroke="#78d8b8"/><circle cx="124" cy="148" r="3" fill="#285b4a" stroke="#78d8b8"/><circle cx="147" cy="144" r="3" fill="#285b4a" stroke="#78d8b8"/></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Career choice is a process,</text><text x="88" y="193">not a single event</text></g>
 </g></svg>

@@ -1,12 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Abraham Maslow</title>
-<desc id="desc">Abraham Maslow, 1908–1970. Blank thinker card.</desc>
+<desc id="desc">Abraham Maslow, 1908–1970. Humanistic psychology, the third force. Hierarchy of needs, from the base up: physiological, safety, belonging, esteem, self-actualisation. The two lower-order needs are green. He studied healthy, thriving people. Meet lower needs first. Portrait: man with swept-back greying hair, a moustache, suit and tie.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Abraham Maslow</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1908–1970</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<g id="clothes"><path d="M2 93 Q3 74 16 67 L23 62 H37 L44 67 Q57 74 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/>
+<path d="M23 52 H37 V65 L30 74 L23 65Z" fill="#8fb1d2"/>
+<path d="M22 61 L30 70 L38 61 L42 69 L33 93 H27 L18 69Z" fill="#dcebfa" stroke="#83b7e8" stroke-width=".7"/>
+<path d="M27.5 70 H32.5 L34 93 H26Z" fill="#24435f"/>
+<path d="M22 61 L15 69 L18 76 L15 79 L26 93 M38 61 L45 69 L42 76 L45 79 L34 93" fill="#34587d" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/>
+</g><g id="head"><path d="M12 28 Q7 26 7.5 32 Q8.5 39 13 39Z M48 28 Q53 26 52.5 32 Q51.5 39 47 39Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/>
+<path d="M12 28 C11 11 19 4 30 4 C41 4 49 11 48 28 L47 44 Q42 60 30 60 Q18 60 13 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/>
+<path d="M41 9 Q48 18 48 28 L46.5 44 Q44 52 38 56 Q43 46 43 31 Q43 17 41 9Z" fill="#8fb1d2" fill-opacity=".6"/>
+</g><path id="swept-back-hair" d="M12 31 Q7.5 23 10.5 13 Q17 0 31 0 Q44 0 49.5 13 Q52.5 23 48 31 Q46.5 26 46 20 Q43 11.5 35 10.5 Q24 8 17.5 14 Q13.5 20 14 26Z" fill="#7da2c7" stroke="#dcebfa" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M17 10 Q23 3.5 32 3.5 M22 8.5 Q30 5 39 7 M42 7 Q47 13 47.5 21 M12.5 17 Q11 22 12 27" fill="none" stroke="#dcebfa" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="face"><path d="M16.5 25.5 Q21 22 26.5 25 M43.5 25.5 Q39 22 33.5 25" fill="none" stroke="#34587d" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M17.8 31.3 Q22 28 26 31.5 Q22 33.8 17.8 31.3Z M42.2 31.3 Q38 28 34 31.5 Q38 33.8 42.2 31.3Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/>
+<circle cx="22" cy="31" r="1.3" fill="#24435f"/>
+<circle cx="38" cy="31" r="1.3" fill="#24435f"/>
+<path d="M31 30 Q31 37 27.5 40 Q28.5 42.5 33 41.5" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round"/>
+<path d="M23.5 50.5 Q30 54 36.5 50.5" fill="none" stroke="#34587d" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M22 42 Q19.5 45 20 48.5 M38 42 Q40.5 45 40 48.5 M21 15.5 Q30 13.5 39 15.5 M22 19.5 Q30 17.8 38 19.5" fill="none" stroke="#7397bc" stroke-width=".8" stroke-linecap="round"/>
+</g><path id="moustache" d="M30 43.6 Q24 42.8 20.5 48.6 Q26 49.6 30 48 Q34 49.6 39.5 48.6 Q36 42.8 30 43.6Z" fill="#41658b" stroke="#24435f" stroke-width=".6"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Humanistic</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="picture-hierarchy-of-needs"><text x="36" y="20.5" font-size="8" text-anchor="middle" fill="#e5f2ff" font-weight="700">Self-actualisation</text><path d="M36 23 L49 34 H23Z" fill="#cce5ff"/>
+<rect x="18.0" y="35" width="36" height="10" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width=".8"/>
+<text x="36" y="42.8" font-size="8" text-anchor="middle" fill="#e5f2ff">Esteem</text><rect x="12.0" y="46" width="48" height="10" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width=".8"/>
+<text x="36" y="53.8" font-size="8" text-anchor="middle" fill="#e5f2ff">Belonging</text><rect x="6.0" y="57" width="60" height="10" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/>
+<text x="36" y="64.8" font-size="8" text-anchor="middle" fill="#e5f2ff">Safety</text><rect x="0.0" y="68" width="72" height="10" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/>
+<text x="36" y="75.8" font-size="8" text-anchor="middle" fill="#e5f2ff">Physiological</text></g>
+<g id="concept-1"><circle cx="3" cy="91" r="2.3" fill="#83b7e8"/><text x="10" y="94" font-size="9" fill="#e5f2ff"><tspan x="10">Studied healthy, </tspan><tspan x="10" dy="11">thriving people</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">“Third force” psychology:</text><text x="88" y="193">meet lower needs first</text></g>
 </g></svg>

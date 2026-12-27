@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Medard Boss</title>
-<desc id="desc">Medard Boss, 1903–1990. Blank thinker card.</desc>
+<desc id="desc">Medard Boss, 1903–1990. Existentialist psychiatrist; Daseinsanalysis. Picture: a sleeper dreams of a dog. A dream is explored as an experience, not decoded as a symbol. He worked with Heidegger. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Medard Boss</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1903–1990</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Daseinsanalysis</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="idea-picture"><path d="M34 41 Q25 40 27 32 Q23 25 31 23 Q33 14 43 17 Q51 11 58 17 Q69 14 71 23 Q79 26 75 33 Q75 41 65 40 Q58 45 51 41 Q42 45 34 41Z" fill="#294764" stroke="#83b7e8"/><circle cx="25" cy="43" r="2" fill="#294764" stroke="#83b7e8"/><circle cx="20" cy="46.5" r="1.2" fill="#294764" stroke="#83b7e8"/><g id="dream-dog" fill="#cce5ff"><path d="M40 27 H56 L58 22 L61 21.5 L63 24 L67 25.5 L66 28.5 L61 29.5 L59.5 32 V38 H57 V33 H44 V38 H41.5 V31 L37 25 L38.5 24Z"/></g><path d="M1 58 V44 M1 57 H50 V60 M1 53 H50 V57" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 53 Q24 45 38 47 Q48 48 49 53Z" fill="#41658b" stroke="#83b7e8" stroke-width=".8"/><rect x="3" y="49" width="13" height="4" rx="2" fill="#5a7fa6"/><circle cx="11" cy="47" r="4.2" fill="#cce5ff"/><path d="M9.5 46.5 Q10.8 47.7 12 46.5" fill="none" stroke="#24435f" stroke-width=".8"/></g>
+<g id="concept-1"><circle cx="3" cy="70" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="10" y="73">Dreams: explore, </tspan><tspan x="10" y="84">do not decode</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="95" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="10" y="98">Worked with </tspan><tspan x="10" y="109">Heidegger</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Made Heidegger’s philosophy</text><text x="88" y="193">a way of doing therapy</text></g>
 </g></svg>

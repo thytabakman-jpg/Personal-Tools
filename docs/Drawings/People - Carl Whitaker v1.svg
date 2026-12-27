@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Carl Whitaker</title>
-<desc id="desc">Carl Whitaker, 1912–1995. Blank thinker card.</desc>
+<desc id="desc">Carl Whitaker, 1912–1995. Symbolic-experiential family therapy. Psychotherapy of the absurd: a couple in a power struggle has a tug of war. The therapist joins in like a family member, works with a co-therapist and gives theory little weight. Experience, not education, changes families. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Carl Whitaker</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1912–1995</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Symbolic-</text>
+<text y="11" font-size="10" fill="#cce5ff" font-weight="700">experiential</text>
+<path d="M0 16 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Therapy of the</tspan><tspan x="10" dy="10.5">absurd</tspan></text></g>
+<g id="tug-of-war-picture" transform="translate(0 43)"><path d="M10 10 H61" stroke="#e5b567" stroke-width="1.8"/><path d="M35.5 7 V15 L32 13" fill="none" stroke="#e5b567" stroke-width="1.3"/><g transform="translate(58 0) scale(-1 1)"><circle cx="-5" cy="3" r="3" fill="#83b7e8"/><path d="M-4 6 L1 14 L-1 21 M1 14 L6 21 M-3 8 L6 10" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(13 0) scale(1 1)"><circle cx="-5" cy="3" r="3" fill="#83b7e8"/><path d="M-4 6 L1 14 L-1 21 M1 14 L6 21 M-3 8 L6 10" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="concept-2"><circle cx="3" cy="73" r="2.3" fill="#83b7e8"/><text x="10" y="76" font-size="9" fill="#e5f2ff"><tspan x="10">Joins in like a</tspan><tspan x="10" dy="10.5">family member</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="97" r="2.3" fill="#83b7e8"/><text x="10" y="100" font-size="9" fill="#e5f2ff"><tspan x="10">Co-therapist;</tspan><tspan x="10" dy="10.5">little theory</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Experience, not education,</text><text x="88" y="193">changes families</text></g>
 </g></svg>

@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Bernard Berenson</title>
-<desc id="desc">Bernard Berenson. Blank thinker card.</desc>
+<desc id="desc">Bernard Berenson. Bernard G. Berenson. Helping skills: a helper listens while a client speaks. He was a co-author with Robert Carkhuff. Helping skills can be seen and taught. The empathy training programme was by Truax and Carkhuff. Portrait: anonymous outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Bernard Berenson</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Helping skills</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="picture-helper-listens"><g transform="translate(0 -3)"><circle cx="12" cy="35" r="3.6" fill="#cce5ff"/>
+<path d="M7 51 V45 Q7 40 12 40 Q17 40 17 45 V51Z" fill="#cce5ff"/>
+<circle cx="60" cy="35" r="3.6" fill="#83b7e8"/>
+<path d="M55 51 V45 Q55 40 60 40 Q65 40 65 45 V51Z" fill="#83b7e8"/>
+<path d="M23 17 H49 Q52 17 52 20 V29 Q52 32 49 32 H48 L52 36 L43 32 H23 Q20 32 20 29 V20 Q20 17 23 17Z" fill="#294764" stroke="#83b7e8" stroke-width=".9"/>
+<path d="M25 22.5 H47 M25 27 H40" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="12" y="60" font-size="8" text-anchor="middle" fill="#e5f2ff">Helper</text><text x="60" y="60" font-size="8" text-anchor="middle" fill="#e5f2ff">Client</text></g></g>
+<g id="concept-1"><circle cx="3" cy="68" r="2.3" fill="#83b7e8"/><text x="10" y="71" font-size="9" fill="#e5f2ff"><tspan x="10">Co-author with </tspan><tspan x="10" dy="11">Robert Carkhuff</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="93" r="2.3" fill="#83b7e8"/><text x="10" y="96" font-size="9" fill="#e5f2ff"><tspan x="10">Skills can be </tspan><tspan x="10" dy="11">seen and taught</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Empathy training programme:</text><text x="88" y="193">Truax and Carkhuff</text></g>
 </g></svg>

@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Ludwig Binswanger</title>
-<desc id="desc">Ludwig Binswanger, 1881–1966. Blank thinker card.</desc>
+<desc id="desc">Ludwig Binswanger, 1881–1966. Existentialist psychiatrist; Daseinsanalysis. Picture: three linked circles for three modes of world: Umwelt (natural world, a tree), Mitwelt (other people) and Eigenwelt (own self). Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Ludwig Binswanger</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1881–1966</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Daseinsanalysis</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="idea-picture"><g fill="#294764" stroke="#83b7e8" fill-opacity=".85"><circle cx="10" cy="24" r="10"/><circle cx="10" cy="43" r="10"/><circle cx="10" cy="62" r="10"/></g><path d="M10 17 L4.5 26 H15.5Z M9 26 H11 V30 H9Z" fill="#cce5ff"/><g  transform="translate(6.5 46.5) scale(0.62)" fill="#cce5ff"><circle cx="0" cy="-10.5" r="3.5"/><path d="M-5 5 V0 Q-5 -6 0 -6 Q5 -6 5 0 V5Z"/></g><g  transform="translate(13.5 46.5) scale(0.62)" fill="#cce5ff"><circle cx="0" cy="-10.5" r="3.5"/><path d="M-5 5 V0 Q-5 -6 0 -6 Q5 -6 5 0 V5Z"/></g><g  transform="translate(10 64.5) scale(0.7)" fill="#cce5ff"><circle cx="0" cy="-10.5" r="3.5"/><path d="M-5 5 V0 Q-5 -6 0 -6 Q5 -6 5 0 V5Z"/></g><text x="23" y="24" font-size="9" text-anchor="start" fill="#e5f2ff">Umwelt:</text><text x="23" y="33" font-size="8" text-anchor="start" fill="#cce5ff">natural world</text><text x="23" y="44" font-size="9" text-anchor="start" fill="#e5f2ff">Mitwelt:</text><text x="23" y="53" font-size="8" text-anchor="start" fill="#cce5ff">other people</text><text x="23" y="64" font-size="9" text-anchor="start" fill="#e5f2ff">Eigenwelt:</text><text x="23" y="73" font-size="8" text-anchor="start" fill="#cce5ff">own self</text></g>
+<g id="concept-1"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="10" y="89">Existentialist </tspan><tspan x="10" y="100">psychiatrist</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Brought Heidegger’s ideas</text><text x="88" y="193">into psychiatry</text></g>
 </g></svg>

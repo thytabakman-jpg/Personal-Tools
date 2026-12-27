@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gilbert Wrenn</title>
-<desc id="desc">Gilbert Wrenn, 1902–2001. Blank thinker card.</desc>
+<desc id="desc">Gilbert Wrenn, 1902–2001. Cultural encapsulation: a counsellor inside a capsule sees only one culture shape, while two clients outside have different shapes. His 1962 book, The Counselor in a Changing World, stressed development and not only crises.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gilbert Wrenn</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1902–2001</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="template-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Culture and role</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><rect x="3" y="14" width="34" height="38" rx="15" fill="#83b7e8" fill-opacity=".13" stroke="#cce5ff" stroke-width="1.5"/><g transform="translate(20 30) scale(1.05)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#83b7e8" stroke="#cce5ff"/><circle cy="2.5" r="3.7" fill="#83b7e8" stroke="#cce5ff"/></g><path d="M15 25 L20 19 L25 25Z" fill="#efc36b"/><g transform="translate(52 30) scale(1.05)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><g transform="translate(71 30) scale(1.05)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><circle cx="52" cy="22" r="3.4" fill="#78d8b8"/><path d="M67.5 18.5 H74.5 V25.5 H67.5Z" fill="#b99be0"/></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">Capsule: sees only </tspan><tspan x="7" dy="10">own culture</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="85.5" r="2" fill="#83b7e8"/><text x="7" y="88.5" font-size="8" fill="#e5f2ff"><tspan x="7">1962 book: stress </tspan><tspan x="7" dy="10">development, not </tspan><tspan x="7" dy="10">only crises</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Cultural encapsulation: puts</text><text x="88" y="193">own cultural goals on clients</text></g>
 </g></svg>

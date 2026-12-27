@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Karl Pearson</title>
-<desc id="desc">Karl Pearson, 1857–1936. Blank thinker card.</desc>
+<desc id="desc">Karl Pearson, 1857–1936. Meta-analysis, shown as several studies combined into one result; and the Pearson r correlation. He also promoted eugenics, a harmful commitment. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Karl Pearson</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1857–1936</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Statistics</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="pearson-picture"><rect x="1" y="15" width="11" height="13" rx="1.2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M3.3 19 H9.7 M3.3 21.7 H9.7 M3.3 24.4 H7.5" stroke="#cce5ff" stroke-width=".8"/><rect x="15" y="15" width="11" height="13" rx="1.2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M17.3 19 H23.7 M17.3 21.7 H23.7 M17.3 24.4 H21.5" stroke="#cce5ff" stroke-width=".8"/><rect x="1" y="31" width="11" height="13" rx="1.2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M3.3 35 H9.7 M3.3 37.7 H9.7 M3.3 40.4 H7.5" stroke="#cce5ff" stroke-width=".8"/><rect x="15" y="31" width="11" height="13" rx="1.2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><path d="M17.3 35 H23.7 M17.3 37.7 H23.7 M17.3 40.4 H21.5" stroke="#cce5ff" stroke-width=".8"/><path d="M30 29.5 H43 M39.5 26.5 L43 29.5 L39.5 32.5" fill="none" stroke="#cce5ff" stroke-width="1.2"/><rect x="47" y="18" width="21" height="23" rx="2" fill="#285b4a" stroke="#78d8b8"/><path d="M51 24 H64 M51 28 H64 M51 32 H64 M51 36 H59" stroke="#c3f4e2" stroke-width="1"/></g>
+<g id="concept-1"><circle cx="3" cy="55" r="2.3" fill="#83b7e8"/><text x="10" y="58" font-size="9" fill="#e5f2ff"><tspan x="10">Meta-analysis: </tspan><tspan x="10" dy="11">pools studies</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="79" r="2.3" fill="#83b7e8"/><text x="10" y="82" font-size="9" fill="#e5f2ff"><tspan x="10">Pearson r: linear </tspan><tspan x="10" dy="11">correlation</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="103" r="2.3" fill="#83b7e8"/><text x="10" y="106" font-size="9" fill="#e5f2ff"><tspan x="10">Backed eugenics</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">In 1904 he pooled results</text><text x="88" y="193">from many small studies</text></g>
 </g></svg>

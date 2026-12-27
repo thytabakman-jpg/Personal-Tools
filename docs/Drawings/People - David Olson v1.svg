@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">David Olson</title>
-<desc id="desc">David Olson. Blank thinker card.</desc>
+<desc id="desc">David Olson. Circumplex model of family functioning, made with Sprenkle and Russell. Picture: a map with cohesion across and adaptability up; the green centre is the balanced area. Cohesion is emotional bonding, from disengaged to enmeshed. Adaptability runs from rigid to chaotic. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Olson</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait-note"><text x="47" y="150" font-size="8" text-anchor="middle" fill="#cce5ff">with Sprenkle</text><text x="47" y="159" font-size="8" text-anchor="middle" fill="#cce5ff">and Russell</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Circumplex <tspan font-size="8" font-weight="400">model</tspan></tspan></text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="circumplex-map"><rect x="13.0" y="25" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="13.0" y="34" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="13.0" y="43" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="13.0" y="52" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="26.5" y="25" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="26.5" y="52" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="40.0" y="25" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="40.0" y="52" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="53.5" y="25" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="53.5" y="34" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="53.5" y="43" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="53.5" y="52" width="13.5" height="9" fill="#294764" stroke="#5f8fbd" stroke-width=".7"/><rect x="26.5" y="34" width="13.5" height="9" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="26.5" y="43" width="13.5" height="9" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="40.0" y="34" width="13.5" height="9" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="40.0" y="43" width="13.5" height="9" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><text x="40" y="21" font-size="8" text-anchor="middle" fill="#c3f4e2">balanced</text><text x="40" y="70" font-size="8" text-anchor="middle" fill="#cce5ff">cohesion</text><text x="0" y="0" font-size="8" text-anchor="middle" fill="#cce5ff" transform="translate(8.5 43) rotate(-90)">adaptability</text></g><g id="concept-1"><circle cx="3" cy="81" r="2.3" fill="#83b7e8"/><text x="10" y="84" font-size="9" fill="#e5f2ff"><tspan x="10">Disengaged to </tspan><tspan x="10" dy="11">enmeshed</tspan></text></g><g id="concept-2"><circle cx="3" cy="104" r="2.3" fill="#83b7e8"/><text x="10" y="107" font-size="9" fill="#e5f2ff"><tspan x="10">Rigid to chaotic</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Healthy families balance</text><text x="88" y="193">cohesion and adaptability</text></g>
 </g></svg>

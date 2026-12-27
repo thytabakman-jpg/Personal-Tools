@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">William Kruskal</title>
-<desc id="desc">William Kruskal, 1919–2005. Blank thinker card.</desc>
+<desc id="desc">William Kruskal, 1919–2005. Kruskal–Wallis H test: a nonparametric test for three or more groups. Picture: scores in three groups changed to ranks. It is used in place of the one-way ANOVA when scores are not normally distributed. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William Kruskal</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1919–2005</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Nonparametric</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Kruskal–Wallis </tspan><tspan x="10" dy="11">H test</tspan></text></g><g id="concept-2"><circle cx="3" cy="46" r="2.3" fill="#83b7e8"/><text x="10" y="49" font-size="9" fill="#e5f2ff"><tspan x="10">3+ groups</tspan></text></g><g id="kruskal-ranked-groups"><rect x="4" y="62" width="20" height="36" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="14" y="72.5" font-size="9" fill="#e5f2ff" text-anchor="middle">1</text><text x="14" y="83.5" font-size="9" fill="#e5f2ff" text-anchor="middle">2</text><text x="14" y="94.5" font-size="9" fill="#e5f2ff" text-anchor="middle">4</text><rect x="28" y="62" width="20" height="36" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="38" y="72.5" font-size="9" fill="#e5f2ff" text-anchor="middle">3</text><text x="38" y="83.5" font-size="9" fill="#e5f2ff" text-anchor="middle">5</text><text x="38" y="94.5" font-size="9" fill="#e5f2ff" text-anchor="middle">7</text><rect x="52" y="62" width="20" height="36" rx="3" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/><text x="62" y="72.5" font-size="9" fill="#e5f2ff" text-anchor="middle">6</text><text x="62" y="83.5" font-size="9" fill="#e5f2ff" text-anchor="middle">8</text><text x="62" y="94.5" font-size="9" fill="#e5f2ff" text-anchor="middle">9</text><text x="38" y="108" font-size="8" fill="#83b7e8" text-anchor="middle">scores as ranks</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">In place of one-way ANOVA</text><text x="88" y="193">when scores are not normal</text></g>
 </g></svg>

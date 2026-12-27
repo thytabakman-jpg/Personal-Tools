@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">John Grinder</title>
-<desc id="desc">John Grinder, 1940–. Blank thinker card.</desc>
+<desc id="desc">John Grinder, 1940–. Neurolinguistic programming (NLP), created with Richard Bandler. They modelled the work of Virginia Satir, Milton Erickson and Fritz Perls. NLP claims that people prefer one sense: see, hear or feel. Research support for NLP is weak. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Grinder</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1940–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">NLP</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Modelled Satir, </tspan><tspan x="10" dy="11">Erickson, Perls</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="48" r="2.3" fill="#83b7e8"/><text x="10" y="51" font-size="9" fill="#e5f2ff"><tspan x="10">Preferred sense:</tspan></text></g>
+<g id="see-hear-feel"><path d="M1 74 Q12 63 23 74 Q12 83 1 74Z" fill="#edf6ff" stroke="#83b7e8"/><circle cx="12" cy="73.5" r="4" fill="#41658b"/><circle cx="12" cy="73.5" r="1.7" fill="#1b3049"/><path d="M31 71 Q31 62 38.5 62 Q46 62 46 70 Q46 75 42 78 Q41 84 37 84 Q34 84 34 80" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".9" stroke-linecap="round"/><path d="M35 71 Q35 66 38.5 66 Q42 66 42 70 Q42 73 38.5 74.5" fill="none" stroke="#34587d" stroke-width="1.1" stroke-linecap="round"/><path d="M57 84 L53 76 Q52 73 54.5 73 L57 76 V65 Q58.5 63 60 65 V72 V63 Q61.5 61 63 63 V72 V64 Q64.5 62 66 64 V73 V67 Q67.5 65 69 67 V78 L67 84Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8" stroke-linejoin="round"/><g font-size="8.5" fill="#cce5ff" text-anchor="middle"><text x="12" y="98">See</text><text x="38" y="98">Hear</text><text x="63" y="98">Feel</text></g></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">NLP with Richard Bandler;</text><text x="88" y="193">research support is weak</text></g>
 </g></svg>

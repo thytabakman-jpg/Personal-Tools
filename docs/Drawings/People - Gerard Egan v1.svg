@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gerard Egan</title>
-<desc id="desc">Gerard Egan, 1930–. Blank thinker card.</desc>
+<desc id="desc">Gerard Egan, 1930–2019. The Skilled Helper model. Be genuine: do not play a role. Three stages shown as rising steps to a flag: now (the current problem), goal (the preferred outcome) and act (the action strategy). Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gerard Egan</text>
-<text x="88" y="36" font-size="10" fill="#83b7e8">1930–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1930–2019</text></g>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Skilled Helper</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Be genuine: </tspan><tspan x="10" dy="11">play no role</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="47" r="2.3" fill="#83b7e8"/><text x="10" y="50" font-size="9" fill="#e5f2ff"><tspan x="10">Three stages:</tspan></text></g>
+<g id="three-stage-steps" font-size="8.5" fill="#cce5ff" text-anchor="middle"><path d="M0 108 V94 H25 V108Z M25 108 V83 H50 V108Z M50 108 V72 H75 V108Z" fill="#294764" stroke="#83b7e8" stroke-linejoin="round"/><text x="12.5" y="104">Now</text><text x="37.5" y="104">Goal</text><text x="62.5" y="104">Act</text><path d="M7 86 L26 75 L43 64 M43 64 L36.5 65 M43 64 L40 70" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 72 V56 L72 60 L62 64" fill="#83b7e8" stroke="#cce5ff" stroke-linejoin="round"/></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Clients are more open with</text><text x="88" y="193">a counsellor who is genuine</text></g>
 </g></svg>

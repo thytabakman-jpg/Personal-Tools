@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Robert Havighurst</title>
-<desc id="desc">Robert Havighurst, 1900–1991. Blank thinker card.</desc>
+<desc id="desc">Robert Havighurst, 1900–1991. Developmental task theory. A lifeline of six growing and ageing figures shows a sample task for each age: infancy, walking; 6–12, get along with peers; 12–18, job plans; 19–30, family; 30–60, civic duty; 60 and over, retirement. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robert Havighurst</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1900–1991</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait-note"><text x="47" y="151" font-size="8" fill="#83b7e8" text-anchor="middle">Developmental</text><text x="47" y="160" font-size="8" fill="#83b7e8" text-anchor="middle">task theory</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Life tasks</text>
+<path d="M0 6 H78" stroke="#83b7e8" stroke-opacity=".35"/><g id="life-stages"><g id="stage-1"><path d="M0 22 H10" stroke="#83b7e8"/><g fill="#83b7e8"><circle cx="5" cy="16.4" r="1.4"/><path d="M3.3 22 V19.8 Q3.3 18.1 5 18.1 Q6.7 18.1 6.7 19.8 V22Z"/></g><text x="14" y="21" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">Infancy:</tspan> walking</text></g><g id="stage-2"><path d="M0 39 H10" stroke="#83b7e8"/><g fill="#cce5ff"><circle cx="5" cy="32.2" r="1.7"/><path d="M3.0 39 V36.3 Q3.0 34.2 5 34.2 Q7.0 34.2 7.0 36.3 V39Z"/></g><text x="14" y="38" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">6–12:</tspan> get along</text></g><g id="stage-3"><path d="M0 56 H10" stroke="#83b7e8"/><g fill="#83b7e8"><circle cx="5" cy="48.0" r="2.0"/><path d="M2.6 56 V52.8 Q2.6 50.4 5 50.4 Q7.4 50.4 7.4 52.8 V56Z"/></g><text x="14" y="55" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">12–18:</tspan> job plans</text></g><g id="stage-4"><path d="M0 73 H10" stroke="#83b7e8"/><g fill="#cce5ff"><circle cx="5" cy="63.4" r="2.4"/><path d="M2.1 73 V69.2 Q2.1 66.3 5 66.3 Q7.9 66.3 7.9 69.2 V73Z"/></g><text x="14" y="72" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">19–30:</tspan> family</text></g><g id="stage-5"><path d="M0 90 H10" stroke="#83b7e8"/><g fill="#83b7e8"><circle cx="5" cy="80.4" r="2.4"/><path d="M2.1 90 V86.2 Q2.1 83.3 5 83.3 Q7.9 83.3 7.9 86.2 V90Z"/></g><text x="14" y="89" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">30–60:</tspan> civic duty</text></g><g id="stage-6"><path d="M0 107 H10" stroke="#83b7e8"/><g fill="#cce5ff"><circle cx="5" cy="98.2" r="2.2"/><path d="M2.4 107 V103.5 Q2.4 100.8 5 100.8 Q7.6 100.8 7.6 103.5 V107Z"/></g><path d="M10 107 V101 Q8.7 99.4 7.6 101" fill="none" stroke="#cce5ff" stroke-width=".9"/><text x="14" y="106" font-size="8" fill="#e5f2ff"><tspan font-weight="700" fill="#cce5ff">60+:</tspan> retirement</text></g></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Each age brings new tasks</text><text x="88" y="193">to master in order to adjust</text></g>
 </g></svg>

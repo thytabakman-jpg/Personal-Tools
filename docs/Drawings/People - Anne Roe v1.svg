@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Anne Roe</title>
-<desc id="desc">Anne Roe, 1904–1991. Blank thinker card.</desc>
+<desc id="desc">Anne Roe, 1904–1991. Personality approach to career choice, mainly psychoanalytic with ideas from Maslow: a job satisfies an unconscious need, and childhood may shape the choice. Picture: a grid with occupational fields (service, science, arts) across and levels (professional, unskilled) down. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Anne Roe</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1904–1991</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(23.6 48) scale(0.78)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Needs theory</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">A job meets an </tspan><tspan x="10" dy="11">unconscious </tspan><tspan x="10" dy="11">need</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="58" r="2.3" fill="#83b7e8"/><text x="10" y="61" font-size="9" fill="#e5f2ff"><tspan x="10">Childhood may </tspan><tspan x="10" dy="11">shape choice</tspan></text></g>
+</g>
+<g id="key-idea-picture"><text x="38" y="133" font-size="8" fill="#83b7e8" text-anchor="middle">Levels</text><text x="81.5" y="133" font-size="8" fill="#cce5ff" text-anchor="middle">Service</text><text x="114.5" y="133" font-size="8" fill="#cce5ff" text-anchor="middle">Science</text><text x="147.5" y="133" font-size="8" fill="#cce5ff" text-anchor="middle">Arts</text><text x="38" y="145.2" font-size="8" fill="#e5f2ff" text-anchor="middle">Professional</text><rect x="66" y="137.0" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="81.5" cy="142.5" r="3.4" fill="#83b7e8"/><rect x="99" y="137.0" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="114.5" cy="142.5" r="3.4" fill="#83b7e8"/><rect x="132" y="137.0" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="147.5" cy="142.5" r="3.4" fill="#83b7e8"/><text x="38" y="157.7" font-size="8" fill="#e5f2ff" text-anchor="middle">Unskilled</text><rect x="66" y="149.5" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="81.5" cy="155.0" r="2.0" fill="#83b7e8"/><rect x="99" y="149.5" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="114.5" cy="155.0" r="2.0" fill="#83b7e8"/><rect x="132" y="149.5" width="31" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="147.5" cy="155.0" r="2.0" fill="#83b7e8"/></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Sorted jobs by field (type)</text><text x="88" y="193">and level (skill)</text></g>
 </g></svg>

@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">David Wechsler</title>
-<desc id="desc">David Wechsler, 1896–1981. Blank thinker card.</desc>
+<desc id="desc">David Wechsler, 1896–1981. Intelligence tests for each age group: WPPSI for preschool children, WISC for ages 6 to 16, WAIS for adults. He added performance tasks to verbal tasks. Picture: a normal curve with mean 100 and one standard deviation of 15 on each side, 85 to 115. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Wechsler</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1896–1981</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Wechsler scales</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="wechsler-idea-picture"><path d="M1 40 C20.0 40 21.0 16 35.5 16 C50.0 16 51.0 40 70 40Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M35.5 16 V40 M23.5 27 V40 M47.5 27 V40" stroke="#cce5ff" stroke-width=".9" stroke-dasharray="2 1.6"/><text x="35.5" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">100</text><text x="15" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">85</text><text x="56" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">115</text></g>
+<g id="concept-1"><circle cx="2.3" cy="60.0" r="2" fill="#83b7e8"/><text x="7" y="63.0" font-size="8.6" fill="#e5f2ff"><tspan x="7">WPPSI: preschool</tspan></text></g>
+<g id="concept-2"><circle cx="2.3" cy="71.5" r="2" fill="#83b7e8"/><text x="7" y="74.5" font-size="8.6" fill="#e5f2ff"><tspan x="7">WISC: ages 6–16</tspan></text></g>
+<g id="concept-3"><circle cx="2.3" cy="83.0" r="2" fill="#83b7e8"/><text x="7" y="86.0" font-size="8.6" fill="#e5f2ff"><tspan x="7">WAIS: adults</tspan></text></g>
+<g id="concept-4"><circle cx="2.3" cy="94.5" r="2" fill="#83b7e8"/><text x="7" y="97.5" font-size="8.6" fill="#e5f2ff"><tspan x="7">Older: verbal, </tspan><tspan x="7" dy="10.5">performance IQ</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">IQ tests for each age group:</text><text x="88" y="193">mean 100, SD 15</text></g>
 </g></svg>

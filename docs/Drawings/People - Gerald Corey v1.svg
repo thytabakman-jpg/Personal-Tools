@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gerald Corey</title>
-<desc id="desc">Gerald Corey, 1937–. Blank thinker card.</desc>
+<desc id="desc">Gerald Corey, born 1937. Group leaders need to take part in a therapeutic group and in a leaders’ training group; degrees alone are not enough. He prefers co-leadership. Picture: two co-leaders, in green, sit on opposite sides of the group. He also noted that gestalt therapy adds the feeling work that transactional analysis (TA) lacks. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gerald Corey</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1937–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group leaders</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Take part in a </tspan><tspan x="10" dy="11">therapy group</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="45" r="2.3" fill="#83b7e8"/><text x="10" y="48" font-size="9" fill="#e5f2ff"><tspan x="10">and a leaders’ </tspan><tspan x="10" dy="11">training group</tspan></text></g>
+<g id="corey-co-leaders"><g transform="translate(23.38131840027698 71.35102342424311) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(48.61868159972301 71.35102342424311) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(23.381318400276992 92.64897657575689) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(48.61868159972302 92.64897657575689) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(6 82) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(66 82) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><text x="36" y="110" font-size="8.5" fill="#c3f4e2" text-anchor="middle">Co-leaders: opposite</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Gestalt adds the feeling</text><text x="88" y="193">work that TA lacks</text></g>
 </g></svg>

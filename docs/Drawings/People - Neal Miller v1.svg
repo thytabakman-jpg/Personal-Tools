@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Neal Miller</title>
-<desc id="desc">Neal Miller, 1909–2002. Blank thinker card.</desc>
+<desc id="desc">Neal Miller, 1909–2002. Conditioned autonomic responses: rewards changed heart rate in rats, in a study with Ali Banuazizi. Later results were hard to repeat. The work influenced biofeedback. With John Dollard: frustration–aggression. Picture: a rat with a heart and a heart-rate trace. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Neal Miller</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1909–2002</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)"><text font-size="10" fill="#cce5ff" font-weight="700">Autonomic</text><text y="11.5" font-size="10" fill="#cce5ff" font-weight="700">conditioning</text>
+<path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="rat-heart-picture"><path d="M8 47 Q9 33 24 33 Q32 33 38 40 L45 44 Q44 48 38 48 H12 Q8 49 8 47Z" fill="#8fb1d2" stroke="#dcebfa" stroke-width=".7"/><circle cx="33" cy="35" r="3.4" fill="#b5cfe8" stroke="#dcebfa" stroke-width=".6"/><circle cx="39" cy="42" r=".9" fill="#24435f"/><path d="M9 46 Q0 46 2 38 Q3 34 0 31" fill="none" stroke="#b5cfe8" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M23 45 Q17 41 19 38.5 Q21.5 36.5 23 39.5 Q24.5 36.5 27 38.5 Q29 41 23 45Z" fill="#e88c96"/>
+<path id="heart-rate-trace" d="M49 41 H54 L56.5 35 L60 47 L63 30 L66 41 H77" fill="none" stroke="#e88c96" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g><g id="concept-1"><circle cx="3" cy="59" r="2.3" fill="#83b7e8"/><text x="9" y="62" font-size="9" fill="#e5f2ff">Reward changed </text><text x="9" y="73" font-size="9" fill="#e5f2ff">rats’ heart rate</text></g><g id="concept-2"><circle cx="3" cy="84" r="2.3" fill="#83b7e8"/><text x="9" y="87" font-size="9" fill="#e5f2ff">Later results: </text><text x="9" y="98" font-size="9" fill="#e5f2ff">hard to repeat</text></g></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle"><text x="88" y="180" font-size="10" fill="#cce5ff">Led toward biofeedback; with</text><text x="88" y="193" font-size="10" fill="#cce5ff">Dollard: frustration–aggression</text></g>
 </g></svg>

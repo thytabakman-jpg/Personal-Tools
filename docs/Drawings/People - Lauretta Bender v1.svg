@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Lauretta Bender</title>
-<desc id="desc">Lauretta Bender, 1897–1987. Blank thinker card.</desc>
+<desc id="desc">Lauretta Bender, 1897–1987. Psychiatrist. Bender Visual Motor Gestalt Test: the client copies geometric figures that stay in view. Bender Gestalt II has 16 figures and starts at age 4. Used first to screen for possible brain damage, and also as an expressive projective measure. Picture: a circle touching a diamond, and an uneven copy of it. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Lauretta Bender</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1897–1987</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Bender Gestalt</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">Copy 16 figures </tspan><tspan x="10" dy="10.5">in view (II)</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="47.0" r="2.3" fill="#83b7e8"/><text x="10" y="50.0" font-size="9" fill="#e5f2ff"><tspan x="10">Also used as </tspan><tspan x="10" dy="10.5">a projective</tspan></text></g>
+<g id="idea-picture"><rect x="0" y="66" width="35" height="29" rx="2" fill="#cce5ff"/><rect x="43" y="66" width="35" height="29" rx="2" fill="#294764" stroke="#83b7e8"/><g fill="none" stroke="#1b3049" stroke-width="1.4"><circle cx="11" cy="80.5" r="6.5"/><path d="M17.5 80.5 L24.5 73.5 L31.5 80.5 L24.5 87.5Z"/></g><path d="M48 80 Q48 74 54 74 Q61 74.5 60 81 Q59 88 53.5 87 Q47.5 86 48 80 M64 82 L70 73.5 L75 79 L71 88 L65 83.5" fill="none" stroke="#e5f2ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><text x="17.5" y="106" font-size="8" text-anchor="middle" fill="#e5f2ff">Figure</text><text x="60.5" y="106" font-size="8" text-anchor="middle" fill="#e5f2ff">Copy</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Copied figures help screen for</text><text x="88" y="193">possible neurological problems</text></g>
 </g></svg>

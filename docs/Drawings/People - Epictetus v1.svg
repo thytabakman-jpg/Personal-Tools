@@ -1,12 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Epictetus</title>
-<desc id="desc">Epictetus, c. 50–135. Blank thinker card.</desc>
+<desc id="desc">Epictetus, c. 50–135. Stoicism. An event leads to your view of it, and your view leads to the feeling. He is the philosopher closest to REBT, the therapy that Albert Ellis created. He is not an existentialist. Portrait: traditional imagined likeness with curly hair, a beard and a draped cloak.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
-<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Epictetus</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">c. 50–135</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<g id="drape"><path d="M2 93 Q3 75 15 69 L22 65 V52 H38 V65 L45 69 Q57 75 58 93Z" fill="#8fb1d2" stroke="#83b7e8" stroke-width=".9"/>
+<path d="M21 66 L15 69 Q3 75 2 93 H47 Q31 87 21 66Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/>
+<path d="M17 70 Q22 85 35 93 M12 73 Q14 85 23 93 M7 78 Q7 87 11 93" fill="none" stroke="#9cc3e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="head"><path d="M12 28 Q7 26 7.5 32 Q8.5 39 13 39Z M48 28 Q53 26 52.5 32 Q51.5 39 47 39Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/>
+<path d="M12 28 C11 11 19 4 30 4 C41 4 49 11 48 28 L46.5 44 Q41 59 30 59 Q19 59 13.5 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/>
+<path d="M41 9 Q48 18 48 28 L46.5 44 Q44 52 38 56 Q43 46 43 31 Q43 17 41 9Z" fill="#8fb1d2" fill-opacity=".6"/>
+</g><path id="curly-hair" d="M12.5 34 Q8 33 9.5 28.5 Q5.5 25 9 21 Q7 16 11.5 14 Q12 8 17.5 8 Q20 2.5 25.5 4.5 Q30 0.5 34.5 4.5 Q40 2.5 42.5 8 Q48 8 48.5 14 Q53 16 51 21 Q54.5 25 50.5 28.5 Q52 33 47.5 34 L46 29 Q47 22 43.5 19 Q42 14 37 15 Q33 11.5 29 14.5 Q24 12 21.5 16 Q16 16 16 21 Q13 24 14 29Z" fill="#5a7fa6" stroke="#cce5ff" stroke-width=".6"/>
+<path d="M15 13 Q19 11 20 14 M25 8 Q29 7 29 11 M36 8 Q40 8 39 12 M45 14 Q47 16 45 19 M12 22 Q15 22 13 26 M48 23 Q46 24 48 28" fill="none" stroke="#a5c5e4" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="beard" d="M12.5 35 Q10 41 12.5 46 Q11.5 53 17 56 Q18.5 63 24 62.5 Q30 69 36 62.5 Q41.5 63 43 56 Q48.5 53 47.5 46 Q50 41 47.5 35 Q45 43 40 43 Q30 39 20 43 Q15 43 12.5 35Z" fill="#5a7fa6" stroke="#cce5ff" stroke-width=".7"/>
+<path d="M16 46 Q19 47 17 51 M21 53 Q25 54 22 58 M28 56 Q32 57 29 62 M38 53 Q35 54 38 58 M44 46 Q41 47 43 51" fill="none" stroke="#a5c5e4" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 49 Q30 51 34 49" fill="none" stroke="#24435f" stroke-width="1.5" stroke-linecap="round"/>
+<path id="moustache" d="M30 43 Q23 42 18 49 Q24 50.5 30 47 Q36 50.5 42 49 Q37 42 30 43Z" fill="#7397bc" stroke="#cce5ff" stroke-width=".6"/>
+<g id="face"><path d="M16.5 25.5 Q21 22 26.5 25 M43.5 25.5 Q39 22 33.5 25" fill="none" stroke="#41658b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M17.8 31.3 Q22 28 26 31.5 Q22 33.8 17.8 31.3Z M42.2 31.3 Q38 28 34 31.5 Q38 33.8 42.2 31.3Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/>
+<circle cx="22" cy="31" r="1.3" fill="#24435f"/>
+<circle cx="38" cy="31" r="1.3" fill="#24435f"/>
+<path d="M31 30 Q31 37 27.5 40 Q28.5 42.5 33 41.5" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round"/>
+</g><path d="M23 21 Q30 19.5 37 21" fill="none" stroke="#7397bc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Stoicism</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="picture-event-view-feeling"><rect x="9" y="15" width="54" height="13" rx="4" fill="#294764" stroke="#83b7e8" stroke-width=".9"/>
+<text x="36" y="24.3" font-size="8" text-anchor="middle" fill="#e5f2ff">Event</text><path d="M36 28.7 V33 M33.8 31 L36 33.4 L38.2 31" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="9" y="34" width="54" height="13" rx="4" fill="#3b3560" stroke="#B38FE5" stroke-width="1.5"/>
+<text x="36" y="43.3" font-size="8" text-anchor="middle" fill="#e5f2ff" font-weight="700">Your view</text><path d="M36 47.7 V52 M33.8 50 L36 52.4 L38.2 50" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="9" y="53" width="54" height="13" rx="4" fill="#173f4e" stroke="#00BCAA" stroke-width=".9"/>
+<text x="36" y="62.3" font-size="8" text-anchor="middle" fill="#e5f2ff">Feeling</text></g>
+<g id="concept-1"><circle cx="3" cy="77" r="2.3" fill="#B38FE5"/><text x="10" y="80" font-size="9" fill="#e5f2ff"><tspan x="10">Closest to REBT </tspan><tspan x="10" dy="11">(Albert Ellis)</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="102" r="2.3" fill="#B38FE5"/><text x="10" y="105" font-size="9" fill="#e5f2ff"><tspan x="10">Not existentialist</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">People are disturbed not by</text><text x="88" y="193">things, but by their views</text></g>
 </g></svg>

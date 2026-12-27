@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Virginia Satir</title>
-<desc id="desc">Virginia Satir, 1916–1988. Blank thinker card.</desc>
+<desc id="desc">Virginia Satir, 1916–1988. Experiential conjoint family therapy. Four stress stances shown as small figures: placating (kneels to please), blaming (points), overly reasonable (stiff, all logic) and irrelevant (off balance, distracts). The goal is congruent communication and self-worth. Portrait: full wavy hair, broad smile and beads.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Virginia Satir</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1916–1988</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><g id="satir-hair-back"><path d="M8 40 Q2 35 5 28 Q1 20 8 15 Q9 6 18 5 Q24 -1 32 1 Q41 -1 45 6 Q54 8 53 17 Q59 23 55 30 Q58 37 51 41 Q48 47 42 45 H18 Q11 47 8 40Z" fill="#7c9fc3" stroke="#cfe3f6" stroke-width=".8"/></g>
+<g id="satir-clothes"><path d="M2 93 Q3 75 16 68 L23 62 H37 L44 68 Q57 75 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/><path d="M23.5 52 H36.5 V62 L42 66 Q38 79 30 79 Q22 79 18 66 L23.5 62Z" fill="#a3c2df"/><path d="M20 68 Q30 84 40 68" fill="none" stroke="#f2f8ff" stroke-width="2.2" stroke-dasharray=".1 3" stroke-linecap="round"/></g>
+<g id="satir-head"><path d="M13 27 C13 12 20 8 30 8 C40 8 47 12 47 27 L45.5 43 Q41 59 30 59 Q19 59 14.5 43Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/></g>
+<g id="satir-wavy-hair"><path d="M12 33 Q8 26 11 18 Q14 8 25 6 Q38 3 45 11 Q52 19 48 33 Q46 27 45.5 23 Q40 22 37 16 Q33 21 26 19 Q22 24 15 23 Q14 28 12 33Z" fill="#8fb1d2" stroke="#cfe3f6" stroke-width=".7"/><path d="M15 17 Q20 9 28 10 M31 8 Q40 8 44 17 M7 22 Q10 25 7 30 M53 22 Q50 26 53 31 M9 35 Q12 38 11 42 M51 35 Q48 38 49 42" fill="none" stroke="#dcebfa" stroke-width=".9" stroke-linecap="round"/></g>
+<g id="satir-face"><path d="M18.4 31.5 Q22 28.6 25.6 31.5 Q22 33.5 18.4 31.5Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/><circle cx="22" cy="31.2" r="1.3" fill="#24435f"/><path d="M34.4 31.5 Q38 28.6 41.6 31.5 Q38 33.5 34.4 31.5Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/><circle cx="38" cy="31.2" r="1.3" fill="#24435f"/><path d="M17.5 26 Q22 23.5 26 26 M34 26 Q38 23.5 42.5 26" fill="none" stroke="#5a7fa6" stroke-width="1.2" stroke-linecap="round"/><path d="M29.5 33 Q29 38 27.5 40 Q30 42 32.5 40" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round"/><path d="M21.5 45 Q30 48 38.5 45 Q36.5 53.5 30 53.5 Q23.5 53.5 21.5 45Z" fill="#f2f8ff" stroke="#34587d" stroke-width="1" stroke-linejoin="round"/><path d="M20.5 40.5 Q17.5 43 18.5 47 M39.5 40.5 Q42.5 43 41.5 47" fill="none" stroke="#7397bc" stroke-width=".9" stroke-linecap="round"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Experiential</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<text x="0" y="22" font-size="9" text-anchor="start" fill="#e5f2ff">Stress stances:</text><g id="stance-placating" transform="translate(0 26)"><circle cx="14" cy="3" r="3" fill="#83b7e8"/><path d="M14 6 V14 L20 21 H10 M14 9 L23 5" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="31" font-size="8" text-anchor="middle" fill="#e5f2ff">Placating</text><text x="18" y="40" font-size="8" text-anchor="middle" fill="#83b7e8">to please</text></g>
+<g id="stance-blaming" transform="translate(40 26)"><circle cx="14" cy="3" r="3" fill="#83b7e8"/><path d="M14 6 V14 L10 21 M14 14 L18 21 M14 9 H27 M14 9 L9 13" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="31" font-size="8" text-anchor="middle" fill="#e5f2ff">Blaming</text><text x="18" y="40" font-size="8" text-anchor="middle" fill="#83b7e8">accuses</text></g>
+<g id="stance-overly-reasonable" transform="translate(-3 69)"><circle cx="18" cy="3" r="3" fill="#83b7e8"/><path d="M18 6 V14 M16.5 14 V21 M19.5 14 V21 M13.5 8 H22.5 V12 H13.5Z" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="31" font-size="8" text-anchor="middle" fill="#e5f2ff">Reasonable</text><text x="18" y="40" font-size="8" text-anchor="middle" fill="#83b7e8">all logic</text></g>
+<g id="stance-irrelevant" transform="translate(43 69)"><circle cx="14" cy="4" r="3" fill="#83b7e8"/><path d="M15 7 L19 14 L13 21 M19 14 L26 18 M16 9 L25 5 M16 9 L8 11" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="31" font-size="8" text-anchor="middle" fill="#e5f2ff">Irrelevant</text><text x="18" y="40" font-size="8" text-anchor="middle" fill="#83b7e8">distracts</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Conjoint family therapy: build</text><text x="88" y="193">congruent talk and self-worth</text></g>
 </g></svg>

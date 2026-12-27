@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Eli Ginzberg</title>
-<desc id="desc">Eli Ginzberg, 1911–2002. Blank thinker card.</desc>
+<desc id="desc">Eli Ginzberg, 1911–2002. Economist. Pioneer developmental theory of career choice, with Ginsburg, Axelrad and Herma. Picture: three rising steps: fantasy, to age 11; tentative, 11–17; realistic, 17 to early twenties. The first view was that choice is irreversible; by 1972 it was open-ended and lifelong. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Eli Ginzberg</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1911–2002</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(23.0 48) scale(0.8)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">With Ginsburg, </tspan><tspan x="10" dy="11">Axelrad, Herma</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="42" r="2.3" fill="#83b7e8"/><text x="10" y="45" font-size="9" fill="#e5f2ff"><tspan x="10">First view: </tspan><tspan x="10" dy="11">irreversible</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="65" r="2.3" fill="#83b7e8"/><text x="10" y="68" font-size="9" fill="#e5f2ff"><tspan x="10">1972: lifelong</tspan></text></g>
+</g>
+<g id="key-idea-picture"><rect x="14" y="144" width="48" height="17.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="38" y="151.6" font-size="8" fill="#e5f2ff" text-anchor="middle">Fantasy</text><text x="38" y="159.7" font-size="8" fill="#83b7e8" text-anchor="middle">to 11</text><rect x="64.5" y="138" width="48" height="23.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="88.5" y="147" font-size="8" fill="#e5f2ff" text-anchor="middle">Tentative</text><text x="88.5" y="156" font-size="8" fill="#83b7e8" text-anchor="middle">11–17</text><rect x="115" y="132" width="48" height="29.5" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="139" y="141" font-size="8" fill="#e5f2ff" text-anchor="middle">Realistic</text><text x="139" y="150" font-size="8" fill="#83b7e8" text-anchor="middle">17–20s</text></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Choice is a process: first a</text><text x="88" y="193">compromise, later optimised</text></g>
 </g></svg>

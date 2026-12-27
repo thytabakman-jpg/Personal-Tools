@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">John Herma</title>
-<desc id="desc">John Herma. Blank thinker card.</desc>
+<desc id="desc">John Herma. Psychologist. Worked with Ginzberg, Ginsburg and Axelrad on the early developmental theory of occupational choice. Picture: a level balance between wishes and reality, because in their first view career choice was a compromise. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Herma</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(21.5 48) scale(0.85)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">Psychologist</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="31" r="2.3" fill="#83b7e8"/><text x="10" y="34" font-size="9" fill="#e5f2ff"><tspan x="10">With Ginzberg, </tspan><tspan x="10" dy="11">Axelrad and </tspan><tspan x="10" dy="11">Ginsburg</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="65" r="2.3" fill="#83b7e8"/><text x="10" y="68" font-size="9" fill="#e5f2ff"><tspan x="10">Early view: </tspan><tspan x="10" dy="11">irreversible</tspan></text></g>
+</g>
+<g id="key-idea-picture"><path d="M88 160 V136 M80 161 H96 M56 137 H120" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="136" r="2.4" fill="#cce5ff"/><path d="M56 137 L26 144 M56 137 L66 144" fill="none" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="23" y="144" width="46" height="13" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="46" y="153.3" font-size="8" fill="#e5f2ff" text-anchor="middle">Wishes</text><path d="M120 137 L110 144 M120 137 L150 144" fill="none" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="107" y="144" width="46" height="13" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="130" y="153.3" font-size="8" fill="#e5f2ff" text-anchor="middle">Reality</text></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Early view: career choice</text><text x="88" y="193">is always a compromise</text></g>
 </g></svg>

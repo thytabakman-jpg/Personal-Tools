@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Isabel Briggs Myers</title>
-<desc id="desc">Isabel Briggs Myers, 1897–1980. Blank thinker card.</desc>
+<desc id="desc">Isabel Briggs Myers, 1897–1980. Myers–Briggs Type Indicator. Picture: four two-sided scales, extraversion–introversion, sensing–intuition, thinking–feeling and judging–perceiving, marked for the type ISFJ. N stands for intuition. With her mother, she turned Carl Jung’s types into an inventory. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Isabel Briggs Myers</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1897–1980</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">MBTI</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">Four letters: </tspan><tspan x="10" dy="10.5">ISFJ below</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="47.0" r="2.3" fill="#83b7e8"/><text x="10" y="50.0" font-size="9" fill="#e5f2ff"><tspan x="10">N = intuition</tspan></text></g>
+<g id="idea-picture"><text x="5" y="69" font-size="9" text-anchor="middle" fill="#83b7e8" font-weight="700">E</text><text x="73" y="69" font-size="9" text-anchor="middle" fill="#e5f2ff" font-weight="700">I</text><path d="M14 66 H64" stroke="#83b7e8" stroke-width="1.2"/><path d="M39 63 V69" stroke="#83b7e8" stroke-width=".8"/><circle cx="56" cy="66" r="3.6" fill="#cce5ff"/><text x="5" y="82" font-size="9" text-anchor="middle" fill="#e5f2ff" font-weight="700">S</text><text x="73" y="82" font-size="9" text-anchor="middle" fill="#83b7e8" font-weight="700">N</text><path d="M14 79 H64" stroke="#83b7e8" stroke-width="1.2"/><path d="M39 76 V82" stroke="#83b7e8" stroke-width=".8"/><circle cx="22" cy="79" r="3.6" fill="#cce5ff"/><text x="5" y="95" font-size="9" text-anchor="middle" fill="#83b7e8" font-weight="700">T</text><text x="73" y="95" font-size="9" text-anchor="middle" fill="#e5f2ff" font-weight="700">F</text><path d="M14 92 H64" stroke="#83b7e8" stroke-width="1.2"/><path d="M39 89 V95" stroke="#83b7e8" stroke-width=".8"/><circle cx="56" cy="92" r="3.6" fill="#cce5ff"/><text x="5" y="108" font-size="9" text-anchor="middle" fill="#e5f2ff" font-weight="700">J</text><text x="73" y="108" font-size="9" text-anchor="middle" fill="#83b7e8" font-weight="700">P</text><path d="M14 105 H64" stroke="#83b7e8" stroke-width="1.2"/><path d="M39 102 V108" stroke="#83b7e8" stroke-width=".8"/><circle cx="22" cy="105" r="3.6" fill="#cce5ff"/></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With her mother, turned Carl</text><text x="88" y="193">Jung’s types into an inventory</text></g>
 </g></svg>

@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Robert Wubbolding</title>
-<desc id="desc">Robert Wubbolding, 1936–. Blank thinker card.</desc>
+<desc id="desc">Robert Wubbolding, 1936–. Reality therapy, founded by William Glasser. The WDEP system: wants, doing, evaluation and plan, each with a question that clients ask themselves. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robert Wubbolding</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1936–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g><text x="47" y="150" font-size="8" fill="#e5f2ff" text-anchor="middle">Built on</text><text x="47" y="159" font-size="8" fill="#e5f2ff" text-anchor="middle">Glasser’s work</text>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text x="0" y="0" font-size="10" fill="#cce5ff" font-weight="700">Reality therapy</text>
+<path d="M0 7 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="wdep"><text x="0" y="20" font-size="9" fill="#e5f2ff">WDEP system</text><rect x="-1" y="27" width="16" height="18.5" rx="3" fill="#83b7e8" stroke="#83b7e8" stroke-width=".8"/><text x="7" y="40.2" font-size="11" fill="#1b3049" text-anchor="middle" font-weight="700">W</text><text x="20" y="35" font-size="8" fill="#cce5ff" font-weight="700">Wants</text><text x="20" y="43.6" font-size="8" fill="#e5f2ff">What do I want?</text><rect x="-1" y="48.5" width="16" height="18.5" rx="3" fill="#83b7e8" stroke="#83b7e8" stroke-width=".8"/><text x="7" y="61.7" font-size="11" fill="#1b3049" text-anchor="middle" font-weight="700">D</text><text x="20" y="56.5" font-size="8" fill="#cce5ff" font-weight="700">Doing</text><text x="20" y="65.1" font-size="8" fill="#e5f2ff">What do I do?</text><rect x="-1" y="70" width="16" height="18.5" rx="3" fill="#83b7e8" stroke="#83b7e8" stroke-width=".8"/><text x="7" y="83.2" font-size="11" fill="#1b3049" text-anchor="middle" font-weight="700">E</text><text x="20" y="78" font-size="8" fill="#cce5ff" font-weight="700">Evaluation</text><text x="20" y="86.6" font-size="8" fill="#e5f2ff">Does it help?</text><rect x="-1" y="91.5" width="16" height="18.5" rx="3" fill="#83b7e8" stroke="#83b7e8" stroke-width=".8"/><text x="7" y="104.7" font-size="11" fill="#1b3049" text-anchor="middle" font-weight="700">P</text><text x="20" y="99.5" font-size="8" fill="#cce5ff" font-weight="700">Plan</text><text x="20" y="108.1" font-size="8" fill="#e5f2ff">What will I do?</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Clients judge their own actions,</text><text x="88" y="193">then make a realistic plan</text></g>
 </g></svg>

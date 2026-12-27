@@ -1,12 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Daniel Goleman</title>
-<desc id="desc">Daniel Goleman, 1946–. Blank thinker card.</desc>
+<desc id="desc">Daniel Goleman, 1946–. Emotional intelligence, or EQ. A balance: the EQ heart is heavier than the IQ block, which is his claim. EQ includes empathy, motivation and impulse control. Salovey and Mayer had an earlier model. Portrait: receding grey curly hair, short grey beard, open collar.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Daniel Goleman</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1946–</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><g id="goleman-clothes"><path d="M2 93 Q3 75 16 68 L23 62 H38 L45 68 Q57 75 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/><path d="M23 58 H38 L36 72 L30.5 78 L25 72Z" fill="#8fb1d2"/><path d="M22 62 L30.5 78 L23 83 L16 69Z M39 62 L30.5 78 L38 83 L45 69Z" fill="#dcebfa" stroke="#6b90b6" stroke-width=".7"/><path d="M16 68 L12 77 L18 79 L28 93 M45 68 L49 77 L43 79 L33 93" fill="#34587d" stroke="#9cc3e8" stroke-width=".9"/></g>
+<g id="goleman-curly-side-hair" fill="#a9bdd2" stroke="#6b90b6" stroke-width=".7"><path d="M17 8 Q12 6 11 11 Q6 12 8 17 Q4 20 7 24 Q4 28 8 31 Q8 35 13 35 L17 20Z M43 8 Q48 6 49 11 Q54 12 52 17 Q56 20 53 24 Q56 28 52 31 Q52 35 47 35 L43 20Z"/></g>
+<g id="goleman-head"><path d="M12.5 30 C11 12 19 4 30 4 C41 4 49 12 47.5 30 L46 47 Q41 61 30 61 Q19 61 14 47Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/><path d="M17 11 Q19 5 24 6 Q28 2 32 5 Q38 3 42 10 Q36 8 31 10 Q24 8 17 11Z" fill="#a9bdd2" stroke="#6b90b6" stroke-width=".6"/><path d="M21 17 Q30 14.5 39 17" fill="none" stroke="#7397bc" stroke-width=".8"/></g>
+<g id="goleman-grey-beard"><path d="M13.4 37 Q17 44 22 43 Q30 39.5 38 43 Q43 44 46.6 37 L46 48 Q42 63 30 63.5 Q18 63 14 48Z" fill="#d3e0ee" stroke="#7397bc" stroke-width=".7"/><path d="M23.5 47.5 Q30 49.5 36.5 47.5 Q34 52.5 30 52.5 Q26 52.5 23.5 47.5Z" fill="#f7fbff" stroke="#5a7fa6" stroke-width=".8"/><path d="M19 50 L20.5 55 M25 56 L26 60 M35 56 L34 60 M41 50 L39.5 55" stroke="#8ba7c4" stroke-width=".8"/></g>
+<g id="goleman-face"><path d="M17.5 25 Q22 22.5 26 25 M34 25 Q38 22.5 42.5 25" fill="none" stroke="#5a7fa6" stroke-width="1.6" stroke-linecap="round"/><path d="M18 31 Q22 28 26 31 Q22 33.5 18 31Z M34 31 Q38 28 42 31 Q38 33.5 34 31Z" fill="#edf6ff" stroke="#34587d" stroke-width=".8"/><circle cx="22" cy="30.9" r="1.4" fill="#24435f"/><circle cx="38" cy="30.9" r="1.4" fill="#24435f"/><path d="M30.5 31 Q30 36 27.5 38.5 Q30 41 33 39" fill="none" stroke="#5a7fa6" stroke-width="1"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Emotional IQ</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><path d="M41 17 V50 M31 51 H51" stroke="#83b7e8" stroke-width="2"/><path d="M16 30 L66 20" stroke="#cce5ff" stroke-width="2"/><circle cx="41" cy="25" r="2.4" fill="#cce5ff"/><path d="M16 30 L6 39 H26Z M66 20 L56 29 H76Z" fill="none" stroke="#83b7e8" stroke-width=".8"/><path id="eq-heart" d="M16 54 C0 45 4 34 11 35.5 Q15 36 16 39.5 Q17 36 21 35.5 C28 34 32 45 16 54Z" fill="#00796f" stroke="#00BCAA"/><text x="16" y="46.8" font-size="8" fill="#ffffff" text-anchor="middle">EQ</text><rect x="56" y="29" width="20" height="13" rx="2" fill="#294764" stroke="#83b7e8"/><text x="66" y="38.6" font-size="8" fill="#cce5ff" text-anchor="middle">IQ</text></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">EQ = emotional </tspan><tspan x="7" dy="10">intelligence, for </tspan><tspan x="7" dy="10">example empathy</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="95.5" r="2" fill="#83b7e8"/><text x="7" y="98.5" font-size="8" fill="#e5f2ff"><tspan x="7">Salovey and Mayer: </tspan><tspan x="7" dy="10">earlier EI model</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">He claims that EQ can matter</text><text x="88" y="193">more than IQ for success</text></g>
 </g></svg>

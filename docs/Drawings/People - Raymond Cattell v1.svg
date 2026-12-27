@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Raymond Cattell</title>
-<desc id="desc">Raymond Cattell, 1905–1998. Blank thinker card.</desc>
+<desc id="desc">Raymond Cattell, 1905–1998. Factor analysis. The 16 PF measures sixteen personality factors, drawn as sixteen dots. A small graph across age shows fluid intelligence falling and crystallised intelligence, which is learned, holding steady. He is not James McKeen Cattell. Portrait: anonymous outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Raymond Cattell</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1905–1998</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Factor analysis</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">16 PF: sixteen</tspan><tspan x="10" dy="11">personality</tspan><tspan x="10" dy="11">factors</tspan></text></g>
+<g id="sixteen-factors" transform="translate(10 47)"><circle cx="3.0" cy="3" r="2.4" fill="#83b7e8"/><circle cx="10.6" cy="3" r="2.4" fill="#83b7e8"/><circle cx="18.2" cy="3" r="2.4" fill="#83b7e8"/><circle cx="25.8" cy="3" r="2.4" fill="#83b7e8"/><circle cx="33.4" cy="3" r="2.4" fill="#83b7e8"/><circle cx="41.0" cy="3" r="2.4" fill="#83b7e8"/><circle cx="48.6" cy="3" r="2.4" fill="#83b7e8"/><circle cx="56.2" cy="3" r="2.4" fill="#83b7e8"/><circle cx="3.0" cy="10" r="2.4" fill="#83b7e8"/><circle cx="10.6" cy="10" r="2.4" fill="#83b7e8"/><circle cx="18.2" cy="10" r="2.4" fill="#83b7e8"/><circle cx="25.8" cy="10" r="2.4" fill="#83b7e8"/><circle cx="33.4" cy="10" r="2.4" fill="#83b7e8"/><circle cx="41.0" cy="10" r="2.4" fill="#83b7e8"/><circle cx="48.6" cy="10" r="2.4" fill="#83b7e8"/><circle cx="56.2" cy="10" r="2.4" fill="#83b7e8"/></g>
+<g id="fluid-and-crystallised-graph" transform="translate(0 72)"><text x="0" y="-3" font-size="8" text-anchor="start" fill="#e5f2ff">Crystallised: learned</text><path d="M0 0 V28 H70" fill="none" stroke="#cce5ff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11 Q25 3 68 3" fill="none" stroke="#eaf4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6 Q22 9 68 25" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.6"/><text x="2" y="25" font-size="8" text-anchor="start" fill="#e5f2ff">Fluid: falls</text><text x="70" y="37" font-size="8" text-anchor="end" fill="#83b7e8">Age →</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The 16 PF is by Raymond,</text><text x="88" y="193">not James McKeen Cattell</text></g>
 </g></svg>

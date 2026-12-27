@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Sol Ginsburg</title>
-<desc id="desc">Sol Ginsburg, 1896–1976. Blank thinker card.</desc>
+<desc id="desc">Sol Ginsburg, 1896–1976. Psychiatrist. Picture: the team of four behind the first developmental theory of occupational choice: Ginzberg, economist; Ginsburg, psychiatrist (highlighted); Axelrad, sociologist; Herma, psychologist. They left the matching model. Choice develops through fantasy, tentative and realistic periods. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Sol Ginsburg</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1896–1976</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(24.5 48) scale(0.75)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">Left the old </tspan><tspan x="10" dy="11">matching model</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="42" r="2.3" fill="#83b7e8"/><text x="10" y="45" font-size="9" fill="#e5f2ff"><tspan x="10">Fantasy, then </tspan><tspan x="10" dy="11">tentative, then </tspan><tspan x="10" dy="11">realistic</tspan></text></g>
+</g>
+<g id="key-idea-picture"><rect x="14.0" y="122.5" width="73.5" height="18.5" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="23.5" cy="127.80000000000001" r="3.6" fill="#83b7e8"/><path d="M17.0 138.8 Q17.0 132.8 23.5 132.8 Q30.0 132.8 30.0 138.8Z" fill="#83b7e8"/><text x="33.0" y="130.5" font-size="8" fill="#e5f2ff" text-anchor="start" font-weight="700">Ginzberg</text><text x="33.0" y="138.5" font-size="8" fill="#cce5ff" text-anchor="start">economist</text><rect x="89.5" y="122.5" width="73.5" height="18.5" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><circle cx="99.0" cy="127.80000000000001" r="3.6" fill="#78d8b8"/><path d="M92.5 138.8 Q92.5 132.8 99.0 132.8 Q105.5 132.8 105.5 138.8Z" fill="#78d8b8"/><text x="108.5" y="130.5" font-size="8" fill="#e5f2ff" text-anchor="start" font-weight="700">Ginsburg</text><text x="108.5" y="138.5" font-size="8" fill="#cce5ff" text-anchor="start">psychiatrist</text><rect x="14.0" y="142.5" width="73.5" height="18.5" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="23.5" cy="147.8" r="3.6" fill="#83b7e8"/><path d="M17.0 158.8 Q17.0 152.8 23.5 152.8 Q30.0 152.8 30.0 158.8Z" fill="#83b7e8"/><text x="33.0" y="150.5" font-size="8" fill="#e5f2ff" text-anchor="start" font-weight="700">Axelrad</text><text x="33.0" y="158.5" font-size="8" fill="#cce5ff" text-anchor="start">sociologist</text><rect x="89.5" y="142.5" width="73.5" height="18.5" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="99.0" cy="147.8" r="3.6" fill="#83b7e8"/><path d="M92.5 158.8 Q92.5 152.8 99.0 152.8 Q105.5 152.8 105.5 158.8Z" fill="#83b7e8"/><text x="108.5" y="150.5" font-size="8" fill="#e5f2ff" text-anchor="start" font-weight="700">Herma</text><text x="108.5" y="158.5" font-size="8" fill="#cce5ff" text-anchor="start">psychologist</text></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Ginzberg: career choice</text><text x="88" y="193">develops over time</text></g>
 </g></svg>

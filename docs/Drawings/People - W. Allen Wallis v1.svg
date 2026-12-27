@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">W. Allen Wallis</title>
-<desc id="desc">W. Allen Wallis, 1912–1998. Blank thinker card.</desc>
+<desc id="desc">W. Allen Wallis, 1912–1998. Nonparametric tests chosen by number of groups. Two groups: Mann–Whitney U or Wilcoxon. Three or more groups: the Kruskal–Wallis H test, which Wallis made with William Kruskal. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">W. Allen Wallis</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1912–1998</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Nonparametric</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="wallis-two-groups"><circle cx="9" cy="23" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="6" cy="20" r="1.9" fill="#cce5ff"/><circle cx="12" cy="20" r="1.9" fill="#cce5ff"/><circle cx="6" cy="26" r="1.9" fill="#cce5ff"/><circle cx="12" cy="26" r="1.9" fill="#cce5ff"/><circle cx="26" cy="23" r="7.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><circle cx="23" cy="20" r="1.9" fill="#c3f4e2"/><circle cx="29" cy="20" r="1.9" fill="#c3f4e2"/><circle cx="23" cy="26" r="1.9" fill="#c3f4e2"/><circle cx="29" cy="26" r="1.9" fill="#c3f4e2"/><text x="0" y="42" font-size="9" fill="#e5f2ff">Two groups:</text><text x="0" y="53" font-size="9" fill="#e5f2ff">U or Wilcoxon</text></g><path d="M0 60 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="wallis-three-groups"><circle cx="9" cy="73" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="6" cy="70" r="1.9" fill="#cce5ff"/><circle cx="12" cy="70" r="1.9" fill="#cce5ff"/><circle cx="6" cy="76" r="1.9" fill="#cce5ff"/><circle cx="12" cy="76" r="1.9" fill="#cce5ff"/><circle cx="26" cy="73" r="7.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><circle cx="23" cy="70" r="1.9" fill="#c3f4e2"/><circle cx="29" cy="70" r="1.9" fill="#c3f4e2"/><circle cx="23" cy="76" r="1.9" fill="#c3f4e2"/><circle cx="29" cy="76" r="1.9" fill="#c3f4e2"/><circle cx="43" cy="73" r="7.5" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/><circle cx="40" cy="70" r="1.9" fill="#cce5ff"/><circle cx="46" cy="70" r="1.9" fill="#cce5ff"/><circle cx="40" cy="76" r="1.9" fill="#cce5ff"/><circle cx="46" cy="76" r="1.9" fill="#cce5ff"/><text x="0" y="92" font-size="9" fill="#e5f2ff">Three or more:</text><text x="0" y="103" font-size="9" fill="#c3f4e2" font-weight="700">Kruskal–Wallis H</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Kruskal: the H test. Count</text><text x="88" y="193">the groups to pick the test</text></g>
 </g></svg>

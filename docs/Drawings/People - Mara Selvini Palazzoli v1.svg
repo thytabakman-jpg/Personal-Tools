@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Mara Selvini Palazzoli</title>
-<desc id="desc">Mara Selvini Palazzoli, 1916–1999. Blank thinker card.</desc>
+<desc id="desc">Mara Selvini Palazzoli, 1916–1999. Milan systemic family therapy. Circular questioning: one family member is asked to compare two others, Mum or Dad. Hypothesising and neutrality are further Milan practices. She co-founded the Milan team, which asks about patterns between people. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff" textLength="145" lengthAdjust="spacingAndGlyphs">Mara Selvini Palazzoli</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1916–1999</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Milan systemic</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="20" r="2.3" fill="#83b7e8"/><text x="10" y="23" font-size="9" fill="#e5f2ff"><tspan x="10">Circular</tspan><tspan x="10" dy="10.5">questioning</tspan></text></g>
+<g id="circular-questioning-picture"><path d="M4 38 H68 Q71 38 71 41 V48 Q71 51 68 51 H18 L13 56 L12 51 H4 Q1 51 1 48 V41 Q1 38 4 38Z" fill="#294764" stroke="#83b7e8" stroke-width=".9" stroke-linejoin="round"/><text x="36" y="47.5" font-size="8" text-anchor="middle" fill="#e5f2ff">Mum or Dad?</text><g transform="translate(12 74) scale(0.8)"><circle cy="-11" r="4" fill="#e5b567"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#e5b567"/></g><g transform="translate(42 74) scale(1)"><circle cy="-11" r="4" fill="#83b7e8"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#83b7e8"/></g><g transform="translate(62 74) scale(1)"><circle cy="-11" r="4" fill="#83b7e8"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#83b7e8"/></g><path d="M20 67 H31 M28.5 64.5 L31 67 L28.5 69.5" fill="none" stroke="#e5b567" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="concept-2"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">Hypothesising</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="101" r="2.3" fill="#83b7e8"/><text x="10" y="104" font-size="9" fill="#e5f2ff"><tspan x="10">Neutrality</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Milan team co-founder: asks</text><text x="88" y="193">about family patterns</text></g>
 </g></svg>

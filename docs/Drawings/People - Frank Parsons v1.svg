@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Frank Parsons</title>
-<desc id="desc">Frank Parsons, 1854–1908. Blank thinker card.</desc>
+<desc id="desc">Frank Parsons, 1854–1908. Father of (vocational) guidance and early social reformer who focused on sociocultural issues. Trait-and-factor approach, also linked with Williamson: knowledge of self plus knowledge of work gives a reasoned match. Wrote Choosing a Vocation, 1909. Neutral outline in place of a portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Frank Parsons</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1854–1908</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(21.5 48) scale(0.85)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Trait-and-factor</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">Match traits </tspan><tspan x="10" dy="11">to a job</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="46" r="2.3" fill="#83b7e8"/><text x="10" y="49" font-size="9" fill="#e5f2ff"><tspan x="10">Social reformer: </tspan><tspan x="10" dy="11">sociocultural </tspan><tspan x="10" dy="11">issues</tspan></text></g>
+</g>
+<g id="key-idea-picture"><rect x="16" y="136" width="50" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><circle cx="27" cy="141.5" r="3.6" fill="#83b7e8"/><path d="M20.5 152.5 Q20.5 146.5 27 146.5 Q33.5 146.5 33.5 152.5Z" fill="#83b7e8"/><text x="49" y="149.5" font-size="8" fill="#e5f2ff" text-anchor="middle">Self</text><path d="M71 146.5 H79 M75 142.5 V150.5" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="84" y="136" width="36" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="102" y="149.5" font-size="8" fill="#e5f2ff" text-anchor="middle">Work</text><path d="M125 144.5 H132 M125 148.5 H132" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="137" y="136" width="26" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><path d="M143 147 L148 152 L157 141" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Father of guidance: wrote</text><text x="88" y="193">Choosing a Vocation (1909)</text></g>
 </g></svg>

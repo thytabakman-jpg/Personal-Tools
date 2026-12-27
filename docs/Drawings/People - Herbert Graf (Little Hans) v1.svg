@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Herbert Graf (Little Hans)</title>
-<desc id="desc">Herbert Graf (Little Hans), 1903–1973. Blank thinker card.</desc>
+<desc id="desc">Herbert Graf (Little Hans), 1903–1973. A published child case, not a theorist. Picture: a horse, the object of his phobia. Freud in 1909 explained the fear with Oedipal conflict and castration anxiety. Contrast: Little Albert, the behaviourist case of learned fear. Portrait: anonymous child outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff" textLength="145" lengthAdjust="spacingAndGlyphs">Herbert Graf (Little Hans)</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1903–1973</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<g id="anonymous-child-outline"><path d="M10 93 Q10 74 20 69 L26 66 V60 Q15 55 15 41 Q15 24 30 24 Q45 24 45 41 Q45 55 34 60 V66 L40 69 Q50 74 50 93" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".14"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Case: phobia</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="horse-phobia-picture"><g transform="translate(3 6.5) scale(.88)"><path d="M6 47 L10 36 Q7 31 8 24 Q10 16 18 14 L19 9 L23 13 Q28 15 31 21 L38 30 Q39 34 35 35 Q31 36 27 32 Q23 33 24 38 L27 47Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /><path d="M18 14 Q11 18 11.5 26 Q12 32 9 38" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="24.5" cy="20.5" r="1.2" fill="#cce5ff"/><path d="M33.5 31 L35 31.5" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></g><text x="57" y="28" font-size="8.5" fill="#cce5ff" text-anchor="middle">Fear of</text><text x="57" y="38" font-size="8.5" fill="#cce5ff" text-anchor="middle">horses</text></g>
+<g id="concept-1"><circle cx="3" cy="58" r="2.3" fill="#83b7e8"/><text x="10" y="61" font-size="9" fill="#e5f2ff"><tspan x="10">Freud, 1909: </tspan><tspan x="10" dy="10.5">Oedipal conflict, </tspan><tspan x="10" dy="10.5">castration </tspan><tspan x="10" dy="10.5">anxiety</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="103" r="2.3" fill="#83b7e8"/><text x="10" y="106" font-size="9" fill="#e5f2ff"><tspan x="10">Not Little Albert</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Hans: unconscious conflict</text><text x="88" y="193">Albert: learned fear</text></g>
 </g></svg>

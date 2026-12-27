@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Jane Loevinger</title>
-<desc id="desc">Jane Loevinger, 1918–2008. Blank thinker card.</desc>
+<desc id="desc">Jane Loevinger, 1918–2008. Seven rising steps, the highest labelled integrated, show ego development in seven stages with two transitions. The top is similar to Maslow’s self-actualised person. She used a sentence-completion test. Outline portrait.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jane Loevinger</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1918–2008</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Ego stages</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1-seven-stages" stroke="#1b3049" stroke-width=".8"><rect x="0" y="45" width="11.2" height="4" fill="#5a86b3"/><rect x="11.5" y="41.3" width="11.2" height="7.7" fill="#5a86b3"/><rect x="23" y="37.6" width="11.2" height="11.4" fill="#5a86b3"/><rect x="34.5" y="33.9" width="11.2" height="15.1" fill="#5a86b3"/><rect x="46" y="30.2" width="11.2" height="18.8" fill="#5a86b3"/><rect x="57.5" y="26.5" width="11.2" height="22.5" fill="#5a86b3"/><rect x="69" y="22.8" width="11.2" height="26.2" fill="#cce5ff"/></g><text x="66" y="21" font-size="8" fill="#ffffff" text-anchor="end">Integrated</text><circle cx="3" cy="58" r="2.3" fill="#83b7e8"/><text x="10" y="61" font-size="8.5" fill="#e5f2ff">7 stages and</text><text x="10" y="70" font-size="8.5" fill="#e5f2ff">2 transitions</text>
+<g id="concept-2"><circle cx="3" cy="78.5" r="2.3" fill="#83b7e8"/><text x="10" y="81.5" font-size="8.5" fill="#e5f2ff">Top: like Maslow</text><text x="10" y="90.5" font-size="8.5" fill="#e5f2ff">self-actualised</text></g>
+<g id="concept-3"><circle cx="3" cy="99" r="2.3" fill="#83b7e8"/><text x="10" y="102" font-size="8.5" fill="#e5f2ff">Sentence-</text><text x="10" y="111" font-size="8.5" fill="#e5f2ff">completion test</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The ego matures step by step</text><text x="88" y="193">towards an integrated self</text></g>
 </g></svg>

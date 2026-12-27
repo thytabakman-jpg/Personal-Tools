@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Robert Conyne</title>
-<desc id="desc">Robert Conyne. Blank thinker card.</desc>
+<desc id="desc">Robert Conyne. Group work grid. Rows are four levels: individual, interpersonal, organisation and community. Columns are three purposes: P prevent, C correct, E enhance. Each purpose can serve personal or task functions. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robert Conyne</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group work grid</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="conyne-grid"><text x="56.5" y="25" font-size="9" fill="#c3f4e2" text-anchor="middle" font-weight="700">P</text><text x="66.5" y="25" font-size="9" fill="#c3f4e2" text-anchor="middle" font-weight="700">C</text><text x="76.5" y="25" font-size="9" fill="#c3f4e2" text-anchor="middle" font-weight="700">E</text><text x="-1.5" y="40" font-size="8" fill="#e5f2ff">Individual</text><rect x="52" y="30" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="62" y="30" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="72" y="30" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><text x="-1.5" y="57" font-size="8" fill="#e5f2ff">Interpersonal</text><rect x="52" y="47" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="62" y="47" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="72" y="47" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><text x="-1.5" y="74" font-size="8" fill="#e5f2ff">Organisation</text><rect x="52" y="64" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="62" y="64" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="72" y="64" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><text x="-1.5" y="91" font-size="8" fill="#e5f2ff">Community</text><rect x="52" y="81" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="62" y="81" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><rect x="72" y="81" width="9" height="14" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/></g>
+<text x="36" y="107" font-size="8.5" fill="#cce5ff" text-anchor="middle">Personal or task</text>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">A group can Prevent,</text><text x="88" y="193">Correct or Enhance</text></g>
 </g></svg>

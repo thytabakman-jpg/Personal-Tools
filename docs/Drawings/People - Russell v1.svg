@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Russell</title>
-<desc id="desc">Russell. Blank thinker card.</desc>
+<desc id="desc">Russell. Candyce Russell. Circumplex family model with Olson and Sprenkle. Picture: a grid with cohesion (emotional bonding) across and adaptability down: chaotic, flexible, structured, rigid. The balanced centre is green. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Russell</text>
 </g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Candyce Russell</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<text x="0" y="22" font-size="9" fill="#e5f2ff">Circumplex model</text><g id="russell-circumplex-grid"><text x="30" y="38" font-size="8" fill="#cce5ff">Adaptability</text><rect x="0.0" y="42" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="28.5" y="42" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="9.5" y="42" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="19.0" y="42" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="0.0" y="78" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="28.5" y="78" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="9.5" y="78" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="19.0" y="78" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="0.0" y="54" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="28.5" y="54" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="9.5" y="54" width="9.5" height="12" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="19.0" y="54" width="9.5" height="12" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="0.0" y="66" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="28.5" y="66" width="9.5" height="12" fill="#294764" stroke="#83b7e8" stroke-width=".7"/><rect x="9.5" y="66" width="9.5" height="12" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><rect x="19.0" y="66" width="9.5" height="12" fill="#285b4a" stroke="#78d8b8" stroke-width=".7"/><text x="41" y="50.8" font-size="8" fill="#e5f2ff">chaotic</text><text x="41" y="62.8" font-size="8" fill="#c3f4e2">flexible</text><text x="41" y="74.8" font-size="8" fill="#c3f4e2">structured</text><text x="41" y="86.8" font-size="8" fill="#e5f2ff">rigid</text><path d="M2 97 H36 M5 94.5 L2 97 L5 99.5 M33 94.5 L36 97 L33 99.5" fill="none" stroke="#83b7e8"/><text x="0" y="109" font-size="8" fill="#cce5ff">Cohesion: bonding</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Olson, Sprenkle: balance</text><text x="88" y="193">cohesion and adaptability</text></g>
 </g></svg>

@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Ivan Boszormenyi-Nagy</title>
-<desc id="desc">Ivan Boszormenyi-Nagy, 1920–2007. Blank thinker card.</desc>
+<desc id="desc">Ivan Boszormenyi-Nagy, 1920–2007. Contextual, intergenerational family therapy. Relational ethics means fair give-and-take. An open family ledger lists who gave and who owes. Family legacy means expectations handed down the generations. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
-<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Ivan Boszormenyi-Nagy</text>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="12" font-weight="bold" fill="#cce5ff">Ivan Boszormenyi-Nagy</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1920–2007</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Contextual</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Relational ethics: </tspan><tspan x="10" dy="11">give-and-take</tspan></text></g><g id="concept-2"><circle cx="3" cy="45" r="2.3" fill="#83b7e8"/><text x="10" y="48" font-size="9" fill="#e5f2ff"><tspan x="10">Family ledger</tspan></text></g><g id="picture-family-ledger" transform="translate(1 54)"><path d="M35 3 Q20 -1 3 2 V29 Q20 26 35 30 Q50 26 67 29 V2 Q50 -1 35 3Z M35 3 V30" fill="#294764" stroke="#83b7e8" stroke-width="1"/><text x="19" y="11" font-size="8" text-anchor="middle" fill="#cce5ff">Gave</text><text x="51" y="11" font-size="8" text-anchor="middle" fill="#cce5ff">Owes</text><path d="M8 16 H30 M8 21 H25 M40 16 H57 M40 21 H62" stroke="#83b7e8" stroke-width="1.300" stroke-linecap="round"/></g><g id="concept-3"><circle cx="3" cy="93" r="2.3" fill="#83b7e8"/><text x="10" y="96" font-size="9" fill="#e5f2ff"><tspan x="10">Legacy: handed- </tspan><tspan x="10" dy="11">down duties</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Intergenerational: fairness</text><text x="88" y="193">across the generations</text></g>
 </g></svg>

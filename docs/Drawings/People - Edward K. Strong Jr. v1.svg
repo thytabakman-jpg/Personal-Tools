@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Edward K. Strong Jr.</title>
-<desc id="desc">Edward K. Strong Jr., 1884–1963. Blank thinker card.</desc>
+<desc id="desc">Edward K. Strong Jr., 1884–1963. Interest testing. Two similar interest profiles, yours and the workers’. The Strong Vocational Interest Blank (SVIB), 1927, was first for men. It measures interests, not aptitude. The present Strong Interest Inventory uses Holland types.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Edward K. Strong Jr.</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1884–1963</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path id="template-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Interest testing</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><path d="M4 15 V41 H78" fill="none" stroke="#83b7e8" stroke-opacity=".6"/><path d="M9 33 L24 20 L39 31 L54 18 L72 27" fill="none" stroke="#efc36b" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 37 L24 24 L39 35 L54 22 L72 31" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="49" r="2.2" fill="#efc36b"/><text x="13" y="52" font-size="8" fill="#cce5ff" text-anchor="start">You</text><circle cx="38" cy="49" r="2.2" fill="#78d8b8"/><text x="43" y="52" font-size="8" fill="#cce5ff" text-anchor="start">Workers</text></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">1927: Strong blank </tspan><tspan x="7" dy="10">(SVIB) for men</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="87" r="2" fill="#83b7e8"/><text x="7" y="90" font-size="8" fill="#e5f2ff"><tspan x="7">Not an aptitude test</tspan></text></g>
+<g id="concept-3"><circle cx="2" cy="101" r="2" fill="#83b7e8"/><text x="7" y="104" font-size="8" fill="#e5f2ff"><tspan x="7">Now: Holland types</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Interests like the workers’</text><text x="88" y="193">point to job satisfaction</text></g>
 </g></svg>

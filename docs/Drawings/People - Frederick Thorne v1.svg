@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Frederick Thorne</title>
-<desc id="desc">Frederick Thorne, 1909–1978. Blank thinker card.</desc>
+<desc id="desc">Frederick Thorne, 1909–1978. Eclectic approach. He preferred the term psychological case handling to psychotherapy. A funnel marked evidence takes four shapes, for several approaches, and lets two through. True eclecticism is rigidly scientific, not a random mix. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Frederick Thorne</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1909–1978</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text x="0" y="0" font-size="10" fill="#cce5ff" font-weight="700">Eclectic</text>
+<path d="M0 7 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="concept-1"><circle cx="3" cy="16" r="2.3" fill="#83b7e8"/><text x="10" y="19" font-size="9" fill="#e5f2ff"><tspan x="10">Preferred term: </tspan><tspan x="10" dy="10.5">psychological </tspan><tspan x="10" dy="10.5">case handling</tspan></text></g>
+<g id="eclectic-selection"><text x="37" y="56" font-size="8" fill="#cce5ff" text-anchor="middle">Several approaches</text><circle cx="8" cy="66" r="5" fill="#294764" stroke="#83b7e8"/><rect x="22" y="61" width="10" height="10" rx="1" fill="#285b4a" stroke="#78d8b8"/><path d="M47 61 L53 71 H41Z" fill="#294764" stroke="#83b7e8" stroke-linejoin="round"/><path d="M66 60.5 L72 66 L66 71.5 L60 66Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><path d="M3 76 H71 L46 89 V94 H28 V89Z" fill="#294764" stroke="#83b7e8" stroke-linejoin="round"/><text x="37" y="84" font-size="8" fill="#cce5ff" text-anchor="middle" font-weight="700">evidence</text><rect x="24" y="98" width="10" height="10" rx="1" fill="#285b4a" stroke="#78d8b8"/><path d="M46 97 L52 102.8 L46 108.6 L40 102.8Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">True eclecticism is rigidly</text><text x="88" y="193">scientific, not a random mix</text></g>
 </g></svg>

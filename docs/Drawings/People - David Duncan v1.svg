@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">David Duncan</title>
-<desc id="desc">David Duncan, 1916–2002. Blank thinker card.</desc>
+<desc id="desc">David Duncan, 1916–2002. Duncan’s multiple-range test, a post hoc test. Picture: three group means with brackets that compare pairs. It is used after a significant F value in an ANOVA to find which group means differ. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Duncan</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1916–2002</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Post hoc test</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Multiple-range </tspan><tspan x="10" dy="11">test</tspan></text></g><g id="duncan-which-means-differ" transform="translate(0 6)"><path d="M4 90 H74" stroke="#83b7e8" stroke-width=".9"/><rect x="9" y="74" width="15" height="16" rx="1.5" fill="#294764" stroke="#83b7e8"/><rect x="31" y="71" width="15" height="19" rx="1.5" fill="#294764" stroke="#83b7e8"/><rect x="53" y="57" width="15" height="33" rx="1.5" fill="#285b4a" stroke="#78d8b8"/><path d="M16.5 71 V67 H38.5 V68.5" fill="none" stroke="#83b7e8"/><text x="27.5" y="64" font-size="8" fill="#cce5ff" text-anchor="middle">same?</text><path d="M16.5 54 V49 H60.5 V54" fill="none" stroke="#78d8b8" stroke-width="1.2"/><text x="38.5" y="45" font-size="8" fill="#c3f4e2" text-anchor="middle">different?</text><text x="39" y="100" font-size="8" fill="#83b7e8" text-anchor="middle">group means</text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">After a significant ANOVA F:</text><text x="88" y="193">which group means differ?</text></g>
 </g></svg>

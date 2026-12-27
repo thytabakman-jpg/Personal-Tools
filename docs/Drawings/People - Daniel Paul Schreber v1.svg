@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Daniel Paul Schreber</title>
-<desc id="desc">Daniel Paul Schreber, 1842–1911. Blank thinker card.</desc>
+<desc id="desc">Daniel Paul Schreber, 1842–1911. A published case, not a theorist. Picture: his 1903 memoirs lead to Freud’s 1911 analysis. Schreber was a judge who wrote of his psychosis; Freud read the book and never treated him. Portrait: neutral outline.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Daniel Paul Schreber</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1842–1911</text></g>
-<g id="portrait"/>
-<g id="theory-and-concepts"/>
+<g id="portrait" transform="translate(17 48)">
+<path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Case: memoirs</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="memoirs-to-freud-picture"><path d="M17 22 Q9 17 1 20 V39 Q9 36 17 41 Q25 36 33 39 V20 Q25 17 17 22Z" fill="#294764" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M17 22 V41 M5 25 Q9 24 13 26 M5 30 Q9 29 13 31 M21 26 Q25 24 29 25 M21 31 Q25 29 29 30" fill="none" stroke="#cce5ff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" /><path d="M37 30 H46 M42 26.5 L46 30 L42 33.5" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><rect x="49" y="21" width="25" height="18" rx="3.5" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="61.5" y="33" font-size="8.5" fill="#cce5ff" text-anchor="middle">Freud</text><text x="17" y="51" font-size="8.5" fill="#83b7e8" text-anchor="middle">1903</text><text x="61.5" y="51" font-size="8.5" fill="#83b7e8" text-anchor="middle">1911</text></g>
+<g id="concept-1"><circle cx="3" cy="63" r="2.3" fill="#83b7e8"/><text x="10" y="66" font-size="9" fill="#e5f2ff"><tspan x="10">Judge; wrote of </tspan><tspan x="10" dy="10.5">his psychosis</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="89" r="2.3" fill="#83b7e8"/><text x="10" y="92" font-size="9" fill="#e5f2ff"><tspan x="10">Never treated </tspan><tspan x="10" dy="10.5">by Freud</tspan></text></g>
+</g>
 <path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
-<g id="defining-contribution"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Psychodynamic case: Freud’s</text><text x="88" y="193">study of paranoia from a book</text></g>
 </g></svg>
