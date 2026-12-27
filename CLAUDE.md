@@ -25,3 +25,38 @@ This file cannot import prior ChatGPT or Claude conversations. Read tracked deci
 - **Study Guide SVGs:** [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md), [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md). These have distinct storage and editing paths; library assets do not automatically synchronize to the Study Guide.
 - **Triangles visuals:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
 - **Ma Tovu Teleprompter:** [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/). Its revisioned SVG document/block editor is a separate live system; no verified GitHub source or renderer contract was located in this repository. Do not treat Drawing Library SVG files as teleprompter source or claim automatic synchronization. For edits, inspect the live teleprompter's document/block IDs and revisioned editing interface first.
+
+## Quick reference: canonical colour, question and SVG sources
+
+Follow the exact source and editing contract before changing anything. Separate systems do not automatically synchronize or publish.
+
+### Triangle colours
+- [approved colour contract, including Teleprompter Triangle Visuals](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md)
+- [runtime palette and named concept colours](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/palettes.js)
+- [colour-role test](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_triangle_colour_roles.mjs)
+
+### Purple Book 1,100 questions
+- [canonical imported question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)
+- [data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md)
+- [supported question and answer editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md)
+- [separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md)
+
+### My Drawing Library v2
+- [AI instructions](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/docs/AGENTS.md)
+- [canonical SVG source and publishing rules](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/docs/README.md)
+- [library app implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/docs/Library%20App%20v1.js)
+- [Feedback record catalogue](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/docs/Feedback%20Catalogue%20v1.js)
+- [individual drawing SVGs](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs/Drawings)
+- [individual Feedback SVGs](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs/Feedback)
+
+### Study Guide SVGs and pedagogy
+- [Companion SVG editor](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md)
+- [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md)
+- [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md)
+- [pedagogy specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
+- [pedagogy implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/pedagogy.py)
+
+### Ma Tovu Teleprompter
+- [Live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/). Its revisioned SVG document/block editor is separate. The Triangle colour contract above also governs its Triangle Visuals; the Teleprompter source repository and full editing contract are not verified here. Inspect live block IDs and revisions, and do not infer that edits to another repository publish here.
+
+**Verification:** identify owner and branch → inspect source and IDs → use documented edit operation → run focused tests and read back → separately verify deployed rendering. Do not treat a source link as proof of semantic or visual correctness.
