@@ -1,32 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1039-d-title q1039-d-desc" data-purple-book-question="1039" data-answer-index="3" font-family="system-ui,sans-serif">
   <title id="q1039-d-title">Sexual Orientation and Mental Health</title>
-  <desc id="q1039-d-desc">A DSM book of mental disorders stands on the left. Homosexuality was removed from it in 1973. On the right, outside the book, a couple share a heart. Below, a counsellor supports the client with stigma and hopes for a family.</desc>
+  <desc id="q1039-d-desc">A DSM book of mental disorders stands on the left. Homosexuality was removed from it in 1973. On the right, outside the book, a couple share a heart. Below, a counsellor supports the client with stigma and hopes for a family. A note says that conversion therapy is a crime in Canada, whatever the age of the client.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q1039-d-art" text-anchor="middle" font-size="10">
       <g transform="translate(0 -6)">
         <g id="q1039-d-heading"><text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Sexual Orientation</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">and Mental Health</text><text x="88" y="49" font-size="10" fill="#83b7e8">Not a mental disorder</text></g>
         <g id="q1039-d-dsm-book">
-          <rect x="18" y="62" width="54" height="58" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
-          <path d="M25 62 V120" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="48.5" y="82" font-size="12" font-weight="bold" fill="#cce5ff">DSM</text>
-          <text x="48" y="96" font-size="8" fill="#cce5ff">Mental</text>
-          <text x="48" y="106" font-size="8" fill="#cce5ff">disorders</text>
+          <rect x="18" y="56" width="54" height="48" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M25 56 V104" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="48.5" y="74" font-size="12" font-weight="bold" fill="#cce5ff">DSM</text>
+          <text x="48" y="87" font-size="8" fill="#cce5ff">Mental</text>
+          <text x="48" y="97" font-size="8" fill="#cce5ff">disorders</text>
         </g>
         <g id="q1039-d-outside-the-book">
-          <text x="118" y="68" font-size="8.5" font-weight="bold" fill="#78d8b8">Removed in 1973</text>
-          <rect x="80" y="74" width="76" height="46" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
-          <g transform="translate(103 92) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
-          <g transform="translate(133 92) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
-          <path transform="translate(118 88) scale(1.1)" d="M0 5 C-8 -1 -5 -6 -2.5 -6 Q-.6 -6 0 -3.6 Q.6 -6 2.5 -6 C5 -6 8 -1 0 5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
-          <text x="118" y="116" font-size="8" fill="#c3f4e2">Homosexuality</text>
+          <text x="118" y="62" font-size="8.5" font-weight="bold" fill="#78d8b8">Removed in 1973</text>
+          <rect x="80" y="66" width="76" height="38" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <g transform="translate(103 77) scale(.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <g transform="translate(133 77) scale(.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <path transform="translate(118 76) scale(1)" d="M0 5 C-8 -1 -5 -6 -2.5 -6 Q-.6 -6 0 -3.6 Q.6 -6 2.5 -6 C5 -6 8 -1 0 5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="118" y="100" font-size="8" fill="#c3f4e2">Homosexuality</text>
         </g>
         <g id="q1039-d-counsellor-support">
-          <rect x="20" y="127" width="136" height="35" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
-          <g transform="translate(37 138) scale(1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
-          <text x="102" y="141" font-size="8.5" fill="#cce5ff">Support the client with</text>
-          <text x="102" y="153" font-size="8.5" fill="#cce5ff">stigma and family hopes</text>
+          <rect x="20" y="108" width="136" height="30" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <g transform="translate(37 118) scale(.95)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="102" y="120.5" font-size="8.5" fill="#cce5ff">Support the client with</text>
+          <text x="102" y="132" font-size="8.5" fill="#cce5ff">stigma and family hopes</text>
         </g>
+        <g id="q1039-d-crpo-note"><rect x="13" y="142.5" width="150" height="24" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1"/><text x="88" y="152.3" font-size="8.2" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Ontario (CRPO):</tspan> conversion</text><text x="88" y="162.3" font-size="8.2" fill="#cce5ff">therapy is a crime at any client age</text></g>
         <g id="q1039-d-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Affirm the client; do not</text><text x="88" y="199" font-size="10" fill="#cce5ff">try to change orientation</text></g>
       </g>
     </g>

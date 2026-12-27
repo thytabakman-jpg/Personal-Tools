@@ -1,33 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q862-d-title q862-d-desc" data-purple-book-question="862" data-answer-index="3" font-family="system-ui,sans-serif">
   <title id="q862-d-title">Prohibit Collection Agencies</title>
-  <desc id="q862-d-desc">Two collection agencies stand behind barriers. The left barrier is closed, for the idea of a total ban. The right barrier is raised, because the client was informed beforehand.</desc>
+  <desc id="q862-d-desc">Two collection agencies stand behind barriers. The left barrier is closed, for the idea of a total ban. The right barrier is raised, because the client was informed beforehand. Ontario (CRPO) note: an agency may collect, but do not sell or assign the debt.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q862-d-art" text-anchor="middle" font-size="10">
       <g transform="translate(0 -6)">
         <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Prohibit Collection</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Agencies</text><text x="88" y="49" font-size="10" fill="#83b7e8">Not banned outright</text>
         <g id="q862-d-total-ban">
-          <rect x="17" y="57" width="66" height="102" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
-          <text x="50" y="70" font-size="8.5" font-weight="bold" fill="#ffe3b0">Total ban?</text>
-          <path d="M36 87 L50 78 L64 87 V108 H36 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="91" width="16" height="10" rx="1.5" fill="none" stroke="#ffe3b0" stroke-width="1.2"/><circle cx="50" cy="96" r="2.3" fill="none" stroke="#ffe3b0" stroke-width="1.2"/>
-          <rect x="24" y="117" width="52" height="7" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
-          <path d="M33 124 L38 117 M44 124 L49 117 M55 124 L60 117 M66 124 L71 117 M28 124 V133 M72 124 V133" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="50" y="145" font-size="8" fill="#ffe3b0">No general</text>
-          <text x="50" y="155" font-size="8" fill="#ffe3b0">ban exists</text>
+          <rect x="17" y="55" width="66" height="88" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="50" y="66" font-size="8.5" font-weight="bold" fill="#ffe3b0">Total ban?</text>
+          <g transform="translate(0 -6)"><path d="M36 87 L50 78 L64 87 V108 H36 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="91" width="16" height="10" rx="1.5" fill="none" stroke="#ffe3b0" stroke-width="1.2"/><circle cx="50" cy="96" r="2.3" fill="none" stroke="#ffe3b0" stroke-width="1.2"/></g>
+          <g transform="translate(0 -10)"><rect x="24" y="117" width="52" height="7" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M33 124 L38 117 M44 124 L49 117 M55 124 L60 117 M66 124 L71 117 M28 124 V133 M72 124 V133" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="50" y="131.5" font-size="8" fill="#ffe3b0">No general</text>
+          <text x="50" y="140" font-size="8" fill="#ffe3b0">ban exists</text>
         </g>
         <g id="q862-d-conditional-use">
-          <rect x="93" y="57" width="66" height="102" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
-          <text x="126" y="70" font-size="8.5" font-weight="bold" fill="#c3f4e2">With consent</text>
-          <path d="M124 87 L138 78 L152 87 V108 H124 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><rect x="130" y="91" width="16" height="10" rx="1.5" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><circle cx="138" cy="96" r="2.3" fill="none" stroke="#c3f4e2" stroke-width="1.2"/>
-          <path d="M101 124 V133" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="rotate(-68 101 122)"><rect x="98" y="117" width="48" height="7" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M107 124 L112 117 M118 124 L123 117 M129 124 L134 117" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <path d="M138 131 V113 M134.5 117 L138 112.5 L141.5 117" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="126" y="145" font-size="8" fill="#c3f4e2">Client informed</text>
-          <text x="126" y="155" font-size="8" fill="#c3f4e2">beforehand</text>
+          <rect x="93" y="55" width="66" height="88" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="126" y="66" font-size="8.5" font-weight="bold" fill="#c3f4e2">With consent</text>
+          <g transform="translate(0 -6)"><path d="M124 87 L138 78 L152 87 V108 H124 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><rect x="130" y="91" width="16" height="10" rx="1.5" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><circle cx="138" cy="96" r="2.3" fill="none" stroke="#c3f4e2" stroke-width="1.2"/></g>
+          <g transform="translate(0 -10)"><path d="M101 124 V133" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="rotate(-68 101 122)"><rect x="98" y="117" width="42" height="7" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M107 124 L112 117 M118 124 L123 117 M129 124 L134 117" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path d="M138 131 V113 M134.5 117 L138 112.5 L141.5 117" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="126" y="131.5" font-size="8" fill="#c3f4e2">Client informed</text>
+          <text x="126" y="140" font-size="8" fill="#c3f4e2">beforehand</text>
+        </g>
+        <g id="q862-d-crpo-note">
+          <rect x="12" y="146.5" width="152" height="21" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1"/>
+          <text x="88" y="155.2" font-size="7.6" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Ontario (CRPO):</tspan> an agency may collect,</text>
+          <text x="88" y="164" font-size="7.6" fill="#cce5ff">but do not sell or assign the debt.</text>
         </g>
         <g id="q862-d-takeaway" data-component="takeaway">
-          <text x="88" y="186" font-size="10" fill="#cce5ff">The key ethical step is</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">telling the client first</text>
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Tell the client first, and</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">offer a chance to pay</text>
         </g>
       </g>
     </g>

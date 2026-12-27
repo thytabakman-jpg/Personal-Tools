@@ -90,7 +90,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Albert Ellis v1.svg",
       "source": "People",
       "title": "Albert Ellis",
-      "words": "Albert Ellis 1913–2007 REBT ABC model demandingness disputation beliefs mediate emotional and behavioural responses",
+      "words": "Albert Ellis 1913–2007 REBT ABC model Demandingness Disputation Beliefs mediate emotional and behavioural responses.",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Albert%20Ellis%20v1.svg"
@@ -1194,7 +1194,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nathan Ackerman v1.svg",
       "source": "People",
       "title": "Nathan Ackerman",
-      "words": "Nathan Ackerman 1908–1971 Psychodynamic family therapy Whole family, not only the child Inner feelings and family ties Freud: countertransference Brought psychoanalytic ideas into work with whole families thinker people",
+      "words": "Nathan Ackerman 1908–1971 Psychodynamic family therapy Whole family, not only the child Inner feelings and family ties Urged family study in 1938 Brought psychoanalytic ideas into work with whole families",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nathan%20Ackerman%20v1.svg"
@@ -2298,7 +2298,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Fritz Heider v1.svg",
       "source": "People",
       "title": "Fritz Heider",
-      "words": "Fritz Heider 1896–1988 Attribution theory Dispositional: the person Situational: the setting Later research: depression and self-blame Is the cause in the person or in the situation? thinker people",
+      "words": "Fritz Heider 1896–1988 Attribution theory Dispositional: the person Situational: the setting People look for the causes of behaviour Is the cause in the person or in the situation?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Fritz%20Heider%20v1.svg"
@@ -2814,7 +2814,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Kurt Lewin v1.svg",
       "source": "People",
       "title": "Kurt Lewin",
-      "words": "Kurt Lewin 1890–1947 Field theory Approach and avoidance Leaders: autocratic, democratic, laissez-faire Cohesiveness One goal attracts and repels: approach–avoidance conflict thinker people",
+      "words": "Kurt Lewin 1890–1947 Field theory Approach– approach: two good options Leaders: autocratic, democratic, laissez-faire Cohesiveness One goal attracts and repels: approach–avoidance conflict",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Kurt%20Lewin%20v1.svg"

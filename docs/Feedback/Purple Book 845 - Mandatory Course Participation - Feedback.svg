@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q845-a-title q845-a-desc" data-purple-book-question="845" data-answer-index="0" data-component="warning-card" font-family="system-ui,sans-serif">
   <title id="q845-a-title">Mandatory Course Participation</title>
-  <desc id="q845-a-desc">A student faces a list of what is needed to pass a course. Classes and assignments are ordinary items, but a locked item also demands that the student takes part in the educator's own study. Course credit must not force a student into research.</desc>
+  <desc id="q845-a-desc">A student faces a list of what is needed to pass a course. Classes and assignments are ordinary items, but a locked item also demands that the student takes part in the educator's own study. Course credit must not force a student into research. Joining must be a choice, and students who decline need another way to meet the requirement.</desc>
   <g id="q845-a-stop-sign-frame"><path d="M55 10 H125 L175 60 V130 L125 180 H55 L5 130 V60 Z" fill="#c91423" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M57 16 H123 L169 62 V128 L123 174 H57 L11 128 V62 Z" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width=".8"/></g>
     <g id="q845-a-card-title">
       <text x="90" y="38" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">Mandatory Course</text>
@@ -31,5 +31,5 @@
     </g>
 </g>
   </g>
-  <g id="q845-a-takeaway" data-component="takeaway"><text x="90" y="150" text-anchor="middle" font-size="8" fill="#ffffff">Do not make joining a study</text><text x="90" y="160" text-anchor="middle" font-size="8" fill="#ffffff">a course requirement</text></g>
+  <g id="q845-a-takeaway" data-component="takeaway"><text x="90" y="150" text-anchor="middle" font-size="8" fill="#ffffff">Joining must be a choice:</text><text x="90" y="160" text-anchor="middle" font-size="8" fill="#ffffff">offer an alternative task</text></g>
 </svg>

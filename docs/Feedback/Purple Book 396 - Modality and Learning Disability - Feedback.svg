@@ -14,7 +14,7 @@
           <text x="48" y="78" font-size="9" font-weight="bold" fill="#e4f1ff">Modality</text>
           <path d="M48 83 V131" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M27 84 H65 L69 89.5 L65 95 H27 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/>
-          <text x="48" y="92.6" font-size="8" fill="#e4f1ff">Solo</text>
+          <text x="48" y="92.6" font-size="7.5" fill="#e4f1ff">Individual</text>
           <path d="M69 98 H31 L27 103.5 L31 109 H69 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/>
           <text x="48" y="106.6" font-size="8" fill="#e4f1ff">Family</text>
           <path d="M27 112 H65 L69 117.5 L65 123 H27 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/>

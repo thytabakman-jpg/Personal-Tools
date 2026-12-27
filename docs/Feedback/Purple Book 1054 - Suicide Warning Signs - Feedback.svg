@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1054-d-title q1054-d-desc" data-purple-book-question="1054" data-answer-index="3" font-family="system-ui,sans-serif">
   <title id="q1054-d-title">Suicide Warning Signs</title>
-  <desc id="q1054-d-desc">Ten letter tiles spell IS PATH WARM: ideation, substance abuse, purposeless, anxiety, trapped, hopelessness, withdrawal, anger, recklessness and mood changes. The question mark tile reminds the counsellor to ask directly about suicide.</desc>
+  <desc id="q1054-d-desc">Ten letter tiles spell IS PATH WARM: ideation, substance abuse, purposelessness, anxiety, trapped, hopelessness, withdrawal, anger, recklessness and mood changes. The question mark tile reminds the counsellor to ask directly about suicide.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q1054-d-art" text-anchor="middle" font-size="10">
@@ -12,12 +12,12 @@
         <text x="31.5" y="76" font-size="7.8" text-anchor="start" fill="#cce5ff">abuse</text>
       </g>
       <g id="q1054-d-path">
-        <rect x="16" y="84.0" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="93.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">P</text><text x="31.5" y="93.5" font-size="7.8" text-anchor="start" fill="#cce5ff">Purposeless</text>
+        <rect x="16" y="84.0" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="93.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">P</text><text x="31.5" y="93.5" font-size="7.6" text-anchor="start" fill="#cce5ff">Purposelessness</text>
         <rect x="16" y="99.4" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="109.2" font-size="9.5" font-weight="bold" fill="#ffe3b0">A</text><text x="31.5" y="108.9" font-size="7.8" text-anchor="start" fill="#cce5ff">Anxiety</text>
         <rect x="16" y="114.8" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="124.6" font-size="9.5" font-weight="bold" fill="#ffe3b0">T</text><text x="31.5" y="124.3" font-size="7.8" text-anchor="start" fill="#cce5ff">Trapped</text>
         <rect x="16" y="130.2" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="140.0" font-size="9.5" font-weight="bold" fill="#ffe3b0">H</text><text x="31.5" y="139.7" font-size="7.8" text-anchor="start" fill="#cce5ff">Hopelessness</text>
       </g>
-      <g id="q1054-d-warm">
+      <g id="q1054-d-warm" transform="translate(4 0)">
         <rect x="91.5" y="45.0" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="54.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">W</text><text x="107.0" y="54.5" font-size="7.8" text-anchor="start" fill="#cce5ff">Withdrawal</text>
         <rect x="91.5" y="60.4" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="70.2" font-size="9.5" font-weight="bold" fill="#ffe3b0">A</text><text x="107.0" y="69.9" font-size="7.8" text-anchor="start" fill="#cce5ff">Anger</text>
         <rect x="91.5" y="75.8" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="85.6" font-size="9.5" font-weight="bold" fill="#ffe3b0">R</text><text x="107.0" y="85.3" font-size="7.8" text-anchor="start" fill="#cce5ff">Recklessness</text>

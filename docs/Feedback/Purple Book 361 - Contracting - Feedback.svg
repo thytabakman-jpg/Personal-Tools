@@ -10,10 +10,10 @@
         <text x="88" y="42" fill="#83b7e8">Collaborative agreement</text>
         <circle cx="53" cy="70" r="7" fill="#365a7d" stroke="#83b7e8" stroke-width="1.2"/>
         <path d="M39 91 Q40 79 53 79 Q66 79 67 91" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
-        <circle cx="123" cy="70" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
-        <path d="M109 91 Q110 79 123 79 Q136 79 137 91" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+        <circle cx="123" cy="70" r="7" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <path d="M109 91 Q110 79 123 79 Q136 79 137 91" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
         <text x="53" y="105" text-anchor="middle" font-size="8.5" fill="#cce5ff">Therapist</text>
-        <text x="123" y="105" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Client</text>
+        <text x="123" y="105" text-anchor="middle" font-size="8.5" fill="#dfc3f5">Client</text>
         <path d="M53 109 V116 H88 V122 M123 109 V116 H88" fill="none" stroke="#78d8b8" stroke-width="1.4"/>
         <path d="M84 117 L88 123 L92 117" fill="none" stroke="#78d8b8" stroke-width="1.4"/>
         <rect x="34" y="126" width="108" height="35" rx="7" fill="#24443f" stroke="#78d8b8"/>
