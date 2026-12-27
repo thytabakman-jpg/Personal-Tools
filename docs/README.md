@@ -20,7 +20,9 @@ When GitHub Pages is configured to publish the `main` branch's `/docs` folder, o
 
 https://thytabakman-jpg.github.io/Personal-Tools/
 
-## Reusable All Answers components
+## Legacy standalone All Answers components (not live references)
+
+These are **copied internal SVG groups**, not live source slots. Copying a `<g>` creates an independent snapshot: later changes to the original do not propagate. The live-slot mechanism below is the preferred technical candidate for future reusable compositions; its cross-application limitations remain open in Job 2.
 
 Each of the six All Answers SVGs contains stable, non-transforming `<g>` wrappers around its major visual components. Search the relevant SVG file for a component ID such as `aa-q4-sem-example` to find the exact source block. The wrapper keeps the original elements in their existing order and coordinate system, so these IDs organize the source without changing the artwork.
 
@@ -44,7 +46,7 @@ The generated 3,920 Option A-D placeholders use only the established Feedback ca
 
 ## Reusable All Answers composition (design target)
 
-The reuse method now exists: live source slots, filled by the library page when it loads. Test results and limits are in [Job 2](../CLAUDE%20Job%202.md), section 2A. The six existing All Answers SVGs do not use it yet.
+The reuse method now exists: live source slots, filled by the library page when it loads. Technical details, test results and limitations are in [Job 2 extended context](../CLAUDE%20Job%202%20Extended%20Context.md#2a-verify-reusable-svg-embedding), section 2A. [Job 2](../CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
 
