@@ -13,7 +13,7 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 - Organized, byte-identical artwork mirrors: `docs/Artwork/` (6,290 SVGs).
 - Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
 - Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
-- Edit canonical files, then run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write` before committing. CI checks parity.
+- Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate Sync Library and Sync Artwork scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
 
 ## Folder layout and future categories
 - `docs/Artwork/People/`
@@ -33,7 +33,7 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 4. Migrate in a dedicated branch; preserve existing content hashes and use an explicit compatibility strategy for externally consumed URLs.
 5. Verify every catalogue record, all composed live slots, and every referenced SVG; run `docs/Check Library v1.py`, JavaScript syntax tests, browser checks and regression tests.
 6. Compare the existing and candidate library rendering, tab counts, question mappings, and People/Feedback/All Answers views. Confirm no accepted card disappeared.
-7. Inspect workflow triggers before merge. No GitHub-hosted runner minutes without explicit task-specific permission.
+7. Inspect workflow triggers and `runs-on` before merge. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
