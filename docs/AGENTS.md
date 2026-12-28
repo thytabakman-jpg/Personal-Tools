@@ -47,3 +47,17 @@ If the browser still shows deleted titles or blank previews, compare the **serve
 ## Feedback visibility
 
 The application intentionally excludes `LIBRARY_BLANK_FEEDBACK` from the visible card list. The generated Option A-D SVG frames remain unfinished scaffolds in source and are not evidence of completed artwork. Do not restore the blank catalogue to the displayed ITEMS merely to increase coverage counts; consult the root CLAUDE.md for the established stop-sign, paired-concept and combined-option rules.
+
+
+## Drawing Library asset replacement and cache regression (2026-12-28)
+
+The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
+
+1. `docs/index.html` loads `Library Catalogue v1.js` and `Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
+2. When replacing an existing SVG without renaming it, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a NEW stable version query (for example `Drawings/example.svg?v=revision-2`). Replacing file bytes alone can leave a cached old preview.
+3. When adding or changing catalogue entries, verify unique numeric IDs, correct category and question, source URL, search/status behaviour and the normal Combined People view. Avoid overriding user filters or localStorage deletion state to force a card visible.
+4. Bump the static catalogue script version when catalogue contents change, and the app script version when app code changes. Keep both tags valid and loadable; validate JavaScript syntax and referenced SVG paths.
+5. Confirm the actual GitHub Pages build for the merged `main` commit completes successfully, then compare the published page, scripts and SVG against the commit and check the normal UI. A successful merge alone is not publication. Ask for task-specific permission before triggering GitHub-hosted Actions minutes.
+6. When the live view disagrees with GitHub, inspect HTML, catalogue, app script, SVG URL and browser cache separately before changing artwork, removing entries or adding special-case rendering logic. Retain unrelated working code and documentation.
+
+This is a preventive regression procedure, not proof that every future cache or deployment problem is impossible.

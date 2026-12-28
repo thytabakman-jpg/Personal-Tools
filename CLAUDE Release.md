@@ -58,9 +58,9 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 **GitHub owns everything possible before deployment:** source integration, testing, packaging, release manifest, dependencies, release notes, candidate SHA, destination, rollback instructions and the `READY TO DEPLOY` or `READY TO DEPLOY EARLY` status. A ready release must be self-contained and point to the exact immutable source commit and documented ChatGPT Sites deployment route. Never require Dot to investigate unfinished GitHub implementation work.
 
-**Dot owns only ChatGPT-side actions:** read the prepared GitHub handoff, inspect the current existing ChatGPT Site, reconcile any live-only overrides that cannot be handled in GitHub, use the native ChatGPT Sites publishing action with applicable exact approval, then inspect the live result and report the deployed release identity, source SHA and any blocker. Do not build or repair production code in Dot. Do not create a replacement site.
+**For the Study Guide's ChatGPT Sites releases, Dot owns only ChatGPT-side actions:** read the prepared GitHub handoff, inspect the current existing ChatGPT Site, reconcile any live-only overrides that cannot be handled in GitHub, use the native ChatGPT Sites publishing action with applicable exact approval, then inspect the live result and report the deployed release identity, source SHA and any blocker. Do not build or repair production code in Dot. Do not create a replacement site.
 
-**One-line owner command:** “Dot, deploy the latest GitHub release marked READY TO DEPLOY to my existing ChatGPT site. Follow its exact manifest, preserve live edits, verify the result, and report the deployed commit. No GitHub-hosted runner minutes.”
+**Study Guide only — one-line owner command:** “Dot, deploy the latest GitHub release marked READY TO DEPLOY to my existing ChatGPT site. Follow its exact manifest, preserve live edits, verify the result, and report the deployed commit. No GitHub-hosted runner minutes.”
 
 **Early release:** The same command applies to `READY TO DEPLOY EARLY` when explicitly requested. Dot deploys only the designated qualified subset, not all open branches.
 
@@ -69,11 +69,11 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 ## Owner shorthand and release packet (2026-12-28)
 
-**Owner command: “Dot, deploy the shared release process.”** This is an instruction to find the latest **unambiguous READY TO DEPLOY** GitHub release packet for the existing target, not blanket authorisation to skip an exact release approval required by ChatGPT Sites. If no packet exists, multiple incompatible packets exist, or a live conflict appears, report the precise blocker.
+**Study Guide ChatGPT Sites owner command: “Dot, deploy the shared release process.”** This is an instruction to find the latest **unambiguous READY TO DEPLOY** GitHub release packet for the existing target, not blanket authorisation to skip an exact release approval required by ChatGPT Sites. If no packet exists, multiple incompatible packets exist, or a live conflict appears, report the precise blocker.
 
 **GitHub-only preparation, retained in full:** finish source work and integration, tests and visual qualification, dependency mapping, candidate build, exact immutable source SHA, affected components, destination/site identity, release scope, known live overrides, preview/rollback information and status. The packet distinguishes regular and **READY TO DEPLOY EARLY** releases and records which upstream tasks are still open. GitHub never treats a merge as proof of live publication.
 
-**Dot-only steps:** retrieve the packet and exact source, inspect existing live site and reconcile ChatGPT-only overrides, use native Sites publication route and any required approval, then inspect live release and report release ID, source SHA, checks, and limitations. Dot does not repair upstream code, run GitHub Actions, create a new site or guess a predecessor commit.
+**Study Guide ChatGPT Sites Dot-only steps:** retrieve the packet and exact source, inspect existing live site and reconcile ChatGPT-only overrides, use native Sites publication route and any required approval, then inspect live release and report release ID, source SHA, checks, and limitations. Dot does not repair upstream code, run GitHub Actions, create a new site or guess a predecessor commit.
 
 **Non-loss rule:** Moving publication into the shared release process changes ownership only. No source-card QA, composition design, variation selection, responsive layout, full Triangle transition matrix, performance optimisation, library preview/inspector, dinosaur anatomy or acceptance test is cancelled. Maintain the detailed upstream checklists as the implementation contracts.
 
@@ -83,3 +83,17 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 Job 5 supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified shared runtime interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C and Job 6 can progress independently, subject to their own tests. Job 5 does not depend on completion of Job 2 compositions. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs Job 3's runtime integration contract; coordinate this without a circular completion gate.
 
 the shared release process records exact compatible Job 3 integration and Job 5 runtime source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including Job 2 compositions and Job 6 dinosaur work) may release early without waiting for all of Job 3 or Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.
+
+
+## Drawing Library asset replacement and cache regression (2026-12-28)
+
+The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
+
+1. `docs/index.html` loads `Library Catalogue v1.js` and `Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
+2. When replacing an existing SVG without renaming it, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a NEW stable version query (for example `Drawings/example.svg?v=revision-2`). Replacing file bytes alone can leave a cached old preview.
+3. When adding or changing catalogue entries, verify unique numeric IDs, correct category and question, source URL, search/status behaviour and the normal Combined People view. Avoid overriding user filters or localStorage deletion state to force a card visible.
+4. Bump the static catalogue script version when catalogue contents change, and the app script version when app code changes. Keep both tags valid and loadable; validate JavaScript syntax and referenced SVG paths.
+5. Confirm the actual GitHub Pages build for the merged `main` commit completes successfully, then compare the published page, scripts and SVG against the commit and check the normal UI. A successful merge alone is not publication. Ask for task-specific permission before triggering GitHub-hosted Actions minutes.
+6. When the live view disagrees with GitHub, inspect HTML, catalogue, app script, SVG URL and browser cache separately before changing artwork, removing entries or adding special-case rendering logic. Retain unrelated working code and documentation.
+
+This is a preventive regression procedure, not proof that every future cache or deployment problem is impossible.
