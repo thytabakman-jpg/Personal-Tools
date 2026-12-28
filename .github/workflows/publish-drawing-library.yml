@@ -1,11 +1,12 @@
 name: Publish Drawing Library (controlled)
-# One-time activation on changes to this workflow only; routine artwork commits do not deploy.
+# Publish site changes on main using only the owner's self-hosted runner.
 # Before first use: Settings > Pages > Build and deployment > Source: GitHub Actions.
 # Use the owner's verified self-hosted runner. Never change runs-on to ubuntu-latest.
 on:
   push:
     branches: [main]
     paths:
+      - 'docs/**'
       - '.github/workflows/publish-drawing-library.yml'
   workflow_dispatch:
 permissions:
@@ -41,19 +42,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify live Question 2 files
+      - name: Verify live published files
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import pathlib, time, urllib.request, hashlib
           base='https://thytabakman-jpg.github.io/Personal-Tools/'
-          paths=['index.html','Catalogues/Library Catalogue v1.js','Drawings/combined-people-q2-v3.svg']
+          import subprocess, urllib.parse
+          # Verify every changed published file, not just a hardcoded Question 2 example.
+          changed=subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines()
+          paths=['index.html','Catalogues/Library Catalogue v1.js']
+          paths += [p[5:] for p in changed if p.startswith('docs/') and (pathlib.Path(p).is_file())]
+          paths=sorted(set(paths))
           for attempt in range(20):
               errors=[]
               for path in paths:
                   try:
-                      with urllib.request.urlopen(base+path+'?release_check='+str(attempt),timeout=20) as resp:
+                      with urllib.request.urlopen(base+urllib.parse.quote(path,safe='/')+'?release_check='+str(attempt),timeout=20) as resp:
                           live=resp.read()
                       local=(pathlib.Path('docs')/path).read_bytes()
                       if hashlib.sha256(live).digest()!=hashlib.sha256(local).digest():
@@ -61,7 +67,7 @@ jobs:
                   except Exception as exc:
                       errors.append(path+': '+str(exc))
               if not errors:
-                  print('LIVE VERIFIED: index, catalogue, Question 2 SVG')
+                  print('LIVE VERIFIED: '+str(len(paths))+' published files')
                   break
               if attempt==19:
                   raise SystemExit('LIVE UNVERIFIED: '+repr(errors))
