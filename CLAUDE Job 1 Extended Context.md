@@ -4,11 +4,11 @@
 
 ## Operating scope and distinct kinds of work
 
-The [Job 1 assignment](CLAUDE%20Job%201.md#assignment-three-deliverable-families-then-two-system-gates) defines **three card deliverables**: [1A Theory & Concepts](#1a3-theory--concepts-card-review), [1B People](#1a1-people-card-review) and [1C Feedback](#1a2-feedback-card-review), in that order. Each includes individual Pedagogy review and repairs. **1D cross-family Pedagogy** is a later system-wide improvement gate, not a fourth card type. **1E GitHub/Study Guide alignment** is a final verification and integration gate, not a fifth card type. [Master card standards](docs/Card%20Standards%20v1.md) define the three families. The legacy review-section anchors below remain for link compatibility; their numbers do not determine the current execution order.
+The [Job 1 checklist](CLAUDE%20Job%201.md#phase-1-produce-and-verify-the-three-card-families) is the authoritative **17-checkbox execution tracker** (1A: seven, 1B: five, 1C: five). Check a box only after its own evidence-backed acceptance condition is met; retain checked boxes as the completion record. The [Job 1 assignment](CLAUDE%20Job%201.md#assignment-three-deliverable-families-then-two-system-gates) defines **three card deliverables**: [1A Theory & Concepts](#1a3-theory--concepts-card-review), [1B People](#1a1-people-card-review) and [1C Feedback](#1a2-feedback-card-review), in that order. Each includes individual Pedagogy review and repairs. **1D cross-family Pedagogy** is a later system-wide improvement gate, not a fourth card type. **1E GitHub/Study Guide alignment** is a final verification and integration gate, not a fifth card type. [Master card standards](docs/Card%20Standards%20v1.md) define the three families. The legacy review-section anchors below remain for link compatibility; their numbers do not determine the current execution order.
 
 Composition procedures are preserved as technical reference material owned by [Job 2](CLAUDE%20Job%202.md), not part of Job 1's card-production queue.
 
-### 1A: Individual card procedures and source references
+### Individual card procedures and source references
 
 Use the family-specific QA procedures, label checks, pedagogy tools, evidence ledger and source references below.
 
