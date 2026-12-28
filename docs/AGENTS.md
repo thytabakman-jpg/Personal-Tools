@@ -5,6 +5,19 @@
 
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
+
+## Wrong-entry recovery: find the right level before editing
+
+**Use this route even when the session starts inside a deep folder, a mirrored file, a historical job document, or a live website.** Do not assume the current directory, open tab or first search result is the editing authority.
+
+1. **Identify the target:** Ask internally whether the assignment concerns individual People / Feedback / Theory cards (Job 1), Combined People / All Answers compositions (Job 2), Study Guide selection and propagation (Job 3), Triangle runtime (Job 4), interactive library controls (Job 5), another active Job 6 assignment, or publication (shared release). A specific owner assignment takes priority over running the whole sequence.
+2. **Locate the repository:** Drawing Library lives in `thytabakman-jpg/Personal-Tools`, with public site at `https://thytabakman-jpg.github.io/Personal-Tools/`. Study Guide native integration lives in `thytabakman-jpg/ICC-System` under its separately documented authoritative branch. Never treat the public site, another repository or a generated mirror as an editing source.
+3. **Climb to the authority:** From any `docs/**` path, read [docs/AGENTS.md](AGENTS.md), then [root CLAUDE.md](../CLAUDE.md), then the **current assigned job plan** and only the necessary linked standards. From an `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` or `Workshops/` mirror, locate the canonical source using [Organized Folders v1.md](Organized%20Folders%20v1.md) before editing.
+4. **Verify identity before edits:** Record the repository, branch, task ID, canonical path, catalogue ID or original question/variation, source revision and intended consumer. Search for competing versions and existing accepted work; do not overwrite an accepted item merely because another version is newer.
+5. **Recover and prove:** Make the in-scope canonical change, run `python3 "docs/Prepare Library v1.py" --write` and `--check` from the repository root when relevant, inspect the diff, then verify actual rendered behaviour and destination publication separately. If a test fails, repair and retry using permitted local/self-hosted compute; do not consume GitHub-hosted Actions minutes without explicit task-specific permission.
+
+**Fast diagnostic:** If the AI cannot state **which repository, which current job, which canonical file, which version, and which verification surface** it is using, it has not navigated far enough to edit safely. Read [the owner-approved execution decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) before resolving conflicting instructions.
+
 These instructions apply to the Drawing Library in this directory. Follow the user's current request and inspect the actual files before making changes.
 
 **Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; Use the verified self-hosted Actions runner on the owner's computer. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
