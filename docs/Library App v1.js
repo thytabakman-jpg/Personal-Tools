@@ -1065,7 +1065,13 @@ function render(){
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
 const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
-sidebarToggle.onclick=()=>{sidebar.hidden=!sidebar.hidden;sidebarToggle.setAttribute('aria-expanded',String(!sidebar.hidden));sidebarToggle.textContent=sidebar.hidden?'▶ Show sidebar':'◀ Hide sidebar'};
+function setSidebarOpen(open){sidebar.hidden=!open;sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
+sidebarToggle.onclick=()=>setSidebarOpen(sidebar.hidden);
+// A mostly horizontal left swipe closes the mobile sidebar; vertical swipes scroll it.
+let sidebarTouch=null;
+sidebar.addEventListener('touchstart',event=>{if(!window.matchMedia('(max-width: 700px)').matches||event.touches.length!==1||event.target.closest('input, textarea, select')){sidebarTouch=null;return}const touch=event.touches[0];sidebarTouch={x:touch.clientX,y:touch.clientY,id:touch.identifier}},{passive:true});
+sidebar.addEventListener('touchend',event=>{if(!sidebarTouch)return;const touch=[...event.changedTouches].find(point=>point.identifier===sidebarTouch.id);if(touch){const dx=touch.clientX-sidebarTouch.x,dy=touch.clientY-sidebarTouch.y;if(dx<=-60&&Math.abs(dx)>Math.abs(dy)*1.4)setSidebarOpen(false)}sidebarTouch=null},{passive:true});
+sidebar.addEventListener('touchcancel',()=>{sidebarTouch=null},{passive:true});
 function connectChoices(id,select){const buttons=[...document.getElementById(id).querySelectorAll('button')];function sync(){buttons.forEach(button=>{const selected=button.dataset.value===select.value;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}buttons.forEach(button=>button.onclick=()=>{select.value=button.dataset.value;select.dispatchEvent(new Event('change'));sync()});sync();return sync}
 const syncStatus=connectChoices('statusChoices',st);connectChoices('backgroundChoices',bk);
 const jumpSearch=document.getElementById('jumpSearch'),jumpResults=document.getElementById('jumpResults');
