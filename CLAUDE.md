@@ -21,9 +21,9 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 5. Do not invent facts, dates, answers, decisions or test results. Report what you checked and what you did not.
 6. Preserve completed artwork, editable SVG structure, colours and catalogue references unless the task changes them.
 
-## Retired workstream
+## Active workstreams
 
-**Job 3: RETIRED.** Its educational composition design, quality, labels, pedagogy and alignment responsibilities are now Job 1B. Technical variation routing and adaptive width remain Job 2A/2B. No separate Job 3 files or active assignments. Relevant historical design research is preserved inside Job 1 extended context.
+Jobs 1–6 are active, with current ownership defined by the navigation below. Historical assignments in extended context are reference material, not current instructions. Job 2 owns educational compositions; Job 3 owns Study Guide integration and accepted-card updates; Job 6 owns dinosaur visuals. Publication is governed by the separate [shared release process](CLAUDE%20Release.md).
 
 ## Where to look
 
@@ -36,8 +36,8 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 | People cards | [Job 1](CLAUDE%20Job%201.md): `1A.1 People`; detailed current QA requirements in its linked extended context; historical queues are non-operative. Template: `docs/Drawings/People - Thinker Template v1.svg` |
 | Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1A.2 Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
 | Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1A.3 Theory & Concepts` |
-| Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (active 2A–2C); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
-| All Answers, Combined People, question/variation compositions | [Job 1](CLAUDE%20Job%201.md): `1B.1–1B.5`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
+| Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 3](CLAUDE%20Job%203.md) (active 3A–3C), with Job 5 for interactive library runtime; [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
+| All Answers, Combined People, question/variation compositions | [Job 2](CLAUDE%20Job%202.md): `2A.1–2A.5`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
 | Interactive Triangle catalogue, inspector, dinosaur SVGs and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
@@ -94,8 +94,7 @@ Keep this file under about 8 KB, because every session pays for it. Put job-spec
 
 ## Deployment owner
 
-[CLAUDE Job 6.md](CLAUDE%20Job%206.md) owns release publication and live verification for Jobs 1, 2, 4 and 5 where applicable; existing authorised direct content and card rollout routes remain available. Those jobs close on tested, documented implementation integrated into the documented authoritative source branch; publication is a separate Job 6 gate. Job 6 supports qualified early releases without waiting for every upstream job. No GitHub-hosted runner minutes or live publication without applicable task-specific permission.
-
+[Shared release and deployment](CLAUDE%20Release.md) owns release preparation, publication and live verification for Jobs 1–6. Implementations close on verified source integration; publication is a separate release gate, with a qualified early-release option. Never consume GitHub-hosted runner minutes without explicit task-specific permission.
 
 ## Current six-job navigation (authoritative)
 
