@@ -1,5 +1,8 @@
 # Job 2: Study compositions
 
+**Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
+
+
 ## Start here
 
 **Learning outcome:** A learner can identify the relevant people or answer concepts, explain their supported relationships, and distinguish the correct idea from plausible alternatives using the composition rather than merely recognising familiar artwork.
