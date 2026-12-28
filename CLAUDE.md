@@ -10,9 +10,16 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 ## What this repository is
 
-- **My Drawing Library** (`docs/`): SVG teaching cards for the NCE exam, tied to the 1,100 Purple Book questions. This is the usual work area. [Live site](https://thytabakman-jpg.github.io/Personal-Tools/), published from `main`, folder `/docs`.
-- **Python tool system** (`Tools/`, `Core/`, `ICC/`, `Tests/`, `Maintenance/`, `Documentation/`): a separate system that the owner runs with ChatGPT and GitHub Actions. Leave it alone unless the task names it.
-- **Not here:** the Study Guide and Triangles app is in the private `ICC-System` repository, branch `study-guide-source-recovery`. The Ma Tovu Teleprompter is a separate live system. Do not assume automatic synchronization between them; Job 3 defines accepted-card integration; Job 5 defines interactive renderer reuse.
+**Personal-Tools is a multi-purpose public repository, not just a card library or a six-job project.** Its permanent systems and the six current jobs are different things. Use the actual repository tree and the linked documentation to locate a system; do not assume the job number describes a folder or that everything in the repository belongs to the jobs.
+
+- **Drawing Library and public website:** `docs/index.html` and `docs/` provide My Drawing Library, teaching SVGs, catalogues, mappings, browser interactions and an exposure workshop. [Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) uses the existing GitHub Pages site. [Drawing Library guide](docs/README.md) and [folder migration guide](docs/Drawing%20Library%20Structure%20v1.md) explain current ownership.
+- **Canonical artwork versus organised mirrors:** `docs/Drawings/` and `docs/Feedback/` remain the canonical editable SVG paths. `docs/Artwork/` is an organised, byte-identical mirror, not a second source of truth; `docs/Artwork Index/` is a navigation index. Do not edit mirrors independently. Follow the documented artwork synchronisation and parity checks after canonical changes.
+- **Application and supporting-file organisation:** The page loads files from `docs/App/` and `docs/Catalogues/`, while root-level `docs/Library App v1.js`, styles and catalogues remain canonical editing sources during the compatibility migration. `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` organise corresponding supporting material. Run the documented `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` commands after applicable edits. Root-level scripts remain the executable entry points; organised script copies are not standalone replacements. Do not delete legacy paths until the dependency and external-consumer gates pass.
+- **Independent Python tool system:** `Tools/`, `Core/`, `ICC/`, `Tests/`, `Benchmarks/`, `Maintenance/`, `Documentation/` and root batch scripts implement reusable Python tools, execution, evidence, testing and maintenance. This is distinct from the Drawing Library website. [Repository README](README.md), [GitHub integration](README%20GitHub%20Integration.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) describe its contracts. A Drawing Library assignment does not authorise unrelated Python-tool changes.
+- **Claude operating documents:** `CLAUDE.md` is the short startup orientation. `CLAUDE Extended Context.md` maps deeper shared references. `CLAUDE Job 1.md` through `CLAUDE Job 6.md` and their extended contexts hold work and completion records. [CLAUDE Release.md](CLAUDE%20Release.md) handles release handoffs. `.claude/skills/` contains task-specific skills. Job plans are not the repository's folder hierarchy.
+- **Related but separate private system:** The Study Guide and production Triangle experience belong to private [ICC-System](https://github.com/thytabakman-jpg/ICC-System), with project instructions under `Projects/Study Guide/`; verify its current authoritative branch before modifying it. Job 3 integrates approved Drawing Library assets into the Study Guide; Job 4 works on production Triangle behaviour; Job 5 makes interactive objects available in the Drawing Library. These systems do not automatically synchronise. The Ma Tovu Teleprompter is also separate.
+
+**How these pieces fit:** Job 1 improves individual canonical educational cards; Job 2 composes those assets into educational visuals; Job 3 handles their approved Study Guide integration. Job 4 improves the Triangle experience; Job 5 exposes reusable interactive objects in the library; Job 6 develops dinosaur anatomy visuals. These are workstreams across systems, not six isolated repositories. The shared release process publishes to the appropriate *existing* destination and verifies it independently. Read [Drawing Library structure](docs/Drawing%20Library%20Structure%20v1.md) before moving paths: the reorganised folders are partly compatibility mirrors, and some proposed migrations remain unfinished.
 
 ## Hard rules
 
@@ -43,7 +50,7 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
 | Interactive Triangle catalogue, inspector, dinosaur SVGs and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
-| Site behaviour, tabs, filters | `docs/Library App v1.js`, by function name |
+| Site behaviour, tabs, filters | `docs/Library App v1.js` (canonical editing source), by function name; runtime mirror `docs/App/Library App v1.js` |
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
 | What a linked file or another repository is for | Context: search for its name |
 
@@ -51,7 +58,7 @@ Open the current job's short plan first, then the relevant extended-context sect
 
 ## Find things without loading large files
 
-Never read these whole: the three catalogues in `docs/` (76 to 200 KB), `docs/Library App v1.js`, `docs/Exposure Therapy Workshop v1.2.html` (1.1 MB), `README.md`, `Documentation/README.md`, `Documentation/Knowledge Web.md`, or anything in `Documentation/Tool Specifications/`. Search first, then read a line range. Do not list `docs/Feedback/` without a filter: it has more than 4,400 files.
+Never read these whole: the three catalogues in `docs/` (76 to 200 KB), `docs/Library App v1.js`, `docs/Exposure Therapy Workshop v1.2.html` (canonical; organised mirror in `docs/Workshops/`), `README.md`, `Documentation/README.md`, `Documentation/Knowledge Web.md`, or anything in `Documentation/Tool Specifications/`. Search first, then read a line range. Do not list `docs/Feedback/` without a filter: it has more than 4,400 files.
 
 ```bash
 # Files for a Purple Book question (keep the space after the number)
@@ -84,7 +91,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 ## Check and finish
 
-- After a change in `docs/`: run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
+- After a canonical change in `docs/`: synchronise applicable organised mirrors using the documented sync scripts, then run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
 - Python tools: use Python 3.12, as the workflows do, and run only the related tests in `Tests/`.
 - **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work, run the checks, commit to `main`, then reply with a short list of what was done.
 - Other work: use a branch and inspect the diff. The owner's approval to run the documented job sequence authorises its in-scope edits, refactors, commits, integrations and merges to the documented authoritative target without repeated confirmation. Check workflow triggers and costs before any push. Do not consume GitHub-hosted runner minutes without explicit task-specific permission. Seek a decision only for materially new scope, a protected action, or an unresolved safety blocker. Do not stop at a PR when merge is part of the job.
