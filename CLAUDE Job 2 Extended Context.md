@@ -90,7 +90,7 @@ The owner chose the live link. A Study Guide drawing with `data-library-source="
 
 **After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
 
-**Old drawings that remain (2H):** 476 `Knowledge` and 476 `Decisive Wording` drawings for the 120 questions (the count does not include question 666), and 48 older `Feedback` and `All Answers` drawings, are still in the Study Guide source. Other tabs can use them. Do not delete them without a check of each use and approval from the owner.
+**Old drawings that remain (2H):** 1,008 drawings (about 2 MB) in `companion_development.diagrams` in `learning.json`: 480 `Knowledge` and 480 `Decisive Wording` (120 questions), and 24 `Feedback` and 24 `All Answers` (the six openers). Test on 2026-12-28, on `34fa0eb`: every Companion tab of the 120 original questions and one variation of each looked the same without them. A control test showed that the test can detect a drawing in use. The 10 `Etymology` drawings are not in the list. Keep the stored copies in `feedback-rich-answers.json`: they are the offline fallback. Do not delete without approval from the owner.
 
 ### Card addresses, renames and replacement (2B; done 2026-12-27)
 - **The path of a card is its permanent address.** No separate ID or registry is needed. The catalogue holds the card, and Git holds its history.
