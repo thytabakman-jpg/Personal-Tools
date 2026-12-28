@@ -58,7 +58,7 @@ The owner chose the **live link** on 2026-12-27. It is built. Details and the da
 
 The sequence below describes how the completed Job 2 work was planned. Treat pilots, expansion and documentation refresh as historical steps, not outstanding assignments. Apply the safeguards to new work when relevant.
 - **2A DONE for Library reusable source slots.** Do not redo the known reference-slot demo. Carry published parity, Study Guide renderer compatibility and exported-snapshot limitations into 2D–2G.
-- Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
+- Job 1 approves assets; Job 1B approves teaching compositions. Both may develop in parallel.
 - In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
 - In 2H, separate historical copied `<g>` components and obsolete All Answers documentation from live-slot composition; preserve useful existing standalone artwork until verified replacement, and update README guidance without implying conversion is already complete.
 - Pilot 2E–2G on a small representative approved set, including Feedback, All Answers/Companion and a combined People composition. Determine whether live references or deterministic materialised snapshots are supported at each destination. Do not promise automatic sync unless demonstrated.
@@ -78,7 +78,7 @@ The owner moved technical variation selection (formerly Job 3D) and adaptive Lea
 | **2K Variation-aware composition selection** | Map original question and variation identity to the correct approved reusable composition/source slots, independent of shuffled answer letters; verify rendering, fallback and revision consistency | **OPEN — new scope** |
 | **2L Adaptive Learning Companion layout** | Allow wide compositions to use more horizontal room and ordinary tabs to return to a practical width, preserving question readability, responsive behaviour and tab switching | **OPEN — new scope** |
 
-**Boundary:** Job 3 owns educational content, composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
+**Boundary:** Job 1B owns educational composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
 
 
 ## Transferred Triangle Plan ownership
