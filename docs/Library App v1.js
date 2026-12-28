@@ -1036,7 +1036,7 @@ for(const item of ITEMS){
   jump.add(new Option(`${item.title} ${displayName(item)}`,item.file));
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
-for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};fl.append(b)}
+for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
@@ -1056,13 +1056,20 @@ function render(){
     for(const [button,key] of [[item.ok,'ok'],[item.fix,'fix'],[item.del,'del']]){button.classList.toggle('active',p===key);if(key==='del')button.textContent=p==='del'?'Restore':'Delete'}
     if(matches(item,active)&&p!=='del'){total++;if(p==='ok')good++}
   }
-  for(const b of fl.children){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
+  for(const b of document.querySelectorAll('.sidebar-nav .filter-btn')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
   const hint=active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
+const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
+sidebarToggle.onclick=()=>{sidebar.hidden=!sidebar.hidden;sidebarToggle.setAttribute('aria-expanded',String(!sidebar.hidden));sidebarToggle.textContent=sidebar.hidden?'▶ Show sidebar':'◀ Hide sidebar'};
+function connectChoices(id,select){const buttons=[...document.getElementById(id).querySelectorAll('button')];function sync(){buttons.forEach(button=>{const selected=button.dataset.value===select.value;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}buttons.forEach(button=>button.onclick=()=>{select.value=button.dataset.value;select.dispatchEvent(new Event('change'));sync()});sync();return sync}
+const syncStatus=connectChoices('statusChoices',st);connectChoices('backgroundChoices',bk);
+const jumpSearch=document.getElementById('jumpSearch'),jumpResults=document.getElementById('jumpResults');
+function renderJumpResults(){jumpResults.replaceChildren();const text=jumpSearch.value.trim().toLowerCase();if(!text){jumpResults.textContent='Type a name to find a drawing.';return}const matches=ITEMS.filter(item=>(item.title+' '+item.file+' '+displayName(item)).toLowerCase().includes(text));for(const item of matches.slice(0,50)){const button=el('button','jump-result',item.title+' · '+displayName(item));button.type='button';button.onclick=()=>{jump.value=item.file;jump.dispatchEvent(new Event('change'));syncStatus()};jumpResults.append(button)}if(!matches.length)jumpResults.textContent='No drawings found.';else if(matches.length>50){const hint=el('p','view-help','Showing first 50 matches. Add more words to narrow the list.');jumpResults.append(hint)}}
+jumpSearch.addEventListener('input',renderJumpResults);renderJumpResults();
 q.oninput=st.onchange=render;
 jump.onchange=()=>{if(!jump.value)return;const item=ITEMS.find(i=>i.file===jump.value);if(!item)return;const n=questionNumber(item);if(n)active='q'+n;else if(item.bookQuestion)active='feedback';q.value='';st.value='';render();item.card.scrollIntoView({block:'center',behavior:'smooth'});jump.value=''};
 document.getElementById('v').onclick=()=>{listView=!listView;g.classList.toggle('list',listView)};
