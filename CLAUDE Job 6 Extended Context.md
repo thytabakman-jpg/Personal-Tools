@@ -2,6 +2,16 @@
 
 [Job 6](CLAUDE%20Job%206.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Release](CLAUDE%20Release.md)
 
+## Current task routing and educational acceptance
+
+The authoritative [Job 6 checklist](CLAUDE%20Job%206.md#active-checklist) contains **eight tasks, 6A–6H**. [Job 6 Evidence](docs/Job%206%20Evidence%20v1.md) records source-confirmed asset availability, specimen/provenance, anatomy element IDs, uncertainty, targeted edits, browser tests, scientific/Pedagogy QA and release handoff. The older single **6A** anatomical framework and historical **5J** content are preserved below as detailed requirements, not a second active task queue.
+
+**Anatomical evidence contract:** For each named bone, suture, tooth, fenestra or landmark, connect the SVG ID to an actual source path/group, scientific reference and specimen context. Distinguish fossil-supported geometry, inferred reconstruction and unresolved/occluded regions. Keep original artwork, exact reference provenance, reversibility and adjacent anatomy. Do not infer that a raster trace or one merged path is a scientifically separated skull.
+
+**Pedagogical acceptance:** A learner must be able to identify what structure a label refers to, how it relates to neighbouring structures and what remains uncertain. Test the actual label-to-structure relationship and likely misconceptions rather than only SVG syntax or aesthetic quality. Native Pedagogy may supplement, but cannot certify scientific correctness or actual browser behaviour.
+
+**Source and release boundary:** Job 6 is independent dinosaur catalogue/anatomy implementation. Job 5 owns shared interactive Library runtime where useful; no dependency on Job 5 completion for independent dinosaur work. The [shared release process](CLAUDE%20Release.md) alone owns publication/live verification. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
+
 ## Preserved original anatomical scope (formerly Job 5J)
 
 The owner wants to reuse targeted anatomical corrections possible with the Microraptor artwork for other dinosaurs, especially skulls. A skull consists of multiple bones and landmarks, not one editable bone. Separate semantic vector elements where supported by the source; retain sutures, teeth, fenestrae, relationships, specimen provenance and uncertain reconstruction explicitly. Do not assert that current Microraptor bones are separate until inspecting the SVG DOM/path structure. Preserve raster references and original art; automatic tracing alone does not establish scientifically accurate bone separation.
