@@ -56,6 +56,10 @@ These rules are a proposed extension for review. Each card teaches a theory, con
 
 Check colours and contrast against the actual surface. Reuse an existing canonical card and its meaning where appropriate. Unclear classifications remain neutral until reviewed. These examples do not represent an audit or approval of existing cards.
 
+## Authority and educational boundaries
+
+This document proposes card-level accent treatments; it does not supersede the [Study Guide Learning Companion Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md), [Card Standards](docs/Card%20Standards%20v1.md), or the approved [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md). People, Feedback and Theory & Concepts remain distinct card families; All Answers and Combined People are compositions, not additional individual card families. Colour represents an identified concept, not answer correctness or a person's permanent classification. Keep unapproved colour proposals separate from existing approved card appearance.
+
 ## Card review
 
 1. Identify the actual concept and educational purpose. Verify whether the Triangle mapping is direct and specific.
