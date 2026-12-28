@@ -17,7 +17,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | 1A People | Complete or verify canonical person cards | Priority queue exists; verify current art |
 | 1B Feedback | Complete and validate answer/concept cards | 120-family queue exists; not all approved |
 | 1C Theory & Concepts | Complete and improve concept art | All 1,100 questions have a card in the library (2026-12-28); the 285 newest need a Job 2 release for the Study Guide |
-| 1D Coverage mapping | Map People, Feedback and Theory & Concepts for all 1,100 original questions | Partial; existing question and people mappings must be reused |
+| 1D Coverage mapping | Map People, Feedback and Theory & Concepts for all 1,100 original questions | Done 2026-12-28: `docs/Question Card Map v1.json` |
 | 1E Expansion | Finish remaining missing or weak cards in manageable batches | Future work after priority 120 and mapping |
 
 ## Execution order

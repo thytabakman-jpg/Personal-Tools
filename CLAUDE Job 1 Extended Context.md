@@ -159,7 +159,13 @@ This work has two tracks:
 
 **Coverage, 2026-12-28:** all 120 priority questions have a Theory & Concepts card. The six openers use authored tab content. For the other 114, 43 questions use only cards that existed, and 71 needed one of 52 new cards. The question numbers are in the search words of each catalogue record; the full mapping is `THEORY_CARDS` in `link_library_sources.py` in ICC-System. An independent review found three defects, and they were fixed. The owner has not yet reviewed the 52 new cards. The 480 plain text-box drawings of the Study Guide are not a source for new cards.
 
-**Coverage, all 1,100 questions (2026-12-28):** the other 980 questions are sorted by concept. 285 new cards (catalogue records 10071 to 10355) and 61 cards that existed cover them. The question numbers are in the search words of each catalogue record, after "Purple Book". Where the exam answer and current science differ, the card shows both ("Exam:" and "Now:" or "Science:"). The owner has not yet reviewed these cards. The Study Guide does not have them until a Job 2 release.
+**Coverage, all 1,100 questions (2026-12-28):** the other 980 questions are sorted by concept. 285 new cards (catalogue records 10071 to 10355) and 61 cards that existed cover them. The question numbers are in the search words of each catalogue record, after "Purple Book". Where the exam answer and current science differ, the card shows both ("Exam:" and "Now:" or "Science:"). The owner has not yet reviewed these cards.
+
+**Card map, all 1,100 questions (1D):** `docs/Question Card Map v1.json` lists the Feedback cards of answers A to D, the Theory & Concepts cards and the People cards of each question. Eleven people that a question tests have no card, because the owner said that names only in the answer notes need none.
+
+**Fact check (2026-12-28):** the "Now", "Science", date and number lines on 470 cards were checked with web searches. Of 604 claims, 524 were confirmed; 20 cards were corrected. A few disputed lines stay, because the exam book teaches them. Most confirmations come from search summaries, not full pages. About 60 general statements have no direct source.
+
+**Study Guide:** the cards of the other 980 questions are connected on the ICC-System branch `claude/library-all-1100`. They are live only after that release.
 
 A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
 
