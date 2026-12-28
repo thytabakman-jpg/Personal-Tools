@@ -1,0 +1,25 @@
+name: Drawing Library artwork integrity
+on:
+  pull_request:
+    paths:
+      - 'docs/Artwork/**'
+      - 'docs/Drawings/**'
+      - 'docs/Feedback/**'
+      - 'docs/Sync Artwork v1.py'
+      - 'docs/Inventory Library v1.py'
+      - '.github/workflows/drawing-library-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check artwork mirrors
+        run: python3 "docs/Sync Artwork v1.py" --check
+      - name: Check SVG and catalogue references
+        run: python3 "docs/Check Library v1.py"
+      - name: Compile migration utilities
+        run: python3 -B -m py_compile "docs/Sync Artwork v1.py" "docs/Inventory Library v1.py"
