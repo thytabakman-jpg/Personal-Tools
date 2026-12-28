@@ -1,5 +1,9 @@
 # Job 3: Study Guide integration
 
+## Execution, documentation and handoff
+
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Resolve uncertainties from existing evidence before asking. Defer only genuinely decision-dependent tasks, complete every independent task, and ask about remaining blockers at the end. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. On verified completion, record completion consistently and automatically continue to Job 4. Do not request another routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md)
 
 Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset updates and integration. Job 2 owns educational composition decisions, Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and the shared release process owns release. Execute only assigned work and follow [CLAUDE.md](CLAUDE.md).
