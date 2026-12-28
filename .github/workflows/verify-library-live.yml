@@ -1,0 +1,61 @@
+name: Verify Drawing Library live assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-library-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Pages and compare published artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://thytabakman-jpg.github.io/Personal-Tools'
+          python3 - <<'PY'
+          import hashlib, pathlib, time, urllib.parse, urllib.request
+          root=pathlib.Path('docs')
+          examples=[
+              'Artwork/People/People - Aaron Beck v1.svg',
+              'Artwork/All Answers/all-answers-q1-supervisory-boundaries-and-independent-counselling.svg',
+              'Artwork/Combined People/combined-people-q1-question.svg',
+              'Artwork/Etymology/assertiveness-etymology.svg',
+          ]
+          for category in ('Feedback','Other'):
+              matches=sorted((root/'Artwork'/category).glob('*.svg'))
+              if not matches:
+                  raise SystemExit(f'Missing {category} source')
+              examples.append(matches[0].relative_to(root).as_posix())
+          base='https://thytabakman-jpg.github.io/Personal-Tools/'
+          for attempt in range(30):
+              errors=[]
+              try:
+                  with urllib.request.urlopen(base, timeout=12) as response:
+                      html=response.read()
+                  if b'Library' not in html:
+                      errors.append('index.html unexpected')
+              except Exception as e:
+                  errors.append(f'index: {e}')
+              for path in examples:
+                  try:
+                      url=base+urllib.parse.quote(path, safe='/')
+                      with urllib.request.urlopen(url, timeout=12) as response:
+                          live=response.read()
+                      local=(root/path).read_bytes()
+                      if hashlib.sha256(live).digest()!=hashlib.sha256(local).digest():
+                          errors.append(f'content mismatch: {path}')
+                  except Exception as e:
+                      errors.append(f'{path}: {e}')
+              if not errors:
+                  print('LIVE VERIFIED: index and six representative artwork categories')
+                  break
+              print(f'Attempt {attempt+1}:',errors[:6])
+              if attempt==29:
+                  raise SystemExit('Live asset verification failed')
+              time.sleep(15)
+          PY
