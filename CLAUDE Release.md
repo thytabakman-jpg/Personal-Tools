@@ -23,6 +23,12 @@
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
+## Job 1 release handoff contract
+
+[Job 1](CLAUDE%20Job%201.md#completion-and-handoff) owns **individual card production and verified implementation status**; its [evidence register](docs/Job%201%20Evidence%20v1.md#completion-register) owns its task/stage statuses. The release process does not change or infer those checkboxes. For a Job 1 release candidate, accept only the exact integrated source SHA, changed canonical SVG paths, catalogue/question-map changes, synchronized mirror status, check results, render evidence, known exclusions, destination and rollback plan. A subset may be independently qualified for early release without declaring Job 1 DONE.
+
+For Drawing Library GitHub Pages, source integration, Pages publication and live asset freshness are **distinct**. Inspect the published catalogue script version, SVG URL version, served SVG bytes and actual normal library view before recording LIVE VERIFIED. A successful source commit is not evidence that the page has updated. Do not trigger GitHub-hosted Actions without task-specific permission; use authorized local/self-hosted qualification and report publication blockers accurately.
+
 ## Subjobs
 
 | Subjob | Deliverable | Status |
