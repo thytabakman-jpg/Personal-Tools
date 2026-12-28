@@ -4,52 +4,24 @@
 
 This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once Job 4 is explicitly assigned, execute 4A–4F autonomously in order, including in-scope repairs and regression testing. No intermediate owner approval or final visual approval gate is required for documented behaviour. Follow [CLAUDE.md](CLAUDE.md); no deployment or unrelated changes without applicable authorisation.
 
-## Current owner direction (read first)
+## Owner answers and binding execution direction
 
-This section overrides the older text below and in the extended context where they differ.
+1. Job 4 remains necessary. Independently identify defective transitions; the owner does not need to name each one.
+2. Preserve the Thoughts/Feelings/Behaviours → Full Triangle transition as the gold standard, and preserve other working transitions.
+3. Its strengths are continuous geometric transformation, persistent element identity, intentional paths, recognizable structures, precise connecting points and pedagogically meaningful motion. Think gyroscope, Transformer and recursive zoom.
+4. Apply the same principles, not identical choreography, to every transition. Derive mappings from geometry and semantic relationships.
+5. Yes: Valence → Energy, Dominance → Tension, Neural/Felt from underneath, with corresponding reverse paths. These are visual handoffs, not semantic equivalences. Investigate current implementation.
+6. Edge-on flattening from intentional 3D rotation is valid; accidental geometric collapse is not. Distinguish projected length from actual 3D length.
+7. Historical review document availability and accuracy are unconfirmed. Use available evidence; its absence is not a blocker.
+8. Check every line, point and label of every valid directed transition. Repair defects, not working choreography.
+9. Both website and OBS matter. Preserve transparent OBS and per-object glow. Owner uses Windows 10, i7-6700, Intel HD 530, 16 GB RAM and Chrome; these are context, not device qualification requirements.
+10. Keep 4F. Occasional computationally heavy animations matter. Achieve equivalent visuals with less work; no quality reduction or extensive benchmarking.
+11. Independently reconcile current live and GitHub revisions and preserve existing improvements. Current synchronization is unconfirmed.
+12. Claude may create branches, push, complete and integrate Job 4 changes in ICC-System. GitHub Actions runner minutes are explicitly authorized for this job. Coordinate with concurrent work and avoid unrelated changes.
+13. Distinguish GitHub completion from ChatGPT Sites deployment. Claude owns all implementation, review, testing, verification, branch integration and release preparation on GitHub. Finish everything there, then provide the exact deployable revision and release issue and ask ChatGPT to publish/deploy the ChatGPT-hosted site. ChatGPT is involved only because Claude cannot deploy a ChatGPT site; ChatGPT is not an additional review, confirmation or testing gate. No intermediate owner approvals or duplicate ChatGPT checks are required. Live deployment remains a separate action.
+14. Yes, explicitly repair outdated tests. Current working controls are authoritative: Left/Right cycle, Up enters, Down exits; alternate shortcuts remain equivalent. Do not change working controls to satisfy stale tests or weaken legitimate tests.
 
-- **Arrow keys work. Do not change them or audit them again.** Left and Right go around the triangle in a full circle. Up goes in. Down goes out. Older material may show a different mapping; do not use it.
-- **The work wanted:** make sure the transitions between views look good and are smooth.
-- **Example of success:** the transition from the three-part triangle (Thoughts, Feelings, Behaviours) into the Full Triangle. Use it as the standard. Do not redesign it.
-- **Do not guess.** Before you change a transition, the owner must have named it, or it must show a clear break (a jump, a swap, a fade or a lost line). If you cannot tell what it must look like, ask. Do not risk working animation.
-- **Still needed:** the answers in `For Tzvi` below. Do not change animation before the problem transitions are named.
-
-## For Tzvi: how to complete Job 4
-
-Claude cannot do Job 4 safely until these questions have answers. No coding is necessary.
-
-### What to do
-
-1. Open the Triangles website. Go through the transitions, in and out, in both directions.
-2. For each transition that looks wrong, write one line: **start view → end view, the key you pressed, what you saw, what you want to see.**
-   Example: `Feelings → Valence, Up, the line jumps, I want it to slide into its new place.`
-3. If it is difficult to describe, record your screen. Give the recording to Claude in the chat. Do not put it in this public repository.
-4. Answer the questions below. A short answer or "I don't know" is fine.
-5. Put the answers in this file, or give them to Claude in the chat. If ChatGPT helps you, tell it to keep your words and not to add requirements that you did not say.
-
-### Questions
-
-**The problem**
-1. Which transitions look wrong now? If none, is Job 4 still necessary?
-2. Which transitions look very good and must not change?
-3. In the Thoughts, Feelings and Behaviours → Full Triangle transition, what makes it good? For example: speed, lines that grow, shapes that stay visible.
-4. Must all other transitions work like that one? Name any that must be different.
-
-**Older requirements in the extended context**
-5. Are these still wanted: Valence moves to Energy, Dominance moves to Tension, Neural and Felt come from underneath? Do they work now?
-6. In some transitions, a shape turns flat (edge-on) and then opens again. Is that correct?
-7. Do you have `Review Triangle Transitions (Partial).md`? If yes, is it still correct?
-8. Do you still want every line, point and label of every transition checked, or only the transitions that you name?
-
-**Where it must work**
-9. Where do you see the problem: the website, OBS, or both? Which computer and browser?
-10. Is slow or uneven movement a problem? If not, can the speed work (4F) wait?
-11. Is the live website up to date with what you want to keep? Are there changes in ChatGPT that are not yet in ICC-System?
-
-**Permission and release**
-12. May Claude push changes to a new branch in ICC-System?
-13. Who publishes the finished version to the live website, and how do you approve it first?
-14. Some old tests fail now. One still expects the Left arrow to go back. May Claude repair old tests?
+Investigate all transitions autonomously, repair clear defects and independently resolve ordinary geometric decisions using the established contract. Preserve working animation and keyboard mappings. Escalate only genuinely irreconcilable design conflicts or blockers. The owner is not required to supply a list of defective transitions before work begins.
 
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
@@ -75,11 +47,11 @@ Claude cannot do Job 4 safely until these questions have answers. No coding is n
 3. Repair reproduced deviations from the contract without redesigning working behaviour.
 4. Retest repaired edges, adjacent edges and the complete matrix; repeat repairs and tests until all pass.
 5. Profile and optimize the verified animation implementation (4F), benchmark equivalent visuals and rerun the acceptance matrix.
-6. Update the audit records and mark each completed subjob done. Return one completion report with coverage counts, repairs, regression evidence, exact revision and release issue number. Report “all clear” only when every applicable implementation check passes; otherwise identify the remaining blocker and unverified coverage. Live publication is a separate handoff, not an implementation acceptance gate.
+6. Update the audit records and mark each completed subjob done. Return one completion report with coverage counts, repairs, regression evidence, exact revision and release issue number. Report “all clear” only when every applicable implementation check passes; otherwise identify the remaining blocker and unverified coverage. ChatGPT Sites deployment is a separate mechanical handoff, not an additional review or acceptance gate.
 
 Do not pause for routine implementation choices, defect confirmation, previews or individual approvals. Escalate only genuine blockers, conflicting design requirements that cannot be resolved from authoritative evidence, or actions outside granted permissions. Do not silently expand scope or claim publication without verification.
 
-Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Do not publish the live site; return the issue number to the owner for publication. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
+Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Complete GitHub integration and verification, then hand off only ChatGPT Sites deployment with the exact release issue and revision. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
 
 **Mandatory element-level gate:** The transition matrix must include a complete source-to-destination correspondence for every line, vertex, marker and label, with intentional paths, anchors, pivots, length constraints and reverse mappings. Apply the extended context's mandatory choreography specification to every valid directed edge. Smoothness and correct destination alone do not pass. No line fades or identity-breaking swaps. Verify intermediate renderer frames and include the element-level evidence in the final report.
 
