@@ -47,6 +47,7 @@ with sync_playwright() as playwright:
             check(button.get_attribute("aria-selected") == "true", f"{tab} navigation works")
     question = page.locator("#questionFilters button.filter-btn").first
     check(question.count() > 0, "Question views are populated")
+    page.locator("#questionsSection summary").click()
     question.click()
     check(question.get_attribute("aria-selected") == "true", "Question navigation works")
     page.locator("#fl button[data-tab='combined-people']").click()
