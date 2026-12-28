@@ -1,5 +1,10 @@
 # My Drawing Library
 
+
+## Physical artwork organization
+
+The `Artwork/` directory contains byte-identical copies of all 6,290 canonical SVGs, organized into People, All Answers, Combined People, Etymology, Feedback and Other. Original `Drawings/` and `Feedback/` paths remain available for existing application, browser and Study Guide consumers. This is a compatibility-preserving mirror, not an authorization to delete the original folders. Changes to either copy are **not automatically synchronized**. Until an explicit synchronization and validation mechanism is implemented, edit canonical assets in `Drawings/` and `Feedback/` only; the `Artwork/` hierarchy is a read-only organization snapshot. The repository's automated tests must compare content hashes before any promotion to a writable source-of-truth layout.
+
 ## Artwork navigation
 
 [Browse the complete SVG index](Artwork%20Index/README.md). The category indexes preserve existing canonical paths in `Drawings/` and `Feedback/`, keeping composed drawings, browser data and external Study Guide links intact. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
