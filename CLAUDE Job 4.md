@@ -1,8 +1,12 @@
 # Job 4: Triangle experience
 
+## Execution, documentation and handoff
+
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Resolve uncertainties from existing evidence before asking. Defer only genuinely decision-dependent tasks, complete every independent task, and ask about remaining blockers at the end. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. On verified completion, record completion consistently and automatically continue to Job 5. Do not request another routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md)
 
-This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once Job 4 is explicitly assigned, execute 4A–4F autonomously in order, including in-scope repairs and regression testing. No intermediate owner approval or final visual approval gate is required for documented behaviour. Follow [CLAUDE.md](CLAUDE.md); no deployment or unrelated changes without applicable authorisation.
+This workstream is activated by the owner's approval of the six-job sequence or an explicit assignment. Follow the autonomous execution and handoff rules above.
 
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
