@@ -17,13 +17,13 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | 3A All Answers | Group relevant Feedback and Theory & Concepts assets by what is taught | Six existing compositions; new reuse conversion and teaching review open |
 | 3B Combined People | Arrange relevant People cards and concept context to communicate meaningful relationships | Three live-slot examples; owner feedback/design iteration ongoing |
 | 3C Question-specific relationships | Develop useful comparisons, sequences, conceptual groups and reusable context | In development |
-| 3D Variations | Select appropriate reusable parts for original and variation contexts | Selection and rendering verification open |
+| 3D Variations | **Transferred to Job 2K** for technical selection, mapping and rendering; Job 3 retains educational composition decisions | **TRANSFERRED — not a Job 3 completion claim** |
 
 Design and review representative examples before scaling; preserve effective existing work. All Answers is not necessarily one card per option; Feedback remains independently available. Combined People must not modify individual People cards. Use spatial hierarchy to communicate meaningful chronology and relationships, not decoration or invented influence. Reuse relevant theory/concept and Feedback pieces alongside People cards when they clarify the relationship.
 
-### 3B: Adaptive Learning Companion width
+### Adaptive Learning Companion width — transferred to Job 2L
 
-- Investigate the actual Study Guide layout and implement the simplest reliable way for the Learning Companion to expand when its content needs more room, especially wide Combined People SVGs, and return to its normal width when extra space is unnecessary. Preserve readable questions, existing tab behaviour and responsive layouts. Verify representative first-six questions and coordinate any shared infrastructure changes with Job 2. See extended context for the educational rationale.
+Job 3 supplies the educational and visual space requirements; Job 2 owns Study Guide CSS/layout implementation, tab-aware resizing and regression tests. This is new Job 2 scope, not completed work. 3A and 3B await owner design review; do not interpret the pause as approval.
 
 ## Completion gate
 Each composition has a specific learning goal, correct relevant sources, legible spatial hierarchy, sufficient contextual labels, accurate relationships and reviewed actual rendering. Confirm original question and applicable variations; do not assert automatic variation selection without evidence. Record visual approval separately from technical reference checks. Job 1 owns source-card repair; Job 2 owns deployment and synchronization. See [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) for the original layout designs and open decisions.
