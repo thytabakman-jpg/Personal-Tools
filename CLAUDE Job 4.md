@@ -4,6 +4,16 @@
 
 This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once Job 4 is explicitly assigned, execute 4A–4F autonomously in order, including in-scope repairs and regression testing. No intermediate owner approval or final visual approval gate is required for documented behaviour. Follow [CLAUDE.md](CLAUDE.md); no deployment or unrelated changes without applicable authorisation.
 
+## Current owner direction (read first)
+
+This section overrides the older text below and in the extended context where they differ.
+
+- **Arrow keys work. Do not change them or audit them again.** Left and Right go around the triangle in a full circle. Up goes in. Down goes out. Older material may show a different mapping; do not use it.
+- **The work wanted:** make sure the transitions between views look good and are smooth.
+- **Example of success:** the transition from the three-part triangle (Thoughts, Feelings, Behaviours) into the Full Triangle. Use it as the standard. Do not redesign it.
+- **Do not guess.** Before you change a transition, the owner must have named it, or it must show a clear break (a jump, a swap, a fade or a lost line). If you cannot tell what it must look like, ask. Do not risk working animation.
+- **Still needed from the owner:** the transitions that do not look right, and what looks wrong in each.
+
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
 **Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.

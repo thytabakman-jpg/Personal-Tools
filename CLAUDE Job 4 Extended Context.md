@@ -2,6 +2,8 @@
 
 [Job 4](CLAUDE%20Job%204.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
+Read `Current owner direction` in Job 4 first. It overrides this file where they differ.
+
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
 ## Preserved transition requirements
@@ -29,7 +31,7 @@ Begin with the actual authoritative ICC-System Triangle runtime and current depl
 
 The Triangle's holographic, transparent, per-object glow is a desired feature, not a technical defect to remove. Avoid full-screen blur, opaque backgrounds and unwanted boxes. For OBS, preserve the possibility of a transparent Browser Source and a mirror/navigation view without replacing the primary Browser Source + Interact workflow.
 
-Keyboard intent includes Up deeper, Down back, Left/Right rotation within the level, repeatable wraparound and alternate Ctrl+Alt+W/A/S/D controls without losing arrow keys. Audit the known Thoughts/Feelings/Behaviours wraparound concern and distinguish it from the Intentional/Reactive/Habitual ring, previously reported to work. Verify against current code and actual browser input.
+Arrow keys work and are settled: Left and Right go around the triangle in a full circle and repeat, Up goes in, Down goes out. Ctrl+Alt+W/A/S/D do the same as the arrows. Do not change or re-audit them unless the owner reports a fault.
 
 A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
 
@@ -42,8 +44,8 @@ When Job 4 is assigned, the following requirements are acceptance criteria, not 
 |---|---|
 | Up / Ctrl+Alt+W | Enter the selected deeper concept where a valid child exists, with continuous spatial movement from the current stage. |
 | Down / Ctrl+Alt+S | Return to the parent through the corresponding reverse spatial transition. |
-| Left / Ctrl+Alt+A | Rotate to the preceding concept at the same level. |
-| Right / Ctrl+Alt+D | Rotate to the next concept at the same level. |
+| Left / Ctrl+Alt+A | Move to the preceding item around the triangle (a highlight; Up opens it). |
+| Right / Ctrl+Alt+D | Move to the next item around the triangle (a highlight; Up opens it). |
 | Ring boundary | Continue in the same rotational direction through the boundary indefinitely, without a reset, discontinuity or dead end. |
 | Reverse navigation | Return to the correct state and geometry without accumulated drift or an unintended orientation change. |
 | Rapid or repeated input | Preserve valid state and coherent animation; no stuck controls, unintended skips, overlapping stale animations or corrupted geometry. |
