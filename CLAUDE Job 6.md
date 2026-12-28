@@ -4,7 +4,7 @@ The current job assignment and numbering in this document take precedence over h
 
 Build a dinosaur section within My Drawing Library, independently deliverable from the Triangle and study-card work. Reuse shared interactive visual technology when it fits; do not require the other jobs to finish first. [Drawing Library assets](docs/Drawings/) · [Library validator](docs/Check%20Library%20v1.py) · [Shared release process](CLAUDE%20Release.md).
 
-### 5J — Dinosaur anatomical SVG framework and catalogue
+### 6A — Dinosaur anatomical SVG framework and catalogue
 
 - Build a reusable, **editable SVG** anatomy workflow for skeletons and skulls; preserve original source art and styles. Identify bones, teeth, sutures, fenestrae and landmarks where anatomically meaningful; give separable elements stable semantic IDs and sensible grouping.
 - Record articulations, anatomical constraints, provenance, reference species/specimen, uncertainty and fossil-supported vs inferred reconstruction. Never treat a traced silhouette or flattened raster as already separated bones; flag ambiguous/hidden boundaries for manual scientific review.
@@ -13,11 +13,11 @@ Build a dinosaur section within My Drawing Library, independently deliverable fr
 - Acceptance: verify an existing Microraptor SVG's real object structure, demonstrate one non-destructive bone-level correction, demonstrate a skull import with explicit separation/uncertainty status, and show the dinosaur catalogue without affecting Triangle functionality.
 
 
-### Anatomical SVG and dinosaur inventory — detailed context (5J)
+### Anatomical SVG and dinosaur inventory — detailed context (formerly 5J)
 
 The owner wants to reuse the kind of targeted anatomy correction possible with the Microraptor artwork for other dinosaurs, especially skulls. A skull consists of multiple bones and landmarks, not one editable bone. Separate semantic vector elements where supported by the source; retain sutures, teeth, fenestrae, relationships, specimen provenance and uncertain reconstruction explicitly. Do not assert that current Microraptor bones are separate until inspecting the SVG DOM/path structure. Preserve raster references and original art; automatic tracing alone does not establish scientifically accurate bone separation.
 
-Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset existence to verify), and additional dinosaurs identified by an audit of existing artwork. Track each entry's source asset, species/specimen, reference, editable structure, completeness, uncertain anatomy and next repair. The initial framework and catalogue are in Job 5; exhaustive reconstruction of every species remains separately tracked work.
+Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset existence to verify), and additional dinosaurs identified by an audit of existing artwork. Track each entry's source asset, species/specimen, reference, editable structure, completeness, uncertain anatomy and next repair. The initial framework and catalogue are owned by Job 6; exhaustive reconstruction of every species remains separately tracked work.
 
 
 Completion requires integrated source, documented evidence and limitations. Queue a useful subset for the shared release process when ready.
