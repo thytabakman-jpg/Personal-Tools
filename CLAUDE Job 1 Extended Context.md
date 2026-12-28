@@ -282,3 +282,7 @@ The owner explicitly rejected changing individual People cards inside Combined P
 
 **The educational goal is a visual history of ideas, not a gallery of biographies.** Position communicates chronology. Relationships communicate influence, disagreement, development or contrast **only where historically supported**. Question relevance determines which people appear. The relationship is the lesson; the person card is a reusable component. A row of cards or arbitrary arrows fails this goal even when technically correct.
 
+
+## Repository layout cross-reference (current)
+
+For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
