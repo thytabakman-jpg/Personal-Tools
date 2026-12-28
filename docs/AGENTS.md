@@ -39,6 +39,10 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 **Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; Use an authorized free runner after checking workflow triggers and costs. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
 
+## Execution environment handoff
+
+After identifying the authoritative source, use [the knowledge web execution-route recovery](Drawing%20Library%20Knowledge%20Web%20v1.md#execution-route-recovery-after-navigation) before editing. First distinguish an available local checkout from GitHub connector-only access. A failed clone is not proof that the connector is unavailable; a connector edit is not proof that Python/Node validation ran. Select a permitted execution route capable of preparing generated mirrors and rendering the specific asset. If none is accessible, preserve the source and identify the exact missing capability; do not silently skip preparation or claim the task complete. The current approved computing authorization in root `CLAUDE.md` governs conflicting historical wording.
+
 ## Job 6 dinosaur anatomy route
 
 Use the [eight-task Job 6 checklist](../CLAUDE%20Job%206.md#active-checklist), [Job 6 Evidence](Job%206%20Evidence%20v1.md) and [Job 6 Extended Context](../CLAUDE%20Job%206%20Extended%20Context.md). Inventory actual SVGs before claiming Microraptor, Wendiceratops or Daspletosaurus assets are editable. Keep source-supported bone/landmark IDs, fossil versus inferred distinctions, original art and reversible corrections. Preserve unrelated Library tabs. Job 6 owns dinosaur implementation; shared release owns publication.
