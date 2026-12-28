@@ -45,3 +45,22 @@ Assignment of Job 5 authorizes routine in-scope catalogue implementation, testin
 5. Test actual browser rendering, supported input, focus/keyboard isolation, resizing, mobile/desktop layout, multiple previews, opening/closing/reopening and source revision consistency. Verify supported transitions against Job 4's element-level choreography requirements, not merely destination states. Record expected versus observed results and repair regressions. Check existing Feedback, People and All Answers functionality.
 6. Profile preview performance (5G). Measure representative frame times, dropped frames, CPU/render cost and memory where available. Avoid starting a full active renderer for every catalogue thumbnail; use lazy initialization, visibility-aware scheduling, resource reuse, disposal and idle suspension where compatible with behaviour. Prevent duplicate animation loops and leaked listeners/contexts. Benchmark before/after and compare equivalent rendered frames; preserve visual quality and interaction. Target the owner's Intel i7-6700 / Intel HD 530 desktop where accessible; disclose if target hardware is untested.
 7. Repeat repair and verification until all applicable criteria pass. Update catalogue inventory and documentation, mark verified subjobs complete, and return one consolidated report (5H) with object counts, interactive/static/blocked counts, source revisions, compatibility results, performance evidence, remaining limitations and deployment status. Do not report all clear if required coverage remains unverified. No routine approval gate; no unauthorized deployment or runner execution.
+
+
+## Approved additions to Job 5 (5I and 5J)
+
+### Transition Inspector — detailed design and test context (5I)
+
+The owner wants the **whole existing Triangle system to look and behave the same in My Drawing Library v2**, including actual navigation and transitions, rather than a static facsimile. The library also needs a discoverable transition list, adjustable slow motion, timeline scrubbing, pause, frame-by-frame inspection, and synchronized side-by-side **Original / Modified** comparison. The user accepted the comparison concept.
+
+Preserve production authority in ICC-System. Inventory the actual transitions, states, geometry, object IDs, animation clock, and source revision before wiring UI. An illustrative Triangle graphic is not an acceptable runtime substitute. Prefer a shared engine or a thin versioned adapter; ensure security when crossing the private-source/public-library boundary. Keep modified previews sandboxed; production choreography and deployment remain Job 4's responsibility.
+
+Inspect individual labels, lines and endpoints, orientation (including occasionally inverted heartbeat), axes, floating objects, and expensive rendering. Measure frame times, dropped frames, and resource use with matched baselines. Slowing the logical clock must preserve animation interpolation and deterministic seeking, not simply throttle frames. Test Feelings regular-to-full and reverse, other inventoried transitions, focus and keyboard isolation, repeated open/close, mobile and desktop, and existing library tab regression.
+
+### Anatomical SVG and dinosaur inventory — detailed context (5J)
+
+The owner wants to reuse the kind of targeted anatomy correction possible with the Microraptor artwork for other dinosaurs, especially skulls. A skull consists of multiple bones and landmarks, not one editable bone. Separate semantic vector elements where supported by the source; retain sutures, teeth, fenestrae, relationships, specimen provenance and uncertain reconstruction explicitly. Do not assert that current Microraptor bones are separate until inspecting the SVG DOM/path structure. Preserve raster references and original art; automatic tracing alone does not establish scientifically accurate bone separation.
+
+Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset existence to verify), and additional dinosaurs identified by an audit of existing artwork. Track each entry's source asset, species/specimen, reference, editable structure, completeness, uncertain anatomy and next repair. The initial framework and catalogue are in Job 5; exhaustive reconstruction of every species remains separately tracked work.
+
+Cross-reference [Job 5](CLAUDE%20Job%205.md) for binding acceptance criteria. These are approved planning requirements, not completed implementations or deployment authorisation.
