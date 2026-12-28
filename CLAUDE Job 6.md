@@ -2,7 +2,7 @@
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
 
-**Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 2, 4 and 5.
+**Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 1, 2, 4 and 5, where publication is needed.
 
 **Mission:** Publish integrated and qualified changes to their **existing** websites, with a safe **DEPLOY EARLY** option. Never make publication a prerequisite for implementation completion in Jobs 2, 4 or 5.
 
@@ -10,7 +10,7 @@
 
 - Jobs 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates.
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
-- Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
+- Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2A–2J are retired, completed and live verified; do not queue them again without a specific regression. Active Job 2K/2L/2M, Job 4 and Job 5 retain implementation acceptance. Job 5 is partially dependent on 2M, not on all of Job 2.
 
@@ -18,7 +18,7 @@
 
 | Subjob | Deliverable | Status |
 |---|---|---|
-| **6A Intake and ledger** | Receive exact integrated handoffs from Jobs 2/4/5; group compatible changes by destination and dependencies | OPEN |
+| **6A Intake and ledger** | Receive exact integrated handoffs from Jobs 1/2/4/5; group compatible changes by destination and dependencies | OPEN |
 | **6B Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
 | **6C Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
 | **6D Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
@@ -27,7 +27,7 @@
 
 ## Normal path
 
-1. Jobs 2, 4 and 5 complete and integrate their implementation independently; each sends a precise handoff to Job 6.
+1. Each upstream job or independently qualified subset completes and integrates its implementation, then sends a precise handoff to Job 6; no other job must finish first.
 2. Job 6 assembles compatible release candidates for the appropriate existing site. Prefer a consolidated release when practical, but never impose an all-jobs completion lock.
 3. Inspect current live state, reconcile overrides, verify candidate dependencies, build, test, prepare preview and rollback.
 4. Obtain the target site's required exact release approval and publish using its documented route.

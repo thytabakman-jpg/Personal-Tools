@@ -428,7 +428,7 @@ Five priority SVGs were directly inspected for content (Purple Book 827 Accredit
 
 # Job 3 extended context: All Answers, Combined People and variations
 
-[Job 3](CLAUDE%20Job%203.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+[Job 1B, successor to retired Job 3](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 

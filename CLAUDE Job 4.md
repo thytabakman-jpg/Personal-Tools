@@ -56,7 +56,9 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 
 ## Transferred Triangle Transition Plan tasks (2026-12-28)
 
-**Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; Job 2 handles publication.
+**Existing progress:** Some transition repairs and performance changes are already integrated. Historical sampled recordings cover 108 directed transitions, but do not establish element-level acceptance. See [Job 4 transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [issue #50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Reconcile each task against current source and evidence before repeating work; open means acceptance remains unverified, not that no work has been done. The historical Feelings child-group repair also changes opacity: assess it against the no line-fade and continuous-identity contract before declaring that handoff accepted.
+
+**Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; Job 6 handles publication and live verification.
 
 ### Transferred task 1B: Capture Feelings transition defects (Job 4C/4D)
 
@@ -65,7 +67,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Reproduce both directions at multiple angles and record intermediate frames for axes, labels, heartbeat and lines.
 - **Deliverable:** Reproduction matrix and frame evidence.
 - **Done when:** Every owner-reported Feelings fault has reproducible steps or a recorded inability to reproduce.
-- **Dependencies:** 1A.
+- **Dependencies:** source identity from Job 6 task 1A; use the documented source branch to continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 1C: Compare affected views and OBS (Job 4C/4E)
 
@@ -74,7 +76,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Check Thoughts, Behaviours and PAD variants against the specific reported defects; compare website and OBS when accessible.
 - **Deliverable:** Shared-versus-specific defect matrix.
 - **Done when:** Each checked view has an outcome; unavailable OBS access is stated.
-- **Dependencies:** 1A.
+- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 1D: Define geometry and object correspondence (Job 4A/4C)
 
@@ -92,7 +94,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Locate the renderer for short leader lines to labels at every Full Triangle depth, including Situation/Self/Other and Body/Felt/Neutral.
 - **Deliverable:** Exact removal scope and code locations.
 - **Done when:** Redundant strokes are distinguished from structural edges, PAD axes and meaningful connecting lines.
-- **Dependencies:** 1A.
+- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 2B: Remove redundant strokes (Job 4D)
 
@@ -182,7 +184,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Capture the Behaviours Regular-to-Full midpoint and locate the stall, wandering, reversal or unintended representation swap.
 - **Deliverable:** Frame-specific cause and reproduction.
 - **Done when:** Midpoint fault is pinned to a concrete frame/state/code path.
-- **Dependencies:** 1A.
+- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 5B: Remove unintended intermediate motion (Job 4D)
 
@@ -209,7 +211,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Measure frame pacing and script, drawing, layout and allocation costs during relevant transitions without changing their visuals.
 - **Deliverable:** Before-profile and visual reference capture.
 - **Done when:** Hotspots and test conditions are recorded; stutter is not mislabelled as a geometry defect.
-- **Dependencies:** 1A.
+- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
 
@@ -245,7 +247,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Execute existing relevant tests and add narrowly scoped regression cases for pointers, anchors, orientation and handoffs.
 - **Deliverable:** Test output and any new regression tests.
 - **Done when:** Relevant tests pass or failures are recorded with owners and next actions.
-- **Dependencies:** 2C, 3E, 4C, 5C, 6C.
+- **Dependencies:** 2C, 3A–3D, 4C, 5C, 6C. The original 3E reference had no corresponding task; the Feelings handoff work is 3A–3D.
 
 ### Transferred task 7B: Inspect visual and interaction matrix (Job 4E)
 

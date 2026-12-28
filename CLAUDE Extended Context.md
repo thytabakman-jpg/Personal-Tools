@@ -90,7 +90,7 @@ This section is a **context map**, not an active task request, implementation pl
 - This root file contains the repository-wide guidance; [Drawing Library AGENTS.md](docs/AGENTS.md) contains the library-specific operating contract.
 - [Drawing Library Knowledge Web](Documentation/Knowledge%20Web.md) and [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) locate ownership and relationships.
 
-#### Five-job workstream map
+#### Six-job workstream map
 
 **Core distinction:** Job 1 creates canonical educational content; Job 2 provides technical reference, transfer and synchronization; Job 1B composes teaching layouts; Job 4 improves Triangle navigation; Job 5 catalogues interactive Triangle objects. These are independent but related workstreams, not startup assignments.
 
@@ -101,6 +101,7 @@ This section is a **context map**, not an active task request, implementation pl
 | Job 3 (retired) | Educational compositions transferred to [Job 1B](CLAUDE%20Job%201.md) | Historical design details now in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
 | [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
+| [Job 6](CLAUDE%20Job%206.md) | Release and live verification | [Job 6 release plan](CLAUDE%20Job%206.md) |
 
 Historical priority (superseded: 2A–2J complete; active 2K–2M): continue Job 1B teaching layouts and complete Job 1A's assigned card QA; map all 1,100 and expand in bounded batches as resources permit. Job 1A and 1B may progress together. Jobs 4–5 remain separate. Only execute the task assigned by the owner.
 

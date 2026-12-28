@@ -349,7 +349,7 @@ The owner chose the **live link** on 2026-12-27. It is built. Details and the da
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
-- Last review: 2026-12-28. **All of 2A to 2J are done; new 2K–2L are open.**
+- Last review: 2026-12-28. **All of 2A to 2J are done; 2K–2M are open.**
 - Study Guide source and release: resolve the current authoritative branch and inspect the live release for any new task. The dated release 3 check is recorded in the extended context; it does not establish the current live state.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
