@@ -18,18 +18,18 @@
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - the shared release process maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
-- Job 2A, 2B and 2C, Job 4 and Job 5 retain their own implementation acceptance. Job 5 partially depends on 2C, not on all of Job 2.
+- Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
 ## Subjobs
 
 | Subjob | Deliverable | Status |
 |---|---|---|
-| **6A Intake and ledger** | Receive exact integrated handoffs from Jobs 1–6; group compatible changes by destination and dependencies | OPEN |
-| **6B Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
-| **6C Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
-| **6D Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
-| **6E Live verification** | Inspect published revision and behaviour; record results, limits and rollback availability | OPEN |
-| **6F Early deployment** | Publish an independently qualified subset before all upstream jobs are complete | AVAILABLE WHEN AUTHORISED |
+| **RA Intake and ledger** | Receive exact integrated handoffs from Jobs 1–6; group compatible changes by destination and dependencies | OPEN |
+| **RB Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
+| **RC Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
+| **RD Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
+| **RE Live verification** | Inspect published revision and behaviour; record results, limits and rollback availability | OPEN |
+| **RF Early deployment** | Publish an independently qualified subset before all upstream jobs are complete | AVAILABLE WHEN AUTHORISED |
 
 ## Normal path
 
@@ -45,7 +45,7 @@ An owner-authorised early release may contain a **completed, independently testa
 
 ## Transferred Feelings Triangle tasks
 
-The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to the shared release process (6B–6E). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
+The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to the shared release process (RB–RE). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
 
 ## Boundaries and completion
 
@@ -80,6 +80,6 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 ## Shared runtime dependency and release grouping
 
-Job 5 supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified shared runtime interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C and Job 6 can progress independently, subject to their own tests. Job 5 does not depend on 2A or 2B. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs 2C; coordinate this without a circular completion gate.
+Job 5 supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified shared runtime interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C and Job 6 can progress independently, subject to their own tests. Job 5 does not depend on completion of Job 2 compositions. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs Job 3's runtime integration contract; coordinate this without a circular completion gate.
 
-the shared release process records exact compatible 2C and Job 5 source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including 2A, 2B and dinosaur work) may release early without waiting for 2C or all of Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.
+the shared release process records exact compatible Job 3 integration and Job 5 runtime source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including Job 2 compositions and Job 6 dinosaur work) may release early without waiting for all of Job 3 or Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.
