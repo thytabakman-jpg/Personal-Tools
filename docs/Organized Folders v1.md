@@ -26,3 +26,7 @@ The scripts under `Scripts/` are navigation copies, **not standalone command-lin
 No symlinks, redirects or automatic background commits are assumed. Existing public SVG addresses and saved browser identities remain unchanged.
 
 See [dependency audit](../../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md), [structure specification](../Drawing%20Library%20Structure%20v1.md) and [Drawing Library README](../README.md).
+
+## Current editing and verification entry point
+
+For ordinary canonical changes, use [Prepare Library v1.py](Prepare%20Library%20v1.py) with `--write` followed by `--check`; it invokes the underlying library synchronisation, artwork synchronisation and reference validation. Individual commands listed above remain available for targeted diagnosis. Follow [AGENTS.md](AGENTS.md) for task routing, [README.md](README.md) for GitHub Pages publication and live verification, and [CLAUDE Release.md](../CLAUDE%20Release.md) for cross-job release handoff. Mirrors are navigation/publishing copies, not independent editing authorities.
