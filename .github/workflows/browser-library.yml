@@ -4,6 +4,7 @@ on:
     paths:
       - 'Maintenance/Browser Library v1.py'
       - 'Maintenance/Study Guide Library Link v1.py'
+      - 'Documentation/Drawing Library Phase 6 Verification v1.0.md'
       - '.github/workflows/browser-library.yml'
   workflow_dispatch:
 permissions:
