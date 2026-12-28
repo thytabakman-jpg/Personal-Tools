@@ -137,3 +137,13 @@ For Drawing Library work in [thytabakman-jpg/Personal-Tools](https://github.com/
 ## Instruction authority and conflict resolution
 
 For current job scope and remaining deliverables, each `CLAUDE Job N.md` owns its job; its corresponding extended context holds technical details, not competing task ownership. `CLAUDE Extended Context.md` owns shared technical references, `docs/AGENTS.md` and `docs/README.md` own Drawing Library editing and verification, and `CLAUDE Release.md` alone owns cross-job release handoffs and live publication. `Documentation/Knowledge Web.md` is navigation, not a second specification; `Documentation/README.md` governs the separate portable tools documentation. When older passages disagree with these current owners, use the owning document and repair stale navigation rather than silently discarding technical details. Git integration explicitly assigned by the owner is authorised independently of publication; inspect workflow triggers and runner costs before writes. Use the verified self-hosted Actions runner on the owner's computer.
+
+## Current navigation quick routes
+
+- **Assigned job:** [Job 1](CLAUDE%20Job%201.md), [Job 2](CLAUDE%20Job%202.md), [Job 3](CLAUDE%20Job%203.md), [Job 4](CLAUDE%20Job%204.md), [Job 5](CLAUDE%20Job%205.md), [Job 6](CLAUDE%20Job%206.md). Each job plan owns its active tasks; extended contexts supply technical reference.
+- **Individual cards:** [Card Standards](docs/Card%20Standards%20v1.md), [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), [make-cards skill](.claude/skills/make-cards/SKILL.md).
+- **Compositions:** [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md). **Study Guide integration:** [Job 3](CLAUDE%20Job%203.md) and ICC-System's authoritative branch.
+- **Library editing:** [AGENTS](docs/AGENTS.md), [README](docs/README.md), [folder map](docs/Organized%20Folders%20v1.md), [Prepare Library](docs/Prepare%20Library%20v1.py). Edit canonical files, not generated mirrors.
+- **Release:** [CLAUDE Release](CLAUDE%20Release.md) and destination-specific publication instructions. Source integration and live verification are separate.
+
+This section provides navigation only; retain the detailed technical and educational contracts in their owning documents.
