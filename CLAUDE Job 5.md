@@ -66,6 +66,9 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 
 ### 5K — Library toolbar and workspace layout
 
+**Progress:** The grouped, collapsible sidebar was implemented in source commit `6d94b2baf862cd887a00a11e20f898818a6065c6` and observed live. Drawing views appear first; Questions 1–6 appear last. Status and background choices and searchable jump replace visible dropdowns. Live checks covered sidebar collapse, Question 2 navigation, jump search, status filtering and opening the SVG editor. The remaining 5K acceptance work includes desktop/mobile measurements, keyboard and touch checks, and broader catalogue/editor regression; do not mark 5K complete until that evidence is recorded.
+
+
 - Audit the **current** My Drawing Library v2 top bar on desktop and mobile: measure its height, wrapping, occupied viewport area, duplicated controls, tab density, tool frequency and responsive behaviour. Record screenshots or measured evidence before proposing changes.
 - Reduce the top bar's vertical footprint and visual clutter while maximising the usable artwork canvas. Separate library navigation, object selection and editing actions; retain immediate access to frequent controls, and group infrequent actions in discoverable menus or expandable panels.
 - Preserve all existing controls and workflows, including keyboard shortcuts, selection state, editing tools, file operations, navigation, responsive behaviour and accessibility. Avoid hiding essential actions without an obvious route to them.
