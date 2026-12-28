@@ -66,7 +66,9 @@ with sync_playwright() as playwright:
         "Refresh defaults to Combined People")
     # Real editor save, not a direct localStorage injection.
     card = visible_cards(page).first
-    card.locator("button.compact-actions-toggle").click()
+    toggle = card.locator("button.compact-actions-toggle")
+    if toggle.is_visible():
+        toggle.click()
     card.locator("button", has_text="Edit SVG").first.click()
     panel = page.locator(".open").filter(has=page.locator("textarea")).first
     panel.wait_for(timeout=30000)
