@@ -14,11 +14,21 @@ After a repair is committed, refresh the live page after GitHub Pages has finish
 
 Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
 
-## Live page
+## Live page and GitHub Pages publication
 
-When GitHub Pages is configured to publish the `main` branch's `/docs` folder, open:
+**This is a GitHub Pages website, not a ChatGPT Sites deployment.** The authoritative source is [Personal-Tools `main`](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs), directory `/docs`; the destination is [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The Study Guide's ChatGPT Sites release procedure does not apply here.
 
-https://thytabakman-jpg.github.io/Personal-Tools/
+1. Edit and verify the canonical files in `docs/`. Keep current catalogue entries, original People SVGs, source references, and unrelated changes intact.
+2. Commit to `main` after checking applicable workflow triggers and runner policy. A commit is **source integration**, not proof of a published page. GitHub Pages normally publishes automatically when configured to use `main` and `/docs`; there is no separate ChatGPT publication step.
+3. Inspect [Pages settings](https://github.com/thytabakman-jpg/Personal-Tools/settings/pages) to verify the actual publishing source, and [Actions](https://github.com/thytabakman-jpg/Personal-Tools/actions) for the Pages build/deployment outcome. GitHub Pages can use a GitHub Actions workflow even for branch-based publication. Do not assume the absence of a workflow run means the site is current.
+4. **Important:** Commit messages containing `[skip ci]` or related skip instructions may suppress workflow execution. An automation-token push can also fail to trigger a Pages build. When a commit is not published, diagnose its trigger, actor, Pages configuration, and build status before claiming a live update. Never manufacture a no-op commit, rerun or dispatch an Actions workflow without inspecting its `runs-on` and obtaining explicit task-specific permission for any GitHub-hosted runner minutes. A verified self-hosted/no-hosted-minutes route is preferred.
+5. Once publishing completes, refresh the live site and directly compare the served SVGs and catalogue with the intended `main` files. Browser caching can hide changes; use a fresh load or a cache-busting URL for verification. Record exact source commit, publication evidence, live paths checked, and any unresolved mismatch.
+
+### Combined People verification
+
+The current first-three question compositions are [Q1](Drawings/combined-people-q1-question.svg), [Q2](Drawings/combined-people-q2-question.svg), and [Q3](Drawings/combined-people-q3-question.svg). Verify all three appear under Combined People, retain their linked source People cards and conceptual relationships, and match the latest accepted `main` content. The older `review/combined-people-three-compositions` branch diverges from `main`; do not merge its older SVGs wholesale or reintroduce the Q1 referral panel. If Pages is delayed or blocked, label the live state **UNVERIFIED**, not published.
+
+**Release ownership:** [Job 6](../CLAUDE%20Job%206.md) tracks publication and live verification across sites. For this Drawing Library, its publication action is GitHub Pages verification, not the Dot/ChatGPT Sites procedure reserved for the Study Guide.
 
 ## Legacy standalone All Answers components (not live references)
 
