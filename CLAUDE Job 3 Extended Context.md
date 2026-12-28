@@ -126,3 +126,8 @@ The owner explicitly rejected changing individual People cards inside Combined P
 ## Ownership correction (2026-12-28)
 
 The owner moved **former 3D technical variation selection/rendering** to **Job 2K** and **adaptive Learning Companion width implementation** to **Job 2L**. These are newly open Job 2 tasks, not retroactive defects in completed 2A–2J. Historical discussion above remains for design rationale, but any instructions there assigning technical implementation or variation routing to Job 3 are superseded by this section. Job 3 owns deciding which concepts, people and relationships belong in an original or variation composition; Job 2 owns selecting and rendering approved compositions for the actual variation. Job 3 provides desired composition dimensions and readability constraints; Job 2 owns responsive panel implementation. Job 3A All Answers and 3B Combined People are awaiting owner review, with no implied approval. Preserve the source-card contract and record educational approval separately from technical success.
+
+
+## Current composition/infrastructure/release boundary (2026-12-28)
+
+Retain the detailed pedagogical examples and visual acceptance requirements above. **Job 3** decides and validates educational compositions; **Job 1** repairs source cards; **Job 2K/2L** implements variation selection and responsive Study Guide layout; **Job 6** handles any ChatGPT Sites deployment and live verification. Historical statements assigning adaptive width implementation to Job 3 or treating Study Guide publication as Job 2 completion are superseded by this ownership map. This does not mark any 3A/3B educational review as approved or remove any remaining composition work.
