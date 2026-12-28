@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q639-true-variance-title q639-true-variance-desc" data-purple-book-question="639" data-answer-index="3" data-concept-id="true-variance" font-family="system-ui,sans-serif">
   <title id="q639-true-variance-title">True Variance</title>
-  <desc id="q639-true-variance-desc">A grid of one hundred small squares stands for all the variance. A green block, seven squares wide and seven high, covers forty-nine of them. A correlation of .70 multiplied by itself gives .49, or 49 per cent shared variance.</desc>
+  <desc id="q639-true-variance-desc">A grid of one hundred small squares stands for all the variance. A green block, seven squares wide and seven high, covers forty-nine of them. A correlation of .70 multiplied by itself gives .49, or 49 per cent: the exam answer. In test theory, a reliability of .70 already means 70 per cent true variance.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q639-true-variance-art" text-anchor="middle" font-size="10">
@@ -123,8 +123,8 @@
           <text x="136.5" y="158" font-size="8.5" fill="#cce5ff">shared</text>
         </g>
         <g id="q639-true-variance-takeaway" data-component="takeaway">
-          <text x="88" y="186" font-size="10" fill="#cce5ff">The squared value is the</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">coefficient of determination</text>
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Science: in test theory, .70</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">already means 70% true</text>
         </g>
       </g>
     </g>

@@ -8312,7 +8312,7 @@ const LIBRARY_FEEDBACK = [
     "file": "Purple Book 639 - True Variance - Feedback.svg",
     "source": "By Question",
     "title": "True Variance",
-    "words": "Purple Book 639 True Variance Exam rule: square it .70 wide All variance = 100 squares .70 × .70 = .49 49% true variance 51% not shared The squared value is the coefficient of determination feedback",
+    "words": "Purple Book 639 True Variance Exam rule: square it .70 wide All variance = 100 squares .70 × .70 = .49 49% true variance 51% not shared Science: in test theory, .70 already means 70% true feedback",
     "svg": null,
     "questions": [],
     "sourceUrl": "Feedback/Purple%20Book%20639%20-%20True%20Variance%20-%20Feedback.svg",
