@@ -837,6 +837,11 @@ const QUESTION_BY_FILE=Object.fromEntries(Object.entries(CANONICAL_NAMES).flatMa
 const TRIANGLE_VIEW_BY_ID=Object.fromEntries(Object.entries(SOURCE_ID_RENAMES).flatMap(([sourceId,previousId])=>/ought-learning-visuals/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-learn']]:/triangle-visuals-valence/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-compare']]:/triangle-visuals/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-explore']]:[]));
 function loadRenamedStorage(key){let stored={};try{stored=JSON.parse(localStorage.getItem(key))||{}}catch(e){}const migrated={};let changed=false;for(const [id,value] of Object.entries(stored)){const nextId=ID_RENAMES[id]||id;migrated[nextId]=value;if(nextId!==id)changed=true}if(changed)try{localStorage.setItem(key,JSON.stringify(migrated))}catch(e){}return migrated}
 let status=loadRenamedStorage('drawings');
+// Newly published Q2 Front Runner must not inherit a stale local Delete flag.
+if(status['combined-people-q2-front-runner.svg']==='del'){
+  delete status['combined-people-q2-front-runner.svg'];
+  try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}
+}
 let edits=loadRenamedStorage('drawing-svg-edits-v2');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const escapeText=s=>String(s||'');
