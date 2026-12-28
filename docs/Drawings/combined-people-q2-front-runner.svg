@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1250" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Question 2: Cultural Lenses · Combined Front Runner</title>
+<desc id="desc">Expanded people cards for Kenneth Pike, Albert Ellis and Maxie Maultsby, with an emic-versus-etic concept comparison and the separate Ellis-to-Maultsby rational therapy relationship. Cultural interpretation is the question; rational therapy is a distractor, not a cultural lens.</desc>
+<rect x="6" y="6" width="888" height="1238" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<g text-anchor="middle"><text x="450" y="45" font-size="26" font-weight="700" fill="#e5eef8">Cultural lenses and rational therapies</text><text x="450" y="75" font-size="16" fill="#b9cadd">Two fields. Which one interprets a client's culture?</text></g>
+<path d="M24 94H876" stroke="#83b7e8"/><text x="235" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#e9bf83">CULTURAL RESEARCH</text><text x="678" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#cbb2e9">RATIONAL THERAPIES</text>
+<path d="M450 137V1070" stroke="#7892b0" stroke-width="2" stroke-dasharray="7 7"/>
+<svg id="person-pike" x="65" y="155" width="340" height="359" data-source="Drawings/People - Kenneth Pike v1.svg"/>
+<svg id="person-ellis" x="505" y="155" width="340" height="359" data-source="Drawings/People - Albert Ellis v1.svg"/>
+<svg id="person-maultsby" x="505" y="705" width="340" height="359" data-source="Drawings/People - Maxie Maultsby v1.svg"/>
+<g text-anchor="middle"><text x="235" y="540" font-size="16" font-weight="700" fill="#e9bf83">PIKE'S TWO LENSES</text></g>
+<g id="emic-etic-concept" >
+<rect x="38" y="558" width="192" height="205" rx="12" fill="#1b3049" stroke="#e9bf83" stroke-width="2"/>
+<rect x="240" y="558" width="192" height="205" rx="12" fill="#1b3049" stroke="#8ad6c2" stroke-width="2"/>
+<g text-anchor="middle"><text x="134" y="597" font-size="24" font-weight="700" fill="#e9bf83">EMIC</text><text x="336" y="597" font-size="24" font-weight="700" fill="#8ad6c2">ETIC</text>
+<text x="134" y="633" font-size="16" fill="#e5eef8">Insider lens</text><text x="336" y="633" font-size="16" fill="#e5eef8">Outsider lens</text>
+<text x="134" y="669" font-size="14" fill="#b9cadd">Meaning from within</text><text x="336" y="669" font-size="14" fill="#b9cadd">Compare across</text><text x="134" y="689" font-size="14" fill="#b9cadd">this culture</text><text x="336" y="689" font-size="14" fill="#b9cadd">cultures</text>
+<text x="134" y="735" font-size="13" fill="#e9bf83">Client's perspective</text><text x="336" y="735" font-size="13" fill="#8ad6c2">External framework</text></g>
+</g>
+<g id="therapy-relationship" text-anchor="middle"><path d="M675 516V684" fill="none" stroke="#cbb2e9" stroke-width="3"/><path d="M666 672L675 689L684 672" fill="none" stroke="#cbb2e9" stroke-width="2"/><rect x="490" y="565" width="370" height="90" rx="12" fill="#1b3049" stroke="#cbb2e9"/><text x="675" y="590" font-size="17" font-weight="700" fill="#cbb2e9">ELLIS → MAULTSBY</text><text x="675" y="614" font-size="15" fill="#e5eef8">Ellis's ABC model informed</text><text x="675" y="636" font-size="15" fill="#e5eef8">Maultsby's distinct RBT approach</text></g>
+<g id="question-application"><rect x="38" y="794" width="394" height="236" rx="12" fill="#1b3049" stroke="#e9bf83" stroke-width="2"/><g text-anchor="middle"><text x="235" y="832" font-size="17" font-weight="700" fill="#e9bf83">APPLY TO QUESTION 2</text><text x="235" y="873" font-size="17" fill="#e5eef8">Understand a client within</text><text x="235" y="897" font-size="17" fill="#e5eef8">their own cultural frame</text><text x="235" y="948" font-size="25" font-weight="700" fill="#e9bf83">EMIC</text><text x="235" y="985" font-size="14" fill="#b9cadd">Not a method for changing beliefs</text></g></g>
+<path d="M25 1102H875" stroke="#7892b0"/><g text-anchor="middle" fill="#b9cadd"><text x="450" y="1135" font-size="15">1912 Pike · 1913 Ellis · 1932 Maultsby (birth years)</text><text x="450" y="1164" font-size="14">Separate fields: the divider does not imply intellectual influence.</text><text x="450" y="1192" font-size="14">The Ellis → Maultsby arrow indicates a documented model relationship.</text></g>
+</svg>
