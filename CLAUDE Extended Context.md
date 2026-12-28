@@ -101,7 +101,8 @@ This section is a **context map**, not an active task request, implementation pl
 | Job 3 (active) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
 | [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
 | [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
-| [Job 6](CLAUDE%20Job%206.md) | Release and live verification | [Job 6 release plan](CLAUDE%20Job%206.md) |
+| [Job 6](CLAUDE%20Job%206.md) | Dinosaur anatomy and catalogue | [Job 6 detailed context](CLAUDE%20Job%206%20Extended%20Context.md) |
+| [Shared release](CLAUDE%20Release.md) | Release and live verification | [Shared release process](CLAUDE%20Release.md) |
 
 
 
