@@ -90,6 +90,16 @@ The owner chose the live link. A Study Guide drawing with `data-library-source="
 
 **After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
 
+**Live check (2C to 2G), 2026-12-28:** done on the live Study Guide site, read-only, with a browser that blocked every write.
+- **Same as the source:** the live page and a build of `f897ea6` gave the same result in 5,188 companion panels and dialogs.
+- **Live link:** 14 linked People cards had changed in the library after the release. Brill and Chodorow were opened in a variation on the live site: both showed the current library card, not the stored copy.
+- **Addresses:** all 640 linked card files load from the published library.
+- **Question 816, answer A:** shows "Is sadness the only concern?". This no longer proves the live link, because release 2 also stores that text. Use a card that changed after the last release.
+- **Release 3 is not live:** the live data still has 480 `Decisive Wording`, 480 `Knowledge`, 24 `Feedback` and 24 `All Answers` drawings. After release 3 it must have 456 `Knowledge` and none of the other three.
+- **Method:** load the live page, count `PB.raw.learning[*].companion_development.diagrams`, compare every panel through `developedLearningPanel` with a local build, then compare linked stored copies with the published library to find a changed card. The session needs the live site in its allowed network hosts.
+
+**ICC-System branches, 2026-12-28:** 7 remain after the clean-up (issue 47): `main`, `study-guide-source-recovery`, `claude/library-variations-80` (release 2, now live: can be deleted), `claude/remove-old-drawings` (delete after release 3), `fix/companion-effective-content` (owner decides later), `persistent-host-releases`, `historical-capability-recovery`.
+
 **Old drawings (2H):** `550baf3` on `study-guide-source-recovery` removes 552 unused drawings from `companion_development.diagrams`: 480 `Decisive Wording`, 24 `Feedback`, 24 `All Answers` and the 24 `Knowledge` drawings of the six openers. It also removes the two `NCE Inline SVG Source Patch` files and `apply_nce_svg_patch.mjs`. **Keep the other 456 `Knowledge` drawings:** Theory & Concepts shows them for 114 questions. The first version (`4d28f9c`) removed them by mistake, and ChatGPT put them back. Cause: the test called `PB.review.learningPanel`, but the page uses `PB.companionDevelopment.developedLearningPanel`, which adds these drawings. Always test Companion tabs through `developedLearningPanel`. Repeated test on 2026-12-28: 5,188 checks, no difference; 194 variations with the original answers match their original question on every tab except Compare, which changes with the correct answer. Keep the stored copies in `feedback-rich-answers.json`: they are the offline fallback.
 
 ### Card addresses, renames and replacement (2B; done 2026-12-27)
