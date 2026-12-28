@@ -23,6 +23,14 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Investigate all transitions autonomously, repair clear defects and independently resolve ordinary geometric decisions using the established contract. Preserve working animation and keyboard mappings. Escalate only genuinely irreconcilable design conflicts or blockers. The owner is not required to supply a list of defective transitions before work begins.
 
+## Status (first pass)
+
+ICC-System branch `claude/pensive-cori-jwgu7c`. Not merged into `study-guide-source-recovery`, not published.
+
+- **Checked:** 108 transitions recorded frame by frame in Chromium, with no page errors. Only the worst ones were inspected by eye. No element-level matrix yet.
+- **Repaired:** the entered concept's name vanished on the first frame; going into the Full Triangle from a lower triangle showed a double image.
+- **Open:** Ought groups fade in on Back instead of moving; Ought tetrahedra to Full Triangle needs a mapping review; four test files still fail (`affect_leaf_continuity`, `containment_continuity`, `obs_readability`, `study_guide_references`); element-level matrix (4A, 4C, 4E); speed work (4F).
+
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
 **Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.
