@@ -10,7 +10,7 @@ grep -n '^#' "CLAUDE Extended Context.md"
 
 To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_EDITING' "CLAUDE Extended Context.md"`.
 
-**Upkeep:** Keep shared technical context here; maintain active checklists and completion evidence in the linked job plans and extended contexts.
+**Upkeep:** Keep shared technical context here; maintain active checklists and completion evidence in the linked job plans and extended contexts. Job scope belongs to the current `CLAUDE Job N.md` plan, release authority to `CLAUDE Release.md`, and Drawing Library editing rules to `docs/AGENTS.md` and `docs/README.md`. Historical context is reference material, not a competing active job queue.
 ---
 
 ## Navigation and source authority
