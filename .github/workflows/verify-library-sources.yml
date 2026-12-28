@@ -16,6 +16,7 @@ on:
       - 'docs/*Catalogue v1.js'
       - 'docs/*v1.py'
       - 'docs/Question Card Map v1.json'
+      - 'docs/Prepare Library v1.py'
       - '.github/workflows/verify-library-sources.yml'
   workflow_dispatch:
 permissions:
@@ -26,22 +27,31 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Verify organized support files match canonical sources
-        run: python3 "docs/Sync Library v1.py" --check
-      - name: Verify artwork copies match canonical sources
-        run: python3 "docs/Sync Artwork v1.py" --check
-      - name: Verify catalogue and artwork references
-        run: python3 "docs/Check Library v1.py"
-      - name: Verify application asset references
+      - name: Check all canonical and mirrored assets, catalogue references and JavaScript syntax
+        run: python3 "docs/Prepare Library v1.py" --check
+      - name: Prove stale support mirror is rejected
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          root=Path('docs')
-          html=(root/'index.html').read_text()
-          for path in ['App/Library%20App%20v1.js','App/Library%20Styles%20v1.css',
-              'Catalogues/Library%20Catalogue%20v1.js','Catalogues/People%20Catalogue%20v1.js',
-              'Catalogues/Feedback%20Catalogue%20v1.js','Catalogues/Blank%20Feedback%20Catalogue%20v1.js']:
-              assert path in html, path
-              assert (root/path.replace('%20',' ')).is_file(),path
-          print('PASS: all six runtime assets')
+          p=Path('docs/App/Library Styles v1.css')
+          p.write_bytes(p.read_bytes()+b'\n/* CI stale-copy fixture */\n')
           PY
+          if python3 "docs/Sync Library v1.py" --check; then
+            echo "ERROR: stale runtime mirror was accepted"
+            exit 1
+          fi
+          git restore -- "docs/App/Library Styles v1.css"
+      - name: Prove stale artwork mirror is rejected
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=next(Path('docs/Artwork/Feedback').glob('*.svg'))
+          p.write_bytes(p.read_bytes()+b'\n<!-- CI stale-copy fixture -->\n')
+          PY
+          if python3 "docs/Sync Artwork v1.py" --check; then
+            echo "ERROR: stale artwork mirror was accepted"
+            exit 1
+          fi
+          git restore -- docs/Artwork
+      - name: Final clean verification
+        run: python3 "docs/Prepare Library v1.py" --check
