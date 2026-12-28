@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q594-supply-title q594-supply-desc" data-purple-book-question="594" data-answer-index="1" data-concept-id="supply-and-demand-for-workers" font-family="system-ui,sans-serif">
+  <title id="q594-supply-title">Supply and Demand for Workers</title>
+  <desc id="q594-supply-desc">A graph with pay on the vertical axis and number of workers on the horizontal axis. The supply line rises: more people want the job at higher pay. The demand line falls: employers want to hire fewer people at higher pay.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q594-supply-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Supply and Demand</text>
+      <text x="88.5" y="29" font-size="12" fill="#cce5ff" font-weight="bold">for Workers</text>
+      <text x="88.5" y="42" font-size="10" fill="#83b7e8">What happens as pay rises</text>
+      <g id="q594-supply-axes">
+          <path d="M30 53 V129 H124 M26.5 57.5 L30 52 L33.5 57.5 M118.5 125.5 L124 129 L118.5 132.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text transform="translate(23 91) rotate(-90)" font-size="8.5" fill="#cce5ff">Pay</text>
+          <text x="77" y="140" font-size="8.5" fill="#cce5ff">Number of workers</text>
+      </g>
+      <g id="q594-supply-supply">
+          <path d="M40 121 Q80 108 108 62" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="114" y="61" font-size="9" fill="#c3f4e2" font-weight="bold" text-anchor="start">Supply</text>
+          <text x="114" y="71" font-size="8" fill="#c3f4e2" text-anchor="start">people who</text>
+          <text x="114" y="80" font-size="8" fill="#c3f4e2" text-anchor="start">want work</text>
+      </g>
+      <g id="q594-supply-demand">
+          <path d="M40 62 Q68 108 108 121" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="114" y="95" font-size="9" fill="#ffe3b0" font-weight="bold" text-anchor="start">Demand</text>
+          <text x="114" y="105" font-size="8" fill="#ffe3b0" text-anchor="start">jobs on</text>
+          <text x="114" y="114" font-size="8" fill="#ffe3b0" text-anchor="start">offer</text>
+      </g>
+      <g id="q594-supply-reading">
+          <text x="88.5" y="155" font-size="8" fill="#83b7e8">Basic model: other things equal</text>
+      </g>
+      <g id="q594-supply-takeaway" data-component="takeaway">
+        <text x="88.5" y="179.5" font-size="10" fill="#cce5ff">Pay up: more people apply,</text>
+        <text x="88.5" y="192.5" font-size="10" fill="#cce5ff">but employers hire fewer</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1047-refraining-title q1047-refraining-desc" data-purple-book-question="1047" data-answer-index="1" data-concept-id="refraining-from-a-diagnosis" font-family="system-ui,sans-serif">
+  <title id="q1047-refraining-title">Refraining From a Diagnosis</title>
+  <desc id="q1047-refraining-desc">A balance scale weighs the benefit of a diagnosis against its harm. The harm side is heavier, so no diagnosis is given. Below, the client and counsellor discuss it together and the counsellor has the final say. A false diagnosis is never the solution. In Ontario, registered psychotherapists (RPs) may not communicate a diagnosis.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1047-refraining-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88.5" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Refraining From</text>
+<text x="88.5" y="35" font-size="12" fill="#cce5ff" font-weight="bold">a Diagnosis</text>
+<text x="88.5" y="49" font-size="10" fill="#83b7e8">When a label could harm</text>
+<g id="q1047-refraining-balance-scale">
+  <path d="M88.5 61 V113 M78 113 H99" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 65 L131 77" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88.5" cy="71" r="3" fill="#cce5ff"/>
+  <path d="M46 65 L30 81 M46 65 L62 81" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M131 77 L115 92 M131 77 L147 92" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q1047-refraining-benefit">
+  <rect x="17" y="81" width="58" height="25" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+  <text x="46" y="91" font-size="8.5" fill="#c3f4e2" font-weight="bold">Benefit</text>
+  <text x="46" y="101" font-size="8" fill="#c3f4e2">care, funding</text>
+</g>
+<g id="q1047-refraining-harm">
+  <rect x="102" y="92" width="59" height="25" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+  <text x="131.5" y="102" font-size="8.5" fill="#ffe3b0" font-weight="bold">Harm</text>
+  <text x="131.5" y="112" font-size="8" fill="#ffe3b0">lasting stigma</text>
+</g>
+<g id="q1047-refraining-decide-together">
+  <g transform="translate(28 130) scale(0.9)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <g transform="translate(149 130) scale(0.9)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <text x="30" y="155" font-size="8" fill="#dfc3f5">Client</text>
+  <text x="143" y="155" font-size="8" fill="#cce5ff">Counsellor</text>
+  <text x="88.5" y="130" font-size="8.5" fill="#c3f4e2" font-weight="bold">Decide together</text>
+  <path d="M44 135 H133 M48 131.5 L44 135 L48 138.5 M129 131.5 L133 135 L129 138.5" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="148" font-size="8" fill="#cce5ff">Counsellor has</text>
+  <text x="84" y="157" font-size="8" fill="#cce5ff">the final say</text>
+</g>
+<g id="q1047-refraining-takeaway" data-component="takeaway">
+<text x="88.5" y="186" font-size="10" fill="#cce5ff">Exam: this can be ethical</text>
+<text x="88.5" y="199" font-size="10" fill="#cce5ff">Ontario: RPs cannot diagnose</text>
+</g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

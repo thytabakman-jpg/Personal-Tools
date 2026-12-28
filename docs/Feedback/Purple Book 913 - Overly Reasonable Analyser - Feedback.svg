@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q913-analyser-title q913-analyser-desc" data-purple-book-question="913" data-answer-index="2" data-concept-id="overly-reasonable-analyser" font-family="system-ui,sans-serif">
+  <title id="q913-analyser-title">Overly Reasonable Analyser</title>
+  <desc id="q913-analyser-desc">Under stress, a stiff figure with a computer screen for a head gives out facts and logic. The heart, labelled feelings, sits apart from the figure in a locked box.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q913-analyser-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Overly Reasonable</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Analyser</text><text x="88" y="49" font-size="10" fill="#83b7e8">Satir: the computer style</text>
+        <g id="q913-analyser-stress">
+          <path d="M25 78 Q17 77 19 70 Q21 64 28 66 Q33 58 42 62 Q51 58 56 66 Q64 64 65 71 Q66 78 59 78 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="42" y="73.5" font-size="8" fill="#ffe3b0">Stress</text><path d="M42 82 l-3 5 h5 l-3 5" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q913-analyser-computer-person">
+          <path d="M68 145 V128 Q68 119 77 119 H99 Q108 119 108 128 V145 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3"/><rect x="83" y="109" width="10" height="10" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><rect x="69" y="82" width="38" height="28" rx="4" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3"/><rect x="73" y="86" width="30" height="20" rx="2" fill="#14263b"/><circle cx="82" cy="93" r="1.5" fill="#cce5ff"/><circle cx="94" cy="93" r="1.5" fill="#cce5ff"/><path d="M81 101 H95" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="158" font-size="8.5" fill="#cce5ff">Calm, detached</text>
+        </g>
+        <g id="q913-analyser-logic-out">
+          <path d="M109 90 H118 M114.5 87 L118.5 90 L114.5 93" fill="none" stroke="#B38FE5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="69" width="39" height="42" rx="4" fill="#294764" stroke="#B38FE5" stroke-width="1.3"/><text x="141.5" y="81" font-size="8.5" fill="#cce5ff">Facts</text><text x="141.5" y="93" font-size="8.5" fill="#cce5ff">Logic</text><text x="141.5" y="105" font-size="8.5" fill="#cce5ff">Rules</text>
+        </g>
+        <g id="q913-analyser-feelings-locked-away">
+          <path d="M30 126 C24 121 21 117.5 21 114 C21 109 27.5 108 30 112.5 C32.5 108 39 109 39 114 C39 117.5 36 121 30 126 Z" fill="#00BCAA"/><rect x="15" y="103" width="30" height="28" rx="4" fill="none" stroke="#00BCAA" stroke-width="1.4"/><rect x="40" y="123" width="13" height="10" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M43 123 V120 Q43 116.5 46.5 116.5 Q50 116.5 50 120 V123" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="35" y="145" font-size="8.5" fill="#cce5ff">Feelings</text>
+        </g>
+        <g id="q913-analyser-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Intellectualisation: logic</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">keeps feelings away</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

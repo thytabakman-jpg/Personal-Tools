@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q96-no-single-title q96-no-single-desc" data-purple-book-question="96" data-answer-index="0" data-concept-id="no-single-developmental-theory" font-family="system-ui,sans-serif">
+  <title id="q96-no-single-title">No Single Developmental Theory</title>
+  <desc id="q96-no-single-desc">Four pieces meet around one developing person. Freud covers psychosexual development, Piaget thinking, Erikson psychosocial development and Kohlberg moral reasoning. Only the pieces together give a full view.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q96-no-single-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q96-no-single-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">No Single</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Developmental Theory</text><text x="88" y="49" font-size="10" fill="#83b7e8">Each one shows a part</text></g>
+        <g id="q96-no-single-four-theories"><rect x="17" y="58" width="70" height="48" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" /><text x="52" y="77" font-size="9" fill="#dfc3f5" font-weight="bold">Freud</text><text x="52" y="88" font-size="8" fill="#dfc3f5">Psychosexual</text><rect x="89" y="58" width="70" height="48" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="124" y="77" font-size="9" fill="#cce5ff" font-weight="bold">Piaget</text><text x="124" y="88" font-size="8" fill="#cce5ff">Thinking</text><rect x="17" y="108" width="70" height="48" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><text x="52" y="139" font-size="9" fill="#ffe3b0" font-weight="bold">Erikson</text><text x="52" y="150" font-size="8" fill="#ffe3b0">Psychosocial</text><rect x="89" y="108" width="70" height="48" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" /><text x="124" y="139" font-size="9" fill="#c3f4e2" font-weight="bold">Kohlberg</text><text x="124" y="150" font-size="8" fill="#c3f4e2">Moral</text></g>
+        <g id="q96-no-single-whole-person"><circle cx="88" cy="107" r="17" fill="#1b3049" stroke="#cce5ff" stroke-width="1.4"/><circle cx="88" cy="101" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M79 117 Q80 108 88 108 Q96 108 97 117 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q96-no-single-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">No theory explains it all:</text><text x="88" y="199" font-size="10" fill="#cce5ff">know all the major ones</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

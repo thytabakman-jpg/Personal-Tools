@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q566-pink-title q566-pink-desc" data-purple-book-question="566" data-answer-index="3" data-concept-id="pink-collar-jobs" font-family="system-ui,sans-serif">
+<title id="q566-pink-title">Pink-Collar Jobs</title>
+<desc id="q566-pink-desc">Shirts with different collars. White and blue collars stand for executive and labour jobs, where men are overrepresented. A larger pink collar stands for jobs held mostly by women, such as secretary, child-care worker and beautician.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q566-pink-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Pink-Collar Jobs</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">Held mostly by women</text>
+<g id="q566-pink-more-men">
+<text x="49" y="60" font-size="9" fill="#cce5ff" font-weight="bold">More men</text>
+<g transform="translate(49 65) scale(0.82)"><path d="M-8 0 L-20 6 L-24 20 L-15 22 L-14 16 V36 H14 V16 L15 22 L24 20 L20 6 L8 0 Q0 7 -8 0 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8 0 L-11 5 L-5 13 L0 6 L5 13 L11 5 L8 0 Q0 7 -8 0 Z" fill="#dfe8f0" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="49" y="106" font-size="8.5" fill="#cce5ff">Executive</text>
+<g transform="translate(49 113) scale(0.82)"><path d="M-8 0 L-20 6 L-24 20 L-15 22 L-14 16 V36 H14 V16 L15 22 L24 20 L20 6 L8 0 Q0 7 -8 0 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8 0 L-11 5 L-5 13 L0 6 L5 13 L11 5 L8 0 Q0 7 -8 0 Z" fill="#3f78b8" stroke="#a9d2f7" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="49" y="154" font-size="8.5" fill="#cce5ff">Labour</text>
+</g>
+<g id="q566-pink-divider">
+<path d="M88 54 V160" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+</g>
+<g id="q566-pink-more-women">
+<text x="127" y="60" font-size="9" fill="#ffd9e8" font-weight="bold">More women</text>
+<g transform="translate(127 67) scale(1.15)"><path d="M-8 0 L-20 6 L-24 20 L-15 22 L-14 16 V36 H14 V16 L15 22 L24 20 L20 6 L8 0 Q0 7 -8 0 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8 0 L-11 5 L-5 13 L0 6 L5 13 L11 5 L8 0 Q0 7 -8 0 Z" fill="#5c3550" stroke="#f0a3c6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="127" y="121" font-size="8.5" fill="#ffd9e8" font-weight="bold">Pink collar</text>
+<text x="127" y="134" font-size="8.5" fill="#ffd9e8">Secretary</text>
+<text x="127" y="145" font-size="8" fill="#ffd9e8">Child-care worker</text>
+<text x="127" y="156" font-size="8.5" fill="#ffd9e8">Beautician</text>
+</g>
+<g id="q566-pink-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Many of these jobs pay</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">less, but not all of them</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

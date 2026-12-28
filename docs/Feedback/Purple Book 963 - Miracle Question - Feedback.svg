@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q963-miracle-question-title q963-miracle-question-desc" data-purple-book-question="963" data-answer-index="3" data-concept-id="miracle-question" font-family="system-ui,sans-serif">
+  <title id="q963-miracle-question-title">Miracle Question</title>
+  <desc id="q963-miracle-question-desc">A house is split into two rooms. On the left it is night and a person sleeps while a miracle removes the problem. On the right it is morning and the person is awake and looks for what is different.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q963-miracle-question-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Miracle Question</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Solution-focused therapy</text>
+        <g id="q963-miracle-question-night-room">
+          <path d="M17 160 V80 L88 54 V160 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M55 74 A9 9 0 1 0 63 87 A8 8 0 0 1 55 74 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M35 85 L35.9 87.1 L38 88 L35.9 88.9 L35 91 L34.1 88.9 L32 88 L34.1 87.1 Z" fill="#54452f" stroke="#e3b264" stroke-width="0.8" stroke-linejoin="round"/>
+          <path d="M74 72 L74.9 74.1 L77 75 L74.9 75.9 L74 78 L73.1 75.9 L71 75 L73.1 74.1 Z" fill="#54452f" stroke="#e3b264" stroke-width="0.8" stroke-linejoin="round"/>
+          <path d="M76 92 L76.9 94.1 L79 95 L76.9 95.9 L76 98 L75.1 95.9 L73 95 L75.1 94.1 Z" fill="#54452f" stroke="#e3b264" stroke-width="0.8" stroke-linejoin="round"/>
+          <path d="M26 113 V135 M26 129 H79 V135" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M44 129 V124 Q46 117 56 118 Q72 117 79 129 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="36" cy="123" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M33.6 123 q1.2 1.2 2.4 0 M37 123 q1 1.2 2 0" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="52" y="146" font-size="8" fill="#dfc3f5">Night: the</text>
+          <text x="52" y="155" font-size="7.5" fill="#dfc3f5">miracle happens</text>
+        </g>
+        <g id="q963-miracle-question-morning-room">
+          <path d="M88 160 V54 L159 80 V160 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <g transform="translate(10 13)"><circle cx="127" cy="80" r="6" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/>
+          <path d="M127 71 V68 M127 89 V92 M118 80 H115 M136 80 H139 M120.6 73.6 L118.5 71.5 M133.4 73.6 L135.5 71.5 M120.6 86.4 L118.5 88.5 M133.4 86.4 L135.5 88.5" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g transform="translate(108 96) scale(1.35)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M106 97 q2 2.4 4 0" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="124" y="127" font-size="8.5" font-weight="bold" fill="#c3f4e2">What is</text>
+          <text x="124" y="136.5" font-size="8.5" font-weight="bold" fill="#c3f4e2">different?</text>
+          <text x="124" y="147" font-size="7.5" fill="#cce5ff">Morning:</text>
+          <text x="124" y="155.5" font-size="7.5" fill="#cce5ff">look for signs</text>
+        </g>
+        <g id="q963-miracle-question-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Imagine the problem is gone</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">and describe the new day</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

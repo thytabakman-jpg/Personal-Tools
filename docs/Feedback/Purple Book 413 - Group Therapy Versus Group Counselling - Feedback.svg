@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q413-therapy-counselling-title q413-therapy-counselling-desc" data-purple-book-question="413" data-answer-index="1" data-concept-id="group-therapy-versus-group-counselling" font-family="system-ui,sans-serif">
+  <title id="q413-therapy-counselling-title">Group Therapy Versus Group Counselling</title>
+  <desc id="q413-therapy-counselling-desc">Two icebergs in water. Group counselling, or interpersonal problem solving, works mainly with conscious concerns above the water. Group therapy, or personality reconstruction, also works far below the water with severe problems. Bars show a shorter duration for counselling and a longer duration for therapy.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q413-therapy-counselling-art" text-anchor="middle" font-size="10">
+      <g id="q413-therapy-counselling-heading">
+        <text x="88.5" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Group Therapy Versus</text>
+        <text x="88.5" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Group Counselling</text>
+        <text x="88.5" y="43" font-size="10" fill="#83b7e8">Some theorists separate them</text>
+      </g>
+      <g id="q413-therapy-counselling-group-counselling">
+        <text x="48" y="56" font-size="9.5" fill="#cce5ff" font-weight="bold">Counselling</text>
+        <text x="48" y="67" font-size="8" fill="#cce5ff">Interpersonal</text>
+        <text x="48" y="76" font-size="8" fill="#cce5ff">problem solving</text>
+      </g>
+      <g id="q413-therapy-counselling-group-therapy">
+        <text x="129" y="56" font-size="9.5" fill="#dfc3f5" font-weight="bold">Therapy</text>
+        <text x="129" y="67" font-size="8" fill="#dfc3f5">Personality</text>
+        <text x="129" y="76" font-size="8" fill="#dfc3f5">reconstruction</text>
+      </g>
+      <g id="q413-therapy-counselling-water">
+        <rect x="14" y="100" width="149" height="37" fill="#294764" fill-opacity=".55"/>
+        <path d="M14 100 H163" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q413-therapy-counselling-counselling-depth">
+        <path d="M34 100 L42 85 L49 89 L55 82 L63 100 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+        <path d="M34 100 L39 108 H58 L63 100" fill="none" stroke="#78d8b8" stroke-dasharray="2.5 2.5"/>
+        <text x="48" y="120" font-size="8.5" fill="#cce5ff">Conscious</text>
+        <text x="48" y="130" font-size="8.5" fill="#cce5ff">concerns</text>
+      </g>
+      <g id="q413-therapy-counselling-therapy-depth">
+        <path d="M114 100 L122 85 L129 89 L135 82 L144 100 L154 114 L142 134 H116 L103 114 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+        <text x="129" y="113" font-size="8.5" fill="#dfc3f5">Severe,</text>
+        <text x="129" y="123" font-size="8.5" fill="#dfc3f5">deeper</text>
+      </g>
+      <g id="q413-therapy-counselling-duration">
+        <rect x="28" y="142" width="40" height="7" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <rect x="98" y="142" width="62" height="7" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="48" y="159" font-size="8.5" fill="#c3f4e2">Shorter</text>
+        <text x="129" y="159" font-size="8.5" fill="#dfc3f5">Longer</text>
+      </g>
+      <g id="q413-therapy-counselling-takeaway" data-component="takeaway">
+        <text x="88.5" y="180" font-size="10" fill="#cce5ff">Therapy lasts longer, but</text>
+        <text x="88.5" y="193" font-size="10" fill="#cce5ff">the two types can overlap</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

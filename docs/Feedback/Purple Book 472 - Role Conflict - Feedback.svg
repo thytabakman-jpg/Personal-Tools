@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q472-role-conflict-title q472-role-conflict-desc" data-purple-book-question="472" data-answer-index="1" data-concept-id="role-conflict" font-family="system-ui,sans-serif">
+  <title id="q472-role-conflict-title">Role Conflict</title>
+  <desc id="q472-role-conflict-desc">A member has the role of encourager. On the left, the expected behaviour is praise. On the right, the actual behaviour is criticism. A not-equal sign between them shows the difference.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q472-role-conflict-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Role Conflict</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The role and the act differ</text>
+        <g id="q472-role-conflict-assigned-role">
+          <rect x="38" y="54" width="100" height="17" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="88" y="65.5" font-size="8.5" fill="#dfc3f5" font-weight="bold">Role: encourager</text>
+          <path d="M66 74 L56 82 M57 77 L56 82 L61 82" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M110 74 L120 82 M119 77 L120 82 L115 82" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q472-role-conflict-expected">
+          <rect x="18" y="86" width="62" height="78" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="49" y="97.5" font-size="8.5" fill="#c3f4e2" font-weight="bold">Expected</text>
+          <path d="M27 103 H71 Q75 103 75 107 V120 Q75 124 71 124 H52 L49 129 L46 124 H27 Q23 124 23 120 V107 Q23 103 27 103 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="49" y="116.5" font-size="8.5" fill="#cce5ff">Well done!</text>
+          <circle cx="49" cy="136" r="6.8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M36.76 156.4 Q38.12 145.5 49 145.5 Q59.88 145.5 61.24 156.4 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q472-role-conflict-differs">
+          <path d="M84.500 126 H91.500 M84.500 131 H91.500 M90.500 121.500 L85.500 135.500" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q472-role-conflict-actual">
+          <rect x="96" y="86" width="62" height="78" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="127" y="97.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">Actual</text>
+          <path d="M105 103 H149 Q153 103 153 107 V120 Q153 124 149 124 H130 L127 129 L124 124 H105 Q101 124 101 120 V107 Q101 103 105 103 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="127" y="116.5" font-size="8" fill="#cce5ff">That is silly.</text>
+          <circle cx="127" cy="136" r="6.8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M114.8 156.4 Q116.1 145.5 127 145.5 Q137.9 145.5 139.2 156.4 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q472-role-conflict-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: expected ≠ actual</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: role demands clash</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

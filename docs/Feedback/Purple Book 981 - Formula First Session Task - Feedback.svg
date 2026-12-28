@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q981-formula-title q981-formula-desc" data-purple-book-question="981" data-answer-index="3" data-concept-id="formula-first-session-task" font-family="system-ui,sans-serif">
+  <title id="q981-formula-title">Formula First Session Task</title>
+  <desc id="q981-formula-desc">A path runs from session one to session two. Between them, at home, the client uses a notebook and a magnifying glass to notice good things that should continue: a shared meal and a good talk.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q981-formula-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Formula First</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Session Task</text><text x="88" y="49" font-size="10" fill="#83b7e8">Notice what should continue</text>
+        <g id="q981-formula-session-one"><rect x="17" y="58" width="38" height="30" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="36" y="71" font-size="8" fill="#cce5ff">Session</text><text x="36" y="82" font-size="9" fill="#cce5ff" font-weight="bold">1</text></g>
+        <g id="q981-formula-session-two"><rect x="121" y="58" width="38" height="30" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="140" y="71" font-size="8" fill="#cce5ff">Session</text><text x="140" y="82" font-size="9" fill="#cce5ff" font-weight="bold">2</text></g>
+        <g id="q981-formula-time-between"><path d="M59 73 H116 M112 69 L117 73 L112 77" fill="none" stroke="#83b7e8" stroke-width="1.5"/><text x="87" y="67" font-size="8.5" fill="#cce5ff" font-weight="bold">At home</text></g>
+        <g id="q981-formula-notebook"><rect x="24" y="93" width="84" height="66" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="30" cy="103" r="1.8" fill="#1b3049" stroke="#78d8b8"/><circle cx="30" cy="115" r="1.8" fill="#1b3049" stroke="#78d8b8"/><circle cx="30" cy="127" r="1.8" fill="#1b3049" stroke="#78d8b8"/><circle cx="30" cy="139" r="1.8" fill="#1b3049" stroke="#78d8b8"/><circle cx="30" cy="150" r="1.8" fill="#1b3049" stroke="#78d8b8"/><text x="69" y="106" font-size="8.5" fill="#c3f4e2" font-weight="bold">Keep this:</text><path d="M38 119 L41 122 L46 115 M38 134 L41 137 L46 130 M38 149 L41 152 L46 145" fill="none" stroke="#78d8b8" stroke-width="1.6"/><text x="51" y="122" font-size="8" fill="#c3f4e2" text-anchor="start">Shared meal</text><text x="51" y="137" font-size="8" fill="#c3f4e2" text-anchor="start">Good talk</text><path d="M51 150 H78" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="3 2"/></g>
+        <g id="q981-formula-magnifier"><path d="M139 141 L150 155" fill="none" stroke="#e3b264" stroke-width="4" stroke-linecap="round"/><circle cx="133" cy="132" r="11.5" fill="#1b3049" stroke="#e3b264" stroke-width="2"/><path d="M125 132 Q133 124 141 132 Q133 140 125 132 Z" fill="#54452f" stroke="#ffe3b0"/><circle cx="133" cy="132" r="2.4" fill="#ffe3b0"/></g>
+        <g id="q981-formula-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">A skeleton-key task, not</text><text x="88" y="199" font-size="10" fill="#cce5ff">a compliment on paper</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

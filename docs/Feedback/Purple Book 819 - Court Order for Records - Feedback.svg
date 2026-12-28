@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q819-order-title q819-order-desc" data-purple-book-question="819" data-answer-index="1" data-concept-id="court-order-for-records" font-family="system-ui,sans-serif">
+  <title id="q819-order-title">Court Order for Records</title>
+  <desc id="q819-order-desc">A court order with a seal points to an open folder. The test record and the test scores both go to the court. A note says counsellors now also ask the court to limit what is released.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q819-order-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Court Order for Records</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Scores go with the records</text>
+        <g id="q819-order-court-order">
+          <path d="M20 59 H58 V110 H20 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="39" y="71" font-size="9" fill="#ffe3b0" font-weight="bold">Court</text>
+          <text x="39" y="81" font-size="9" fill="#ffe3b0" font-weight="bold">order</text>
+          <path d="M26 88 H52" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="39" cy="99" r="6" fill="#e3b264"/>
+          <path d="M36 99 L38.3 101.5 L42.5 96.5" fill="none" stroke="#54452f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q819-order-records-folder">
+          <path d="M62 85 H74 M70 81 L74 85 L70 89" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M79 110 V66 H97 L101 71 H157 V110 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="85" y="59" width="31" height="42" rx="2" fill="#cce5ff" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M90 66 H111 M90 72 H111 M90 78 H104" fill="none" stroke="#294764" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100.5" y="94" font-size="8" fill="#294764" font-weight="bold">Record</text>
+          <rect x="121" y="59" width="31" height="42" rx="2" fill="#c3f4e2" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M127 82 V75 M133 82 V69 M139 82 V72 M145 82 V65" fill="none" stroke="#285b4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="136.5" y="94" font-size="8" fill="#285b4a" font-weight="bold">Scores</text>
+        </g>
+        <g id="q819-order-consent-rule">
+          <text x="88" y="124" font-size="8.5" fill="#cce5ff">Usually: written consent first</text>
+          <text x="88" y="136" font-size="8.5" fill="#ffe3b0" font-weight="bold">Court order: consent not needed</text>
+        </g>
+        <g id="q819-order-current-practice">
+          <rect x="14" y="143" width="149" height="24" rx="4" fill="#14263b" stroke="#e8b563"/>
+          <text x="88" y="153" font-size="8" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Now:</tspan> ask the court to limit it, and</text>
+          <text x="88" y="163" font-size="8" fill="#cce5ff">release only what is essential</text>
+        </g>
+        <g id="q819-order-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: give the court the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">records with the scores</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

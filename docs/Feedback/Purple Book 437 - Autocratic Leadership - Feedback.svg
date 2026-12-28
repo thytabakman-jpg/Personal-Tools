@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q437-autocratic-title q437-autocratic-desc" data-purple-book-question="437" data-answer-index="0" data-concept-id="autocratic-leadership" font-family="system-ui,sans-serif">
+  <title id="q437-autocratic-title">Autocratic Leadership</title>
+  <desc id="q437-autocratic-desc">A leader stands on a raised platform with a megaphone and sends one-way orders down to a row of members. A clock shows that the style helps when a decision is urgent. A frowning face shows that members like it least.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q437-autocratic-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Autocratic</text>
+      <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Leadership</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Also called authoritarian</text>
+      <g id="q437-autocratic-leader-gives-orders">
+        <g transform="translate(42 60.5) scale(1.1)"><circle r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M23 75.5 H61 V84 H23 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M53 63 L66 57 V72 L53 67 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="42" y="82.4" font-size="7.5" fill="#cce5ff">Leader</text>
+      </g>
+      <g id="q437-autocratic-one-way-orders">
+        <path d="M71 68 L84 82 M83.33 77.55 L84 82 L79.61 81.01" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M74 65 L108 82 M105.81 78.07 L108 82 L103.54 82.61" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M75 61 L131 82 M128.41 78.32 L131 82 L126.63 83.08" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="128" y="63" font-size="9.5" font-weight="bold" fill="#ffe3b0">Do this!</text>
+      </g>
+      <g id="q437-autocratic-members">
+        <g transform="translate(88 93) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(112 93) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(136 93) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="112" y="118" font-size="8.5" fill="#dfc3f5">Members follow</text>
+      </g>
+      <g id="q437-autocratic-useful-when-urgent">
+        <rect x="15" y="123" width="71" height="41" rx="5" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+        <circle cx="28" cy="143.5" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+        <path d="M28 138.5 V143.5 L31.5 146" fill="none" stroke="#c3f4e2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="61" y="140" font-size="8.5" fill="#c3f4e2">Helps in</text>
+        <text x="61" y="151" font-size="8.5" font-weight="bold" fill="#c3f4e2">urgency</text>
+      </g>
+      <g id="q437-autocratic-cost">
+        <rect x="91" y="123" width="71" height="41" rx="5" fill="#3f382d" stroke="#e3b264" stroke-width="1.2"/>
+        <circle cx="104" cy="143.5" r="8" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+        <path d="M99.5 139.5 L102.5 141 M108.5 139.5 L105.5 141 M100.5 148.5 Q104 145 107.5 148.5" fill="none" stroke="#ffe3b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="137" y="140" font-size="8.5" fill="#ffe3b0">Can raise</text>
+        <text x="137" y="151" font-size="8.5" font-weight="bold" fill="#ffe3b0">hostility</text>
+      </g>
+      <g id="q437-autocratic-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">The leader decides alone.</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">Members like it least</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

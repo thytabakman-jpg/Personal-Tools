@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q967-rules-title q967-rules-desc" data-purple-book-question="967" data-answer-index="1" data-concept-id="family-rules" font-family="system-ui,sans-serif">
+  <title id="q967-rules-title">Family Rules</title>
+  <desc id="q967-rules-desc">A family stands inside a house. A notice on the wall shows a spoken rule, home by ten. A dashed thought cloud shows an unspoken rule, we never talk about money.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q967-rules-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Family Rules</text><text x="88" y="42" font-size="10" fill="#83b7e8">What behaviour is allowed</text>
+        <g id="q967-rules-house"><path d="M20 82 L88 51 L156 82 M26 80 V163 H150 V80" fill="none" stroke="#83b7e8" stroke-width="1.6"/></g>
+        <g id="q967-rules-spoken-rule"><text x="57" y="83" font-size="8.5" fill="#c3f4e2" font-weight="bold">Spoken</text><rect x="33" y="88" width="48" height="31" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="57" cy="91.5" r="1.4" fill="#c3f4e2"/><text x="57" y="103" font-size="8.5" fill="#c3f4e2">Home</text><text x="57" y="113" font-size="8.5" fill="#c3f4e2">by ten</text></g>
+        <g id="q967-rules-unspoken-rule"><text x="118" y="83" font-size="8.5" fill="#ffe3b0" font-weight="bold">Unspoken</text><rect x="91" y="88" width="54" height="31" rx="13" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 2"/><text x="118" y="101" font-size="8" fill="#ffe3b0">Never talk</text><text x="118" y="111" font-size="8" fill="#ffe3b0">of money</text><circle cx="114" cy="124" r="2.2" fill="#54452f" stroke="#e3b264"/><circle cx="110" cy="130" r="1.5" fill="#54452f" stroke="#e3b264"/></g>
+        <g id="q967-rules-family"><g transform="translate(52 137) scale(1.35)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(76 137) scale(1.35)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(101 143) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(121 143) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g></g>
+        <g id="q967-rules-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Rules guide behaviour;</text><text x="88" y="199" font-size="10" fill="#cce5ff">boundaries separate members</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

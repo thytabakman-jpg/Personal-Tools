@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q426-open-closed-title q426-open-closed-desc" data-purple-book-question="426" data-answer-index="1" data-concept-id="open-and-closed-groups" font-family="system-ui,sans-serif">
+  <title id="q426-open-closed-title">Open and Closed Groups</title>
+  <desc id="q426-open-closed-desc">Left: a closed group. A complete ring joins the same members, and no one new enters. Right: an open group. The ring has gaps, one place is empty and a new member comes in.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q426-open-closed-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Open and Closed</text>
+      <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Groups</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Can new members join?</text>
+      <g id="q426-open-closed-closed-group">
+        <text x="48" y="64" font-size="10" font-weight="bold" fill="#78d8b8">Closed</text>
+        <circle cx="48" cy="96" r="18" fill="none" stroke="#78d8b8" stroke-width="3"/>
+        <g transform="translate(48 74) scale(0.8)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(65.12 86.44) scale(0.8)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(58.58 106.56) scale(0.8)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(37.42 106.56) scale(0.8)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(30.88 86.44) scale(0.8)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+      </g>
+      <g id="q426-open-closed-closed-facts">
+        <text x="48" y="133" font-size="8.5" fill="#c3f4e2">Same members</text>
+        <text x="48" y="143.5" font-size="8.5" font-weight="bold" fill="#c3f4e2">More cohesion</text>
+        <text x="48" y="154" font-size="7.5" fill="#c3f4e2">Gaps stay empty</text>
+      </g>
+      <g id="q426-open-closed-divider">
+        <path d="M88 58 V154" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/>
+      </g>
+      <g id="q426-open-closed-open-group">
+        <text x="128" y="64" font-size="10" font-weight="bold" fill="#c49be6">Open</text>
+        <circle cx="126" cy="96" r="18" fill="none" stroke="#c49be6" stroke-width="2" stroke-dasharray="5 5"/>
+        <g transform="translate(126 74) scale(0.8)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(143.12 86.44) scale(0.8)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(115.42 106.56) scale(0.8)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(108.88 86.44) scale(0.8)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+      </g>
+      <g id="q426-open-closed-joining-and-leaving">
+        <g transform="translate(156 112) scale(0.8)"><circle r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M149 112 L141.5 109.5 M144.22 113.08 L141.5 109.5 L145.83 108.26" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="156" y="105" font-size="8" fill="#cce5ff">new</text>
+      </g>
+      <g id="q426-open-closed-open-facts">
+        <text x="127" y="133" font-size="8" fill="#dfc3f5">New members join</text>
+        <text x="128" y="143.5" font-size="8.5" font-weight="bold" fill="#dfc3f5">Numbers stay up</text>
+        <text x="128" y="154" font-size="7.5" fill="#dfc3f5">Must catch up</text>
+      </g>
+      <g id="q426-open-closed-open-ended-note">
+        <text x="88" y="165" font-size="8" fill="#cce5ff">Open-ended = no set end date</text>
+      </g>
+      <g id="q426-open-closed-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Closed: more cohesion</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">Open: leavers are replaced</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

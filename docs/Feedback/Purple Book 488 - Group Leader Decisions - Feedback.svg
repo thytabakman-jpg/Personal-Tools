@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q488-leader-decisions-title q488-leader-decisions-desc" data-purple-book-question="488" data-answer-index="3" data-concept-id="group-leader-decisions" font-family="system-ui,sans-serif">
+  <title id="q488-leader-decisions-title">Group Leader Decisions</title>
+  <desc id="q488-leader-decisions-desc">Left: in individual work, one counsellor has one client and a few decision points. Right: a group leader works with five linked members and has many more decision points.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q488-leader-decisions-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Group Leader</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Decisions</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">More than one-to-one work</text>
+        <g id="q488-leader-decisions-individual">
+          <rect x="18" y="57" width="54" height="107" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="45" y="68" font-size="8.5" fill="#cce5ff" font-weight="bold">Individual</text>
+          <path d="M37 74.5 L43 80.5 L37 86.5 L31 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="37" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <path d="M53 74.5 L59 80.5 L53 86.5 L47 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="53" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <circle cx="45" cy="95" r="4.675" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M36.59 109 Q37.52 101.5 45 101.5 Q52.48 101.5 53.41 109 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M45 112 V124" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="45" cy="130" r="4.675" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M36.59 144 Q37.52 136.5 45 136.5 Q52.48 136.5 53.41 144 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="45" y="158" font-size="8.5" fill="#ffe3b0">Fewer</text>
+        </g>
+        <g id="q488-leader-decisions-group">
+          <rect x="79" y="57" width="79" height="107" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="118.5" y="68" font-size="8.5" fill="#cce5ff" font-weight="bold">Group</text>
+          <path d="M88.5 74.5 L94.5 80.5 L88.5 86.5 L82.5 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="88.5" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <path d="M103.5 74.5 L109.5 80.5 L103.5 86.5 L97.5 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="103.5" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <path d="M118.5 74.5 L124.5 80.5 L118.5 86.5 L112.5 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="118.5" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <path d="M133.5 74.5 L139.5 80.5 L133.5 86.5 L127.5 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="133.5" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <path d="M148.5 74.5 L154.5 80.5 L148.5 86.5 L142.5 80.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="148.5" y="83.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">?</text>
+          <circle cx="118.5" cy="95" r="4.675" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M110.1 109 Q111 101.5 118.5 101.5 Q126 101.5 126.9 109 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M118.500 112 L91 127 M118.500 112 L104 137 M118.500 112 L133 137 M118.500 112 L146 127 M118.500 112 V126 M91 127 L104 137 L133 137 L146 127 M91 127 H146" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="90.5" cy="122" r="3.612" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M84 132.8 Q84.72 127.1 90.5 127.1 Q96.28 127.1 97 132.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="146.5" cy="122" r="3.612" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M140 132.8 Q140.7 127.1 146.5 127.1 Q152.3 127.1 153 132.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="118.5" cy="122" r="3.612" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M112 132.8 Q112.7 127.1 118.5 127.1 Q124.3 127.1 125 132.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="104.5" cy="136" r="3.612" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M98 146.8 Q98.72 141.1 104.5 141.1 Q110.3 141.1 111 146.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="132.5" cy="136" r="3.612" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M126 146.8 Q126.7 141.1 132.5 141.1 Q138.3 141.1 139 146.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="118.5" y="160" font-size="8.5" fill="#ffe3b0">Many more</text>
+        </g>
+        <g id="q488-leader-decisions-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">More people and more links,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">so more to decide</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

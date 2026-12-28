@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q34-suicide-after-depression-lifts-title q34-suicide-after-depression-lifts-desc" data-purple-book-question="34" data-answer-index="1" data-concept-id="suicide-after-depression-lifts" font-family="system-ui,sans-serif">
+  <title id="q34-suicide-after-depression-lifts-title">Suicide After Depression Lifts</title>
+  <desc id="q34-suicide-after-depression-lifts-desc">Over time, as depression starts to lift, an energy line can rise before a hope line. In the gap between the lines, the message is to stay close. The lines show an idea, not data.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q34-suicide-after-depression-lifts-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Suicide After</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Depression Lifts</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Recovery still needs care</text>
+        <g id="q34-suicide-after-depression-lifts-gap">
+          <path d="M26 138 C58 136 66 72 108 70 H152 V80 C142 82 134 92 124 110 C104 138 84 142 26 142 Z" fill="#294764" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+          <path transform="translate(98 87) scale(0.9)" d="M0 6 C-9 0 -7 -6 -3.5 -6 Q-1 -6 0 -3 Q1 -6 3.5 -6 C7 -6 9 0 0 6 Z" fill="#78d8b8"/>
+          <text x="91" y="106" font-size="9" font-weight="bold" fill="#cce5ff">Gap:</text>
+          <text x="89" y="116.5" font-size="9" fill="#cce5ff">stay close</text>
+        </g>
+        <g id="q34-suicide-after-depression-lifts-energy-line">
+          <path d="M26 138 C58 136 66 72 108 70 H152" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="54" y="82" font-size="9" font-weight="bold" fill="#ffe3b0">Energy</text>
+        </g>
+        <g id="q34-suicide-after-depression-lifts-hope-line">
+          <path d="M26 142 C84 142 104 138 124 110 C134 92 142 82 152 80" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="143" y="122" font-size="9" font-weight="bold" fill="#c3f4e2">Hope</text>
+        </g>
+        <g id="q34-suicide-after-depression-lifts-time">
+          <path d="M24 149 H155 M151 146 L155 149 L151 152" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="163" font-size="8.5" fill="#cce5ff">Depression starts to lift</text>
+        </g>
+        <g id="q34-suicide-after-depression-lifts-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Risk can stay high as mood</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">lifts: check in more often</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

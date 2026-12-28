@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q270-half-second-title q270-half-second-desc" data-purple-book-question="270" data-answer-index="3" data-concept-id="half-second-conditioning-interval" font-family="system-ui,sans-serif">
+  <title id="q270-half-second-title">Half-Second Conditioning Interval</title>
+  <desc id="q270-half-second-desc">A bell, the conditioned stimulus, comes first. A dial for one second is filled to the half-second mark. Then food, the unconditioned stimulus, arrives. The best gap in the exam is half a second; in research it depends on the response.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q270-half-second-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Half-Second</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Conditioning Interval</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Signal first, then food</text>
+        <g id="q270-half-second-conditioned-stimulus">
+          <g transform="translate(33 96) scale(1.3)"><path d="M-10 7 Q-7 4 -7 -2 Q-7 -9 0 -9 Q7 -9 7 -2 Q7 4 10 7 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linejoin="round"/><circle cy="10" r="2.2" fill="#e3b264"/><circle cy="-11" r="1.6" fill="#e3b264"/></g>
+          <text x="33" y="127" font-size="10" fill="#ffe3b0" font-weight="bold">CS</text>
+          <text x="33" y="138" font-size="8.5" fill="#ffe3b0">Bell</text>
+        </g>
+        <g id="q270-half-second-half-second-dial">
+          <circle cx="88" cy="99" r="29" fill="#24405c" stroke="#83b7e8" stroke-width="1.6"/>
+          <path d="M88 73 A26 26 0 0 1 88 125 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M88 70 V74 M117 99 H113 M88 128 V124 M59 99 H63" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="85" y="63" width="6" height="6" rx="1.5" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M88 99 V118" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="99" r="2.5" fill="#cce5ff"/>
+          <text x="88" y="141" font-size="11" fill="#dfc3f5" font-weight="bold">.5 second</text>
+        </g>
+        <g id="q270-half-second-unconditioned-stimulus">
+          <g transform="translate(143 97) scale(1.25)"><path d="M-8 1 Q-6 -8 0 -6 Q6 -9 8 1 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M-12 1 H12 L9 9 H-9 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <text x="143" y="127" font-size="10" fill="#c3f4e2" font-weight="bold">US</text>
+          <text x="143" y="138" font-size="8.5" fill="#c3f4e2">Food</text>
+        </g>
+        <g id="q270-half-second-time-order">
+          <path d="M24 151 H152 M148 147.5 L152 151 L148 154.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="163" font-size="8" fill="#cce5ff">Time</text>
+        </g>
+        <g id="q270-half-second-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: .5 second works best</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: varies by response</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

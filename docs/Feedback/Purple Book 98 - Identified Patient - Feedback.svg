@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q98-identified-title q98-identified-desc" data-purple-book-question="98" data-answer-index="3" data-concept-id="identified-patient" font-family="system-ui,sans-serif">
+  <title id="q98-identified-title">Identified Patient</title>
+  <desc id="q98-identified-desc">Four family members are joined by lines inside one family ring. One member has an amber halo and a label that says the problem. The lines show that the difficulty belongs to the pattern of the whole family.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q98-identified-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q98-identified-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Identified Patient</text><text x="88" y="42" font-size="10" fill="#83b7e8">The one called the problem</text></g>
+        <g id="q98-identified-family-system"><ellipse cx="88" cy="117" rx="73" ry="46" fill="#21394f" stroke="#78d8b8" stroke-width="1.3" stroke-dasharray="4 3"/></g>
+        <g id="q98-identified-family-links"><path d="M88 97 L44 113 M88 97 L132 113 M88 97 L64 142 M88 97 L112 142 M44 113 L132 113 M44 113 L64 142 M132 113 L112 142 M64 142 H112" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g id="q98-identified-members"><circle cx="40" cy="106" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M31 122 Q32 113 40 113 Q48 113 49 122 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="136" cy="106" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M127 122 Q128 113 136 113 Q144 113 145 122 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="64" cy="137" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M55 153 Q56 144 64 144 Q72 144 73 153 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="112" cy="137" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M103 153 Q104 144 112 144 Q120 144 121 153 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q98-identified-labelled-member"><circle cx="88" cy="95" r="17" fill="#54452f" stroke="#e3b264" stroke-width="1.6"/><circle cx="88" cy="89" r="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M79 105 Q80 96 88 96 Q96 96 97 105 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M44 53 H132 V67 H93 L88 75 L83 67 H44 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="88" y="63" font-size="8.5" fill="#ffe3b0" font-weight="bold">“The problem”</text></g>
+        <g id="q98-identified-system-label"><rect x="66" y="118" width="44" height="14" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" /><text x="88" y="128" font-size="8.5" fill="#c3f4e2" font-weight="bold">System</text></g>
+        <g id="q98-identified-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Family therapy works with</text><text x="88" y="199" font-size="10" fill="#cce5ff">the system, not one person</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

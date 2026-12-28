@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q212-manifest-latent-title q212-manifest-latent-desc" data-purple-book-question="212" data-answer-index="0" data-concept-id="manifest-and-latent-content" font-family="system-ui,sans-serif">
+  <title id="q212-manifest-latent-title">Manifest and Latent Content</title>
+  <desc id="q212-manifest-latent-desc">A dream cloud shows a person facing a locked door: the manifest content, the story that is remembered. An arrow marked interpret leads down below a dashed line to a hidden wish: the latent content. Freud's two layers are the exam fact; the hidden meaning is not scientifically proven.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q212-manifest-latent-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Manifest and Latent</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Content</text><text x="88" y="49" font-size="10" fill="#83b7e8">Freud's two dream layers</text>
+        <g id="q212-manifest-latent-manifest-dream-story">
+          <path d="M30 105 Q17 104 18 91 Q19 80 31 80 Q31 63 48 62 Q61 54 73 63 Q91 62 90 78 Q101 82 98 94 Q96 105 84 105 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="41" cy="82" r="4.89" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M32.20 96.66 Q33.18 88.84 41 88.84 Q48.82 88.84 49.80 96.66 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="62" y="71" width="18" height="28" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="75" cy="85" r="1.3" fill="#e3b264" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M56 99 H86" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="131" y="75" font-size="10" fill="#83b7e8" font-weight="bold">Manifest</text>
+          <text x="131" y="87" font-size="8.5" fill="#cce5ff">The story</text>
+          <text x="131" y="98" font-size="8.5" fill="#cce5ff">you recall</text>
+        </g>
+        <g id="q212-manifest-latent-surface-line">
+          <path d="M18 118 H52 M110 118 H158" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+        </g>
+        <g id="q212-manifest-latent-interpretation">
+          <path d="M59 110 V125 M55 121 L59 125.5 L63 121" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="87" y="121" font-size="8.5" fill="#e3b264">Interpret</text>
+        </g>
+        <g id="q212-manifest-latent-latent-hidden-wish">
+          <ellipse cx="59" cy="148" rx="39" ry="17.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+          <path d="M59 159 C44 149 46 138 53 138 Q58 138 59 143 Q60 138 65 138 C72 138 74 149 59 159 Z" fill="#6a4f88" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="131" y="136" font-size="10" fill="#c49be6" font-weight="bold">Latent</text>
+          <text x="131" y="148" font-size="8.5" fill="#dfc3f5">The hidden</text>
+          <text x="131" y="159" font-size="8.5" fill="#dfc3f5">meaning</text>
+        </g>
+        <g id="q212-manifest-latent-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: surface and hidden</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: meaning not proven</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

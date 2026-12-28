@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q992-pec-title q992-pec-desc" data-purple-book-question="992" data-answer-index="2" data-concept-id="person-environment-correspondence" font-family="system-ui,sans-serif">
+<title id="q992-pec-title">Person Environment Correspondence</title>
+<desc id="q992-pec-desc">Two puzzle pieces, a person and a work environment, fit together. One arrow shows that the abilities of the person meet the demands of the job. The opposite arrow shows that the rewards of the job meet the needs of the person. The model is part of the Theory of Work Adjustment.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q992-pec-art" text-anchor="middle" font-size="10">
+<text x="88" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Person Environment</text>
+<text x="88" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Correspondence</text>
+<text x="88" y="43" font-size="10" fill="#83b7e8">PEC: a two-way match</text>
+<g id="q992-pec-matching-pieces">
+<path d="M18 50 H80 V68 A9 9 0 1 1 80 80 V98 H18 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M84 50 H159 V98 H84 V85.7 A12 12 0 1 0 84 62.3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/>
+<g transform="translate(47 80) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" ><circle cx="0" cy="-15.5" r="5"/><path d="M-9 0 Q-8 -8.5 0 -8.5 Q8 -8.5 9 0 Z"/></g>
+<text x="47" y="92" font-size="9" fill="#c3f4e2" font-weight="bold">Person</text>
+<rect x="122" y="56" width="20" height="25" fill="#14263b" stroke="#83b7e8" stroke-width="1.2"/>
+<rect x="126" y="60" width="4" height="4" fill="#cce5ff"/><rect x="126" y="68" width="4" height="4" fill="#cce5ff"/><rect x="134" y="60" width="4" height="4" fill="#cce5ff"/><rect x="134" y="68" width="4" height="4" fill="#cce5ff"/><rect x="130" y="75" width="4" height="6" fill="#cce5ff"/>
+<text x="128" y="92" font-size="8.5" fill="#cce5ff" font-weight="bold">Environment</text>
+</g>
+<g id="q992-pec-two-way-match">
+<text x="88" y="111" font-size="8.5" fill="#c3f4e2">Abilities meet job demands</text>
+<path d="M24 116.500 H152 M147 113 L152 116.500 L147 120" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="88" y="130" font-size="8.5" fill="#cce5ff">Job rewards meet needs</text>
+<path d="M152 135.500 H24 M29 132 L24 135.500 L29 139" fill="none" stroke="#83b7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="88" y="152" font-size="8" fill="#cce5ff" font-weight="bold">Theory of Work Adjustment (TWA)</text>
+</g>
+<g id="q992-pec-takeaway" data-component="takeaway">
+<text x="88" y="180" font-size="10" fill="#cce5ff">Dawis and Lofquist: a good</text>
+<text x="88" y="193" font-size="10" fill="#cce5ff">fit aids work satisfaction</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

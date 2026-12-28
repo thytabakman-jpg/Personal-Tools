@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q114-civil-rights-title q114-civil-rights-desc" data-purple-book-question="114" data-answer-index="1" data-concept-id="civil-rights-movement" font-family="system-ui,sans-serif">
+  <title id="q114-civil-rights-title">Civil Rights Movement</title>
+  <desc id="q114-civil-rights-desc">Marchers carry signs for equality, rights and justice. An arrow leads from the march down to a counsellor and a client from different cultures who talk together. The Civil Rights Act of 1964 is shown beside the arrow.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q114-civil-rights-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Civil Rights Movement</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Equal rights for all groups</text>
+        <g id="q114-civil-rights-march">
+          <path d="M36 100 V75" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="15.0" y="58" width="42" height="17" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="36" y="69.5" font-size="8" font-weight="bold" fill="#ffe3b0">Equality</text>
+          <path d="M32 108 L36 99" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(29 98) scale(1)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M84 100 V75" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="66.0" y="58" width="36" height="17" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="84" y="69.5" font-size="8" font-weight="bold" fill="#ffe3b0">Rights</text>
+          <path d="M80 108 L84 99" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(77 98) scale(1)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M132 100 V75" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="112.0" y="58" width="40" height="17" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="132" y="69.5" font-size="8" font-weight="bold" fill="#ffe3b0">Justice</text>
+          <path d="M128 108 L132 99" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(125 98) scale(1)"><circle cx="0" cy="0" r="4.6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M16 114 H160" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q114-civil-rights-leads-to">
+          <path d="M88 118 V130 M83.5 126 L88 130.5 L92.5 126" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q114-civil-rights-civil-rights-act">
+          <rect x="17" y="122" width="48" height="36" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="41" y="134" font-size="9" font-weight="bold" fill="#ffe3b0">1964</text>
+          <text x="41" y="144" font-size="7.5" fill="#ffe3b0">Civil Rights</text>
+          <text x="41" y="153" font-size="7.5" fill="#ffe3b0">Act</text>
+        </g>
+        <g id="q114-civil-rights-multicultural-counselling">
+          <rect x="75" y="133" width="84" height="30" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <g transform="translate(90 143) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(144 143) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M103 140 H115 Q117 140 117 142 V146 Q117 148 115 148 H106 L102 151 V142 Q102 140 103 140 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M121 146 H131 Q133 146 133 148 V157 L129 154 H121 Q119 154 119 152 V148 Q119 146 121 146 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q114-civil-rights-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">It helped to popularise</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">multicultural counselling</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

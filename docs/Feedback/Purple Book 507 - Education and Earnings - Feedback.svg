@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q507-earnings-title q507-earnings-desc" data-purple-book-question="507" data-answer-index="0" data-concept-id="education-and-earnings" font-family="system-ui,sans-serif">
+  <title id="q507-earnings-title">Education and Earnings</title>
+  <desc id="q507-earnings-desc">Two pay columns stand side by side. The column for a bachelor’s degree is taller than the column for a high school diploma, and a bracket marks the gap. The exam fact is over 10,000 dollars more a year. The gap is now larger.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q507-earnings-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Education and</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Earnings</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Average pay each year</text>
+        <g id="q507-earnings-high-school">
+          <rect x="18" y="101" width="40" height="38" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="38" y="125" font-size="14" font-weight="bold" fill="#cce5ff">$</text>
+          <text x="38" y="149" font-size="8.5" fill="#cce5ff">High school</text>
+        </g>
+        <g id="q507-earnings-bachelor">
+          <rect x="72" y="75" width="40" height="64" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+          <text x="92" y="112" font-size="14" font-weight="bold" fill="#c3f4e2">$ $</text>
+          <text x="92" y="149" font-size="8.5" fill="#c3f4e2">Bachelor’s</text>
+          <path d="M92 56 L107 62 L92 68 L77 62 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M104 63.5 V71" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q507-earnings-base">
+          <path d="M18 139 H114" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q507-earnings-gap">
+          <path d="M20 98 V75 H68" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M116 75 H121 V101 H116" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="143" y="82" font-size="8.5" font-weight="bold" fill="#ffe3b0">Exam:</text>
+          <text x="143" y="93" font-size="8.5" fill="#ffe3b0">over</text>
+          <text x="143" y="104" font-size="9" font-weight="bold" fill="#ffe3b0">$10,000</text>
+          <text x="143" y="115" font-size="8.5" fill="#ffe3b0">more</text>
+        </g>
+        <g id="q507-earnings-now">
+          <text x="88" y="163" font-size="8.5" fill="#cce5ff"><tspan font-weight="bold">Now:</tspan> the gap is even larger</text>
+        </g>
+        <g id="q507-earnings-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">More education is linked to</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">higher average pay</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q64-ethology-title q64-ethology-desc" data-purple-book-question="64" data-answer-index="1" data-concept-id="ethology" font-family="system-ui,sans-serif">
+  <title id="q64-ethology-title">Ethology</title>
+  <desc id="q64-ethology-desc">A large outdoor scene shows a goose by a pond while an observer watches from behind a bush: this is ethology. A smaller panel shows a rat in a laboratory cage: this is comparative psychology.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q64-ethology-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <g id="q64-ethology-heading">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ethology</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Animals in their own habitat</text>
+      </g>
+      <g id="q64-ethology-field-scene">
+        <rect x="16" y="52" width="88" height="76" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <circle cx="30" cy="65" r="5" fill="#e3b264" stroke="none" stroke-width="1.2"/>
+        <path d="M50 127 Q54 112 76 112 H103 V123 Q103 127 99 127 Z" fill="#3b7fae"/>
+        <path d="M97 116 V98 M93 116 V103 M100 116 V105" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(73 115) scale(1.05)"><path d="M-3 -4 V0 H-1 M3 -4 V0 H5" fill="none" stroke="#e3b264" stroke-width="1.4"/><path d="M-15 -14 Q-10 -9 -2 -13 Q5 -16 6 -22 Q5 -31 11 -31 Q16 -31 15.5 -26 Q12 -24 12.500 -17 Q13 -4 0 -4 Q-11 -4 -15 -14 Z" fill="#e8eef5" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/><path d="M15.300 -29 L20.500 -26.500 L15.300 -25.500 Z" fill="#e3b264"/><circle cx="11.800" cy="-28" r="0.9" fill="#1b3049"/></g>
+      </g>
+      <g id="q64-ethology-hidden-observer">
+        <g transform="translate(30 97) scale(1.1)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M34 96 H40 M34 98.500 H40" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 126 V113 Q20 105 27 109 Q33 103 38 110 Q46 109 46 118 V127 H20 Q17 127 17 124 Z" fill="#3f8a6c" stroke="#78d8b8" stroke-width="1"/>
+      </g>
+      <g id="q64-ethology-field-label">
+        <text x="60" y="142" font-size="9" font-weight="bold" fill="#c3f4e2">Ethology:</text>
+        <text x="60" y="153" font-size="8.5" fill="#c3f4e2">field study</text>
+        <text x="60" y="164" font-size="8.5" fill="#c3f4e2">(Konrad Lorenz)</text>
+      </g>
+      <g id="q64-ethology-laboratory-scene">
+        <rect x="110" y="66" width="50" height="62" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <rect x="115" y="80" width="40" height="38" rx="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M122 114 Q122 103 133 103 Q141 103 148 111 L149 114 Z" fill="#b9c6d4"/>
+        <circle cx="141" cy="104.5" r="2.6" fill="#b9c6d4" stroke="none" stroke-width="1.2"/>
+        <circle cx="144" cy="109.5" r="0.8" fill="#1b3049" stroke="none" stroke-width="1.2"/>
+        <path d="M122 113 Q117.500 111 119 104" fill="none" stroke="#b9c6d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M122 80 V118 M129 80 V118 M136 80 V118 M143 80 V118 M150 80 V118" fill="none" stroke="#83b7e8" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q64-ethology-laboratory-label">
+        <text x="135" y="142" font-size="8.5" fill="#cce5ff">Comparative</text>
+        <text x="135" y="153" font-size="8.5" fill="#cce5ff">psychology:</text>
+        <text x="135" y="164" font-size="8.5" fill="#cce5ff">lab study</text>
+      </g>
+      <g id="q64-ethology-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Watch natural behaviour in</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">the field, not in a lab</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

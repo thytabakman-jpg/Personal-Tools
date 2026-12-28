@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q565-soc-title q565-soc-desc" data-purple-book-question="565" data-answer-index="1" data-concept-id="soc-code" font-family="system-ui,sans-serif">
+<title id="q565-soc-title">SOC Code</title>
+<desc id="q565-soc-desc">Two dashed clusters group jobs by similar work: teacher with librarian, and counsellor with social worker. The code describes the work of the person, not the business.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q565-soc-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">SOC Code</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">What does the worker do?</text>
+<g id="q565-soc-full-name">
+<text x="88" y="56" font-size="8" fill="#cce5ff">Standard Occupational Classification</text>
+</g>
+<g id="q565-soc-teaching-cluster">
+<rect x="16" y="62" width="144" height="47" rx="6" fill="none" stroke="#78d8b8" stroke-dasharray="3 2.5"/>
+<text x="88" y="73" font-size="8.5" fill="#78d8b8" font-weight="bold">Teaching and library work</text>
+<rect x="22" y="77" width="62" height="28" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+<path d="M44 81 H62 V91 H44 Z M48 85 H58 M48 88 H54" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="53" y="101" font-size="8" fill="#c3f4e2">Teacher</text>
+<rect x="92" y="77" width="62" height="28" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+<path d="M123 91 Q118 88 114 90 V82 Q118 80 123 83 Q128 80 132 82 V90 Q128 88 123 91 V83" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="123" y="101" font-size="8" fill="#c3f4e2">Librarian</text>
+</g>
+<g id="q565-soc-social-service-cluster">
+<rect x="16" y="114" width="144" height="47" rx="6" fill="none" stroke="#c49be6" stroke-dasharray="3 2.5"/>
+<text x="88" y="125" font-size="8.5" fill="#c49be6" font-weight="bold">Social service work</text>
+<rect x="22" y="129" width="62" height="28" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+<path d="M45 133 H61 V141 H52 L48 144 V141 H45 Z" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="53" y="153" font-size="8" fill="#dfc3f5">Counsellor</text>
+<rect x="92" y="129" width="62" height="28" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+<circle cx="118" cy="136" r="2.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+<circle cx="128" cy="136" r="2.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+<path d="M114 143 Q118 137 123 143 Q128 137 132 143" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="123" y="153" font-size="8" fill="#dfc3f5">Social worker</text>
+</g>
+<g id="q565-soc-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Groups similar jobs. For</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">job trends, use the OOH.</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

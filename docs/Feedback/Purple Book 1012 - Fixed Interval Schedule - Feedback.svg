@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1012-fi-title q1012-fi-desc" data-purple-book-question="1012" data-answer-index="0" data-concept-id="fixed-interval-schedule" font-family="system-ui,sans-serif">
+  <title id="q1012-fi-title">Fixed Interval Schedule</title>
+  <desc id="q1012-fi-desc">A timeline with equal gaps of seven days and a payment at the end of each gap. Between payments, an amber line shows responses that are slow at first and rise as the reward comes near.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1012-fi-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Fixed Interval (FI)</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Schedule</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Reward after a set time</text>
+        <g id="q1012-fi-timeline"><path d="M22 134 H156" fill="none" stroke="#83b7e8" stroke-width="1.6" /><path d="M28 130 V138" fill="none" stroke="#83b7e8" stroke-width="1.4" /><path d="M68 130 V138" fill="none" stroke="#83b7e8" stroke-width="1.4" /><circle cx="68" cy="73" r="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="68" y="77" font-size="11" fill="#c3f4e2" font-weight="bold">$</text><path d="M68 85 V127" fill="none" stroke="#78d8b8" stroke-width="1" stroke-dasharray="3 2"/><path d="M108 130 V138" fill="none" stroke="#83b7e8" stroke-width="1.4" /><circle cx="108" cy="73" r="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="108" y="77" font-size="11" fill="#c3f4e2" font-weight="bold">$</text><path d="M108 85 V127" fill="none" stroke="#78d8b8" stroke-width="1" stroke-dasharray="3 2"/><path d="M148 130 V138" fill="none" stroke="#83b7e8" stroke-width="1.4" /><circle cx="148" cy="73" r="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="148" y="77" font-size="11" fill="#c3f4e2" font-weight="bold">$</text><path d="M148 85 V127" fill="none" stroke="#78d8b8" stroke-width="1" stroke-dasharray="3 2"/><path d="M30 126 Q59 125 66 95" fill="none" stroke="#e3b264" stroke-width="1.8" /><path d="M31 142 H65 M34 139.5 L31 142 L34 144.5 M62 139.5 L65 142 L62 144.5" fill="none" stroke="#cce5ff" stroke-width="1" /><text x="48" y="152.5" font-size="8.5" fill="#cce5ff">7 days</text><path d="M70 126 Q99 125 106 95" fill="none" stroke="#e3b264" stroke-width="1.8" /><path d="M71 142 H105 M74 139.5 L71 142 L74 144.5 M102 139.5 L105 142 L102 144.5" fill="none" stroke="#cce5ff" stroke-width="1" /><text x="88" y="152.5" font-size="8.5" fill="#cce5ff">7 days</text><path d="M110 126 Q139 125 146 95" fill="none" stroke="#e3b264" stroke-width="1.8" /><path d="M111 142 H145 M114 139.5 L111 142 L114 144.5 M142 139.5 L145 142 L142 144.5" fill="none" stroke="#cce5ff" stroke-width="1" /><text x="128" y="152.5" font-size="8.5" fill="#cce5ff">7 days</text></g>
+        <g id="q1012-fi-effort-label"><text x="40" y="85" font-size="8.5" fill="#ffe3b0">Effort</text><text x="40" y="95" font-size="8.5" fill="#ffe3b0">rises late</text></g>
+        <g id="q1012-fi-extinction"><text x="88" y="165.5" font-size="8.5" fill="#cce5ff">Extinguishes faster than VR</text></g>
+        <g id="q1012-fi-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Exam: weekly pay is FI</text><text x="88" y="199" font-size="10" fill="#cce5ff">Science: must also respond</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

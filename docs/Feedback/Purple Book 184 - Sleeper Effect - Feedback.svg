@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q184-sleeper-title q184-sleeper-desc" data-purple-book-question="184" data-answer-index="1" data-concept-id="sleeper-effect" font-family="system-ui,sans-serif">
+  <title id="q184-sleeper-title">Sleeper Effect</title>
+  <desc id="q184-sleeper-desc">On the left, a clear speaker gives a message. An hourglass shows that time passes. On the right, the speaker is a faint dashed outline with a question mark, but the message is large and bright. People forget the source and remember the message.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q184-sleeper-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Sleeper Effect</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Impact can grow later</text>
+        <g id="q184-sleeper-at-first">
+          <text x="43" y="64" font-size="8.5" font-weight="bold" fill="#cce5ff">At first</text>
+          <g transform="translate(48 84) scale(0.85)"><path d="M-14 -10 H14 Q17 -10 17 -7 V5 Q17 8 14 8 H-3 L-10 15 V8 H-14 Q-17 8 -17 5 V-7 Q-17 -10 -14 -10 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M-11 -4 H11 M-11 1.5 H6" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(34 113) scale(1.75)" fill="#294764" stroke="#83b7e8" stroke-width="0.69" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="46" y="154" font-size="8" fill="#cce5ff">Who + message</text>
+        </g>
+        <g id="q184-sleeper-time-passes">
+          <path d="M80 93 H94 Q94 101 88.6 104 Q94 107 94 115 H80 Q80 107 85.4 104 Q80 101 80 93 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M78 93 H96 M78 115 H96" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82.5 114 Q87 107 91.5 114 Z" fill="#e3b264"/>
+          <path d="M76 125 H97 M93 121 L97.5 125 L93 129" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="87" y="140" font-size="8.5" fill="#ffe3b0">Time</text>
+        </g>
+        <g id="q184-sleeper-later">
+          <text x="133" y="64" font-size="8.5" font-weight="bold" fill="#c3f4e2">Later</text>
+          <g transform="translate(137 87) scale(1.25)"><path d="M-14 -10 H14 Q17 -10 17 -7 V5 Q17 8 14 8 H-3 L-10 15 V8 H-14 Q-17 8 -17 5 V-7 Q-17 -10 -14 -10 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M-11 -4 H11 M-11 1.5 H6" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(121 113) scale(1.75)" fill="#294764" stroke="#83b7e8" stroke-width="0.69" stroke-linejoin="round" fill-opacity=".15" stroke-opacity=".65" stroke-dasharray="1.6 1.6"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="121" y="117" font-size="10" font-weight="bold" fill="#cce5ff">?</text>
+          <text x="131" y="154" font-size="8" fill="#c3f4e2">Message stays</text>
+        </g>
+        <g id="q184-sleeper-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: forget who, keep what</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: only in some cases</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

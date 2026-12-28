@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q792-eric-title q792-eric-desc" data-purple-book-question="792" data-answer-index="1" data-concept-id="eric" font-family="system-ui,sans-serif">
+  <title id="q792-eric-title">ERIC</title>
+  <desc id="q792-eric-desc">A magnifying glass searches the ERIC database, Education Resources Information Center. Two arrows lead to the two kinds of source it finds: primary, the author's own work, and secondary, where another author describes that work.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q792-eric-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">ERIC</text><text x="88" y="42" font-size="10" fill="#83b7e8">Finds education research</text>
+        <g id="q792-eric-full-name">
+          <text x="88" y="57" font-size="8.5" fill="#cce5ff">Education Resources</text>
+          <text x="88" y="68" font-size="8.5" fill="#cce5ff">Information Center</text>
+        </g>
+        <g id="q792-eric-database-search">
+          <path d="M66 79 V98 Q66 103 86 103 Q106 103 106 98 V79" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="86" cy="79" rx="20" ry="4.5" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="84" y="95" font-size="9" fill="#cce5ff" font-weight="bold">ERIC</text>
+          <circle cx="111" cy="88" r="8" fill="#1b3049" stroke="#cce5ff" stroke-width="1.6"/>
+          <path d="M117 94 L124 101" fill="none" stroke="#cce5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M63 88 H42 V104 M38.5 100 L42 104 L45.5 100" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M123 86 H140 V104 M136.5 100 L140 104 L143.5 100" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q792-eric-primary-source">
+          <rect x="15" y="108" width="69" height="56" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="49.5" y="120" font-size="9" fill="#c3f4e2" font-weight="bold">Primary</text>
+          <path d="M49.5 127 Q40.5 122 31.5 127 V146 Q40.5 141 49.5 146 Q58.5 141 67.5 146 V127 Q58.5 122 49.5 127 V146" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.5 131 L45.5 131 M35.5 136 H45.5 M53.5 131 H63.5 M53.5 136 H63.5" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="49.5" y="159" font-size="8" fill="#c3f4e2">Author’s own</text>
+        </g>
+        <g id="q792-eric-secondary-source">
+          <rect x="92" y="108" width="69" height="56" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="126.5" y="120" font-size="9" fill="#dfc3f5" font-weight="bold">Secondary</text>
+          <path d="M126.5 127 Q117.5 122 108.5 127 V146 Q117.5 141 126.5 146 Q135.5 141 144.5 146 V127 Q135.5 122 126.5 127 V146" fill="#1b3049" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M112.5 131 L122.5 131 M112.5 136 H122.5 M130.5 131 H140.5 M130.5 136 H140.5" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="126.5" y="159" font-size="8" fill="#dfc3f5">Second-hand</text>
+        </g>
+        <g id="q792-eric-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Use it to find sources for</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a thesis bibliography</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q788-confederate-title q788-confederate-desc" data-purple-book-question="788" data-answer-index="0" data-concept-id="confederate" font-family="system-ui,sans-serif">
+  <title id="q788-confederate-title">Confederate</title>
+  <desc id="q788-confederate-desc">The researcher gives a confederate a secret role. The confederate acts a part in front of a real participant, who thinks that the confederate is just like them.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q788-confederate-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Confederate</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">A secret helper in a study</text>
+        <g id="q788-confederate-researcher"><g transform="translate(88 62) scale(1.3)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="88" y="90" font-size="8.5" fill="#cce5ff">Researcher</text></g>
+        <g id="q788-confederate-secret-link"><path d="M72 72 Q42 74 40 94" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><path d="M36 90 L40 95.5 L44.5 90.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><text x="36" y="68" font-size="8.5" fill="#ffe3b0">Secret role</text></g>
+        <g id="q788-confederate-confederate"><g transform="translate(40 105) scale(1.5)"><circle r="4.25" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g><text x="40" y="135" font-size="8.5" font-weight="bold" fill="#ffe3b0">Confederate</text></g>
+        <g id="q788-confederate-real-participant"><g transform="translate(136 105) scale(1.5)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><text x="136" y="135" font-size="8.5" font-weight="bold" fill="#dfc3f5">Participant</text></g>
+        <g id="q788-confederate-acting"><path d="M57 112 H118 M112.5 107.5 L118.5 112 L112.5 116.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><text x="88" y="106" font-size="8.5" fill="#ffe3b0">acts a part</text></g>
+        <g id="q788-confederate-belief"><circle cx="142" cy="92" r="1.6" fill="#c49be6"/><circle cx="144" cy="86.5" r="2.2" fill="#c49be6"/><rect x="116" y="55" width="47" height="27" rx="8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" /><text x="139.5" y="66" font-size="8" fill="#dfc3f5">“Just</text><text x="139.5" y="76" font-size="8" fill="#dfc3f5">like me”</text></g>
+        <g id="q788-confederate-also-called"><rect x="34" y="143" width="108" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="88" y="155" font-size="8.5" fill="#cce5ff">Also called a stooge</text></g>
+        <g id="q788-confederate-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Poses as a participant, but</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">works with the researcher</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
