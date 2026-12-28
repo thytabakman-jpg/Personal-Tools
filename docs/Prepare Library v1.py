@@ -9,7 +9,6 @@ Run from any working directory:
 --check never modifies files. Neither mode stages, commits, pushes or deploys.
 """
 import argparse
-import os
 import pathlib
 import subprocess
 import sys
@@ -21,6 +20,13 @@ CANONICAL_EXACT = {
     'docs/Library Catalogue v1.js', 'docs/People Catalogue v1.js',
     'docs/Feedback Catalogue v1.js', 'docs/Blank Feedback Catalogue v1.js',
     'docs/Question Card Map v1.json',
+    'docs/Card Links v1.py', 'docs/Check Library v1.py',
+    'docs/Check Artwork Mirror v1.py', 'docs/Inventory Library v1.py',
+    'docs/Sync Artwork v1.py', 'docs/Sync Library v1.py',
+    'docs/Audit Dependencies v1.py', 'docs/Prepare Library v1.py',
+    'docs/Exposure Therapy Workshop v1.2.html',
+    'docs/Composition Templates/Reuse Example v1.svg',
+    'docs/Feedback Templates/Stop Sign Template v1.svg',
 }
 
 def install_hook():
@@ -31,7 +37,7 @@ def install_hook():
     hook.parent.mkdir(parents=True, exist_ok=True)
     if hook.exists() and HOOK_MARKER not in hook.read_text(encoding='utf-8'):
         raise RuntimeError(f'Existing pre-commit hook left untouched: {hook}')
-    script = f'''#!/usr/bin/env python3\n{HOOK_MARKER}\nimport pathlib, subprocess, sys\nrepo = pathlib.Path(__file__).resolve().parents[2]\nchanged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z'], cwd=repo).decode().split('\\0')\ncanonical = {CANONICAL_EXACT!r}\nif any(p.startswith({CANONICAL_PREFIXES!r}) or p in canonical for p in changed):\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--write'], cwd=repo, check=True)\n    subprocess.run(['git', 'add', '--', 'docs/Artwork', 'docs/App', 'docs/Catalogues', 'docs/Mappings', 'docs/Scripts', 'docs/Templates', 'docs/Workshops'], cwd=repo, check=True)\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--check'], cwd=repo, check=True)\n'''
+    script = f'''#!/usr/bin/env python3\n{HOOK_MARKER}\nimport pathlib, subprocess, sys\nrepo = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())\nchanged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z'], cwd=repo).decode().split('\\0')\ncanonical = {CANONICAL_EXACT!r}\nif any(p.startswith({CANONICAL_PREFIXES!r}) or p in canonical for p in changed):\n    unstaged = subprocess.check_output(['git', 'diff', '--name-only', '-z', '--', 'docs/Drawings', 'docs/Feedback', 'docs/Library App v1.js', 'docs/Library Styles v1.css', 'docs/Library Catalogue v1.js', 'docs/People Catalogue v1.js', 'docs/Feedback Catalogue v1.js', 'docs/Blank Feedback Catalogue v1.js', 'docs/Question Card Map v1.json'], cwd=repo).decode().split('\\0')\n    if any(unstaged):\n        sys.exit('Canonical files have unstaged changes; stage or stash them before committing to avoid mixing versions')\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--write'], cwd=repo, check=True)\n    subprocess.run(['git', 'add', '--', 'docs/Artwork', 'docs/App', 'docs/Catalogues', 'docs/Mappings', 'docs/Scripts', 'docs/Templates', 'docs/Workshops'], cwd=repo, check=True)\n    subprocess.run([sys.executable, str(repo / 'docs/Prepare Library v1.py'), '--check'], cwd=repo, check=True)\n'''
     hook.write_text(script, encoding='utf-8')
     hook.chmod(hook.stat().st_mode | 0o111)
     print('Installed managed pre-commit mirror synchronization:', hook)
