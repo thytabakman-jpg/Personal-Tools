@@ -4,6 +4,14 @@
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
+## Current People status reconciliation (2026-12-28)
+
+**Repository evidence supersedes the historical People Group 1/Group 2 classifications below.** All 40 priority mapped identities have corresponding individual People SVG files on the `main` branch under `docs/Drawings/`, including shortened names and alternate spellings. The historical statement that 39 cards are unfinished or empty is **not a current finding**. Direct source inspection confirmed populated portraits, educational concepts, and defining contributions for Diana Baumrind, Eric Berne, Albert Ellis, and Carl Rogers. The other 36 have not yet received an equivalent content-level audit in this reconciliation. File existence is verified; completion, factual accuracy, visual quality, browser rendering, and approval are **not** established for all 40.
+
+**Next People task:** Inspect the remaining 36 existing individual SVGs, check portrait/concept/contribution content and factual accuracy, render and review each card, and record concrete defects and approvals. Repair existing canonical cards when necessary. Do not create replacement cards merely because an identity appears in the historical Group 2 list. Treat the queue below as provenance and question-mapping context only, not a live missing-artwork task list.
+
+**Other Job 1 work:** Feedback (1B) still needs priority-120 artwork review and approval; Theory & Concepts (1C) has library cards for all 1,100 questions but still needs quality verification, while release of 285 newest cards to the Study Guide belongs to Job 2; coverage mapping (1D) was completed in `docs/Question Card Map v1.json`; expansion (1E) is driven by verified gaps, not historical shell counts.
+
 ## Priority work queues and design instructions (retained from previous Job 1)
 
 The lists below are historical triage, not a fresh completeness audit. Do not recreate existing mappings or cards. The first 120 selected families are not necessarily Purple Book 1–120.
@@ -14,10 +22,10 @@ The lists below are historical triage, not a fresh completeness audit. Do not re
 
 **People priority work queues (40 mapped identities):**
 
-**Group 1 — artwork present; recheck before marking complete (1):**
+**Historical Group 1 — artwork present (1); recheck before approval:**
 - **Albert Ellis** (P015; Purple Book 341, 348.) — populated portrait, theory/concepts and defining contribution; verify accuracy, layout and pedagogical quality.
 
-**Group 2 — artwork/content not complete; finish or resolve the canonical card (39):**
+**Historical Group 2 — formerly classified as incomplete (39); classification superseded by the reconciliation above. Audit existing files, do not recreate:**
 - **Diana Baumrind** (PX213; Purple Book 1051.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
 - **Eric Berne** (P022; Purple Book 361, 355.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
 - **Marsha M. Linehan** (P054; Purple Book 1095.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
@@ -58,7 +66,7 @@ The lists below are historical triage, not a fresh completeness audit. Do not re
 - **Nathan W. Ackerman** (P092; Purple Book 935.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
 - **Irvin D. Yalom** (P035; Purple Book 435.) — fill missing portrait/concepts/contribution, or locate and verify an existing alternate-name card before creating anything.
 
-**People audit basis:** The individual `docs/Drawings/People - ... v1.svg` cards inspected by inventory are mostly name-and-years-only shells with empty `portrait`, `theory-and-concepts` and `defining-contribution` groups. Albert Ellis is a populated exception. Some names have alternate file spellings or no exact-match individual file, so Group 2 means **not yet confirmed complete**, not necessarily nonexistent. Do not confuse existing combined People diagrams with a completed individual People card. This is a source-code inspection, not a live-render or educational sign-off.
+**Historical People audit basis (superseded; not a current completeness claim):** The individual `docs/Drawings/People - ... v1.svg` cards inspected by inventory are mostly name-and-years-only shells with empty `portrait`, `theory-and-concepts` and `defining-contribution` groups. Albert Ellis is a populated exception. Some names have alternate file spellings or no exact-match individual file, so Group 2 means **not yet confirmed complete**, not necessarily nonexistent. Do not confuse existing combined People diagrams with a completed individual People card. This is a source-code inspection, not a live-render or educational sign-off.
 
 **Priority People for the first 120 selected Purple Book questions:** The following **40 unique mapped people/subjects** are linked to that 120-question priority set by the Study Guide's existing `bookMappings.json` `people` field, resolved through `peopleData.json`. These are **priorities for reviewing and filling the existing People cards**, not instructions to create duplicates or a claim that every card is unfinished. Some names differ from the Drawing Library's shorter filenames; match identities rather than literal names. A missing mapping is not proof that a question has no relevant person. Retain the source question references when editing.
 
