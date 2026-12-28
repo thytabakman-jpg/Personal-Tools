@@ -2,7 +2,7 @@
 
 Full project background for this repository. [CLAUDE.md](CLAUDE.md) is the short guide that loads in every Claude session; this file is opened only when a task needs more detail.
 
-**Do not read this file from start to end.** List the headings, then read only the section you need:
+**Navigate by section.** List the headings and read the section relevant to the assigned task:
 
 ```bash
 grep -n '^#' "CLAUDE Extended Context.md"
@@ -10,17 +10,15 @@ grep -n '^#' "CLAUDE Extended Context.md"
 
 To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_EDITING' "CLAUDE Extended Context.md"`.
 
-**Upkeep:** Keep this shared context as a reference map. Job-specific details belong in the six Job files and their linked extended contexts. Do not read them automatically.
+**Upkeep:** Keep shared technical context here; maintain active checklists and completion evidence in the linked job plans and extended contexts.
 ---
 
-# Claude Code repository guide
+## Role and use of this reference
 
-**Purpose: persistent orientation only.** This file gives every new Claude conversation the same baseline understanding of the repositories, systems, ongoing workstreams, and where deeper information can be found. **Reading this file is not a task request. Do not follow, open, fetch, search, or read any of its links automatically. Do not open the README, Knowledge Web, AGENTS files, specifications, or other references merely because they are listed here. Do not begin either project job, audit files, run commands or tests, edit anything, commit, deploy, or trigger GitHub Actions on the basis of this file.** Wait for the user's specific request. Once a specific request has been assigned, execute its authorized Git steps through completion, including a requested merge into the authoritative target, without treating this onboarding wait instruction as a second approval gate. Publication and GitHub-hosted runner minutes retain separate authorizations. The user can later direct you to a particular link or task; only then consult the minimum references needed for that request.
+This document supplies detailed source ownership, technical references and cross-repository relationships for Claude's primary assignment: developing My Drawing Library and integrating accepted educational visuals with the Study Guide. [CLAUDE.md](CLAUDE.md) governs session startup, current job execution and communication. Use the relevant section here when the assigned task needs its details.
 
-The links and descriptions below are **bookmarks with explanations**, not a reading sequence, checklist, kickoff plan, or instruction to expand context. Understand the project from the text already in this file. No additional discovery is required at conversation start.
-
-## Navigation and authority (reference map, not startup instructions)
-- [README.md](README.md) describes repository purpose, source status, and operational guidance; **do not open it on startup**.
+## Navigation and source authority
+- [README.md](README.md) describes repository purpose, source status, and operational guidance; open it when repository-wide source ownership is relevant.
 - [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) maps file ownership and relationships. Its relationship/semantic qualification remains OPEN; it is not a runtime guarantee.
 - [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md), [Documentation/README.md](Documentation/README.md), and [tool specifications](Documentation/Tool%20Specifications/) are optional references for a later tool-specific assignment.
 - [docs/AGENTS.md](docs/AGENTS.md) and [docs/README.md](docs/README.md) describe Drawing Library conventions and source ownership. Committed SVGs and catalogues, not browser-local previews, are canonical.
@@ -80,25 +78,25 @@ Follow the exact source and editing contract before changing anything. Separate 
 
 ---
 
-## NCE Visual Learning System: Project Orientation
+## Educational visual systems and design context
 
-This section is a **context map**, not an active task request, implementation plan, or instruction to read every linked file. It helps Claude understand the Drawing Library work without a second CLAUDE.md. Read a linked source only when the user's **specific next task** requires it. Do not launch audits, bulk generation, tests, or GitHub Actions merely because this file exists.
+This section connects the educational visual systems to their source documentation, design conventions and current workstreams. Use task-relevant references.
 
 #### Where this fits
 
 - [Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
-- This root file contains the repository-wide guidance; [Drawing Library AGENTS.md](docs/AGENTS.md) contains the library-specific operating contract.
+- [CLAUDE.md](CLAUDE.md) contains the repository-wide guidance; [Drawing Library AGENTS.md](docs/AGENTS.md) contains the library-specific operating contract.
 - [Drawing Library Knowledge Web](Documentation/Knowledge%20Web.md) and [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) locate ownership and relationships.
 
 #### Six-job workstream map
 
-**Core distinction (current):** Job 1 creates canonical educational cards; Job 2 composes teaching layouts; Job 3 handles Study Guide integration, mapping, responsive width and accepted-card updates; Job 4 improves production Triangle transitions; Job 5 catalogues and previews interactive Triangle objects; Job 6 develops dinosaur visuals. The shared release process owns publication. These are independent but related workstreams, not startup assignments.
+**Current ownership:** [Job 1](CLAUDE%20Job%201.md) creates canonical educational cards; [Job 2](CLAUDE%20Job%202.md) composes teaching layouts; [Job 3](CLAUDE%20Job%203.md) integrates accepted visuals and adaptive layout into the Study Guide; [Job 4](CLAUDE%20Job%204.md) improves production Triangle transitions; [Job 5](CLAUDE%20Job%205.md) develops interactive library objects and inspection; [Job 6](CLAUDE%20Job%206.md) develops dinosaur anatomy visuals. [Shared release](CLAUDE%20Release.md) coordinates publication and verification.
 
 | Job | Workstream | Detailed context |
 |---|---|---|
 | [Job 1](CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
-| [Job 2](CLAUDE%20Job%202.md) | Technical infrastructure | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
-| Job 3 (active) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
+| [Job 2](CLAUDE%20Job%202.md) | Educational compositions | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
+| [Job 3](CLAUDE%20Job%203.md) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
 | [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
 | [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | [Job 6](CLAUDE%20Job%206.md) | Dinosaur anatomy and catalogue | [Job 6 detailed context](CLAUDE%20Job%206%20Extended%20Context.md) |
@@ -117,17 +115,13 @@ Consult only when the assigned task involves educational content or visual desig
 
 The first six Study Guide questions are particularly important polished teaching examples. Preserve canonical art and established semantic colours.
 
-#### On entry
-
-This document supplies vocabulary and file locations only. **No work is requested by reading it.** Do not scan the 1,100-question JSON, enumerate thousands of SVGs, audit the repositories, plan every workstream, or modify files just to onboard. Wait for the user's specific task, then open the smallest relevant set of linked sources. Do not consume GitHub Actions runner minutes without explicit, task-specific permission.
-
 #### Feedback card design decisions
 
 Preserved in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) under Feedback card design decisions.
 
-## Annotated reference directory: one entry per unique destination
+## Annotated reference directory
 
-This is a **static map for future conversations**, not a task list. Each destination appears once in this directory, even if it is linked elsewhere above. The five sentences under each entry explain its role without requiring Claude to open it. Do not open any link, run a scan, or start either job merely because this document was loaded. The user can select a link or assign a task later; update this briefing only when explicitly working on its maintenance or when an authorised change requires correcting its context.
+Use this directory to locate authoritative sources for a specific task. Entries describe the role of each destination; follow the relevant link for detailed instructions.
 
 ### Repository entry points and live sites
 
@@ -238,21 +232,21 @@ This is a **static map for future conversations**, not a task list. Each destina
 **[Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
 
 
-## GitHub repository directory (reference only)
+## Related repository directory
 
-The following are the 12 repositories visible in the connected GitHub account at the time this index was written. Each has exactly three descriptive sentences explaining its purpose and relationship to the two Drawing Library jobs. **This is not a startup reading list, permission to fetch private repositories, or an instruction to inspect, execute, modify, or synchronise anything.** Private repositories are identified only at a high level; do not copy their contents into this public repository. The user chooses whether and when to explore any repository.
+Related repositories are listed for provenance and cross-project navigation. [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) and [ICC-System](https://github.com/thytabakman-jpg/ICC-System) are the primary repositories for Claude's educational-visual work. Consult other repositories when a specific task needs them.
 
 ### [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools)
 
-This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1 (canonical cards), the Drawing Library side of Job 3 (accepted-card integration), Job 2 (compositions), and the library side of Jobs 5 and 6. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
+This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1 (canonical cards), the Drawing Library side of Job 3 (accepted-card integration), Job 2 (compositions), and the library side of Jobs 5 and 6. Its [CLAUDE.md](CLAUDE.md) defines the current mission, execution sequence and navigation.
 
 ### [ICC-System](https://github.com/thytabakman-jpg/ICC-System)
 
-This private repository contains the combined Study Guide and Triangles project, with its active website source on the study-guide-source-recovery branch rather than main. Its Purple Book question bank, teaching presentations, and Triangle conventions provide important context for both jobs, especially mapping canonical cards to question-specific compositions. It is a separate source and publication boundary; Drawing Library changes do not automatically update the Study Guide.
+This private repository contains the combined Study Guide and Triangles project, with its active website source on the study-guide-source-recovery branch rather than main. Its Purple Book question bank, teaching presentations, and Triangle conventions provide important context for the relevant workstreams, especially mapping canonical cards to question-specific compositions. It is a separate source and publication boundary; Drawing Library changes do not automatically update the Study Guide.
 
 ### [Reaserch](https://github.com/thytabakman-jpg/Reaserch)
 
-This private repository preserves legacy research material and earlier system work as a historical reference collection. It may provide background for pedagogical or conceptual decisions in either job, but it is not the canonical Drawing Library or Study Guide source. Use it only if you request historical research or provenance.
+This private repository preserves legacy research material and earlier system work as a historical reference collection. It may provide background for pedagogical or conceptual decisions in the relevant workstreams, but it is not the canonical Drawing Library or Study Guide source. Use it only if you request historical research or provenance.
 
 ### [Research-System](https://github.com/thytabakman-jpg/Research-System)
 
@@ -264,15 +258,15 @@ This public repository is an experimental clean-room research operating kernel w
 
 ### [Take-3](https://github.com/thytabakman-jpg/Take-3)
 
-This public repository records a retired system experiment, with its historical collection also referenced from Reaserch. It has no direct operational role in the two Drawing Library jobs. Consult it only for an explicitly requested historical comparison.
+This public repository records a retired system experiment, with its historical collection also referenced from Reaserch. It has no direct operational role in the Drawing Library and Study Guide workstreams. Consult it only for an explicitly requested historical comparison.
 
 ### [Take-4](https://github.com/thytabakman-jpg/Take-4)
 
-This public repository records another retired system experiment, preserving its historical revision and provenance. It has no direct operational role in either Drawing Library job. Its contents are optional historical evidence rather than current implementation guidance.
+This public repository records another retired system experiment, preserving its historical revision and provenance. It has no direct operational role in the current educational-visual workstreams. Its contents are optional historical evidence rather than current implementation guidance.
 
 ### [Take-5](https://github.com/thytabakman-jpg/Take-5)
 
-This public repository documents a working controller-stack lineage and its authority boundaries. It may be relevant to separately assigned automation or agent-workflow research, but it does not own the two educational SVG jobs. Do not treat its controller documentation as an instruction to execute tasks during onboarding.
+This public repository documents a working controller-stack lineage and its authority boundaries. It may be relevant to separately assigned automation or agent-workflow research, but it does not own the educational-visual workstreams. Do not treat its controller documentation as an instruction to execute tasks during onboarding.
 
 ### [Local-File-Renamer](https://github.com/thytabakman-jpg/Local-File-Renamer)
 
@@ -291,12 +285,12 @@ This public repository develops a local desktop PDF editor with document-managem
 This public repository maintains a local-first browser extension for exporting and transferring AI conversations. It may help preserve discussion context or handoffs when you explicitly request that workflow, but CLAUDE.md itself provides the shared project orientation for new chats. It is not required for either SVG job and must not be run automatically.
 
 
-## Six-job deployment ownership (2026-12-28)
+## Release ownership
 
 [Shared release and deployment](CLAUDE%20Release.md) is the publication and live-verification process for implementation handoffs from Jobs 1–6, where publication is needed. Existing authorised direct content and card rollout routes remain available. Upstream jobs close on verified implementation and authoritative source integration, not publication. Qualified subsets can deploy early with applicable publication approval. For the Study Guide, verify the current authoritative source branch before any merge or site release; do not equate Git integration with publication.
 
 
-## Current six-job execution and release boundary (2026-12-28)
+## Current workstream and release boundary
 
 The active job files govern current work: Job 1 individual educational source cards; Job 2 educational compositions; Job 3 Study Guide selection, adaptive layout and accepted-card integration; Job 4 production Triangle runtime and transitions; Job 5 interactive library and inspector; Job 6 dinosaur anatomical SVGs and catalogue. The shared release process owns source/live reconciliation, publication and live verification. Historical numbering in detailed contexts is provenance, not active ownership; retain the technical acceptance criteria and route each to its current owner.
 
@@ -305,7 +299,7 @@ The active job files govern current work: Job 1 individual educational source ca
 
 
 
-## Current six-job navigation (authoritative)
+## Job navigation
 
 1. [Job 1 — Individual study cards](CLAUDE%20Job%201.md)
 2. [Job 2 — Study compositions](CLAUDE%20Job%202.md)
@@ -316,6 +310,6 @@ The active job files govern current work: Job 1 individual educational source ca
 
 [Shared release and deployment](CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
 
-## Drawing Library repository layout and source ownership
+## Drawing Library source layout
 
 For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the dependency audit](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
