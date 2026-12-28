@@ -1,5 +1,10 @@
 # Shared release and deployment process
 
+## GitHub Actions execution rule
+
+Use GitHub Actions automatically for assigned work, with workflows routed to the verified self-hosted runner on the owner's computer in the public repository. Inspect `runs-on`, workflow triggers, runner online status and side effects; keep jobs on the self-hosted route, never silently fall back to GitHub-hosted compute, private-repository billing or larger paid runners. GitHub-hosted runner minutes remain subject to explicit task-specific permission. Complete authorised merges into `main` and verify the live result without routine reconfirmation.
+
+
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 1](CLAUDE%20Job%201.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 3](CLAUDE%20Job%203.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
 
 **Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 1 through 6, where publication is needed.
@@ -17,7 +22,7 @@
 - Jobs 1 through 6 are **IMPLEMENTATION COMPLETE — AWAITING RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates. Existing authorised direct content and card rollout routes remain available.
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - the shared release process maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
-- Complete authorized Git integration without repeat approval: if the assignment explicitly includes merge/integration to the authoritative target, resolve conflicts, verify the exact diff and checks, merge, and confirm the resulting SHA in the same task. A PR, review packet, or `READY FOR INTEGRATION` status is not the requested final outcome when merging was assigned. Do not mistake publication approval for Git merge approval. Before Git writes inspect workflow triggers and avoid GitHub-hosted runner minutes without task-specific permission. If a protected rule or workflow makes the merge unsafe or impossible, report that precise blocker rather than asking for routine reconfirmation.
+- Complete authorized Git integration without repeat approval: if the assignment explicitly includes merge/integration to the authoritative target, resolve conflicts, verify the exact diff and checks, merge, and confirm the resulting SHA in the same task. A PR, review packet, or `READY FOR INTEGRATION` status is not the requested final outcome when merging was assigned. Do not mistake publication approval for Git merge approval. Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute. If a protected rule or workflow makes the merge unsafe or impossible, report that precise blocker rather than asking for routine reconfirmation.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
@@ -50,7 +55,7 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 ## Boundaries and completion
 
-- Never consume GitHub-hosted runner minutes without explicit task-specific permission. Use approved local/self-hosted checks when available.
+- Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute. Use the verified self-hosted Actions runner on the owner's computer for automated checks.
 - No new site, invented predecessor commit, bypassed approval, or overwrite of unrelated live edits.
 - **the shared release process RELEASE COMPLETE** applies to a particular release only after publication and independent live verification, with source SHA, release ID, destination, checks and limitations recorded.
 - Blocked deployment does not block upstream implementation-complete status. Documentation assignment alone is not approval to publish.
@@ -61,7 +66,7 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 **For the Study Guide's ChatGPT Sites releases, Dot owns only ChatGPT-side actions:** read the prepared GitHub handoff, inspect the current existing ChatGPT Site, reconcile any live-only overrides that cannot be handled in GitHub, use the native ChatGPT Sites publishing action with applicable exact approval, then inspect the live result and report the deployed release identity, source SHA and any blocker. Do not build or repair production code in Dot. Do not create a replacement site.
 
-**Study Guide only — one-line owner command:** “Dot, deploy the latest GitHub release marked READY TO DEPLOY to my existing ChatGPT site. Follow its exact manifest, preserve live edits, verify the result, and report the deployed commit. No GitHub-hosted runner minutes.”
+**Study Guide only — one-line owner command:** “Dot, deploy the latest GitHub release marked READY TO DEPLOY to my existing ChatGPT site. Follow its exact manifest, preserve live edits, verify the result, and report the deployed commit. Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute.”
 
 **Early release:** The same command applies to `READY TO DEPLOY EARLY` when explicitly requested. Dot deploys only the designated qualified subset, not all open branches.
 
@@ -94,7 +99,7 @@ The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4
 2. When replacing an existing SVG without renaming it, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a NEW stable version query (for example `Drawings/example.svg?v=revision-2`). Replacing file bytes alone can leave a cached old preview.
 3. When adding or changing catalogue entries, verify unique numeric IDs, correct category and question, source URL, search/status behaviour and the normal Combined People view. Avoid overriding user filters or localStorage deletion state to force a card visible.
 4. Bump the static catalogue script version when catalogue contents change, and the app script version when app code changes. Keep both tags valid and loadable; validate JavaScript syntax and referenced SVG paths.
-5. Confirm the actual GitHub Pages build for the merged `main` commit completes successfully, then compare the published page, scripts and SVG against the commit and check the normal UI. A successful merge alone is not publication. Ask for task-specific permission before triggering GitHub-hosted Actions minutes.
+5. Confirm the actual GitHub Pages build for the merged `main` commit completes successfully, then compare the published page, scripts and SVG against the commit and check the normal UI. A successful merge alone is not publication. Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute.
 6. When the live view disagrees with GitHub, inspect HTML, catalogue, app script, SVG URL and browser cache separately before changing artwork, removing entries or adding special-case rendering logic. Retain unrelated working code and documentation.
 
 This is a preventive regression procedure, not proof that every future cache or deployment problem is impossible.
