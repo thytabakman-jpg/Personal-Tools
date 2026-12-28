@@ -78,3 +78,8 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 ## Support for transferred Triangle tasks (2026-12-28)
 
 **Job 5I supplies optional inspection tools, not primary ownership of the 27 transferred tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4, while baseline reconciliation, publication and live verification belong to Job 2. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
+
+
+## Job 6 deployment separation (2026-12-28)
+
+Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector, dinosaur SVG workflow and toolbar. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [Job 6](CLAUDE%20Job%206.md). Job 5 does not own website publication or post-publication verification; Job 6 may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
