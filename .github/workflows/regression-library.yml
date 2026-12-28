@@ -1,0 +1,31 @@
+name: Drawing Library phase 6 regression
+on:
+  pull_request:
+    paths:
+      - 'docs/Regression Library v1.py'
+      - 'docs/Prepare Library v1.py'
+      - 'docs/index.html'
+      - 'docs/App/**'
+      - 'docs/Catalogues/**'
+      - '.github/workflows/regression-library.yml'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Compare published Pages assets with current checkout'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canonical library and mirror integrity
+        run: python3 "docs/Prepare Library v1.py" --check
+      - name: Check UI, mobile, composition and saved-edit source contracts
+        run: python3 "docs/Regression Library v1.py" --local
+      - name: Compare published assets with repository checkout
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
+        run: python3 "docs/Regression Library v1.py" --live
