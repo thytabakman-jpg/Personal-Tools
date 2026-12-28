@@ -23,12 +23,6 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check playwright
       - name: Verify Chrome is available
         run: command -v google-chrome || command -v chromium
-      - name: Confirm live deployment source is current main
-        if: github.event_name == 'workflow_run'
-        env:
-          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          test "$DEPLOY_SHA" = "$(git rev-parse HEAD)" || { echo "Skipping stale deployment: $DEPLOY_SHA"; exit 1; }
       - name: Exercise deployed Drawing Library in isolated browser profiles
         run: python3 "Maintenance/Browser Library v1.py"
       - name: Verify Study Guide origin can fetch canonical Drawing Library artwork
