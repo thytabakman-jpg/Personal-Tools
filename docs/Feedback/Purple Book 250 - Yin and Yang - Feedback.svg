@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q250-yin-yang-title q250-yin-yang-desc" data-purple-book-question="250" data-answer-index="3" data-concept-id="yin-and-yang" font-family="system-ui,sans-serif">
+  <title id="q250-yin-yang-title">Yin and Yang</title>
+  <desc id="q250-yin-yang-desc">The yin and yang symbol. Yin, the dark half, is passive and feminine. Yang, the light half, is active and masculine. Each half holds a dot of the other.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect id="q250-yin-yang-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q250-yin-yang-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Yin and Yang</text>
+        <text x="88" y="45" font-size="10" fill="#83b7e8">Chinese Taoist philosophy</text>
+        <g id="q250-yin-yang-symbol">
+          <g transform="translate(8.8 10.3) scale(.9)"><circle cx="88" cy="103" r="35" fill="#cce5ff"/><path d="M88 68 A35 35 0 0 0 88 138 A17.5 17.5 0 0 0 88 103 A17.5 17.5 0 0 1 88 68 Z" fill="#0d1a29"/><circle cx="88" cy="85.5" r="5" fill="#0d1a29"/><circle cx="88" cy="120.5" r="5" fill="#cce5ff"/><circle cx="88" cy="103" r="35" fill="none" stroke="#83b7e8" stroke-width="1.6"/></g>
+        </g>
+        <g id="q250-yin-yang-yin-label">
+          <text x="32" y="88" font-size="11" font-weight="bold" fill="#c49be6">Yin</text><text x="32" y="102" font-size="8.5" fill="#dfc3f5">dark</text><text x="32" y="113" font-size="8.5" fill="#dfc3f5">passive</text><text x="32" y="124" font-size="8" fill="#dfc3f5">feminine</text>
+        </g>
+        <g id="q250-yin-yang-yang-label">
+          <text x="143" y="88" font-size="11" font-weight="bold" fill="#e3b264">Yang</text><text x="143" y="102" font-size="8.5" fill="#ffe3b0">light</text><text x="143" y="113" font-size="8.5" fill="#ffe3b0">active</text><text x="143" y="124" font-size="8" fill="#ffe3b0">masculine</text>
+        </g>
+        <g id="q250-yin-yang-balance-label">
+          <text x="88" y="157" font-size="8.5" fill="#cce5ff">Each half holds a dot of the other</text>
+        </g>
+        <g id="q250-yin-yang-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Opposites that balance:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">philosophy, not psychology</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

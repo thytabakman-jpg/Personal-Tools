@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q125-ecological-culture-title q125-ecological-culture-desc" data-purple-book-question="125" data-answer-index="2" data-concept-id="ecological-culture" font-family="system-ui,sans-serif">
+  <title id="q125-ecological-culture-title">Ecological Culture</title>
+  <desc id="q125-ecological-culture-desc">Two places are side by side. In the cold place there is snow, a closed house with a chimney and a thick coat. In the hot place there is sun, a palm tree, an open raised house and a light shirt. Practical needs lead to different customs.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q125-ecological-culture-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ecological Culture</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Place shapes the way of life</text>
+        <g id="q125-ecological-culture-cold-place">
+          <rect x="16" y="51" width="69" height="113" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50.5" y="64" font-size="9" font-weight="bold" fill="#cce5ff">Cold place</text>
+          <path d="M32 111 V92 H67 V111 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 84 V75 H66 V89" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 93 L49.5 76 L72 93 Z" fill="#cce5ff" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 111 V100 H54 V111" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 111 H81" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25" cy="76" r="1.4" fill="#cce5ff"/><circle cx="34" cy="71" r="1.4" fill="#cce5ff"/><circle cx="23" cy="90" r="1.4" fill="#cce5ff"/><circle cx="77" cy="79" r="1.4" fill="#cce5ff"/><circle cx="75" cy="101" r="1.4" fill="#cce5ff"/><circle cx="25" cy="103" r="1.4" fill="#cce5ff"/>
+          <path d="M43 120 L33 126 L28 146 L35 148 L38 138 V149 H63 V138 L66 148 L73 146 L68 126 L58 120 Q50.5 126 43 120 Z M50.5 124 V149" fill="#355a7d" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 119 Q50.5 113 60 119 Q50.5 129 41 119 Z" fill="#cce5ff" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50.5" y="159.5" font-size="8" fill="#cce5ff">thick coat</text>
+        </g>
+        <g id="q125-ecological-culture-hot-place">
+          <rect x="91" y="51" width="69" height="113" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="125.5" y="64" font-size="9" font-weight="bold" fill="#ffe3b0">Hot place</text>
+          <circle cx="104" cy="76" r="5" fill="#e3b264"/>
+          <path d="M104 68 V67 M104 84 V85 M112 76 H113 M96 76 H95 M109.7 70.3 L110.5 69.5 M98.3 81.7 L97.5 82.5 M109.7 81.7 L110.5 82.5 M98.3 70.3 L97.5 69.5" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M144 111 Q148 95 144 80" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M144 80 Q136 73 131 79 M144 80 Q141 71 135 71 M144 80 Q148 71 153 74 M144 80 Q152 77 154 85" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M103 111 V91 M135 111 V91 M103 102 H135" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M97 92 L119 79 L141 92 Z" fill="#7a6338" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M95 111 H156" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 121 L105 127 L109 137 L114 135 V149 H137 V135 L142 137 L146 127 L133 121 Q125.5 129 118 121 Z" fill="#7a6338" stroke="#ffe3b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="125.5" y="159.5" font-size="8" fill="#ffe3b0">light shirt</text>
+        </g>
+        <g id="q125-ecological-culture-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Climate and resources shape</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">shelter, clothing and food</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

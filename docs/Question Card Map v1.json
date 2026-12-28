@@ -1,0 +1,5252 @@
+{
+ "about": "Cards for each option (A to D) of a Purple Book question. \"combined\" means an option such as \"A and B\": use the cards of the options it names.",
+ "questions": {
+  "1": [
+   [
+    "Feedback/Purple Book 1 - Psychometric Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1 - Psychodiagnostic - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1 - Psychopharmacological - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1 - Psychosocial Stages - Feedback.svg"
+   ]
+  ],
+  "3": [
+   [
+    "Drawings/People - Erik Erikson v1.svg"
+   ],
+   [
+    "Drawings/People - Milton Erickson v1.svg"
+   ],
+   [
+    "Drawings/People - Abraham Arden Brill v1.svg"
+   ],
+   [
+    "Drawings/People - Jean Piaget v1.svg"
+   ]
+  ],
+  "4": [
+   [
+    "Drawings/People - Erik Erikson v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Jay Haley v1.svg"
+   ],
+   [
+    "Drawings/People - Arnold Lazarus v1.svg",
+    "Drawings/People - William Perry v1.svg",
+    "Drawings/People - Robert Kegan v1.svg"
+   ]
+  ],
+  "7": [
+   [
+    "Feedback/Purple Book 7 - Symbolic Schema - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 12 - Conservation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 7 - Androgyny - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 79 - Trust Versus Mistrust - Feedback.svg"
+   ]
+  ],
+  "10": [
+   [
+    "Drawings/People - Erik Erikson v1.svg"
+   ],
+   [
+    "Drawings/People - Lev Vygotsky v1.svg"
+   ],
+   [
+    "Drawings/People - Lawrence Kohlberg v1.svg"
+   ],
+   [
+    "Drawings/People - John B. Watson v1.svg"
+   ]
+  ],
+  "18": [
+   [
+    "Feedback/Purple Book 18 - Generativity Versus Stagnation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 18 - Initiative Versus Guilt - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 18 - Identity Versus Role Confusion - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 18 - Integrity Versus Despair - Feedback.svg"
+   ]
+  ],
+  "19": [
+   [
+    "Feedback/Purple Book 20 - Psychosexual Urges - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 19 - Preconventional Morality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 19 - Fugue State - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 19 - Counterconditioning - Feedback.svg"
+   ]
+  ],
+  "20": [
+   [
+    "Feedback/Purple Book 20 - Psychosexual Urges - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 20 - Conventional Morality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 20 - Conventional Morality - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "26": [
+   [
+    "Feedback/Purple Book 18 - Generativity Versus Stagnation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 18 - Integrity Versus Despair - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 18 - Generativity Versus Stagnation - Feedback.svg"
+   ]
+  ],
+  "27": [
+   [
+    "Drawings/People - Harry Harlow v1.svg"
+   ],
+   [
+    "Drawings/People - John Bowlby v1.svg"
+   ],
+   [
+    "Drawings/People - Lawrence Kohlberg v1.svg"
+   ],
+   "combined"
+  ],
+  "32": [
+   [
+    "Feedback/Purple Book 202 - Id Ego and Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 202 - Psychosexual Stage Names - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg",
+    "Feedback/Purple Book 206 - Thanatos - Feedback.svg",
+    "Feedback/Purple Book 82 - Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "36": [
+   [
+    "Feedback/Purple Book 220 - Preconscious Mind - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Latency Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Oral Stage - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "38": [
+   [
+    "Feedback/Purple Book 38 - Oral Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Anal Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Phallic Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Latency Stage - Feedback.svg"
+   ]
+  ],
+  "42": [
+   [
+    "Feedback/Purple Book 42 - Development Begins at Conception - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 42 - Development Begins at Conception - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 42 - Development Begins at Conception - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "43": [
+   [
+    "Feedback/Purple Book 43 - Cephalocaudal Development - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 43 - Cephalocaudal Development - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 43 - Cephalocaudal Development - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "46": [
+   [
+    "Feedback/Purple Book 46 - Kohlberg Levels and Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 46 - Kohlberg Levels and Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 46 - Kohlberg Levels and Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 46 - Kohlberg Levels and Stages - Feedback.svg"
+   ]
+  ],
+  "49": [
+   [
+    "Feedback/Purple Book 1095 - Systematic Desensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 49 - Covert Desensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 49 - In Vivo Desensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 49 - Electra Complex - Feedback.svg"
+   ]
+  ],
+  "52": [
+   [
+    "Feedback/Purple Book 55 - Organicism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 52 - Statistical Developmentalism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 52 - Empiricism - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "53": [
+   [
+    "Feedback/Purple Book 1 - Psychometric Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 291 - Behaviourism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 53 - Formal Statistical Testing - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "55": [
+   [
+    "Feedback/Purple Book 291 - Behaviourism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 55 - Organicism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 52 - Statistical Developmentalism - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "56": [
+   [
+    "Feedback/Purple Book 56 - Sensorimotor Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 67 - Formal Operations - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 67 - Preoperational Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 12 - Conservation - Feedback.svg"
+   ]
+  ],
+  "57": [
+   [
+    "Feedback/Purple Book 57 - Object Permanence - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 265 - Reflexes - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 57 - Representational Thought - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "61": [
+   [
+    "Feedback/Purple Book 61 - Stages Cannot Be Skipped - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 61 - Fixation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 61 - Stages Cannot Be Skipped - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "65": [
+   [
+    "Feedback/Purple Book 12 - Egocentrism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 12 - Centration - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 12 - Abstract Thought - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 65 - Deductive Reasoning - Feedback.svg"
+   ]
+  ],
+  "67": [
+   [
+    "Feedback/Purple Book 67 - Formal Operations - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 12 - Conservation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 67 - Preoperational Stage - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "79": [
+   [
+    "Feedback/Purple Book 18 - Integrity Versus Despair - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Lawrence Kohlberg v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 79 - Trust Versus Mistrust - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 79 - Play Therapy - Feedback.svg"
+   ]
+  ],
+  "80": [
+   [
+    "Drawings/People - Arnold Lazarus v1.svg"
+   ],
+   [
+    "Drawings/People - Harry Harlow v1.svg"
+   ],
+   [
+    "Drawings/People - Joseph Wolpe v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Ellis v1.svg"
+   ]
+  ],
+  "81": [
+   [
+    "Feedback/Purple Book 779 - Learned Helplessness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 265 - Phobia - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 61 - Fixation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 567 - Risky Shift - Feedback.svg"
+   ]
+  ],
+  "82": [
+   [
+    "Feedback/Purple Book 82 - Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Ego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Id - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg"
+   ]
+  ],
+  "83": [
+   [
+    "Drawings/People - Carl Rogers v1.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ],
+   [
+    "Drawings/People - Frank Parsons v1.svg"
+   ],
+   [
+    "Drawings/People - Konrad Lorenz v1.svg"
+   ]
+  ],
+  "86": [
+   [
+    "Drawings/People - Erik Erikson v1.svg"
+   ],
+   [
+    "Drawings/People - Milton Erickson v1.svg"
+   ],
+   [
+    "Drawings/People - Konrad Lorenz v1.svg"
+   ],
+   [
+    "Drawings/People - Harry Harlow v1.svg"
+   ]
+  ],
+  "90": [
+   [
+    "Feedback/Purple Book 90 - Maturationist - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 291 - Behaviourism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 90 - Piaget as a Structuralist - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Cognitive-Behavioural Approach - Feedback.svg"
+   ]
+  ],
+  "91": [
+   [
+    "Feedback/Purple Book 91 - Environmental Factors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 91 - Down Syndrome - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 91 - Substance Use in Pregnancy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 25 - Unconscious Mind - Feedback.svg"
+   ]
+  ],
+  "92": [
+   [
+    "Feedback/Purple Book 791 - Counterbalancing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 92 - Equilibration - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 137 - Balance Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 92 - ABA Design - Feedback.svg"
+   ]
+  ],
+  "101": [
+   [
+    "Feedback/Purple Book 101 - Cross Cultural Counselling Terms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 101 - Cross Cultural Counselling Terms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 101 - Cross Cultural Counselling Terms - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "105": [
+   [
+    "Feedback/Purple Book 105 - Race Is Not Social Class - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 105 - Social Class as Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 105 - Colour Blindness in Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 130 - National Culture - Feedback.svg"
+   ]
+  ],
+  "106": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Émile Durkheim v1.svg"
+   ],
+   [
+    "Drawings/People - William McDougall v1.svg"
+   ],
+   [
+    "Drawings/People - Eric Berne v1.svg"
+   ]
+  ],
+  "107": [
+   [
+    "Drawings/People - Abraham Maslow v1.svg",
+    "Drawings/People - Carl Rogers v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Ellis v1.svg",
+    "Drawings/People - Robert Harper v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg",
+    "Drawings/People - Konrad Lorenz v1.svg"
+   ],
+   [
+    "Drawings/People - William Glasser v1.svg",
+    "Drawings/People - Carl Rogers v1.svg"
+   ]
+  ],
+  "122": [
+   [
+    "Feedback/Purple Book 122 - Cultural Norm - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 122 - Cultural Norm - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 122 - Cultural Norm - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "125": [
+   [
+    "Feedback/Purple Book 126 - Universal Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 130 - National Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 125 - Ecological Culture - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "126": [
+   [
+    "Feedback/Purple Book 125 - Ecological Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 126 - Mores - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 130 - National Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 126 - Universal Culture - Feedback.svg"
+   ]
+  ],
+  "130": [
+   [
+    "Feedback/Purple Book 130 - National Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 126 - Universal Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 130 - Regional Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 125 - Ecological Culture - Feedback.svg"
+   ]
+  ],
+  "137": [
+   [
+    "Feedback/Purple Book 137 - Balance Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 137 - Balance Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 137 - Balance Theory - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "141": [
+   [
+    "Feedback/Purple Book 141 - Social Conformity and Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 141 - Social Conformity and Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 141 - Social Conformity and Culture - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 141 - Social Conformity and Culture - Feedback.svg"
+   ]
+  ],
+  "146": [
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 147 - Reducing Dissonance by Consistent Thoughts - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 146 - Reducing Dissonance by Denial - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ]
+  ],
+  "147": [
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 147 - Reducing Dissonance by Consistent Thoughts - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 147 - Reducing Dissonance by Consistent Thoughts - Feedback.svg"
+   ]
+  ],
+  "151": [
+   [
+    "Feedback/Purple Book 151 - Attraction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 165 - Cognitive Dissonance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 165 - Cognitive Dissonance - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "152": [
+   [
+    "Feedback/Purple Book 152 - Parents and Aggression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 152 - Parents and Aggression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 152 - Passive-Aggressive Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 152 - Dependence in Children - Feedback.svg"
+   ]
+  ],
+  "158": [
+   [
+    "Feedback/Purple Book 158 - Contrast and Assimilation Errors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 158 - Contrast and Assimilation Errors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 158 - Contrast and Assimilation Errors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 209 - Paraphrasing - Feedback.svg"
+   ]
+  ],
+  "159": [
+   [
+    "Feedback/Purple Book 159 - Culture and Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 159 - Culture and Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 159 - Culture and Negative Transference - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "168": [
+   [
+    "Feedback/Purple Book 168 - Eclecticism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 168 - Therapist Rigidity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 282 - NLP - Feedback.svg"
+   ]
+  ],
+  "170": [
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Etic Comparison - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 174 - Autoplastic Coping - Feedback.svg"
+   ]
+  ],
+  "171": [
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Etic Comparison - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 174 - Autoplastic Coping - Feedback.svg"
+   ]
+  ],
+  "172": [
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Etic Comparison - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 174 - Autoplastic Coping - Feedback.svg"
+   ]
+  ],
+  "173": [
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Etic Comparison - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 174 - Autoplastic Coping - Feedback.svg"
+   ]
+  ],
+  "174": [
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 174 - Autoplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg",
+    "Feedback/Purple Book 169 - Etic Comparison - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Emic Perspective - Feedback.svg"
+   ]
+  ],
+  "176": [
+   [
+    "Feedback/Purple Book 588 - Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Ambivalent Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Positive Transference - Feedback.svg"
+   ]
+  ],
+  "178": [
+   [
+    "Feedback/Purple Book 665 - Person-Centred Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 171 - Alloplastic Coping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Cognitive-Behavioural Approach - Feedback.svg"
+   ]
+  ],
+  "185": [
+   [
+    "Drawings/People - Jacob Levy Moreno v1.svg",
+    "Drawings/People - Irvin Yalom v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg",
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - Barber v1.svg",
+    "Drawings/People - Andrew Salter v1.svg"
+   ],
+   [
+    "Drawings/People - William McDougall v1.svg",
+    "Drawings/People - Edward A. Ross v1.svg"
+   ]
+  ],
+  "189": [
+   [
+    "Feedback/Purple Book 191 - Approach Avoidance Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 189 - Approach Approach Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 191 - Avoidance Avoidance Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 189 - Lewin Vectors - Feedback.svg"
+   ]
+  ],
+  "190": [
+   [
+    "Feedback/Purple Book 189 - Approach Approach Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 189 - Lewin Vectors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 191 - Avoidance Avoidance Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 190 - Avoidance Cohesiveness - Feedback.svg"
+   ]
+  ],
+  "200": [
+   [
+    "Feedback/Purple Book 588 - Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Positive Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 200 - Eye Contact Across Cultures - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Ambivalent Transference - Feedback.svg"
+   ]
+  ],
+  "201": [
+   [
+    "Drawings/People - Alfred Adler v1.svg",
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg",
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Josef Breuer v1.svg",
+    "Drawings/People - Abraham Arden Brill v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg",
+    "Drawings/People - Rollo May v1.svg"
+   ]
+  ],
+  "202": [
+   [
+    "Feedback/Purple Book 202 - Psychosexual Stage Names - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 202 - Id Ego and Superego - Feedback.svg"
+   ]
+  ],
+  "203": [
+   [
+    "Feedback/Purple Book 203 - Parent Ego State and Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 203 - Parent Ego State and Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 203 - Parent Ego State and Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 203 - Parent Ego State and Superego - Feedback.svg"
+   ]
+  ],
+  "204": [
+   [
+    "Feedback/Purple Book 204 - Identification With the Aggressor - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 204 - Resolving Childhood in Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 204 - Identification With the Aggressor - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg"
+   ]
+  ],
+  "206": [
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 206 - Thanatos - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "208": [
+   [
+    "Feedback/Purple Book 82 - Id - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Ego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 82 - Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 72 - BASIC ID - Feedback.svg"
+   ]
+  ],
+  "210": [
+   [
+    "Feedback/Purple Book 210 - Superego Seeks Perfection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 210 - Superego Seeks Perfection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 210 - Morals and Ethics - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 210 - Logic and Reality - Feedback.svg"
+   ]
+  ],
+  "211": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Joseph Wolpe v1.svg"
+   ]
+  ],
+  "214": [
+   [
+    "Drawings/People - Herbert Graf (Little Hans) v1.svg"
+   ],
+   [
+    "Drawings/People - Little Albert v1.svg"
+   ],
+   [
+    "Drawings/People - Bertha Pappenheim (Anna O.) v1.svg"
+   ],
+   [
+    "Drawings/People - Daniel Paul Schreber v1.svg"
+   ]
+  ],
+  "215": [
+   [
+    "Feedback/Purple Book 215 - Psychodynamic Versus Psychoanalysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 215 - Psychodynamic Versus Psychoanalysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 215 - Psychodynamic Versus Psychoanalysis - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "216": [
+   [
+    "Feedback/Purple Book 423 - Catharsis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 213 - Resistance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 313 - Accurate Empathy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 394 - Reflection - Feedback.svg"
+   ]
+  ],
+  "217": [
+   [
+    "Feedback/Purple Book 217 - Child Adult Parent - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 423 - Abreaction - Feedback.svg",
+    "Feedback/Purple Book 423 - Catharsis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Ego Ideal - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ]
+  ],
+  "218": [
+   [
+    "Feedback/Purple Book 423 - Catharsis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Oedipus Complex - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 220 - Preconscious Mind - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "220": [
+   [
+    "Feedback/Purple Book 220 - Preconscious Mind - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Ego Ideal - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 220 - Conscious Mind - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 25 - Unconscious Mind - Feedback.svg"
+   ]
+  ],
+  "221": [
+   [
+    "Feedback/Purple Book 221 - Slips of the Tongue - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 221 - Ego Defence Mechanisms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 221 - Ego Defence Mechanisms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "222": [
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 231 - Reaction Formation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 229 - Denial - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ]
+  ],
+  "224": [
+   [
+    "Feedback/Purple Book 224 - Suppression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 223 - Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ]
+  ],
+  "225": [
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "226": [
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 229 - Denial - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 233 - Identification - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 721 - Beta Error - Feedback.svg"
+   ]
+  ],
+  "227": [
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 231 - Reaction Formation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 227 - Sour Grapes Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 228 - Sweet Lemon Rationalisation - Feedback.svg"
+   ]
+  ],
+  "228": [
+   [
+    "Feedback/Purple Book 227 - Sour Grapes Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 228 - Sweet Lemon Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ]
+  ],
+  "229": [
+   [
+    "Feedback/Purple Book 229 - Denial - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 229 - Organ Inferiority - Feedback.svg"
+   ]
+  ],
+  "230": [
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 227 - Sour Grapes Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 229 - Denial - Feedback.svg"
+   ]
+  ],
+  "231": [
+   [
+    "Feedback/Purple Book 231 - Reaction Formation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 223 - Rationalisation - Feedback.svg"
+   ]
+  ],
+  "232": [
+   [
+    "Feedback/Purple Book 231 - Reaction Formation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 232 - Compensation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 223 - Rationalisation - Feedback.svg"
+   ]
+  ],
+  "233": [
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 233 - Identification - Feedback.svg"
+   ]
+  ],
+  "234": [
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 223 - Rationalisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ]
+  ],
+  "235": [
+   [
+    "Feedback/Purple Book 213 - Resistance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 230 - Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 235 - Individuation - Feedback.svg"
+   ]
+  ],
+  "239": [
+   [
+    "Feedback/Purple Book 239 - Individual Psychology - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 313 - Confrontation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 239 - Transference Neurosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 213 - Insight - Feedback.svg"
+   ]
+  ],
+  "240": [
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg",
+    "Feedback/Purple Book 206 - Thanatos - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 240 - Logos and Eros - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 240 - Reality Principle and Pleasure Principle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg",
+    "Feedback/Purple Book 935 - Countertransference - Feedback.svg"
+   ]
+  ],
+  "241": [
+   [
+    "Feedback/Purple Book 241 - Mandalas - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 241 - Projective Drawings - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 241 - Automatic Writing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 241 - Eidetic Imagery - Feedback.svg"
+   ]
+  ],
+  "242": [
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 242 - Constructivist Therapy - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg",
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ]
+  ],
+  "243": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 243 - Sibling Influence - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 213 - Insight - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ]
+  ],
+  "244": [
+   [
+    "Feedback/Purple Book 244 - Baseline Measures - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 244 - Neo-Freudian Social Factors - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 398 - Positive Regard - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 213 - Insight - Feedback.svg"
+   ]
+  ],
+  "245": [
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ]
+  ],
+  "246": [
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ]
+  ],
+  "248": [
+   [
+    "Feedback/Purple Book 248 - Striving for Superiority - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 248 - Social Connectedness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 248 - Collective Unconscious - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 250 - Anima and Animus - Feedback.svg"
+   ]
+  ],
+  "250": [
+   [
+    "Feedback/Purple Book 82 - Eros - Feedback.svg",
+    "Feedback/Purple Book 206 - Thanatos - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 250 - Anima and Animus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 250 - Anima and Animus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 250 - Yin and Yang - Feedback.svg"
+   ]
+  ],
+  "251": [
+   [
+    "Feedback/Purple Book 251 - Hierarchy of Needs - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 251 - Instinctual Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 251 - Paradox - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 251 - Archetypes - Feedback.svg"
+   ]
+  ],
+  "253": [
+   [
+    "Feedback/Purple Book 115 - Attending Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 313 - Confrontation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 313 - Accurate Empathy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 483 - Summarization - Feedback.svg"
+   ]
+  ],
+  "256": [
+   [
+    "Drawings/People - Frederick Thorne v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Jean Piaget v1.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ]
+  ],
+  "257": [
+   [
+    "Feedback/Purple Book 165 - Cognitive Dissonance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 935 - Countertransference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Positive Transference - Feedback.svg"
+   ]
+  ],
+  "258": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Frederick Thorne v1.svg",
+    "Drawings/People - Arnold Lazarus v1.svg"
+   ]
+  ],
+  "260": [
+   [
+    "Feedback/Purple Book 260 - Operants - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 260 - Associationism - Feedback.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ],
+   [
+    "Drawings/People - Socrates v1.svg"
+   ]
+  ],
+  "262": [
+   [
+    "Drawings/People - Edmund Griffith Williamson v1.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ],
+   [
+    "Drawings/People - Viktor Frankl v1.svg"
+   ],
+   [
+    "Drawings/People - Ivan Pavlov v1.svg"
+   ]
+  ],
+  "263": [
+   [
+    "Feedback/Purple Book 260 - Operants - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 263 - Conditioned Stimulus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 263 - Unconditioned Stimulus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 263 - Acquisition Period - Feedback.svg"
+   ]
+  ],
+  "264": [
+   [
+    "Feedback/Purple Book 264 - Instrumental Learning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Pavlovian Conditioning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 264 - Cognitive Learning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 108 - Insight Learning - Feedback.svg"
+   ]
+  ],
+  "265": [
+   [
+    "Feedback/Purple Book 265 - Reflexes - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 260 - Operants - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 265 - Phobia - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Punishment - Feedback.svg"
+   ]
+  ],
+  "269": [
+   [
+    "Feedback/Purple Book 263 - Conditioned Stimulus - Feedback.svg",
+    "Feedback/Purple Book 263 - Unconditioned Stimulus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 263 - Unconditioned Stimulus - Feedback.svg",
+    "Feedback/Purple Book 263 - Conditioned Stimulus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 269 - Conditioned Response - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 263 - Unconditioned Stimulus - Feedback.svg"
+   ]
+  ],
+  "273": [
+   [
+    "Feedback/Purple Book 273 - Experimental Neurosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 273 - Irradiation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 273 - Pica - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 273 - Stimulus Discrimination - Feedback.svg"
+   ]
+  ],
+  "275": [
+   [
+    "Feedback/Purple Book 920 - Shaping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Positive Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 275 - Extinction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 920 - Negative Reinforcement - Feedback.svg"
+   ]
+  ],
+  "276": [
+   [
+    "Drawings/People - Herbert Graf (Little Hans) v1.svg"
+   ],
+   [
+    "Drawings/People - Bertha Pappenheim (Anna O.) v1.svg"
+   ],
+   [
+    "Drawings/People - Little Albert v1.svg"
+   ],
+   "combined"
+  ],
+  "277": [
+   [
+    "Feedback/Purple Book 920 - Negative Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 277 - Chaining - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 277 - Reciprocal Inhibition - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 275 - Extinction - Feedback.svg"
+   ]
+  ],
+  "278": [
+   [
+    "Feedback/Purple Book 278 - Classical Conditioning Versus Operant Conditioning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 278 - Classical Conditioning Versus Operant Conditioning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 278 - Classical Conditioning Versus Operant Conditioning - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "280": [
+   [
+    "Drawings/People - Edward Thorndike v1.svg"
+   ],
+   [
+    "Drawings/People - Joseph Wolpe v1.svg"
+   ],
+   [
+    "Drawings/People - Neal Miller v1.svg"
+   ],
+   [
+    "Drawings/People - Ivan Pavlov v1.svg"
+   ]
+  ],
+  "282": [
+   [
+    "Feedback/Purple Book 282 - Behavioural Cure for Fear - Feedback.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ],
+   [
+    "Drawings/People - Jean Piaget v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 282 - NLP - Feedback.svg"
+   ]
+  ],
+  "284": [
+   [
+    "Feedback/Purple Book 284 - Classical Conditioning Bell - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Mary Cover Jones v1.svg"
+   ],
+   [
+    "Drawings/People - John B. Watson v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ]
+  ],
+  "286": [
+   [
+    "Feedback/Purple Book 978 - Psychodynamic Interpretation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 483 - Summarization - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 290 - Concreteness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ]
+  ],
+  "287": [
+   [
+    "Feedback/Purple Book 290 - Concreteness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 287 - Therapeutic Directive - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 978 - Psychodynamic Interpretation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 328 - Parroting - Feedback.svg"
+   ]
+  ],
+  "288": [
+   [
+    "Feedback/Purple Book 288 - Bathroom Scale as Biofeedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 288 - Not a Biofeedback Device - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 288 - Not a Biofeedback Device - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 288 - Not a Biofeedback Device - Feedback.svg"
+   ]
+  ],
+  "292": [
+   [
+    "Feedback/Purple Book 920 - Negative Reinforcement - Feedback.svg",
+    "Feedback/Purple Book 289 - Positive Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Positive Reinforcement - Feedback.svg",
+    "Feedback/Purple Book 920 - Negative Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 275 - Extinction - Feedback.svg",
+    "Feedback/Purple Book 920 - Shaping - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Pavlovian Conditioning - Feedback.svg",
+    "Feedback/Purple Book 1097 - Operant Conditioning - Feedback.svg"
+   ]
+  ],
+  "293": [
+   [
+    "Feedback/Purple Book 275 - Extinction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 293 - Token Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Biofeedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 293 - Higher-order Conditioning - Feedback.svg"
+   ]
+  ],
+  "294": [
+   [
+    "Feedback/Purple Book 294 - Temperature Trainer - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 294 - EMG Feedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 297 - EEG Neurofeedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 294 - EKG Feedback - Feedback.svg"
+   ]
+  ],
+  "296": [
+   [
+    "Feedback/Purple Book 296 - Premack Principle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 296 - Premack Principle - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "297": [
+   [
+    "Feedback/Purple Book 294 - EMG Feedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 297 - GSR Feedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 297 - EEG Neurofeedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 294 - EKG Feedback - Feedback.svg"
+   ]
+  ],
+  "298": [
+   [
+    "Feedback/Purple Book 298 - Intermittent Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 275 - Extinction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 298 - Continuous Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 298 - Thinning - Feedback.svg"
+   ]
+  ],
+  "299": [
+   [
+    "Feedback/Purple Book 299 - Ratio and Interval Schedules - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 299 - Ratio and Interval Schedules - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 298 - Continuous Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 298 - Continuous Reinforcement - Feedback.svg"
+   ]
+  ],
+  "301": [
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ]
+  ],
+  "302": [
+   [
+    "Feedback/Purple Book 302 - Primary Reinforcer - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 302 - Covert Processing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 302 - Secondary Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ]
+  ],
+  "303": [
+   [
+    "Feedback/Purple Book 920 - Negative Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 304 - Back-up Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 303 - Average Stimulus - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 302 - Secondary Reinforcement - Feedback.svg"
+   ]
+  ],
+  "304": [
+   [
+    "Feedback/Purple Book 1095 - Systematic Desensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Biofeedback - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 304 - Back-up Reinforcement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 304 - Aversive Conditioning - Feedback.svg"
+   ]
+  ],
+  "308": [
+   [
+    "Feedback/Purple Book 354 - Vegetotherapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 308 - Orgone Box - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 308 - Conditioned Reflex Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 308 - Sensate Focus - Feedback.svg"
+   ]
+  ],
+  "309": [
+   [
+    "Feedback/Purple Book 306 - Behavioural Rehearsal - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 309 - In Vivo Sensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 309 - Covert Sensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 49 - In Vivo Desensitisation - Feedback.svg"
+   ]
+  ],
+  "315": [
+   [
+    "Feedback/Purple Book 315 - Logotherapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 315 - Logotherapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 315 - Logotherapy - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "316": [
+   [
+    "Drawings/People - Plato v1.svg",
+    "Drawings/People - Epictetus v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 316 - Existentialist Philosophers - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 316 - Existentialist Philosophers - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 316 - Existentialist Philosophers - Feedback.svg"
+   ]
+  ],
+  "320": [
+   [
+    "Drawings/People - Albert Ellis v1.svg",
+    "Drawings/People - Fritz Perls v1.svg"
+   ],
+   [
+    "Drawings/People - Fritz Perls v1.svg",
+    "Drawings/People - Thomas Stampfl v1.svg"
+   ],
+   [
+    "Drawings/People - Irvin Yalom v1.svg",
+    "Drawings/People - Rollo May v1.svg"
+   ],
+   [
+    "Drawings/People - Arthur Janov v1.svg",
+    "Drawings/People - Aaron Beck v1.svg"
+   ]
+  ],
+  "321": [
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 202 - Id Ego and Superego - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 321 - Umwelt Mitwelt Eigenwelt - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 321 - Umwelt Mitwelt Eigenwelt - Feedback.svg"
+   ]
+  ],
+  "323": [
+   [
+    "Feedback/Purple Book 323 - Existential Freedom of Choice - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 221 - Slips of the Tongue - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "325": [
+   [
+    "Feedback/Purple Book 1095 - REBT - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1095 - Reality Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 325 - Rational Emotive Imagery - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 169 - Rational Behaviour Therapy - Feedback.svg"
+   ]
+  ],
+  "329": [
+   [
+    "Feedback/Purple Book 209 - Paraphrasing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 329 - Open-Ended Questions - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 329 - Role Rehearsal - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 329 - Silence - Feedback.svg"
+   ]
+  ],
+  "330": [
+   [
+    "Feedback/Purple Book 337 - Failure Identity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 339 - Self-Talk - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 330 - Successful Behaviours - Feedback.svg"
+   ]
+  ],
+  "333": [
+   [
+    "Feedback/Purple Book 333 - Choice Theory Book - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 333 - Positive Addiction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 333 - Schools Without Failure - Feedback.svg"
+   ]
+  ],
+  "335": [
+   [
+    "Feedback/Purple Book 333 - Positive Addiction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 333 - Positive Addiction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 333 - Positive Addiction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 333 - Positive Addiction - Feedback.svg"
+   ]
+  ],
+  "336": [
+   [
+    "Feedback/Purple Book 209 - Paraphrasing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 394 - Reflection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 483 - Summarization - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 313 - Confrontation - Feedback.svg"
+   ]
+  ],
+  "337": [
+   [
+    "Feedback/Purple Book 337 - Failure Identity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 337 - Success Identity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 337 - Diffused Identity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 337 - Crisis Identity - Feedback.svg"
+   ]
+  ],
+  "338": [
+   [
+    "Feedback/Purple Book 1095 - REBT - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 209 - Transactional Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 361 - Assertiveness Training - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1077 - Gestalt Therapy - Feedback.svg"
+   ]
+  ],
+  "339": [
+   [
+    "Feedback/Purple Book 339 - Self-Talk - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 339 - Self-Talk - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 339 - Impulses - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "340": [
+   [
+    "Drawings/People - Martin Buber v1.svg"
+   ],
+   [
+    "Drawings/People - Epictetus v1.svg"
+   ],
+   [
+    "Drawings/People - John Locke v1.svg"
+   ],
+   [
+    "Drawings/People - Karl Jaspers v1.svg"
+   ]
+  ],
+  "343": [
+   [
+    "Feedback/Purple Book 343 - Bibliotherapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 935 - Countertransference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 344 - Musturbation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 290 - Concreteness - Feedback.svg"
+   ]
+  ],
+  "344": [
+   [
+    "Feedback/Purple Book 344 - Musturbation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 344 - Musturbation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 344 - Awfulising - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 344 - Rational Beliefs - Feedback.svg"
+   ]
+  ],
+  "346": [
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 346 - Homework - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 226 - Displacement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 344 - Musturbation - Feedback.svg"
+   ]
+  ],
+  "350": [
+   [
+    "Feedback/Purple Book 328 - Contracting - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 350 - Pictures in Your Mind - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 350 - Lack of Punishment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 350 - Therapeutic Plan - Feedback.svg"
+   ]
+  ],
+  "351": [
+   [
+    "Feedback/Purple Book 169 - Rational Behaviour Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 361 - Assertiveness Training - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 209 - Transactional Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 351 - Stimulus Response Research - Feedback.svg"
+   ]
+  ],
+  "353": [
+   [
+    "Drawings/People - Albert Ellis v1.svg"
+   ],
+   [
+    "Drawings/People - Donald Meichenbaum v1.svg"
+   ],
+   [
+    "Drawings/People - Maxie Maultsby v1.svg"
+   ],
+   [
+    "Drawings/People - Aaron Beck v1.svg"
+   ]
+  ],
+  "354": [
+   [
+    "Drawings/People - Donald Meichenbaum v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 1095 - Reality Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1077 - Gestalt Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 354 - Vegetotherapy - Feedback.svg"
+   ]
+  ],
+  "357": [
+   [
+    "Feedback/Purple Book 357 - Natural Child - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 357 - Adapted Child - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 357 - Little Professor - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "363": [
+   [
+    "Feedback/Purple Book 363 - Rackets - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 363 - Life Scripts - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 357 - Little Professor - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 728 - ANOVA - Feedback.svg"
+   ]
+  ],
+  "365": [
+   [
+    "Feedback/Purple Book 361 - Empty-Chair Technique - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1077 - Gestalt Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 365 - Top Dog and Underdog - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 365 - Top Dog and Underdog - Feedback.svg"
+   ]
+  ],
+  "366": [
+   [
+    "Drawings/People - Fritz Perls v1.svg",
+    "Drawings/People - Eric Berne v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Ellis v1.svg",
+    "Drawings/People - Robert Harper v1.svg"
+   ],
+   [
+    "Drawings/People - James Prochaska v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Carkhuff v1.svg",
+    "Drawings/People - George Gazda v1.svg"
+   ]
+  ],
+  "368": [
+   [
+    "Feedback/Purple Book 368 - Playing the Projection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 361 - Empty-Chair Technique - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 368 - Questions Into Statements - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 368 - Behavioural Contract - Feedback.svg"
+   ]
+  ],
+  "373": [
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 373 - Panic Reaction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 373 - Retroflection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ]
+  ],
+  "375": [
+   [
+    "Feedback/Purple Book 375 - Five Layers of Neurosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 375 - Five Layers of Neurosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 375 - Five Layers of Neurosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 375 - Five Layers of Neurosis - Feedback.svg"
+   ]
+  ],
+  "376": [
+   [
+    "Feedback/Purple Book 376 - Unfinished Business - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 376 - Emerging Gestalt - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 376 - Form Figure Language - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 365 - Top Dog and Underdog - Feedback.svg"
+   ]
+  ],
+  "380": [
+   [
+    "Feedback/Purple Book 380 - Rise of the Competing Schools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 380 - Rise of the Competing Schools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 380 - Rise of the Competing Schools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 380 - Rise of the Competing Schools - Feedback.svg"
+   ]
+  ],
+  "381": [
+   [
+    "Feedback/Purple Book 381 - Pace of the Relationship - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 381 - Pace of the Relationship - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 381 - Pace of the Relationship - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "383": [
+   [
+    "Feedback/Purple Book 383 - Humanistic and Existential Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Cognitive-Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Cognitive-Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Neodynamic - Feedback.svg"
+   ]
+  ],
+  "393": [
+   [
+    "Feedback/Purple Book 393 - Consultation Versus Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 393 - Consultation Versus Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 393 - Consultation Versus Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 393 - Consultation Versus Counselling - Feedback.svg"
+   ]
+  ],
+  "399": [
+   [
+    "Drawings/People - Charles Truax v1.svg",
+    "Drawings/People - Robert Carkhuff v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Rogers v1.svg",
+    "Drawings/People - Bernard Berenson v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Rogers v1.svg",
+    "Drawings/People - Abraham Arden Brill v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Carkhuff v1.svg",
+    "Drawings/People - Virginia Satir v1.svg"
+   ]
+  ],
+  "402": [
+   [
+    "Feedback/Purple Book 402 - Definition of a Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 402 - Definition of a Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 402 - Definition of a Group - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "405": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg",
+    "Drawings/People - Jesse B. Davis v1.svg"
+   ],
+   [
+    "Drawings/People - Marsha Linehan v1.svg"
+   ]
+  ],
+  "415": [
+   [
+    "Feedback/Purple Book 415 - Process Versus Content in Groups - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 415 - Process Versus Content in Groups - Feedback.svg"
+   ]
+  ],
+  "417": [
+   [
+    "Feedback/Purple Book 417 - T-Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 417 - T-Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 417 - T-Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 417 - T-Group - Feedback.svg"
+   ]
+  ],
+  "424": [
+   [
+    "Feedback/Purple Book 424 - Openness in Groups - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 424 - Listening in Groups - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 424 - Trust in Groups - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 312 - Empathy - Feedback.svg"
+   ]
+  ],
+  "445": [
+   [
+    "Feedback/Purple Book 445 - Adult Group Size - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 445 - Adult Group Size - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 445 - Adult Group Size - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 445 - Adult Group Size - Feedback.svg"
+   ]
+  ],
+  "453": [
+   [
+    "Feedback/Purple Book 453 - Group Desensitisation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 453 - Hot Seat - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 453 - Group Dynamics - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 453 - Group Structuring - Feedback.svg"
+   ]
+  ],
+  "459": [
+   [
+    "Feedback/Purple Book 459 - Group Cohesiveness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 482 - Sociogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 459 - Karpman Drama Triangle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 459 - Transition Stage - Feedback.svg"
+   ]
+  ],
+  "460": [
+   [
+    "Feedback/Purple Book 460 - Energizer - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Scapegoating - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 463 - Gatekeeper - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 460 - Reactive Schizophrenia - Feedback.svg"
+   ]
+  ],
+  "461": [
+   [
+    "Feedback/Purple Book 460 - Energizer - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Scapegoating - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 461 - Interrogator - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 461 - Follower - Feedback.svg"
+   ]
+  ],
+  "462": [
+   [
+    "Feedback/Purple Book 462 - Aggressive Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 462 - Assertive Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 462 - Excitation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 462 - Nonassertive Behaviour - Feedback.svg"
+   ]
+  ],
+  "463": [
+   [
+    "Feedback/Purple Book 461 - Follower - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 463 - Gatekeeper - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 463 - Social Isolate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 463 - Harmonizer - Feedback.svg"
+   ]
+  ],
+  "464": [
+   [
+    "Feedback/Purple Book 463 - Gatekeeper - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 463 - Harmonizer - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Scapegoating - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 464 - Storyteller - Feedback.svg"
+   ]
+  ],
+  "465": [
+   [
+    "Feedback/Purple Book 463 - Gatekeeper - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 461 - Interrogator - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Scapegoating - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 464 - Storyteller - Feedback.svg"
+   ]
+  ],
+  "470": [
+   [
+    "Feedback/Purple Book 455 - Democratic Leadership - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 470 - Self-Serving Roles - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 470 - Self-Serving Roles - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "473": [
+   [
+    "Feedback/Purple Book 473 - Group Conflict - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 473 - Group Stage Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 473 - Rosenthal Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 780 - Hawthorne Effect - Feedback.svg"
+   ]
+  ],
+  "474": [
+   [
+    "Feedback/Purple Book 474 - Forming Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 474 - Storming Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 474 - Norming Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 474 - Performing Stage - Feedback.svg"
+   ]
+  ],
+  "475": [
+   [
+    "Feedback/Purple Book 475 - Group Tasks - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 459 - Transition Stage - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 481 - Power and Control - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 475 - Separation Stage - Feedback.svg"
+   ]
+  ],
+  "482": [
+   [
+    "Feedback/Purple Book 482 - Family Sculpting - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 361 - Ego-State Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 482 - Sociogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 728 - ANOVA - Feedback.svg"
+   ]
+  ],
+  "484": [
+   [
+    "Feedback/Purple Book 483 - Summarization - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 483 - Clarification - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Blocking - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 483 - Linking - Feedback.svg"
+   ]
+  ],
+  "486": [
+   [
+    "Feedback/Purple Book 487 - Vertical Intervention - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Horizontal Intervention - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Crossed Transaction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Parallel Transaction - Feedback.svg"
+   ]
+  ],
+  "487": [
+   [
+    "Feedback/Purple Book 487 - Vertical Intervention - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Horizontal Intervention - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Crossed Transaction - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 486 - Parallel Transaction - Feedback.svg"
+   ]
+  ],
+  "510": [
+   [
+    "Feedback/Purple Book 588 - Gender Bias - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 510 - Counsellor Bias - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 510 - Trait and Factor Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 510 - Developmental Career Theory - Feedback.svg"
+   ]
+  ],
+  "512": [
+   [
+    "Drawings/People - Frank Parsons v1.svg",
+    "Drawings/People - Edmund Griffith Williamson v1.svg"
+   ],
+   [
+    "Drawings/People - Anne Roe v1.svg",
+    "Drawings/People - Abraham Arden Brill v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg",
+    "Drawings/People - Donald Super v1.svg"
+   ],
+   [
+    "Drawings/People - David Tiedeman v1.svg"
+   ]
+  ],
+  "517": [
+   [
+    "Feedback/Purple Book 517 - Trait and Factor Limits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 517 - Trait and Factor Limits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 517 - Trait and Factor Limits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 517 - Trait and Factor Limits - Feedback.svg"
+   ]
+  ],
+  "519": [
+   [
+    "Feedback/Purple Book 217 - Topographic Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 250 - Yin and Yang - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 209 - Transactional Analysis - Feedback.svg"
+   ]
+  ],
+  "520": [
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ]
+  ],
+  "521": [
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 519 - Roe Fields and Levels - Feedback.svg"
+   ]
+  ],
+  "527": [
+   [
+    "Feedback/Purple Book 527 - Career - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 575 - Career Lifestyle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 527 - Job Versus Occupation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 527 - Job Versus Occupation - Feedback.svg"
+   ]
+  ],
+  "528": [
+   [
+    "Drawings/People - John Krumboltz v1.svg"
+   ],
+   [
+    "Drawings/People - Edgar Schein v1.svg"
+   ],
+   [
+    "Drawings/People - Donald Super v1.svg"
+   ],
+   [
+    "Drawings/People - Edward Bordin v1.svg"
+   ]
+  ],
+  "530": [
+   [
+    "Feedback/Purple Book 530 - Subliminal Messages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 222 - Repression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 223 - Rationalisation - Feedback.svg"
+   ]
+  ],
+  "531": [
+   [
+    "Feedback/Purple Book 530 - Subliminal Messages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Sublimation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 224 - Suppression - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 234 - Introjection - Feedback.svg"
+   ]
+  ],
+  "532": [
+   [
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - Donald Super v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg"
+   ],
+   [
+    "Drawings/People - Jane Loevinger v1.svg"
+   ]
+  ],
+  "533": [
+   [
+    "Feedback/Purple Book 533 - Six Holland Types - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 533 - Six Holland Types - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 533 - Six Holland Types - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 533 - Six Holland Types - Feedback.svg"
+   ]
+  ],
+  "534": [
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 534 - Ego Psychology - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Humanistic and Existential Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 534 - Personality Career Theories - Feedback.svg"
+   ]
+  ],
+  "536": [
+   [
+    "Feedback/Purple Book 536 - Holland Artistic Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Social Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 537 - Holland Enterprising Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 538 - Holland Realistic Type - Feedback.svg"
+   ]
+  ],
+  "537": [
+   [
+    "Feedback/Purple Book 536 - Holland Artistic Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Social Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 537 - Holland Enterprising Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 538 - Holland Realistic Type - Feedback.svg"
+   ]
+  ],
+  "538": [
+   [
+    "Feedback/Purple Book 536 - Holland Artistic Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 541 - Holland Conventional Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Social Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 538 - Holland Realistic Type - Feedback.svg"
+   ]
+  ],
+  "539": [
+   [
+    "Feedback/Purple Book 539 - Holland Investigative Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Social Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 537 - Holland Enterprising Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Artistic Type - Feedback.svg"
+   ]
+  ],
+  "541": [
+   [
+    "Feedback/Purple Book 536 - Holland Artistic Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 541 - Holland Conventional Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 538 - Holland Realistic Type - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 536 - Holland Social Type - Feedback.svg"
+   ]
+  ],
+  "544": [
+   [
+    "Drawings/People - Donald Super v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Rosenthal v1.svg"
+   ],
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Drawings/People - Henry Murray v1.svg"
+   ]
+  ],
+  "545": [
+   [
+    "Drawings/People - Donald Super v1.svg",
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Hoppock v1.svg",
+    "Drawings/People - John Holland v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 545 - Ginzberg Group - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Abraham Arden Brill v1.svg",
+    "Drawings/People - Edward Bordin v1.svg"
+   ]
+  ],
+  "547": [
+   [
+    "Feedback/Purple Book 25 - Developmental Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 547 - Ginzberg Fantasy Tentative Realistic - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 25 - Developmental Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 202 - Psychosexual Stage Names - Feedback.svg"
+   ]
+  ],
+  "548": [
+   [
+    "Feedback/Purple Book 82 - Id - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 355 - Critical Parent - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 548 - Self-Concept - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 548 - Ego Strength - Feedback.svg"
+   ]
+  ],
+  "549": [
+   [
+    "Feedback/Purple Book 549 - Super Five Life Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 549 - Super Five Life Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 549 - Super Five Life Stages - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 549 - Super Five Life Stages - Feedback.svg"
+   ]
+  ],
+  "550": [
+   [
+    "Feedback/Purple Book 550 - Life-Career Rainbow - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 550 - Life-Career Rainbow - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 550 - Life-Career Rainbow - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 550 - Life-Career Rainbow - Feedback.svg"
+   ]
+  ],
+  "551": [
+   [
+    "Drawings/People - John Crites v1.svg"
+   ],
+   [
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg"
+   ],
+   [
+    "Drawings/People - Nancy Schlossberg v1.svg"
+   ]
+  ],
+  "553": [
+   [
+    "Drawings/People - Joseph Wolpe v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Bandura v1.svg"
+   ],
+   [
+    "Drawings/People - Donald Super v1.svg"
+   ],
+   [
+    "Drawings/People - Karen Horney v1.svg"
+   ]
+  ],
+  "562": [
+   [
+    "Feedback/Purple Book 562 - Nine Digit DOT Code - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 562 - Nine Digit DOT Code - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 562 - Nine Digit DOT Code - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 562 - Nine Digit DOT Code - Feedback.svg"
+   ]
+  ],
+  "563": [
+   [
+    "Feedback/Purple Book 563 - DOT Occupational Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 563 - Career Options - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 563 - Occupational Outlook Handbook - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 563 - Transfer of Skills - Feedback.svg"
+   ]
+  ],
+  "568": [
+   [
+    "Feedback/Purple Book 835 - Social Worker - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 568 - Counsellor Profession - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 568 - Psychiatrist - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 568 - Industrial Psychologist - Feedback.svg"
+   ]
+  ],
+  "570": [
+   [
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg"
+   ],
+   [
+    "Drawings/People - Harry Gelatt v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Bandura v1.svg"
+   ]
+  ],
+  "573": [
+   [
+    "Feedback/Purple Book 573 - Recency Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 573 - Leniency and Strictness Bias - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Compensatory Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 572 - Spillover - Feedback.svg"
+   ]
+  ],
+  "574": [
+   [
+    "Feedback/Purple Book 574 - APA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 574 - AACD - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 574 - APGA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 574 - NASW - Feedback.svg"
+   ]
+  ],
+  "575": [
+   [
+    "Feedback/Purple Book 575 - Career Lifestyle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 575 - Career Lifestyle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 575 - Career Lifestyle - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "581": [
+   [
+    "Drawings/People - David Tiedeman v1.svg"
+   ],
+   [
+    "Drawings/People - John Holland v1.svg"
+   ],
+   [
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - John Crites v1.svg"
+   ]
+  ],
+  "590": [
+   [
+    "Feedback/Purple Book 585 - Displaced Homemaker - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 585 - Displaced Homemaker - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "595": [
+   [
+    "Drawings/People - Anne Roe v1.svg"
+   ],
+   [
+    "Drawings/People - David Tiedeman v1.svg"
+   ],
+   [
+    "Drawings/People - Edgar Schein v1.svg"
+   ],
+   [
+    "Drawings/People - Donald Super v1.svg",
+    "Drawings/People - Mark Savickas v1.svg"
+   ]
+  ],
+  "598": [
+   [
+    "Feedback/Purple Book 1067 - Job Club - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Person-Centred Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 598 - Job Club for People With Disabilities - Feedback.svg"
+   ]
+  ],
+  "599": [
+   [
+    "Drawings/People - Albert Ellis v1.svg"
+   ],
+   [
+    "Drawings/People - John Crites v1.svg"
+   ],
+   [
+    "Drawings/People - John Krumboltz v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Hoppock v1.svg"
+   ]
+  ],
+  "602": [
+   [
+    "Feedback/Purple Book 602 - Subjective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 603 - Objective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 602 - Precise Scoring - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 602 - Concise Items - Feedback.svg"
+   ]
+  ],
+  "603": [
+   [
+    "Feedback/Purple Book 602 - Subjective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 603 - Objective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Projective Personality Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 603 - Subtest - Feedback.svg"
+   ]
+  ],
+  "604": [
+   [
+    "Feedback/Purple Book 603 - Objective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 604 - Culture Free Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 398 - Forced Choice - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 604 - Free Choice Test - Feedback.svg"
+   ]
+  ],
+  "605": [
+   [
+    "Feedback/Purple Book 604 - Free Choice Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 398 - Forced Choice - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Projective Personality Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Intelligence Test - Feedback.svg"
+   ]
+  ],
+  "606": [
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 606 - Critical Index - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Intelligence Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ]
+  ],
+  "607": [
+   [
+    "Feedback/Purple Book 607 - Vague Items - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 602 - Subjective Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 607 - Recognition Items - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 607 - Numerical Items - Feedback.svg"
+   ]
+  ],
+  "608": [
+   [
+    "Feedback/Purple Book 608 - Dichotomous Items - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 604 - Free Choice Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 608 - Dichotomous Items - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 608 - Dichotomous Items - Feedback.svg"
+   ]
+  ],
+  "612": [
+   [
+    "Feedback/Purple Book 612 - Power Test - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 612 - Speed Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 612 - Ipsative Measure - Feedback.svg"
+   ]
+  ],
+  "617": [
+   [
+    "Feedback/Purple Book 617 - Horizontal Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 617 - Vertical Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 619 - Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 619 - Reliability - Feedback.svg"
+   ]
+  ],
+  "620": [
+   [
+    "Feedback/Purple Book 620 - Validity Before Reliability - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 620 - Validity Before Reliability - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 620 - Validity Before Reliability - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 620 - Validity Before Reliability - Feedback.svg"
+   ]
+  ],
+  "627": [
+   [
+    "Feedback/Purple Book 621 - Concurrent Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 621 - Face Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 627 - Internal Consistency - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "628": [
+   [
+    "Feedback/Purple Book 621 - Concurrent Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 621 - Construct Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 621 - Face Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 621 - Predictive Validity - Feedback.svg"
+   ]
+  ],
+  "629": [
+   [
+    "Feedback/Purple Book 629 - Reliable Is Not Always Valid - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 629 - Reliable Is Not Always Valid - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 629 - Reliable Is Not Always Valid - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 629 - Reliable Is Not Always Valid - Feedback.svg"
+   ]
+  ],
+  "630": [
+   [
+    "Feedback/Purple Book 630 - Valid Is Always Reliable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 630 - Valid Is Always Reliable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 630 - Valid Is Always Reliable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 630 - Valid Is Always Reliable - Feedback.svg"
+   ]
+  ],
+  "632": [
+   [
+    "Feedback/Purple Book 634 - Test Retest - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 634 - Alternate Forms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 634 - Split Half - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 627 - Internal Consistency - Feedback.svg"
+   ]
+  ],
+  "636": [
+   [
+    "Feedback/Purple Book 636 - Excellent Reliability Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 636 - Excellent Reliability Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 636 - Excellent Reliability Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 636 - Excellent Reliability Coefficient - Feedback.svg"
+   ]
+  ],
+  "638": [
+   [
+    "Feedback/Purple Book 638 - Acceptable Reliability for Selection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 638 - Acceptable Reliability for Selection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 638 - Acceptable Reliability for Selection - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 638 - Acceptable Reliability for Selection - Feedback.svg"
+   ]
+  ],
+  "639": [
+   [
+    "Feedback/Purple Book 639 - True Variance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 639 - True Variance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 639 - True Variance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 639 - True Variance - Feedback.svg"
+   ]
+  ],
+  "641": [
+   [
+    "Drawings/People - Charles Spearman v1.svg"
+   ],
+   [
+    "Drawings/People - J. P. Guilford v1.svg"
+   ],
+   [
+    "Drawings/People - Edmund Griffith Williamson v1.svg"
+   ],
+   [
+    "Drawings/People - Francis Galton v1.svg"
+   ]
+  ],
+  "644": [
+   [
+    "Feedback/Purple Book 634 - Split Half - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 634 - Test Retest - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 644 - Kuder Richardson Coefficients - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 644 - Cross-Validation - Feedback.svg"
+   ]
+  ],
+  "645": [
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Drawings/People - J. P. Guilford v1.svg"
+   ],
+   [
+    "Drawings/People - Francis Galton v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Binet v1.svg",
+    "Drawings/People - Théodore Simon v1.svg"
+   ]
+  ],
+  "646": [
+   [
+    "Feedback/Purple Book 646 - Standardised Measure - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 646 - Standardised Measure - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Projective Personality Test - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "647": [
+   [
+    "Feedback/Purple Book 647 - Ratio IQ Formula - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 647 - Ratio IQ Formula - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 647 - Ratio IQ Formula - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 647 - Ratio IQ Formula - Feedback.svg"
+   ]
+  ],
+  "650": [
+   [
+    "Feedback/Purple Book 650 - Standard Age Score - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 301 - SUDS - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 650 - Entropy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 644 - Kuder Richardson Coefficients - Feedback.svg"
+   ]
+  ],
+  "653": [
+   [
+    "Feedback/Purple Book 653 - WPPSI - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 653 - WAIS - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 653 - WISC - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 653 - Merrill-Palmer Scale - Feedback.svg"
+   ]
+  ],
+  "655": [
+   [
+    "Feedback/Purple Book 655 - Stanford-Binet SB5 Scores - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 655 - Stanford-Binet SB5 Scores - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 655 - Stanford-Binet SB5 Scores - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 655 - Stanford-Binet SB5 Scores - Feedback.svg"
+   ]
+  ],
+  "659": [
+   [
+    "Drawings/People - John Ertl v1.svg"
+   ],
+   [
+    "Drawings/People - Raymond Cattell v1.svg"
+   ],
+   [
+    "Drawings/People - Arthur Jensen v1.svg"
+   ],
+   [
+    "Drawings/People - Robert Williams v1.svg"
+   ]
+  ],
+  "663": [
+   [
+    "Drawings/People - Raymond Cattell v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - James McKeen Cattell v1.svg"
+   ],
+   [
+    "Drawings/People - Oscar Buros v1.svg"
+   ]
+  ],
+  "664": [
+   [
+    "Drawings/People - Raymond Cattell v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - William Glasser v1.svg"
+   ],
+   [
+    "Drawings/People - Oscar Buros v1.svg"
+   ]
+  ],
+  "665": [
+   [
+    "Feedback/Purple Book 665 - Person-Centred Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 291 - Behaviourism - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 209 - Transactional Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ]
+  ],
+  "669": [
+   [
+    "Feedback/Purple Book 669 - Bender Gestalt II - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Hermann Rorschach v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 669 - MMPI-2 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 669 - Thematic Apperception Test - Feedback.svg"
+   ]
+  ],
+  "673": [
+   [
+    "Feedback/Purple Book 673 - HS-BCP - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 673 - AARC - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 574 - NASW - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 673 - ACES - Feedback.svg"
+   ]
+  ],
+  "674": [
+   [
+    "Feedback/Purple Book 660 - Intelligence Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 666 - Aptitude - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Standardized Personality Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 666 - Achievement - Feedback.svg"
+   ]
+  ],
+  "677": [
+   [
+    "Drawings/People - Alfred Binet v1.svg"
+   ],
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 692 - GRE Scores - Feedback.svg"
+   ],
+   [
+    "Drawings/People - Lauretta Bender v1.svg"
+   ]
+  ],
+  "682": [
+   [
+    "Feedback/Purple Book 877 - CPT Codes - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 866 - DSM - Feedback.svg",
+    "Feedback/Purple Book 866 - ICD - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 682 - Percentile Rank - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 676 - Standard Error - Feedback.svg"
+   ]
+  ],
+  "683": [
+   [
+    "Feedback/Purple Book 619 - Validity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 634 - Inter Rater Reliability - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 683 - Norming Studies - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 604 - Culture Free Test - Feedback.svg"
+   ]
+  ],
+  "694": [
+   [
+    "Feedback/Purple Book 660 - Neurological Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 694 - Motor Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 666 - Achievement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 660 - Projective Personality Test - Feedback.svg"
+   ]
+  ],
+  "697": [
+   [
+    "Feedback/Purple Book 697 - Item Difficulty for a Selective Exam - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 697 - Item Difficulty for a Selective Exam - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 697 - Item Difficulty for a Selective Exam - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 697 - Item Difficulty for a Selective Exam - Feedback.svg"
+   ]
+  ],
+  "699": [
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Binet v1.svg"
+   ],
+   [
+    "Drawings/People - Hermann Rorschach v1.svg"
+   ],
+   [
+    "Drawings/People - Lewis Terman v1.svg"
+   ]
+  ],
+  "700": [
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 606 - Item Difficulty Index - Feedback.svg"
+   ]
+  ],
+  "709": [
+   [
+    "Feedback/Purple Book 707 - Dependent Variable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 707 - Dependent Variable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 707 - Dependent Variable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 707 - Independent Variable - Feedback.svg"
+   ]
+  ],
+  "711": [
+   [
+    "Feedback/Purple Book 707 - Treatment Arms - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 289 - Biofeedback - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 711 - Organismic Variable - Feedback.svg"
+   ]
+  ],
+  "712": [
+   [
+    "Drawings/People - Robert Hoppock v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Conway Lloyd Morgan v1.svg"
+   ],
+   [
+    "Drawings/People - Ronald Fisher v1.svg"
+   ]
+  ],
+  "715": [
+   [
+    "Feedback/Purple Book 985 - Correlation Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 715 - Descriptive Statistics - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 682 - Percentile Rank - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 715 - Test of Significance - Feedback.svg"
+   ]
+  ],
+  "720": [
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ]
+  ],
+  "724": [
+   [
+    "Feedback/Purple Book 721 - Alpha Error - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 721 - Beta Error - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 721 - Beta Error - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "727": [
+   [
+    "Feedback/Purple Book 727 - t Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 985 - Correlation Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 985 - Survey Research - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 728 - ANOVA - Feedback.svg"
+   ]
+  ],
+  "728": [
+   [
+    "Feedback/Purple Book 746 - Mean - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 727 - t Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 729 - Two-Way ANOVA and MANOVA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 728 - ANOVA - Feedback.svg"
+   ]
+  ],
+  "729": [
+   [
+    "Feedback/Purple Book 729 - Median - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 727 - t Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 729 - Two-Way ANOVA and MANOVA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 728 - ANOVA - Feedback.svg"
+   ]
+  ],
+  "730": [
+   [
+    "Feedback/Purple Book 744 - Mode - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 730 - t Table - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 730 - F Table - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 730 - Chi-Square - Feedback.svg"
+   ]
+  ],
+  "731": [
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 720 - Significance Level .001 - Feedback.svg"
+   ]
+  ],
+  "732": [
+   [
+    "Feedback/Purple Book 985 - Correlation Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 715 - Test of Significance - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 730 - F Table - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 682 - Percentile Rank - Feedback.svg"
+   ]
+  ],
+  "733": [
+   [
+    "Feedback/Purple Book 733 - Positive Correlation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 733 - Negative Correlation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 733 - Zero Correlation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 733 - Positive Correlation - Feedback.svg"
+   ]
+  ],
+  "739": [
+   [
+    "Feedback/Purple Book 739 - Double-Blind Study - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 739 - Single-Blind Study - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 739 - AB Design - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 740 - Correlational Research - Feedback.svg"
+   ]
+  ],
+  "740": [
+   [
+    "Feedback/Purple Book 739 - Single-Blind Study - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 739 - Double-Blind Study - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 740 - Single Subject Design - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 740 - Correlational Research - Feedback.svg"
+   ]
+  ],
+  "744": [
+   [
+    "Feedback/Purple Book 746 - Mean - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 729 - Median - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 744 - Mode - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ]
+  ],
+  "746": [
+   [
+    "Feedback/Purple Book 985 - Correlation Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 746 - Factorial Design - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 746 - Harmonic Mean - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 746 - Mean - Feedback.svg"
+   ]
+  ],
+  "747": [
+   [
+    "Feedback/Purple Book 747 - Skewed Distribution - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 747 - Symmetrical Distribution - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 747 - Extreme Scores - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "748": [
+   [
+    "Feedback/Purple Book 762 - Normal Curve - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 762 - Normal Curve - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 747 - Skewed Distribution - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 747 - Skewed Distribution - Feedback.svg"
+   ]
+  ],
+  "751": [
+   [
+    "Feedback/Purple Book 751 - Degrees of Freedom - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 746 - Mean - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 729 - Median - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 744 - Mode - Feedback.svg"
+   ]
+  ],
+  "755": [
+   [
+    "Feedback/Purple Book 755 - Histogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 482 - Sociogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 961 - Genogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 755 - Genus - Feedback.svg"
+   ]
+  ],
+  "756": [
+   [
+    "Feedback/Purple Book 756 - Mesokurtic - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 758 - Y Axis and Ordinate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 758 - Y Axis and Ordinate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 756 - X Axis and Abscissa - Feedback.svg"
+   ]
+  ],
+  "757": [
+   [
+    "Feedback/Purple Book 758 - Y Axis and Ordinate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 756 - X Axis and Abscissa - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 707 - Dependent Variable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 758 - Y Axis and Ordinate - Feedback.svg"
+   ]
+  ],
+  "758": [
+   [
+    "Feedback/Purple Book 758 - Y Axis and Ordinate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 756 - X Axis and Abscissa - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 707 - Independent Variable - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 756 - X Axis and Abscissa - Feedback.svg"
+   ]
+  ],
+  "761": [
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ]
+  ],
+  "762": [
+   [
+    "Feedback/Purple Book 762 - Normal Curve - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 985 - Correlation Coefficient - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 762 - John Henry Effect - Feedback.svg"
+   ]
+  ],
+  "765": [
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 765 - Two Standard Deviations - Feedback.svg"
+   ]
+  ],
+  "766": [
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1007 - T-Score - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 729 - Median - Feedback.svg"
+   ]
+  ],
+  "772": [
+   [
+    "Feedback/Purple Book 772 - Stanine Scale - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 772 - Stanine Scale - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 772 - Stanine Scale - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 772 - Stanine Scale - Feedback.svg"
+   ]
+  ],
+  "776": [
+   [
+    "Feedback/Purple Book 776 - Ratio Scale - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 776 - Ratio Scale - Feedback.svg"
+   ],
+   "combined",
+   [
+    "Feedback/Purple Book 776 - Ratio Scale - Feedback.svg"
+   ]
+  ],
+  "778": [
+   [
+    "Feedback/Purple Book 778 - Survey Return Rate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 778 - Survey Return Rate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 778 - Survey Return Rate - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 778 - Survey Return Rate - Feedback.svg"
+   ]
+  ],
+  "779": [
+   [
+    "Feedback/Purple Book 780 - Hawthorne Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 782 - Halo Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 779 - Placebo Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 779 - Learned Helplessness - Feedback.svg"
+   ]
+  ],
+  "780": [
+   [
+    "Feedback/Purple Book 780 - Hawthorne Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 782 - Halo Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 473 - Rosenthal Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 721 - Beta Error - Feedback.svg"
+   ]
+  ],
+  "781": [
+   [
+    "Feedback/Purple Book 780 - Hawthorne Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 782 - Halo Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 473 - Rosenthal Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 781 - Observer Bias - Feedback.svg"
+   ]
+  ],
+  "782": [
+   [
+    "Feedback/Purple Book 780 - Hawthorne Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 782 - Halo Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 473 - Rosenthal Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 782 - Trend Analysis - Feedback.svg"
+   ]
+  ],
+  "784": [
+   [
+    "Feedback/Purple Book 740 - Correlational Research - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 988 - True Experiment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 784 - Cohort Study - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 784 - Causal Comparative Research - Feedback.svg"
+   ]
+  ],
+  "785": [
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 785 - One Standard Deviation - Feedback.svg"
+   ]
+  ],
+  "791": [
+   [
+    "Feedback/Purple Book 791 - Pygmalion Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 791 - Counterbalancing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 791 - Ahistoric Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 791 - Multiple Treatment Interference - Feedback.svg"
+   ]
+  ],
+  "797": [
+   [
+    "Feedback/Purple Book 65 - Deductive Reasoning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 797 - Inductive Reasoning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 797 - Experimental Mortality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 621 - Construct Validity - Feedback.svg"
+   ]
+  ],
+  "798": [
+   [
+    "Feedback/Purple Book 65 - Deductive Reasoning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 797 - Inductive Reasoning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 798 - Empathic Assertion - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 798 - I Statement - Feedback.svg"
+   ]
+  ],
+  "799": [
+   [
+    "Feedback/Purple Book 761 - Range - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 799 - Standard Deviation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 679 - Standard Error of Measurement (SEM) - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 744 - Mode - Feedback.svg"
+   ]
+  ],
+  "800": [
+   [
+    "Feedback/Purple Book 660 - Projective Personality Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 800 - Likert Scale - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 612 - Speed Test - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 800 - Likert Scale - Feedback.svg"
+   ]
+  ],
+  "801": [
+   [
+    "Feedback/Purple Book 835 - Social Worker - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 568 - Psychiatrist - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 835 - Clinical Psychologist - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 801 - AAMFT - Feedback.svg"
+   ]
+  ],
+  "806": [
+   [
+    "Feedback/Purple Book 811 - Confidentiality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 385 - Psychological Testing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 115 - Diagnosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 806 - Research Ethics - Feedback.svg"
+   ]
+  ],
+  "808": [
+   [
+    "Feedback/Purple Book 808 - Beneficence - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 808 - Justice - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 808 - Nonmaleficence - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 808 - Defamation - Feedback.svg"
+   ]
+  ],
+  "809": [
+   [
+    "Feedback/Purple Book 827 - Accreditation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 827 - Licensure - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 827 - Licensure - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 809 - Involuntary Commitment - Feedback.svg"
+   ]
+  ],
+  "824": [
+   [
+    "Feedback/Purple Book 574 - APGA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 827 - Certification - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 824 - ACA - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 824 - NCC - Feedback.svg"
+   ]
+  ],
+  "834": [
+   [
+    "Feedback/Purple Book 834 - FERPA Record Access - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 834 - FERPA Record Access - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "837": [
+   [
+    "Feedback/Purple Book 838 - Multiple Relationship - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 808 - Defamation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 837 - Abandonment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 808 - Nonmaleficence - Feedback.svg"
+   ]
+  ],
+  "840": [
+   [
+    "Feedback/Purple Book 935 - Countertransference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 451 - Ambivalent Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Positive Transference - Feedback.svg"
+   ]
+  ],
+  "843": [
+   [
+    "Feedback/Purple Book 843 - Computer Managed Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 844 - Computer Assisted Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 843 - Computer Use Is Ethical - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 843 - Computer Use Is Ethical - Feedback.svg"
+   ]
+  ],
+  "844": [
+   [
+    "Feedback/Purple Book 844 - Computer Assisted Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 843 - Computer Managed Counselling - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 843 - Computer Managed Counselling - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "848": [
+   [
+    "Feedback/Purple Book 848 - APA Style - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 848 - MLA Style - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "860": [
+   [
+    "Feedback/Purple Book 115 - Diagnosis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 385 - Psychological Testing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 860 - Group Screening - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "868": [
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Person-Centred Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Humanistic and Existential Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1095 - Reality Therapy - Feedback.svg"
+   ]
+  ],
+  "870": [
+   [
+    "Feedback/Purple Book 870 - DSM Code Digits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 870 - DSM Code Digits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 870 - DSM Code Digits - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 870 - DSM Code Digits - Feedback.svg"
+   ]
+  ],
+  "871": [
+   [
+    "Feedback/Purple Book 871 - DSM Code Format - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 871 - DSM Code Format - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 871 - DSM Code Format - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 871 - DSM Code Format - Feedback.svg"
+   ]
+  ],
+  "875": [
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 875 - Medical Model - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 383 - Cognitive-Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1095 - REBT - Feedback.svg"
+   ]
+  ],
+  "877": [
+   [
+    "Feedback/Purple Book 866 - DSM - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 866 - ICD - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 877 - CPT Codes - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 877 - Psychiatric Dictionary - Feedback.svg"
+   ]
+  ],
+  "881": [
+   [
+    "Drawings/People - Virginia Satir v1.svg",
+    "Drawings/People - Salvador Minuchin v1.svg"
+   ],
+   [
+    "Drawings/People - Edgar Schein v1.svg"
+   ],
+   [
+    "Drawings/People - Gerald Caplan v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Bandura v1.svg"
+   ]
+  ],
+  "882": [
+   [
+    "Drawings/People - Gerald Caplan v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Edgar Schein v1.svg"
+   ]
+  ],
+  "892": [
+   [
+    "Feedback/Purple Book 892 - Special Education Law - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 892 - Special Education Law - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 892 - Special Education Law - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "895": [
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 895 - Developmental Psychology - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 896 - Group Movement - Feedback.svg"
+   ]
+  ],
+  "896": [
+   [
+    "Feedback/Purple Book 385 - Psychological Testing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Person-Centred Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 896 - Group Movement - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 895 - Developmental Psychology - Feedback.svg"
+   ]
+  ],
+  "905": [
+   [
+    "Feedback/Purple Book 905 - Circular Causality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 905 - Linear Causality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 905 - Random Causality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "906": [
+   [
+    "Drawings/People - Sigmund Freud v1.svg",
+    "Drawings/People - Albert Ellis v1.svg"
+   ],
+   [
+    "Drawings/People - Norbert Wiener v1.svg"
+   ],
+   [
+    "Drawings/People - Virginia Satir v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Behavioural Family Therapy - Feedback.svg"
+   ]
+  ],
+  "907": [
+   [
+    "Feedback/Purple Book 907 - Family Adaptability - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 907 - Enmeshment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 907 - Nonsummativity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 907 - Homeostasis - Feedback.svg"
+   ]
+  ],
+  "908": [
+   [
+    "Feedback/Purple Book 548 - Ego Strength - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 908 - Morphostasis and Morphogenesis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 908 - Morphostasis and Morphogenesis - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "909": [
+   [
+    "Feedback/Purple Book 909 - Aspirational Ethics - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 909 - Mandatory Ethics - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 312 - Empathy - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "910": [
+   [
+    "Drawings/People - Virginia Satir v1.svg"
+   ],
+   [
+    "Drawings/People - Albert Ellis v1.svg"
+   ],
+   [
+    "Drawings/People - Jay Haley v1.svg"
+   ],
+   [
+    "Drawings/People - Salvador Minuchin v1.svg"
+   ]
+  ],
+  "915": [
+   [
+    "Drawings/People - Ludwig von Bertalanffy v1.svg"
+   ],
+   [
+    "Drawings/People - Gregory Bateson v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Whitaker v1.svg"
+   ],
+   [
+    "Drawings/People - Murray Bowen v1.svg"
+   ]
+  ],
+  "918": [
+   [
+    "Drawings/People - Virginia Satir v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Whitaker v1.svg"
+   ],
+   [
+    "Drawings/People - Maxie Maultsby v1.svg"
+   ],
+   [
+    "Drawings/People - William Glasser v1.svg"
+   ]
+  ],
+  "919": [
+   [
+    "Drawings/People - David Premack v1.svg"
+   ],
+   [
+    "Drawings/People - Ivan Pavlov v1.svg",
+    "Drawings/People - John B. Watson v1.svg"
+   ],
+   [
+    "Drawings/People - B. F. Skinner v1.svg"
+   ],
+   "combined"
+  ],
+  "921": [
+   [
+    "Feedback/Purple Book 920 - Quid Pro Quo - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 921 - Illegal and Unethical - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "931": [
+   [
+    "Drawings/People - William Glasser v1.svg"
+   ],
+   [
+    "Drawings/People - Sigmund Freud v1.svg"
+   ],
+   [
+    "Drawings/People - Virginia Satir v1.svg",
+    "Drawings/People - Carl Whitaker v1.svg"
+   ],
+   [
+    "Drawings/People - Nathan Ackerman v1.svg"
+   ]
+  ],
+  "932": [
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Object Relations - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 116 - Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 935 - Countertransference - Feedback.svg"
+   ]
+  ],
+  "937": [
+   [
+    "Feedback/Purple Book 451 - Ambivalent Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 937 - Splitting - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 937 - Persistent Depressive Disorder - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 937 - Psychotic Behaviour - Feedback.svg"
+   ]
+  ],
+  "939": [
+   [
+    "Feedback/Purple Book 939 - Strategic Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Behavioural Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Object Relations - Feedback.svg"
+   ]
+  ],
+  "943": [
+   [
+    "Feedback/Purple Book 251 - Paradox - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 966 - Cognitive Disputation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Object Relations - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 868 - Behavioural Approach - Feedback.svg"
+   ]
+  ],
+  "948": [
+   [
+    "Feedback/Purple Book 948 - Symptom Substitution - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 974 - Perverse Triangle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 948 - Incongruous Hierarchy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 38 - Latency Stage - Feedback.svg"
+   ]
+  ],
+  "950": [
+   [
+    "Feedback/Purple Book 950 - Restraining - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 920 - Quid Pro Quo - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 950 - Pretending - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 978 - Psychodynamic Interpretation - Feedback.svg"
+   ]
+  ],
+  "951": [
+   [
+    "Feedback/Purple Book 951 - Positioning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 951 - Positioning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 459 - Group Cohesiveness - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 966 - Cognitive Disputation - Feedback.svg"
+   ]
+  ],
+  "952": [
+   [
+    "Feedback/Purple Book 952 - Cultural Sensitivity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 952 - Cultural Sensitivity - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 952 - Cultural Encapsulation - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "955": [
+   [
+    "Drawings/People - Nathan Ackerman v1.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Behavioural Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 955 - Solution-Focused Family Therapy - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "962": [
+   [
+    "Feedback/Purple Book 755 - Histogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 482 - Sociogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 961 - Genogram - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 482 - Family Sculpting - Feedback.svg"
+   ]
+  ],
+  "964": [
+   [
+    "Feedback/Purple Book 964 - MRI Model - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 964 - Structural Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 964 - Intergenerational Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 939 - Behavioural Family Therapy - Feedback.svg"
+   ]
+  ],
+  "966": [
+   [
+    "Feedback/Purple Book 966 - Joining - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 966 - Reframing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 966 - Enactment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 966 - Cognitive Disputation - Feedback.svg"
+   ]
+  ],
+  "968": [
+   [
+    "Feedback/Purple Book 968 - Pathological Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 969 - Rigid Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Diffuse Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Clear Boundaries - Feedback.svg"
+   ]
+  ],
+  "969": [
+   [
+    "Feedback/Purple Book 969 - Rigid Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Clear Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Diffuse Boundaries - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "970": [
+   [
+    "Feedback/Purple Book 968 - Clear Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 969 - Rigid Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Diffuse Boundaries - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 235 - Individuation - Feedback.svg"
+   ]
+  ],
+  "971": [
+   [
+    "Feedback/Purple Book 966 - Cognitive Disputation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 971 - Structural Map - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 968 - Diffuse Boundaries - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "972": [
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Ivan Boszormenyi-Nagy v1.svg"
+   ],
+   [
+    "Drawings/People - Andrew Salter v1.svg"
+   ],
+   [
+    "Drawings/People - Mara Selvini Palazzoli v1.svg"
+   ]
+  ],
+  "973": [
+   [
+    "Feedback/Purple Book 973 - Disengaged - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 907 - Enmeshment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 974 - Equifinality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 973 - Placater - Feedback.svg"
+   ]
+  ],
+  "974": [
+   [
+    "Feedback/Purple Book 966 - Reframing - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 974 - Equifinality - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 974 - Perverse Triangle - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 251 - Paradox - Feedback.svg"
+   ]
+  ],
+  "975": [
+   [
+    "Drawings/People - Carl Gustav Jung v1.svg"
+   ],
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Franz Anton Mesmer v1.svg"
+   ]
+  ],
+  "976": [
+   [
+    "Drawings/People - Jay Haley v1.svg"
+   ],
+   [
+    "Drawings/People - Carl Whitaker v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Adler v1.svg"
+   ],
+   [
+    "Drawings/People - Nathan Ackerman v1.svg"
+   ]
+  ],
+  "977": [
+   [
+    "Feedback/Purple Book 977 - Therapy Focus on the Past - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 977 - Therapy Focus on the Present - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 955 - Solution-Focused Family Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 218 - Dream Analysis - Feedback.svg"
+   ]
+  ],
+  "987": [
+   [
+    "Feedback/Purple Book 987 - Pretest Posttest Design OXO - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 985 - One Group Posttest Only - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 987 - Test Before Treatment OX - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 987 - Repeated Treatment XX - Feedback.svg"
+   ]
+  ],
+  "988": [
+   [
+    "Feedback/Purple Book 988 - True Experiment - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 988 - Time-Series Design - Feedback.svg"
+   ],
+   "combined",
+   "combined"
+  ],
+  "997": [
+   [
+    "Feedback/Purple Book 108 - Social Learning - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 510 - Trait and Factor Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 510 - Developmental Career Theory - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 665 - Psychodynamic Approach - Feedback.svg"
+   ]
+  ],
+  "1000": [
+   [
+    "Feedback/Purple Book 1000 - Interactive and Noninteractive Career Tools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1000 - Interactive and Noninteractive Career Tools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1000 - Interactive and Noninteractive Career Tools - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1000 - Interactive and Noninteractive Career Tools - Feedback.svg"
+   ]
+  ],
+  "1002": [
+   [
+    "Drawings/People - James Fowler v1.svg"
+   ],
+   [
+    "Drawings/People - Daniel Levinson v1.svg"
+   ],
+   [
+    "Drawings/People - Urie Bronfenbrenner v1.svg"
+   ],
+   [
+    "Drawings/People - Nancy Chodorow v1.svg"
+   ]
+  ],
+  "1007": [
+   [
+    "Feedback/Purple Book 1007 - z-Score - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1007 - z-Score - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1007 - T-Score - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1007 - z-Score - Feedback.svg"
+   ]
+  ],
+  "1011": [
+   [
+    "Drawings/People - David Wechsler v1.svg"
+   ],
+   [
+    "Drawings/People - Alfred Binet v1.svg"
+   ],
+   [
+    "Drawings/People - Charles Spearman v1.svg"
+   ],
+   [
+    "Drawings/People - Daniel Goleman v1.svg"
+   ]
+  ],
+  "1016": [
+   [
+    "Feedback/Purple Book 937 - Psychotic Behaviour - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1016 - Barnum Effect - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 588 - Negative Transference - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 779 - Placebo Effect - Feedback.svg"
+   ]
+  ],
+  "1042": [
+   [
+    "Feedback/Purple Book 1042 - Written Transfer Plan - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1042 - Written Transfer Plan - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1042 - Written Transfer Plan - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "1056": [
+   [
+    "Feedback/Purple Book 1056 - Benefits of a Career Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1056 - Benefits of a Career Group - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1056 - Benefits of a Career Group - Feedback.svg"
+   ],
+   "combined"
+  ],
+  "1067": [
+   [
+    "Feedback/Purple Book 1095 - REBT - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1067 - Narrative Therapy - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1067 - Job Club - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1095 - DBT - Feedback.svg"
+   ]
+  ],
+  "1074": [
+   [
+    "Feedback/Purple Book 1074 - Programme Evaluation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1074 - Programme Evaluation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1074 - Programme Evaluation - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1074 - Programme Evaluation - Feedback.svg"
+   ]
+  ],
+  "1081": [
+   [
+    "Feedback/Purple Book 1081 - Cisgender - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1081 - Cisgender - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1081 - Genderfluid - Feedback.svg"
+   ],
+   [
+    "Feedback/Purple Book 1081 - Cisgender - Feedback.svg"
+   ]
+  ]
+ }
+}

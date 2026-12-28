@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q43-cephalocaudal-title q43-cephalocaudal-desc" data-purple-book-question="43" data-answer-index="1" data-concept-id="cephalocaudal-development" font-family="system-ui,sans-serif">
+  <title id="q43-cephalocaudal-title">Cephalocaudal Development</title>
+  <desc id="q43-cephalocaudal-desc">An infant is shown with a long arrow from the head down to the feet. Three levels are numbered in order: the head first, then the trunk, then the legs.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q43-cephalocaudal-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Cephalocaudal</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Development</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">From head to foot</text>
+        <g id="q43-cephalocaudal-direction-arrow">
+          <path d="M26 60 V141 M20.5 135 L26 141.5 L31.5 135" fill="none" stroke="#e3b264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q43-cephalocaudal-infant">
+          <path d="M57 114 L53 137 Q52 142 57 142 H62 L66 120 L70 142 H75 Q80 142 79 137 L75 114 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/><path d="M55 92 L45 106 Q44 110 48 109 L57 101 M77 92 L87 106 Q88 110 84 109 L75 101" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M55 90 Q66 85 77 90 L77 115 Q66 119 55 115 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><circle cx="66" cy="72" r="16" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M66 56 Q61 60 65 63 Q69 63 68.5 60" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round"/><circle cx="60.5" cy="72" r="1.5" fill="#c3f4e2"/><circle cx="71.5" cy="72" r="1.5" fill="#c3f4e2"/><path d="M61.5 78.5 Q66 82 70.5 78.5" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g id="q43-cephalocaudal-order-of-control">
+          <path d="M85 72 H100" stroke="#78d8b8" stroke-width="1" stroke-dasharray="2 2"/><circle cx="107" cy="72" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="107" y="75" font-size="8.5" fill="#c3f4e2" font-weight="bold">1</text><text x="118" y="75" font-size="8.5" fill="#c3f4e2" text-anchor="start">Lifts head</text><path d="M89 101 H100" stroke="#83b7e8" stroke-width="1" stroke-dasharray="2 2"/><circle cx="107" cy="101" r="7" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="107" y="104" font-size="8.5" fill="#cce5ff" font-weight="bold">2</text><text x="118" y="104" font-size="8.5" fill="#cce5ff" text-anchor="start">Sits</text><path d="M82 133 H100" stroke="#c49be6" stroke-width="1" stroke-dasharray="2 2"/><circle cx="107" cy="133" r="7" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="107" y="136" font-size="8.5" fill="#dfc3f5" font-weight="bold">3</text><text x="118" y="136" font-size="8.5" fill="#dfc3f5" text-anchor="start">Walks</text>
+        </g>
+        <g id="q43-cephalocaudal-word-parts">
+          <text x="88" y="159" font-size="8.5" fill="#ffe3b0">cephalo = head, caudal = tail</text>
+        </g>
+        <g id="q43-cephalocaudal-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The head develops first,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">then the body and legs</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

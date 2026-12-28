@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q772-stanine-title q772-stanine-desc" data-purple-book-question="772" data-answer-index="2" data-concept-id="stanine-scale" font-family="system-ui,sans-serif">
+  <title id="q772-stanine-title">Stanine Scale</title>
+  <desc id="q772-stanine-desc">Nine bars form a bell shape. They show the approximate percentage of people in stanines 1 to 9: 4, 7, 12, 17, 20, 17, 12, 7 and 4. Stanine 5 is the middle band and contains the mean.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q772-stanine-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Stanine Scale</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Nine bands, 1 to 9</text>
+        <g id="q772-stanine-percent-label">
+          <text x="18" y="62" font-size="8" fill="#83b7e8" text-anchor="start">% of people</text>
+        </g>
+        <g id="q772-stanine-bars">
+          <rect x="18" y="119.2" width="14.4" height="10.8" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="25.2" y="116.2" font-size="8" fill="#cce5ff">4</text>
+          <rect x="33.6" y="111.1" width="14.4" height="18.9" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="40.8" y="108.1" font-size="8" fill="#cce5ff">7</text>
+          <rect x="49.2" y="97.6" width="14.4" height="32.4" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="56.4" y="94.6" font-size="8" fill="#cce5ff">12</text>
+          <rect x="64.8" y="84.1" width="14.4" height="45.9" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="72" y="81.1" font-size="8" fill="#cce5ff">17</text>
+          <rect x="80.4" y="76" width="14.4" height="54" rx="1.5" fill="#285b4a" stroke="#78d8b8"/>
+          <text x="87.6" y="73" font-size="8" fill="#c3f4e2">20</text>
+          <rect x="96" y="84.1" width="14.4" height="45.9" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="103.2" y="81.1" font-size="8" fill="#cce5ff">17</text>
+          <rect x="111.6" y="97.6" width="14.4" height="32.4" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="118.8" y="94.6" font-size="8" fill="#cce5ff">12</text>
+          <rect x="127.2" y="111.1" width="14.4" height="18.9" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="134.4" y="108.1" font-size="8" fill="#cce5ff">7</text>
+          <rect x="142.8" y="119.2" width="14.4" height="10.8" rx="1.5" fill="#294764" stroke="#83b7e8"/>
+          <text x="150" y="116.2" font-size="8" fill="#cce5ff">4</text>
+        </g>
+        <g id="q772-stanine-band-numbers">
+          <text x="25.2" y="141" font-size="10" fill="#cce5ff" font-weight="bold">1</text>
+          <text x="40.8" y="141" font-size="10" fill="#cce5ff" font-weight="bold">2</text>
+          <text x="56.4" y="141" font-size="10" fill="#cce5ff" font-weight="bold">3</text>
+          <text x="72" y="141" font-size="10" fill="#cce5ff" font-weight="bold">4</text>
+          <text x="87.6" y="141" font-size="10" fill="#78d8b8" font-weight="bold">5</text>
+          <text x="103.2" y="141" font-size="10" fill="#cce5ff" font-weight="bold">6</text>
+          <text x="118.8" y="141" font-size="10" fill="#cce5ff" font-weight="bold">7</text>
+          <text x="134.4" y="141" font-size="10" fill="#cce5ff" font-weight="bold">8</text>
+          <text x="150" y="141" font-size="10" fill="#cce5ff" font-weight="bold">9</text>
+          <text x="88.2" y="152" font-size="8.5" fill="#78d8b8" font-weight="bold">Mean</text>
+          <text x="18" y="152" font-size="8" fill="#83b7e8" text-anchor="start">Lowest</text>
+          <text x="157" y="152" font-size="8" fill="#83b7e8" text-anchor="end">Highest</text>
+        </g>
+        <g id="q772-stanine-width-note">
+          <text x="88" y="165" font-size="8" fill="#cce5ff">Bands 2 to 8: each half an SD wide</text>
+        </g>
+        <g id="q772-stanine-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">“Standard” + “nine”:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">average scores fall in band 5</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

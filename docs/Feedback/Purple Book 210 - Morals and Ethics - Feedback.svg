@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q210-morals-ethics-title q210-morals-ethics-desc" data-purple-book-question="210" data-answer-index="2" data-concept-id="morals-and-ethics" font-family="system-ui,sans-serif">
+  <title id="q210-morals-ethics-title">Morals and Ethics</title>
+  <desc id="q210-morals-ethics-desc">On the left, one person has a star inside: personal morals. On the right, three people share one book: an ethical code. Both concern right and wrong. Below a dividing line, the id reaches only for an ice cream.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q210-morals-ethics-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88.5" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Morals and Ethics</text>
+      <text x="88.5" y="43" font-size="10" fill="#83b7e8">Two guides to right and wrong</text>
+      <g id="q210-morals-ethics-morals">
+        <rect x="17" y="53" width="68" height="65" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+        <g transform="translate(51 68) scale(1.7)"><circle cx="0" cy="0" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="0.7647058823529412" stroke-linejoin="round"/><path d="M-9 16 Q-8 7 0 7 Q8 7 9 16 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="0.7647058823529412" stroke-linejoin="round"/></g>
+        <path d="M51.0 81.5 L52.2 84.4 L55.3 84.6 L52.9 86.6 L53.6 89.6 L51.0 88.0 L48.4 89.6 L49.1 86.6 L46.7 84.6 L49.8 84.4 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="51" y="104" font-size="8.5" font-weight="bold" fill="#c3f4e2">Morals</text>
+        <text x="51" y="113.5" font-size="8" fill="#c3f4e2">own beliefs</text>
+      </g>
+      <g id="q210-morals-ethics-ethics">
+        <rect x="92" y="53" width="68" height="65" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+        <g transform="translate(108 62) scale(0.85)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/><path d="M-9 16 Q-8 7 0 7 Q8 7 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/></g>
+        <g transform="translate(126 62) scale(0.85)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/><path d="M-9 16 Q-8 7 0 7 Q8 7 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/></g>
+        <g transform="translate(144 62) scale(0.85)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/><path d="M-9 16 Q-8 7 0 7 Q8 7 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.5294117647058825" stroke-linejoin="round"/></g>
+        <path d="M126 83 Q117 78 109 81 V92 Q117 89 126 93.5 Q135 89 143 92 V81 Q135 78 126 83 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M126 83 V93.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="126" y="104" font-size="8.5" font-weight="bold" fill="#cce5ff">Ethics</text>
+        <text x="126" y="113.5" font-size="8" fill="#cce5ff">shared rules</text>
+      </g>
+      <g id="q210-morals-ethics-id-apart">
+        <path d="M20 127 H157" fill="none" stroke="#6f8aa8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+        <g transform="translate(36 142) scale(1.1)"><circle cx="0" cy="0" r="5" fill="#54452f" stroke="#e3b264" stroke-width="1.1818181818181817" stroke-linejoin="round"/><path d="M-9 16 Q-8 7 0 7 Q8 7 9 16 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.1818181818181817" stroke-linejoin="round"/></g>
+        <path d="M45 150 L53 147" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(62 143) scale(0.95)"><path d="M-6 1 L0 15 L6 1 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/><circle cx="0" cy="-3" r="7" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+        <text x="117" y="145" font-size="8.5" fill="#ffe3b0">Id: seeks pleasure,</text>
+        <text x="117" y="156" font-size="8.5" fill="#ffe3b0">has no moral sense</text>
+      </g>
+      <g id="q210-morals-ethics-takeaway" data-component="takeaway">
+        <text x="88.5" y="186" font-size="10" fill="#cce5ff">Morals and ethics overlap;</text>
+        <text x="88.5" y="199" font-size="10" fill="#cce5ff">the id follows neither</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q694-motor-test-title q694-motor-test-desc" data-purple-book-question="694" data-answer-index="1" data-concept-id="motor-test" font-family="system-ui,sans-serif">
+  <title id="q694-motor-test-title">Motor Test</title>
+  <desc id="q694-motor-test-desc">A hand puts a peg into a pegboard while a stopwatch measures the time. A strip below gives the contrast: a motor test scores movement, but a projective test looks at a free response, such as the first word that comes to mind.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q694-motor-test-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Motor Test</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Measures movement skill</text>
+        <g id="q694-motor-test-pegboard">
+          <rect x="17" y="97" width="70" height="36" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="24.5" y="101" width="5" height="12" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <rect x="37.5" y="101" width="5" height="12" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <rect x="50.5" y="101" width="5" height="12" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <rect x="63.5" y="101" width="5" height="12" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <rect x="76.5" y="101" width="5" height="12" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <ellipse cx="27" cy="125" rx="3" ry="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+          <ellipse cx="40" cy="125" rx="3" ry="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+          <ellipse cx="53" cy="125" rx="3" ry="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+          <ellipse cx="66" cy="125" rx="3" ry="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+          <ellipse cx="79" cy="125" rx="3" ry="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/>
+        </g>
+        <g id="q694-motor-test-hand-with-peg">
+          <rect x="37.5" y="80" width="5" height="16" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <path d="M98 63 L78 63 Q71 62 65 66 L45 76 Q41 79 43 81.5 Q45 83.5 48 82 L61 77 L48 86 Q44.5 89 46.5 91 Q48.5 93 52 91 L69 82 Q75 87 83 84 L98 82 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61 77 L68 73" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="98" y="60" width="8" height="25" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q694-motor-test-stopwatch">
+          <rect x="131" y="66" width="6" height="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="134" cy="89" r="17" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/>
+          <path d="M134 76 V78.5 M147 89 H144.5 M134 102 V99.5 M121 89 H123.5" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M134 89 L141 82" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="134" y="118" font-size="8.5" fill="#cce5ff">Speed and</text>
+          <text x="134" y="129" font-size="8.5" fill="#cce5ff">accuracy</text>
+        </g>
+        <g id="q694-motor-test-contrast-with-projective">
+          <rect x="17" y="140" width="68" height="24" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="51" y="150" font-size="8.5" fill="#c3f4e2" font-weight="bold">Motor</text>
+          <text x="51" y="160" font-size="8.5" fill="#c3f4e2">Do a task</text>
+          <rect x="91" y="140" width="68" height="24" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="125" y="150" font-size="8.5" fill="#dfc3f5" font-weight="bold">Projective</text>
+          <text x="125" y="160" font-size="8" fill="#dfc3f5">Respond freely</text>
+        </g>
+        <g id="q694-motor-test-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">It scores coordination,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not free associations</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

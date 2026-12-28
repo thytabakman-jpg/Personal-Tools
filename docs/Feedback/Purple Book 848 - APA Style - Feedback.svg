@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q848-apa-style-title q848-apa-style-desc" data-purple-book-question="848" data-answer-index="0" data-concept-id="apa-style" font-family="system-ui,sans-serif">
+  <title id="q848-apa-style-title">APA Style</title>
+  <desc id="q848-apa-style-desc">A journal page cites a source by author and year. A calendar shows that the date matters. The same author and year lead the full entry in the reference list below.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q848-apa-style-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">APA Style</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Cite the author and the date</text>
+        <g id="q848-apa-style-journal-page">
+          <rect x="20" y="53" width="86" height="57" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="63" y="65" font-size="8" fill="#cce5ff" font-weight="bold">Journal article</text><path d="M28 73 H98 M28 80 H98 M28 103 H76" fill="none" stroke="#5f86ab" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="29" y="84" width="68" height="14" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="63" y="94" font-size="8.5" fill="#c3f4e2">(Author, year)</text>
+        </g>
+        <g id="q848-apa-style-date-calendar">
+          <rect x="121" y="64" width="36" height="34" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M121 75 H157 M130 60.5 V67 M148 60.5 V67" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="139" y="90" font-size="9" fill="#c3f4e2" font-weight="bold">Year</text><path d="M100 91 H117" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q848-apa-style-reference-list">
+          <path d="M63 101.5 V115 M59.5 111.5 L63 115.5 L66.5 111.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="119" width="137" height="44" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="88" y="131" font-size="8" fill="#cce5ff" font-weight="bold">Reference list</text><text x="88" y="144" font-size="8.5" fill="#cce5ff">Author, A. <tspan fill="#78d8b8" font-weight="bold">(Year)</tspan>. Title.</text><text x="88" y="156" font-size="8.5" fill="#cce5ff">Journal and page details.</text>
+        </g>
+        <g id="q848-apa-style-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The standard style for</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">counselling journals</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

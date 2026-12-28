@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q607-recognition-title q607-recognition-desc" data-purple-book-question="607" data-answer-index="2" data-concept-id="recognition-items" font-family="system-ui,sans-serif">
+  <title id="q607-recognition-title">Recognition Items</title>
+  <desc id="q607-recognition-desc">One question is shown in two formats. On the left the examinee selects Ellis from three printed names. On the right the examinee must write the answer on a blank line.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q607-recognition-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Recognition Items</text>
+      <text x="88" y="41" font-size="10" fill="#83b7e8">The answer is on the page</text>
+      <g id="q607-recognition-shared-question">
+        <rect x="30" y="49" width="116" height="17" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="88" y="61" font-size="8.5" fill="#cce5ff">“Who developed REBT?”</text>
+      </g>
+      <g id="q607-recognition-recognition-side">
+        <path d="M52 67 V73" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="18" y="74" width="66" height="89" rx="6" fill="#1f3b45" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="51" y="87" font-size="8.5" fill="#78d8b8" font-weight="bold">Recognise</text>
+        <rect x="25" y="93" width="52" height="14" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="33" cy="100" r="3.2" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="40" y="103" font-size="8.5" fill="#cce5ff" text-anchor="start">Rogers</text>
+        <rect x="25" y="110" width="52" height="14" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <circle cx="33" cy="117" r="3.2" fill="#78d8b8" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="40" y="120" font-size="8.5" fill="#c3f4e2" text-anchor="start">Ellis</text>
+        <rect x="25" y="127" width="52" height="14" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="33" cy="134" r="3.2" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="40" y="137" font-size="8.5" fill="#cce5ff" text-anchor="start">Perls</text>
+        <text x="51" y="155" font-size="8.5" fill="#c3f4e2">Select one</text>
+      </g>
+      <g id="q607-recognition-free-response-side">
+        <path d="M125 67 V73" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="92" y="74" width="66" height="89" rx="6" fill="#2e2d4d" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="125" y="87" font-size="8.5" fill="#c49be6" font-weight="bold">Recall</text>
+        <path d="M101 118 H149 M101 133 H149" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M127 113 L139 97 L144 101 L132 116 L126 118 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="125" y="155" font-size="8.5" fill="#dfc3f5">Write it</text>
+      </g>
+      <g id="q607-recognition-takeaway" data-component="takeaway">
+        <text x="88" y="186" fill="#cce5ff">Forced choice: select from</text>
+        <text x="88" y="199" fill="#cce5ff">two or more alternatives</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

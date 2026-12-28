@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q463-gatekeeper-title q463-gatekeeper-desc" data-purple-book-question="463" data-answer-index="1" data-concept-id="gatekeeper" font-family="system-ui,sans-serif">
+  <title id="q463-gatekeeper-title">Gatekeeper</title>
+  <desc id="q463-gatekeeper-desc">The gatekeeper stands at an open gate and invites a quiet member to join the group on the other side. A thought cloud shows that the gatekeeper may secretly wish to lead the group.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q463-gatekeeper-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Gatekeeper</text><text x="88" y="42" font-size="10" fill="#83b7e8">Watches who takes part</text>
+        <g id="q463-gatekeeper-hidden-wish">
+          <path d="M24 52 H76 Q82 52 82 59 V68 Q82 75 76 75 H24 Q18 75 18 68 V59 Q18 52 24 52 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="50" y="62" font-size="8" fill="#ffe3b0">May wish</text>
+          <text x="50" y="71.5" font-size="8" fill="#ffe3b0">to lead</text>
+          <circle cx="67" cy="80" r="2.4" fill="#54452f" stroke="#e3b264"/>
+          <circle cx="72" cy="86" r="1.6" fill="#54452f" stroke="#e3b264"/>
+        </g>
+        <g id="q463-gatekeeper-invitation">
+          <path d="M94 52 H156 Q160 52 160 56 V71 Q160 75 156 75 H102 L94 84 L95 75 H94 Q90 75 90 71 V56 Q90 52 94 52 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="125" y="62" font-size="8" fill="#cce5ff">What do</text>
+          <text x="125" y="71.5" font-size="8" fill="#cce5ff">you think?</text>
+        </g>
+        <g id="q463-gatekeeper-open-gate">
+          <path d="M62 98 V145 M112 98 V145" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 103 L49 109 V147 L62 141 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M55.5 106 V144 M62 115 L49 121 M62 129 L49 135" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M112 103 L125 109 V147 L112 141 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M118.5 106 V144 M112 115 L125 121 M112 129 L125 135" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q463-gatekeeper-gatekeeper">
+          <circle cx="87" cy="99" r="7.22" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M74 120.67 Q75.44 109.11 87 109.11 Q98.56 109.11 100 120.67 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q463-gatekeeper-quiet-member">
+          <circle cx="32" cy="117" r="5.53" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M22.05 133.57 Q23.16 124.73 32 124.73 Q40.84 124.73 41.95 133.57 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M29.92 119.34 q2.08 0 4.16 0" fill="none" stroke="#c49be6" stroke-width="1"/>
+          <circle cx="30.18" cy="115.83" r=".7" fill="#c49be6"/>
+          <circle cx="33.82" cy="115.83" r=".7" fill="#c49be6"/>
+          <text x="32" y="161" font-size="8" fill="#dfc3f5" text-anchor="middle">Quiet</text>
+          <path d="M66 146 H106 M102 142 L106.5 146 L102 150" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="87" y="161" font-size="8" fill="#c3f4e2">Join in</text>
+        </g>
+        <g id="q463-gatekeeper-group">
+          <circle cx="136" cy="103" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M129.12 114.47 Q129.88 108.36 136 108.36 Q142.12 108.36 142.88 114.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="153" cy="103" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M146.12 114.47 Q146.88 108.36 153 108.36 Q159.12 108.36 159.88 114.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="136" cy="124" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M129.12 135.47 Q129.88 129.35 136 129.35 Q142.12 129.35 142.88 135.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="153" cy="124" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M146.12 135.47 Q146.88 129.35 153 129.35 Q159.12 129.35 159.88 135.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="143" y="161" font-size="8" fill="#dfc3f5">Group</text>
+        </g>
+        <g id="q463-gatekeeper-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Prompts others, but may</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">neglect their own issues</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

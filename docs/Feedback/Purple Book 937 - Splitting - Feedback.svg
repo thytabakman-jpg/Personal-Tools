@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q937-splitting-title q937-splitting-desc" data-purple-book-question="937" data-answer-index="1" data-concept-id="splitting" font-family="system-ui,sans-serif">
+  <title id="q937-splitting-title">Splitting</title>
+  <desc id="q937-splitting-desc">One face is cut in two by a jagged gap. The green half smiles and is labelled all good. The amber half frowns and is labelled all bad. Below, a small complete face shows the whole view, in which a person has both good and bad parts.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q937-splitting-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88.5" y="28" font-size="13" font-weight="bold" fill="#cce5ff">Splitting</text><text x="88.5" y="43" font-size="10" fill="#83b7e8">All good or all bad</text>
+        <g id="q937-splitting-all-good-half">
+          <g transform="translate(8.85 8.5) scale(0.9)">
+          <path d="M84 56 A29 29 0 0 0 84 114 L79 101 L87 86 L79 71 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="70" cy="78" r="2.6" fill="#c3f4e2"/>
+          <path d="M64 93 Q69 101 78 101" fill="none" stroke="#c3f4e2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="34" y="82" font-size="9" font-weight="bold" fill="#c3f4e2">All good</text>
+          <text x="34" y="94" font-size="8.5" fill="#c3f4e2">at times</text>
+        </g>
+        <g id="q937-splitting-all-bad-half">
+          <g transform="translate(8.85 8.5) scale(0.9)">
+          <path d="M93 56 A29 29 0 0 1 93 114 L88 101 L96 86 L88 71 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="107" cy="78" r="2.6" fill="#ffe3b0"/>
+          <path d="M94 97 Q105 94 111 102" fill="none" stroke="#ffe3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="143" y="82" font-size="9" font-weight="bold" fill="#ffe3b0">All bad</text>
+          <text x="143" y="94" font-size="8.5" fill="#ffe3b0">at others</text>
+        </g>
+        <g id="q937-splitting-same-person">
+          <text x="88.5" y="126" font-size="8.5" fill="#cce5ff">The same person</text>
+        </g>
+        <g id="q937-splitting-whole-view">
+          <rect x="18" y="133" width="141" height="31" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M36 139 A9.5 9.5 0 0 0 36 158 Z" fill="#285b4a"/><path d="M36 139 A9.5 9.5 0 0 1 36 158 Z" fill="#54452f"/><circle cx="36" cy="148.5" r="9.5" fill="none" stroke="#83b7e8" stroke-width="1.3"/><circle cx="32.7" cy="146.5" r="1.2" fill="#cce5ff"/><circle cx="39.3" cy="146.5" r="1.2" fill="#cce5ff"/>
+          <path d="M32 152.5 H40" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="53" y="146" font-size="8.5" text-anchor="start" fill="#cce5ff">Whole view: one person</text>
+          <text x="53" y="157" font-size="8.5" text-anchor="start" fill="#cce5ff">has good and bad parts</text>
+        </g>
+        <g id="q937-splitting-takeaway" data-component="takeaway">
+          <text x="88.5" y="186" font-size="10" fill="#cce5ff">Good and bad are kept apart,</text>
+          <text x="88.5" y="199" font-size="10" fill="#cce5ff">not joined in one person</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

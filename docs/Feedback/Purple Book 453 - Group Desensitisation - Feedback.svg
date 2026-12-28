@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q453-group-desensitisation-title q453-group-desensitisation-desc" data-purple-book-question="453" data-answer-index="0" data-concept-id="group-desensitisation" font-family="system-ui,sans-serif">
+  <title id="q453-group-desensitisation-title">Group Desensitisation</title>
+  <desc id="q453-group-desensitisation-desc">Three relaxed members stand at the foot of a staircase. The steps are labelled imagine it, see a photo and face it, and lead up to a spider. The method lowers fear a step at a time.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q453-group-desensitisation-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Group Desensitisation</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Facing a shared fear in steps</text>
+        <g id="q453-group-desensitisation-steps">
+          <rect x="62" y="126" width="98" height="20" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="82" y="106" width="78" height="20" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="102" y="86" width="58" height="20" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="111" y="139" font-size="8.5" fill="#cce5ff">Imagine it</text>
+          <text x="121" y="119" font-size="8.5" fill="#cce5ff">See a photo</text>
+          <text x="131" y="99" font-size="8.5" fill="#cce5ff">Face it</text>
+        </g>
+        <g id="q453-group-desensitisation-spider">
+          <path d="M132 52 V66" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="132" cy="73" rx="6" ry="6.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M126.5 70 L119 65 L116 70 M126 73 L117 74 L115 80 M127 77 L121 81 L121 84 M137.5 70 L145 65 L148 70 M138 73 L147 74 L149 80 M137 77 L143 81 L143 84" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="99" y="64" font-size="8.5" font-weight="bold" fill="#ffe3b0">Fear</text>
+        </g>
+        <g id="q453-group-desensitisation-climb">
+          <path d="M59 117 L88 80 M81.6 82.6 L88.3 79.6 L87 86.8" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q453-group-desensitisation-members">
+          <g transform="translate(22 132) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(36.5 132) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(51 132) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="37" y="111" font-size="8.5" font-weight="bold" fill="#c3f4e2">Relaxed</text>
+          <text x="37" y="121" font-size="8.5" fill="#c3f4e2">members</text>
+        </g>
+        <g id="q453-group-desensitisation-note">
+          <text x="88" y="159" font-size="8.5" fill="#c3f4e2">Stay calm, then go up one step</text>
+        </g>
+        <g id="q453-group-desensitisation-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A behaviour therapy method,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not the study of groups</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

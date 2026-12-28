@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q296-premack-title q296-premack-desc" data-purple-book-question="296" data-answer-index="0" data-concept-id="premack-principle" font-family="system-ui,sans-serif">
+  <title id="q296-premack-title">Premack Principle</title>
+  <desc id="q296-premack-desc">First, a less likely behaviour: eating vegetables, with a short likelihood bar. Then, a more likely behaviour: eating dessert, with a long likelihood bar. A return arrow shows that the more likely behaviour reinforces the less likely one.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q296-premack-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Premack Principle</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Also called Grandma's Rule</text>
+        <g id="q296-premack-first-vegetables">
+          <text x="49" y="58" font-size="9" fill="#cce5ff" font-weight="bold">First</text><ellipse cx="49" cy="91" rx="27" ry="8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M36 90 L38 79 H43 L45 90 Z" fill="#3f7f68" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="76" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="46" cy="76" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="40.5" cy="71" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M54 91 L67 74 Q72 74 71 79 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 75 L71 69 M70 76 L76 71" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="49" y="111" font-size="8.5" fill="#cce5ff">Eat vegetables</text>
+        </g>
+        <g id="q296-premack-then-dessert">
+          <text x="127" y="58" font-size="9" fill="#cce5ff" font-weight="bold">Then</text><ellipse cx="127" cy="96" rx="15" ry="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M127 94 V88" fill="none" stroke="#83b7e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="119" cy="76" r="7" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><circle cx="135" cy="76" r="7" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><circle cx="127" cy="70" r="7.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M110 78 H144 Q142 89 127 89 Q112 89 110 78 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="127" y="111" font-size="8.5" fill="#cce5ff">Eat dessert</text>
+        </g>
+        <g id="q296-premack-sequence">
+          <path d="M81 80 H97 M92.5 75.5 L97.5 80 L92.5 84.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q296-premack-likelihood">
+          <rect x="22" y="117" width="54" height="7" rx="3.5" fill="#14263b" stroke="#83b7e8" stroke-width="1"/><rect x="23" y="118" width="14" height="5" rx="2.5" fill="#DB9046"/><rect x="100" y="117" width="54" height="7" rx="3.5" fill="#14263b" stroke="#83b7e8" stroke-width="1"/><rect x="101" y="118" width="46" height="5" rx="2.5" fill="#DB9046"/><text x="49" y="135" font-size="8" fill="#cce5ff">Less likely (LPB)</text><text x="127" y="135" font-size="8" fill="#cce5ff">More likely (HPB)</text>
+        </g>
+        <g id="q296-premack-reinforces">
+          <path d="M127 141 V146 Q127 152 121 152 H55 Q49 152 49 146 V142 M45 146 L49 141 L53 146" fill="none" stroke="#DB9046" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="164" font-size="8.5" fill="#cce5ff">Reinforces</text>
+        </g>
+        <g id="q296-premack-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A likely behaviour can</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">reinforce a less likely one</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

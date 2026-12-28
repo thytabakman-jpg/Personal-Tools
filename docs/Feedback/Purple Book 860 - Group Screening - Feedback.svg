@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q860-screen-title q860-screen-desc" data-purple-book-question="860" data-answer-index="2" data-concept-id="group-screening" font-family="system-ui,sans-serif">
+  <title id="q860-screen-title">Group Screening</title>
+  <desc id="q860-screen-desc">Possible members meet the counsellor for a screening interview at a gate. One path leads to a group circle for people whose needs fit. The other path leads to a different service, such as individual counselling.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q860-screen-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Group Screening</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Before the group begins</text>
+        <g id="q860-screen-possible-members">
+          <g transform="translate(28 72) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(28 94) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(28 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><text x="32" y="142" font-size="8.5" fill="#dfc3f5">Possible</text><text x="32" y="152" font-size="8.5" fill="#dfc3f5">members</text>
+        </g>
+        <g id="q860-screen-screening-interview">
+          <path d="M39 100 H49 M45 96.5 L49 100 L45 103.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="53" y="56" width="48" height="86" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="77" y="69" font-size="8.5" font-weight="bold" fill="#cce5ff">Interview</text><g transform="translate(77 79) scale(1)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="77" y="107" font-size="8.5" fill="#cce5ff">Needs?</text><text x="77" y="120" font-size="8.5" fill="#cce5ff">Goals?</text><text x="77" y="133" font-size="8.5" fill="#cce5ff">Safety?</text>
+        </g>
+        <g id="q860-screen-fits-the-group">
+          <path d="M101 80 H108 M104 76.5 L108 80 L104 83.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="135" cy="80" r="24" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/><g transform="translate(135 63) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(122 78) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(148 78) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(135 89) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="135" y="115" font-size="8" fill="#c3f4e2">Fits this group</text>
+        </g>
+        <g id="q860-screen-another-service">
+          <path d="M101 134 H108 M104 130.5 L108 134 L104 137.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="121" width="47" height="41" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="135.5" y="133" font-size="8" fill="#ffe3b0">Another</text><text x="135.5" y="144" font-size="8" fill="#ffe3b0">service or</text><text x="135.5" y="155" font-size="8" fill="#ffe3b0">referral</text>
+        </g>
+        <g id="q860-screen-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Choose members whose needs</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">and goals suit the group</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

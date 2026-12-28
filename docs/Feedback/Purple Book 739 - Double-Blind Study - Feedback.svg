@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q739-double-blind-study-title q739-double-blind-study-desc" data-purple-book-question="739" data-answer-index="0" data-concept-id="double-blind-study" font-family="system-ui,sans-serif">
+  <title id="q739-double-blind-study-title">Double-Blind Study</title>
+  <desc id="q739-double-blind-study-desc">A participant and a researcher stand on either side of a sealed group list. Each has a crossed-out eye, because neither knows who receives the treatment and who is a control.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q739-double-blind-study-art" text-anchor="middle" font-size="10">
+      <text x="88" y="18" font-size="13" fill="#cce5ff" font-weight="bold">Double-Blind Study</text>
+      <text x="88" y="33" font-size="10" fill="#83b7e8">Neither side knows</text>
+      <g id="q739-double-blind-study-sealed-group-list">
+        <rect x="69" y="60" width="38" height="32" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+        <path d="M69.5 62 L88 79 L106.5 62" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="88" cy="79" r="4" fill="#e3b264"/>
+        <text x="88" y="46" font-size="8.5" fill="#ffe3b0">Sealed</text>
+        <text x="88" y="55" font-size="8.5" fill="#ffe3b0">group list</text>
+      </g>
+      <g id="q739-double-blind-study-participant">
+        <path d="M31 54 Q41 44 51 54 Q41 64 31 54 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+        <circle cx="41" cy="54" r="3" fill="#c49be6"/>
+        <path d="M32 62 L50 46" fill="none" stroke="#dfc3f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(41 76) scale(1.5)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="41" y="109" font-size="8.5" fill="#dfc3f5" font-weight="bold">Participant</text>
+      </g>
+      <g id="q739-double-blind-study-researcher">
+        <path d="M125 54 Q135 44 145 54 Q135 64 125 54 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/>
+        <circle cx="135" cy="54" r="3" fill="#83b7e8"/>
+        <path d="M126 62 L144 46" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(135 76) scale(1.5)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="135" y="109" font-size="8.5" fill="#cce5ff" font-weight="bold">Researcher</text>
+      </g>
+      <g id="q739-double-blind-study-hidden-groups">
+        <rect x="20" y="125" width="64" height="26" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+        <text x="52" y="136" font-size="8.5" fill="#cce5ff">Treatment</text>
+        <text x="52" y="146" font-size="8.5" fill="#cce5ff">or control?</text>
+        <rect x="92" y="125" width="64" height="26" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+        <text x="124" y="136" font-size="8.5" fill="#cce5ff">Treatment</text>
+        <text x="124" y="146" font-size="8.5" fill="#cce5ff">or control?</text>
+        <path d="M41 113 V122 M135 113 V122" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+      </g>
+      <g id="q739-double-blind-study-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Reduces expectancy effects</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">from both sides</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

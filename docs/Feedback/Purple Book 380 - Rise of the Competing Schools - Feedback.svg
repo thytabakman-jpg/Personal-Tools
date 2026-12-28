@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q380-rise-of-the-competing-schools-title q380-rise-of-the-competing-schools-desc" data-purple-book-question="380" data-answer-index="1" data-concept-id="rise-of-the-competing-schools" font-family="system-ui,sans-serif">
+  <title id="q380-rise-of-the-competing-schools-title">Rise of the Competing Schools</title>
+  <desc id="q380-rise-of-the-competing-schools-desc">A hill rises to its summit in the late 1960s on a line of four decades. Three therapy schools have planted rival flags near the summit.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q380-rise-of-the-competing-schools-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Rise of the</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Competing Schools</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Peak: the late 1960s</text>
+        <g id="q380-rise-of-the-competing-schools-rival-schools">
+          <path d="M50 88 V120" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18.5" y="75" width="37" height="14" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="37" y="85" font-size="8" fill="#dfc3f5">Gestalt</text><path d="M84 71 V100" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="58.0" y="58" width="52" height="14" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="84" y="68" font-size="8" fill="#ffe3b0">Behavioural</text><path d="M116 88 V120" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="111.5" y="75" width="37" height="14" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="130" y="85" font-size="8" fill="#c3f4e2">Reality</text>
+        </g>
+        <g id="q380-rise-of-the-competing-schools-hill">
+          <path d="M17 138 C50 134 62 98 84 98 C106 98 122 134 161 138 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/><text x="84" y="117" font-size="8" fill="#cce5ff" font-weight="bold">Most</text><text x="84" y="127" font-size="8" fill="#cce5ff" font-weight="bold">rivalry</text>
+        </g>
+        <g id="q380-rise-of-the-competing-schools-decades">
+          <path d="M17 138 H161 M17 135 V141 M53 135 V141 M89 135 V141 M125 135 V141 M161 135 V141" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="35" y="151" font-size="8.5" fill="#83b7e8">1950s</text><text x="35" y="162" font-size="7.5" fill="#83b7e8">Guidance</text><text x="71" y="151" font-size="8.5" fill="#ffe3b0" font-weight="bold">1960s</text><text x="71" y="162" font-size="7.5" fill="#ffe3b0">Rivalry</text><text x="107" y="151" font-size="8.5" fill="#83b7e8">1970s</text><text x="107" y="162" font-size="7.5" fill="#83b7e8">Hotlines</text><text x="143" y="151" font-size="8.5" fill="#83b7e8">1980s</text><text x="143" y="162" font-size="7.5" fill="#83b7e8">Licences</text>
+        </g>
+        <g id="q380-rise-of-the-competing-schools-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Many new therapies competed</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">for attention at the same time</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

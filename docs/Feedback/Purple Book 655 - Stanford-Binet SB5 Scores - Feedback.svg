@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q655-sb5-scores-title q655-sb5-scores-desc" data-purple-book-question="655" data-answer-index="1" data-concept-id="stanford-binet-sb5-scores" font-family="system-ui,sans-serif">
+  <title id="q655-sb5-scores-title">Stanford-Binet SB5 Scores</title>
+  <desc id="q655-sb5-scores-desc">Two bell curves have the same mean of 100. The Wechsler curve marks one standard deviation as 15, from 85 to 115. The Stanford-Binet curve marks 16, from 84 to 116. A note says that the SB5 edition itself uses 15.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q655-sb5-scores-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Stanford-Binet</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">SB5 Scores</text><text x="88" y="49" font-size="10" fill="#83b7e8">Same mean, similar spread</text>
+        <g id="q655-sb5-scores-wechsler-curve">
+          <path d="M64 87 L64.0 70.6 L65.2 69.8 L66.4 69.0 L67.6 68.2 L68.8 67.4 L70.0 66.6 L71.2 65.9 L72.4 65.1 L73.6 64.4 L74.8 63.8 L76.0 63.2 L77.2 62.6 L78.4 62.1 L79.6 61.6 L80.8 61.2 L82.0 60.8 L83.2 60.5 L84.4 60.3 L85.6 60.1 L86.8 60.0 L88.0 60.0 L89.2 60.0 L90.4 60.1 L91.6 60.3 L92.8 60.5 L94.0 60.8 L95.2 61.2 L96.4 61.6 L97.6 62.1 L98.8 62.6 L100.0 63.2 L101.2 63.8 L102.4 64.4 L103.6 65.1 L104.8 65.9 L106.0 66.6 L107.2 67.4 L108.4 68.2 L109.6 69.0 L110.8 69.8 L112.0 70.6 L112 87 Z" fill="#294764"/>
+          <path d="M22.0 86.4 L25.3 86.1 L28.6 85.7 L31.9 85.2 L35.2 84.6 L38.5 83.8 L41.8 82.8 L45.1 81.5 L48.4 80.1 L51.7 78.4 L55.0 76.5 L58.3 74.4 L61.6 72.3 L64.9 70.0 L68.2 67.8 L71.5 65.7 L74.8 63.8 L78.1 62.2 L81.4 61.0 L84.7 60.3 L88.0 60.0 L91.3 60.3 L94.6 61.0 L97.9 62.2 L101.2 63.8 L104.5 65.7 L107.8 67.8 L111.1 70.0 L114.4 72.3 L117.7 74.4 L121.0 76.5 L124.3 78.4 L127.6 80.1 L130.9 81.5 L134.2 82.8 L137.5 83.8 L140.8 84.6 L144.1 85.2 L147.4 85.7 L150.7 86.1 L154.0 86.4" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 87 H156" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 87 V60" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          <text x="64" y="97" font-size="8" fill="#cce5ff">85</text>
+          <text x="88" y="97" font-size="8.5" font-weight="bold" fill="#ffffff">100</text>
+          <text x="112" y="97" font-size="8" fill="#cce5ff">115</text>
+          <text x="19" y="66" font-size="8.5" font-weight="bold" text-anchor="start" fill="#cce5ff">Wechsler</text>
+          <text x="157" y="66" font-size="9" font-weight="bold" text-anchor="end" fill="#cce5ff">SD 15</text>
+        </g>
+        <g id="q655-sb5-scores-stanford-binet-curve">
+          <path d="M62.4 134 L62.4 117.6 L63.7 116.8 L65.0 116.0 L66.2 115.2 L67.5 114.4 L68.8 113.6 L70.1 112.9 L71.4 112.1 L72.6 111.4 L73.9 110.8 L75.2 110.2 L76.5 109.6 L77.8 109.1 L79.0 108.6 L80.3 108.2 L81.6 107.8 L82.9 107.5 L84.2 107.3 L85.4 107.1 L86.7 107.0 L88.0 107.0 L89.3 107.0 L90.6 107.1 L91.8 107.3 L93.1 107.5 L94.4 107.8 L95.7 108.2 L97.0 108.6 L98.2 109.1 L99.5 109.6 L100.8 110.2 L102.1 110.8 L103.4 111.4 L104.6 112.1 L105.9 112.9 L107.2 113.6 L108.5 114.4 L109.8 115.2 L111.0 116.0 L112.3 116.8 L113.6 117.6 L113.6 134 Z" fill="#4d3a63"/>
+          <path d="M22.0 133.0 L25.3 132.7 L28.6 132.2 L31.9 131.6 L35.2 130.8 L38.5 129.8 L41.8 128.7 L45.1 127.4 L48.4 125.8 L51.7 124.1 L55.0 122.2 L58.3 120.2 L61.6 118.1 L64.9 116.0 L68.2 114.0 L71.5 112.1 L74.8 110.4 L78.1 108.9 L81.4 107.9 L84.7 107.2 L88.0 107.0 L91.3 107.2 L94.6 107.9 L97.9 108.9 L101.2 110.4 L104.5 112.1 L107.8 114.0 L111.1 116.0 L114.4 118.1 L117.7 120.2 L121.0 122.2 L124.3 124.1 L127.6 125.8 L130.9 127.4 L134.2 128.7 L137.5 129.8 L140.8 130.8 L144.1 131.6 L147.4 132.2 L150.7 132.7 L154.0 133.0" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 134 H156" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 134 V107" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          <text x="62.4" y="144" font-size="8" fill="#dfc3f5">84</text>
+          <text x="88" y="144" font-size="8.5" font-weight="bold" fill="#ffffff">100</text>
+          <text x="113.6" y="144" font-size="8" fill="#dfc3f5">116</text>
+          <text x="19" y="109" font-size="8.5" font-weight="bold" text-anchor="start" fill="#dfc3f5">Stanford-</text>
+          <text x="19" y="119" font-size="8.5" font-weight="bold" text-anchor="start" fill="#dfc3f5">Binet</text>
+          <text x="157" y="113" font-size="9" font-weight="bold" text-anchor="end" fill="#dfc3f5">SD 16</text>
+        </g>
+        <g id="q655-sb5-scores-now-note">
+          <rect x="20" y="149" width="136" height="15" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1.2"/>
+          <text x="88" y="159.5" font-size="8" fill="#ffe3b0">Exam: 16 (older). SB5 itself: 15</text>
+        </g>
+        <g id="q655-sb5-scores-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Mean 100 on both scales;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">above 100 is above average</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

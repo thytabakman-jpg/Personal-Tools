@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q548-ego-strength-title q548-ego-strength-desc" data-purple-book-question="548" data-answer-index="3" data-concept-id="ego-strength" font-family="system-ui,sans-serif">
+<title id="q548-ego-strength-title">Ego Strength</title>
+<desc id="q548-ego-strength-desc">A steady figure, the ego, stands inside a green shield. Three pressures push on it: reality with its demands from above, the id with its urges from the left, and the superego with its rules from the right. The ego stays steady.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q548-ego-strength-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Ego Strength</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">A psychodynamic idea</text>
+<g id="q548-ego-strength-reality-pressure">
+<rect x="47" y="51" width="82" height="16" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<text x="88" y="62" font-size="8.5" fill="#cce5ff">Reality: demands</text>
+<path d="M88 69 V77 M84.5 74 L88 77.5 L91.5 74" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q548-ego-strength-id-pressure">
+<rect x="13.5" y="95" width="44" height="28" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<text x="35.5" y="107" font-size="9" fill="#ffe3b0" font-weight="bold">Id</text>
+<text x="35.5" y="118" font-size="8.5" fill="#ffe3b0">urges</text>
+<path d="M59 109 H64 M61.5 105.5 L65 109 L61.5 112.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q548-ego-strength-superego-pressure">
+<rect x="118.5" y="95" width="44" height="28" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<text x="140.5" y="107" font-size="8" fill="#dfc3f5" font-weight="bold">Superego</text>
+<text x="140.5" y="118" font-size="8.5" fill="#dfc3f5">rules</text>
+<path d="M117 109 H112 M114.5 105.5 L111 109 L114.5 112.5" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q548-ego-strength-steady-ego">
+<path d="M88 81 Q98 88 108 88 V112 Q108 133 88 144 Q68 133 68 112 V88 Q78 88 88 81 Z" fill="#24443f" stroke="#78d8b8" stroke-width="1.8" stroke-linejoin="round"/>
+<g transform="translate(88 100) scale(1.45)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="0.9"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="0.9" stroke-linejoin="round"/></g>
+<text x="88" y="130" font-size="9" fill="#c3f4e2" font-weight="bold">Ego</text>
+</g>
+<g id="q548-ego-strength-steady-caption">
+<text x="88" y="160" font-size="8.5" fill="#c3f4e2">Stays steady under stress</text>
+</g>
+<g id="q548-ego-strength-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">One person's coping capacity,</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">not a career or family term</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

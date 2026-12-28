@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q453-group-structuring-title q453-group-structuring-desc" data-purple-book-question="453" data-answer-index="3" data-concept-id="group-structuring" font-family="system-ui,sans-serif">
+  <title id="q453-group-structuring-title">Group Structuring</title>
+  <desc id="q453-group-structuring-desc">Two groups are compared. On the left, members talk freely with no set task. On the right, the leader holds a plan with a check-in, a task and a review. A scale below runs from less structure to more structure.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q453-group-structuring-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Group Structuring</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">How much the leader sets up</text>
+        <g id="q453-group-structuring-less">
+          <rect x="15" y="54" width="70" height="75" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M33 60 H47 Q50 60 50 63 V68 Q50 71 47 71 H42 L38 75 V71 H33 Q30 71 30 68 V63 Q30 60 33 60 Z" fill="none" stroke="#c49be6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M57 64 H68 Q71 64 71 67 V72 Q71 75 68 75 H66 L62 79 V75 H57 Q54 75 54 72 V67 Q54 64 57 64 Z" fill="none" stroke="#c49be6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(31 87) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(50 91) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(69 87) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="50" y="121" font-size="8.5" fill="#cce5ff">Open talk</text>
+        </g>
+        <g id="q453-group-structuring-more">
+          <rect x="91" y="54" width="70" height="75" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="114" y="62" width="42" height="45" rx="3" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/><rect x="128" y="59" width="14" height="6" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="135" y="76" font-size="7.5" fill="#c3f4e2">Check-in</text>
+          <text x="135" y="88" font-size="7.5" fill="#c3f4e2">Task</text>
+          <text x="135" y="100" font-size="7.5" fill="#c3f4e2">Review</text>
+          <g transform="translate(103 83) scale(1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="126" y="121" font-size="8.5" fill="#c3f4e2">Leader’s plan</text>
+        </g>
+        <g id="q453-group-structuring-scale">
+          <path d="M20 141 H156 M151 137 L156 141 L151 145" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="50" cy="141" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><circle cx="126" cy="141" r="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="50" y="158" font-size="8.5" fill="#cce5ff">Less structure</text>
+          <text x="126" y="158" font-size="8.5" fill="#c3f4e2">More structure</text>
+        </g>
+        <g id="q453-group-structuring-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Set tasks and exercises</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">give a group more structure</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

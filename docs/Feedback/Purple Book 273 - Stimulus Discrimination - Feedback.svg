@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q273-stimulus-discrimination-title q273-stimulus-discrimination-desc" data-purple-book-question="273" data-answer-index="3" data-concept-id="stimulus-discrimination" font-family="system-ui,sans-serif">
+  <title id="q273-stimulus-discrimination-title">Stimulus Discrimination</title>
+  <desc id="q273-stimulus-discrimination-desc">Two rows. A trained tone, drawn as a fast wave, leads to a dog that salivates. A similar tone, drawn as a slower wave, leads to a dog that gives no response.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q273-stimulus-discrimination-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Stimulus</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Discrimination</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Respond to one cue only</text>
+        <g id="q273-stimulus-discrimination-trained-cue">
+          <rect x="20" y="58" width="64" height="46" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M28 78 q3.0 -16 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="98" font-size="8.5" fill="#c3f4e2">Trained tone</text>
+        </g>
+        <g id="q273-stimulus-discrimination-response">
+          <path d="M89 80 H103 M99 76 L103.5 80 L99 84" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 78 Q113 73 121 72 Q125 61 137 61 Q152 62 152 78 Q152 91 140 91 H127 Q120 90 118 86 Q112 85 112 78 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 62 Q155 61 156 77 Q155 86 149 84 Q143 78 140 62 Z" fill="#1b3049" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="113.5" cy="75.5" rx="3" ry="2.4" fill="#78d8b8"/><circle cx="130" cy="71" r="1.7" fill="#78d8b8"/><path d="M118 85 Q125 85 129 81" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 87 q-3 5 0 6.5 q3 -1.5 0 -6.5 Z" fill="#cce5ff" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 91 q-3 5 0 6.5 q3 -1.5 0 -6.5 Z" fill="#cce5ff" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><text x="143" y="104" font-size="8.5" fill="#c3f4e2">Salivates</text>
+        </g>
+        <g id="q273-stimulus-discrimination-similar-cue">
+          <rect x="20" y="115" width="64" height="46" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M28 135 q6.0 -16 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#83b7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="155" font-size="8.5" fill="#cce5ff">Similar tone</text>
+        </g>
+        <g id="q273-stimulus-discrimination-no-response">
+          <path d="M89 137 H93 M99 137 H103" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 133 L98.5 141 M98.5 133 L93.5 141" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 135 Q113 130 121 129 Q125 118 137 118 Q152 119 152 135 Q152 148 140 148 H127 Q120 147 118 143 Q112 142 112 135 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 119 Q155 118 156 134 Q155 143 149 141 Q143 135 140 119 Z" fill="#1b3049" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="113.5" cy="132.5" rx="3" ry="2.4" fill="#83b7e8"/><circle cx="130" cy="128" r="1.7" fill="#83b7e8"/><path d="M118 142 Q125 142 129 138" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="137" y="161" font-size="8.5" fill="#cce5ff">No response</text>
+        </g>
+        <g id="q273-stimulus-discrimination-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Generalisation is the reverse:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">similar cues work too</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

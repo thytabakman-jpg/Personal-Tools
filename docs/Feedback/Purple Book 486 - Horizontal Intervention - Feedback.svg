@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q486-horizontal-intervention-title q486-horizontal-intervention-desc" data-purple-book-question="486" data-answer-index="1" data-concept-id="horizontal-intervention" font-family="system-ui,sans-serif">
+  <title id="q486-horizontal-intervention-title">Horizontal Intervention</title>
+  <desc id="q486-horizontal-intervention-desc">A leader sends one message that spreads across a wide horizontal band. All five members are inside the band, and arrows between them show interaction in the here and now.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q486-horizontal-intervention-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Horizontal</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Intervention</text><text x="88" y="49" font-size="10" fill="#83b7e8">Work with the whole group</text>
+        <g id="q486-horizontal-intervention-leader">
+          <g transform="translate(88 60) scale(1.15)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="118" y="70" font-size="8.5" fill="#cce5ff">Leader</text>
+        </g>
+        <g id="q486-horizontal-intervention-message-to-all">
+          <path d="M88 79 V86 M34 97 V86 H142 V97 M88 86 V97 M30.5 94 L34 98 L37.5 94 M84.5 94 L88 98 L91.5 94 M138.5 94 L142 98 L145.5 94" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q486-horizontal-intervention-whole-group">
+          <rect x="16" y="104" width="144" height="45" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><g transform="translate(34 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(61 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(88 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(115 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(142 116) scale(1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><path d="M42.5 118 H52.5 M45 115.5 L42.5 118 L45 120.5 M50 115.5 L52.5 118 L50 120.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.5 118 H79.5 M72 115.5 L69.5 118 L72 120.5 M77 115.5 L79.5 118 L77 120.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.5 118 H106.5 M99 115.5 L96.5 118 L99 120.5 M104 115.5 L106.5 118 L104 120.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.5 118 H133.5 M126 115.5 L123.5 118 L126 120.5 M131 115.5 L133.5 118 L131 120.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="142" font-size="8.5" fill="#c3f4e2" font-weight="bold">The whole group</text>
+        </g>
+        <g id="q486-horizontal-intervention-focus">
+          <text x="88" y="162" font-size="8" fill="#cce5ff">Here and now, between members</text>
+        </g>
+        <g id="q486-horizontal-intervention-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Interpersonal: focus on</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">how members interact</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

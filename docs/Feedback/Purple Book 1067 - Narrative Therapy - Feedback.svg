@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1067-narrative-title q1067-narrative-desc" data-purple-book-question="1067" data-answer-index="1" data-concept-id="narrative-therapy" font-family="system-ui,sans-serif">
+  <title id="q1067-narrative-title">Narrative Therapy</title>
+  <desc id="q1067-narrative-desc">An open book. On the left page a tangled problem covers the person. On the right page the problem is outside the person, who holds a pen and writes a new story.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1067-narrative-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Narrative Therapy</text>
+        <text x="88" y="42" fill="#83b7e8">White and Epston</text>
+        <g id="q1067-narrative-open-book">
+          <path d="M88 66 Q55 52 16 60 V150 Q55 143 88 157 Q121 143 160 150 V60 Q121 52 88 66 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M88 66 V157" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1067-narrative-old-story-problem-on-person">
+          <text x="51" y="74" font-size="8.5" fill="#ffe3b0" font-weight="bold">Old story</text>
+          <g transform="translate(51 118) scale(1.35)"><circle cx="0" cy="-17" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(51 99) scale(1.5)"><path d="M-13 0 C-14 -12 6 -14 10 -5 C14 6 -6 12 -9 3 C-11 -6 8 -10 13 1 C14 11 -10 12 -12 4 C-10 -4 2 -8 5 0 C6 6 -4 7 -4 1" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="51" y="134" font-size="8" fill="#ffe3b0">“I am the</text>
+          <text x="51" y="143" font-size="8" fill="#ffe3b0">problem”</text>
+        </g>
+        <g id="q1067-narrative-new-story-problem-outside-person">
+          <text x="125" y="74" font-size="8.5" fill="#c3f4e2" font-weight="bold">New story</text>
+          <g transform="translate(106 118) scale(1.35)"><circle cx="0" cy="-17" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(143 88) scale(0.8)"><path d="M-13 0 C-14 -12 6 -14 10 -5 C14 6 -6 12 -9 3 C-11 -6 8 -10 13 1 C14 11 -10 12 -12 4 C-10 -4 2 -8 5 0 C6 6 -4 7 -4 1" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="142" y="107" font-size="7.5" fill="#ffe3b0">Problem</text>
+          <path d="M120 117 L125 107" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M121 120 Q126 116 130 120 T139 120 T148 120" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="124" y="134" font-size="8" fill="#c3f4e2">“I can write</text>
+          <text x="124" y="143" font-size="8" fill="#c3f4e2">my story”</text>
+        </g>
+        <g id="q1067-narrative-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">Separate person and problem,</text>
+          <text x="88" y="199" fill="#cce5ff">then re-author the story</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

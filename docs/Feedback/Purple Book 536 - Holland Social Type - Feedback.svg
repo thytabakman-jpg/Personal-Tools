@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q536-social-title q536-social-desc" data-purple-book-question="536" data-answer-index="1" data-concept-id="holland-social-type" font-family="system-ui,sans-serif">
+<title id="q536-social-title">Holland Social Type</title>
+<desc id="q536-social-desc">The picture shows a counsellor and a client who sit and talk, with speech bubbles and a heart. On the RIASEC hexagon, Social is highlighted and a dashed line joins it to Realistic, the opposite and least similar type. Example jobs: Counsellor, teacher.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q536-social-art" text-anchor="middle" font-size="10">
+<g transform="translate(0 -6)">
+<text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Holland</text>
+<text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Social Type</text>
+<text x="88" y="49" font-size="10" fill="#83b7e8">Help, teach and support</text>
+<g id="q536-social-scene">
+<circle cx="35" cy="100" r="6.59" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M23.14 119.76 q1.32 -10.54 11.86 -10.54 q10.54 0 11.86 10.54 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="84" cy="100" r="6.59" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M72.14 119.76 q1.32 -10.54 11.86 -10.54 q10.54 0 11.86 10.54 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M22 60 H52 Q56 60 56 64 V78 Q56 82 52 82 H43 L37 89 V82 H22 Q18 82 18 78 V64 Q18 60 22 60 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M37 78 C24 69 30 62 37 68 C44 62 50 69 37 78 Z" fill="#78d8b8"/><path d="M67 66 H96 Q100 66 100 70 V79 Q100 83 96 83 H88 L82 89 V83 H67 Q63 83 63 79 V70 Q63 66 67 66 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M69 72 H94 M69 77 H86" fill="none" stroke="#dfc3f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 126 H98" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="35" y="137" font-size="8" fill="#cce5ff">Helper</text><text x="84" y="137" font-size="8" fill="#dfc3f5">Person</text>
+</g>
+<g id="q536-social-riasec-hexagon">
+<path d="M123.5 65.8 L144.5 65.8 L155.0 84.0 L144.5 102.2 L123.5 102.2 L113.0 84.0 Z" fill="none" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M144.5 102.2 L123.5 65.8" stroke="#e3b264" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+<circle cx="123.5" cy="65.8" r="6.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="123.5" y="68.6" font-size="8" fill="#ffe3b0" font-weight="bold">R</text>
+<circle cx="144.5" cy="65.8" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="144.5" y="68.6" font-size="8" fill="#cce5ff" font-weight="bold">I</text>
+<circle cx="155.0" cy="84.0" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="155.0" y="86.8" font-size="8" fill="#cce5ff" font-weight="bold">A</text>
+<circle cx="144.5" cy="102.2" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="144.5" y="105.4" font-size="9" fill="#c3f4e2" font-weight="bold">S</text>
+<circle cx="123.5" cy="102.2" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="123.5" y="105.0" font-size="8" fill="#cce5ff" font-weight="bold">E</text>
+<circle cx="113.0" cy="84.0" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="113.0" y="86.8" font-size="8" fill="#cce5ff" font-weight="bold">C</text>
+<text x="134" y="125" font-size="8" fill="#e3b264">Least like:</text>
+<text x="134" y="135" font-size="8" fill="#ffe3b0">Realistic</text>
+</g>
+<g id="q536-social-example-jobs">
+<rect x="19" y="145" width="138" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><rect x="26" y="151.5" width="11" height="7.5" rx="1.3" fill="none" stroke="#78d8b8" stroke-width="1.2"/><path d="M29.3 151.5 V149.5 H33.7 V151.5 M26 155 H37" fill="none" stroke="#78d8b8" stroke-width="1.2"/><text x="97" y="157" font-size="8.5" fill="#e1fff4">Counsellor, teacher</text>
+</g>
+<g id="q536-social-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Solves problems with people</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">skills and feelings</text>
+</g>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

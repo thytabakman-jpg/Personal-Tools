@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q202-psychosexual-title q202-psychosexual-desc" data-purple-book-question="202" data-answer-index="0" data-concept-id="psychosexual-stage-names" font-family="system-ui,sans-serif">
+  <title id="q202-psychosexual-title">Psychosexual Stages</title>
+  <desc id="q202-psychosexual-desc">Five rising steps, numbered one to five: oral with a bottle, anal with a potty, phallic with a child and two parents, latency with a book, and genital with two adults. The first three are early childhood.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q202-psychosexual-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Psychosexual Stages</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Freud: five steps of growing up</text>
+        <g id="q202-psychosexual-oral-stage">
+          <rect x="13.0" y="144.0" width="73" height="19" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="21.0" y="156.7" font-size="9" font-weight="bold" fill="#c3f4e2">1</text><path d="M33.0 151.5 H39.0 V159.5 H33.0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M33.0 151.5 Q34.5 147.0 36.0 147.0 Q37.5 147.0 39.0 151.5 M33.0 155.5 H36.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="49.0" y="156.7" font-size="9" text-anchor="start" fill="#c3f4e2">Oral</text>
+        </g>
+        <g id="q202-psychosexual-anal-stage">
+          <rect x="31.7" y="122.5" width="73" height="19" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="39.7" y="135.2" font-size="9" font-weight="bold" fill="#c3f4e2">2</text><path d="M48.7 131.0 H58.7 Q58.7 137.0 53.7 137.0 Q48.7 137.0 48.7 131.0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M58.7 131.0 V126.0 M51.7 137.0 V138.5 M55.7 137.0 V138.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="67.7" y="135.2" font-size="9" text-anchor="start" fill="#c3f4e2">Anal</text>
+        </g>
+        <g id="q202-psychosexual-phallic-stage">
+          <rect x="50.4" y="101.0" width="73" height="19" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="58.4" y="113.7" font-size="9" font-weight="bold" fill="#c3f4e2">3</text><circle cx="69.4" cy="107.0" r="2.55" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M64.81 114.65 Q65.32 110.57 69.4 110.57 Q73.48 110.57 73.99 114.65 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="77.4" cy="107.0" r="2.55" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M72.81 114.65 Q73.32 110.57 77.4 110.57 Q81.48 110.57 81.99 114.65 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="73.4" cy="111.5" r="1.78" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M70.19 116.86 Q70.54 114.0 73.4 114.0 Q76.26 114.0 76.61 116.86 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="86.4" y="113.7" font-size="9" text-anchor="start" fill="#c3f4e2">Phallic</text>
+        </g>
+        <g id="q202-psychosexual-latency-stage">
+          <rect x="69.1" y="79.5" width="73" height="19" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="77.1" y="92.2" font-size="9" font-weight="bold" fill="#dfc3f5">4</text><path d="M92.1 86.0 Q88.1 83.0 85.1 85.0 V93.0 Q88.1 91.0 92.1 94.0 Q96.1 91.0 99.1 93.0 V85.0 Q96.1 83.0 92.1 86.0 Z M92.1 86.0 V94.0" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="105.1" y="92.2" font-size="9" text-anchor="start" fill="#dfc3f5">Latency</text>
+        </g>
+        <g id="q202-psychosexual-genital-stage">
+          <rect x="87.8" y="58.0" width="73" height="19" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="95.8" y="70.7" font-size="9" font-weight="bold" fill="#dfc3f5">5</text><circle cx="106.8" cy="64.0" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M101.29 73.18 Q101.9 68.28 106.8 68.28 Q111.7 68.28 112.31 73.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="115.3" cy="64.0" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M109.79 73.18 Q110.4 68.28 115.3 68.28 Q120.2 68.28 120.81 73.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="123.8" y="70.7" font-size="9" text-anchor="start" fill="#dfc3f5">Genital</text>
+        </g>
+        <g id="q202-psychosexual-early-childhood">
+          <text x="131" y="150" font-size="8.5" font-weight="bold" fill="#78d8b8">Early</text><text x="131" y="161" font-size="8.5" font-weight="bold" fill="#78d8b8">childhood</text>
+        </g>
+        <g id="q202-psychosexual-later-stages">
+          <text x="42" y="68" font-size="8.5" font-weight="bold" fill="#dfc3f5">School age</text><text x="42" y="79" font-size="8.5" font-weight="bold" fill="#dfc3f5">and on</text>
+        </g>
+        <g id="q202-psychosexual-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Ages and stages,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not parts of the mind</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

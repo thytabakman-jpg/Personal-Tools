@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q798-empathic-title q798-empathic-desc" data-purple-book-question="798" data-answer-index="2" data-concept-id="empathic-assertion" font-family="system-ui,sans-serif">
+  <title id="q798-empathic-title">Empathic Assertion</title>
+  <desc id="q798-empathic-desc">A speaker and a listener face each other. The speaker's message has two joined parts: first the listener's view, then the speaker's own need.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q798-empathic-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Empathic Assertion</text><text x="88" y="42" font-size="10" fill="#83b7e8">Understand, then speak up</text>
+        <g id="q798-empathic-message-part-one">
+          <rect x="20" y="64" width="136" height="29" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="88" y="75" font-size="8.5" font-weight="bold" fill="#dfc3f5">1  Their side</text>
+          <text x="88" y="87" font-size="9" fill="#dfc3f5">“I see you are very busy,</text>
+        </g>
+        <g id="q798-empathic-join">
+          <circle cx="88" cy="98" r="7" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M84.5 98 H91.5 M88 94.5 V101.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q798-empathic-message-part-two">
+          <path d="M25 103 H79 A10 10 0 0 0 97 103 H151 Q156 103 156 108 V127 Q156 132 151 132 H50 L42 140 V132 H25 Q20 132 20 127 V108 Q20 103 25 103 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="88" y="116" font-size="8.5" font-weight="bold" fill="#c3f4e2">2  My need</text>
+          <text x="88" y="127" font-size="9" fill="#c3f4e2">and I need a reply today.”</text>
+        </g>
+        <g id="q798-empathic-speaker-and-listener">
+          <g transform="translate(38 148) scale(1.15)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.04" stroke-linejoin="round"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.04" stroke-linejoin="round"/></g>
+          <text x="68" y="160" font-size="8.5" fill="#c3f4e2">Speaker</text>
+          <g transform="translate(138 148) scale(1.15)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.04" stroke-linejoin="round"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.04" stroke-linejoin="round"/></g>
+          <text x="108" y="160" font-size="8.5" fill="#dfc3f5">Listener</text>
+        </g>
+        <g id="q798-empathic-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Shows you see their side,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">then states your need</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

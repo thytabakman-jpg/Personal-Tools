@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q977-present-title q977-present-desc" data-purple-book-question="977" data-answer-index="1" data-concept-id="therapy-focus-on-the-present" font-family="system-ui,sans-serif">
+  <title id="q977-present-title">Therapy Focus on the Present</title>
+  <desc id="q977-present-desc">A client and a counsellor sit inside a clock face that marks this moment. Faint outlines stand for the past and the future on each side. The present is the marked point on the timeline.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q977-present-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Therapy Focus</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">on the Present</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">What is happening now?</text>
+        <g id="q977-present-clock-of-now">
+          <circle cx="88" cy="105" r="35" fill="#24304f" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M88 74 L88 70" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M119 105 L123 105" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 136 L88 140" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 105 L53 105" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M103.5 78.2 L105.5 74.7" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M114.8 89.5 L118.3 87.5" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M114.8 120.5 L118.3 122.5" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M103.5 131.8 L105.5 135.3" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M72.5 131.8 L70.5 135.3" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61.2 120.5 L57.7 122.5" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61.2 89.5 L57.7 87.5" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M72.5 78.2 L70.5 74.7" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q977-present-client-and-counsellor">
+          <circle cx="75" cy="103" r="5.31" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M65.44 118.94 q1.06 -8.5 9.56 -8.5 t9.56 8.5 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="101" cy="103" r="5.31" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M91.44 118.94 q1.06 -8.5 9.56 -8.5 t9.56 8.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="91" font-size="8.5" font-weight="bold" fill="#dfc3f5">Here, now</text>
+        </g>
+        <g id="q977-present-faint-past-and-future">
+          <circle cx="31" cy="108" r="4.46" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+          <path d="M22.97 121.39 q0.89 -7.14 8.03 -7.14 t8.03 7.14 Z" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <circle cx="145" cy="102" r="6.38" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+          <path d="M133.52 121.12 q1.27 -10.2 11.48 -10.2 t11.48 10.2 Z" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q977-present-timeline">
+          <path d="M20 149 H156 M152 145.5 L156 149 L152 152.5" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="149" r="3" fill="#1b3049" stroke="#7892b0" stroke-width="1.2"/>
+          <text x="31" y="163" font-size="8.5" fill="#a9bdd3">Past</text>
+          <circle cx="88" cy="149" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="88" y="163" font-size="8.5" font-weight="bold" fill="#dfc3f5">Present</text>
+          <circle cx="145" cy="149" r="3" fill="#1b3049" stroke="#7892b0" stroke-width="1.2"/>
+          <text x="145" y="163" font-size="8.5" fill="#a9bdd3">Future</text>
+        </g>
+        <g id="q977-present-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Gestalt works here and now;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">solution-focused looks ahead</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q969-rigid-boundaries-title q969-rigid-boundaries-desc" data-purple-book-question="969" data-answer-index="0" data-concept-id="rigid-boundaries" font-family="system-ui,sans-serif">
+  <title id="q969-rigid-boundaries-title">Rigid Boundaries</title>
+  <desc id="q969-rigid-boundaries-desc">Two family members stand on either side of a brick wall. A request for help stops at the wall. The person who needs help looks for support outside the family.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q969-rigid-boundaries-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Rigid Boundaries</text><text x="88" y="42" font-size="10" fill="#83b7e8">Closed and distant</text>
+        <g id="q969-rigid-boundaries-wall">
+          <rect x="78" y="56" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="83" y="56" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="93" y="56" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="78" y="67" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="88" y="67" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="78" y="78" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="83" y="78" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="93" y="78" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="78" y="89" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="88" y="89" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="78" y="100" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="83" y="100" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="93" y="100" width="5" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="78" y="111" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/><rect x="88" y="111" width="10" height="11" fill="#54452f" stroke="#e3b264" stroke-width="1"/>
+        </g>
+        <g id="q969-rigid-boundaries-person-asks-for-help">
+          <path d="M24 59 H58 Q62 59 62 63 V72 Q62 76 58 76 H39 L35 81 L33 76 H24 Q20 76 20 72 V63 Q20 59 24 59 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="41.0" y="70.5" font-size="8.5" fill="#cce5ff">Help me</text><path d="M64 67.5 H74 M70.5 64 L74 67.5 L70.5 71" fill="none" stroke="#83b7e8" stroke-width="1.5"/><g transform="translate(35 91) scale(1.1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g><text x="35" y="119" font-size="8.5" fill="#cce5ff">Asks</text>
+        </g>
+        <g id="q969-rigid-boundaries-person-is-distant">
+          <g transform="translate(141 91) scale(1.1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g><text x="135" y="69" font-size="8.5" fill="#dfc3f5">Disengaged</text><text x="141" y="119" font-size="8.5" fill="#dfc3f5">Distant</text>
+        </g>
+        <g id="q969-rigid-boundaries-support-outside">
+          <path d="M35 123 V146 H53 M49 142 L53.5 146 L49 150" fill="none" stroke="#78d8b8" stroke-width="1.6"/><rect x="58" y="134" width="98" height="25" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><g transform="translate(72 142.5) scale(0.75)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g><text x="117" y="144.5" font-size="8.5" fill="#c3f4e2">Seeks support</text><text x="117" y="154.5" font-size="8.5" fill="#c3f4e2">outside</text>
+        </g>
+        <g id="q969-rigid-boundaries-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Independent, but with little</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">warmth or support at home</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q260-associationism-title q260-associationism-desc" data-purple-book-question="260" data-answer-index="1" data-concept-id="associationism" font-family="system-ui,sans-serif">
+  <title id="q260-associationism-title">Associationism</title>
+  <desc id="q260-associationism-desc">A head holds linked ideas: a cloud, rain and an umbrella. One idea brings the next to mind. John Locke is named as a pioneer. Below, associationism as a philosophy leads to behaviourism in psychology.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q260-associationism-art" text-anchor="middle" font-size="10">
+      <g id="q260-associationism-heading">
+        <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Associationism</text>
+        <text x="88" y="34" font-size="10" fill="#83b7e8">A philosophy of linked ideas</text>
+      </g>
+      <g id="q260-associationism-mind">
+        <path d="M34 112 V101 Q18 92 19 72 Q21 45 50 44 Q74 44 78 66 L85 78 L78 81 V91 Q77 98 66 97 V112 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q260-associationism-linked-ideas">
+        <path d="M41 66 L58 66 M38 72 L45 84 M61 72 L54 84" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="35" cy="66" r="9.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <circle cx="64" cy="66" r="9.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <circle cx="49.5" cy="88" r="9.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <g transform="translate(35 67) scale(0.5)">
+        <path d="M-10 5 Q-15 4 -13 -1 Q-12 -5 -8 -4 Q-6 -10 0 -9 Q6 -9 7 -4 Q13 -4 12 1 Q12 5 8 5 Z" fill="#c49be6" stroke="#dfc3f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(61 65) scale(0.8)">
+        <path d="M0 -4 Q3.4 0.5 3 2 Q2.2 4.4 0 4.4 Q-2.2 4.4 -3 2 Q-3.4 0.5 0 -4 Z" fill="#83b7e8"/>
+        </g>
+        <g transform="translate(66.5 68) scale(0.8)">
+        <path d="M0 -4 Q3.4 0.5 3 2 Q2.2 4.4 0 4.4 Q-2.2 4.4 -3 2 Q-3.4 0.5 0 -4 Z" fill="#83b7e8"/>
+        </g>
+        <path d="M43 88 Q44 82 49.5 82 Q55 82 56 88 Z M49.5 88 V92 Q49.5 94 47.5 93.5" fill="none" stroke="#dfc3f5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q260-associationism-example">
+        <text x="123" y="56" font-size="9" font-weight="bold" fill="#dfc3f5">One idea</text>
+        <text x="123" y="67" font-size="8.5" fill="#dfc3f5">recalls another</text>
+        <text x="123" y="84" font-size="8.5" fill="#cce5ff">Cloud, rain,</text>
+        <text x="123" y="95" font-size="8.5" fill="#cce5ff">umbrella</text>
+        <text x="123" y="111" font-size="7.5" fill="#83b7e8">Pioneer: John Locke</text>
+      </g>
+      <g id="q260-associationism-roots">
+        <rect x="14" y="121" width="66" height="35" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="47" y="135" font-size="9" font-weight="bold" fill="#dfc3f5">Philosophy</text>
+        <text x="47" y="148" font-size="8.5" fill="#dfc3f5">Links of ideas</text>
+        <path d="M83 138.5 H92 M88 134.5 L92 138.5 L88 142.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="96" y="121" width="66" height="35" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="129" y="135" font-size="9" font-weight="bold" fill="#c3f4e2">Psychology</text>
+        <text x="129" y="148" font-size="8.5" fill="#c3f4e2">Behaviourism</text>
+      </g>
+      <g id="q260-associationism-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">Behaviourism grew from the</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">idea that the mind links ideas</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

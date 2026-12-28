@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q263-unconditioned-stimulus-title q263-unconditioned-stimulus-desc" data-purple-book-question="263" data-answer-index="2" data-concept-id="unconditioned-stimulus" font-family="system-ui,sans-serif">
+  <title id="q263-unconditioned-stimulus-title">Unconditioned Stimulus</title>
+  <desc id="q263-unconditioned-stimulus-desc">Two natural pairs. Food triggers salivation, and an air puff triggers a blink. Food and the air puff are unconditioned stimuli. Salivation and the blink are unconditioned responses. No learning is needed.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q263-unconditioned-stimulus-art" text-anchor="middle" font-size="10">
+      <g id="q263-unconditioned-stimulus-heading">
+        <text x="88" y="16" font-size="12" font-weight="bold" fill="#cce5ff">Unconditioned</text>
+        <text x="88" y="29" font-size="12" font-weight="bold" fill="#cce5ff">Stimulus</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">A natural trigger</text>
+      </g>
+      <g id="q263-unconditioned-stimulus-columns">
+        <rect x="14" y="48" width="67" height="86" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <rect x="96" y="48" width="67" height="86" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="48" y="60" font-size="8.5" font-weight="bold" fill="#c3f4e2">UCS = trigger</text>
+        <text x="129.5" y="60" font-size="8" font-weight="bold" fill="#cce5ff">UCR = reaction</text>
+      </g>
+      <g id="q263-unconditioned-stimulus-food-salivation">
+        <g transform="translate(48 78) scale(1)">
+        <path d="M-9 0 Q-7 -8 -2 -6 Q3 -10 6 -5 Q9 -4 9 0 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-13 0 H13 L10 10 H-10 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="48" y="99" font-size="8.5" fill="#c3f4e2">Food</text>
+        <path d="M83.5 78 H93.5 M89.5 74 L93.5 78 L89.5 82" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(113 64) scale(0.65)">
+        <path d="M3 12 L13 10 Q16 2 26 2 Q38 3 39 16 L42 36 H24 Q23 28 17 26 L6 26 Q0 25 0 19 Q0 13 3 12 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 5 Q37 5 39 14 Q39 25 34 25 Q29 23 28 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="2.5" cy="14" r="2.8" fill="#cce5ff"/>
+        <circle cx="19" cy="11" r="1.6" fill="#cce5ff"/>
+        <path d="M4 21 H15" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(6 31) scale(1)">
+        <path d="M0 -4 Q3.4 0.5 3 2 Q2.2 4.4 0 4.4 Q-2.2 4.4 -3 2 Q-3.4 0.5 0 -4 Z" fill="#83b7e8"/>
+        </g>
+        <g transform="translate(13 35) scale(1)">
+        <path d="M0 -4 Q3.4 0.5 3 2 Q2.2 4.4 0 4.4 Q-2.2 4.4 -3 2 Q-3.4 0.5 0 -4 Z" fill="#83b7e8"/>
+        </g>
+        </g>
+        <text x="129.5" y="99" font-size="8.5" fill="#cce5ff">Salivation</text>
+      </g>
+      <g id="q263-unconditioned-stimulus-puff-blink">
+        <path d="M33 109 H54 Q59 109 58 105 Q56 102 53 104 M37 113 H63 M33 117 H56" fill="none" stroke="#c3f4e2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="48" y="128.5" font-size="8.5" fill="#c3f4e2">Air puff</text>
+        <path d="M83.5 112 H93.5 M89.5 108 L93.5 112 L89.5 116" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M117 106 Q129.5 116 142 106 M121 110 L118.5 113.5 M129.5 111.5 V116 M138 110 L140.5 113.5" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="129.5" y="128.5" font-size="8.5" fill="#cce5ff">Blink</text>
+      </g>
+      <g id="q263-unconditioned-stimulus-unlearned">
+        <rect x="34" y="140" width="109" height="17" rx="9" fill="#14263b" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="88.5" y="151.5" font-size="9" font-weight="bold" fill="#c3f4e2">No learning needed</text>
+      </g>
+      <g id="q263-unconditioned-stimulus-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">Unconditioned is unlearned:</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">it works without training</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

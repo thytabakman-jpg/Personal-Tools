@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q746-harmonic-title q746-harmonic-desc" data-purple-book-question="746" data-answer-index="2" data-concept-id="harmonic-mean" font-family="system-ui,sans-serif">
+  <title id="q746-harmonic-title">Harmonic Mean</title>
+  <desc id="q746-harmonic-desc">The scores 2, 2 and 4 are flipped to one half, one half and one quarter. Their average is five twelfths. Flipped back, this gives a harmonic mean of 2.4.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q746-harmonic-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Harmonic Mean</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Flip, average, flip back</text>
+        <g id="q746-harmonic-flip-each-score">
+          <rect x="23" y="55" width="22" height="19" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <text x="34" y="68" font-size="11" fill="#cce5ff" font-weight="bold">2</text>
+          <path d="M34 77 V86 M31 83 L34 86.5 L37 83" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="23" y="90" width="22" height="27" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1"/><text x="34" y="100.5" font-size="9" fill="#dfc3f5" font-weight="bold">1</text><path d="M28 103 H40" fill="none" stroke="#dfc3f5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="112.5" font-size="9" fill="#dfc3f5" font-weight="bold">2</text>
+          <rect x="51" y="55" width="22" height="19" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <text x="62" y="68" font-size="11" fill="#cce5ff" font-weight="bold">2</text>
+          <path d="M62 77 V86 M59 83 L62 86.5 L65 83" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="51" y="90" width="22" height="27" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1"/><text x="62" y="100.5" font-size="9" fill="#dfc3f5" font-weight="bold">1</text><path d="M56 103 H68" fill="none" stroke="#dfc3f5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="112.5" font-size="9" fill="#dfc3f5" font-weight="bold">2</text>
+          <rect x="79" y="55" width="22" height="19" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <text x="90" y="68" font-size="11" fill="#cce5ff" font-weight="bold">4</text>
+          <path d="M90 77 V86 M87 83 L90 86.5 L93 83" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="79" y="90" width="22" height="27" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1"/><text x="90" y="100.5" font-size="9" fill="#dfc3f5" font-weight="bold">1</text><path d="M84 103 H96" fill="none" stroke="#dfc3f5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="112.5" font-size="9" fill="#dfc3f5" font-weight="bold">4</text>
+          <text x="136" y="68" font-size="8" fill="#cce5ff">Scores</text>
+          <text x="136" y="84" font-size="8.5" fill="#ffe3b0" font-weight="bold">1. Flip</text>
+          <text x="136" y="107" font-size="8" fill="#dfc3f5">Reciprocals</text>
+        </g>
+        <g id="q746-harmonic-average">
+          <path d="M34 120 V124 H90 V120 M62 124 V130 M59 127 L62 130.5 L65 127" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="48" y="134" width="28" height="27" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1"/><text x="62" y="144.5" font-size="9" fill="#dfc3f5" font-weight="bold">5</text><path d="M56 147 H68" fill="none" stroke="#dfc3f5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="156.5" font-size="9" fill="#dfc3f5" font-weight="bold">12</text>
+          <text x="128" y="128" font-size="8.5" fill="#ffe3b0" font-weight="bold">2. Average</text>
+        </g>
+        <g id="q746-harmonic-flip-back">
+          <path d="M80 147.5 H115 M111.5 144 L115.5 147.5 L111.5 151" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="97" y="142" font-size="8.5" fill="#ffe3b0" font-weight="bold">3. Flip</text>
+          <rect x="120" y="136" width="36" height="23" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <text x="138" y="152" font-size="12" fill="#c3f4e2" font-weight="bold">2.4</text>
+        </g>
+        <g id="q746-harmonic-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">For some rates; not with</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">zero or negative scores</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

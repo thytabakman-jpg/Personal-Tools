@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q325-rational-emotive-imagery-title q325-rational-emotive-imagery-desc" data-purple-book-question="325" data-answer-index="2" data-concept-id="rational-emotive-imagery" font-family="system-ui,sans-serif">
+  <title id="q325-rational-emotive-imagery-title">Rational Emotive Imagery</title>
+  <desc id="q325-rational-emotive-imagery-desc">A client with closed eyes imagines speaking to an audience. In the imagined scene, the thought changes from It is awful to I can cope, and the feeling changes from panic to concern.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q325-rational-emotive-imagery-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Rational Emotive</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Imagery</text><text x="88" y="49" font-size="10" fill="#83b7e8">An REBT technique</text>
+        <g id="q325-rational-emotive-imagery-client">
+          <circle cx="35" cy="82" r="10" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M29.5 81 Q31.5 83 33.5 81 M36.5 81 Q38.5 83 40.5 81 M33 87 H37" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 109 Q20 95 35 95 Q50 95 51 109 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q325-rational-emotive-imagery-imagined-scene">
+          <circle cx="52" cy="74" r="1.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="58" cy="71" r="2.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><rect x="64" y="55" width="94" height="46" rx="14" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/><text x="111" y="66" font-size="8.5" fill="#cce5ff">Imagine the scene</text><g transform="translate(84 78) scale(0.75)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><path d="M91 82 H101 L99 95 H93 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><circle cx="117" cy="81" r="2.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M112 91 Q112 86 117 86 Q122 86 122 91 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="130" cy="81" r="2.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M125 91 Q125 86 130 86 Q135 86 135 91 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="143" cy="81" r="2.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M138 91 Q138 86 143 86 Q148 86 148 91 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q325-rational-emotive-imagery-thought-changes">
+          <rect x="17" y="114" width="57" height="22" rx="5" fill="#3a3157" stroke="#B38FE5" stroke-width="1.2"/><text x="45.5" y="122.5" font-size="7.5" fill="#dfc3f5">Thought</text><text x="45.5" y="132" font-size="8.5" fill="#fff">It is awful</text><path d="M78 125 H96 M92 121 L96 125 L92 129" fill="none" stroke="#B38FE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="101" y="114" width="57" height="22" rx="5" fill="#3a3157" stroke="#B38FE5" stroke-width="1.2"/><text x="129.5" y="122.5" font-size="7.5" fill="#dfc3f5">Thought</text><text x="129.5" y="132" font-size="8.5" fill="#fff">I can cope</text>
+        </g>
+        <g id="q325-rational-emotive-imagery-feeling-changes">
+          <rect x="17" y="141" width="57" height="22" rx="5" fill="#17474f" stroke="#00BCAA" stroke-width="1.2"/><text x="45.5" y="149.5" font-size="7.5" fill="#a9ece4">Feeling</text><text x="45.5" y="159" font-size="8.5" fill="#fff">Panic</text><path d="M78 152 H96 M92 148 L96 152 L92 156" fill="none" stroke="#00BCAA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="101" y="141" width="57" height="22" rx="5" fill="#17474f" stroke="#00BCAA" stroke-width="1.2"/><text x="129.5" y="149.5" font-size="7.5" fill="#a9ece4">Feeling</text><text x="129.5" y="159" font-size="8.5" fill="#fff">Concern</text>
+        </g>
+        <g id="q325-rational-emotive-imagery-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Same scene, new thought,</text><text x="88" y="199" font-size="10" fill="#cce5ff">healthier feeling</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

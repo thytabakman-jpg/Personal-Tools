@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q368-playing-the-projection-title q368-playing-the-projection-desc" data-purple-book-question="368" data-answer-index="0" data-concept-id="playing-the-projection" font-family="system-ui,sans-serif">
+  <title id="q368-playing-the-projection-title">Playing the Projection</title>
+  <desc id="q368-playing-the-projection-desc">Step one: a client casts a beam, like a film projector, onto another person and sees rudeness there. Step two: the client holds up a mask of that person and speaks as that person, saying I am rude, to explore whether the trait is also their own.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q368-playing-the-projection-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Playing the</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Projection</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Gestalt: act out the trait</text>
+        <g id="q368-playing-the-projection-sees-trait-in-other">
+          <rect x="14" y="55" width="148" height="48" rx="6" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="66" font-size="8.5" fill="#cce5ff" font-weight="bold">1. Sees it in someone else</text>
+          <path d="M41 82 L112 70 V98 L41 86 Z" fill="#54452f" fill-opacity=".75"/>
+          <g transform="translate(31 83) scale(1.15)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8.2 14 Q-7.3 6.6 0 6.6 Q7.3 6.6 8.2 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <rect x="112" y="69" width="30" height="30" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <g transform="translate(127 79) scale(1.1)"><circle cx="0" cy="0" r="4.6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-8.2 14 Q-7.3 6.6 0 6.6 Q7.3 6.6 8.2 14 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="80" y="87" font-size="8.5" fill="#ffe3b0">&#8220;So rude!&#8221;</text>
+        </g>
+        <g id="q368-playing-the-projection-plays-the-part">
+          <rect x="14" y="113" width="148" height="52" rx="6" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="124" font-size="8.5" fill="#c3f4e2" font-weight="bold">2. Acts as that person</text>
+          <path d="M42 158 Q58 159 60 149" fill="none" stroke="#83b7e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(36 140) scale(1.5)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8.2 14 Q-7.3 6.6 0 6.6 Q7.3 6.6 8.2 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M51 130 Q60 126.5 69 130 Q70 146 60 150 Q50 146 51 130 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="56.5" cy="136" r="1.4" fill="#ffe3b0"/>
+          <circle cx="63.5" cy="136" r="1.4" fill="#ffe3b0"/>
+          <path d="M56.5 143.5 Q60 141 63.5 143.5" fill="none" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M85 131 H146 Q151 131 151 136 V149 Q151 154 146 154 H85 Q80 154 80 149 V146 L73 142 L80 140 V136 Q80 131 85 131 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="115.5" y="145.5" font-size="8.5" fill="#c3f4e2">&#8220;I am rude!&#8221;</text>
+        </g>
+        <g id="q368-playing-the-projection-step-arrow">
+          <path d="M88 104.5 V111 M85 108 L88 111 L91 108" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q368-playing-the-projection-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Play the person you dislike;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">find that trait in yourself</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

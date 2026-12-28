@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q357-natural-child-title q357-natural-child-desc" data-purple-book-question="357" data-answer-index="0" data-concept-id="natural-child" font-family="system-ui,sans-serif">
+  <title id="q357-natural-child-title">Natural Child</title>
+  <desc id="q357-natural-child-desc">The Parent, Adult and Child ego states are stacked on the left, with Child marked. It opens to a scene of a child who leaps into a puddle with arms in the air, spontaneous and impulsive.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q357-natural-child-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Natural Child</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">TA: the free, untrained self</text>
+        <g id="q357-natural-child-ego-states">
+          <path d="M30 82 V88 M30 110 V116" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="70" r="12" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="30" y="73.5" font-size="10" fill="#cce5ff" font-weight="bold">P</text>
+          <circle cx="30" cy="99" r="12" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="30" y="102.5" font-size="10" fill="#cce5ff" font-weight="bold">A</text>
+          <circle cx="30" cy="128" r="12" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="30" cy="128" r="14.5" fill="none" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="30" y="131.5" font-size="10" fill="#c3f4e2" font-weight="bold">C</text>
+          <text x="30" y="156" font-size="8.5" fill="#c3f4e2">Child</text>
+          <path d="M44.5 128 H54" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q357-natural-child-leaping-child">
+          <rect x="54" y="54" width="110" height="110" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="109" y="66" font-size="8.5" fill="#c3f4e2" font-weight="bold">Spontaneous</text>
+          <path d="M74 148 Q74 141.5 109 141.5 Q144 141.5 144 148 Q144 153.5 109 153.5 Q74 153.5 74 148 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M106 119 L93 129 L85 124 M112 119 L125 129 L133 124" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M104 105 L89 88 M114 105 L129 88" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M102 120 L104 101 H114 L116 120 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="109" cy="90" r="10.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="105.8" cy="89" r="1.1" fill="#c3f4e2"/><circle cx="112.2" cy="89" r="1.1" fill="#c3f4e2"/>
+          <path d="M104.5 93 Q109 100 113.5 93 Z" fill="#c3f4e2" stroke="#c3f4e2" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M82 137 L75 129 M136 137 L143 129 M100 137 L98 131 M118 137 L120 131" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="71" cy="124" r="1.7" fill="#cce5ff"/>
+          <circle cx="147" cy="124" r="1.7" fill="#cce5ff"/>
+          <path d="M80 80 L75 74 M77 89 H69 M138 80 L143 74 M141 89 H149" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="109" y="150.5" font-size="8.5" fill="#cce5ff">Splash!</text>
+        </g>
+        <g id="q357-natural-child-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Free and impulsive, as we</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">are before training</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

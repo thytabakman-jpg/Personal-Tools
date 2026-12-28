@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q189-vectors-title q189-vectors-desc" data-purple-book-question="189" data-answer-index="3" data-concept-id="lewin-vectors" font-family="system-ui,sans-serif">
+  <title id="q189-vectors-title">Lewin’s Vectors</title>
+  <desc id="q189-vectors-desc">Two rows. In the first, an arrow pulls a person toward a green goal with a plus sign. In the second, an arrow drives a person away from an amber threat with a minus sign.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q189-vectors-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Lewin’s Vectors</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Forces that move a person</text>
+        <g id="q189-vectors-approach-vector">
+          <text x="88" y="64" font-size="9" font-weight="bold" fill="#c3f4e2">Approach vector: toward</text><circle cx="32" cy="80" r="5.74" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.67 97.21 Q22.82 88.03 32 88.03 Q41.18 88.03 42.33 97.21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M48 87 H117 M112.5 83 L117 87 L112.5 91" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="87" r="16" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="138" cy="87" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M135 87 H141 M138 84 V90" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q189-vectors-separator">
+          <path d="M20 110 H156" stroke="#7892b0" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q189-vectors-avoidance-vector">
+          <text x="88" y="123" font-size="9" font-weight="bold" fill="#ffe3b0">Avoidance vector: away</text><circle cx="82" cy="139" r="5.74" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M71.67 156.21 Q72.82 147.03 82 147.03 Q91.18 147.03 92.33 156.21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M66 146 H24 M28.5 142 L24 146 L28.5 150" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 133 L154 161 H122 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M133.5 152.5 H142.5" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q189-vectors-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A vector is one force;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a conflict sets forces at odds</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q461-follower-title q461-follower-desc" data-purple-book-question="461" data-answer-index="3" data-concept-id="follower" font-family="system-ui,sans-serif">
+  <title id="q461-follower-title">Follower</title>
+  <desc id="q461-follower-desc">Three members walk towards a flag. The follower walks behind them and says, Me too. A faint dashed path shows another direction that the follower does not suggest.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q461-follower-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Follower</text><text x="88" y="42" font-size="10" fill="#83b7e8">Goes along with the group</text>
+        <g id="q461-follower-group-path">
+          <path d="M20 141 H134" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 141 Q58 158 84 158" fill="none" stroke="#a0bdb3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="125" y="161" font-size="8" fill="#cce5ff">Own idea unsaid</text>
+        </g>
+        <g id="q461-follower-flag">
+          <path d="M148 143 V84" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M148 84 L163 90 L148 96 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="143" y="76" font-size="8.5" fill="#c3f4e2">Group plan</text>
+        </g>
+        <g id="q461-follower-leading-members">
+          <circle cx="74" cy="113" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M62.52 132.12 Q63.8 121.92 74 121.92 Q84.2 121.92 85.47 132.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="99" cy="113" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M87.53 132.12 Q88.8 121.92 99 121.92 Q109.2 121.92 110.47 132.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="124" cy="113" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M112.53 132.12 Q113.8 121.92 124 121.92 Q134.2 121.92 135.47 132.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="95" y="102" font-size="8.5" fill="#dfc3f5">The others</text>
+        </g>
+        <g id="q461-follower-follower">
+          <circle cx="34" cy="113" r="6.38" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M22.52 132.12 Q23.8 121.92 34 121.92 Q44.2 121.92 45.48 132.12 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M31.6 114.8 q2.4 2.85 4.8 0" fill="none" stroke="#83b7e8" stroke-width="1"/>
+          <circle cx="31.9" cy="111.65" r=".7" fill="#83b7e8"/>
+          <circle cx="36.1" cy="111.65" r=".7" fill="#83b7e8"/>
+          <path d="M48 122 H57 M54 119 L57.5 122 L54 125" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q461-follower-follower-label">
+          <path d="M22 56 H64 Q68 56 68 60 V72 Q68 76 64 76 H42 L37 83 L36 76 H22 Q18 76 18 72 V60 Q18 56 22 56 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="43" y="69.5" font-size="9" fill="#cce5ff">Me too</text>
+          <text x="39" y="100" font-size="8.5" fill="#cce5ff" font-weight="bold">Follower</text>
+        </g>
+        <g id="q461-follower-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Agrees and rarely leads or</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">offers a view of their own</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

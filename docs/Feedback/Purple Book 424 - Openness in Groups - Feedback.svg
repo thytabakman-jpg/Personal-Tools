@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q424-openness-title q424-openness-desc" data-purple-book-question="424" data-answer-index="0" data-concept-id="openness-in-groups" font-family="system-ui,sans-serif">
+  <title id="q424-openness-title">Openness in Groups</title>
+  <desc id="q424-openness-desc">A group member stands beside an open box. Cards reading my worry and my hope rise from the box towards two listening members. A green key labelled trust points to the lock of the box, because trust makes opening up easier.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q424-openness-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Openness in Groups</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Sharing what is inside</text>
+        <g id="q424-openness-open-box">
+          <path d="M52 111 L44 97 H80 L88 111" fill="#1f3850" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="52" y="111" width="46" height="25" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="75" cy="121" r="2.6" fill="#1b3049" stroke="#83b7e8"/>
+          <path d="M75 123.5 V128" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q424-openness-shared-cards">
+          <rect x="49" y="57" width="47" height="16" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="72.5" y="68" font-size="8.5" fill="#dfc3f5">My worry</text>
+          <rect x="62" y="79" width="43" height="16" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="83.5" y="90" font-size="8.5" fill="#dfc3f5">My hope</text>
+          <path d="M109 82 H121 M117 78 L121.5 82 L117 86" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q424-openness-member">
+          <g transform="translate(31 114) scale(1.3)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="31" y="143" font-size="8.5" fill="#dfc3f5">Member</text>
+        </g>
+        <g id="q424-openness-listeners">
+          <g transform="translate(133 78) scale(1.1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(152 78) scale(1.1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="142" y="104" font-size="8.5" fill="#cce5ff">Others</text>
+        </g>
+        <g id="q424-openness-trust-key">
+          <circle cx="122" cy="124" r="6.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.6"/><circle cx="122" cy="124" r="2" fill="#1b3049" stroke="#78d8b8"/>
+          <path d="M115.5 124 H102 M105 124 V128.5 M109 124 V127.5" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="145" y="127" font-size="9" font-weight="bold" fill="#c3f4e2">Trust</text>
+        </g>
+        <g id="q424-openness-note">
+          <text x="88" y="157" font-size="8.5" fill="#cce5ff">Each member chooses how much</text>
+        </g>
+        <g id="q424-openness-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Trust makes it safer</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">to open up</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

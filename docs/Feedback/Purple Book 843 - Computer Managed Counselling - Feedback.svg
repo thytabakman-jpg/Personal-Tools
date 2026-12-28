@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q843-cmc-title q843-cmc-desc" data-purple-book-question="843" data-answer-index="0" data-concept-id="computer-managed-counselling" font-family="system-ui,sans-serif">
+  <title id="q843-cmc-title">Computer-Managed Counselling (CMC)</title>
+  <desc id="q843-cmc-desc">A computer in the centre is linked to four office tasks: scheduling, billing, bookkeeping and referral lists. The computer manages the practice and does not counsel the client.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q843-cmc-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Computer-Managed</text>
+<text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Counselling (CMC)</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The office manager</text>
+        <g id="q843-cmc-links">
+          <path d="M63 78 H68 M108 78 H113 M63 141 H88 M113 141 H88 M88 141 V120" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q843-cmc-scheduling">
+          <rect x="17" y="57" width="45" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><rect x="31.5" y="65" width="16" height="13" rx="1.5" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><path d="M31.5 69 H47.5 M35.5 63 V66 M43.5 63 V66 M35.5 73 H37.5 M41.5 73 H43.5" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39.5" y="93" font-size="8" fill="#c3f4e2">Schedule</text>
+        </g>
+        <g id="q843-cmc-billing">
+          <rect x="114" y="57" width="45" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M130.5 62 H142.5 V78 L139.5 76 L136.5 78 L133.5 76 L130.5 78 Z M133.5 66 H139.5 M133.5 70 H139.5" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="136.5" y="93" font-size="8" fill="#c3f4e2">Billing</text>
+        </g>
+        <g id="q843-cmc-bookkeeping">
+          <rect x="17" y="119" width="45" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M39.5 129 Q34.5 126 29.5 128 V140 Q34.5 138 39.5 141 Q44.5 138 49.5 140 V128 Q44.5 126 39.5 129 V141" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39.5" y="155" font-size="8" fill="#c3f4e2">Accounts</text>
+        </g>
+        <g id="q843-cmc-referrals">
+          <rect x="114" y="119" width="45" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="129.5" cy="132" r="3" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><circle cx="143.5" cy="127" r="2.6" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><circle cx="143.5" cy="137" r="2.6" fill="none" stroke="#c3f4e2" stroke-width="1.2"/><path d="M132.5 130.7 L140.9 127.8 M132.5 133.3 L140.9 136.2" fill="none" stroke="#c3f4e2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="136.5" y="155" font-size="8" fill="#c3f4e2">Referrals</text>
+        </g>
+        <g id="q843-cmc-computer">
+          <rect x="68" y="64" width="40" height="34" rx="4" fill="#14263b" stroke="#83b7e8" stroke-width="1.6"/><path d="M62 105 L68 99.5 H108 L114 105 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="88" y="79" font-size="8.5" font-weight="bold" fill="#cce5ff">Office</text><text x="88" y="90" font-size="8.5" font-weight="bold" fill="#cce5ff">tasks</text><text x="88" y="116" font-size="8.5" fill="#cce5ff">Manages</text>
+        </g>
+        <g id="q843-cmc-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">It helps to run the practice;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">it does not counsel</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

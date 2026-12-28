@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q337-failure-identity-title q337-failure-identity-desc" data-purple-book-question="337" data-answer-index="0" data-concept-id="failure-identity" font-family="system-ui,sans-serif">
+  <title id="q337-failure-identity-title">Failure Identity</title>
+  <desc id="q337-failure-identity-desc">A person looks into a cracked mirror and sees a small, faded self. Labels show the feelings of being unloved and worthless and a faulty view of reality.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q337-failure-identity-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Failure Identity</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">“I am not worthwhile”</text>
+        <g id="q337-failure-identity-person">
+          <circle cx="36" cy="87" r="7.65" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M22.23 109.95 Q23.76 97.71 36 97.71 Q48.24 97.71 49.77 109.95 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="38" y="124" font-size="8" fill="#cce5ff">Needs for</text><text x="38" y="134" font-size="8" fill="#cce5ff">love, worth</text><text x="38" y="144" font-size="8" fill="#cce5ff">not met</text>
+        </g>
+        <g id="q337-failure-identity-cracked-mirror">
+          <path d="M88 134 V145 M74 146 H102" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="88" cy="95" rx="29" ry="38" fill="#24405c" stroke="#e3b264" stroke-width="2"/><circle cx="88" cy="99" r="4.68" fill="#54452f" stroke="#e3b264" stroke-width="1.2" opacity=".75"/><path d="M79.58 113.03 Q80.52 105.55 88 105.55 Q95.48 105.55 96.42 113.03 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round" opacity=".75"/><path d="M102 62 L94 74 L101 82 L91 90 M94 74 L84 72 M101 82 L112 86 M68 122 L75 113 L72 106" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q337-failure-identity-look">
+          <path d="M47 87 H55 M51.5 83.5 L55 87 L51.5 90.5" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q337-failure-identity-self-view">
+          <text x="142" y="76" font-size="8" fill="#ffe3b0">Unloved</text><text x="142" y="94" font-size="8" fill="#ffe3b0">Worthless</text><text x="142" y="112" font-size="8" fill="#ffe3b0">Faulty view</text><text x="142" y="122" font-size="8" fill="#ffe3b0">of reality</text>
+        </g>
+        <g id="q337-failure-identity-term">
+          <text x="88" y="160" font-size="8" fill="#83b7e8">William Glasser, reality therapy</text>
+        </g>
+        <g id="q337-failure-identity-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Dwelling on past failures</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">can make it stronger</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

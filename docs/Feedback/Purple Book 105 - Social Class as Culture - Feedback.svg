@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q105-class-title q105-class-desc" data-purple-book-question="105" data-answer-index="1" data-concept-id="social-class-as-culture" font-family="system-ui,sans-serif">
+<title id="q105-class-title">Social Class as Culture</title>
+<desc id="q105-class-desc">Two groups of people stand for two social classes. For values, speech and customs, each group has its own symbol: heart and star, square and round speech bubble, cup and cutlery. Each class can be seen as a culture.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q105-class-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="29" font-size="12" font-weight="bold" fill="#cce5ff">Social Class as Culture</text>
+<text x="88" y="45" font-size="10" fill="#83b7e8">Shared ways of living</text>
+<g id="q105-class-one-class">
+<rect x="18" y="56" width="40" height="107" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" /><g transform="translate(31 66) scale(0.8)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/></g><g transform="translate(45 66) scale(0.8)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/></g><path d="M38 100 C26 92 33 84 38 90 C43 84 50 92 38 100 Z" fill="none" stroke="#c3f4e2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M29 111 H47 V122 H38 L34 126 V122 H29 Z M33 115 H43 M33 118.5 H40" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /><path d="M31 138 H43 V145 Q43 150 37 150 Q31 150 31 145 Z M43 140 Q48 141 43 146" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="q105-class-another-class">
+<rect x="118" y="56" width="40" height="107" rx="8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" /><g transform="translate(131 66) scale(0.8)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/></g><g transform="translate(145 66) scale(0.8)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/></g><path d="M138.0 85.0 L140.1 90.1 L145.6 90.5 L141.4 94.1 L142.7 99.5 L138.0 96.6 L133.3 99.5 L134.6 94.1 L130.4 90.5 L135.9 90.1 Z" fill="none" stroke="#dfc3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M138 110 C150 110 150 123 140 123 L136 127 V123 C126 122 127 110 138 110 Z" fill="none" stroke="#dfc3f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="134" cy="116.5" r="1.1" fill="#dfc3f5"/><circle cx="138" cy="116.5" r="1.1" fill="#dfc3f5"/><circle cx="142" cy="116.5" r="1.1" fill="#dfc3f5"/><path d="M132 138 V151 M129 138 V142 Q132 145 135 142 V138 M145 151 V138 Q141 141 142 146 H145" fill="none" stroke="#dfc3f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="q105-class-parts-of-culture">
+<text x="88" y="66" font-size="8.5" fill="#cce5ff">Two social</text><text x="88" y="76" font-size="8.5" fill="#cce5ff">classes</text><path d="M62 93 H114" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" stroke-dasharray="2 3"/><rect x="63" y="85" width="50" height="16" rx="8" fill="#1b3049" stroke="#83b7e8"/><text x="88" y="96" font-size="9" font-weight="bold" fill="#cce5ff">Values</text><path d="M62 118 H114" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" stroke-dasharray="2 3"/><rect x="63" y="110" width="50" height="16" rx="8" fill="#1b3049" stroke="#83b7e8"/><text x="88" y="121" font-size="9" font-weight="bold" fill="#cce5ff">Speech</text><path d="M62 143 H114" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" stroke-dasharray="2 3"/><rect x="63" y="135" width="50" height="16" rx="8" fill="#1b3049" stroke="#83b7e8"/><text x="88" y="146" font-size="9" font-weight="bold" fill="#cce5ff">Customs</text>
+</g>
+<g id="q105-class-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Each class can be seen</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">as a culture of its own</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
