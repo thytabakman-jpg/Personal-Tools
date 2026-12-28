@@ -10,6 +10,7 @@ Read the facts file. For each card, write one sentence for yourself: "After this
 - Teach the concept of that answer, for a wrong answer too. Show the difference that the question tests.
 - Do not print option letters, "correct" or "incorrect". Do not call a harmless wrong answer unethical.
 - Match the picture to the idea: a flow for a process, a scale for degrees, an overlap for shared parts, two sides for a contrast. Add no arrow for a cause that does not exist.
+- **Pass the test, and be scientifically accurate (owner's rule).** The exam answer must be clear on the card. If it is old, too simple or wrong in current science, show both, in a few words each: "Exam: ..." and "Now: ..." or "Science: ...". Never show a wrong fact as true without that note, and never leave out the exam answer. Add the note only if you are certain, and report each one.
 - Use the facts file and secure general knowledge only. Invent no numbers, dates, laws, quotations or statistics. Report each item that is not from the facts file. Name each card that has a concept colour, and why.
 - Avoid absolute promises where there are exceptions.
 - Give all cards for one question a shared motif, but a different picture each.
