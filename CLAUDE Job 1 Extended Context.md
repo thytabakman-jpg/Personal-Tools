@@ -1,3 +1,41 @@
+# Job 1 extended context: Educational cards and compositions
+
+[Job 1](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Former Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md)
+
+## Authoritative operating scope
+
+The current Job 1 contains **1A Individual Educational Cards** (1A.1 People, 1A.2 Feedback, 1A.3 Theory & Concepts, 1A.4 Evaluation, 1A.5 GitHub Alignment) and **1B Educational Compositions** (1B.1 All Answers, 1B.2 Combined People, 1B.3 Composition Standards, 1B.4 Evaluation, 1B.5 GitHub Alignment). [Job 1 main](CLAUDE%20Job%201.md) defines the current assignment and completion rules. No historic batch size, question list or example establishes current scope or missing work.
+
+### 1A: Individual card procedures and source references
+
+Use the detailed family-specific QA procedures and Pedagogy operations in the **historical Job 1 material retained below**, especially its former 1A/1B/1C family sections, label checks, tool entry points, evidence ledger and cross-repository source paths. **Their old numbers are not current subjob IDs:** former 1A People → 1A.1; former 1B Feedback → 1A.2; former 1C Theory & Concepts → 1A.3; former 1D Evaluation → 1A.4; former 1E GitHub Alignment → 1A.5. All instructions below treating historical production cohorts as active queues are superseded.
+
+### 1B: Educational composition procedures and standards
+
+**1B.1 All Answers:** Inventory current compositions and destinations. Identify the teaching objective, correct original answer identities and relevant variations. Select and reuse canonical Feedback and Theory & Concepts visuals, grouping by meaningful conceptual relationships. Do not force A/B/C/D panels, a one-card-per-answer grid or fixed generic Key Context/Deciding Distinction blocks. Preserve independent Feedback explanations. Audit titles, subtitles, concept labels, relationship annotations, sources, layout, readability and rendered output. Compare design alternatives before expansion.
+
+**1B.2 Combined People:** Inventory current People-by-question compositions. Select only relevant canonical People cards, preserve them unchanged internally, and use composition-level arrangement, whole-card scaling, labels, connectors, supported chronology and concepts to explain relationships. A timeline is not evidence of influence. Do not present a gallery of biographies as an educational composition. Audit person identities, dates, names, links, source slots, question associations, relationships and rendered legibility. Treat existing experimental compositions as unapproved until evaluated.
+
+**1B.3 Composition Standards:** Explicitly establish what good looks like **before mass expansion**, using representative cases of varying density, conceptual structure and viewport. Define objective, inclusion criteria, hierarchy, relationships, spatial grammar, typography, colour roles, annotation/label rules, appropriate responsive space, source-card fidelity, variation handling and accessibility. Compare multiple candidates, document strengths and weaknesses, obtain owner design review, and retain permitted question-specific variants rather than a rigid universal layout. Technical adaptive panel width belongs to Job 2L.
+
+**1B.4 Evaluation:** Use Pedagogy learning-object, instructional-alignment, representation, SVG/layout, learning-collection and bridge reviews as relevant. Supplement with source fact-checks, original question/variation review, actual browser render inspection and explicit judgement about whether the arrangement teaches better than isolated cards. Record systemic issues, prioritised fixes, post-repair review and owner approval separately from technical checks.
+
+**1B.5 GitHub Alignment:** Compare composition manifests, source-slot references, labels, question/answer/person/concept mappings, variations and intended destinations between `thytabakman-jpg/Personal-Tools` and `thytabakman-jpg/ICC-System`. Resolve current authoritative branches and revisions before comparison. Use Job 2's technical reference/sync mechanisms, including Job 2K for variation selection and Job 2L for adaptive width. Job 6 owns live publication. Do not transfer private question text into the public Library repository.
+
+### Composition reference examples and decisions (not approved templates)
+
+Keep these as **case studies** to investigate, not mandatory queues or gold standards: Kinds of Information (Purple Book 679), Parenting Styles (1051), Eric Berne/transactional analysis (361), DBT/REBT/Reality Therapy (1095), Emic/Etic (169), and Professional Boundaries and Related Theorists. The former first-six examples and question-specific experiments provide regression cases, not a fixed starting order. Relevant sources include `docs/Drawings/all-answers-q4-kinds-of-information.svg`, `docs/Drawings/all-answers-q5-parenting-styles.svg`, `docs/Drawings/parenting-styles-matrix-knowledge.svg`, `docs/Drawings/professional-boundaries-people.svg`, `docs/People Catalogue v1.js`, `docs/Library App v1.js`, and [former Job 3 design details](CLAUDE%20Job%203%20Extended%20Context.md).
+
+### Evidence ledger for both divisions
+
+Record: subjob; audit scope and canonical inventory; source/destination SHA; question/variation and teaching objective where relevant; source IDs; approved template or candidate composition standard; content and factual findings; every applicable label and metadata check; rendered screenshot or test reference; Pedagogy output with limitations; exact defect and severity; repair SHA; recheck; owner feedback and approval; outstanding exception and responsible job. Use evidence to close a bounded scope; new changes trigger a new scope.
+
+---
+
+## Historical Job 1 details, mapping records and previous procedures (non-operative)
+
+The following material is retained **verbatim** for source links, research, exact mappings, prior decisions and defect history. It describes the former flat Job 1 structure and contains outdated batch-first instructions. **Do not execute conflicting instructions below.** Use the authoritative sections above and the current main Job 1 document.
+
 # Job 1 extended context: Educational card quality and consistency
 
 [Job 1](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
