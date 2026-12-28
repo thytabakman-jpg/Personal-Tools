@@ -3,7 +3,7 @@
 
 ## Physical artwork organization
 
-The `Artwork/` directory contains byte-identical copies of all 6,290 canonical SVGs, organized into People, All Answers, Combined People, Etymology, Feedback and Other. Original `Drawings/` and `Feedback/` paths remain available for existing application, browser and Study Guide consumers. This is a compatibility-preserving mirror, not an authorization to delete the original folders. Changes to either copy are **not automatically synchronized**. Until an explicit synchronization and validation mechanism is implemented, edit canonical assets in `Drawings/` and `Feedback/` only; the `Artwork/` hierarchy is a read-only organization snapshot. The repository's automated tests must compare content hashes before any promotion to a writable source-of-truth layout.
+The `Artwork/` directory contains byte-identical copies of all 6,290 canonical SVGs, organized into People, All Answers, Combined People, Etymology, Feedback and Other. Original `Drawings/` and `Feedback/` paths remain available for existing application, browser and Study Guide consumers. This is a compatibility-preserving mirror, not an authorization to delete the original folders. Changes to either copy are **not automatically synchronized**. Edit canonical assets in `Drawings/` and `Feedback/` only; the `Artwork/` hierarchy is a read-only organized mirror. Run `python3 "docs/Sync Artwork v1.py" --write` after canonical edits to refresh the mirrors, then `python3 "docs/Sync Artwork v1.py" --check` to verify byte parity. The pull-request integrity workflow checks this parity and the existing library references. Never edit mirrored copies independently.
 
 ## Artwork navigation
 
