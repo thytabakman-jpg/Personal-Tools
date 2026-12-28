@@ -10,7 +10,7 @@ The authoritative [Job 6 checklist](CLAUDE%20Job%206.md#active-checklist) contai
 
 **Pedagogical acceptance:** A learner must be able to identify what structure a label refers to, how it relates to neighbouring structures and what remains uncertain. Test the actual label-to-structure relationship and likely misconceptions rather than only SVG syntax or aesthetic quality. Native Pedagogy may supplement, but cannot certify scientific correctness or actual browser behaviour.
 
-**Source and release boundary:** Job 6 is independent dinosaur catalogue/anatomy implementation. Job 5 owns shared interactive Library runtime where useful; no dependency on Job 5 completion for independent dinosaur work. The [shared release process](CLAUDE%20Release.md) alone owns publication/live verification. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
+**Source and release boundary:** Job 6 is independent dinosaur catalogue/anatomy implementation. Job 5 owns shared interactive Library runtime where useful; no dependency on Job 5 completion for independent dinosaur work. The [shared release process](CLAUDE%20Release.md) alone owns publication/live verification. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
 
 ## Preserved original anatomical scope (formerly Job 5J)
 
