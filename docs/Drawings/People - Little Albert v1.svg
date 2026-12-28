@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Little Albert</title>
-<desc id="desc">Little Albert. Case, 1920, studied by John B. Watson and Rosalie Rayner. A rat paired with a loud noise became feared. Stimulus generalisation: the fear spread to similar things, a rabbit and a Santa Claus mask. Unethical now: the fear was not treated. Anonymous outline of an infant, not a likeness.</desc>
+<desc id="desc">Little Albert. Case, 1920, studied by John B. Watson and Rosalie Rayner. A rat paired with a loud noise became feared. Stimulus generalisation: the fear spread to similar things, a rabbit and a Santa Claus mask. Unethical now: the fear was not treated. In place of a portrait: the hammer and the hanging steel bar that made the loud noise.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Little Albert</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><g id="anonymous-infant-outline" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><path d="M22 46 Q12 40 12 27 Q12 10 30 10 Q48 10 48 27 Q48 40 38 46 Q47 50 49 60 L54 70 Q55 75 50 74 L46 71 Q48 77 47 80 Q58 82 58 88 Q57 93 50 92 L30 90 L10 92 Q3 93 2 88 Q2 82 13 80 Q12 77 14 71 L10 74 Q5 75 6 70 L11 60 Q13 50 22 46Z"/></g></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="hammer-and-steel-bar"><path id="cords" d="M10 6 V24 M50 6 V24" stroke="#9cc3e8" stroke-width="1.1"/><path id="support" d="M4 6 H56" stroke="#41658b" stroke-width="3.5" stroke-linecap="round"/>
+<rect id="steel-bar" x="2" y="23" width="56" height="7" rx="2" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/><path d="M5 25.500 H55" stroke="#f4f9ff" stroke-width="1"/>
+<path id="impact" d="M10 36 L5 33.500 M8 42 H3 M36 34 L41 33 M39 38 L44 39" stroke="#f0c987" stroke-width="1.6" stroke-linecap="round"/>
+<g id="hammer" transform="rotate(38 30 48)"><rect x="28" y="50" width="5" height="32" rx="2" fill="#a87436" stroke="#e0b47c" stroke-width=".8"/><path d="M18 38 H40 Q44 40 46 46 L40 50 H18Z" fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".9" stroke-linejoin="round"/><rect x="14" y="36.500" width="5" height="15" rx="1.200" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/></g></g>
+<text id="object-caption" x="30" y="91" text-anchor="middle" font-size="8" fill="#a9cdee">Loud noise</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Case, 1920</tspan></text>
 <path d="M0 7 H71" stroke="#83b7e8" stroke-opacity=".35"/>

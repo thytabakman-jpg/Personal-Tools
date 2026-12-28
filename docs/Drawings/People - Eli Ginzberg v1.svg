@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Eli Ginzberg</title>
-<desc id="desc">Eli Ginzberg, 1911–2002. Economist. Pioneer developmental theory of career choice, with Ginsburg, Axelrad and Herma. Picture: three rising steps: fantasy, to age 11; tentative, 11–17; realistic, 17 to early twenties. The first view was that choice is irreversible; by 1972 it was open-ended and lifelong. Neutral outline in place of a portrait.</desc>
+<desc id="desc">Eli Ginzberg, 1911–2002. Economist. Pioneer developmental theory of career choice, with Ginsburg, Axelrad and Herma. Picture: three rising steps: fantasy, to age 11; tentative, 11–17; realistic, 17 to early twenties. The first view was that choice is irreversible; by 1972 it was open-ended and lifelong. In place of a portrait: the 1951 book by Ginzberg, Ginsburg, Axelrad and Herma, Occupational Choice.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Eli Ginzberg</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1911–2002</text></g>
-<g id="portrait" transform="translate(23.0 48) scale(0.8)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M0 6 Q0 2 4 2 H60 V71 H4 Q0 71 0 75Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M60 71 V77 H4 Q0 77 0 74.5 Q0 71 4 71Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M4 74 H60" stroke="#83b7e8" stroke-width=".6"/><path d="M4.5 2 V71" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="13" textLength="50" lengthAdjust="spacingAndGlyphs">Occupational</text><text x="32.5" y="23">Choice</text></g>
+<g id="cover-emblem"><g transform="translate(0 -5.5)"><g id="signpost" stroke="#e5f2ff" stroke-width=".8" stroke-linejoin="round"><path d="M31.5 36 H33.5 V71 H31.5Z" fill="#8fb1d2"/><path d="M27 39 H46 L51 43.5 L46 48 H27Z" fill="#41658b"/><path d="M38 51 H19 L14 55.5 L19 60 H38Z" fill="#8fb1d2"/></g><path d="M22 71 H43" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8fb1d2" stroke-width="1.2"/></g></g></g>
+<text id="object-caption" x="30" y="87" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1951</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

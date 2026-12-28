@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Andrew Salter</title>
-<desc id="desc">Andrew Salter, 1914–1996. Conditioned reflex therapy. Excitation, feelings let out, is healthy: a person speaks and a heart shows in the speech bubble. Inhibition is the opposite: the heart stays inside the person. The work set the stage for assertiveness training. Portrait is the template outline.</desc>
+<desc id="desc">Andrew Salter, 1914–1996. Conditioned reflex therapy. Excitation, feelings let out, is healthy: a person speaks and a heart shows in the speech bubble. Inhibition is the opposite: the heart stays inside the person. The work set the stage for assertiveness training. In place of a portrait: Salter’s 1949 book, Conditioned Reflex Therapy.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Andrew Salter</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1914–1996</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16" textLength="42" lengthAdjust="spacingAndGlyphs">Conditioned</text><text x="32.5" y="26">Reflex</text><text x="32.5" y="36">Therapy</text></g>
+<g id="cover-emblem" transform="translate(2.5 0)" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 66 Q15 62 15 56 Q15 47 24 47 H36 Q45 47 45 56 Q45 65 36 65 H29 L22 72Z"/><path d="M30 51 V57 M30 60.6 V61"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1949</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Conditioned </tspan><tspan x="0" y="11">reflex therapy</tspan></text>
 <path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>

@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Marion Richardson</title>
-<desc id="desc">Marion W. Richardson, psychometrician. With G. Frederic Kuder: the Kuder–Richardson formulas, KR-20 and KR-21, for items scored right or wrong. Picture: four test items all connect to one question, do they measure the same trait? This is internal consistency, found without dividing the test into halves. Cronbach’s alpha is a related estimate. Portrait: neutral outline.</desc>
+<desc id="desc">Marion W. Richardson, psychometrician. With G. Frederic Kuder: the Kuder–Richardson formulas, KR-20 and KR-21, for items scored right or wrong. Picture: four test items all connect to one question, do they measure the same trait? This is internal consistency, found without dividing the test into halves. Cronbach’s alpha is a related estimate. In place of a portrait: the 1937 paper with Kuder, The Theory of the Estimation of Test Reliability, with formula 20: r = k/(k − 1) × (1 − Σpq/σ²).</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Marion Richardson</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="journal-paper"><path d="M5 4 H60 V86 H5Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/><path d="M0 1 H50 L57 8 V83 H0Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/><path d="M50 1 V8 H57Z" fill="#b5cfe8" stroke="#9cc3e8" stroke-width=".7" stroke-linejoin="round"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="28.5" y="15">Estimation</text><text x="28.5" y="25">of Test</text><text x="28.5" y="35">Reliability</text></g><path d="M6 41 H51" stroke="#8fb1d2" stroke-width="1"/><g id="formula-20" text-anchor="middle" font-size="8" fill="#1b3049"><rect x="3" y="45" width="51" height="35" rx="2" fill="#fff" stroke="#83b7e8" stroke-width=".8"/><text x="13" y="59.5">r =</text><text x="33" y="54.5">k</text><path d="M23 56.3 H43" stroke="#1b3049" stroke-width=".8"/><text x="33" y="63.8">k − 1</text><text x="28.5" y="75.5">(1 − Σpq/σ²)</text></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Paper, 1937</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Psychometrics</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Roger Lennon</title>
-<desc id="desc">Roger Lennon. Group intelligence testing: the Otis–Lennon test, used in schools. A normal curve marks the mean at T 50 and a T-score of 80, three standard deviations above the mean. Portrait: anonymous outline.</desc>
+<desc id="desc">Roger Lennon. Group intelligence testing: the Otis–Lennon test, used in schools. A normal curve marks the mean at T 50 and a T-score of 80, three standard deviations above the mean. In place of a portrait: an Otis–Lennon School Ability Test booklet, 1979, with a simple shape pattern on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Roger Lennon</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="test-booklet"><path d="M5 5 H60.5 V86 H5Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8"/><path d="M3 3.5 H59 V84 H3Z" fill="#b5cfe8" stroke="#9cc3e8" stroke-width=".8"/><path d="M0 2 H57.5 V82 H0Z" fill="#34587d" stroke="#9cc3e8" stroke-linejoin="round"/><path d="M3.5 26 V34 M3.5 62 V70" stroke="#dcebfa" stroke-width="1.3" stroke-linecap="round"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="29" y="13">Otis–Lennon</text><text x="29" y="23">School</text><text x="29" y="33">Ability</text><text x="29" y="43">Test</text></g>
+<g id="pattern-item"><rect x="9" y="51" width="42" height="24" rx="2" fill="#dcebfa"/><circle cx="17" cy="63" r="4" fill="#34587d"/><path d="M26 59 H34 V67 H26Z" fill="#34587d"/><path d="M43 58.5 L47.5 67 H38.5Z" fill="none" stroke="#c9772b" stroke-width="1.3" stroke-dasharray="2 1.4"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Test, 1979</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Group IQ tests</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

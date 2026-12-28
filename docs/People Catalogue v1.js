@@ -126,7 +126,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Epictetus v1.svg",
       "source": "People",
       "title": "Epictetus",
-      "words": "Epictetus Epictetus c. 50–135 Stoicism Event Your view Feeling Closest to REBT (Albert Ellis) Not existentialist People are disturbed not by things, but by their views",
+      "words": "Epictetus Epictetus c. 50–135 Clay lamp Stoicism Event Your view Feeling Closest to REBT (Albert Ellis) Not existentialist People are disturbed not by things, but by their views",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Epictetus%20v1.svg"
@@ -414,7 +414,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William McDougall v1.svg",
       "source": "People",
       "title": "William McDougall",
-      "words": "William McDougall William McDougall 1871–1938 Hormic theory drive instinct goal 1908 book on social psychology His eugenics views are now rejected Inherited tendencies drive people to seek goals",
+      "words": "William McDougall William McDougall 1871–1938 An Introduction to Social Psychology Book, 1908 Hormic theory drive instinct goal 1908 book on social psychology His eugenics views are now rejected Inherited tendencies drive people to seek goals",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20McDougall%20v1.svg"
@@ -426,7 +426,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Jesse B. Davis v1.svg",
       "source": "People",
       "title": "Jesse B. Davis",
-      "words": "Jesse B. Davis Jesse B. Davis 1871–1955 School guidance Careers Weekly class: groups explore careers and values Work led to NVGA, now the NCDA His class groups are a preface to the group movement",
+      "words": "Jesse B. Davis Jesse B. Davis 1871–1955 Vocational and Moral Guidance Book, 1914 School guidance Careers Weekly class: groups explore careers and values Work led to NVGA, now the NCDA His class groups are a preface to the group movement",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Jesse%20B.%20Davis%20v1.svg"
@@ -534,7 +534,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Arnold Gesell v1.svg",
       "source": "People",
       "title": "Arnold Gesell",
-      "words": "Arnold Gesell Arnold Gesell 1880–1961 Psychologist, paediatrician Maturation Heredity leads development A child must be ready to learn Observed children through a one-way mirror",
+      "words": "Arnold Gesell Arnold Gesell 1880–1961 Gesell dome Psychologist, paediatrician Maturation Heredity leads development A child must be ready to learn Observed children through a one-way mirror",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Arnold%20Gesell%20v1.svg"
@@ -546,7 +546,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Arthur S. Otis v1.svg",
       "source": "People",
       "title": "Arthur S. Otis",
-      "words": "Arthur S. Otis Arthur S. Otis 1886–1964 Group IQ tests Quick to give, less reliable Otis–Lennon His group test work helped shape the Army Alpha",
+      "words": "Arthur S. Otis Arthur S. Otis 1886–1964 Otis Group Intelligence Scale Test, 1920 Group IQ tests Quick to give, less reliable Otis–Lennon His group test work helped shape the Army Alpha",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Arthur%20S.%20Otis%20v1.svg"
@@ -582,7 +582,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Edward K. Strong Jr. v1.svg",
       "source": "People",
       "title": "Edward K. Strong Jr.",
-      "words": "Edward K. Strong Jr. Edward K. Strong Jr. 1884–1963 Interest testing You Workers 1927: Strong blank (SVIB) for men Not an aptitude test Now: Holland types Interests like the workers’ point to job satisfaction",
+      "words": "Edward K. Strong Jr. Edward K. Strong Jr. 1884–1963 Vocational Interest Blank L I D L I D L I D Test form, 1927 Interest testing You Workers 1927: Strong blank (SVIB) for men Not an aptitude test Now: Holland types Interests like the workers’ point to job satisfaction",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Edward%20K.%20Strong%20Jr.%20v1.svg"
@@ -654,7 +654,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Samuel Slavson v1.svg",
       "source": "People",
       "title": "Samuel Slavson",
-      "words": "Samuel Slavson Samuel Slavson 1890–1981 Group therapy AGPA, 1943 Activity groups for children Slavson: AGPA (1943) Moreno: ASGPP (1942)",
+      "words": "Samuel Slavson Samuel Slavson 1890–1981 Introduction to Group Therapy Book, 1943 Group therapy AGPA, 1943 Activity groups for children Slavson: AGPA (1943) Moreno: ASGPP (1942)",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Samuel%20Slavson%20v1.svg"
@@ -666,7 +666,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Ludwig Binswanger v1.svg",
       "source": "People",
       "title": "Ludwig Binswanger",
-      "words": "Ludwig Binswanger Ludwig Binswanger 1881–1966 Daseinsanalysis Umwelt: natural world Mitwelt: other people Eigenwelt: own self Existentialist psychiatrist Brought Heidegger’s ideas into psychiatry",
+      "words": "Ludwig Binswanger Ludwig Binswanger 1881–1966 Bellevue clinic Daseinsanalysis Umwelt: natural world Mitwelt: other people Eigenwelt: own self Existentialist psychiatrist Brought Heidegger’s ideas into psychiatry",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Ludwig%20Binswanger%20v1.svg"
@@ -774,7 +774,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Sol Ginsburg v1.svg",
       "source": "People",
       "title": "Sol Ginsburg",
-      "words": "Sol Ginsburg Sol Ginsburg 1899–1960 Developmental Left the old matching model Fantasy, then tentative, then realistic Ginzberg economist Ginsburg psychiatrist Axelrad sociologist Herma psychologist With Ginzberg: career choice develops over time",
+      "words": "Sol Ginsburg Sol Ginsburg 1899–1960 Occupational Choice Co-author, 1951 Developmental Left the old matching model Fantasy, then tentative, then realistic Ginzberg economist Ginsburg psychiatrist Axelrad sociologist Herma psychologist With Ginzberg: career choice develops over time",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Sol%20Ginsburg%20v1.svg"
@@ -810,7 +810,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - J. P. Guilford v1.svg",
       "source": "People",
       "title": "J. P. Guilford",
-      "words": "J. P. Guilford J. P. Guilford 1897–1987 120 factors Divergent: many new ideas Convergent: join ideas into one Factor analysis Structure of intellect: many separate abilities",
+      "words": "J. P. Guilford J. P. Guilford 1897–1987 Intellect cube 120 factors Divergent: many new ideas Convergent: join ideas into one Factor analysis Structure of intellect: many separate abilities",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20J.%20P.%20Guilford%20v1.svg"
@@ -822,7 +822,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Floyd Henry Allport v1.svg",
       "source": "People",
       "title": "Floyd Henry Allport",
-      "words": "Floyd Henry Allport Floyd Henry Allport 1890–1978 Social facilitation alone with others Others present: we may do better Zajonc: mainly on well-learned tasks The presence of other people can improve performance",
+      "words": "Floyd Henry Allport Floyd Henry Allport 1890–1978 Social Psychology Book, 1924 Social facilitation alone with others Others present: we may do better Zajonc: mainly on well-learned tasks The presence of other people can improve performance",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Floyd%20Henry%20Allport%20v1.svg"
@@ -858,7 +858,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Havighurst v1.svg",
       "source": "People",
       "title": "Robert Havighurst",
-      "words": "Robert Havighurst Robert Havighurst 1900–1991 Developmental task theory Life tasks Infancy: walking 6–12: get along 12–18: job plans 19–30: family 30–60: civic duty 60+: retirement Each age brings new tasks to master in order to adjust",
+      "words": "Robert Havighurst Robert Havighurst 1900–1991 Developmental Tasks and Education Book, 1948 Developmental task theory Life tasks Infancy: walking 6–12: get along 12–18: job plans 19–30: family 30–60: civic duty 60+: retirement Each age brings new tasks to master in order to adjust",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Havighurst%20v1.svg"
@@ -870,7 +870,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Dollard v1.svg",
       "source": "People",
       "title": "John Dollard",
-      "words": "John Dollard John Dollard 1900–1980 Frustration– aggression Goal is blocked Frustration Aggression With Neal Miller: also linked Freud and learning theory",
+      "words": "John Dollard John Dollard 1900–1980 Caste and Class in a Southern Town Book, 1937 Frustration– aggression Goal is blocked Frustration Aggression With Neal Miller: also linked Freud and learning theory",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Dollard%20v1.svg"
@@ -882,7 +882,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Edmund Griffith Williamson v1.svg",
       "source": "People",
       "title": "Edmund Griffith Williamson",
-      "words": "Edmund Griffith Williamson Edmund Griffith Williamson 1900–1979 Trait-factor Minnesota Viewpoint Uses test data Expanded Parsons’s model Traits Job factors Scientific, didactic counselling: Minnesota means matching",
+      "words": "Edmund Griffith Williamson Edmund Griffith Williamson 1900–1979 How to Counsel Students Book, 1939 Trait-factor Minnesota Viewpoint Uses test data Expanded Parsons’s model Traits Job factors Scientific, didactic counselling: Minnesota means matching",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Edmund%20Griffith%20Williamson%20v1.svg"
@@ -906,7 +906,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Hoppock v1.svg",
       "source": "People",
       "title": "Robert Hoppock",
-      "words": "Robert Hoppock Robert Hoppock 1901–1995 Needs and work income interest free time Needs first Needs change: job may change We choose a job to meet our needs (based on Murray)",
+      "words": "Robert Hoppock Robert Hoppock 1901–1995 Job Satisfaction Book, 1935 Needs and work income interest free time Needs first Needs change: job may change We choose a job to meet our needs (based on Murray)",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Hoppock%20v1.svg"
@@ -930,7 +930,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Rudolf Dreikurs v1.svg",
       "source": "People",
       "title": "Rudolf Dreikurs",
-      "words": "Rudolf Dreikurs Rudolf Dreikurs 1897–1972 Adlerian First to discuss group therapy in private practice Adler in schools attention power revenge inadequacy A child’s misbehaviour has one of four mistaken goals",
+      "words": "Rudolf Dreikurs Rudolf Dreikurs 1897–1972 Children: The Challenge Book, 1964 Adlerian First to discuss group therapy in private practice Adler in schools attention power revenge inadequacy A child’s misbehaviour has one of four mistaken goals",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Rudolf%20Dreikurs%20v1.svg"
@@ -966,7 +966,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Glidden Ross Benefield v1.svg",
       "source": "People",
       "title": "Glidden Ross Benefield",
-      "words": "Glidden Ross Benefield Glidden Ross Benefield Active 1931 Vocations With Proctor and Wrenn Guidance 1931 Counselling Co-wrote the 1931 book Workbook in Vocations",
+      "words": "Glidden Ross Benefield Glidden Ross Benefield Active 1931 Workbook in Vocations Co-author, 1931 Vocations With Proctor and Wrenn Guidance 1931 Counselling Co-wrote the 1931 book Workbook in Vocations",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Glidden%20Ross%20Benefield%20v1.svg"
@@ -1002,7 +1002,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Frederic Kuder v1.svg",
       "source": "People",
       "title": "Frederic Kuder",
-      "words": "Frederic Kuder Frederic Kuder 1903–2000 Test reliability 1 3 2 Internal consistency: KR-20 and KR-21 His interest tests: often ipsative (self) Kuder–Richardson: do items all measure the same thing?",
+      "words": "Frederic Kuder Frederic Kuder 1903–2000 Kuder Preference Record Pin and pad Test reliability 1 3 2 Internal consistency: KR-20 and KR-21 His interest tests: often ipsative (self) Kuder–Richardson: do items all measure the same thing?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Frederic%20Kuder%20v1.svg"
@@ -1014,7 +1014,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Medard Boss v1.svg",
       "source": "People",
       "title": "Medard Boss",
-      "words": "Medard Boss Medard Boss 1903–1990 Daseinsanalysis Dreams: explore, do not decode Worked with Heidegger Made Heidegger’s philosophy a way of doing therapy",
+      "words": "Medard Boss Medard Boss 1903–1990 Zollikon room Daseinsanalysis Dreams: explore, do not decode Worked with Heidegger Made Heidegger’s philosophy a way of doing therapy",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Medard%20Boss%20v1.svg"
@@ -1110,7 +1110,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Oscar Buros v1.svg",
       "source": "People",
       "title": "Oscar Buros",
-      "words": "Oscar Buros Oscar Buros 1905–1978 Test reviews Experts review published tests Read before choosing a test MMY Test reviews Founded the Mental Measurements Yearbook",
+      "words": "Oscar Buros Oscar Buros 1905–1978 Yearbook ’38 Yearbook ’40 Yearbook ’49 1938 onward Test reviews Experts review published tests Read before choosing a test MMY Test reviews Founded the Mental Measurements Yearbook",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Oscar%20Buros%20v1.svg"
@@ -1134,7 +1134,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Irving Lorge v1.svg",
       "source": "People",
       "title": "Irving Lorge",
-      "words": "Irving Lorge Irving Lorge 1905–1961 Group IQ tests Lorge– Thorndike test cat : kitten ? Verbal Nonverbal Quick to give With Robert L. Thorndike: a group IQ test for schools",
+      "words": "Irving Lorge Irving Lorge 1905–1961 The Teacher’s Word Book of 30,000 Words A B C Book, 1944 Group IQ tests Lorge– Thorndike test cat : kitten ? Verbal Nonverbal Quick to give With Robert L. Thorndike: a group IQ test for schools",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Irving%20Lorge%20v1.svg"
@@ -1194,7 +1194,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nathan Ackerman v1.svg",
       "source": "People",
       "title": "Nathan Ackerman",
-      "words": "Nathan Ackerman 1908–1971 Psychodynamic family therapy Whole family, not only the child Inner feelings and family ties Urged family study in 1938 Brought psychoanalytic ideas into work with whole families",
+      "words": "Nathan Ackerman Nathan Ackerman 1908–1971 The Psychodynamics of Family Life Book, 1958 Psychodynamic family therapy Whole family, not only the child Inner feelings and family ties Urged family study in 1938 Brought psychoanalytic ideas into work with whole families",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nathan%20Ackerman%20v1.svg"
@@ -1206,7 +1206,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Frederick Thorne v1.svg",
       "source": "People",
       "title": "Frederick Thorne",
-      "words": "Frederick Thorne Frederick Thorne 1909–1978 Eclectic Preferred term: psychological case handling Several approaches evidence True eclecticism is rigidly scientific, not a random mix",
+      "words": "Frederick Thorne Frederick Thorne 1909–1978 Journal of Clinical Psychology Founded 1945 Eclectic Preferred term: psychological case handling Several approaches evidence True eclecticism is rigidly scientific, not a random mix",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Frederick%20Thorne%20v1.svg"
@@ -1254,7 +1254,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Donald Super v1.svg",
       "source": "People",
       "title": "Donald Super",
-      "words": "Donald Super Donald Super 1910–1994 Life-span theory Self-concept Rainbow: life roles 1 Growth 0–14 2 Exploration 15–24 3 Establishment 24–44 4 Maintenance 44–64 5 Decline 65+ We choose a career that expresses our self-concept",
+      "words": "Donald Super Donald Super 1910–1994 The Psychology of Careers Book, 1957 Life-span theory Self-concept Rainbow: life roles 1 Growth 0–14 2 Exploration 15–24 3 Establishment 24–44 4 Maintenance 44–64 5 Decline 65+ We choose a career that expresses our self-concept",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Donald%20Super%20v1.svg"
@@ -1266,7 +1266,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Virginia Axline v1.svg",
       "source": "People",
       "title": "Virginia Axline",
-      "words": "Virginia Axline 1911–1988 Child-centred play therapy Child leads, therapist follows Acceptance, with clear limits Wrote Dibs in Search of Self Created it by applying Carl Rogers's ideas to play thinker people",
+      "words": "Virginia Axline Virginia Axline 1911–1988 Dibs in Search of Self Book, 1964 Child-centred play therapy Child leads, therapist follows Acceptance, with clear limits Wrote Dibs in Search of Self Created it by applying Carl Rogers's ideas to play",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Virginia%20Axline%20v1.svg"
@@ -1278,7 +1278,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Eli Ginzberg v1.svg",
       "source": "People",
       "title": "Eli Ginzberg",
-      "words": "Eli Ginzberg Eli Ginzberg 1911–2002 Developmental With Ginsburg, Axelrad, Herma First view: irreversible 1972: lifelong Fantasy to 11 Tentative 11–17 Realistic 17–20s Choice is a process: first a compromise, later optimised",
+      "words": "Eli Ginzberg Eli Ginzberg 1911–2002 Occupational Choice Book, 1951 Developmental With Ginsburg, Axelrad, Herma First view: irreversible 1972: lifelong Fantasy to 11 Tentative 11–17 Realistic 17–20s Choice is a process: first a compromise, later optimised",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Eli%20Ginzberg%20v1.svg"
@@ -1314,7 +1314,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William Perry v1.svg",
       "source": "People",
       "title": "William Perry",
-      "words": "William Perry William Perry 1913–1998 Adult cognition Dualism right or wrong Multiplicity many opinions Relativism it depends Commitment own stand College students move beyond black-and-white thinking",
+      "words": "William Perry William Perry 1913–1998 Intellectual and Ethical Development Book, 1970 Adult cognition Dualism right or wrong Multiplicity many opinions Relativism it depends Commitment own stand College students move beyond black-and-white thinking",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20Perry%20v1.svg"
@@ -1338,7 +1338,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Murray Bowen v1.svg",
       "source": "People",
       "title": "Murray Bowen",
-      "words": "Murray Bowen 1913–1990 Family systems Differentiation: thought apart from emotion Triangulation: third person drawn in Genogram: 3+ generations Family emotional patterns can pass down the generations thinker people",
+      "words": "Murray Bowen Murray Bowen 1913–1990 Family diagram Family systems Differentiation: thought apart from emotion Triangulation: third person drawn in Genogram: 3+ generations Family emotional patterns can pass down the generations",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Murray%20Bowen%20v1.svg"
@@ -1350,7 +1350,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Andrew Salter v1.svg",
       "source": "People",
       "title": "Andrew Salter",
-      "words": "Andrew Salter Andrew Salter 1914–1996 Conditioned reflex therapy Feelings let out Excitation: healthy Inhibition: held in Set the stage for modern assertiveness training",
+      "words": "Andrew Salter Andrew Salter 1914–1996 Conditioned Reflex Therapy Book, 1949 Conditioned reflex therapy Feelings let out Excitation: healthy Inhibition: held in Set the stage for modern assertiveness training",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Andrew%20Salter%20v1.svg"
@@ -1362,7 +1362,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Charles Osgood v1.svg",
       "source": "People",
       "title": "Charles Osgood",
-      "words": "Charles Osgood Charles Osgood 1916–1991 Congruity Like the source, like the advice Semantic differential: good bad Congruity theory (1955) with Percy Tannenbaum",
+      "words": "Charles Osgood Charles Osgood 1916–1991 Word: good bad strong weak active passive Rating sheet Congruity Like the source, like the advice Semantic differential: good bad Congruity theory (1955) with Percy Tannenbaum",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Charles%20Osgood%20v1.svg"
@@ -1374,7 +1374,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Joseph Wolpe v1.svg",
       "source": "People",
       "title": "Joseph Wolpe",
-      "words": "Joseph Wolpe 1915–1997 Behaviour therapy Systematic desensitisation Hierarchy: least feared item first SUDS: client rates distress Reciprocal inhibition: relaxation counters anxiety thinker people",
+      "words": "Joseph Wolpe Joseph Wolpe 1915–1997 Cat and food Behaviour therapy Systematic desensitisation Hierarchy: least feared item first SUDS: client rates distress Reciprocal inhibition: relaxation counters anxiety",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Joseph%20Wolpe%20v1.svg"
@@ -1386,7 +1386,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Harper v1.svg",
       "source": "People",
       "title": "Robert Harper",
-      "words": "Robert Harper Robert Harper 1915–2004 REBT, with Ellis Bibliotherapy: self-help through reading A Guide to Rational Living Ellis & Harper Co-wrote a guide that helps readers use Ellis’s ideas",
+      "words": "Robert Harper Robert Harper 1915–2004 Psychotherapy 36 Systems Book, 1959 REBT, with Ellis Bibliotherapy: self-help through reading A Guide to Rational Living Ellis & Harper Co-wrote a guide that helps readers use Ellis’s ideas",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Harper%20v1.svg"
@@ -1434,7 +1434,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Urie Bronfenbrenner v1.svg",
       "source": "People",
       "title": "Urie Bronfenbrenner",
-      "words": "Urie Bronfenbrenner Urie Bronfenbrenner 1917–2005 Helped create Head Start Ecological systems theory Macrosystem culture, laws Exosystem parent’s job Mesosystem home + school Microsystem Not a stage theory: a child develops in nested settings",
+      "words": "Urie Bronfenbrenner Urie Bronfenbrenner 1917–2005 Nesting dolls Helped create Head Start Ecological systems theory Macrosystem culture, laws Exosystem parent’s job Mesosystem home + school Microsystem Not a stage theory: a child develops in nested settings",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Urie%20Bronfenbrenner%20v1.svg"
@@ -1446,7 +1446,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Gerald Caplan v1.svg",
       "source": "People",
       "title": "Gerald Caplan",
-      "words": "Gerald Caplan Gerald Caplan 1917–2008 Mental health, crisis pioneer Consultation Consultant Consultee Client Prevention Primary: prevent Secondary: shorten Tertiary: limit harm Consultant guides the helper, does not see the client",
+      "words": "Gerald Caplan Gerald Caplan 1917–2008 Principles of Preventive Psychiatry Book, 1964 Mental health, crisis pioneer Consultation Consultant Consultee Client Prevention Primary: prevent Secondary: shorten Tertiary: limit harm Consultant guides the helper, does not see the client",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Gerald%20Caplan%20v1.svg"
@@ -1458,7 +1458,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Jane Loevinger v1.svg",
       "source": "People",
       "title": "Jane Loevinger",
-      "words": "Jane Loevinger Jane Loevinger 1918–2008 Ego stages Integrated 7 stages and 2 transitions Top: like Maslow self-actualised Sentence- completion test The ego matures step by step towards an integrated self",
+      "words": "Jane Loevinger Jane Loevinger 1918–2008 When people are helpless Her test sheet Ego stages Integrated 7 stages and 2 transitions Top: like Maslow self-actualised Sentence- completion test The ego matures step by step towards an integrated self",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Jane%20Loevinger%20v1.svg"
@@ -1470,7 +1470,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Holland v1.svg",
       "source": "People",
       "title": "John Holland",
-      "words": "John Holland 1919–2008 R I A S E C Career theory Six types: RIASEC Congruence: work suits type SDS: three highest types as a code Personality approach: people seek work that fits their type thinker people",
+      "words": "John Holland John Holland 1919–2008 Self-Directed Search R I A S E C Booklet, 1970 Career theory Six types: RIASEC Congruence: work suits type SDS: three highest types as a code Personality approach: people seek work that fits their type",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Holland%20v1.svg"
@@ -1494,7 +1494,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Tiedeman v1.svg",
       "source": "People",
       "title": "David Tiedeman",
-      "words": "David Tiedeman David Tiedeman 1919–2004 Career choice Anticipation: imagine the job Implementation: try it, adjust With Robert O’Hara: a choice is a process, not one event",
+      "words": "David Tiedeman David Tiedeman 1919–2004 Career Development Book, 1963 Career choice Anticipation: imagine the job Implementation: try it, adjust With Robert O’Hara: a choice is a process, not one event",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Tiedeman%20v1.svg"
@@ -1506,7 +1506,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Richard Solomon v1.svg",
       "source": "People",
       "title": "Richard Solomon",
-      "words": "Richard Solomon Richard Solomon 1918–1995 Four-group design Pre X Post Exp. 1 Control 1 Exp. 2 Control 2 Exp. groups get X (the treatment) Four groups show if a pretest itself changes the results",
+      "words": "Richard Solomon Richard Solomon 1918–1995 Extension of Control Group Design Paper, 1949 Four-group design Pre X Post Exp. 1 Control 1 Exp. 2 Control 2 Exp. groups get X (the treatment) Four groups show if a pretest itself changes the results",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Richard%20Solomon%20v1.svg"
@@ -1518,7 +1518,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Daniel Levinson v1.svg",
       "source": "People",
       "title": "Daniel Levinson",
-      "words": "Daniel Levinson Daniel Levinson 1920–1994 Adult seasons 17–22 leaves family 28–33 pursues dream 40–45 midlife crisis women: about 5 years earlier He saw midlife crisis as usual; later research disagrees",
+      "words": "Daniel Levinson Daniel Levinson 1920–1994 The Seasons of a Man’s Life Book, 1978 Adult seasons 17–22 leaves family 28–33 pursues dream 40–45 midlife crisis women: about 5 years earlier He saw midlife crisis as usual; later research disagrees",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Daniel%20Levinson%20v1.svg"
@@ -1530,7 +1530,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Ivan Boszormenyi-Nagy v1.svg",
       "source": "People",
       "title": "Ivan Boszormenyi-Nagy",
-      "words": "Ivan Boszormenyi-Nagy Ivan Boszormenyi-Nagy 1920–2007 Contextual Relational ethics: give-and-take Family ledger Gave Owes Legacy: handed- down duties Intergenerational: fairness across the generations",
+      "words": "Ivan Boszormenyi-Nagy Ivan Boszormenyi-Nagy 1920–2007 Invisible Loyalties Book, 1973 Contextual Relational ethics: give-and-take Family ledger Gave Owes Legacy: handed- down duties Intergenerational: fairness across the generations",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Ivan%20Boszormenyi-Nagy%20v1.svg"
@@ -1554,7 +1554,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Salvador Minuchin v1.svg",
       "source": "People",
       "title": "Salvador Minuchin",
-      "words": "Salvador Minuchin Salvador Minuchin 1921–2017 Structural Boundaries: Clear: ideal, firm, flexible Diffuse: enmeshed Rigid: disengaged Mimesis: copies family’s style Joins the family, then changes its structure",
+      "words": "Salvador Minuchin Salvador Minuchin 1921–2017 Families and Family Therapy Book, 1974 Structural Boundaries: Clear: ideal, firm, flexible Diffuse: enmeshed Rigid: disengaged Mimesis: copies family’s style Joins the family, then changes its structure",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Salvador%20Minuchin%20v1.svg"
@@ -1590,7 +1590,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robin Skynner v1.svg",
       "source": "People",
       "title": "Robin Skynner",
-      "words": "Robin Skynner Robin Skynner 1922–2000 Psychoanalytic family therapy Unrealistic expectations British; not B. F. Skinner Poor childhood role models can distort later relationships",
+      "words": "Robin Skynner Robin Skynner 1922–2000 Families and How to Survive Them Book, 1983 Psychoanalytic family therapy Unrealistic expectations British; not B. F. Skinner Poor childhood role models can distort later relationships",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robin%20Skynner%20v1.svg"
@@ -1686,7 +1686,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Premack v1.svg",
       "source": "People",
       "title": "David Premack",
-      "words": "David Premack David Premack 1925–2015 Premack principle First: LPB less likely Then: HPB more likely “Grandma’s Rule”: a likely act rewards a less likely one",
+      "words": "David Premack David Premack 1925–2015 Sarah’s chips Premack principle First: LPB less likely Then: HPB more likely “Grandma’s Rule”: a likely act rewards a less likely one",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Premack%20v1.svg"
@@ -1698,7 +1698,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Raymond Corsini v1.svg",
       "source": "People",
       "title": "Raymond Corsini",
-      "words": "Raymond Corsini Raymond Corsini 1914–2008 Group work Early 1940s: its “modern era” 1942 ASGPP: Moreno 1943 AGPA: Slavson Author and scholar; edited Current Psychotherapies",
+      "words": "Raymond Corsini Raymond Corsini 1914–2008 Current Psychotherapies Editor, 1973 Group work Early 1940s: its “modern era” 1942 ASGPP: Moreno 1943 AGPA: Slavson Author and scholar; edited Current Psychotherapies",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Raymond%20Corsini%20v1.svg"
@@ -1710,7 +1710,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Richard Nelson Bolles v1.svg",
       "source": "People",
       "title": "Richard Nelson Bolles",
-      "words": "Richard Nelson Bolles Richard Nelson Bolles 1927–2017 Job hunting Build a network of helpers Enjoy the work Job-hunting manual: What Color Is Your Parachute?",
+      "words": "Richard Nelson Bolles Richard Nelson Bolles 1927–2017 What Color Is Your Parachute? Book, 1970 Job hunting Build a network of helpers Enjoy the work Job-hunting manual: What Color Is Your Parachute?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Richard%20Nelson%20Bolles%20v1.svg"
@@ -1722,7 +1722,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Lawrence Kohlberg v1.svg",
       "source": "People",
       "title": "Lawrence Kohlberg",
-      "words": "Lawrence Kohlberg Lawrence Kohlberg 1927–1987 Moral reasoning Postconventional own principles Conventional rules of society Preconventional punish / reward Heinz dilemma: the reasons given show the moral stage",
+      "words": "Lawrence Kohlberg Lawrence Kohlberg 1927–1987 Paducah, 1947 Moral reasoning Postconventional own principles Conventional rules of society Preconventional punish / reward Heinz dilemma: the reasons given show the moral stage",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Lawrence%20Kohlberg%20v1.svg"
@@ -1734,7 +1734,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Krumboltz v1.svg",
       "source": "People",
       "title": "John Krumboltz",
-      "words": "John Krumboltz John Krumboltz 1928–2019 Social learning Builds on Bandura’s work Self-observation: how I see my own ability Genes + Events + Learning Choice Learning guides career choice, so interests can change",
+      "words": "John Krumboltz John Krumboltz 1928–2019 Luck Is No Accident Co-author, 2004 Social learning Builds on Bandura’s work Self-observation: how I see my own ability Genes + Events + Learning Choice Learning guides career choice, so interests can change",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Krumboltz%20v1.svg"
@@ -1746,7 +1746,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Crites v1.svg",
       "source": "People",
       "title": "John Crites",
-      "words": "John Crites John Crites 1928–2007 Career maturity CMI attitudes competencies Ready to make a choice? Career Maturity Inventory: attitudes and competencies",
+      "words": "John Crites John Crites 1928–2007 Career Maturity Inventory Test, 1973 Career maturity CMI attitudes competencies Ready to make a choice? Career Maturity Inventory: attitudes and competencies",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Crites%20v1.svg"
@@ -1782,7 +1782,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Gerard Egan v1.svg",
       "source": "People",
       "title": "Gerard Egan",
-      "words": "Gerard Egan Gerard Egan 1930–2019 Skilled Helper Be genuine: play no role Three stages: Now Goal Act Clients are more open with a counsellor who is genuine",
+      "words": "Gerard Egan Gerard Egan 1930–2019 The Skilled Helper Book, 1975 Skilled Helper Be genuine: play no role Three stages: Now Goal Act Clients are more open with a counsellor who is genuine",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Gerard%20Egan%20v1.svg"
@@ -1794,7 +1794,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nathan Azrin v1.svg",
       "source": "People",
       "title": "Nathan Azrin",
-      "words": "Nathan Azrin Nathan Azrin 1930–2013 Job club Share job leads, practise skills Token economy: Behavioural job search built on support and reinforcement",
+      "words": "Nathan Azrin Nathan Azrin 1930–2013 The Token Economy Book, 1968 Job club Share job leads, practise skills Token economy: Behavioural job search built on support and reinforcement",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nathan%20Azrin%20v1.svg"
@@ -1806,7 +1806,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Williams v1.svg",
       "source": "People",
       "title": "Robert Williams",
-      "words": "Robert Williams Robert Williams 1930–2020 Cultural bias Black Intelligence Test of Cultural Homogeneity (BITCH) Unfamiliar Familiar test content IQ scores can show culture, not only ability",
+      "words": "Robert Williams Robert Williams 1930–2020 Black Intelligence Test A C D B Test, 1972 Cultural bias Black Intelligence Test of Cultural Homogeneity (BITCH) Unfamiliar Familiar test content IQ scores can show culture, not only ability",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Williams%20v1.svg"
@@ -1854,7 +1854,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - George Gazda v1.svg",
       "source": "People",
       "title": "George Gazda",
-      "words": "George Gazda George Gazda 1931–2025 3 types of group Guidance prevents Counselling solves problems Psychotherapy longest; rebuilds Global Scale: rates helper responses from 1.0 to 4.0",
+      "words": "George Gazda George Gazda 1931–2025 Group Counseling Book, 1971 3 types of group Guidance prevents Counselling solves problems Psychotherapy longest; rebuilds Global Scale: rates helper responses from 1.0 to 4.0",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20George%20Gazda%20v1.svg"
@@ -1878,7 +1878,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Rosenthal v1.svg",
       "source": "People",
       "title": "Robert Rosenthal",
-      "words": "Robert Rosenthal Robert Rosenthal 1933–2024 Rosenthal effect expects helps excels Pygmalion study with L. Jacobson Not Hawthorne: that is being seen What we expect changes how we act, and can come true",
+      "words": "Robert Rosenthal Robert Rosenthal 1933–2024 Pygmalion in the Classroom Book, 1968 Rosenthal effect expects helps excels Pygmalion study with L. Jacobson Not Hawthorne: that is being seen What we expect changes how we act, and can come true",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Rosenthal%20v1.svg"
@@ -1902,7 +1902,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Carkhuff v1.svg",
       "source": "People",
       "title": "Robert Carkhuff",
-      "words": "Robert Carkhuff Robert Carkhuff 1934– Empathy scale 5 adds deeply 4 adds feeling 3 matches 2 loses some 1 misses it 3 = minimum level With Truax: a programme to teach accurate empathy",
+      "words": "Robert Carkhuff Robert Carkhuff 1934– Helping and Human Relations Book, 1969 Empathy scale 5 adds deeply 4 adds feeling 3 matches 2 loses some 1 misses it 3 = minimum level With Truax: a programme to teach accurate empathy",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Carkhuff%20v1.svg"
@@ -1962,7 +1962,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Bruce Tuckman v1.svg",
       "source": "People",
       "title": "Bruce Tuckman",
-      "words": "Bruce Tuckman 1938–2016 Group stages Forming, then storming Norming, then performing Adjourning (with Jensen): breaking away Groups often grow in stages, not always in strict order thinker people",
+      "words": "Bruce Tuckman Bruce Tuckman 1938–2016 Developmental Sequence in Small Groups Paper, 1965 Group stages Forming, then storming Norming, then performing Adjourning (with Jensen): breaking away Groups often grow in stages, not always in strict order",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Bruce%20Tuckman%20v1.svg"
@@ -1974,7 +1974,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Allen Ivey v1.svg",
       "source": "People",
       "title": "Allen Ivey",
-      "words": "Allen Ivey 1933– Three types of empathy Subtractive: misses meaning Basic: matches the client Additive: adds awareness Taught attending skills, including verbal tracking thinker people",
+      "words": "Allen Ivey Allen Ivey 1933– Video, 1966 Three types of empathy Subtractive: misses meaning Basic: matches the client Additive: adds awareness Taught attending skills, including verbal tracking",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Allen%20Ivey%20v1.svg"
@@ -1986,7 +1986,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Gerald Corey v1.svg",
       "source": "People",
       "title": "Gerald Corey",
-      "words": "Gerald Corey Gerald Corey 1937– Group leaders Take part in a therapy group and a leaders’ training group Co-leaders: opposite Gestalt adds the feeling work that TA lacks",
+      "words": "Gerald Corey Gerald Corey 1937– Theory and Practice of Counseling and Psychotherapy Book, 1977 Group leaders Take part in a therapy group and a leaders’ training group Co-leaders: opposite Gestalt adds the feeling work that TA lacks",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Gerald%20Corey%20v1.svg"
@@ -1998,7 +1998,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - James Fowler v1.svg",
       "source": "People",
       "title": "James Fowler",
-      "words": "James Fowler James Fowler 1940–2015 Faith stages Six stages from child to adult Faith = making life meaningful A model of how faith develops, not a test of religious truth",
+      "words": "James Fowler James Fowler 1940–2015 Stages of Faith Book, 1981 Faith stages Six stages from child to adult Faith = making life meaningful A model of how faith develops, not a test of religious truth",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20James%20Fowler%20v1.svg"
@@ -2046,7 +2046,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - James Prochaska v1.svg",
       "source": "People",
       "title": "James Prochaska",
-      "words": "James Prochaska James Prochaska 1942–2023 with Carlo DiClemente Stages of change Maintenance prevents relapse Action takes steps Preparation plans how Contemplation ambivalent Precontemplation not ready Transtheoretical model (TTM): match help to readiness",
+      "words": "James Prochaska James Prochaska 1942–2023 Changing for Good Book, 1994 TTM: with C. DiClemente Stages of change Maintenance prevents relapse Action takes steps Preparation plans how Contemplation ambivalent Precontemplation not ready Transtheoretical model (TTM): match help to readiness",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20James%20Prochaska%20v1.svg"
@@ -2082,7 +2082,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Cloe Madanes v1.svg",
       "source": "People",
       "title": "Cloe Madanes",
-      "words": "Cloe Madanes Cloe Madanes 1940– Strategic Incongruous hierarchy: child leads parent child Pretend to have the symptom Symptoms serve a function: a child may be helping a parent",
+      "words": "Cloe Madanes Cloe Madanes 1940– Strategic Family Therapy Book, 1981 Strategic Incongruous hierarchy: child leads parent child Pretend to have the symptom Symptoms serve a function: a child may be helping a parent",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Cloe%20Madanes%20v1.svg"
@@ -2094,7 +2094,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nancy Chodorow v1.svg",
       "source": "People",
       "title": "Nancy Chodorow",
-      "words": "Nancy Chodorow Nancy Chodorow 1944– Feminist analyst Sociologist The “domestic ideal” harms women girls: stay connected boys: move apart When mainly mothers parent, gender roles repeat",
+      "words": "Nancy Chodorow Nancy Chodorow 1944– The Reproduction of Mothering Book, 1978 Feminist analyst Sociologist The “domestic ideal” harms women girls: stay connected boys: move apart When mainly mothers parent, gender roles repeat",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nancy%20Chodorow%20v1.svg"
@@ -2118,7 +2118,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Insoo Kim Berg v1.svg",
       "source": "People",
       "title": "Insoo Kim Berg",
-      "words": "Insoo Kim Berg Insoo Kim Berg 1934–2007 Solution-focused Focus: future, not the past Scaling question 0 10 Solution-focused brief therapy, developed with de Shazer",
+      "words": "Insoo Kim Berg Insoo Kim Berg 1934–2007 Family- Based Services Book, 1994 Solution-focused Focus: future, not the past Scaling question 0 10 Solution-focused brief therapy, developed with de Shazer",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Insoo%20Kim%20Berg%20v1.svg"
@@ -2130,7 +2130,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Steve de Shazer v1.svg",
       "source": "People",
       "title": "Steve de Shazer",
-      "words": "Steve de Shazer Steve de Shazer 1940–2005 Solution-focused Miracle question Skeleton key: fits many problems Imagine it solved overnight: what would you notice first?",
+      "words": "Steve de Shazer Steve de Shazer 1940–2005 Saxophone Solution-focused Miracle question Skeleton key: fits many problems Imagine it solved overnight: what would you notice first?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Steve%20de%20Shazer%20v1.svg"
@@ -2154,7 +2154,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Kegan v1.svg",
       "source": "People",
       "title": "Robert Kegan",
-      "words": "Robert Kegan Robert Kegan 1946– Meaning making Holding environment Incorporative Impulsive Imperial Interpersonal Institutional Interindividual Support in a crisis helps us make meaning, find direction",
+      "words": "Robert Kegan Robert Kegan 1946– The Evolving Self Book, 1982 Meaning making Holding environment Incorporative Impulsive Imperial Interpersonal Institutional Interindividual Support in a crisis helps us make meaning, find direction",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Kegan%20v1.svg"
@@ -2178,7 +2178,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William Miller v1.svg",
       "source": "People",
       "title": "William Miller",
-      "words": "William Miller 1947– Motivational interviewing OARS: open questions, affirm, reflect, summarise Do not confront MI began in addiction work With Rollnick, drew out the client's reasons to change thinker people",
+      "words": "William Miller William Miller 1947– Motivational Interviewing Book, 1991 Motivational interviewing OARS: open questions, affirm, reflect, summarise Do not confront MI began in addiction work With Rollnick, drew out the client's reasons to change",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20Miller%20v1.svg"
@@ -2238,7 +2238,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Samuel Gladding v1.svg",
       "source": "People",
       "title": "Samuel Gladding",
-      "words": "Samuel Gladding Samuel Gladding 1945–2021 Group work Teens learn well in groups Career groups: peers + low cost “Me too!” Lessons from a career group help in the rest of life",
+      "words": "Samuel Gladding Samuel Gladding 1945–2021 Group Work A Counseling Specialty Book, 1991 Group work Teens learn well in groups Career groups: peers + low cost “Me too!” Lessons from a career group help in the rest of life",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Samuel%20Gladding%20v1.svg"
@@ -2262,7 +2262,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William O’Hanlon v1.svg",
       "source": "People",
       "title": "William O’Hanlon",
-      "words": "William O’Hanlon William O’Hanlon 1952– Solution-oriented Focus: the future Uses strengths Not narrative (White, Epston) Possibility therapy: accept the feeling, open new options",
+      "words": "William O’Hanlon William O’Hanlon 1952– In Search of Solutions Co-author, 1989 Solution-oriented Focus: the future Uses strengths Not narrative (White, Epston) Possibility therapy: accept the feeling, open new options",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20O%E2%80%99Hanlon%20v1.svg"
@@ -2274,7 +2274,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Stephen Rollnick v1.svg",
       "source": "People",
       "title": "Stephen Rollnick",
-      "words": "Stephen Rollnick 1952– Motivational interviewing Engage, focus, evoke, plan Partner, not the expert MI is also used in healthcare With William Miller, made talk about change a partnership thinker people",
+      "words": "Stephen Rollnick Stephen Rollnick 1952– Motivational Interviewing Co-author, 1991 Motivational interviewing Engage, focus, evoke, plan Partner, not the expert MI is also used in healthcare With William Miller, made talk about change a partnership",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Stephen%20Rollnick%20v1.svg"
@@ -2286,7 +2286,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Diana Baumrind v1.svg",
       "source": "People",
       "title": "Diana Baumrind",
-      "words": "Diana Baumrind 1927–2018 Parenting styles Authoritarian: strict, less warm Authoritative: warm, limits and reasons Permissive: few demands Parenting styles differ in control, warmth and reasons thinker people",
+      "words": "Diana Baumrind Diana Baumrind 1927–2018 Parenting styles Authoritarian: strict, less warm Authoritative: warm, limits and reasons Permissive: few demands Parenting styles differ in control, warmth and reasons",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Diana%20Baumrind%20v1.svg"
@@ -2298,7 +2298,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Fritz Heider v1.svg",
       "source": "People",
       "title": "Fritz Heider",
-      "words": "Fritz Heider 1896–1988 Attribution theory Dispositional: the person Situational: the setting People look for the causes of behaviour Is the cause in the person or in the situation?",
+      "words": "Fritz Heider Fritz Heider 1896–1988 Film, 1944 Attribution theory Dispositional: the person Situational: the setting People look for the causes of behaviour Is the cause in the person or in the situation?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Fritz%20Heider%20v1.svg"
@@ -2310,7 +2310,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Eleanor Maccoby v1.svg",
       "source": "People",
       "title": "Eleanor Maccoby",
-      "words": "Eleanor Maccoby Eleanor Maccoby 1917–2018 Review with Carol Jacklin Sex differences large overlap Girls: verbal Boys: visual, later maths Boys: more aggressive Averages, not individuals; most gaps may be learned",
+      "words": "Eleanor Maccoby Eleanor Maccoby 1917–2018 Psychology of Sex Differences Book, 1974 Review with Carol Jacklin Sex differences large overlap Girls: verbal Boys: visual, later maths Boys: more aggressive Averages, not individuals; most gaps may be learned",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Eleanor%20Maccoby%20v1.svg"
@@ -2322,7 +2322,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Carol Jacklin v1.svg",
       "source": "People",
       "title": "Carol Jacklin",
-      "words": "Carol Jacklin Carol Jacklin 1939–2011 Review with E. Maccoby Sex differences Maths results boys girls child high school Few differences are biological The maths gap appears late: upbringing may explain it",
+      "words": "Carol Jacklin Carol Jacklin 1939–2011 The Psychology of Sex Differences Book, 1974 Review with E. Maccoby Sex differences Maths results boys girls child high school Few differences are biological The maths gap appears late: upbringing may explain it",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Carol%20Jacklin%20v1.svg"
@@ -2346,7 +2346,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Henry Mann v1.svg",
       "source": "People",
       "title": "Henry Mann",
-      "words": "Henry Mann Henry Mann 1905–2000 Mann–Whitney U U = unmatched (independent) groups Nonparametric: curve not normal Alternative to the t test for two separate groups",
+      "words": "Henry Mann Henry Mann 1905–2000 On a Test of Whether One of Two Random Variables Is Stochastically Larger… Paper, 1947 Mann–Whitney U U = unmatched (independent) groups Nonparametric: curve not normal Alternative to the t test for two separate groups",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Henry%20Mann%20v1.svg"
@@ -2370,7 +2370,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Donald R. Whitney v1.svg",
       "source": "People",
       "title": "Donald R. Whitney",
-      "words": "Donald R. Whitney Donald R. Whitney 1915–2007 Mann–Whitney U 1 2 3 4 5 6 Rank all scores in one list Nonparametric: uses ranks Does one unmatched group tend to rank higher?",
+      "words": "Donald R. Whitney Donald R. Whitney 1915–2007 On a Test of Whether… Mann and Whitney Paper, 1947 Mann–Whitney U 1 2 3 4 5 6 Rank all scores in one list Nonparametric: uses ranks Does one unmatched group tend to rank higher?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Donald%20R.%20Whitney%20v1.svg"
@@ -2418,7 +2418,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Duncan v1.svg",
       "source": "People",
       "title": "David Duncan",
-      "words": "David Duncan David Duncan 1916–2006 Post hoc test Multiple-range test same? different? group means After a significant ANOVA F: which group means differ?",
+      "words": "David Duncan David Duncan 1916–2006 Biometrics Range table p 2 3 4 Paper, 1955 Post hoc test Multiple-range test same? different? group means After a significant ANOVA F: which group means differ?",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Duncan%20v1.svg"
@@ -2454,7 +2454,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Gilbert Wrenn v1.svg",
       "source": "People",
       "title": "Gilbert Wrenn",
-      "words": "Gilbert Wrenn Gilbert Wrenn 1902–2001 Culture and role Capsule: sees only own culture 1962 book: stress development, not only crises Cultural encapsulation: puts own cultural goals on clients",
+      "words": "Gilbert Wrenn Gilbert Wrenn 1902–2001 Counselor in a Changing World Book, 1962 Culture and role Capsule: sees only own culture 1962 book: stress development, not only crises Cultural encapsulation: puts own cultural goals on clients",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Gilbert%20Wrenn%20v1.svg"
@@ -2466,7 +2466,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Thomas Harris v1.svg",
       "source": "People",
       "title": "Thomas Harris",
-      "words": "Thomas Harris Thomas Harris 1910–1995 TA life positions I You winners blames others blames self hopeless I’m OK—You’re OK: his book made Berne’s TA popular",
+      "words": "Thomas Harris Thomas Harris 1910–1995 I’m OK— You’re OK Book, 1969 TA life positions I You winners blames others blames self hopeless I’m OK—You’re OK: his book made Berne’s TA popular",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Thomas%20Harris%20v1.svg"
@@ -2478,7 +2478,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Percy Tannenbaum v1.svg",
       "source": "People",
       "title": "Percy Tannenbaum",
-      "words": "Percy Tannenbaum Percy Tannenbaum 1927–2009 Congruity Like + accept: in balance Dislike + accept: out of balance We accept advice more easily from a counsellor we like",
+      "words": "Percy Tannenbaum Percy Tannenbaum 1927–2009 The Measurement of Meaning Book, 1957 Congruity Like + accept: in balance Dislike + accept: out of balance We accept advice more easily from a counsellor we like",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Percy%20Tannenbaum%20v1.svg"
@@ -2490,7 +2490,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Shirley Ardell Mason (Sybil) v1.svg",
       "source": "People",
       "title": "Shirley Ardell Mason (Sybil)",
-      "words": "Shirley Ardell Mason (Sybil) 1923–1998 “Sybil” case Then: multiple personality disorder (MPD) Today: DID, a dissociative disorder Contested case MPD is now called dissociative identity disorder thinker people",
+      "words": "Shirley Ardell Mason (Sybil) Shirley Ardell Mason (Sybil) 1923–1998 “Sybil” case Then: multiple personality disorder (MPD) Today: DID, a dissociative disorder Contested case MPD is now called dissociative identity disorder",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Shirley%20Ardell%20Mason%20(Sybil)%20v1.svg"
@@ -2502,7 +2502,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Tatiana Tarasoff v1.svg",
       "source": "People",
       "title": "Tatiana Tarasoff",
-      "words": "Tatiana Tarasoff Tatiana Tarasoff Died 1969 legal case, not a theorist Duty to warn therapist police told not warned 1976: court let her parents sue Serious threat to a person: duty to warn and protect",
+      "words": "Tatiana Tarasoff Tatiana Tarasoff Died 1969 Tarasoff v. Regents Ruling, 1976 legal case, not a theorist Duty to warn therapist police told not warned 1976: court let her parents sue Serious threat to a person: duty to warn and protect",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Tatiana%20Tarasoff%20v1.svg"
@@ -2514,7 +2514,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Sidney Axelrad v1.svg",
       "source": "People",
       "title": "Sidney Axelrad",
-      "words": "Sidney Axelrad Sidney Axelrad Developmental Sociologist With Ginzberg, Ginsburg, Herma Early view: takes 6–10 years Matching once Process Career choice is a process, not a single event",
+      "words": "Sidney Axelrad Sidney Axelrad Occupational Choice Co-author, 1951 Developmental Sociologist With Ginzberg, Ginsburg, Herma Early view: takes 6–10 years Matching once Process Career choice is a process, not a single event",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Sidney%20Axelrad%20v1.svg"
@@ -2538,7 +2538,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Bernard Berenson v1.svg",
       "source": "People",
       "title": "Bernard Berenson",
-      "words": "Bernard Berenson Bernard Berenson Helping skills Helper Client Co-author with Robert Carkhuff Skills can be seen and taught Empathy training programme: Truax and Carkhuff",
+      "words": "Bernard Berenson Bernard Berenson Beyond Counseling and Therapy Book, 1967 Helping skills Helper Client Co-author with Robert Carkhuff Skills can be seen and taught Empathy training programme: Truax and Carkhuff",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Bernard%20Berenson%20v1.svg"
@@ -2562,7 +2562,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Ertl v1.svg",
       "source": "People",
       "title": "John Ertl",
-      "words": "John Ertl John Ertl EEG and IQ Flash EEG Claim: faster brain = higher IQ Not widely accepted Claimed a brain-wave machine could replace paper IQ tests",
+      "words": "John Ertl John Ertl NEA EEG analyser EEG and IQ Flash EEG Claim: faster brain = higher IQ Not widely accepted Claimed a brain-wave machine could replace paper IQ tests",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Ertl%20v1.svg"
@@ -2586,7 +2586,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Herma v1.svg",
       "source": "People",
       "title": "John Herma",
-      "words": "John Herma John Herma Developmental Psychologist With Ginzberg, Axelrad and Ginsburg Early view: irreversible Wishes Reality Early view: career choice is always a compromise",
+      "words": "John Herma John Herma Occupational Choice Co-author, 1951 Developmental Psychologist With Ginzberg, Axelrad and Ginsburg Early view: irreversible Wishes Reality Early view: career choice is always a compromise",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Herma%20v1.svg"
@@ -2598,7 +2598,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Roger Lennon v1.svg",
       "source": "People",
       "title": "Roger Lennon",
-      "words": "Roger Lennon Roger Lennon Group IQ tests Otis–Lennon school test Quick to give T 50 T 80 mean +3 SD Otis–Lennon T-score of 80: an exceptionally high result",
+      "words": "Roger Lennon Roger Lennon Otis–Lennon School Ability Test Test, 1979 Group IQ tests Otis–Lennon school test Quick to give T 50 T 80 mean +3 SD Otis–Lennon T-score of 80: an exceptionally high result",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Roger%20Lennon%20v1.svg"
@@ -2610,7 +2610,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Lloyd Lofquist v1.svg",
       "source": "People",
       "title": "Lloyd Lofquist",
-      "words": "Lloyd Lofquist Lloyd Lofquist TWA and PEC person work Person– environment correspondence Two-way fit Theory of Work Adjustment, with René Dawis",
+      "words": "Lloyd Lofquist Lloyd Lofquist Minnesota Importance Questionnaire Work needs TWA and PEC person work Person– environment correspondence Two-way fit Theory of Work Adjustment, with René Dawis",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Lloyd%20Lofquist%20v1.svg"
@@ -2634,7 +2634,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Thomas I. Miller v1.svg",
       "source": "People",
       "title": "Thomas I. Miller",
-      "words": "Thomas I. Miller Thomas I. Miller Meta-analysis Separate studies .85 about .31 therapy antide- pressants With Smith and Glass: no key differences between therapies",
+      "words": "Thomas I. Miller Thomas I. Miller The Benefits of Psychotherapy Book, 1980 Meta-analysis Separate studies .85 about .31 therapy antide- pressants With Smith and Glass: no key differences between therapies",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Thomas%20I.%20Miller%20v1.svg"
@@ -2646,7 +2646,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert O’Hara v1.svg",
       "source": "People",
       "title": "Robert O’Hara",
-      "words": "Robert O’Hara Robert O’Hara Decision theory 1 Anticipate explore narrow down choose 2 Implement reality test adjust With Tiedeman: builds on Erikson’s psychosocial stages",
+      "words": "Robert O’Hara Robert O’Hara Career Development Co-author, 1963 Decision theory 1 Anticipate explore narrow down choose 2 Implement reality test adjust With Tiedeman: builds on Erikson’s psychosocial stages",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20O%E2%80%99Hara%20v1.svg"
@@ -2658,7 +2658,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Olson v1.svg",
       "source": "People",
       "title": "David Olson",
-      "words": "David Olson David Olson with Sprenkle and Russell Circumplex model balanced cohesion adaptability Disengaged to enmeshed Rigid to chaotic Healthy families balance cohesion and adaptability",
+      "words": "David Olson David Olson FACES IV 1 2 3 4 5 Family scale Model with two colleagues Circumplex model balanced cohesion adaptability Disengaged to enmeshed Rigid to chaotic Healthy families balance cohesion and adaptability",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Olson%20v1.svg"
@@ -2670,7 +2670,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - William Proctor v1.svg",
       "source": "People",
       "title": "William Proctor",
-      "words": "William Proctor William Proctor Guidance With Benefield and Wrenn 1925 Guidance book 1931 The Workbook Workbook in Vocations helped make “counselling” popular",
+      "words": "William Proctor William Proctor Workbook in Vocations Book, 1931 Guidance With Benefield and Wrenn 1925 Guidance book 1931 The Workbook Workbook in Vocations helped make “counselling” popular",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20William%20Proctor%20v1.svg"
@@ -2682,7 +2682,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Marion Richardson v1.svg",
       "source": "People",
       "title": "Marion Richardson",
-      "words": "Marion Richardson Marion Richardson Psychometrics KR-20, KR-21 (with Kuder) Right-or-wrong items 1 2 3 4 Same trait? Internal consistency without splitting the test in half",
+      "words": "Marion Richardson Marion Richardson Estimation of Test Reliability r = k k − 1 (1 − Σpq/σ²) Paper, 1937 Psychometrics KR-20, KR-21 (with Kuder) Right-or-wrong items 1 2 3 4 Same trait? Internal consistency without splitting the test in half",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Marion%20Richardson%20v1.svg"
@@ -2706,7 +2706,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Mary Lee Smith v1.svg",
       "source": "People",
       "title": "Mary Lee Smith",
-      "words": "Mary Lee Smith Mary Lee Smith Meta-analysis Psychotherapy outcome studies ES .85 untreated treated With Glass and Miller: psychotherapy has a big effect",
+      "words": "Mary Lee Smith Mary Lee Smith The Benefits of Psychotherapy Book, 1980 Meta-analysis Psychotherapy outcome studies ES .85 untreated treated With Glass and Miller: psychotherapy has a big effect",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Mary%20Lee%20Smith%20v1.svg"
@@ -2730,7 +2730,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Charles Truax v1.svg",
       "source": "People",
       "title": "Charles Truax",
-      "words": "Charles Truax Charles Truax Core conditions Genuine not phony Warm accepts Accurate empathy Rogers’s idea; Truax tested it With Carkhuff: a programme to teach accurate empathy",
+      "words": "Charles Truax Charles Truax Session tapes Core conditions Genuine not phony Warm accepts Accurate empathy Rogers’s idea; Truax tested it With Carkhuff: a programme to teach accurate empathy",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Charles%20Truax%20v1.svg"
@@ -2742,7 +2742,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Cheryl White v1.svg",
       "source": "People",
       "title": "Cheryl White",
-      "words": "Cheryl White Narrative therapy Co-founded the Dulwich Centre Publishing and editing Community work Helped develop and spread narrative practice thinker people",
+      "words": "Cheryl White Cheryl White Introducing Narrative Therapy Co-editor, 1998 Narrative therapy Co-founded the Dulwich Centre Publishing and editing Community work Helped develop and spread narrative practice",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Cheryl%20White%20v1.svg"
@@ -2754,7 +2754,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Little Albert v1.svg",
       "source": "People",
       "title": "Little Albert",
-      "words": "Little Albert Little Albert Case, 1920 Rat + loud noise: fear Generalisation: similar = feared Unethical now: fear not treated Watson and Rayner’s case: a fear can be learned",
+      "words": "Little Albert Little Albert Loud noise Case, 1920 Rat + loud noise: fear Generalisation: similar = feared Unethical now: fear not treated Watson and Rayner’s case: a fear can be learned",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Little%20Albert%20v1.svg"
@@ -2778,7 +2778,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Christiana Morgan v1.svg",
       "source": "People",
       "title": "Christiana Morgan",
-      "words": "Christiana Morgan 1897–1967 Projective test TAT: pictures, not inkblots Client tells a story for each picture Worked with Henry Murray Co-created the TAT and drew some of its pictures Christina thinker people",
+      "words": "Christiana Morgan Christiana Morgan 1897–1967 Projective test TAT: pictures, not inkblots Client tells a story for each picture Worked with Henry Murray Co-created the TAT and drew some of its pictures",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Christiana%20Morgan%20v1.svg"
@@ -2790,7 +2790,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Egon Pearson v1.svg",
       "source": "People",
       "title": "Egon Pearson",
-      "words": "Egon Pearson 1895–1980 α β Statistics Type I = alpha Type II = beta Lower alpha, higher beta (all else equal) Power is 1 minus beta With Neyman, weighed two errors. Son of Karl Pearson thinker people",
+      "words": "Egon Pearson Egon Pearson 1895–1980 α β Statistics Type I = alpha Type II = beta Lower alpha, higher beta (all else equal) Power is 1 minus beta With Neyman, weighed two errors. Son of Karl Pearson",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Egon%20Pearson%20v1.svg"
@@ -2826,7 +2826,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Steven C. Hayes v1.svg",
       "source": "People",
       "title": "Steven C. Hayes",
-      "words": "Steven C. Hayes 1948– Third-wave CBT 1st: conditioning (Skinner, Pavlov) 2nd: thoughts (Ellis, Beck) 3rd: acceptance (ACT, DBT) Created ACT: acceptance and commitment therapy thinker people",
+      "words": "Steven C. Hayes Steven C. Hayes 1948– Get Out of Your Mind & Into Your Life Book, 2005 Third-wave CBT 1st: conditioning (Skinner, Pavlov) 2nd: thoughts (Ellis, Beck) 3rd: acceptance (ACT, DBT) Created ACT: acceptance and commitment therapy",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Steven%20C.%20Hayes%20v1.svg"
@@ -2838,7 +2838,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Kenneth Pike v1.svg",
       "source": "People",
       "title": "Kenneth Pike",
-      "words": "Kenneth Pike 1912–2000 emic etic linguistics culture insider meaning comparative perspective thinker people",
+      "words": "Kenneth Pike Kenneth Pike 1912–2000 Linguistics Emic: inside Etic: comparison Language and culture Emic and etic: two research perspectives.",
       "svg": null,
       "questions": [2],
       "sourceUrl": "Drawings/People%20-%20Kenneth%20Pike%20v1.svg"

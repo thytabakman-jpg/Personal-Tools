@@ -1,28 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Steven C. Hayes</title>
-<desc id="desc">Steven C. Hayes, 1948–. Described three waves of behavioural treatment: conditioning (Skinner, Pavlov), thoughts (Ellis, Beck) and acceptance (ACT, DBT). Created acceptance and commitment therapy (ACT). Portrait: bald head, short white beard, open collar.</desc>
+<desc id="desc">Steven C. Hayes, 1948–. Described three waves of behavioural treatment: conditioning (Skinner, Pavlov), thoughts (Ellis, Beck) and acceptance (ACT, DBT). Created acceptance and commitment therapy (ACT). In place of a portrait: Get Out of Your Mind and Into Your Life, the 2005 book by Hayes with Spencer Smith.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Steven C. Hayes</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1948–</text></g>
-<g id="portrait" transform="translate(17 48)">
-<g id="clothing"><path d="M2 93 Q3 76 14 71 L23 66 H37 L46 71 Q57 76 58 93Z" fill="#34587d" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22.5 50 H37.5 V67 Q30 74 22.5 67Z" fill="#8fb1d2"/>
-<path d="M22.5 63 L30 78 L37.5 63 L43 69.5 L34 82 L30 78 L26 82 L17 69.5Z" fill="#6488ad" stroke="#9cc3e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30 78 V93" fill="none" stroke="#9cc3e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="32" cy="86" r=".9" fill="#dcebfa"/></g>
-<g id="head-and-face" transform="translate(0 3)"><path d="M11.8 27 Q6.5 25 7 32 Q8 38 12.6 38Z M48.2 27 Q53.5 25 53 32 Q52 38 47.4 38Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="head"><path d="M11.7 30 C9 12 17 3.5 30 3.5 C43 3.5 51 12 48.3 30 L46.8 44 Q41 58.5 30 58.5 Q19 58.5 13.2 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M37 5 C46 8 50.5 17 48.3 31 L46.5 45 Q43 53 36 56.5 Q44 44 43 27 Q42 12 37 5Z" fill="#8fb1d2" fill-opacity=".6"/></g>
-<path d="M19 9 Q23 5.5 29 5.8" fill="none" stroke="#edf6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="beard"><path d="M12.6 34 L13.2 44 Q17 60.5 30 61 Q43 60.5 46.8 44 L47.4 34 Q45.5 41 41 42.6 Q36 40 30 41.8 Q24 40 19 42.6 Q14.5 41 12.6 34Z" fill="#dcebfa" stroke="#6b90b6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17 47 L18.5 50 M21 52 L22.5 55 M27 55 V58 M33 55 V58 M39 52 L37.5 55 M43 47 L41.5 50 M23 43.5 L21.5 45.5 M37 43.5 L38.5 45.5" fill="none" stroke="#8fb1d2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="face"><path d="M21 17 Q30 15 39 17 M21 21 Q30 19 39 21" fill="none" stroke="#7397bc" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.5 30.4 Q22 27.4 26 30.8 Q22 32.8 17.5 30.4Z M42.5 30.4 Q38 27.4 34 30.8 Q38 32.8 42.5 30.4Z" fill="#eaf4ff" stroke="#34587d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="22" cy="30.2" r="1.3" fill="#24435f"/><circle cx="38" cy="30.2" r="1.3" fill="#24435f"/>
-<path d="M16 25.8 Q21 22.6 26.5 25 M44 25.8 Q39 22.6 33.5 25" fill="none" stroke="#7397bc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M28.3 31 Q28 35 26.2 37.4 Q25 39.8 27.4 40 Q30 41.4 32.6 40 Q35 39.8 33.8 37.4" fill="none" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.5 46.6 Q30 45.4 36.5 46.6 Q30 51.5 23.5 46.6Z" fill="#f4f9ff" stroke="#5a7fa6" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="13">Get Out of</text><text x="33.5" y="23">Your Mind</text><text x="33.5" y="33">&amp; Into</text><text x="33.5" y="43">Your Life</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g id="road-to-the-sunrise"><path d="M13 62 H54"/><path d="M25 62 Q25 53 33.500 53 Q42 53 42 62"/><path d="M22.500 53.500 L21 52 M44.500 53.500 L46 52"/><path d="M31 62 L23 76 M36 62 L44 76 M33.500 66 V68 M33.500 72 V75"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 2005</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Third-wave CBT</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

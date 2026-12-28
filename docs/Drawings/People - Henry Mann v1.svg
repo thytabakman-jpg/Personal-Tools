@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Henry Mann</title>
-<desc id="desc">Henry Mann, 1905–2000. Mann–Whitney U test, with Donald Whitney: a nonparametric test for two unmatched, independent groups, shown as two separate groups of people. Portrait: neutral outline.</desc>
+<desc id="desc">Henry Mann, 1905–2000. Mann–Whitney U test, with Donald Whitney: a nonparametric test for two unmatched, independent groups, shown as two separate groups of people. In place of a portrait: the 1947 paper by Mann and Whitney, On a Test of Whether One of Two Random Variables Is Stochastically Larger Than the Other.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Henry Mann</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1905–2000</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="journal-paper"><path id="back-page" d="M4 5 H60 V87 H4Z" fill="#8fb1d2" stroke="#9cc3e8" stroke-width=".8"/><path id="front-page" d="M1 2 H57 V84 H1Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".9"/>
+<g id="paper-title" text-anchor="middle" font-size="8" font-weight="600" fill="#1b3049"><text x="29" y="11">On a Test</text><text x="29" y="20">of Whether</text><text x="29" y="29">One of Two</text><text x="29" y="38">Random</text><text x="29" y="47">Variables Is</text><text x="29" y="56" font-weight="500" textLength="49" lengthAdjust="spacingAndGlyphs">Stochastically</text><text x="29" y="65">Larger…</text></g>
+<path id="abstract-lines" d="M7 71 H51 M7 75 H51 M7 79 H37" stroke="#41658b" stroke-width="1.1" stroke-linecap="round"/></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Paper, 1947</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="9.3" fill="#cce5ff" font-weight="700">Mann–Whitney U</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

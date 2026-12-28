@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gilbert Wrenn</title>
-<desc id="desc">Gilbert Wrenn, 1902–2001. Cultural encapsulation: a counsellor inside a capsule sees only one culture shape, while two clients outside have different shapes. His 1962 book, The Counselor in a Changing World, stressed development and not only crises.</desc>
+<desc id="desc">Gilbert Wrenn, 1902–2001. Cultural encapsulation: a counsellor inside a capsule sees only one culture shape, while two clients outside have different shapes. His 1962 book, The Counselor in a Changing World, stressed development and not only crises. In place of a portrait: Wrenn’s 1962 book, The Counselor in a Changing World.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gilbert Wrenn</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1902–2001</text></g>
-<g id="portrait" transform="translate(17 48)"><path id="template-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M1 6 Q1 2 5 2 H59 V80 H5 Q1 80 1 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H5 Q1 86 1 83.5 Q1 80 5 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M5 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M4 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="31.5" y="16" letter-spacing="-.2">Counselor in</text><text x="31.5" y="26">a Changing</text><text x="31.5" y="36">World</text></g>
+<g id="cover-emblem"><g fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#efc36b"><circle cx="32.5" cy="59" r="11.5" fill="#1b3049"/><path d="M21 59 H44 M32.5 47.5 Q22 59 32.5 70.5 Q43 59 32.5 47.5 M23.5 52 Q32.5 56 41.5 52 M23.5 66 Q32.5 62 41.5 66" stroke-width="1"/><path d="M17 66 Q22 76 33 76 M29.5 73 L33 76 L29.5 79 M48 52 Q43 42 32 42 M35.5 39.5 L32 42 L35.5 45"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1962</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Culture and role</text>
 <path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>

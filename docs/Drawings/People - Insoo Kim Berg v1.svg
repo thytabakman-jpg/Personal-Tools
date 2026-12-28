@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Insoo Kim Berg</title>
-<desc id="desc">Insoo Kim Berg, 1934–2007. Solution-focused brief therapy, developed with Steve de Shazer. A road leads to a rising sun: the focus is the future, not the past. A scaling question from 0 to 10 looks for one small step up. Portrait: short dark hair and a warm smile.</desc>
+<desc id="desc">Insoo Kim Berg, 1934–2007. Solution-focused brief therapy, developed with Steve de Shazer. A road leads to a rising sun: the focus is the future, not the past. A scaling question from 0 to 10 looks for one small step up. In place of a portrait: Berg’s 1994 book, Family-Based Services: A Solution-Focused Approach.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Insoo Kim Berg</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1934–2007</text></g>
-<g id="portrait" transform="translate(17 48)">
-<g id="hair-back"><path d="M11 14 Q3 26 8 42 Q11 47 17 45 V14Z M49 14 Q57 26 52 42 Q49 47 43 45 V14Z" fill="#24435f" stroke="#6b90b6" stroke-width=".7"/></g>
-<g id="shoulders-and-clothes"><path d="M2 93 Q3 74 16 67 L23 62 H37 L44 67 Q57 74 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9"/><path d="M23 52 H37 V65 L30 74 L23 65Z" fill="#8fb1d2"/><path d="M22 61 L30 74 L22 80 L15.5 68Z M38 61 L30 74 L38 80 L44.5 68Z" fill="#dcebfa" stroke="#6b90b6" stroke-width=".7" stroke-linejoin="round"/><path d="M30 74 V93" stroke="#9cc3e8" stroke-width=".9"/></g>
-<g id="head"><path d="M12 28 Q7 26 7.5 32 Q8.5 39 13 39Z M48 28 Q53 26 52.5 32 Q51.5 39 47 39Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/><path d="M12 28 C11 11 19 4 30 4 C41 4 49 11 48 28 L46.5 44 Q41 58 30 58 Q19 58 13.5 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/><path d="M41 10 Q47 18 46.5 30 L45 43 Q40 55 33 57.5 Q44 57 46.5 44 L48 28 Q48 15 41 10Z" fill="#8fb1d2" fill-opacity=".65"/></g>
-<g id="hair"><path d="M12 37 Q6 20 13 9 Q21 0 32 1 Q44 2 48 12 Q53 23 48 37 Q47 25 43 19 Q34 19 26 12 Q22 19 16 22 Q13.500 28 12 37Z" fill="#2d4d6d" stroke="#6b90b6" stroke-width=".7" stroke-linejoin="round"/><path d="M27 10 Q35 6 43 11 M23 8 Q17 11 14 18" fill="none" stroke="#6b90b6" stroke-width=".7"/></g>
-<g id="face"><path d="M18.5 31.5 Q22 28.5 25.5 31.5 Q22 33.5 18.5 31.5Z M41.5 31.5 Q38 28.5 34.5 31.5 Q38 33.5 41.5 31.5Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/><circle cx="22" cy="31.2" r="1.2" fill="#24435f"/><circle cx="38" cy="31.2" r="1.2" fill="#24435f"/><path d="M30.5 32 Q30 37 27.5 40 Q28.5 42 32.5 41.5" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round"/><path d="M17 25.5 Q21 23 26 25 M43 25.5 Q39 23 34 25" fill="none" stroke="#34587d" stroke-width="1.6" stroke-linecap="round"/><path d="M22.500 46.500 Q30 49 37.500 46.500 Q35.500 53 30 53 Q24.500 53 22.500 46.500Z" fill="#f2f8ff" stroke="#5a7fa6" stroke-width=".9"/><path d="M20.500 42 Q18 45 19 48 M39.500 42 Q42 45 41 48" fill="none" stroke="#7397bc" stroke-width=".8" stroke-linecap="round"/></g></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H59 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M6.5 2 V80" stroke="#1b3049" stroke-width="1.1"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="14">Family-</text><text x="32.5" y="24">Based</text><text x="32.5" y="34">Services</text></g>
+<g id="cover-emblem" stroke-linecap="round" stroke-linejoin="round"><path d="M14 57 L33 42 L52 57" fill="none" stroke="#8fe0bd" stroke-width="2"/><path d="M18 56 V74 H48 V56" fill="none" stroke="#8fe0bd" stroke-width="1.6"/><g fill="#dcebfa"><circle cx="26" cy="60" r="2.700"/><path d="M21.500 71 Q21.500 64 26 64 Q30.500 64 30.500 71Z"/><circle cx="40" cy="60" r="2.700"/><path d="M35.500 71 Q35.500 64 40 64 Q44.500 64 44.500 71Z"/><circle cx="33" cy="65" r="2"/><path d="M30 72 Q30 68 33 68 Q36 68 36 72Z"/></g></g></g>
+<text id="object-caption" x="31" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1994</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="9" fill="#cce5ff" font-weight="700">Solution-focused</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">William Perry</title>
-<desc id="desc">William Perry, 1913–1998. Four picture rows show how the thinking of college students develops: dualism (right or wrong), multiplicity (many opinions), relativism (it depends) and commitment (own stand). Outline portrait.</desc>
+<desc id="desc">William Perry, 1913–1998. Four picture rows show how the thinking of college students develops: dualism (right or wrong), multiplicity (many opinions), relativism (it depends) and commitment (own stand). In place of a portrait: Perry’s 1970 book, Forms of Intellectual and Ethical Development in the College Years, with a simple college gate on the cover for Harvard, where he worked.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William Perry</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1913–1998</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#41658b" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="15" textLength="44" lengthAdjust="spacingAndGlyphs">Intellectual</text><text x="32.5" y="25">and Ethical</text><text x="32.5" y="35" textLength="45" lengthAdjust="spacingAndGlyphs">Development</text></g>
+<g id="cover-emblem"><path d="M20 74 V57 Q32.5 46 45 57 V74" fill="#1b3049" stroke="#b5cfe8" stroke-width="1.1"/><path d="M24.2 74 V56 M28.4 74 V54 M32.5 74 V53 M36.6 74 V54 M40.8 74 V56 M20 64 H45" stroke="#b5cfe8" stroke-width=".9"/><g fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".7"><path d="M12.5 54 H20.5 V74 H12.5Z M44.5 54 H52.5 V74 H44.5Z"/><path d="M11 51.5 H22 V54 H11Z M43 51.5 H54 V54 H43Z"/><circle cx="16.5" cy="49.3" r="2.2"/><circle cx="48.5" cy="49.3" r="2.2"/></g><path d="M12.5 60.5 H20.5 M12.5 67 H20.5 M44.5 60.5 H52.5 M44.5 67 H52.5" stroke="#34587d" stroke-width=".7"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1970</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Adult cognition</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
