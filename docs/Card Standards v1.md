@@ -66,7 +66,7 @@ For **each individual family**, run applicable native [Pedagogy](../Tools/pedago
 
 ## Completion tracking and destination
 
-Use the [17-item Job 1 production checklist](../CLAUDE%20Job%201.md#phase-1-produce-and-verify-the-three-card-families) as the single task-status authority: 7 Theory & Concepts, 5 People and 5 Feedback boxes. Cross-family Pedagogy and GitHub alignment are separate phase gates. Do not create a competing checklist in this standards document. Mark a box only after its stated evidence and acceptance criteria are met; per-card coverage remains in canonical records and supporting evidence.
+Record each task's concrete source-file output and verification in the [Job 1 Evidence register](Job%201%20Evidence%20v1.md). Use the [17-item Job 1 production checklist](../CLAUDE%20Job%201.md#phase-1-produce-and-verify-the-three-card-families) as the single task-status authority: 7 Theory & Concepts, 5 People and 5 Feedback boxes. Cross-family Pedagogy and GitHub alignment are separate phase gates. Do not create a competing checklist in this standards document. Mark a box only after its stated evidence and acceptance criteria are met; per-card coverage remains in canonical records and supporting evidence.
 
 The only card-family rows are **Theory & Concepts, People and Feedback**. Individual Pedagogy is a required verification step within each family; cross-family Pedagogy is a separate system-wide improvement gate; GitHub alignment is the final integration gate. Track those gates separately from card counts.
 
