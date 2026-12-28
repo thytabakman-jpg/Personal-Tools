@@ -28,6 +28,7 @@ Four Triangle-related library tabs were reported in the earlier inspection; inve
 
 ## Relevant links
 
+- **Anatomical SVG work (5J):** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) describes component-level source editing and visual review. Claude may not have access; use the equivalent practices in [Library instructions](docs/AGENTS.md). Group bones and landmarks only when supported by source evidence; this is not an automatic anatomy-separation tool.
 - **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](docs/Library%20App%20v1.js), [catalogue](docs/Library%20Catalogue%20v1.js), [drawings](docs/Drawings/) and [Library instructions](docs/AGENTS.md).
 - **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Job 2 shared infrastructure](CLAUDE%20Job%202.md) and [Job 4 transitions](CLAUDE%20Job%204.md).
 - **Dinosaur inventory and checks:** [drawings](docs/Drawings/) and [Library validator](docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.

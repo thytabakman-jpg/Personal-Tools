@@ -12,6 +12,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 ## Map
 
+- [SVG Repair](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) is a private ChatGPT plugin for inspecting, grouping and repairing individually editable SVG components. It may not be available to Claude. Its approach is also described here: inspect source and live slots, preserve transforms and references, use meaningful groups where supported, and compare rendered before/after output. It is not an automatic component extractor.
 - `docs/README.md`: library overview, source rules, naming guidance and local checks. For Q3 All Answers, the current source is `docs/Drawings/all-answers-q3-find-common-therapeutic-ground.svg`; the old `index.html` panel identifiers are not current.
 - `docs/index.html`: page structure and script references.
 - `docs/Library Styles v1.css`: site styling.

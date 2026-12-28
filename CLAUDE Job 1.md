@@ -10,6 +10,7 @@ This is an authorised workstream definition, not automatic permission to execute
 
 ## Relevant links
 
+- **Component-level SVG repair:** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) supports inspecting and grouping editable visual components for People, Feedback, Theory & Concepts and combined compositions. Claude may not have access to this plugin; use the equivalent source-editing and rendered-review practices in [Library instructions](docs/AGENTS.md). Preserve linked source slots and each layout's meaning.
 - **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [library instructions](docs/AGENTS.md) and [card-making guide](.claude/skills/make-cards/Guide.md).
 - **People:** [People catalogue](docs/People%20Catalogue%20v1.js), [drawings and individual cards](docs/Drawings/) and [thinker template](docs/Drawings/People%20-%20Thinker%20Template%20v1.svg).
 - **Feedback:** [Feedback cards](docs/Feedback/), [authored catalogue](docs/Feedback%20Catalogue%20v1.js), [blank catalogue](docs/Blank%20Feedback%20Catalogue%20v1.js) and [stop-sign template](docs/Feedback%20Templates/Stop%20Sign%20Template%20v1.svg).
