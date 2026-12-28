@@ -10,7 +10,7 @@ grep -n '^#' "CLAUDE Extended Context.md"
 
 To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_EDITING' "CLAUDE Extended Context.md"`.
 
-**Upkeep:** Keep this shared context as a reference map. Job-specific details belong in the five Job files and their linked extended contexts. Do not read them automatically.
+**Upkeep:** Keep this shared context as a reference map. Job-specific details belong in the six Job files and their linked extended contexts. Do not read them automatically.
 ---
 
 # Claude Code repository guide
@@ -289,3 +289,8 @@ This public repository develops a local desktop PDF editor with document-managem
 ### [AI-Conversation-Exporter](https://github.com/thytabakman-jpg/AI-Conversation-Exporter)
 
 This public repository maintains a local-first browser extension for exporting and transferring AI conversations. It may help preserve discussion context or handoffs when you explicitly request that workflow, but CLAUDE.md itself provides the shared project orientation for new chats. It is not required for either SVG job and must not be run automatically.
+
+
+## Six-job deployment ownership (2026-12-28)
+
+[Job 6: Release and deployment](CLAUDE%20Job%206.md) is the sole deployment and live-verification workstream for implementation handoffs from [Job 2](CLAUDE%20Job%202.md), [Job 4](CLAUDE%20Job%204.md) and [Job 5](CLAUDE%20Job%205.md). Upstream jobs close on verified implementation and authoritative source integration, not publication. Job 6 may deploy qualified subsets early with applicable publication approval, without waiting for all upstream jobs. For the Study Guide, verify current authoritative source branch before any main merge or site release; do not equate Git integration with publication.
