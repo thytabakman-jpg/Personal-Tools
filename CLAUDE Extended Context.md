@@ -86,6 +86,8 @@ This section connects the educational visual systems to their source documentati
 
 **Job 2 authoritative execution:** [20-task checklist](CLAUDE%20Job%202.md#assignment-and-checklist) · [evidence and owner-decision register](docs/Job%202%20Evidence%20v1.md) · [technical context and standards](CLAUDE%20Job%202%20Extended%20Context.md#current-task-routing-and-evidence). Current stages are 2A Combined People, 2B All Answers, 2C Standards, 2D Pedagogy/visual QA and 2E alignment/handoff. Earlier 2A.x references are legacy labels, not active task IDs.
 
+**Job 3 authoritative execution:** [3-task integration checklist](CLAUDE%20Job%203.md#active-checklist) · [revision-bound evidence](docs/Job%203%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%203%20Extended%20Context.md). Tasks: 3A variation-aware selection, 3B adaptive Companion width, 3C accepted-card updates. Job 2 owns composition approval; Job 5 owns shared interactive runtime.
+
 **Current ownership:** [Job 1](CLAUDE%20Job%201.md) creates canonical educational cards; [Job 2](CLAUDE%20Job%202.md) composes teaching layouts; [Job 3](CLAUDE%20Job%203.md) integrates accepted visuals and adaptive layout into the Study Guide; [Job 4](CLAUDE%20Job%204.md) improves production Triangle transitions; [Job 5](CLAUDE%20Job%205.md) develops interactive library objects and inspection; [Job 6](CLAUDE%20Job%206.md) develops dinosaur anatomy visuals. [Shared release](CLAUDE%20Release.md) coordinates publication and verification.
 
 | Job | Workstream | Detailed context |
