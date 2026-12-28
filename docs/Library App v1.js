@@ -24,7 +24,7 @@ const TABS=[
   {id:'triangle-etymology',label:'Triangle Etymology'},
   {id:'triangle-people',label:'Triangle People'}
 ];
-let active='q1';
+let active='combined-people';
 const SOURCE_ID_RENAMES= {
   "001_ref-first-six-questions-feedback-v1-q1-feedback-a.svg": "crisis-intervention-feedback-q1.svg",
   "002_ref-first-six-questions-feedback-v1-q1-feedback-b.svg": "role-conversion-feedback-q1.svg",
