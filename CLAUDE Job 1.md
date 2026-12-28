@@ -16,7 +16,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 |---|---|---|
 | 1A People | Verify existing canonical person cards; repair only confirmed defects | All 40 priority identities have matching individual SVG files on main (including shortened/alternate filenames). All 40 priority People SVGs passed an individual source-structure audit for portrait, three concepts and defining contribution; semantic, rendering and approval QA remain. Historical 39-empty-shell queue is stale. |
 | 1B Feedback | Complete and validate answer/concept cards | All 120 priority families have catalogue records and matching SVG filenames (524/524); artwork/answer/rendering QA and approval remain |
-| 1C Theory & Concepts | Complete and improve concept art | All 1,100 questions have a card in the library (2026-12-28); the 285 newest need a Job 2 release for the Study Guide |
+| 1C Theory & Concepts | Complete and improve concept art | All 1,100 questions have a card in the library (2026-12-28); the 285 newest require a Study Guide release through Job 6 after Job 2 integration |
 | 1D Coverage mapping | Map People, Feedback and Theory & Concepts for all 1,100 original questions | Done 2026-12-28: `docs/Question Card Map v1.json` |
 | 1E Expansion | Finish remaining missing or weak cards in manageable batches | Future work after priority 120 and mapping |
 
@@ -39,7 +39,7 @@ The extended-context People Group 2 list is historical and no longer a reliable 
 
 **Not yet verified:** browser/SVG rendering, text clipping and layout, portrait likeness, historical and counselling accuracy, educational completeness, catalogue display, and owner approval. These are remaining QA tasks, not evidence of missing artwork. Record concrete defects before assigning fixes. Do not regenerate the 39 historical Group 2 cards.
 
-**Remaining Job 1:** 1A People QA/approval only; 1B Feedback priority-120 artwork QA and approvals; 1C Theory & Concepts educational/rendering QA (1,100 library cards exist; release of 285 newer cards is Job 2); 1D coverage mapping complete; 1E expand only where verified gaps exist. Historical queue descriptions remain for provenance, not current completion counts.
+**Remaining Job 1:** 1A People QA/approval only; 1B Feedback priority-120 artwork QA and approvals; 1C Theory & Concepts educational/rendering QA (1,100 library cards exist; integration of 285 newer cards is Job 2; publication is Job 6); 1D coverage mapping complete; 1E expand only where verified gaps exist. Historical queue descriptions remain for provenance, not current completion counts.
 
 ## Feedback inventory reconciliation (2026-12-28)
 
