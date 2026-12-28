@@ -93,6 +93,8 @@ This section connects the educational visual systems to their source documentati
 
 **Job 4 execution:** [29-task Triangle checklist](CLAUDE%20Job%204.md#start-here) · [transition/element/performance evidence](docs/Job%204%20Evidence%20v1.md) · [extended choreography](CLAUDE%20Job%204%20Extended%20Context.md). Historical sampled transitions and transferred tasks require current verification; original 4F remains performance. Release publication is separate.
 
+**Job 5 execution:** [nine-task Library/inspector checklist](CLAUDE%20Job%205.md#active-checklist) · [source-linked evidence](docs/Job%205%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%205%20Extended%20Context.md). Job 4 owns production Triangle choreography; Job 5 owns Library adapter/previews/inspector; shared release owns publication.
+
 **Current ownership:** [Job 1](CLAUDE%20Job%201.md) creates canonical educational cards; [Job 2](CLAUDE%20Job%202.md) composes teaching layouts; [Job 3](CLAUDE%20Job%203.md) integrates accepted visuals and adaptive layout into the Study Guide; [Job 4](CLAUDE%20Job%204.md) improves production Triangle transitions; [Job 5](CLAUDE%20Job%205.md) develops interactive library objects and inspection; [Job 6](CLAUDE%20Job%206.md) develops dinosaur anatomy visuals. [Shared release](CLAUDE%20Release.md) coordinates publication and verification.
 
 | Job | Workstream | Detailed context |
