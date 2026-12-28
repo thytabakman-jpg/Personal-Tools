@@ -22,7 +22,7 @@ https://thytabakman-jpg.github.io/Personal-Tools/
 
 ## Legacy standalone All Answers components (not live references)
 
-These are **copied internal SVG groups**, not live source slots. Copying a `<g>` creates an independent snapshot: later changes to the original do not propagate. The live-slot mechanism below is the preferred technical candidate for future reusable compositions; its cross-application limitations remain open in Job 2.
+These are **copied internal SVG groups**, not live source slots. Copying a `<g>` creates an independent snapshot: later changes to the original do not propagate. Live source slots are available for reusable compositions. Job 2 records the completed cross-application live-link checks for its tested scope; exported snapshots remain independent, and the six standalone All Answers compositions have not been converted.
 
 Each of the six All Answers SVGs contains stable, non-transforming `<g>` wrappers around its major visual components. Search the relevant SVG file for a component ID such as `aa-q4-sem-example` to find the exact source block. The wrapper keeps the original elements in their existing order and coordinate system, so these IDs organize the source without changing the artwork.
 
