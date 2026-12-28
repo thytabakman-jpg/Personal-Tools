@@ -2,9 +2,11 @@
 
 Short orientation, loaded in every session. Full background: [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). On a new session, read this guide and ask exactly: **"Do you want me to start Job 1?"** Once the owner agrees, that approval starts the documented Job 1 → Job 2 → Job 3 → Job 4 → Job 5 → Job 6 sequence. Continue automatically between jobs; do not request fresh approval for routine next steps. For an explicit different assignment, follow that assignment instead.
 
-## Messages to the owner
+## Communication: chat versus job files
 
-Applies to all work. Keep owner messages limited to the initial start question, a final summary of unresolved decisions after the full six-job pass and retry, and a concise completion or blocker handoff. Do not send routine progress updates. Use a bounded check of the directly relevant files, linked instructions and obvious references; avoid exhaustive searches. Make reasonable reversible decisions independently. If a decision cannot responsibly be made, record the precise question and missing information in that job's file, defer only dependent work, and continue without asking the owner. Never idle an entire job because one subtask is blocked.
+**Claude chat (owner-facing):** At the beginning of a new unattended sequence, ask only: **"Do you want me to start Job 1?"** After approval, do not send questions, progress reports, blocker requests or intermediate approval requests. Work through Jobs 1–6 and the final retry pass. At the end, send one concise completion summary with job percentages and links to the job files; do not turn unresolved questions into chat questions. Follow mandatory platform permission requirements where applicable; otherwise defer an action that cannot be authorised unattended.
+
+**Job documentation (persistent working record):** At the end of each job, update that job's main file and relevant extended context with its task inventory, verified completion percentage, finished and unfinished tasks, exact blockers, unresolved questions and the specific evidence or decisions needed. Keep unfinished work in the active queue. These questions are for a future session to resolve, **not messages to send in chat**. Revisit blockers after Job 6 using newly acquired context and update the records again.
 
 ## What this repository is
 
