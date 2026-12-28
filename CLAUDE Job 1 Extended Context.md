@@ -183,6 +183,9 @@ For an assigned question, start with its **original Purple Book number** (not po
 
 ## Owner-led composition design sequence
 
+**Question 1 Combined People, owner feedback:** The owner prefers V1 Original Tidied to the former Question 1 Professional Boundaries composition, and finds an appealing idea in V2 Idea at the Centre. Remove the supervisor-to-independent-counsellor referral panel from V1 and V2. Replace the former composition with a new V1/V2 combination as the provisional front runner, retaining V1 and V2 for comparison until the owner chooses. The owner has not yet specified every appealing detail in V2 or approved the combination; record future feedback before removing further options.
+
+
 Begin with Combined People for the first six questions: Q1 1046, Q2 169, Q3 361, Q4 679, Q5 1051 and Q6 1095. Compare the available layouts by question and refine them with the owner until there is one preferred composition for each question. Existing picks and candidate versions are options, not proof of approval. Record the chosen version and source revision, what the owner likes and dislikes, desired changes, visual and educational reasons, and unresolved questions. Preserve useful ideas from other options. Make the alternatives legible enough to judge before requesting a choice.
 
 Use those decisions to develop practical composition guidance: reusable elements and source links, layout, borders and colour, component grouping, chronology and supported relationships, readability, question-specific differences, and examples of what to avoid. Apply and refine the guidance across the first 120 questions and then the remaining 1,100-question bank; don't assume a single fixed layout fits every question. Preserve review and approval at appropriate stages and do not mark unmade or unreviewed compositions complete.
