@@ -1,5 +1,30 @@
 # Current operational terminology guidance
 
+## Repository root navigation
+
+This repository contains two related areas: the **My Drawing Library** website and artwork under [`docs/`](docs/), and the **Personal Tools** Python system under [`Core/`](Core/) and [`Tools/`](Tools/). Use the links below to enter the correct area without guessing from filenames.
+
+| Start here | Purpose |
+|---|---|
+| [`CLAUDE.md`](CLAUDE.md) | AI-agent entry point, active job routing, permissions and release links. |
+| [`CLAUDE Release.md`](CLAUDE%20Release.md) | Drawing Library integration, publication and verification procedure. |
+| [`CLAUDE Job 1.md`](CLAUDE%20Job%201.md) through [`CLAUDE Job 6.md`](CLAUDE%20Job%206.md) | Six separately scoped Drawing Library assignments; matching Extended Context files supply supporting details. |
+| [`docs/README.md`](docs/README.md) | Drawing Library developer orientation and canonical-versus-mirror rules. |
+| [`docs/Drawing Library Knowledge Web v1.md`](docs/Drawing%20Library%20Knowledge%20Web%20v1.md) | Drawing Library task, authority and dependency navigation. |
+| [`docs/AGENTS.md`](docs/AGENTS.md) | Recovery when an agent enters at the wrong folder or mirror. |
+| [`Documentation/README.md`](Documentation/README.md) | Personal Tools system documentation and specifications. |
+| [`Documentation/Knowledge Web.md`](Documentation/Knowledge%20Web.md) | Personal Tools knowledge navigation, distinct from the Drawing Library Knowledge Web. |
+| [`README GitHub Integration.md`](README%20GitHub%20Integration.md) | GitHub-first portable runtime and Library refresh contract. |
+| [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
+| [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
+
+**Root file placement:** The root-level batch scripts (`Batch Execution v1.py`, `Batch Execution v1.1.py`, `Private Batch v1.py`) and `Public Batch v1.json` are operational entry points or supporting inputs. Do not relocate them merely for visual tidiness: inspect their callers, workflow paths and documentation references first. The root-level [Study Guide Card Colour System v1.1](Study%20Guide%20Card%20Colour%20System%20v1.1.md) is a working design proposal, not an approved global recolouring rule. The `CLAUDE Job * Extended Context.md` files are companions to the numbered job plans, not separate jobs.
+
+**Change rule:** Preserve existing links and working commands. Before moving a file, search its references, update consumers, verify the new path and published behavior, then remove the old path only when safe.
+
+---
+
+
 ## Cost-first execution default
 
 Prefer the least expensive adequate result. Use existing evidence first. For scoped, independent read-only jobs use the local ICC entry point below before considering external reasoning. Stop when the requested outcome is adequate, the next step needs interpretation beyond the local tools, or execution reaches a limit. Never automatically retry, raise the budget, route to a model or use paid compute. When GitHub Actions execution is authorized, prefer a verified self-hosted runner on the user's computer; do not launch a runner without checking the actual workflow selector, triggers and authorization. Return a compact limitation and request explicit task-specific authorization before additional ChatGPT reasoning or paid work. Keep safety, evidence, privacy and accuracy constraints intact. Leave unsupported conclusions open.
