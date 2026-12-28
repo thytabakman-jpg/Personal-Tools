@@ -27,6 +27,10 @@ Use GitHub Actions for assigned work with the verified self-hosted runner on the
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
+## Job 2 release handoff contract
+
+[Job 2](CLAUDE%20Job%202.md) owns the educational compositions and [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md) records their review, source revisions and handoff. Accept a composition release candidate only with exact canonical IDs/paths, original question/variation identity, source-slot dependencies, owner approval state, mirror parity, rendered Library verification and rollback. An approved first-six subset may qualify for early release without claiming that later 120/1,100 expansion batches are complete. Native Study Guide selection, width and integration remain Job 3. GitHub source, published Library assets and Study Guide deployment are separately verified states. No GitHub-hosted runner minutes without explicit task-specific permission.
+
 ## Job 1 release handoff contract
 
 [Job 1](CLAUDE%20Job%201.md#completion-and-handoff) owns **individual card production and verified implementation status**; its [evidence register](docs/Job%201%20Evidence%20v1.md#completion-register) owns its task/stage statuses. The release process does not change or infer those checkboxes. For a Job 1 release candidate, accept only the exact integrated source SHA, changed canonical SVG paths, catalogue/question-map changes, synchronized mirror status, check results, render evidence, known exclusions, destination and rollback plan. A subset may be independently qualified for early release without declaring Job 1 DONE.
