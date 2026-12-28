@@ -159,6 +159,10 @@ For current job scope and remaining deliverables, each `CLAUDE Job N.md` owns it
 
 This section provides navigation only; retain the detailed technical and educational contracts in their owning documents.
 
+## Continuous documentation maintenance
+
+Keep documentation accurate **as part of the work**, not only at the end of a job. Whenever you discover, diagnose or resolve a problem, or change a source path, workflow, ownership boundary, dependency, test, deployment method or accepted standard, update the relevant authoritative instructions, job checklist, extended context, evidence register and affected cross-links in the same task. Preserve useful existing details and links; correct outdated or contradictory guidance rather than adding a competing set of instructions. Record the actual fix, source revision and verification evidence, and remove obsolete directions only after confirming they are no longer used. A repaired issue is not fully closed until the instructions that would cause it to recur are repaired too. Do not delay independent work for documentation-only blockers; record them and continue under the documented recovery rules.
+
 ## Owner-approved execution decisions (2026-12-28)
 
 These five decisions govern current assigned work across Jobs 1–6, Drawing Library maintenance and release qualification. Apply them together with the owner's current explicit request, binding platform permissions, and the relevant repository's source authority. This is the shared policy; linked documents retain their technical details, design contracts and acceptance criteria.
