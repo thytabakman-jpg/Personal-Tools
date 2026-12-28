@@ -15,7 +15,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | Subjob | Deliverable | Current status |
 |---|---|---|
 | 1A People | Verify existing canonical person cards; repair only confirmed defects | All 40 priority identities have matching individual SVG files on main (including shortened/alternate filenames). All 40 priority People SVGs passed an individual source-structure audit for portrait, three concepts and defining contribution; semantic, rendering and approval QA remain. Historical 39-empty-shell queue is stale. |
-| 1B Feedback | Complete and validate answer/concept cards | 120-family queue exists; not all approved |
+| 1B Feedback | Complete and validate answer/concept cards | All 120 priority families have catalogue records and matching SVG filenames (524/524); artwork/answer/rendering QA and approval remain |
 | 1C Theory & Concepts | Complete and improve concept art | All 1,100 questions have a card in the library (2026-12-28); the 285 newest need a Job 2 release for the Study Guide |
 | 1D Coverage mapping | Map People, Feedback and Theory & Concepts for all 1,100 original questions | Done 2026-12-28: `docs/Question Card Map v1.json` |
 | 1E Expansion | Finish remaining missing or weak cards in manageable batches | Future work after priority 120 and mapping |
@@ -40,3 +40,11 @@ The extended-context People Group 2 list is historical and no longer a reliable 
 **Not yet verified:** browser/SVG rendering, text clipping and layout, portrait likeness, historical and counselling accuracy, educational completeness, catalogue display, and owner approval. These are remaining QA tasks, not evidence of missing artwork. Record concrete defects before assigning fixes. Do not regenerate the 39 historical Group 2 cards.
 
 **Remaining Job 1:** 1A People QA/approval only; 1B Feedback priority-120 artwork QA and approvals; 1C Theory & Concepts educational/rendering QA (1,100 library cards exist; release of 285 newer cards is Job 2); 1D coverage mapping complete; 1E expand only where verified gaps exist. Historical queue descriptions remain for provenance, not current completion counts.
+
+## Feedback inventory reconciliation (2026-12-28)
+
+A fresh comparison of the **canonical 120-question priority list** against `docs/Feedback Catalogue v1.js` and the Git-tracked `docs/Feedback/` SVG tree found **524 catalogue records across all 120 selected question families, with 524/524 corresponding SVG filenames present**. The current catalogue contains 1,600 parsed Feedback records across 848 distinct question IDs, and the repository tree contains many more Feedback SVG files; these are inventory counts, not approvals. The older **491-card** count and **22 complete / 98 missing-artwork** grouping are historical classifications and must not be used as a current creation queue. No missing SVG filenames were detected in the current 524-record priority set.
+
+Five priority SVGs were directly inspected for content (Purple Book 827 Accreditation, 978 David Epston, 1046 Crisis Intervention, 707 Dependent Variable, 825 Revoke State Licence). All five contain actual concept artwork and no explicit placeholder marker; these samples include previously classified Group 2 items. This is evidence that the historical missing-artwork classification is stale, **not** proof that all 524 have adequate artwork. File size, SVG existence and a nonempty file do not establish quality or approval. Fifteen of the 524 SVGs are below 2,000 bytes, but short files can still contain meaningful illustrations.
+
+**Next Feedback task:** Audit each of the 524 priority SVGs for meaningful artwork, title/takeaway, correct answer and question mapping, SVG rendering, colour/geometry and educational accuracy; record exact defective filenames and review status. Repair only verified gaps. Do not recreate files merely because they appear in historical Group 2. Reconcile the catalogue and question mappings before treating the priority 120 as approved. No deployment or GitHub-hosted runner usage is authorised by this audit.
