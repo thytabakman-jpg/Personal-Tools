@@ -8,6 +8,14 @@ const ITEMS = LIBRARY_DRAWINGS.map(item => ({...item, migrated: true}));
 // not teaching cards; keeping them out of the visible catalogue prevents duplicate outlines.
 // The blank SVG source files remain on disk until a separate, verified cleanup is authorised.
 ITEMS.push(...LIBRARY_FEEDBACK);
+// Keep Combined People layouts together by their question, preserving their order within each question.
+const combinedPositions=[];
+ITEMS.forEach((item,index)=>{if(/combined-people|people-by-question/i.test(item.file))combinedPositions.push(index)});
+const combinedByQuestion=combinedPositions.map(index=>ITEMS[index]).sort((a,b)=>{
+  const number=item=>{const value=Array.isArray(item.questions)&&item.questions.length===1?Number(item.questions[0]):Number(item.file.match(/q(\d+)(?:[-_.]|$)/i)?.[1]);return Number.isFinite(value)&&value>0?value:Infinity};
+  return number(a)-number(b);
+});
+combinedPositions.forEach((index,i)=>{ITEMS[index]=combinedByQuestion[i]});
 // Load the current titled-card revision instead of a stale browser-cached SVG.
 for(const item of ITEMS)if(item.bookQuestion&&item.sourceUrl)item.sourceUrl+=(item.sourceUrl.includes('?')?'&':'?')+'v=707-concepts-1';
 const TABS=[

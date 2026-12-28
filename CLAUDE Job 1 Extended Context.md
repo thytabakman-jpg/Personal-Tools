@@ -24,7 +24,7 @@ Use the family-specific QA procedures, label checks, pedagogy tools, evidence le
 
 ### Composition reference examples and decisions (not approved templates)
 
-Keep these as **case studies** to investigate, not mandatory queues or gold standards: Kinds of Information (Purple Book 679), Parenting Styles (1051), Eric Berne/transactional analysis (361), DBT/REBT/Reality Therapy (1095), Emic/Etic (169), and Professional Boundaries and Related Theorists. The former first-six examples and question-specific experiments provide regression cases, not a fixed starting order. Relevant sources include `docs/Drawings/all-answers-q4-kinds-of-information.svg`, `docs/Drawings/all-answers-q5-parenting-styles.svg`, `docs/Drawings/parenting-styles-matrix-knowledge.svg`, `docs/Drawings/professional-boundaries-people.svg`, `docs/People Catalogue v1.js`, `docs/Library App v1.js`, and [composition design](#composition-design).
+Keep these as **case studies** to investigate, not mandatory queues or gold standards: Kinds of Information (Purple Book 679), Parenting Styles (1051), Eric Berne/transactional analysis (361), DBT/REBT/Reality Therapy (1095), Emic/Etic (169), and Professional Boundaries and Related Theorists. Existing examples are candidates and regression cases; the owner-led first-six sequence above determines the starting scope. Relevant sources include `docs/Drawings/all-answers-q4-kinds-of-information.svg`, `docs/Drawings/all-answers-q5-parenting-styles.svg`, `docs/Drawings/parenting-styles-matrix-knowledge.svg`, `docs/Drawings/professional-boundaries-people.svg`, `docs/People Catalogue v1.js`, `docs/Library App v1.js`, and [composition design](#composition-design).
 
 ### Evidence ledger for both divisions
 
@@ -181,11 +181,19 @@ For an assigned question, start with its **original Purple Book number** (not po
 
 1046, 679, 1051, 361, 1095, 169, 707, 721, 845, 863, 448, 811, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 12, 15, 25, 70, 78, 72, 87, 108, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 115, 116, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 112, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500, 666, 355, 398.
 
+## Owner-led composition design sequence
+
+Begin with Combined People for the first six questions: Q1 1046, Q2 169, Q3 361, Q4 679, Q5 1051 and Q6 1095. Compare the available layouts by question and refine them with the owner until there is one preferred composition for each question. Existing picks and candidate versions are options, not proof of approval. Record the chosen version and source revision, what the owner likes and dislikes, desired changes, visual and educational reasons, and unresolved questions. Preserve useful ideas from other options. Make the alternatives legible enough to judge before requesting a choice.
+
+Use those decisions to develop practical composition guidance: reusable elements and source links, layout, borders and colour, component grouping, chronology and supported relationships, readability, question-specific differences, and examples of what to avoid. Apply and refine the guidance across the first 120 questions and then the remaining 1,100-question bank; don't assume a single fixed layout fits every question. Preserve review and approval at appropriate stages and do not mark unmade or unreviewed compositions complete.
+
+Use the same sequence for All Answers: review and refine first-six examples with the owner, record one preferred composition per question and the reasons behind each choice, develop guidance, then extend it through the 120 and full bank. Combined People is the current starting point; no design is approved simply because it exists. Job 2 owns reusable source-slot infrastructure and Job 6 owns release. Avoid copying private question text into the public repository.
+
 ## Composition design
 
 ## Design layouts using reusable components
 
-**Outcome:** Develop and test visual structures that arrange existing source pieces into clear, useful teaching presentations. Design All Answers first, then People by Question.
+**Outcome:** Develop and test visual structures that arrange existing source pieces into clear, useful teaching presentations. Start with Combined People for the first six questions, then apply the same owner-led process to All Answers.
 
 The Drawing Library and existing drawings already exist. Inspect them, preserve useful ideas and improve what is weak. There is no approved ideal model yet: use representative examples and iterative review to discover effective layouts rather than assume the existing compositions are final templates. The shared source-slot infrastructure and the design work here support each other; a working embedding method alone does not establish an effective educational layout.
 

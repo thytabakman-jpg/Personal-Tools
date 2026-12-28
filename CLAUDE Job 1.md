@@ -31,6 +31,8 @@ Each family audit independently includes inventory and coverage, factual and edu
 
 ## 1B. Educational Compositions
 
+**Owner-led design sequence:** Start with Combined People for each of the first six questions. Compare the existing options, refine them with the owner and reach one preferred composition per question. Record what the owner likes, dislikes and wants changed before extending the approach to the first 120 and eventually the full 1,100-question bank. Repeat the same owner-led design and documentation process for All Answers. Preserve useful question-specific differences and do not treat candidates or technical completion as owner approval. See [design decision context](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence).
+
 **This is the active educational composition scope.** Compositions reuse canonical cards and related visuals to teach meaningful relationships; they are not merely collections of cards. **There is not yet an approved universal example of what good looks like.** Existing compositions are candidates to inspect, critique and improve, not templates automatically approved for replication.
 
 | Subjob | Work | Completion evidence |
