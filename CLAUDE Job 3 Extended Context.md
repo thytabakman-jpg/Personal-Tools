@@ -67,4 +67,4 @@ Keep canonical artwork in the Drawing Library and question/answer data in the pr
 
 ## Completion and release handoff
 
-For each applicable task record the source and integration SHA, affected identities, source and target revisions, test results, rendered checks, failures, recovery and known limits. Preserve approved cards, established behaviours and the single-source-of-truth boundary. Hand a qualified implementation or independently testable subset to [Job 6](CLAUDE%20Job%206.md); publication and live verification are separate. Do not treat a source commit as a live release.
+For each applicable task record the source and integration SHA, affected identities, source and target revisions, test results, rendered checks, failures, recovery and known limits. Preserve approved cards, established behaviours and the single-source-of-truth boundary. Hand a qualified implementation or independently testable subset to [shared release process](CLAUDE%20Release.md); publication and live verification are separate. Do not treat a source commit as a live release.
