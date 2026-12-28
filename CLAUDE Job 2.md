@@ -33,7 +33,7 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
 | 2D Published Library / Study Guide parity | [ ] | OPEN: after the release, compare the live Study Guide with the published library | Published Library and Study Guide readback/render tests |
 | ~~2B Identity and dependencies~~ | [x] | **DONE** 2026-12-27 | Rename, second rename, replace, refused cases and reverse lookup tested on a full copy of the library |
-| 2C Destination crosswalk | [ ] | PARTIAL: all 120 questions mapped and checked; variations with the same answers use the same cards; the 50 variations with other answers have their own cards | Owner approval of the new variation questions |
+| 2C Destination crosswalk | [ ] | PARTIAL: all 120 questions mapped and checked; variations with the same answers use the same cards; the 50 variations with other answers have their own cards | Release of the 80 approved variation questions |
 | 2D Renderer compatibility | [ ] | PARTIAL: passed in a local build, including cards with more than one part | Same check on the live site |
 | 2E Transfer | [ ] | PARTIAL: one combined release is ready (ICC-System issue 44); not published | Release receipt and live check |
 | 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Change one published card and see it in the live Study Guide |
@@ -48,7 +48,7 @@ The owner chose the **live link** on 2026-12-27. It is built. Details: "Live lin
 1. The owner releases `claude/library-feedback-120` (`4ff6590`) through ChatGPT: ICC-System issue 44. It contains the first branch too.
 2. After the release, do the live checks in that issue, and change one published card to confirm that the live Study Guide shows it.
 3. Prepare a list of old drawings that nothing uses, and ask before deletion.
-4. **Owner decision:** approve the 80 draft variation questions in ICC-System issue 45. Then add them to the Study Guide in a new release.
+4. After issue 44 is live: release `claude/library-variations-80` (`34fa0eb`), with the 80 approved variation questions. ICC-System issue 45 has the ChatGPT text.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 

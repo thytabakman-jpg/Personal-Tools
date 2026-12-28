@@ -86,7 +86,7 @@ The owner chose the live link. A Study Guide drawing with `data-library-source="
 - 114 variations have the original answers and show the original cards and tabs. 35 of them have the same correct answer; 8 weak ones have new wording.
 - 50 variations have other answers. Each answer shows the library card for its concept or person. `VARIATION_CARDS` in the link tool connects the text to the card. 33 cards were made for them; they have no `data-answer-index`.
 - In the learning data of question 985, one variation that is not in the question bank has two answers without a card.
-- 80 draft questions wait for approval in ICC-System issue 45 (private). The drafts are not in the Study Guide.
+- The owner approved the 80 draft questions on 2026-12-27. They are on `claude/library-variations-80` (`34fa0eb`), with `study-guide-source-recovery` at `deaba6e` merged in. Not released: ICC-System issue 45 (private). Ten library cards got new wording, so that they fit the original question and its variation.
 
 **After new cards are added to the library:** a change to an existing card needs nothing. A *new* card or question needs one run of `link_library_sources.py --feedback --write` in the Study Guide source, and one release.
 
