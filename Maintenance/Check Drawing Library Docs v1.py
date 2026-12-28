@@ -36,6 +36,30 @@ for name in CORE:
         errors.append(f"{name}: missing organized folder guide link")
     if "Drawing%20Library%20Dependency%20Audit%20v1.0.md" not in text:
         errors.append(f"{name}: missing dependency audit link")
+
+# Verify the operational contract, not only the existence of folder links.
+PREPARATION_GUIDES = [
+    "CLAUDE.md", "CLAUDE Release.md", "docs/AGENTS.md",
+    "docs/README.md", "docs/Drawing Library Structure v1.md",
+]
+for name in PREPARATION_GUIDES:
+    path = ROOT / name
+    if not path.is_file():
+        errors.append(f"Missing preparation guide: {name}")
+        continue
+    content = path.read_text(encoding="utf-8")
+    if "Prepare Library v1.py" not in content or "--write" not in content or "--check" not in content:
+        errors.append(f"{name}: missing standard preparation and verification commands")
+    if "Sync Library v1.py" not in content or "Sync Artwork v1.py" not in content:
+        errors.append(f"{name}: missing targeted diagnostic utilities")
+prepare = DOCS / "Prepare Library v1.py"
+if not prepare.is_file():
+    errors.append("Missing executable preparation entry point")
+else:
+    source = prepare.read_text(encoding="utf-8")
+    for token in ['"Sync Library v1.py"', '"Sync Artwork v1.py"', '"Check Library v1.py"', '"--write"', '"--check"']:
+        if token not in source:
+            errors.append(f"Preparation entry point missing {token}")
 for error in errors:
     print("FAIL:", error, file=sys.stderr)
 print(f"Instruction files checked: {len(CORE)}; errors: {len(errors)}")
