@@ -1,6 +1,6 @@
 # Drawing Library reorganization
 
-Status: migration branch, NOT deployed. Main and the live GitHub Pages site remain unchanged.
+Status: artwork and supporting-file layout merged into `main`. The current release state is determined by the latest successful Pages workflow, not by this document. Remaining phases cover documentation reconciliation, integration testing and cleanup.
 
 ## Authority
 - Current live source: `main:/docs`.
@@ -8,13 +8,14 @@ Status: migration branch, NOT deployed. Main and the live GitHub Pages site rema
 - Existing `docs/AGENTS.md`, `docs/README.md`, and `CLAUDE.md` remain authoritative until migration tests pass.
 - Do not remove original files or forwarding SVGs until every reference and deployed path is reconciled.
 
-## Current inventory (main at a2faf06413839682a72827c7b17272e27debb432)
-- 6,548 Git tree entries; 20 directories and 6,528 files.
-- `docs/Feedback/`: 5,520 SVG files; 3,920 Option A-D files.
-- `docs/Drawings/`: 770 SVG files; 262 People-prefixed files.
-- `docs/`: four catalogues plus blank catalogue, application, stylesheet, HTML, mapping, checks, workshop and instructions.
+## Current layout
+- Canonical public artwork: `docs/Feedback/` (5,520 SVGs) and `docs/Drawings/` (770 SVGs).
+- Organized, byte-identical artwork mirrors: `docs/Artwork/` (6,290 SVGs).
+- Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
+- Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
+- Edit canonical files, then run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write` before committing. CI checks parity.
 
-## Proposed target
+## Folder layout and future categories
 - `docs/Artwork/People/`
 - `docs/Artwork/Theory and Concepts/`
 - `docs/Artwork/All Answers/`
@@ -36,4 +37,4 @@ Status: migration branch, NOT deployed. Main and the live GitHub Pages site rema
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-This file is a migration specification, not a claim that files have moved or the site is deployed. Do not perform mass path changes without the gates above.
+The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` and `Documentation/Claude Jobs/` are prospective refinements, not claims of completed moves. Do not perform mass path changes without the gates above. See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for verified consumers and unresolved external risks.
