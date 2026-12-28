@@ -1,6 +1,8 @@
 # Shared release and deployment process
 
-[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1](CLAUDE%20Job%201.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 3](CLAUDE%20Job%203.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
+[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1](CLAUDE%20Job%201.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 3](CLAUDE%20Job%203.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md) · [Job 6](CLAUDE%20Job%206.md)
+
+**Authority:** This document owns cross-job release status and live publication. Job plans own implementation acceptance; `docs/README.md` owns the Drawing Library GitHub Pages publishing mechanics. An explicitly assigned Git merge is not a publication approval. No GitHub-hosted runner minutes without explicit task-specific permission.
 
 **Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 1 through 6, where publication is needed.
 
