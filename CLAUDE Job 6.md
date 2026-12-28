@@ -12,6 +12,12 @@
 - **Drawing Library:** [repository](https://github.com/thytabakman-jpg/Personal-Tools), [library publishing guidance](docs/README.md) and [existing live site](https://thytabakman-jpg.github.io/Personal-Tools/).
 - **Workstream handoffs:** [Job 1](CLAUDE%20Job%201.md), [Job 2](CLAUDE%20Job%202.md), [Job 4](CLAUDE%20Job%204.md) and [Job 5](CLAUDE%20Job%205.md).
 
+## Two distinct publication routes
+
+- **Drawing Library (GitHub Pages):** `Personal-Tools` `main` → `/docs` → [existing public website](https://thytabakman-jpg.github.io/Personal-Tools/). See the [operational publishing and troubleshooting procedure](docs/README.md#live-page-and-github-pages-publication). There is **no Dot or ChatGPT Sites publishing step** for this destination. Verify actual Pages configuration, workflow/build state, and served content before marking LIVE VERIFIED. A GitHub commit alone is not publication evidence.
+- **Study Guide (ChatGPT Sites):** Follow the separate ICC-System release packet and native ChatGPT Sites publication procedure below. The Dot-only handoff and release approvals in that section apply to this destination, **not** to GitHub Pages.
+- Never trigger a GitHub-hosted runner without explicit task-specific permission. A GitHub Pages site may use Actions internally even when publishing from a branch; check triggers and runner assignment before attempting to force publication. Do not equate a `[skip ci]` commit with a published update.
+
 ## Independent completion and handoff
 
 - Jobs 1, 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates. Existing authorised direct content and card rollout routes remain available.
