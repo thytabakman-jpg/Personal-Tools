@@ -12,7 +12,7 @@
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
-- Preserve already-completed Job 2A–2J statuses. New Job 2K/2L, Job 4 and Job 5 retain independent implementation acceptance.
+- Job 2A–2J are retired, completed and live verified; do not queue them again without a specific regression. Active Job 2K/2L/2M, Job 4 and Job 5 retain implementation acceptance. Job 5 is partially dependent on 2M, not on all of Job 2.
 
 ## Subjobs
 
@@ -70,3 +70,10 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 **Dot-only steps:** retrieve the packet and exact source, inspect existing live site and reconcile ChatGPT-only overrides, use native Sites publication route and any required approval, then inspect live release and report release ID, source SHA, checks, and limitations. Dot does not repair upstream code, run GitHub Actions, create a new site or guess a predecessor commit.
 
 **Non-loss rule:** Moving publication into Job 6 changes ownership only. No source-card QA, composition design, variation selection, responsive layout, full Triangle transition matrix, performance optimisation, library preview/inspector, dinosaur anatomy, toolbar or acceptance test is cancelled. Maintain the detailed upstream checklists as the implementation contracts.
+
+
+## Shared runtime dependency and release grouping
+
+Job 2M supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified 2M interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C, 5J and 5K can progress independently, subject to their own tests. Job 5 does not depend on 2K or 2L. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs 2M; coordinate this without a circular completion gate.
+
+Job 6 records exact compatible 2M and Job 5 source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including 2K, 2L, dinosaur and toolbar work) may release early without waiting for 2M or all of Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.
