@@ -12,7 +12,44 @@ This section overrides the older text below and in the extended context where th
 - **The work wanted:** make sure the transitions between views look good and are smooth.
 - **Example of success:** the transition from the three-part triangle (Thoughts, Feelings, Behaviours) into the Full Triangle. Use it as the standard. Do not redesign it.
 - **Do not guess.** Before you change a transition, the owner must have named it, or it must show a clear break (a jump, a swap, a fade or a lost line). If you cannot tell what it must look like, ask. Do not risk working animation.
-- **Still needed from the owner:** the transitions that do not look right, and what looks wrong in each.
+- **Still needed:** the answers in `For Tzvi` below. Do not change animation before the problem transitions are named.
+
+## For Tzvi: how to complete Job 4
+
+Claude cannot do Job 4 safely until these questions have answers. No coding is necessary.
+
+### What to do
+
+1. Open the Triangles website. Go through the transitions, in and out, in both directions.
+2. For each transition that looks wrong, write one line: **start view → end view, the key you pressed, what you saw, what you want to see.**
+   Example: `Feelings → Valence, Up, the line jumps, I want it to slide into its new place.`
+3. If it is difficult to describe, record your screen. Give the recording to Claude in the chat. Do not put it in this public repository.
+4. Answer the questions below. A short answer or "I don't know" is fine.
+5. Put the answers in this file, or give them to Claude in the chat. If ChatGPT helps you, tell it to keep your words and not to add requirements that you did not say.
+
+### Questions
+
+**The problem**
+1. Which transitions look wrong now? If none, is Job 4 still necessary?
+2. Which transitions look very good and must not change?
+3. In the Thoughts, Feelings and Behaviours → Full Triangle transition, what makes it good? For example: speed, lines that grow, shapes that stay visible.
+4. Must all other transitions work like that one? Name any that must be different.
+
+**Older requirements in the extended context**
+5. Are these still wanted: Valence moves to Energy, Dominance moves to Tension, Neural and Felt come from underneath? Do they work now?
+6. In some transitions, a shape turns flat (edge-on) and then opens again. Is that correct?
+7. Do you have `Review Triangle Transitions (Partial).md`? If yes, is it still correct?
+8. Do you still want every line, point and label of every transition checked, or only the transitions that you name?
+
+**Where it must work**
+9. Where do you see the problem: the website, OBS, or both? Which computer and browser?
+10. Is slow or uneven movement a problem? If not, can the speed work (4F) wait?
+11. Is the live website up to date with what you want to keep? Are there changes in ChatGPT that are not yet in ICC-System?
+
+**Permission and release**
+12. May Claude push changes to a new branch in ICC-System?
+13. Who publishes the finished version to the live website, and how do you approve it first?
+14. Some old tests fail now. One still expects the Left arrow to go back. May Claude repair old tests?
 
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
