@@ -8,7 +8,7 @@ Once the owner approves the six-job sequence, execute this job autonomously, inc
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md)
 
-Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset updates and integration. Job 2 owns educational composition decisions, Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and the shared release process owns release. Execute only assigned work and follow [CLAUDE.md](CLAUDE.md).
+Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset updates and integration. [Job 2](CLAUDE%20Job%202.md) owns educational composition decisions and records approved composition IDs, source revisions, dependencies and owner review in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md); Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and the shared release process owns release. Execute only assigned work and follow [CLAUDE.md](CLAUDE.md).
 
 ## Active checklist
 
