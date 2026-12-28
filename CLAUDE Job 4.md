@@ -27,7 +27,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 2. Test every valid directed edge in the actual renderer, including reverse, repeated and rapid input.
 3. Repair reproduced deviations from the contract without redesigning working behaviour.
 4. Retest repaired edges, adjacent edges and the complete matrix; repeat repairs and tests until all pass.
-5. Profile and optimize the verified animation implementation (4F), benchmark equivalent visuals and rerun the acceptance matrix.
+5. Profile and optimize the verified animation implementation (4F), provide practical evidence of improvement and visual parity, and rerun the applicable acceptance matrix.
 6. Update the audit records and mark each completed subjob done. Return one completion report with coverage counts, repairs, regression evidence, exact revision and release issue number. Report “all clear” only when every applicable implementation check passes; otherwise identify the remaining blocker and unverified coverage. Live publication is a separate handoff, not an implementation acceptance gate.
 
 Do not pause for routine implementation choices, defect confirmation, previews or individual approvals. Escalate only genuine blockers, conflicting design requirements that cannot be resolved from authoritative evidence, or actions outside granted permissions. Do not silently expand scope or claim publication without verification.
@@ -206,19 +206,21 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 
 ### Transferred task 6A: Capture comparable performance baseline (Job 4F)
 
+The owner selected practical evidence of improvement and visual parity. Detailed profiling, physical desktop access and OBS benchmarks are not mandatory; use the smallest evidence that supports the actual change.
+
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
-- [ ] **Work:** Measure frame pacing and script, drawing, layout and allocation costs during relevant transitions without changing their visuals.
-- **Deliverable:** Before-profile and visual reference capture.
-- **Done when:** Hotspots and test conditions are recorded; stutter is not mislabelled as a geometry defect.
+- [ ] **Work:** Identify relevant rendering costs and establish a comparable visual reference. Use proportionate profiling, code analysis, operation counts or lightweight measurements as appropriate; investigate frame pacing, script, drawing, layout or allocations when useful.
+- **Deliverable:** Recorded baseline or cost analysis and visual reference.
+- **Done when:** The relevant cost and test conditions are recorded; stutter is not mislabelled as a geometry defect.
 - **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
-- [ ] **Work:** Remove verified redundant per-frame work, redraws, calculations, allocations or DOM mutations without changing the successful transformation.
-- **Deliverable:** Scoped performance code changes.
+- [ ] **Work:** Remove verified redundant per-frame work, redraws, calculations, allocations or DOM mutations where beneficial, without changing the successful transformation. Reuse the existing point-rotation and map-occupancy improvements when their evidence applies.
+- **Deliverable:** Scoped performance changes where justified, or a documented finding that no further low-risk change is warranted.
 - **Done when:** Each optimisation names its measured or inspected cost and preserves visual behaviour.
 - **Dependencies:** 6A.
 
@@ -226,18 +228,18 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
-- [ ] **Work:** Repeat identical transitions and compare frame pacing, visual frames, geometry, glow and input behaviour.
-- **Deliverable:** Before/after performance and parity report.
-- **Done when:** Benefits or lack of benefits are quantified; visual regressions are rejected.
+- [ ] **Work:** Compare equivalent transitions and affected visual frames, geometry, glow and input behaviour. Show the improvement with practical evidence such as operation counts, code analysis or lightweight timing; measure frame pacing when useful and available.
+- **Deliverable:** Concise evidence of computational benefit and visual parity, with test conditions and limits.
+- **Done when:** The practical benefit and visual parity are supported by appropriate evidence, or lack of benefit is recorded and the change reverted; visual regressions are rejected.
 - **Dependencies:** 6B.
 
 ### Transferred task 6D: Check target environments (Job 4F)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
-- [ ] **Work:** Test on the slower desktop and OBS where accessible; report any environment not available.
-- **Deliverable:** Environment performance results.
-- **Done when:** No unverified claim of desktop or OBS improvement.
+- [ ] **Work:** Test on the slower desktop and OBS when accessible and useful; report any environment not checked. Access to either environment is not required for Job 4 completion.
+- **Deliverable:** Available environment observations and testing limitations.
+- **Done when:** No unverified claim of desktop or OBS improvement is made.
 - **Dependencies:** 6C.
 
 ### Transferred task 7A: Run focused automated checks (Job 4E)
