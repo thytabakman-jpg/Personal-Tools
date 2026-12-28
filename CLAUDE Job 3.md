@@ -2,7 +2,7 @@
 
 ## Start here
 
-**Learning and technical outcome:** Learners see the **correct approved composition for the original question or variation**, can read it alongside the question at a useful width, and receive verified updates to already accepted cards without silently substituting experimental Library artwork.
+**Learning and technical outcome:** Learners see the **correct approved composition for the original question or variation**, can interpret its intended educational relationship alongside readable question text, and receive verified updates to accepted cards without silently substituting experimental Library artwork. **Success evidence:** stable answer identity, correct composition-to-question alignment, readable visual meaning in the actual target, and source-to-target revision fidelity.
 
 | Stage | Work | Evidence |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 3. **If incomplete**, retain unchecked IDs, record the verified completion count out of 3, actual blockers and unaffected completed work. Do not treat missing Job 2 approval as permission to install a candidate; test selection logic with fixtures until approved inputs are available.
 4. **Ownership:** Job 1 owns individual card content, Job 2 owns composition design and owner approval, Job 3 owns native Study Guide mapping, selection, layout and accepted-card updates, Job 5 owns shared interactive runtime. Shared release owns publication and live verification. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
 
-## Execution, documentation and handoff
+## Reference: six-job orchestration rules
 
 **Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
@@ -34,17 +34,17 @@ Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset upda
 ## Active checklist
 
 - [ ] **3A. Variation-aware composition selection**
-  - **Do:** Audit the private original-question and variation records, stable answer/concept IDs, Job 2-approved compositions, native target records and source-slot dependencies. Implement deterministic selection by stable identity, not displayed A/B/C/D; prevent an unapproved composition from entering an accepted target. Handle missing sources, reorderings, partial mappings and explicit fallback without substituting unrelated artwork.
+  - **Do:** Audit the private original-question and variation records, stable answer/concept IDs, Job 2-approved compositions, native target records and source-slot dependencies. Confirm that each selected composition teaches the intended distinction for the active variation, not merely that its asset ID exists. Implement deterministic selection by stable identity, not displayed A/B/C/D; prevent an unapproved composition from entering an accepted target. Handle missing sources, reorderings, partial mappings and explicit fallback without substituting unrelated artwork.
   - **Deliver:** Versioned selection/mapping implementation in the authoritative Study Guide source plus [Job 3 Evidence](docs/Job%203%20Evidence%20v1.md) mapping matrix and original/variation test results for first-six IDs **1046, 169, 361, 679, 1051, 1095**.
-  - **Complete when:** All six original families and representative available variations are accounted for; answer reordering, missing assets, tab switching, reload, conflicting revisions and fallback have observed target tests, with no silent incorrect composition.
+  - **Complete when:** All six original families and representative available variations are accounted for; answer reordering, missing assets, tab switching, reload, conflicting revisions and fallback have observed target tests, with no silent incorrect composition. Test a deliberately mismatched composition to verify the system rejects it; record the expected and observed learner-facing result.
 - [ ] **3B. Adaptive Learning Companion layout**
-  - **Do:** Inspect actual target panel, breakpoints, SVG dimensions, question area and tab state. Implement content-aware width for wide compositions without changing ordinary tabs; preserve readability, keyboard behaviour, mobile scrolling and stable aspect ratio.
+  - **Do:** Inspect actual target panel, breakpoints, SVG dimensions, question area and tab state. Implement content-aware width for wide compositions without changing ordinary tabs; preserve readability, keyboard behaviour, mobile scrolling and stable aspect ratio. Verify the learner can still follow chronology, comparison or relationship connectors at each representative viewport, not just read individual labels.
   - **Deliver:** Native Study Guide layout changes and before/after wide/narrow render evidence in [Job 3 Evidence](docs/Job%203%20Evidence%20v1.md).
-  - **Complete when:** Real desktop/mobile target tests show wide compositions readable, ordinary tabs restored on switch, no clipping/distortion and question text remains usable; regressions and limits are documented.
+  - **Complete when:** Real desktop/mobile target tests show wide compositions readable, ordinary tabs restored on switch, no clipping/distortion and question text remains usable; the instructional relationship remains interpretable, and regressions and limits are documented.
 - [ ] **3C. Accepted card updates**
-  - **Do:** Trace the complete accepted-card path from canonical Library SVG/catalogue and approval through source-slot or snapshot transport to native Study Guide target, caching, overrides and deployed revision. Implement a safe repeatable refresh/update path only for accepted linked assets. Prevent experimental/unsaved artwork and stale fallback from overwriting accepted target state.
+  - **Do:** Trace the complete accepted-card path from canonical Library SVG/catalogue and approval through source-slot or snapshot transport to native Study Guide target, caching, overrides and deployed revision. Compare before/after teaching content and meaning, not only file hashes. Implement a safe repeatable refresh/update path only for accepted linked assets. Prevent experimental/unsaved artwork and stale fallback from overwriting accepted target state.
   - **Deliver:** Documented and implemented revision-aware update mechanism, reconciliation/rollback record, and observed immediate/refresh/deploy behaviour in [Job 3 Evidence](docs/Job%203%20Evidence%20v1.md).
-  - **Complete when:** Changing an accepted test card propagates by the documented trigger to the correct target and survives reload/redeploy, while unapproved edits, missing sources, concurrent target edits and stale revisions fail safely; actual browser readback confirms the result.
+  - **Complete when:** Changing an accepted test card propagates by the documented trigger to the correct target and survives reload/redeploy, while unapproved edits, missing sources, concurrent target edits and stale revisions fail safely; actual browser readback confirms the result and the accepted teaching meaning is preserved.
 
 Detailed work, safeguards and acceptance tests are in [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md). Use existing verified static SVG infrastructure and do not repeat completed work unless a regression or changed contract requires it.
 
