@@ -94,4 +94,4 @@ Keep this file under about 8 KB, because every session pays for it. Put job-spec
 
 ## Deployment owner
 
-[CLAUDE Job 6.md](CLAUDE%20Job%206.md) owns publication and live verification for Jobs 2, 4 and 5. Those jobs close on tested, documented implementation integrated into the documented authoritative source branch; publication is a separate Job 6 gate. Job 6 supports qualified early releases without waiting for every upstream job. No GitHub-hosted runner minutes or live publication without applicable task-specific permission.
+[CLAUDE Job 6.md](CLAUDE%20Job%206.md) owns release publication and live verification for Jobs 1, 2, 4 and 5 where applicable; existing authorised direct content and card rollout routes remain available. Those jobs close on tested, documented implementation integrated into the documented authoritative source branch; publication is a separate Job 6 gate. Job 6 supports qualified early releases without waiting for every upstream job. No GitHub-hosted runner minutes or live publication without applicable task-specific permission.
