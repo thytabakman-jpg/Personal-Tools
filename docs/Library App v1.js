@@ -13,7 +13,7 @@ const combinedPositions=[];
 ITEMS.forEach((item,index)=>{if(/combined-people|people-by-question/i.test(item.file))combinedPositions.push(index)});
 const combinedByQuestion=combinedPositions.map(index=>ITEMS[index]).sort((a,b)=>{
   const number=item=>{const value=Array.isArray(item.questions)&&item.questions.length===1?Number(item.questions[0]):Number(item.file.match(/q(\d+)(?:[-_.]|$)/i)?.[1]);return Number.isFinite(value)&&value>0?value:Infinity};
-  return number(a)-number(b) || (a.file==='combined-people-q2-front-runner.svg'?-1:b.file==='combined-people-q2-front-runner.svg'?1:0);
+  return number(a)-number(b);
 });
 combinedPositions.forEach((index,i)=>{ITEMS[index]=combinedByQuestion[i]});
 // Load the current titled-card revision instead of a stale browser-cached SVG.
@@ -837,11 +837,6 @@ const QUESTION_BY_FILE=Object.fromEntries(Object.entries(CANONICAL_NAMES).flatMa
 const TRIANGLE_VIEW_BY_ID=Object.fromEntries(Object.entries(SOURCE_ID_RENAMES).flatMap(([sourceId,previousId])=>/ought-learning-visuals/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-learn']]:/triangle-visuals-valence/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-compare']]:/triangle-visuals/i.test(sourceId)?[[CANONICAL_NAMES[previousId],'triangle-explore']]:[]));
 function loadRenamedStorage(key){let stored={};try{stored=JSON.parse(localStorage.getItem(key))||{}}catch(e){}const migrated={};let changed=false;for(const [id,value] of Object.entries(stored)){const nextId=ID_RENAMES[id]||id;migrated[nextId]=value;if(nextId!==id)changed=true}if(changed)try{localStorage.setItem(key,JSON.stringify(migrated))}catch(e){}return migrated}
 let status=loadRenamedStorage('drawings');
-// Newly published Q2 Front Runner must not inherit a stale local Delete flag.
-if(status['combined-people-q2-front-runner.svg']==='del'){
-  delete status['combined-people-q2-front-runner.svg'];
-  try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}
-}
 let edits=loadRenamedStorage('drawing-svg-edits-v2');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const escapeText=s=>String(s||'');
@@ -1056,9 +1051,7 @@ function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
   for(const item of ITEMS){
     const p=status[item.file]||'';
-    // Always expose the new Q2 Front Runner in Combined People, even with stale local filters.
-    const frontRunner=active==='combined-people'&&item.file==='combined-people-q2-front-runner.svg';
-    const match=frontRunner||(matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del'));
+    const match=matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del');
     item.card.hidden=!match;if(match)shown++;
     if(item.migrated && item.svg===null && (!edits[item.file] || hasSlots(edits[item.file]))){
       item.img.src=item.sourceUrl;
