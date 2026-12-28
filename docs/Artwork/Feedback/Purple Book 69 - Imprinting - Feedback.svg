@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q69-imprinting-title q69-imprinting-desc" data-purple-book-question="69" data-answer-index="2" data-concept-id="imprinting" font-family="system-ui,sans-serif">
+  <title id="q69-imprinting-title">Imprinting</title>
+  <desc id="q69-imprinting-desc">Three goslings follow a walking man, the first moving thing that they saw. A time bar below shows a bright critical period soon after hatching, and then a faded late part.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q69-imprinting-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <g id="q69-imprinting-heading">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Imprinting</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Follow the first moving thing</text>
+      </g>
+      <g id="q69-imprinting-goslings-follow">
+        <rect x="16" y="52" width="144" height="66" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M22 111 H154" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(33 108.5) scale(1.2)"><path d="M-2 -2 V1 H0 M2 -2 V1 H4" fill="none" stroke="#e3b264" stroke-width="1.1"/><ellipse cx="0" cy="-5" rx="6" ry="4" fill="#f0d27a"/><circle cx="5" cy="-10.500" r="3.200" fill="#f0d27a"/><path d="M8 -11.500 L11 -10 L8 -9.300 Z" fill="#e3b264"/><circle cx="6" cy="-11" r="0.7" fill="#1b3049"/></g>
+        <g transform="translate(58 108.5) scale(1.2)"><path d="M-2 -2 V1 H0 M2 -2 V1 H4" fill="none" stroke="#e3b264" stroke-width="1.1"/><ellipse cx="0" cy="-5" rx="6" ry="4" fill="#f0d27a"/><circle cx="5" cy="-10.500" r="3.200" fill="#f0d27a"/><path d="M8 -11.500 L11 -10 L8 -9.300 Z" fill="#e3b264"/><circle cx="6" cy="-11" r="0.7" fill="#1b3049"/></g>
+        <g transform="translate(83 108.5) scale(1.2)"><path d="M-2 -2 V1 H0 M2 -2 V1 H4" fill="none" stroke="#e3b264" stroke-width="1.1"/><ellipse cx="0" cy="-5" rx="6" ry="4" fill="#f0d27a"/><circle cx="5" cy="-10.500" r="3.200" fill="#f0d27a"/><path d="M8 -11.500 L11 -10 L8 -9.300 Z" fill="#e3b264"/><circle cx="6" cy="-11" r="0.7" fill="#1b3049"/></g>
+      </g>
+      <g id="q69-imprinting-lorenz-walks">
+        <path d="M118 90 L111 108 H117 L124 94 L130 108 H137 L130 88 Z" fill="#3b4a5c" stroke="#83b7e8" stroke-width="1"/>
+        <path d="M116 92 Q115 74 124 73 Q133 74 132 92 Z" fill="#6f8f6a" stroke="#c3f4e2" stroke-width="1"/>
+        <path d="M120 79 L113 89 M128 79 L135 88" fill="none" stroke="#c3f4e2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="125" cy="66" r="6.4" fill="#e8b48f" stroke="none" stroke-width="1.2"/>
+        <path d="M118.500 66 Q117.500 58.500 125 58.500 Q130.500 58.500 131 62 Q124 61.500 121.500 66 Z" fill="#e8eef5"/><path d="M121 69 Q121 75.500 127 75 Q131 74 130.800 69.500 Q126 71 121 69 Z" fill="#e8eef5"/>
+        <circle cx="128" cy="66" r="0.8" fill="#1b3049" stroke="none" stroke-width="1.2"/>
+        <text x="66" y="68" font-size="8.5" fill="#cce5ff">Goslings follow</text>
+        <text x="66" y="79" font-size="8.5" fill="#cce5ff">Lorenz, not mother</text>
+      </g>
+      <g id="q69-imprinting-time-window">
+        <path d="M28 134 H92 V146 H28 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M92 134 H154 V146 H92 Z" fill="#24405c" stroke="#5f7f9f" stroke-width="1.2"/>
+        <ellipse cx="24" cy="139" rx="6.500" ry="8.500" fill="#f3ead7" stroke="#a88f62"/>
+        <path d="M18 139 L21 136 L24 140 L27 136 L30 139" fill="none" stroke="#7a6540" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="61" y="129" font-size="8.5" fill="#c3f4e2">Bond forms</text>
+        <text x="62" y="143" font-size="8" fill="#c3f4e2">Critical period</text>
+        <text x="123" y="129" font-size="8.5" fill="#cce5ff">Too late</text>
+        <text x="88" y="160" font-size="8.5" fill="#83b7e8">Time after hatching</text>
+      </g>
+      <g id="q69-imprinting-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: “critical period”</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">Now: “sensitive period”</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

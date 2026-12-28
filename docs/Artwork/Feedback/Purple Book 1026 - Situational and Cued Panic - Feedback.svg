@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1026-c-title q1026-c-desc" data-purple-book-question="1026" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q1026-c-title">Situational and Cued Panic</title>
+  <desc id="q1026-c-desc">Two small cards stand side by side with an equals sign between them. The left card, situationally bound, shows panic above two bridges in a row. The right card, cued, shows a bridge with an arrow up to panic. Both describe the same pattern.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1026-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Situational and Cued</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Panic</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Two names, one pattern</text>
+        <g id="q1026-c-situationally-bound">
+          <rect x="14" y="56" width="64" height="76" rx="7" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="46" y="68" font-size="8.5" font-weight="bold" fill="#cce5ff">Situationally</text><text x="46" y="78" font-size="8.5" font-weight="bold" fill="#cce5ff">bound</text><g transform="translate(31 101) scale(0.8)"><path d="M-15 9 H-8 Q-3 8 -1 -10 Q0 -13 1 -10 Q3 5 8 7 Q10 9 15 9" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(61 101) scale(0.8)"><path d="M-15 9 H-8 Q-3 8 -1 -10 Q0 -13 1 -10 Q3 5 8 7 Q10 9 15 9" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(31 122) scale(0.6)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(61 122) scale(0.6)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+        </g>
+        <g id="q1026-c-cued">
+          <rect x="98" y="56" width="64" height="76" rx="7" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="130" y="68" font-size="8.5" font-weight="bold" fill="#cce5ff">Cued</text><text x="130" y="78" font-size="8" fill="#cce5ff">(has a trigger)</text><g transform="translate(130 91) scale(0.75)"><path d="M-15 9 H-8 Q-3 8 -1 -10 Q0 -13 1 -10 Q3 5 8 7 Q10 9 15 9" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M130 109 V102 M127 105 L130 102 L133 105" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(130 123) scale(0.75)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+        </g>
+        <g id="q1026-c-equals">
+          <circle cx="88" cy="94" r="8.500" fill="#285b4a" stroke="#78d8b8" stroke-width="1.200"/>
+          <path d="M84 92 H92 M84 96 H92" fill="none" stroke="#c3f4e2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q1026-c-shared-pattern">
+          <rect x="14" y="140" width="148" height="22" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+          <text x="88" y="154.5" font-size="9" font-weight="bold" fill="#ffe3b0">Crossing the bridge brings panic</text>
+        </g>
+        <g id="q1026-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Both terms mean a trigger</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">sets off the attack</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

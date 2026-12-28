@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q535-stereotypes-title q535-stereotypes-desc" data-purple-book-question="535" data-answer-index="1" data-concept-id="occupational-stereotypes" font-family="system-ui,sans-serif">
+  <title id="q535-stereotypes-title">Occupational Stereotypes</title>
+  <desc id="q535-stereotypes-desc">A person has a thought bubble with two job pictures: a scientist with a flask, seen as curious, and an artist with a palette, seen as creative. A strip adds that stereotypes can mislead and can carry gender bias.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q535-stereotypes-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Occupational</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Stereotypes</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Shared pictures of jobs</text>
+        <g id="q535-stereotypes-person">
+          <g transform="translate(29 113) scale(1.4)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q535-stereotypes-thought-bubble">
+          <rect x="48" y="56" width="112" height="70" rx="16" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/><circle cx="43" cy="103" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M104 64 V118" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q535-stereotypes-scientist-picture">
+          <path d="M71 66 H81 M73 66 V75 L65 90 Q64 93 67 93 H85 Q88 93 87 90 L79 75 V66" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 83 H83 L87 91 Q87 93 85 93 H67 Q65 93 65 91 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="77" y="106" font-size="8.5" fill="#c3f4e2" font-weight="bold">Scientist</text><text x="77" y="117" font-size="8.5" fill="#c3f4e2">“curious”</text>
+        </g>
+        <g id="q535-stereotypes-artist-picture">
+          <path d="M131 66 C117 66 113 77 117 86 C121 94 129 94 130 89 C130 84 135 84 140 85 C149 86 150 66 131 66 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="123" cy="76" r="2.2" fill="#78d8b8"/><circle cx="130" cy="72" r="2.2" fill="#e3b264"/><circle cx="138" cy="75" r="2.2" fill="#83b7e8"/><circle cx="121" cy="84" r="2.2" fill="#dfc3f5"/><text x="130" y="106" font-size="8.5" fill="#dfc3f5" font-weight="bold">Artist</text><text x="130" y="117" font-size="8.5" fill="#dfc3f5">“creative”</text>
+        </g>
+        <g id="q535-stereotypes-present-caution">
+          <rect x="16" y="140" width="144" height="26" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="150.5" font-size="8" fill="#ffe3b0"><tspan font-weight="bold" fill="#e3b264">Now:</tspan> stereotypes can mislead</text><text x="88" y="161" font-size="8" fill="#ffe3b0">and can carry gender bias</text>
+        </g>
+        <g id="q535-stereotypes-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: Holland said that job</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">stereotypes do matter</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

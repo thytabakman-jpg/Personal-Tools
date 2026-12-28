@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q191-b-title q191-b-desc" data-purple-book-question="191" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q191-b-title">Avoidance Avoidance Conflict</title>
+  <desc id="q191-b-desc">A person stands between two options, a hated job and no income. Each option carries a minus sign, and an arrow from each side pushes the person away, so the person is stuck in the middle.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q191-b-art" text-anchor="middle" font-size="10">
+      <text x="88" y="17" font-size="12" font-weight="bold" fill="#cce5ff">Avoidance Avoidance</text>
+      <text x="88" y="30" font-size="12" font-weight="bold" fill="#cce5ff">Conflict</text>
+      <text x="88" y="44" font-size="10" fill="#83b7e8">Two options, both unwanted</text>
+      <g id="q191-b-option-left">
+        <circle cx="37" cy="88" r="22" fill="#4d3a63" stroke="#c49be6" stroke-width="1.500"/>
+        <path d="M32 76 H42" stroke="#c49be6" stroke-width="2.200" stroke-linecap="round"/>
+        <text x="37" y="90" font-size="8.5" fill="#dfc3f5">A hated</text>
+        <text x="37" y="101" font-size="8.5" fill="#dfc3f5">job</text>
+      </g>
+      <g id="q191-b-option-right">
+        <circle cx="139" cy="88" r="22" fill="#4d3a63" stroke="#c49be6" stroke-width="1.500"/>
+        <path d="M134 76 H144" stroke="#c49be6" stroke-width="2.200" stroke-linecap="round"/>
+        <text x="139" y="90" font-size="8.5" fill="#dfc3f5">No</text>
+        <text x="139" y="101" font-size="8.5" fill="#dfc3f5">income</text>
+      </g>
+      <g id="q191-b-person">
+        <circle cx="88" cy="80" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M74.5 102.5 Q75.3 90.5 88 90.5 Q100.7 90.5 101.5 102.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g id="q191-b-push">
+        <path d="M62 72 H74 M69 68 L74 72 L69 76" fill="none" stroke="#c49be6" stroke-width="2"/>
+        <path d="M114 72 H102 M107 68 L102 72 L107 76" fill="none" stroke="#c49be6" stroke-width="2"/>
+        <text x="88" y="63" font-size="8.5" fill="#dfc3f5">push</text>
+      </g>
+      <g id="q191-b-stuck">
+        <path d="M60 119 H116 M64 115.500 L59.500 119 L64 122.500 M112 115.500 L116.500 119 L112 122.500" fill="none" stroke="#83b7e8" stroke-width="1.400"/>
+        <text x="88" y="134" font-size="8.5" fill="#cce5ff">Moves back and forth</text>
+        <text x="88" y="147" font-size="8.5" fill="#cce5ff">Wants neither, must choose</text>
+      </g>
+      <g id="q191-b-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">To escape one option</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">is to face the other</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

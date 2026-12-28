@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1026-a-title q1026-a-desc" data-purple-book-question="1026" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1026-a-title">Situationally Bound Panic</title>
+  <desc id="q1026-a-desc">A road crosses three bridges. Above it, a line shows panic. The line is flat on the ordinary road and rises sharply at each of the three bridges.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1026-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Situationally Bound</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Panic</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Tied to one situation</text>
+        <g id="q1026-a-panic-line">
+          <text x="63" y="76" font-size="9" font-weight="bold" fill="#ffe3b0">Panic</text>
+          <path d="M14 98 H28 Q35 97 37 66 Q38 61 39 66 Q41 97 48 98 H78 Q85 97 87 66 Q88 61 89 66 Q91 97 98 98 H128 Q135 97 137 66 Q138 61 139 66 Q141 97 148 98 H162" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q1026-a-link">
+          <path d="M38 104 V116" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.500"/>
+          <path d="M88 104 V116" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.500"/>
+          <path d="M138 104 V116" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.500"/>
+        </g>
+        <g id="q1026-a-bridges">
+          <path d="M14 138 H162" fill="none" stroke="#7892b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(38 138) scale(0.95)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g transform="translate(88 138) scale(0.95)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g transform="translate(138 138) scale(0.95)"><path d="M-22 8 Q-16.500 5 -11 8 T0 8 T11 8 T22 8" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M-22 -2 Q-15 -5 -12 -16 Q0 0 12 -16 Q15 -5 22 -2 M-6 -8.500 V0 M0 -7 V0 M6 -8.500 V0" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12 -17 V6 M12 -17 V6" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-23 0 H23" fill="none" stroke="#cce5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+        </g>
+        <g id="q1026-a-labels">
+          <text x="38" y="160" font-size="8.5" fill="#cce5ff">Bridge</text>
+          <text x="88" y="160" font-size="8.5" fill="#cce5ff">Bridge</text>
+          <text x="138" y="160" font-size="8.5" fill="#cce5ff">Bridge</text>
+        </g>
+        <g id="q1026-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Almost every time the situation</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">comes, panic comes too</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

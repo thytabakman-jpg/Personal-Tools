@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1055-a-title q1055-a-desc" data-purple-book-question="1055" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1055-a-title">Virginia Axline</title>
+  <desc id="q1055-a-desc">On a play mat, a child walks ahead along a winding path to toys of the child's choice. A therapist walks behind and follows. A book below is Dibs in Search of Self, which Axline wrote.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1055-a-art" data-component="artwork" text-anchor="middle">
+      <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Virginia Axline</text>
+      <text x="88" y="36" font-size="10" fill="#83b7e8">Child-centred play therapy</text>
+      <g id="q1055-a-play-mat">
+        <rect x="16" y="45" width="144" height="84" rx="9" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+      </g>
+      <g id="q1055-a-path">
+        <path d="M56 95 H73 M105 90 Q114 87 120 80" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 4"/>
+        <path d="M115 81 L120.500 79 L121.500 85 M69.500 91 L74 95 L69.500 99" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="q1055-a-toys">
+        <path d="M132 76 V62 L142 53 L152 62 V76 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/><path d="M139 76 v-8 h6 v8" fill="#54452f" stroke="#e3b264" stroke-width="1.1" stroke-linejoin="round"/>
+        <circle cx="118" cy="65" r="5.5" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/><path d="M112.5 65 Q118 61.1 123.5 65 M118 59.5 Q121.3 65 118 70.5" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="132" y="101" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="143" y="101" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="137.5" y="92" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+      </g>
+      <g id="q1055-a-child">
+        <g transform="translate(90 82) scale(0.8)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"><circle r="7"/><path d="M-13 23 Q-12 10 0 10 Q12 10 13 23 Z"/></g>
+        <text x="90" y="111" font-size="9" font-weight="bold" fill="#c3f4e2">Child</text>
+        <text x="90" y="121" font-size="9" font-weight="bold" fill="#c3f4e2">leads</text>
+      </g>
+      <g id="q1055-a-therapist">
+        <g transform="translate(37 72) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"><circle r="7"/><path d="M-13 23 Q-12 10 0 10 Q12 10 13 23 Z"/></g>
+        <text x="42" y="111" font-size="9" font-weight="bold" fill="#cce5ff">Therapist</text>
+        <text x="42" y="121" font-size="9" font-weight="bold" fill="#cce5ff">follows</text>
+      </g>
+      <g id="q1055-a-book">
+        <path d="M32 135 H45 V153 H32 Q29 153 29 150.500 V138 Q29 135 32 135 Z" fill="#294764" stroke="#c8a4ef" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M29 150.500 Q29 148 32 148 H45" fill="none" stroke="#c8a4ef" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="51" y="147.5" font-size="9" text-anchor="start" fill="#dfc3f5">Dibs in Search of Self</text>
+      </g>
+    </g>
+    <g id="q1055-a-takeaway" data-component="takeaway" text-anchor="middle" font-size="10" fill="#cce5ff">
+      <text x="88" y="180">Took Rogers's ideas into play:</text>
+      <text x="88" y="193">accept the child, do not rush</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-error-etymology desc-error-etymology">
+  <title id="title-error-etymology">Error</title>
+  <desc id="desc-error-etymology">Etymology diagram for Error. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-error-etymology" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="357" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Error</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">SEM estimates uncertainty in test scores.</text>
+    <g id="error-etymology-connectors">
+    <path d="M 180 88 V 102" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-error-etymology)"/>
+    <path d="M 180 148 V 162" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-error-etymology)"/>
+    <path d="M 180 208 V 226 H 59 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-error-etymology)"/>
+    <path d="M 180 226 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-error-etymology)"/>
+    <path d="M 180 226 H 301 V 242" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-error-etymology)"/>
+  </g>
+  <g id="error-etymology-component-1-errare-latin" class="quiz-blur">
+    <rect x="90" y="44" width="180" height="44" rx="8" fill="#43284F" stroke="#D6A6EF"/>
+    <text x="180" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">errare · <tspan fill="#D6A6EF">Latin</tspan></text>
+    <text x="180" y="76" text-anchor="middle" font-size="10" fill="#d1e1ed">to wander</text>
+  </g>
+  <g id="error-etymology-component-2-error-latin" class="quiz-blur">
+    <rect x="90" y="104" width="180" height="44" rx="8" fill="#43284F" stroke="#D6A6EF"/>
+    <text x="180" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">error · <tspan fill="#D6A6EF">Latin</tspan></text>
+    <text x="180" y="136" text-anchor="middle" font-size="10" fill="#d1e1ed">wandering, mistake</text>
+  </g>
+  <g id="error-etymology-component-3-error-english" class="quiz-blur">
+    <rect x="90" y="164" width="180" height="44" rx="8" fill="#343E20" stroke="#D4E99A"/>
+    <text x="180" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">error · <tspan fill="#D4E99A">English</tspan></text>
+    <text x="180" y="196" text-anchor="middle" font-size="10" fill="#d1e1ed">departure from a value</text>
+  </g>
+  <g id="error-etymology-component-4-err" class="quiz-blur">
+    <rect x="4" y="244" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="59" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">err</text>
+    <text x="59" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">make a mistake</text>
+  </g>
+  <g id="error-etymology-component-5-error" class="quiz-blur">
+    <rect x="125" y="244" width="110" height="44" rx="8" fill="#193e35" stroke="#78d8b8"/>
+    <text x="180" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">ERROR</text>
+    <text x="180" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">score uncertainty</text>
+  </g>
+  <g id="error-etymology-component-6-errant" class="quiz-blur">
+    <rect x="246" y="244" width="110" height="44" rx="8" fill="#263b52" stroke="#83b7e8"/>
+    <text x="301" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#eef5ff">errant</text>
+    <text x="301" y="276" text-anchor="middle" font-size="10" fill="#d1e1ed">wandering</text>
+  </g>
+  <g class="quiz-blur">
+  <rect x="12" y="298" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="339" text-anchor="middle" font-size="10" fill="currentColor" class="quiz-blur">SEM estimates uncertainty in test scores.</text>
+</svg>

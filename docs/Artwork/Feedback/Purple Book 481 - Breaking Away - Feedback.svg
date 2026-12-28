@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q481-d-title q481-d-desc" data-purple-book-question="481" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q481-d-title">Breaking Away</title>
+  <desc id="q481-d-desc">The leader stays in an opened, dashed group circle. Four members move outwards, each with a written plan for the future. A timeline marks the final part of the group.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q481-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Breaking Away</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Ending and moving on</text>
+        <g id="q481-d-opened-group-circle">
+          <circle cx="88" cy="99" r="23" fill="#24405c" stroke="#83b7e8" stroke-width="1.4" stroke-dasharray="6 5"/>
+        </g>
+        <g id="q481-d-leader">
+          <circle cx="88" cy="90" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M80.35 102.75 Q81.2 95.95 88 95.95 Q94.8 95.95 95.65 102.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="88" y="113" font-size="8" fill="#cce5ff">Leader</text>
+        </g>
+        <g id="q481-d-ways-out">
+          <path d="M67 84 L55 77 M61.5 76.5 L55 77 L58.5 82.5" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M109 84 L121 77 M114.5 76.5 L121 77 L117.5 82.5" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M67 114 L55 121 M61.5 121.5 L55 121 L58.5 115.5" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M109 114 L121 121 M114.5 121.5 L121 121 L117.5 115.5" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q481-d-departing-members">
+          <circle cx="43" cy="69" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M35.35 81.75 Q36.2 74.95 43 74.95 Q49.8 74.95 50.65 81.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="133" cy="69" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.35 81.75 Q126.2 74.95 133 74.95 Q139.8 74.95 140.65 81.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="43" cy="119" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M35.35 131.75 Q36.2 124.95 43 124.95 Q49.8 124.95 50.65 131.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="133" cy="119" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.35 131.75 Q126.2 124.95 133 124.95 Q139.8 124.95 140.65 131.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q481-d-future-plans">
+          <rect x="18" y="67" width="12" height="15" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M21 71.5 H27 M21 74.5 H27 M21 77.5 H25" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="146" y="67" width="12" height="15" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M149 71.5 H155 M149 74.5 H155 M149 77.5 H153" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18" y="117" width="12" height="15" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M21 121.5 H27 M21 124.5 H27 M21 127.5 H25" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="146" y="117" width="12" height="15" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M149 121.5 H155 M149 124.5 H155 M149 127.5 H153" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="34" y="103" font-size="8.5" fill="#c3f4e2">My plan</text>
+          <text x="142" y="103" font-size="8.5" fill="#c3f4e2">My plan</text>
+        </g>
+        <g id="q481-d-group-timeline">
+          <path d="M36 151 H140" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="70.67" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="105.33" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="140" cy="151" r="5" fill="#c49be6" stroke="#ffffff" stroke-width="1.2"/>
+          <text x="36" y="165" font-size="8.5" fill="#cce5ff">Early</text>
+          <text x="140" y="165" font-size="8.5" fill="#cce5ff">Final</text>
+        </g>
+        <g id="q481-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Leader helps members plan</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">for life after the group</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

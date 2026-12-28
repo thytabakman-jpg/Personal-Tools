@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q823-doctorate-title q823-doctorate-desc" data-purple-book-question="823" data-answer-index="0" data-concept-id="psychology-and-the-doctorate" font-family="system-ui,sans-serif">
+  <title id="q823-doctorate-title">Psychology and the Doctorate</title>
+  <desc id="q823-doctorate-desc">Two sets of steps. In psychology only the doctorate step has a tick and the master’s step has a cross. In counselling both steps have a tick. Notes give the 1970s split in ethics codes and the present position.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q823-doctorate-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Psychology and</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">the Doctorate</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Which degree is enough?</text>
+        <g id="q823-doctorate-psychology-steps">
+          <text x="50" y="65" font-size="9.5" fill="#dfc3f5" font-weight="bold">Psychology</text>
+          <rect x="37" y="75" width="49" height="23" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="61.5" y="90" font-size="8.5" fill="#dfc3f5">Doctorate</text>
+          <rect x="14" y="98" width="72" height="23" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="38" y="113" font-size="8.5" fill="#dfc3f5">Master’s</text>
+          <path d="M20 87 L24.5 92 L32 82" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 105 L75 114 M75 105 L66 114" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q823-doctorate-counselling-steps">
+          <text x="126" y="65" font-size="9.5" fill="#cce5ff" font-weight="bold">Counselling</text>
+          <rect x="114" y="75" width="49" height="23" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="138.5" y="90" font-size="8.5" fill="#cce5ff">Doctorate</text>
+          <rect x="91" y="98" width="72" height="23" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="115" y="113" font-size="8.5" fill="#cce5ff">Master’s</text>
+          <path d="M97 87 L101.5 92 L109 82" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M143 110 L147.5 115 L155 105" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q823-doctorate-ethics-split">
+          <text x="88" y="134" font-size="8.5" fill="#cce5ff">1970s: APA and APGA (now ACA)</text>
+          <text x="88" y="144" font-size="8.5" fill="#cce5ff">ended their joint ethics code</text>
+        </g>
+        <g id="q823-doctorate-current-position">
+          <rect x="14" y="150" width="149" height="15" rx="4" fill="#14263b" stroke="#e8b563"/>
+          <text x="88" y="160.5" font-size="8" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Now:</tspan> APA supports master’s training</text>
+        </g>
+        <g id="q823-doctorate-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: psychology insists on</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a doctorate to practise</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

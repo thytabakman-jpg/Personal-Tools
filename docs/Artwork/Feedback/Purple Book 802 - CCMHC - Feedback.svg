@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q802-ccmhc-title q802-ccmhc-desc" data-purple-book-question="802" data-answer-index="0" data-concept-id="ccmhc" font-family="system-ui,sans-serif">
+  <title id="q802-ccmhc-title">CCMHC</title>
+  <desc id="q802-ccmhc-desc">Two steps. The lower step is the NCC, a general certification for all types of counsellor. The higher step is the CCMHC, a specialty certification in clinical mental health. A counsellor climbs from the first step to the second.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q802-ccmhc-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q802-ccmhc-heading"><text x="88" y="25" font-size="13" font-weight="bold" fill="#cce5ff">CCMHC</text><text x="88" y="38" font-size="10" fill="#83b7e8">Certified Clinical</text><text x="88" y="49" font-size="10" fill="#83b7e8">Mental Health Counselor</text></g>
+        <g id="q802-ccmhc-step-one-ncc"><rect x="14" y="133" width="148" height="31" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="88" y="146" font-size="9" font-weight="bold" fill="#cce5ff">Step 1: NCC</text><text x="88" y="157" font-size="8.5" fill="#cce5ff">General: all counsellors</text></g>
+        <g id="q802-ccmhc-step-two-ccmhc"><rect x="66" y="95" width="96" height="34" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="114" y="109" font-size="9" font-weight="bold" fill="#c3f4e2">Step 2: CCMHC</text><text x="114" y="121" font-size="8" fill="#c3f4e2">Specialty certification</text></g>
+        <g id="q802-ccmhc-climbing-counsellor"><g transform="translate(34 115.5) scale(1.2)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><path d="M37 103 Q42 78 86 78 M82 74 L86 78 L82 82" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(106 74.5) scale(1.35)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(132 73)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"><path d="M-3 4 L-5 13 L0 10 L5 13 L3 4"/><circle r="6"/><circle r="2.2" fill="#78d8b8"/></g></g>
+        <g id="q802-ccmhc-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">A credential for a person,</text><text x="88" y="199" font-size="10" fill="#cce5ff">not a licence or a board</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q337-crisis-identity-title q337-crisis-identity-desc" data-purple-book-question="337" data-answer-index="3" data-concept-id="crisis-identity" font-family="system-ui,sans-serif">
+  <title id="q337-crisis-identity-title">Crisis Identity</title>
+  <desc id="q337-crisis-identity-desc">A person looks into a mirror that shows a question mark. Possible roles surround the mirror. This is the identity crisis, a search for who one is.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q337-crisis-identity-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Crisis Identity</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Not a standard term</text>
+        <g id="q337-crisis-identity-person">
+          <circle cx="36" cy="87" r="7.65" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M22.23 109.95 Q23.76 97.71 36 97.71 Q48.24 97.71 49.77 109.95 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="36" y="124" font-size="8" fill="#cce5ff">“Who</text><text x="36" y="134" font-size="8" fill="#cce5ff">am I?”</text>
+        </g>
+        <g id="q337-crisis-identity-question-mirror">
+          <path d="M88 134 V145 M74 146 H102" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="88" cy="95" rx="29" ry="38" fill="#24405c" stroke="#c49be6" stroke-width="2"/><circle cx="88" cy="97" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M76.53 116.12 Q77.8 105.92 88 105.92 Q98.2 105.92 99.47 116.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="88" y="84" font-size="20" fill="#dfc3f5" font-weight="bold">?</text>
+        </g>
+        <g id="q337-crisis-identity-look">
+          <path d="M47 87 H55 M51.5 83.5 L55 87 L51.5 90.5" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q337-crisis-identity-possible-roles">
+          <rect x="125.0" y="63" width="36" height="14" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="143" y="73" font-size="8" fill="#dfc3f5">Friend</text><rect x="125.0" y="87" width="36" height="14" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="143" y="97" font-size="8" fill="#dfc3f5">Student</text><rect x="125.0" y="111" width="36" height="14" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="143" y="121" font-size="8" fill="#dfc3f5">Worker</text><path d="M118 82 L123 77 M119 95 H123 M117 109 L123 115" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.5"/>
+        </g>
+        <g id="q337-crisis-identity-term">
+          <text x="88" y="160" font-size="8" fill="#ffe3b0">Real term: identity crisis (Erikson)</text>
+        </g>
+        <g id="q337-crisis-identity-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A search for who I am,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">often in adolescence</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q223-rationalisation-title q223-rationalisation-desc" data-purple-book-question="223" font-family="system-ui,sans-serif">
+  <title id="q223-rationalisation-title">Rationalisation</title>
+  <desc id="q223-rationalisation-desc">A person who was turned down for a job says aloud, I never wanted that job. Below a dashed line of awareness, a broken heart shows the real reason: it hurt to be turned down.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)" text-anchor="middle">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q223-rationalisation-heading"><text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Rationalisation</text><text x="88" y="36" font-size="10" fill="#83b7e8">An excuse that sounds logical</text></g>
+    <g id="q223-rationalisation-art">
+      <g id="q223-rationalisation-awareness-line"><rect x="16" y="104" width="145" height="54" rx="5" fill="#2b2b4a"/><path d="M16 104 H161" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/></g>
+      <g id="q223-rationalisation-person"><circle cx="38" cy="68.83" r="9.36" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.1 97 Q22.92 81.97 38 81.97 Q53.08 81.97 54.9 97 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+      <g id="q223-rationalisation-stated-reason"><text x="109" y="55" font-size="9" font-weight="bold" fill="#e3b264">Stated reason</text><path d="M70 62 H154 Q159 62 159 67 V88 Q159 93 154 93 H70 Q65 93 65 88 V80 L55 74 L65 72 V67 Q65 62 70 62 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="75" font-size="8.5" fill="#ffe3b0">“I never really</text><text x="112" y="86" font-size="8.5" fill="#ffe3b0">wanted that job”</text></g>
+      <g id="q223-rationalisation-real-reason"><path transform="translate(38 132) scale(1.7)" d="M0 8 C-12 0 -9 -8 -4.5 -8 C-2 -8 0 -6 0 -4 C0 -6 2 -8 4.5 -8 C9 -8 12 0 0 8 Z" fill="#174a50" stroke="#00BCAA" stroke-width="0.71"/><path d="M38 125.5 L34.5 130 L41 134.5 L37 139.5 L38 145" fill="none" stroke="#00BCAA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="109" y="120" font-size="9" font-weight="bold" fill="#c49be6">Real reason, hidden</text><text x="109" y="135" font-size="8.5" fill="#bdf3ec">It hurt to be</text><text x="109" y="146" font-size="8.5" fill="#bdf3ec">turned down</text></g>
+    </g>
+    <g id="feedback-takeaway" data-component="takeaway"><text x="88" y="180" font-size="10" fill="#cce5ff">A believable reason covers</text><text x="88" y="193" font-size="10" fill="#cce5ff">the painful one</text></g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

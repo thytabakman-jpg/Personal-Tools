@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q463-harmonizer-title q463-harmonizer-desc" data-purple-book-question="463" data-answer-index="3" data-concept-id="harmonizer" font-family="system-ui,sans-serif">
+  <title id="q463-harmonizer-title">Harmonizer</title>
+  <desc id="q463-harmonizer-desc">Two group members disagree, shown by amber speech bubbles with jagged lines. The harmonizer sits between them with open arms and a calm bubble that looks for common ground.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q463-harmonizer-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Harmonizer</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Also called the conciliator</text>
+        <g id="q463-harmonizer-disagreeing-members">
+          <path d="M22 53 H58 Q62 53 62 57 V73 Q62 77 58 77 H42 L36 84 L35 77 H22 Q18 77 18 73 V57 Q18 53 22 53 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M26 65 L31 60 L36 70 L41 60 L46 70 L51 60 L54 65" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M118 53 H154 Q158 53 158 57 V73 Q158 77 154 77 H141 L140 84 L134 77 H118 Q114 77 114 73 V57 Q114 53 118 53 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M122 65 L127 60 L132 70 L137 60 L142 70 L147 60 L150 65" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="33" cy="96" r="5.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M23.38 112.25 Q24.5 103.75 33 103.75 Q41.5 103.75 42.62 112.25 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="143" cy="96" r="5.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M133.38 112.25 Q134.5 103.75 143 103.75 Q151.5 103.75 152.62 112.25 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="33" y="124" font-size="8.5" fill="#ffe3b0">Tense</text>
+          <text x="143" y="124" font-size="8.5" fill="#ffe3b0">Tense</text>
+        </g>
+        <g id="q463-harmonizer-harmonizer-between">
+          <path d="M76 111 Q64 112 55 105 M100 111 Q112 112 121 105" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="88" cy="94" r="6.6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M76.45 113.5 Q77.8 103.3 88 103.3 Q98.2 103.3 99.55 113.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="88" y="124" font-size="8.5" fill="#c3f4e2" font-weight="bold">Harmonizer</text>
+        </g>
+        <g id="q463-harmonizer-calming-words">
+          <path d="M25 135 H82 L88 128.5 L94 135 H151 Q156 135 156 140 V156 Q156 161 151 161 H25 Q20 161 20 156 V140 Q20 135 25 135 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="88" y="146" font-size="8.5" fill="#c3f4e2">“You both want this group</text>
+          <text x="88" y="156.5" font-size="8.5" fill="#c3f4e2">to feel fair.”</text>
+        </g>
+        <g id="q463-harmonizer-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Eases tension and tries to</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">keep things going smoothly</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

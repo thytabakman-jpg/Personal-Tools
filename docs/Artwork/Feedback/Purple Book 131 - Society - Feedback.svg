@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q131-society-title q131-society-desc" data-purple-book-question="131" data-answer-index="2" data-concept-id="society" font-family="system-ui,sans-serif">
+  <title id="q131-society-title">Society</title>
+  <desc id="q131-society-desc">A map shows one territory with a clear border. Adults and children live inside it, in two overlapping culture areas. Labels say that the group is independent and renews itself through new generations.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q131-society-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Society</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">A lasting group with a territory</text>
+        <g id="q131-society-territory">
+          <path d="M26 66 L48 56 L78 60 L104 54 L138 59 L157 74 L152 98 L158 118 L138 136 L104 131 L78 138 L44 133 L20 117 L25 92 Z" fill="#24405c" stroke="#cce5ff" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round"/>
+          <text x="88" y="70" font-size="8.5" fill="#cce5ff" font-weight="bold">One territory</text>
+        </g>
+        <g id="q131-society-cultures">
+          <ellipse cx="64" cy="100" rx="33" ry="25" fill="#4d3a63" fill-opacity=".75" stroke="#c49be6" stroke-width="1.2"/>
+          <ellipse cx="114" cy="100" rx="33" ry="25" fill="#285b4a" fill-opacity=".7" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="62" y="89" font-size="8" fill="#dfc3f5">Culture 1</text>
+          <text x="116" y="89" font-size="8" fill="#c3f4e2">Culture 2</text>
+        </g>
+        <g id="q131-society-generations">
+          <g transform="translate(46 98) scale(0.9)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(61 98) scale(0.9)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(73.5 101) scale(0.65)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(117 98) scale(0.9)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(132 98) scale(0.9)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(104.5 101) scale(0.65)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+        </g>
+        <g id="q131-society-features">
+          <rect x="17" y="146" width="66" height="18" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50" y="158" font-size="8.5" fill="#cce5ff">Independent</text>
+          <rect x="93" y="146" width="66" height="18" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="126" y="158" font-size="8.5" fill="#cce5ff">Renews itself</text>
+        </g>
+        <g id="q131-society-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Society: group + territory</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Culture: norms and values</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

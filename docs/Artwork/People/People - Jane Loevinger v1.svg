@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Jane Loevinger</title>
+<desc id="desc">Jane Loevinger, 1918–2008. Seven rising steps, the highest labelled integrated, show ego development in seven stages with two transitions. The top is similar to Maslow’s self-actualised person. She used a sentence-completion test. In place of a portrait: a sheet of her Washington University Sentence Completion Test, with a pencil.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jane Loevinger</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1918–2008</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="sentence-completion-sheet"><rect id="test-sheet" x="2" y="3" width="54" height="81" rx="2" fill="#dcebfa" stroke="#9cc3e8"/><g id="sentence-stem" font-size="8" font-weight="700" fill="#1b3049"><text x="6" y="16" textLength="46" lengthAdjust="spacingAndGlyphs">When people</text><text x="6" y="26">are helpless</text></g>
+<path id="written-answer" d="M7 35 Q9 30 11 34 T15 34 T19 34 T23 33 M27 34 Q29 30 31 34 T35 34 T39 33 M7 45 Q9 41 11 45 T15 45 T19 44" fill="none" stroke="#34587d" stroke-width="1.2" stroke-linecap="round"/><g id="answer-lines" stroke="#83b7e8" stroke-width=".8"><path d="M6 37.5 H52 M6 48.5 H52"/></g>
+<g id="more-sentence-stems"><path d="M6 58 H30 M6 72 H25" stroke="#41658b" stroke-width="2.2" stroke-linecap="round"/><path d="M34 59 H52 M6 65 H52 M29 73 H52 M6 79 H52" stroke="#83b7e8" stroke-width=".8"/></g>
+<g id="pencil" stroke-linejoin="round" transform="translate(23 46) rotate(42)"><path d="M0 0 L8 -3.6 V3.6Z" fill="#f3d3a5" stroke="#1b3049" stroke-width=".7"/><path d="M0 0 L2.8 -1.25 V1.25Z" fill="#1b3049"/><path d="M8 -3.6 H34 V3.6 H8Z" fill="#e0a458" stroke="#1b3049" stroke-width=".7"/><path d="M8 0 H34" stroke="#a87436" stroke-width=".7"/><path d="M34 -3.6 H37 V3.6 H34Z" fill="#8fb1d2" stroke="#1b3049" stroke-width=".7"/><path d="M37 -3.6 H39 Q41 -3.6 41 0 Q41 3.6 39 3.6 H37Z" fill="#d98f8f" stroke="#1b3049" stroke-width=".7"/></g></g>
+<text id="object-caption" x="30" y="96" text-anchor="middle" font-size="8" fill="#a9cdee">Her test sheet</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Ego stages</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1-seven-stages" stroke="#1b3049" stroke-width=".8"><rect x="0" y="45" width="11.2" height="4" fill="#5a86b3"/><rect x="11.5" y="41.3" width="11.2" height="7.7" fill="#5a86b3"/><rect x="23" y="37.6" width="11.2" height="11.4" fill="#5a86b3"/><rect x="34.5" y="33.9" width="11.2" height="15.1" fill="#5a86b3"/><rect x="46" y="30.2" width="11.2" height="18.8" fill="#5a86b3"/><rect x="57.5" y="26.5" width="11.2" height="22.5" fill="#5a86b3"/><rect x="69" y="22.8" width="11.2" height="26.2" fill="#cce5ff"/></g><text x="66" y="21" font-size="8" fill="#ffffff" text-anchor="end">Integrated</text><circle cx="3" cy="58" r="2.3" fill="#83b7e8"/><text x="10" y="61" font-size="8.5" fill="#e5f2ff">7 stages and</text><text x="10" y="70" font-size="8.5" fill="#e5f2ff">2 transitions</text>
+<g id="concept-2"><circle cx="3" cy="78.5" r="2.3" fill="#83b7e8"/><text x="10" y="81.5" font-size="8.5" fill="#e5f2ff">Top: like Maslow</text><text x="10" y="90.5" font-size="8.5" fill="#e5f2ff">self-actualised</text></g>
+<g id="concept-3"><circle cx="3" cy="99" r="2.3" fill="#83b7e8"/><text x="10" y="102" font-size="8.5" fill="#e5f2ff">Sentence-</text><text x="10" y="111" font-size="8.5" fill="#e5f2ff">completion test</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The ego matures step by step</text><text x="88" y="193">towards an integrated self</text></g>
+</g></svg>

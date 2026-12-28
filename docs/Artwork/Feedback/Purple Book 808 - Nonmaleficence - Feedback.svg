@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q808-nonmaleficence-title q808-nonmaleficence-desc" data-purple-book-question="808" data-answer-index="2" data-concept-id="nonmaleficence" font-family="system-ui,sans-serif">
+  <title id="q808-nonmaleficence-title">Nonmaleficence</title>
+  <desc id="q808-nonmaleficence-desc">A counsellor and a client stop at a barrier. Beyond the barrier is a pit marked harm, with sharp points. The counsellor prevents the fall.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q808-nonmaleficence-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Nonmaleficence</text>
+        <text x="88" y="42" fill="#83b7e8">Do no harm</text>
+        <g id="q808-nonmaleficence-ground-and-pit">
+          <path d="M17 121 H102 V160 H17 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 121 H160 V160 H150 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M102 160 L108 147 L114 160 L120 147 L126 160 L132 147 L138 160 L144 147 L150 160 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="126" y="136" font-size="9" font-weight="bold" fill="#ffe3b0">Harm</text>
+        </g>
+        <g id="q808-nonmaleficence-client">
+          <g transform="translate(31 102) scale(1.5)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="31" y="88" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q808-nonmaleficence-counsellor">
+          <g transform="translate(67 102) scale(1.5)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="70" y="88" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q808-nonmaleficence-barrier">
+          <path d="M94 121 V92" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="83" y="94" width="22" height="13" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M88 106 L94 95 M95 106 L101 95" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q808-nonmaleficence-avoided-path">
+          <path d="M99 82 Q121 70 126 109" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M112 76 L121 87 M121 76 L112 87" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="128" y="66" font-size="8" fill="#ffe3b0">Step not taken</text>
+        </g>
+        <g id="q808-nonmaleficence-examples">
+          <text x="59.5" y="137" font-size="8.5" fill="#cce5ff">Limit the risks:</text>
+          <text x="59.5" y="150" font-size="8.5" fill="#cce5ff">know your skills</text>
+        </g>
+        <g id="q808-nonmaleficence-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">Avoid acts that hurt a client;</text>
+          <text x="88" y="199" fill="#cce5ff">beneficence adds the good</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

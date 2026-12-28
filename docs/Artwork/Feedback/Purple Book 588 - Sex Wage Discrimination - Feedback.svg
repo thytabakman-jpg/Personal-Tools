@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q588-d-title q588-d-desc" data-purple-book-question="588" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q588-d-title">Sex-Wage Discrimination</title>
+  <desc id="q588-d-desc">A man and a woman stand on one shared band that says same job. Below him is a tall stack of coins, higher pay; below her is a short stack, lower pay. A not-equal sign stands between the stacks.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q588-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Sex-Wage</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Discrimination</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Unequal pay for equal work</text>
+        <g id="q588-d-workers">
+          <circle cx="38" cy="66" r="6.38" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M26.52 85.12 Q27.8 74.92 38 74.92 Q48.2 74.92 49.48 85.12 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="63" y="80" font-size="8.5" fill="#cce5ff">Man</text>
+          <path d="M129.6 73.5 Q127.5 56.1 138 56.1 Q148.5 56.1 146.4 73.5 Z" fill="#c49be6"/><circle cx="138" cy="66" r="6.38" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M126.53 85.12 Q127.8 74.92 138 74.92 Q148.2 74.92 149.47 85.12 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="108" y="80" font-size="8.5" fill="#dfc3f5">Woman</text>
+        </g>
+        <g id="q588-d-same-job">
+          <rect x="20" y="90" width="136" height="17" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="102" font-size="9" fill="#c3f4e2">Same job, same skills</text>
+        </g>
+        <g id="q588-d-unequal-pay">
+          <ellipse cx="42" cy="148" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><ellipse cx="42" cy="142" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><ellipse cx="42" cy="136" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><ellipse cx="42" cy="130" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><ellipse cx="42" cy="124" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <ellipse cx="134" cy="148" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><ellipse cx="134" cy="142" rx="16" ry="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M80 134 H96 M80 141 H96 M92 128 L84 147" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="42" y="164" font-size="8.5" fill="#ffe3b0">Higher pay</text>
+          <text x="134" y="164" font-size="8.5" fill="#ffe3b0">Lower pay</text>
+        </g>
+        <g id="q588-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">It concerns pay at work,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not career advice</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

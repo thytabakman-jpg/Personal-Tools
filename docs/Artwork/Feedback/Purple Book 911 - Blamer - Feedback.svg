@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q911-blamer-title q911-blamer-desc" data-purple-book-question="911" data-answer-index="0" data-concept-id="blamer" font-family="system-ui,sans-serif">
+  <title id="q911-blamer-title">Blamer</title>
+  <desc id="q911-blamer-desc">Under a stress cloud, a large frowning figure points a finger at a smaller, sad family member and says that it is all their fault. Behind the blamer's back is a covered box labelled own issues.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q911-blamer-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Blamer</text><text x="88" y="42" font-size="10" fill="#83b7e8">Satir: a stress position</text>
+        <g id="q911-blamer-stress">
+          <path d="M49 71 Q41 70 43 63 Q45 57 52 59 Q57 51 66 55 Q75 51 80 59 Q88 57 89 64 Q90 71 83 71 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="66" y="66.5" font-size="8" fill="#ffe3b0">Stress</text><path d="M66 75 l-3 5 h5 l-3 5" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q911-blamer-speech">
+          <path d="M104 54 H154 Q159 54 159 59 V74 Q159 79 154 79 H108 L98 86 L100 76 Q99 75 99 73 V59 Q99 54 104 54 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="129" y="64.5" font-size="8.5" fill="#cce5ff">It is all</text><text x="129" y="74.5" font-size="8.5" fill="#cce5ff">your fault!</text>
+        </g>
+        <g id="q911-blamer-own-issues-hidden">
+          <rect x="16" y="117" width="32" height="28" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M13 117 H51" fill="none" stroke="#c49be6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="130" font-size="8" fill="#dfc3f5">Own</text><text x="32" y="140" font-size="8" fill="#dfc3f5">issues</text>
+        </g>
+        <g id="q911-blamer-blamer-figure">
+          <path d="M53 145 V125 Q53 110 68 110 Q83 110 83 125 V145 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3"/><circle cx="68" cy="98" r="9.5" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3"/><circle cx="64.8" cy="96.6" r="1.12" fill="#cce5ff"/><circle cx="71.2" cy="96.6" r="1.12" fill="#cce5ff"/><path d="M64.8 102.2 Q68 99.64 71.2 102.2" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.5 93 L66.5 95 M73.5 93 L69.5 95" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="158" font-size="8.5" fill="#cce5ff">Blamer</text>
+        </g>
+        <g id="q911-blamer-pointing-finger">
+          <path d="M79 119 L104 112" fill="none" stroke="#83b7e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 119 L104 112" fill="none" stroke="#355a7d" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 111.3 L115 108.8" fill="none" stroke="#cce5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q911-blamer-blamed-person">
+          <circle cx="138" cy="121" r="6.8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M125.76 141.4 Q127.12 130.52 138 130.52 Q148.88 130.52 150.24 141.4 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="135.8" cy="120.35" r="0.77" fill="#c3f4e2"/><circle cx="140.2" cy="120.35" r="0.77" fill="#c3f4e2"/><path d="M135.8 124.2 Q138 122.22 140.2 124.2" fill="none" stroke="#c3f4e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="158" font-size="8.5" fill="#c3f4e2">Blamed</text>
+        </g>
+        <g id="q911-blamer-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Finds fault with others to</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">avoid facing own issues</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

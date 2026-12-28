@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q988-time-series-title q988-time-series-desc" data-purple-book-question="988" data-answer-index="1" data-concept-id="time-series-design" font-family="system-ui,sans-serif">
+  <title id="q988-time-series-title">Time-Series Design</title>
+  <desc id="q988-time-series-desc">A line graph shows three observations, then a treatment band marked X, then three more observations. The scores are steady before the treatment and move to a new steady level after it.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q988-time-series-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Time-Series Design</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Many scores, before and after</text>
+        <g id="q988-time-series-axes">
+          <path d="M26 56 V150 H156" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="18.5" y="104" font-size="8" fill="#a9bdd3" transform="rotate(-90 18.5 104)">Score</text>
+        </g>
+        <g id="q988-time-series-treatment">
+          <rect x="79" y="56" width="18" height="94" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="72" font-size="14" font-weight="bold" fill="#ffe3b0">X</text>
+        </g>
+        <g id="q988-time-series-observations">
+          <path d="M37 127 L53 123 L69 126" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M107 97 L123 92 L139 95" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M69 126 L107 97" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <circle cx="37" cy="127" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="53" cy="123" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="69" cy="126" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="107" cy="97" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="123" cy="92" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="139" cy="95" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="37" y="162" font-size="8.5" fill="#cce5ff">O1</text>
+          <text x="53" y="162" font-size="8.5" fill="#cce5ff">O2</text>
+          <text x="69" y="162" font-size="8.5" fill="#cce5ff">O3</text>
+          <text x="107" y="162" font-size="8.5" fill="#cce5ff">O4</text>
+          <text x="123" y="162" font-size="8.5" fill="#cce5ff">O5</text>
+          <text x="139" y="162" font-size="8.5" fill="#cce5ff">O6</text>
+          <text x="88" y="162" font-size="8.5" font-weight="bold" fill="#ffe3b0">X</text>
+        </g>
+        <g id="q988-time-series-before-and-after">
+          <text x="53" y="72" font-size="9" font-weight="bold" fill="#cce5ff">Before</text>
+          <text x="123" y="72" font-size="9" font-weight="bold" fill="#cce5ff">After</text>
+        </g>
+        <g id="q988-time-series-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Quasi-experimental: no</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">randomly formed groups</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

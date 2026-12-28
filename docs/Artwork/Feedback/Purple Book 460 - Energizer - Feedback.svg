@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q460-energizer-title q460-energizer-desc" data-purple-book-question="460" data-answer-index="0" data-concept-id="energizer" font-family="system-ui,sans-serif">
+  <title id="q460-energizer-title">Energizer</title>
+  <desc id="q460-energizer-desc">A smiling energizer in the centre has raised arms and bright rays. Waves of energy go out to three members, who smile and raise their hands.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q460-energizer-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Energizer</text><text x="88" y="42" font-size="10" fill="#83b7e8">Lifts the group's energy</text>
+        <g id="q460-energizer-rays">
+          <path d="M88 53 V58 M72 58 L75 62 M104 58 L101 62 M63 70 L68 72 M113 70 L108 72" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q460-energizer-energizer">
+          <path d="M80 93 L68 80 M96 93 L108 80" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="77" r="7.65" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M74.23 99.95 Q75.76 87.71 88 87.71 Q100.24 87.71 101.77 99.95 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M85.12 79.16 q2.88 3.42 5.76 0" fill="none" stroke="#78d8b8" stroke-width="1"/>
+          <circle cx="85.48" cy="75.38" r=".7" fill="#78d8b8"/>
+          <circle cx="90.52" cy="75.38" r=".7" fill="#78d8b8"/>
+          <text x="88" y="111" font-size="8.5" fill="#c3f4e2" font-weight="bold">Energizer</text>
+        </g>
+        <g id="q460-energizer-words">
+          <rect x="16" y="56" width="42" height="24" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="37" y="66" font-size="8.5" fill="#c3f4e2">Let's</text>
+          <text x="37" y="76" font-size="8.5" fill="#c3f4e2">try it!</text>
+          <rect x="118" y="56" width="42" height="24" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="139" y="66" font-size="8.5" fill="#c3f4e2">This is</text>
+          <text x="139" y="76" font-size="8.5" fill="#c3f4e2">fun!</text>
+        </g>
+        <g id="q460-energizer-energy-to-members">
+          <path d="M62 107 q-3 5 -8 5 q-5 0 -8 6 M42 114.5 L46 118.5 L50.5 115" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M114 107 q3 5 8 5 q5 0 8 6 M134 114.5 L130 118.5 L125.5 115" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 115 V124 M84.5 121 L88 125 L91.5 121" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q460-energizer-members">
+          <path d="M35 146 L29 136 M49 146 L55 136" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="135" r="5.53" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M32.05 151.57 Q33.16 142.74 42 142.74 Q50.84 142.74 51.95 151.57 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M39.92 136.56 q2.08 2.47 4.16 0" fill="none" stroke="#c49be6" stroke-width="1"/>
+          <circle cx="40.18" cy="133.83" r=".7" fill="#c49be6"/>
+          <circle cx="43.82" cy="133.83" r=".7" fill="#c49be6"/>
+          <path d="M81 146 L75 136 M95 146 L101 136" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="135" r="5.53" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M78.06 151.57 Q79.16 142.74 88 142.74 Q96.84 142.74 97.94 151.57 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M85.92 136.56 q2.08 2.47 4.16 0" fill="none" stroke="#c49be6" stroke-width="1"/>
+          <circle cx="86.18" cy="133.83" r=".7" fill="#c49be6"/>
+          <circle cx="89.82" cy="133.83" r=".7" fill="#c49be6"/>
+          <path d="M127 146 L121 136 M141 146 L147 136" fill="none" stroke="#c49be6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="134" cy="135" r="5.53" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M124.06 151.57 Q125.16 142.74 134 142.74 Q142.84 142.74 143.94 151.57 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M131.92 136.56 q2.08 2.47 4.16 0" fill="none" stroke="#c49be6" stroke-width="1"/>
+          <circle cx="132.18" cy="133.83" r=".7" fill="#c49be6"/>
+          <circle cx="135.82" cy="133.83" r=".7" fill="#c49be6"/>
+          <text x="88" y="164" font-size="8.5" fill="#dfc3f5">Members join in</text>
+        </g>
+        <g id="q460-energizer-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A group role: one member</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">stirs enthusiasm in others</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

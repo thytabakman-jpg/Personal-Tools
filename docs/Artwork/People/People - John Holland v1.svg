@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">John Holland</title>
+<desc id="desc">John Holland, 1919–2008. Career theory with six types: Realistic, Investigative, Artistic, Social, Enterprising and Conventional. Congruence is a match of type and workplace. The Self-Directed Search gives a code of the three highest types. In place of a portrait: Holland’s Self-Directed Search booklet, first published in 1970, with the RIASEC hexagon and three example types highlighted.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Holland</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1919–2008</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="self-directed-search-booklet"><path d="M4 5 H60 V88 H4Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".7"/><rect x="1" y="2" width="57" height="84" rx="1" fill="#34587d" stroke="#9cc3e8"/><g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="29.5" y="14">Self-Directed</text><text x="29.5" y="24">Search</text></g>
+<g id="riasec-hexagon"><path d="M30.0 42.0 L45.2 50.8 L45.2 68.2 L30.0 77.0 L14.8 68.2 L14.8 50.8Z" fill="#14263a" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path id="hexagon-links" d="M30.0 42.0 L30.0 77.0 M45.2 50.8 L14.8 68.2 M45.2 68.2 L14.8 50.8" stroke="#83b7e8" stroke-opacity=".4" stroke-width=".7"/><g id="three-highest" font-size="8" font-weight="700" text-anchor="middle"><circle cx="30.0" cy="42.0" r="5.6" fill="#294764" stroke="#cce5ff" stroke-width=".8"/><text x="30.0" y="44.9" fill="#e5f2ff">R</text><circle cx="45.2" cy="50.8" r="5.6" fill="#83b7e8" stroke="#cce5ff" stroke-width=".8"/><text x="45.2" y="53.6" fill="#14263a">I</text><circle cx="45.2" cy="68.2" r="5.6" fill="#83b7e8" stroke="#cce5ff" stroke-width=".8"/><text x="45.2" y="71.2" fill="#14263a">A</text><circle cx="30.0" cy="77.0" r="5.6" fill="#83b7e8" stroke="#cce5ff" stroke-width=".8"/><text x="30.0" y="79.9" fill="#14263a">S</text><circle cx="14.8" cy="68.2" r="5.6" fill="#294764" stroke="#cce5ff" stroke-width=".8"/><text x="14.8" y="71.2" fill="#e5f2ff">E</text><circle cx="14.8" cy="50.8" r="5.6" fill="#294764" stroke="#cce5ff" stroke-width=".8"/><text x="14.8" y="53.6" fill="#e5f2ff">C</text></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Booklet, 1970</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Career theory</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Six types: </tspan><tspan x="10" dy="11">RIASEC</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="53" r="2.3" fill="#83b7e8"/><text x="10" y="56" font-size="9" fill="#e5f2ff"><tspan x="10">Congruence: </tspan><tspan x="10" dy="11">work suits type</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="81" r="2.3" fill="#83b7e8"/><text x="10" y="84" font-size="9" fill="#e5f2ff"><tspan x="10">SDS: three </tspan><tspan x="10" dy="11">highest types </tspan><tspan x="10" dy="11">as a code</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Personality approach: people</text><text x="88" y="193">seek work that fits their type</text></g>
+</g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">David Wechsler</title>
+<desc id="desc">David Wechsler, 1896–1981. Intelligence tests for each age group: WPPSI for preschool children, WISC for ages 6 to 16, WAIS for adults. He added performance tasks to verbal tasks. Picture: a normal curve with mean 100 and one standard deviation of 15 on each side, 85 to 115. Portrait: a broad head with short thinning grey hair combed to the side, heavy eyelids, a wide nose, a small grey moustache, a suit and a dark tie.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Wechsler</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1896–1981</text></g>
+<g id="portrait" transform="translate(17 48)"><g id="shoulders-and-clothes"><path d="M1.5 93 Q2 75 14 70 L22 64.5 H38 L46 70 Q58 75 58.5 93Z" fill="#41658b" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.5 52 H38.5 V66 L30 73.5 L21.5 66Z" fill="#8fb1d2"/>
+<path d="M21.5 63 L30 72 L38.5 63 L42 68 L34 93 H26 L18 68Z" fill="#edf6ff"/>
+<path d="M21.5 63 L30 72 L25 79 L18.5 67.4Z M38.5 63 L30 72 L35 79 L41.5 67.4Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.6 72.4 H32.4 L31.8 77 L33.6 93 H26.4 L28.2 77Z" fill="#1b3049" stroke="#83b7e8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 80 L31.4 82 L30 84 L28.6 82Z M30 87 L31.4 89 L30 91 L28.6 89Z" fill="#8fb1d2"/>
+<path d="M19 66 L11.5 71.5 L16 79.5 L13 81.5 L26 93 M41 66 L48.5 71.5 L44 79.5 L47 81.5 L34 93" fill="#34587d" stroke="#9cc3e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head"><path d="M10.4 29 Q5.4 27.6 6 34 Q7.6 41 12.4 41Z M49.6 29 Q54.6 27.6 54 34 Q52.4 41 47.6 41Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6 28 C9.4 12 18 5 30 5 C42 5 50.6 12 49.4 28 L48.4 43 Q47 51.6 41 56.6 Q36 60.4 30 60.4 Q24 60.4 19 56.6 Q13 51.6 11.6 43Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 12 Q50 19 49.4 28 L48.4 43 Q47 51.6 41 56.6 Q37 59.8 32 60.3 Q42.6 53 44.2 41 Q46 26 45 12Z" fill="#8fb1d2" fill-opacity=".6"/>
+<path id="short-thinning-hair" d="M11.6 34 L9.8 29 Q7.4 18 12.4 10.8 Q18.6 3 31 3 Q43 3 48 11 Q52.4 18.6 50.2 29 L48.4 34 Q47.6 27.6 47.2 23 Q46.8 17.4 43.4 14.6 Q38 11.6 31.4 12.6 Q24 12.6 17.2 17 Q13.4 20.6 13 26 Q12.6 30.6 11.6 34Z" fill="#6488ad" stroke="#b5cfe8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6 14.4 Q22 7.6 32 7.4 M18.4 15.4 Q25 10 34.4 10.2 M36 6.4 Q42.4 7.6 45.6 12 M11.6 24 Q11.6 18.4 13.6 15 M49 25 Q48.8 19 47.4 16" fill="none" stroke="#b5cfe8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.6 17 Q24 14.4 29.6 14.4" fill="none" stroke="#7397bc" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 22.4 Q30 20.8 38 22.4" fill="none" stroke="#7397bc" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 28 Q20.6 25.2 26.4 27.4 M44 28 Q39.4 25.2 33.6 27.4" fill="none" stroke="#34587d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.8 33.3 Q21.6 31.3 25.4 33.3 Q21.6 34.1 17.8 33.3Z M34.6 33.3 Q38.4 31.3 42.2 33.3 Q38.4 34.1 34.6 33.3Z" fill="#eaf4ff"/><circle cx="21.6" cy="32.9" r="1.05" fill="#1b3049"/><circle cx="38.4" cy="32.9" r="1.05" fill="#1b3049"/><path d="M17.8 33.3 Q21.6 31.3 25.4 33.3 M34.6 33.3 Q38.4 31.3 42.2 33.3" fill="none" stroke="#24435f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.4 31.2 Q21.6 29 25.8 31.4 M42.6 31.2 Q38.4 29 34.2 31.4 M18.4 36 Q21.6 37.4 25 36 M41.6 36 Q38.4 37.4 35 36" fill="none" stroke="#6489af" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.6 33 Q27.6 38 25 41 Q23.8 44 26.6 44.2 Q30 46.6 33.4 44.2 Q36.2 44 35 41 Q33.6 39.6 33.2 38" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.8 42.6 Q18.4 45.4 18.4 50 M37.2 42.6 Q41.6 45.4 41.6 50" fill="none" stroke="#6489af" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="small-moustache" d="M23.6 49.6 L25.4 46.8 L29.4 46.6 L29.6 49.4Z M36.4 49.6 L34.6 46.8 L30.6 46.6 L30.4 49.4Z" fill="#6488ad" stroke="#6488ad" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.4 49 L26.4 47.4 M27.6 49 L28 47.2 M34.6 49 L33.6 47.4 M32.4 49 L32 47.2" fill="none" stroke="#dcebfa" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.6 51.6 Q30 53.2 36.4 51.2" fill="none" stroke="#34587d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.6 55 Q30 56 33.4 55" fill="none" stroke="#6489af" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Wechsler scales</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="wechsler-idea-picture"><path d="M1 40 C20.0 40 21.0 16 35.5 16 C50.0 16 51.0 40 70 40Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M35.5 16 V40 M23.5 27 V40 M47.5 27 V40" stroke="#cce5ff" stroke-width=".9" stroke-dasharray="2 1.6"/><text x="35.5" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">100</text><text x="15" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">85</text><text x="56" y="50" font-size="8" fill="#e5f2ff" text-anchor="middle">115</text></g>
+<g id="concept-1"><circle cx="2.3" cy="60.0" r="2" fill="#83b7e8"/><text x="7" y="63.0" font-size="8.6" fill="#e5f2ff"><tspan x="7">WPPSI: preschool</tspan></text></g>
+<g id="concept-2"><circle cx="2.3" cy="71.5" r="2" fill="#83b7e8"/><text x="7" y="74.5" font-size="8.6" fill="#e5f2ff"><tspan x="7">WISC: ages 6–16</tspan></text></g>
+<g id="concept-3"><circle cx="2.3" cy="83.0" r="2" fill="#83b7e8"/><text x="7" y="86.0" font-size="8.6" fill="#e5f2ff"><tspan x="7">WAIS: adults</tspan></text></g>
+<g id="concept-4"><circle cx="2.3" cy="94.5" r="2" fill="#83b7e8"/><text x="7" y="97.5" font-size="8.6" fill="#e5f2ff"><tspan x="7">Older: verbal, </tspan><tspan x="7" dy="10.5">performance IQ</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">IQ tests for each age group:</text><text x="88" y="193">mean 100, SD 15</text></g>
+</g></svg>

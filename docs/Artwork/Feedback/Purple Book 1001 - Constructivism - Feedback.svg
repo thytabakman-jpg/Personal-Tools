@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1001-constructivism-title q1001-constructivism-desc" data-purple-book-question="1001" data-answer-index="0" data-concept-id="constructivism" font-family="system-ui,sans-serif">
+<title id="q1001-constructivism-title">Constructivism</title>
+<desc id="q1001-constructivism-desc">A child first has one idea: four legs means dog. The child then meets a cat. The child builds a changed idea with two groups, dog and cat.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q1001-constructivism-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Constructivism</text>
+<text x="88" y="42" fill="#83b7e8">Piaget: children build ideas</text>
+<g id="q1001-constructivism-old-idea">
+<text x="47" y="60" font-size="8.5" fill="#cce5ff" font-weight="bold">First idea</text>
+<rect x="20" y="65" width="54" height="38" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<g transform="translate(46 81)"><path d="M-9 -5 L-13 -10 M-9 -5 H7 V-11 H13 L15 -7 H12 V9 H8 V2 H-5 V9 H-9 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="47" y="99" font-size="7.8" fill="#cce5ff">4 legs = dog</text>
+</g>
+<g id="q1001-constructivism-new-experience">
+<text x="130" y="60" font-size="8.5" fill="#ffe3b0" font-weight="bold">Meets a cat</text>
+<rect x="103" y="65" width="54" height="38" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<g transform="translate(130 81)"><path d="M-8 -3 Q-14 -4 -12 -13 M-8 -3 H4 V-13 L7 -10 H10 L13 -13 V-4 H10 V9 H7 V2 H-4 V9 H-8 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="130" y="99" font-size="7.8" fill="#ffe3b0">“Meow”</text>
+<text x="88.5" y="89" font-size="15" fill="#cce5ff" font-weight="bold">+</text>
+</g>
+<g id="q1001-constructivism-child-builds">
+<path d="M88.5 98 V113 M84.5 108 L88.5 113 L92.5 108" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(34 131) scale(1.7)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+<text x="34" y="164" font-size="8.5" fill="#c3f4e2">Child</text>
+<rect x="58" y="119" width="48" height="30" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<g transform="translate(81 135)"><path d="M-9 -5 L-13 -10 M-9 -5 H7 V-11 H13 L15 -7 H12 V9 H8 V2 H-5 V9 H-9 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="108" y="119" width="48" height="30" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<g transform="translate(132 136)"><path d="M-8 -3 Q-14 -4 -12 -13 M-8 -3 H4 V-13 L7 -10 H10 L13 -13 V-4 H10 V9 H7 V2 H-4 V9 H-8 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="107" y="161" font-size="8.5" fill="#c3f4e2" font-weight="bold">Builds a new idea</text>
+</g>
+<g id="q1001-constructivism-takeaway" data-component="takeaway">
+<text x="88" y="186" fill="#cce5ff">Focus: the child’s mind,</text>
+<text x="88" y="199" fill="#cce5ff">not the systems around it</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

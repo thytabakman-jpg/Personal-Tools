@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Joseph Wolpe</title>
+<desc id="desc">Joseph Wolpe, 1915–1997. Behaviour therapy: systematic desensitisation, a hierarchy that starts with the least feared item, and SUDS ratings of distress. In reciprocal inhibition, relaxation counters anxiety. In place of a portrait: a laboratory cage with a cat and food, from his experiments of the late 1940s. Food in the presence of weaker, then stronger fear cues reduced the cats’ fear and led to systematic desensitisation.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Joseph Wolpe</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1915–1997</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="laboratory-cage"><path id="cage-handle" d="M22 8 V4 Q22 1.5 25 1.5 H35 Q38 1.5 38 4 V8" fill="none" stroke="#9cc3e8" stroke-width="1.8"/><rect id="cage-back" x="1.5" y="8" width="57" height="72" rx="3" fill="#24435f"/><path id="cage-bars" d="M9.5 9 V78 M17.5 9 V78 M25.5 9 V78 M34 9 V78 M42.5 9 V78 M50.5 9 V78" stroke="#6488ad" stroke-width="1.3"/>
+<g id="cat" fill="#dcebfa" stroke="#1b3049" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"><path id="cat-tail" d="M12 71 Q3.5 66 7 56 Q8.5 51 6.5 48" fill="none" stroke="#dcebfa" stroke-width="3.6"/><path id="cat-body" d="M10 75 Q8 55 20 46 L34 45 Q36 54 35 64 L36 72 Q39 72.5 39 75Z"/><path id="cat-head" d="M17.5 37 Q16.5 31 18.5 22 L25 26.5 Q28.5 25.5 32 26.5 L38 22 Q40.5 31 39 37 Q37 46 28.3 46 Q19.5 46 17.5 37Z"/><path id="cat-features" d="M23.5 34 V36 M33.5 34 V36 M27 39 H30 L28.5 40.500Z M12 38 L18 39 M12.5 43 L18.5 41 M45 38 L39 39 M44.5 43 L38.5 41 M29 60 V74 M20 75 Q15 65 23 63" fill="none" stroke="#34587d" stroke-width="1.1"/></g>
+<g id="food-dish"><path id="food" d="M41 69 Q42 64.5 45 66 Q48 62.5 50.5 66 Q54 65 55 69Z" fill="#DB9046" stroke="#f3d3a5" stroke-width=".6"/><path id="dish" d="M39.5 69 H56.5 L54 76 H42Z" fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".8" stroke-linejoin="round"/></g>
+<rect id="cage-frame" x="1.5" y="8" width="57" height="72" rx="3" fill="none" stroke="#9cc3e8" stroke-width="2"/><path id="cage-tray" d="M1 77 H59 V84 H1Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/></g>
+<text id="object-caption" x="30" y="95" text-anchor="middle" font-size="8" fill="#a9cdee">Cat and food</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Behaviour </tspan><tspan x="0" dy="11.5">therapy</tspan></text>
+<path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="32" r="2.3" fill="#DB9046"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Systematic </tspan><tspan x="10" dy="11">desensitisation</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="59" r="2.3" fill="#DB9046"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Hierarchy: least </tspan><tspan x="10" dy="11">feared item first</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="86" r="2.3" fill="#DB9046"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">SUDS: client </tspan><tspan x="10" dy="11">rates distress</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Reciprocal inhibition:</text><text x="88" y="193">relaxation counters anxiety</text></g>
+</g></svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q760-replication-title q760-replication-desc" data-purple-book-question="760" data-answer-index="3" data-concept-id="replication" font-family="system-ui,sans-serif">
+  <title id="q760-replication-title">Replication</title>
+  <desc id="q760-replication-desc">The same experiment is run by the first team and then by two other teams. Their bar charts are almost identical, so arrows lead to one result: reliable, which means consistent. A note says that reliable does not prove valid.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q760-replication-art" text-anchor="middle">
+      <text x="88.5" y="18" font-size="13" fill="#cce5ff" font-weight="bold">Replication</text>
+      <text x="88.5" y="32" font-size="10" fill="#83b7e8">Repeat the study, compare</text>
+      <g id="q760-replication-three-studies">
+        <rect x="16" y="43" width="43" height="60" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="37.5" y="54" font-size="8" fill="#cce5ff" font-weight="bold">Study 1</text>
+        <path d="M23 88 H52" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="26" y="76" width="6" height="12" rx="1" fill="#cce5ff"/>
+        <rect x="34.5" y="62" width="6" height="26" rx="1" fill="#cce5ff"/>
+        <rect x="43" y="70" width="6" height="18" rx="1" fill="#cce5ff"/>
+        <text x="37.5" y="98" font-size="7.5" fill="#cce5ff">Team A</text>
+        <rect x="67" y="43" width="43" height="60" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="88.5" y="54" font-size="8" fill="#cce5ff" font-weight="bold">Study 2</text>
+        <path d="M74 88 H103" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="77" y="75" width="6" height="13" rx="1" fill="#cce5ff"/>
+        <rect x="85.5" y="63" width="6" height="25" rx="1" fill="#cce5ff"/>
+        <rect x="94" y="70" width="6" height="18" rx="1" fill="#cce5ff"/>
+        <text x="88.5" y="98" font-size="7.5" fill="#cce5ff">Team B</text>
+        <rect x="118" y="43" width="43" height="60" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="139.5" y="54" font-size="8" fill="#cce5ff" font-weight="bold">Study 3</text>
+        <path d="M125 88 H154" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="128" y="76" width="6" height="12" rx="1" fill="#cce5ff"/>
+        <rect x="136.5" y="62" width="6" height="26" rx="1" fill="#cce5ff"/>
+        <rect x="145" y="71" width="6" height="17" rx="1" fill="#cce5ff"/>
+        <text x="139.5" y="98" font-size="7.5" fill="#cce5ff">Team C</text>
+      </g>
+      <g id="q760-replication-almost-identical-findings">
+        <path d="M37.5 106 V112 H139.5 V106 M88.5 106 V112" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88.5 112 L88.5 120 M90.6 116.6 L88.5 120 L86.4 116.6" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q760-replication-reliable">
+        <rect x="28" y="123" width="121" height="20" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="88.5" y="137" font-size="10" fill="#c3f4e2" font-weight="bold">Reliable = consistent</text>
+        <text x="88.5" y="156" font-size="8" fill="#ffd88f">Reliable does not prove valid</text>
+      </g>
+      <g id="q760-replication-takeaway" data-component="takeaway">
+        <text x="88.5" y="179" font-size="10" fill="#cce5ff">Others find nearly the same:</text>
+        <text x="88.5" y="192" font-size="10" fill="#cce5ff">the experiment is reliable</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

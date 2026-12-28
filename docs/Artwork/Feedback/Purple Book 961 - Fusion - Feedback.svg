@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q961-d-title q961-d-desc" data-purple-book-question="961" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q961-d-title">Fusion</title>
+  <desc id="q961-d-desc">Two overlapping labels show thinking and feeling merging. Below, teal feeling rises from the chest into the purple head of each of two people. Their bodies also overlap, so the boundary between self and other is blurred.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q961-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Fusion</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Opposite of differentiation</text>
+          <g id="q961-d-merge">
+            <rect x="31" y="52" width="66" height="16" rx="8" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2"/>
+            <rect x="79" y="52" width="66" height="16" rx="8" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" fill-opacity=".72"/>
+            <text x="57" y="63" font-size="8.5" fill="#e2d3fa">Thinking</text>
+            <text x="119" y="63" font-size="8.5" fill="#bdf3ec">Feeling</text>
+          </g>
+          <g id="q961-d-self">
+            <path d="M19 163 V137 Q19 119 37 119 H79 Q97 119 97 137 V163 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="58" cy="93" r="19" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2"/><path d="M39.6 88 Q49 81 58 88 T76.4 88 A19 19 0 0 1 66 110.2 V122 H50 V110.2 A19 19 0 0 1 39.6 88 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <g id="q961-d-other">
+            <path d="M79 163 V137 Q79 119 97 119 H139 Q157 119 157 137 V163 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round" fill-opacity=".72"/>
+            <circle cx="118" cy="93" r="19" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2"/><path d="M99.6 88 Q109 81 118 88 T136.4 88 A19 19 0 0 1 126 110.2 V122 H110 V110.2 A19 19 0 0 1 99.6 88 Z" fill="#174a50" stroke="#00BCAA" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <g id="q961-d-blurred-boundary">
+            <path d="M88 113 V163" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+          </g>
+          <g id="q961-d-labels">
+            <text x="47" y="143" font-size="9" font-weight="bold" fill="#bdf3ec">Self</text>
+            <text x="129" y="143" font-size="9" font-weight="bold" fill="#bdf3ec">Other</text>
+            <text x="88" y="108" font-size="12" font-weight="bold" fill="#cce5ff">?</text>
+          </g>
+        <g id="q961-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Loss of a separate</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">sense of self</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

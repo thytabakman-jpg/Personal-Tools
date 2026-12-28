@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q435-c-title q435-c-desc" data-purple-book-question="435" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q435-c-title">Both Prior Responses</title>
+  <desc id="q435-c-desc">Two small cards sit side by side. One shows four different problems in separate boxes. The other shows one key above two locks. A label below says that neither is universality.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q435-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Both Prior Responses</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Two ideas, both off target</text>
+        <g id="q435-c-unique-problems"><rect x="15" y="55" width="64" height="69" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="47" y="67" font-size="8.5" font-weight="bold" fill="#cce5ff">All unique</text>
+          <rect x="22" y="74" width="22" height="20" rx="3" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M33 79.25 L37.94 87.8 H28.06 Z" fill="#e3b264"/>
+          <rect x="48" y="74" width="22" height="20" rx="3" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="59" cy="84" r="4.18" fill="#e3b264"/>
+          <rect x="22" y="98" width="22" height="20" rx="3" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="29.2" y="104.2" width="7.6" height="7.6" fill="#e3b264"/>
+          <rect x="48" y="98" width="22" height="20" rx="3" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M59 102.68 L63.18 108 L59 113.32 L54.82 108 Z" fill="#e3b264"/></g>
+        <g id="q435-c-universal-solution"><rect x="98" y="55" width="64" height="69" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="130" y="67" font-size="8.5" font-weight="bold" fill="#cce5ff">One solution</text>
+          <circle cx="119" cy="81" r="7.2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.6"/>
+          <path d="M119 77.8 L122.33 83.56 H115.67 Z" fill="#78d8b8"/>
+          <path d="M126.2 81 H146.2 V85.8 M140.6 81 V85" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M110.5 101 V97.25 Q110.5 92 115 92 Q119.5 92 119.5 97.25 V104" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="106.75" y="104" width="16.5" height="14.25" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M115 107.79 L118.7 114.2 H111.3 Z" fill="#78d8b8"/>
+          <path d="M140.5 104 V100.25 Q140.5 95 145 95 Q149.5 95 149.5 100.25 V104" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="136.75" y="104" width="16.5" height="14.25" rx="3" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="145" cy="111.35" r="3.13" fill="#e3b264"/></g>
+        <g id="q435-c-combined"><circle cx="88.5" cy="89.5" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M84.5 89.5 H92.5 M88.5 85.5 V93.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q435-c-neither"><rect x="15" y="134" width="147" height="21" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88.5" y="148" font-size="9" font-weight="bold" fill="#ffe3b0">Neither is universality</text></g>
+        <g id="q435-c-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Universality means others</text><text x="88" y="199" font-size="10" fill="#cce5ff">face a similar problem too</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

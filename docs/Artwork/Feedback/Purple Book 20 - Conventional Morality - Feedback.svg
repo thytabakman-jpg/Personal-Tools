@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q20-conventional-title q20-conventional-desc" data-purple-book-question="20" data-answer-index="1" data-concept-id="conventional-morality" font-family="system-ui,sans-serif">
+  <title id="q20-conventional-title">Conventional Morality</title>
+  <desc id="q20-conventional-desc">Two expectations stand above a row of people: be good and obey the law. One person moves into the empty place in the row, to conform. Three steps show that this is the second of three levels.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q20-conventional-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Conventional</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Morality</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Level 2: society’s view</text>
+        <g id="q20-conventional-expectation-approval">
+          <rect x="18" y="57" width="64" height="28" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M31 78 C20 70 24 63 31 68 C38 63 42 70 31 78 Z" fill="#78d8b8" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="60" y="74.5" font-size="8.5" fill="#c3f4e2">Be good</text>
+        </g>
+        <g id="q20-conventional-expectation-law">
+          <rect x="87" y="57" width="72" height="28" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M102 64 V78 M97 78 H107 M94 67 H110 M94 67 L91.500 73 H96.500 Z M110 67 L107.500 73 H112.500 Z" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="135.5" y="74.5" font-size="8.5" fill="#c3f4e2">Obey law</text>
+        </g>
+        <g id="q20-conventional-society">
+          <text x="42" y="109" font-size="8.5" fill="#cce5ff">Society</text>
+          <g transform="translate(76 99) scale(1.15)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(98 99) scale(1.15)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(142 99) scale(1.15)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(120 99) scale(1.15)"><circle cx="0" cy="0" r="4.25" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/></g>
+          <path d="M64 116 H154" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q20-conventional-person-conforms">
+          <path d="M120 133 V121 M116.500 124.500 L120 120.500 L123.500 124.500" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(120 143) scale(1.35)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="86" y="154" font-size="8.5" fill="#c3f4e2">Conforms</text>
+        </g>
+        <g id="q20-conventional-level-steps">
+          <rect x="18" y="153" width="14" height="11" fill="#294764" stroke="#83b7e8"/><text x="25" y="161" font-size="8" fill="#cce5ff">1</text>
+          <rect x="32" y="147" width="14" height="17" fill="#83b7e8" stroke="#83b7e8"/><text x="39" y="161" font-size="8" fill="#1b3049" font-weight="bold">2</text>
+          <rect x="46" y="141" width="14" height="23" fill="#294764" stroke="#83b7e8"/><text x="53" y="161" font-size="8" fill="#cce5ff">3</text>
+        </g>
+        <g id="q20-conventional-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Approval and social order</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">guide right and wrong</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

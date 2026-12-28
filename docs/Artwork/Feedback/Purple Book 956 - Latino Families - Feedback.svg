@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q956-latino-families-title q956-latino-families-desc" data-purple-book-question="956" data-answer-index="0" data-concept-id="latino-families" font-family="system-ui,sans-serif">
+  <title id="q956-latino-families-title">Latino Families</title>
+  <desc id="q956-latino-families-desc">A three-generation family linked by strong ties stands on the left. A brick wall of barriers separates it from work, income and school. Labels show higher unemployment, more poverty and fewer diplomas on average.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q956-latino-families-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Latino Families</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Unequal access, on average</text>
+        <g id="q956-latino-families-family">
+          <path d="M29 87 L42 74 L55 87 M29 101 L42 119 L55 101" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+          <g transform="translate(42 63) scale(1)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(27 88) scale(1)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(57 88) scale(1)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(42 116) scale(0.8)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M42 101 C35 96 36 90 39.5 90 C41.5 90 42 92 42 92.5 C42 92 42.5 90 44.5 90 C48 90 49 96 42 101 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="41" y="143" font-size="8.5" fill="#c3f4e2">Strong</text>
+          <text x="41" y="153" font-size="8.5" fill="#c3f4e2">family ties</text>
+        </g>
+        <g id="q956-latino-families-barriers">
+          <rect x="69" y="60.0" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="72.6" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="85.2" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="97.8" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="110.4" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="123.0" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="135.6" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><rect x="69" y="148.2" width="14" height="12.6" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+        </g>
+        <g id="q956-latino-families-gaps">
+          <rect x="93" y="69" width="16" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><path d="M98 69 V66 H104 V69 M93 74 H109" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114" y="72" font-size="7.5" font-weight="bold" text-anchor="start" fill="#ffe3b0">Higher</text>
+          <text x="114" y="81" font-size="7.5" text-anchor="start" fill="#ffe3b0">joblessness</text>
+          <circle cx="101" cy="107" r="8" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="101" y="110.5" font-size="10" font-weight="bold" fill="#ffe3b0">$</text>
+          <text x="114" y="105" font-size="7.5" font-weight="bold" text-anchor="start" fill="#ffe3b0">More</text>
+          <text x="114" y="114" font-size="7.5" text-anchor="start" fill="#ffe3b0">poverty</text>
+          <path d="M95 138 V144 Q101 147 107 144 V138" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M91 137 L101 132 L111 137 L101 142 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="114" y="137" font-size="7.5" font-weight="bold" text-anchor="start" fill="#ffe3b0">Fewer</text>
+          <text x="114" y="146" font-size="7.5" text-anchor="start" fill="#ffe3b0">diplomas</text>
+        </g>
+        <g id="q956-latino-families-barrier-label">
+          <text x="122" y="160" font-size="7.5" fill="#cce5ff">Barriers, not culture</text>
+        </g>
+        <g id="q956-latino-families-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: gaps in all three</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Now: most finish school</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q217-child-adult-parent-title q217-child-adult-parent-desc" data-purple-book-question="217" data-answer-index="0" data-concept-id="child-adult-parent" font-family="system-ui,sans-serif">
+  <title id="q217-child-adult-parent-title">Child Adult Parent</title>
+  <desc id="q217-child-adult-parent-desc">Three stacked circles show the Parent, Adult and Child ego states of transactional analysis. Each one speaks in its own way. Each is roughly like a part of Freud's structural theory: superego, ego and id.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q217-child-adult-parent-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Child, Adult, Parent</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Berne's three ego states</text>
+        <g id="q217-child-adult-parent-parent">
+          <circle cx="38" cy="71" r="17" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+          <text x="38" y="74" font-size="8" fill="#ffe3b0" font-weight="bold">Parent</text>
+          <path d="M75 57 H154 Q159 57 159 62 V68 Q159 73 154 73 H75 Q70 73 70 68 L60 67 L70 62 Q70 57 75 57 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114.5" y="68" font-size="8.5" fill="#ffe3b0">You should tidy up</text>
+          <text x="114.5" y="84" font-size="8" fill="#83b7e8">roughly like superego</text>
+        </g>
+        <g id="q217-child-adult-parent-adult">
+          <circle cx="38" cy="107" r="17" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="38" y="110" font-size="8" fill="#cce5ff" font-weight="bold">Adult</text>
+          <path d="M75 93 H154 Q159 93 159 98 V104 Q159 109 154 109 H75 Q70 109 70 104 L60 103 L70 98 Q70 93 75 93 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114.5" y="104" font-size="8.5" fill="#cce5ff">Check the facts</text>
+          <text x="114.5" y="120" font-size="8" fill="#83b7e8">roughly like ego</text>
+        </g>
+        <g id="q217-child-adult-parent-child">
+          <circle cx="38" cy="143" r="17" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+          <text x="38" y="146" font-size="8" fill="#dfc3f5" font-weight="bold">Child</text>
+          <path d="M75 129 H154 Q159 129 159 134 V140 Q159 145 154 145 H75 Q70 145 70 140 L60 139 L70 134 Q70 129 75 129 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114.5" y="140" font-size="8.5" fill="#dfc3f5">I want to play!</text>
+          <text x="114.5" y="156" font-size="8" fill="#83b7e8">roughly like id</text>
+        </g>
+        <g id="q217-child-adult-parent-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A structural model in TA,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not levels of awareness</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

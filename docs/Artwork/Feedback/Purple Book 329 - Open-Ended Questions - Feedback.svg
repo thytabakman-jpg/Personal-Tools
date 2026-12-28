@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q329-open-ended-questions-title q329-open-ended-questions-desc" data-purple-book-question="329" data-answer-index="1" data-concept-id="open-ended-questions" font-family="system-ui,sans-serif">
+  <title id="q329-open-ended-questions-title">Open-Ended Questions</title>
+  <desc id="q329-open-ended-questions-desc">Two exchanges are compared. An open question that starts with how leads to a large reply bubble full of lines. A closed question that starts with did leads to a small reply of one word.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q329-open-ended-questions-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Open-Ended</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Questions</text>
+        <text x="88" y="49" fill="#83b7e8">Room for a full answer</text>
+        <g id="q329-open-ended-questions-open-question">
+          <text x="18" y="65" font-size="9" fill="#78d8b8" font-weight="bold" text-anchor="start">Open</text><path d="M23 70 H69 Q74 70 74 75 V96 Q74 101 69 101 H35 L27 107 L27 101 H23 Q18 101 18 96 V75 Q18 70 23 70 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="46" y="82.5" font-size="8.5" fill="#cce5ff">How was</text><text x="46" y="93.5" font-size="8.5" fill="#cce5ff">your week?</text><path d="M78 85 H91 M86.5 81 L91 85 L86.5 89" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 57 H154 Q159 57 159 62 V97 Q159 102 154 102 H150 L150 108 L142 102 H101 Q96 102 96 97 V62 Q96 57 101 57 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M104 65.5 H150 M104 72.5 H145 M104 79.5 H151 M104 86.5 H140 M104 93.5 H132" fill="none" stroke="#c3f4e2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q329-open-ended-questions-closed-question">
+          <path d="M18 113 H158" fill="none" stroke="#7892b0" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><text x="18" y="125" font-size="9" fill="#e3b264" font-weight="bold" text-anchor="start">Closed</text><path d="M23 130 H69 Q74 130 74 135 V150 Q74 155 69 155 H35 L27 161 L27 155 H23 Q18 155 18 150 V135 Q18 130 23 130 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="46" y="145.5" font-size="8.5" fill="#cce5ff">Did it rain?</text><path d="M78 143 H91 M86.5 139 L91 143 L86.5 147" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 134 H119 Q124 134 124 139 V147 Q124 152 119 152 H113 L105 158 L105 152 H101 Q96 152 96 147 V139 Q96 134 101 134 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="110" y="146.5" font-size="8.5" fill="#ffe3b0">Yes</text>
+        </g>
+        <g id="q329-open-ended-questions-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">They invite more than</text>
+          <text x="88" y="199" fill="#cce5ff">&#8220;yes&#8221; or &#8220;no&#8221;</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

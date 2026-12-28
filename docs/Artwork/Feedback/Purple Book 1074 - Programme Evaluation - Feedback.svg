@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1074-action-title q1074-action-desc" data-purple-book-question="1074" data-answer-index="2" data-concept-id="programme-evaluation" font-family="system-ui,sans-serif">
+  <title id="q1074-action-title">Programme Evaluation</title>
+  <desc id="q1074-action-desc">Programme staff stand in the centre. Around them are four questions in a cycle: is it needed, for whom, how long, and what are the outcomes.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1074-action-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Programme Evaluation</text>
+        <text x="88" y="42" fill="#83b7e8">Staff ask, the programme learns</text>
+        <g id="q1074-action-cycle-arrows">
+          <path d="M113.2 73.4 A45.15 43 0 0 1 130.7 95.0 M131.7 89.6 L130.7 95.0 L126.0 92.1" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M130.9 122.3 A45.15 43 0 0 1 113.2 144.6 M118.7 144.4 L113.2 144.6 L115.0 139.4" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62.8 144.6 A45.15 43 0 0 1 45.3 123.0 M44.3 128.4 L45.3 123.0 L50.0 125.9" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M45.1 95.7 A45.15 43 0 0 1 62.8 73.4 M57.3 73.6 L62.8 73.4 L61.0 78.6" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1074-action-cycle-steps">
+          <rect x="63" y="56" width="50" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="68" font-size="9" fill="#cce5ff">Needed?</text>
+          <rect x="112" y="100" width="46" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="135" y="112" font-size="9" fill="#cce5ff">Who for?</text>
+          <rect x="63" y="144" width="50" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="156" font-size="9" fill="#cce5ff">How long?</text>
+          <rect x="18" y="100" width="46" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="41" y="112" font-size="9" fill="#cce5ff">Results?</text>
+        </g>
+        <g id="q1074-action-staff-in-own-workplace">
+          <g transform="translate(79 113) scale(0.9)"><circle cx="0" cy="-17" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(97 113) scale(0.9)"><circle cx="0" cy="-17" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="88" y="125" font-size="8.5" fill="#dfc3f5" font-weight="bold">Staff</text>
+        </g>
+        <g id="q1074-action-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">For better decisions;</text>
+          <text x="88" y="199" fill="#cce5ff">not to test a theory</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

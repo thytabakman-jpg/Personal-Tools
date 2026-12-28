@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q12-b-title q12-b-desc" data-purple-book-question="12" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q12-b-title">Conservation</title>
+  <desc id="q12-b-desc">Water is poured from a wide glass into a tall, narrow glass. The water level is higher but the amount is the same. A green bracket joins the two glasses.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q12-b-art" text-anchor="middle" font-size="10">
+      <text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Conservation</text>
+      <text x="88" y="36" font-size="10" fill="#83b7e8">Same amount, new shape</text>
+      <g id="q12-b-wide-glass">
+        <rect x="24" y="96" width="52" height="26" fill="#4a7ba6"/>
+        <path d="M24 80 V122 H76 V80" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g id="q12-b-pour">
+        <text x="94" y="87" font-size="8.5" fill="#cce5ff">pour</text>
+        <path d="M83 97 H104 M99 92.5 L104.5 97 L99 101.5" fill="none" stroke="#83b7e8" stroke-width="1.8"/>
+      </g>
+      <g id="q12-b-tall-glass">
+        <rect x="115" y="70" width="26" height="52" fill="#4a7ba6"/>
+        <path d="M115 56 V122 H141 V56" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g id="q12-b-same-amount">
+        <path d="M50 127 V135 H128 V127" fill="none" stroke="#78d8b8" stroke-width="1.5"/>
+        <rect x="55" y="128" width="68" height="14" rx="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="89" y="138" font-size="8.5" fill="#c3f4e2">Same amount</text>
+        <text x="89" y="154" font-size="8.5" fill="#c3f4e2">Nothing added or taken away</text>
+      </g>
+      <g id="q12-b-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Not yet grasped in stage 2;</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">it develops in stage 3</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

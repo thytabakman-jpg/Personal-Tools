@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q499-a-title q499-a-desc" data-purple-book-question="499" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q499-a-title">Involve Parents</title>
+  <desc id="q499-a-desc">The leader of a children's group and the parents at home exchange information in both directions: the leader asks and the parents give input. Below, resistance goes down and cooperation goes up.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q499-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Involve Parents</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Ask for their input</text>
+        <g id="q499-a-children-group">
+          <circle cx="47" cy="103" r="34" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+          <circle cx="47" cy="77" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M39.35 89.75 Q40.2 82.95 47 82.95 Q53.8 82.95 54.65 89.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="47" y="99" font-size="8" fill="#cce5ff">Leader</text>
+          <circle cx="30" cy="107" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.26 116.56 Q24.9 111.46 30 111.46 Q35.1 111.46 35.74 116.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="47" cy="110" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M41.26 119.56 Q41.9 114.46 47 114.46 Q52.1 114.46 52.74 119.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="64" cy="107" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M58.26 116.56 Q58.9 111.46 64 111.46 Q69.1 111.46 69.74 116.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="47" y="130" font-size="8" fill="#dfc3f5">Children</text>
+        </g>
+        <g id="q499-a-parents-at-home">
+          <path d="M110 82 L136 61 L162 82" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 80 V128 H158 V80 L136 62.5 Z" fill="#24443f" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="126" cy="94" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M118.35 106.75 Q119.2 99.95 126 99.95 Q132.8 99.95 133.65 106.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="146" cy="94" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M138.35 106.75 Q139.2 99.95 146 99.95 Q152.8 99.95 153.65 106.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="136" y="120" font-size="8.5" fill="#c3f4e2">Parents</text>
+        </g>
+        <g id="q499-a-two-way-exchange">
+          <path d="M85 92 H108 M103.5 87.5 L108 92 L103.5 96.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="96" y="85" font-size="8.5" fill="#cce5ff">Ask</text>
+          <path d="M109 110 H86 M90.5 105.5 L86 110 L90.5 114.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="97" y="125" font-size="8.5" fill="#c3f4e2">Input</text>
+        </g>
+        <g id="q499-a-likely-benefits">
+          <rect x="15" y="143" width="70" height="20" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M24 148 V158 M20.5 154.5 L24 158 L27.5 154.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="55" y="156" font-size="8" fill="#c3f4e2">Resistance</text>
+          <rect x="91" y="143" width="70" height="20" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M99 158 V148 M95.5 151.5 L99 148 L102.5 151.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="131" y="156" font-size="8" fill="#c3f4e2">Cooperation</text>
+        </g>
+        <g id="q499-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Parental input can support</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the children’s progress</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

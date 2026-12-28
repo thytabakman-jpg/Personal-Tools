@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">James Prochaska</title>
+<desc id="desc">James Prochaska, 1942–2023. Transtheoretical model, developed with Carlo DiClemente. Steps rise from precontemplation (not ready), contemplation (ambivalent), preparation (plans how) and action (takes steps) to maintenance (prevents relapse). Match help to readiness. In place of a portrait: his 1994 book, Changing for Good, written with John Norcross and Carlo DiClemente. A spiral on the cover shows change.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">James Prochaska</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1942–2023</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V76 H7 Q3 76 3 80Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 76 V82 H7 Q3 82 3 79.5 Q3 76 7 76Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 79 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V76" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="9" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">Changing</text><text x="32.5" y="27">for Good</text></g>
+<g id="cover-emblem" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path id="spiral-of-change" d="M32.5 56 Q34.5 53.5 36.5 56 Q38 60 32.5 61.5 Q25 61.5 25.5 54.5 Q27 47.5 34 47.5 Q43.5 48.5 43 57 Q41.5 67.5 31.5 67.5 Q19 66.5 19 54 Q20 42 33 41.5 Q42 41.5 46.5 47" stroke="#f0c36d"/><path id="spiral-arrow" d="M47.5 41.5 V48 H41" stroke="#f0c36d"/></g></g>
+<text id="object-caption" x="30" y="93" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1994</text>
+</g><text x="47" y="150" font-size="8" fill="#e5f2ff" text-anchor="middle">TTM: with</text><text x="47" y="159" font-size="8" fill="#e5f2ff" text-anchor="middle">C. DiClemente</text>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text x="0" y="0" font-size="9" fill="#cce5ff" font-weight="700">Stages of change</text>
+<path d="M0 7 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="stages-of-change"><rect x="9.0" y="12.0" width="71.0" height="19.3" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width=".8"/><text x="13.0" y="20.2" font-size="8" fill="#cce5ff" font-weight="700">Maintenance</text><text x="13.0" y="28.6" font-size="8" fill="#e5f2ff">prevents relapse</text><rect x="6.5" y="32.3" width="73.5" height="19.3" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><text x="10.5" y="40.5" font-size="8" fill="#cce5ff" font-weight="700">Action</text><text x="10.5" y="48.9" font-size="8" fill="#e5f2ff">takes steps</text><rect x="4.0" y="52.6" width="76.0" height="19.3" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><text x="8.0" y="60.8" font-size="8" fill="#cce5ff" font-weight="700">Preparation</text><text x="8.0" y="69.2" font-size="8" fill="#e5f2ff">plans how</text><rect x="1.5" y="72.9" width="78.5" height="19.3" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><text x="5.5" y="81.10000000000001" font-size="8" fill="#cce5ff" font-weight="700">Contemplation</text><text x="5.5" y="89.5" font-size="8" fill="#e5f2ff">ambivalent</text><rect x="-1.0" y="93.2" width="81.0" height="19.3" rx="2" fill="#294764" stroke="#83b7e8" stroke-width=".8"/><text x="3.0" y="101.4" font-size="8" fill="#cce5ff" font-weight="700">Precontemplation</text><text x="3.0" y="109.80000000000001" font-size="8" fill="#e5f2ff">not ready</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Transtheoretical model (TTM):</text><text x="88" y="193">match help to readiness</text></g>
+</g></svg>

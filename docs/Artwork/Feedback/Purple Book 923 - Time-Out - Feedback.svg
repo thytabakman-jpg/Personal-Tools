@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q923-time-out-title q923-time-out-desc" data-purple-book-question="923" data-answer-index="3" data-concept-id="time-out" font-family="system-ui,sans-serif">
+  <title id="q923-time-out-title">Time-Out</title>
+  <desc id="q923-time-out-desc">On the left is a room with rewards: toys, a playmate and attention. A wall separates it from a calm, plain area on the right, where a child sits on a chair beside a clock for a short, set time.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q923-time-out-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Time-Out</text><text x="88" y="42" font-size="10" fill="#83b7e8">A short break from rewards</text>
+        <g id="q923-time-out-rewarding-room">
+          <rect x="15" y="55" width="69" height="91" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M33.0 63.0 L35.4 68.7 L41.6 69.2 L36.9 73.3 L38.3 79.3 L33.0 76.0 L27.7 79.3 L29.1 73.3 L24.4 69.2 L30.6 68.7 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><text x="61" y="75" font-size="7.5" fill="#ffe3b0">Attention</text><circle cx="32" cy="98" r="7.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M25 96 Q32 101 39 96" fill="none" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="101" font-size="8.5" fill="#c3f4e2">Toys</text><circle cx="32" cy="120" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.35 132.75 Q25.2 125.95 32 125.95 Q38.8 125.95 39.65 132.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="60" y="129" font-size="8.5" fill="#dfc3f5">Play</text><text x="49" y="159" font-size="8.5" fill="#cce5ff">Rewards here</text>
+        </g>
+        <g id="q923-time-out-move-away">
+          <path d="M78 112 H101 M95.5 108 L101.5 112 L95.5 116" fill="none" stroke="#DB9046" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q923-time-out-plain-area">
+          <rect x="105" y="55" width="56" height="91" rx="5" fill="#22384f" stroke="#83b7e8" stroke-width="1.2"/><circle cx="133" cy="75" r="12" fill="#1b3049" stroke="#cce5ff" stroke-width="1.3"/><path d="M133 75 V66 A9 9 0 0 1 142 75 Z" fill="#DB9046"/><path d="M133 66 V75 H142" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="133" y="97" font-size="8.5" fill="#cce5ff">Set time</text><path d="M121 111 V141 M121 129 H140 V141" fill="none" stroke="#7892b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="108" r="5" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M125 127 V119 Q125 115 130 115 Q135 115 135 119 V121 H143 Q146 121 146 124 V138 H141 V127 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="133" y="159" font-size="8.5" fill="#cce5ff">None here</text>
+        </g>
+        <g id="q923-time-out-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: a form of extinction</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Now: negative punishment</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q607-numerical-title q607-numerical-desc" data-purple-book-question="607" data-answer-index="3" data-concept-id="numerical-items" font-family="system-ui,sans-serif">
+  <title id="q607-numerical-title">Numerical Items</title>
+  <desc id="q607-numerical-desc">A number question, 6 times 7, branches to two formats. The examinee can choose 42 from a list, or write 42 on a blank line. Numbers are the content and do not set the format.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q607-numerical-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Numerical Items</text>
+      <text x="88" y="41" font-size="10" fill="#83b7e8">Not a standard item format</text>
+      <g id="q607-numerical-number-content">
+        <rect x="44" y="50" width="88" height="31" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="88" y="62" font-size="7.5" fill="#e3b264">Content: numbers</text>
+        <text x="88" y="75" font-size="11" fill="#ffe3b0" font-weight="bold">6 × 7 = ?</text>
+      </g>
+      <g id="q607-numerical-branches">
+        <path d="M76 82 L55 95 M59.8 95.3 L55 95 L57 90.6" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 82 L121 95 M116.2 95.3 L121 95 L119 90.6" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q607-numerical-choose-format">
+        <rect x="18" y="99" width="66" height="63" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="51" y="112" font-size="8.5" fill="#78d8b8" font-weight="bold">Choose it</text>
+        <circle cx="32" cy="130" r="8.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1"/>
+        <text x="32" y="133" font-size="8.5" fill="#c3f4e2">36</text>
+        <circle cx="51" cy="130" r="8.5" fill="#78d8b8" stroke="#78d8b8" stroke-width="1.8"/>
+        <text x="51" y="133" font-size="8.5" fill="#14263b" font-weight="bold">42</text>
+        <circle cx="70" cy="130" r="8.5" fill="#1b3049" stroke="#78d8b8" stroke-width="1"/>
+        <text x="70" y="133" font-size="8.5" fill="#c3f4e2">48</text>
+        <text x="51" y="154" font-size="8" fill="#c3f4e2">Recognition</text>
+      </g>
+      <g id="q607-numerical-write-format">
+        <rect x="92" y="99" width="66" height="63" rx="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="125" y="112" font-size="8.5" fill="#c49be6" font-weight="bold">Write it</text>
+        <text x="125" y="132" font-size="12" fill="#dfc3f5">42</text>
+        <path d="M107 137 H143" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="125" y="154" font-size="8" fill="#dfc3f5">Free response</text>
+      </g>
+      <g id="q607-numerical-takeaway" data-component="takeaway">
+        <text x="88" y="186" fill="#cce5ff">Format is how you answer,</text>
+        <text x="88" y="199" fill="#cce5ff">not what the item is about</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

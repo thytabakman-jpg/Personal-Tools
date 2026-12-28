@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q588-c-title q588-c-desc" data-purple-book-question="588" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q588-c-title">Gender Bias</title>
+  <desc id="q588-c-desc">The counsellor's speech bubble says a man's job. That assumption drops an amber barrier across the path between a female client and police work.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q588-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Gender Bias</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">The counsellor's assumption</text>
+        <g id="q588-c-counsellor">
+          <circle cx="38" cy="66" r="7.22" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M24.99 87.67 Q26.44 76.11 38 76.11 Q49.56 76.11 51.01 87.67 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="40" y="100" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q588-c-assumption">
+          <path d="M71 58 H152 Q157 58 157 63 V77 Q157 82 152 82 H71 Q66 82 66 77 V74 L56 71 L66 67 V63 Q66 58 71 58 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="111.5" y="73.5" font-size="9.5" font-weight="bold" fill="#ffe3b0">“A man's job”</text>
+          <path d="M88 86 V101 M84 97 L88 101.5 L92 97" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q588-c-client">
+          <path d="M28.48 128.5 Q26.1 108.78 38 108.78 Q49.9 108.78 47.52 128.5 Z" fill="#c49be6"/><circle cx="38" cy="120" r="7.22" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.99 141.68 Q26.44 130.12 38 130.12 Q49.56 130.12 51.01 141.68 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="38" y="156" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q588-c-path">
+          <path d="M57 131 H80 M96 131 H118" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q588-c-barrier">
+          <rect x="83" y="107" width="10" height="36" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M84.5 118 L91.5 112 M84.5 128 L91.5 122 M84.5 138 L91.5 132" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="156" font-size="8.5" fill="#ffe3b0">Barrier</text>
+        </g>
+        <g id="q588-c-police-career">
+          <path d="M138 110 Q144 116 153 115 Q155 134 138 144 Q121 134 123 115 Q132 116 138 110 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/><path d="M138 119 L140.4 124.3 L146 124.9 L141.8 128.7 L143 134.3 L138 131.4 L133 134.3 L134.2 128.7 L130 124.9 L135.6 124.3 Z" fill="#c3f4e2"/>
+          <text x="138" y="156" font-size="8.5" fill="#c3f4e2">Police work</text>
+        </g>
+        <g id="q588-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Counsellors of any gender</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">can hold this bias</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q239-individual-psychology-title q239-individual-psychology-desc" data-purple-book-question="239" data-answer-index="0" data-concept-id="individual-psychology" font-family="system-ui,sans-serif">
+  <title id="q239-individual-psychology-title">Individual Psychology</title>
+  <desc id="q239-individual-psychology-desc">Three steps rise from left to right: feels inferior, strives, and social interest. One person climbs, and stands with other people on the top step. A note says that individual means indivisible.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q239-individual-psychology-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Individual Psychology</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Alfred Adler’s approach</text>
+        <g id="q239-individual-psychology-meaning">
+          <text x="17" y="60" font-size="8.5" fill="#cce5ff" text-anchor="start">“Individual” means</text>
+          <text x="17" y="71" font-size="8.5" fill="#cce5ff" text-anchor="start">indivisible: whole</text>
+        </g>
+        <g id="q239-individual-psychology-steps">
+          <rect x="17" y="138" width="48" height="27" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="41" y="149" font-size="8.5" fill="#ffe3b0">Feels</text>
+          <text x="41" y="160" font-size="8.5" fill="#ffe3b0">inferior</text>
+          <rect x="65" y="118" width="46" height="47" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="145" font-size="8.5" fill="#cce5ff">Strives</text>
+          <rect x="111" y="98" width="50" height="67" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="136" y="130" font-size="8.5" fill="#c3f4e2">Social</text>
+          <text x="136" y="141" font-size="8.5" fill="#c3f4e2">interest</text>
+        </g>
+        <g id="q239-individual-psychology-climb">
+          <g fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="41" cy="115" r="7"/><path d="M28.4 136.0 Q29.7 124.5 41 124.5 Q52.3 124.5 53.6 136.0 Z"/></g><g><circle cx="38.5" cy="113.6" r="0.8" fill="#83b7e8"/><circle cx="43.5" cy="113.6" r="0.8" fill="#83b7e8"/><path d="M37.9 118.9 Q41 115.0 44.1 118.9" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round"/></g>
+          <g fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="88" cy="95" r="7"/><path d="M75.4 116.0 Q76.7 104.5 88 104.5 Q99.3 104.5 100.6 116.0 Z"/></g><g><circle cx="85.5" cy="93.6" r="0.8" fill="#83b7e8"/><circle cx="90.5" cy="93.6" r="0.8" fill="#83b7e8"/><path d="M84.8 97.5 Q88 97.5 91.2 97.5" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round"/></g>
+          <g fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle cx="121" cy="77" r="5.5"/><path d="M111.1 93.5 Q112.1 84.4 121 84.4 Q129.9 84.4 130.9 93.5 Z"/></g>
+          <g fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle cx="151" cy="77" r="5.5"/><path d="M141.1 93.5 Q142.1 84.4 151 84.4 Q159.9 84.4 160.9 93.5 Z"/></g>
+          <g fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="136" cy="75" r="7"/><path d="M123.4 96.0 Q124.7 84.5 136 84.5 Q147.3 84.5 148.6 96.0 Z"/></g><g><circle cx="133.6" cy="73.6" r="0.8" fill="#83b7e8"/><circle cx="138.4" cy="73.6" r="0.8" fill="#83b7e8"/><path d="M132.8 77.5 Q136 81.0 139.2 77.5" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round"/></g>
+          <path d="M52 105 L70 91 M64 91 L70 91 L69 97" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q239-individual-psychology-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A theory of the whole person,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not a moment of insight</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">William O’Hanlon</title>
+<desc id="desc">William O’Hanlon, 1952–. Solution-oriented and possibility therapy. A person faces an open, bright door: the focus is the future. Uses strengths. Narrative therapy belongs to White and Epston. In place of a portrait: the 1989 book In Search of Solutions, by O’Hanlon and Michele Weiner-Davis.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William O’Hanlon</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1952–</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="15">In Search</text><text x="33.5" y="25">of Solutions</text></g>
+<g id="cover-emblem" fill="none" stroke="#dcebfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g id="magnifying-glass"><circle cx="30" cy="48" r="13"/><path d="M39.500 57.500 L49 68" stroke-width="3.2"/><path d="M24 48 L28.500 52.500 L36.500 43.500" stroke="#8fe0bd" stroke-width="2"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee" textLength="56" lengthAdjust="spacingAndGlyphs">Co-author, 1989</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="9" fill="#cce5ff" font-weight="700">Solution-oriented</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">Focus: the future</tspan></text></g><g id="picture-open-door" transform="translate(1 32)"><rect x="24" y="0" width="22" height="32" fill="#cce5ff"/><path d="M24 0 L10 5 V37 L24 32Z" fill="#294764" stroke="#83b7e8" stroke-width="1"/><circle cx="13.500" cy="21" r="1.200" fill="#cce5ff"/><path d="M24 32 H46 L62 38 H30Z" fill="#cce5ff" fill-opacity=".3"/><path d="M2 32 H10 M46 32 H70" stroke="#83b7e8" stroke-width="1"/><circle cx="58" cy="13" r="4" fill="#83b7e8"/><path d="M52 32 V24 Q52 18.500 58 18.500 Q64 18.500 64 24 V32Z" fill="#83b7e8"/><path d="M43 20 H30 M33.500 16.500 L30 20 L33.500 23.500" fill="none" stroke="#294764" stroke-width="1.500"/></g><g id="concept-2"><circle cx="3" cy="80" r="2.3" fill="#83b7e8"/><text x="10" y="83" font-size="9" fill="#e5f2ff"><tspan x="10">Uses strengths</tspan></text></g><g id="concept-3"><circle cx="3" cy="94" r="2.3" fill="#83b7e8"/><text x="10" y="97" font-size="9" fill="#e5f2ff"><tspan x="10">Not narrative </tspan><tspan x="10" dy="11">(White, Epston)</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Possibility therapy: accept the</text><text x="88" y="193">feeling, open new options</text></g>
+</g></svg>

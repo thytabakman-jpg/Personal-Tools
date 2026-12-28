@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q301-suds-title q301-suds-desc" data-purple-book-question="301" data-answer-index="2" data-concept-id="suds" font-family="system-ui,sans-serif">
+  <title id="q301-suds-title">SUDS</title>
+  <desc id="q301-suds-desc">A thermometer runs from 0, totally relaxed, to 100, the most anxiety. Beside it, a client has given example ratings of 25, 50 and 75 to three steps of a fear of flying. The steps are evenly spaced.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q301-suds-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">SUDS</text>
+      <text x="88" y="41" font-size="10" fill="#83b7e8">Subjective Units of</text>
+      <text x="88" y="53" font-size="10" fill="#83b7e8">Disturbance Scale</text>
+      <g id="q301-suds-thermometer">
+        <rect x="39" y="64" width="11" height="88" rx="5.5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <rect x="42" y="88.0" width="5" height="68" fill="#e3b264"/>
+        <circle cx="44.5" cy="153" r="8" fill="#e3b264" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="34" y="71" font-size="8.5" fill="#cce5ff" text-anchor="end">100</text>
+        <text x="34" y="151" font-size="8.5" fill="#cce5ff" text-anchor="end">0</text>
+      </g>
+      <g id="q301-suds-scale-ends">
+        <text x="56" y="71" font-size="8.5" fill="#ffe3b0" text-anchor="start">Most anxiety</text>
+        <text x="60" y="157" font-size="8.5" fill="#c3f4e2" text-anchor="start">Totally relaxed</text>
+      </g>
+      <g id="q301-suds-example-hierarchy">
+        <path d="M50 128.0 H66" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="120.5" width="92" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="72" y="131.0" font-size="8.5" fill="#cce5ff" text-anchor="start">See a plane</text>
+        <text x="152" y="131.0" font-size="8.5" fill="#ffe3b0" font-weight="bold" text-anchor="end">25</text>
+        <path d="M50 108.0 H66" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="100.5" width="92" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="72" y="111.0" font-size="8.5" fill="#cce5ff" text-anchor="start">Board</text>
+        <text x="152" y="111.0" font-size="8.5" fill="#ffe3b0" font-weight="bold" text-anchor="end">50</text>
+        <path d="M50 88.0 H66" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="80.5" width="92" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="72" y="91.0" font-size="8.5" fill="#cce5ff" text-anchor="start">Take off</text>
+        <text x="152" y="91.0" font-size="8.5" fill="#ffe3b0" font-weight="bold" text-anchor="end">75</text>
+      </g>
+      <g id="q301-suds-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">The client gives the rating</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">to build the hierarchy</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

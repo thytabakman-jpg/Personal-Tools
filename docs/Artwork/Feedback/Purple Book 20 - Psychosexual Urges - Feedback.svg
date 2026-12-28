@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q20-psychosexual-title q20-psychosexual-desc" data-purple-book-question="20" data-answer-index="0" data-concept-id="psychosexual-urges" font-family="system-ui,sans-serif">
+  <title id="q20-psychosexual-title">Psychosexual Urges</title>
+  <desc id="q20-psychosexual-desc">A large flame stands for libido, or sexual energy. An arrow rises beside the five stages of Freud: oral, anal, phallic, latency and genital. The flame is small in latency, when the urges are quiet.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q20-psychosexual-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Psychosexual Urges</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Freud, not Kohlberg</text>
+        <g id="q20-psychosexual-libido">
+          <g transform="translate(40 98) scale(1.9)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="40" y="136" font-size="10" fill="#ffe3b0" font-weight="bold">Libido</text>
+          <text x="40" y="148" font-size="8.5" fill="#ffe3b0">sexual</text>
+          <text x="40" y="158" font-size="8.5" fill="#ffe3b0">energy</text>
+        </g>
+        <g id="q20-psychosexual-growth-arrow">
+          <path d="M72.500 160 V62 M68.500 67 L72.500 61.500 L76.500 67" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q20-psychosexual-stages">
+          <rect x="80" y="145" width="78" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="87" y="157" font-size="8.5" fill="#cce5ff" text-anchor="start">1  Oral</text><g transform="translate(146 154) scale(0.55)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="80" y="123" width="78" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="87" y="135" font-size="8.5" fill="#cce5ff" text-anchor="start">2  Anal</text><g transform="translate(146 132) scale(0.55)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="80" y="101" width="78" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="87" y="113" font-size="8.5" fill="#cce5ff" text-anchor="start">3  Phallic</text><g transform="translate(146 110) scale(0.55)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="80" y="79" width="78" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="87" y="91" font-size="8.5" fill="#cce5ff" text-anchor="start">4  Latency</text><g transform="translate(146 88) scale(0.24)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="80" y="57" width="78" height="18" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="87" y="69" font-size="8.5" fill="#cce5ff" text-anchor="start">5  Genital</text><g transform="translate(146 66) scale(0.55)"><path d="M0 -12 C2 -6 8 -4 8 3 C8 9 4 12 0 12 C-4 12 -8 9 -8 3 C-8 -1 -5 -3 -4 -6 C-2 -5 -1 -7 0 -12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 C3 3 4 5 3 8 C2 10 -2 10 -3 8 C-4 5 -2 3 0 0 Z" fill="#e3b264" stroke="#e3b264" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q20-psychosexual-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Sexual energy is said to</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">drive personality growth</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

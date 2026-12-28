@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q985-a-title q985-a-desc" data-purple-book-question="985" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q985-a-title">Between-Groups Design</title>
+  <desc id="q985-a-desc">Two separate groups of different people stand side by side. People 1, 2 and 3 are the experimental group and receive therapy. People 4, 5 and 6 are the control group and receive no therapy. Each group has its own set of scores, and the two sets are compared.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q985-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="25" font-size="12" font-weight="bold" fill="#cce5ff">Between-Groups Design</text>
+        <text x="88" y="40" font-size="10" fill="#83b7e8">Different people per group</text>
+        <g id="q985-a-experimental-group">
+          <text x="50" y="60" font-size="9" font-weight="bold" fill="#c3f4e2">Experimental</text>
+          <rect x="19" y="65" width="62" height="29" rx="4" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="32" cy="75" r="4.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M24 90 Q24.5 81 32 81 Q39.5 81 40 90 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="32" y="88.6" font-size="7.5" font-weight="bold" fill="#c3f4e2">1</text>
+          <circle cx="50" cy="75" r="4.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M42 90 Q42.5 81 50 81 Q57.5 81 58 90 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="50" y="88.6" font-size="7.5" font-weight="bold" fill="#c3f4e2">2</text>
+          <circle cx="68" cy="75" r="4.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M60 90 Q60.5 81 68 81 Q75.5 81 76 90 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="68" y="88.6" font-size="7.5" font-weight="bold" fill="#c3f4e2">3</text>
+          <path d="M50 97 V105 M46.5 101 L50 105 L53.5 101" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="23" y="108" width="54" height="16" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="50" y="119" font-size="8.5" fill="#c3f4e2">Therapy</text>
+          <path d="M50 127 V135 M46.5 131 L50 135 L53.5 131" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q985-a-control-group">
+          <text x="126" y="60" font-size="9" font-weight="bold" fill="#dfc3f5">Control</text>
+          <rect x="95" y="65" width="62" height="29" rx="4" fill="#36304f" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="108" cy="75" r="4.4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M100 90 Q100.5 81 108 81 Q115.5 81 116 90 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="108" y="88.6" font-size="7.5" font-weight="bold" fill="#dfc3f5">4</text>
+          <circle cx="126" cy="75" r="4.4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M118 90 Q118.5 81 126 81 Q133.5 81 134 90 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="126" y="88.6" font-size="7.5" font-weight="bold" fill="#dfc3f5">5</text>
+          <circle cx="144" cy="75" r="4.4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M136 90 Q136.5 81 144 81 Q151.5 81 152 90 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="144" y="88.6" font-size="7.5" font-weight="bold" fill="#dfc3f5">6</text>
+          <path d="M126 97 V105 M122.5 101 L126 105 L129.5 101" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="99" y="108" width="54" height="16" rx="8" fill="#1b3049" stroke="#c49be6" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="126" y="119" font-size="8.5" fill="#dfc3f5">No therapy</text>
+          <path d="M126 127 V135 M122.5 131 L126 135 L129.5 131" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q985-a-compare-group-scores">
+          <path d="M35 138 H60 L65 143 V164 H35 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M60 138 V143 H65" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="152" width="6" height="9" rx="1" fill="#78d8b8"/>
+          <rect x="47" y="149" width="6" height="12" rx="1" fill="#78d8b8"/>
+          <rect x="56" y="154" width="6" height="7" rx="1" fill="#78d8b8"/>
+          <path d="M111 138 H136 L141 143 V164 H111 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M136 138 V143 H141" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="114" y="145" width="6" height="16" rx="1" fill="#c49be6"/>
+          <rect x="123" y="148" width="6" height="13" rx="1" fill="#c49be6"/>
+          <rect x="132" y="144" width="6" height="17" rx="1" fill="#c49be6"/>
+          <path d="M69 153 H107 M73 149.5 L69 153 L73 156.5 M103 149.5 L107 153 L103 156.5" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="146" font-size="8" fill="#cce5ff">Compare</text>
+        </g>
+        <g id="q985-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Different people: one group</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">is compared with another</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

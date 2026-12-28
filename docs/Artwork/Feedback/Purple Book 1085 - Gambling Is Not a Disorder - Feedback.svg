@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1085-a-title q1085-a-desc" data-purple-book-question="1085" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q1085-a-title">Gambling Is Not a Disorder</title>
+  <desc id="q1085-a-desc">Two stacks of betting chips stand beside a dashed line that marks where control is lost. The recreation stack stops below the line. The gambling disorder stack climbs past the line, with a die on top, and shows lost control and harm.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1085-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Gambling Is Not</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">a Disorder</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Recreation or disorder?</text>
+        <g id="q1085-a-limit">
+          <path d="M18 101 H158" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="74" y="97" font-size="8.5" fill="#cce5ff">Control is lost</text>
+        </g>
+        <g id="q1085-a-recreation">
+          <rect x="34" y="130" width="28" height="7" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <path d="M42 131.5 V135.5 M54 131.5 V135.5" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="34" y="123" width="28" height="7" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <path d="M42 124.5 V128.5 M54 124.5 V128.5" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="34" y="116" width="28" height="7" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <path d="M42 117.5 V121.5 M54 117.5 V121.5" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="48" y="149" font-size="9" fill="#cce5ff" font-weight="bold">Recreation</text>
+          <text x="48" y="161" font-size="8.5" fill="#cce5ff">Can stop</text>
+        </g>
+        <g id="q1085-a-gambling-disorder">
+          <rect x="114" y="130" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 131.5 V135.5 M134 131.5 V135.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="123" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 124.5 V128.5 M134 124.5 V128.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="116" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 117.5 V121.5 M134 117.5 V121.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="109" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 110.5 V114.5 M134 110.5 V114.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="102" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 103.5 V107.5 M134 103.5 V107.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="95" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 96.5 V100.5 M134 96.5 V100.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="88" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 89.5 V93.5 M134 89.5 V93.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="114" y="81" width="28" height="7" rx="2.5" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/>
+          <path d="M122 82.5 V86.5 M134 82.5 V86.5" fill="none" stroke="#ffe3b0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="118.0" y="59.5" width="20" height="20" rx="4.0" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+          <circle cx="122.6" cy="64.1" r="1.7" fill="#ffe3b0"/>
+          <circle cx="133.4" cy="64.1" r="1.7" fill="#ffe3b0"/>
+          <circle cx="128.0" cy="69.5" r="1.7" fill="#ffe3b0"/>
+          <circle cx="122.6" cy="74.9" r="1.7" fill="#ffe3b0"/>
+          <circle cx="133.4" cy="74.9" r="1.7" fill="#ffe3b0"/>
+          <text x="125" y="149" font-size="8" fill="#ffe3b0" font-weight="bold">Gambling disorder</text>
+          <text x="125" y="161" font-size="7.5" fill="#ffe3b0">Loses control, harm</text>
+        </g>
+        <g id="q1085-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">DSM-5 does recognise</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a gambling disorder</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

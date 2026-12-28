@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q656-group-iq-title q656-group-iq-desc" data-purple-book-question="656" data-answer-index="0" data-concept-id="group-iq-tests" font-family="system-ui,sans-serif">
+  <title id="q656-group-iq-title">Group IQ Tests</title>
+  <desc id="q656-group-iq-desc">On the left, one examiner gives a test to nine people at the same time. On the right, one examiner tests one person. Examples are named under each picture.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q656-group-iq-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="28" font-size="13" font-weight="bold" fill="#cce5ff">Group IQ Tests</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Many people at one time</text>
+        <g id="q656-group-iq-group-testing">
+          <rect x="14" y="52" width="84" height="113" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="56" y="64" font-size="9.5" font-weight="bold" fill="#c3f4e2">Group</text>
+          <g transform="translate(56 73) scale(0.9)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(33 94) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(56 94) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(79 94) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(33 109) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(56 109) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(79 109) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(33 124) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(56 124) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(79 124) scale(0.75)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="56" y="147" font-size="8.5" fill="#e1fff4">Otis–Lennon</text>
+          <text x="56" y="158" font-size="8.5" fill="#e1fff4">Lorge–Thorndike</text>
+        </g>
+        <g id="q656-group-iq-individual-testing">
+          <rect x="103" y="52" width="60" height="113" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="133" y="64" font-size="9.5" font-weight="bold" fill="#cce5ff">Individual</text>
+          <g transform="translate(133 73) scale(0.9)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M133 89 V101 M130 98 L133 101.5 L136 98" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(133 111) scale(0.9)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="133" y="147" font-size="8.5" fill="#cce5ff">Binet</text>
+          <text x="133" y="158" font-size="8.5" fill="#cce5ff">Wechsler</text>
+        </g>
+        <g id="q656-group-iq-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Group: quicker to give, but</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">usually less accurate</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

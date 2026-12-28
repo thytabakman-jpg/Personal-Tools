@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q874-v-codes-title q874-v-codes-desc" data-purple-book-question="874" data-answer-index="0" data-concept-id="v-codes" font-family="system-ui,sans-serif">
+  <title id="q874-v-codes-title">V Codes</title>
+  <desc id="q874-v-codes-desc">A file folder with the tab V codes holds three everyday problems: a book for an academic problem, a briefcase for an occupational problem and a globe for an acculturation problem. A separate box below says that mental disorders such as PTSD are filed elsewhere.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q874-v-codes-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">V Codes</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Life problems, not disorders</text>
+        <g id="q874-v-codes-folder">
+          <path d="M18 72 V60 Q18 57 21 57 H60 Q63 57 64 60 L68 68 H154 Q158 68 158 72 V136 Q158 140 154 140 H22 Q18 140 18 136 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+          <text x="41.0" y="66.5" font-size="8.5" fill="#cce5ff" font-weight="bold">V codes</text>
+        </g>
+        <g id="q874-v-codes-academic">
+          <circle cx="41" cy="93" r="16" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M41 87 Q36 83 31 85 V100 Q36 98 41 102 Q46 98 51 100 V85 Q46 83 41 87 V102" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+          <text x="41" y="122" font-size="8.5" fill="#c3f4e2">School</text>
+        </g>
+        <g id="q874-v-codes-occupational">
+          <circle cx="88" cy="93" r="16" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="78" y="88" width="20" height="13" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <path d="M84 88 V84.5 H92 V88 M78 94 H98" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+          <text x="88" y="122" font-size="8.5" fill="#c3f4e2">Work</text>
+        </g>
+        <g id="q874-v-codes-acculturation">
+          <circle cx="135" cy="93" r="16" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="135" cy="93" r="9.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <path d="M125.5 93 H144.5 M135 83.5 Q128 93 135 102.5 Q142 93 135 83.5" fill="none" stroke="#78d8b8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+          <text x="135" y="122" font-size="8.5" fill="#c3f4e2">Culture</text>
+        </g>
+        <g id="q874-v-codes-focus">
+          <text x="88" y="135" font-size="8.5" fill="#cce5ff">Can still be a focus of care</text>
+        </g>
+        <g id="q874-v-codes-disorders-separate">
+          <rect x="18" y="147" width="140" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="88" y="158.5" font-size="8.5" fill="#dfc3f5">Apart: disorders, e.g. PTSD</text>
+        </g>
+        <g id="q874-v-codes-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: not mental disorders</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Now: mostly ICD-10 Z codes</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

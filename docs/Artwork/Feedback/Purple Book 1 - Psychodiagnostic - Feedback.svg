@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1-psychodiagnostic-title q1-psychodiagnostic-desc" data-purple-book-question="1" data-answer-index="1" data-concept-id="psychodiagnostic" font-family="system-ui,sans-serif">
+  <title id="q1-psychodiagnostic-title">Psychodiagnostic</title>
+  <desc id="q1-psychodiagnostic-desc">The word parts psycho, mind, and diagnostic, identify. Behaviour, body language and test results are three clues that lead to a diagnostic label on a tag.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1-psychodiagnostic-art" text-anchor="middle" font-size="10">
+      <text x="88" y="18" font-size="13" font-weight="bold" fill="#cce5ff">Psychodiagnostic</text>
+      <text x="88" y="32" font-size="10" fill="#83b7e8">From signs to diagnosis</text>
+      <g id="q1-psychodiagnostic-word-parts">
+        <rect x="16.0" y="38" width="52" height="25" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="42.0" y="48.5" font-size="9" font-weight="bold" fill="#cce5ff">psycho</text>
+        <text x="42.0" y="58.5" font-size="8" fill="#83b7e8">mind</text>
+        <text x="75.0" y="54" font-size="11" font-weight="bold" fill="#cce5ff">+</text>
+        <rect x="82.0" y="38" width="78" height="25" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="121.0" y="48.5" font-size="9" font-weight="bold" fill="#c3f4e2">diagnostic</text>
+        <text x="121.0" y="58.5" font-size="8" fill="#78d8b8">identify</text>
+      </g>
+      <g id="q1-psychodiagnostic-clues">
+        <rect x="15" y="75" width="73" height="22" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="28" cy="81.5" r="3.61" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M21.5 92.34 Q22.22 86.56 28 86.56 Q33.78 86.56 34.5 92.34 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="89" font-size="8" text-anchor="start" fill="#cce5ff">Behaviour</text>
+        <rect x="15" y="103" width="73" height="22" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="28" cy="114" r="7" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="25.5" cy="112" r="0.8" fill="#cce5ff" stroke="#cce5ff" stroke-width="0.5"/>
+        <circle cx="30.5" cy="112" r="0.8" fill="#cce5ff" stroke="#cce5ff" stroke-width="0.5"/>
+        <path d="M25 118 Q28 115.5 31 118" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="117" font-size="8" text-anchor="start" fill="#cce5ff">Body cues</text>
+        <rect x="15" y="131" width="73" height="22" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M23 135 H33 V149 H23 Z" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25.5 139 H30.5 M25.5 142 H30.5 M25.5 145 H28.5" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="145" font-size="8" text-anchor="start" fill="#cce5ff">Test results</text>
+      </g>
+      <g id="q1-psychodiagnostic-clues-meet">
+        <path d="M90 86 Q98 86 98 114 M90 142 Q98 142 98 114" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M90 114 H105 M101 110 L105 114 L101 118" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q1-psychodiagnostic-diagnostic-label">
+        <path d="M124 88 L141 70 Q148 66 150 73" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M109 96 L122 82 H157 Q163 82 163 88 V140 Q163 146 157 146 H115 Q109 146 109 140 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="127" cy="91" r="3" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="136" y="110" font-size="8" font-weight="bold" fill="#c3f4e2">Diagnostic</text>
+        <text x="136" y="121" font-size="8.5" font-weight="bold" fill="#c3f4e2">label</text>
+        <text x="136" y="137" font-size="8.5" fill="#78d8b8">e.g. DSM</text>
+      </g>
+      <g id="q1-psychodiagnostic-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">Interprets clues to find</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">a diagnostic category</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

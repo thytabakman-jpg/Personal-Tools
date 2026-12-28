@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q811-scope-of-competence-title q811-scope-of-competence-desc" data-purple-book-question="811" font-family="system-ui,sans-serif">
+  <title id="q811-scope-of-competence-title">Scope of Competence</title>
+  <desc id="q811-scope-of-competence-desc">A counsellor stands inside a green circle made of education, training and supervised experience. An amber need lies outside the circle. Three steps beside it are to train, consult or refer.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q811-scope-of-competence-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Scope of Competence</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Know what you can do well</text>
+        <g id="q811-scope-of-competence-area-of-competence">
+          <circle cx="61" cy="108" r="46" fill="#24443f" stroke="#78d8b8" stroke-width="1.6"/>
+          <g transform="translate(61 88) scale(1.1)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="61" y="78" font-size="9" font-weight="bold" fill="#c3f4e2">My skills</text>
+          <text x="61" y="117" font-size="8.5" fill="#c3f4e2">Education</text>
+          <text x="61" y="128" font-size="8.5" fill="#c3f4e2">Training</text>
+          <text x="61" y="139" font-size="8.5" fill="#c3f4e2">Experience</text>
+        </g>
+        <g id="q811-scope-of-competence-need-outside">
+          <rect x="116" y="55" width="46" height="28" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="139" y="67" font-size="8" fill="#ffe3b0">Unfamiliar</text>
+          <text x="139" y="77.5" font-size="8" fill="#ffe3b0">need</text>
+        </g>
+        <g id="q811-scope-of-competence-next-steps">
+          <path d="M139 87 V95 M135.500 92 L139 95.500 L142.500 92" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="116" y="100" width="46" height="16" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="139" y="111" font-size="8.5" fill="#cce5ff">Train</text>
+          <rect x="116" y="120" width="46" height="16" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="139" y="131" font-size="8.5" fill="#cce5ff">Consult</text>
+          <rect x="116" y="140" width="46" height="16" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="139" y="151" font-size="8.5" fill="#cce5ff">Refer</text>
+        </g>
+        <g id="q811-scope-of-competence-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Stay within your skills, or</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">add skills, or refer</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

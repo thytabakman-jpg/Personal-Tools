@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q509-leisure-and-dual-career-couples-title q509-leisure-and-dual-career-couples-desc" data-purple-book-question="509" data-answer-index="2" data-concept-id="leisure-and-dual-career-couples" font-family="system-ui,sans-serif">
+  <title id="q509-leisure-and-dual-career-couples-title">Leisure and Dual-Career Couples</title>
+  <desc id="q509-leisure-and-dual-career-couples-desc">Two equal columns show the time of a couple. With one earner, paid work is a small part and leisure is large. With two careers, paid work is large and leisure shrinks to a thin strip.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q509-leisure-and-dual-career-couples-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Leisure and</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Dual-Career Couples</text><text x="88" y="49" fill="#83b7e8">Less leisure time</text>
+        <g id="q509-leisure-and-dual-career-couples-one-earner">
+          <text x="48" y="66" font-size="8.5" fill="#cce5ff" font-weight="bold">One earner</text>
+          <rect x="21" y="71" width="54" height="35" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="48" y="91.5" font-size="8.5" fill="#c3f4e2" font-weight="bold">Leisure</text>
+          <rect x="21" y="106" width="54" height="27" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="48" y="122.5" font-size="8.5" fill="#dfc3f5">Home tasks</text>
+          <rect x="21" y="133" width="54" height="28" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="48" y="150.0" font-size="8.5" fill="#cce5ff">Paid work</text>
+        </g>
+        <g id="q509-leisure-and-dual-career-couples-dual-career">
+          <text x="128" y="66" font-size="8.5" fill="#cce5ff" font-weight="bold">Two careers</text>
+          <rect x="101" y="71" width="54" height="14" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="128" y="81.0" font-size="8.5" fill="#c3f4e2" font-weight="bold">Leisure</text>
+          <rect x="101" y="85" width="54" height="25" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="128" y="100.5" font-size="8.5" fill="#dfc3f5">Home tasks</text>
+          <rect x="101" y="110" width="54" height="51" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="128" y="138.5" font-size="8.5" fill="#cce5ff">Paid work</text>
+        </g>
+        <g id="q509-leisure-and-dual-career-couples-leisure-shrinks">
+          <path d="M77 106 L99 85" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+          <path d="M77 71 H99" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+        </g>
+        <g id="q509-leisure-and-dual-career-couples-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">Two jobs plus home tasks</text>
+          <text x="88" y="199" fill="#cce5ff">leave less free time</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

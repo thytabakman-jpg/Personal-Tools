@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q342-abcde-model-title q342-abcde-model-desc" data-purple-book-question="342" data-answer-index="2" data-concept-id="abcde-model" font-family="system-ui,sans-serif">
+  <title id="q342-abcde-model-title">ABCDE Model</title>
+  <desc id="q342-abcde-model-desc">Top row: A, the activating event, leads to B, the irrational belief, which leads to C, the emotional consequence. Bottom row: D, disputing, points up at B and leads right to E, a new emotional consequence.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q342-abcde-model-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q342-abcde-model-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">ABCDE Model</text><text x="88" y="42" font-size="10" fill="#83b7e8">Ellis: change the belief</text></g>
+        <g id="q342-abcde-model-activating-event"><rect x="13.5" y="54" width="45" height="42" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="36" y="69" font-size="13" fill="#83b7e8" font-weight="bold">A</text><text x="36" y="81" font-size="7.6" fill="#cce5ff">Activating</text><text x="36" y="90.5" font-size="7.6" fill="#cce5ff">event</text></g>
+        <g id="q342-abcde-model-belief"><rect x="65.5" y="54" width="45" height="42" rx="5" fill="#3f3360" stroke="#B38FE5" stroke-width="1.2"/><text x="88" y="69" font-size="13" fill="#B38FE5" font-weight="bold">B</text><text x="88" y="81" font-size="7.6" fill="#e4d5fa">Irrational</text><text x="88" y="90.5" font-size="7.6" fill="#e4d5fa">belief</text></g>
+        <g id="q342-abcde-model-consequence"><rect x="117.5" y="54" width="45" height="42" rx="5" fill="#17504f" stroke="#00BCAA" stroke-width="1.2"/><text x="140" y="69" font-size="13" fill="#00BCAA" font-weight="bold">C</text><text x="140" y="81" font-size="7.6" fill="#c2f3ec">Emotional</text><text x="140" y="90.5" font-size="7.6" fill="#c2f3ec">result</text></g>
+        <g id="q342-abcde-model-problem-path"><path d="M59.5 75 L64.5 75 M60.4 72.2 L64.5 75 L60.4 77.8" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M111.5 75 L116.5 75 M112.4 72.2 L116.5 75 L112.4 77.8" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q342-abcde-model-dispute"><rect x="65.5" y="116" width="45" height="42" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="131" font-size="13" fill="#e3b264" font-weight="bold">D</text><text x="88" y="143" font-size="7.6" fill="#ffe3b0">Dispute</text><text x="88" y="152.5" font-size="7.6" fill="#ffe3b0">the belief</text><path d="M88 114.5 L88 98 M85.2 102.1 L88 98 L90.8 102.1" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q342-abcde-model-new-effect"><rect x="117.5" y="116" width="45" height="42" rx="5" fill="#17504f" stroke="#00BCAA" stroke-width="1.2"/><text x="140" y="131" font-size="13" fill="#00BCAA" font-weight="bold">E</text><text x="140" y="143" font-size="7.6" fill="#c2f3ec">New</text><text x="140" y="152.5" font-size="7.6" fill="#c2f3ec">emotion</text><path d="M111.5 137 L116.5 137 M112.4 134.2 L116.5 137 L112.4 139.8" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q342-abcde-model-side-labels"><text x="36" y="133" font-size="8.5" fill="#ffe3b0" font-weight="bold">Intervene</text><text x="36" y="144" font-size="8.5" fill="#ffe3b0" font-weight="bold">here</text><path d="M49 141 L63.5 141 M59.4 138.2 L63.5 141 L59.4 143.8" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q342-abcde-model-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">D disputes the belief at B;</text><text x="88" y="199" font-size="10" fill="#cce5ff">E is a new emotional result</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

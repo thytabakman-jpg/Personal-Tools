@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q90-maturationist-title q90-maturationist-desc" data-purple-book-question="90" data-answer-index="0" data-concept-id="maturationist" font-family="system-ui,sans-serif">
+  <title id="q90-maturationist-title">Maturationist</title>
+  <desc id="q90-maturationist-desc">A child sits, then stands, then walks. Arrows rise to each step from a biological timetable below, marked with a clock, to show that the sequence is driven from within.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q90-maturationist-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q90-maturationist-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Maturationist</text><text x="88" y="42" font-size="10" fill="#83b7e8">Growth unfolds from within</text></g>
+        <g id="q90-maturationist-child-sits">
+          <circle cx="36" cy="72" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M36 80 V97 H50 M36 86 L46 91" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="40" y="113" font-size="8.5" fill="#c3f4e2">Sits</text>
+        </g>
+        <g id="q90-maturationist-child-stands">
+          <circle cx="88" cy="61" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M88 69 V84 L83 99 M88 84 L93 99 M80 81 L88 74 L96 81" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="113" font-size="8.5" fill="#c3f4e2">Stands</text>
+        </g>
+        <g id="q90-maturationist-child-walks">
+          <circle cx="137" cy="61" r="7" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M137 69 V84 L127 98 M137 84 L143 91 L147 99 M127 79 L137 74 L146 82" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="137" y="113" font-size="8.5" fill="#c3f4e2">Walks</text>
+        </g>
+        <g id="q90-maturationist-ground">
+          <path d="M18 102.5 H158" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q90-maturationist-inner-timetable">
+          <path d="M40 131 V119 M37 122 L40 118.5 L43 122 M88 131 V119 M85 122 L88 118.5 L91 122 M137 131 V119 M134 122 L137 118.5 L140 122" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18" y="133" width="140" height="29" rx="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="36" cy="147.5" r="10" fill="#1b3049" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M36 141 V147.5 L40.5 150" fill="none" stroke="#dfc3f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="102" y="145" font-size="8.5" fill="#dfc3f5" font-weight="bold">Biological timetable</text>
+          <text x="102" y="156" font-size="8.5" fill="#dfc3f5">sets the sequence</text>
+        </g>
+        <g id="q90-maturationist-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Gesell: biology leads the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">order and pace of growth</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

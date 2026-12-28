@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Claude Steiner</title>
+<desc id="desc">Claude Steiner, 1935–2017. Transactional analysis: life scripts, built on the work of Eric Berne. Three crossed-out pictures show three unhealthy scripts: no love (heart), no mind (brain) and no joy (smile). A life script is a life plot decided early in childhood. In place of a portrait: Steiner’s 1974 book, Scripts People Live.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Claude Steiner</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1935–2017</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#2c5068" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="33" y="15">Scripts</text><text x="33" y="25">People</text><text x="33" y="35">Live</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 47 Q22 50 30 47 V57 Q30 67 22 69 Q14 67 14 57Z"/><path d="M18 55 h2.4 M23.6 55 h2.4 M18 61.5 Q22 65 26 61.5"/><path d="M35 47 Q43 50 51 47 V57 Q51 67 43 69 Q35 67 35 57Z"/><path d="M39 55 h2.4 M44.6 55 h2.4 M39 63 Q43 59.5 47 63"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1974</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Transactional </tspan><tspan x="0" y="11">analysis (TA) </tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<text x="0" y="31" font-size="8" fill="#e5f2ff" font-weight="700">3 unhealthy scripts</text><g id="script-no-love"><g transform="translate(0 36)"><path d="M10 18 Q0 11 2 5.5 Q6 1 10 6 Q14 1 18 5.5 Q20 11 10 18Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M1 19 L19 1" stroke="#1b3049" stroke-width="3.6"/><path d="M1 19 L19 1" stroke="#e8954f" stroke-width="1.7" stroke-linecap="round"/></g><text x="26" y="49" font-size="9" fill="#e5f2ff">No love</text></g><g id="script-no-mind"><g transform="translate(0 59)"><path d="M9.4 3 Q5 1.5 4.2 5 Q1 6 2.2 9.5 Q0.8 13 4.2 14.5 Q5.5 18 9.4 16.8Z M10.6 3 Q15 1.5 15.8 5 Q19 6 17.8 9.5 Q19.2 13 15.8 14.5 Q14.5 18 10.6 16.8Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M4.5 8 Q7 7 7.5 9.5 M5 13 Q7 11.5 9 13 M15.5 8 Q13 7 12.5 9.5 M15 13 Q13 11.5 11 13" fill="none" stroke="#34587d" stroke-width=".8"/><path d="M1 19 L19 1" stroke="#1b3049" stroke-width="3.6"/><path d="M1 19 L19 1" stroke="#e8954f" stroke-width="1.7" stroke-linecap="round"/></g><text x="26" y="72" font-size="9" fill="#e5f2ff">No mind</text></g><g id="script-no-joy"><g transform="translate(0 82)"><circle cx="10" cy="10" r="8" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".6"/><path d="M5.8 11.5 Q10 16.5 14.2 11.5" fill="none" stroke="#24435f" stroke-width="1.2" stroke-linecap="round"/><circle cx="7.2" cy="7.6" r="1" fill="#24435f"/><circle cx="12.8" cy="7.6" r="1" fill="#24435f"/><path d="M1 19 L19 1" stroke="#1b3049" stroke-width="3.6"/><path d="M1 19 L19 1" stroke="#e8954f" stroke-width="1.7" stroke-linecap="round"/></g><text x="26" y="95" font-size="9" fill="#e5f2ff">No joy</text></g><text x="0" y="111" font-size="8" fill="#a9cdee">Built on Berne’s TA</text>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Life script: a life plot</text><text x="88" y="193">decided early in childhood</text></g>
+</g></svg>

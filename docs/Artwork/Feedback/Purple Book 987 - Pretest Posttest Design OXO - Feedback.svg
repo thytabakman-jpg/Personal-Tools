@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q987-oxo-title q987-oxo-desc" data-purple-book-question="987" data-answer-index="0" data-concept-id="pretest-posttest-design-oxo" font-family="system-ui,sans-serif">
+  <title id="q987-oxo-title">Pretest Posttest Design OXO</title>
+  <desc id="q987-oxo-desc">One group is tested, treated and tested again: O, X, O. Two score bars below show the first and second scores, and an arrow marks the change between them.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q987-oxo-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Pretest Posttest</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Design: O X O</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">One group, measured twice</text>
+        <g id="q987-oxo-sequence">
+          <rect x="20" y="58.5" width="32" height="24" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="76.5" font-size="17" font-weight="bold" fill="#cce5ff">O</text>
+          <path d="M56 70.5 H68 M64 67.0 L68 70.5 L64 74.0" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="58.5" width="32" height="24" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="76.5" font-size="17" font-weight="bold" fill="#ffe3b0">X</text>
+          <path d="M108 70.5 H120 M116 67.0 L120 70.5 L116 74.0" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="124" y="58.5" width="32" height="24" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="140" y="76.5" font-size="17" font-weight="bold" fill="#cce5ff">O</text>
+          <text x="36" y="93" font-size="8.5" fill="#cce5ff">Pretest</text>
+          <text x="88" y="93" font-size="8.5" fill="#ffe3b0">Treatment</text>
+          <text x="140" y="93" font-size="8.5" fill="#cce5ff">Posttest</text>
+        </g>
+        <g id="q987-oxo-same-group">
+          <circle cx="72" cy="104" r="3.61" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M65.5 114.84 q0.72 -5.78 6.5 -5.78 t6.5 5.78 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="104" r="3.61" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M81.5 114.84 q0.72 -5.78 6.5 -5.78 t6.5 5.78 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="104" cy="104" r="3.61" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M97.5 114.84 q0.72 -5.78 6.5 -5.78 t6.5 5.78 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="126" font-size="8" fill="#cce5ff">Same group</text>
+        </g>
+        <g id="q987-oxo-score-bars">
+          <path d="M20 152 H156" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="26" y="134" width="20" height="18" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="130" y="108" width="20" height="44" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="163" font-size="8.5" fill="#cce5ff">Score 1</text>
+          <text x="140" y="163" font-size="8.5" fill="#cce5ff">Score 2</text>
+        </g>
+        <g id="q987-oxo-change">
+          <path d="M50 134 H124" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M121 133 V110 M117.5 114 L121 110 L124.5 114" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="146" font-size="9" font-weight="bold" fill="#c3f4e2">Change</text>
+        </g>
+        <g id="q987-oxo-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Shows change, but there is</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">no control group to compare</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

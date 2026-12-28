@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q265-reflexes-title q265-reflexes-desc" data-purple-book-question="265" data-answer-index="0" data-concept-id="reflexes" font-family="system-ui,sans-serif">
+  <title id="q265-reflexes-title">Reflexes</title>
+  <desc id="q265-reflexes-desc">A small hammer taps below a bent knee, and the lower leg kicks forward automatically. Two notes say that some reflexes are inborn, such as a baby’s grasp, and that a reflex is not an operant because no choice is made.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q265-reflexes-art" text-anchor="middle" font-size="10">
+      <g id="q265-reflexes-heading">
+        <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Reflexes</text>
+        <text x="88" y="34" font-size="10" fill="#83b7e8">Automatic responses</text>
+      </g>
+      <g id="q265-reflexes-leg">
+        <path d="M18 58 H62 Q74 59 73 72 L70 104 L83 105 Q86 112 80 112 H56 V76 H18 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M73 78 L70 104 L83 105 Q86 112 80 112 H56 V78" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5" transform="rotate(-32 64 76)"/>
+      </g>
+      <g id="q265-reflexes-hammer-tap">
+        <path d="M88 64 L113 53" fill="none" stroke="#e3b264" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M81 60 L89 56 L94 68 L82 73 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M77 60 L74 56 M79 78 L83 81" fill="none" stroke="#ffe3b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="137" y="54" font-size="9" font-weight="bold" fill="#ffe3b0">Tap</text>
+        <text x="137" y="64" font-size="8.5" fill="#ffe3b0">Stimulus</text>
+      </g>
+      <g id="q265-reflexes-kick">
+        <path d="M88 113 Q101 112 105 103 M100.5 105.5 L105 103 L107 107.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="137" y="91" font-size="9" font-weight="bold" fill="#c3f4e2">Kick</text>
+        <text x="137" y="101" font-size="8.5" fill="#c3f4e2">Response</text>
+        <path d="M137 69 V80 M133 76 L137 80 L141 76" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q265-reflexes-contrast">
+        <rect x="14" y="120" width="72" height="36" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="50" y="134" font-size="9" font-weight="bold" fill="#c3f4e2">Inborn</text>
+        <text x="50" y="147" font-size="8.5" fill="#c3f4e2">A baby’s grasp</text>
+        <rect x="91" y="120" width="72" height="36" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+        <text x="127" y="134" font-size="9" font-weight="bold" fill="#ffe3b0">Not operant</text>
+        <text x="127" y="147" font-size="8" fill="#ffe3b0">No choice made</text>
+      </g>
+      <g id="q265-reflexes-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">Respondent behaviour:</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">a stimulus triggers a reflex</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

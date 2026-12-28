@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q835-a-title q835-a-desc" data-purple-book-question="835" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q835-a-title">Certified Rehabilitation Counselor</title>
+  <desc id="q835-a-desc">A student who uses a wheelchair moves up a ramp towards study, work and daily life. A CRC badge stands above the ramp. A solid strip shows that disability is the core specialty of this credential.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q835-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q835-a-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Certified Rehabilitation</text>
+          <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Counselor</text>
+          <text x="88" y="49" font-size="10" fill="#83b7e8">CRC: disability is the focus</text>
+          </g>
+        <g id="q835-a-credential"><path d="M32 85 L29 99 L39 94 L49 99 L46 85 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="39" cy="73" r="15" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5"/><circle cx="39" cy="73" r="12" fill="none" stroke="#78d8b8" stroke-opacity=".5" stroke-width=".8"/><text x="39" y="76.4" font-size="9.5" fill="#c3f4e2" font-weight="bold">CRC</text>
+          </g>
+        <g id="q835-a-ramp"><path d="M22 142 L101 118 H154 V142 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/><text x="110" y="135" font-size="8.5" fill="#cce5ff">Fewer barriers</text>
+          </g>
+        <g id="q835-a-student"><g transform="translate(76 125.6) rotate(-16.9) scale(0.92)" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-9" r="9" stroke-width="1.5"/><circle cx="0" cy="-9" r="1.4" fill="#c49be6"/><circle cx="16" cy="-2.6" r="2.6" stroke-width="1.4"/><path d="M-10 -28 H-7 L-5 -13 H11 L16 -5" stroke-width="1.4"/><path d="M-1 -25 L0 -15.5 H9 L12.5 -6 H16" stroke="#dfc3f5" stroke-width="3.4"/><path d="M-1 -23 L7 -19" stroke="#dfc3f5" stroke-width="2.2"/><circle cx="-1" cy="-32" r="4.4" fill="#4d3a63" stroke-width="1.4"/></g></g>
+        <g id="q835-a-goals"><path d="M97 94 H106 M102.5 90.5 L106.5 94 L102.5 97.5" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 118 V60" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round"/><path d="M114 60 H156 V103 H114 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="135" y="73" font-size="8.5" fill="#c3f4e2">Study</text>
+          <text x="135" y="85" font-size="8.5" fill="#c3f4e2">Work</text>
+          <text x="135" y="97" font-size="8.5" fill="#c3f4e2">Daily life</text>
+          </g>
+        <g id="q835-a-disability-specialty"><rect x="22" y="148" width="132" height="16" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="159" font-size="8.5" fill="#c3f4e2">Disability: core specialty</text>
+          </g>
+        <g id="q835-a-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Trained to counsel people</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">living with a disability</text>
+          </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

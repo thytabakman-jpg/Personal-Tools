@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q135-social-skills-title q135-social-skills-desc" data-purple-book-question="135" data-answer-index="0" data-concept-id="social-skills-and-popularity" font-family="system-ui,sans-serif">
+  <title id="q135-social-skills-title">Social Skills and Popularity</title>
+  <desc id="q135-social-skills-desc">A smiling person in the centre is linked to four other people. Below are three social skills that draw people in: listening, taking turns and showing care. A note says that polite behaviour looks different in each culture.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q135-social-skills-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Social Skills</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">and Popularity</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">People enjoy the company</text>
+        <g id="q135-social-skills-links">
+          <path d="M46 80 L74 88 M46 108 L74 100 M130 80 L102 88 M130 108 L102 100" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q135-social-skills-peers">
+          <g transform="translate(35 72) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(35 104) scale(1)" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(141 72) scale(1)" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(141 104) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+        </g>
+        <g id="q135-social-skills-popular-person">
+          <circle cx="88" cy="92" r="25" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+          <g transform="translate(88 86) scale(1.9)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M84.5 87 Q88 91.5 91.5 87" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round"/><circle cx="85.4" cy="84" r=".9" fill="#c3f4e2"/><circle cx="90.6" cy="84" r=".9" fill="#c3f4e2"/>
+        </g>
+        <g id="q135-social-skills-skills">
+          <rect x="15" y="125" width="41" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="35.5" y="137" font-size="8.5" fill="#c3f4e2">Listens</text>
+          <rect x="59.5" y="125" width="57" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="137" font-size="8.5" fill="#c3f4e2">Takes turns</text>
+          <rect x="120" y="125" width="41" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="140.5" y="137" font-size="8.5" fill="#c3f4e2">Cares</text>
+        </g>
+        <g id="q135-social-skills-culture-note">
+          <text x="88" y="158" font-size="8.5" fill="#cce5ff">Good manners differ by culture</text>
+        </g>
+        <g id="q135-social-skills-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">In any culture, good social</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">skills help you be liked</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

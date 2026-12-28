@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 705" role="img" aria-labelledby="trends-title trends-desc" font-family="system-ui,sans-serif">
+<title id="trends-title">Trends in Testing</title>
+<desc id="trends-desc">Three pictures. First, computer-assisted testing: a computer gives the items, scores them and writes a report, and the counsellor checks the report. In an adaptive test the next item depends on the answer: right leads to a harder item and wrong to an easier one. Second, a rope with a test in the middle: some experts pull to use tests more and others pull to use tests less. Third, public education: a score seen as a fixed label can become a self-fulfilling prophecy, but a person who knows the limits sees the score as a range.</desc>
+<rect id="trends-frame" x="6" y="2" width="348" height="701" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="trends-card-title">
+<text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Trends in Testing</text>
+<text x="180" y="55" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">Machines, a debate, and public knowledge</text>
+</g>
+<g id="trends-computer">
+<rect x="16" y="68" width="328" height="220" rx="10" fill="#294764"/>
+<text x="180" y="88" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Computer-assisted testing</text>
+<rect x="26" y="100" width="84" height="56" rx="5" fill="#16283d" stroke="#cce5ff" stroke-width="2.4"/><path d="M68.0 156 v7 M56.0 164 h24" fill="none" stroke="#cce5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="120" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2, 4, 8, ?</text><circle cx="48" cy="138" r="5" fill="none" stroke="#cce5ff" stroke-width="1.8"/><circle cx="68" cy="138" r="5" fill="#f0c36d"/><circle cx="88" cy="138" r="5" fill="none" stroke="#cce5ff" stroke-width="1.8"/>
+<path d="M120 130 L138 130 M132.4 125.8 L138 130 L132.4 134.2" fill="none" stroke="#f0c36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="146" y="98" width="72" height="68" rx="4" fill="#cce5ff"/>
+<path d="M156 156 L168 134 L180 144 L194 118 L208 128" fill="none" stroke="#1b3049" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="156" r="3" fill="#1b3049"/><circle cx="168" cy="134" r="3" fill="#1b3049"/><circle cx="180" cy="144" r="3" fill="#1b3049"/><circle cx="194" cy="118" r="3" fill="#1b3049"/><circle cx="208" cy="128" r="3" fill="#1b3049"/>
+<path d="M226 130 L244 130 M238.4 125.8 L244 130 L238.4 134.2" fill="none" stroke="#f0c36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(276 139.3) scale(0.95)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<rect x="300" y="112" width="34" height="44" rx="3" fill="#ffffff"/>
+<path d="M306 122 h22 M306 130 h22 M306 138 h14" fill="none" stroke="#1b3049" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 148 l4 4 l9 -11" fill="none" stroke="#285b4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="184" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">gives items</text>
+<text x="182" y="184" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">scores, reports</text>
+<text x="290" y="184" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">human checks</text>
+<rect x="26" y="196" width="308" height="82" rx="8" fill="#16283d"/>
+<text x="36" y="214" font-size="13" font-weight="700" fill="#f0c36d" text-anchor="start">Adaptive test</text>
+<text x="36" y="231" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="start">The next item depends</text>
+<text x="36" y="246" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="start">on your answer. The</text>
+<text x="36" y="261" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="start">test can be shorter.</text>
+<circle cx="196" cy="237" r="13" fill="#cce5ff"/>
+<text x="196" y="242" font-size="15" font-weight="700" fill="#1b3049" text-anchor="middle">?</text>
+<path d="M213 232 L240 221 M233.2 219.2 L240 221 L236.4 227.0" fill="none" stroke="#78d8b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 242 L240 253 M236.4 247.0 L240 253 L233.2 254.8" fill="none" stroke="#83b7e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218" y="215" font-size="11.5" font-weight="600" fill="#78d8b8" text-anchor="middle">right</text>
+<text x="218" y="267" font-size="11.5" font-weight="600" fill="#83b7e8" text-anchor="middle">wrong</text>
+<rect x="246" y="204" width="80" height="24" rx="6" fill="#78d8b8"/>
+<text x="286" y="220.5" font-size="12" font-weight="700" fill="#1b3049" text-anchor="middle">harder item</text>
+<rect x="246" y="246" width="80" height="24" rx="6" fill="#83b7e8"/>
+<text x="286" y="262.5" font-size="12" font-weight="700" fill="#1b3049" text-anchor="middle">easier item</text>
+</g>
+<g id="trends-debate">
+<rect x="16" y="298" width="328" height="166" rx="10" fill="#294764"/>
+<text x="180" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">More tests or fewer tests?</text>
+<g transform="translate(48 361.9) scale(0.85)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<g transform="translate(86 361.9) scale(0.85)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<g transform="translate(274 361.9) scale(0.85)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<g transform="translate(312 361.9) scale(0.85)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<path d="M30 372 H330" fill="none" stroke="#f0c36d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="160" y="338" width="40" height="50" rx="3" fill="#ffffff" stroke="#1b3049" stroke-width="1.5"/>
+<text x="180" y="356" font-size="12.5" font-weight="700" fill="#1b3049" text-anchor="middle">Test</text>
+<path d="M168 366 h24 M168 374 h24 M168 382 h14" fill="none" stroke="#1b3049" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="404" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">“Rely more”</text>
+<text x="293" y="404" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">“Rely less”</text>
+<text x="67" y="419" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="middle">shared measure</text>
+<text x="293" y="419" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="middle">too much testing</text>
+<text x="180" y="437" font-size="12.5" font-weight="700" fill="#f0c36d" text-anchor="middle">Both trends exist at the same time.</text>
+<text x="180" y="454" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Many want tests of creativity and motivation too.</text>
+</g>
+<g id="trends-public">
+<rect x="16" y="474" width="328" height="176" rx="10" fill="#294764"/>
+<text x="180" y="494" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">The public must know the limits</text>
+<rect x="24" y="504" width="152" height="106" rx="8" fill="#16283d"/>
+<rect x="184" y="504" width="152" height="106" rx="8" fill="#16283d" stroke="#78d8b8" stroke-width="1.6"/>
+<g transform="translate(50 541.2) scale(0.8)"><circle cx="0" cy="-20" r="14" fill="#cce5ff"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#cce5ff"/></g>
+<rect x="74" y="520" width="92" height="28" rx="4" fill="#f0c36d"/>
+<text x="120" y="539" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">My IQ is 88</text>
+<path d="M92 556 v8 M92 556 h0" fill="none" stroke="#f0c36d" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="582" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">“Then why try?”</text>
+<text x="100" y="599" font-size="12.5" font-weight="700" fill="#f0c36d" text-anchor="middle">score = fate</text>
+<g transform="translate(210 541.2) scale(0.8)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<path d="M236 548 H328" fill="none" stroke="#cce5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243 543 v10 M321 543 v10" fill="none" stroke="#cce5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="262" y="542" width="40" height="12" rx="6" fill="#78d8b8"/>
+<circle cx="282" cy="548" r="4" fill="#1b3049"/>
+<text x="282" y="533" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">about 83 to 93</text>
+<text x="282" y="570" font-size="11.5" font-weight="400" fill="#cce5ff" text-anchor="middle">one test, one day</text>
+<text x="260" y="590" font-size="12.5" font-weight="700" fill="#78d8b8" text-anchor="middle">score = estimate</text>
+<text x="180" y="626" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">A label can become a self-fulfilling prophecy.</text>
+<text x="180" y="642" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Most counsellors want more public education.</text>
+</g>
+<g id="trends-footer">
+<text x="180" y="672" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">A computer report is a draft, not a decision.</text>
+<text x="180" y="690" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Tests can be wrong. Explain that with every score.</text>
+</g>
+</svg>

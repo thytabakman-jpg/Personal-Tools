@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q19-fugue-title q19-fugue-desc" data-purple-book-question="19" data-answer-index="2" data-concept-id="fugue-state" font-family="system-ui,sans-serif">
+  <title id="q19-fugue-title">Fugue State</title>
+  <desc id="q19-fugue-desc">A person with a suitcase has left home and walks towards a new place. A thought bubble asks who am I. A label says that the past is forgotten.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q19-fugue-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Fugue State</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Memory loss with travel</text>
+        <g id="q19-fugue-home">
+          <path d="M20 100 L38 84 L56 100" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="24" y="100" width="28" height="28" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="34" y="113" width="8" height="15" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="140" font-size="8.5" fill="#cce5ff">Home</text>
+        </g>
+        <g id="q19-fugue-question">
+          <rect x="59" y="52" width="58" height="19" rx="9" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="88" cy="76" r="2.2" fill="#c49be6"/>
+          <circle cx="88" cy="82" r="1.4" fill="#c49be6"/>
+          <text x="88" y="64.5" font-size="8.5" fill="#dfc3f5">Who am I?</text>
+        </g>
+        <g id="q19-fugue-traveller">
+          <g transform="translate(88 128) scale(1.15)"><circle cx="0" cy="-31" r="4.8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-3 -10 L-7 0 M3 -10 L6 0" fill="none" stroke="#c49be6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -24 H4 L5 -9 H-5 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 -22 L10 -13" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="-12" width="10" height="8" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/></g>
+        </g>
+        <g id="q19-fugue-new-place">
+          <rect x="122" y="96" width="13" height="32" rx="0" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="135" y="84" width="14" height="44" rx="0" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="149" y="102" width="9" height="26" rx="0" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M126 103 H131 M126 111 H131 M139 92 H145 M139 100 H145 M139 108 H145" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="138" y="140" font-size="8.5" fill="#c3f4e2">New place</text>
+        </g>
+        <g id="q19-fugue-road">
+          <path d="M20 128 H158" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M59 121 H70" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+          <path d="M107 121 H116 M112.500 117.500 L116.500 121 L112.500 124.500" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q19-fugue-forgotten-past">
+          <rect x="44" y="147" width="88" height="16" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="158" font-size="8.5" fill="#ffe3b0">Past is forgotten</text>
+        </g>
+        <g id="q19-fugue-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Now classed as a form of</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">dissociative amnesia</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

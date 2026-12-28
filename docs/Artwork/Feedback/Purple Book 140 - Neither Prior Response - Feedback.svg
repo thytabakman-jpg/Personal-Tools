@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q140-d-title q140-d-desc" data-purple-book-question="140" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q140-d-title">Neither Prior Response</title>
+  <desc id="q140-d-desc">A path from a person and a diagnosis divides at the question: consider culture? One branch says no, culture is left out. One branch says yes, culture is included. A dashed third branch leads to an empty space.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q140-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Neither Prior Response</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Is there a third way?</text>
+        <g id="q140-d-diagnosis">
+          <circle cx="42" cy="57" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M34.35 69.75 Q35.2 62.95 42 62.95 Q48.8 62.95 49.65 69.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M124 51 h13 l5 5 v18 h-18 z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M137 51 v5 h5 M128 61 h10 M128 65 h10 M128 69 h7" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="56" y="53" width="64" height="20" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="66.5" font-size="8.5" font-weight="bold" fill="#cce5ff">Use culture?</text>
+        </g>
+        <g id="q140-d-branches">
+          <path d="M88 74 V95 M37 95 V84 H88" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M91 84 H139 V95" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q140-d-no">
+          <rect x="15" y="97" width="44" height="48" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="37" y="110" font-size="9.5" font-weight="bold" fill="#cce5ff">No</text>
+          <text x="37" y="125" font-size="8.5" fill="#cce5ff">Culture</text>
+          <text x="37" y="136" font-size="8.5" fill="#cce5ff">left out</text>
+        </g>
+        <g id="q140-d-yes">
+          <rect x="66" y="97" width="44" height="48" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="110" font-size="9.5" font-weight="bold" fill="#c3f4e2">Yes</text>
+          <text x="88" y="125" font-size="8.5" fill="#c3f4e2">Culture</text>
+          <text x="88" y="136" font-size="8.5" fill="#c3f4e2">included</text>
+        </g>
+        <g id="q140-d-neither">
+          <rect x="117" y="97" width="44" height="48" rx="5" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="139" y="110" font-size="9" font-weight="bold" fill="#ffe3b0">Neither</text>
+          <text x="139" y="131" font-size="18" font-weight="bold" fill="#e3b264">?</text>
+        </g>
+        <g id="q140-d-no-third-way">
+          <text x="88" y="159" font-size="9" font-weight="bold" fill="#ffe3b0">No third way is left</text>
+        </g>
+        <g id="q140-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">This also rejects the needed</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">step: including culture</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q782-trend-title q782-trend-desc" data-purple-book-question="782" data-answer-index="3" data-concept-id="trend-analysis" font-family="system-ui,sans-serif">
+  <title id="q782-trend-title">Trend Analysis</title>
+  <desc id="q782-trend-desc">A chart shows group means at three ordered points. A dashed line through them rises, so there is a trend. Two small charts show a linear trend and a curved trend.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q782-trend-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Trend Analysis</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Do the means form a pattern?</text>
+        <g id="q782-trend-main-chart">
+          <path d="M26 58 V144 H116" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="31" y="63" font-size="8" fill="#83b7e8" text-anchor="start">Mean score</text>
+          <path d="M32 135 L112 79" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+          <path d="M42 128 V144" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/><circle cx="42" cy="128" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5"/><text x="42" y="154" font-size="9" fill="#cce5ff" font-weight="bold">1</text>
+          <path d="M72 107 V144" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/><circle cx="72" cy="107" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5"/><text x="72" y="154" font-size="9" fill="#cce5ff" font-weight="bold">2</text>
+          <path d="M102 86 V144" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/><circle cx="102" cy="86" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5"/><text x="102" y="154" font-size="9" fill="#cce5ff" font-weight="bold">3</text>
+          <text x="71" y="165" font-size="8" fill="#83b7e8">Times or ordered levels</text>
+        </g>
+        <g id="q782-trend-linear-trend">
+          <rect x="122" y="56" width="40" height="46" rx="5" fill="#14263b" stroke="#83b7e8"/>
+          <path d="M129 84 L155 63" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="142" y="97" font-size="8.5" fill="#c3f4e2">Linear</text>
+        </g>
+        <g id="q782-trend-curved-trend">
+          <rect x="122" y="108" width="40" height="46" rx="5" fill="#14263b" stroke="#83b7e8"/>
+          <path d="M129 135 Q142 98 155 135" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="142" y="149" font-size="8.5" fill="#c3f4e2">Curved</text>
+        </g>
+        <g id="q782-trend-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Often part of an ANOVA with</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">levels in a natural order</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

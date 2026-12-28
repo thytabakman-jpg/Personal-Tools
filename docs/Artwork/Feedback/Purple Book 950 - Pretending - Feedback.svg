@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q950-pretending-title q950-pretending-desc" data-purple-book-question="950" data-answer-index="2" data-concept-id="pretending" font-family="system-ui,sans-serif">
+  <title id="q950-pretending-title">Pretending</title>
+  <desc id="q950-pretending-desc">A small stage with curtains. The child holds up a mask and pretends to have the symptom. The parent reaches out and pretends to help. The symptom becomes a game that the family controls.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q950-pretending-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Pretending</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Act the symptom on purpose</text>
+        <g id="q950-pretending-stage">
+          <path d="M22 54 H154 V66 Q143 73 132 66 Q121 73 110 66 Q99 73 88 66 Q77 73 66 66 Q55 73 44 66 Q33 73 22 66 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 66 Q36 92 24 126 H22 Z M154 66 Q140 92 152 126 H154 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="20" y="126" width="136" height="7" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q950-pretending-child-with-mask">
+          <circle cx="52" cy="106.9" r="6.38" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M40.52 126.03 Q41.8 115.83 52 115.83 Q62.2 115.83 63.48 126.03 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M62 116 L74 107" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(5 8)">
+          <path d="M66 84 Q74 87 82 84 V93 Q81 101 74 102 Q67 101 66 93 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 90.5 H71.5 M76.5 90.5 H78 M71 97.5 Q74 94 77 97.5" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g id="q950-pretending-parent-pretends-to-help">
+          <circle cx="117" cy="103" r="7.65" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M103.23 125.95 Q104.76 113.71 117 113.71 Q129.24 113.71 130.77 125.95 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M105 116 L93 111" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q950-pretending-role-labels">
+          <text x="54" y="147" font-size="8.5" fill="#c3f4e2">Child acts</text>
+          <text x="54" y="158" font-size="8.5" fill="#c3f4e2">the symptom</text>
+          <text x="122" y="147" font-size="8.5" fill="#cce5ff">Parent acts</text>
+          <text x="122" y="158" font-size="8.5" fill="#cce5ff">the helper</text>
+        </g>
+        <g id="q950-pretending-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Madanes: as a game, it is</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">no longer out of control</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

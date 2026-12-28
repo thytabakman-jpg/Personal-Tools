@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Eric Berne</title>
+<desc id="desc">Eric Berne, 1910–1970. Transactional analysis: the Parent, Adult and Child ego states, the Nurturing and Critical sides of the Parent, and contracts with clients. Portrait: high wavy dark hair, a long face with a narrow chin, thin round wire glasses, a thin moustache, a wide smile, a suit with a small flower and a patterned tie.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Eric Berne</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1910–1970</text></g>
+<g id="portrait" transform="translate(17 48)"><g id="shoulders-and-clothes"><path d="M2 93 Q3 75 15 69.5 L23 64 H37 L45 69.5 Q57 75 58 93Z" fill="#34587d" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 52 H37 V66 L30 74 L23 66Z" fill="#8fb1d2"/>
+<path d="M22.5 63 L30 73 L37.5 63 L41 68 L33 93 H27 L19 68Z" fill="#edf6ff"/>
+<path d="M22.5 63 L30 73 L25.5 78.5 L19.5 67.5Z M37.5 63 L30 73 L34.5 78.5 L40.5 67.5Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 73 H32 L31.6 77 L34 93 H26 L28.4 77Z" fill="#1b3049" stroke="#83b7e8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 80 Q31.5 79.4 31 82 Q29 82.6 29 80Z M28 86 Q30.5 85.4 30 88.2 Q28 88.6 28 86Z M31.4 89 Q33 89 32.6 91" fill="none" stroke="#8fb1d2" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 66 L13 71 L17 78 L14.5 80 L26.5 93 M40 66 L47 71 L43 78 L45.5 80 L33.5 93" fill="#41658b" stroke="#9cc3e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="lapel-flower-stem" d="M46 90 Q48 87 50 84" fill="none" stroke="#8fb1d2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="lapel-flower" d="M48 84 Q46.5 81 49 80.5 Q50 78 52 80 Q55 80 53.8 83 Q54 86 51 85.5 Q48.8 86.5 48 84Z" fill="#dcebfa" stroke="#6488ad" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="head"><path d="M11.5 29 Q6.8 26.5 7 33 Q8 40.5 13 40.5Z M48.5 29 Q53.2 26.5 53 33 Q52 40.5 47 40.5Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 27 C11 13 19 7 30 7 C41 7 49 13 48 27 L46.6 41 Q44 52 37 59 Q33.5 62 30 62 Q26.5 62 23 59 Q16 52 13.4 41Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 12 Q48 18 48 27 L46.6 41 Q44 52 37 59 Q34 61.6 31 62 Q41 52 42.6 40 Q44.4 25 43 12Z" fill="#8fb1d2" fill-opacity=".6"/>
+<path id="wavy-dark-hair" d="M12.6 32 L11 29 Q6.5 22 8.4 15 Q8.8 9.6 14 7.8 Q17 2.6 23.5 3.2 Q29 .4 34 2.4 Q40.6 1.6 44.4 6 Q50.4 8.4 50.8 15 Q53.4 22 49 29 L47.4 32 L46.8 24.5 Q46.6 19.6 43.4 17.4 Q41.6 13.6 37.6 14 Q33.6 10.8 29.6 13 Q25 11.6 22 14.4 Q16.6 15.2 15 19 Q13 22 13.2 25Z" fill="#24435f" stroke="#6b90b6" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 13 Q16 12.4 18.4 8 M21 11.4 Q25.6 9.6 27.4 5.4 M31 10 Q36.6 9.4 38 5 M40 12 Q44.6 13 46.6 9.6 M10.6 21 Q12.4 18 11.6 15.6 M49 22 Q47.4 19 48.6 16" fill="none" stroke="#6b90b6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 26.2 Q21 23.4 26.4 25.6 M43 26.2 Q39 23.4 33.6 25.6" fill="none" stroke="#34587d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.3 31.9 Q21.8 29.2 25.3 31.9 Q21.8 32.8 18.3 31.9Z M34.7 31.9 Q38.2 29.2 41.7 31.9 Q38.2 32.8 34.7 31.9Z" fill="#eaf4ff"/><circle cx="21.8" cy="31.5" r="1.25" fill="#1b3049"/><circle cx="38.2" cy="31.5" r="1.25" fill="#1b3049"/><path d="M18.3 31.9 Q21.8 29.2 25.3 31.9 M34.7 31.9 Q38.2 29.2 41.7 31.9" fill="none" stroke="#24435f" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="round-wire-glasses" fill="#eaf4ff" fill-opacity=".14" stroke="#34587d" stroke-width=".9"><circle cx="21.6" cy="32" r="6"/><circle cx="38.4" cy="32" r="6"/><path d="M27.5 31 Q30 28.8 32.5 31 M15.7 30.6 L11.8 29.4 M44.3 30.6 L48.2 29.4" fill="none"/></g>
+<path d="M28.2 33 Q28 39 26 42.4 Q25.6 44.4 27.8 44.4 Q30 46.4 32.2 44.4 Q34.4 44.4 34 42.4" fill="none" stroke="#5a7fa6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.6 41.4 Q18.8 44.4 18.4 49.4 M36.4 41.4 Q41.2 44.4 41.6 49.4" fill="none" stroke="#6489af" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 55.2 Q30 56.8 35 55.2" fill="none" stroke="#6489af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.8 49.6 Q30 51.4 38.2 49.6 Q35.6 53.8 30 53.8 Q24.4 53.8 21.8 49.6Z" fill="#f2f8ff" stroke="#34587d" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 50.6 V53.4 M32 50.6 V53.4 M25 50.4 V52.6 M35 50.4 V52.6" fill="none" stroke="#8fb1d2" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="thin-moustache" d="M22.6 48 Q25.4 45.8 29.3 46.2 L30 46.8 L30.7 46.2 Q34.6 45.8 37.4 48 Q34 47.6 30 47.8 Q26 47.6 22.6 48Z" fill="#34587d"/>
+<path d="M27.4 58 Q30 59 32.6 58" fill="none" stroke="#6489af" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Transactional </tspan><tspan x="0" dy="11.5">analysis (TA)</tspan></text>
+<path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="32" r="2.3" fill="#83b7e8"/><text x="10" y="35" font-size="9" fill="#e5f2ff"><tspan x="10">Parent, Adult, </tspan><tspan x="10" dy="11">Child ego states</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="59" r="2.3" fill="#83b7e8"/><text x="10" y="62" font-size="9" fill="#e5f2ff"><tspan x="10">Nurturing and </tspan><tspan x="10" dy="11">Critical Parent</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">Contracts with </tspan><tspan x="10" dy="11">clients</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Named three ego states that</text><text x="88" y="193">explain how people interact</text></g>
+</g></svg>

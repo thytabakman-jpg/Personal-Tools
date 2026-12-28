@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q790-posthoc-title q790-posthoc-desc" data-purple-book-question="790" data-answer-index="2" data-concept-id="post-hoc-tests" font-family="system-ui,sans-serif">
+  <title id="q790-posthoc-title">Post Hoc Tests</title>
+  <desc id="q790-posthoc-desc">An ANOVA with a significant F shows only that some group means differ. Three bars show the means of groups A, B and C. Brackets compare the pairs: A and B are similar, and C differs from both. The exam names Duncan, Tukey and Scheffé. A note says that Duncan is now seen as too lenient, with more false positives.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q790-posthoc-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Post Hoc Tests</text><text x="88" y="42" font-size="10" fill="#83b7e8">After a significant F</text>
+        <g id="q790-posthoc-anova-first">
+          <rect x="15" y="50" width="52" height="79" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="41" y="63" font-size="8.5" fill="#cce5ff" font-weight="bold">ANOVA</text>
+          <text x="41" y="78" font-size="8" fill="#cce5ff">F is</text>
+          <text x="41" y="88" font-size="8" fill="#cce5ff">significant:</text>
+          <text x="41" y="102" font-size="8" fill="#cce5ff">some</text>
+          <text x="41" y="112" font-size="8" fill="#cce5ff">means</text>
+          <text x="41" y="122" font-size="8" fill="#cce5ff">differ</text>
+          <path d="M70 90 H82 M78 86.5 L82 90 L78 93.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q790-posthoc-compare-pairs">
+          <path d="M88 128 H161" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="93" y="102" width="15" height="26" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="117" y="99" width="15" height="29" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="141" y="82" width="15" height="46" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="100.5" y="122" font-size="8.5" fill="#cce5ff">A</text>
+          <text x="124.5" y="122" font-size="8.5" fill="#cce5ff">B</text>
+          <text x="148.5" y="122" font-size="8.5" fill="#c3f4e2">C</text>
+          <path d="M100.5 97 V93 H122 V95" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="111" y="89" font-size="8" fill="#cce5ff">similar</text>
+          <path d="M100.5 76 V68 H148.5 V77 M124.5 68 V76" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="124.5" y="62" font-size="8.5" fill="#78d8b8" font-weight="bold">C differs</text>
+        </g>
+        <g id="q790-posthoc-test-names">
+          <rect x="15" y="134" width="146" height="30" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="146" font-size="8.5" fill="#ffe3b0" font-weight="bold">Exam: Duncan, Tukey, Scheffé</text>
+          <text x="88" y="158" font-size="7.5" fill="#ffe3b0">Now: Duncan seen as too lenient</text>
+        </g>
+        <g id="q790-posthoc-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">ANOVA: a difference exists.</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Post hoc: which groups?</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Philip Zimbardo</title>
+<desc id="desc">Philip Zimbardo, 1933–2024. Social roles: a student as prisoner behind bars and a student as guard. The 1971 Stanford Prison Experiment stopped after 6 of the 14 planned days. Critics point to harm and to coaching of the guards. He concluded that people conform to social roles. Portrait: dark swept-back hair, strong eyebrows and a dark goatee.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Philip Zimbardo</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1933–2024</text></g>
+<g id="portrait" transform="translate(17 48)"><g id="zimbardo-clothes"><path d="M2 93 Q3 75 16 68 L23 62 H38 L45 68 Q57 75 58 93Z" fill="#24435f" stroke="#83b7e8" stroke-width=".9"/><path d="M23 58 H38 L36 72 L30.5 79 L25 72Z" fill="#8fb1d2"/><path d="M22 62 L30.5 79 L23 85 L15.5 69Z M39 62 L30.5 79 L38 85 L45.5 69Z" fill="#41658b" stroke="#9cc3e8" stroke-width=".8"/><path d="M30.5 79 V93" stroke="#83b7e8"/></g>
+<g id="zimbardo-head"><path d="M12.5 29 Q7 27 8 33 Q9 40 14 40Z M47.5 29 Q53 27 52 33 Q51 40 46 40Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/><path d="M12.5 29 C11 12 19 5 30 5 C41 5 49 12 47.5 29 L45.5 46 Q40 62 30 62 Q20 62 14.5 46Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/></g>
+<path id="zimbardo-swept-back-dark-hair" d="M12.5 32 Q8 20 13 11 Q19 2 31 2 Q43 2 47.5 12 Q52 21 47.5 32 L45.5 24 Q45 16 40 13 Q30 9.5 20 13 Q15 16 14.5 24Z" fill="#2d4d6d" stroke="#6b90b6" stroke-width=".7"/><path d="M20 12 Q22 6 28 4 M27 10.5 Q28 6 32 4 M34 10.5 Q35 7 38 5 M40 13 Q42 10 43 8" fill="none" stroke="#6b90b6" stroke-width=".7"/>
+<g id="zimbardo-face"><path d="M16.5 25.5 Q20 21.5 27 25 M43.5 25.5 Q40 21.5 33 25" fill="none" stroke="#24435f" stroke-width="2.1" stroke-linecap="round"/><path d="M18 31 Q22 28 26 31 Q22 33.5 18 31Z M34 31 Q38 28 42 31 Q38 33.5 34 31Z" fill="#edf6ff" stroke="#34587d" stroke-width=".8"/><circle cx="22" cy="30.9" r="1.4" fill="#24435f"/><circle cx="38" cy="30.9" r="1.4" fill="#24435f"/><path d="M30.5 31 Q30 37 27.5 39.5 Q30 42 33 40" fill="none" stroke="#5a7fa6" stroke-width="1"/></g>
+<g id="zimbardo-goatee"><path d="M21 49 Q22 43 30 43.5 Q38 43 39 49 L38.5 56 Q35 65 30 66 Q25 65 21.5 56Z" fill="#2d4d6d" stroke="#6b90b6" stroke-width=".7"/><path d="M24 48 Q30 50 36 48 Q34 53.5 30 53.5 Q26 53.5 24 48Z" fill="#edf6ff" stroke="#8fb1d2" stroke-width=".8"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Social roles</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><rect x="1" y="14" width="34" height="40" rx="2" fill="#13263a" stroke="#83b7e8"/><g transform="translate(18 25) scale(1.5)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#6488ad" stroke="#cce5ff"/><circle cy="2.5" r="3.7" fill="#6488ad" stroke="#cce5ff"/></g><path d="M8 14 V54 M14.7 14 V54 M21.3 14 V54 M28 14 V54" stroke="#83b7e8" stroke-width="1.6"/><g transform="translate(59 22) scale(1.5)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><path d="M53 23.5 L51.5 18.5 Q59 14.5 66.5 18.5 L65 23.5Z" fill="#41658b" stroke="#cce5ff" stroke-width=".9"/><path d="M53 23.5 H65 L63.5 25.5 H54.5Z" fill="#cce5ff"/><circle cx="59" cy="19.8" r="1.4" fill="#efc36b"/><text x="59" y="53.5" font-size="8" fill="#cce5ff" text-anchor="middle">Guard</text></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">1971 Stanford </tspan><tspan x="7" dy="10">Prison Experiment: </tspan><tspan x="7" dy="10">ended after 6 days</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="95.5" r="2" fill="#83b7e8"/><text x="7" y="98.5" font-size="8" fill="#e5f2ff"><tspan x="7">Critics: harm, and </tspan><tspan x="7" dy="10">coached guards</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">He concluded that people</text><text x="88" y="193">conform to social roles</text></g>
+</g></svg>

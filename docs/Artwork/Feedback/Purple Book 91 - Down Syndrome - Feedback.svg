@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q91-down-syndrome-title q91-down-syndrome-desc" data-purple-book-question="91" data-answer-index="1" data-concept-id="down-syndrome" font-family="system-ui,sans-serif">
+  <title id="q91-down-syndrome-title">Down Syndrome</title>
+  <desc id="q91-down-syndrome-desc">Chromosomes 20 and 22 each have two copies. Chromosome 21 has three copies, and the extra copy is amber. A note below says that early support helps learning.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q91-down-syndrome-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q91-down-syndrome-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Down Syndrome</text><text x="88" y="42" font-size="10" fill="#83b7e8">Usually trisomy 21</text></g>
+        <g id="q91-down-syndrome-chromosome-20">
+          <rect x="16" y="54" width="36" height="62" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M23.0 65 Q29.0 78 23.0 91 M30.0 65 Q24.0 78 30.0 91" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38.0 65 Q44.0 78 38.0 91 M45.0 65 Q39.0 78 45.0 91" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="34" y="109" font-size="10" fill="#cce5ff" font-weight="bold">20</text>
+        </g>
+        <g id="q91-down-syndrome-chromosome-21">
+          <rect x="57" y="54" width="62" height="62" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M68.5 68 Q74.5 78 68.5 88 M75.5 68 Q69.5 78 75.5 88" fill="none" stroke="#c49be6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M84.5 68 Q90.5 78 84.5 88 M91.5 68 Q85.5 78 91.5 88" fill="none" stroke="#c49be6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100.5 68 Q106.5 78 100.5 88 M107.5 68 Q101.5 78 107.5 88" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="109" font-size="10" fill="#dfc3f5" font-weight="bold">21</text>
+        </g>
+        <g id="q91-down-syndrome-chromosome-22">
+          <rect x="124" y="54" width="36" height="62" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M131.0 68 Q137.0 78 131.0 88 M138.0 68 Q132.0 78 138.0 88" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M146.0 68 Q152.0 78 146.0 88 M153.0 68 Q147.0 78 153.0 88" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="142" y="109" font-size="10" fill="#cce5ff" font-weight="bold">22</text>
+        </g>
+        <g id="q91-down-syndrome-extra-copy-label">
+          <text x="88" y="131" font-size="8.5" fill="#ffe3b0">Three copies instead of two</text>
+        </g>
+        <g id="q91-down-syndrome-support">
+          <rect x="20" y="141" width="136" height="19" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="153.5" font-size="8.5" fill="#c3f4e2">Early support helps learning</text>
+        </g>
+        <g id="q91-down-syndrome-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A genetic condition, but most</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">cases are not inherited</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q450-b-title q450-b-desc" data-purple-book-question="450" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q450-b-title">Allow Withdrawal</title>
+  <desc id="q450-b-desc">Inside a closed group, the leader and a member talk about the effect of leaving. A green arrow then goes through a gap in the wall and the member is outside. A note says that a required client may face consequences.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q450-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Allow Withdrawal</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Closed to joining only</text>
+        <g id="q450-b-closed-group">
+          <path d="M116 84 V52 H14 V126 H116 V108" fill="#24405c" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="63" font-size="9" font-weight="bold" fill="#cce5ff">Closed group</text><circle cx="25" cy="74" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M17.35 86.75 Q18.2 79.95 25 79.95 Q31.8 79.95 32.65 86.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="25" cy="98" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M17.35 110.75 Q18.2 103.95 25 103.95 Q31.8 103.95 32.65 110.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q450-b-talk-first">
+          <path d="M43 70 H59 V80 H48 L49 84 L53 80 H43 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/><path d="M47 73.7 H55 M47 76.7 H53" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M77 70 H93 V80 H88 L87 84 L83 80 H77 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/><path d="M81 73.7 H89 M81 76.7 H87" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="92" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M44.35 104.75 Q45.2 97.95 52 97.95 Q58.8 97.95 59.65 104.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="92" cy="92" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M84.35 104.75 Q85.2 97.95 92 97.95 Q98.8 97.95 99.65 104.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="52" y="117" font-size="8.5" fill="#cce5ff">Leader</text><text x="94" y="117" font-size="8.5" fill="#dfc3f5">Member</text>
+        </g>
+        <g id="q450-b-free-to-leave">
+          <path d="M105 96 H132 M128 92 L132 96 L128 100" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="90" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M138.35 102.75 Q139.2 95.95 146 95.95 Q152.8 95.95 153.65 102.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="143" y="117" font-size="8.5" fill="#c3f4e2">May leave</text>
+        </g>
+        <g id="q450-b-required-client-note">
+          <rect x="14" y="132" width="148" height="32" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="145" font-size="8.5" font-weight="bold" fill="#ffe3b0">Required to attend?</text><text x="88" y="157" font-size="8.5" fill="#ffe3b0">Leaving may have consequences</text>
+        </g>
+        <g id="q450-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Talk about the impact, then</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">respect the member’s choice</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

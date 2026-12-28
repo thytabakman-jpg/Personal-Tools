@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q917-co-therapist-title q917-co-therapist-desc" data-purple-book-question="917" data-answer-index="0" data-concept-id="co-therapist-in-family-therapy" font-family="system-ui,sans-serif">
+  <title id="q917-co-therapist-title">Co-Therapist in Family Therapy</title>
+  <desc id="q917-co-therapist-desc">A family sits in a circle with one therapist who has joined in. A second therapist stands outside the circle, watches with a wider view and gives feedback to the first therapist.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q917-co-therapist-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Co-Therapist in</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Family Therapy</text><text x="88" y="49" font-size="10" fill="#83b7e8">Two therapists, one family</text>
+        <g id="q917-co-therapist-family-circle">
+          <circle cx="57" cy="106" r="41" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/><circle cx="57" cy="75" r="4.46" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M48.97 88.39 Q49.86 81.25 57 81.25 Q64.14 81.25 65.03 88.39 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="33" cy="88" r="4.46" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.97 101.39 Q25.86 94.25 33 94.25 Q40.14 94.25 41.03 101.39 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="34" cy="113" r="3.61" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M27.5 123.84 Q28.22 118.06 34 118.06 Q39.78 118.06 40.5 123.84 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="55" y="138" font-size="8" fill="#dfc3f5">Family</text>
+        </g>
+        <g id="q917-co-therapist-active-therapist">
+          <circle cx="77" cy="102" r="5.1" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M67.82 117.3 Q68.84 109.14 77 109.14 Q85.16 109.14 86.18 117.3 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="71" y="128" font-size="8" fill="#c3f4e2">Joins in</text>
+        </g>
+        <g id="q917-co-therapist-watching-co-therapist">
+          <path d="M126 97 L100 78 V118 Z" fill="#83b7e8" fill-opacity=".28"/><circle cx="138" cy="94" r="5.95" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M127.29 111.85 Q128.48 102.33 138 102.33 Q147.52 102.33 148.71 111.85 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="137" y="78" font-size="8" fill="#c3f4e2">Co-therapist</text><text x="138" y="124" font-size="8.5" fill="#cce5ff">Sees the</text><text x="138" y="134" font-size="8.5" fill="#cce5ff">wider view</text>
+        </g>
+        <g id="q917-co-therapist-feedback">
+          <path d="M137 140 Q110 158 84 137 M85.3 143.8 L83.5 136.6 L90.8 138" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="157" font-size="8.5" fill="#ffe3b0">Feedback</text>
+        </g>
+        <g id="q917-co-therapist-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Whitaker: a co-therapist</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">is helpful</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

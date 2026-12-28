@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Hermann Rorschach</title>
+<desc id="desc">Hermann Rorschach, 1884–1922. Projective test with ten inkblot cards. The TAT uses pictures instead. Best given by a clinical psychologist. Portrait: thick dark swept hair and full moustache, behind an invented symmetrical blot that is not a real test plate.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Hermann Rorschach</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1884–1922</text></g>
+<g id="portrait" transform="translate(17 48)">
+<path id="neck" d="M22 50 H38 V66 L30 73 L22 66Z" fill="#8fb1d2"/>
+<g id="suit"><path d="M2 93 Q3 74 16 67.5 L22 63 L30 74 L38 63 L44 67.5 Q57 74 58 93Z" fill="#2f5173" stroke="#83b7e8" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M22 62 L30 73 L38 62 L42 68 L33 93 H27 L18 68Z" fill="#e5f2ff"/>
+<path id="tie" d="M27.6 68.5 H32.4 L33.6 88 L30 93 L26.4 88Z" fill="#41658b" stroke="#24435f" stroke-width=".6"/>
+<path d="M18 66.5 L13 75 L17.5 77 L15.5 80 L27 93 M42 66.5 L47 75 L42.5 77 L44.5 80 L33 93" fill="#2f5173" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/>
+<path id="collar" d="M22 60 L20 66 L25.5 71.5 L30 68 L34.5 71.5 L40 66 L38 60 L30 68Z" fill="#f2f8ff" stroke="#6b90b6" stroke-width=".7" stroke-linejoin="round"/></g>
+<path id="ears" d="M12.5 28 Q8 25.5 8.6 32 Q9.4 38.5 14 38Z M47.5 28 Q52 25.5 51.4 32 Q50.6 38.5 46 38Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/>
+<path id="head" d="M12.5 29 C10 11 18 4 30 4 C42 4 50 11 47.5 29 L46 44 Q41.5 58.5 30 58.5 Q18.5 58.5 14 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8" stroke-linejoin="round"/>
+<path id="head-shade" d="M44 14 Q49 22 47.5 33 L46 45 Q41 57 32 58.6 Q40 50 42 40 Q45 27 44 14Z" fill="#8fb1d2" fill-opacity=".6"/>
+<g id="hair"><path d="M12.4 29.5 Q9 20 10.8 13.5 Q12 6 19 3.6 Q25 -1.6 34 .4 Q45 1.2 48.4 10 Q51.4 19 47.6 29.5 L46.2 22.5 Q46 17.6 43 14.6 Q36 16.4 29 13.6 Q23.6 11.6 20.4 9.8 Q17.6 14.6 14.8 17 Q13.8 21 13.8 24Z" fill="#24435f" stroke="#7da2c7" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M20.4 9.8 Q26 3.6 35 3.6 M23 11 Q30 6 40 7.4 M28 13 Q35 9.6 44 11.6 M13 17 Q14.6 11 18.4 7.6" fill="none" stroke="#6b90b6" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="face"><path d="M17 26 Q21.5 23.2 26.4 25.8 M43 26 Q38.5 23.2 33.6 25.8" fill="none" stroke="#34587d" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M18 30.6 Q22 27.8 26 31 Q22 33 18 30.6Z M42 30.6 Q38 27.8 34 31 Q38 33 42 30.6Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/>
+<circle cx="22.2" cy="30.5" r="1.4" fill="#24435f"/><circle cx="37.8" cy="30.5" r="1.4" fill="#24435f"/>
+<path d="M28.6 29 Q28.4 35 26.6 37.5 Q26.200000000000003 40 28 40 Q30 41.4 32 40 Q33.8 40 33.4 37.5" fill="none" stroke="#5a7fa6" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="moustache" d="M30 42.4 Q26.6 40.8 23.6 43 Q20.6 45.4 18.6 47.6 Q23 49.6 27 48.2 Q29 47.6 30 46.8 Q31 47.6 33 48.2 Q37 49.6 41.4 47.6 Q39.4 45.4 36.4 43 Q33.4 40.8 30 42.4Z" fill="#24435f" stroke="#6b90b6" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M26.5 50.6 Q30 52.4 33.5 50.6" fill="none" stroke="#4a6f96" stroke-width="1.2" stroke-linecap="round"/></g><g id="inkblot-card"><rect x="6" y="74" width="48" height="35" rx="3" fill="#14263a" stroke="#cce5ff" stroke-width="1.1"/>
+<rect x="9" y="77" width="42" height="29" rx="1.5" fill="#e5f2ff"/><g fill="#24435f"><path d="M30.2 80 Q28.6 84 26.6 82 Q24 78.4 21.4 80.6 Q20.4 84 23.4 85.4 Q17.4 84 13.4 86.4 Q11.6 90 15.4 91.4 Q19 91 20.6 92 Q15.6 94.4 17 98.4 Q20 101 22.6 97.4 Q24.4 95.6 25 98 Q24 102.6 27 104 Q29.4 104 30.2 101Z"/><path d="M30.2 80 Q28.6 84 26.6 82 Q24 78.4 21.4 80.6 Q20.4 84 23.4 85.4 Q17.4 84 13.4 86.4 Q11.6 90 15.4 91.4 Q19 91 20.6 92 Q15.6 94.4 17 98.4 Q20 101 22.6 97.4 Q24.4 95.6 25 98 Q24 102.6 27 104 Q29.4 104 30.2 101Z" transform="translate(60 0) scale(-1 1)"/><circle cx="13.6" cy="96" r="1.1"/><circle cx="46.4" cy="96" r="1.1"/><circle cx="17.6" cy="81.6" r=".9"/><circle cx="42.4" cy="81.6" r=".9"/></g><path d="M30 86 Q28.4 89.6 30 93.6 Q31.6 89.6 30 86Z" fill="#e5f2ff"/></g>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Projective test</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Ten inkblot </tspan><tspan x="10" dy="11">cards</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="53" r="2.3" fill="#83b7e8"/><text x="10" y="56" font-size="9" fill="#e5f2ff"><tspan x="10">TAT differs: </tspan><tspan x="10" dy="11">uses pictures</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="81" r="2.3" fill="#83b7e8"/><text x="10" y="84" font-size="9" fill="#e5f2ff"><tspan x="10">Best given by </tspan><tspan x="10" dy="11">a clinical </tspan><tspan x="10" dy="11">psychologist</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Answers to unclear shapes</text><text x="88" y="193">may reflect inner themes</text></g>
+</g></svg>

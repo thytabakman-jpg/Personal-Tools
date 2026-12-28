@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q489-split-title q489-split-desc" data-purple-book-question="489" data-answer-index="2" data-concept-id="researcher-practitioner-split" font-family="system-ui,sans-serif">
+<title id="q489-split-title">Researcher Practitioner Split</title>
+<desc id="q489-split-desc">A researcher with a chart stands on one cliff. A practitioner with a small group stands on the other cliff. The bridge between them is broken.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q489-split-art" text-anchor="middle" font-size="10">
+<g id="q489-split-heading">
+<text x="88.5" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Researcher</text>
+<text x="88.5" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Practitioner Split</text>
+<text x="88.5" y="43" font-size="10" fill="#83b7e8">A gap in group work</text>
+</g>
+<g id="q489-split-research-side">
+<path d="M13 116 H69 L63 130 L67 143 L60 158 H13 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(27 108.5) scale(1)">
+<circle cy="-6" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<rect x="39" y="83" width="25" height="30" rx="2" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M44 107 V100 M51 107 V94 M58 107 V89" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="72" font-size="8.5" fill="#cce5ff" font-weight="bold">Researchers</text>
+<text x="38" y="134" font-size="8.5" fill="#cce5ff">Study</text>
+<text x="38" y="146" font-size="8.5" fill="#cce5ff">groups</text>
+</g>
+<g id="q489-split-practice-side">
+<path d="M108 116 H164 V158 H117 L110 143 L114 130 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(136 87) scale(0.85)">
+<circle cy="-6" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(121 109.5) scale(0.85)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(136 109.5) scale(0.85)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(151 109.5) scale(0.85)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<text x="134" y="72" font-size="8.5" fill="#c3f4e2" font-weight="bold">Practitioners</text>
+<text x="139" y="134" font-size="8.5" fill="#c3f4e2">Lead</text>
+<text x="139" y="146" font-size="8.5" fill="#c3f4e2">groups</text>
+</g>
+<g id="q489-split-broken-bridge">
+<path d="M69 117 H79 L82 122 M108 117 H99 L95 123" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 132 l5 5 M95 134 l-4 7" fill="none" stroke="#e3b264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="88.5" y="101" font-size="8.5" fill="#ffe3b0" font-weight="bold">Gap</text>
+</g>
+<g id="q489-split-takeaway">
+<text x="88.5" y="180" font-size="10" fill="#cce5ff">Research and daily practice</text>
+<text x="88.5" y="193" font-size="10" fill="#cce5ff">are often poorly linked</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

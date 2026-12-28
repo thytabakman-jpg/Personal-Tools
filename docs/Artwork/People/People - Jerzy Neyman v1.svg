@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Jerzy Neyman</title>
+<desc id="desc">Jerzy Neyman, 1894–1981. Statistics. Type I, or alpha, error: a true null hypothesis is rejected. Type II, or beta, error: a false null hypothesis is accepted. Worked with Egon Pearson. Portrait: receding hair, round glasses and short moustache, behind two overlapping curves with a cut-off line; power is 1 minus beta; the amber tail is alpha and the green tail is beta.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jerzy Neyman</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1894–1981</text></g>
+<g id="portrait" transform="translate(17 48)">
+<path id="neck" d="M22 50 H38 V66 L30 73 L22 66Z" fill="#8fb1d2"/>
+<g id="suit"><path d="M2 93 Q3 74 16 67.5 L22 63 L30 74 L38 63 L44 67.5 Q57 74 58 93Z" fill="#41658b" stroke="#83b7e8" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M22 62 L30 73 L38 62 L42 68 L33 93 H27 L18 68Z" fill="#e5f2ff"/>
+<path id="tie" d="M27.6 68.5 H32.4 L33.6 88 L30 93 L26.4 88Z" fill="#6f98c1" stroke="#34587d" stroke-width=".6"/>
+<path d="M18 66.5 L13 75 L17.5 77 L15.5 80 L27 93 M42 66.5 L47 75 L42.5 77 L44.5 80 L33 93" fill="#41658b" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/>
+<path id="collar" d="M22 60 L20 66 L25.5 71.5 L30 68 L34.5 71.5 L40 66 L38 60 L30 68Z" fill="#f2f8ff" stroke="#6b90b6" stroke-width=".7" stroke-linejoin="round"/></g>
+<path id="ears" d="M12.5 28 Q8 25.5 8.6 32 Q9.4 38.5 14 38Z M47.5 28 Q52 25.5 51.4 32 Q50.6 38.5 46 38Z" fill="#8fb1d2" stroke="#d9ebfb" stroke-width=".7"/>
+<path id="head" d="M12.5 29 C10 11 18 4 30 4 C42 4 50 11 47.5 29 L46 44 Q41.5 58.5 30 58.5 Q18.5 58.5 14 44Z" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8" stroke-linejoin="round"/>
+<path id="head-shade" d="M44 14 Q49 22 47.5 33 L46 45 Q41 57 32 58.6 Q40 50 42 40 Q45 27 44 14Z" fill="#8fb1d2" fill-opacity=".6"/>
+<g id="hair"><path d="M13.2 31 Q8.4 23 11.4 15.5 Q14 8.6 20 6 Q16.4 12 15.6 18 Q14.8 24 13.2 31Z M46.8 31 Q51.6 23 48.6 15.5 Q46 8.6 40 6 Q43.6 12 44.4 18 Q45.2 24 46.8 31Z" fill="#41658b" stroke="#9cc3e8" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M20 6.4 Q28 2.4 40 6.2 M22.6 8.4 Q30 5.2 37.6 8" fill="none" stroke="#5a7fa6" stroke-width=".9" stroke-linecap="round"/></g>
+<path id="forehead-lines" d="M22 16.6 Q30 14.8 38 16.6" fill="none" stroke="#7397bc" stroke-width=".7" stroke-linecap="round"/>
+<g id="face"><path d="M16.4 23.4 Q21 20.6 26 23 M43.6 23.4 Q39 20.6 34 23" fill="none" stroke="#34587d" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M18 30.6 Q22 27.8 26 31 Q22 33 18 30.6Z M42 30.6 Q38 27.8 34 31 Q38 33 42 30.6Z" fill="#eaf4ff" stroke="#34587d" stroke-width=".8"/>
+<circle cx="22.2" cy="30.5" r="1.4" fill="#24435f"/><circle cx="37.8" cy="30.5" r="1.4" fill="#24435f"/>
+<g id="glasses" fill="#eaf4ff" fill-opacity=".18" stroke="#1b3049" stroke-width="1.5"><circle cx="21.8" cy="30.6" r="6.3"/><circle cx="38.2" cy="30.6" r="6.3"/><path d="M28.1 29.6 Q30 28.2 31.9 29.6 M15.5 29.6 L12 28.6 M44.5 29.6 L48 28.6" fill="none"/></g>
+<path d="M28.6 29 Q28.4 35 26.4 38.5 Q26.0 41 28 41 Q30 42.4 32 41 Q34.0 41 33.6 38.5" fill="none" stroke="#5a7fa6" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="moustache" d="M30 42.6 L25.4 43.4 L22.6 47.4 H29.4 L30 46.4 L30.6 47.4 H37.4 L34.6 43.4Z" fill="#24435f" stroke="#24435f" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M26 49.8 Q30 51.8 34 49.8" fill="none" stroke="#4a6f96" stroke-width="1.2" stroke-linecap="round"/></g><g id="two-error-curves"><rect x="6" y="74" width="48" height="38" rx="3" fill="#14263a" stroke="#cce5ff" stroke-width="1.1"/>
+<path id="alpha-tail" d="M31 101 L31.0 91.8 L31.6 93.0 L32.2 94.1 L32.9 95.1 L33.5 96.0 L34.1 96.8 L34.8 97.6 L35.4 98.2 L36.0 98.7 L36.6 99.2 L37.2 99.6 L37.9 99.9 L38.5 100.1 L39.1 100.3 L39.8 100.5 L40.4 100.6 L41.0 100.7 L41 101Z" fill="#f2c879"/><path id="beta-tail" d="M31 101 L31.0 88.9 L30.3 90.3 L29.6 91.6 L28.9 92.9 L28.2 94.1 L27.6 95.2 L26.9 96.2 L26.2 97.1 L25.5 97.8 L24.8 98.5 L24.1 99.0 L23.4 99.4 L22.8 99.8 L22.1 100.1 L21.4 100.3 L20.7 100.5 L20.0 100.6 L20 101Z" fill="#78d8b8"/>
+<path d="M9.0 99.9 L11.0 98.7 L13.0 96.7 L15.0 93.7 L17.0 89.9 L19.0 85.9 L21.0 82.7 L23.0 81.1 L25.0 81.6 L27.0 84.1 L29.0 87.9 L31.0 91.8 L33.0 95.3 L35.0 97.8 L37.0 99.4 L39.0 100.3 L41.0 100.7" fill="none" stroke="#e5f2ff" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M20.0 100.6 L22.0 100.1 L23.9 99.1 L25.9 97.4 L27.9 94.7 L29.8 91.2 L31.8 87.2 L33.8 83.7 L35.8 81.4 L37.7 81.1 L39.7 82.9 L41.7 86.2 L43.6 90.1 L45.6 93.8 L47.6 96.8 L49.5 98.7 L51.5 99.9" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M8.5 101 H51.5" stroke="#83b7e8" stroke-width=".9"/><path id="cut-off" d="M31 77 V102" stroke="#e5f2ff" stroke-width="1" stroke-dasharray="2 1.4"/>
+<g font-size="9.5" font-weight="700" text-anchor="middle"><text x="25" y="109.3" font-size="8.5" fill="#78d8b8">β</text><text x="37" y="109.3" font-size="8.5" fill="#f2c879">α</text><text x="14" y="83" font-size="8" fill="#e5f2ff">H0</text><text x="46" y="83" font-size="8" fill="#83b7e8">H1</text></g></g>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Statistics</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#f2c879"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Type I = alpha: </tspan><tspan x="10" dy="11">true null </tspan><tspan x="10" dy="11">rejected</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="64" r="2.3" fill="#78d8b8"/><text x="10" y="67" font-size="9" fill="#e5f2ff"><tspan x="10">Type II = beta: </tspan><tspan x="10" dy="11">false null </tspan><tspan x="10" dy="11">accepted</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="103" r="2.3" fill="#83b7e8"/><text x="10" y="106" font-size="9" fill="#e5f2ff"><tspan x="10">Power: 1 − beta</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">With Egon Pearson, showed</text><text x="88" y="193">a test can err in two ways</text></g>
+</g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Tatiana Tarasoff</title>
+<desc id="desc">Tatiana Tarasoff, died 1969. The victim in a landmark legal case, not a theorist. Picture: a counsellor heard a client threaten her life. The campus police were told, but no warning reached her. In 1976 the California Supreme Court let her parents sue. The case teaches the duty to warn and protect a person in serious danger. In place of a portrait: the 1976 court decision, Tarasoff v. Regents, with a gavel.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Tatiana Tarasoff</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">Died 1969</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="court-decision"><path d="M7 2 H45 L54 11 V68 H7Z" fill="#dcebfa" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/><path d="M45 2 V11 H54Z" fill="#8fb1d2" stroke="#83b7e8" stroke-width=".8" stroke-linejoin="round"/>
+<g id="decision-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="30" y="21">Tarasoff v.</text><text x="30" y="31">Regents</text></g><path id="decision-lines" d="M13 38 H48 M13 44 H48 M13 50 H30" stroke="#6b90b6" stroke-width="1.1"/></g>
+<g id="gavel" stroke-linejoin="round"><path d="M8 75 H36 V81 H8Z" fill="#41658b" stroke="#b5cfe8" stroke-width=".9"/><g transform="rotate(20 22 63)"><path d="M29 61 H58 Q60 63 58 65 H29Z" fill="#a87436" stroke="#f3d3a5" stroke-width=".8"/><path d="M15 54 H29 V72 H15Z" fill="#a87436" stroke="#f3d3a5" stroke-width=".9"/><path d="M13.500 52 H30.500 V56 H13.500Z M13.500 70 H30.500 V74 H13.500Z" fill="#d9a566" stroke="#f3d3a5" stroke-width=".8"/></g></g>
+<text id="object-caption" x="30" y="91" text-anchor="middle" font-size="8" fill="#a9cdee">Ruling, 1976</text>
+</g>
+<g id="portrait-note"><text x="47" y="150" font-size="8" text-anchor="middle" fill="#cce5ff">legal case,</text><text x="47" y="159" font-size="8" text-anchor="middle" fill="#cce5ff">not a theorist</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Duty to warn</tspan></text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="who-was-warned"><g transform="translate(9 49) scale(1.1)" fill="#294764" stroke="#83b7e8" stroke-width="1.1"><circle cx="0" cy="-14.5" r="3.6"/><path d="M-6 0 Q-6 -9 0 -9 Q6 -9 6 0Z" stroke-linejoin="round"/></g><text x="0" y="23" font-size="8" fill="#e5f2ff" text-anchor="start">therapist</text><path d="M19 37 L38 28 M33.5 27 L38 28 L36 32" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17.5 L56 20 V25 Q55.5 30 50 32.5 Q44.5 30 44 25 V20Z" fill="#285b4a" stroke="#78d8b8"/><text x="50" y="42" font-size="8" text-anchor="middle" fill="#c3f4e2">police told</text><path d="M19 46 L40 57" fill="none" stroke="#e8b96a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/><path d="M26.5 48.5 L32.5 54.5 M32.5 48.5 L26.5 54.5" fill="none" stroke="#e8b96a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(50 67) scale(1.05)" fill="#5c4a2a" stroke="#e8b96a" stroke-width="1.1"><circle cx="0" cy="-14.5" r="3.6"/><path d="M-6 0 Q-6 -9 0 -9 Q6 -9 6 0Z" stroke-linejoin="round"/></g><text x="50" y="77" font-size="8" text-anchor="middle" fill="#f0cf90">not warned</text></g><g id="concept-1"><circle cx="3" cy="88" r="2.3" fill="#83b7e8"/><text x="10" y="91" font-size="9" fill="#e5f2ff"><tspan x="10">1976: court let </tspan><tspan x="10" dy="11">her parents sue</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Serious threat to a person:</text><text x="88" y="193">duty to warn and protect</text></g>
+</g></svg>

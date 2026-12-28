@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q396-b-title q396-b-desc" data-purple-book-question="396" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q396-b-title">Age and Doctoral Degree</title>
+  <desc id="q396-b-desc">Two mirrors side by side. The first shows a calendar for the counsellor's age. The second shows a doctoral cap with a broken outline, because the counsellor does not have that degree. Both are background facts.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q396-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Age and No</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Doctoral Degree</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Two background facts</text>
+        <g id="q396-b-age">
+          <path d="M16 135 V89.0 A32.0 32.0 0 0 1 80 89.0 V135 Z" fill="#24405c" stroke="#83b7e8" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M21 91.0 A27.0 27.0 0 0 1 45.0 62.5" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/>
+          <text x="48" y="78" font-size="9" font-weight="bold" fill="#e4f1ff">Age</text>
+          <rect x="34" y="87" width="28" height="25" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M34 95 H62 M41 84 V89.5 M55 84 V89.5" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="41" cy="100.5" r="1.5" fill="#cce5ff"/>
+          <circle cx="48" cy="100.5" r="1.5" fill="#cce5ff"/>
+          <circle cx="55" cy="100.5" r="1.5" fill="#cce5ff"/>
+          <circle cx="41" cy="106.5" r="1.5" fill="#cce5ff"/>
+          <circle cx="48" cy="106.5" r="1.5" fill="#cce5ff"/>
+          <circle cx="55" cy="106.5" r="1.5" fill="#cce5ff"/>
+          <text x="48" y="127" font-size="8.5" fill="#cce5ff">Years lived</text>
+        </g>
+        <g id="q396-b-no-doctorate">
+          <path d="M96 135 V89.0 A32.0 32.0 0 0 1 160 89.0 V135 Z" fill="#24405c" stroke="#83b7e8" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M101 91.0 A27.0 27.0 0 0 1 125.0 62.5" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/>
+          <text x="128" y="78" font-size="9" font-weight="bold" fill="#e4f1ff">Degree</text>
+          <path d="M128 84 L149 93 L128 102 L107 93 Z M116 98 V107 Q128 114 140 107 V98 M149 93 V106" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.4"/>
+          <text x="128" y="127" font-size="8.5" fill="#ffe3b0">No doctorate</text>
+        </g>
+        <g id="q396-b-on-paper">
+          <text x="88" y="101" font-size="13" font-weight="bold" fill="#83b7e8">+</text>
+          <rect x="20" y="142" width="136" height="20" rx="5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="155" font-size="8.5" fill="#cce5ff">Can worry some counsellors</text>
+        </g>
+        <g id="q396-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Facts about the counsellor,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not the core self-image areas</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

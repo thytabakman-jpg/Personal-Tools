@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q991-constructivist-title q991-constructivist-desc" data-purple-book-question="991" data-answer-index="0" data-concept-id="constructivist-career-counselling" font-family="system-ui,sans-serif">
+<title id="q991-constructivist-title">Constructivist Career Counselling</title>
+<desc id="q991-constructivist-desc">An open book. The left page, My story, shows the person. An arrow goes to the right page, My work, which shows a briefcase. A pen writes the story. The exam groups constructivist and cognitive approaches as the newest career theory; newer theories now exist.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q991-constructivist-art" text-anchor="middle" font-size="10">
+<text x="88" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Constructivist Career</text>
+<text x="88" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Counselling</text>
+<text x="88" y="43" font-size="10" fill="#83b7e8">Career as a personal story</text>
+<g id="q991-constructivist-open-story-book">
+<g transform="translate(5.3 3.5) scale(.94)"><path d="M88 62 Q70 50 40 55 V113 Q70 108 88 120 Q106 108 136 113 V55 Q106 50 88 62 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M88 62 V120" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="63" y="69" font-size="8.5" fill="#cce5ff" font-weight="bold">My story</text>
+<g transform="translate(63 100) scale(1.1)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" ><circle cx="0" cy="-15.5" r="5"/><path d="M-9 0 Q-8 -8.5 0 -8.5 Q8 -8.5 9 0 Z"/></g>
+<path d="M50 105.5 H76" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="112" y="69" font-size="8.5" fill="#cce5ff" font-weight="bold">My work</text>
+<rect x="101" y="83" width="22" height="16" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+<path d="M107.500 83 V79 H116.500 V83 M101 90 H123" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M75 90 Q86 80 97 88 M92.500 83 L97.500 88.500 L90.500 90" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g id="q991-constructivist-client-writes">
+<path transform="translate(3 0)" d="M149 62 L156 66 L144 90 L139 94 L138 86 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g id="q991-constructivist-exam-and-now">
+<rect x="14" y="120" width="149" height="39" rx="5" fill="#14263b" stroke="#83b7e8" stroke-width="1.2" />
+<text x="88" y="131" font-size="8.5" fill="#cce5ff" font-weight="bold">Exam: newest career theory =</text>
+<text x="88" y="142" font-size="8.5" fill="#cce5ff" font-weight="bold">constructivist and cognitive</text>
+<text x="88" y="153.5" font-size="8.5" fill="#ffe3b0">Now: newer theories exist too</text>
+</g>
+<g id="q991-constructivist-takeaway" data-component="takeaway">
+<text x="88" y="180" font-size="10" fill="#cce5ff">Story and meaning matter</text>
+<text x="88" y="193" font-size="10" fill="#cce5ff">more than trait scores</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

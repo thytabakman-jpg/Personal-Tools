@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q636-excellent-reliability-coefficient-title q636-excellent-reliability-coefficient-desc" data-purple-book-question="636" data-answer-index="1" data-concept-id="excellent-reliability-coefficient" font-family="system-ui,sans-serif">
+  <title id="q636-excellent-reliability-coefficient-title">Excellent Reliability Coefficient</title>
+  <desc id="q636-excellent-reliability-coefficient-desc">A bar of ten blocks runs from 0 to 1.00. Nine green blocks show the part of the score that measures the attribute. One amber block shows error. A flag marks .90 as excellent, and 1.00 is marked as perfect.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q636-excellent-reliability-coefficient-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Excellent Reliability</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Coefficient</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">High, but not perfect</text>
+        <g id="q636-excellent-reliability-coefficient-flag-excellent">
+          <path d="M140 91 V67" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M140 66 H62 L69 74.5 L62 83 H140 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="105" y="78" font-size="8.5" font-weight="bold" fill="#c3f4e2">.90 excellent</text>
+        </g>
+        <g id="q636-excellent-reliability-coefficient-ten-blocks">
+          <rect x="23.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="36.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="49.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="62.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="75.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="88.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="101.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="114.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="127.8" y="92" width="11.4" height="24" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <rect x="140.8" y="92" width="11.4" height="24" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        </g>
+        <g id="q636-excellent-reliability-coefficient-scale-ends">
+          <text x="23" y="87" font-size="8.5" fill="#cce5ff">0</text>
+          <text x="152" y="87" font-size="8.5" fill="#cce5ff">1.00</text>
+        </g>
+        <g id="q636-excellent-reliability-coefficient-meaning">
+          <path d="M24 121 V125 H138 V121" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M142 121 V125 H152 V121" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="81" y="138" font-size="9" font-weight="bold" fill="#c3f4e2">90% the attribute</text>
+          <text x="81" y="150" font-size="8.5" fill="#c3f4e2">being measured</text>
+          <text x="147" y="138" font-size="9" font-weight="bold" fill="#ffe3b0">10%</text>
+          <text x="147" y="150" font-size="8.5" fill="#ffe3b0">error</text>
+        </g>
+        <g id="q636-excellent-reliability-coefficient-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">About .90 is excellent:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">little error is left</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

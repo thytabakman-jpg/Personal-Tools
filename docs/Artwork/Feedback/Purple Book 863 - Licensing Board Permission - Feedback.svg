@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q863-d-title q863-d-desc" data-purple-book-question="863" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q863-d-title">Licensing Board Permission</title>
+  <desc id="q863-d-desc">A request to submit an article to several journals goes toward the licensing board but stops at a bar, because the board deals with licences to practise. A separate path shows that the profession’s ethics code covers article submission: one journal at a time.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q863-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Licensing Board</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Permission</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The wrong office to ask</text>
+        <g id="q863-d-request">
+          <path d="M20 62 H52 L58 68 V96 H20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 62 V68 H58" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="39" y="79" font-size="8.5" fill="#cce5ff">Several</text>
+          <text x="39" y="90" font-size="8.5" fill="#cce5ff">at once?</text>
+          <path d="M62 79 H80" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M85 70 V88" fill="none" stroke="#e3b264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q863-d-licensing-board">
+          <path d="M94 71 L126 57 L158 71 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M99 72 V91 M153 72 V91 M94 93 H158" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="126" y="81" font-size="8" fill="#cce5ff">Licensing</text>
+          <text x="126" y="90" font-size="8" fill="#cce5ff">board</text>
+          <text x="126" y="104" font-size="8" fill="#cce5ff">Licence to practise</text>
+        </g>
+        <g id="q863-d-divider">
+          <path d="M20 111 H157" stroke="#7892b0" stroke-opacity=".5"/>
+        </g>
+        <g id="q863-d-ethics-code">
+          <rect x="20" y="119" width="52" height="42" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M26 119 V161" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="49" y="137" font-size="9" font-weight="bold" fill="#c3f4e2">Ethics</text>
+          <text x="49" y="149" font-size="9" font-weight="bold" fill="#c3f4e2">code</text>
+          <path d="M75 140 H85 M81.5 136 L86 140 L81.5 144" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q863-d-one-article-one-journal">
+          <path d="M92 126 H106 L111 131 V152 H92 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 126 V131 H111" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 136.0 H106 M96 140.5 H106 M96 145.0 H102.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M114 139 H126 M122.5 135 L127 139 L122.5 143" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="132" y="122" width="25" height="32" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M137 122 V154" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="147" y="142" font-size="11" font-weight="bold" fill="#c3f4e2">1</text>
+          <text x="124" y="163" font-size="8.5" fill="#c3f4e2">One at a time</text>
+        </g>
+        <g id="q863-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A licensing board cannot waive</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the one-journal rule</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

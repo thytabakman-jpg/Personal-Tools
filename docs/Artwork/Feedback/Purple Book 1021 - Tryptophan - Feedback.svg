@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1021-tryptophan-title q1021-tryptophan-desc" data-purple-book-question="1021" data-answer-index="2" data-concept-id="tryptophan" font-family="system-ui,sans-serif">
+  <title id="q1021-tryptophan-title">Tryptophan</title>
+  <desc id="q1021-tryptophan-desc">Tryptophan from food passes into a nerve cell, where the brain uses it to make serotonin. Serotonin dots leave the nerve ending for the next cell. The exam links low serotonin with depression. A science note says that low serotonin alone is not a proven cause.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1021-tryptophan-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Tryptophan</text><text x="88" y="42" font-size="10" fill="#83b7e8">Amino acid behind serotonin</text>
+        <g id="q1021-tryptophan-food"><path d="M20 77 H56 Q54 92 38 92 Q22 92 20 77 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="31" cy="72" r="5" fill="#285b4a" stroke="#78d8b8"/><circle cx="43" cy="71" r="6" fill="#285b4a" stroke="#78d8b8"/><text x="38" y="62" font-size="8.5" fill="#cce5ff">Food</text><text x="38" y="104" font-size="8.5" fill="#c3f4e2" font-weight="bold">Tryptophan</text><text x="38" y="114" font-size="8" fill="#cce5ff">(from diet)</text></g>
+        <g id="q1021-tryptophan-nerve-ending"><path d="M62 84 H77 M72 80 L77 84 L72 88" fill="none" stroke="#78d8b8" stroke-width="1.5"/><path d="M82 78 H98 Q104 78 107 69 Q111 60 120 60 V108 Q111 108 107 99 Q104 90 98 90 H82 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M143 60 Q136 84 143 108 H158 V60 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/></g>
+        <g id="q1021-tryptophan-serotonin"><circle cx="113" cy="71" r="2.6" fill="#78d8b8"/><circle cx="114" cy="83" r="2.6" fill="#78d8b8"/><circle cx="113" cy="96" r="2.6" fill="#78d8b8"/><circle cx="126" cy="68" r="2.6" fill="#78d8b8"/><circle cx="130" cy="78" r="2.6" fill="#78d8b8"/><circle cx="126" cy="87" r="2.6" fill="#78d8b8"/><circle cx="131" cy="97" r="2.6" fill="#78d8b8"/><circle cx="126" cy="103" r="2.6" fill="#78d8b8"/><text x="120" y="119" font-size="8.5" fill="#c3f4e2" font-weight="bold">Serotonin</text></g>
+        <g id="q1021-tryptophan-exam-and-science"><rect x="15" y="124" width="146" height="40" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="88" y="135" font-size="8" fill="#cce5ff">Exam: low serotonin → depression</text><text x="88" y="146.5" font-size="8" fill="#ffe3b0">Science: low serotonin alone is</text><text x="88" y="157" font-size="8" fill="#ffe3b0">not a proven cause</text></g>
+        <g id="q1021-tryptophan-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">The body makes serotonin</text><text x="88" y="199" font-size="10" fill="#cce5ff">from tryptophan</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

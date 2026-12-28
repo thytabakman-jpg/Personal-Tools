@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Carol Jacklin</title>
+<desc id="desc">Carol Jacklin, 1939–2011. Review of research on sex differences, with Eleanor Maccoby. A sketch graph, not real data: boys and girls have equal maths results in childhood, and a small average gap appears from high school. Few differences were clearly biological; upbringing may explain most. In place of a portrait: the 1974 book with Eleanor Maccoby, The Psychology of Sex Differences. The emblem is two circles that mostly overlap.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Carol Jacklin</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1939–2011</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book" transform="translate(0 -5)"><path d="M3 6 Q3 2 7 2 H59 V80 H7 Q3 80 3 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="33.5" y="14">The</text><text x="33.5" y="24">Psychology</text><text x="33.5" y="34">of Sex</text><text x="33.5" y="44">Differences</text></g>
+<g id="cover-emblem" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="62" r="11" fill="#8fb1d2" fill-opacity=".55" stroke="#e5f2ff" stroke-width="1.2"/><circle cx="37" cy="62" r="11" fill="#78d8b8" fill-opacity=".45" stroke="#e5f2ff" stroke-width="1.2"/></g></g>
+<text id="object-caption" x="30" y="91" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1974</text>
+</g>
+<g id="portrait-note"><text x="47" y="151" font-size="8" fill="#83b7e8" text-anchor="middle">Review with</text><text x="47" y="160" font-size="8" fill="#83b7e8" text-anchor="middle">E. Maccoby</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Sex differences</text>
+<path d="M0 6 H78" stroke="#83b7e8" stroke-opacity=".35"/><g id="maths-gap-graph"><text x="0" y="18" font-size="8" fill="#cce5ff" font-weight="700">Maths results</text><path d="M3 24 V66 H78" fill="none" stroke="#cce5ff" stroke-width=".9"/><path d="M5 60 L46 44 L76 28" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round"/><path d="M5 62 L46 46 L76 38" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round"/><path d="M46 28 V66" stroke="#cce5ff" stroke-width=".7" stroke-dasharray="2 2"/><text x="66" y="27" font-size="8" fill="#78d8b8" text-anchor="end">boys</text><text x="77" y="49" font-size="8" fill="#83b7e8" text-anchor="end">girls</text><text x="6" y="75" font-size="8" fill="#e5f2ff">child</text><text x="77" y="75" font-size="8" fill="#e5f2ff" text-anchor="end">high school</text></g><g id="concept-1"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="9" y="89">Few differences</tspan></text></g><text x="9" y="100" font-size="9" fill="#e5f2ff">are biological</text>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The maths gap appears late:</text><text x="88" y="193">upbringing may explain it</text></g>
+</g></svg>

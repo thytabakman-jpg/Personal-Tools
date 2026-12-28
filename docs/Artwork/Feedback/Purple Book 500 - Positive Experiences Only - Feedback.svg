@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q500-c-title q500-c-desc" data-purple-book-question="500" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q500-c-title">Positive Experiences Only</title>
+  <desc id="q500-c-desc">An adolescent has two things to say. The sunny one, good times, reaches the group. The storm cloud, the complaint, is stopped by a barrier.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q500-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Positive Experiences</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Only</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The complaint is shut out</text>
+        <g id="q500-c-adolescent"><circle cx="34" cy="98" r="6.8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M21.76 118.4 Q23.12 107.52 34 107.52 Q44.88 107.52 46.24 118.4 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="38" y="130" font-size="8.5" fill="#dfc3f5">Adolescent</text></g>
+        <g id="q500-c-good-times"><path d="M49 98 L63 86" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="85" cy="77" r="17" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="85" cy="77" r="5.5" fill="#78d8b8"/>
+          <path d="M85 67.5 V65 M85 86.5 V89 M75.5 77 H73 M94.5 77 H97 M78.3 70.3 L76.6 68.6 M91.7 70.3 L93.4 68.6 M78.3 83.7 L76.6 85.4 M91.7 83.7 L93.4 85.4" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M105 82 L116 87 M110.5 80.5 L116.5 87.2 L107.8 88.6" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q500-c-complaint"><path d="M51 108 L63 116" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="85" cy="126" r="17" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M77 131 Q72 131 72 126.5 Q72 122 77 122 Q78 116 84.5 116 Q91 116 92 121.5 Q98 121.5 98 126.5 Q98 131 93 131 Z" fill="#e3b264"/>
+          <path d="M80 134 L78 138 M86 134 L84 138 M92 134 L90 138" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M105 121 L112 117.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q500-c-barrier"><path d="M110 109 L120 128" fill="none" stroke="#e3b264" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q500-c-group"><circle cx="140" cy="98" r="21" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+          <circle cx="140" cy="83" r="3.83" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M133.12 94.47 Q133.88 88.36 140 88.36 Q146.12 88.36 146.88 94.47 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="131" cy="100" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M124.11 111.47 Q124.88 105.36 131 105.36 Q137.12 105.36 137.88 111.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149" cy="100" r="3.83" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M142.12 111.47 Q142.88 105.36 149 105.36 Q155.12 105.36 155.88 111.47 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="140" y="131" font-size="8.5" fill="#cce5ff">Group</text></g>
+        <g id="q500-c-labels"><text x="134" y="66" font-size="8.5" font-weight="bold" fill="#c3f4e2">Good times</text>
+          <text x="85" y="155" font-size="8.5" font-weight="bold" fill="#ffe3b0">Complaint left unspoken</text></g>
+        <g id="q500-c-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Good times matter, but so</text><text x="88" y="199" font-size="10" fill="#cce5ff">does the hard topic</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

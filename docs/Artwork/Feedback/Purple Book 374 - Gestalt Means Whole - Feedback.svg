@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q374-whole-title q374-whole-desc" data-purple-book-question="374" data-answer-index="1" data-concept-id="gestalt-means-whole" font-family="system-ui,sans-serif">
+  <title id="q374-whole-title">Gestalt Means Whole</title>
+  <desc id="q374-whole-desc">On the left, three notched discs lie apart as separate parts. On the right, the same three discs are arranged so that the eye sees one whole triangle between them.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q374-whole-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Gestalt Means Whole</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Form, figure, configuration</text>
+        <g id="q374-whole-separate-parts">
+          <rect x="16" y="56" width="54" height="86" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M32 74 L30.44 65.14 A9 9 0 1 1 23.54 70.92 Z" fill="#83b7e8"/>
+          <path d="M54 97 L55.56 105.86 A9 9 0 1 1 62.46 100.08 Z" fill="#83b7e8"/>
+          <path d="M32 121 L23.54 124.08 A9 9 0 1 1 30.44 129.86 Z" fill="#83b7e8"/>
+          <text x="43" y="157" font-size="10" fill="#cce5ff" font-weight="bold">Parts</text>
+        </g>
+        <g id="q374-whole-arrange">
+          <path d="M74.0 99.0 L85.0 99.0 M81.0 96.3 L85.0 99.0 L81.0 101.7" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q374-whole-unified-whole">
+          <rect x="90" y="56" width="70" height="86" rx="5" fill="#24405c" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M125 76 L119.50 85.53 A11 11 0 1 1 130.50 85.53 Z" fill="#78d8b8"/>
+          <path d="M107 107.2 L118.00 107.20 A11 11 0 1 1 112.50 97.67 Z" fill="#78d8b8"/>
+          <path d="M143 107.2 L137.50 97.67 A11 11 0 1 1 132.00 107.20 Z" fill="#78d8b8"/>
+          <text x="125" y="136" font-size="7.5" fill="#c3f4e2">See a triangle?</text>
+          <text x="125" y="157" font-size="10" fill="#c3f4e2" font-weight="bold">One whole</text>
+        </g>
+        <g id="q374-whole-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The unified whole is more</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">than the sum of its parts</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

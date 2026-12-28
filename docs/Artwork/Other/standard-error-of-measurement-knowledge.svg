@@ -1,0 +1,562 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 3125.1428567142857" width="100%" font-family="system-ui,sans-serif">
+  
+  <!-- q4-standard-error-of-measurement-sem: STANDARD ERROR OF MEASUREMENT (SEM) -->
+  <g transform="scale(0.8571428571428571)" id="q4-standard-error-of-measurement-sem">
+    <!-- q4-standard-error-of-measurement-sem-2: STANDARD ERROR OF MEASUREMENT (SEM) -->
+    <g transform="translate(0 -68)" id="q4-standard-error-of-measurement-sem-2">
+      <!-- q4-sem-main-panels: SEM concept panels --><g transform="translate(12 78) scale(1.1)" id="q4-sem-main-panels">
+        <rect x="3" y="3" width="354" height="1134" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+        <text x="180" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#b69ad7">STANDARD ERROR OF MEASUREMENT (SEM)</text>
+        <text x="180" y="43" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">How precise is an individual's test score?</text>
+        <text x="180" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">1. Understanding measurement error</text>
+        <rect x="13" y="82" width="100" height="48" rx="5" fill="#263b52" stroke="#83b7e8"/>
+        <text x="63" y="98" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Observed score</text>
+        <text x="63" y="119" text-anchor="middle" font-size="18" font-weight="400" fill="#83b7e8">54</text>
+        <rect x="130" y="82" width="100" height="48" rx="5" fill="#193e35" stroke="#78d8b8"/>
+        <text x="180" y="98" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">True score</text>
+        <text x="180" y="119" text-anchor="middle" font-size="18" font-weight="400" fill="#78d8b8">50</text>
+        <rect x="247" y="82" width="100" height="48" rx="5" fill="#392e23" stroke="#e5b786"/>
+        <text x="297" y="98" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Random error</text>
+        <text x="297" y="119" text-anchor="middle" font-size="18" font-weight="400" fill="#e5b786">+4</text>
+        <text x="121" y="111" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">=</text>
+        <text x="238" y="111" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">+</text>
+        <text x="180" y="145" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Illustration: the true score and error are normally unknown.</text>
+        <path d="M15 158H345" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+        <text x="180" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">2. Understanding the equation</text>
+        <rect x="24" y="191" width="312" height="45" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="2"/>
+        <text x="73" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#e5eef8">SEM</text>
+        <text x="112" y="220" text-anchor="middle" font-size="22" font-weight="400" fill="#e5eef8">=</text>
+        <text x="151" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#83b7e8">SD</text>
+        <text x="184" y="220" text-anchor="middle" font-size="22" font-weight="400" fill="#e5eef8">×</text>
+        <path d="M203 210L208 210L214 222L224 199H291" fill="none" stroke="#e5b786" stroke-width="1.5"/>
+        <text x="244" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#e5b786">1 −</text>
+        <text x="279" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#78d8b8">r</text>
+        <rect x="13" y="248" width="162" height="99" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+        <text x="94" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#83b7e8">SD · Standard deviation</text>
+        <path d="M27 310H161M94 277V313" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+        <path d="M27 310C55 310 69 278 94 278S133 310 161 310" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+        <text x="94" y="327" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Spread of scores across people</text>
+        <text x="94" y="339" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">Measured in score points</text>
+        <rect x="185" y="248" width="162" height="99" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+        <text x="266" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#78d8b8">r · Reliability coefficient</text>
+        <rect x="199" y="281" width="134" height="20" rx="5" fill="#e5b786" stroke="#e5b786"/>
+        <rect x="199" y="281" width="100.5" height="20" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+        <text x="249" y="295" text-anchor="middle" font-size="10" font-weight="400" fill="#172334">75%</text>
+        <text x="316" y="295" text-anchor="middle" font-size="9" font-weight="400" fill="#172334">25%</text>
+        <text x="266" y="319" text-anchor="middle" font-size="9" font-weight="400" fill="#78d8b8">r = .75 · True-score variance</text>
+        <text x="266" y="333" text-anchor="middle" font-size="9" font-weight="400" fill="#e5b786">1 − r = .25 · Error variance</text>
+        <rect x="13" y="357" width="162" height="86" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+        <text x="94" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Why 1?</text>
+        <rect x="27" y="384" width="134" height="18" rx="5" fill="#83b7e8" stroke="#83b7e8"/>
+        <text x="94" y="397" text-anchor="middle" font-size="10" font-weight="400" fill="#172334">1 = 100%</text>
+        <text x="94" y="420" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Represents all observed</text>
+        <text x="94" y="433" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">score variance.</text>
+        <rect x="185" y="357" width="162" height="86" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+        <rect x="199" y="384" width="134" height="18" rx="5" fill="#e5b786" stroke="#e5b786"/>
+        <rect x="199" y="384" width="100.5" height="18" rx="5" fill="#263d39" stroke="#78d8b8"/>
+        <text x="266" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Why subtract r?</text>
+        <text x="316" y="397" text-anchor="middle" font-size="9" font-weight="400" fill="#172334">25%</text>
+        <text x="266" y="420" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">1 − .75 = .25</text>
+        <text x="266" y="433" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Isolates the error variance.</text>
+        <rect x="13" y="453" width="334" height="392" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+        <text x="180" y="471" text-anchor="middle" font-size="11" font-weight="700" fill="#d6c2ef">Why the square root?</text>
+        <text x="180" y="488" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Reliability measures proportions of variance, not SD.</text>
+        <text x="180" y="502" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Under classical test theory, variances add together.</text>
+        <rect x="29" y="513" width="302" height="20" rx="5" fill="#83b7e8" stroke="#83b7e8"/>
+        <text x="180" y="527" text-anchor="middle" font-size="10" font-weight="400" fill="#172334">Total variance = 144 points²</text>
+        <rect x="29" y="538" width="226.5" height="20" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+        <rect x="255.5" y="538" width="75.5" height="20" rx="5" fill="#e5b786" stroke="#e5b786"/>
+        <text x="142" y="552" text-anchor="middle" font-size="9" font-weight="400" fill="#172334">True-score variance = 108</text>
+        <text x="293" y="552" text-anchor="middle" font-size="9" font-weight="400" fill="#172334">Error = 36</text>
+        <rect x="29" y="571" width="64" height="64" rx="5" fill="#24384a" stroke="#83b7e8"/>
+        <rect x="29" y="603" width="32" height="32" rx="5" fill="#66543e" stroke="#e5b786"/>
+        <text x="73" y="591" text-anchor="middle" font-size="10" font-weight="400" fill="#83b7e8">144</text>
+        <text x="45" y="622" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">36</text>
+        <text x="61" y="647" text-anchor="middle" font-size="8" font-weight="400" fill="#83b7e8">SD = 12</text>
+        <text x="218" y="580" text-anchor="middle" font-size="10" font-weight="400" fill="#83b7e8">Square SD: 12² = 144 points²</text>
+        <text x="218" y="598" text-anchor="middle" font-size="10" font-weight="400" fill="#e5b786">Isolate error: 144 × .25 = 36 points²</text>
+        <text x="218" y="616" text-anchor="middle" font-size="11" font-weight="700" fill="#e5eef8">Undo the square: √36 = 6 points</text>
+        <text x="218" y="633" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">We squared to work with variance.</text>
+        <text x="218" y="645" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">We take the root to return to score points.</text>
+        <path d="M25 659H335" stroke="#b69ad7" opacity=".45"/>
+        <text x="180" y="677" text-anchor="middle" font-size="11" font-weight="700" fill="#d6c2ef">Why variance, rather than standard deviation?</text>
+        <text x="180" y="694" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Independent sources of variation combine by adding</text>
+        <text x="180" y="707" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">their variances (assuming uncorrelated errors).</text>
+        <rect x="26" y="719" width="308" height="28" rx="5" fill="#4b365e" stroke="#b69ad7"/>
+        <text x="180" y="737" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">Total variance = True variance + Error variance</text>
+        <text x="180" y="765" text-anchor="middle" font-size="11" font-weight="700" fill="#d6c2ef">The square root reverses the squaring.</text>
+        <rect x="26" y="777" width="308" height="34" rx="5" fill="#4b365e" stroke="#b69ad7"/>
+        <text x="180" y="798" text-anchor="middle" font-size="12" font-weight="700" fill="#e5eef8">SEM = √(SD² × (1 − r)) = SD × √(1 − r)</text>
+        <text x="180" y="828" text-anchor="middle" font-size="10" font-weight="700" fill="#d6c2ef">25% of variance is 50% of SD: .50² = .25</text>
+        <!-- q4-sem-reliability-examples: SEM reliability examples --><g transform="translate(0 180)" id="q4-sem-reliability-examples">
+          <path d="M15 677H345" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+          <text x="180" y="694" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">3. Same SD (12), different reliability</text>
+          <g transform="translate(13 706)">
+            <rect x="0" y="0" width="162" height="137" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="81" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#83b7e8">r = .75</text>
+            <text x="81" y="30" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × √(1 − .75)</text>
+            <text x="81" y="43" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × √.25</text>
+            <text x="81" y="56" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × .50</text>
+            <rect x="28" y="62" width="106" height="20" rx="5" fill="none" stroke="#b69ad7"/>
+            <text x="81" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#e5eef8">SEM = 6</text>
+            <path d="M10 116H152M81 86V119" fill="none" stroke="#91a9bd" stroke-width="1.5"/>
+            <path d="M10 116C30 116 44 107 57 95C71 83 91 83 105 95C118 107 132 116 152 116" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+            <text x="81" y="130" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Wider error spread</text>
+          </g>
+          <g transform="translate(185 706)">
+            <rect x="0" y="0" width="162" height="137" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+            <text x="81" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#78d8b8">r = .9375</text>
+            <text x="81" y="30" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × √(1 − .9375)</text>
+            <text x="81" y="43" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × √.0625</text>
+            <text x="81" y="56" text-anchor="middle" font-size="10.5" font-weight="400" fill="#e5eef8">12 × .25</text>
+            <rect x="28" y="62" width="106" height="20" rx="5" fill="none" stroke="#b69ad7"/>
+            <text x="81" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#e5eef8">SEM = 3</text>
+            <path d="M10 116H152M81 86V119" fill="none" stroke="#91a9bd" stroke-width="1.5"/>
+            <path d="M10 116C52 116 58 116 66 99C73 80 89 80 96 99C104 116 110 116 152 116" fill="none" stroke="#78d8b8" stroke-width="1.5"/>
+            <text x="81" y="130" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Narrower error spread</text>
+          </g>
+          <text x="180" y="857" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">Higher reliability → Smaller SEM (fixed SD)</text>
+          <path d="M15 866H345" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+          <text x="180" y="882" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">4. Interpreting an actual score</text>
+          <text x="180" y="896" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">Observed score = 50 · SEM = 6</text>
+          <rect x="24" y="902" width="312" height="42" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+          <path d="M40 918H320" stroke="#b69ad7" stroke-width="5"/>
+          <path d="M110 918H250" stroke="#83b7e8" stroke-width="8"/>
+          <path d="M40 912V924" fill="none" stroke="#e5eef8" stroke-width="1.5"/>
+          <text x="40" y="934" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">38</text>
+          <path d="M110 912V924" fill="none" stroke="#e5eef8" stroke-width="1.5"/>
+          <text x="110" y="934" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">44</text>
+          <path d="M180 912V924" fill="none" stroke="#e5eef8" stroke-width="1.5"/>
+          <text x="180" y="934" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">50</text>
+          <path d="M250 912V924" fill="none" stroke="#e5eef8" stroke-width="1.5"/>
+          <text x="250" y="934" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">56</text>
+          <path d="M320 912V924" fill="none" stroke="#e5eef8" stroke-width="1.5"/>
+          <text x="320" y="934" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">62</text>
+          <text x="180" y="911" text-anchor="middle" font-size="7.5" font-weight="400" fill="#83b7e8">±1 SEM · Approx. 68% coverage</text>
+          <text x="180" y="941" text-anchor="middle" font-size="7.5" font-weight="400" fill="#b69ad7">±2 SEM · Approx. 95% (normal error)</text>
+        </g>
+      </g>
+      <!-- q4-reliability-overview: Reliability overview --><g transform="translate(0 872)" id="q4-reliability-overview">
+        <!-- q4-reliability-methods: Reliability methods --><g transform="translate(12 460) scale(1.1)" id="q4-reliability-methods">
+          <rect x="3" y="2" width="354" height="770" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+          <g transform="translate(8 8)">
+            <rect x="0" y="0" width="169" height="758" rx="8" fill="none" stroke="#83b7e8" stroke-width="1"/>
+            <text x="84.5" y="23" text-anchor="middle" font-size="14" fill="#83b7e8" font-weight="700">RELIABILITY</text>
+            <text x="84.5" y="45" text-anchor="middle" font-size="11" fill="#e5eef8">Consistency of scores</text>
+            <text x="84.5" y="62" text-anchor="middle" font-size="9" fill="#83b7e8">Are the scores consistent?</text>
+            <g transform="translate(84.5 103)">
+              <circle cx="0" cy="0" r="29" fill="none" stroke="#b69ad7"/>
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#b69ad7"/>
+              <circle cx="0" cy="0" r="11" fill="none" stroke="#b69ad7"/>
+              <circle cx="-17" cy="-12" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="-20" cy="-7" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="-15" cy="-5" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="-20" cy="-14" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="-13" cy="-10" r="2.6" fill="#83b7e8" stroke="none"/>
+            </g>
+            <path d="M7 141H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="158" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Categories and methods</text>
+            <g transform="translate(7 170)">
+              <rect width="155" height="84" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Stability</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Test–retest</text>
+              <g transform="translate(0 40)">
+                <rect x="23" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <rect x="100" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <path d="M58 14H97M62 10L58 14L62 18M93 10L97 14L93 18" stroke="#83b7e8" fill="none" />
+                <text x="39" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">T1</text>
+                <text x="116" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">T2</text>
+                <text x="77.5" y="38" text-anchor="middle" font-size="8" fill="#e5eef8">Two times</text>
+              </g>
+            </g>
+            <g transform="translate(7 261)">
+              <rect width="155" height="84" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Equivalence</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Alternate forms</text>
+              <g transform="translate(0 40)">
+                <rect x="23" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <rect x="100" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <path d="M58 14H97M62 10L58 14L62 18M93 10L97 14L93 18" stroke="#83b7e8" fill="none" />
+                <text x="39" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">A</text>
+                <text x="116" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">B</text>
+                <text x="77.5" y="38" text-anchor="middle" font-size="8" fill="#e5eef8">Two equivalent tests</text>
+              </g>
+            </g>
+            <g transform="translate(7 352)">
+              <rect width="155" height="84" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Internal consistency</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Split-half · Cronbach’s alpha</text>
+              <g transform="translate(0 40)">
+                <rect x="21" y="2" width="15" height="17" rx="2" fill="#83b7e8" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M24 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="40" y="2" width="15" height="17" rx="2" fill="#83b7e8" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M43 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="59" y="2" width="15" height="17" rx="2" fill="#83b7e8" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M62 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="78" y="2" width="15" height="17" rx="2" fill="#b69ad7" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M81 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="97" y="2" width="15" height="17" rx="2" fill="#b69ad7" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M100 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="116" y="2" width="15" height="17" rx="2" fill="#b69ad7" fill-opacity=".2" stroke="#83b7e8"/>
+                <path d="M119 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <path d="M21 23v4h53v-4M78 23v4h53v-4" stroke="#83b7e8" fill="none" />
+                <text x="48" y="38" text-anchor="middle" font-size="8" fill="#e5eef8">Half 1</text>
+                <text x="105" y="38" text-anchor="middle" font-size="8" fill="#e5eef8">Half 2</text>
+              </g>
+            </g>
+            <g transform="translate(7 443)">
+              <rect width="155" height="84" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Interrater agreement</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Agreement between raters</text>
+              <g transform="translate(0 40)">
+                <rect x="23" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <rect x="100" y="2" width="32" height="24" rx="4" fill="none" stroke="#83b7e8"/>
+                <path d="M58 14H97M62 10L58 14L62 18M93 10L97 14L93 18" stroke="#83b7e8" fill="none" />
+                <text x="39" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">R1</text>
+                <text x="116" y="17" text-anchor="middle" font-size="10" fill="#e5eef8">R2</text>
+                <text x="77.5" y="38" text-anchor="middle" font-size="8" fill="#e5eef8">Two observers</text>
+              </g>
+            </g>
+            <path d="M7 539H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="556" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Numerical evidence</text>
+            <rect x="7" y="568" width="155" height="68" rx="8" fill="none" stroke="#83b7e8" stroke-width="1"/>
+            <g transform="translate(0 12)">
+              <text x="84.5" y="569" text-anchor="middle" font-size="9.5" fill="#e5eef8">Reliability coefficients</text>
+              <text x="84.5" y="581" text-anchor="middle" font-size="9" fill="#e5eef8">SEM</text>
+              <path d="M29 612H140M84.5 591V615" stroke="#b69ad7" fill="none" stroke-width=".7"/>
+              <path d="M29 612C58 612 60 590 84.5 590S111 612 140 612" fill="#83b7e8" fill-opacity=".15" stroke="#83b7e8"/>
+              <path d="M66 605H103M66 602V608M103 602V608" stroke="#e5b786" fill="none" />
+            </g>
+            <path d="M7 644H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="661" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Threats to quality</text>
+            <rect x="7" y="673" width="155" height="78" rx="8" fill="none" stroke="#83b7e8" stroke-width="1"/>
+            <text x="84.5" y="685" text-anchor="middle" font-size="9" fill="#e5eef8">Random measurement error</text>
+            <text x="84.5" y="697" text-anchor="middle" font-size="9" fill="#e5eef8">Inconsistent administration</text>
+            <text x="84.5" y="709" text-anchor="middle" font-size="9" fill="#e5eef8">Inconsistent scoring</text>
+            <g transform="translate(84.5 732)">
+              <path d="M-48 0H48" stroke="#b69ad7" fill="none" />
+              <path d="M-48 0L-37 -9L-25 8L-12 -12L0 6L12 -7L24 11L36 -5L48 0" stroke="#e5b786" fill="none" stroke-width="1.5"/>
+            </g>
+          </g>
+          <g transform="translate(183 8)">
+            <rect x="0" y="0" width="169" height="758" rx="8" fill="none" stroke="#78d8b8" stroke-width="1"/>
+            <text x="84.5" y="23" text-anchor="middle" font-size="14" fill="#78d8b8" font-weight="700">VALIDITY</text>
+            <text x="84.5" y="45" text-anchor="middle" font-size="11" fill="#e5eef8">Meaning of scores</text>
+            <text x="84.5" y="62" text-anchor="middle" font-size="9" fill="#78d8b8">Is the interpretation justified?</text>
+            <g transform="translate(84.5 103)">
+              <circle cx="0" cy="0" r="29" fill="none" stroke="#b69ad7"/>
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#b69ad7"/>
+              <circle cx="0" cy="0" r="11" fill="none" stroke="#b69ad7"/>
+              <circle cx="-8" cy="-5" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="7" cy="4" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="-5" cy="8" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="6" cy="-7" r="2.6" fill="#83b7e8" stroke="none"/>
+              <circle cx="0" cy="0" r="2.6" fill="#83b7e8" stroke="none"/>
+            </g>
+            <path d="M7 141H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="158" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Categories and methods</text>
+            <g transform="translate(7 170)">
+              <rect width="155" height="114" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Content</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Expert review</text>
+              <text x="77.5" y="44" text-anchor="middle" font-size="9.5" fill="#83b7e8">Coverage of the subject</text>
+              <g transform="translate(0 52)">
+                <rect x="35" y="0" width="85" height="39" rx="4" fill="none" stroke="#b69ad7" stroke-dasharray="3 2"/>
+                <rect x="42" y="5" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M48 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="67" y="5" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M73 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="92" y="5" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M98 10l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="42" y="21" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M48 26l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="67" y="21" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M73 26l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <rect x="92" y="21" width="20" height="12" rx="2" fill="#83b7e8" fill-opacity=".22" stroke="#83b7e8"/>
+                <path d="M98 26l3 3 5 -6" stroke="#83b7e8" fill="none" />
+                <text x="77.5" y="52" text-anchor="middle" font-size="8" fill="#e5eef8">Coverage of the whole domain</text>
+              </g>
+            </g>
+            <g transform="translate(7 291)">
+              <rect width="155" height="114" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Criterion</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Concurrent · Predictive</text>
+              <text x="77.5" y="44" text-anchor="middle" font-size="9.5" fill="#83b7e8">Relationship to a criterion</text>
+              <g transform="translate(0 52)">
+                <rect x="6" y="0" width="43" height="15" rx="3" fill="none" stroke="#83b7e8"/>
+                <rect x="106" y="0" width="43" height="15" rx="3" fill="none" stroke="#83b7e8"/>
+                <path d="M51 7H104M99 3L104 7L99 11" stroke="#83b7e8" fill="none" />
+                <rect x="6" y="29" width="43" height="15" rx="3" fill="none" stroke="#83b7e8"/>
+                <rect x="106" y="29" width="43" height="15" rx="3" fill="none" stroke="#83b7e8"/>
+                <path d="M51 36H104M99 32L104 36L99 40" stroke="#83b7e8" fill="none" stroke-dasharray="3 2"/>
+                <text x="27" y="10" text-anchor="middle" font-size="7.5" fill="#e5eef8">Test now</text>
+                <text x="127" y="10" text-anchor="middle" font-size="7.5" fill="#e5eef8">Now</text>
+                <text x="77.5" y="24" text-anchor="middle" font-size="7.5" fill="#e5eef8">Concurrent</text>
+                <text x="27" y="39" text-anchor="middle" font-size="7.5" fill="#e5eef8">Test now</text>
+                <text x="127" y="39" text-anchor="middle" font-size="7.5" fill="#e5eef8">Later</text>
+                <text x="77.5" y="54" text-anchor="middle" font-size="7.5" fill="#e5eef8">Predictive</text>
+              </g>
+            </g>
+            <g transform="translate(7 412)">
+              <rect width="155" height="114" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+              <text x="77.5" y="16" text-anchor="middle" font-size="11" fill="#e5eef8" font-weight="700">Construct</text>
+              <text x="77.5" y="31" text-anchor="middle" font-size="9.5" fill="#83b7e8">Convergent · Discriminant</text>
+              <text x="77.5" y="44" text-anchor="middle" font-size="9.5" fill="#83b7e8">Factor analysis</text>
+              <g transform="translate(0 52)">
+                <circle cx="77.5" cy="13" r="12" fill="none" stroke="#b69ad7"/>
+                <circle cx="29" cy="36" r="9" fill="#83b7e8" fill-opacity=".2" stroke="#83b7e8"/>
+                <circle cx="126" cy="36" r="9" fill="none" stroke="#e5b786"/>
+                <path d="M38 32L66 18" stroke="#83b7e8" fill="none" stroke-width="2.5"/>
+                <path d="M89 18L117 32" stroke="#e5b786" fill="none" stroke-dasharray="3 3"/>
+                <text x="77.5" y="15.5" text-anchor="middle" font-size="7.5" fill="#e5eef8">Test</text>
+                <text x="29" y="55" text-anchor="middle" font-size="7.5" fill="#e5eef8">Related</text>
+                <text x="126" y="55" text-anchor="middle" font-size="7.5" fill="#e5eef8">Unrelated</text>
+              </g>
+            </g>
+            <path d="M7 539H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="556" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Numerical evidence</text>
+            <rect x="7" y="568" width="155" height="68" rx="8" fill="none" stroke="#78d8b8" stroke-width="1"/>
+            <g transform="translate(0 12)">
+              <text x="84.5" y="569" text-anchor="middle" font-size="9.5" fill="#e5eef8">Validity coefficients</text>
+              <text x="84.5" y="581" text-anchor="middle" font-size="9" fill="#e5eef8">Correlations · Factor loadings</text>
+              <path d="M45 588V616H125" stroke="#b69ad7" fill="none" />
+              <path d="M48 613L119 589" stroke="#83b7e8" fill="none" stroke-dasharray="3 2"/>
+              <circle cx="52" cy="609" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="64" cy="605" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="69" cy="610" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="79" cy="598" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="89" cy="602" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="98" cy="593" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="111" cy="595" r="1.8" fill="#83b7e8" stroke="none"/>
+              <circle cx="117" cy="589" r="1.8" fill="#83b7e8" stroke="none"/>
+            </g>
+            <path d="M7 644H162" stroke="#b69ad7" fill="none" opacity=".5"/>
+            <text x="84.5" y="661" text-anchor="middle" font-size="10" fill="#e5b786" font-weight="700">Threats to quality</text>
+            <rect x="7" y="673" width="155" height="78" rx="8" fill="none" stroke="#78d8b8" stroke-width="1"/>
+            <text x="84.5" y="685" text-anchor="middle" font-size="9" fill="#e5eef8">Incomplete construct coverage</text>
+            <text x="84.5" y="697" text-anchor="middle" font-size="9" fill="#e5eef8">Construct-irrelevant variance</text>
+            <text x="84.5" y="709" text-anchor="middle" font-size="9" fill="#e5eef8">Inappropriate criteria</text>
+            <g transform="translate(84.5 732)">
+              <rect x="-40" y="-12" width="80" height="24" rx="3" stroke="#b69ad7" fill="none" stroke-dasharray="3 2"/>
+              <rect x="-40" y="-12" width="44" height="24" rx="3" stroke="#83b7e8" fill="#83b7e8" fill-opacity=".2"/>
+              <circle cx="39" cy="0" r="12" stroke="#e5b786" fill="#e5b786" fill-opacity=".2"/>
+            </g>
+          </g>
+        </g>
+        <!-- q4-spearman-brown-test-length: Spearman–Brown test length --><g transform="translate(0 126)" id="q4-spearman-brown-test-length">
+          <g transform="translate(30 1206)">
+            <rect x="-14.7" y="3" width="389.4" height="495" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+            <text x="180" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#b69ad7">TEST LENGTH · SPEARMAN–BROWN</text>
+            <text x="180" y="42" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">How does changing test length affect reliability?</text>
+            <rect x="13" y="54" width="162" height="110" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+            <text x="94" y="72" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">10 questions</text>
+            <rect x="26" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="40" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="54" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="68" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="82" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="96" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="110" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="124" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="138" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="152" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="27" y="119" width="134" height="15" rx="5" fill="#e5b786" stroke="#e5b786"/>
+            <rect x="27" y="119" width="80.39999999999999" height="15" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="94" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#78d8b8">r = .60</text>
+            <rect x="185" y="54" width="162" height="110" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="1"/>
+            <text x="266" y="72" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">20 questions</text>
+            <rect x="198" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="212" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="226" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="240" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="254" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="268" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="282" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="296" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="310" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="324" y="84" width="10" height="10" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="198" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="212" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="226" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="240" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="254" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="268" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="282" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="296" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="310" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="324" y="99" width="10" height="10" rx="5" fill="#294a45" stroke="#78d8b8"/>
+            <rect x="199" y="119" width="134" height="15" rx="5" fill="#e5b786" stroke="#e5b786"/>
+            <rect x="199" y="119" width="100.5" height="15" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="266" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#78d8b8">r = .75</text>
+            <rect x="25" y="177" width="310" height="52" rx="8" fill="#30263f" stroke="#b69ad7" stroke-width="2"/>
+            <text x="118" y="207" text-anchor="middle" font-size="15" font-weight="400" fill="#e5eef8">r(new) =</text>
+            <text x="221" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#83b7e8">kr</text>
+            <path d="M166 200H276" fill="none" stroke="#e5eef8"/>
+            <text x="221" y="217" text-anchor="middle" font-size="14" font-weight="400" fill="#e5eef8">1 + (k − 1)r</text>
+            <text x="180" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Understanding each part</text>
+            <rect x="13" y="256" width="162" height="60" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="94" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="#83b7e8">k · Length multiplier</text>
+            <text x="94" y="289" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">20 ÷ 10 = 2</text>
+            <text x="94" y="305" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">New length ÷ old length</text>
+            <rect x="185" y="256" width="162" height="60" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="266" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="#83b7e8">r · Original reliability</text>
+            <text x="266" y="289" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">.60 = 60%</text>
+            <text x="266" y="305" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">True-score variance proportion</text>
+            <rect x="13" y="322" width="162" height="60" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+            <text x="94" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#e5b786">kr · Numerator</text>
+            <text x="94" y="355" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">2 × .60 = 1.20</text>
+            <text x="94" y="371" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">Scales the original reliability</text>
+            <rect x="185" y="322" width="162" height="60" rx="8" fill="none" stroke="#e5b786" stroke-width="1"/>
+            <text x="266" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#e5b786">1 + (k − 1)r</text>
+            <text x="266" y="355" text-anchor="middle" font-size="11" font-weight="400" fill="#e5eef8">1 + (2 − 1).60 = 1.60</text>
+            <text x="266" y="371" text-anchor="middle" font-size="8" font-weight="400" fill="#e5eef8">Adjusts for shared true-score variance</text>
+            <text x="180" y="398" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">Why the denominator?</text>
+            <text x="180" y="413" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">Averaging comparable items reduces random error,</text>
+            <text x="180" y="426" text-anchor="middle" font-size="9.5" font-weight="400" fill="#e5eef8">not the shared true-score variance.</text>
+            <text x="180" y="440" text-anchor="middle" font-size="10" font-weight="400" fill="#83b7e8">Equivalent form: r(new) = r / [r + (1 − r)/k]</text>
+            <rect x="25" y="449" width="310" height="25" rx="5" fill="#30263f" stroke="#b69ad7"/>
+            <text x="180" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#e5eef8">1.20 ÷ 1.60 = .75</text>
+            <text x="180" y="488" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Assumes comparable items with uncorrelated errors.</text>
+          </g>
+          <g transform="translate(30 1716)">
+            <rect x="-14.7" y="3" width="389.4" height="421" rx="8" fill="none" stroke="#b69ad7" stroke-width="1"/>
+            <text x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#b69ad7">NORMS AND STANDARD SCORES</text>
+            <rect x="13" y="38" width="334" height="93" rx="8" fill="#392e23" stroke="#e5b786" stroke-width="1"/>
+            <text x="180" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#e5b786">1. Norm group</text>
+            <g transform="translate(34 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(60.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(87 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(113.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(140 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(166.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(193 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(219.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(246 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(272.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(299 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <g transform="translate(325.5 69)" stroke="#e5b786" fill="none">
+              <circle r="4"/>
+              <path d="M-7 16V10Q0 3 7 10V16Z"/>
+            </g>
+            <text x="180" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#e5eef8">Reference sample for score interpretation</text>
+            <text x="180" y="121" text-anchor="middle" font-size="10" font-weight="400" fill="#e5b786">Mean = 100 · SD = 15</text>
+            <rect x="13" y="141" width="334" height="169" rx="8" fill="#263b52" stroke="#83b7e8" stroke-width="1"/>
+            <text x="180" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#83b7e8">2. Standard score (z-score)</text>
+            <path d="M30 229C82 229 111 222 135 193C160 163 200 163 225 193C249 222 278 229 330 229Z" fill="none" stroke="#83b7e8"/>
+            <path d="M180 176V229" fill="none" stroke="#e5eef8"/>
+            <path d="M230 199V229" fill="none" stroke="#e5b786"/>
+            <circle cx="230" cy="199" r="3.5" fill="#e5b786"/>
+            <text x="30" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">55</text>
+            <text x="30" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-3</text>
+            <text x="80" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">70</text>
+            <text x="80" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-2</text>
+            <text x="130" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">85</text>
+            <text x="130" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">-1</text>
+            <text x="180" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">100</text>
+            <text x="180" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">0</text>
+            <text x="230" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5b786">115</text>
+            <text x="230" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">1</text>
+            <text x="280" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">130</text>
+            <text x="280" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">2</text>
+            <text x="330" y="242" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">145</text>
+            <text x="330" y="255" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">3</text>
+            <text x="180" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#e5eef8">z = (115 − 100) / 15 = +1</text>
+            <text x="180" y="289" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">A z-score tells how many SDs a score is from the mean.</text>
+            <text x="180" y="302" text-anchor="middle" font-size="9" font-weight="400" fill="#83b7e8">Positive = above · Negative = below · Zero = mean</text>
+            <rect x="13" y="320" width="334" height="88" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1"/>
+            <text x="180" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#78d8b8">3. Percentile rank</text>
+            <rect x="30" y="350" width="300" height="19" rx="5" fill="#29435a" stroke="#83b7e8"/>
+            <rect x="30" y="350" width="252" height="19" rx="5" fill="#78d8b8" stroke="#78d8b8"/>
+            <text x="156" y="364" text-anchor="middle" font-size="10" font-weight="400" fill="#172334">84%</text>
+            <path d="M282 346V373" fill="none" stroke="#e5b786"/>
+            <text x="180" y="386" text-anchor="middle" font-size="11" font-weight="400" fill="#78d8b8">Approximately 84th percentile</text>
+            <text x="180" y="400" text-anchor="middle" font-size="9" font-weight="400" fill="#e5eef8">Assuming a normal distribution</text>
+          </g>
+          <g transform="translate(0 942)">
+            <g transform="translate(9.8 1203) scale(1.1125714286)">
+              <rect x="5" y="5" width="350" height="370" rx="9" fill="#193e35" stroke="#78d8b8"/>
+              <g text-anchor="middle" font-size="11" fill="#e5eef8">
+                <text x="180" y="26" font-size="12" font-weight="700" fill="#78d8b8">NORMS · SCORE INTERPRETATION</text>
+                <text x="180" y="45">Same score. Different reference groups.</text>
+                <rect x="130" y="58" width="100" height="38" rx="7" fill="#285b4a" stroke="#78d8b8"/>
+                <text x="180" y="73" font-size="9">Raw score</text>
+                <text x="180" y="89" font-size="15" font-weight="700">115</text>
+                <path d="M180 96V107H90V119 M180 107H270V119" stroke="#78d8b8" fill="none"/>
+                <g transform="translate(13 119)">
+                  <rect width="162" height="145" rx="8" fill="#24443f" stroke="#78d8b8"/>
+                  <text x="81" y="19" font-weight="700">Norm group A</text>
+                  <text x="81" y="35" font-size="10">Mean = 100 · SD = 15</text>
+                  <path d="M12 90 C42 90 45 48 81 48 C117 48 120 90 150 90 Z" fill="#78d8b8" fill-opacity=".12" stroke="#78d8b8"/>
+                  <path d="M112 48V95" stroke="#e5b786" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="112" y="105" fill="#e5b786" font-size="9">115</text>
+                  <text x="81" y="122" font-weight="700">z = +1</text>
+                  <text x="81" y="137" font-size="10">84th percentile</text>
+                </g>
+                <g transform="translate(185 119)">
+                  <rect width="162" height="145" rx="8" fill="#24443f" stroke="#78d8b8"/>
+                  <text x="81" y="19" font-weight="700">Norm group B</text>
+                  <text x="81" y="35" font-size="10">Mean = 115 · SD = 15</text>
+                  <path d="M12 90 C42 90 45 48 81 48 C117 48 120 90 150 90 Z" fill="#78d8b8" fill-opacity=".12" stroke="#78d8b8"/>
+                  <path d="M81 48V95" stroke="#e5b786" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="81" y="105" fill="#e5b786" font-size="9">115</text>
+                  <text x="81" y="122" font-weight="700">z = 0</text>
+                  <text x="81" y="137" font-size="10">50th percentile</text>
+                </g>
+                <text x="180" y="282" font-size="11" font-weight="700" fill="#78d8b8">What question does each concept answer?</text>
+                <rect x="13" y="295" width="106" height="62" rx="7" fill="#30263f" stroke="#b69ad7"/>
+                <text x="66" y="313" fill="#b69ad7" font-weight="700">SEM</text>
+                <text x="66" y="331" font-size="10">How precise</text>
+                <text x="66" y="345" font-size="10">is the score?</text>
+                <rect x="127" y="295" width="106" height="62" rx="7" fill="#1b3049" stroke="#83b7e8"/>
+                <text x="180" y="313" fill="#83b7e8" font-weight="700">Validity</text>
+                <text x="180" y="331" font-size="10">Is its meaning</text>
+                <text x="180" y="345" font-size="10">supported?</text>
+                <rect x="241" y="295" width="106" height="62" rx="7" fill="#285b4a" stroke="#78d8b8"/>
+                <text x="294" y="313" fill="#78d8b8" font-weight="700">Norms</text>
+                <text x="294" y="331" font-size="10">How does it</text>
+                <text x="294" y="345" font-size="10">compare?</text>
+                <text x="180" y="369" font-size="8" fill="#b9cddd">Illustrative normal distributions.</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0 1286)">
+            <text x="210" y="1327" text-anchor="middle" font-size="9" fill="#b9cddd">Target diagrams are an explanatory analogy, not a complete validity test.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

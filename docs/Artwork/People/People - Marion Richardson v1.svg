@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Marion Richardson</title>
+<desc id="desc">Marion W. Richardson, psychometrician. With G. Frederic Kuder: the Kuder–Richardson formulas, KR-20 and KR-21, for items scored right or wrong. Picture: four test items all connect to one question, do they measure the same trait? This is internal consistency, found without dividing the test into halves. Cronbach’s alpha is a related estimate. In place of a portrait: the 1937 paper with Kuder, The Theory of the Estimation of Test Reliability, with formula 20: r = k/(k − 1) × (1 − Σpq/σ²).</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Marion Richardson</text>
+</g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="journal-paper"><path d="M5 4 H60 V86 H5Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/><path d="M0 1 H50 L57 8 V83 H0Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/><path d="M50 1 V8 H57Z" fill="#b5cfe8" stroke="#9cc3e8" stroke-width=".7" stroke-linejoin="round"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="28.5" y="15">Estimation</text><text x="28.5" y="25">of Test</text><text x="28.5" y="35">Reliability</text></g><path d="M6 41 H51" stroke="#8fb1d2" stroke-width="1"/><g id="formula-20" text-anchor="middle" font-size="8" fill="#1b3049"><rect x="3" y="45" width="51" height="35" rx="2" fill="#fff" stroke="#83b7e8" stroke-width=".8"/><text x="13" y="59.5">r =</text><text x="33" y="54.5">k</text><path d="M23 56.3 H43" stroke="#1b3049" stroke-width=".8"/><text x="33" y="63.8">k − 1</text><text x="28.5" y="75.5">(1 − Σpq/σ²)</text></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Paper, 1937</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Psychometrics</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">KR-20, KR-21 </tspan><tspan x="10" dy="10.5">(with Kuder)</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="47.0" r="2.3" fill="#83b7e8"/><text x="10" y="50.0" font-size="9" fill="#e5f2ff"><tspan x="10">Right-or-wrong </tspan><tspan x="10" dy="10.5">items</tspan></text></g>
+<g id="idea-picture"><rect x="1" y="67" width="14" height="14" rx="2" fill="#294764" stroke="#83b7e8"/><text x="8" y="77" font-size="9" text-anchor="middle" fill="#e5f2ff">1</text><path d="M8 82 L24.5 91.5" stroke="#83b7e8" stroke-width="1.2"/><rect x="21" y="67" width="14" height="14" rx="2" fill="#294764" stroke="#83b7e8"/><text x="28" y="77" font-size="9" text-anchor="middle" fill="#e5f2ff">2</text><path d="M28 82 L33.5 91.5" stroke="#83b7e8" stroke-width="1.2"/><rect x="41" y="67" width="14" height="14" rx="2" fill="#294764" stroke="#83b7e8"/><text x="48" y="77" font-size="9" text-anchor="middle" fill="#e5f2ff">3</text><path d="M48 82 L42.5 91.5" stroke="#83b7e8" stroke-width="1.2"/><rect x="61" y="67" width="14" height="14" rx="2" fill="#294764" stroke="#83b7e8"/><text x="68" y="77" font-size="9" text-anchor="middle" fill="#e5f2ff">4</text><path d="M68 82 L51.5 91.5" stroke="#83b7e8" stroke-width="1.2"/><rect x="10" y="92" width="56" height="15" rx="7.5" fill="#34587d" stroke="#cce5ff"/><text x="38" y="102.5" font-size="8" text-anchor="middle" fill="#e5f2ff">Same trait?</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Internal consistency without</text><text x="88" y="193">splitting the test in half</text></g>
+</g></svg>

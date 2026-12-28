@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q91-substance-use-in-pregnancy-title q91-substance-use-in-pregnancy-desc" data-purple-book-question="91" data-answer-index="2" data-concept-id="substance-use-in-pregnancy" font-family="system-ui,sans-serif">
+  <title id="q91-substance-use-in-pregnancy-title">Substance Use in Pregnancy</title>
+  <desc id="q91-substance-use-in-pregnancy-desc">Alcohol, drugs and tobacco are on the left. An arrow passes through the placenta to an unborn baby in the womb. A note says that growth and learning can be harmed.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q91-substance-use-in-pregnancy-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q91-substance-use-in-pregnancy-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Substance Use</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">in Pregnancy</text><text x="88" y="49" font-size="10" fill="#83b7e8">An exposure before birth</text></g>
+        <g id="q91-substance-use-in-pregnancy-substances">
+          <rect x="14" y="58" width="58" height="70" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M21 66 H29 L27 74 H23 Z M25 74 V79 M22 79.5 H28" fill="#54452f" stroke="#ffe3b0" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="53" y="76" font-size="7.5" fill="#ffe3b0">Alcohol</text>
+          <g transform="rotate(-35 25 95)"><rect x="19" y="92" width="12" height="6" rx="3" fill="#54452f" stroke="#ffe3b0" stroke-width="1.2"/><path d="M25 92 V98" stroke="#ffe3b0" stroke-width="1.2"/></g>
+          <text x="53" y="98" font-size="7.5" fill="#ffe3b0">Drugs</text>
+          <path d="M18 118 H30 V121 H18 Z M27 118 V121 M30 115 Q28 112.5 30 110" fill="none" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="53" y="120" font-size="7.5" fill="#ffe3b0">Tobacco</text>
+        </g>
+        <g id="q91-substance-use-in-pregnancy-womb">
+          <circle cx="131" cy="93" r="31" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M123 104 Q113 103 111 111" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M130 84 Q150 82 151 98 Q151 114 134 114 Q121 114 120 107 Q120 102 126 103 Q124 96 126 90 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="125" cy="82" r="10.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M137 96 Q131 101 125 96" fill="none" stroke="#78d8b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M138 107 Q130 104 126 107" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="134" y="136" font-size="8" fill="#cce5ff">Unborn baby</text>
+        </g>
+        <g id="q91-substance-use-in-pregnancy-placenta">
+          <path d="M85 62 V121" fill="none" stroke="#c49be6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+          <text x="82" y="136" font-size="8" fill="#dfc3f5">Placenta</text>
+        </g>
+        <g id="q91-substance-use-in-pregnancy-exposure">
+          <path d="M75 93 H96 M91.5 89 L96.5 93 L91.5 97" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q91-substance-use-in-pregnancy-effect">
+          <rect x="20" y="143" width="136" height="19" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="155.5" font-size="8.5" fill="#ffe3b0">Can harm growth and learning</text>
+        </g>
+        <g id="q91-substance-use-in-pregnancy-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Can cause lasting harm, but</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">does not add a chromosome</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

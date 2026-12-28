@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1050-custodian-title q1050-custodian-desc" data-purple-book-question="1050" data-answer-index="2" data-concept-id="records-custodian" font-family="system-ui,sans-serif">
+  <title id="q1050-custodian-title">Records Custodian</title>
+  <desc id="q1050-custodian-desc">Client files pass from the counsellor to a named custodian under a written, signed plan. The plan covers retirement, incapacity and death. A mental health professional is preferred over a lawyer or an accountant.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1050-custodian-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88.5" y="25" font-size="13" fill="#cce5ff" font-weight="bold">Records Custodian</text>
+<text x="88.5" y="40" font-size="10" fill="#83b7e8">Keeps the files if you cannot</text>
+<g id="q1050-custodian-counsellor">
+  <g transform="translate(32 60) scale(1.1)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <text x="37" y="89" font-size="8" fill="#cce5ff">Counsellor</text>
+</g>
+<g id="q1050-custodian-files-pass-on">
+  <path d="M52 68 H121 M117 64 L121 68 L117 72" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M73 56 H81 L84 59 H97 V74 H73 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="89" y="89" font-size="8" fill="#c3f4e2" font-weight="bold">Written plan</text>
+</g>
+<g id="q1050-custodian-custodian">
+  <g transform="translate(142 60) scale(1.1)"><circle cx="0" cy="0" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <circle cx="157" cy="62" r="3" fill="none" stroke="#e3b264" stroke-width="1.5"/>
+  <path d="M157 65 V75 M157 71 H160 M157 75 H160" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="141" y="89" font-size="8" fill="#c3f4e2">Custodian</text>
+</g>
+<g id="q1050-custodian-when-needed">
+  <text x="88.5" y="103" font-size="8" fill="#cce5ff">Needed after</text>
+  <rect x="16" y="107" width="49" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+  <text x="40.5" y="117.5" font-size="8" fill="#cce5ff">Retirement</text>
+  <rect x="69" y="107" width="48" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+  <text x="93.0" y="117.5" font-size="8" fill="#cce5ff">Incapacity</text>
+  <rect x="121" y="107" width="40" height="15" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+  <text x="141.0" y="117.5" font-size="8" fill="#cce5ff">Death</text>
+</g>
+<g id="q1050-custodian-who-is-best">
+  <rect x="16" y="128" width="82" height="36" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+  <path d="M23 137 L26 140.5 L31.5 133" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="140" font-size="8.5" fill="#c3f4e2" font-weight="bold">Best choice</text>
+  <text x="57" y="150" font-size="8.5" fill="#c3f4e2">mental health</text>
+  <text x="57" y="159.5" font-size="8.5" fill="#c3f4e2">professional</text>
+  <rect x="104" y="128" width="57" height="36" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+  <text x="132.5" y="140" font-size="8.5" fill="#ffe3b0" font-weight="bold">Less suited</text>
+  <text x="132.5" y="150" font-size="8.5" fill="#ffe3b0">lawyer,</text>
+  <text x="132.5" y="159.5" font-size="8.5" fill="#ffe3b0">accountant</text>
+</g>
+<g id="q1050-custodian-takeaway" data-component="takeaway">
+<text x="88.5" y="186" font-size="10" fill="#cce5ff">Name one early, in writing,</text>
+<text x="88.5" y="199" font-size="10" fill="#cce5ff">so clients can get records</text>
+</g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

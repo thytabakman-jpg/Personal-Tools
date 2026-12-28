@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Mara Selvini Palazzoli</title>
+<desc id="desc">Mara Selvini Palazzoli, 1916–1999. Milan systemic family therapy. Circular questioning: one family member is asked to compare two others, Mum or Dad. Hypothesising and neutrality are further Milan practices. She co-founded the Milan team, which asks about patterns between people. In place of a portrait: the book Paradox and Counterparadox (English edition 1978), written with the Milan team.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff" textLength="145" lengthAdjust="spacingAndGlyphs">Mara Selvini Palazzoli</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1916–1999</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="13">Paradox</text><text x="32.5" y="22">and</text><text x="32.5" y="31">Counter-</text><text x="32.5" y="40">paradox</text></g>
+<g id="cover-emblem" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="arrow-one" d="M20 58 A13 11 0 0 1 43 51 M43 45 V51.500 H36.500" stroke="#8fe0bd"/><path id="arrow-two" d="M45 60 A13 11 0 0 1 22 67 M22 73 V66.500 H28.500" stroke="#f0c987"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1978</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Milan systemic</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="20" r="2.3" fill="#83b7e8"/><text x="10" y="23" font-size="9" fill="#e5f2ff"><tspan x="10">Circular</tspan><tspan x="10" dy="10.5">questioning</tspan></text></g>
+<g id="circular-questioning-picture"><path d="M4 38 H68 Q71 38 71 41 V48 Q71 51 68 51 H18 L13 56 L12 51 H4 Q1 51 1 48 V41 Q1 38 4 38Z" fill="#294764" stroke="#83b7e8" stroke-width=".9" stroke-linejoin="round"/><text x="36" y="47.5" font-size="8" text-anchor="middle" fill="#e5f2ff">Mum or Dad?</text><g transform="translate(12 74) scale(0.8)"><circle cy="-11" r="4" fill="#e5b567"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#e5b567"/></g><g transform="translate(42 74) scale(1)"><circle cy="-11" r="4" fill="#83b7e8"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#83b7e8"/></g><g transform="translate(62 74) scale(1)"><circle cy="-11" r="4" fill="#83b7e8"/><path d="M-7 0 Q-7 -6.5 0 -6.5 Q7 -6.5 7 0Z" fill="#83b7e8"/></g><path d="M20 67 H31 M28.5 64.5 L31 67 L28.5 69.5" fill="none" stroke="#e5b567" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="concept-2"><circle cx="3" cy="86" r="2.3" fill="#83b7e8"/><text x="10" y="89" font-size="9" fill="#e5f2ff"><tspan x="10">Hypothesising</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="101" r="2.3" fill="#83b7e8"/><text x="10" y="104" font-size="9" fill="#e5f2ff"><tspan x="10">Neutrality</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Milan team co-founder: asks</text><text x="88" y="193">about family patterns</text></g>
+</g></svg>

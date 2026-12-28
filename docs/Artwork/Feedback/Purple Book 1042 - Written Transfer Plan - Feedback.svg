@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1042-transfer-title q1042-transfer-desc" data-purple-book-question="1042" data-answer-index="0" data-concept-id="written-transfer-plan" font-family="system-ui,sans-serif">
+  <title id="q1042-transfer-title">Written Transfer Plan</title>
+  <desc id="q1042-transfer-desc">Three events, incapacity, death and moving away, all lead to one written transfer plan. The plan passes the client and the records to a colleague or a records custodian.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1042-transfer-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Written</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Transfer Plan</text>
+        <text x="88" y="49" fill="#83b7e8">Ready before it is needed</text>
+        <g id="q1042-transfer-events">
+          <rect x="14" y="62" width="50" height="21" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="39" y="75.5" font-size="8.5" fill="#ffe3b0">Incapacity</text>
+          <rect x="14" y="95" width="50" height="21" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="39" y="108.5" font-size="8.5" fill="#ffe3b0">Death</text>
+          <rect x="14" y="128" width="50" height="21" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="39" y="141.5" font-size="8.5" fill="#ffe3b0">Moving</text>
+        </g>
+        <g id="q1042-transfer-events-lead-to-plan">
+          <path d="M66 74 L74 86 M74.1 81.0 L74 86 L69.4 84.1" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 105.5 L74 105.5 M69.9 102.7 L74 105.5 L69.9 108.3" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 137 L74 125 M69.4 126.9 L74 125 L74.1 130.0" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1042-transfer-written-plan">
+          <path d="M78 74 H101 L109 82 V138 H78 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M101 74 V82 H109" fill="none" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="93.5" y="97" font-size="9" fill="#cce5ff" font-weight="bold">Plan</text>
+          <path d="M84 105 H103 M84 112 H103 M84 119 H97" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M84 130 Q87 124 89 129 Q91 132 94 127 Q96 131 102 128" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q1042-transfer-named-person-takes-over">
+          <path d="M112 105.5 L120 105.5 M115.9 102.7 L120 105.5 L115.9 108.3" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(142 82) scale(1)"><circle cx="0" cy="-17" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="142" y="93" font-size="8" fill="#c3f4e2">Colleague or</text>
+          <text x="142" y="102" font-size="8" fill="#c3f4e2">custodian</text>
+        </g>
+        <g id="q1042-transfer-client-and-records">
+          <g transform="translate(123 139) scale(0.9)"><circle cx="0" cy="-17" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 0 Q-7.5 -10 0 -10 Q7.5 -10 8 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M135 118 H144 L147 122 H163 V138 H135 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="124" y="151" font-size="8" fill="#dfc3f5">Client</text>
+          <text x="150" y="151" font-size="8" fill="#c3f4e2">Files</text>
+        </g>
+        <g id="q1042-transfer-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">Client care and records pass</text>
+          <text x="88" y="199" fill="#cce5ff">to a named person</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

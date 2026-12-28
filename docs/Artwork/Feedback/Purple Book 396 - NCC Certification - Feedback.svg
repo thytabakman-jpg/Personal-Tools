@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q396-c-title q396-c-desc" data-purple-book-question="396" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q396-c-title">NCC Certification</title>
+  <desc id="q396-c-desc">A counsellor looks in a mirror. Beside the mirror is an empty seal with a broken outline: the counsellor does not hold the National Certified Counselor credential. A solid licence is shown separately. The licence is permission to practise, and NCC is voluntary.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q396-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="30" font-size="13" font-weight="bold" fill="#cce5ff">No NCC Certification</text>
+        <text x="88" y="45" font-size="10" fill="#83b7e8">A missing credential</text>
+        <g id="q396-c-mirror">
+          <path d="M17 152 V87.0 A27.0 27.0 0 0 1 71 87.0 V152 Z" fill="#24405c" stroke="#83b7e8" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 89.0 A22.0 22.0 0 0 1 41.0 65.5" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/>
+          <path d="M24.2 129.0 Q26.4 111.4 44 111.4 Q61.6 111.4 63.8 129.0 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="44" cy="96" r="11" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="44" y="145" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q396-c-ncc-empty-seal">
+          <rect x="78" y="56" width="86" height="51" rx="6" fill="#1b3049" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M90 80 L87 91 L93 88 L99 91 L96 80" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.4"/>
+          <circle cx="93" cy="74" r="9.5" fill="#1b3049" stroke="#e3b264" stroke-width="1.5" stroke-dasharray="3 2.4"/>
+          <text x="110" y="74" font-size="9" font-weight="bold" text-anchor="start" fill="#ffe3b0">NCC</text>
+          <text x="110" y="86" font-size="8.5" text-anchor="start" fill="#ffe3b0">National,</text>
+          <text x="110" y="97" font-size="8.5" text-anchor="start" fill="#ffe3b0">voluntary</text>
+        </g>
+        <g id="q396-c-licence">
+          <rect x="78" y="113" width="86" height="45" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M87 125 H99 M87 131 H99 M87 137 H94" fill="none" stroke="#c3f4e2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 146 L91 149 L97 142" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="110" y="126" font-size="9" font-weight="bold" text-anchor="start" fill="#c3f4e2">Licence</text>
+          <text x="110" y="138" font-size="8.5" text-anchor="start" fill="#c3f4e2">Permission</text>
+          <text x="110" y="149" font-size="8.5" text-anchor="start" fill="#c3f4e2">to practise</text>
+        </g>
+        <g id="q396-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Not holding it does not mean</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a counsellor lacks competence</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

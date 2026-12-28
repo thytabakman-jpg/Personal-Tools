@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q408-a-title q408-a-desc" data-purple-book-question="408" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q408-a-title">Less Individual Focus</title>
+  <desc id="q408-a-desc">Two group circles. In the primary group all members attend to one shared topic in the centre. In the tertiary group a spotlight falls on one member, whose personal problems receive close attention.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q408-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Less Individual Focus</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Topic or person?</text>
+        <g id="q408-a-primary-group">
+          <text x="47" y="61" font-size="9.5" font-weight="bold" fill="#cce5ff">Primary</text>
+          <circle cx="47" cy="99" r="33.500" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="47.0" cy="72.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M42.41 80.15 Q42.92 76.07 47.0 76.07 Q51.08 76.07 51.59 80.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="67.8" cy="84.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M63.21 92.15 Q63.72 88.07 67.8 88.07 Q71.88 88.07 72.39 92.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="67.8" cy="108.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M63.21 116.15 Q63.72 112.07 67.8 112.07 Q71.88 112.07 72.39 116.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="47.0" cy="120.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M42.41 128.15 Q42.92 124.07 47.0 124.07 Q51.08 124.07 51.59 128.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="26.2" cy="108.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.61 116.15 Q22.12 112.07 26.2 112.07 Q30.28 112.07 30.79 116.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="26.2" cy="84.5" r="2.55" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.61 92.15 Q22.12 88.07 26.2 88.07 Q30.28 88.07 30.79 92.15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="47" cy="99" r="15" fill="#294764" stroke="#cce5ff" stroke-width="1.2"/>
+          <text x="47" y="102" font-size="8.5" fill="#cce5ff">Topic</text>
+        </g>
+        <g id="q408-a-tertiary-group">
+          <text x="129" y="61" font-size="9.5" font-weight="bold" fill="#dfc3f5">Tertiary</text>
+          <circle cx="129" cy="99" r="33.500" fill="#24405c" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="129.0" cy="72.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M124.41 80.15 Q124.92 76.07 129.0 76.07 Q133.08 76.07 133.59 80.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149.8" cy="84.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M145.21 92.15 Q145.72 88.07 149.8 88.07 Q153.88 88.07 154.39 92.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149.8" cy="108.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M145.21 116.15 Q145.72 112.07 149.8 112.07 Q153.88 112.07 154.39 116.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="129.0" cy="120.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M124.41 128.15 Q124.92 124.07 129.0 124.07 Q133.08 124.07 133.59 128.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="108.2" cy="108.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M103.61 116.15 Q104.12 112.07 108.2 112.07 Q112.28 112.07 112.79 116.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="108.2" cy="84.5" r="2.55" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M103.61 92.15 Q104.12 88.07 108.2 88.07 Q112.28 88.07 112.79 92.15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="129" cy="99" r="14.500" fill="#4d3a63" stroke="#dfc3f5" stroke-width="1.8"/>
+          <circle cx="129" cy="95" r="4.04" fill="#dfc3f5" stroke="#c49be6" stroke-width="1.2"/><path d="M121.73 107.11 Q122.54 100.65 129 100.65 Q135.46 100.65 136.27 107.11 Z" fill="#dfc3f5" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q408-a-captions">
+          <text x="47" y="146" font-size="8.5" fill="#cce5ff">Shared topic,</text>
+          <text x="47" y="157" font-size="8.5" fill="#cce5ff">less individual</text>
+          <text x="129" y="146" font-size="8.5" fill="#dfc3f5">One member,</text>
+          <text x="129" y="157" font-size="8.5" fill="#dfc3f5">more individual</text>
+        </g>
+        <g id="q408-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Tertiary groups focus more</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">on each individual</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

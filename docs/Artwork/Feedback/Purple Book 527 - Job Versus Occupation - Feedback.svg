@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q527-job-versus-occupation-title q527-job-versus-occupation-desc" data-purple-book-question="527" data-answer-index="2" data-concept-id="job-versus-occupation" font-family="system-ui,sans-serif">
+  <title id="q527-job-versus-occupation-title">Job Versus Occupation</title>
+  <desc id="q527-job-versus-occupation-desc">On the left, one nurse stands in one clinic: this is a job, a position in one organisation. On the right, nurses stand in a clinic, a school and a hospital: together they show an occupation, similar jobs held by different people in different settings.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q527-job-versus-occupation-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Job Versus</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Occupation</text><text x="88" y="49" font-size="10" fill="#83b7e8">One post or a line of work</text>
+        <g id="q527-job-versus-occupation-job">
+          <text x="43" y="64" font-size="10" fill="#e3b264" font-weight="bold">Job</text><path d="M22 124 V86 L43.0 76 L64 86 V124 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><g transform="translate(43 95) scale(1.3)"><circle r="4.25" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g><text x="43" y="136" font-size="8" fill="#ffe3b0">One nurse,</text><text x="43" y="146" font-size="8" fill="#ffe3b0">one clinic</text>
+        </g>
+        <g id="q527-job-versus-occupation-divider">
+          <path d="M74 58 V160" fill="none" stroke="#7892b0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        </g>
+        <g id="q527-job-versus-occupation-occupation">
+          <text x="121" y="64" font-size="10" fill="#78d8b8" font-weight="bold">Occupation</text><path d="M82 101 V81 L99.0 71 L116 81 V101 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><g transform="translate(99 83) scale(0.95)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="99" y="111" font-size="8" fill="#c3f4e2">Clinic</text><path d="M126 101 V81 L143.0 71 L160 81 V101 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><g transform="translate(143 83) scale(0.95)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="143" y="111" font-size="8" fill="#c3f4e2">School</text><path d="M104 143 V123 L121.0 113 L138 123 V143 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><g transform="translate(121 125) scale(0.95)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="121" y="153" font-size="8" fill="#c3f4e2">Hospital</text><text x="121" y="164" font-size="8" fill="#c3f4e2" font-weight="bold">All nurses</text>
+        </g>
+        <g id="q527-job-versus-occupation-narrower">
+          <text x="43" y="164" font-size="8" fill="#ffe3b0">More specific</text>
+        </g>
+        <g id="q527-job-versus-occupation-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Job: one position</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Occupation: similar jobs</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

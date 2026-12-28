@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="25" data-answer-index="3">
+  <title id="title">Unconscious Mind</title>
+  <desc id="desc">An iceberg floats in water. The small tip above the surface is the conscious mind. The large part under the water is the unconscious mind, which holds wishes, fears and memories. This idea belongs to Freud.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+  </g>
+  <text x="90" y="21" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="13" fill="#cce5ff">Unconscious Mind</text>
+  <text x="90" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#83b7e8">Sigmund Freud</text>
+  <g id="pb25-art-unconscious-mind">
+    <g id="q25-d-water"><path d="M21 75 H159 V146 H21 Z" fill="#223f5e"/></g>
+    <g id="q25-d-iceberg"><path d="M70 75 L79 54 L90 45 L99 57 L110 75 Z" fill="#cce5ff" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/><path d="M90 45 L88 62 L94 75" fill="none" stroke="#83b7e8" stroke-width="1"/><path d="M50 75 H130 L139 99 L121 127 L93 142 L62 129 L42 102 Z" fill="#43365f" stroke="#ac91d3" stroke-width="1.6" stroke-linejoin="round"/></g>
+    <g id="q25-d-surface"><path d="M21 75 q5.75 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="#83b7e8" stroke-width="1.8"/></g>
+    <g id="q25-d-labels"><text x="114" y="60" text-anchor="start" font-family="system-ui,sans-serif" font-size="8.5" fill="#cce5ff">Conscious</text><text x="90" y="93" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="bold" fill="#e3d5f7">Unconscious</text><text x="90" y="107" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#e3d5f7">wishes</text><text x="90" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#e3d5f7">fears</text><text x="90" y="129" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#e3d5f7">memories</text></g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="feedback-takeaway" data-component="takeaway" x="90" y="166" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">Hidden wishes and fears</tspan><tspan x="90" dy="12">can still affect behaviour</tspan></text>
+</svg>

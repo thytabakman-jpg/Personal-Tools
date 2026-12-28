@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q665-person-centred-approach-title q665-person-centred-approach-desc" data-purple-book-question="665" data-answer-index="0" data-concept-id="person-centred-approach" font-family="system-ui,sans-serif">
+  <title id="q665-person-centred-approach-title">Person-Centred Approach</title>
+  <desc id="q665-person-centred-approach-desc">A plant stands for the client. Its three roots reach three conditions that the counsellor offers: empathy, genuineness and unconditional positive regard. The plant grows upward by itself. A label says that the focus is present experience.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q665-person-centred-approach-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q665-person-centred-approach-heading">
+          <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Person-Centred</text>
+          <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Approach</text>
+          <text x="88" y="49" font-size="10" fill="#83b7e8">Carl Rogers: the client leads</text></g>
+        <g id="q665-person-centred-approach-client-grows">
+          <path d="M88 111 V72" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 101 q-4 -13 -20 -12 q3 13 20 12 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M88 93 q4 -13 20 -12 q-3 13 -20 12 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="88" cy="66" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="41" y="75" font-size="8.5" fill="#c3f4e2">Client’s own</text>
+          <text x="41" y="86" font-size="8.5" fill="#c3f4e2">growth</text>
+        </g>
+        <g id="q665-person-centred-approach-ground-and-roots">
+          <path d="M20 111 H156" fill="none" stroke="#a98a62" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 111 Q80 118 45 121 M88 111 V121 M88 111 Q96 118 135 121" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q665-person-centred-approach-three-conditions">
+          <rect x="17" y="121" width="46" height="22" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="40" y="135" font-size="8.5" fill="#cce5ff">Empathy</text><rect x="67" y="121" width="46" height="22" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="90" y="135" font-size="8.5" fill="#cce5ff">Genuine</text><rect x="117" y="121" width="42" height="22" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="138" y="130.5" font-size="8" fill="#cce5ff">Positive</text>
+          <text x="138" y="139.5" font-size="8" fill="#cce5ff">regard</text>
+        </g>
+        <g id="q665-person-centred-approach-focus-label">
+          <rect x="23.0" y="147" width="130" height="16" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="158" font-size="8.5" fill="#c3f4e2">Focus: present experience</text>
+        </g>
+        <g id="q665-person-centred-approach-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The relationship helps</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">growth; tests matter less</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

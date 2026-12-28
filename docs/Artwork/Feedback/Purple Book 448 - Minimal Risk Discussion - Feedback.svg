@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q448-c-title q448-c-desc" data-purple-book-question="448" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q448-c-title">Minimal Risk Discussion</title>
+  <desc id="q448-c-desc">An iceberg. Above the waterline, a leader mentions only a small part of the risks. Below it, the larger hidden part holds risks the members were not told about: privacy can slip, strong emotions and group pressure.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q448-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Minimal Risk</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Discussion</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Unsaid is not the same as safe</text>
+        <g id="q448-c-leader-says-little">
+          <g transform="translate(31 71) scale(1.1)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <path d="M45 64 H78 V80 H50 L45 84 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="62" y="75" font-size="8" fill="#cce5ff">A little</text>
+        </g>
+        <g id="q448-c-risk-said">
+          <path d="M105 91 L112 72 L121 60 L131 74 L139 91 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/>
+          <g transform="translate(121 80) scale(1)"><path d="M0 -5.5 L6 5 H-6 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 -1.8 V1.4 M0 3.2 V3.3" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round"/></g>
+        </g>
+        <g id="q448-c-waterline">
+          <path d="M16 95 Q22 91 28 95 T40 95 T52 95 T64 95 T76 95 T88 95 T100 95 T112 95 T124 95 T136 95 T148 95 T160 95" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q448-c-risks-unsaid">
+          <path d="M72 100 H154 L159 122 L151 147 L118 163 L77 152 L67 125 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 2.5"/>
+          <text x="113" y="114" font-size="8.5" fill="#ffe3b0">Privacy can slip</text>
+          <text x="113" y="128.5" font-size="8.5" fill="#ffe3b0">Strong emotions</text>
+          <text x="113" y="143" font-size="8.5" fill="#ffe3b0">Group pressure</text>
+        </g>
+        <g id="q448-c-not-told">
+          <text x="40" y="110" font-size="8.5" fill="#cce5ff">Not told</text>
+          <g transform="translate(29 123) scale(0.95)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <g transform="translate(50 123) scale(0.95)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <text x="40" y="151" font-size="8.5" fill="#dfc3f5">Members</text>
+        </g>
+        <g id="q448-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Saying less hides the risks;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">no proof it helps the group</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

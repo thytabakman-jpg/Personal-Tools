@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q896-groups-title q896-groups-desc" data-purple-book-question="896" data-answer-index="2" data-concept-id="group-movement" font-family="system-ui,sans-serif">
+  <title id="q896-groups-title">Group Movement</title>
+  <desc id="q896-groups-desc">Seven people form a circle. Around them are names of popular forms: encounter, marathon, Gestalt and transactional analysis groups. A timeline below shows the movement starting in the late 1960s and staying popular in the 1970s.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q896-groups-art" text-anchor="middle" font-size="10">
+      <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Group Movement</text>
+      <text x="88" y="35" font-size="10" fill="#83b7e8">People learn and heal together</text>
+      <g id="q896-groups-circle">
+        <ellipse cx="86" cy="80" rx="27" ry="25" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g transform="translate(86.0 63.0) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(107.1 72.4) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(112.3 93.6) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(97.7 110.5) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(74.3 110.5) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(59.7 93.6) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(64.9 72.4) scale(0.95)"><circle cx="0" cy="-12.8" r="4.3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.7 0 Q-6.8 -6.8 0 -6.8 Q6.8 -6.8 7.7 0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <g id="q896-groups-popular-forms">
+        <text x="33" y="55" font-size="8.5" fill="#ffe3b0">Encounter</text>
+        <text x="33" y="108" font-size="8.5" fill="#ffe3b0">Marathon</text>
+        <text x="143" y="58" font-size="8.5" fill="#ffe3b0">Gestalt</text>
+        <text x="141" y="110" font-size="7.5" fill="#ffe3b0">Transactional</text>
+        <text x="141" y="119" font-size="7.5" fill="#ffe3b0">analysis</text>
+      </g>
+      <g id="q896-groups-timeline">
+        <path d="M20 135 H75" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M75 135 H155 M150 130 L156 135 L150 140" fill="none" stroke="#78d8b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="35" cy="135" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="82" cy="135" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="2"/>
+        <circle cx="128" cy="135" r="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="35" y="152" font-size="8.5" fill="#cce5ff">1950s</text>
+        <text x="82" y="153" font-size="9" font-weight="bold" fill="#e1fff4">Late 1960s</text>
+        <text x="130" y="152" font-size="8.5" fill="#c3f4e2">1970s</text>
+        <text x="82" y="126" font-size="8.5" fill="#c3f4e2">starts</text>
+      </g>
+      <g id="q896-groups-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">It began in the late 1960s</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">and grew in the 1970s</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

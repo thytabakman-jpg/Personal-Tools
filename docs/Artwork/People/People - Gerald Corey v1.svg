@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Gerald Corey</title>
+<desc id="desc">Gerald Corey, born 1937. Group leaders need to take part in a therapeutic group and in a leaders’ training group; degrees alone are not enough. He prefers co-leadership. Picture: two co-leaders, in green, sit on opposite sides of the group. He also noted that gestalt therapy adds the feeling work that transactional analysis (TA) lacks. In place of a portrait: Corey’s textbook, Theory and Practice of Counseling and Psychotherapy, first published in 1977.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gerald Corey</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1937–</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path id="book-cover" d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#8fb1d2" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path id="book-pages" d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="32.5" y="13">Theory and</text><text x="32.5" y="22">Practice of</text><text x="32.5" y="31">Counseling</text><text x="32.5" y="40">and</text><text x="32.5" y="49" textLength="46" lengthAdjust="spacingAndGlyphs">Psychotherapy</text></g>
+<g id="cover-emblem" fill="none" stroke="#1b3049" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32.5 77 V61 M32.5 72 Q20 72 18 65 M32.5 72 Q45 72 47 65 M32.5 69 Q26 68 25 61 M32.5 69 Q39 68 40 61"/><g fill="#dcebfa" stroke-width="1"><circle cx="17.5" cy="63" r="2.8"/><circle cx="25" cy="59" r="2.8"/><circle cx="32.5" cy="57.5" r="2.8"/><circle cx="40" cy="59" r="2.8"/><circle cx="47.5" cy="63" r="2.8"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1977</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group leaders</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="21" r="2.3" fill="#83b7e8"/><text x="10" y="24" font-size="9" fill="#e5f2ff"><tspan x="10">Take part in a </tspan><tspan x="10" dy="11">therapy group</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="45" r="2.3" fill="#83b7e8"/><text x="10" y="48" font-size="9" fill="#e5f2ff"><tspan x="10">and a leaders’ </tspan><tspan x="10" dy="11">training group</tspan></text></g>
+<g id="corey-co-leaders"><g transform="translate(23.38131840027698 71.35102342424311) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(48.61868159972301 71.35102342424311) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(23.381318400276992 92.64897657575689) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(48.61868159972302 92.64897657575689) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(6 82) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><g transform="translate(66 82) scale(1.15)" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"><path d="M-5 9 Q-5 2 0 2 Q5 2 5 9Z"/><circle cy="-1.5" r="3.2"/></g><text x="36" y="110" font-size="8.5" fill="#c3f4e2" text-anchor="middle">Co-leaders: opposite</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Gestalt adds the feeling</text><text x="88" y="193">work that TA lacks</text></g>
+</g></svg>

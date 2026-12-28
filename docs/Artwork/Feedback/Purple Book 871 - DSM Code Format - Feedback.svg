@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q871-code-title q871-code-desc" data-purple-book-question="871" data-answer-index="2" data-concept-id="dsm-code-format" font-family="system-ui,sans-serif">
+  <title id="q871-code-title">DSM Code Format</title>
+  <desc id="q871-code-desc">The code 296.99 is shown as five number tiles. Three blue tiles, 296, give the disorder group. A large amber decimal point follows. Two green tiles, 99, give the specific disorder. A smaller second row shows the present style, F34.81, where the point also follows the third character.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q871-code-art" text-anchor="middle" font-size="10">
+      <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">DSM Code Format</text>
+      <text x="88" y="35" font-size="10" fill="#83b7e8">Three digits, then the point</text>
+      <g id="q871-code-older-code">
+        <rect x="19" y="48" width="22" height="30" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="30.0" y="69.48" font-size="18" font-weight="bold" fill="#cce5ff">2</text>
+        <rect x="44" y="48" width="22" height="30" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="55.0" y="69.48" font-size="18" font-weight="bold" fill="#cce5ff">9</text>
+        <rect x="69" y="48" width="22" height="30" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="80.0" y="69.48" font-size="18" font-weight="bold" fill="#cce5ff">6</text>
+        <rect x="113" y="48" width="22" height="30" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="124.0" y="69.48" font-size="18" font-weight="bold" fill="#c3f4e2">9</text>
+        <rect x="138" y="48" width="22" height="30" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="149.0" y="69.48" font-size="18" font-weight="bold" fill="#c3f4e2">9</text>
+        <circle cx="102.5" cy="75" r="4" fill="#e3b264"/>
+      </g>
+      <g id="q871-code-code-parts">
+        <path d="M19 84 V88 H91 V84" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="55" y="99" font-size="8.5" fill="#cce5ff">Disorder group</text>
+        <path d="M113 84 V88 H160 V84" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="136" y="99" font-size="8.5" fill="#c3f4e2">Specific one</text>
+      </g>
+      <g id="q871-code-present-code">
+        <rect x="17" y="110" width="143" height="46" rx="5" fill="#14263b" stroke="#e3b264" stroke-width="1"/>
+        <text x="26" y="130" font-size="9" font-weight="bold" text-anchor="start" fill="#ffe3b0">Now</text>
+        <text x="26" y="142" font-size="8" text-anchor="start" fill="#ffe3b0">ICD-10-CM</text>
+        <rect x="74.0" y="117" width="13" height="18" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="80.5" y="129.96" font-size="11" font-weight="bold" fill="#cce5ff">F</text>
+        <rect x="88.5" y="117" width="13" height="18" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="95.0" y="129.96" font-size="11" font-weight="bold" fill="#cce5ff">3</text>
+        <rect x="103.0" y="117" width="13" height="18" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="109.5" y="129.96" font-size="11" font-weight="bold" fill="#cce5ff">4</text>
+        <rect x="127.5" y="117" width="13" height="18" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="134.0" y="129.96" font-size="11" font-weight="bold" fill="#c3f4e2">8</text>
+        <rect x="142.0" y="117" width="13" height="18" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="148.5" y="129.96" font-size="11" font-weight="bold" fill="#c3f4e2">1</text>
+        <circle cx="121" cy="133" r="2.2" fill="#e3b264"/>
+        <text x="116" y="149" font-size="7.5" fill="#ffe3b0">Point: same place</text>
+      </g>
+      <g id="q871-code-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Know how a code looks;</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">do not memorise the numbers</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

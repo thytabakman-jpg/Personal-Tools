@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Cheryl White</title>
+<desc id="desc">Cheryl White. Narrative therapy: co-founder of the Dulwich Centre, with publishing, editing and community work. In place of a portrait: Introducing Narrative Therapy, the 1998 collection that Cheryl White edited with David Denborough for Dulwich Centre Publications.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Cheryl White</text>
+</g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="15">Introducing</text><text x="33.5" y="25">Narrative</text><text x="33.5" y="35">Therapy</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path id="pen" d="M27 65 L29 58 L44 43 L49 48 L34 63Z M29 58 L34 63 M41 46 L46 51"/><path id="written-line" d="M15 71 Q19 67 23 71 T31 71 T39 71 T47 71"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee" textLength="56" lengthAdjust="spacingAndGlyphs">Co-editor, 1998</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 51)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" dy="0">Narrative </tspan><tspan x="0" dy="11">therapy</tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="30" r="2.3" fill="#83b7e8"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Co-founded the </tspan><tspan x="10" dy="11">Dulwich Centre</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="57" r="2.3" fill="#83b7e8"/><text x="10" y="60" font-size="9" fill="#e5f2ff"><tspan x="10">Publishing </tspan><tspan x="10" dy="11">and editing</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="84" r="2.3" fill="#83b7e8"/><text x="10" y="87" font-size="9" fill="#e5f2ff"><tspan x="10">Community </tspan><tspan x="10" dy="11">work</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Helped develop and spread</text><text x="88" y="193">narrative practice</text></g>
+</g></svg>

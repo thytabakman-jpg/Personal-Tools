@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q987-ox-title q987-ox-desc" data-purple-book-question="987" data-answer-index="2" data-concept-id="test-before-treatment-ox" font-family="system-ui,sans-serif">
+  <title id="q987-ox-title">Test Before Treatment OX</title>
+  <desc id="q987-ox-desc">A group is tested and then treated: O, X. A gauge under the test shows a baseline reading. After the treatment there is only an empty dashed box and an empty gauge.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q987-ox-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Test Before</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Treatment: O X</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">A baseline, but no outcome</text>
+        <g id="q987-ox-sequence">
+          <rect x="20" y="58.5" width="32" height="24" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="76.5" font-size="17" font-weight="bold" fill="#cce5ff">O</text>
+          <path d="M56 70.5 H68 M64 67.0 L68 70.5 L64 74.0" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="58.5" width="32" height="24" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="76.5" font-size="17" font-weight="bold" fill="#ffe3b0">X</text>
+          <path d="M108 70.5 H120 M116 67.0 L120 70.5 L116 74.0" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="124" y="58.5" width="32" height="24" rx="5" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+          <text x="140" y="76.5" font-size="17" font-weight="bold" fill="#a9bdd3">?</text>
+          <text x="36" y="93" font-size="8.5" fill="#cce5ff">Test</text>
+          <text x="88" y="93" font-size="8.5" fill="#ffe3b0">Treatment</text>
+          <text x="140" y="93" font-size="8" fill="#a9bdd3">No posttest</text>
+        </g>
+        <g id="q987-ox-baseline-gauge">
+          <path d="M17 126 A19 19 0 0 1 55 126 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 126 L27 114" fill="none" stroke="#cce5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="36" y="138" font-size="8.5" fill="#cce5ff">Baseline</text>
+        </g>
+        <g id="q987-ox-empty-gauge">
+          <path d="M121 126 A19 19 0 0 1 159 126 Z" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="140" y="138" font-size="8.5" fill="#a9bdd3">No reading</text>
+        </g>
+        <g id="q987-ox-open-question">
+          <text x="88" y="115" font-size="9" fill="#ffe3b0">Did it</text>
+          <text x="88" y="126" font-size="9" fill="#ffe3b0">work?</text>
+        </g>
+        <g id="q987-ox-compare">
+          <rect x="18" y="146" width="140" height="18" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="158" font-size="8.5" fill="#cce5ff">Compare X O: treat, then test</text>
+        </g>
+        <g id="q987-ox-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The only score comes too early</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">to show a treatment effect</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

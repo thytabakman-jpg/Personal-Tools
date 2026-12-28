@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1160" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Question 3: Therapeutic Approaches · Pick: Lanes</title>
+<desc id="desc">Therapeutic approaches Where did the ideas come from, and where do they overlap? GESTALT PSYCHOANALYSIS TRANSACT. ANALYSIS BEHAVIOUR reworked continued trained trained by Erikson SHARED METHOD: CONTRACTING Lower: born later (order, not scale). Arrows: intellectual history.</desc>
+<rect id="outer-frame" x="6" y="6" width="768" height="1148" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<rect x="24" y="100" width="732" height="2" rx="0" fill="#83b7e8"/>
+<rect x="19" y="117" width="174" height="938" rx="12" fill="#253f5b" stroke="#b9cadd" stroke-width="2"/>
+<rect x="207" y="117" width="174" height="938" rx="12" fill="#253f5b" stroke="#e9bf83" stroke-width="2"/>
+<rect x="395" y="117" width="174" height="738" rx="12" fill="#253f5b" stroke="#8ad6c2" stroke-width="2"/>
+<rect x="583" y="117" width="174" height="738" rx="12" fill="#253f5b" stroke="#cbb2e9" stroke-width="2"/>
+<rect x="395" y="873" width="362" height="234" rx="12" fill="#253f5b" stroke="#8ad6c2" stroke-width="2"/>
+<path d="M212 240 L106 240 L106 300" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="106,300 111.3,290.3 100.7,290.3" fill="#e9bf83"></polygon><path d="M294 327 L294 388" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="294,388 299.3,378.3 288.7,378.3" fill="#e9bf83"></polygon><path d="M294 561 L294 604" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="294,604 299.3,594.3 288.7,594.3" fill="#e9bf83"></polygon><path d="M376 720 L400 720" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="400,720 390.3,714.7 390.3,725.3" fill="#e9bf83"></polygon><path d="M482 813 L482 872" fill="none" stroke="#8ad6c2" stroke-width="2"></path><polygon points="482,872 487.3,862.3 476.7,862.3" fill="#8ad6c2"></polygon><path d="M670 763 L670 872" fill="none" stroke="#8ad6c2" stroke-width="2"></path><polygon points="670,872 675.3,862.3 664.7,862.3" fill="#8ad6c2"></polygon>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#e5eef8" text-anchor="middle">Therapeutic approaches</text>
+<text x="390" y="70" font-size="14" font-weight="400" fill="#b9cadd" text-anchor="middle">Where did the ideas come from, and where do they overlap?</text>
+<text x="106" y="138" font-size="12" font-weight="700" fill="#b9cadd" text-anchor="middle">GESTALT</text>
+<text x="294" y="138" font-size="12" font-weight="700" fill="#e9bf83" text-anchor="middle">PSYCHOANALYSIS</text>
+<text x="482" y="138" font-size="12" font-weight="700" fill="#8ad6c2" text-anchor="middle">TRANSACT. ANALYSIS</text>
+<text x="670" y="138" font-size="12" font-weight="700" fill="#cbb2e9" text-anchor="middle">BEHAVIOUR</text>
+<svg id="slot-15" x="212" y="154" width="164" height="173" data-source="Drawings/People - Sigmund Freud v1.svg"/>
+<svg id="slot-16" x="212" y="388" width="164" height="173" data-source="Drawings/People - Anna Freud v1.svg"/>
+<svg id="slot-17" x="212" y="604" width="164" height="173" data-source="Drawings/People - Erik Erikson v1.svg"/>
+<svg id="slot-18" x="24" y="300" width="164" height="173" data-source="Drawings/People - Fritz Perls v1.svg"/>
+<svg id="slot-19" x="400" y="640" width="164" height="173" data-source="Drawings/People - Eric Berne v1.svg"/>
+<svg id="slot-20" x="588" y="590" width="164" height="173" data-source="Drawings/People - B. F. Skinner v1.svg"/>
+<text x="106" y="229" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="middle">reworked</text>
+<text x="302" y="361" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="start">continued</text>
+<text x="302" y="585" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="start">trained</text>
+<text x="482" y="629" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="middle">trained by Erikson</text>
+<text x="576" y="893" font-size="12" font-weight="700" fill="#8ad6c2" text-anchor="middle">SHARED METHOD: CONTRACTING</text>
+<svg id="slot-26" x="446" y="904" width="260" height="192" data-source="Drawings/knowledge-contracting-across-therapy-models.svg" data-view="16 92 328 242"/>
+<rect id="contracting-excerpt-frame" x="446" y="904" width="260" height="192" rx="9" fill="none" stroke="#83b7e8" stroke-width="2" pointer-events="none"/>
+<text x="390" y="1139" font-size="11" font-weight="400" fill="#b9cadd" text-anchor="middle">Lower: born later (order, not scale). Arrows: intellectual history.</text>
+</svg>

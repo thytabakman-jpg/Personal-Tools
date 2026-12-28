@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q710-control-experimental-title q710-control-experimental-desc" data-purple-book-question="710" data-answer-index="2" data-concept-id="control-and-experimental-groups" font-family="system-ui,sans-serif">
+  <title id="q710-control-experimental-title">Control and Experimental Groups</title>
+  <desc id="q710-control-experimental-desc">A pool of participants is split by random assignment into two similar groups. The experimental group receives the independent variable. The control group does not. The dependent variable is then compared between the groups.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q710-control-experimental-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Control and</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Experimental Groups</text><text x="88" y="49" font-size="10" fill="#83b7e8">Only one group gets the IV</text>
+        <g id="q710-control-experimental-participants">
+          <g transform="translate(64 60) scale(0.8)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(80 60) scale(0.8)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(96 60) scale(0.8)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(112 60) scale(0.8)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q710-control-experimental-random-assignment">
+          <path d="M70 74 L52 86 M52.8 81 L52 86 L57 86.2 M106 74 L124 86 M119 86.2 L124 86 L123.2 81" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="83" font-size="8.5" fill="#cce5ff">Random</text>
+        </g>
+        <g id="q710-control-experimental-experimental-group">
+          <rect x="17" y="90" width="68" height="43" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="51" y="101" font-size="8.5" fill="#c3f4e2" font-weight="bold">Experimental</text>
+          <g transform="translate(27 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(41 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(55 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M65 107 H79 V118 H65 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="72" y="115.5" font-size="8" fill="#ffe3b0" font-weight="bold">IV</text>
+          <text x="51" y="129" font-size="8" fill="#c3f4e2">Receives the IV</text>
+        </g>
+        <g id="q710-control-experimental-control-group">
+          <rect x="91" y="90" width="68" height="43" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="125" y="101" font-size="8.5" fill="#cce5ff" font-weight="bold">Control</text>
+          <g transform="translate(101 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(115 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(129 109) scale(0.75)"><circle cx="0" cy="0" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M139 107 H153 V118 H139 Z" fill="none" stroke="#83b7e8" stroke-dasharray="2 2"/>
+          <text x="125" y="129" font-size="8" fill="#cce5ff">No IV</text>
+        </g>
+        <g id="q710-control-experimental-size-note">
+          <text x="88" y="146" font-size="8.5" fill="#cce5ff">Exam: about 15 people per group</text>
+          <text x="88" y="158" font-size="8.5" fill="#cce5ff">Science: the design sets the size</text>
+        </g>
+        <g id="q710-control-experimental-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Start with similar groups,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">then compare the DV</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

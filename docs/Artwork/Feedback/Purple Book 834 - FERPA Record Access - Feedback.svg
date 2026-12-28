@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q834-ferpa-title q834-ferpa-desc" data-purple-book-question="834" data-answer-index="0" data-concept-id="ferpa-record-access" font-family="system-ui,sans-serif">
+  <title id="q834-ferpa-title">FERPA Record Access</title>
+  <desc id="q834-ferpa-desc">A school record folder stands in the centre. A parent of a school pupil, and a student who is 18 or in college, each have an arrow of access to it. Counselling notes stay in a separate locked box below.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q834-ferpa-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">FERPA Record Access</text><text x="88" y="42" font-size="10" fill="#83b7e8">Buckley Amendment, 1974</text>
+        <g id="q834-ferpa-parent">
+          <g transform="translate(34 68) scale(1.3)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="0.92" stroke-linejoin="round"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="0.92" stroke-linejoin="round"/></g>
+          <g transform="translate(48 77) scale(0.8)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.50" stroke-linejoin="round"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.50" stroke-linejoin="round"/></g>
+          <text x="40" y="103" font-size="8.5" fill="#c3f4e2">Parent of</text>
+          <text x="40" y="113" font-size="8.5" fill="#c3f4e2">a pupil</text>
+        </g>
+        <g id="q834-ferpa-student">
+          <g transform="translate(136 68) scale(1.3)"><circle r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="0.92" stroke-linejoin="round"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="0.92" stroke-linejoin="round"/></g>
+          <path d="M126 60.5 L136 56 L146 60.5 L136 65 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M145 61 V67" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="136" y="103" font-size="8.5" fill="#c3f4e2">Student 18+</text>
+          <text x="136" y="113" font-size="8.5" fill="#c3f4e2">or college</text>
+        </g>
+        <g id="q834-ferpa-school-record">
+          <path d="M66 70 Q66 66 70 66 H82 L86 71 H106 Q110 71 110 75 V112 Q110 116 106 116 H70 Q66 116 66 112 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M73 100 H103 M73 107 H95" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="83" font-size="8.5" font-weight="bold" fill="#cce5ff">School</text>
+          <text x="88" y="93" font-size="8.5" font-weight="bold" fill="#cce5ff">record</text>
+        </g>
+        <g id="q834-ferpa-access">
+          <path d="M50 122 V127 Q50 130 53 130 H76 Q80 130 80 126 V121 M76.5 124 L80 120 L83.5 124" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 122 V127 Q126 130 123 130 H100 Q96 130 96 126 V121 M92.5 124 L96 120 L99.5 124" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q834-ferpa-separate-notes">
+          <rect x="20" y="139" width="136" height="24" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <rect x="28" y="149" width="12" height="9" rx="1.5" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M30.5 149 V147 Q30.5 143.5 34 143.5 Q37.5 143.5 37.5 147 V149" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="97" y="149" font-size="8.5" fill="#ffe3b0">Counselling notes:</text>
+          <text x="97" y="159" font-size="8.5" fill="#ffe3b0">keep them separate</text>
+        </g>
+        <g id="q834-ferpa-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The right passes to the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">student at 18 or in college</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

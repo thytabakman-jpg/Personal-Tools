@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q209-c-title q209-c-desc" data-purple-book-question="209" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q209-c-title">Paraphrasing</title>
+  <desc id="q209-c-desc">A client says, I toss and turn over this exam. A counsellor answers, worry about the test keeps you awake. Both speech bubbles connect to one shared meaning in the middle, shown by a moon and an exam paper.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q209-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Paraphrasing</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">One meaning, new wording</text>
+        <g id="q209-c-links">
+          <path d="M88 87 V96 M88 121 V131" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q209-c-client-says">
+          <g transform="translate(29 62) scale(1.5)" fill="#4d3a63" stroke="#c49be6" stroke-width="0.80"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" stroke-linejoin="round"/></g>
+          <text x="29" y="92" font-size="8.5" fill="#dfc3f5">Client</text>
+          <path d="M58 55 H157 Q162 55 162 60 V82 Q162 87 157 87 H58 Q53 87 53 82 V71.5 L46 68 L53 64.5 V60 Q53 55 58 55 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="107.5" y="68" font-size="9" fill="#dfc3f5">I toss and turn</text>
+          <text x="107.5" y="80" font-size="9" fill="#dfc3f5">over this exam.</text>
+        </g>
+        <g id="q209-c-shared-meaning">
+          <rect x="27" y="96" width="122" height="25" rx="12.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M42 101.5 A7.5 7.5 0 1 0 49.5 112.5 A7 7 0 0 1 42 101.5 Z" fill="#78d8b8"/>
+          <path d="M56 101 H64 L68 105 V116 H56 Z M59 107 H65 M59 110 H65 M59 113 H63" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="108" y="111.5" font-size="9" fill="#c3f4e2" font-weight="bold">Same meaning</text>
+        </g>
+        <g id="q209-c-counsellor-restates">
+          <g transform="translate(142 137) scale(1.5)" fill="#294764" stroke="#83b7e8" stroke-width="0.80"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" stroke-linejoin="round"/></g>
+          <text x="142" y="166" font-size="8" fill="#cce5ff">Counsellor</text>
+          <path d="M19 131 H111 Q116 131 116 136 V141.5 L123 145 L116 148.5 V158 Q116 163 111 163 H19 Q14 163 14 158 V136 Q14 131 19 131 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="65" y="144" font-size="9" fill="#cce5ff">Worry about the test</text>
+          <text x="65" y="156" font-size="9" fill="#cce5ff">keeps you awake.</text>
+        </g>
+        <g id="q209-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The counsellor restates it in</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">their own words</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

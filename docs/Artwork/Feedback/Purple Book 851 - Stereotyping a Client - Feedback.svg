@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q851-stereotyping-title q851-stereotyping-desc" data-purple-book-question="851" data-answer-index="0" data-concept-id="stereotyping-a-client" font-family="system-ui,sans-serif">
+  <title id="q851-stereotyping-title">Stereotyping a Client</title>
+  <desc id="q851-stereotyping-desc">A counsellor sees three different people through one identical label. This biased view leads to unequal treatment: one person passes through an open door and another person finds the door barred.</desc>
+  <g id="q851-stereotyping-stop-sign-frame"><path d="M55 10 H125 L175 60 V130 L125 180 H55 L5 130 V60 Z" fill="#c91423" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M57 16 H123 L169 62 V128 L123 174 H57 L11 128 V62 Z" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width=".8"/></g>
+  <g id="q851-stereotyping-card-title"><text x="90" y="30" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#ffffff">Stereotyping</text><text x="90" y="41" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#ffffff">a Client</text></g>
+  <g id="q851-stereotyping-artwork" data-component="artwork">
+      <g id="q851-stereotyping-one-label-for-all">
+        <g transform="translate(0 4)">
+        <rect x="17" y="54" width="66" height="76" rx="5" fill="#ffffff" stroke="#7d0b16" stroke-width="1.2"/>
+        <rect x="24" y="60" width="52" height="14" rx="3" fill="#c91423" stroke="#7d0b16" stroke-width="1.2"/>
+        <text x="50" y="70" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">“All alike”</text>
+        <path d="M31 74 V80 M50 74 V80 M69 74 V80" fill="none" stroke="#7d0b16" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(31 87) scale(0.85)"><circle r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(50 87) scale(0.85)"><circle r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(69 87) scale(0.85)"><circle r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="50" y="113" text-anchor="middle" font-size="7.6" font-weight="bold" fill="#1b3049">Stereotype</text>
+        <text x="50" y="123" text-anchor="middle" font-size="8" fill="#1b3049">biased view</text>
+        </g>
+      </g>
+      <g id="q851-stereotyping-leads-to">
+        <path d="M85.5 96 H94 M90 92 L94 96 L90 100" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q851-stereotyping-unequal-treatment">
+        <g transform="translate(0 4)">
+        <rect x="97" y="54" width="66" height="76" rx="5" fill="#ffffff" stroke="#7d0b16" stroke-width="1.2"/>
+        <rect x="103" y="60" width="24" height="40" rx="1" fill="#285b4a" stroke="#1b3049" stroke-width="1.2"/>
+        <path d="M103 60 L112 64 V104 L103 100 Z" fill="#78d8b8" stroke="#1b3049" stroke-width="1.2" stroke-linejoin="round"/>
+        <g transform="translate(119 84) scale(0.75)"><circle r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <rect x="133" y="60" width="24" height="40" rx="1" fill="#8a93a0" stroke="#1b3049" stroke-width="1.2"/>
+        <g transform="translate(145 84) scale(0.75)"><circle r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M133 72 L157 88 M157 72 L133 88" fill="none" stroke="#c91423" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="130" y="113" text-anchor="middle" font-size="7.6" font-weight="bold" fill="#1b3049">Discrimination</text>
+        <text x="130" y="123" text-anchor="middle" font-size="8" fill="#1b3049">unequal care</text>
+        </g>
+      </g>
+  </g>
+  <g id="q851-stereotyping-feedback-takeaway" data-component="takeaway"><text x="90" y="149" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">Assess the person,</text><text x="90" y="160" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">not the group</text></g>
+</svg>

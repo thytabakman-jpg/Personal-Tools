@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q676-a-title q676-a-desc" data-purple-book-question="676" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q676-a-title">Standard Error</title>
+  <desc id="q676-a-desc">Two curves are centred on the same test score. With a small standard error the band around the score is narrow. With a large standard error the band is wide, so the score is less precise.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q676-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Standard Error</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">About scores, not honesty</text>
+        <g id="q676-a-test-score">
+          <text x="104" y="60" font-size="8.5" fill="#cce5ff">Test score</text>
+        </g>
+        <g id="q676-a-small-error-narrow-band">
+          <path d="M84 97 C95.0 97 96.0 67 104 67 C112.0 67 113.0 97 124 97 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.300"/>
+          <path d="M56 97 H156" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M104 64 V100" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 104 H115 M93 101 V107 M115 101 V107" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="35" y="84" font-size="8.5" font-weight="bold" fill="#ffe3b0">Small</text>
+          <text x="35" y="95" font-size="8.5" font-weight="bold" fill="#ffe3b0">error</text>
+        </g>
+        <g id="q676-a-large-error-wide-band">
+          <path d="M56 141 C82.4 141 84.8 117 104 117 C123.2 117 125.6 141 152 141 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.300"/>
+          <path d="M56 141 H156" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M104 114 V144" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M77 148 H131 M77 145 V151 M131 145 V151" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="35" y="128" font-size="8.5" font-weight="bold" fill="#ffe3b0">Large</text>
+          <text x="35" y="139" font-size="8.5" font-weight="bold" fill="#ffe3b0">error</text>
+        </g>
+        <g id="q676-a-precision-label">
+          <text x="104" y="161" font-size="8.5" fill="#ffe3b0">Wider band, less precise</text>
+        </g>
+        <g id="q676-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">How far a score may vary</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">by chance</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

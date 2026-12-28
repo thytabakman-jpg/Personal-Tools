@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q313-b-title q313-b-desc" data-purple-book-question="313" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q313-b-title">Accurate Empathy</title>
+  <desc id="q313-b-desc">The counsellor sits with the client inside the client's world. Both look at the same broken heart. The counsellor then reflects the client's experience in words, without pity.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q313-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q313-b-heading"><text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Accurate Empathy</text>
+          <text x="88" y="42" font-size="10" fill="#83b7e8">Feeling with, not pity</text>
+          </g>
+        <g id="q313-b-client-world">
+          <ellipse cx="88" cy="95" rx="70" ry="42" fill="#4d3a63" fill-opacity=".55" stroke="#c49be6" stroke-width="1.4"/>
+          <text x="88" y="70" font-size="8.5" font-weight="bold" fill="#dfc3f5">The client's world</text>
+        </g>
+        <g id="q313-b-shared-view">
+          <path d="M61 94 L77 90 M115 94 L99 90" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+          <path d="M88 97.6 C70.4 86.4 78.4 73.6 88 82.4 C97.6 73.6 105.6 86.4 88 97.6 Z" fill="#c49be6" stroke="#dfc3f5" stroke-width=".8" stroke-linejoin="round"/>
+          <path d="M88 81.6 L84.8 85.76 L90.88 89.28 L88 97.6" fill="none" stroke="#1b3049" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+        <g id="q313-b-counsellor">
+          <circle cx="50" cy="93" r="6.16" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/>
+          <path d="M38.91 111.49 Q40.14 101.63 50 101.63 Q59.86 101.63 61.09 111.49 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="56" y="122" font-size="8" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q313-b-client">
+          <circle cx="126" cy="93" r="6.16" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <path d="M114.91 111.49 Q116.14 101.63 126 101.63 Q135.86 101.63 137.09 111.49 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="122" y="122" font-size="8" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q313-b-counsellor-reflection">
+          <path d="M24 143 H46 L51 135 L56 143 H152 Q156 143 156 147 V159 Q156 163 152 163 H24 Q20 163 20 159 V147 Q20 143 24 143 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="88" y="156" font-size="9" fill="#cce5ff">“You feel hurt and alone.”</text>
+        </g>
+        <g id="q313-b-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Sees the loss from the client's</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">side and says it back</text>
+          </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

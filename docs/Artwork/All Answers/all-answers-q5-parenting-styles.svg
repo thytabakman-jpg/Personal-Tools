@@ -1,0 +1,116 @@
+<svg id="svg-q5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 785" role="img" aria-labelledby="title-q5 desc-q5" font-family="system-ui,sans-serif">
+  <title id="title-q5">Q5 Parenting Styles</title>
+  <desc id="desc-q5">Two-by-two heat-mapped matrix of parenting styles. The matrix distinguishes parenting styles by warmth and demandingness; an illustrative quote connects to authoritarian parenting without using answer-position colours.</desc>
+  <defs>
+    <marker id="arr-q5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#78d8b8"/>
+    </marker>
+  </defs>
+  <g id="aa-q5-parenting-styles-matrix" data-component="Parenting styles matrix and example"><rect x="0" y="0" width="360" height="785" rx="14" fill="#0f1c2e"/>
+  <rect x="8" y="10" width="344" height="56" rx="11" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+  <text x="180" y="33" font-size="13" font-weight="bold" text-anchor="middle" fill="#eef5ff">PARENTING STYLES · 2×2 MATRIX</text>
+  <text x="180" y="52" font-size="10" text-anchor="middle" fill="#cce5ff">Firm limits alone do not identify the style</text>
+  <rect x="8" y="76" width="344" height="236" rx="11" fill="#142338" stroke="#83b7e8" stroke-opacity="0.5"/>
+  <!-- q5-demandingness-structure: DEMANDINGNESS / STRUCTURE -->
+  <g text-anchor="middle" id="q5-demandingness-structure">
+    <rect x="64" y="86" width="279" height="20" rx="5" fill="#1b3049" stroke="#83b7e8" stroke-opacity="0.4"/>
+    <text x="203.5" y="100" font-size="9.5" font-weight="bold" fill="#cce5ff">DEMANDINGNESS / STRUCTURE</text>
+    <rect x="64" y="111" width="136" height="17" rx="4" fill="#1b3049"/>
+    <text x="132" y="123" font-size="9" font-weight="bold" fill="#83b7e8">Low</text>
+    <rect x="207" y="111" width="136" height="17" rx="4" fill="#1b3049"/>
+    <text x="275" y="123" font-size="9" font-weight="bold" fill="#83b7e8">High</text>
+    <rect x="16" y="111" width="42" height="17" rx="4" fill="#1b3049"/>
+    <text x="37" y="123" font-size="8.5" font-weight="bold" fill="#cce5ff">Warmth</text>
+    <rect x="16" y="135" width="42" height="80" rx="5" fill="#1b3049"/>
+    <text x="37" y="179" font-size="9.5" font-weight="bold" fill="#83b7e8">High</text>
+    <rect x="16" y="222" width="42" height="80" rx="5" fill="#1b3049"/>
+    <text x="37" y="266" font-size="9.5" font-weight="bold" fill="#83b7e8">Low</text>
+  </g>
+  <rect data-color-role="parenting-style-permissive" x="64" y="135" width="136" height="80" rx="8" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+  <!-- q5-permissive: Permissive -->
+  <g text-anchor="middle" id="q5-permissive">
+    <text x="132" y="157" font-size="11.5" font-weight="bold" fill="#cce5ff">Permissive</text>
+    <path d="M76 167 H188" stroke="#83b7e8" stroke-opacity="0.4"/>
+    <text x="132" y="185" font-size="9.5" fill="#eef5ff">Warmth</text>
+    <text x="132" y="199" font-size="9.5" fill="#83b7e8">Few limits</text>
+  </g>
+  <rect data-color-role="parenting-style-authoritative" x="207" y="135" width="136" height="80" rx="8" fill="#36253b" stroke="#c792ea" stroke-width="1.2"/>
+  <!-- q5-authoritative: Authoritative -->
+  <g text-anchor="middle" id="q5-authoritative">
+    <text x="275" y="157" font-size="11.5" font-weight="bold" fill="#eef5ff">Authoritative</text>
+    <path d="M219 167 H331" stroke="#c792ea" stroke-opacity="0.4"/>
+    <text x="275" y="185" font-size="9.5" fill="#eef5ff">Warmth + dialogue</text>
+    <text x="275" y="199" font-size="9.5" fill="#c792ea">Firm limits</text>
+  </g>
+  <rect data-color-role="parenting-style-uninvolved" x="64" y="222" width="136" height="80" rx="8" fill="#24405c" fill-opacity="0.55" stroke="#83b7e8" stroke-opacity="0.5" stroke-width="1.1"/>
+  <!-- q5-uninvolved: Uninvolved -->
+  <g text-anchor="middle" id="q5-uninvolved">
+    <text x="132" y="244" font-size="11.5" font-weight="bold" fill="#cce5ff">Uninvolved</text>
+    <path d="M76 254 H188" stroke="#83b7e8" stroke-opacity="0.35"/>
+    <text x="132" y="272" font-size="9.5" fill="#eef5ff">Low warmth</text>
+    <text x="132" y="286" font-size="9.5" fill="#83b7e8">Few limits</text>
+  </g>
+  <rect data-color-role="parenting-style-authoritarian" x="207" y="222" width="136" height="80" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+  <!-- q5-authoritarian: Authoritarian -->
+  <g text-anchor="middle" id="q5-authoritarian">
+    <text x="275" y="244" font-size="11.5" font-weight="bold" fill="#c3f4e2">Authoritarian</text>
+    <path d="M219 254 H331" stroke="#78d8b8" stroke-opacity="0.5"/>
+    <text x="275" y="272" font-size="9.5" font-weight="bold" fill="#eef5ff">Low warmth</text>
+    <text x="275" y="286" font-size="9.5" fill="#78d8b8">Firm limits</text>
+  </g>
+  <path d="M275 302 V324" stroke="#78d8b8" stroke-width="2" marker-end="url(#arr-q5)"/>
+  <rect x="8" y="326" width="344" height="50" rx="10" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+  <!-- q5-because-i-m-the-parent-end-of-discussion: “Because I’m the parent, end of discussion.” -->
+  <g text-anchor="middle" id="q5-because-i-m-the-parent-end-of-discussion">
+    <text x="180" y="348" font-size="11" font-weight="bold" fill="#eef5ff">“Because I’m the parent, end of discussion.”</text>
+    <text x="180" y="365" font-size="9.5" fill="#c3f4e2">High demands + little dialogue</text>
+  </g></g>
+  <g id="aa-q5-discipline-methods" data-component="Discipline methods and reinforcement"><rect x="8" y="388" width="344" height="246" rx="10" fill="#3a2e1e" stroke="#e8b86d" stroke-width="1.2"/>
+  <text x="180" y="409" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffdfae">DISCIPLINE METHODS</text>
+  <text x="180" y="425" text-anchor="middle" font-size="9.5" fill="#eef5ff">Parenting · developmental and behavioural psychology</text>
+  <text x="180" y="442" text-anchor="middle" font-size="9.5" fill="#e8b86d">How adults respond to behaviour (not a parenting style)</text>
+  <!-- q5-reinforcement: REINFORCEMENT -->
+  <g font-family="system-ui,sans-serif" id="q5-reinforcement">
+    <rect x="19" y="453" width="155" height="67" rx="8" fill="#493c29" stroke="#e8b86d"/>
+    <rect x="186" y="453" width="155" height="67" rx="8" fill="#493c29" stroke="#e8b86d"/>
+    <rect x="19" y="528" width="155" height="67" rx="8" fill="#493c29" stroke="#e8b86d"/>
+    <rect x="186" y="528" width="155" height="67" rx="8" fill="#493c29" stroke="#e8b86d"/>
+    <g text-anchor="middle" font-size="10" font-weight="bold" fill="#ffdfae">
+      <text x="96" y="470">REINFORCEMENT</text>
+      <text x="264" y="470">GUIDANCE</text>
+      <text x="96" y="545">CONSEQUENCES</text>
+      <text x="264" y="545">PUNISHMENT</text>
+    </g>
+    <g fill="none" stroke="#ffdfae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M78 485 H112 M95 478 V492 M90 482 L95 478 L100 482"/>
+      <path d="M245 487 L255 495 L283 480"/>
+      <path d="M74 563 H118 M96 556 V579 M90 573 L96 579 L102 573"/>
+      <path d="M251 561 H277 M251 569 H277 M264 558 V575"/>
+    </g>
+    <g text-anchor="middle" font-size="9" fill="#eef5ff">
+      <text x="96" y="510">Strengthen behaviour</text>
+      <text x="264" y="510">Explain and redirect</text>
+      <text x="96" y="585">Natural or logical</text>
+      <text x="264" y="585">Reduce behaviour</text>
+    </g>
+  </g>
+  <rect x="19" y="603" width="322" height="23" rx="7" fill="#5b472b" stroke="#e8b86d" stroke-width="1"/>
+  <text x="180" y="618" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffdfae">NONPUNITIVE: guidance and limits without punishment</text></g>
+  <g id="aa-q5-authoritative-authoritarian" data-component="Authoritative and authoritarian distinction"><rect x="8" y="646" width="344" height="129" rx="10" fill="#193e35" stroke="#78d8b8" stroke-width="1.5"/>
+  <text x="180" y="666" text-anchor="middle" font-size="11" font-weight="bold" fill="#a8ebd3">DECIDING DISTINCTION</text>
+  <rect x="19" y="677" width="154" height="85" rx="8" fill="#36253b" stroke="#c792ea" stroke-width="1.2"/>
+  <rect x="187" y="677" width="154" height="85" rx="8" fill="#193e35" stroke="#78d8b8" stroke-width="1.2"/>
+  <text x="96" y="694" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#eef5ff">AUTHORITATIVE</text>
+  <text x="264" y="694" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#eef5ff">AUTHORITARIAN</text>
+  <path d="M36 706 H156 M204 706 H324" stroke="#78d8b8" stroke-width="2"/>
+  <!-- q5-answer-section: answer section -->
+  <g fill="none" stroke="#e5f2ff" stroke-width="1.5" stroke-linecap="round" id="q5-answer-section">
+    <circle cx="76" cy="724" r="6"/>
+    <circle cx="116" cy="724" r="6"/>
+    <path d="M65 741 Q65 732 76 732 Q87 732 87 741 M105 741 Q105 732 116 732 Q127 732 127 741 M89 725 H102 M96 720 L102 725 L96 730"/>
+    <circle cx="264" cy="724" r="6"/>
+    <path d="M253 741 Q253 732 264 732 Q275 732 275 741 M282 719 V736"/>
+  </g>
+  <text x="96" y="755" text-anchor="middle" font-size="9.5" fill="#c3f4e2">Limits + dialogue</text>
+  <text x="264" y="755" text-anchor="middle" font-size="9.5" fill="#c3f4e2">Limits, no dialogue</text></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q398-basic-empathy-title q398-basic-empathy-desc" data-purple-book-question="398" data-answer-index="2" data-concept-id="basic-empathy" font-family="system-ui,sans-serif">
+  <title id="q398-basic-empathy-title">Basic Empathy</title>
+  <desc id="q398-basic-empathy-desc">The client says: My friend forgot my birthday. I’m hurt. The counsellor replies: You feel hurt that your friend forgot. Two rows of blocks compare them: the reply holds the same event and the same hurt as the client’s message.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+  <text x="90" y="21" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Basic Empathy</text>
+  <text x="90" y="35" text-anchor="middle" font-size="10" fill="#83b7e8">Reply on the same level</text>
+  <g id="q398-basic-empathy-artwork" data-component="artwork">
+    <g id="q398-basic-empathy-client">
+      <g transform="translate(33 59) scale(1)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <path d="M58 48 H153 Q158 48 158 53 V70 Q158 75 153 75 H58 Q53 75 53 70 V66 L47 62 L53 58 V53 Q53 48 58 48 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="105.5" y="59.5" text-anchor="middle" font-size="8.5" fill="#cce5ff">My friend forgot my</text><text x="105.5" y="69.5" text-anchor="middle" font-size="8.5" fill="#cce5ff">birthday. I’m hurt.</text>
+    </g>
+    <g id="q398-basic-empathy-counsellor-reply">
+      <g transform="translate(147.5 93) scale(1)"><circle r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <path d="M27 82 H122 Q127 82 127 87 V92 L133 96 L127 100 V104 Q127 109 122 109 H27 Q22 109 22 104 V87 Q22 82 27 82 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="74.5" y="93.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">You feel hurt that</text><text x="74.5" y="103.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">your friend forgot.</text>
+    </g>
+    <g id="q398-basic-empathy-client-meaning">
+      <text x="22" y="125" text-anchor="start" font-size="8.5" fill="#cce5ff">Client</text>
+      <rect x="50" y="116" width="34" height="13" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="67.0" y="125.5" text-anchor="middle" font-size="8.5" fill="#cce5ff">event</text>
+      <rect x="87" y="116" width="38" height="13" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="106.0" y="125.5" text-anchor="middle" font-size="8.5" fill="#cce5ff">hurt</text>
+    </g>
+    <g id="q398-basic-empathy-reply-meaning">
+      <text x="22" y="142" text-anchor="start" font-size="8.5" fill="#c3f4e2">Reply</text>
+      <rect x="50" y="133" width="34" height="13" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="67.0" y="142.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">event</text>
+      <rect x="87" y="133" width="38" height="13" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="106.0" y="142.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">hurt</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="q398-basic-empathy-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">The reply matches what</tspan><tspan x="90" dy="12">the client expressed</tspan></text>
+</svg>

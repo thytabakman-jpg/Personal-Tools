@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-multicultural-etymology desc-multicultural-etymology">
+  <title id="title-multicultural-etymology">Multicultural</title>
+  <desc id="desc-multicultural-etymology">Etymology diagram for Multicultural. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-multicultural-etymology" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="389" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Multicultural</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Recognizing and integrating diverse cultural contexts.</text>
+  <path d="M180 50 V66" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+  <g class="quiz-blur">
+    <g id="multicultural-etymology-component-1-multi">
+      <rect x="16" y="68" width="150" height="44" rx="8" fill="#43284f" stroke="#d6a6ef" stroke-width="1"/>
+      <text x="91" y="81" text-anchor="middle" font-size="11.5" font-weight="700"><tspan fill="#ffdb91">multi-</tspan></text>
+      <text x="91" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#d6a6ef">Latin</text>
+      <text x="91" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >many, multiple</tspan></text>
+    </g>
+    <g id="multicultural-etymology-component-2-cultura">
+      <rect x="194" y="68" width="150" height="44" rx="8" fill="#43284f" stroke="#d6a6ef" stroke-width="1"/>
+      <text x="269" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">cultūra</text>
+      <text x="269" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#d6a6ef">Latin</text>
+      <text x="269" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >cultivation, tending, care</tspan></text>
+    </g>
+    <path d="M91 112 V124 H269 V112" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M180 124 V136" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+    <g id="multicultural-etymology-component-3-culture-15c-1871">
+      <rect x="75" y="138" width="210" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">culture · 15c. / 1871</text>
+      <text x="180" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="175" text-anchor="middle" font-size="9.2"><tspan fill="#9fffe0" text-decoration="underline">shared</tspan><tspan fill="#eef5ff" > beliefs &amp; practices</tspan></text>
+    </g>
+    <path d="M180 182 V200" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+    <g id="multicultural-etymology-component-4-multi-cultur-al-1941">
+      <rect x="75" y="202" width="210" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="215" text-anchor="middle" font-size="11.5" font-weight="700"><tspan fill="#ffdb91">multi</tspan><tspan fill="#ffffff">cultur</tspan><tspan fill="#a8e5ff">al</tspan><tspan fill="#ffffff"> · 1941</tspan></text>
+      <text x="180" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="239" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >coexisting diverse cultures</tspan></text>
+    </g>
+    <path d="M180 246 V261 H59 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+    <path d="M180 261 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+    <path d="M180 261 H301 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-multicultural-etymology)"/>
+    <g id="multicultural-etymology-component-5-culture">
+      <rect x="4" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="59" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">culture</text>
+      <text x="59" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="59" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#9fffe0" text-decoration="underline">shared</tspan><tspan fill="#eef5ff" > norms</tspan></text>
+    </g>
+    <g id="multicultural-etymology-component-6-multi-cultur-al">
+      <rect x="125" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="2.4"/>
+      <text x="180" y="291" text-anchor="middle" font-size="11.5" font-weight="700"><tspan fill="#ffdb91">multi</tspan><tspan fill="#ffffff">cultur</tspan><tspan fill="#a8e5ff">al</tspan></text>
+      <text x="180" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >pluralistic lens</tspan></text>
+    </g>
+    <g id="multicultural-etymology-component-7-inter-cultur-al">
+      <rect x="246" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="301" y="291" text-anchor="middle" font-size="11.5" font-weight="700"><tspan fill="#ffdb91">inter</tspan><tspan fill="#ffffff">cultur</tspan><tspan fill="#a8e5ff">al</tspan></text>
+      <text x="301" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="301" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >between cultures</tspan></text>
+    </g>
+  </g>
+  <g class="quiz-blur">
+    <rect x="12" y="330" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="364" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Recognizing and integrating diverse cultural contexts.</text>
+</svg>

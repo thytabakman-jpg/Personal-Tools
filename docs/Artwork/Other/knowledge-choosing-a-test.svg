@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 766" role="img" aria-labelledby="choosing-title choosing-desc" font-family="system-ui,sans-serif">
+<title id="choosing-title">Choosing a Test</title>
+<desc id="choosing-desc">A path in three stops. Stop one, read: three books on a shelf, professional journals, the Buros Mental Measurements Yearbook with expert reviews, and textbooks with the test maker’s materials. All three together are the answer. Stop two, choose with the client: counsellor and client look at the test together. Stop three, who may give it: steps rise from a simple test to an individual IQ test to the Rorschach, which needs the most training; the exam names the clinical psychologist. Below, AARC is the association for people interested in testing.</desc>
+<rect id="choosing-frame" x="6" y="2" width="348" height="762" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="choosing-card-title">
+<text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Choosing a Test</text>
+<text x="180" y="55" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">Read widely, then ask who may give it</text>
+</g>
+<g id="choosing-read">
+<rect x="16" y="68" width="328" height="190" rx="10" fill="#294764"/>
+<circle cx="33" cy="89" r="12" fill="#cce5ff"/><text x="33" y="94" font-size="14.5" font-weight="700" fill="#1b3049" text-anchor="middle">1</text>
+<text x="54" y="94" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Read about the test</text>
+<rect x="34" y="120" width="76" height="58" rx="4" fill="#83b7e8"/><rect x="40" y="126" width="64" height="3" rx="1" fill="#1b3049"/><rect x="40" y="166" width="64" height="3" rx="1" fill="#1b3049"/><path d="M52 142 h40 M52 149 h40 M52 156 h28" fill="none" stroke="#1b3049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="130" y="106" width="100" height="72" rx="4" fill="#f0c36d"/><rect x="136" y="112" width="88" height="3" rx="1" fill="#1b3049"/><rect x="136" y="166" width="88" height="3" rx="1" fill="#1b3049"/><text x="180" y="137" font-size="16" font-weight="700" fill="#1b3049" text-anchor="middle">Buros</text><text x="180" y="155" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">reviews</text>
+<rect x="250" y="120" width="76" height="58" rx="4" fill="#78d8b8"/><rect x="256" y="126" width="64" height="3" rx="1" fill="#1b3049"/><rect x="256" y="166" width="64" height="3" rx="1" fill="#1b3049"/><path d="M270 145 l3 4 l6 -8 M284 145 h22 M270 156 l3 4 l6 -8 M284 156 h22" fill="none" stroke="#1b3049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="178" width="312" height="5" rx="2" fill="#cce5ff"/>
+<text x="72" y="200" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Journals</text>
+<text x="72" y="215" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">research</text>
+<text x="180" y="200" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">Mental Measurements</text>
+<text x="180" y="215" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">Yearbook (MMY)</text>
+<text x="290" y="200" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Textbooks,</text>
+<text x="290" y="215" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">test materials</text>
+<text x="180" y="245" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle"><tspan font-weight="700" fill="#f0c36d">Exam:</tspan> read all three, not only one.</text>
+</g>
+<g id="choosing-to-2">
+<path d="M180 259 L180 270 M183.4 265.5 L180 270 L176.6 265.5" fill="none" stroke="#83b7e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="choosing-together">
+<rect x="16" y="272" width="328" height="102" rx="10" fill="#294764"/>
+<circle cx="33" cy="293" r="12" fill="#cce5ff"/><text x="33" y="298" font-size="14.5" font-weight="700" fill="#1b3049" text-anchor="middle">2</text>
+<text x="54" y="298" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Choose it with the client</text>
+<g transform="translate(56 341.64) scale(0.86)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<g transform="translate(150 341.64) scale(0.86)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<rect x="86" y="322" width="34" height="42" rx="3" fill="#ffffff"/>
+<path d="M92 331 l2 3 l4 -5 M101 331 h13 M92 342 l2 3 l4 -5 M101 342 h13 M92 353 l2 3 l4 -5 M101 353 h13" fill="none" stroke="#1b3049" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192" y="328" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">A client who helps to</text>
+<text x="192" y="344" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">choose is more likely</text>
+<text x="192" y="360" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">to cooperate.</text>
+</g>
+<g id="choosing-to-3">
+<path d="M180 375 L180 386 M183.4 381.5 L180 386 L176.6 381.5" fill="none" stroke="#83b7e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="choosing-who">
+<rect x="16" y="388" width="328" height="222" rx="10" fill="#294764"/>
+<circle cx="33" cy="409" r="12" fill="#cce5ff"/><text x="33" y="414" font-size="14.5" font-weight="700" fill="#1b3049" text-anchor="middle">3</text>
+<text x="54" y="414" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Check who may give it</text>
+<rect x="28" y="530" width="100" height="34" rx="3" fill="#83b7e8"/>
+<rect x="130" y="504" width="100" height="60" rx="3" fill="#83b7e8"/>
+<rect x="232" y="474" width="100" height="90" rx="3" fill="#f0c36d"/>
+<text x="78" y="552" font-size="12.5" font-weight="700" fill="#1b3049" text-anchor="middle">simple test</text>
+<text x="180" y="530" font-size="12.5" font-weight="700" fill="#1b3049" text-anchor="middle">individual</text>
+<text x="180" y="546" font-size="12.5" font-weight="700" fill="#1b3049" text-anchor="middle">IQ test</text>
+<text x="282" y="516" font-size="14" font-weight="700" fill="#1b3049" text-anchor="middle">Rorschach</text>
+<text x="282" y="532" font-size="12.5" font-weight="600" fill="#1b3049" text-anchor="middle">inkblots</text>
+<rect x="66" y="500" width="24" height="29" rx="2" fill="#ffffff"/>
+<path d="M71 508 h14 M71 514 h14 M71 520 h9" fill="none" stroke="#1b3049" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="162" y="486" width="17" height="17" rx="2" fill="#f0c36d"/>
+<rect x="181" y="486" width="17" height="17" rx="2" fill="#cce5ff"/>
+<rect x="171" y="468" width="17" height="17" rx="2" fill="#78d8b8"/>
+<path d="M282 471 q-5 -10 -14 -6 q-12 2 -10 -10 q-6 -10 6 -14 q10 -5 14 4 q2 -8 4 -8 q2 0 4 8 q4 -9 14 -4 q12 4 6 14 q2 12 -10 10 q-9 -4 -14 6 z" fill="#cce5ff"/>
+<text x="82" y="452" font-size="12.5" font-weight="700" fill="#f0c36d" text-anchor="middle">more training</text>
+<path d="M36 484 L124 460 M117.5 457.4 L124 460 L119.7 465.6" fill="none" stroke="#f0c36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="583" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan font-weight="700" fill="#f0c36d">Exam:</tspan> a clinical psychologist gives the Rorschach.</text>
+<text x="180" y="600" font-size="11.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan font-weight="700" fill="#f0c36d">Now:</tspan> training and local law decide, not only the title.</text>
+</g>
+<g id="choosing-associations">
+<rect x="16" y="620" width="328" height="92" rx="10" fill="#16283d" stroke="#f0c36d" stroke-width="1.6"/>
+<text x="180" y="638" font-size="13.5" font-weight="700" fill="#f0c36d" text-anchor="middle">Main interest is testing? Join AARC</text>
+<text x="30" y="656" font-size="13" font-weight="700" fill="#f0c36d" text-anchor="start">AARC</text><text x="94" y="656" font-size="12" font-weight="600" fill="#ffffff" text-anchor="start">ACA’s testing and research group</text>
+<text x="30" y="672" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">ACES</text><text x="94" y="672" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">counsellor educators and supervisors</text>
+<text x="30" y="688" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">NASW</text><text x="94" y="688" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">social workers</text>
+<text x="30" y="704" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">HS-BCP</text><text x="94" y="704" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">a human services credential, not a group</text>
+</g>
+<g id="choosing-footer">
+<text x="180" y="734" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Buros tells you what experts think of a test.</text>
+<text x="180" y="751" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">It does not choose the test for you.</text>
+</g>
+</svg>

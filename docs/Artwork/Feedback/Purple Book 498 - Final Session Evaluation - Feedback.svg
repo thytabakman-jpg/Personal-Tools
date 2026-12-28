@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q498-a-title q498-a-desc" data-purple-book-question="498" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q498-a-title">Final Session Evaluation</title>
+  <desc id="q498-a-desc">A row of group sessions leads to the last one. In the last session, group members fill in a written form about their own view of the group. The leader gets their opinions, but no independent rating of change.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q498-a-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Final Session</text>
+      <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Evaluation</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Members give their opinion</text>
+      <g id="q498-a-session-line">
+        <path d="M27 66 H126" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27" cy="66" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="49" cy="66" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="71" cy="66" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="93" cy="66" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="60" y="81" font-size="8.5" fill="#cce5ff">Earlier sessions</text>
+        <rect x="122" y="57" width="36" height="18" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="140" y="69" font-size="9" font-weight="bold" fill="#dfc3f5">Last</text>
+        <path d="M140 77 V85 M136.5 82 L140 86 L143.5 82" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q498-a-group-members">
+        <ellipse cx="48" cy="122" rx="30" ry="27" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/>
+        <circle cx="48" cy="104" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M40.35 116.75 Q41.2 109.95 48 109.95 Q54.8 109.95 55.65 116.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="32" cy="118" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.35 130.75 Q25.2 123.95 32 123.95 Q38.8 123.95 39.65 130.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="64" cy="118" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M56.35 130.75 Q57.2 123.95 64 123.95 Q70.8 123.95 71.65 130.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="48" cy="128" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M40.35 140.75 Q41.2 133.95 48 133.95 Q54.8 133.95 55.65 140.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="48" y="161" font-size="8.5" fill="#dfc3f5">Members</text>
+      </g>
+      <g id="q498-a-members-fill-in-form">
+        <path d="M81 122 H93 M89.5 118.5 L93.5 122 L89.5 125.5" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q498-a-evaluation-form">
+        <rect x="99" y="90" width="59" height="72" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+        <text x="128.5" y="103" font-size="9" font-weight="bold" fill="#dfc3f5">My view</text>
+        <path d="M105 108 H152" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/>
+        <rect x="104" y="113" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#c49be6" stroke-width="1.2"/>
+        <path d="M105.5 117.5 l2.5 2.8 l4.5 -6" fill="none" stroke="#dfc3f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="117" y="121" font-size="8.5" text-anchor="start" fill="#dfc3f5">Helpful</text>
+        <rect x="104" y="128" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#c49be6" stroke-width="1.2"/>
+        <path d="M105.5 132.5 l2.5 2.8 l4.5 -6" fill="none" stroke="#dfc3f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="117" y="136" font-size="8.5" text-anchor="start" fill="#dfc3f5">Enjoyed</text>
+        <rect x="104" y="143" width="9" height="9" rx="1.5" fill="#1b3049" stroke="#c49be6" stroke-width="1.2"/>
+        <path d="M105.5 147.5 l2.5 2.8 l4.5 -6" fill="none" stroke="#dfc3f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="117" y="151" font-size="8.5" text-anchor="start" fill="#dfc3f5">Changed</text>
+      </g>
+      <g id="q498-a-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Useful, but it is self-report</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">from one point in time</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

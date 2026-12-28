@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q368-statements-title q368-statements-desc" data-purple-book-question="368" data-answer-index="2" data-concept-id="questions-into-statements" font-family="system-ui,sans-serif">
+<title id="q368-statements-title">Questions Into Statements</title>
+<desc id="q368-statements-desc">A person first hides a feeling inside a question: Isn't this boring? An arrow leads to the same person, who now makes a statement: I feel bored, and I own it.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q368-statements-art" text-anchor="middle" transform="translate(0 -6)">
+<text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Questions Into</text>
+<text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Statements</text>
+<text x="88" y="49" font-size="10" fill="#83b7e8">Gestalt: own the feeling</text>
+<g id="q368-statements-question">
+<circle cx="35" cy="68" r="6.38" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+<path d="M23.52 87.12 Q24.80 76.92 35 76.92 Q45.20 76.92 46.48 87.12 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round" />
+<path d="M66 57 H154 Q159 57 159 62 V81 Q159 86 154 86 H66 Q61 86 61 81 V77 L52 73 L61 69 V62 Q61 57 66 57 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round" />
+<text x="110" y="75" font-size="9" fill="#ffe3b0">“Isn't this boring?”</text>
+<text x="35" y="99" font-size="8.5" fill="#ffe3b0">Question</text>
+</g>
+<g id="q368-statements-restate">
+<path d="M96 91 V107 M91 102.5 L96 107.5 L101 102.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="128" y="102" font-size="8.5" fill="#78d8b8">Restate</text>
+</g>
+<g id="q368-statements-statement">
+<circle cx="35" cy="121" r="6.38" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+<path d="M23.52 140.12 Q24.80 129.93 35 129.93 Q45.20 129.93 46.48 140.12 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" />
+<path d="M66 112 H154 Q159 112 159 117 V145 Q159 150 154 150 H66 Q61 150 61 145 V131 L52 127 L61 123 V117 Q61 112 66 112 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" />
+<text x="110" y="128" font-size="9.5" fill="#c3f4e2" font-weight="bold">“I feel bored,</text>
+<text x="110" y="141" font-size="9.5" fill="#c3f4e2">and I own it.”</text>
+<text x="37" y="157" font-size="8.5" fill="#c3f4e2">Statement</text>
+</g>
+<g id="q368-statements-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">An “I” statement takes</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">responsibility for a feeling</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

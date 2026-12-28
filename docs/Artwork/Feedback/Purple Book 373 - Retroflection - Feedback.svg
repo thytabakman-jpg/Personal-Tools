@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q373-retroflection-title q373-retroflection-desc" data-purple-book-question="373" data-answer-index="2" data-concept-id="retroflection" font-family="system-ui,sans-serif">
+<title id="q373-retroflection-title">Retroflection</title>
+<desc id="q373-retroflection-desc">Anger leaves a person and heads towards another person. Before it arrives, it bends round and comes back to strike the person it came from.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q373-retroflection-art" text-anchor="middle" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Retroflection</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">Turned back on the self</text>
+<g id="q373-retroflection-self">
+<circle cx="45" cy="98" r="9.77" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+<path d="M27.41 127.33 Q29.36 111.69 45 111.69 Q60.64 111.69 62.59 127.33 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" />
+<text x="45" y="140" font-size="8.5" fill="#cce5ff" font-weight="bold">Self</text>
+</g>
+<g id="q373-retroflection-other">
+<circle cx="140" cy="98" r="9.77" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<path d="M122.41 127.33 Q124.36 111.69 140 111.69 Q155.64 111.69 157.59 127.33 Z" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+<text x="134" y="140" font-size="8.5" fill="#cce5ff" font-weight="bold">Other person</text>
+</g>
+<g id="q373-retroflection-impulse-returns">
+<path d="M66 118 H92 C116 118 116 64 82 62 C62 61 47 66 45 82 M40 77 L45 83.5 L50.5 78" fill="none" stroke="#e3b264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 118 H118 M115 115 L118.5 118 L115 121" fill="none" stroke="#7892b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<text x="82" y="112" font-size="9" fill="#ffe3b0" font-weight="bold">Anger</text>
+<text x="130" y="62" font-size="8.5" fill="#ffe3b0">Turned back</text>
+</g>
+<g id="q373-retroflection-note">
+<rect x="26" y="150" width="124" height="14" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<text x="88" y="160" font-size="8.5" fill="#ffe3b0">The target becomes the self</text>
+</g>
+<g id="q373-retroflection-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Doing to oneself what was</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">meant for someone else</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

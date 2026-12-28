@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="112" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="title">Age of Multicultural Counselling</title>
+  <desc id="desc">A timeline. In the early 1900s a seedling stands for Frank Parsons, who saw that culture mattered. By the 1970s a full tree stands for multicultural counselling as an accepted subspecialty. It is therefore not the oldest.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q112-a-heading" text-anchor="middle">
+        <text x="88" y="17" font-size="12" fill="#cce5ff" font-weight="bold">Age of Multicultural</text>
+        <text x="88" y="30" font-size="12" fill="#cce5ff" font-weight="bold">Counselling</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Not the oldest subspecialty</text>
+    </g>
+    <g id="pb112-art-age-of-multicultural-counselling" data-component="artwork" text-anchor="middle">
+      <g id="q112-a-timeline"><path d="M22 120 H153" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round"/><path d="M149 116 L154 120 L149 124" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="q112-a-early-seedling"><path d="M50 120 V104 M50 110 Q40 110 39 101 Q49 101 50 110 M50 106 Q52 97 61 97 Q60 106 50 106" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="120" r="3" fill="#83b7e8"/>
+        <text x="50" y="135" font-size="9" fill="#cce5ff" font-weight="bold">Early 1900s</text>
+        <text x="50" y="146" font-size="8.5" fill="#cce5ff">Parsons saw</text>
+        <text x="50" y="156" font-size="8.5" fill="#cce5ff">culture mattered</text></g>
+      <g id="q112-a-1970s-tree"><path d="M123 120 V86 M123 96 L123 92" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round"/><path d="M106 97 Q95 95 99 84 Q97 72 109 71 Q113 57 125 59 Q138 57 140 70 Q151 74 147 85 Q149 96 137 97 Q130 101 123 96 Q114 102 106 97 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5"/><path d="M123 96 V82 M123 91 L114 84 M123 88 L132 80" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round"/><circle cx="123" cy="120" r="3" fill="#83b7e8"/>
+        <text x="123" y="135" font-size="9" fill="#cce5ff" font-weight="bold">1970s</text>
+        <text x="123" y="146" font-size="8.5" fill="#cce5ff">accepted</text>
+        <text x="123" y="156" font-size="8.5" fill="#cce5ff">subspecialty</text></g>
+      
+    </g>
+    <g id="feedback-takeaway" data-component="takeaway" text-anchor="middle">
+      <text x="88" y="180" font-size="10" fill="#cce5ff">Culture was noticed early; the</text>
+      <text x="88" y="193" font-size="10" fill="#cce5ff">subspecialty came much later</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

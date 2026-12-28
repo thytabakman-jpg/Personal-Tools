@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q306-c-title q306-c-desc" data-purple-book-question="306" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q306-c-title">Fixed Role Therapy</title>
+  <desc id="q306-c-desc">A script page describes a new character and is read at least three times a day. An arrow leads to the client, who acts, thinks and speaks like that character.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q306-c-art" transform="translate(0 -6)">
+        <text x="88" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#cce5ff">Fixed Role Therapy</text>
+        <text x="88" y="44" text-anchor="middle" font-size="10" fill="#83b7e8">George Kelly’s approach</text>
+        <g id="q306-c-script">
+          <path d="M20 58 H61 L71 68 V161 H20 Q16 161 16 157 V62 Q16 58 20 58 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M61 58 V68 H71" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="39" y="72" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffe3b0">Script</text>
+          <circle cx="45" cy="93" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <path d="M41 91 V92 M49 91 V92 M40.5 96.5 Q45 101 49.5 96.5" fill="none" stroke="#ffe3b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 112 H63 M24 118 H63 M24 124 H52" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="43.5" y="140" text-anchor="middle" font-size="7.5" fill="#ffe3b0">Read 3+</text>
+          <text x="43.5" y="151" text-anchor="middle" font-size="7.5" fill="#ffe3b0">times a day</text>
+        </g>
+        <g id="q306-c-take-on-role">
+          <path d="M76 83 H103 M98 78.5 L103.5 83 L98 87.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q306-c-client">
+          <g transform="translate(135 70) scale(1.25)">
+          <circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <path d="M-11 19 Q-10 9 0 9 Q10 9 11 19 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g id="q306-c-live-the-role">
+          <rect x="110" y="101" width="50" height="17" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="135" y="112.8" text-anchor="middle" font-size="9" fill="#c3f4e2">Act</text>
+          <rect x="110" y="122" width="50" height="17" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="135" y="133.8" text-anchor="middle" font-size="9" fill="#c3f4e2">Think</text>
+          <rect x="110" y="143" width="50" height="17" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="135" y="154.8" text-anchor="middle" font-size="9" fill="#c3f4e2">Speak</text>
+          <text x="91" y="125" text-anchor="middle" font-size="9" fill="#c3f4e2">as</text>
+          <text x="91" y="136" text-anchor="middle" font-size="9" fill="#c3f4e2">them</text>
+        </g>
+        <g id="q306-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" text-anchor="middle" font-size="10" fill="#cce5ff">Live as a scripted person,</text>
+          <text x="88" y="199" text-anchor="middle" font-size="10" fill="#cce5ff">not a hierarchy of role-plays</text>
+        </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q116-b-title q116-b-desc" data-purple-book-question="116" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q116-b-title">Diagnosis</title>
+  <desc id="q116-b-desc">Three signs that a client has now, low mood, poor sleep and low energy, lead to one case file. The file has a label with the name of the condition, major depression.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+  </g>
+  <text x="90" y="22" text-anchor="middle" font-weight="bold" font-size="13" fill="#cce5ff">Diagnosis</text>
+  <text x="90" y="37" text-anchor="middle" font-size="10" fill="#83b7e8">Names the present condition</text>
+  <g id="q116-b-art">
+    <g id="q116-b-signs">
+      <text x="49" y="60" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c49be6">Signs now</text>
+      <rect x="21" y="68" width="57" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="49" y="79.7" text-anchor="middle" font-size="8.5" fill="#dfc3f5">Low mood</text>
+      <rect x="21" y="92" width="57" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="49" y="103.7" text-anchor="middle" font-size="8.5" fill="#dfc3f5">Poor sleep</text>
+      <rect x="21" y="116" width="57" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="49" y="127.7" text-anchor="middle" font-size="8.5" fill="#dfc3f5">Low energy</text>
+    </g>
+    <g id="q116-b-match">
+      <path d="M81 76.5 Q90 77 92 96 M81 100.5 H99 M81 124.5 Q90 124 92 105 M95 96.5 L99.5 100.5 L95 104.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="q116-b-case-file">
+      <path d="M104 58 Q104 54 108 54 H124 L129 60 H155 Q159 60 159 64 V136 Q159 140 155 140 H108 Q104 140 104 136 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+      <g transform="translate(131 75) scale(0.72)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="0" r="9"/><path d="M-15 28 Q-14 12 0 12 Q14 12 15 28 Z"/></g>
+      <rect x="106" y="103" width="50" height="29" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+      <text x="131" y="115" text-anchor="middle" font-size="8" font-weight="bold" fill="#cce5ff">Major</text>
+      <text x="131" y="126" text-anchor="middle" font-size="8" font-weight="bold" fill="#cce5ff">depression</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="q116-b-takeaway" data-component="takeaway" x="90" y="166" text-anchor="middle" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">Names the condition, not</tspan><tspan x="90" dy="12">the treatment or outcome</tspan></text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q455-d-title q455-d-desc" data-purple-book-question="455" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q455-d-title">Lack of Goal Setting</title>
+  <desc id="q455-d-desc">Two rows compare groups. Without a clear goal, the group follows a tangled path towards a question mark. With a clear goal, the group follows a straight arrow to a target.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q455-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Lack of Goal Setting</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">A frequent group weakness</text>
+        <g id="q455-d-no-clear-goal">
+          <rect x="18" y="51" width="140" height="55" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="63" font-size="9" font-weight="bold" fill="#ffe3b0">Goal missing or vague</text>
+          <g transform="translate(41 75) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(32 82) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(50 82) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M62 88 C71 66 82 72 78 88 C74 102 62 98 72 86 C84 70 98 72 94 90 C92 102 106 102 109 90" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="85" r="13" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="136" y="90" font-size="14" font-weight="bold" fill="#ffe3b0">?</text>
+        </g>
+        <g id="q455-d-clear-goal">
+          <rect x="18" y="111" width="140" height="53" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="123" font-size="9" font-weight="bold" fill="#c3f4e2">Clear, shared goal</text>
+          <g transform="translate(41 134) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(32 141) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(50 141) scale(1)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.20" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <path d="M63 145 H115 M109 140 L115 145 L109 150" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="145" r="13" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="136" cy="145" r="7.8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><circle cx="136" cy="145" r="2.86" fill="#c3f4e2"/>
+        </g>
+        <g id="q455-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">With vague goals, a group</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">does not know where to go</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

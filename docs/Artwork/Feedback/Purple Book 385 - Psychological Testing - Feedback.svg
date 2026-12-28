@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q385-c-title q385-c-desc" data-purple-book-question="385" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q385-c-title">Psychological Testing</title>
+  <desc id="q385-c-desc">A tall ruler measures a small potted plant and a clipboard records the scores. The ruler and clipboard describe the plant but do not feed it.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q385-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Psychological Testing</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Measuring is not growing</text>
+        <g id="q385-c-plant-as-client">
+          <path d="M48 132 V87" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M48 124 Q44 115 32 116 Q35 126 48 124 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M48 116 Q52 107 64 108 Q61 118 48 116 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M48 104 Q44 95 32 96 Q35 106 48 104 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M48 89 Q41 81 48 73 Q55 81 48 89 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M35 132 H61 L58 149 H38 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="48" y="161" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q385-c-ruler">
+          <rect x="72" y="59" width="17" height="91" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M72 146 H82 M72 139 H78 M72 132 H82 M72 125 H78 M72 118 H82 M72 111 H78 M72 104 H82 M72 97 H78 M72 90 H82 M72 83 H78 M72 76 H82 M72 69 H78" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M54 73 H69" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          <text x="80.5" y="161" font-size="8.5" fill="#ffe3b0">Ruler</text>
+        </g>
+        <g id="q385-c-test-record">
+          <rect x="104" y="64" width="50" height="86" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="119" y="59" width="20" height="9" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="129" y="82" font-size="9.5" font-weight="bold" fill="#cce5ff">Test</text>
+          <rect x="111" y="91" width="36" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/>
+          <rect x="111" y="91" width="26" height="6" rx="3" fill="#83b7e8"/>
+          <rect x="111" y="104" width="36" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/>
+          <rect x="111" y="104" width="14" height="6" rx="3" fill="#83b7e8"/>
+          <rect x="111" y="117" width="36" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/>
+          <rect x="111" y="117" width="32" height="6" rx="3" fill="#83b7e8"/>
+          <rect x="111" y="130" width="36" height="6" rx="3" fill="#1b3049" stroke="#83b7e8" stroke-width=".8"/>
+          <rect x="111" y="130" width="20" height="6" rx="3" fill="#83b7e8"/>
+          <text x="129" y="161" font-size="8.5" fill="#cce5ff">Scores</text>
+        </g>
+        <g id="q385-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Rogers did not require</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">formal testing skill</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

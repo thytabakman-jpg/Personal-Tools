@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q598-disability-title q598-disability-desc" data-purple-book-question="598" data-answer-index="3" data-concept-id="job-club-for-people-with-disabilities" font-family="system-ui,sans-serif">
+  <title id="q598-disability-title">Job Club for People With Disabilities</title>
+  <desc id="q598-disability-desc">A job club meets around a table under a board of shared job leads. One member uses a wheelchair and one uses a white cane. The members practise interviews together. Job clubs are highly recommended for people with disabilities.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q598-disability-art" transform="translate(0 -6)">
+        <g id="q598-disability-heading">
+          <text x="88.5" y="22" font-size="12" fill="#cce5ff" text-anchor="middle" font-weight="bold">Job Club for People</text>
+          <text x="88.5" y="35" font-size="12" fill="#cce5ff" text-anchor="middle" font-weight="bold">With Disabilities</text>
+          <text x="88.5" y="49" font-size="10" fill="#83b7e8" text-anchor="middle">Recommended, not ruled out</text></g>
+        <g id="q598-disability-job-board">
+          <rect x="33" y="55.5" width="111" height="37" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88.5" y="66" font-size="9" fill="#cce5ff" text-anchor="middle" font-weight="bold">Shared job leads</text>
+          <rect x="41" y="72" width="44" height="14" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="63" y="82" font-size="8.5" fill="#c3f4e2" text-anchor="middle" font-weight="bold">Office</text>
+          <rect x="92" y="72" width="44" height="14" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="114" y="82" font-size="8.5" fill="#c3f4e2" text-anchor="middle" font-weight="bold">Shop</text></g>
+        <g id="q598-disability-table">
+          <ellipse cx="88.5" cy="131" rx="28" ry="7" fill="#5a4622" stroke="#e8b563" stroke-width="1.2"/>
+          <path d="M88.5 138 V149 M79 149 H98" fill="none" stroke="#e8b563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q598-disability-wheelchair-user">
+          <circle cx="38" cy="107" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M37 116 L38 129 H48 L51 140" fill="none" stroke="#78d8b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 120 L50 121" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="39" cy="135" r="10" fill="none" stroke="#cce5ff" stroke-width="1.6"/>
+          <path d="M30 117 V129" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q598-disability-member">
+          <g transform="translate(88.5 103) scale(1.0)">
+          <circle cx="0" cy="0" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M-10 20 V17 Q-10 9 0 9 Q10 9 10 17 V20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g id="q598-disability-cane-user">
+          <circle cx="139" cy="107" r="6" fill="#5a4622" stroke="#e8b563" stroke-width="1.2"/>
+          <path d="M139 116 V130 M139 130 L134 145 M139 130 L144 145" fill="none" stroke="#e8b563" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M139 119 L128 125" fill="none" stroke="#e8b563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M128 125 L117 146" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="135.8" cy="106.5" r="2" fill="#0c1624"/>
+          <circle cx="140.6" cy="106.5" r="2" fill="#0c1624"/></g>
+        <g id="q598-disability-practice">
+          <text x="88.5" y="162" font-size="9" fill="#c3f4e2" text-anchor="middle" font-weight="bold">Practise interviews together</text></g>
+        <g id="q598-disability-takeaway" data-component="takeaway">
+          <text x="88.5" y="186" font-size="10" fill="#cce5ff" text-anchor="middle">Share leads, build real skills:</text>
+          <text x="88.5" y="199" font-size="10" fill="#cce5ff" text-anchor="middle">a behavioural group method</text></g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

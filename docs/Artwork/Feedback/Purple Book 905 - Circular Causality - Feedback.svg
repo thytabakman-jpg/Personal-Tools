@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q905-circular-causality-title q905-circular-causality-desc" data-purple-book-question="905" data-answer-index="0" data-concept-id="circular-causality" font-family="system-ui,sans-serif">
+  <title id="q905-circular-causality-title">Circular Causality</title>
+  <desc id="q905-circular-causality-desc">A parent and a teenager are joined in a loop. The parent nags more, so the teenager pulls away; the teenager pulls away, so the parent nags more. No single person is the cause.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q905-circular-causality-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Circular Causality</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Each person affects the other</text>
+        <g id="q905-circular-causality-parent">
+          <circle cx="38" cy="106" r="20" fill="#294764" fill-opacity="1" stroke="#83b7e8" stroke-width="1.2"/><circle cx="38" cy="101" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M29.2 115.66 Q30.17 107.84 38 107.84 Q45.83 107.84 46.8 115.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><text x="34" y="80" font-size="8.5" fill="#cce5ff">Parent</text>
+        </g>
+        <g id="q905-circular-causality-teenager">
+          <circle cx="138" cy="106" r="20" fill="#4d3a63" fill-opacity="1" stroke="#c49be6" stroke-width="1.2"/><circle cx="138" cy="101" r="4.89" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M129.2 115.66 Q130.17 107.84 138 107.84 Q145.83 107.84 146.8 115.66 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="144" y="80" font-size="8.5" fill="#dfc3f5">Teenager</text>
+        </g>
+        <g id="q905-circular-causality-parent-affects-teenager">
+          <path d="M54 82 Q88 44 119 80 M119 72.5 L119.5 80.5 L112 79" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="87.5" y="79" font-size="8" fill="#cce5ff">nags more</text>
+        </g>
+        <g id="q905-circular-causality-teenager-affects-parent">
+          <path d="M124 131 Q88 167 54 133 M54.5 139.5 L53.5 132 L61 133" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="139" font-size="8.5" fill="#dfc3f5">pulls away</text>
+        </g>
+        <g id="q905-circular-causality-no-single-cause">
+          <text x="88" y="104" font-size="9" fill="#c3f4e2" font-weight="bold">No single</text><text x="88" y="115" font-size="9" fill="#c3f4e2" font-weight="bold">cause</text>
+        </g>
+        <g id="q905-circular-causality-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Look at the family pattern,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not for one person to blame</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

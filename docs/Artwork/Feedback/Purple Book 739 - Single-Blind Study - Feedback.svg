@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q739-single-blind-study-title q739-single-blind-study-desc" data-purple-book-question="739" data-answer-index="1" data-concept-id="single-blind-study" font-family="system-ui,sans-serif">
+  <title id="q739-single-blind-study-title">Single-Blind Study</title>
+  <desc id="q739-single-blind-study-desc">A screen separates a participant from the researcher. The researcher, with an open eye, reads the list of treatment and control groups. The participant, with a crossed-out eye, cannot see it.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q739-single-blind-study-art" text-anchor="middle" font-size="10">
+      <text x="88" y="18" font-size="13" fill="#cce5ff" font-weight="bold">Single-Blind Study</text>
+      <text x="88" y="33" font-size="10" fill="#83b7e8">Only one side is unaware</text>
+      <g id="q739-single-blind-study-screen">
+        <rect x="70" y="47" width="5" height="84" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+      </g>
+      <g id="q739-single-blind-study-participant">
+        <path d="M29 58 Q39 48 49 58 Q39 68 29 58 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+        <circle cx="39" cy="58" r="3" fill="#c49be6"/>
+        <path d="M30 66 L48 50" fill="none" stroke="#dfc3f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(39 83) scale(1.7)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="39" y="119" font-size="8.5" fill="#dfc3f5" font-weight="bold">Participant</text>
+        <text x="39" y="129" font-size="8.5" fill="#dfc3f5">unaware</text>
+      </g>
+      <g id="q739-single-blind-study-researcher">
+        <path d="M90 58 Q100 48 110 58 Q100 68 90 58 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+        <circle cx="100" cy="58" r="3" fill="#78d8b8"/>
+        <g transform="translate(100 83) scale(1.7)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="107" y="119" font-size="8.5" fill="#c3f4e2" font-weight="bold">Researcher</text>
+        <text x="107" y="129" font-size="8.5" fill="#c3f4e2">knows</text>
+      </g>
+      <g id="q739-single-blind-study-open-group-list">
+        <rect x="117" y="61" width="47" height="43" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+        <text x="140.5" y="72" font-size="8" fill="#c3f4e2" font-weight="bold">Groups</text>
+        <path d="M122 76 H159" fill="none" stroke="#78d8b8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="140.5" y="87" font-size="7.5" fill="#c3f4e2">Treatment</text>
+        <text x="140.5" y="99" font-size="7.5" fill="#c3f4e2">Control</text>
+        <path d="M111 58 L116 62" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.5"/>
+      </g>
+      <g id="q739-single-blind-study-remaining-risk">
+        <rect x="20" y="138" width="136" height="17" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+        <text x="88" y="149.5" font-size="8.5" fill="#ffe3b0">Researcher may still give hints</text>
+      </g>
+      <g id="q739-single-blind-study-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Double-blind goes further:</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">the researcher is unaware too</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

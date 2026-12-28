@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 690" role="img" aria-labelledby="agf-title agf-desc" font-family="system-ui,sans-serif">
+<title id="agf-title">Agency Clients and Fees</title>
+<desc id="agf-desc">Top picture: a counsellor at an agency tries to move a client to the counsellor’s own private practice, where a coin shows the gain. The gold arrow from the agency to the practice is blocked. Next to it, a fair referral starts from a client need and gives several choices. Lower picture: three steps for fees. Before counselling, explain fees and any use of a collection agency. If a bill is unpaid, warn the client and offer a chance to pay. Only then use collection, with billing facts and no session content.</desc>
+<rect id="agf-frame" x="6" y="2" width="348" height="686" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="agf-card-title"><text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Agency Clients and Fees</text><text x="180" y="55" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">The client’s interest comes first</text></g>
+<g id="agf-diverting" transform="translate(0 68)"><rect x="16" y="0" width="328" height="176" rx="12" fill="#294764"/>
+<text x="180" y="22" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">Do not move clients for your own gain</text>
+<g transform="translate(56 88) scale(1.05)"><rect x="-22" y="-36" width="44" height="36" rx="3" fill="#83b7e8"/><rect x="-15" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-15" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-3.5" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-3.5" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="8" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="8" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-5" y="-8" width="10" height="8" rx="1" fill="#1b3049"/></g>
+<text x="56" y="105" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Agency</text>
+<g transform="translate(306 88) scale(1.05)"><rect x="-22" y="-36" width="44" height="36" rx="3" fill="#f0c36d"/><rect x="-15" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-15" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-3.5" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-3.5" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="8" y="-28" width="7" height="7" rx="1" fill="#1b3049"/><rect x="8" y="-16" width="7" height="7" rx="1" fill="#1b3049"/><rect x="-5" y="-8" width="10" height="8" rx="1" fill="#1b3049"/></g>
+<g transform="translate(326 50) scale(1)"><circle cx="0" cy="0" r="9" fill="#f0c36d"/><text x="0" y="5" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">$</text></g>
+<text x="272" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Counsellor’s practice</text>
+<g transform="translate(110 72) scale(0.68)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<g transform="translate(254 72) scale(0.68)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<path d="M134 66 H221" fill="none" stroke="#f0c36d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 58.5 L230 66 L220 73.5 Z" fill="#f0c36d"/>
+<circle cx="180" cy="66" r="14" fill="#16283d" stroke="#f0c36d" stroke-width="3"/><path d="M170.5 56.5 L189.5 75.5" fill="none" stroke="#f0c36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="105" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Client</text>
+<rect x="62" y="120" width="236" height="24" rx="8" fill="#16283d"/>
+<text x="180" y="137" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">“See me at my office instead.”</text>
+<text x="180" y="163" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="middle">The counsellor gains. The client loses free choice.</text></g>
+<g id="agf-fair-referral" transform="translate(0 252)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" stroke="#78d8b8" stroke-width="1.6"/>
+<text x="180" y="21" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">A fair referral starts with the client’s need</text>
+<g transform="translate(52 58) scale(0.72)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#78d8b8"/></g>
+<text x="52" y="92" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Client</text>
+<path d="M76 54 H107" fill="none" stroke="#78d8b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 46.5 L116 54 L106 61.5 Z" fill="#78d8b8"/>
+<text x="94" y="42" font-size="12" font-weight="600" fill="#78d8b8" text-anchor="middle">need</text>
+<g transform="translate(138 56) scale(0.58)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<g transform="translate(172 56) scale(0.58)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<g transform="translate(206 56) scale(0.58)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-27 26 V20 Q-27 -2 0 -2 Q27 -2 27 20 V26 Z" fill="#83b7e8"/></g>
+<text x="172" y="90" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">several choices</text>
+<path d="M232 34 V96" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="46" font-size="12" font-weight="700" fill="#ffffff" text-anchor="start">Own practice?</text>
+<text x="242" y="62" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">Only if agency</text>
+<text x="242" y="77" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">policy clearly</text>
+<text x="242" y="92" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="start">allows it.</text></g>
+<g id="agf-fees" transform="translate(0 366)"><text x="180" y="15" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Fees: no surprises</text>
+<path d="M70 50 H290" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="50" r="12" fill="#f0c36d" stroke="#83b7e8" stroke-width="2"/><text x="70" y="55" font-size="13.5" font-weight="700" fill="#1b3049" text-anchor="middle">1</text>
+<circle cx="180" cy="50" r="12" fill="#16283d" stroke="#83b7e8" stroke-width="2"/><text x="180" y="55" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="290" cy="50" r="12" fill="#16283d" stroke="#83b7e8" stroke-width="2"/><text x="290" y="55" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="70" y="31" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">Before we start</text>
+<text x="180" y="31" font-size="12" font-weight="600" fill="#cce5ff" text-anchor="middle">Bill not paid</text>
+<text x="290" y="31" font-size="12" font-weight="600" fill="#cce5ff" text-anchor="middle">Still not paid</text>
+<rect x="16" y="70" width="104" height="146" rx="10" fill="#294764" stroke="#f0c36d" stroke-width="2.2"/>
+<g transform="translate(68 98) scale(1.05)"><rect x="-14" y="-18" width="28" height="36" rx="3" fill="#cce5ff"/><path d="M-8 -9 H8 M-8 -2 H8 M-8 5 H3" fill="none" stroke="#1b3049" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(84 110) scale(0.8)"><circle cx="0" cy="0" r="9" fill="#f0c36d"/><text x="0" y="5" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">$</text></g>
+<text x="68" y="138" font-size="14" font-weight="700" fill="#f0c36d" text-anchor="middle">Tell</text>
+<text x="68" y="156" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">the fees, and</text>
+<text x="68" y="171" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">that you may</text>
+<text x="68" y="186" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">use a collection</text>
+<text x="68" y="201" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">agency</text>
+<rect x="128" y="70" width="104" height="146" rx="10" fill="#294764"/>
+<g transform="translate(180 98) scale(1)"><rect x="-20" y="-13" width="40" height="27" rx="3" fill="#cce5ff"/><path d="M-19 -11 L0 4 L19 -11" fill="none" stroke="#1b3049" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="180" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Warn</text>
+<text x="180" y="156" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Say what comes</text>
+<text x="180" y="171" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">next. Give a</text>
+<text x="180" y="186" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">chance to pay.</text>
+<rect x="240" y="70" width="104" height="146" rx="10" fill="#294764"/>
+<g transform="translate(280 98) scale(0.95)"><rect x="-14" y="-18" width="28" height="36" rx="3" fill="#cce5ff"/><path d="M-8 -9 H8 M-8 -2 H8 M-8 5 H3" fill="none" stroke="#1b3049" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(308 100) scale(0.8)"><rect x="-11" y="-3" width="22" height="17" rx="3" fill="#f0c36d"/><path d="M-7 -3 V-9 Q-7 -16 0 -16 Q7 -16 7 -9 V-3" fill="none" stroke="#f0c36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="292" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Collect</text>
+<text x="292" y="156" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Share billing</text>
+<text x="292" y="171" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">facts only, not</text>
+<text x="292" y="186" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">what was said</text>
+<text x="292" y="201" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">in sessions.</text></g>
+<g id="agf-settings" transform="translate(0 590)"><rect x="16" y="0" width="328" height="42" rx="10" fill="#16283d" stroke="#f0c36d" stroke-width="1.6"/>
+<text x="180" y="17" font-size="13" font-weight="700" fill="#f0c36d" text-anchor="middle">Agency or private practice: the same rule</text>
+<text x="180" y="33" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="middle">Collection is allowed. Hiding it is the problem.</text></g>
+<g id="agf-footer"><text x="180" y="657" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Ask: who gains from this?</text><text x="180" y="675" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Laws on collection and privacy vary by place.</text></g>
+</svg>

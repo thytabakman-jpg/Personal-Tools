@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q165-a-title q165-a-desc" data-purple-book-question="165" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q165-a-title">Client of Colour Error</title>
+  <desc id="q165-a-desc">A client speaks to a counsellor. A green tag above the client says No error. An amber marker shows that the misreading happens where the counsellor interprets the words, not in the client’s identity.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q165-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Client of Colour Error</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Blames the speaker’s identity</text>
+          <g id="q165-a-no-error-in-client">
+            <rect x="21" y="54" width="48" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+            <text x="45" y="65.5" font-size="8.5" fill="#c3f4e2">No error</text>
+          </g>
+          <g id="q165-a-client">
+            <circle cx="45" cy="84" r="8.07" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M30.46 108.22 Q32.08 95.31 45 95.31 Q57.92 95.31 59.53 108.22 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="45" y="120" font-size="8.5" fill="#dfc3f5">Client</text>
+          </g>
+          <g id="q165-a-message">
+            <path d="M65 96 H106 M101.5 92 L106.5 96 L101.5 100" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="85" y="89" font-size="8.5" fill="#cce5ff">Words</text>
+          </g>
+          <g id="q165-a-counsellor">
+            <circle cx="130" cy="84" r="8.07" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M115.47 108.22 Q117.08 95.31 130 95.31 Q142.92 95.31 144.53 108.22 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="130" y="120" font-size="8.5" fill="#cce5ff">Counsellor</text>
+          </g>
+          <g id="q165-a-listener-interprets">
+            <path d="M112 53 H148 Q153 53 153 58 V66 Q153 71 148 71 H134 L130 75 L126 71 H112 Q107 71 107 66 V58 Q107 53 112 53 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="130" y="66" font-size="11" font-weight="bold" fill="#ffe3b0">?</text>
+          </g>
+          <g id="q165-a-where-it-went-wrong">
+            <path d="M130 134 V125 M126.5 128 L130 124.5 L133.5 128" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="35" y="136" width="123" height="26" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+            <text x="96.5" y="147" font-size="8.5" fill="#ffe3b0">Misunderstanding is here:</text>
+            <text x="96.5" y="157.5" font-size="8.5" fill="#ffe3b0">how words were heard</text>
+          </g>
+        <g id="q165-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Identity is not an error:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the listener misread</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

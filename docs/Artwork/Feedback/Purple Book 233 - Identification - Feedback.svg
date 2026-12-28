@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q233-identification-title q233-identification-desc" data-purple-book-question="233" data-answer-index="3" data-concept-id="identification" font-family="system-ui,sans-serif">
+  <title id="q233-identification-title">Identification</title>
+  <desc id="q233-identification-desc">A champion with a star on the shirt stands on a podium beside a trophy flag. A smaller fan wears the same star and says: we won. A dashed line links the two stars.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q233-identification-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Identification</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Linked to someone admired</text>
+        <g id="q233-identification-champion">
+          <g fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle cx="122" cy="74" r="12"/><path d="M100.4 110.0 Q102.6 90.2 122 90.2 Q141.4 90.2 143.6 110.0 Z"/></g><g><circle cx="117.8" cy="71.6" r="1.4" fill="#78d8b8"/><circle cx="126.2" cy="71.6" r="1.4" fill="#78d8b8"/><path d="M116.6 78.2 Q122 84.2 127.4 78.2" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round"/></g>
+          <polygon points="122.0,95.0 123.9,99.5 128.7,99.8 125.0,103.0 126.1,107.7 122.0,105.2 117.9,107.7 119.0,103.0 115.3,99.8 120.1,99.5" fill="#78d8b8"/>
+          <path d="M150 109 V60" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M150 60 H163 L159 66 L163 72 H150 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" />
+          <rect x="84" y="111" width="75" height="30" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="121.5" y="123" font-size="8.5" fill="#c3f4e2">Admired person</text>
+          <text x="121.5" y="134" font-size="8.5" fill="#c3f4e2">or cause</text>
+        </g>
+        <g id="q233-identification-fan">
+          <g fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="42" cy="103" r="10"/><path d="M24.0 133.0 Q25.8 116.5 42 116.5 Q58.2 116.5 60.0 133.0 Z"/></g><g><circle cx="38.5" cy="101.0" r="1.2" fill="#83b7e8"/><circle cx="45.5" cy="101.0" r="1.2" fill="#83b7e8"/><path d="M37.5 106.5 Q42 111.5 46.5 106.5" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round"/></g>
+          <polygon points="42.0,120.0 43.6,123.8 47.7,124.1 44.6,126.8 45.5,130.9 42.0,128.7 38.5,130.9 39.4,126.8 36.3,124.1 40.4,123.8" fill="#78d8b8"/>
+          <text x="42" y="145" font-size="8.5" fill="#cce5ff">Feels inferior</text>
+        </g>
+        <g id="q233-identification-claim">
+          <path d="M22 58 H62 Q66 58 66 62 V74 Q66 78 62 78 H50 L44 86 L42 78 H22 Q18 78 18 74 V62 Q18 58 22 58 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" />
+          <text x="42" y="71" font-size="8.5" fill="#cce5ff">“We won!”</text>
+        </g>
+        <g id="q233-identification-shared-badge">
+          <path d="M50 126 H66 Q76 126 76 116 V110 Q76 102 84 102 H113" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="88" y="160" font-size="8.5" fill="#c3f4e2">Same star: “I am like them”</text>
+        </g>
+        <g id="q233-identification-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">I join with success, and</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">hope to feel worthwhile</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

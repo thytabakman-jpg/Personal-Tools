@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q434-a-title q434-a-desc" data-purple-book-question="434" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q434-a-title">Behavioural Outcome</title>
+  <desc id="q434-a-desc">A week of daily ticks shows that a behaviour goal was met. An arrow leads to the counted result and to the tokens earned. The Product label is highlighted, because the focus is the result and not the interaction in the group.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q434-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Behavioural Outcome</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Product: a result to count</text>
+        <g id="q434-a-behaviour-record">
+          <text x="88" y="62" font-size="8.5" fill="#cce5ff">Behaviour goal met each day</text>
+          <text x="26.0" y="74" font-size="8" fill="#a3b8cd">M</text>
+          <rect x="18.0" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M22.0 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="46.7" y="74" font-size="8" fill="#a3b8cd">T</text>
+          <rect x="38.7" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M42.7 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="67.4" y="74" font-size="8" fill="#a3b8cd">W</text>
+          <rect x="59.4" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M63.4 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="88.1" y="74" font-size="8" fill="#a3b8cd">T</text>
+          <rect x="80.1" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M84.1 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="108.8" y="74" font-size="8" fill="#a3b8cd">F</text>
+          <rect x="100.8" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M104.8 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="129.5" y="74" font-size="8" fill="#a3b8cd">S</text>
+          <rect x="121.5" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M125.5 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="150.2" y="74" font-size="8" fill="#a3b8cd">S</text>
+          <rect x="142.2" y="77" width="16" height="16" rx="3" fill="#24405c" stroke="#DB9046" stroke-width="1.2" />
+          <path d="M146.2 85.5 l3 3.2 l5.2 -7" fill="none" stroke="#DB9046" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-a-counted-result">
+          <path d="M18 96 V98.5 H158.2 V96 M46 98.5 V107 M42 103.5 L46 107.5 L50 103.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="18" y="111" width="56" height="28" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <text x="46" y="123" font-size="8.5" font-weight="bold" fill="#cce5ff">Result:</text>
+          <text x="46" y="134" font-size="8.5" fill="#cce5ff">goal met</text>
+          <path d="M78 125 H98 M94 121 L98.5 125 L94 129" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-a-tokens-earned">
+          <ellipse cx="119" cy="124" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <ellipse cx="119" cy="119" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <ellipse cx="119" cy="114" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <ellipse cx="143" cy="124" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <ellipse cx="143" cy="119" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="131" y="139" font-size="8.5" fill="#ffe3b0">Tokens earned</text>
+        </g>
+        <g id="q434-a-focus-strip">
+          <rect x="17.0" y="148" width="70.0" height="16" rx="8" fill="none" stroke="#5b7590" stroke-width="1"/>
+          <text x="52.0" y="159" font-size="8" fill="#a3b8cd">Process</text>
+          <rect x="90.0" y="148" width="70.0" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <text x="125.0" y="159" font-size="8" font-weight="bold" fill="#cce5ff">Product</text>
+        </g>
+        <g id="q434-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Reports what was achieved,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">not how members interact</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
