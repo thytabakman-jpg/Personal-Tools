@@ -1,0 +1,49 @@
+# Job 6: Release and deployment
+
+[Shared context](CLAUDE%20Extended%20Context.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
+
+**Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 2, 4 and 5.
+
+**Mission:** Publish integrated and qualified changes to their **existing** websites, with a safe **DEPLOY EARLY** option. Never make publication a prerequisite for implementation completion in Jobs 2, 4 or 5.
+
+## Independent completion and handoff
+
+- Jobs 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates.
+- Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
+- Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
+- Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
+- Preserve already-completed Job 2A–2J statuses. New Job 2K/2L, Job 4 and Job 5 retain independent implementation acceptance.
+
+## Subjobs
+
+| Subjob | Deliverable | Status |
+|---|---|---|
+| **6A Intake and ledger** | Receive exact integrated handoffs from Jobs 2/4/5; group compatible changes by destination and dependencies | OPEN |
+| **6B Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
+| **6C Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
+| **6D Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
+| **6E Live verification** | Inspect published revision and behaviour; record results, limits and rollback availability | OPEN |
+| **6F Early deployment** | Publish an independently qualified subset before all upstream jobs are complete | AVAILABLE WHEN AUTHORISED |
+
+## Normal path
+
+1. Jobs 2, 4 and 5 complete and integrate their implementation independently; each sends a precise handoff to Job 6.
+2. Job 6 assembles compatible release candidates for the appropriate existing site. Prefer a consolidated release when practical, but never impose an all-jobs completion lock.
+3. Inspect current live state, reconcile overrides, verify candidate dependencies, build, test, prepare preview and rollback.
+4. Obtain the target site's required exact release approval and publish using its documented route.
+5. Verify the actual live revision and key behaviours, then record per-job publication and live status.
+
+## DEPLOY EARLY: no global completion lock
+
+An owner-authorised early release may contain a **completed, independently testable subset** from any upstream job even while other subjobs or jobs remain unfinished. Require a pinned SHA, correct integration, relevant passing tests, compatible dependencies, source/live reconciliation, a defined destination, rollback plan and applicable publication authorisation. Do not wait for all jobs to finish. Record included and excluded changes. An early release does **not** mark unfinished upstream implementation complete.
+
+## Transferred Feelings Triangle tasks
+
+The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to Job 6 (6B–6E). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
+
+## Boundaries and completion
+
+- Never consume GitHub-hosted runner minutes without explicit task-specific permission. Use approved local/self-hosted checks when available.
+- No new site, invented predecessor commit, bypassed approval, or overwrite of unrelated live edits.
+- **Job 6 RELEASE COMPLETE** applies to a particular release only after publication and independent live verification, with source SHA, release ID, destination, checks and limitations recorded.
+- Blocked deployment does not block upstream implementation-complete status. Documentation assignment alone is not approval to publish.
