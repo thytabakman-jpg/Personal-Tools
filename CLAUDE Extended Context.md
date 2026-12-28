@@ -115,13 +115,13 @@ Use the owning source for a task. These links are navigation, while the source f
 
 ### Repository entry points and live sites
 
-- [README.md](README.md): Source reference for this section; open for the task-specific contract.
+- [README.md](README.md): Repository purpose, current system map and operational guidance.
 - [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/): This is the live Ma Tovu Teleprompter application. The canonical source repository was not verified in this project context.
 
 ### Drawing Library sources
 
 - [docs/AGENTS.md](docs/AGENTS.md): It describes how to find relevant files and choose bounded editing routes. Its instructions apply when work touches the corresponding project.
-- [docs/README.md](docs/README.md): Source reference for this section; open for the task-specific contract.
+- [docs/README.md](docs/README.md): Canonical Drawing Library assets, catalogue conventions and publication workflow.
 - [library app](docs/Library%20App%20v1.js): It governs how the site presents or manages its source assets. Use it for tasks involving app behaviour or the proposed People by Question view.
 - [catalogue](docs/Library%20Catalogue%20v1.js): This catalogue indexes other library drawings. It connects library records with their SVG asset locations and metadata.
 - [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js): This catalogue indexes authored Feedback cards. It connects library records with their SVG asset locations and metadata.
@@ -135,44 +135,44 @@ Use the owning source for a task. These links are navigation, while the source f
 
 ### Study Guide and Purple Book
 
-- [ICC-System repository](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide): It can help locate the correct owner or verify an implementation detail.
-- [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
-- [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
-- [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
-- [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [ICC-System Study Guide project](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide): Source tree for the Study Guide, question bank and production Triangle.
+- [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md): Editing procedure and source contract for the named Study Guide operation.
+- [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md): Editing procedure and source contract for the named Study Guide operation.
+- [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md): Editing procedure and source contract for the named Study Guide operation.
+- [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md): Editing procedure and source contract for the named Study Guide operation.
 - [canonical imported question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json): This is the imported original Purple Book question dataset. It supplies the existing question identities and answer context for the 1,100-question collection.
-- [data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md): Source reference for this section; open for the task-specific contract.
-- [separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md): Ownership and editing rules for the imported Purple Book dataset.
+- [separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md): Editing procedure and source contract for the named Study Guide operation.
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
 - [Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md): The Study Guide profile is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design.
-- [ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md): It is not a transcript or a substitute for current source files. Use it when a task moves into that repository.
-- [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md): Source reference for this section; open for the task-specific contract.
+- [ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md): Repository-specific operating instructions for work in ICC-System.
+- [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md): Study Guide project structure and maintained source entry points.
 - [Study Guide AGENTS.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md): It describes how to find relevant files and choose bounded editing routes. Its instructions apply when work touches the corresponding project.
-- [Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md): Source reference for this section; open for the task-specific contract.
-- [Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md): Source reference for this section; open for the task-specific contract.
-- [Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md): Source reference for this section; open for the task-specific contract.
-- [Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md): Source reference for this section; open for the task-specific contract.
-- [Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md): Source reference for this section; open for the task-specific contract.
+- [Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md): Ownership and organisation of shared Study Guide resources.
+- [Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md): Purple Book source assets and data conventions.
+- [Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md): Deployment layout, release operations and verification references.
+- [Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md): Purple Book application component structure and integration points.
+- [Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md): Shared source conventions and resources used across Study Guide features.
 
 ### Triangle and Study Guide
 
-- [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md): Source reference for this section; open for the task-specific contract.
+- [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md): Triangle runtime structure, source modules and visual behaviour.
 - [approved colour contract, including Teleprompter Triangle Visuals](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
 - [runtime palette and named concept colours](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/palettes.js): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
 - [colour-role test](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_triangle_colour_roles.mjs): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
-- [Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md): Source reference for this section; open for the task-specific contract.
-- [Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md): Source reference for this section; open for the task-specific contract.
+- [Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md): Maintained source documentation for the named subsystem.
+- [Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md): Maintained source documentation for the named subsystem.
 
 ### Shared specifications and navigation
 
 - [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
-- [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md): Source reference for this section; open for the task-specific contract.
-- [Documentation/README.md](Documentation/README.md): Source reference for this section; open for the task-specific contract.
-- [tool specification](Documentation/Tool%20Specifications/): Source reference for this section; open for the task-specific contract.
+- [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md): Standards for maintaining source contracts and tool documentation.
+- [Documentation/README.md](Documentation/README.md): Index of maintained tool and system documentation.
+- [tool specification](Documentation/Tool%20Specifications/): Index of governing tool specifications.
 - [pedagogy specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Pedagogy%20Specification.md): Consult it when a task involves explanation quality, layout, or learning design.
 - [pedagogy implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/pedagogy.py): Consult it when a task involves explanation quality, layout, or learning design.
 - [Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/): This is the public-facing Drawing Library website. Browser-local edits are not equivalent to GitHub source changes.
-- [Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md): Source reference for this section; open for the task-specific contract.
+- [Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md): Visual output requirements and verification criteria.
 - [Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
 
 ## Related repository directory
