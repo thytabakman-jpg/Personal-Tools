@@ -1,10 +1,12 @@
 # My Drawing Library
 
+**Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
+
 **Dependency audit:** [Drawing Library Dependency Audit v1.0](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) documents runtime consumers, legacy URL contracts, script path assumptions, browser storage and the Phase 2 handoff. Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` for the complete current evidence.
 
 ## Organized runtime and supporting files
 
-The active Drawing Library page now loads scripts and styles from `App/` and `Catalogues/`. The original root-level files remain as compatibility copies for existing tools and external consumers. Additional organizational mirrors are in `Mappings/`, `Scripts/`, `Templates/`, and `Workshops/`. **The original root-level scripts remain the executable versions:** their relative paths assume the `docs/` directory and the mirrors in `Scripts/` are not standalone command-line entry points. Do not independently edit both locations. When editing a canonical file, update its organized counterpart in the same change, and run the `Verify Drawing Library runtime layout` workflow. This is a compatibility-first intermediate architecture, not an automatic two-way synchronization system.
+The active Drawing Library page now loads scripts and styles from `App/` and `Catalogues/`. The original root-level files remain canonical editing sources for existing tools and external consumers. Additional organizational mirrors are in `Mappings/`, `Scripts/`, `Templates/`, and `Workshops/`. **The original root-level scripts remain the executable versions:** their relative paths assume the `docs/` directory and the mirrors in `Scripts/` are not standalone command-line entry points. Do not independently edit both locations. When editing a canonical file, regenerate its organized counterpart with `python3 "docs/Sync Library v1.py" --write` and run the `Verify canonical library sources` workflow. This is a compatibility-first intermediate architecture, not an automatic two-way synchronization system.
 
 
 ## Physical artwork organization
