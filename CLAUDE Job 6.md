@@ -1,6 +1,6 @@
 # Job 6: Release and deployment
 
-[Shared context](CLAUDE%20Extended%20Context.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
+[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1](CLAUDE%20Job%201.md) · [Job 2](CLAUDE%20Job%202.md) · [Job 4](CLAUDE%20Job%204.md) · [Job 5](CLAUDE%20Job%205.md)
 
 **Identity:** Single owner for release preparation, publication and live verification of completed work from Jobs 1, 2, 4 and 5, where publication is needed.
 
@@ -8,7 +8,7 @@
 
 ## Independent completion and handoff
 
-- Jobs 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates.
+- Jobs 1, 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates. Existing authorised direct content and card rollout routes remain available.
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
