@@ -26,7 +26,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 - [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
 - **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
 - **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
-- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [Job 6 release](CLAUDE%20Job%206.md).
+- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](CLAUDE%20Release.md).
 
 ## Autonomous execution and exit criteria
 
@@ -39,7 +39,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Do not pause for routine implementation choices, defect confirmation, previews or individual approvals. Escalate only genuine blockers, conflicting design requirements that cannot be resolved from authoritative evidence, or actions outside granted permissions. Do not silently expand scope or claim publication without verification.
 
-Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Do not publish the live site; hand the integrated implementation and evidence to Job 6 for release. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
+Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Do not publish the live site; hand the integrated implementation and evidence to the shared release process for release. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
 
 **Mandatory element-level gate:** The transition matrix must include a complete source-to-destination correspondence for every line, vertex, marker and label, with intentional paths, anchors, pivots, length constraints and reverse mappings. Apply the extended context's mandatory choreography specification to every valid directed edge. Smoothness and correct destination alone do not pass. No line fades or identity-breaking swaps. Verify intermediate renderer frames and include the element-level evidence in the final report.
 
@@ -65,7 +65,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 
 **Existing progress:** Some transition repairs and performance changes are already integrated. Historical sampled recordings cover 108 directed transitions, but do not establish element-level acceptance. See [Job 4 transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [issue #50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Reconcile each task against current source and evidence before repeating work; open means acceptance remains unverified, not that no work has been done. The historical Feelings child-group repair also changes opacity: assess it against the no line-fade and continuous-identity contract before declaring that handoff accepted.
 
-**Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; Job 6 handles publication and live verification.
+**Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; the shared release process handles publication and live verification.
 
 ### Transferred task 1B: Capture Feelings transition defects (Job 4C/4D)
 
@@ -74,7 +74,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Reproduce both directions at multiple angles and record intermediate frames for axes, labels, heartbeat and lines.
 - **Deliverable:** Reproduction matrix and frame evidence.
 - **Done when:** Every owner-reported Feelings fault has reproducible steps or a recorded inability to reproduce.
-- **Dependencies:** source identity from Job 6 task 1A; use the documented source branch to continue independent implementation and tests while live reconciliation is pending.
+- **Dependencies:** source identity from the shared release process task 1A; use the documented source branch to continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 1C: Compare affected views and OBS (Job 4C/4E)
 
@@ -83,7 +83,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Check Thoughts, Behaviours and PAD variants against the specific reported defects; compare website and OBS when accessible.
 - **Deliverable:** Shared-versus-specific defect matrix.
 - **Done when:** Each checked view has an outcome; unavailable OBS access is stated.
-- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
+- **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 1D: Define geometry and object correspondence (Job 4A/4C)
 
@@ -101,7 +101,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Locate the renderer for short leader lines to labels at every Full Triangle depth, including Situation/Self/Other and Body/Felt/Neutral.
 - **Deliverable:** Exact removal scope and code locations.
 - **Done when:** Redundant strokes are distinguished from structural edges, PAD axes and meaningful connecting lines.
-- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
+- **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 2B: Remove redundant strokes (Job 4D)
 
@@ -191,7 +191,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - [ ] **Work:** Capture the Behaviours Regular-to-Full midpoint and locate the stall, wandering, reversal or unintended representation swap.
 - **Deliverable:** Frame-specific cause and reproduction.
 - **Done when:** Midpoint fault is pinned to a concrete frame/state/code path.
-- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
+- **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 5B: Remove unintended intermediate motion (Job 4D)
 
@@ -220,7 +220,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - [ ] **Work:** Identify relevant rendering costs and establish a comparable visual reference. Use proportionate profiling, code analysis, operation counts or lightweight measurements as appropriate; investigate frame pacing, script, drawing, layout or allocations when useful.
 - **Deliverable:** Recorded baseline or cost analysis and visual reference.
 - **Done when:** The relevant cost and test conditions are recorded; stutter is not mislabelled as a geometry defect.
-- **Dependencies:** source identity from Job 6 task 1A; continue independent implementation and tests while live reconciliation is pending.
+- **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
 ### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
 
@@ -277,8 +277,8 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Dependencies:** 7B.
 
 
-## Job 6 deployment separation (2026-12-28)
+## the shared release process deployment separation (2026-12-28)
 
-Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (confirm whether `study-guide-source-recovery` or a subsequently designated `main` is authoritative), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand the release package to [Job 6](CLAUDE%20Job%206.md). Job 4 does **not** require a live deployment, live FPS measurement, or Job 6 completion to close its own documented implementation scope.
+Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (confirm whether `study-guide-source-recovery` or a subsequently designated `main` is authoritative), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand the release package to [shared release process](CLAUDE%20Release.md). Job 4 does **not** require a live deployment, live FPS measurement, or the shared release process completion to close its own documented implementation scope.
 
-Any historical wording about publishing, release issues or live acceptance is a **Job 6 handoff**, not a Job 4 completion gate. Job 6 can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
+Any historical wording about publishing, release issues or live acceptance is a **the shared release process handoff**, not a Job 4 completion gate. the shared release process can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
