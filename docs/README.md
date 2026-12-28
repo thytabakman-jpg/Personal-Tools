@@ -44,6 +44,14 @@ After a repair is committed, refresh the live page after GitHub Pages has finish
 
 Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
 
+## Repeatable edit-to-live workflow
+
+**Single entry point for preparation:** `python3 "docs/Prepare Library v1.py" --write` regenerates the canonical-to-organized artwork and runtime mirrors and runs source checks. Follow with `python3 "docs/Prepare Library v1.py" --check` for a read-only parity check. Optionally install the local pre-commit guard once per clone using `--install-hook`; it does not install remotely. Review the generated diff and stage canonical and mirror files together. The [one-pass contract below](#one-pass-edit--live-verification-contract) governs integration and release; there is no second publishing mechanism.
+
+**After integration:** GitHub Pages publishes `main:/docs` according to its configured Pages source. A successful Pages workflow triggers [live byte-comparison verification](../.github/workflows/verify-library-live.yml) and [isolated desktop/mobile browser regression](../.github/workflows/browser-library.yml). The [canonical source verification workflow](../.github/workflows/verify-library-sources.yml) checks mirror parity on `main` and pull requests. A cancelled or queued Pages run, a failed check, or an unverified visual means `SOURCE COMMITTED; LIVE UNVERIFIED`, not completion. Confirm the actual current Pages deployment and both downstream results before reporting `LIVE VERIFIED`. Tests can complete after later commits; match the tested revision to the requested change and verify current live content.
+
+**Scope:** This workflow does not edit source cards automatically, merge conflicting branches, install hooks on other computers, or prove visual/pedagogical quality from byte comparisons alone. Preserve stable catalogue IDs, versioned asset URLs, browser-saved edits and canonical source paths. Use only authorized free computing for Actions and local tests.
+
 ## One-pass edit → live verification contract
 
 **Owner-facing result:** Once the edit is live and verified, reply with one sentence: “Check [exact item] in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/).” If live verification fails, report the exact blocker instead of telling the owner to inspect an unverified change.
