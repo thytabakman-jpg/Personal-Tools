@@ -16,8 +16,8 @@ The [Job 4 checklist](../CLAUDE%20Job%204.md) owns **29 task checkboxes** (six n
 | 4B Element correspondence | REVIEW REQUIRED | Pending complete mapping and intermediate frames | |
 | 4C Defect reproduction and repair | REVIEW REQUIRED | Pending transferred-task reconciliation | |
 | 4D Full matrix and pedagogy/visual acceptance | REVIEW REQUIRED | Pending complete directed-edge regression | |
-| 4E Performance and visual parity | REVIEW REQUIRED | Pending proportionate before/after evidence | |
-| 4F Source integration and release handoff | REVIEW REQUIRED | Pending exact integrated SHA and release record | |
+| 4F Performance and visual parity | REVIEW REQUIRED | Pending proportionate before/after evidence | |
+| Release handoff | REVIEW REQUIRED | Pending exact integrated SHA and release record | |
 
 **Meaning of zero verified:** No task has been credited in this register yet; it does **not** mean no repairs exist. Use NOT STARTED, IN PROGRESS, REVIEW REQUIRED, BLOCKED or DONE. Do not mark a stage DONE while any mapped task is unverified. Reconcile the checklist and task table before reporting completion.
 
