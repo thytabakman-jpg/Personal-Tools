@@ -36,10 +36,10 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 | People cards | [Job 1](CLAUDE%20Job%201.md): `1A.1 People`; detailed current QA requirements in its linked extended context; historical queues are non-operative. Template: `docs/Drawings/People - Thinker Template v1.svg` |
 | Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1A.2 Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
 | Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1A.3 Theory & Concepts` |
-| SVG references, mapping, transfer, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (2A–2I); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
+| Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (active 2K–2M; retired 2A–2J); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
 | All Answers, Combined People, question/variation compositions | [Job 1](CLAUDE%20Job%201.md): `1B.1–1B.5`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
-| 3D Triangle tabs in the library | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
+| Interactive Triangle catalogue, inspector, dinosaur SVGs and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
 | Site behaviour, tabs, filters | `docs/Library App v1.js`, by function name |
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
