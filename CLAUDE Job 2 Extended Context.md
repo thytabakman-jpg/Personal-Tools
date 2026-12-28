@@ -24,9 +24,11 @@ This section is the **operational index**. The original 2A experimental report b
 ### Status and evidence register
 Use `[CLAUDE Job 2.md](CLAUDE%20Job%202.md)` as the persistent checklist. On completing an acceptance test, record `subjob | test | source commit | target revision | runtime | observed result | evidence path | verified date | remaining limitations` here, then check the corresponding box in Job 2. Never replace a prior passing result with an unqualified claim. Re-run only when the relevant source, renderer, contract or deployment changed, or a regression was observed.
 
-**Baseline evidence, not an integrated completion claim:** 2A local Chromium slot comparison and source-change reload described below; exact historical source commit not recorded here. All other subjob boxes remain open or partial pending their own evidence.
+**Historical baseline:** the initial 2A local Chromium slot comparison and source-change reload had no recorded exact source commit. At that point other subjobs were open or partial. The later dated live check below and the Job 2 checklist record subsequent completion within the tested scope.
 
 ### Study Guide capability and local pilot (tested 2026-12-27)
+
+This is the pre-live-link snapshot; its renderer limitations and branch statuses describe that test, not the later live-link implementation.
 
 Sources: Library `b3e7dbc`; Study Guide `study-guide-source-recovery` at `128f349`. The Study Guide was built in a scratch copy and run with its own test harness: real server code, isolated storage, Chromium. **No live write, no deployment, no change in `ICC-System`.** The live connector was not available in that session, so the live content and revision were not read.
 
@@ -120,11 +122,13 @@ For each example retain: source path and SHA; asset approval; composition path a
 ### Reconciliation information already present in private Study Guide docs (2F/2G/2H)
 **Verified as documented procedures, not verified as a deployed automatic bridge.** `CONTENT_EDITING.md` describes preparing `content_batch.mjs` plans, `NO_CHANGE` and `READY`, up to 120 changed families per validated batch, sequential writes against a shared revision, receipt plus family readback, and `get_content_delta` pagination before source reconciliation. `COMPANION_TAB_EDITING.md` describes exact target readback, revision and component-hash comparison, and a three-way source check: if Git source equals `previous_tabs`, apply confirmed `tabs`; if Git already equals `tabs`, no-op; otherwise halt with conflict. It identifies `Resources/shared/data/companion-tabs.json` as Companion source. The content-editing guide also warns that bundled opener Feedback must fill missing rich answers only, never overwrite newer revisioned edits during startup. `SVG_RESOURCES.md` stages candidate module changes and receipts without publishing them.
 
-**Remaining investigation, explicitly part of Job 2:** confirm current authoritative branch, live connector availability and permissions, exact content-delta reconciliation helper and its coverage, which targets require snapshots, precedence on actual deployment, and whether a single source-change trigger can safely regenerate and propagate affected targets. Do not mark 2F/2G/2H complete from these documents alone.
+**Historical investigation list, written before the later live-link check:** confirm current authoritative branch, live connector availability and permissions, exact content-delta reconciliation helper and its coverage, which targets require snapshots, precedence on actual deployment, and whether a single source-change trigger can safely regenerate and propagate affected targets. The later dated live check and Job 2 checklist supersede this earlier status; verify current behaviour for any new task.
 
 **Proposed recovery contract:** keep pre-write target revision, original payload/hash, source SHA and native receipt; if write outcome is uncertain, read current target before retry; if current content matches desired payload, record no-op/readback; if it matches previous payload, reprepare at current revision; otherwise stop and report conflict. For partial batches, verify each changed family independently, resume only pending IDs against fresh revision, and reconcile Git only from confirmed receipts. Never automatically roll back over newer third-party edits.
 
-### Acceptance matrix by subjob
+### Historical acceptance matrix by subjob
+
+The matrix records the original evidence targets, not the current completion status; consult the Job 2 checklist and dated evidence.
 | Subjob | Evidence required before marking done |
 |---|---|
 | 2A | Local Library slot source change/reload (already evidenced); separate published/Study Guide parity evidence remains open |
@@ -182,14 +186,16 @@ This technical capability supports the All Answers and People layouts in Job 3. 
 
 Resolve rename/deletion dependencies, repeated slots, ID collisions, nested references (currently unsupported), accessibility, colour/fidelity, viewBox and clipping before promising generality. Test local browser source edits separately from published revisions. A downloadable flattened SVG can be a valid transport but is not a live dependency; record it as materialised and regenerate deterministically on approved source changes.
 
-## Outstanding contracts to implement and document (2B, 2D–2F, 2H, 2J)
+## Historical contracts proposed before Job 2 closeout (2B, 2D–2F, 2H, 2J)
+
+The following describes the prior implementation plan and is not an open work list. The live link and dated verification above supersede its earlier assumptions.
 
 - **2B canonical identity and dependencies: DONE, see "Card addresses, renames and replacement" above. The earlier request was:** Define an immutable logical asset ID independent of filename, canonical path and catalogue record; source revision/hash, rename aliases, deletion/tombstone policy, reverse dependency lookup, duplicate references and safe migration checks. Existing path-based references are not proof this contract exists. Confirm all consumers before retirement.
 - **2D–2F live reference versus snapshot:** A Library `data-source` slot resolves at Library page load. Download/Copy SVG materialises an assembled snapshot; a Study Guide upload of that markup has no automatic live link. Investigate destination renderer support for direct references; otherwise specify deterministic re-materialisation, revision-aware transfer, source-to-target ledger, verification and reconciliation after each approved source change. Never describe automatic cross-site synchronization as implemented without a tested bridge.
 - **2H legacy component documentation:** The six standalone All Answers files contain reusable internal `<g>` groups, but copying groups is not a live dependency. Keep the older README instructions clearly marked as standalone/historical, distinguish them from source slots, and retire stale guidance only after confirming the current SVGs and consumers. Do not discard useful art solely because it predates slots.
 - **2J documentation reconciliation:** Once implementation and source inventories are verified, update Job 2, its extended context, `docs/README.md`, `docs/AGENTS.md`, cross-job navigation and the Study Guide Knowledge Web as appropriate. The Study Guide Knowledge Web currently labels its navigation inventory as verified on 2026-12-24 against a particular commit; re-inventory the current authoritative branch, record revision/date and repair stale links or descriptions. Do not silently convert historical test evidence into a current claim. The Study Guide is privately owned: make its documentation edits only through an authorised route in its repository.
 
-## Workflow design under evaluation
+## Historical workflow design under evaluation
 
 1. Select approved source and canonical revision; resolve affected compositions and targets.
 2. Prepare dry-run delta using original answer text rather than shuffle position, target kind, source/destination revisions and existing renderer constraints. Permit one concept to serve several options, and one option to use several concepts. Report unmapped or ambiguous targets instead of guessing.
@@ -199,9 +205,9 @@ Resolve rename/deletion dependencies, repeated slots, ID collisions, nested refe
 
 Pilot representative correct and incorrect options, paired concepts, repeated source slots, a Companion composition, no-change repeat, source revision change, failure/conflict, rename and fallback cases. Check fidelity including the documented colour/font discrepancies, repeated IDs, accessibility and unsupported nesting. Keep user approval distinct from technical validation; do not create duplicate stores or assume a Git commit activates live content. Fast publishing is a user-experience goal, not evidence that an automatic bridge exists.
 
-## Existing transfer requirements (formerly Job 3)
+## Historical transfer requirements (formerly Job 3)
 
-**Goal:** Make the Drawing Library the canonical authoring source for educational SVG artwork used by the Study Guide, with a reliable, traceable transfer process and a clean Study Guide that does not accumulate obsolete outlines, duplicate cards, stale catalogue entries or superseded SVG copies. This is a **future workstream description, not authorisation to execute it**. Do not inspect links, transfer assets, delete files, deploy or run workflows merely because this guide was opened.
+**Goal:** Make the Drawing Library the canonical authoring source for educational SVG artwork used by the Study Guide, with a reliable, traceable transfer process and a clean Study Guide that does not accumulate obsolete outlines, duplicate cards, stale catalogue entries or superseded SVG copies. This is the historical workstream description, not a current open assignment or authorisation to execute it. Do not inspect links, transfer assets, delete files, deploy or run workflows merely because this guide was opened.
 
 **2B–2C. Identify and map approved assets.** Select the latest approved, quality-checked canonical SVG from the Drawing Library; exclude unfinished blank placeholders, obsolete revisions and unapproved artwork. Map its stable identity to the original Purple Book question, **exact original answer text** (not shuffled A/B/C/D display position), underlying concept(s), destination and source revision. Paired or combined-answer concepts can legitimately reuse the same accurate individual cards while the question-level composition conveys ordering, relationship and option correctness. Identify whether the target is an original-answer Feedback tile, an All Answers/Companion tab, or a separately owned static SVG resource; these have different editing routes.
 
@@ -230,11 +236,13 @@ Pilot representative correct and incorrect options, paired concepts, repeated so
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) points to the actual owning paths. Verify exact branch, revision-aware endpoints, batch limits and reconciliation contract before implementation. Previous inspection noted validated batches of up to 120 changed question families; confirm against current native tools before use.
 - The Study Guide is private. Never transfer its private dataset, payloads, credentials or private source into this public repository.
 
-## Status and unresolved decisions
+## Historical status and unresolved decisions
 
 Library-side reuse is tested; three Combined People examples use slots per prior inspection, while six existing All Answers examples were standalone at that baseline. Recheck current source because design work is ongoing. Study Guide compatibility, stable ID strategy, mapping persistence, sync trigger, snapshot versus direct reference, conflict/recovery policy and live publishing UX remain to be verified. Existing capabilities are building blocks, not proof of an integrated system.
 
-## Implementation handoff: boundaries, contracts and acceptance tests
+## Historical implementation handoff: boundaries, contracts and acceptance tests
+
+This handoff predates the live-link and completion evidence above; use it as background, not as a statement of current implementation status.
 
 **Architecture boundary:** Job 1 owns the original card; Job 3 owns the arrangement of cards; Job 2 owns IDs, source-slot resolution, target mapping, transfer, revision checks and reconciliation. Source-slot SVG composition in `docs/Library App v1.js` is a library runtime feature, **not** native SVG nesting, and not automatic cross-repository synchronization. An exported/flattened SVG is a snapshot. Keep these three states separate in the UI, ledger and tests.
 
