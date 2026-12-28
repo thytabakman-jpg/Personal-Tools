@@ -6,6 +6,8 @@
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
 
+**Dedicated navigation index:** [Drawing Library Knowledge Web v1](Drawing%20Library%20Knowledge%20Web%20v1.md) maps task owners, canonical sources, typed relationships, consumers, verification evidence and wrong-entry recovery cases. This index does not replace any job plan.
+
 ## Knowledge Web navigation model
 
 Use the existing [Personal Tools Knowledge Web](../Documentation/Knowledge%20Web.md) as the architectural pattern, not as a replacement for the Drawing Library's task-specific authorities. Its route is **question → authoritative file → relevant relationship → verification evidence**. Distinguish runtime, specification, verification, governance, navigation, semantic and provenance links. A linked file is not automatically an editing source or proof of completion.
