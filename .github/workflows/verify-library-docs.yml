@@ -1,0 +1,21 @@
+name: Verify Drawing Library documentation
+on:
+  pull_request:
+    paths:
+      - 'CLAUDE*.md'
+      - 'docs/AGENTS.md'
+      - 'docs/Organized Folders v1.md'
+      - 'Documentation/Drawing Library Dependency Audit v1.0.md'
+      - 'Maintenance/Check Drawing Library Docs v1.py'
+      - '.github/workflows/verify-library-docs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shared paths and instruction links
+        run: python3 "Maintenance/Check Drawing Library Docs v1.py"
