@@ -18,6 +18,27 @@ This repository contains two related areas: the **My Drawing Library** website a
 | [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
 | [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
 
+## Root directory map
+
+The folders below are the current top-level layout. This map describes **existing locations**, not proposed moves.
+
+| Directory | Role | First stop |
+|---|---|---|
+| [`.claude/`](.claude/) | Claude-specific agent support and configuration. | [`CLAUDE.md`](CLAUDE.md) |
+| [`.github/`](.github/) | GitHub configuration, automation and workflow definitions. | [`.github/workflows/`](.github/workflows/) |
+| [`Benchmarks/`](Benchmarks/) | Performance and comparison fixtures. | [`Benchmarks/`](Benchmarks/) |
+| [`Core/`](Core/) | Personal Tools Python implementation. | [`README.md`](README.md) |
+| [`Documentation/`](Documentation/) | Personal Tools specifications and supporting documentation. | [`Documentation/README.md`](Documentation/README.md) |
+| [`ICC/`](ICC/) | ICC execution entry point and its contract. | [`ICC/`](ICC/) |
+| [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
+| [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
+| [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |
+| [`docs/`](docs/) | Published Drawing Library, canonical SVGs, application, catalogues and compatibility mirrors. | [`docs/README.md`](docs/README.md) |
+
+**Root-level file groups:** `README.md` and `CLAUDE.md` are orientation entry points; `CLAUDE Release.md` and the numbered `CLAUDE Job *.md` files are active task/release instructions; `CLAUDE * Extended Context.md` files are supporting context; `README GitHub Integration.md` is an integration contract; the batch Python files and `Public Batch v1.json` are execution-related; `Study Guide Card Colour System v1.1.md` is a design proposal. Their presence at the root is not, by itself, evidence of duplication.
+
+**Safe-cleanup gate:** Before relocating a root file, verify its exact-path consumers in workflows, scripts, documentation, external links and published pages. Update and validate consumers before deleting the old path. A navigation-only cleanup is preferable to an unverified move.
+
 **Root file placement:** The root-level batch scripts (`Batch Execution v1.py`, `Batch Execution v1.1.py`, `Private Batch v1.py`) and `Public Batch v1.json` are operational entry points or supporting inputs. Do not relocate them merely for visual tidiness: inspect their callers, workflow paths and documentation references first. The root-level [Study Guide Card Colour System v1.1](Study%20Guide%20Card%20Colour%20System%20v1.1.md) is a working design proposal, not an approved global recolouring rule. The `CLAUDE Job * Extended Context.md` files are companions to the numbered job plans, not separate jobs.
 
 **Change rule:** Preserve existing links and working commands. Before moving a file, search its references, update consumers, verify the new path and published behavior, then remove the old path only when safe.
