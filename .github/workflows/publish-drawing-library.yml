@@ -1,0 +1,65 @@
+name: Publish Drawing Library (controlled)
+# This workflow is intentionally manual. Rapid main commits do not trigger deployments.
+# Before first use: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Use the owner's verified self-hosted runner. Never change runs-on to ubuntu-latest.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: drawing-library-controlled-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: self-hosted
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Record release revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/index.html
+          git rev-parse HEAD | tee release-sha.txt
+          echo "Publishing $(cat release-sha.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload static site without Jekyll
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify live Question 2 files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, time, urllib.request, hashlib
+          base='https://thytabakman-jpg.github.io/Personal-Tools/'
+          paths=['index.html','Catalogues/Library Catalogue v1.js','Drawings/combined-people-q2-v3.svg']
+          for attempt in range(20):
+              errors=[]
+              for path in paths:
+                  try:
+                      with urllib.request.urlopen(base+path+'?release_check='+str(attempt),timeout=20) as resp:
+                          live=resp.read()
+                      local=(pathlib.Path('docs')/path).read_bytes()
+                      if hashlib.sha256(live).digest()!=hashlib.sha256(local).digest():
+                          errors.append(path+': bytes differ')
+                  except Exception as exc:
+                      errors.append(path+': '+str(exc))
+              if not errors:
+                  print('LIVE VERIFIED: index, catalogue, Question 2 SVG')
+                  break
+              if attempt==19:
+                  raise SystemExit('LIVE UNVERIFIED: '+repr(errors))
+              time.sleep(15)
+          PY
