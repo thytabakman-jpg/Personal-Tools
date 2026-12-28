@@ -2,6 +2,28 @@
 
 This is the **output register**, not a second task checklist. [Job 1](../CLAUDE%20Job%201.md) owns all 19 completion checkboxes and their status. Existing catalogues, mappings and source SVGs remain canonical; these tables capture question coverage, findings, changed files and verification. Do not invent completion evidence, mark blank rows as reviewed or duplicate source inventories unnecessarily. Populate rows or link to revision-pinned generated reports where volumes are large. All entries begin unverified.
 
+## Completion register
+
+**Job 1 status:** NOT STARTED  
+**Verified task completion:** 0/19  
+**Evidence revision:** Not recorded  
+**Last verification:** Not performed
+
+| Stage | Status | Completed tasks | Evidence / source revision |
+|---|---|---:|---|
+| 1A Theory & Concepts | NOT STARTED | 0/7 | Pending |
+| 1B People | NOT STARTED | 0/5 | Pending |
+| 1C Feedback | NOT STARTED | 0/5 | Pending |
+| 1D Cross-family Pedagogy | NOT STARTED | 0/1 | Pending |
+| 1E Integration alignment | NOT STARTED | 0/1 | Pending |
+
+**Status vocabulary:** NOT STARTED, IN PROGRESS, BLOCKED, REVIEW REQUIRED, DONE. Update these rows whenever evidence verifies a task or changes its disposition. A task is complete only when its [Job 1 checklist](../CLAUDE%20Job%201.md#completion-and-handoff) box is checked and its required output and verification are linked below.
+
+**Open task IDs:** 1A.1–1A.7, 1B.1–1B.5, 1C.1–1C.5, 1D, 1E.  
+**Blockers and owner decisions:** None verified yet; record actual blockers here rather than assuming none exist.  
+**Job 3 handoff:** None recorded.  
+**Publication status:** Not assessed; independent of Job 1 task completion.
+
 ## 1A.1 Question-to-concept coverage
 
 Question ID | Stem/choice/explanation concepts | Source link | Reviewed | Evidence
