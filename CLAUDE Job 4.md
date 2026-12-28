@@ -3,11 +3,69 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
+## Start here
+
+**Outcome:** The Triangle's valid controls navigate to the intended concept with continuous, meaningful 3D choreography. Every semantic line, vertex, marker and label has a documented identity through forward, reverse and interrupted transitions. Existing holographic transparency, Canvas geometry and per-object glow remain intact. Performance repairs reduce verified avoidable work without changing what the learner sees.
+
+| Stage | Work | Task IDs | Acceptance |
+| --- | --- | --- | --- |
+| [4A](#4a-runtime-graph-and-navigation) | Runtime graph and controls | 4A.1–4A.2 | Complete valid directed-edge inventory and real-input checks |
+| [4B](#4b-element-correspondence-and-visual-contract) | Element correspondence | 4B.1–4B.2 plus transferred 1D | Element-level geometry and semantic continuity |
+| [4C](#transferred-triangle-transition-plan-tasks-2026-12-28) | Reproduce and repair defects | Transferred 1B–5C | Reproduced, repaired and visually rechecked defects |
+| [4D](#4d-full-matrix-acceptance) | Full matrix and regression | 4D.1–4D.2 plus transferred 7A–7C | Every valid edge and reverse qualified |
+| [4E](#transferred-triangle-transition-plan-tasks-2026-12-28) | Performance and parity | Transferred 6A–6D | Practical improvement evidence and visual parity |
+| [4F](#completion-and-handoff) | Source integration and release handoff | Evidence register | Exact revision, limitations and release handoff |
+
+**Authoritative checklist:** This file contains **29 task checkboxes**: **23 transferred executable tasks** retaining their original IDs, plus **six new coverage/acceptance tasks (4A.1–4A.2, 4B.1–4B.2, 4D.1–4D.2)**. Do not treat the six stage labels as additional checkboxes or replace the transferred tasks with vague summaries. Reconcile existing implementations before coding. Keep completed checkboxes and record corresponding source/test revisions in [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md); it is the evidence register, not a second checklist.
+
+**Workflow:** For each task: **Do** the described work → **Deliver** the named artefact and source change → confirm **Complete when** with real source/renderer evidence → record the source SHA, expected/observed results, frames, tests and exceptions in Job 4 Evidence → tick the task checkbox → commit the evidence and source revision. A prior repair, passing endpoint state, existing test name or release issue is not proof of current full coverage. Work through independent tasks while resolving blockers.
+
+**Primary links:** [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md) · [Extended Context](CLAUDE%20Job%204%20Extended%20Context.md) · [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) · [Navigation runtime](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js) · [Existing transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) · [Shared release](CLAUDE%20Release.md).
+
+## 4A. Runtime graph and navigation
+
+- [ ] **4A.1 Enumerate all valid transitions**
+  - **Do:** Inspect the authoritative runtime graph, navigation, depth levels, direct selection and intentional invalid edges. Enumerate every valid directed edge, reverse, ring boundary and state identity. Compare with existing 108 sampled transitions without assuming they cover the graph.
+  - **Deliver:** Revision-pinned graph/edge inventory and expected-state matrix in [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md).
+  - **Complete when:** The actual runtime graph is reconciled to an exhaustive valid-edge inventory; every edge and intentional restriction has an expected result.
+- [ ] **4A.2 Verify real controls and state**
+  - **Do:** Test Up/deeper, Down/back, Left/Right ring rotation, infinite wraparound, Ctrl+Alt+W/A/S/D, direct selection, held/repeated/rapid input, interruption and invalid edges in the actual renderer. Include Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual rings.
+  - **Deliver:** Input/state matrix with expected/observed transitions, reproducible defects and actual environment/revision.
+  - **Complete when:** All applicable input contracts are verified, including reverse/wraparound and no stuck or stale state; unresolved failures remain open.
+
+## 4B. Element correspondence and visual contract
+
+- [ ] **4B.1 Derive complete element-level mapping**
+  - **Do:** For each valid directed edge, map every semantic line, vertex, marker and label from source to destination with stable identity, anchors, pivots, path, length constraints, colour/label handoff and reverse correspondence. Account for every destination element and explicit entrances/exits.
+  - **Deliver:** Directed-edge × element correspondence register linked from [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md).
+  - **Complete when:** No valid edge or semantic element is unaccounted for; mappings preserve intentional choreography rather than arbitrary array pairing or line fades.
+- [ ] **4B.2 Verify visual meaning and intermediate geometry**
+  - **Do:** Capture representative start, intermediate and end frames for every distinct transition type and inspect full edge coverage for line identity, endpoint attachment, midpoint pivots, orientation, labels, PAD intersections, colour semantics, camera staging, transparency and per-object glow. Include terminal dives, Ought, Discrepancy and Full Triangle.
+  - **Deliver:** Revision-bound visual/choreography matrix and defect list with actual renderer frames.
+  - **Complete when:** Every directed edge is accounted for with element-level verification, and each distinct choreography has intermediate/reverse evidence; defects are routed to repairs, not declared passing.
+
+## 4D. Full matrix acceptance
+
+- [ ] **4D.1 Execute complete transition regression**
+  - **Do:** After repairs, run the complete valid directed-edge matrix, reverse and wraparound cycles, rapid/repeated/interrupt tests, and relevant automated checks against the exact integrated source revision. Record actual pass/fail/untested counts.
+  - **Deliver:** Revision-pinned full transition matrix, test commands/results, and renderer screenshots or frame evidence.
+  - **Complete when:** Every applicable valid edge and semantic-element contract passes, or the task remains open with precise unresolved failures and coverage.
+- [ ] **4D.2 Confirm pedagogical and visual parity**
+  - **Do:** Independently inspect whether the learner can track which concept/axis/relationship is transforming across depth, rotation and reverse; check correct labels, continuity, semantic colours and cognitive load. Compare before/after representative frames and recheck affected edges after performance changes.
+  - **Deliver:** Pedagogy/visual review with source revisions, actual observations, repaired issues, before/after evidence and native-tool limitations.
+  - **Complete when:** The final rendered transitions preserve instructional meaning and visual identity, with actionable findings repaired and rechecked. A native Pedagogy result alone cannot establish browser parity.
+
+## Completion and handoff
+
+**Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all six stages have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
+
+**Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the shared release process owns ChatGPT Sites deployment and live verification. The optional release issue is a handoff artefact, not proof of live publication. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
+
 ## Execution, documentation and handoff
 
 **Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
-Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 5 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain verified Job 4 task checkboxes as checked and keep their evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 5 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md)
 
