@@ -50,7 +50,7 @@ Claude's primary work is to **develop, improve and maintain My Drawing Library a
 
 ## Active workstreams
 
-**Use these plans to turn the overall assignment into concrete work.** **[Job 1](CLAUDE%20Job%201.md):** Produce and verify individual Theory & Concepts, People and Feedback cards, followed by cross-family Pedagogy and source/Study Guide alignment. **[Job 2](CLAUDE%20Job%202.md):** Build and verify Combined People and All Answers compositions using the [20-task checklist](CLAUDE%20Job%202.md#assignment-and-checklist) and [evidence register](docs/Job%202%20Evidence%20v1.md). **[Job 3](CLAUDE%20Job%203.md):** Integrate approved cards and compositions into the Study Guide, including mapping and refresh behaviour. **[Job 4](CLAUDE%20Job%204.md):** Repair and optimise Triangle transitions and interactions. **[Job 5](CLAUDE%20Job%205.md):** Organise and preview interactive visual objects in the Drawing Library. **[Job 6](CLAUDE%20Job%206.md):** Build the editable dinosaur anatomy visual library. Follow [shared release](CLAUDE%20Release.md) for publication. See [3-task acceptance checklist](CLAUDE%20Job%203.md#active-checklist) and [evidence register](docs/Job%203%20Evidence%20v1.md).
+**Use these plans to turn the overall assignment into concrete work.** **[Job 1](CLAUDE%20Job%201.md):** Produce and verify individual Theory & Concepts, People and Feedback cards, followed by cross-family Pedagogy and source/Study Guide alignment. **[Job 2](CLAUDE%20Job%202.md):** Build and verify Combined People and All Answers compositions using the [20-task checklist](CLAUDE%20Job%202.md#assignment-and-checklist) and [evidence register](docs/Job%202%20Evidence%20v1.md). **[Job 3](CLAUDE%20Job%203.md):** Integrate approved cards and compositions into the Study Guide, including mapping and refresh behaviour. **[Job 4](CLAUDE%20Job%204.md):** Repair and optimise Triangle transitions and interactions. **[Job 5](CLAUDE%20Job%205.md):** Organise and preview interactive visual objects in the Drawing Library. **[Job 6](CLAUDE%20Job%206.md):** Build the editable dinosaur anatomy visual library. Follow [shared release](CLAUDE%20Release.md) for publication. Job 3 uses its [3-task acceptance checklist](CLAUDE%20Job%203.md#active-checklist) and [evidence register](docs/Job%203%20Evidence%20v1.md).
 
 ## Where to look
 
@@ -66,7 +66,8 @@ Claude's primary work is to **develop, improve and maintain My Drawing Library a
 | Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 3](CLAUDE%20Job%203.md) (active 3A–3C), with Job 5 for interactive library runtime; [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
 | All Answers, Combined People, question/variation compositions | [Job 2](CLAUDE%20Job%202.md): [Job 2 checklist](CLAUDE%20Job%202.md#assignment-and-checklist) and [evidence](docs/Job%202%20Evidence%20v1.md); [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
-| Interactive Triangle catalogue, inspector, dinosaur SVGs and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
+| Interactive Triangle catalogue, inspector and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
+| Editable dinosaur skeletons, skulls and catalogue | [Job 6](CLAUDE%20Job%206.md); [Job 6 extended context](CLAUDE%20Job%206%20Extended%20Context.md); [Job 6 evidence](docs/Job%206%20Evidence%20v1.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
 | Site behaviour, tabs, filters | [Library App v1.js](docs/Library%20App%20v1.js) (canonical editing source), by function name; runtime mirror [App/Library App v1.js](docs/App/Library%20App%20v1.js) |
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
@@ -98,7 +99,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 - **The filename selects the tab.** The app looks for words such as `feedback`, `all-answers`, `etymology`, `knowledge` and `people` in the filename. A rename can move a card to a different tab.
 - **Blank-card status.** `Purple Book N - Option A` to `Option D` files are empty frames, hidden from the site on purpose. An authored card has a concept name in its filename. A People card can also be only a template.
 - **Permanent source:** Commit accepted edits to [docs/](docs/); browser-local changes are previews.
-- **New SVG registration:** Add a matching [catalogue record](docs/Catalogues/) for site visibility.
+- **New SVG registration:** Edit the matching **canonical root-level catalogue** under `docs/` ([Library Catalogue](docs/Library%20Catalogue%20v1.js), [People Catalogue](docs/People%20Catalogue%20v1.js) or [Feedback Catalogue](docs/Feedback%20Catalogue%20v1.js)); then synchronise and verify the generated [catalogue mirrors](docs/Catalogues/) for site visibility.
 
 ## Feedback card rules in short
 
