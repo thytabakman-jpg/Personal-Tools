@@ -18,6 +18,16 @@ This repository contains two related areas: the **My Drawing Library** website a
 | [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
 | [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
 
+## Task-oriented documentation shelves
+
+- [Claude jobs](Documentation/Claude%20Jobs/README.md): six active job plans and their evidence.
+- [Claude technical context](Documentation/Claude%20Extended%20Context/README.md): shared and job-specific references.
+- [Integration and release](Documentation/Integration/README.md): publishing and integration contracts.
+- [Execution files](Documentation/Execution/README.md): root scripts and their path dependencies.
+- [Design proposals](Documentation/Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md): proposed card colour treatment, not an approved blanket rule.
+
+These shelves provide one navigable location per responsibility while preserving executable and linked canonical paths. They are indexes, not duplicate source files.
+
 ## Root directory map
 
 The folders below are the current top-level layout. This map describes **existing locations**, not proposed moves.
