@@ -31,7 +31,7 @@ Use GitHub Actions for assigned work with the verified self-hosted runner on the
 
 [Job 1](CLAUDE%20Job%201.md#completion-and-handoff) owns **individual card production and verified implementation status**; its [evidence register](docs/Job%201%20Evidence%20v1.md#completion-register) owns its task/stage statuses. The release process does not change or infer those checkboxes. For a Job 1 release candidate, accept only the exact integrated source SHA, changed canonical SVG paths, catalogue/question-map changes, synchronized mirror status, check results, render evidence, known exclusions, destination and rollback plan. A subset may be independently qualified for early release without declaring Job 1 DONE.
 
-For Drawing Library GitHub Pages, source integration, Pages publication and live asset freshness are **distinct**. Inspect the published catalogue script version, SVG URL version, served SVG bytes and actual normal library view before recording LIVE VERIFIED. A successful source commit is not evidence that the page has updated. Do not trigger GitHub-hosted Actions without task-specific permission; use authorized local/self-hosted qualification and report publication blockers accurately.
+For Drawing Library GitHub Pages, source integration, Pages publication and live asset freshness are **distinct**. Inspect the published catalogue script version, SVG URL version, served SVG bytes and actual normal library view before recording LIVE VERIFIED. A successful source commit is not evidence that the page has updated. Use the verified self-hosted Actions runner for qualification and report any publication blockers accurately.
 
 ## Subjobs
 
@@ -49,7 +49,7 @@ For Drawing Library GitHub Pages, source integration, Pages publication and live
 1. Each upstream job or independently qualified subset completes and integrates its implementation, then sends a precise handoff to the shared release process; no other job must finish first.
 2. the shared release process assembles compatible release candidates for the appropriate existing site. Prefer a consolidated release when practical, but never impose an all-jobs completion lock.
 3. Inspect current live state, reconcile overrides, verify candidate dependencies, build, test, prepare preview and rollback.
-4. Obtain the target site's required exact release approval and publish using its documented route.
+4. For Drawing Library GitHub Pages, publish through the authorised `main` integration and verified Pages route without a separate routine approval request; for Study Guide ChatGPT Sites, obtain any exact native-site publication approval required by that platform.
 5. Verify the actual live revision and key behaviours, then record per-job publication and live status.
 
 ## DEPLOY EARLY: no global completion lock
@@ -98,6 +98,8 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 
 
 ## Drawing Library asset replacement and cache regression (2026-12-28)
+
+**Execution owner:** [Drawing Library README: required sequence](docs/README.md#live-page-and-github-pages-publication) and [one-command preparation](docs/README.md#phase-5-one-command-edit-preparation-and-regression-gates) are the canonical, detailed instructions. The checklist below preserves the known cache regression without creating a competing release route.
 
 The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
 
