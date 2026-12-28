@@ -4,7 +4,7 @@ The current job assignment and numbering in this document take precedence over h
 
 [Detailed composition procedures and owner decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Individual cards](CLAUDE%20Job%201.md) · [Study Guide integration](CLAUDE%20Job%203.md) · [Release process](CLAUDE%20Release.md)
 
-## 1B. Educational Compositions
+## 2A. Educational Compositions
 
 **Owner-led design sequence:** Start with Combined People for each of the first six questions. Compare the existing options, refine them with the owner and reach one preferred composition per question. Record what the owner likes, dislikes and wants changed before extending the approach to the first 120 and eventually the full 1,100-question bank. Repeat the same owner-led design and documentation process for All Answers. Preserve useful question-specific differences and do not treat candidates or technical completion as owner approval. See [design decision context](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence).
 
@@ -12,11 +12,11 @@ The current job assignment and numbering in this document take precedence over h
 
 | Subjob | Work | Completion evidence |
 |---|---|---|
-| **1B.1 All Answers** | Inventory and coverage; develop, compare and refine question- and variation-relevant conceptual compositions using existing Feedback and Theory & Concepts assets; evaluate labels, teaching objectives, layout, rendering and pedagogy. | Documented educational design, accurate source selection and answer associations, reviewed examples, verified repairs and coverage for the assigned scope. |
-| **1B.2 Combined People** | Inventory and coverage; develop, compare and refine People-by-question compositions with accurate chronology, influence/contrast/relationships, context, labels and reusable canonical People cards. | Evidence-based relationships, legible reviewed compositions, intact source cards, rendered checks and recorded decisions. |
-| **1B.3 Composition Standards** | Establish and validate what good looks like for each composition family, including intentional variants, reusable visual grammars, space, hierarchy, labels, readability, source reuse and pedagogical goals. | Explicit design criteria supported by representative rendered comparisons and owner review; standards refined from evidence rather than assumed from legacy examples. |
-| **1B.4 Evaluation** | Apply Pedagogy tools plus factual and visual assessment to compositions and cross-composition patterns: distinctions, cognitive load, chronology, meaningful relationships, learning-object alignment and actual improvement. | Revision-pinned findings, comparisons, prioritised fixes and re-evaluation; do not claim measured learning without learner evidence. |
-| **1B.5 GitHub Alignment** | Reconcile composition identities, manifests/source slots, labels, question and variation mappings, referenced canonical assets and intended destinations across both repositories. | Verified revisions and mappings, exact mismatches and resolutions; separate source correctness from live deployment. |
+| **2A.1 All Answers** | Inventory and coverage; develop, compare and refine question- and variation-relevant conceptual compositions using existing Feedback and Theory & Concepts assets; evaluate labels, teaching objectives, layout, rendering and pedagogy. | Documented educational design, accurate source selection and answer associations, reviewed examples, verified repairs and coverage for the assigned scope. |
+| **2A.2 Combined People** | Inventory and coverage; develop, compare and refine People-by-question compositions with accurate chronology, influence/contrast/relationships, context, labels and reusable canonical People cards. | Evidence-based relationships, legible reviewed compositions, intact source cards, rendered checks and recorded decisions. |
+| **2A.3 Composition Standards** | Establish and validate what good looks like for each composition family, including intentional variants, reusable visual grammars, space, hierarchy, labels, readability, source reuse and pedagogical goals. | Explicit design criteria supported by representative rendered comparisons and owner review; standards refined from evidence rather than assumed from legacy examples. |
+| **2A.4 Evaluation** | Apply Pedagogy tools plus factual and visual assessment to compositions and cross-composition patterns: distinctions, cognitive load, chronology, meaningful relationships, learning-object alignment and actual improvement. | Revision-pinned findings, comparisons, prioritised fixes and re-evaluation; do not claim measured learning without learner evidence. |
+| **2A.5 GitHub Alignment** | Reconcile composition identities, manifests/source slots, labels, question and variation mappings, referenced canonical assets and intended destinations across both repositories. | Verified revisions and mappings, exact mismatches and resolutions; separate source correctness from live deployment. |
 
 
 ## Latest owner direction
