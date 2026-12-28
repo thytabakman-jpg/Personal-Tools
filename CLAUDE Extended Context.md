@@ -1,5 +1,7 @@
 # Claude extended context
 
+**GitHub Actions:** Use GitHub Actions automatically for assigned work, with workflows routed to the verified self-hosted runner on the owner's computer in the public repository. Inspect `runs-on`, workflow triggers, runner online status and side effects; keep jobs on the self-hosted route, never silently fall back to GitHub-hosted compute, private-repository billing or larger paid runners. GitHub-hosted runner minutes remain subject to explicit task-specific permission. Complete authorised merges into `main` and verify the live result without routine reconfirmation.
+
 Technical reference for My Drawing Library, the Study Guide, their educational visuals and related systems. [CLAUDE.md](CLAUDE.md) defines the primary assignment and current execution rules.
 
 **Navigate by section.** List the headings and read the section relevant to the assigned task:
@@ -26,7 +28,7 @@ To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_E
 3. Keep changes scoped; preserve visual templates, SVG editability, catalogue references, and established conventions unless the task requires changes.
 4. Verify with relevant local checks and inspect resulting diffs. Distinguish verified results from open questions.
 5. Do not deploy or publish merely because code was changed. Check the actual source and release path first.
-6. Never consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Inspect workflow triggers before committing, pushing, or opening PRs; prefer local checks or an explicitly authorized verified self-hosted route.
+6. Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute. Inspect workflow triggers before committing, pushing, or opening PRs; run checks through the verified self-hosted Actions runner.
 
 ## Continuity and privacy
 Use tracked decisions and project documentation for previous work. When a required decision is absent, request a handoff. Keep private [ICC-System](https://github.com/thytabakman-jpg/ICC-System) material within its authorised repository and publication boundaries.
@@ -237,7 +239,7 @@ This public repository maintains a local-first browser extension for exporting a
 
 The active job files govern current work: Job 1 individual educational source cards; Job 2 educational compositions; Job 3 Study Guide selection, adaptive layout and accepted-card integration; Job 4 production Triangle runtime and transitions; Job 5 interactive library and inspector; Job 6 dinosaur anatomical SVGs and catalogue. The shared release process owns source/live reconciliation, publication and live verification. Historical numbering in detailed contexts is provenance, not active ownership; retain the technical acceptance criteria and route each to its current owner.
 
-**Owner shorthand:** “Dot, deploy the shared release process.” GitHub supplies an exact qualified release manifest; Dot performs only native ChatGPT Sites actions and live readback. Qualified subsets can deploy early. No GitHub-hosted runner minutes without explicit task-specific permission.
+**Owner shorthand:** “Dot, deploy the shared release process.” GitHub supplies an exact qualified release manifest; Dot performs only native ChatGPT Sites actions and live readback. Qualified subsets can deploy early. Use the verified self-hosted Actions runner on the owner's computer; never silently substitute GitHub-hosted compute.
 
 
 
