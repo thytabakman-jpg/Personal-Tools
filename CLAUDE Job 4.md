@@ -13,8 +13,8 @@
 | [4B](#4b-element-correspondence-and-visual-contract) | Element correspondence | 4B.1–4B.2 plus transferred 1D | Element-level geometry and semantic continuity |
 | [4C](#transferred-triangle-transition-plan-tasks-2026-12-28) | Reproduce and repair defects | Transferred 1B–5C | Reproduced, repaired and visually rechecked defects |
 | [4D](#4d-full-matrix-acceptance) | Full matrix and regression | 4D.1–4D.2 plus transferred 7A–7C | Every valid edge and reverse qualified |
-| [4E](#transferred-triangle-transition-plan-tasks-2026-12-28) | Performance and parity | Transferred 6A–6D | Practical improvement evidence and visual parity |
-| [4F](#completion-and-handoff) | Source integration and release handoff | Evidence register | Exact revision, limitations and release handoff |
+| [4F](#4f-performance-optimization-without-visual-compromise) | Performance and parity | Transferred 6A–6D | Practical improvement evidence and visual parity |
+| [Release handoff](#completion-and-handoff) | Source integration and handoff | Evidence register | Exact revision, limitations and release handoff |
 
 **Authoritative checklist:** This file contains **29 task checkboxes**: **23 transferred executable tasks** retaining their original IDs, plus **six new coverage/acceptance tasks (4A.1–4A.2, 4B.1–4B.2, 4D.1–4D.2)**. Do not treat the six stage labels as additional checkboxes or replace the transferred tasks with vague summaries. Reconcile existing implementations before coding. Keep completed checkboxes and record corresponding source/test revisions in [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md); it is the evidence register, not a second checklist.
 
@@ -57,7 +57,7 @@
 
 ## Completion and handoff
 
-**Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all six stages have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
+**Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all five work stages and the release handoff have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
 
 **Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the shared release process owns ChatGPT Sites deployment and live verification. The optional release issue is a handoff artefact, not proof of live publication. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
 
