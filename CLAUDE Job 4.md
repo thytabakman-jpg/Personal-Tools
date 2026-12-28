@@ -32,7 +32,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Do not pause for routine implementation choices, defect confirmation, previews or individual approvals. Escalate only genuine blockers, conflicting design requirements that cannot be resolved from authoritative evidence, or actions outside granted permissions. Do not silently expand scope or claim publication without verification.
 
-Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Do not publish the live site; return the issue number to the owner for publication. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
+Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. Job 4 assignment authorizes preparing and pushing the in-scope implementation to its appropriate working branch and creating a release issue in ICC-System with exact revision, changes, verification evidence and deployment instructions. Do not publish the live site; hand the integrated implementation and evidence to Job 6 for release. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
 
 **Mandatory element-level gate:** The transition matrix must include a complete source-to-destination correspondence for every line, vertex, marker and label, with intentional paths, anchors, pivots, length constraints and reverse mappings. Apply the extended context's mandatory choreography specification to every valid directed edge. Smoothness and correct destination alone do not pass. No line fades or identity-breaking swaps. Verify intermediate renderer frames and include the element-level evidence in the final report.
 
@@ -264,3 +264,10 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Deliverable:** Release readiness record.
 - **Done when:** No incomplete task is represented as verified or done.
 - **Dependencies:** 7B.
+
+
+## Job 6 deployment separation (2026-12-28)
+
+Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (confirm whether `study-guide-source-recovery` or a subsequently designated `main` is authoritative), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand the release package to [Job 6](CLAUDE%20Job%206.md). Job 4 does **not** require a live deployment, live FPS measurement, or Job 6 completion to close its own documented implementation scope.
+
+Any historical wording about publishing, release issues or live acceptance is a **Job 6 handoff**, not a Job 4 completion gate. Job 6 can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
