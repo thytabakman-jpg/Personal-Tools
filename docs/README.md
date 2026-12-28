@@ -1,5 +1,8 @@
 # My Drawing Library
 
+**Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
+
+
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
 **Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
