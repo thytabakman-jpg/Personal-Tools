@@ -1242,7 +1242,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Eric Berne v1.svg",
       "source": "People",
       "title": "Eric Berne",
-      "words": "Eric Berne 1910–1970 Transactional analysis (TA) Parent, Adult, Child ego states Nurturing and Critical Parent Contracts with clients Named three ego states that explain how people interact thinker people",
+      "words": "Eric Berne Eric Berne 1910–1970 Transactional analysis (TA) Parent, Adult, Child ego states Nurturing and Critical Parent Contracts with clients Named three ego states that explain how people interact",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Eric%20Berne%20v1.svg"
@@ -1422,7 +1422,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Mara Selvini Palazzoli v1.svg",
       "source": "People",
       "title": "Mara Selvini Palazzoli",
-      "words": "Mara Selvini Palazzoli Mara Selvini Palazzoli 1916–1999 Milan systemic Circular questioning Mum or Dad? Hypothesising Neutrality Milan team co-founder: asks about family patterns",
+      "words": "Mara Selvini Palazzoli Mara Selvini Palazzoli 1916–1999 Paradox and Counter- paradox Book, 1978 Milan systemic Circular questioning Mum or Dad? Hypothesising Neutrality Milan team co-founder: asks about family patterns",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Mara%20Selvini%20Palazzoli%20v1.svg"
@@ -1842,7 +1842,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Maxie Maultsby v1.svg",
       "source": "People",
       "title": "Maxie Maultsby",
-      "words": "Maxie Maultsby 1932–2016 Rational Behaviour Therapy RBT rational beliefs self-counselling five criteria thinker people",
+      "words": "Maxie Maultsby Maxie Maultsby 1932–2016 RBT Rational beliefs Self-counselling Five criteria Rational Behaviour Therapy: test and revise beliefs.",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Maxie%20Maultsby%20v1.svg"
@@ -2022,7 +2022,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Grinder v1.svg",
       "source": "People",
       "title": "John Grinder",
-      "words": "John Grinder John Grinder 1940– NLP Modelled Satir, Erickson, Perls Preferred sense: See Hear Feel NLP with Richard Bandler; research support is weak",
+      "words": "John Grinder John Grinder 1940– The Structure of Magic Book, 1975 NLP Modelled Satir, Erickson, Perls Preferred sense: See Hear Feel NLP with Richard Bandler; research support is weak",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Grinder%20v1.svg"
@@ -2106,7 +2106,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - David Epston v1.svg",
       "source": "People",
       "title": "David Epston",
-      "words": "David Epston 1944– Narrative therapy Letters to clients Externalise the problem Preferred stories Co-developed narrative therapy with Michael White thinker people",
+      "words": "David Epston David Epston 1944– Narrative Means to Therapeutic Ends Book, 1990 Narrative therapy Letters to clients Externalise the problem Preferred stories Co-developed narrative therapy with Michael White",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20David%20Epston%20v1.svg"
@@ -2202,7 +2202,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Francine Shapiro v1.svg",
       "source": "People",
       "title": "Francine Shapiro",
-      "words": "Francine Shapiro Francine Shapiro 1948–2019 EMDR Eye movement desensitisation & reprocessing For trauma and PTSD Not a one-session cure. Role of eye movement is debated",
+      "words": "Francine Shapiro Francine Shapiro 1948–2019 Park walk, 1987 EMDR Eye movement desensitisation & reprocessing For trauma and PTSD Not a one-session cure. Role of eye movement is debated",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Francine%20Shapiro%20v1.svg"
