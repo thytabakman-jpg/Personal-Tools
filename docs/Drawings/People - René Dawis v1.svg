@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">René Dawis</title>
+<desc id="desc">René Dawis, 1928–2026. Theory of Work Adjustment (TWA), developed with Lloyd Lofquist as an equal partner. Picture: a person piece and a work piece fit together. PEC means person–environment correspondence. The person meets the demands of the job, and the job meets the needs of the person. In place of a portrait: A Psychological Theory of Work Adjustment, the 1984 book by Dawis and Lofquist.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">René Dawis</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1928–2026</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="14">Theory</text><text x="32.5" y="24">of Work</text><text x="32.5" y="34" textLength="43" lengthAdjust="spacingAndGlyphs">Adjustment</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 58 A13.5 13.5 0 0 1 44 53 M46 60 A13.5 13.5 0 0 1 21 66"/><path d="M45 47 L44.5 53.5 L38 53 M20 72 L20.5 65.5 L27 66"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee" textLength="56" lengthAdjust="spacingAndGlyphs">Co-author, 1984</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Theory of Work</tspan><tspan x="0" y="11">Adjustment</tspan></text>
+<path d="M0 19 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="two-pieces-that-fit"><path d="M0 28 H31 V36 Q38 32 38 40 Q38 48 31 44 V52 H0Z" fill="#294764" stroke="#83b7e8" stroke-linejoin="round"/><path d="M41 28 H74 V52 H41 V46.5 Q42.5 44 42.5 40 Q42.5 36 41 33.5Z" fill="#285b4a" stroke="#78d8b8" stroke-linejoin="round"/><text x="16" y="43" font-size="8.5" fill="#cce5ff" text-anchor="middle">person</text><text x="58" y="43" font-size="8.5" fill="#c3f4e2" text-anchor="middle">work</text></g><g id="concept-1"><circle cx="3" cy="61" r="2.3" fill="#83b7e8"/><text x="10" y="64" font-size="8.8" fill="#e5f2ff"><tspan x="10" dy="0">PEC: person–</tspan><tspan x="10" dy="10.5">environment</tspan><tspan x="10" dy="10.5">correspondence</tspan></text></g><g id="concept-2"><circle cx="3" cy="94" r="2.3" fill="#83b7e8"/><text x="10" y="97" font-size="9" fill="#e5f2ff"><tspan x="10" dy="0">With Lofquist,</tspan><tspan x="10" dy="10.5">equal partner</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">The person fits the job, and</text><text x="88" y="193">the job meets their needs</text></g>
+</g></svg>
