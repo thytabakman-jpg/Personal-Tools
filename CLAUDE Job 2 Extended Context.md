@@ -2,6 +2,24 @@
 
 [Job 2 main](CLAUDE%20Job%202.md) · [Composition design and owner decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Shared context](CLAUDE%20Extended%20Context.md) · [Job 3 technical integration](CLAUDE%20Job%203.md) · [Release](CLAUDE%20Release.md)
 
+## Current task routing and evidence
+
+The authoritative [Job 2 checklist](CLAUDE%20Job%202.md#assignment-and-checklist) has **20 checkboxes**. Its [evidence register](docs/Job%202%20Evidence%20v1.md) tracks deliverables, owner review, source revisions and completion: **2A Combined People (5), 2B All Answers (5), 2C Standards (4), 2D Pedagogy/visual QA (4), 2E source alignment/handoff (2)**. Keep checked tasks and evidence instead of deleting them from the tracker. Do not interpret legacy `2A.1 All Answers` or `2A.2 Combined People` labels as current task IDs. Preserve older source/slot technical material as references, not a competing task queue.
+
+**Current milestone:** First six Purple Book originals 1046, 169, 361, 679, 1051, 1095; Combined People first, then All Answers. The priority 120 and full 1,100 are subsequent, separately bounded expansion scopes, not automatically complete or automatically required for the first-six milestone. Do not assume an existing candidate is owner-approved. Record all owner decisions and explicit exceptions with a revision. Historical review links and procedures below remain available.
+
+### Combined People design standards (2C.2 output location)
+
+Derive the eventual approved standards from first-six actual rendered examples and owner choices. Record supported chronology, contribution, influence versus disagreement, source-card fidelity, timeline/network alternatives, spacing, connectors, legibility and exception criteria. **Do not treat this placeholder as completed standards or owner approval.** Preserve the Question 1 Freud–Lazarus disagreement and any verified owner preferences.
+
+### All Answers design standards (2C.3 output location)
+
+Derive the eventual approved standards from first-six rendered examples and owner choices. Record question-specific learning goals, original answer identity, relevant Feedback/Theory source selection, meaningful comparisons, omissions, alternative layouts, source-slot integrity, legibility and exception criteria. **Do not treat this placeholder as completed standards or owner approval.**
+
+### Expansion batch contract (2C.4 output location)
+
+For each separately assigned batch, record question IDs, original/variation scope, candidate/approved/released state, source IDs and SHAs, learning goal, rendered review, owner decisions, QA, canonical files, handoff and a distinct completion denominator. Preserve first-six evidence as its own milestone; never infer that approval or completion automatically extends to other questions.
+
 ## Purpose and ownership
 
 [Job 2](CLAUDE%20Job%202.md) owns **All Answers, Combined People, composition standards, educational evaluation and composition-source alignment**. Its task is to turn approved individual [People](docs/People%20Catalogue%20v1.js), [Feedback](docs/Feedback%20Catalogue%20v1.js) and [Theory & Concepts](docs/Drawings/) assets into meaningful teaching arrangements. The detailed [composition procedures](CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [owner-led first-six decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) and [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) guide this work.
