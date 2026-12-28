@@ -4,6 +4,16 @@
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
+## Current execution routing and evidence
+
+The authoritative [Job 4 checklist](CLAUDE%20Job%204.md#start-here) retains **23 transferred executable tasks** with their original labels and adds **six coverage/acceptance tasks**, for **29 total checkboxes**. [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md) owns revision-bound source, transition, element, performance and completion evidence. Do not delete existing transferred requirements, invent completion from earlier sampled recordings or create another competing task list.
+
+**Execution sequence:** 4A runtime graph/controls → 4B element correspondence and visual contract → transferred defect reproduction/repair (4C/4D in the original stage names) → 4D full-matrix acceptance and original 4E retest → **4F performance and parity** → separate shared-release handoff. The new task IDs 4A.1/4A.2, 4B.1/4B.2 and 4D.1/4D.2 are distinct from **Transferred 4A/4B/4C**, which are heartbeat/PAD tasks. The old `4F` name continues to mean performance, not release.
+
+**Pedagogy gate:** The animation must communicate the intended concept and transformation while preserving semantic identity, correct labels, colour meaning and learner attention. Check actual intermediate frames, reversals and intended meaning, not only arrival state or technical smoothness. Record misconception/cognitive-load risks and repairs. Native Pedagogy review, if runnable, supplements but cannot replace real renderer tests. No unexecuted native review may be represented as a native pass.
+
+**Performance gate:** Use proportionate practical evidence of improvement and intermediate-frame visual parity; no owner-hardware, OBS benchmark, mandatory FPS number or separate report is required. Record available observations and unavailable environments accurately. No GitHub-hosted runner minutes without explicit task-specific permission.
+
 ## Preserved transition requirements
 
 **Goal:** Systematically verify the transition experience for every valid combination of Triangle states and navigation actions, then repair defects without destroying the intentional animation, visual character or interaction model. This is an **assigned-workstream description, not permission to start a scan, edit, deploy or test on entry**.
