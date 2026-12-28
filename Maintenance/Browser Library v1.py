@@ -39,6 +39,11 @@ with sync_playwright() as playwright:
         "Combined People navigation exists")
     page.locator("#fl button[data-tab='combined-people']").click()
     check(visible_cards(page).count() > 0, "Combined People contains drawings")
+    q2 = page.locator("main#g article.c[data-file='combined-people-q2-v3.svg']")
+    check(q2.count() == 1, "Question 2 Combined Front Runner appears exactly once")
+    check(q2.is_visible(), "Question 2 Combined Front Runner is visible")
+    q2_source = q2.get_attribute("data-file")
+    check(q2_source == "combined-people-q2-v3.svg", "Question 2 uses the canonical SVG identity")
     # Navigate across subject and question views without resetting the page.
     for tab in ("people", "feedback", "all-answers", "combined-people"):
         button = page.locator(f"#fl button[data-tab='{tab}']")
@@ -104,6 +109,8 @@ with sync_playwright() as playwright:
       el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[end]}));
     }""")
     check(sidebar.is_hidden(), "Mobile left-swipe closes sidebar")
+    combined_mobile = page.locator("#fl button[data-tab='combined-people']")
+    check(combined_mobile.count() == 1, "Mobile Combined People tab exists")
     page.locator("#sidebarToggle").click()
     check(sidebar.is_visible(), "Mobile sidebar reopens with button")
     mobile.close()
