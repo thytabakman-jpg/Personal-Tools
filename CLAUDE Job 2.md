@@ -4,7 +4,7 @@
 
 This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
 
-**Identity:** The canonical visual asset reference, editing, rendering and publishing infrastructure connecting My Drawing Library and Study Guide.
+**Identity:** The canonical visual asset reference, editing, rendering and integration infrastructure connecting My Drawing Library and Study Guide. **Job 6 owns deployment and live publication.**
 
 **Mission:** Author once, reuse everywhere, update with minimal manual effort, and prevent stale or competing copies.
 
@@ -81,7 +81,7 @@ The owner moved technical variation selection (formerly Job 3D) and adaptive Lea
 **Boundary:** Job 3 owns educational content, composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
 
 
-## Transferred Triangle Transition Plan tasks (2026-12-28)
+## Transferred Triangle Transition Plan tasks — historical routing superseded by Job 6
 
 **Primary ownership: baseline, release and live reconciliation.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 4 handles production repairs; deployment still requires separate authorisation.
 
@@ -120,3 +120,10 @@ The owner moved technical variation selection (formerly Job 3D) and adaptive Lea
 - **Deliverable:** Live verification report with links or captures.
 - **Done when:** Published version matches qualified source; remaining limits are explicit.
 - **Dependencies:** 8B.
+
+
+## Job 6 deployment separation (2026-12-28)
+
+**Job 2 owns implementation and integration, not deployment.** Complete 2K/2L and any assigned technical work with relevant tests, documented evidence and appropriate merge/integration into the authoritative source branch. Record **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand exact repository, source SHA, integration evidence, changed paths, destination, tests and limitations to [Job 6](CLAUDE%20Job%206.md). No live publication or post-publication acceptance is needed to close Job 2 implementation. Historical 2A–2J completed status remains intact.
+
+**Supersession:** Transferred plan tasks 1A, 8A, 8B and 8C and any source/live reconciliation or publication steps described above are now owned by Job 6. The historical task text remains for provenance only, **not an active Job 2 checklist**. Job 2 may supply implementation facts to Job 6. Early releases are Job 6 decisions under its own gate, not blockers to Job 2 completion.
