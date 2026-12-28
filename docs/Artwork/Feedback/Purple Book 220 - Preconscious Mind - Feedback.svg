@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q220-preconscious-mind-title q220-preconscious-mind-desc" data-purple-book-question="220" data-answer-index="0" data-concept-id="preconscious-mind" font-family="system-ui,sans-serif">
+  <title id="q220-preconscious-mind-title">Preconscious Mind</title>
+  <desc id="q220-preconscious-mind-desc">A person in a boat fishes up a photograph, a memory that waits just below the surface. The surface is the edge of awareness. A locked chest on the sea bed shows unconscious material, which stays hidden.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q220-preconscious-mind-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Preconscious Mind</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Not in mind now, but near</text>
+        <g id="q220-preconscious-mind-water">
+          <rect x="13" y="87" width="150" height="47" fill="#24504f"/>
+          <rect x="13" y="134" width="150" height="31" fill="#3a3157"/>
+        </g>
+        <g id="q220-preconscious-mind-conscious">
+          <g transform="translate(50 57) scale(0.85)" ><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-11 21 Q-10 8.5 0 8.5 Q10 8.5 11 21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M28 77 H76 L69 90 H35 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M58 70 L82 54 V97" fill="none" stroke="#cce5ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="127" y="66" font-size="8.5" fill="#cce5ff" font-weight="bold">Conscious</text>
+          <text x="127" y="76" font-size="8" fill="#cce5ff">aware now</text>
+          <path d="M13 87 H31 M73 87 H163" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q220-preconscious-mind-memory">
+          <g transform="translate(-6 0) rotate(-6 88 109)"><rect x="75" y="97" width="26" height="23" rx="1.5" fill="#c3f4e2" stroke="#78d8b8"/><rect x="78" y="100" width="20" height="14" fill="#285b4a"/><path d="M78 114 L85 105 L90 110 L93 107 L98 114 Z" fill="#78d8b8"/></g>
+          <path d="M62 118 V101 M58.5 105 L62 100.5 L65.5 105" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="35" y="107" font-size="8" fill="#c3f4e2">A memory</text>
+          <text x="35" y="117" font-size="8" fill="#c3f4e2">comes up</text>
+          <text x="133" y="107" font-size="8.5" fill="#c3f4e2" font-weight="bold">Preconscious</text>
+          <text x="133" y="117" font-size="8" fill="#c3f4e2">recallable</text>
+        </g>
+        <g id="q220-preconscious-mind-unconscious">
+          <g transform="translate(-7 0)">
+          <rect x="75" y="147" width="27" height="14" rx="1.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+          <path d="M75 147 Q75 139 82 139 H95 Q102 139 102 147 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="85.5" y="144" width="6" height="7" rx="1" fill="#c49be6"/></g>
+          <text x="132" y="147" font-size="8.5" fill="#dfc3f5" font-weight="bold">Unconscious</text>
+          <text x="132" y="157" font-size="8" fill="#dfc3f5">stays hidden</text>
+        </g>
+        <g id="q220-preconscious-mind-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Memories we can bring to</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">mind with little effort</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1041-no-referral-title q1041-no-referral-desc" data-purple-book-question="1041" data-answer-index="2" data-concept-id="no-referral-for-conversion-therapy" font-family="system-ui,sans-serif">
+  <title id="q1041-no-referral-title">No Referral for Conversion Therapy</title>
+  <desc id="q1041-no-referral-desc">A counsellor and client talk. The path to a door marked conversion therapy is closed by a barrier. A second, open path leads to an explanation of the risks and to affirming support. A note says that conversion therapy has been a crime in Canada since 2022.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1041-no-referral-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88.5" y="22" font-size="12" fill="#cce5ff" font-weight="bold">No Referral for</text>
+<text x="88.5" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Conversion Therapy</text>
+<text x="88.5" y="49" font-size="10" fill="#83b7e8">Explain the risks instead</text>
+<g id="q1041-no-referral-counsellor-and-client">
+  <g transform="translate(29 86) scale(1.0)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <text x="36" y="115" font-size="8.5" fill="#cce5ff">Counsellor</text>
+  <g transform="translate(47 86) scale(1.0)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <text x="36" y="125" font-size="8.5" fill="#dfc3f5">and client</text>
+</g>
+<g id="q1041-no-referral-closed-path">
+  <path d="M62 80 H100" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="107" y="57" width="54" height="41" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+  <text x="134" y="69" font-size="8.5" fill="#ffe3b0">Conversion</text>
+  <text x="134" y="79" font-size="8.5" fill="#ffe3b0">therapy</text>
+  <text x="134" y="92" font-size="8" fill="#ffe3b0" font-weight="bold">Unproven</text>
+  <rect x="78" y="66" width="7" height="28" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+  <path d="M78.5 75 L84.5 70 M78.5 83 L84.5 78 M78.5 91 L84.5 86" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81.5" y="62" font-size="8" fill="#ffe3b0">No referral</text>
+</g>
+<g id="q1041-no-referral-open-path">
+  <path d="M62 97 Q74 97 74 108 Q74 121 85 121" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81 117 L85.5 121 L81 125" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="104" width="71" height="37" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+  <text x="125.5" y="116" font-size="8.5" fill="#c3f4e2">Discuss harm</text>
+  <text x="125.5" y="126" font-size="8.5" fill="#c3f4e2">and risks; offer</text>
+  <text x="125.5" y="136" font-size="8.5" fill="#c3f4e2">affirming care</text>
+</g>
+<g id="q1041-no-referral-canada-note">
+  <rect x="16" y="148" width="145" height="16" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1"/>
+  <text x="88.5" y="159" font-size="8.5" fill="#ffd88f">Canada: a crime since 2022</text>
+</g>
+<g id="q1041-no-referral-takeaway" data-component="takeaway">
+<text x="88.5" y="186" font-size="10" fill="#cce5ff">Do not refer to a treatment</text>
+<text x="88.5" y="199" font-size="10" fill="#cce5ff">that is unproven and harmful</text>
+</g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

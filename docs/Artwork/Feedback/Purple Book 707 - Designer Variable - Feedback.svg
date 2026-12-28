@@ -1,0 +1,10 @@
+<svg data-purple-book-question="707" data-answer-index="3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-concept-id="designer-variable">
+<title id="title">Designer Variable</title>
+<desc id="desc">A study plan has two slots: the IV, which the researcher changes, and the DV, which the researcher measures. DV stands for dependent variable, not designer variable.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)"><rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/></g>
+<text x="90" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff">Designer Variable</text>
+<text x="90" y="34.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.2" fill="#83b7e8">Not a type of variable</text>
+<g id="designer-variable-art" font-family="system-ui,sans-serif"><g id="research-plan" fill="none" stroke="#83b7e8" stroke-width="1.5"><rect x="28" y="47" width="124" height="80" rx="6"/><rect x="37" y="58" width="24" height="24" rx="4" fill="#294764"/><rect x="37" y="92" width="24" height="24" rx="4" fill="#294764"/></g><g id="plan-labels" fill="#cce5ff" font-size="9"><text x="49" y="73" text-anchor="middle" font-weight="bold">IV</text><text x="49" y="107" text-anchor="middle" font-weight="bold">DV</text><text x="67" y="73">change it</text><text x="67" y="107">measure it</text></g><g id="design-pencil" transform="translate(16 -20) rotate(35 116 99)" fill="#79d8ba" stroke="#79d8ba"><rect x="112" y="79" width="8" height="38" rx="2"/><path d="m112 118 4 8 4-8z"/></g><text x="90" y="141" fill="#cce5ff" font-size="9" text-anchor="middle">The researcher’s study plan</text></g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+<text id="feedback-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.2" fill="#cce5ff"><tspan x="90" dy="0">DV stands for dependent,</tspan><tspan x="90" dy="12">not designer</tspan></text>
+</svg>

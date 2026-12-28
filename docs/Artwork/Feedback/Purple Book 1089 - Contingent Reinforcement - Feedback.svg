@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1089-contingent-reinforcement-title q1089-contingent-reinforcement-desc" data-purple-book-question="1089" data-answer-index="1" data-concept-id="contingent-reinforcement" font-family="system-ui,sans-serif">
+  <title id="q1089-contingent-reinforcement-title">Contingent Reinforcement</title>
+  <desc id="q1089-contingent-reinforcement-desc">A dog is called to the door. If the dog comes to the door, it gets a treat. If the dog stays away, it gets no treat. The treat depends on the behaviour.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q1089-contingent-reinforcement-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Contingent</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Reinforcement</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">If this, then that</text>
+        <g id="q1089-contingent-reinforcement-behaviour-then-reward">
+          <rect x="16" y="55" width="145" height="51" rx="5" fill="#24405c" stroke="#78d8b8" stroke-width="1.2"/>
+          <g transform="translate(42 77) scale(.9)"><path d="M-14 14 Q-21 10 -19 3" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round"/><path d="M-14 15 Q-15 1 -2 -4 L8 -4 Q9 6 8 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3 -15 Q-2 -20 4 -20 Q10 -20 11 -15 L18 -13 Q19 -8 14 -7 H5 Q-3 -7 -3 -15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M-1 -19 Q-8 -17 -6 -8 Q-1 -8 1 -17 Z" fill="#83b7e8"/><circle cx="7" cy="-15" r="1.2" fill="#cce5ff"/><circle cx="17.5" cy="-12" r="1.5" fill="#cce5ff"/></g>
+          <rect x="64" y="60" width="15" height="32" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><circle cx="75.5" cy="77" r="1.3" fill="#ffe3b0"/>
+          <text x="52" y="102.5" font-size="8" fill="#cce5ff">Dog comes</text>
+          <path d="M88 80 H105 M101 76 L105.5 80 L101 84" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="97" y="72" font-size="8" fill="#c3f4e2">then</text>
+          <path transform="translate(133 79)" d="M-8 -2 A3.4 3.4 0 1 0 -12 0 A3.4 3.4 0 1 0 -8 2 H8 A3.4 3.4 0 1 0 12 0 A3.4 3.4 0 1 0 8 -2 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="133" y="98" font-size="9" fill="#c3f4e2" font-weight="bold">Treat</text>
+        </g>
+        <g id="q1089-contingent-reinforcement-no-behaviour-no-reward">
+          <rect x="16" y="113" width="145" height="51" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <g transform="translate(40 135) scale(.9)"><path d="M-14 14 Q-21 10 -19 3" fill="none" stroke="#83b7e8" stroke-width="2.4" stroke-linecap="round"/><path d="M-14 15 Q-15 1 -2 -4 L8 -4 Q9 6 8 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3 -15 Q-2 -20 4 -20 Q10 -20 11 -15 L18 -13 Q19 -8 14 -7 H5 Q-3 -7 -3 -15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><path d="M-1 -19 Q-8 -17 -6 -8 Q-1 -8 1 -17 Z" fill="#83b7e8"/><circle cx="7" cy="-15" r="1.2" fill="#cce5ff"/><circle cx="17.5" cy="-12" r="1.5" fill="#cce5ff"/></g>
+          <rect x="74" y="118" width="15" height="32" rx="1.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><circle cx="85.5" cy="135" r="1.3" fill="#ffe3b0"/>
+          <text x="54" y="160.5" font-size="8" fill="#cce5ff">Dog stays away</text>
+          <path d="M95 138 H108 M104 134 L108.5 138 L104 142" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path transform="translate(134 136)" d="M-8 -2 A3.4 3.4 0 1 0 -12 0 A3.4 3.4 0 1 0 -8 2 H8 A3.4 3.4 0 1 0 12 0 A3.4 3.4 0 1 0 8 -2 Z" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          <text x="134" y="156" font-size="9" fill="#cce5ff" font-weight="bold">No treat</text>
+        </g>
+        <g id="q1089-contingent-reinforcement-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">The reward depends on</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the behaviour</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

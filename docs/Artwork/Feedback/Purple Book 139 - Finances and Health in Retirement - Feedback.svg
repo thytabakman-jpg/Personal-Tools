@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q139-d-title q139-d-desc" data-purple-book-question="139" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q139-d-title">Finances and Health in Retirement</title>
+  <desc id="q139-d-desc">An older couple stands on a platform labelled retirement adjustment. Two strong pillars hold it up: financial security, marked with coins, and health, marked with a heart and pulse line.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q139-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Finances and Health</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">in Retirement</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The two best predictors</text>
+        <g id="q139-d-older-couple">
+          <g transform="translate(76 66) scale(0.95)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 0 Q-4 -3.6 0 -3.8 Q4 -3.6 6 0 Q8 -8 0 -8 Q-8 -8 -6 0 Z" fill="#e4e9ef"/><circle cx="0" cy="-8.6" r="2.6" fill="#e4e9ef"/><circle cx="-2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/><circle cx="2.5" cy="0.6" r="1.9" fill="none" stroke="#f3f6fa" stroke-width=".8"/></g>
+          <g transform="translate(100 66) scale(0.95)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-6 1.5 Q-6.8 -4 -4 -5 Q-4.4 -1.5 -4.8 1.5 Z M6 1.5 Q6.8 -4 4 -5 Q4.4 -1.5 4.8 1.5 Z" fill="#e4e9ef"/><path d="M-2.4 3 Q0 4.6 2.4 3" fill="none" stroke="#e4e9ef" stroke-width="1"/></g>
+        </g>
+        <g id="q139-d-retirement-platform">
+          <rect x="20" y="85" width="136" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="88" y="97" font-size="9.5" font-weight="bold" fill="#c3f4e2">Retirement adjustment</text>
+        </g>
+        <g id="q139-d-pillar-finances">
+          <rect x="27" y="103" width="54" height="57" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <ellipse cx="54" cy="127" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <ellipse cx="54" cy="122" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <ellipse cx="54" cy="117" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <ellipse cx="54" cy="112" rx="11" ry="4" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <text x="54" y="143" font-size="9" font-weight="bold" fill="#cce5ff">Financial</text>
+          <text x="54" y="154" font-size="9" font-weight="bold" fill="#cce5ff">security</text>
+        </g>
+        <g id="q139-d-pillar-health">
+          <rect x="95" y="103" width="54" height="57" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <path d="M122 133 C104 121 108 108 116 108 Q120 108 122 112 Q124 108 128 108 C136 108 140 121 122 133 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+          <path d="M112 119 H118 L120.5 114.5 L123.5 124 L126 119 H132" fill="none" stroke="#dfc3f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="122" y="149" font-size="9" font-weight="bold" fill="#cce5ff">Health</text>
+        </g>
+        <g id="q139-d-ground">
+          <path d="M20 161 H156" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q139-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Ask about money and health</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">when planning for retirement</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

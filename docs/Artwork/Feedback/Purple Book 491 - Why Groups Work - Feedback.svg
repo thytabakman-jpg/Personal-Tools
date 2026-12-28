@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q491-why-title q491-why-desc" data-purple-book-question="491" data-answer-index="0" data-concept-id="why-groups-work" font-family="system-ui,sans-serif">
+<title id="q491-why-title">Why Groups Work</title>
+<desc id="q491-why-desc">A group leads into a box with a question mark, which leads to a flag for goals reached. Outcome research asks whether groups work. Process research asks how they work.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q491-why-art" text-anchor="middle" font-size="10">
+<g id="q491-why-heading">
+<text x="88.5" y="22" font-size="13" fill="#cce5ff" font-weight="bold">Why Groups Work</text>
+<text x="88.5" y="37" font-size="10" fill="#83b7e8">They work; how is less clear</text>
+</g>
+<g id="q491-why-group">
+<circle cx="35" cy="80" r="20" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+<g transform="translate(35 73) scale(0.75)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(26 87) scale(0.75)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(44 87) scale(0.75)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<text x="35" y="112" font-size="8.5" fill="#dfc3f5">Group</text>
+</g>
+<g id="q491-why-unknown-process">
+<path d="M58 80 H66 M63 77 L66 80 L63 83" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="70" y="60" width="38" height="40" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<text x="89" y="89" font-size="25" fill="#ffe3b0" font-weight="bold">?</text>
+<text x="89" y="112" font-size="8.5" fill="#ffe3b0">Inside</text>
+</g>
+<g id="q491-why-goals-reached">
+<path d="M111 80 H119 M116 77 L119 80 L116 83" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M132 100 V60" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M132 61 H156 L150 69 L156 77 H132 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M138 69 L141 72 L146 66" fill="none" stroke="#c3f4e2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="141" y="112" font-size="8.5" fill="#c3f4e2">Goals met</text>
+</g>
+<g id="q491-why-two-research-types">
+<rect x="16" y="122" width="71" height="34" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<text x="51.5" y="135" font-size="8" fill="#ffe3b0" font-weight="bold">Process</text>
+<text x="51.5" y="148" font-size="8" fill="#ffe3b0">How? Unclear</text>
+<rect x="91" y="122" width="71" height="34" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<text x="126.5" y="135" font-size="8" fill="#c3f4e2" font-weight="bold">Outcome</text>
+<text x="126.5" y="148" font-size="8" fill="#c3f4e2">Works? Yes</text>
+</g>
+<g id="q491-why-takeaway">
+<text x="88.5" y="180" font-size="10" fill="#cce5ff">Exam: exact reason unknown</text>
+<text x="88.5" y="193" font-size="10" fill="#cce5ff">Science: cohesion matters</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

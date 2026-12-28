@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1097-d-title q1097-d-desc" data-purple-book-question="1097" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q1097-d-title">Operant Conditioning</title>
+  <desc id="q1097-d-desc">Three waves with the first one highlighted. A behaviour leads to one of two consequences. Reinforcement: the bars grow, so the behaviour happens more. Punishment: the bars shrink, so it happens less.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q1097-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Operant Conditioning</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">One part of the first wave</text>
+        <g id="q1097-d-three-waves">
+          <path d="M22 80 C31 79 33 57 51 57 C57 57 60 61 60 65 C55 61 50 64 51 70 C52 76 58 80 66 80 Z" fill="#5a4230" stroke="#DB9046" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="42" y="76" font-size="9" font-weight="bold" fill="#ffffff">1</text>
+          <path d="M66 80 C75 79 77 57 95 57 C101 57 104 61 104 65 C99 61 94 64 95 70 C96 76 102 80 110 80 Z" fill="#22394f" stroke="#58779a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="86" y="76" font-size="9" fill="#a9c3de">2</text>
+          <path d="M110 80 C119 79 121 57 139 57 C145 57 148 61 148 65 C143 61 138 64 139 70 C140 76 146 80 154 80 Z" fill="#22394f" stroke="#58779a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="130" y="76" font-size="9" fill="#a9c3de">3</text>
+        </g>
+        <g id="q1097-d-behaviour">
+          <rect x="13" y="113" width="54" height="26" rx="5" fill="#5a4230" stroke="#DB9046" stroke-width="1.2"/>
+          <text x="40" y="129" font-size="8.5" font-weight="bold" fill="#ffe3cb">Behaviour</text>
+        </g>
+        <g id="q1097-d-consequence-paths">
+          <path d="M67 122 C74 122 71 106 80 106 M76 102 L80 106 L76 110 M67 130 C74 130 71 146 80 146 M76 142 L80 146 L76 150" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q1097-d-reinforcement">
+          <rect x="84" y="87" width="78" height="37" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="123" y="98.5" font-size="8.5" fill="#cce5ff">Reinforcement</text>
+          <rect x="92" y="115" width="6" height="5" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="101" y="111" width="6" height="9" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="110" y="107" width="6" height="13" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="119" y="103" width="6" height="17" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/>
+          <text x="143" y="115" font-size="8.5" fill="#cce5ff">More</text>
+        </g>
+        <g id="q1097-d-punishment">
+          <rect x="84" y="128" width="78" height="37" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="123" y="139.5" font-size="8.5" fill="#cce5ff">Punishment</text>
+          <rect x="92" y="144" width="6" height="17" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="101" y="148" width="6" height="13" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="110" y="152" width="6" height="9" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/><rect x="119" y="156" width="6" height="5" rx="1.2" fill="#5a4230" stroke="#DB9046" stroke-width="1.1"/>
+          <text x="143" y="156" font-size="8.5" fill="#cce5ff">Less</text>
+        </g>
+        <g id="q1097-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Consequences change how</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">often a behaviour happens</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

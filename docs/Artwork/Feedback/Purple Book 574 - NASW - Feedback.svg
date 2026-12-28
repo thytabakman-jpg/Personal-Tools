@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q574-nasw-title q574-nasw-desc" data-purple-book-question="574" data-answer-index="3" data-concept-id="nasw" font-family="system-ui,sans-serif">
+<title id="q574-nasw-title">NASW</title>
+<desc id="q574-nasw-desc">A social worker reaches into three nested rings: a person, the family around the person, and the community around the family. A strip says that NASW is separate from the ACA, the counsellors' body.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q574-nasw-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">NASW</text>
+<text x="88" y="41" font-size="10" fill="#83b7e8">The social workers' body</text>
+<g id="q574-nasw-person-in-surroundings">
+<circle cx="111" cy="97" r="46" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<circle cx="111" cy="105" r="33" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<circle cx="111" cy="111" r="21" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<g transform="translate(111 101) scale(0.85)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+<text x="111" y="122" font-size="7.5" fill="#c3f4e2">Person</text>
+<text x="111" y="84" font-size="8.5" fill="#dfc3f5">Family</text>
+<text x="111" y="65" font-size="8.5" fill="#cce5ff">Community</text>
+</g>
+<g id="q574-nasw-social-worker">
+<g transform="translate(35 83) scale(1.4)"><circle cx="0" cy="0" r="4.25" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g>
+<text x="35" y="113" font-size="8.5" fill="#ffe3b0">Social</text>
+<text x="35" y="123" font-size="8.5" fill="#ffe3b0">worker</text>
+<path d="M49 91 H91 M87 87.5 L91.5 91 L87 94.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q574-nasw-separate-body">
+<rect x="18" y="148" width="140" height="17" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<text x="88" y="159.5" font-size="8.5" fill="#cce5ff">Separate from the ACA</text>
+</g>
+<g id="q574-nasw-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">National Association</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">of Social Workers</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

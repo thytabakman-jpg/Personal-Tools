@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q305-c-title q305-c-desc" data-purple-book-question="305" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q305-c-title">Imagining a Flight</title>
+  <desc id="q305-c-desc">A client rests in a chair with closed eyes and imagines an aeroplane above the clouds. An anxiety scale shows the flight high above a phone call.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q305-c-art" transform="translate(0 -6)">
+        <text x="88" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#cce5ff">Imagining a Flight</text>
+        <text x="88" y="44" text-anchor="middle" font-size="10" fill="#83b7e8">Imagined: a later step</text>
+        <g id="q305-c-imagined-flight">
+          <rect x="16" y="55" width="86" height="58" rx="22" fill="#223b55" stroke="#cce5ff" stroke-width="1.2"/>
+          <path transform="translate(39 100) scale(0.9)" d="M-12 5 Q-17 5 -16 0 Q-15 -4 -10 -3 Q-8 -9 -1 -8 Q5 -8 7 -3 Q14 -4 14 1 Q14 5 10 5 Z" fill="#3b5876"/>
+          <path transform="translate(79 102) scale(1)" d="M-12 5 Q-17 5 -16 0 Q-15 -4 -10 -3 Q-8 -9 -1 -8 Q5 -8 7 -3 Q14 -4 14 1 Q14 5 10 5 Z" fill="#3b5876"/>
+          <path transform="translate(37 68) scale(0.6)" d="M-12 5 Q-17 5 -16 0 Q-15 -4 -10 -3 Q-8 -9 -1 -8 Q5 -8 7 -3 Q14 -4 14 1 Q14 5 10 5 Z" fill="#3b5876"/>
+          <g transform="translate(61 83) rotate(-12) scale(1.15)">
+          <path d="M-22 -4 L-27 -15 H-21 L-12 -5 Z M-24 -3 Q-24 -5 -21 -5 H12 Q22 -4 25 1 Q22 5 12 5 H-15 Q-22 4 -24 -3 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M-1 2 L-11 13 H-5 L9 2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="-13" cy="-1" r="1.1" fill="#cce5ff"/>
+          <circle cx="-8" cy="-1" r="1.1" fill="#cce5ff"/>
+          <circle cx="-3" cy="-1" r="1.1" fill="#cce5ff"/>
+          <circle cx="2" cy="-1" r="1.1" fill="#cce5ff"/>
+          <circle cx="7" cy="-1" r="1.1" fill="#cce5ff"/>
+          <circle cx="12" cy="-1" r="1.1" fill="#cce5ff"/>
+          </g>
+          <circle cx="45" cy="118" r="2.6" fill="#223b55" stroke="#cce5ff" stroke-width="1"/>
+          <circle cx="41" cy="124" r="1.6" fill="#223b55" stroke="#cce5ff" stroke-width="1"/>
+        </g>
+        <g id="q305-c-client-in-chair">
+          <path d="M17 137 Q14 133 19 131 Q23 130 25 135 L34 152 H61 Q65 152 65 156 V159 H30 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M35 159 V164 M60 159 V164" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="131" r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <path d="M29 141 Q34 135 39 140 L46 146 H63 Q67 146 67 151 H36 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M31.5 131 Q33 132.5 34.5 131" fill="none" stroke="#dfc3f5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q305-c-anxiety-scale">
+          <text x="145" y="64" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffe3b0">Anxiety</text>
+          <rect x="141" y="71" width="13" height="87" rx="6.5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M142.5 92 H152.5 V151 Q152.5 156.5 147.5 156.5 Q142.5 156.5 142.5 151 Z" fill="#e3b264"/>
+          <path d="M136 92 H157" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="133" y="95" text-anchor="end" font-size="8.5" fill="#ffe3b0">Flight</text>
+          <path d="M136 144 H157" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="133" y="147" text-anchor="end" font-size="8.5" fill="#c3f4e2">Phone call</text>
+        </g>
+        <g id="q305-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" text-anchor="middle" font-size="10" fill="#cce5ff">The feared event itself comes</text>
+          <text x="88" y="199" text-anchor="middle" font-size="10" fill="#cce5ff">after easier items</text>
+        </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

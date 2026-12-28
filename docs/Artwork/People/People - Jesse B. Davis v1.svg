@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Jesse B. Davis</title>
+<desc id="desc">Jesse B. Davis, 1871–1955. Pioneer of school guidance. A guide teaches a class group about careers. Weekly class groups explored careers and values; his work led to the NVGA, now the NCDA. His work is a preface to the group movement. In place of a portrait: the 1914 book, Vocational and Moral Guidance. The emblem is a compass.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jesse B. Davis</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1871–1955</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#8fb1d2" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="32.5" y="16">Vocational</text><text x="32.5" y="26">and Moral</text><text x="32.5" y="36">Guidance</text></g>
+<g id="cover-emblem" stroke-linecap="round" stroke-linejoin="round"><circle cx="32.5" cy="60" r="15" fill="#dcebfa" stroke="#24435f" stroke-width="1.4"/><path d="M32.5 47.5 V50 M32.5 70 V72.5 M20 60 H22.5 M42.5 60 H45" stroke="#24435f" stroke-width="1.2"/><path d="M39 51.5 L35 61.5 L30 58.5Z" fill="#c9772b"/><path d="M26 68.5 L30 58.5 L35 61.5Z" fill="#34587d"/><circle cx="32.5" cy="60" r="1.3" fill="#fff"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1914</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">School guidance</text>
+<path d="M0 5 H80" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="main-idea-picture"><rect x="20" y="14" width="43" height="16" rx="1.5" fill="#294764" stroke="#83b7e8"/><text x="41.5" y="25" font-size="8" fill="#cce5ff" text-anchor="middle">Careers</text><g transform="translate(9 15) scale(1.0)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#83b7e8" stroke="#cce5ff"/><circle cy="2.5" r="3.7" fill="#83b7e8" stroke="#cce5ff"/></g><g transform="translate(10 33) scale(0.95)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><g transform="translate(25.5 33) scale(0.95)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><g transform="translate(41 33) scale(0.95)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><g transform="translate(56.5 33) scale(0.95)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g><g transform="translate(72 33) scale(0.95)"><path d="M-6 16 Q-6 7 0 7 Q6 7 6 16Z" fill="#294764" stroke="#83b7e8"/><circle cy="2.5" r="3.7" fill="#294764" stroke="#83b7e8"/></g></g>
+<g id="concept-1"><circle cx="2" cy="63" r="2" fill="#83b7e8"/><text x="7" y="66" font-size="8" fill="#e5f2ff"><tspan x="7">Weekly class: </tspan><tspan x="7" dy="10">groups explore </tspan><tspan x="7" dy="10">careers and values</tspan></text></g>
+<g id="concept-2"><circle cx="2" cy="95.5" r="2" fill="#83b7e8"/><text x="7" y="98.5" font-size="8" fill="#e5f2ff"><tspan x="7">Work led to NVGA, </tspan><tspan x="7" dy="10">now the NCDA</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">His class groups are a preface</text><text x="88" y="193">to the group movement</text></g>
+</g></svg>

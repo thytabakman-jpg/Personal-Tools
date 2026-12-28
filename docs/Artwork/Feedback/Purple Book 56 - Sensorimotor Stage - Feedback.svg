@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q56-sensorimotor-title q56-sensorimotor-desc" data-purple-book-question="56" data-answer-index="0" data-concept-id="sensorimotor-stage" font-family="system-ui,sans-serif">
+  <title id="q56-sensorimotor-title">Sensorimotor Stage</title>
+  <desc id="q56-sensorimotor-desc">A baby sucks by reflex. The reflex grows into action, shown by a hand that shakes a rattle. Below, a baby reaches for a ball that is hidden under a blanket, because it still exists.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q56-sensorimotor-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Sensorimotor Stage</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Birth to 2: reflexes first</text>
+        <g id="q56-sensorimotor-reflex">
+          <circle cx="42" cy="69" r="13" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M40 56 Q47 57 44 62" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.5" cy="68" r="1.3" fill="#cce5ff"/><circle cx="46.5" cy="68" r="1.3" fill="#cce5ff"/><circle cx="42" cy="75" r="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><circle cx="42" cy="75" r="1.6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="42" y="97" font-size="8.5" fill="#cce5ff">Sucking reflex</text>
+        </g>
+        <g id="q56-sensorimotor-reflex-to-action">
+          <path d="M69 71 H98 M93 67 L98.500 71 L93 75" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q56-sensorimotor-action">
+          <circle cx="127" cy="62" r="8.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="124" cy="61" r="1.2" fill="#ffe3b0"/>
+          <circle cx="129" cy="59" r="1.2" fill="#ffe3b0"/>
+          <circle cx="128" cy="65" r="1.2" fill="#ffe3b0"/>
+          <path d="M127 71 V86" fill="none" stroke="#e3b264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="120" y="76" width="14" height="8" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M134 80 H146" fill="none" stroke="#83b7e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M113 56 Q110 62 113 68 M141 56 Q144 62 141 68" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="128" y="97" font-size="8.5" fill="#cce5ff">Shake and see</text>
+        </g>
+        <g id="q56-sensorimotor-object-permanence">
+          <rect x="18" y="104" width="140" height="60" rx="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="116.5" font-size="8.5" fill="#c3f4e2">Hidden, but still there</text>
+          <circle cx="38" cy="139" r="13" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M36 126 Q43 127 40 132" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="138" r="1.3" fill="#cce5ff"/><circle cx="42.5" cy="138" r="1.3" fill="#cce5ff"/><path d="M34 144 Q38 148 42 144" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 145 L74 146" fill="none" stroke="#83b7e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="108" cy="144" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="2.500 2.500"/>
+          <path d="M80 158 Q86 156 89 142 Q94 127 108 128 Q123 127 127 142 Q130 156 138 158 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".55"/>
+          <path d="M95 156 Q98 151 97 147 M121 156 Q118 151 119 147" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q56-sensorimotor-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Object permanence grows</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">from about 8 months</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

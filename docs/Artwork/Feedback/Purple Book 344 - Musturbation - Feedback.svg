@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q344-musturbation-title q344-musturbation-desc" data-purple-book-question="344" data-answer-index="0" data-concept-id="musturbation" font-family="system-ui,sans-serif">
+  <title id="q344-musturbation-title">Musturbation</title>
+  <desc id="q344-musturbation-desc">On the left a person holds a light balloon that says I would like to. On the right a person is pressed down by three heavy blocks that say must, should and ought.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q344-musturbation-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Musturbation</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">Ellis: absolutist thinking</text>
+      <g id="q344-musturbation-wish">
+        <path d="M46 98 Q43 113 52.5 126.5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M46 58 C64 58 72 69 70 78 C68 89 56 95 46 98 C36 95 24 89 22 78 C20 69 28 58 46 58 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="46" y="76" font-size="8.5" fill="#c3f4e2">I would</text>
+        <text x="46" y="87" font-size="8.5" fill="#c3f4e2">like to</text>
+        <circle cx="40" cy="127" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M31 142 Q32 134 40 134 Q48 134 49 142 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M47 135 L53 126" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="44" y="157" font-size="9" fill="#78d8b8" font-weight="bold">Wish</text>
+      </g>
+      <g id="q344-musturbation-becomes">
+        <path d="M77 108 H94 M90 104 L94 108 L90 112" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q344-musturbation-demand">
+        <rect x="106" y="60" width="48" height="18" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="103" y="79" width="54" height="18" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="100" y="98" width="60" height="18" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="130" y="72.5" font-size="9" fill="#dfc3f5" font-weight="bold">OUGHT</text>
+        <text x="130" y="91.5" font-size="9" fill="#dfc3f5" font-weight="bold">SHOULD</text>
+        <text x="130" y="110.5" font-size="9" fill="#dfc3f5" font-weight="bold">MUST</text>
+        <circle cx="130" cy="123.5" r="6.0" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M119.2 141.5 Q120.4 131.9 130 131.9 Q139.6 131.9 140.8 141.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="130" y="157" font-size="9" fill="#c49be6" font-weight="bold">Demand</text>
+      </g>
+      <g id="q344-musturbation-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Rigid demands on oneself,</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">others or life feed distress</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

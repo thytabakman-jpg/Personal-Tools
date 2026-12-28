@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q978-b-title q978-b-desc" data-purple-book-question="978" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q978-b-title">William Glasser</title>
+  <desc id="q978-b-desc">A car seen from above, facing right. The two front wheels, acting and thinking, are turned by the driver. The two back wheels, feeling and body, follow. Together the wheels are total behaviour.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q978-b-art" data-component="artwork" text-anchor="middle">
+      <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">William Glasser</text>
+      <text x="88" y="36" font-size="10" fill="#83b7e8">Reality therapy, choice theory</text>
+      <g id="q978-b-wheels">
+        <rect x="41" y="66.5" width="26" height="11" rx="3.5" fill="#1b3049" stroke="#00BCAA" stroke-width="2.4" transform="rotate(0 54 72)"/>
+        <rect x="41" y="120.5" width="26" height="11" rx="3.5" fill="#1b3049" stroke="#83b7e8" stroke-width="2.4" transform="rotate(0 54 126)"/>
+        <rect x="103" y="66.5" width="26" height="11" rx="3.5" fill="#1b3049" stroke="#DB9046" stroke-width="2.4" transform="rotate(-16 116 72)"/>
+        <rect x="103" y="120.5" width="26" height="11" rx="3.5" fill="#1b3049" stroke="#B38FE5" stroke-width="2.4" transform="rotate(-16 116 126)"/>
+      </g>
+      <g id="q978-b-car-body">
+        <path d="M42 77 H112 Q136 78 140 90 V108 Q136 120 112 121 H42 Q33 121 33 112 V86 Q33 77 42 77 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M106 83 Q112 99 106 115 M45 83 Q41 99 45 115" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="q978-b-driver">
+        <circle cx="74" cy="91" r="6" fill="#355a7d" stroke="#cce5ff" stroke-width="1.3"/>
+        <ellipse cx="91" cy="91" rx="2.6" ry="7" fill="none" stroke="#cce5ff" stroke-width="1.6"/>
+        <path d="M79 95 L89 94 M79 87 L89 88" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="77" y="112" font-size="9" font-weight="bold" fill="#cce5ff">You steer</text>
+      </g>
+      <g id="q978-b-direction">
+        <path d="M145 99 Q156 98 158 86 M154 90 L158.500 85.500 L161.500 91" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="q978-b-wheel-labels">
+        <text x="54" y="59" font-size="9.5" font-weight="bold" fill="#00BCAA">Feeling</text>
+        <text x="54" y="143" font-size="9.5" font-weight="bold" fill="#83b7e8">Body</text>
+        <text x="116" y="59" font-size="9.5" font-weight="bold" fill="#DB9046">Acting</text>
+        <text x="116" y="143" font-size="9.5" font-weight="bold" fill="#B38FE5">Thinking</text>
+        <text x="54" y="154" font-size="8.5" fill="#cce5ff">back wheels</text>
+        <text x="116" y="154" font-size="8.5" fill="#cce5ff">front wheels</text>
+      </g>
+    </g>
+    <g id="q978-b-takeaway" data-component="takeaway" text-anchor="middle" font-size="10" fill="#cce5ff">
+      <text x="88" y="180">Steer what you do and think;</text>
+      <text x="88" y="193">feelings and body follow</text>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

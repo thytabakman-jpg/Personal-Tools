@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q82-eros-title q82-eros-desc" data-purple-book-question="82" data-answer-index="3" data-concept-id="eros" font-family="system-ui,sans-serif">
+  <title id="q82-eros-title">Eros</title>
+  <desc id="q82-eros-desc">Two plants show two instincts. The large green plant for Eros grows upright towards the light and has a heart as its flower. The small purple plant for Thanatos, the death instinct, bends down and drops its leaves.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q82-eros-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Eros</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Freud’s life instinct</text>
+        <g id="q82-eros-eros-growing-plant">
+          <path d="M62 140 V92" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 124 q8 -10 19 -5 q-7 10 -19 5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 113 q-8 -10 -19 -5 q7 10 19 5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 94 C44 82 44 66 53 65 C58 64 61 68 62 72 C63 68 66 64 71 65 C80 66 80 82 62 94 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 70 L33 66 M36 80 H30 M86 70 L91 66 M88 80 H94 M51 59 L49 54 M73 59 L75 54" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 140 H74 L71 150 H53 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="60" y="163" font-size="9" font-weight="bold" fill="#c3f4e2">Eros: life</text>
+        </g>
+        <g id="q82-eros-thanatos-wilting-plant">
+          <path d="M126 140 V120 Q126 101 137 103 Q145 105 145 115" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M145 115 q-7 5 -3 11 q3 3 6 0 q4 -6 -3 -11 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 126 q-12 0 -13 11 q10 -1 13 -11 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M103 149 q6 -6 12 0 q-6 4 -12 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 140 H134 L132 150 H120 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="126" y="82" font-size="8.5" font-weight="bold" fill="#dfc3f5">Thanatos:</text>
+          <text x="126" y="93" font-size="8" fill="#dfc3f5">death instinct</text>
+        </g>
+        <g id="q82-eros-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Eros moves us to survive,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">to love and to create</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

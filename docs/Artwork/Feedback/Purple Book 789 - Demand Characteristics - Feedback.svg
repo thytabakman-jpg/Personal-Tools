@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q789-demand-title q789-demand-desc" data-purple-book-question="789" data-answer-index="3" data-concept-id="demand-characteristics" font-family="system-ui,sans-serif">
+  <title id="q789-demand-title">Demand Characteristics</title>
+  <desc id="q789-demand-desc">A participant notices cues about the aim of a study and thinks: I know the aim. Two arrows lead to two reactions: one person tries to help the study and another tries to resist it. Both change the results.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q789-demand-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Demand</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Characteristics</text><text x="88" y="49" font-size="10" fill="#83b7e8">Cues shape how people act</text>
+        <g id="q789-demand-study-cue">
+          <rect x="15" y="57" width="50" height="46" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="40" y="69" font-size="8" fill="#cce5ff" font-weight="bold">Study cue</text>
+          <path d="M28 75 H46 L52 81 V97 H28 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M33 83 H46 M33 88 H46 M33 93 H42" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 82 H81 M77 78.5 L81 82 L77 85.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q789-demand-participant-guess">
+          <g transform="translate(94 82) scale(1.25)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <circle cx="105" cy="75" r="1.4" fill="#c49be6"/>
+          <circle cx="109" cy="71" r="2" fill="#c49be6"/>
+          <rect x="113" y="57" width="49" height="30" rx="10" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="137.5" y="69" font-size="8.5" fill="#dfc3f5">I know</text>
+          <text x="137.5" y="80" font-size="8.5" fill="#dfc3f5">the aim!</text>
+        </g>
+        <g id="q789-demand-two-reactions">
+          <path d="M94 101 V109 M50 109 H126" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 109 V119 M46.5 115 L50 119 L53.5 115" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 109 V119 M122.5 115 L126 119 L129.5 115" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="17" y="122" width="66" height="41" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <rect x="93" y="122" width="66" height="41" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="50" y="156" font-size="8.5" fill="#ffe3b0">Tries to help</text>
+          <text x="126" y="156" font-size="8.5" fill="#ffe3b0">Tries to resist</text>
+          <circle cx="50" cy="136" r="9" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/><circle cx="126" cy="136" r="9" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M47 134 V133.8 M53 134 V133.8 M45.5 138 Q50 142.5 54.5 138" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M121 131.5 L124.5 133 M131 131.5 L127.5 133 M123.5 135.3 V135.2 M128.5 135.3 V135.2 M122 141 Q126 137 130 141" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q789-demand-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Guessing the aim confounds</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the results of a study</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

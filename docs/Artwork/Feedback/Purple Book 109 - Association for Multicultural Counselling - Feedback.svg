@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q109-amcd-title q109-amcd-desc" data-purple-book-question="109" data-answer-index="0" data-concept-id="association-for-multicultural-counselling" font-family="system-ui,sans-serif">
+  <title id="q109-amcd-title">Association for Multicultural Counseling</title>
+  <desc id="q109-amcd-desc">A large umbrella stands for the parent body, APGA, which is now ACA. Under it are two name plates for the same division. It began in 1972 as ANWC and was later named AMCD. A group of people stands below.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q109-amcd-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Association for</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Multicultural Counseling</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">and Development (AMCD)</text>
+        <g id="q109-amcd-parent-body-umbrella">
+          <path d="M22 91 C26 65 60 57 88 57 C116 57 150 65 154 91 Q143 84 132 91 Q121 84 110 91 Q99 84 88 91 Q77 84 66 91 Q55 84 44 91 Q33 84 22 91 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 91 V139" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="77" font-size="9" font-weight="bold" fill="#cce5ff">APGA, now ACA</text>
+        </g>
+        <g id="q109-amcd-name-1972">
+          <rect x="24" y="99" width="50" height="31" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="49" y="111" font-size="8.5" fill="#dfc3f5">1972</text>
+          <text x="49" y="124" font-size="10" font-weight="bold" fill="#dfc3f5">ANWC</text>
+        </g>
+        <g id="q109-amcd-name-later">
+          <rect x="102" y="99" width="50" height="31" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="127" y="111" font-size="8.5" fill="#c3f4e2">Later</text>
+          <text x="127" y="124" font-size="10" font-weight="bold" fill="#c3f4e2">AMCD</text>
+        </g>
+        <g id="q109-amcd-renamed">
+          <rect x="78" y="106" width="20" height="16" fill="#1b3049"/>
+          <path d="M79 114 H97 M92.5 110 L97 114 L92.5 118" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q109-amcd-members">
+          <g transform="translate(40 145) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(64 145) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(88 145) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(112 145) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(136 145) scale(0.95)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q109-amcd-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">1972: Association for</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Non-White Concerns</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

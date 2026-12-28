@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q983-integrative-title q983-integrative-desc" data-purple-book-question="983" data-answer-index="0" data-concept-id="integrative-counselling" font-family="system-ui,sans-serif">
+<title id="q983-integrative-title">Integrative Counselling</title>
+<desc id="q983-integrative-desc">Three schools of therapy, cognitive, humanistic and psychodynamic, run as coloured streams that join in one plan to fit the client. A note says that the trend is toward integration and that about 30 to 50 per cent of therapists call themselves eclectic.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q983-integrative-art" text-anchor="middle" font-size="10">
+<text x="88" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Integrative</text>
+<text x="88" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Counselling</text>
+<text x="88" y="43" font-size="10" fill="#83b7e8">Blends several theories</text>
+<g id="q983-integrative-schools">
+<rect x="14" y="52" width="72" height="17" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+<text x="50" y="63.5" font-size="8.5" fill="#cce5ff">Cognitive</text>
+<rect x="14" y="76" width="72" height="17" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+<text x="50" y="87.5" font-size="8.5" fill="#dfc3f5">Humanistic</text>
+<rect x="14" y="100" width="72" height="17" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2" />
+<text x="50" y="111.5" font-size="8.5" fill="#ffe3b0">Psychodynamic</text>
+</g>
+<g id="q983-integrative-streams-join">
+<path d="M87 60.5 C102 60.5 98 80.5 116 80.5" fill="none" stroke="#83b7e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M87 84.5 H113" fill="none" stroke="#c49be6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M87 108.5 C102 108.5 98 88.5 116 88.5" fill="none" stroke="#e3b264" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="q983-integrative-shared-plan">
+<circle cx="138" cy="84.5" r="25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+<text x="138" y="82" font-size="8.5" fill="#c3f4e2" font-weight="bold">One plan</text>
+<text x="138" y="92" font-size="7.5" fill="#c3f4e2">to fit client</text>
+</g>
+<g id="q983-integrative-trend">
+<rect x="14" y="125" width="149" height="31" rx="5" fill="#14263b" stroke="#83b7e8" stroke-width="1.2" />
+<text x="88" y="137.5" font-size="8.5" fill="#cce5ff" font-weight="bold">Trend: toward integration</text>
+<text x="88" y="149.5" font-size="8.5" fill="#cce5ff">30–50% of therapists: “eclectic”</text>
+</g>
+<g id="q983-integrative-takeaway" data-component="takeaway">
+<text x="88" y="180" font-size="10" fill="#cce5ff">No single theory</text>
+<text x="88" y="193" font-size="10" fill="#cce5ff">explains every client</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

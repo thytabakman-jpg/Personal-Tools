@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q105-colourblind-title q105-colourblind-desc" data-purple-book-question="105" data-answer-index="2" data-concept-id="colour-blindness-in-counselling" font-family="system-ui,sans-serif">
+<title id="q105-colourblind-title">Colour Blindness in Counselling</title>
+<desc id="q105-colourblind-desc">The same client is seen through two lenses of a pair of glasses. The first lens is grey and removes race and culture. The second lens shows the client in full colour, with a patterned garment.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q105-colourblind-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Colour Blindness</text>
+<text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">in Counselling</text>
+<text x="88" y="49" font-size="10" fill="#83b7e8">Ignoring race and culture</text>
+<g id="q105-colourblind-grey-lens">
+<text x="50" y="68" font-size="9" font-weight="bold" fill="#c9d3dd">Looks past</text><circle cx="50" cy="103" r="28" fill="#14263b" stroke="#8b99a8" stroke-width="2.4"/><g transform="translate(50 96) scale(1.45)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#33404e" stroke="#8b99a8" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#7d8894" stroke="#8b99a8" stroke-width="1.2"/></g><path d="M78 103 H98" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="50" y="144" font-size="8.5" fill="#c9d3dd">“I see no</text><text x="50" y="154" font-size="8.5" fill="#c9d3dd">differences”</text>
+</g>
+<g id="q105-colourblind-full-lens">
+<text x="126" y="68" font-size="9" font-weight="bold" fill="#78d8b8">Notices</text><circle cx="126" cy="103" r="28" fill="#14263b" stroke="#78d8b8" stroke-width="2.4"/><g transform="translate(126 96) scale(1.45)"><path d="M-9 17 Q-8 8 0 8 Q8 8 9 17 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle r="6" fill="#a86c42" stroke="#78d8b8" stroke-width="1.2"/></g><path d="M116.5 115 L119.5 118 L122.5 115 L126 118 L129.5 115 L132.5 118 L135.5 115" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><text x="126" y="144" font-size="8.5" fill="#c3f4e2">Race, culture</text><text x="126" y="154" font-size="8.5" fill="#c3f4e2">and experience</text>
+</g>
+<g id="q105-colourblind-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">May sound fair, but it can</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">miss who the client is</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

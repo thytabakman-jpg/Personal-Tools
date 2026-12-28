@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q365-top-dog-and-underdog-title q365-top-dog-and-underdog-desc" data-purple-book-question="365" data-answer-index="2" data-concept-id="top-dog-and-underdog" font-family="system-ui,sans-serif">
+  <title id="q365-top-dog-and-underdog-title">Top Dog and Underdog</title>
+  <desc id="q365-top-dog-and-underdog-desc">A large, stern dog on a tall block says you should. A small, drooping dog on a low block says I cannot. Lines join both blocks to one person below, because both voices belong to the same person.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q365-top-dog-and-underdog-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Top Dog</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">and Underdog</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Gestalt: a split in the self</text>
+        <g id="q365-top-dog-and-underdog-top-dog">
+          <rect x="16" y="54" width="62" height="16" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M47 70 V74" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="47" y="65" font-size="8" fill="#ffe3b0">&#8220;You should!&#8221;</text>
+          <g transform="translate(47 97) scale(1.05)"><path d="M-13 -4 Q-12 -14 0 -14 Q12 -14 13 -4 Q13 6 8 13 Q0 19 -8 13 Q-13 6 -13 -4 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M-11 -8 L-15 -21 L-3 -13 Z M11 -8 L15 -21 L3 -13 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-5.5" cy="-1" r="1.6" fill="#ffe3b0"/><circle cx="5.5" cy="-1" r="1.6" fill="#ffe3b0"/><ellipse cx="0" cy="5" rx="3" ry="2.2" fill="#ffe3b0"/><path d="M-9 -7 L-3 -4 M9 -7 L3 -4 M-6 10 H6 M-4 10 V13 M4 10 V13" fill="none" stroke="#ffe3b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="21" y="115" width="52" height="28" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="47" y="127" font-size="8.5" fill="#ffe3b0" font-weight="bold">Top dog</text>
+          <text x="47" y="138" font-size="8.5" fill="#ffe3b0">bossy</text>
+        </g>
+        <g id="q365-top-dog-and-underdog-underdog">
+          <rect x="104" y="74" width="54" height="16" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M131 90 V94" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="131" y="85" font-size="8" fill="#dfc3f5">&#8220;I can&#8217;t...&#8221;</text>
+          <g transform="translate(131 107) scale(0.75)"><path d="M-13 -4 Q-12 -14 0 -14 Q12 -14 13 -4 Q13 6 8 13 Q0 19 -8 13 Q-13 6 -13 -4 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M-11 -8 Q-21 -7 -18 9 Q-12 8 -10 0 Z M11 -8 Q21 -7 18 9 Q12 8 10 0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-5.5" cy="-1" r="1.6" fill="#dfc3f5"/><circle cx="5.5" cy="-1" r="1.6" fill="#dfc3f5"/><ellipse cx="0" cy="5" rx="3" ry="2.2" fill="#dfc3f5"/><path d="M-9 -4 L-3 -7 M9 -4 L3 -7 M-5 11.5 Q0 7.5 5 11.5" fill="none" stroke="#dfc3f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect x="103" y="119" width="56" height="25" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="131" y="130" font-size="8.5" fill="#dfc3f5" font-weight="bold">Underdog</text>
+          <text x="131" y="140" font-size="8.5" fill="#dfc3f5">excuses</text>
+        </g>
+        <g id="q365-top-dog-and-underdog-inner-conflict">
+          <path d="M78 97 H102 M98 93.5 L102 97 L98 100.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M102 107 H78 M82 103.5 L78 107 L82 110.5" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q365-top-dog-and-underdog-one-person">
+          <path d="M47 143 V152 H78 M131 144 V152 H98" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(88 148) scale(1.05)"><circle cx="0" cy="0" r="4.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-8.2 14 Q-7.3 6.6 0 6.6 Q7.3 6.6 8.2 14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="41" y="163" font-size="8.5" fill="#cce5ff">One person</text>
+          <text x="134" y="163" font-size="8.5" fill="#cce5ff">two voices</text>
+        </g>
+        <g id="q365-top-dog-and-underdog-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Bossy side versus passive</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">side, in one person</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

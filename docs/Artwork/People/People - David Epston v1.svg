@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">David Epston</title>
+<desc id="desc">David Epston, 1944–. Narrative therapy: therapeutic letters, externalising the problem and preferred stories. In place of a portrait: the 1990 book Narrative Means to Therapeutic Ends, written with Michael White, with a letter in an envelope on the cover.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">David Epston</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1944–</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="14">Narrative</text><text x="32.5" y="23">Means to</text><text x="32.5" y="32" textLength="44" lengthAdjust="spacingAndGlyphs">Therapeutic</text><text x="32.5" y="41">Ends</text></g>
+<g id="cover-emblem" stroke-linejoin="round" stroke-linecap="round"><path d="M21 58 V48 H44 V58" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8"/><path d="M25 52 H40 M25 55.500 H36" stroke="#41658b" stroke-width="1.100"/><path d="M17 56 L32.500 66 L48 56 V75 H17Z" fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".9"/><path d="M17 75 L28 63 M48 75 L37 63" stroke="#e5f2ff" stroke-width=".9"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1990</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 51)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" dy="0">Narrative </tspan><tspan x="0" dy="11">therapy</tspan></text>
+<path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="30" r="2.3" fill="#83b7e8"/><text x="10" y="33" font-size="9" fill="#e5f2ff"><tspan x="10">Letters to </tspan><tspan x="10" dy="11">clients</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="57" r="2.3" fill="#83b7e8"/><text x="10" y="60" font-size="9" fill="#e5f2ff"><tspan x="10">Externalise </tspan><tspan x="10" dy="11">the problem</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="84" r="2.3" fill="#83b7e8"/><text x="10" y="87" font-size="9" fill="#e5f2ff"><tspan x="10">Preferred </tspan><tspan x="10" dy="11">stories</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Co-developed narrative</text><text x="88" y="193">therapy with Michael White</text></g>
+</g></svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q92-equilibration-title q92-equilibration-desc" data-purple-book-question="92" data-answer-index="1" data-concept-id="equilibration" font-family="system-ui,sans-serif">
+  <title id="q92-equilibration-title">Equilibration</title>
+  <desc id="q92-equilibration-desc">A balance scale is level. Assimilation, fitting a new item into an existing schema, is on one side. Accommodation, reshaping the schema, is on the other side.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q92-equilibration-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q92-equilibration-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Equilibration</text><text x="88" y="42" font-size="10" fill="#83b7e8">Piaget: balance in learning</text></g>
+        <g id="q92-equilibration-scale">
+          <path d="M88 57 V143" fill="none" stroke="#83b7e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 62 H132" fill="none" stroke="#83b7e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="60" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M44 62 L22 107 M44 62 L66 107 M132 62 L110 107 M132 62 L154 107" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q92-equilibration-assimilation">
+          <path d="M20 107 H68 Q64 114 44 114 Q24 114 20 107 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="36" y="90" width="16" height="16" rx="0" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="40" y="94" width="8" height="8" fill="#e3b264"/>
+          <text x="47" y="126" font-size="8.5" fill="#cce5ff" font-weight="bold">Assimilation</text>
+          <text x="47" y="137" font-size="8.5" fill="#cce5ff">fit it in</text>
+        </g>
+        <g id="q92-equilibration-accommodation">
+          <path d="M108 107 H156 Q152 114 132 114 Q112 114 108 107 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="132" cy="97.5" r="8.5" fill="#1b3049" stroke="#c49be6" stroke-width="1.2"/>
+          <circle cx="132" cy="97.5" r="4.5" fill="#e3b264"/>
+          <text x="128" y="126" font-size="8.5" fill="#dfc3f5" font-weight="bold">Accommodation</text>
+          <text x="128" y="137" font-size="8.5" fill="#dfc3f5">reshape schema</text>
+        </g>
+        <g id="q92-equilibration-balance">
+          <rect x="26" y="144" width="124" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="156" font-size="8.5" fill="#c3f4e2" font-weight="bold">Balance = equilibration</text>
+        </g>
+        <g id="q92-equilibration-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">New facts upset the balance;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">adapting restores it</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

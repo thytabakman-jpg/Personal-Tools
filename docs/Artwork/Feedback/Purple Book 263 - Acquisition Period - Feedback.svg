@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q263-acquisition-period-title q263-acquisition-period-desc" data-purple-book-question="263" data-answer-index="3" data-concept-id="acquisition-period" font-family="system-ui,sans-serif">
+  <title id="q263-acquisition-period-title">Acquisition Period</title>
+  <desc id="q263-acquisition-period-desc">A graph with practice time along the bottom and skill up the side. A purple curve climbs from the first try to learned. The bracket below the climb marks the acquisition period. After that, the curve is level.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q263-acquisition-period-art" text-anchor="middle" font-size="10">
+      <g id="q263-acquisition-period-heading">
+        <text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Acquisition Period</text>
+        <text x="88" y="34" font-size="10" fill="#83b7e8">The time it takes to learn</text>
+      </g>
+      <g id="q263-acquisition-period-axes">
+        <path d="M30 46 V124 H158 M27 50 L30 46 L33 50 M154 121 L158 124 L154 127" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text transform="translate(23 87) rotate(-90)" font-size="8.5" fill="#cce5ff">Skill</text>
+      </g>
+      <g id="q263-acquisition-period-learning-zone">
+        <path d="M36 123 V48 H112 V123 Z" fill="#4d3a63" fill-opacity=".55"/>
+        <path d="M112 48 V123" fill="none" stroke="#c49be6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+      </g>
+      <g id="q263-acquisition-period-learning-curve">
+        <path d="M36 118 C58 116 70 100 80 82 C88 66 98 60 112 59 H154" fill="none" stroke="#c49be6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36" cy="118" r="3.2" fill="#c49be6" stroke="#1b3049" stroke-width="1"/>
+        <circle cx="62" cy="107.5" r="3.2" fill="#c49be6" stroke="#1b3049" stroke-width="1"/>
+        <circle cx="82" cy="78.5" r="3.2" fill="#c49be6" stroke="#1b3049" stroke-width="1"/>
+      </g>
+      <g id="q263-acquisition-period-labels">
+        <text x="39" y="90" font-size="8.5" text-anchor="start" fill="#dfc3f5">First try</text>
+        <circle cx="112" cy="59" r="6.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M109 59 L111.4 61.6 L115.4 56.4" fill="none" stroke="#c3f4e2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="137" y="76" font-size="9" font-weight="bold" fill="#c3f4e2">Learned</text>
+      </g>
+      <g id="q263-acquisition-period-period-bracket">
+        <path d="M36 130 V135 H112 V130" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="74" y="148" font-size="9" font-weight="bold" fill="#dfc3f5">Acquisition period</text>
+        <text x="142" y="137" font-size="8.5" fill="#cce5ff">Time</text>
+      </g>
+      <g id="q263-acquisition-period-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">It is a length of time, not a</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">stimulus or a response</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

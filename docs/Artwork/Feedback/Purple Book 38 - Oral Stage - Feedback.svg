@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q38-oral-title q38-oral-desc" data-purple-book-question="38" data-answer-index="0" data-concept-id="oral-stage" font-family="system-ui,sans-serif">
+  <title id="q38-oral-title">Oral Stage</title>
+  <desc id="q38-oral-desc">A baby has a dummy in the mouth, and a ring marks the mouth. A feeding bottle and a teething ring show sucking and biting. A row of five numbers marks the first stage.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q38-oral-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Oral Stage</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Freud: birth to about age 1</text>
+        <g id="q38-oral-baby">
+          <circle cx="60" cy="92" r="30" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><circle cx="29" cy="93" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="91" cy="93" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M60 62 Q53 68 59 72 Q65 73 64 68" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="49" cy="88" r="2.4" fill="#cce5ff"/><circle cx="71" cy="88" r="2.4" fill="#cce5ff"/>
+        </g>
+        <g id="q38-oral-mouth-focus">
+          <ellipse cx="60" cy="105" rx="10" ry="6" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/><circle cx="60" cy="105" r="3.6" fill="none" stroke="#ffe3b0" stroke-width="1.4"/><ellipse cx="60" cy="105" rx="15" ry="10.5" fill="none" stroke="#e3b264" stroke-width="1" stroke-dasharray="2.5 2"/><text x="60" y="135" font-size="9" fill="#e3b264" font-weight="bold">Focus: the mouth</text>
+        </g>
+        <g id="q38-oral-bottle">
+          <path d="M117 67 H129 M119 67 Q119 63 121.5 62 Q121 57 123 57 Q125 57 124.5 62 Q127 63 127 67" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><rect x="115" y="67" width="16" height="25" rx="3.5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/><path d="M116 77 H130 V88.5 Q130 91 127.5 91 H118.5 Q116 91 116 88.5 Z" fill="#cce5ff"/><text x="147" y="82" font-size="8.5" fill="#cce5ff">Suck</text>
+        </g>
+        <g id="q38-oral-teething-ring">
+          <circle cx="123" cy="117" r="9" fill="none" stroke="#83b7e8" stroke-width="5"/><circle cx="123" cy="117" r="9" fill="none" stroke="#294764" stroke-width="2.5" stroke-dasharray="4 3"/><text x="147" y="120" font-size="8.5" fill="#cce5ff">Bite</text>
+        </g>
+        <g id="q38-oral-stage-strip">
+          <path d="M40.0 154 H136.0" stroke="#7892b0" stroke-width="1"/><circle cx="40.0" cy="154" r="7" fill="#83b7e8" stroke="#83b7e8" stroke-width="1.4"/><text x="40.0" y="156.9" font-size="8.5" fill="#1b3049" font-weight="bold">1</text><circle cx="64.0" cy="154" r="5.6" fill="#294764" stroke="#83b7e8" stroke-width="0.8"/><text x="64.0" y="156.9" font-size="7.5" fill="#cce5ff">2</text><circle cx="88.0" cy="154" r="5.6" fill="#294764" stroke="#83b7e8" stroke-width="0.8"/><text x="88.0" y="156.9" font-size="7.5" fill="#cce5ff">3</text><circle cx="112.0" cy="154" r="5.6" fill="#294764" stroke="#83b7e8" stroke-width="0.8"/><text x="112.0" y="156.9" font-size="7.5" fill="#cce5ff">4</text><circle cx="136.0" cy="154" r="5.6" fill="#294764" stroke="#83b7e8" stroke-width="0.8"/><text x="136.0" y="156.9" font-size="7.5" fill="#cce5ff">5</text>
+        </g>
+        <g id="q38-oral-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A baby finds pleasure</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">through the mouth</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

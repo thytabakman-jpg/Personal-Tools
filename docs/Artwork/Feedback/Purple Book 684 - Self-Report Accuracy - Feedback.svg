@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q684-selfreport-title q684-selfreport-desc" data-purple-book-question="684" data-answer-index="0" data-concept-id="self-report-accuracy" font-family="system-ui,sans-serif">
+  <title id="q684-selfreport-title">Self-Report Accuracy</title>
+  <desc id="q684-selfreport-desc">On the left, six dots show how many times something happened. On the right, a client says a smaller number in a speech bubble with only two filled dots. Below, three reasons are given: wanting to please, forgetting, and reactivity, because self-monitoring changes the behaviour itself.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q684-selfreport-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Self-Report Accuracy</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Answers are often inaccurate</text>
+        <g id="q684-selfreport-what-happened">
+          <text x="43" y="59" font-size="8.5" fill="#cce5ff" font-weight="bold">Actual</text>
+          <rect x="18" y="65" width="50" height="38" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="30" cy="77.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="43" cy="77.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="56" cy="77.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="30" cy="90.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="43" cy="90.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="56" cy="90.5" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q684-selfreport-not-equal">
+          <path d="M80 81 H92 M80 87 H92 M90 76 L82 92" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q684-selfreport-what-is-reported">
+          <text x="130" y="59" font-size="8.5" fill="#ffe3b0" font-weight="bold">Reported</text>
+          <path d="M109 65 H151 Q156 65 156 70 V98 Q156 103 151 103 H122 L114 110 L115 103 H109 Q104 103 104 98 V70 Q104 65 109 65 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="117" cy="77.5" r="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="130" cy="77.5" r="4.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <circle cx="143" cy="77.5" r="4.5" fill="none" stroke="#e3b264" stroke-dasharray="2 2"/>
+          <circle cx="117" cy="90.5" r="4.5" fill="none" stroke="#e3b264" stroke-dasharray="2 2"/>
+          <circle cx="130" cy="90.5" r="4.5" fill="none" stroke="#e3b264" stroke-dasharray="2 2"/>
+          <circle cx="143" cy="90.5" r="4.5" fill="none" stroke="#e3b264" stroke-dasharray="2 2"/>
+          <circle cx="105" cy="113" r="4.0" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M97.8 125.0 Q98.6 118.6 105 118.6 Q111.4 118.6 112.2 125.0 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q684-selfreport-reasons">
+          <text x="56" y="121" font-size="8.5" fill="#83b7e8" font-weight="bold">Why they differ</text>
+          <rect x="17" y="128" width="69" height="14" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="51.5" y="138" font-size="8" fill="#dfc3f5">Wish to please</text>
+          <rect x="90" y="128" width="69" height="14" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="124.5" y="138" font-size="8" fill="#dfc3f5">Poor memory</text>
+          <rect x="17" y="146" width="142" height="18" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="88" y="158" font-size="8" fill="#dfc3f5">Reactivity: tracking changes the act</text>
+        </g>
+        <g id="q684-selfreport-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Useful, but check it</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">against other sources</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

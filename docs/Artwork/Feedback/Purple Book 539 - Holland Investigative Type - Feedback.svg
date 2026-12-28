@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q539-investigative-title q539-investigative-desc" data-purple-book-question="539" data-answer-index="0" data-concept-id="holland-investigative-type" font-family="system-ui,sans-serif">
+<title id="q539-investigative-title">Holland Investigative Type</title>
+<desc id="q539-investigative-desc">The picture shows a laboratory flask with bubbles under a magnifying glass, next to a graph of results. On the RIASEC hexagon, Investigative is highlighted and a dashed line joins it to Enterprising, the opposite and least similar type. Example jobs: Chemist, mathematician.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q539-investigative-art" text-anchor="middle" font-size="10">
+<g transform="translate(0 -6)">
+<text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Holland</text>
+<text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Investigative Type</text>
+<text x="88" y="49" font-size="10" fill="#83b7e8">Explore and analyse</text>
+<g id="q539-investigative-scene">
+<path d="M38 62 H54 M41 62 V83 L23 124 Q21 130 27 130 H65 Q71 130 69 124 L51 83 V62" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 104 H58.5 L66 122 Q68 127 63 127 H29 Q24 127 26 122 Z" fill="#285b4a" stroke="#78d8b8"/><circle cx="42" cy="114" r="3" fill="#78d8b8"/><circle cx="52" cy="119" r="2" fill="#78d8b8"/><circle cx="47" cy="96" r="2" fill="#78d8b8"/><path d="M77 101 V130 H104" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 125 L87 118 L93 120 L101 107" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="73" r="12" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M88.5 81.5 L98 91" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="78" font-size="14" fill="#ffe3b0" font-weight="bold">?</text>
+</g>
+<g id="q539-investigative-riasec-hexagon">
+<path d="M123.5 65.8 L144.5 65.8 L155.0 84.0 L144.5 102.2 L123.5 102.2 L113.0 84.0 Z" fill="none" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M144.5 65.8 L123.5 102.2" stroke="#e3b264" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+<circle cx="123.5" cy="65.8" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="123.5" y="68.6" font-size="8" fill="#cce5ff" font-weight="bold">R</text>
+<circle cx="144.5" cy="65.8" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="144.5" y="69.0" font-size="9" fill="#c3f4e2" font-weight="bold">I</text>
+<circle cx="155.0" cy="84.0" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="155.0" y="86.8" font-size="8" fill="#cce5ff" font-weight="bold">A</text>
+<circle cx="144.5" cy="102.2" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="144.5" y="105.0" font-size="8" fill="#cce5ff" font-weight="bold">S</text>
+<circle cx="123.5" cy="102.2" r="6.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="123.5" y="105.0" font-size="8" fill="#ffe3b0" font-weight="bold">E</text>
+<circle cx="113.0" cy="84.0" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="113.0" y="86.8" font-size="8" fill="#cce5ff" font-weight="bold">C</text>
+<text x="134" y="125" font-size="8" fill="#e3b264">Least like:</text>
+<text x="134" y="135" font-size="8" fill="#ffe3b0">Enterprising</text>
+</g>
+<g id="q539-investigative-example-jobs">
+<rect x="19" y="145" width="138" height="18" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><rect x="26" y="151.5" width="11" height="7.5" rx="1.3" fill="none" stroke="#78d8b8" stroke-width="1.2"/><path d="M29.3 151.5 V149.5 H33.7 V151.5 M26 155 H37" fill="none" stroke="#78d8b8" stroke-width="1.2"/><text x="97" y="157" font-size="8.5" fill="#e1fff4">Chemist, mathematician</text>
+</g>
+<g id="q539-investigative-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">Thinks a way through</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">the problem</text>
+</g>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

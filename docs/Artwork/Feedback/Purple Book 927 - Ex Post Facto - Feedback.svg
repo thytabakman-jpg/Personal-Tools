@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q927-ex-post-facto-title q927-ex-post-facto-desc" data-purple-book-question="927" data-answer-index="1" data-concept-id="ex-post-facto" font-family="system-ui,sans-serif">
+  <title id="q927-ex-post-facto-title">Ex Post Facto</title>
+  <desc id="q927-ex-post-facto-desc">A timeline runs from past to now. In the past, two groups already had different treatments. A researcher with a magnifying glass stands at now and looks back to compare the results of the two groups.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q927-ex-post-facto-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ex Post Facto</text><text x="88" y="42" font-size="10" fill="#83b7e8">Causal-comparative research</text>
+        <g id="q927-ex-post-facto-existing-groups">
+          <rect x="15" y="56" width="42" height="62" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="36" y="67" font-size="8.5" fill="#cce5ff">Group 1</text><text x="36" y="78" font-size="8" fill="#cce5ff">had A</text><circle cx="24" cy="89" r="3.06" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M18.49 98.18 Q19.1 93.28 24 93.28 Q28.9 93.28 29.51 98.18 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="48" cy="89" r="3.06" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M42.49 98.18 Q43.1 93.28 48 93.28 Q52.9 93.28 53.51 98.18 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="36" cy="101" r="3.06" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M30.49 110.18 Q31.1 105.28 36 105.28 Q40.9 105.28 41.51 110.18 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><rect x="62" y="56" width="42" height="62" rx="5" fill="#3a2f4e" stroke="#c49be6" stroke-width="1.2"/><text x="83" y="67" font-size="8.5" fill="#dfc3f5">Group 2</text><text x="83" y="78" font-size="8" fill="#dfc3f5">had B</text><circle cx="71" cy="89" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M65.49 98.18 Q66.1 93.28 71 93.28 Q75.9 93.28 76.51 98.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="95" cy="89" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M89.49 98.18 Q90.1 93.28 95 93.28 Q99.9 93.28 100.51 98.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="83" cy="101" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M77.49 110.18 Q78.1 105.28 83 105.28 Q87.9 105.28 88.51 110.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q927-ex-post-facto-researcher-looks-back">
+          <circle cx="143" cy="96" r="6.59" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M131.14 115.76 Q132.46 105.22 143 105.22 Q153.54 105.22 154.86 115.76 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="122" cy="93" r="8" fill="#1b3049" stroke="#e3b264" stroke-width="1.8"/><path d="M127.8 98.8 L133 108" fill="none" stroke="#e3b264" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="68" font-size="8" fill="#c3f4e2">Researcher</text><text x="138" y="78" font-size="8" fill="#c3f4e2">compares</text>
+        </g>
+        <g id="q927-ex-post-facto-timeline">
+          <path d="M18 129 H158" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="129" r="3.2" fill="#cce5ff"/><circle cx="143" cy="129" r="3.2" fill="#cce5ff"/><text x="60" y="145" font-size="8.5" fill="#cce5ff" font-weight="bold">Past</text><text x="143" y="145" font-size="8.5" fill="#cce5ff" font-weight="bold">Now</text>
+        </g>
+        <g id="q927-ex-post-facto-after-the-fact">
+          <path d="M131 142 H73 M78.5 138 L72.5 142 L78.5 146" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="101" y="158" font-size="8.5" fill="#ffe3b0">Looks back: after the fact</text>
+        </g>
+        <g id="q927-ex-post-facto-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">No control of the IV, so it</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">cannot prove the cause</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

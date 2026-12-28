@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q299-ratio-interval-title q299-ratio-interval-desc" data-purple-book-question="299" data-answer-index="0" data-concept-id="ratio-and-interval-schedules" font-family="system-ui,sans-serif">
+  <title id="q299-ratio-interval-title">Ratio and Interval Schedules</title>
+  <desc id="q299-ratio-interval-desc">Two panels. In the ratio panel, a set of five responses is counted and then a reinforcer follows. In the interval panel, a clock shows time passing, then one response brings the reinforcer. A strip explains that fixed means a set amount and variable means an average amount.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q299-ratio-interval-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Ratio and Interval</text>
+      <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Schedules</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Count responses, or time</text>
+      <g id="q299-ratio-interval-ratio-panel">
+        <rect x="16" y="57" width="69" height="77" rx="6" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="50.5" y="70" font-size="10" fill="#cce5ff" font-weight="bold">Ratio</text>
+        <circle cx="34" cy="83" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="34" y="85.8" font-size="7.5" fill="#cce5ff">1</text>
+        <circle cx="50.5" cy="83" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="50.5" y="85.8" font-size="7.5" fill="#cce5ff">2</text>
+        <circle cx="67" cy="83" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="67" y="85.8" font-size="7.5" fill="#cce5ff">3</text>
+        <circle cx="42" cy="97" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="42" y="99.8" font-size="7.5" fill="#cce5ff">4</text>
+        <circle cx="59" cy="97" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="59" y="99.8" font-size="7.5" fill="#cce5ff">5</text>
+        <path d="M50.5 106.0 L52.4 110.5 L57.2 110.8 L53.5 114.0 L54.6 118.7 L50.5 116.2 L46.4 118.7 L47.5 114.0 L43.8 110.8 L48.6 110.5 Z" fill="#78d8b8"/>
+        <text x="50.5" y="130" font-size="8.5" fill="#cce5ff">Number</text>
+      </g>
+      <g id="q299-ratio-interval-interval-panel">
+        <rect x="91" y="57" width="69" height="77" rx="6" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="125.5" y="70" font-size="10" fill="#cce5ff" font-weight="bold">Interval</text>
+        <circle cx="109" cy="92" r="13" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/>
+        <path d="M109 84 V92 L115 96" fill="none" stroke="#ffe3b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M109 81 V82.5 M109 101.5 V103 M98 92 H99.5 M118.5 92 H120" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M125 92 H136 M132 88.5 L136 92 L132 95.5" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="146" cy="92" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M146 99 V103" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M146.0 105.0 L147.9 109.5 L152.7 109.8 L149.0 113.0 L150.1 117.7 L146.0 115.2 L141.9 117.7 L143.0 113.0 L139.3 109.8 L144.1 109.5 Z" fill="#78d8b8"/>
+        <text x="125.5" y="130" font-size="8.5" fill="#cce5ff">Time</text>
+      </g>
+      <g id="q299-ratio-interval-fixed-and-variable">
+        <text x="88" y="147" font-size="8.5" fill="#cce5ff">Fixed: a set amount</text>
+        <text x="88" y="159" font-size="8.5" fill="#cce5ff">Variable: an average amount</text>
+      </g>
+      <g id="q299-ratio-interval-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Ratio: how many responses</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">Interval: how much time</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q567-a-title q567-a-desc" data-purple-book-question="567" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q567-a-title">Unemployment</title>
+  <desc id="q567-a-desc">Two columns stand on one baseline. The Skills column is full, below a graduation cap. The Job column is only an empty dashed outline, and a magnifying glass shows that the worker is looking for work.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q567-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Unemployment</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">No job at all</text>
+        <g id="q567-a-baseline">
+          <path d="M20 148 H156" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q567-a-skills-column">
+          <rect x="30" y="82" width="38" height="66" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="49" y="118" font-size="9" font-weight="bold" fill="#cce5ff">Skills</text><path d="M37 68 L49 63 L61 68 L49 73 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 71 V76 Q49 79 55 76 V71 M61 68 V76" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="49" y="161" font-size="8.5" fill="#cce5ff">Worker has</text>
+        </g>
+        <g id="q567-a-empty-job-column">
+          <rect x="108" y="82" width="38" height="66" rx="2" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="3 3"/><text x="127" y="118" font-size="9" font-weight="bold" fill="#c3f4e2">None</text><text x="127" y="161" font-size="8.5" fill="#cce5ff">Job</text>
+        </g>
+        <g id="q567-a-search-for-work">
+          <circle cx="125" cy="65" r="7" fill="none" stroke="#e3b264" stroke-width="1.2"/><path d="M130 70 L136 76" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="68" font-size="8.5" fill="#ffe3b0">Looking</text><path d="M74 75 H98 M94 71.5 L98.5 75 L94 78.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q567-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Wants work and is available,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">but has no job</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

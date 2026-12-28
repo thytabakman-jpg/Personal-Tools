@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q481-a-title q481-a-desc" data-purple-book-question="481" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q481-a-title">Developing Intimacy</title>
+  <desc id="q481-a-desc">Five members sit close together. Lines join every member to every other member, and a heart is in the centre. Two members say that they can share and that they trust each other. A timeline marks a middle part of the group, before the final part.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q481-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Developing Intimacy</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Closeness between members</text>
+        <g id="q481-a-bonds-between-members">
+          <path d="M88 74 L59 95 M88 74 L117 95 M88 74 L70 125 M88 74 L106 125 M59 95 L117 95 M59 95 L70 125 M59 95 L106 125 M117 95 L70 125 M117 95 L106 125 M70 125 L106 125" fill="none" stroke="#c49be6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/>
+        </g>
+        <g id="q481-a-close-members">
+          <circle cx="88" cy="68" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M80.35 80.75 Q81.2 73.95 88 73.95 Q94.8 73.95 95.65 80.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="59" cy="89" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M51.35 101.75 Q52.2 94.95 59 94.95 Q65.8 94.95 66.65 101.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="117" cy="89" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M109.35 101.75 Q110.2 94.95 117 94.95 Q123.8 94.95 124.65 101.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="70" cy="119" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M62.35 131.75 Q63.2 124.95 70 124.95 Q76.8 124.95 77.65 131.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="106" cy="119" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M98.35 131.75 Q99.2 124.95 106 124.95 Q112.8 124.95 113.65 131.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q481-a-heart">
+          <path d="M88 112 L78.5 102 Q74.5 95.5 80 92.5 Q85 90.5 88 96 Q91 90.5 96 92.5 Q101.5 95.5 97.5 102 Z" fill="#4d3a63" stroke="#dfc3f5" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
+        <g id="q481-a-trust-statements">
+          <path d="M18 64 H60 Q64 64 64 68 V75 Q64 79 60 79 H58 L55 84 L52 79 H18 Q14 79 14 75 V68 Q14 64 18 64 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="39" y="74.5" font-size="8.5" fill="#dfc3f5">I can share</text>
+          <path d="M116 64 H158 Q162 64 162 68 V75 Q162 79 158 79 H124 L121 84 L118 79 H116 Q112 79 112 75 V68 Q112 64 116 64 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="137" y="74.5" font-size="8.5" fill="#dfc3f5">I trust you</text>
+        </g>
+        <g id="q481-a-group-timeline">
+          <path d="M36 151 H140" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="70.67" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="105.33" cy="151" r="5" fill="#c49be6" stroke="#ffffff" stroke-width="1.2"/>
+          <circle cx="140" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="165" font-size="8.5" fill="#cce5ff">Early</text>
+          <text x="140" y="165" font-size="8.5" fill="#cce5ff">Final</text>
+        </g>
+        <g id="q481-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Trust and closeness deepen</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">while the group is together</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

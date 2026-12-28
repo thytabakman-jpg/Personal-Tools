@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q223-intellectualisation-title q223-intellectualisation-desc" data-purple-book-question="223" font-family="system-ui,sans-serif">
+  <title id="q223-intellectualisation-title">Intellectualisation</title>
+  <desc id="q223-intellectualisation-desc">On the left, a person with a chart in the head studies the theory of loss. A brick wall separates this thinking from a heart marked grief on the right.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)" text-anchor="middle">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q223-intellectualisation-heading"><text x="88" y="20" font-size="13" font-weight="bold" fill="#cce5ff">Intellectualisation</text><text x="88" y="36" font-size="10" fill="#83b7e8">Analysis in place of emotion</text></g>
+    <g id="q223-intellectualisation-art">
+      <g id="q223-intellectualisation-thinking"><path d="M22 142 V130 Q22 114 38 114 H70 Q86 114 86 130 V142 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="54" cy="91" r="20" fill="#3f345c" stroke="#B38FE5" stroke-width="1.2"/><path d="M43 82 V101 H66" fill="none" stroke="#e2d3fa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="95" width="4" height="6" fill="#B38FE5"/><rect x="52" y="91" width="4" height="10" fill="#B38FE5"/><rect x="58" y="86" width="4" height="15" fill="#B38FE5"/><text x="54" y="127" font-size="8.5" fill="#cce5ff">“Theories</text><text x="54" y="137" font-size="8.5" fill="#cce5ff">of loss...”</text><text x="54" y="62" font-size="9" font-weight="bold" fill="#e2d3fa">Thinking</text></g>
+      <g id="q223-intellectualisation-wall"><rect x="92" y="52" width="13" height="90" rx="1" fill="#3a4d64" stroke="#a9c6e2" stroke-width="1.2"/><path d="M92 64.9 H105 M92 77.7 H105 M92 90.6 H105 M92 103.4 H105 M92 116.3 H105 M92 129.1 H105 M98.5 52 V64.9 M98.5 77.7 V90.6 M98.5 103.4 V116.3 M98.5 129.1 V142" fill="none" stroke="#a9c6e2" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="q223-intellectualisation-feeling"><text x="133" y="62" font-size="9" font-weight="bold" fill="#bdf3ec">Feeling</text><path transform="translate(133 96) scale(2.5)" d="M0 8 C-12 0 -9 -8 -4.5 -8 C-2 -8 0 -6 0 -4 C0 -6 2 -8 4.5 -8 C9 -8 12 0 0 8 Z" fill="#174a50" stroke="#00BCAA" stroke-width="0.48"/><text x="133" y="97" font-size="9" fill="#bdf3ec">Grief</text></g>
+      <g id="q223-intellectualisation-kept-apart"><text x="133" y="128" font-size="8.5" fill="#bdf3ec">Not felt</text><text x="133" y="138" font-size="8.5" fill="#bdf3ec">or shown</text><text x="88" y="155" font-size="8.5" fill="#cce5ff">Facts are easier than feelings</text></g>
+    </g>
+    <g id="feedback-takeaway" data-component="takeaway"><text x="88" y="180" font-size="10" fill="#cce5ff">Abstract ideas keep a</text><text x="88" y="193" font-size="10" fill="#cce5ff">painful feeling at a distance</text></g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

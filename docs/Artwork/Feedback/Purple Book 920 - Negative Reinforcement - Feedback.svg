@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q920-a-title q920-a-desc" data-purple-book-question="920" data-answer-index="0" font-family="system-ui,sans-serif">
+  <title id="q920-a-title">Negative Reinforcement</title>
+  <desc id="q920-a-desc">A smelly bin on the left. A person takes the rubbish out, and the bin on the right has no smell. Below, rising bars show that the person takes the rubbish out more often.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#DB9046"/>
+    <g id="q920-a-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Negative</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Reinforcement</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">It strengthens behaviour</text>
+        <g id="q920-a-unpleasant-condition">
+          <path d="M29 76 Q25 72 29 68 Q33 64 29 60 M37 76 Q33 72 37 68 Q41 64 37 60 M45 76 Q41 72 45 68 Q49 64 45 60" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 86 L28 111 H46 L48 86 Z M33 92 L33.7 105 M41 92 L40.3 105" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/><path d="M24 86 H50 M33 86 V83 H41 V86" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round"/>
+          <text x="37" y="123" font-size="8.5" fill="#ffe3b0">Bad smell</text>
+        </g>
+        <g id="q920-a-behaviour">
+          <circle cx="88" cy="75" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M77 95 Q78 84 88 84 Q98 84 99 95 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M60 103 H116 M112 99 L116 103 L112 107" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="114" font-size="8.5" fill="#cce5ff">Take the</text>
+          <text x="88" y="123.5" font-size="8" fill="#cce5ff">rubbish out</text>
+        </g>
+        <g id="q920-a-condition-removed">
+          <path d="M130 86 L132 111 H150 L152 86 Z M137 92 L137.7 105 M145 92 L144.3 105" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linejoin="round"/><path d="M128 86 H154 M137 86 V83 H145 V86" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M135 71 L139 75 L147 65" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="141" y="123" font-size="8" fill="#c3f4e2">Smell gone</text>
+        </g>
+        <g id="q920-a-behaviour-increases">
+          <rect x="20" y="131" width="136" height="32" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="74" y="145" font-size="8.5" fill="#c3f4e2">Next time: the person</text>
+          <text x="74" y="156" font-size="8.5" fill="#c3f4e2">does it more often</text>
+          <rect x="123" y="150" width="7" height="7" rx="1" fill="#78d8b8"/>
+          <rect x="133" y="144" width="7" height="13" rx="1" fill="#78d8b8"/>
+          <rect x="143" y="137" width="7" height="20" rx="1" fill="#78d8b8"/>
+        </g>
+        <g id="q920-a-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">An unpleasant thing stops,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">so the behaviour increases</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

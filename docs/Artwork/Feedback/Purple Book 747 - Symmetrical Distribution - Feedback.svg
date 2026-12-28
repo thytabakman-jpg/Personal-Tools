@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q747-symmetrical-title q747-symmetrical-desc" data-purple-book-question="747" data-answer-index="1" data-concept-id="symmetrical-distribution" font-family="system-ui,sans-serif">
+  <title id="q747-symmetrical-title">Symmetrical Distribution</title>
+  <desc id="q747-symmetrical-desc">A bell-shaped curve is divided by a dashed fold line at its centre. The left and right halves are mirror images, with equal arrows on each side. The mean, median and mode are together at the centre.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q747-symmetrical-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Symmetrical</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Distribution</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">The two halves match</text>
+        <g id="q747-symmetrical-mirror-halves">
+          <path d="M24 143 L24 141.8 L26 141.4 L28 141.0 L30 140.5 L32 139.9 L34 139.2 L36 138.3 L38 137.4 L40 136.2 L42 134.9 L44 133.4 L46 131.7 L48 129.8 L50 127.7 L52 125.4 L54 122.9 L56 120.2 L58 117.4 L60 114.4 L62 111.3 L64 108.2 L66 105.0 L68 101.9 L70 98.8 L72 95.9 L74 93.1 L76 90.6 L78 88.4 L80 86.5 L82 85.0 L84 83.9 L86 83.2 L88 83.0 L88 143 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 143 L88 83.0 L90 83.2 L92 83.9 L94 85.0 L96 86.5 L98 88.4 L100 90.6 L102 93.1 L104 95.9 L106 98.8 L108 101.9 L110 105.0 L112 108.2 L114 111.3 L116 114.4 L118 117.4 L120 120.2 L122 122.9 L124 125.4 L126 127.7 L128 129.8 L130 131.7 L132 133.4 L134 134.9 L136 136.2 L138 137.4 L140 138.3 L142 139.2 L144 139.9 L146 140.5 L148 141.0 L150 141.4 L152 141.8 L152 143 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 143 H156" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="46" y="157" font-size="8" fill="#cce5ff">Low scores</text>
+          <text x="130" y="157" font-size="8" fill="#dfc3f5">High scores</text>
+        </g>
+        <g id="q747-symmetrical-fold-line">
+          <path d="M88 76 V143" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+        </g>
+        <g id="q747-symmetrical-equal-sides">
+          <path d="M83 124 H62 M65.5 120.5 L61.5 124 L65.5 127.5" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 124 H114 M110.5 120.5 L114.5 124 L110.5 127.5" fill="none" stroke="#cce5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="72" y="137" font-size="8" fill="#cce5ff">Half</text>
+          <text x="104" y="137" font-size="8" fill="#dfc3f5">Half</text>
+        </g>
+        <g id="q747-symmetrical-same-centre">
+          <rect x="32" y="58" width="112" height="16" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <text x="88" y="69" font-size="8.5" fill="#c3f4e2" font-weight="bold">Mean = median = mode</text>
+          <text x="132" y="90" font-size="8" fill="#cce5ff">(with one</text>
+          <text x="132" y="100" font-size="8" fill="#cce5ff">peak)</text>
+        </g>
+        <g id="q747-symmetrical-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">No long tail on one side, so</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the mean is a fair centre</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

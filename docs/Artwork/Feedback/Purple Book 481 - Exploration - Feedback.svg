@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q481-c-title q481-c-desc" data-purple-book-question="481" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q481-c-title">Exploration</title>
+  <desc id="q481-c-desc">A leader and three members sit far apart around a dashed group circle. The members ask whether it is safe, who is here and what will happen. A timeline marks the early part of the group.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q481-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="27" font-size="13" font-weight="bold" fill="#cce5ff">Exploration</text>
+        <text x="88" y="43" font-size="10" fill="#83b7e8">Getting to know the group</text>
+        <g id="q481-c-loose-group-circle">
+          <ellipse cx="88" cy="112" rx="50" ry="22" fill="#24405c" stroke="#83b7e8" stroke-width="1.4" stroke-dasharray="4 4"/>
+        </g>
+        <g id="q481-c-leader">
+          <circle cx="88" cy="122" r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M80.35 134.75 Q81.2 127.95 88 127.95 Q94.8 127.95 95.65 134.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="114" y="143" font-size="8.5" fill="#cce5ff">Leader</text>
+        </g>
+        <g id="q481-c-members-with-questions">
+          <circle cx="38" cy="104" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M30.35 116.75 Q31.2 109.95 38 109.95 Q44.8 109.95 45.65 116.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="88" cy="85" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M80.35 97.75 Q81.2 90.95 88 90.95 Q94.8 90.95 95.65 97.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="138" cy="104" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M130.35 116.75 Q131.2 109.95 138 109.95 Q144.8 109.95 145.65 116.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M18 79 H58 Q62 79 62 83 V90 Q62 94 58 94 H41 L38 99 L35 94 H18 Q14 94 14 90 V83 Q14 79 18 79 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="38" y="89.5" font-size="8" fill="#dfc3f5">Is it safe?</text>
+          <path d="M63 58 H113 Q117 58 117 62 V69 Q117 73 113 73 H91 L88 78 L85 73 H63 Q59 73 59 69 V62 Q59 58 63 58 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="88" y="68.5" font-size="8.5" fill="#dfc3f5">Who is here?</text>
+          <path d="M118 79 H158 Q162 79 162 83 V90 Q162 94 158 94 H141 L138 99 L135 94 H118 Q114 94 114 90 V83 Q114 79 118 79 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><text x="138" y="89.5" font-size="8" fill="#dfc3f5">What next?</text>
+        </g>
+        <g id="q481-c-group-timeline">
+          <path d="M36 151 H140" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="151" r="5" fill="#c49be6" stroke="#ffffff" stroke-width="1.2"/>
+          <circle cx="70.67" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="105.33" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="140" cy="151" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="36" y="165" font-size="8.5" fill="#cce5ff">Early</text>
+          <text x="140" y="165" font-size="8.5" fill="#cce5ff">Final</text>
+        </g>
+        <g id="q481-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Early on, members explore</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">concerns and find their place</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

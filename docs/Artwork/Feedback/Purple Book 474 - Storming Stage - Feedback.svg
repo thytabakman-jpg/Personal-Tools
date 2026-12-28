@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q474-storming-stage-title q474-storming-stage-desc" data-purple-book-question="474" data-answer-index="1" data-concept-id="storming-stage" font-family="system-ui,sans-serif">
+  <title id="q474-storming-stage-title">Storming Stage</title>
+  <desc id="q474-storming-stage-desc">Two pairs of members face each other. A jagged clash sits between them. One side says My plan, the other says No, mine. The strip marks stage 2 of 5. The matching Yalom stage is conflict.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q474-storming-stage-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Storming Stage</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Conflict and power struggles</text>
+        <g id="q474-storming-stage-left-side">
+          <circle cx="31" cy="93" r="5.1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M21.82 108.3 Q22.84 100.14 31 100.14 Q39.16 100.14 40.18 108.3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="52" cy="93" r="5.1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M42.82 108.3 Q43.84 100.14 52 100.14 Q60.16 100.14 61.18 108.3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M23 56 H70 Q74 56 74 60 V73 Q74 77 70 77 H47 L42 84 L37 77 H23 Q19 77 19 73 V60 Q19 56 23 56 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="46.5" y="69.5" font-size="8" fill="#cce5ff">“My plan!”</text>
+        </g>
+        <g id="q474-storming-stage-right-side">
+          <circle cx="124" cy="93" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M114.82 108.3 Q115.84 100.14 124 100.14 Q132.16 100.14 133.18 108.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="145" cy="93" r="5.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M135.82 108.3 Q136.84 100.14 145 100.14 Q153.16 100.14 154.18 108.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M106 56 H153 Q157 56 157 60 V73 Q157 77 153 77 H139 L134 84 L129 77 H106 Q102 77 102 73 V60 Q102 56 106 56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="129.5" y="69.5" font-size="8" fill="#dfc3f5">“No, mine!”</text>
+        </g>
+        <g id="q474-storming-stage-clash">
+          <path d="M88 80 L91.5 88 L99 84 L96.5 92 L104 96 L96.5 100 L99 108 L91.5 104 L88 112 L84.5 104 L77 108 L79.5 100 L72 96 L79.5 92 L77 84 L84.5 88 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="88" y="99.2" font-size="10" font-weight="bold" fill="#ffe3b0">!</text>
+        </g>
+        <g id="q474-storming-stage-who-leads">
+          <text x="88" y="124" font-size="8.5" fill="#ffe3b0">Who has influence?</text>
+        </g>
+        <g id="q474-storming-stage-five-stage-strip">
+          <path d="M39 153 H137" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="40" y="155.8" font-size="8" fill="#cce5ff">1</text>
+          <circle cx="64" cy="153" r="8" fill="#54452f" stroke="#e3b264" stroke-width="1.8"/><text x="64" y="155.8" font-size="8" font-weight="bold" fill="#ffe3b0">2</text>
+          <circle cx="88" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="88" y="155.8" font-size="8" fill="#cce5ff">3</text>
+          <circle cx="112" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="112" y="155.8" font-size="8" fill="#cce5ff">4</text>
+          <circle cx="136" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="136" y="155.8" font-size="8" fill="#cce5ff">5</text>
+        </g>
+        <g id="q474-storming-stage-yalom-match">
+          <text x="88" y="140" font-size="8.5" font-weight="bold" fill="#ffe3b0">Tuckman 2 = Yalom: conflict</text>
+        </g>
+        <g id="q474-storming-stage-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Members disagree and</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">test the group and leader</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

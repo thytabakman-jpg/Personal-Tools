@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q74-growth-title q74-growth-desc" data-purple-book-question="74" data-answer-index="2" data-concept-id="growth-of-elementary-school-counselling" font-family="system-ui,sans-serif">
+  <title id="q74-growth-title">Growth of Elementary School Counselling</title>
+  <desc id="q74-growth-desc">A timeline runs from the early 1900s to the 1980s. Secondary school guidance, linked with Frank Parsons, starts early. The line for elementary school counselling stays low until the 1960s, and then rises steeply beside a school building.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q74-growth-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Growth of Elementary</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">School Counselling</text><text x="88" y="49" font-size="10" fill="#83b7e8">Took off in the 1960s</text>
+        <g id="q74-growth-secondary-start"><rect x="18" y="60" width="66" height="33" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="51" y="73" font-size="8.5" fill="#cce5ff" font-weight="bold">Secondary</text><text x="51" y="85" font-size="8.5" fill="#cce5ff">Parsons’ work</text><path d="M31 93 V143" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/></g>
+        <g id="q74-growth-elementary-growth"><path d="M24 141 C60 141 82 140 94 136 C116 128 134 108 152 72 V145 H24 Z" fill="#285b4a" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".45"/><path d="M24 141 C60 141 82 140 94 136 C116 128 134 108 152 72 M145 75.5 L152 72 L153.5 80" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g id="q74-growth-elementary-label"><text x="118" y="65" font-size="9" fill="#c3f4e2" font-weight="bold">Elementary</text></g>
+        <g id="q74-growth-elementary-school"><g transform="translate(-3 -11)"><path d="M100 101 L113 91 L126 101 V118 H100 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M110 118 V109 H116 V118" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><rect x="103" y="103" width="4" height="4" rx="0" fill="#c3f4e2" stroke="#c3f4e2" stroke-width="0.5"/><rect x="119" y="103" width="4" height="4" rx="0" fill="#c3f4e2" stroke="#c3f4e2" stroke-width="0.5"/><path d="M113 91 V82 H120 V86 H113" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g id="q74-growth-slow-start"><text x="64" y="121" font-size="8.5" fill="#c3f4e2">Slow start</text></g>
+        <g id="q74-growth-timeline"><path d="M20 146 H158" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M31 143 V149 M98 143 V149 M143 143 V149" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><text x="39" y="161" font-size="8.5" fill="#cce5ff">Early 1900s</text><text x="98" y="161" font-size="10" fill="#e3b264" font-weight="bold">1960s</text><text x="143" y="161" font-size="8.5" fill="#cce5ff">1980s</text></g>
+        <g id="q74-growth-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Secondary guidance first,</text><text x="88" y="199" font-size="10" fill="#cce5ff">elementary school later</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

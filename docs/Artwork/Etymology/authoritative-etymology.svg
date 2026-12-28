@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-authoritative-etymology desc-authoritative-etymology">
+  <title id="title-authoritative-etymology">Authoritative</title>
+  <desc id="desc-authoritative-etymology">Etymology diagram for Authoritative. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-authoritative-etymology" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="389" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Authoritative</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Balanced warmth, structure, and clear authority.</text>
+  <path d="M180 50 V66" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+  <g class="quiz-blur">
+    <g id="authoritative-etymology-component-1-auctoritas">
+      <rect x="80" y="68" width="200" height="44" rx="8" fill="#43284f" stroke="#d6a6ef" stroke-width="1"/>
+      <text x="180" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">auctoritās</text>
+      <text x="180" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#d6a6ef">Latin</text>
+      <text x="180" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#9fffe0" text-decoration="underline">authority</tspan><tspan fill="#eef5ff" >, influence</tspan></text>
+    </g>
+    <path d="M180 112 V126" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+    <g id="authoritative-etymology-component-2-authoritative-c-1600">
+      <rect x="80" y="128" width="200" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">authoritative · c. 1600</text>
+      <text x="180" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="165" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >from </tspan><tspan fill="#9fffe0" text-decoration="underline">authority</tspan></text>
+    </g>
+    <path d="M180 172 V186" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+    <g id="authoritative-etymology-component-3-due-proper-1650s-1809">
+      <rect x="80" y="188" width="200" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">due / proper · 1650s–1809</text>
+      <text x="180" y="213" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="225" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >having due </tspan><tspan fill="#9fffe0" text-decoration="underline">authority</tspan></text>
+    </g>
+    <path d="M180 232 V250 H59 V266" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+    <path d="M180 250 V266" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+    <path d="M180 250 H301 V266" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-authoritative-etymology)"/>
+    <g id="authoritative-etymology-component-4-authority">
+      <rect x="4" y="268" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="59" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">authority</text>
+      <text x="59" y="293" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="59" y="305" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >root noun</tspan></text>
+    </g>
+    <g id="authoritative-etymology-component-5-authoritative">
+      <rect x="125" y="268" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="2.4"/>
+      <text x="180" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">authoritative</text>
+      <text x="180" y="293" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="305" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >credible / balanced</tspan></text>
+    </g>
+    <g id="authoritative-etymology-component-6-authoritarian">
+      <rect x="246" y="268" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="301" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">authoritarian</text>
+      <text x="301" y="293" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="301" y="305" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >contrasting style</tspan></text>
+    </g>
+  </g>
+  <g class="quiz-blur">
+    <rect x="12" y="330" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="364" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Balanced warmth, structure, and clear authority.</text>
+</svg>

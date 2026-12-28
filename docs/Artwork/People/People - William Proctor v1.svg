@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">William Proctor</title>
+<desc id="desc">William Martin Proctor. Vocational guidance. Wrote Educational and Vocational Guidance (1925), then Workbook in Vocations (1931) with Glidden Ross Benefield and Gilbert Wrenn. Picture: the 1925 book leads to the 1931 book. The 1931 book helped to make the word counselling popular; the usual word before was guidance. In place of a portrait: the 1931 Workbook in Vocations with a pencil.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William Proctor</text>
+</g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="workbook"><path d="M5 5 H58 V88 H5Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8"/><path d="M2 2 H55 V85 H2Z" fill="#24435f" stroke="#9cc3e8"/><g id="title-label"><rect x="4.5" y="7" width="48" height="35" rx="1.5" fill="#dcebfa"/><g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="28.5" y="17">Workbook</text><text x="28.5" y="27">in</text><text x="28.5" y="37">Vocations</text></g></g><path id="writing-lines" d="M9 52 H48 M9 61 H48 M9 70 H48 M9 79 H48" stroke="#5a7fa6" stroke-width=".9"/><g id="pencil" transform="translate(11 78) rotate(-38)" stroke="#1b3049" stroke-width=".7" stroke-linejoin="round"><path d="M0 0 L7 -3.6 V3.6Z" fill="#f3d3a5"/><path d="M0 0 L2.6 -1.35 V1.35Z" fill="#1b3049"/><path d="M7 -3.6 H36 V3.6 H7Z" fill="#e0a458"/><path d="M7 -1.2 H36 M7 1.2 H36" stroke-width=".4"/><path d="M36 -3.6 H39.5 V3.6 H36Z" fill="#dcebfa"/><path d="M39.5 -3.6 H42 Q44 -3.6 44 0 Q44 3.6 42 3.6 H39.5Z" fill="#e59a9a"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1931</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Guidance</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">With Benefield </tspan><tspan x="10" dy="10.5">and Wrenn</tspan></text></g>
+<g id="idea-picture"><rect x="0" y="50" width="78" height="24" rx="2" fill="#34587d" stroke="#83b7e8"/><path d="M4 50 V74" stroke="#83b7e8" stroke-width=".8"/><text x="41.0" y="61" font-size="8" text-anchor="middle" fill="#e5f2ff" font-weight="700">1925</text><text x="41.0" y="71" font-size="8" text-anchor="middle" fill="#e5f2ff">Guidance book</text><path d="M39 75.5 V82 M36 79.5 L39 82.5 L42 79.5" fill="none" stroke="#cce5ff" stroke-width="1.3"/><rect x="0" y="84" width="78" height="24" rx="2" fill="#41658b" stroke="#83b7e8"/><path d="M4 84 V108" stroke="#83b7e8" stroke-width=".8"/><text x="41.0" y="95" font-size="8" text-anchor="middle" fill="#e5f2ff" font-weight="700">1931</text><text x="41.0" y="105" font-size="8" text-anchor="middle" fill="#e5f2ff">The Workbook</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Workbook in Vocations helped</text><text x="88" y="193">make “counselling” popular</text></g>
+</g></svg>

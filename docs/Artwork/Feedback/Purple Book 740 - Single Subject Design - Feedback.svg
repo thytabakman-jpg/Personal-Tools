@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q740-single-subject-design-title q740-single-subject-design-desc" data-purple-book-question="740" data-answer-index="2" data-concept-id="single-subject-design" font-family="system-ui,sans-serif">
+  <title id="q740-single-subject-design-title">Single Subject Design</title>
+  <desc id="q740-single-subject-design-desc">One person is measured many times through four phases: baseline A, treatment B, baseline A and treatment B. The level drops in each B phase and rises again in the second A phase. The person is compared with their own baseline.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q740-single-subject-design-art" text-anchor="middle" font-size="10">
+      <text x="88" y="18" font-size="13" fill="#cce5ff" font-weight="bold">Single Subject Design</text>
+      <text x="88" y="33" font-size="10" fill="#83b7e8">One case, studied closely</text>
+      <g id="q740-single-subject-design-one-person">
+        <g transform="translate(32 76) scale(1.9)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="32" y="115" font-size="10" fill="#dfc3f5" font-weight="bold">N = 1</text>
+      </g>
+      <g id="q740-single-subject-design-phases">
+        <text x="110" y="52" font-size="8.5" fill="#cce5ff">Same person, over time</text>
+        <rect x="56" y="58" width="25" height="59" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+        <text x="68.5" y="70" font-size="11" fill="#cce5ff" font-weight="bold">A</text>
+        <rect x="60" y="79" width="4.5" height="33" fill="#83b7e8"/>
+        <rect x="66" y="77" width="4.5" height="35" fill="#83b7e8"/>
+        <rect x="72" y="80" width="4.5" height="32" fill="#83b7e8"/>
+        <rect x="83" y="58" width="25" height="59" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+        <text x="95.5" y="70" font-size="11" fill="#c3f4e2" font-weight="bold">B</text>
+        <rect x="87" y="89" width="4.5" height="23" fill="#78d8b8"/>
+        <rect x="93" y="96" width="4.5" height="16" fill="#78d8b8"/>
+        <rect x="99" y="100" width="4.5" height="12" fill="#78d8b8"/>
+        <rect x="110" y="58" width="25" height="59" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+        <text x="122.5" y="70" font-size="11" fill="#cce5ff" font-weight="bold">A</text>
+        <rect x="114" y="88" width="4.5" height="24" fill="#83b7e8"/>
+        <rect x="120" y="82" width="4.5" height="30" fill="#83b7e8"/>
+        <rect x="126" y="79" width="4.5" height="33" fill="#83b7e8"/>
+        <rect x="137" y="58" width="25" height="59" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+        <text x="149.5" y="70" font-size="11" fill="#c3f4e2" font-weight="bold">B</text>
+        <rect x="141" y="90" width="4.5" height="22" fill="#78d8b8"/>
+        <rect x="147" y="97" width="4.5" height="15" fill="#78d8b8"/>
+        <rect x="153" y="101" width="4.5" height="11" fill="#78d8b8"/>
+      </g>
+      <g id="q740-single-subject-design-phase-key">
+        <rect x="54" y="123" width="7" height="7" fill="#83b7e8"/>
+        <text x="64" y="130" font-size="8.5" fill="#cce5ff" text-anchor="start">Baseline</text>
+        <rect x="105" y="123" width="7" height="7" fill="#78d8b8"/>
+        <text x="115" y="130" font-size="8.5" fill="#c3f4e2" text-anchor="start">Treatment</text>
+      </g>
+      <g id="q740-single-subject-design-own-control">
+        <rect x="20" y="138" width="136" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+        <text x="88" y="149.5" font-size="8.5" fill="#dfc3f5">Compared with own baseline</text>
+      </g>
+      <g id="q740-single-subject-design-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">No separate control group;</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">hard to generalise from one</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

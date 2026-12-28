@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q866-b-title q866-b-desc" data-purple-book-question="866" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q866-b-title">ICD</title>
+  <desc id="q866-b-desc">The ICD manual opens into chapters for the whole of health. Three examples from ICD-10 are shown: heart conditions with codes that start with I, mental disorders with codes that start with F, and lung conditions with codes that start with J. A code from the mental disorders chapter goes on a claim to a payer.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q866-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="25" font-size="13" font-weight="bold" fill="#cce5ff">ICD</text>
+        <text x="88" y="40" font-size="10" fill="#83b7e8">Classifies health conditions</text>
+        <g id="q866-b-manual">
+          <rect x="55" y="49" width="66" height="20" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M61 49 V69" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="91" y="63.5" font-size="12" font-weight="bold" fill="#cce5ff">ICD</text>
+          <path d="M88 69 V81 M39 81 V75 H137 V81" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q866-b-heart-chapter">
+          <rect x="18" y="81" width="42" height="48" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M39 101 C29 94 31 87 35.5 87 C38 87 39 89.5 39 90.5 C39 89.5 40 87 42.5 87 C47 87 49 94 39 101 Z" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="39" y="112" font-size="8.5" fill="#cce5ff">Heart</text>
+          <text x="39" y="124" font-size="8.5" font-weight="bold" fill="#cce5ff">I codes</text>
+        </g>
+        <g id="q866-b-mental-disorders-chapter">
+          <rect x="67" y="81" width="42" height="48" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M83 102 V98 C78 96 78 85 87 84.5 C95 84 97 90 95.5 93 L97 96 H95 V99 H91 V102" fill="none" stroke="#c3f4e2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="112" font-size="8.5" fill="#c3f4e2">Mental</text>
+          <text x="88" y="124" font-size="8.5" font-weight="bold" fill="#c3f4e2">F codes</text>
+        </g>
+        <g id="q866-b-lung-chapter">
+          <rect x="116" y="81" width="42" height="48" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M134 84 V91 M134 89 L131 92 M134 89 L137 92 M131 88 C126 89 124 97 125.5 101 C129 102 131 99 131 97 Z M137 88 C142 89 144 97 142.5 101 C139 102 137 99 137 97 Z" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 0)"/>
+          <text x="137" y="112" font-size="8.5" fill="#cce5ff">Lungs</text>
+          <text x="137" y="124" font-size="8.5" font-weight="bold" fill="#cce5ff">J codes</text>
+        </g>
+        <g id="q866-b-code-for-payer">
+          <path d="M88 132 V140 M84.5 136 L88 140 L91.5 136" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="26" y="143" width="124" height="19" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="156" font-size="9" fill="#ffe3b0">Code on a payer’s claim</text>
+        </g>
+        <g id="q866-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">World Health Organization</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">system (ICD-10 shown here)</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

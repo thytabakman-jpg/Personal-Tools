@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q550-rainbow-title q550-rainbow-desc" data-purple-book-question="550" data-answer-index="0" data-concept-id="life-career-rainbow" font-family="system-ui,sans-serif">
+  <title id="q550-rainbow-title">Life-Career Rainbow</title>
+  <desc id="q550-rainbow-desc">Donald Super's rainbow. Six coloured bands show life roles: child, student, leisurite, citizen, worker, and parent or homemaker. The bright part of each band shows roughly when the role is active between birth and later life. The roles are played in the home, school, work and community.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q550-rainbow-art" transform="translate(0 -6)">
+        <g id="q550-rainbow-heading">
+          <text x="88.5" y="26" font-size="13" fill="#cce5ff" text-anchor="middle" font-weight="bold">Life-Career Rainbow</text>
+          <text x="88.5" y="42" font-size="10" fill="#83b7e8" text-anchor="middle">Super: roles across life</text></g>
+        <g id="q550-rainbow-role-parent">
+          <path d="M18.50 136.00 A70 70 0 0 1 158.50 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M50.99 76.90 A70 70 0 0 1 157.64 125.05" fill="none" stroke="#8a4a5c" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-parent" d="M27.16 108.31 A67.3 67.3 0 0 1 155.80 136.00" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-parent" startOffset="50%">Parent, homemaker</textPath></text></g>
+        <g id="q550-rainbow-role-worker">
+          <path d="M29.00 136.00 A59.5 59.5 0 0 1 148.00 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M46.43 93.93 A59.5 59.5 0 0 1 134.35 98.07" fill="none" stroke="#85602a" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-worker" d="M31.76 133.32 A56.8 56.8 0 0 1 145.30 136.00" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-worker" startOffset="50%">Worker</textPath></text></g>
+        <g id="q550-rainbow-role-citizen">
+          <path d="M39.50 136.00 A49 49 0 0 1 137.50 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M50.74 104.77 A49 49 0 0 1 137.40 132.92" fill="none" stroke="#2c705a" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-citizen" d="M44.47 121.69 A46.3 46.3 0 0 1 134.80 136.00" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-citizen" startOffset="50%">Citizen</textPath></text></g>
+        <g id="q550-rainbow-role-leisurite">
+          <path d="M50.00 136.00 A38.5 38.5 0 0 1 127.00 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M51.21 126.43 A38.5 38.5 0 0 1 127.00 136.00" fill="none" stroke="#2f6f80" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-leisurite" d="M52.98 131.51 A35.8 35.8 0 0 1 124.30 136.00" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-leisurite" startOffset="50%">Leisurite</textPath></text></g>
+        <g id="q550-rainbow-role-student">
+          <path d="M60.50 136.00 A28 28 0 0 1 116.50 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M61.00 130.75 A28 28 0 0 1 104.96 113.35" fill="none" stroke="#3a6796" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-student" d="M63.20 136.00 A25.3 25.3 0 0 1 112.02 126.69" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-student" startOffset="50%">Student</textPath></text></g>
+        <g id="q550-rainbow-role-child">
+          <path d="M71.00 136.00 A17.5 17.5 0 0 1 106.00 136.00" fill="none" stroke="#294058" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path d="M71.00 136.00 A17.5 17.5 0 0 1 99.65 122.52" fill="none" stroke="#6a4f96" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+          <path id="q550-rainbow-path-child" d="M73.70 136.00 A14.8 14.8 0 0 1 101.89 129.70" fill="none"/>
+          <text font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">
+          <textPath href="#q550-rainbow-path-child" startOffset="50%">Child</textPath></text></g>
+        <g id="q550-rainbow-life-span">
+          <text x="33" y="146.5" font-size="8" fill="#cce5ff" text-anchor="middle">Birth</text>
+          <text x="143" y="146.5" font-size="8" fill="#cce5ff" text-anchor="middle">Later life</text>
+          <path d="M48 143.7 H119 M115.5 140.7 L119 143.7 L115.5 146.7" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q550-rainbow-theatres">
+          <rect x="16" y="151.5" width="145" height="14.5" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88.5" y="161.5" font-size="8.5" fill="#c3f4e2" text-anchor="middle">Home, school, work, community</text></g>
+        <g id="q550-rainbow-takeaway" data-component="takeaway">
+          <text x="88.5" y="186" font-size="10" fill="#cce5ff" text-anchor="middle">Several life roles overlap;</text>
+          <text x="88.5" y="199" font-size="10" fill="#cce5ff" text-anchor="middle">career is more than a job</text></g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

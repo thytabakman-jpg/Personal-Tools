@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q463-social-isolate-title q463-social-isolate-desc" data-purple-book-question="463" data-answer-index="2" data-concept-id="social-isolate" font-family="system-ui,sans-serif">
+  <title id="q463-social-isolate-title">Social Isolate</title>
+  <desc id="q463-social-isolate-desc">Two small group pictures. On the left, three members are linked to one another and the isolate stands apart with no link. On the right, three members all point arrows at the scapegoat, who receives blame.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q463-social-isolate-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Social Isolate</text><text x="88" y="42" font-size="10" fill="#83b7e8">The ignored, silent one</text>
+        <g id="q463-social-isolate-isolate-panel">
+          <rect x="15" y="55" width="70" height="109" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50" y="68" font-size="9" fill="#cce5ff" font-weight="bold">Isolate</text>
+        </g>
+        <g id="q463-social-isolate-linked-members">
+          <path d="M32 86 H66 M34 93 L45 103 M66 93 L55 103" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M22.35 94.75 Q23.2 87.95 30 87.95 Q36.8 87.95 37.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="70" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M62.35 94.75 Q63.2 87.95 70 87.95 Q76.8 87.95 77.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="50" cy="102" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M42.35 114.75 Q43.2 107.95 50 107.95 Q56.8 107.95 57.65 114.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q463-social-isolate-isolate">
+          <circle cx="50" cy="136" r="14" fill="none" stroke="#e3b264" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <circle cx="50" cy="132" r="4.46" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M41.97 145.39 Q42.86 138.25 50 138.25 Q57.14 138.25 58.03 145.39 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M48.32 134.31 q1.68 -1.99 3.36 0" fill="none" stroke="#e3b264" stroke-width="1"/>
+          <circle cx="48.53" cy="131.06" r=".7" fill="#e3b264"/>
+          <circle cx="51.47" cy="131.06" r=".7" fill="#e3b264"/>
+          <text x="50" y="160" font-size="8.5" fill="#ffe3b0">No links</text>
+        </g>
+        <g id="q463-social-isolate-scapegoat-panel">
+          <rect x="91" y="55" width="70" height="109" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="126" y="68" font-size="9" fill="#cce5ff" font-weight="bold">Scapegoat</text>
+        </g>
+        <g id="q463-social-isolate-blaming-members">
+          <circle cx="106" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M98.35 94.75 Q99.2 87.95 106 87.95 Q112.8 87.95 113.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="126" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M118.35 94.75 Q119.2 87.95 126 87.95 Q132.8 87.95 133.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="146" cy="82" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M138.35 94.75 Q139.2 87.95 146 87.95 Q152.8 87.95 153.65 94.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M107 100 L117 121 M112.5 118.5 L117.3 121.5 L118.3 116" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 100 V120 M122.5 116.5 L126 120.5 L129.5 116.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M145 100 L135 121 M133.7 116 L134.7 121.5 L139.5 118.5" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q463-social-isolate-scapegoat">
+          <circle cx="126" cy="132" r="4.46" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M117.97 145.39 Q118.86 138.25 126 138.25 Q133.14 138.25 134.03 145.39 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M124.32 134.31 q1.68 -1.99 3.36 0" fill="none" stroke="#83b7e8" stroke-width="1"/>
+          <circle cx="124.53" cy="131.06" r=".7" fill="#83b7e8"/>
+          <circle cx="127.47" cy="131.06" r=".7" fill="#83b7e8"/>
+          <text x="126" y="160" font-size="8.5" fill="#cce5ff">All the blame</text>
+        </g>
+        <g id="q463-social-isolate-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Gets little or no attention;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a scapegoat gets too much</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

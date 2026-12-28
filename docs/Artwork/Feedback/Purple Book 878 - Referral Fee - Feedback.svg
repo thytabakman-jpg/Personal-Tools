@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q878-referral-fee-title q878-referral-fee-desc" data-purple-book-question="878" data-answer-index="0" data-concept-id="referral-fee" font-family="system-ui,sans-serif">
+  <title id="q878-referral-fee-title">Referral Fee</title>
+  <desc id="q878-referral-fee-desc">One counsellor refers a client to another counsellor. A payment coming back for the referral is crossed out.</desc>
+  <g id="q878-referral-fee-stop-sign-frame"><path d="M55 10 H125 L175 60 V130 L125 180 H55 L5 130 V60 Z" fill="#c91423" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M57 16 H123 L169 62 V128 L123 174 H57 L11 128 V62 Z" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width=".8"/></g>
+  <g text-anchor="middle">
+    <g id="q878-referral-fee-card-title">
+      <text x="90" y="32" font-size="9.2" font-weight="bold" fill="#ffffff">Referral Fee</text>
+    </g>
+    <g id="q878-referral-fee-two-counsellors">
+      <g transform="translate(36 74) scale(1.5)"><circle r="4.25" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></g>
+      <g transform="translate(144 74) scale(1.5)"><circle r="4.25" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></g>
+      <text x="37" y="107" font-size="8.5" fill="#fff">Refers</text>
+      <text x="143" y="107" font-size="8.5" fill="#fff">Receives</text>
+    </g>
+    <g id="q878-referral-fee-client-referred">
+      <text x="90" y="48" font-size="8.5" fill="#fff">Client referred</text>
+      <g transform="translate(90 58) scale(0.9)"><circle r="4.25" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#a30f1c" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></g>
+      <path d="M56 77 H124" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 73 L124 77 L120 81" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="q878-referral-fee-fee-crossed-out">
+      <path d="M117 103 H62" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/><path d="M66 99 L62 103 L66 107" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="90" cy="103" r="12" fill="#a30f1c" stroke="#fff" stroke-width="1.5"/>
+      <text x="90" y="108" font-size="14" font-weight="bold" fill="#fff">$</text>
+      <path d="M82 111 L98 95" fill="none" stroke="#5c0710" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 111 L98 95" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="127" font-size="8.5" fill="#fff">Fee for the referral</text>
+    </g>
+    <g id="q878-referral-fee-takeaway" data-component="takeaway"><text x="90" y="142" font-size="9" font-weight="bold" fill="#ffffff">Never pay or accept a</text><text x="90" y="154" font-size="9" font-weight="bold" fill="#ffffff">fee for a referral</text></g>
+  </g>
+</svg>

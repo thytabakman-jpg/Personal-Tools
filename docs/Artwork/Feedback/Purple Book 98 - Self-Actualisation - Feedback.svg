@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q98-self-act-title q98-self-act-desc" data-purple-book-question="98" data-answer-index="0" data-concept-id="self-actualisation" font-family="system-ui,sans-serif">
+  <title id="q98-self-act-title">Self-Actualisation</title>
+  <desc id="q98-self-act-desc">A staircase of needs rises from body, safety, love and esteem to a wide green top step. A person on the top step reaches a star that stands for full potential.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q98-self-act-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q98-self-act-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Self-Actualisation</text><text x="88" y="42" font-size="10" fill="#83b7e8">Maslow: highest need</text></g>
+        <g id="q98-self-act-lower-steps"><rect x="15" y="142" width="26" height="21" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="28.0" y="153" font-size="7.5" fill="#cce5ff">Body</text><rect x="41" y="128" width="30" height="35" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="56.0" y="139" font-size="7.5" fill="#cce5ff">Safety</text><rect x="71" y="114" width="26" height="49" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="84.0" y="125" font-size="7.5" fill="#cce5ff">Love</text><rect x="97" y="100" width="35" height="63" rx="0" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="114.5" y="111" font-size="7.5" fill="#cce5ff">Esteem</text></g>
+        <g id="q98-self-act-top-step"><rect x="132" y="86" width="30" height="77" rx="0" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" /><text x="147" y="97" font-size="7.5" fill="#c3f4e2">Top</text><text x="147" y="107" font-size="7.5" fill="#c3f4e2">need</text></g>
+        <g id="q98-self-act-person-at-top"><circle cx="147" cy="69" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M138 85 Q139 76 147 76 Q155 76 156 85 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q98-self-act-full-potential"><path d="M121.00 62.00 L123.65 68.36 L130.51 68.91 L125.28 73.39 L126.88 80.09 L121.00 76.50 L115.12 80.09 L116.72 73.39 L111.49 68.91 L118.35 68.36 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linejoin="round"/><text x="66" y="69" font-size="9" fill="#ffe3b0">Growing into your</text><text x="66" y="81" font-size="9" fill="#ffe3b0" font-weight="bold">full potential</text></g>
+        <g id="q98-self-act-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Exam: lower needs first</text><text x="88" y="199" font-size="10" fill="#cce5ff">Science: order can vary</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

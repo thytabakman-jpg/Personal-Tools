@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q715-descriptive-statistics-title q715-descriptive-statistics-desc" data-purple-book-question="715" data-answer-index="1" data-concept-id="descriptive-statistics" font-family="system-ui,sans-serif">
+  <title id="q715-descriptive-statistics-title">Descriptive Statistics</title>
+  <desc id="q715-descriptive-statistics-desc">Nine scores from one group are dots above a number line: 1, 2, 2, 2, 3, 4, 5, 7 and 10. Markers show the mode at 2, the median at 3 and the mean at 4. A bracket shows the range from 1 to 10.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q715-descriptive-statistics-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="12" fill="#cce5ff" font-weight="bold">Descriptive Statistics</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Describe one set of data</text>
+        <g id="q715-descriptive-statistics-scores">
+          <path d="M24 123 H157" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31.2" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="44.4" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="44.4" cy="107" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="44.4" cy="97" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="57.6" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="70.8" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="84.0" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="110.4" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="150.0" cy="117" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="119" y="82" font-size="8.5" fill="#cce5ff">Each dot is</text>
+          <text x="119" y="93" font-size="8.5" fill="#cce5ff">one score</text>
+        </g>
+        <g id="q715-descriptive-statistics-range">
+          <path d="M31.2 66 V60 H150.0 V66" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="58" y="54" width="60" height="12" fill="#1b3049"/>
+          <text x="88" y="63.5" font-size="8.5" fill="#cce5ff">Range: 1 to 10</text>
+        </g>
+        <g id="q715-descriptive-statistics-mode-median-mean">
+          <path d="M44.4 127 V136 H36 V146" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57.6 127 V140 H84 V146" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70.8 127 V134 H135 V146" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="19" y="146" width="34" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="36" y="157.5" font-size="8" fill="#c3f4e2">Mode 2</text>
+          <rect x="62" y="146" width="44" height="17" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="84" y="157.5" font-size="8" fill="#ffe3b0">Median 3</text>
+          <rect x="113" y="146" width="44" height="17" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="135" y="157.5" font-size="8" fill="#dfc3f5">Mean 4</text>
+        </g>
+        <g id="q715-descriptive-statistics-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">They summarise the scores;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">they do not test a hypothesis</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

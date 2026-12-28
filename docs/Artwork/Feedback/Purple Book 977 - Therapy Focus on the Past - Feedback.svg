@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q977-past-title q977-past-desc" data-purple-book-question="977" data-answer-index="0" data-concept-id="therapy-focus-on-the-past" font-family="system-ui,sans-serif">
+  <title id="q977-past-title">Therapy Focus on the Past</title>
+  <desc id="q977-past-desc">An adult stands at the present point of a timeline and looks back through a large lens at a childhood home and a child. The past is the marked point on the timeline.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q977-past-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Therapy Focus</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">on the Past</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">How did this begin?</text>
+        <g id="q977-past-lens-on-childhood">
+          <circle cx="46" cy="97" r="31" fill="#24304f" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M69 119 L81 131" fill="none" stroke="#c49be6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 95 L40 82 L54 95 M29.5 93 V113 H50.5 V93 M37 113 V103 H43 V113" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="62" cy="103" r="3.4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M55.88 113.2 q0.68 -5.44 6.12 -5.44 t6.12 5.44 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q977-past-adult-today">
+          <circle cx="106" cy="115" r="6.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M93.76 135.4 q1.36 -10.88 12.24 -10.88 t12.24 10.88 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q977-past-question">
+          <rect x="88" y="60" width="75" height="32" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M104 92 L107 99 L112 92" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="125.5" y="73" font-size="8.5" fill="#cce5ff">When did this</text>
+          <text x="125.5" y="84" font-size="8.5" fill="#cce5ff">first happen?</text>
+        </g>
+        <g id="q977-past-timeline">
+          <path d="M20 149 H156 M152 145.5 L156 149 L152 152.5" fill="none" stroke="#7892b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="149" r="4.5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="46" y="163" font-size="8.5" font-weight="bold" fill="#dfc3f5">Past</text>
+          <circle cx="106" cy="149" r="3" fill="#1b3049" stroke="#7892b0" stroke-width="1.2"/>
+          <text x="106" y="163" font-size="8.5" fill="#a9bdd3">Present</text>
+          <circle cx="144" cy="149" r="3" fill="#1b3049" stroke="#7892b0" stroke-width="1.2"/>
+          <text x="144" y="163" font-size="8.5" fill="#a9bdd3">Future</text>
+        </g>
+        <g id="q977-past-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Psychoanalysis looks back;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">solution-focused looks ahead</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

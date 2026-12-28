@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q364-ulterior-title q364-ulterior-desc" data-purple-book-question="364" data-answer-index="0" data-concept-id="ulterior-transaction" font-family="system-ui,sans-serif">
+  <title id="q364-ulterior-title">Ulterior Transaction</title>
+  <desc id="q364-ulterior-desc">Two people, each with an Adult and a Child ego state. A solid line joins the two Adults and carries the spoken message, coffee at my place. A dashed line below joins the two Children and carries the hidden message, I fancy you.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q364-ulterior-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ulterior Transaction</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">TA: a hidden second message</text>
+        <g id="q364-ulterior-people">
+          <text x="33" y="60" font-size="8.5" fill="#cce5ff">Person 1</text>
+          <text x="143" y="60" font-size="8.5" fill="#cce5ff">Person 2</text>
+          <rect x="15" y="65" width="36" height="98" rx="17" fill="#22405d" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="125" y="65" width="36" height="98" rx="17" fill="#22405d" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q364-ulterior-open-level">
+          <circle cx="33" cy="86" r="15" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="33" y="89" font-size="8.5" fill="#cce5ff">Adult</text>
+          <circle cx="143" cy="86" r="15" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="143" y="89" font-size="8.5" fill="#cce5ff">Adult</text>
+          <path d="M54 92 H122" fill="none" stroke="#83b7e8" stroke-width="1.4"/><path d="M118 88.5 L122 92 L118 95.5" fill="none" stroke="#83b7e8" stroke-width="1.4"/>
+          <text x="88" y="64" font-size="8.5" font-weight="bold" fill="#83b7e8">Spoken</text>
+          <text x="88" y="76" font-size="8.5" fill="#cce5ff">“Coffee at</text>
+          <text x="88" y="86" font-size="8.5" fill="#cce5ff">my place?”</text>
+        </g>
+        <g id="q364-ulterior-surface">
+          <path d="M56 107 H120" fill="none" stroke="#7892b0" stroke-width="1"/>
+        </g>
+        <g id="q364-ulterior-hidden-level">
+          <circle cx="33" cy="142" r="15" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="33" y="145" font-size="8.5" fill="#dfc3f5">Child</text>
+          <circle cx="143" cy="142" r="15" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="143" y="145" font-size="8.5" fill="#dfc3f5">Child</text>
+          <path d="M54 148 H122" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M118 144.5 L122 148 L118 151.5" fill="none" stroke="#c49be6" stroke-width="1.4"/>
+          <text x="88" y="122" font-size="8.5" font-weight="bold" fill="#c49be6">Hidden</text>
+          <text x="88" y="138" font-size="8.5" fill="#dfc3f5">“I fancy you”</text>
+        </g>
+        <g id="q364-ulterior-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Two messages at once:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">one is open, one is hidden</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

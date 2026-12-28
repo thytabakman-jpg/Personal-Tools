@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q806-research-ethics-title q806-research-ethics-desc" data-purple-book-question="806" data-answer-index="3" data-concept-id="research-ethics" font-family="system-ui,sans-serif">
+  <title id="q806-research-ethics-title">Research Ethics</title>
+  <desc id="q806-research-ethics-desc">A research participant stands inside a shield. Four protections surround the shield: informed consent, freedom to withdraw, low risk and private data.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q806-research-ethics-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Research Ethics</text>
+        <text x="88" y="42" fill="#83b7e8">Protect the participant</text>
+        <g id="q806-research-ethics-shield">
+          <path d="M88 56 L118 66 V98 Q118 127 88 141 Q58 127 58 98 V66 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(88 79) scale(1.7)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="88" y="112" font-size="8" fill="#dfc3f5">Participant</text>
+        </g>
+        <g id="q806-research-ethics-informed-consent">
+          <path d="M22 57 H42 L47 62 V83 H22 Z M42 57 V62 H47 M27 66 H40 M27 71 H40" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 77 L30 79.5 L35 74" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="35" y="94" font-size="8.5" fill="#cce5ff">Informed</text>
+          <text x="35" y="104" font-size="8.5" fill="#cce5ff">consent</text>
+        </g>
+        <g id="q806-research-ethics-withdraw">
+          <path d="M130 57 H144 V83 H130 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M137 70 H155 M151 66 L155.5 70 L151 74" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="141" y="94" font-size="8.5" fill="#cce5ff">Free to</text>
+          <text x="141" y="104" font-size="8.5" fill="#cce5ff">withdraw</text>
+        </g>
+        <g id="q806-research-ethics-low-risk">
+          <path d="M20 135 A15 15 0 0 1 50 135 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 134 L25 127" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="35" y="149" font-size="8.5" fill="#cce5ff">Low risk</text>
+          <text x="35" y="159" font-size="8.5" fill="#cce5ff">of harm</text>
+        </g>
+        <g id="q806-research-ethics-private-data">
+          <path d="M134.5 124 V120 Q134.5 113.5 141 113.5 Q147.5 113.5 147.5 120 V124" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="130" y="123" width="22" height="14" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="141" cy="130" r="2" fill="#cce5ff"/>
+          <text x="141" y="149" font-size="8.5" fill="#cce5ff">Private</text>
+          <text x="141" y="159" font-size="8.5" fill="#cce5ff">data</text>
+        </g>
+        <g id="q806-research-ethics-takeaway" data-component="takeaway">
+          <text x="88" y="186" fill="#cce5ff">Participants' welfare comes</text>
+          <text x="88" y="199" fill="#cce5ff">before the study results</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q423-d-title q423-d-desc" data-purple-book-question="423" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q423-d-title">Counsellor&#8211;Client Interaction</title>
+  <desc id="q423-d-desc">In the large upper panel, a counsellor and one client talk in private. The counsellor asks whether the group suits the client, and the client asks whether the group and leader suit them. Arrows go both ways. A small lower panel shows group screening, where one counsellor shares attention among five people and saves time and cost.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q423-d-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="16" font-size="12" font-weight="bold" fill="#cce5ff">Counsellor&#8211;Client</text>
+      <text x="88.5" y="29" font-size="12" font-weight="bold" fill="#cce5ff">Interaction</text>
+      <text x="88.5" y="42" font-size="10" fill="#83b7e8">Two-way screening</text>
+      <g id="q423-d-private-interview">
+        <rect x="14" y="48" width="149" height="75" rx="6" fill="#24405c" stroke="#78d8b8" stroke-width="1.3"/>
+        <path d="M24 53 H80 Q85 53 85 58 V75 Q85 80 80 80 H44 L40 86 L36 80 H24 Q19 80 19 75 V58 Q19 53 24 53 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="52.0" y="64.5" font-size="8" fill="#cce5ff">Does the group</text>
+        <text x="52.0" y="74.5" font-size="8" fill="#cce5ff">suit this client?</text>
+        <path d="M97 53 H153 Q158 53 158 58 V75 Q158 80 153 80 H141 L137 86 L133 80 H97 Q92 80 92 75 V58 Q92 53 97 53 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="125.0" y="64.5" font-size="8" fill="#dfc3f5">Do group and</text>
+        <text x="125.0" y="74.5" font-size="8" fill="#dfc3f5">leader suit me?</text>
+        <circle cx="40" cy="93" r="6.16" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M28.91 111.49 Q30.14 101.63 40 101.63 Q49.86 101.63 51.09 111.49 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="137" cy="93" r="6.16" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.91 111.49 Q127.14 101.63 137 101.63 Q146.86 101.63 148.09 111.49 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M58 95 H119 M115 91.5 L119 95 L115 98.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M119 103 H58 M62 99.5 L58 103 L62 106.5" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="88.5" y="117.5" font-size="8.5" font-weight="bold" fill="#c3f4e2">Private</text>
+      </g>
+      <g id="q423-d-group-screening">
+        <rect x="14" y="127" width="149" height="32" rx="6" fill="none" stroke="#7892b0" stroke-width="1"/>
+        <text x="20" y="140" font-size="8" text-anchor="start" fill="#cce5ff">Group: less</text>
+        <text x="20" y="150.5" font-size="8" text-anchor="start" fill="#cce5ff">time and cost</text>
+        <circle cx="81" cy="136" r="3.06" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M75.49 145.18 Q76.1 140.28 81 140.28 Q85.9 140.28 86.51 145.18 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="98" cy="136" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M92.49 145.18 Q93.1 140.28 98 140.28 Q102.9 140.28 103.51 145.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="112" cy="136" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M106.49 145.18 Q107.1 140.28 112 140.28 Q116.9 140.28 117.51 145.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="126" cy="136" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M120.49 145.18 Q121.1 140.28 126 140.28 Q130.9 140.28 131.51 145.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="140" cy="136" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M134.49 145.18 Q135.1 140.28 140 140.28 Q144.9 140.28 145.51 145.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="154" cy="136" r="3.06" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M148.49 145.18 Q149.1 140.28 154 140.28 Q158.9 140.28 159.51 145.18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="120" y="155" font-size="7.5" fill="#cce5ff">Attention is shared</text>
+      </g>
+      <g id="q423-d-takeaway" data-component="takeaway">
+        <text x="88.5" y="179.5" font-size="10" fill="#cce5ff">One to one, each side can</text>
+        <text x="88.5" y="192.5" font-size="10" fill="#cce5ff">ask, listen and decide</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

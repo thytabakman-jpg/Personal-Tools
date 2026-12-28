@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Dibs</title>
+<desc id="desc">Dibs, the child in Virginia Axline's published case history Dibs in Search of Self. Dibs is not a theorist, and the real identity is not verified. The case shows child-centred play therapy. Anonymous child figure without a face, playing with a toy house and blocks.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Dibs</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">Child in a case history</text></g>
+<g id="portrait" transform="translate(17 48)">
+<g id="dibs-anonymous-child"><path d="M13 76 Q13 56 24 52 H36 Q47 56 47 76Z" fill="#41658b" stroke="#83b7e8" stroke-width="1"/>
+<path d="M26 45 H34 V53 Q30 57 26 53Z" fill="#8fb1d2"/>
+<circle cx="30" cy="31" r="16" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".8"/>
+<path d="M13.5 33 Q11 13 30 12 Q49 13 46.5 33 Q44 24 38 21 Q30 26 20 22 Q15 26 13.5 33Z" fill="#5a7fa6" stroke="#83b7e8" stroke-width=".8" stroke-linejoin="round"/></g>
+<g id="dibs-hands"><path d="M20 59 Q19 67 24 71 M41 57 L39 64" fill="none" stroke="#83b7e8" stroke-width="7" stroke-linecap="round"/><path d="M20 59 Q19 67 24 71 M41 57 L39 64" fill="none" stroke="#41658b" stroke-width="5.4" stroke-linecap="round"/><circle cx="25.5" cy="73" r="3" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".7"/><circle cx="40.5" cy="65" r="3" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".7"/></g>
+<g id="dibs-toys" stroke-linejoin="round"><path d="M2 77 H58" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round"/><path d="M7 78 V93 M53 78 V93" stroke="#83b7e8" stroke-width="1.6"/>
+<path d="M6 76 V65 L13 58 L20 65 V76Z" fill="#285b4a" stroke="#78d8b8"/><path d="M11 76 V69 H15 V76" fill="#c3f4e2"/>
+<rect x="37" y="67" width="9" height="9" rx="1" fill="#294764" stroke="#cce5ff"/><rect x="47" y="67" width="9" height="9" rx="1" fill="#285b4a" stroke="#78d8b8"/><rect x="42" y="57" width="9" height="9" rx="1" fill="#83b7e8" stroke="#cce5ff"/></g></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Axline's case</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">Child in a book, </tspan><tspan x="10" dy="11">not a theorist</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="52" r="2.3" fill="#83b7e8"/><text x="10" y="55" font-size="9" fill="#e5f2ff"><tspan x="10">Therapist: </tspan><tspan x="10" dy="11">Virginia Axline</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="79" r="2.3" fill="#83b7e8"/><text x="10" y="82" font-size="9" fill="#e5f2ff"><tspan x="10">Child leads, </tspan><tspan x="10" dy="11">through play</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">This case history shows</text><text x="88" y="193">child-centred play therapy</text></g>
+</g></svg>

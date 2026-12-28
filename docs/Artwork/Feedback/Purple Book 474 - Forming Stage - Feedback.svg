@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q474-forming-stage-title q474-forming-stage-desc" data-purple-book-question="474" data-answer-index="0" data-concept-id="forming-stage" font-family="system-ui,sans-serif">
+  <title id="q474-forming-stage-title">Forming Stage</title>
+  <desc id="q474-forming-stage-desc">Five members stand apart around a dashed circle and wonder: Who are they? Do I fit in?. The strip marks stage 1 of 5. The matching Yalom stage is orientation.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q474-forming-stage-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Forming Stage</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Getting to know the group</text>
+        <g id="q474-forming-stage-tentative-members">
+          <ellipse cx="88" cy="91" rx="46" ry="28" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="88" cy="63" r="13" fill="#1b3049"/><circle cx="88" cy="60" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M79.2 74.66 Q80.18 66.84 88 66.84 Q95.82 66.84 96.8 74.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="134" cy="85" r="13" fill="#1b3049"/><circle cx="134" cy="82" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M125.2 96.66 Q126.18 88.84 134 88.84 Q141.82 88.84 142.8 96.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="114" cy="112" r="13" fill="#1b3049"/><circle cx="114" cy="109" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M105.2 123.66 Q106.18 115.84 114 115.84 Q121.82 115.84 122.8 123.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="62" cy="112" r="13" fill="#1b3049"/><circle cx="62" cy="109" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M53.2 123.66 Q54.18 115.84 62 115.84 Q69.82 115.84 70.8 123.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="42" cy="85" r="13" fill="#1b3049"/><circle cx="42" cy="82" r="4.89" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M33.2 96.66 Q34.18 88.84 42 88.84 Q49.82 88.84 50.8 96.66 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q474-forming-stage-questions">
+          <text x="88" y="88" font-size="8.5" fill="#cce5ff">Who are they?</text>
+          <text x="88" y="99" font-size="8.5" fill="#cce5ff">Do I fit in?</text>
+        </g>
+        <g id="q474-forming-stage-five-stage-strip">
+          <path d="M39 153 H137" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="153" r="8" fill="#294764" stroke="#83b7e8" stroke-width="1.8"/><text x="40" y="155.8" font-size="8" font-weight="bold" fill="#cce5ff">1</text>
+          <circle cx="64" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="64" y="155.8" font-size="8" fill="#cce5ff">2</text>
+          <circle cx="88" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="88" y="155.8" font-size="8" fill="#cce5ff">3</text>
+          <circle cx="112" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="112" y="155.8" font-size="8" fill="#cce5ff">4</text>
+          <circle cx="136" cy="153" r="6.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1"/><text x="136" y="155.8" font-size="8" fill="#cce5ff">5</text>
+        </g>
+        <g id="q474-forming-stage-yalom-match">
+          <text x="88" y="140" font-size="8.5" font-weight="bold" fill="#cce5ff">Tuckman 1 = Yalom: orientation</text>
+        </g>
+        <g id="q474-forming-stage-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Members are tentative</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">and size each other up</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

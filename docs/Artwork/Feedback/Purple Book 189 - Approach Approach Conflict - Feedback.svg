@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q189-approach-approach-title q189-approach-approach-desc" data-purple-book-question="189" data-answer-index="1" data-concept-id="approach-approach-conflict" font-family="system-ui,sans-serif">
+  <title id="q189-approach-approach-title">Approach–Approach Conflict</title>
+  <desc id="q189-approach-approach-desc">A person stands between two holiday pictures, a beach and mountains. Both have a plus sign, and a green arrow points from the person to each one.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q189-approach-approach-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Approach–Approach</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Conflict</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Two attractive options</text>
+        <g id="q189-approach-approach-beach">
+          <rect x="17" y="64" width="50" height="46" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M22 101 Q26 97 30 101 T38 101 T46 101 T54 101 T62 101" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 95 Q34 86 47 95 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M35 90 Q35 81 39 75 M39 75 Q33 71 29 76 M39 75 Q45 71 49 77 M39 75 Q38 70 34 69" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="74" r="4" fill="#78d8b8"/><text x="42" y="122" font-size="8.5" fill="#c3f4e2">Beach</text><circle cx="67" cy="64" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M64 64 H70 M67 61 V67" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q189-approach-approach-mountains">
+          <rect x="109" y="64" width="50" height="46" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M113 104 L128 78 L137 93 L143 84 L155 104 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M123.5 86 L127 88.5 L129.5 86 L132.5 87" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="122" font-size="8.5" fill="#c3f4e2">Mountains</text><circle cx="109" cy="64" r="6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M106 64 H112 M109 61 V67" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q189-approach-approach-person">
+          <circle cx="88" cy="118" r="5.74" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M77.67 135.21 Q78.82 126.03 88 126.03 Q97.18 126.03 98.33 135.21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M80 107 L71.5 99 M72.7 104.3 L71.5 99 L76.9 99" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 107 L104.5 99 M103.3 104.3 L104.5 99 L99.1 99" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="148" font-size="9" fill="#cce5ff">“I want both”</text>
+        </g>
+        <g id="q189-approach-approach-option-note">
+          <text x="88" y="162" font-size="8.5" fill="#78d8b8">Often: do one now, one later</text>
+        </g>
+        <g id="q189-approach-approach-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Usually the least stressful</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">of Lewin’s conflict types</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

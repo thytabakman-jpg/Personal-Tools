@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" font-family="system-ui,sans-serif" role="img" aria-labelledby="title-ego-state-analysis-etymology desc-ego-state-analysis-etymology">
+  <title id="title-ego-state-analysis-etymology">Ego State Analysis</title>
+  <desc id="desc-ego-state-analysis-etymology">Etymology diagram for Ego State Analysis. Historical language, word formation and present-day meaning are shown.</desc>
+  <defs>
+    <marker id="marker-ego-state-analysis-etymology" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#91a9bd"/>
+    </marker>
+  </defs>
+  <rect x="1.5" y="1.5" width="357" height="389" rx="14" fill="none" stroke="#91a9bd" stroke-opacity="0.4" stroke-width="1.25"/>
+  <text x="180" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="currentColor">Ego State Analysis</text>
+  <text x="180" y="40" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Transactional Analysis model of Parent, Adult, Child.</text>
+  <path d="M180 50 V66" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+  <g class="quiz-blur">
+    <g id="ego-state-analysis-etymology-component-1-freud-federn">
+      <rect x="16" y="68" width="150" height="44" rx="8" fill="#293747" stroke="#c9d6e4" stroke-width="1"/>
+      <text x="91" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Freud / Federn</text>
+      <text x="91" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#c9d6e4">Historical context</text>
+      <text x="91" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >structural / ego-state work</tspan></text>
+    </g>
+    <g id="ego-state-analysis-etymology-component-2-eric-berne-1961">
+      <rect x="194" y="68" width="150" height="44" rx="8" fill="#293747" stroke="#c9d6e4" stroke-width="1"/>
+      <text x="269" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Eric Berne · 1961</text>
+      <text x="269" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#c9d6e4">Historical context</text>
+      <text x="269" y="105" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >Transactional Analysis</tspan></text>
+    </g>
+    <path d="M91 112 V124 H269 V112" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M180 124 V136" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+    <g id="ego-state-analysis-etymology-component-3-ego-lat-i-state">
+      <rect x="75" y="138" width="210" height="44" rx="8" fill="#293747" stroke="#c9d6e4" stroke-width="1"/>
+      <rect x="83" y="139" width="97" height="3" fill="#d6a6ef"/>
+      <rect x="180" y="139" width="97" height="3" fill="#d4e99a"/>
+      <text x="180" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ego (Lat.: I) + state</text>
+      <text x="180" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#c9d6e4">Latin / English</text>
+      <text x="180" y="175" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >internal pattern</tspan></text>
+    </g>
+    <path d="M180 182 V200" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+    <g id="ego-state-analysis-etymology-component-4-ego-state-analysis">
+      <rect x="75" y="202" width="210" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="180" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Ego State Analysis</text>
+      <text x="180" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="239" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >Parent / Adult / Child</tspan></text>
+    </g>
+    <path d="M180 246 V261 H59 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+    <path d="M180 261 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+    <path d="M180 261 H301 V276" fill="none" stroke="#91a9bd" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-ego-state-analysis-etymology)"/>
+    <g id="ego-state-analysis-etymology-component-5-parent">
+      <rect x="4" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="59" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Parent</text>
+      <text x="59" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="59" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >learned rules</tspan></text>
+    </g>
+    <g id="ego-state-analysis-etymology-component-6-adult">
+      <rect x="125" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="2.4"/>
+      <text x="180" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Adult</text>
+      <text x="180" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="180" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >present-moment data</tspan></text>
+    </g>
+    <g id="ego-state-analysis-etymology-component-7-child">
+      <rect x="246" y="278" width="110" height="44" rx="8" fill="#343e20" stroke="#d4e99a" stroke-width="1"/>
+      <text x="301" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Child</text>
+      <text x="301" y="303" text-anchor="middle" font-size="9" font-weight="700" fill="#d4e99a">English</text>
+      <text x="301" y="315" text-anchor="middle" font-size="9.2"><tspan fill="#eef5ff" >recorded feelings</tspan></text>
+    </g>
+  </g>
+  <g class="quiz-blur">
+    <rect x="12" y="330" width="336" height="46" rx="8" fill="#9570D5" fill-opacity="0.12" stroke="#9570D5"/>
+  </g>
+  <text x="180" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Current meaning</text>
+  <text x="180" y="364" text-anchor="middle" font-size="9.8" fill="currentColor" class="quiz-blur">Transactional Analysis model of Parent, Adult, Child.</text>
+</svg>

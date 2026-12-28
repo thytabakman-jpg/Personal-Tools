@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q854-reporting-title q854-reporting-desc" data-purple-book-question="854" data-answer-index="2" data-concept-id="reporting-a-colleague" font-family="system-ui,sans-serif">
+  <title id="q854-reporting-title">Reporting a Colleague</title>
+  <desc id="q854-reporting-desc">Three rising steps. First, talk to the colleague if this is suitable. Next, use the channels of the institution. If the problem is still not resolved, report it to a regulatory body. In Ontario, sexual abuse by a regulated health professional must always be reported.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+      <g id="q854-reporting-heading">
+        <text x="88" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#cce5ff">Reporting a Colleague</text><text x="88" y="36" text-anchor="middle" font-size="10" fill="#83b7e8">Act in steps, do not ignore</text>
+      </g>
+    <g id="q854-reporting-art">
+      <g id="q854-reporting-step-one-talk">
+        <path d="M15 158 V116 H57 V158 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="36" y="128" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#cce5ff">1 Talk</text>
+        <text x="36" y="139" text-anchor="middle" font-size="8" fill="#cce5ff">if this is</text>
+        <text x="36" y="149" text-anchor="middle" font-size="8" fill="#cce5ff">suitable</text>
+        <g transform="translate(25 99) scale(0.85)"><circle r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(45 99) scale(0.85)"><circle r="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M27 77 H42 Q45 77 45 80 V84 Q45 87 42 87 H35 L31 91 L31 87 H27 Q24 87 24 84 V80 Q24 77 27 77 Z" fill="#294764" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+      <g id="q854-reporting-step-two-institution">
+        <path d="M57 158 V97 H112 V158 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="84.5" y="110" text-anchor="middle" font-size="8" font-weight="bold" fill="#cce5ff">2 Institution</text>
+        <text x="84.5" y="122" text-anchor="middle" font-size="8" fill="#cce5ff">use its own</text>
+        <text x="84.5" y="132" text-anchor="middle" font-size="8" fill="#cce5ff">channels</text>
+        <path d="M70 94 V72 H101 V94 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="75" y="76" width="5" height="5" fill="#cce5ff"/>
+        <rect x="83" y="76" width="5" height="5" fill="#cce5ff"/>
+        <rect x="91" y="76" width="5" height="5" fill="#cce5ff"/>
+        <path d="M82.5 94 V85 H88.5 V94 Z" fill="#cce5ff" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+      <g id="q854-reporting-step-three-report">
+        <path d="M112 158 V78 H161 V158 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="136.5" y="92" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c3f4e2">3 Report</text>
+        <text x="136.5" y="104" text-anchor="middle" font-size="8" fill="#c3f4e2">to the</text>
+        <text x="136.5" y="114" text-anchor="middle" font-size="8" fill="#c3f4e2">regulatory</text>
+        <text x="136.5" y="124" text-anchor="middle" font-size="8" fill="#c3f4e2">body</text>
+        <path d="M118 57 L135.5 47 L153 57 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M123 60 V70 M131 60 V70 M140 60 V70 M148 60 V70 M118 73 H153" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="q854-reporting-takeaway" data-component="takeaway"><text x="88" y="180" text-anchor="middle" font-size="10" fill="#cce5ff">Talk first if suitable. Ontario:</text><text x="88" y="193" text-anchor="middle" font-size="10" fill="#cce5ff">always report sexual abuse</text></g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

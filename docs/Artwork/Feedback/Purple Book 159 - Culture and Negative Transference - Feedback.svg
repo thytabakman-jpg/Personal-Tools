@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q159-culture-transference-title q159-culture-transference-desc" data-purple-book-question="159" data-answer-index="1" data-concept-id="culture-and-negative-transference" font-family="system-ui,sans-serif">
+  <title id="q159-culture-transference-title">Culture and Negative Transference</title>
+  <desc id="q159-culture-transference-desc">On the left, a past experience of unfair treatment points down to the client, who brings mistrust into the session. The mistrust reaches a counsellor from another culture. In the counsellor thought bubble, the label resistance has a cross, and a tick marks the question past hurt.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q159-culture-transference-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Culture and Negative</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Transference</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Old hurt, new relationship</text>
+        <g id="q159-culture-transference-past">
+          <rect x="17" y="57" width="58" height="43" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="46" y="68" font-size="8.5" font-weight="bold" fill="#ffe3b0">Past hurt</text>
+          <g transform="translate(33 79) scale(0.8)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <g transform="translate(59 79) scale(0.95)" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <path d="M49 77 L45 81 L49 83 L43 88" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q159-culture-transference-carried-forward">
+          <path d="M46 104 V117 M42 113 L46 117 L50 113" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q159-culture-transference-client">
+          <g transform="translate(46 128) scale(1.15)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="46" y="157" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q159-culture-transference-mistrust">
+          <path d="M61 136 L74 136 L79 131 L85 141 L90 136 H112 M108 132 L112 136 L108 140" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="87" y="124" font-size="8.5" fill="#ffe3b0">Mistrust</text>
+        </g>
+        <g id="q159-culture-transference-counsellor">
+          <g transform="translate(130 128) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="5"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z"/></g>
+          <text x="130" y="157" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q159-culture-transference-counsellor-thought">
+          <path d="M92 57 H154 Q160 57 160 63 V95 Q160 101 154 101 H92 Q86 101 86 95 V63 Q86 57 92 57 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" />
+          <circle cx="130" cy="107.5" r="2.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="130" cy="115" r="1.8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M92 67 L98 73 M98 67 L92 73" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="102" y="73" font-size="8" text-anchor="start" fill="#ffe3b0">Resistance?</text>
+          <path d="M91.5 88 L94 91 L98.5 85" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="102" y="91" font-size="8" font-weight="bold" text-anchor="start" fill="#c3f4e2">Past hurt?</text>
+        </g>
+        <g id="q159-culture-transference-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Do not mistake old mistrust</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">for therapeutic resistance</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

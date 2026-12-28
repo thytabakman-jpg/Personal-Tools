@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q870-digits-title q870-digits-desc" data-purple-book-question="870" data-answer-index="0" data-concept-id="dsm-code-digits" font-family="system-ui,sans-serif">
+  <title id="q870-digits-title">DSM Code Digits</title>
+  <desc id="q870-digits-desc">Two diagnostic codes are drawn as rows of number tiles. The code 300.3 for obsessive-compulsive disorder has four tiles, and 305.50 for mild opioid use disorder has five. A note shows that current codes use the ICD-10-CM form, such as F40.10.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q870-digits-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">DSM Code Digits</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">Count the digits in the code</text>
+        <g id="q870-digits-four-digit-code">
+          <rect x="22" y="53" width="17" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="30.5" y="68.5" font-size="13" font-weight="bold" fill="#cce5ff">3</text><rect x="42" y="53" width="17" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="50.5" y="68.5" font-size="13" font-weight="bold" fill="#cce5ff">0</text><rect x="62" y="53" width="17" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="70.5" y="68.5" font-size="13" font-weight="bold" fill="#cce5ff">0</text><circle cx="84" cy="71" r="1.8" fill="#cce5ff"/><rect x="89" y="53" width="17" height="21" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="97.5" y="68.5" font-size="13" font-weight="bold" fill="#cce5ff">3</text><text x="143" y="63" font-size="11" font-weight="bold" fill="#83b7e8">4</text><text x="143" y="73" font-size="8.5" fill="#cce5ff">digits</text><text x="22" y="85" font-size="8.5" text-anchor="start" fill="#cce5ff">Obsessive-compulsive disorder</text>
+        </g>
+        <g id="q870-digits-five-digit-code">
+          <rect x="22" y="94" width="17" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="30.5" y="109.5" font-size="13" font-weight="bold" fill="#c3f4e2">3</text><rect x="42" y="94" width="17" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="50.5" y="109.5" font-size="13" font-weight="bold" fill="#c3f4e2">0</text><rect x="62" y="94" width="17" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="70.5" y="109.5" font-size="13" font-weight="bold" fill="#c3f4e2">5</text><circle cx="84" cy="112" r="1.8" fill="#c3f4e2"/><rect x="89" y="94" width="17" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="97.5" y="109.5" font-size="13" font-weight="bold" fill="#c3f4e2">5</text><rect x="109" y="94" width="17" height="21" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="117.5" y="109.5" font-size="13" font-weight="bold" fill="#c3f4e2">0</text><text x="143" y="104" font-size="11" font-weight="bold" fill="#78d8b8">5</text><text x="143" y="114" font-size="8.5" fill="#c3f4e2">digits</text><text x="22" y="126" font-size="8.5" text-anchor="start" fill="#c3f4e2">Opioid use disorder, mild</text>
+        </g>
+        <g id="q870-digits-current-codes">
+          <rect x="18" y="134" width="140" height="31" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="146" font-size="8.5" fill="#ffe3b0">Now: ICD-10-CM codes start</text><text x="88" y="157" font-size="8.5" fill="#ffe3b0">with a letter, as in F40.10</text>
+        </g>
+        <g id="q870-digits-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam answer: DSM-5 codes</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">have 4 or 5 digits (old style)</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

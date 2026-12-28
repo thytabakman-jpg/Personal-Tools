@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1015-meta-analysis-title q1015-meta-analysis-desc" data-purple-book-question="1015" data-answer-index="3" data-concept-id="meta-analysis" font-family="system-ui,sans-serif">
+  <title id="q1015-meta-analysis-title">Meta-Analysis</title>
+  <desc id="q1015-meta-analysis-desc">A chart shows the results of four separate studies as dots with lines of different widths. An arrow from all of them leads to one narrow green diamond, the combined result.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1015-meta-analysis-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Meta-Analysis</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Many studies, one analysis</text>
+        <g id="q1015-meta-analysis-separate-studies">
+          <text x="65" y="56" font-size="8" fill="#cce5ff">No effect</text>
+          <path d="M65 60 V120" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+          <rect x="20" y="61" width="36" height="12" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="70" font-size="8" fill="#cce5ff">Study 1</text>
+          <path d="M85 67 H119" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="99" y="64" width="6" height="6" fill="#cce5ff"/>
+          <rect x="20" y="76" width="36" height="12" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="85" font-size="8" fill="#cce5ff">Study 2</text>
+          <path d="M72 82 H108" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="87" y="79" width="6" height="6" fill="#cce5ff"/>
+          <rect x="20" y="91" width="36" height="12" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="100" font-size="8" fill="#cce5ff">Study 3</text>
+          <path d="M102 97 H130" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="113" y="94" width="6" height="6" fill="#cce5ff"/>
+          <rect x="20" y="106" width="36" height="12" rx="2.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="38" y="115" font-size="8" fill="#cce5ff">Study 4</text>
+          <path d="M80 112 H118" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="96" y="109" width="6" height="6" fill="#cce5ff"/>
+          </g>
+        <g id="q1015-meta-analysis-all-lead-to-one">
+          <path d="M142 61 Q148 61 148 67 V86 Q148 90 152 90 Q148 90 148 94 V112 Q148 118 142 118" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M152 90 Q158 90 158 98 V136 Q158 145 150 145 H122 M126 141 L122 145 L126 149" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        <g id="q1015-meta-analysis-combined-result">
+          <rect x="20" y="130" width="60" height="30" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="50" y="142" font-size="8.5" fill="#c3f4e2">Combined</text>
+          <text x="50" y="153" font-size="8.5" fill="#c3f4e2">result</text>
+          <path d="M89 145 L101 137 L113 145 L101 153 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.6"/>
+          </g>
+        <g id="q1015-meta-analysis-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Pools results statistically;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">poor studies can mislead</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

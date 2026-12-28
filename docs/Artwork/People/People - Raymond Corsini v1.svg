@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Raymond Corsini</title>
+<desc id="desc">Raymond Corsini, 1914–2008. Psychotherapy author and scholar who called the early 1940s the “modern era” of group work. A timeline shows two organisations: ASGPP, from the work of Moreno, 1942, and AGPA, from the work of Slavson, 1943. He edited Current Psychotherapies. In place of a portrait: the textbook that he edited, Current Psychotherapies, first edition 1973. Three circles on the cover show different therapies.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Raymond Corsini</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1914–2008</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="textbook"><path d="M28 4 L57 9 V79 L28 86Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M5.5 4 H28 V86 H5.5 Q3 86 3 83.5 V6.5 Q3 4 5.5 4Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path id="spine-bands" d="M3 8 H28 M3 82 H28 M31.5 5 V85" fill="none" stroke="#83b7e8" stroke-width=".9"/>
+<g id="spine-title" transform="translate(0 45) rotate(-90)" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e5f2ff"><text x="0" y="13">Current</text><text x="0" y="23.5">Psychotherapies</text></g>
+<g id="cover-emblem" fill-opacity=".3" stroke-width="1.4"><circle cx="42.5" cy="38" r="7.5" fill="#f0c36d" stroke="#f0c36d"/><circle cx="38" cy="47" r="7.5" fill="#8fe0bd" stroke="#8fe0bd"/><circle cx="47" cy="47" r="7.5" fill="#b5cfe8" stroke="#b5cfe8"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Editor, 1973</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Group work</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="22" r="2.3" fill="#83b7e8"/><text x="10" y="25" font-size="9" fill="#e5f2ff"><tspan x="10">Early 1940s: its </tspan><tspan x="10" dy="11">“modern era” </tspan></text></g>
+<g id="corsini-timeline"><path d="M5 50 V107" stroke="#83b7e8" stroke-width="1.4"/><circle cx="5" cy="57" r="4" fill="#83b7e8" stroke="#cce5ff" stroke-width=".9"/><circle cx="5" cy="86" r="4" fill="#83b7e8" stroke="#cce5ff" stroke-width=".9"/><text x="14" y="60" font-size="9" fill="#cce5ff" text-anchor="start" font-weight="700">1942 </text><text x="14" y="71" font-size="9" fill="#e5f2ff" text-anchor="start">ASGPP: Moreno</text><text x="14" y="89" font-size="9" fill="#cce5ff" text-anchor="start" font-weight="700">1943</text><text x="14" y="100" font-size="9" fill="#e5f2ff" text-anchor="start">AGPA: Slavson</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Author and scholar; edited</text><text x="88" y="193">Current Psychotherapies</text></g>
+</g></svg>

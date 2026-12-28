@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Steven C. Hayes</title>
+<desc id="desc">Steven C. Hayes, 1948–. Described three waves of behavioural treatment: conditioning (Skinner, Pavlov), thoughts (Ellis, Beck) and acceptance (ACT, DBT). Created acceptance and commitment therapy (ACT). In place of a portrait: Get Out of Your Mind and Into Your Life, the 2005 book by Hayes with Spencer Smith.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Steven C. Hayes</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1948–</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="13">Get Out of</text><text x="33.5" y="23">Your Mind</text><text x="33.5" y="33">&amp; Into</text><text x="33.5" y="43">Your Life</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g id="road-to-the-sunrise"><path d="M13 62 H54"/><path d="M25 62 Q25 53 33.500 53 Q42 53 42 62"/><path d="M22.500 53.500 L21 52 M44.500 53.500 L46 52"/><path d="M31 62 L23 76 M36 62 L44 76 M33.500 66 V68 M33.500 72 V75"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 2005</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Third-wave CBT</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="25" r="2.3" fill="#83b7e8"/><text x="10" y="28" font-size="9" fill="#e5f2ff"><tspan x="10">1st: conditioning </tspan><tspan x="10" dy="11">(Skinner, Pavlov)</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="54" r="2.3" fill="#83b7e8"/><text x="10" y="57" font-size="9" fill="#e5f2ff"><tspan x="10">2nd: thoughts </tspan><tspan x="10" dy="11">(Ellis, Beck)</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="83" r="2.3" fill="#83b7e8"/><text x="10" y="86" font-size="9" fill="#e5f2ff"><tspan x="10">3rd: acceptance </tspan><tspan x="10" dy="11">(ACT, DBT)</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Created ACT: acceptance and</text><text x="88" y="193">commitment therapy</text></g>
+</g></svg>

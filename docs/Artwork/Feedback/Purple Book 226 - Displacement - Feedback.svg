@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q226-displacement-title q226-displacement-desc" data-purple-book-question="226" data-answer-index="0" data-concept-id="displacement" font-family="system-ui,sans-serif">
+<title id="q226-displacement-title">Displacement</title>
+<desc id="q226-displacement-desc">A person is angry with a powerful boss, drawn large. The direct arrow to the boss is blocked because it is too risky. The anger turns and goes to a smaller family member at home, who did not cause it.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q226-displacement-art" text-anchor="middle" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Displacement</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">Moved to a safer target</text>
+<g id="q226-displacement-real-source">
+<g transform="translate(54 69) scale(1.35)" fill="#4d3a63" stroke="#c49be6" stroke-width="0.96"><circle r="7"/><path d="M-13 23 Q-12 10 0 10 Q12 10 13 23 Z" stroke-linejoin="round"/></g><text x="80" y="72" font-size="8.5" fill="#dfc3f5" font-weight="bold" text-anchor="start">Real source:</text><text x="80" y="83" font-size="8.5" fill="#dfc3f5" text-anchor="start">a powerful boss</text>
+</g>
+<g id="q226-displacement-blocked-route">
+<path d="M54 130 V104" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><path d="M49 108 L59 118 M59 108 L49 118" fill="none" stroke="#ffe3b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="64" y="116" font-size="8.5" fill="#ffe3b0" text-anchor="start">Too risky</text>
+</g>
+<g id="q226-displacement-angry-person">
+<g transform="translate(54 139) scale(1.0)" fill="#54452f" stroke="#e3b264" stroke-width="1.30"><circle r="7"/><path d="M-13 23 Q-12 10 0 10 Q12 10 13 23 Z" stroke-linejoin="round"/></g><path transform="translate(7 0)" d="M43 137 L46 138.5 M51 137 L48 138.5 M44.5 143 Q47 140.5 49.5 143" fill="none" stroke="#ffe3b0" stroke-width="1"/><text x="28" y="142" font-size="8.5" fill="#ffe3b0" font-weight="bold">Anger</text>
+</g>
+<g id="q226-displacement-safer-target">
+<path d="M110 126 L135 104 L160 126 H155 V162 H115 V126 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/><g transform="translate(135 129) scale(0.7)" fill="#294764" stroke="#83b7e8" stroke-width="1.86"><circle r="7"/><path d="M-13 23 Q-12 10 0 10 Q12 10 13 23 Z" stroke-linejoin="round"/></g><text x="135" y="157" font-size="8" fill="#cce5ff">Family</text>
+</g>
+<g id="q226-displacement-moved-anger">
+<path d="M73 142 H105 M100.5 137.5 L106 142 L100.5 146.5" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="91" y="156" font-size="8" fill="#ffe3b0">Moves</text>
+</g>
+<g id="q226-displacement-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">The new target is safer,</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">but did not cause the anger</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

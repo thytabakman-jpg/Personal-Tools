@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q952-cultural-encapsulation-title q952-cultural-encapsulation-desc" data-purple-book-question="952" data-answer-index="2" data-concept-id="cultural-encapsulation" font-family="system-ui,sans-serif">
+  <title id="q952-cultural-encapsulation-title">Cultural Encapsulation</title>
+  <desc id="q952-cultural-encapsulation-desc">A counsellor sits inside a closed capsule with a square that stands for the counsellor's own values. Two families outside have different values, a diamond and a circle, but each is sent the same square.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q952-cultural-encapsulation-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Cultural</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Encapsulation</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Sees only one's own culture</text>
+        <g id="q952-cultural-encapsulation-counsellor-in-capsule">
+          <rect x="21" y="68" width="48" height="76" rx="24" fill="#24405c" stroke="#83b7e8" stroke-width="3"/>
+          <circle cx="45" cy="84" r="5.1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M35.82 99.3 Q36.84 91.14 45 91.14 Q53.16 91.14 54.18 99.3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="39" y="107" width="12" height="12" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <text x="45" y="130" font-size="8" fill="#cce5ff">Own</text>
+          <text x="45" y="62" font-size="8.5" fill="#cce5ff">Counsellor</text>
+        </g>
+        <g id="q952-cultural-encapsulation-same-values-sent">
+          <path d="M75 85 H86 M82 81 L86 85 L82 89" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="90" y="79" width="12" height="12" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <path d="M75 126 H86 M82 122 L86 126 L82 130" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="90" y="120" width="12" height="12" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/>
+          <text x="96" y="109" font-size="8.5" fill="#cce5ff">Same</text>
+        </g>
+        <g id="q952-cultural-encapsulation-families">
+          <text x="130" y="62" font-size="8.5" fill="#dfc3f5">Families</text>
+          <circle cx="117" cy="79" r="4.04" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M109.73 91.11 Q110.54 84.65 117 84.65 Q123.46 84.65 124.27 91.11 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="133" cy="79" r="4.04" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M125.73 91.11 Q126.54 84.65 133 84.65 Q139.46 84.65 140.27 91.11 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="125" cy="85" r="2.97" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M119.64 93.92 Q120.24 89.17 125 89.17 Q129.76 89.17 130.35 93.92 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M149 78 L156 85 L149 92 L142 85 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="117" cy="120" r="4.04" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M109.73 132.11 Q110.54 125.65 117 125.65 Q123.46 125.65 124.27 132.11 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="133" cy="120" r="4.04" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M125.73 132.11 Q126.54 125.65 133 125.65 Q139.46 125.65 140.27 132.11 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="125" cy="126" r="2.97" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M119.64 134.93 Q120.24 130.16 125 130.16 Q129.76 130.16 130.35 134.93 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149" cy="126" r="6.5" fill="#54452f" stroke="#e3b264" stroke-width="1.4"/>
+        </g>
+        <g id="q952-cultural-encapsulation-labels">
+          <text x="88" y="159" font-size="8.5" fill="#ffe3b0">Cultural differences are missed</text>
+        </g>
+        <g id="q952-cultural-encapsulation-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Wrenn's term: own values</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">are imposed on everyone</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

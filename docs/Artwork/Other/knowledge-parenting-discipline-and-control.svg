@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-labelledby="discipline-control-title discipline-control-desc" font-family="system-ui,sans-serif">
+<title id="discipline-control-title">Behavioural Control, Psychological Control, and Inductive Discipline</title>
+<desc id="discipline-control-desc">Three practices with pictures. Behavioural control is a fence around a child: rules, monitoring and limits. Psychological control is a hand that pulls strings on a heart: guilt, shame or withdrawal of love. Inductive discipline is a parent who says because to a child: an explanation of the effects of behaviour. Below, Baumrind’s styles: authoritative has firm limits with reasons, authoritarian has strict limits with few reasons, and permissive has few limits and rarely says no. Gold marks reasons, a main difference between authoritative and authoritarian.</desc>
+<rect id="discipline-control-frame" x="6" y="2" width="348" height="636" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="discipline-control-card-title"><text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Parenting: Discipline</text>
+<text x="180" y="58" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">and Control</text>
+<text x="180" y="80" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">Limits, pressure or reasons?</text></g>
+<g id="discipline-control-behavioural" transform="translate(0 94)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" />
+<rect x="24" y="10" width="84" height="84" rx="8" fill="#16283d" />
+<g transform="translate(66 86) scale(0.92)"><path d="M-5 -18 V-4 M5 -18 V-4" fill="none" stroke="#78d8b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-43" width="22" height="29" rx="8" fill="#78d8b8" /><path d="M-8 -37 L-17 -20 M8 -37 L17 -20" fill="none" stroke="#78d8b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-57" r="12.5" fill="#78d8b8"/><circle cx="-4.3" cy="-58" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-58" r="1.7" fill="#1b3049"/><path d="M-4 -53 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M30 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M39 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M48 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M57 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M66 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M75 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M84 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><path d="M93 90 v-22 l3 -4 l3 4 v22 Z" fill="#83b7e8" /><rect x="28" y="72.32" width="73" height="3.5" rx="1" fill="#83b7e8" /><rect x="28" y="82.2" width="73" height="3.5" rx="1" fill="#83b7e8" />
+<text x="118" y="25" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Behavioural control</text>
+<text x="118" y="45" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">Rules, monitoring and</text>
+<text x="118" y="61" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">limits on what a child does</text>
+<text x="118" y="91" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="start">Guides the action</text></g>
+<g id="discipline-control-psychological" transform="translate(0 206)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" />
+<rect x="24" y="10" width="84" height="84" rx="8" fill="#16283d" />
+<g id="discipline-control-pulled-heart"><rect x="41" y="16" width="50" height="15" rx="7" fill="#83b7e8" />
+<rect x="42" y="25" width="9" height="12.0" rx="4" fill="#83b7e8" />
+<rect x="55" y="25" width="9" height="14.0" rx="4" fill="#83b7e8" />
+<rect x="68" y="25" width="9" height="14.0" rx="4" fill="#83b7e8" />
+<rect x="81" y="25" width="9" height="12.0" rx="4" fill="#83b7e8" />
+<path d="M47 38 L56 62 M59.500 39 L63 58 M72.500 39 L69 58 M85 38 L76 62" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(66 70) scale(1.7)" d="M0 9 C-14 -1 -9 -10 -4 -10 Q0 -10 0 -5 Q0 -10 4 -10 C9 -10 14 -1 0 9 Z" fill="#78d8b8"/>
+<path d="M66 57 l-4 8 7 5 -4 9" fill="none" stroke="#16283d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="118" y="25" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Psychological control</text>
+<text x="118" y="45" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">Guilt, shame or withdrawal</text>
+<text x="118" y="61" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">of love to get obedience</text>
+<text x="118" y="91" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="start">Often linked with distress</text></g>
+<g id="discipline-control-inductive" transform="translate(0 318)"><rect x="16" y="0" width="328" height="104" rx="12" fill="#294764" stroke="#f0c36d" stroke-width="2"/>
+<rect x="24" y="10" width="84" height="84" rx="8" fill="#16283d" />
+<g transform="translate(45 66) scale(0.72)"><circle cx="0" cy="-20" r="14" fill="#83b7e8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#83b7e8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-4 -16 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(87 72) scale(0.6)"><circle cx="0" cy="-20" r="14" fill="#78d8b8"/><path d="M-24 22 V18 Q-24 -2 0 -2 Q24 -2 24 18 V22 Z" fill="#78d8b8"/><circle cx="-4.3" cy="-21" r="1.7" fill="#1b3049"/><circle cx="4.3" cy="-21" r="1.7" fill="#1b3049"/><path d="M-4 -16 q4 4 8 0" fill="none" stroke="#1b3049" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g><rect x="30" y="14" width="72" height="22" rx="8" fill="#ffffff" /><path d="M44 35 h10 l-5 8 Z" fill="#ffffff" /><text x="66" y="29.5" font-size="12" font-weight="700" fill="#1b3049" text-anchor="middle">because…</text>
+<text x="118" y="25" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Inductive discipline</text>
+<text x="118" y="45" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">Explains how behaviour</text>
+<text x="118" y="61" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="start">affects other people</text>
+<text x="118" y="91" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="start">Gives reasons</text></g>
+<g id="discipline-control-styles" transform="translate(0 440)"><text x="180" y="8" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Baumrind’s styles mix them differently</text>
+<g id="discipline-control-authoritative" transform="translate(0 20)"><rect x="16" y="0" width="104" height="122" rx="10" fill="#16283d" stroke="#f0c36d" stroke-width="2.4"/>
+<path d="M25 54 v-28 l3 -4 l3 4 v28 Z" fill="#83b7e8" /><path d="M33 54 v-28 l3 -4 l3 4 v28 Z" fill="#83b7e8" /><path d="M41 54 v-28 l3 -4 l3 4 v28 Z" fill="#83b7e8" /><path d="M49 54 v-28 l3 -4 l3 4 v28 Z" fill="#83b7e8" /><rect x="23" y="32.239999999999995" width="34" height="3.5" rx="1" fill="#83b7e8" /><rect x="23" y="44.4" width="34" height="3.5" rx="1" fill="#83b7e8" /><rect x="64" y="12" width="24" height="17" rx="9" fill="#83b7e8" /><path d="M68 27 h8 l-6 8 Z" fill="#83b7e8" /><rect x="89" y="24" width="23" height="17" rx="9" fill="#78d8b8" /><path d="M100 39 h8 l-1 8 Z" fill="#78d8b8" />
+<text x="68" y="76" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Authoritative</text>
+<text x="68" y="94" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">firm limits</text>
+<text x="68" y="110" font-size="12" font-weight="700" fill="#f0c36d" text-anchor="middle">+ reasons</text></g>
+<g id="discipline-control-authoritarian" transform="translate(0 20)"><rect x="128" y="0" width="104" height="122" rx="10" fill="#16283d" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M139 54 v-38 l3 -4 l3 4 v38 Z" fill="#83b7e8" /><path d="M147 54 v-38 l3 -4 l3 4 v38 Z" fill="#83b7e8" /><path d="M155 54 v-38 l3 -4 l3 4 v38 Z" fill="#83b7e8" /><path d="M163 54 v-38 l3 -4 l3 4 v38 Z" fill="#83b7e8" /><rect x="137" y="25.439999999999998" width="34" height="3.5" rx="1" fill="#83b7e8" /><rect x="137" y="41.4" width="34" height="3.5" rx="1" fill="#83b7e8" /><rect x="180" y="12" width="24" height="17" rx="9" fill="#83b7e8" /><path d="M184 27 h8 l-6 8 Z" fill="#83b7e8" /><path d="M211 21 l10 10 M221 21 l-10 10" fill="none" stroke="#cce5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="180" y="76" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Authoritarian</text>
+<text x="180" y="94" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">strict limits</text>
+<text x="180" y="110" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">few reasons</text></g>
+<g id="discipline-control-permissive" transform="translate(0 20)"><rect x="240" y="0" width="104" height="122" rx="10" fill="#16283d" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M250 54 v-28 l3 -4 l3 4 v28 Z M274 54 v-28 l3 -4 l3 4 v28 Z" fill="#83b7e8" /><path transform="translate(312 38) scale(1.5)" d="M0 9 C-14 -1 -9 -10 -4 -10 Q0 -10 0 -5 Q0 -10 4 -10 C9 -10 14 -1 0 9 Z" fill="#78d8b8"/>
+<text x="292" y="76" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Permissive</text>
+<text x="292" y="94" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">few limits</text>
+<text x="292" y="110" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">rarely says no</text></g></g>
+<g id="discipline-control-footer"><text x="180" y="604" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Same firmness? Listen for the reasons.</text><text x="180" y="623" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">Authoritative explains. Authoritarian commands.</text></g>
+</svg>

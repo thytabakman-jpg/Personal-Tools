@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Arnold Gesell</title>
+<desc id="desc">Arnold Gesell, 1880–1961. Maturation: heredity leads development, and a child must be ready to learn, for example before school. Picture: an observer with notes in a dark room watches a child with blocks through a one-way mirror. In place of a portrait: the Gesell dome at Yale, a one-way observation dome with a film camera above and a cot inside.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Arnold Gesell</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1880–1961</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="gesell-dome"><path id="dome-shell" d="M2 50 A28 30 0 0 1 58 50Z" fill="#41658b" stroke="#dcebfa" stroke-width="1.5"/>
+<path id="dome-panels" d="M30 20 Q15 28 14 50 M30 20 Q45 28 46 50 M7 34 Q30 40 53 34" fill="none" stroke="#8fb1d2" stroke-width=".8"/>
+<path id="dome-wall" d="M2 50 H58 V80 H2Z" fill="#34587d" stroke="#9cc3e8" stroke-linejoin="round"/>
+<path id="viewing-opening" d="M10 80 V56 Q10 45 30 45 Q50 45 50 56 V80Z" fill="#1b3049" stroke="#dcebfa" stroke-width="1.1"/>
+<g id="cot"><path d="M18 64 Q18 60 23 60 H37 Q42 60 42 64Z" fill="#f0c36d"/><path d="M15 59 V77 M45 59 V77 M15 64.5 H45 M15 73 H45 M21 64.5 V73 M27 64.5 V73 M33 64.5 V73 M39 64.5 V73" fill="none" stroke="#e5f2ff" stroke-width="1.2" stroke-linecap="round"/></g>
+<g id="film-camera" transform="translate(45 23) rotate(35)"><path d="M-3 4 H3 L4.5 9 H-4.5Z" fill="#24435f" stroke="#e5f2ff" stroke-width=".7"/><rect x="-7" y="-5" width="14" height="10" rx="1.5" fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".7"/><circle cx="-3.7" cy="-8" r="3.4" fill="#24435f" stroke="#e5f2ff" stroke-width=".9"/><circle cx="3.7" cy="-8" r="3.4" fill="#24435f" stroke="#e5f2ff" stroke-width=".9"/></g></g>
+<text id="object-caption" x="30" y="90" text-anchor="middle" font-size="8" fill="#a9cdee">Gesell dome</text>
+</g>
+<g id="portrait-note"><text x="47" y="151" font-size="8" fill="#83b7e8" text-anchor="middle">Psychologist,</text><text x="47" y="160" font-size="8" fill="#83b7e8" text-anchor="middle">paediatrician</text></g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Maturation</text>
+<path d="M0 6 H78" stroke="#83b7e8" stroke-opacity=".35"/><g id="concept-1"><circle cx="3" cy="18" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="9" y="21">Heredity leads</tspan><tspan x="9" y="32">development</tspan></text></g><g id="concept-2"><circle cx="3" cy="44" r="2.3" fill="#83b7e8"/><text font-size="9" fill="#e5f2ff"><tspan x="9" y="47">A child must be</tspan><tspan x="9" y="58">ready to learn</tspan></text></g><g id="one-way-mirror"><rect x="0" y="67" width="32" height="42" rx="3" fill="#10202f" stroke="#83b7e8" stroke-width=".7"/><rect x="38" y="67" width="40" height="42" rx="3" fill="#3f6b92" stroke="#83b7e8" stroke-width=".7"/><path d="M33.5 65 H36.5 V111 H33.5Z" fill="#dcebfa"/><g fill="#83b7e8"><circle cx="11" cy="86.2" r="5.2"/><path d="M4.8 107 V98.7 Q4.8 92.4 11 92.4 Q17.2 92.4 17.2 98.7 V107Z"/></g><rect x="17" y="91" width="8" height="10" rx="1" fill="#cce5ff"/><path d="M19 94 H23 M19 97 H23" stroke="#24435f" stroke-width=".8"/><g fill="#e5f2ff"><circle cx="52" cy="93.4" r="3.4"/><path d="M47.9 107 V101.6 Q47.9 97.5 52 97.5 Q56.1 97.5 56.1 101.6 V107Z"/></g><rect x="62" y="100" width="7" height="7" fill="#f0c36d"/><rect x="69.5" y="100" width="7" height="7" fill="#78d8b8"/><rect x="66" y="92.5" width="7" height="7" fill="#83b7e8"/><path d="M16 84.500 L29 87 M29 87 L26.500 85 M29 87 L26.300 88.300" stroke="#cce5ff" stroke-width=".9" fill="none" stroke-linecap="round"/></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Observed children through</text><text x="88" y="193">a one-way mirror</text></g>
+</g></svg>

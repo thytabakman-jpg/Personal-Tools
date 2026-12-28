@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q575-career-lifestyle-title q575-career-lifestyle-desc" data-purple-book-question="575" data-answer-index="0" data-concept-id="career-lifestyle" font-family="system-ui,sans-serif">
+<title id="q575-career-lifestyle-title">Career Lifestyle</title>
+<desc id="q575-career-lifestyle-desc">A wheel with four parts and a centre marked lifestyle. The parts are work with a briefcase, leisure with a ball, social life with two people, and family with a house. A strip says that avocational means leisure.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q575-career-lifestyle-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Career Lifestyle</text>
+<text x="88" y="41" font-size="10" fill="#83b7e8">Work is only one part</text>
+<g id="q575-career-lifestyle-work">
+<path d="M88 99 L42.0 99.0 A46 46 0 0 1 88.0 53.0 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="56" y="73" width="17" height="12" rx="2" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+<path d="M61 73 V69.5 H68 V73 M56 78.5 H73" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="68" font-size="9" fill="#cce5ff">Work</text>
+</g>
+<g id="q575-career-lifestyle-leisure">
+<path d="M88 99 L88.0 53.0 A46 46 0 0 1 134.0 99.0 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="112" cy="76" r="8" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+<path d="M105.5 71.3 Q112 76 105.5 80.7 M118.5 71.3 Q112 76 118.5 80.7" fill="none" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="68" font-size="9" fill="#c3f4e2">Leisure</text>
+</g>
+<g id="q575-career-lifestyle-social">
+<path d="M88 99 L134.0 99.0 A46 46 0 0 1 88.0 145.0 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(105 120) scale(0.7)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+<g transform="translate(117 113) scale(0.7)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+<text x="146" y="136" font-size="9" fill="#dfc3f5">Social</text>
+</g>
+<g id="q575-career-lifestyle-family">
+<path d="M88 99 L88.0 145.0 A46 46 0 0 1 42.0 99.0 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M56 121 L66 112 L76 121 H73 V131 H59 V121 Z" fill="#1b3049" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M64 131 V124.5 H68 V131" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="136" font-size="9" fill="#ffe3b0">Family</text>
+</g>
+<g id="q575-career-lifestyle-centre">
+<circle cx="88" cy="99" r="20" fill="#1b3049" stroke="#cce5ff" stroke-width="1.2"/>
+<text x="88" y="102" font-size="7.5" fill="#cce5ff">Lifestyle</text>
+</g>
+<g id="q575-career-lifestyle-avocational">
+<rect x="24" y="149" width="128" height="16" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<text x="88" y="160" font-size="8.5" fill="#c3f4e2">Avocational = leisure</text>
+</g>
+<g id="q575-career-lifestyle-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">The overall balance of</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">work and the rest of life</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

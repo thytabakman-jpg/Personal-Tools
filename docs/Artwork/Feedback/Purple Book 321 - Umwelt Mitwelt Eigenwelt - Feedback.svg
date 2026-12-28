@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q321-umwelt-mitwelt-eigenwelt-title q321-umwelt-mitwelt-eigenwelt-desc" data-purple-book-question="321" data-answer-index="3" data-concept-id="umwelt-mitwelt-eigenwelt" font-family="system-ui,sans-serif">
+  <title id="q321-umwelt-mitwelt-eigenwelt-title">Umwelt Mitwelt Eigenwelt</title>
+  <desc id="q321-umwelt-mitwelt-eigenwelt-desc">Three linked circles. Umwelt, the physical world, shows a tree and the sun. Mitwelt, the world of relationships, shows two people side by side. Eigenwelt, the world of the self, shows a person looking into a mirror.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q321-umwelt-mitwelt-eigenwelt-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Umwelt, Mitwelt,</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Eigenwelt</text>
+        <text x="88" y="48" font-size="10" fill="#83b7e8">Three worlds, one person</text>
+        <g id="q321-umwelt-mitwelt-eigenwelt-umwelt">
+          <circle cx="53" cy="87" r="33" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M45 78 V72" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="45" cy="66" r="7" fill="#3a7a64" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="63" cy="66" r="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M33 79 Q53 75 73 79" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="53" y="90" font-size="9" fill="#c3f4e2" font-weight="bold">Umwelt</text>
+          <text x="53" y="99.5" font-size="8" fill="#c3f4e2">Physical</text>
+        </g>
+        <g id="q321-umwelt-mitwelt-eigenwelt-mitwelt">
+          <circle cx="123" cy="87" r="33" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <g transform="translate(115 63) scale(0.95)">
+          <circle cx="0" cy="0" r="5" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(131 63) scale(0.95)">
+          <circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="123" y="90" font-size="9" fill="#cce5ff" font-weight="bold">Mitwelt</text>
+          <text x="123" y="99.5" font-size="7.5" fill="#cce5ff">Relationships</text>
+        </g>
+        <g id="q321-umwelt-mitwelt-eigenwelt-eigenwelt">
+          <circle cx="88" cy="134" r="31" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <g transform="translate(78 113) scale(0.95)">
+          <circle cx="0" cy="0" r="5" fill="#6b5388" stroke="#dfc3f5" stroke-width="1.2"/>
+          <path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#6b5388" stroke="#dfc3f5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <ellipse cx="99" cy="119" rx="8" ry="11" fill="#24405c" stroke="#dfc3f5" stroke-width="1.3"/>
+          <g transform="translate(99 116) scale(0.55)">
+          <circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="88" y="143" font-size="9" fill="#dfc3f5" font-weight="bold">Eigenwelt</text>
+          <text x="88" y="154" font-size="8" fill="#dfc3f5">Identity</text>
+        </g>
+        <g id="q321-umwelt-mitwelt-eigenwelt-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">We live in all three</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">worlds at the same time</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

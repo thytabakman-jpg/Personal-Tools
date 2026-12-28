@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q264-cognitive-title q264-cognitive-desc" data-purple-book-question="264" data-answer-index="2" data-concept-id="cognitive-learning" font-family="system-ui,sans-serif">
+  <title id="q264-cognitive-title">Cognitive Learning</title>
+  <desc id="q264-cognitive-desc">A rat stands at the start of a maze. A thought bubble shows a mental map of the maze with the route to the goal marked. Three words give other forms of cognitive learning: insight, memory and understanding.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect id="q264-cognitive-frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q264-cognitive-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Cognitive Learning</text>
+        <text x="88" y="45" font-size="10" fill="#83b7e8">Learning through thinking</text>
+        <g id="q264-cognitive-thought-bubble">
+          <rect x="58" y="54" width="104" height="66" rx="14" fill="#38294b" stroke="#B38FE5" stroke-width="1.4"/><circle cx="52" cy="117" r="4" fill="#38294b" stroke="#B38FE5"/><circle cx="45" cy="125" r="2.4" fill="#38294b" stroke="#B38FE5"/><text x="110" y="67" font-size="9" font-weight="bold" fill="#dfc3f5">Mental map</text>
+        </g>
+        <g id="q264-cognitive-maze-map">
+          <path d="M72 73 H148 V113 H72 V103 M72 93 V73 M88 113 V86 M104 73 V100 M120 113 V86 M136 73 V100" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q264-cognitive-route">
+          <path d="M73 98 H80 V80 H96 V106.500 H112 V80 H128 V106.500 H142 V84" fill="none" stroke="#ffe3b0" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M142 76.500 l1.500 3 3.200 .4 -2.400 2.200 .7 3.200 -3 -1.600 -3 1.600 .7 -3.200 -2.400 -2.200 3.200 -.4 Z" fill="#ffe3b0"/>
+        </g>
+        <g id="q264-cognitive-rat">
+          <g transform="translate(37 140) scale(0.95)"><path d="M-15 6 Q-25 7 -24 -2" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 8 Q-17 -7 -3 -7 Q3 -7 7 -4 Q15 -2 19 4 Q18 8 12 8 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="-6" r="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><circle cx="12" cy="1" r="1.2" fill="#cce5ff"/></g>
+        </g>
+        <g id="q264-cognitive-tolman-note">
+          <text x="112" y="134" font-size="8.5" fill="#cce5ff">Tolman’s rats formed</text><text x="112" y="145" font-size="8.5" fill="#cce5ff">“cognitive maps”</text>
+        </g>
+        <g id="q264-cognitive-forms">
+          <text x="88" y="163" font-size="9" fill="#dfc3f5">Insight · memory · understanding</text>
+        </g>
+        <g id="q264-cognitive-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Focus: thinking, not only</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the consequence</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

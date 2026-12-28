@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" data-purple-book-question="191" data-answer-index="0">
+  <title id="title">Approach Avoidance Conflict</title>
+  <desc id="desc">One person faces one option. A green arrow marked attraction leads towards the option, and a purple arrow marked risk pushes the person back. The same option has a positive side and a negative side.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+  </g>
+  <text x="90" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="bold" font-size="12" fill="#cce5ff"><tspan x="90" dy="0">Approach Avoidance</tspan><tspan x="90" dy="12">Conflict</tspan></text>
+  <text id="pb191-subtitle" x="90" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#83b7e8">Wanting and hesitating</text>
+  <g transform="translate(0 9)" id="pb191-art-conflict"><g id="pb191-person"><circle cx="37" cy="78" r="9" fill="#355a7d" stroke="#83b7e8"/><path d="M22 112 C22 85 52 85 52 112 Z" fill="#355a7d" stroke="#83b7e8"/></g><g id="pb191-one-option"><circle cx="137" cy="93" r="21" fill="#263b52" stroke="#83b7e8" stroke-width="1.5"/><text x="137" y="89" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">ONE</text><text x="137" y="101" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#cce5ff">option</text></g><g id="pb191-pull"><text x="85" y="71" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#c3f4e2">+ attraction</text><path d="M58 79 H110 m-6 -4 l6 4 l-6 4" fill="none" stroke="#78d8b8" stroke-width="2"/></g><g id="pb191-push"><path d="M110 106 H58 m6 -4 l-6 4 l6 4" fill="none" stroke="#ac91d3" stroke-width="2"/><text x="85" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e7d5ff">− risk</text></g></g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+  <text id="feedback-takeaway" data-component="takeaway" x="90" y="167" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#cce5ff"><tspan x="90" dy="0">One option has attraction</tspan><tspan x="90" dy="12">and risk together</tspan></text>
+</svg>

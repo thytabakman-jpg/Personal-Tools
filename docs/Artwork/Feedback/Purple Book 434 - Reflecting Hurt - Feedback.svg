@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q434-c-title q434-c-desc" data-purple-book-question="434" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q434-c-title">Reflecting Hurt</title>
+  <desc id="q434-c-desc">A member speaks. Below the surface of the words is a cracked heart labelled Hurt. An arrow leads from the heart to the group leader, who says back the feeling. The Process label is highlighted.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#00BCAA"/>
+    <g id="q434-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Reflecting Hurt</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Process: here and now</text>
+        <g id="q434-c-member-words">
+          <g transform="translate(33 65) scale(1.1)"><circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-11 18 Q-10 8.5 0 8.5 Q10 8.5 11 18 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M58 56 H84 Q88 56 88 60 V72 Q88 76 84 76 H58 Q54 76 54 72 V69 L48 66 L54 63 V60 Q54 56 58 56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="71" y="69" font-size="8.5" fill="#dfc3f5">Words</text>
+        </g>
+        <g id="q434-c-surface">
+          <path d="M17 91 Q23 87 29 91 T41 91 T53 91 T65 91 T77 91 T89 91" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q434-c-hurt-beneath">
+          <path d="M50 141 C34 130 26 122 26 112 C26 98 44 96 50 107 C56 96 74 98 74 112 C74 122 66 130 50 141 Z" fill="#1d4a52" stroke="#00BCAA" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M50 107 L46.5 110 L52.5 112.5 L49 116" fill="none" stroke="#00BCAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="50" y="125" font-size="9.5" font-weight="bold" fill="#d5f7f2">Hurt</text>
+        </g>
+        <g id="q434-c-leader-reflects">
+          <path d="M78 116 H92 M88 112 L92.5 116 L88 120" fill="none" stroke="#00BCAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(129 63) scale(1.1)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-11 18 Q-10 8.5 0 8.5 Q10 8.5 11 18 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M101 98 H123 L129 89 L135 98 H156 Q160 98 160 102 V131 Q160 135 156 135 H101 Q97 135 97 131 V102 Q97 98 101 98 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="128.5" y="113" font-size="8.5" fill="#cce5ff">You seem</text>
+          <text x="128.5" y="125" font-size="9.5" font-weight="bold" fill="#d5f7f2">hurt</text>
+        </g>
+        <g id="q434-c-focus-strip">
+          <rect x="17.0" y="148" width="70.0" height="16" rx="8" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4"/>
+          <text x="52.0" y="159" font-size="8" font-weight="bold" fill="#dfc3f5">Process</text>
+          <rect x="90.0" y="148" width="70.0" height="16" rx="8" fill="none" stroke="#5b7590" stroke-width="1"/>
+          <text x="125.0" y="159" font-size="8" fill="#a3b8cd">Product</text>
+        </g>
+        <g id="q434-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Says back the feeling</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">beneath the words</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

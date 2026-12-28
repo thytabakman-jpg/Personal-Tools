@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q973-placater-title q973-placater-desc" data-purple-book-question="973" data-answer-index="3" data-concept-id="placater" font-family="system-ui,sans-serif">
+  <title id="q973-placater-title">Placater</title>
+  <desc id="q973-placater-desc">A small figure kneels and reaches up to a larger standing figure, saying sorry and offering whatever the other person wants. A dashed, faded thought bubble behind the kneeling figure shows the needs that stay unspoken.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q973-placater-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Placater</text><text x="88" y="42" font-size="10" fill="#83b7e8">Keeps the peace by pleasing</text>
+        <g id="q973-placater-speech">
+          <path d="M24 54 H96 Q101 54 101 59 V77 Q101 82 96 82 H81 L77 90 L72 82 H24 Q19 82 19 77 V59 Q19 54 24 54 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="60" y="66" font-size="8.5" fill="#ffe3b0">“Sorry! Whatever</text>
+          <text x="60" y="76.5" font-size="8.5" fill="#ffe3b0">you want.”</text>
+        </g>
+        <g id="q973-placater-placater">
+          <circle cx="81" cy="104" r="7" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/>
+          <path d="M80 114 L77 137 L95 137 L95 155 M77 137 L75 154 L59 154" fill="none" stroke="#e3b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82 120 L97 113 L108 105" fill="none" stroke="#e3b264" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q973-placater-other-person">
+          <circle cx="136" cy="69" r="8.5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/>
+          <path d="M120 121 V95 Q120 82 136 82 Q152 82 152 95 V121 H146 V157 H138 V124 H134 V157 H126 V121 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+        </g>
+        <g id="q973-placater-hidden-needs">
+          <ellipse cx="42" cy="119" rx="26" ry="15" fill="#24405c" stroke="#83b7e8" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+          <circle cx="68.5" cy="107" r="2" fill="none" stroke="#83b7e8"/>
+          <text x="42" y="117" font-size="8" fill="#cce5ff">My needs</text>
+          <text x="42" y="127" font-size="8" fill="#cce5ff">unspoken</text>
+        </g>
+        <g id="q973-placater-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Satir: agrees, apologises,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">hides own needs</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

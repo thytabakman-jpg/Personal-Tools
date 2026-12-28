@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q118-match-title q118-match-desc" data-purple-book-question="118" data-answer-index="2" data-concept-id="same-race-counsellor-preference" font-family="system-ui,sans-serif">
+  <title id="q118-match-title">Same-Race Counsellor Preference</title>
+  <desc id="q118-match-desc">A client looks at two counsellors. A thick arrow goes to the counsellor of the same race and a similar culture. A thin dashed arrow goes to a counsellor of a different background. Below, two bars of nearly equal length show that therapy outcome is about the same.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q118-match-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Same-Race</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Counsellor Preference</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Perceived similarity attracts</text>
+        <g id="q118-match-client">
+          <g transform="translate(34 89) scale(1.5)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="34" y="119" font-size="8.5" fill="#dfc3f5">Client</text>
+        </g>
+        <g id="q118-match-preferred-counsellor">
+          <path d="M52 88 L82 74" fill="none" stroke="#c49be6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M77 70 L84 73 L80.5 80" fill="none" stroke="#c49be6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(98 65) scale(1.3)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="136" y="69" font-size="8" fill="#dfc3f5">Same race,</text>
+          <text x="136" y="79" font-size="7.5" fill="#dfc3f5">similar culture</text>
+        </g>
+        <g id="q118-match-other-counsellor">
+          <path d="M52 101 L82 110" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <path d="M79 106 L83.5 110.5 L77.5 112" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(98 101) scale(1.3)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="136" y="105" font-size="8" fill="#cce5ff">Different</text>
+          <text x="136" y="115" font-size="8" fill="#cce5ff">background</text>
+        </g>
+        <g id="q118-match-outcome-bars">
+          <rect x="20" y="126" width="136" height="40" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="137" font-size="8.5" fill="#cce5ff">How well counselling works</text>
+          <text x="41" y="149" font-size="7.5" fill="#dfc3f5">Match</text>
+          <text x="41" y="160" font-size="7.5" fill="#cce5ff">Other</text>
+          <rect x="58" y="142" width="88" height="7" rx="2" fill="#c49be6"/>
+          <rect x="58" y="153" width="86" height="7" rx="2" fill="#83b7e8"/>
+        </g>
+        <g id="q118-match-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: most prefer a match</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: outcome is similar</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

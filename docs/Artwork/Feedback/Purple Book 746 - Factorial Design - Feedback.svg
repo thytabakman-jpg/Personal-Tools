@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q746-factorial-title q746-factorial-desc" data-purple-book-question="746" data-answer-index="1" data-concept-id="factorial-design" font-family="system-ui,sans-serif">
+  <title id="q746-factorial-title">Factorial Design</title>
+  <desc id="q746-factorial-desc">A grid crosses two independent variables: therapy, A or B, and length, short or long. The four cells are four groups, one for each combination. A note says that this is not factor analysis.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q746-factorial-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Factorial Design</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Two or more IVs together</text>
+        <g id="q746-factorial-first-variable">
+          <text x="110" y="59" font-size="8.5" fill="#78d8b8" font-weight="bold">IV 1: Therapy</text>
+          <text x="85" y="71" font-size="8" fill="#cce5ff">A</text>
+          <text x="134" y="71" font-size="8" fill="#c3f4e2">B</text>
+        </g>
+        <g id="q746-factorial-second-variable">
+          <text x="35" y="59" font-size="8.5" fill="#e3b264" font-weight="bold">IV 2:</text>
+          <text x="35" y="70" font-size="8.5" fill="#e3b264" font-weight="bold">Length</text>
+          <text x="38" y="94" font-size="8" fill="#ffe3b0">Short</text>
+          <text x="38" y="127" font-size="8" fill="#ffe3b0">Long</text>
+        </g>
+        <g id="q746-factorial-four-combinations">
+          <rect x="62" y="76" width="46" height="30" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="73" cy="83" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M68 92 Q68.5 87.4 73 87.4 Q77.5 87.4 78 92 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="85" cy="83" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M80 92 Q80.5 87.4 85 87.4 Q89.5 87.4 90 92 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="97" cy="83" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M92 92 Q92.5 87.4 97 87.4 Q101.5 87.4 102 92 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="85" y="102" font-size="7.5" fill="#cce5ff">Group 1</text>
+          <rect x="62" y="109" width="46" height="30" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/>
+          <circle cx="73" cy="116" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M68 125 Q68.5 120.4 73 120.4 Q77.5 120.4 78 125 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="85" cy="116" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M80 125 Q80.5 120.4 85 120.4 Q89.5 120.4 90 125 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="97" cy="116" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><path d="M92 125 Q92.5 120.4 97 120.4 Q101.5 120.4 102 125 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="85" y="135" font-size="7.5" fill="#cce5ff">Group 3</text>
+          <rect x="111" y="76" width="46" height="30" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <circle cx="122" cy="83" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M117 92 Q117.5 87.4 122 87.4 Q126.5 87.4 127 92 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="134" cy="83" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M129 92 Q129.5 87.4 134 87.4 Q138.5 87.4 139 92 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="146" cy="83" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M141 92 Q141.5 87.4 146 87.4 Q150.5 87.4 151 92 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="134" y="102" font-size="7.5" fill="#c3f4e2">Group 2</text>
+          <rect x="111" y="109" width="46" height="30" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/>
+          <circle cx="122" cy="116" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M117 125 Q117.5 120.4 122 120.4 Q126.5 120.4 127 125 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="134" cy="116" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M129 125 Q129.5 120.4 134 120.4 Q138.5 120.4 139 125 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="146" cy="116" r="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M141 125 Q141.5 120.4 146 120.4 Q150.5 120.4 151 125 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="134" y="135" font-size="7.5" fill="#c3f4e2">Group 4</text>
+        </g>
+        <g id="q746-factorial-not-factor-analysis">
+          <rect x="21" y="146" width="136" height="16" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1"/>
+          <text x="89" y="157" font-size="8" fill="#dfc3f5">Factor analysis is different</text>
+        </g>
+        <g id="q746-factorial-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Tests each IV, and how the</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">IVs work in combination</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

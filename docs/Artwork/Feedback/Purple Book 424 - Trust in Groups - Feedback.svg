@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q424-trust-title q424-trust-desc" data-purple-book-question="424" data-answer-index="2" data-concept-id="trust-in-groups" font-family="system-ui,sans-serif">
+  <title id="q424-trust-title">Trust in Groups</title>
+  <desc id="q424-trust-desc">Three members stand together on a platform. The platform rests on three pillars labelled listen, open up and empathy. All three pillars rest on a wide green foundation labelled trust.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q424-trust-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="29" font-size="13" font-weight="bold" fill="#cce5ff">Trust in Groups</text>
+        <text x="88" y="44" font-size="10" fill="#83b7e8">The base for the other skills</text>
+        <g id="q424-trust-members">
+          <g transform="translate(68 64) scale(1.2)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(88 61) scale(1.2)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <g transform="translate(108 64) scale(1.2)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle cx="0" cy="0" r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="140" y="70" font-size="10" font-weight="bold" fill="#dfc3f5">“We”</text>
+        </g>
+        <g id="q424-trust-platform">
+          <path d="M22 90 L34 80 H142 L154 90 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q424-trust-pillars">
+          <rect x="22" y="93" width="42" height="37" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="67" y="93" width="42" height="37" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="112" y="93" width="42" height="37" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="43" y="115" font-size="8.5" fill="#cce5ff">Listen</text>
+          <text x="88" y="115" font-size="8.5" fill="#cce5ff">Open up</text>
+          <text x="133" y="115" font-size="8.5" fill="#cce5ff">Empathy</text>
+        </g>
+        <g id="q424-trust-foundation">
+          <rect x="16" y="133" width="144" height="29" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="146" font-size="11" font-weight="bold" fill="#c3f4e2">Trust</text>
+          <text x="88" y="157" font-size="8.5" fill="#c3f4e2">“I am safe with these people”</text>
+        </g>
+        <g id="q424-trust-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">When members feel safe,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">they can take part fully</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q244-neo-freudian-social-factors-title q244-neo-freudian-social-factors-desc" data-purple-book-question="244" data-answer-index="1" data-concept-id="neo-freudian-social-factors" font-family="system-ui,sans-serif">
+  <title id="q244-neo-freudian-social-factors-title">Neo-Freudian Social Factors</title>
+  <desc id="q244-neo-freudian-social-factors-desc">Two sides. For Freud, on the left, drives push from inside one person. For the neo-Freudians, on the right, a person stands in the middle of a circle of linked people, to show culture and relationships. The strip names Adler, Horney, Erikson, Sullivan and Fromm.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q244-neo-freudian-social-factors-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Neo-Freudian</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Social Factors</text><text x="88" y="49" font-size="10" fill="#83b7e8">People shape the person</text>
+        <g id="q244-neo-freudian-social-factors-freud"><rect x="17" y="56" width="56" height="76" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="45" y="67" font-size="8.5" fill="#cce5ff" font-weight="bold">Freud</text>
+          <path d="M31 114 V106 Q26 100 26 92 Q26 75 44 75 Q60 75 61 90 L65 98 L61 100 V106 Q61 109 53 108 V114 Z" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M43 96 V84 M39.5 87.5 L43 84 L46.5 87.5 M37 99 L31 93 M31 97 V93 H35 M49 99 L55 93 M51 93 H55 V97" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="45" y="126" font-size="8.5" fill="#cce5ff">Inner drives</text></g>
+        <g id="q244-neo-freudian-social-factors-neo-freudians"><rect x="79" y="56" width="80" height="76" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="119" y="67" font-size="8.5" fill="#c3f4e2" font-weight="bold">Neo-Freudians</text></g>
+        <g id="q244-neo-freudian-social-factors-social-links"><path d="M119 99 L92.0 87.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M119 99 L146.0 87.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M119 99 L89.0 114.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M119 99 L149.0 114.0" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q244-neo-freudian-social-factors-social-circle"><circle cx="92" cy="80" r="3.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M86.42 89.3 Q87.42 84.34 92 84.34 Q96.58 84.34 97.58 89.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="146" cy="80" r="3.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M140.42 89.3 Q141.42 84.34 146 84.34 Q150.58 84.34 151.58 89.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="89" cy="107" r="3.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M83.42 116.3 Q84.42 111.34 89 111.34 Q93.58 111.34 94.58 116.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149" cy="107" r="3.1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M143.42 116.3 Q144.42 111.34 149 111.34 Q153.58 111.34 154.58 116.3 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="119" cy="91" r="5.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M109.55 106.75 Q110.55 98.35 119 98.35 Q127.45 98.35 128.45 106.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="119" y="126" font-size="8.5" fill="#c3f4e2">Social world</text></g>
+        <g id="q244-neo-freudian-social-factors-names"><rect x="17" y="137" width="142" height="28" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="148" font-size="8.5" fill="#cce5ff">Adler, Horney, Erikson,</text>
+          <text x="88" y="159" font-size="8.5" fill="#cce5ff">Sullivan, Fromm</text></g>
+        <g id="q244-neo-freudian-social-factors-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Culture and relationships</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">shape personality</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q803-ncsc-title q803-ncsc-desc" data-purple-book-question="803" data-answer-index="2" data-concept-id="ncsc" font-family="system-ui,sans-serif">
+  <title id="q803-ncsc-title">NCSC</title>
+  <desc id="q803-ncsc-desc">Two steps. The first, wide step is the NCC, the general counsellor certification. The second, higher step is the NCSC, the school counselling specialty, with a school building on it.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q803-ncsc-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="13" font-weight="bold" fill="#cce5ff">NCSC</text>
+        <text x="88" y="36" font-size="10" fill="#83b7e8">First NCC, then NCSC</text>
+        <g id="q803-ncsc-school">
+          <path d="M99 78 V63 H112 V57 L123.500 48 L135 57 V63 H148 V78 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="119.5" y="67" width="8" height="11" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M123.500 48 V41 H131 V45 H123.500" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="103" y="66.5" width="6" height="6" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="110" y="66.5" width="6" height="6" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="131" y="66.5" width="6" height="6" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <rect x="138" y="66.5" width="6" height="6" rx="1" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        </g>
+        <g id="q803-ncsc-specialty-step">
+          <rect x="84" y="78" width="79" height="45" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="123.5" y="91" font-size="10" font-weight="bold" fill="#c3f4e2">2. NCSC</text>
+          <text x="123.5" y="103" font-size="8.5" fill="#c3f4e2">School</text>
+          <text x="123.5" y="114" font-size="8.5" fill="#c3f4e2">specialty</text>
+        </g>
+        <g id="q803-ncsc-general-step">
+          <rect x="14" y="123" width="149" height="43" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="137" font-size="10" font-weight="bold" fill="#cce5ff">1. NCC</text>
+          <text x="88" y="149" font-size="8.5" fill="#cce5ff">General certification</text>
+          <text x="88" y="160" font-size="8.5" fill="#cce5ff">for all types of counsellor</text>
+        </g>
+        <g id="q803-ncsc-climber">
+          <g transform="translate(36 109) scale(1)">
+          <circle cx="0" cy="0" r="4.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M-8 13.5 Q-7 6.3 0 6.3 Q7 6.3 8 13.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <path d="M50 111 Q64 108 72 91 M66.500 93.500 L72.500 90 L74.500 96.500" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="46" y="54" font-size="8.5" fill="#cce5ff">National</text>
+          <text x="46" y="64.5" font-size="8.5" fill="#cce5ff">Certified</text>
+          <text x="46" y="75" font-size="8.5" fill="#cce5ff">School</text>
+          <text x="46" y="85.5" font-size="8.5" fill="#cce5ff">Counselor</text>
+        </g>
+        <g id="q803-ncsc-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">NBCC awards both. NCSC is</text><text x="88" y="199" font-size="10" fill="#cce5ff">for school counselling</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

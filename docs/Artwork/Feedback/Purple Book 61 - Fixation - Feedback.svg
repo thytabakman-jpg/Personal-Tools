@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q61-fixation-title q61-fixation-desc" data-purple-book-question="61" data-answer-index="1" data-concept-id="fixation" font-family="system-ui,sans-serif">
+  <title id="q61-fixation-title">Fixation</title>
+  <desc id="q61-fixation-desc">A path of five numbered stages. A person is held at stage two, beside a lightning mark for trauma. Below, the bar for emotional growth stops at stage two, while the arrow for body and thinking may continue to the end.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q61-fixation-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Fixation</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Stuck in one stage</text>
+        <g id="q61-fixation-stage-path">
+          <path d="M28 104 H148" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28" cy="104" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="28" y="107.2" font-size="9" fill="#cce5ff" font-weight="bold">1</text>
+          <circle cx="58" cy="104" r="9" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="58" y="107.2" font-size="9" fill="#ffe3b0" font-weight="bold">2</text>
+          <circle cx="88" cy="104" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="107.2" font-size="9" fill="#cce5ff" font-weight="bold">3</text>
+          <circle cx="118" cy="104" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="118" y="107.2" font-size="9" fill="#cce5ff" font-weight="bold">4</text>
+          <circle cx="148" cy="104" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="148" y="107.2" font-size="9" fill="#cce5ff" font-weight="bold">5</text>
+          <text x="133" y="88" font-size="8.5" fill="#cce5ff">Stages</text>
+        </g>
+        <g id="q61-fixation-person-held-at-one-stage">
+          <circle cx="58" cy="76" r="4.89" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M49.20 90.66 Q50.18 82.84 58 82.84 Q65.82 82.84 66.80 90.66 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q61-fixation-severe-stress">
+          <path d="M35 60 L28 71 H34 L30 81 L41 68 H35 L39 60 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="34" y="57" font-size="8.5" fill="#ffe3b0">Trauma</text>
+          <text x="92" y="73" font-size="8.5" fill="#ffe3b0" font-weight="bold">Stuck here</text>
+        </g>
+        <g id="q61-fixation-emotional-growth-stops">
+          <text x="20" y="125" font-size="8.5" fill="#ffe3b0" text-anchor="start">Emotional growth</text>
+          <path d="M20 134 H58" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 130.5 V137.5" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q61-fixation-other-growth-continues">
+          <text x="20" y="149" font-size="8.5" fill="#c3f4e2" text-anchor="start">Body and thinking may go on</text>
+          <path d="M20 157 H150" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M146.5 152.5 L152 157 L146.5 161.5" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q61-fixation-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Emotional growth stops at</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a stage that feels safe</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

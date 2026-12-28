@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">John Herma</title>
+<desc id="desc">John Herma. Psychologist. Worked with Ginzberg, Ginsburg and Axelrad on the early developmental theory of occupational choice. Picture: a level balance between wishes and reality, because in their first view career choice was a compromise. In place of a portrait: the 1951 book Occupational Choice, by Ginzberg, Ginsburg, Axelrad and Herma, with a two-way signpost on the cover.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Herma</text>
+</g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 -3 Q3 -7 7 -7 H57 V64 H7 Q3 64 3 68Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 64 V70 H7 Q3 70 3 67.5 Q3 64 7 64Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 67 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 -7 V64" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="6" textLength="45" lengthAdjust="spacingAndGlyphs">Occupational</text><text x="32.5" y="16">Choice</text></g>
+<g id="cover-emblem"><path d="M32.5 62 V24" stroke="#b5cfe8" stroke-width="2.4" stroke-linecap="round"/><path d="M29 26 H45 L50 30.5 L45 35 H29Z" fill="#285b4a" stroke="#8fe0bd" stroke-width="1" stroke-linejoin="round"/><path d="M36 39 H20 L15 43.5 L20 48 H36Z" fill="#24435f" stroke="#e5f2ff" stroke-width="1" stroke-linejoin="round"/><path d="M23 62 H42" stroke="#b5cfe8" stroke-width="1.6" stroke-linecap="round"/></g></g>
+<text id="object-caption" x="30" y="79.5" text-anchor="middle" font-size="8" fill="#a9cdee">Co-author, 1951</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="concept-1"><circle cx="3" cy="19" r="2.3" fill="#83b7e8"/><text x="10" y="22" font-size="9" fill="#e5f2ff"><tspan x="10">Psychologist</tspan></text></g>
+<g id="concept-2"><circle cx="3" cy="31" r="2.3" fill="#83b7e8"/><text x="10" y="34" font-size="9" fill="#e5f2ff"><tspan x="10">With Ginzberg, </tspan><tspan x="10" dy="11">Axelrad and </tspan><tspan x="10" dy="11">Ginsburg</tspan></text></g>
+<g id="concept-3"><circle cx="3" cy="65" r="2.3" fill="#83b7e8"/><text x="10" y="68" font-size="9" fill="#e5f2ff"><tspan x="10">Early view: </tspan><tspan x="10" dy="11">irreversible</tspan></text></g>
+</g>
+<g id="key-idea-picture"><path d="M88 160 V136 M80 161 H96 M56 137 H120" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="136" r="2.4" fill="#cce5ff"/><path d="M56 137 L26 144 M56 137 L66 144" fill="none" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="23" y="144" width="46" height="13" rx="3" fill="#294764" stroke="#83b7e8" stroke-width=".9"/><text x="46" y="153.3" font-size="8" fill="#e5f2ff" text-anchor="middle">Wishes</text><path d="M120 137 L110 144 M120 137 L150 144" fill="none" stroke="#83b7e8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="107" y="144" width="46" height="13" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><text x="130" y="153.3" font-size="8" fill="#e5f2ff" text-anchor="middle">Reality</text></g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Early view: career choice</text><text x="88" y="193">is always a compromise</text></g>
+</g></svg>

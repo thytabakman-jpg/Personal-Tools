@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q774-ordinal-scale-title q774-ordinal-scale-desc" data-purple-book-question="774" data-answer-index="0" data-concept-id="ordinal-scale" font-family="system-ui,sans-serif">
+  <title id="q774-ordinal-scale-title">Ordinal Scale</title>
+  <desc id="q774-ordinal-scale-desc">Three horses run in lanes towards a finish line. They are ranked first, second and third. An amber measure shows a big gap between third and second, and a small gap between second and first.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q774-ordinal-scale-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Ordinal Scale</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Puts things in rank order</text>
+        <g id="q774-ordinal-scale-lanes"><path d="M16 133 H160" fill="none" stroke="#7892b0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M16 108 H160" fill="none" stroke="#7892b0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M16 83 H160" fill="none" stroke="#7892b0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="M160 56 V133" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/></g>
+        <g id="q774-ordinal-scale-ranked-horses"><g transform="translate(38 132) scale(.84)"><path d="M-12 -14 Q-6 -17 3 -15 L10 -25 L12 -28 L13.5 -25 L19 -20 L17 -17.5 L12 -19 L8 -8 Q2 -6 -10 -7 Q-14 -10 -12 -14 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 -8 L12 -5 L11 0 M4 -7 L7 0 M-9 -8 L-14 -4 L-18 -2 M-7 -7 L-8 0 M-12 -14 Q-18 -15 -19 -9" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(110 107) scale(.84)"><path d="M-12 -14 Q-6 -17 3 -15 L10 -25 L12 -28 L13.5 -25 L19 -20 L17 -17.5 L12 -19 L8 -8 Q2 -6 -10 -7 Q-14 -10 -12 -14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 -8 L12 -5 L11 0 M4 -7 L7 0 M-9 -8 L-14 -4 L-18 -2 M-7 -7 L-8 0 M-12 -14 Q-18 -15 -19 -9" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(138 82) scale(.84)"><path d="M-12 -14 Q-6 -17 3 -15 L10 -25 L12 -28 L13.5 -25 L19 -20 L17 -17.5 L12 -19 L8 -8 Q2 -6 -10 -7 Q-14 -10 -12 -14 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 -8 L12 -5 L11 0 M4 -7 L7 0 M-9 -8 L-14 -4 L-18 -2 M-7 -7 L-8 0 M-12 -14 Q-18 -15 -19 -9" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g id="q774-ordinal-scale-rank-labels"><text x="98" y="75" font-size="11" font-weight="bold" fill="#c3f4e2">1st</text><text x="70" y="100" font-size="11" font-weight="bold" fill="#dfc3f5">2nd</text><text x="82" y="125" font-size="11" font-weight="bold" fill="#cce5ff">3rd</text></g>
+        <g id="q774-ordinal-scale-unequal-gaps"><path d="M54 138 V146 M54 142 H126 M126 138 V146 M126 142 H154 M154 138 V146" fill="none" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /><text x="90" y="156" font-size="8.5" fill="#ffe3b0">big gap</text><text x="140" y="156" font-size="8.5" fill="#ffe3b0">small</text></g>
+        <g id="q774-ordinal-scale-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Rank shows the order, not</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">how far apart they are</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

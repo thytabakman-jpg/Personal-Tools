@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q905-random-causality-title q905-random-causality-desc" data-purple-book-question="905" data-answer-index="2" data-concept-id="random-causality" font-family="system-ui,sans-serif">
+  <title id="q905-random-causality-title">Random Causality</title>
+  <desc id="q905-random-causality-desc">On the left, a die and three unconnected people suggest events by chance. On the right, the same people are joined in a loop of arrows, which is how family counsellors see events.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q905-random-causality-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Random Causality</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Not a standard family term</text>
+        <g id="q905-random-causality-chance-only">
+          <rect x="17" y="53" width="66" height="82" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="50" y="66" font-size="9" fill="#ffe3b0" font-weight="bold">Chance?</text><g transform="rotate(-12 50 92)"><rect x="40" y="82" width="20" height="20" rx="4" fill="#1b3049" stroke="#e3b264" stroke-width="1.3"/><g fill="#e3b264"><circle cx="45" cy="87" r="1.7"/><circle cx="55" cy="87" r="1.7"/><circle cx="50" cy="92" r="1.7"/><circle cx="45" cy="97" r="1.7"/><circle cx="55" cy="97" r="1.7"/></g></g><circle cx="29" cy="78" r="3.19" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M23.26 87.56 Q23.89 82.46 29 82.46 Q34.11 82.46 34.74 87.56 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="71" cy="86" r="3.19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M65.26 95.56 Q65.89 90.46 71 90.46 Q76.11 90.46 76.74 95.56 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="36" cy="113" r="3.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M29.88 123.2 Q30.55 117.76 36 117.76 Q41.45 117.76 42.12 123.2 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><text x="62" y="122" font-size="14" fill="#e3b264" font-weight="bold">?</text>
+        </g>
+        <g id="q905-random-causality-family-pattern">
+          <rect x="93" y="53" width="66" height="82" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="126" y="66" font-size="9" fill="#cce5ff" font-weight="bold">Pattern</text><circle cx="126" cy="78" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M119.88 88.2 Q120.55 82.76 126 82.76 Q131.45 82.76 132.12 88.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="108" cy="111" r="3.4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M101.88 121.2 Q102.55 115.76 108 115.76 Q113.45 115.76 114.12 121.2 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="144" cy="111" r="3.4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M137.88 121.2 Q138.55 115.76 144 115.76 Q149.45 115.76 150.12 121.2 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><path d="M136 85 Q145 91 145 101 M141.5 97.5 L145 102 L148.5 97.5 M134 122 Q126 127 118 122 M123 126.5 L117.5 122 L124 120 M107 102 Q107 91 115.5 85 M110 85 L116 84.5 L114.5 90.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q905-random-causality-what-each-means">
+          <text x="50" y="149" font-size="9" fill="#ffe3b0">no links</text><text x="50" y="160" font-size="9" fill="#ffe3b0">to study</text><text x="126" y="149" font-size="9" fill="#c3f4e2">each affects</text><text x="126" y="160" font-size="9" fill="#c3f4e2">the others</text>
+        </g>
+        <g id="q905-random-causality-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Families are seen as linked:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">that is circular causality</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

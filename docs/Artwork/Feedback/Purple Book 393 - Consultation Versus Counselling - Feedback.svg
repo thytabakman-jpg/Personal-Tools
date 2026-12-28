@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q393-consultation-counselling-title q393-consultation-counselling-desc" data-purple-book-question="393" data-answer-index="1" data-concept-id="consultation-versus-counselling" font-family="system-ui,sans-serif">
+  <title id="q393-consultation-counselling-title">Consultation Versus Counselling</title>
+  <desc id="q393-consultation-counselling-desc">Two scenes side by side. In a clinical room, a counsellor sits with a client and the focus is on the person. In an office building, a consultant and a worker look at a board that shows a work problem, and the focus is on the issue.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q393-consultation-counselling-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Consultation Versus</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Counselling</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Issue or person?</text>
+        <g id="q393-consultation-counselling-counselling-scene">
+          <rect x="16" y="55" width="69" height="108" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="50.5" y="67" font-size="9" font-weight="bold" fill="#c3f4e2">Counselling</text>
+          <path d="M27 113 V100 M27 106 H40 V113 M74 113 V100 M74 106 H61 V113" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35" cy="87" r="4.46" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M26.97 100.39 Q27.86 93.25 35 93.25 Q42.14 93.25 43.03 100.39 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="66" cy="87" r="10.5" fill="none" stroke="#e1fff4" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+          <circle cx="66" cy="87" r="4.46" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M57.97 100.39 Q58.86 93.25 66 93.25 Q73.14 93.25 74.03 100.39 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M22 113.5 H79" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50.5" y="125" font-size="8" fill="#c3f4e2">Clinical setting</text>
+          <text x="50.5" y="143" font-size="8" fill="#c3f4e2">Focus:</text>
+          <text x="50.5" y="154" font-size="8" fill="#c3f4e2">person or group</text>
+        </g>
+        <g id="q393-consultation-counselling-consultation-scene">
+          <rect x="91" y="55" width="69" height="108" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="125.5" y="67" font-size="9" font-weight="bold" fill="#ffe3b0">Consultation</text>
+          <rect x="112" y="73" width="27" height="22" rx="2" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M116 78 L122 84 L127 81 L134 90 M134 85.5 V90 H129.5" fill="none" stroke="#ffe3b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="110" y="71" width="31" height="26" rx="3" fill="none" stroke="#fff1d6" stroke-width="1" stroke-dasharray="2.5 2"/>
+          <circle cx="102" cy="97" r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M94.35 109.75 Q95.2 102.95 102 102.95 Q108.8 102.95 109.65 109.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="149" cy="97" r="4.25" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M141.35 109.75 Q142.2 102.95 149 102.95 Q155.8 102.95 156.65 109.75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M125.5 97 V113 M96 113.5 H155" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="125.5" y="125" font-size="8" fill="#ffe3b0">Work setting</text>
+          <text x="125.5" y="143" font-size="8" fill="#ffe3b0">Focus:</text>
+          <text x="125.5" y="154" font-size="8" fill="#ffe3b0">the issue</text>
+        </g>
+        <g id="q393-consultation-counselling-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Consulting: genuineness and</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">respect outweigh empathy</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

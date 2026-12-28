@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q543-similar-title q543-similar-desc" data-purple-book-question="543" data-answer-index="0" data-concept-id="similar-people-choose-similar-jobs" font-family="system-ui,sans-serif">
+  <title id="q543-similar-title">Similar People Choose Similar Jobs</title>
+  <desc id="q543-similar-desc">Two workplaces. Three investigative people move towards a laboratory and three artistic people move towards a studio. Each group matches the colour of its workplace. A strip says that this is a tendency and people in one job still differ.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q543-similar-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Similar People</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Choose Similar Jobs</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Holland: like attracts like</text>
+        <g id="q543-similar-laboratory">
+          <path d="M25 72 L53 57 L81 72 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="72" width="50" height="24" rx="1" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M50 76 H56 M51 76 V81 L46 90 H60 L55 81 V76" fill="none" stroke="#c3f4e2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="q543-similar-studio">
+          <path d="M95 72 L123 57 L151 72 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><rect x="98" y="72" width="50" height="24" rx="1" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M116 90 L128 78" fill="none" stroke="#dfc3f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M112 92 Q112 86 117 86 L119 88 Q119 93 112 92 Z" fill="#dfc3f5" stroke="#dfc3f5" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+        <g id="q543-similar-investigative-people">
+          <g transform="translate(34 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(53 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(72 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/></g><path d="M53 107 V100 M50 103 L53 100 L56 103" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><text x="53" y="137" font-size="8.5" fill="#c3f4e2" font-weight="bold">Investigative</text>
+        </g>
+        <g id="q543-similar-artistic-people">
+          <g transform="translate(104 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(123 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><g transform="translate(142 113) scale(0.95)"><circle cx="0" cy="0" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g><path d="M123 107 V100 M120 103 L123 100 L126 103" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><text x="123" y="137" font-size="8.5" fill="#dfc3f5" font-weight="bold">Artistic</text>
+        </g>
+        <g id="q543-similar-tendency-note">
+          <rect x="16" y="145" width="144" height="20" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="88" y="158" font-size="8" fill="#cce5ff">A tendency: people still differ</text>
+        </g>
+        <g id="q543-similar-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A job tends to attract</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">people with similar traits</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

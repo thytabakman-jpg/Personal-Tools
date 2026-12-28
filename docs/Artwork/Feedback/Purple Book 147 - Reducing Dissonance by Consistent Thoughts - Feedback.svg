@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q147-consistent-title q147-consistent-desc" data-purple-book-question="147" data-answer-index="1" data-concept-id="reducing-dissonance-by-consistent-thoughts" font-family="system-ui,sans-serif">
+<title id="q147-consistent-title">Reducing Dissonance by Consistent Thoughts</title>
+<desc id="q147-consistent-desc">Two thoughts clash: I chose this flat, and it is tiny. The tension bar is high. The person adds a third thought, that the rent is low. It links the first two, both stay in place, and the tension bar is low.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q147-consistent-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Reducing Dissonance</text>
+<text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">by Consistent Thoughts</text>
+<text x="88" y="49" font-size="10" fill="#83b7e8">Make the thoughts fit</text>
+<g id="q147-consistent-clash">
+<rect x="16" y="60" width="55" height="27" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="43.5" y="71.5" font-size="8.5" fill="#cce5ff">“I chose</text><text x="43.5" y="81.5" font-size="8.5" fill="#cce5ff">this flat”</text><path d="M79 63.5 L72 74.5 H76.5 L74 83.5 L82 71.5 H77.5 Z" fill="#e3b264"/><rect x="83" y="60" width="55" height="27" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><text x="110.5" y="71.5" font-size="8.5" fill="#ffe3b0">“It is</text><text x="110.5" y="81.5" font-size="8.5" fill="#ffe3b0">tiny”</text><rect x="146" y="58" width="9" height="36" rx="4.5" fill="#14263b" stroke="#e3b264"/><rect x="147.5" y="62.5" width="6" height="30" rx="3" fill="#e3b264"/><text x="150" y="103" font-size="8.5" fill="#ffe3b0">Tense</text>
+</g>
+<g id="q147-consistent-add">
+<path d="M43 92 V106 M39 102 L43 106 L47 102" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><text x="51" y="102.5" font-size="8.5" font-weight="bold" text-anchor="start" fill="#cce5ff">Add a thought</text>
+</g>
+<g id="q147-consistent-thoughts-now-fit">
+<rect x="16" y="113" width="55" height="27" rx="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2" /><text x="43.5" y="124.5" font-size="8.5" fill="#cce5ff">“I chose</text><text x="43.5" y="134.5" font-size="8.5" fill="#cce5ff">this flat”</text><rect x="83" y="113" width="55" height="27" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2" /><text x="110.5" y="124.5" font-size="8.5" fill="#ffe3b0">“It is</text><text x="110.5" y="134.5" font-size="8.5" fill="#ffe3b0">tiny”</text><path d="M71 126.5 H83" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 146 H37 L43.5 141.5 L50 146 H103 L109.5 141.5 L116 146 H124 Q128 146 128 150 V159 Q128 163 124 163 H20 Q16 163 16 159 V150 Q16 146 20 146 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round" /><text x="72" y="157.5" font-size="9" font-weight="bold" fill="#c3f4e2">“But the rent is low!”</text><rect x="146" y="112" width="9" height="36" rx="4.5" fill="#14263b" stroke="#78d8b8"/><rect x="147.5" y="138.5" width="6" height="8" rx="3" fill="#78d8b8"/><text x="150" y="157" font-size="8.5" fill="#c3f4e2">Calmer</text>
+</g>
+<g id="q147-consistent-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">The fact stays; a new thought</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">makes the choice feel right</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

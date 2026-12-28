@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1018-empathy-exercise-title q1018-empathy-exercise-desc" data-purple-book-question="1018" data-answer-index="3" data-concept-id="empathy-and-exercise-for-depression" font-family="system-ui,sans-serif">
+  <title id="q1018-empathy-exercise-title">Empathy and Exercise for Depression</title>
+  <desc id="q1018-empathy-exercise-desc">On the left two people sit together with a heart between them, for empathy. On the right a person runs, for exercise. Both paths lead to one brain with a lifted mood.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1018-empathy-exercise-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Empathy and Exercise</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">for Depression</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Both can lift low mood</text>
+        <g id="q1018-empathy-exercise-empathy">
+          <rect x="20" y="56" width="56" height="48" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M48 72 C41 67 42 61 45 61 Q47 61 48 63.5 Q49 61 51 61 C54 61 55 67 48 72 Z" fill="#c49be6"/>
+          <g transform="translate(34 77) scale(0.8)">
+          <circle r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(62 77) scale(0.8)">
+          <circle r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <text x="48" y="100" font-size="8.5" fill="#dfc3f5">Empathy</text>
+          </g>
+        <g id="q1018-empathy-exercise-exercise">
+          <rect x="100" y="56" width="56" height="48" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="131" cy="63" r="3.6" fill="#78d8b8"/>
+          <path d="M129 68 L126 78 L132 83 L130 90 M126 78 L121 85 L114 84 M129 69 L136 73 L140 69 M129 69 L122 70 L119 75" fill="none" stroke="#78d8b8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="128" y="100" font-size="8.5" fill="#c3f4e2">Exercise</text>
+          </g>
+        <g id="q1018-empathy-exercise-both-help-mood">
+          <path d="M48 107 Q48 130 57 133 M52.5 135 L57.5 133 L55 128" fill="none" stroke="#c49be6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M128 107 Q128 130 119 133 M123.5 135 L118.5 133 L121 128" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(88 131) scale(1.05)">
+          <path d="M3 13 Q5 20 10 21 L14 20 Q11 17 12 12" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M-22 7 Q-28 0 -22 -7 Q-21 -15 -12 -16 Q-6 -21 1 -18 Q9 -20 14 -14 Q22 -12 22 -4 Q27 3 21 8 Q18 14 10 12 Q3 16 -4 12 Q-9 15 -13 10 Q-19 12 -22 7 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M-15 -8 Q-9 -12 -6 -5 M-1 -17 Q-3 -9 4 -8 Q9 -7 8 -1 M-18 3 Q-10 -1 -4 4 Q2 8 9 4 M15 -9 Q12 -5 17 -1" fill="none" stroke="#83b7e8" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+          <text x="88" y="164" font-size="8.5" fill="#cce5ff">Mood can lift</text>
+          </g>
+        <g id="q1018-empathy-exercise-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Neuroscience supports both;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">they can add to other care</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

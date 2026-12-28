@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1053-brief-strategic-therapy-title q1053-brief-strategic-therapy-desc" data-purple-book-question="1053" data-answer-index="3" data-concept-id="brief-strategic-therapy" font-family="system-ui,sans-serif">
+  <title id="q1053-brief-strategic-therapy-title">Brief Strategic Therapy</title>
+  <desc id="q1053-brief-strategic-therapy-desc">A person is stuck in an amber loop, which shows a problem that repeats. A counsellor gives a planned task on a clipboard, and the person then moves forward on a straight green path. A short row of calendar pages shows that there are few sessions.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1053-brief-strategic-therapy-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Brief Strategic</text><text x="88.5" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Therapy</text><text x="88.5" y="43" font-size="10" fill="#83b7e8">Solves the present problem</text>
+      <g id="q1053-brief-strategic-therapy-stuck-pattern">
+        <path d="M53.2 71 A20 20 0 1 1 42 60.6 M36 57 L42.5 60.6 L38 66.5" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(35 73) scale(0.75)" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linejoin="round"><circle r="6"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z"/></g>
+        <text x="35" y="113" font-size="8.5" fill="#ffe3b0">Problem</text>
+        <text x="35" y="123" font-size="8.5" fill="#ffe3b0">repeats</text>
+      </g>
+      <g id="q1053-brief-strategic-therapy-planned-task">
+        <path d="M59 79 H69 M65 75 L69 79 L65 83" fill="none" stroke="#83b7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="74" y="59" width="29" height="39" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <rect x="82" y="55.5" width="13" height="7" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M79 71 L81 73 L84.5 69 M79 80 L81 82 L84.5 78 M79 89 L81 91 L84.5 87" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88 71 H98 M88 80 H98 M88 89 H98" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88.5" y="113" font-size="8.5" fill="#cce5ff">Planned</text>
+        <text x="88.5" y="123" font-size="8.5" fill="#cce5ff">task</text>
+      </g>
+      <g id="q1053-brief-strategic-therapy-new-pattern">
+        <path d="M108 79 H118 M114 75 L118 79 L114 83" fill="none" stroke="#83b7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(136 73) scale(0.75)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round"><circle r="6"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z"/></g>
+        <path d="M125 97 H156 M151.5 92.5 L156 97 L151.5 101.5" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="140" y="113" font-size="8.5" fill="#c3f4e2">New</text>
+        <text x="140" y="123" font-size="8.5" fill="#c3f4e2">pattern</text>
+      </g>
+      <g id="q1053-brief-strategic-therapy-few-sessions">
+        <rect x="23" y="137" width="13" height="14" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M23 141.5 H36" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="41" y="137" width="13" height="14" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M41 141.5 H54" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="59" y="137" width="13" height="14" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M59 141.5 H72" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="77" y="137" width="13" height="14" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M77 141.5 H90" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="127" y="148" font-size="9" fill="#cce5ff" font-weight="bold">Few sessions</text>
+      </g>
+      <g id="q1053-brief-strategic-therapy-takeaway" data-component="takeaway">
+        <text x="88.5" y="180" font-size="10" fill="#cce5ff">Tasks change the pattern.</text>
+        <text x="88.5" y="193" font-size="10" fill="#cce5ff">Eye movements are for EMDR</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q241-mandalas-title q241-mandalas-desc" data-purple-book-question="241" data-answer-index="0" data-concept-id="mandalas" font-family="system-ui,sans-serif">
+  <title id="q241-mandalas-title">Mandalas</title>
+  <desc id="q241-mandalas-desc">A round drawing repeats the same petals and dots evenly on every side of one marked centre point. Jung used such drawings to explore himself, his clients and dreams.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q241-mandalas-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Mandalas</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Jung: balance around a centre</text>
+        <g id="q241-mandalas-outer-circle">
+          <circle cx="88" cy="109" r="53" fill="#223c57" stroke="#83b7e8" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="88" cy="109" r="49" fill="none" stroke="#83b7e8" stroke-width="0.7" stroke-linejoin="round"/>
+        </g>
+        <g id="q241-mandalas-outer-petals">
+          <g transform="translate(88 109) rotate(0)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(45)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(90)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(135)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(180)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(225)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(270)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(315)"><path d="M0 -24 Q15 -35.5 0 -47 Q-15 -35.5 0 -24 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.1" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q241-mandalas-dots">
+          <g transform="translate(88 109) rotate(22.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(67.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(112.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(157.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(202.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(247.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(292.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+          <g transform="translate(88 109) rotate(337.5)"><circle cx="0" cy="-41" r="2.3" fill="#e3b264"/></g>
+        </g>
+        <g id="q241-mandalas-inner-petals">
+          <g transform="translate(88 109) rotate(22.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(67.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(112.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(157.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(202.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(247.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(292.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+          <g transform="translate(88 109) rotate(337.5)"><path d="M0 -9 Q10 -19.0 0 -29 Q-10 -19.0 0 -9 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.1" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q241-mandalas-centre">
+          <circle cx="88" cy="109" r="9" fill="#54452f" stroke="#e3b264" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="88" cy="109" r="3" fill="#ffe3b0"/>
+        </g>
+        <g id="q241-mandalas-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A symbol of the unified self,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">borrowed from Hindu writings</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q140-b-title q140-b-desc" data-purple-book-question="140" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q140-b-title">Diagnosis in Cultural Context</title>
+  <desc id="q140-b-desc">Two groups of nine people. The same behaviour, shown by amber figures with a raised arm, is shown by most people in Culture 1, where it is usual, and by one person in Culture 2, where it stands out. Its meaning depends on the cultural context. A note says that in Ontario, CRPO registrants may assess, but must not communicate a diagnosis to a client.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q140-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Diagnosis in Cultural</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Context</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Same act, different norms</text>
+        <g id="q140-b-culture-1">
+          <rect x="16" y="54" width="68" height="64" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50" y="64.5" font-size="8.5" font-weight="bold" fill="#cce5ff">Culture 1</text>
+          <g transform="translate(0 -6)"><circle cx="31" cy="79" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M24.88 89.2 Q25.56 83.76 31 83.76 Q36.44 83.76 37.12 89.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 85 L39 77" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -6)"><circle cx="50" cy="79" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M43.88 89.2 Q44.56 83.76 50 83.76 Q55.44 83.76 56.12 89.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M55 85 L58 77" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -6)"><circle cx="69" cy="79" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M62.88 89.2 Q63.56 83.76 69 83.76 Q74.44 83.76 75.12 89.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M74 85 L77 77" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="31" cy="98" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M24.88 108.2 Q25.56 102.76 31 102.76 Q36.44 102.76 37.12 108.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 104 L39 96" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="50" cy="98" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M43.88 108.2 Q44.56 102.76 50 102.76 Q55.44 102.76 56.12 108.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="69" cy="98" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M62.88 108.2 Q63.56 102.76 69 102.76 Q74.44 102.76 75.12 108.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M74 104 L77 96" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="31" cy="117" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M24.88 127.2 Q25.56 121.76 31 121.76 Q36.44 121.76 37.12 127.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 123 L39 115" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="50" cy="117" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M43.88 127.2 Q44.56 121.76 50 121.76 Q55.44 121.76 56.12 127.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M55 123 L58 115" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="69" cy="117" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M62.88 127.2 Q63.56 121.76 69 121.76 Q74.44 121.76 75.12 127.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q140-b-culture-2">
+          <rect x="92" y="54" width="68" height="64" rx="7" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="126" y="64.5" font-size="8.5" font-weight="bold" fill="#cce5ff">Culture 2</text>
+          <g transform="translate(0 -6)"><circle cx="107" cy="79" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M100.88 89.2 Q101.56 83.76 107 83.76 Q112.44 83.76 113.12 89.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -6)"><circle cx="126" cy="79" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M119.88 89.2 Q120.56 83.76 126 83.76 Q131.44 83.76 132.12 89.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -6)"><circle cx="145" cy="79" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M138.88 89.2 Q139.56 83.76 145 83.76 Q150.44 83.76 151.12 89.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="107" cy="98" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M100.88 108.2 Q101.56 102.76 107 102.76 Q112.44 102.76 113.12 108.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="126" cy="98" r="3.4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M119.88 108.2 Q120.56 102.76 126 102.76 Q131.44 102.76 132.12 108.2 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M131 104 L134 96" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -9.5)"><circle cx="145" cy="98" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M138.88 108.2 Q139.56 102.76 145 102.76 Q150.44 102.76 151.12 108.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="107" cy="117" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M100.88 127.2 Q101.56 121.76 107 121.76 Q112.44 121.76 113.12 127.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="126" cy="117" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M119.88 127.2 Q120.56 121.76 126 121.76 Q131.44 121.76 132.12 127.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(0 -13)"><circle cx="145" cy="117" r="3.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M138.88 127.2 Q139.56 121.76 145 121.76 Q150.44 121.76 151.12 127.2 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g>
+        <g id="q140-b-meaning" transform="translate(0 -20)">
+          <text x="50" y="147" font-size="8.5" font-weight="bold" fill="#cce5ff">Usual here</text>
+          <text x="126" y="147" font-size="8.5" font-weight="bold" fill="#ffe3b0">Stands out here</text>
+        </g>
+        <g id="q140-b-key" transform="translate(38 -26)">
+          <circle cx="41" cy="156" r="2.63" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M36.26 163.91 Q36.78 159.69 41 159.69 Q45.22 159.69 45.74 163.91 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M44.500 160.500 L47 154" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="52" y="163" font-size="8.5" text-anchor="start" fill="#ffe3b0">= same behaviour</text>
+        </g>
+        <g id="q140-b-crpo-note"><rect x="13" y="142.5" width="150" height="24" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1"/><text x="88" y="152.3" font-size="8.2" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Ontario (CRPO):</tspan> you may assess</text><text x="88" y="162.3" font-size="8.2" fill="#cce5ff">but not give a client a diagnosis</text></g>
+        <g id="q140-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Diagnose with the client’s</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">cultural norms in view</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

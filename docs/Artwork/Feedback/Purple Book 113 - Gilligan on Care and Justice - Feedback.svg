@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q113-care-justice-title q113-care-justice-desc" data-purple-book-question="113" data-answer-index="3" data-concept-id="gilligan-on-care-and-justice" font-family="system-ui,sans-serif">
+  <title id="q113-care-justice-title">Gilligan on Care and Justice</title>
+  <desc id="q113-care-justice-desc">Two panels. On the left, a balance scale stands for justice, rights and rules, the focus of Kohlberg. On the right, three linked people around a heart stand for care and relationships, the voice that Gilligan added for women.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q113-care-justice-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Gilligan on</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Care and Justice</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Critic of Kohlberg’s theory</text>
+        <g id="q113-care-justice-kohlberg-justice">
+          <rect x="16" y="56" width="69" height="107" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="50.5" y="69" font-size="8.5" font-weight="bold" fill="#cce5ff">Kohlberg</text>
+          <path d="M50.5 79 V116 M40 117 H61 M30 85 H71" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50.5" cy="79" r="2.4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M30 85 L23 101 H37 Z M71 85 L64 101 H78 Z" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 101 Q30 110 38 101 Z M63 101 Q71 110 79 101 Z" fill="#3b6189" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50.5" y="133" font-size="11" font-weight="bold" fill="#cce5ff">Justice</text>
+          <text x="50.5" y="145" font-size="8" fill="#cce5ff">Rights and rules</text>
+          <text x="50.5" y="156" font-size="8" fill="#cce5ff">Men’s focus</text>
+        </g>
+        <g id="q113-care-justice-gilligan-care">
+          <rect x="91" y="56" width="69" height="107" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <text x="125.5" y="69" font-size="8.5" font-weight="bold" fill="#dfc3f5">Gilligan</text>
+          <path d="M125.5 84 L106 106 H145 Z" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(125.5 80) scale(0.85)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(106 103) scale(0.85)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <g transform="translate(145 103) scale(0.85)"><circle cx="0" cy="0" r="4.6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-8 14 Q-7.5 6.5 0 6.5 Q7.5 6.5 8 14 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path transform="translate(125.5 102) scale(0.9)" d="M0 5 C-10 -2 -7 -9 -3 -9 Q-0.8 -9 0 -6 Q0.8 -9 3 -9 C7 -9 10 -2 0 5 Z" fill="#7a3b52" stroke="#f0a8c8" stroke-width="1.44"/>
+          <text x="125.5" y="133" font-size="11" font-weight="bold" fill="#dfc3f5">Care</text>
+          <text x="125.5" y="145" font-size="8" fill="#dfc3f5">Relationships</text>
+          <text x="125.5" y="156" font-size="8" fill="#dfc3f5">Women’s focus</text>
+        </g>
+        <g id="q113-care-justice-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: Kohlberg favours men</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: sex gap is small</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

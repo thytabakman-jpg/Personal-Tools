@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q835-b-title q835-b-desc" data-purple-book-question="835" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q835-b-title">Master Addictions Counselor</title>
+  <desc id="q835-b-desc">A MAC badge is linked by a solid line to addiction, shown as a bottle and tablets. The student who uses a wheelchair stands apart, because an orthopaedic disability is a different need. A dashed strip shows that disability training varies.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q835-b-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q835-b-heading"><text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Master Addictions</text>
+          <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Counselor</text>
+          <text x="88" y="49" font-size="10" fill="#83b7e8">MAC: addiction is the focus</text>
+          </g>
+        <g id="q835-b-credential"><path d="M33 89 L30 103 L40 98 L50 103 L47 89 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="40" cy="75" r="17" fill="#294764" stroke="#83b7e8" stroke-width="1.5"/><circle cx="40" cy="75" r="14" fill="none" stroke="#83b7e8" stroke-opacity=".5" stroke-width=".8"/><text x="40" y="78.4" font-size="9.5" fill="#cce5ff" font-weight="bold">MAC</text>
+          </g>
+        <g id="q835-b-addiction-focus"><path d="M60 75 H79 M75 71 L79.5 75 L75 79" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="84" y="57" width="70" height="39" rx="6" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/><g fill="none" stroke="#ffe3b0" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M99 61 H103 V67 Q107 69 107 73 V80 H95 V73 Q95 69 99 67 Z M95 73.5 H107"/><rect x="117" y="63" width="20" height="8" rx="4"/><path d="M127 63 V71"/><circle cx="131" cy="77" r="3.6"/><path d="M128.5 79.5 L133.5 74.5"/></g><text x="119" y="91.5" font-size="8.5" fill="#ffe3b0" font-weight="bold">Addiction</text>
+          </g>
+        <g id="q835-b-student"><g transform="translate(38 143) rotate(0) scale(0.9)" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-9" r="9" stroke-width="1.5"/><circle cx="0" cy="-9" r="1.4" fill="#c49be6"/><circle cx="16" cy="-2.6" r="2.6" stroke-width="1.4"/><path d="M-10 -28 H-7 L-5 -13 H11 L16 -5" stroke-width="1.4"/><path d="M-1 -25 L0 -15.5 H9 L12.5 -6 H16" stroke="#dfc3f5" stroke-width="3.4"/><path d="M-1 -23 L7 -19" stroke="#dfc3f5" stroke-width="2.2"/><circle cx="-1" cy="-32" r="4.4" fill="#4d3a63" stroke-width="1.4"/></g><text x="107" y="118" font-size="8.5" fill="#dfc3f5">This student:</text>
+          <text x="107" y="130" font-size="8.5" fill="#dfc3f5">orthopaedic disability</text>
+          </g>
+        <g id="q835-b-disability-training"><rect x="22" y="148" width="132" height="16" rx="5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="3.5 2.5"/><text x="88" y="159" font-size="8.5" fill="#c3f4e2">Disability training: varies</text>
+          </g>
+        <g id="q835-b-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">A real specialty, but for</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">a different client need</text>
+          </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

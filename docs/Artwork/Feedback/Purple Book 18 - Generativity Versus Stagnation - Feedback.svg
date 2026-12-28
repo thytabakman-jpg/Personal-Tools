@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q18-generativity-title q18-generativity-desc" data-purple-book-question="18" data-answer-index="0" data-concept-id="generativity-versus-stagnation" font-family="system-ui,sans-serif">
+  <title id="q18-generativity-title">Generativity Versus Stagnation</title>
+  <desc id="q18-generativity-desc">Stage seven is marked on a line of eight. In the upper row an adult passes a growing plant to two children. In the lower row an adult stands inside a loop that turns back on itself.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q18-generativity-art" text-anchor="middle" font-size="10">
+      <text x="88" y="16" font-size="12" font-weight="bold" fill="#cce5ff">Generativity Versus</text>
+      <text x="88" y="29" font-size="12" font-weight="bold" fill="#cce5ff">Stagnation</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">Erikson stage 7 of 8</text>
+      <g id="q18-generativity-stage-track">
+        <path d="M25 56 H151" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="25" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="43" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="61" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="79" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="97" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="115" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="133" cy="56" r="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="133" y="59.2" font-size="9" font-weight="bold" fill="#c3f4e2">7</text>
+        <circle cx="151" cy="56" r="5.5" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2"/>
+      </g>
+      <g id="q18-generativity-generativity">
+        <rect x="14" y="68" width="148" height="46" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="88" y="79" font-size="9" font-weight="bold" fill="#c3f4e2">Generativity</text>
+        <circle cx="30" cy="88" r="5.31" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M20.44 103.94 Q21.5 95.44 30 95.44 Q38.5 95.44 39.56 103.94 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 98 H52 M48 94 L52 98 L48 102" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M64 101 V88 M64 95 Q56 95 56 88 Q63 88 64 95 M64 92 Q72 92 72 84 Q65 84 64 92" fill="#397a62" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M58 101 H70 L68 110 H60 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M76 98 H86 M82 94 L86 98 L82 102" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="96" cy="95" r="3.61" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M89.5 105.84 Q90.22 100.06 96 100.06 Q101.78 100.06 102.5 105.84 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="111" cy="95" r="3.61" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M104.5 105.84 Q105.22 100.06 111 100.06 Q116.78 100.06 117.5 105.84 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="141" y="95" font-size="8.5" fill="#c3f4e2">Guide,</text>
+        <text x="141" y="106" font-size="8.5" fill="#c3f4e2">create</text>
+      </g>
+      <g id="q18-generativity-stagnation">
+        <rect x="14" y="117" width="148" height="42" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <circle cx="39" cy="133" r="4.46" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <path d="M30.97 146.39 Q31.86 139.25 39 139.25 Q46.14 139.25 47.03 146.39 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 128 A15.5 15.5 0 1 0 53 144 M47.5 127.8 L52.4 128.6 L53.5 123.6" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="112" y="129" font-size="9" font-weight="bold" fill="#ffe3b0">Stagnation</text>
+        <text x="112" y="141" font-size="8.5" fill="#ffe3b0">Stuck, and focused</text>
+        <text x="112" y="152" font-size="8.5" fill="#ffe3b0">only on oneself</text>
+      </g>
+      <g id="q18-generativity-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">Middle adulthood: do I</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">help those who follow me?</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

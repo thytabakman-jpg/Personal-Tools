@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q901-d-title q901-d-desc" data-purple-book-question="901" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q901-d-title">Both Children as Identified Patients</title>
+  <desc id="q901-d-desc">The daughter with her late nights and the son with his drug use stand in two separate lenses, each with the label IP, for identified patient. The parents above are faded, and the dashed links between family members are not examined.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q901-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Both Children as</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Identified Patients</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Two labels, two individuals</text>
+        <g id="q901-d-parents-left-out">
+          <g transform="translate(74 65) scale(0.85)" opacity="0.55"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-6 1 Q-3.5 -2 0 -4 Q3.5 -2 6 1 Q7 -7.5 0 -7.5 Q-7 -7.5 -6 1 Z" fill="#83b7e8"/></g>
+          <g transform="translate(102 65) scale(0.85)" opacity="0.55"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-6 -1 Q-3 -3.4 6 -2 Q6 -7.8 0 -7.8 Q-6.4 -7.8 -6 -1 Z" fill="#83b7e8"/></g>
+          <text x="143" y="70" font-size="8.5" fill="#cce5ff">Parents</text>
+          <text x="143" y="80" font-size="8.5" fill="#cce5ff">left out</text>
+        </g>
+        <g id="q901-d-unexamined-links">
+          <path d="M68 85 L58 94 M108 85 L118 94 M82 120 H94" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/>
+        </g>
+        <g id="q901-d-daughter-lens">
+          <path d="M31 147 L23 160" fill="none" stroke="#83b7e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="48" cy="122" r="31" fill="#24405c" stroke="#83b7e8" stroke-width="2.2"/>
+          <g transform="translate(43 110) scale(1.02)" opacity="1"><path d="M-7.6 8 V-1 Q-7.6 -8 0 -8 Q7.6 -8 7.6 -1 V8 Z" fill="#c49be6"/><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-5.6 -1 Q0 -1.5 2.5 -5 Q4 -2 5.6 -1 Q5 -6.6 0 -6.6 Q-5 -6.6 -5.6 -1 Z" fill="#c49be6"/></g>
+          <path d="M65 105 A6 6 0 1 0 68.5 114 A5 5 0 0 1 65 105 Z" fill="#e3b264"/>
+          <text x="48" y="141" font-size="7.8" fill="#ffe3b0">Late nights</text>
+          <rect x="16.0" y="86" width="20" height="13" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="26" y="95.8" font-size="8.5" font-weight="bold" fill="#ffe3b0">IP</text>
+        </g>
+        <g id="q901-d-son-lens">
+          <path d="M145 147 L153 160" fill="none" stroke="#83b7e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="128" cy="122" r="31" fill="#24405c" stroke="#83b7e8" stroke-width="2.2"/>
+          <g transform="translate(123 110) scale(1.02)" opacity="1"><path d="M-11 20 Q-10 8.5 0 8.5 Q10 8.5 11 20 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-6 -1 Q-3 -3.4 6 -2 Q6 -7.8 0 -7.8 Q-6.4 -7.8 -6 -1 Z" fill="#c49be6"/></g>
+          <g transform="translate(145 113) rotate(-35)"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M0 -3 V3" stroke="#e3b264" stroke-width="1.2"/></g>
+          <text x="128" y="141" font-size="7.8" fill="#ffe3b0">Drug use</text>
+          <rect x="140.0" y="86" width="20" height="13" rx="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="150" y="95.8" font-size="8.5" font-weight="bold" fill="#ffe3b0">IP</text>
+        </g>
+        <g id="q901-d-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Adding a second child still</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">leaves out the family system</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

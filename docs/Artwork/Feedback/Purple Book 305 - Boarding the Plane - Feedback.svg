@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q305-b-title q305-b-desc" data-purple-book-question="305" data-answer-index="1" font-family="system-ui,sans-serif">
+  <title id="q305-b-title">Boarding the Plane</title>
+  <desc id="q305-b-desc">A client imagines walking up the steps to an aeroplane door. An anxiety scale shows boarding high above a phone call.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q305-b-art" transform="translate(0 -6)">
+        <text x="88" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#cce5ff">Boarding the Plane</text>
+        <text x="88" y="44" text-anchor="middle" font-size="10" fill="#83b7e8">Imagined: a later step</text>
+        <g id="q305-b-imagined-boarding">
+          <rect x="16" y="55" width="87" height="62" rx="10" fill="#223b55" stroke="#cce5ff" stroke-width="1.2"/>
+          <path d="M103 66 H58 Q42 67 34 79 Q41 88 58 88 H103" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M43 74 L49 70.5 V76 H42 Z" fill="#cce5ff"/>
+          <rect x="59" y="69" width="11" height="19" rx="2" fill="#1b3049" stroke="#cce5ff" stroke-width="1.2"/>
+          <circle cx="79" cy="75" r="2.2" fill="#cce5ff"/>
+          <circle cx="87" cy="75" r="2.2" fill="#cce5ff"/>
+          <circle cx="95" cy="75" r="2.2" fill="#cce5ff"/>
+          <path d="M59 88 H70 V91 H75 V96 H80 V101 H85 V106 H90 V111 H59 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <g transform="translate(80 83.5) scale(0.62)">
+          <circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <path d="M-11 19 Q-10 9 0 9 Q10 9 11 19 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+          <circle cx="44" cy="122" r="2.6" fill="#223b55" stroke="#cce5ff" stroke-width="1"/>
+          <circle cx="41" cy="129" r="1.7" fill="#223b55" stroke="#cce5ff" stroke-width="1"/>
+        </g>
+        <g id="q305-b-client">
+          <g transform="translate(36 141) scale(1.1)">
+          <circle r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/>
+          <path d="M-11 19 Q-10 9 0 9 Q10 9 11 19 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g id="q305-b-anxiety-scale">
+          <text x="145" y="64" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffe3b0">Anxiety</text>
+          <rect x="141" y="71" width="13" height="87" rx="6.5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M142.5 92 H152.5 V151 Q152.5 156.5 147.5 156.5 Q142.5 156.5 142.5 151 Z" fill="#e3b264"/>
+          <path d="M136 92 H157" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="133" y="95" text-anchor="end" font-size="8.5" fill="#ffe3b0">Board</text>
+          <path d="M136 144 H157" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="133" y="147" text-anchor="end" font-size="8.5" fill="#c3f4e2">Phone call</text>
+        </g>
+        <g id="q305-b-takeaway" data-component="takeaway">
+          <text x="88" y="186" text-anchor="middle" font-size="10" fill="#cce5ff">Closer to the flight, so more</text>
+          <text x="88" y="199" text-anchor="middle" font-size="10" fill="#cce5ff">anxiety than a phone call</text>
+        </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

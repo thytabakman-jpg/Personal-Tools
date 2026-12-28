@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q482-sociogram-title q482-sociogram-desc" data-purple-book-question="482" data-answer-index="2" data-concept-id="sociogram" font-family="system-ui,sans-serif">
+<title id="q482-sociogram-title">Sociogram</title>
+<desc id="q482-sociogram-desc">Circles are group members and arrows show who chooses whom. Four arrows point to one member, the star. Two members choose each other. One member, the isolate, has no arrows.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q482-sociogram-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Sociogram</text>
+<text x="88" y="42" font-size="10" fill="#83b7e8">A picture of ties in a group</text>
+<g id="q482-sociogram-choices">
+<path d="M47.9 82.7 L69.4 93.0 M64.9 93.7 L69.4 93.0 L67.1 89.1" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+<path d="M82.0 75.0 L82.0 85.0 M79.5 81.3 L82.0 85.0 L84.5 81.3" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+<path d="M47.7 116.9 L69.6 105.5 M67.5 109.5 L69.6 105.5 L65.1 105.0" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+<path d="M82.0 127.0 L82.0 113.0 M84.5 116.7 L82.0 113.0 L79.5 116.7" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+<path d="M38.0 89.0 L38.0 111.0 M35.5 107.3 L38.0 111.0 L40.5 107.3 M40.5 92.7 L38.0 89.0 L35.5 92.7" fill="none" stroke="#c49be6" stroke-width="1.5"/>
+</g>
+<g id="q482-sociogram-members">
+<circle cx="38" cy="78" r="9" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<g transform="translate(38 75.5) scale(.62)" fill="#c49be6"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+<circle cx="38" cy="122" r="9" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<g transform="translate(38 119.5) scale(.62)" fill="#c49be6"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+<circle cx="82" cy="64" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<g transform="translate(82 61.5) scale(.62)" fill="#83b7e8"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+<circle cx="82" cy="138" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+<g transform="translate(82 135.5) scale(.62)" fill="#83b7e8"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+<circle cx="82" cy="99" r="12" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<g transform="translate(82 96.5) scale(.62)" fill="#78d8b8"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+<circle cx="141" cy="75" r="9" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+<g transform="translate(141 72.5) scale(.62)" fill="#e3b264"><circle r="4"/><path d="M-7 11 Q-6 5.5 0 5.5 Q6 5.5 7 11 Z"/></g>
+</g>
+<g id="q482-sociogram-labels">
+<text x="99" y="97" font-size="8.5" fill="#c3f4e2" font-weight="bold" text-anchor="start">Star:</text>
+<text x="99" y="107" font-size="8.5" fill="#c3f4e2" text-anchor="start">most chosen</text>
+<text x="141" y="57" font-size="8.5" fill="#ffe3b0" font-weight="bold">Isolate</text>
+<text x="38" y="143" font-size="8.5" fill="#dfc3f5">Mutual</text>
+<text x="38" y="153" font-size="8.5" fill="#dfc3f5">choice</text>
+</g>
+<g id="q482-sociogram-key">
+<path d="M104.0 137.0 L120.0 137.0 M116.3 139.5 L120.0 137.0 L116.3 134.5" fill="none" stroke="#83b7e8" stroke-width="1.5"/>
+<text x="125" y="140" font-size="8.5" fill="#cce5ff" text-anchor="start">chooses</text>
+</g>
+<g id="q482-sociogram-takeaway" data-component="takeaway">
+<text x="88" y="186" font-size="10" fill="#cce5ff">It maps links between people,</text>
+<text x="88" y="199" font-size="10" fill="#cce5ff">not scores or a family tree</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

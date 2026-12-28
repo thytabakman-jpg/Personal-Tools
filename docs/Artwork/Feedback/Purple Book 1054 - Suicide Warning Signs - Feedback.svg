@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1054-d-title q1054-d-desc" data-purple-book-question="1054" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q1054-d-title">Suicide Warning Signs</title>
+  <desc id="q1054-d-desc">Ten letter tiles spell IS PATH WARM: ideation, substance abuse, purposelessness, anxiety, trapped, hopelessness, withdrawal, anger, recklessness and mood changes. The question mark tile reminds the counsellor to ask directly about suicide.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1054-d-art" text-anchor="middle" font-size="10">
+      <text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Suicide Warning Signs</text>
+      <text x="88" y="37" font-size="10" fill="#83b7e8">IS PATH WARM?</text>
+      <g id="q1054-d-is">
+        <rect x="16" y="45" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="54.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">I</text><text x="31.5" y="54.5" font-size="7.8" text-anchor="start" fill="#cce5ff">Ideation</text>
+        <rect x="16" y="62" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="71.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">S</text><text x="31.5" y="67" font-size="7.8" text-anchor="start" fill="#cce5ff">Substance</text>
+        <text x="31.5" y="76" font-size="7.8" text-anchor="start" fill="#cce5ff">abuse</text>
+      </g>
+      <g id="q1054-d-path">
+        <rect x="16" y="84.0" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="93.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">P</text><text x="31.5" y="93.5" font-size="7.6" text-anchor="start" fill="#cce5ff">Purposelessness</text>
+        <rect x="16" y="99.4" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="109.2" font-size="9.5" font-weight="bold" fill="#ffe3b0">A</text><text x="31.5" y="108.9" font-size="7.8" text-anchor="start" fill="#cce5ff">Anxiety</text>
+        <rect x="16" y="114.8" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="124.6" font-size="9.5" font-weight="bold" fill="#ffe3b0">T</text><text x="31.5" y="124.3" font-size="7.8" text-anchor="start" fill="#cce5ff">Trapped</text>
+        <rect x="16" y="130.2" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="22.5" y="140.0" font-size="9.5" font-weight="bold" fill="#ffe3b0">H</text><text x="31.5" y="139.7" font-size="7.8" text-anchor="start" fill="#cce5ff">Hopelessness</text>
+      </g>
+      <g id="q1054-d-warm" transform="translate(4 0)">
+        <rect x="91.5" y="45.0" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="54.8" font-size="9.5" font-weight="bold" fill="#ffe3b0">W</text><text x="107.0" y="54.5" font-size="7.8" text-anchor="start" fill="#cce5ff">Withdrawal</text>
+        <rect x="91.5" y="60.4" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="70.2" font-size="9.5" font-weight="bold" fill="#ffe3b0">A</text><text x="107.0" y="69.9" font-size="7.8" text-anchor="start" fill="#cce5ff">Anger</text>
+        <rect x="91.5" y="75.8" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="85.6" font-size="9.5" font-weight="bold" fill="#ffe3b0">R</text><text x="107.0" y="85.3" font-size="7.8" text-anchor="start" fill="#cce5ff">Recklessness</text>
+        <rect x="91.5" y="91.2" width="13" height="13" rx="2.500" fill="#54452f" stroke="#e3b264" stroke-width="1.1"/><text x="98.0" y="101.0" font-size="9.5" font-weight="bold" fill="#ffe3b0">M</text><text x="107.0" y="100.7" font-size="7.8" text-anchor="start" fill="#cce5ff">Mood changes</text>
+      </g>
+      <g id="q1054-d-ask">
+        <path d="M103 114 H158 Q163 114 163 119 V141 Q163 146 158 146 H118 L111 153 V146 H103 Q98 146 98 141 V119 Q98 114 103 114 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="108" y="136" font-size="18" font-weight="bold" fill="#c3f4e2">?</text>
+        <text x="138" y="127.5" font-size="8" fill="#c3f4e2">Ask about</text>
+        <text x="138" y="138" font-size="8" fill="#c3f4e2">suicide</text>
+      </g>
+      <g id="q1054-d-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Signs call for a direct question</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">and a full risk assessment</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

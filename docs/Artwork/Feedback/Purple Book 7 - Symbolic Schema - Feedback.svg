@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q7-symbolic-schema-title q7-symbolic-schema-desc" data-purple-book-question="7" data-answer-index="0" data-concept-id="symbolic-schema" font-family="system-ui,sans-serif">
+  <title id="q7-symbolic-schema-title">Symbolic Schema</title>
+  <desc id="q7-symbolic-schema-desc">A child holds a banana and imagines a telephone: the banana is a symbol. A strip below shows conservation as a different idea: a tall glass and a wide glass hold the same amount.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q7-symbolic-schema-art" text-anchor="middle" font-size="10">
+      <text x="88" y="18" font-size="13" font-weight="bold" fill="#cce5ff">Symbolic Schema</text>
+      <text x="88" y="32" font-size="10" fill="#83b7e8">One thing stands for another</text>
+      <g id="q7-symbolic-schema-child-pretends">
+        <circle cx="38" cy="86" r="8.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M22.7 111.5 Q24.4 97.9 38 97.9 Q51.6 97.9 53.3 111.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M56 93 Q59 110 77 110 Q79 108 77 106 Q64 104 60 92 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="34" y="125" font-size="8.5" fill="#cce5ff">Child</text>
+      </g>
+      <g id="q7-symbolic-schema-real-object">
+        <text x="80" y="125" font-size="8.5" fill="#ffe3b0">Real banana</text>
+      </g>
+      <g id="q7-symbolic-schema-thought">
+        <circle cx="57" cy="71" r="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <circle cx="66" cy="66" r="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M84 80 Q72 78 75 66 Q72 52 87 51 Q94 40 109 45 Q124 38 135 46 Q152 44 154 58 Q163 68 153 78 Q146 90 131 84 Q116 92 105 84 Q92 90 84 80 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q7-symbolic-schema-imagined-phone">
+        <path d="M95 63 Q95 52 115 52 Q135 52 135 63 Q135 66 131 66 H126 Q123 66 123 61 H107 Q107 66 104 66 H99 Q95 66 95 63 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="115" y="78" font-size="9" font-weight="bold" fill="#c3f4e2">“A phone!”</text>
+        <path d="M81 105 Q100 108 112 95 M106.5 96 L112.5 94.5 L112.5 101" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="140" y="107" font-size="8.5" fill="#c3f4e2">stands for</text>
+      </g>
+      <g id="q7-symbolic-schema-not-conservation">
+        <rect x="14" y="132" width="149" height="26" rx="5" fill="#14263b" stroke="#c49be6" stroke-width="1.2"/>
+        <path d="M20 136 V154 H28 V136" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.6 140 H27.4 V153.4 H20.6 Z" fill="#c49be6" stroke="#c49be6" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="34" y="149" font-size="10" font-weight="bold" fill="#dfc3f5">=</text>
+        <path d="M40 142 V154 H54 V142" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40.6 147 H53.4 V153.4 H40.6 Z" fill="#c49be6" stroke="#c49be6" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="142.5" font-size="8" font-weight="bold" text-anchor="start" fill="#dfc3f5">Conservation differs:</text>
+        <text x="60" y="153" font-size="8" text-anchor="start" fill="#dfc3f5">amount stays the same</text>
+      </g>
+      <g id="q7-symbolic-schema-takeaway" data-component="takeaway">
+        <text x="88" y="179" font-size="10" fill="#cce5ff">A mental pattern that grows</text>
+        <text x="88" y="192" font-size="10" fill="#cce5ff">with life experience</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

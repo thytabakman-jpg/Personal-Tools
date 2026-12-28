@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q813-c-title q813-c-desc" data-purple-book-question="813" data-answer-index="2" font-family="system-ui,sans-serif">
+  <title id="q813-c-title">No Governing Laws</title>
+  <desc id="q813-c-desc">A client and counsellor talk on the left. A court on the right asks for what was said. Between them stands state law, drawn as a tall statute book with a lock: it decides whether the talk stays out of court.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q813-c-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">No Governing Laws</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Privilege is itself a legal rule</text>
+        <g id="q813-c-session">
+          <g transform="translate(28 82) scale(1)"><circle cx="0" cy="0" r="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <g transform="translate(49 82) scale(1)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 15 Q-8 7 0 7 Q8 7 9 15 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <text x="38.5" y="111" font-size="8.5" fill="#cce5ff">Private talk</text>
+        </g>
+        <g id="q813-c-state-law">
+          <rect x="69" y="56" width="38" height="80" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M75 56 V136" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="91" y="72" font-size="9" font-weight="bold" fill="#c3f4e2">State</text>
+          <text x="91" y="83" font-size="9" font-weight="bold" fill="#c3f4e2">law</text>
+          <g transform="translate(91 103) scale(1.8)"><path d="M-3 -1 V-3.5 Q-3 -6.5 0 -6.5 Q3 -6.5 3 -3.5 V-1" fill="none" stroke="#78d8b8" stroke-width="1.3"/><rect x="-5" y="-1" width="10" height="8" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/></g>
+        </g>
+        <g id="q813-c-court">
+          <path d="M118 75 L139 63 L160 75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M123 78 V95 M133.5 78 V95 M144.5 78 V95 M155 78 V95 M118 98 H160" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="139" y="111" font-size="8.5" fill="#ffe3b0">Court asks</text>
+        </g>
+        <g id="q813-c-request-stops-at-law">
+          <path d="M139 116 V124 H112 M116 120 L111.5 124 L116 128" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q813-c-what-law-does">
+          <text x="88" y="150" font-size="8.5" fill="#c3f4e2">The law says what is privileged</text>
+          <text x="88" y="161" font-size="8.5" fill="#c3f4e2">and lists the exceptions</text>
+        </g>
+        <g id="q813-c-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Without law there would be</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">no privilege to claim</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

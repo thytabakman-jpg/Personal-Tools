@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q835-d-title q835-d-desc" data-purple-book-question="835" data-answer-index="3" font-family="system-ui,sans-serif">
+  <title id="q835-d-title">Social Worker</title>
+  <desc id="q835-d-desc">A student who uses a wheelchair is in the centre of a support map. Lines link the student with family, school, services and community. A dashed strip shows that disability training varies.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q835-d-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q835-d-heading"><text x="88" y="24" font-size="13" fill="#cce5ff" font-weight="bold">Social Worker</text>
+          <text x="88" y="40" font-size="10" fill="#83b7e8">The person in their setting</text>
+          </g>
+        <g id="q835-d-links"><path d="M65 72 L74 82 M111 72 L102 82 M65 122 L74 112 M111 122 L102 112" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q835-d-support-map"><rect x="21" y="55" width="56" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="49" y="66" font-size="8.5" fill="#cce5ff">Family</text>
+          <rect x="99" y="55" width="56" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="127" y="66" font-size="8.5" fill="#cce5ff">School</text>
+          <rect x="21" y="123" width="56" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="49" y="134" font-size="8.5" fill="#cce5ff">Services</text>
+          <rect x="99" y="123" width="56" height="16" rx="8" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="127" y="134" font-size="8.5" fill="#cce5ff">Community</text>
+          </g>
+        <g id="q835-d-student"><circle cx="88" cy="97" r="24" fill="#2c2a4a" stroke="#c49be6" stroke-width="1.3"/><g transform="translate(86 114) rotate(0) scale(0.88)" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-9" r="9" stroke-width="1.5"/><circle cx="0" cy="-9" r="1.4" fill="#c49be6"/><circle cx="16" cy="-2.6" r="2.6" stroke-width="1.4"/><path d="M-10 -28 H-7 L-5 -13 H11 L16 -5" stroke-width="1.4"/><path d="M-1 -25 L0 -15.5 H9 L12.5 -6 H16" stroke="#dfc3f5" stroke-width="3.4"/><path d="M-1 -23 L7 -19" stroke="#dfc3f5" stroke-width="2.2"/><circle cx="-1" cy="-32" r="4.4" fill="#4d3a63" stroke-width="1.4"/></g></g>
+        <g id="q835-d-disability-training"><rect x="22" y="148" width="132" height="16" rx="5" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-dasharray="3.5 2.5"/><text x="88" y="159" font-size="8.5" fill="#c3f4e2">Disability training: varies</text>
+          </g>
+        <g id="q835-d-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Links people with supports;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">disability focus varies</text>
+          </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

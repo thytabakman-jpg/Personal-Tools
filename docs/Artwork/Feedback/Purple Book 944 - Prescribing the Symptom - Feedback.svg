@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q944-prescribing-the-symptom-title q944-prescribing-the-symptom-desc" data-purple-book-question="944" data-answer-index="2" data-concept-id="prescribing-the-symptom" font-family="system-ui,sans-serif">
+  <title id="q944-prescribing-the-symptom-title">Prescribing the Symptom</title>
+  <desc id="q944-prescribing-the-symptom-desc">A therapist gives a prescription sheet that says to do the problem on purpose. Two paths follow. If the client does it, the symptom is now a choice. If the client refuses, the symptom may ease.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q944-prescribing-the-symptom-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="21" font-size="12" fill="#cce5ff" font-weight="bold">Prescribing</text><text x="88" y="34" font-size="12" fill="#cce5ff" font-weight="bold">the Symptom</text><text x="88" y="48" font-size="10" fill="#83b7e8">A paradoxical directive</text>
+        <g id="q944-prescribing-the-symptom-therapist"><g transform="translate(35 73) scale(1.3)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><text x="35" y="102" font-size="8.5" fill="#cce5ff">Therapist</text></g>
+        <g id="q944-prescribing-the-symptom-prescription"><path d="M75 60 H150 L157 67 V101 H75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M150 60 V67 H157" fill="none" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="86" y="73" font-size="10" fill="#ffe3b0" font-weight="bold">Rx</text><text x="116" y="85.5" font-size="8.5" fill="#ffe3b0">Do the symptom</text><text x="116" y="96" font-size="8.5" fill="#ffe3b0">at a set time</text><path d="M50 81 H71 M67 77 L71 81 L67 85" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q944-prescribing-the-symptom-two-results"><path d="M116 101 V110 M50 119 V110 H127 V119" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 115.5 L50 119.5 L54 115.5 M123 115.5 L127 119.5 L131 115.5" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="123" width="69" height="40" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="50.5" y="135" font-size="8.5" fill="#c3f4e2" font-weight="bold">Client does it</text><text x="50.5" y="146" font-size="8" fill="#c3f4e2">It is now under</text><text x="50.5" y="156" font-size="8" fill="#c3f4e2">some control</text><rect x="92" y="123" width="69" height="40" rx="5" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="126.5" y="135" font-size="8.5" fill="#dfc3f5" font-weight="bold">Client resists</text><text x="126.5" y="146" font-size="8" fill="#dfc3f5">The symptom</text><text x="126.5" y="156" font-size="8" fill="#dfc3f5">may ease</text></g>
+        <g id="q944-prescribing-the-symptom-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Strategic therapy: “Do the</text><text x="88" y="199" font-size="10" fill="#cce5ff">problem on purpose”</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

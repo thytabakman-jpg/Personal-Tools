@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q236-hard-to-test-title q236-hard-to-test-desc" data-purple-book-question="236" data-answer-index="2" data-concept-id="theories-that-are-hard-to-test" font-family="system-ui,sans-serif">
+  <title id="q236-hard-to-test-title">Theories That Are Hard to Test</title>
+  <desc id="q236-hard-to-test-desc">On the left, a ruler measures a visible bar of behaviour and gives a clear reading. On the right, the same ruler is held against a hazy cloud that holds the id, the ego and conflict, and gives only a question mark. This is a major criticism of Freud's theory.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q236-hard-to-test-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Theories That Are</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Hard to Test</text><text x="88" y="49" font-size="10" fill="#83b7e8">A major criticism of Freud</text>
+        <g id="q236-hard-to-test-measurable-behaviour">
+          <rect x="17" y="56" width="67" height="108" rx="5" fill="#24405c" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="50.5" y="70" font-size="10" fill="#78d8b8" font-weight="bold">Behaviour</text>
+          <rect x="26" y="83" width="36" height="17" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M62 80 V113" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+          <rect x="23" y="108" width="55" height="11" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M26 108 v5 M32 108 v3 M38 108 v5 M44 108 v3 M50 108 v5 M56 108 v3 M62 108 v5 M68 108 v3 M74 108 v5" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 132 L48 139 L61 125" fill="none" stroke="#78d8b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50.5" y="156" font-size="8.5" fill="#c3f4e2">Can measure</text>
+        </g>
+        <g id="q236-hard-to-test-unmeasurable-mind">
+          <rect x="92" y="56" width="67" height="108" rx="5" fill="#24405c" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="125.5" y="70" font-size="10" fill="#e3b264" font-weight="bold">Inner mind</text>
+          <path d="M105 106 Q95 104 96.5 93 Q97 84 104 83 Q108 74 119 76.5 Q130 72 140 78 Q153 78 153 90 Q158 104 146 106 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"/>
+          <text x="125" y="90" font-size="8.5" fill="#dfc3f5">Id, ego,</text>
+          <text x="125" y="100" font-size="8.5" fill="#dfc3f5">conflict</text>
+          <rect x="98" y="111" width="55" height="11" rx="1.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M101 111 v5 M107 111 v3 M113 111 v5 M119 111 v3 M125 111 v5 M131 111 v3 M137 111 v5 M143 111 v3 M149 111 v5" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="125.5" y="143" font-size="21" fill="#e3b264" font-weight="bold">?</text>
+          <text x="125.5" y="156" font-size="8.5" fill="#ffe3b0">No score</text>
+        </g>
+        <g id="q236-hard-to-test-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Inner parts of the mind</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">cannot be measured directly</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q469-maintenance-title q469-maintenance-desc" data-purple-book-question="469" data-answer-index="0" data-concept-id="maintenance-roles" font-family="system-ui,sans-serif">
+  <title id="q469-maintenance-title">Maintenance Roles</title>
+  <desc id="q469-maintenance-desc">Members sit around a campfire that stands for the group bond. One member encourages and one member follows and supports. Together they keep the fire alive.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q469-maintenance-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Maintenance Roles</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Positive: support the group</text>
+        <g id="q469-maintenance-fire">
+          <path d="M88 78 C95 90 107 96 104 111 Q101 122 88 122 Q75 122 72 111 C70 102 78 98 79 90 Q84 94 85 98 Q90 90 88 78 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M88 101 Q96 109 94 114 Q92 118 88 118 Q84 118 82 114 Q81 109 88 101 Z" fill="#e3b264"/>
+          <path d="M71 129 L105 122 M71 122 L105 129" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="70" font-size="8.5" fill="#ffe3b0" font-weight="bold">Group bond</text>
+        </g>
+        <g id="q469-maintenance-encourager">
+          <circle cx="35" cy="95" r="5.95" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M24.29 112.8 Q25.48 103.3 35 103.3 Q44.52 103.3 45.71 112.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M21 64 H53 Q57 64 57 68 V79 Q57 83 53 83 H38 L35 88 L32 83 H21 Q17 83 17 79 V68 Q17 64 21 64 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="37" y="76.5" font-size="8.5" fill="#c3f4e2">Good!</text>
+          <text x="37" y="125" font-size="8.5" fill="#c3f4e2">Encourager</text>
+        </g>
+        <g id="q469-maintenance-follower">
+          <circle cx="141" cy="95" r="5.95" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M130.3 112.8 Q131.5 103.3 141 103.3 Q150.5 103.3 151.7 112.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M123 64 H155 Q159 64 159 68 V79 Q159 83 155 83 H144 L141 88 L138 83 H123 Q119 83 119 79 V68 Q119 64 123 64 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="139" y="76.5" font-size="8.5" fill="#c3f4e2">I agree</text>
+          <text x="139" y="125" font-size="8.5" fill="#c3f4e2">Follower</text>
+        </g>
+        <g id="q469-maintenance-members-stay">
+          <circle cx="56" cy="136" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M48.35 148.8 Q49.2 141.9 56 141.9 Q62.8 141.9 63.65 148.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="88" cy="136" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M80.35 148.8 Q81.2 141.9 88 141.9 Q94.8 141.9 95.65 148.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="120" cy="136" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M112.3 148.8 Q113.2 141.9 120 141.9 Q126.8 141.9 127.7 148.8 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M66 146 H78 M98 146 H110" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="88" y="162" font-size="8.5" fill="#c3f4e2">Members stay connected</text>
+        </g>
+        <g id="q469-maintenance-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Stuck here too long:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">little work gets done</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q546-ginzberg-title q546-ginzberg-desc" data-purple-book-question="546" data-answer-index="0" data-concept-id="ginzbergs-later-view" font-family="system-ui,sans-serif">
+  <title id="q546-ginzberg-title">Ginzberg's Later View</title>
+  <desc id="q546-ginzberg-desc">Two paths. In the first view, the path stops in early adulthood. In the later view, the path runs through teens, adult life and later life, and a curved arrow shows that a person can go back and choose again. Three labels say lifelong, ongoing and reversible.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q546-ginzberg-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Ginzberg's</text>
+        <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Later View</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Choice across the life span</text>
+        <g id="q546-ginzberg-first-view">
+          <text x="20" y="64" font-size="8.5" fill="#e3b264" font-weight="bold" text-anchor="start">First view</text><circle cx="24" cy="75" r="3" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M28 75 H72" fill="none" stroke="#e3b264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M76 68 V82" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="120" y="69" font-size="8.5" fill="#ffe3b0">stops in early</text><text x="120" y="79" font-size="8.5" fill="#ffe3b0">adulthood</text>
+        </g>
+        <g id="q546-ginzberg-later-view">
+          <text x="20" y="99" font-size="8.5" fill="#78d8b8" font-weight="bold" text-anchor="start">Later view</text><path d="M24 121 H158 M153 116.5 L158 121 L153 125.5" fill="none" stroke="#78d8b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="30" cy="121" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="30" y="138" font-size="8.5" fill="#c3f4e2">Teens</text><circle cx="84" cy="121" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="84" y="138" font-size="8.5" fill="#c3f4e2">Adult</text><circle cx="136" cy="121" r="4.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="136" y="138" font-size="8.5" fill="#c3f4e2">Later life</text>
+        </g>
+        <g id="q546-ginzberg-change-course">
+          <path d="M134 113 Q111 91 87 112 M87.5 106 L87 112 L93 111.5" fill="none" stroke="#c49be6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="130" y="96" font-size="8.5" fill="#dfc3f5">choose again</text>
+        </g>
+        <g id="q546-ginzberg-three-features">
+          <rect x="16" y="146" width="42" height="18" rx="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="37.0" y="158" font-size="8" fill="#c3f4e2">Lifelong</text><rect x="61" y="146" width="46" height="18" rx="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="84.0" y="158" font-size="8" fill="#c3f4e2">Ongoing</text><rect x="110" y="146" width="50" height="18" rx="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="135.0" y="158" font-size="8" fill="#c3f4e2">Reversible</text>
+        </g>
+        <g id="q546-ginzberg-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Career choice can go on</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">and change throughout life</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

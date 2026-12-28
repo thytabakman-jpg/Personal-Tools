@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q730-chi-square-title q730-chi-square-desc" data-purple-book-question="730" data-answer-index="3" data-concept-id="chi-square" font-family="system-ui,sans-serif">
+  <title id="q730-chi-square-title">Chi-Square</title>
+  <desc id="q730-chi-square-desc">Three categories each have two bars. A dashed bar shows the expected frequency and a solid green bar shows the obtained frequency. An amber bracket marks a gap between them. Chi-square tests if the obtained counts differ significantly from the expected counts.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q730-chi-square-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q730-chi-square-heading">
+          <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Chi-Square</text>
+          <text x="88" y="42" font-size="10" fill="#83b7e8">Compares frequencies</text>
+        </g>
+        <g id="q730-chi-square-axis">
+          <path d="M20 142 H158" fill="none" stroke="#a0b8d0" stroke-width="1.2"/>
+        </g>
+        <g id="q730-chi-square-category-a">
+          <rect x="27" y="100" width="13" height="42" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <rect x="43" y="82" width="13" height="60" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="42" y="154" font-size="8" fill="#cce5ff">Type A</text>
+        </g>
+        <g id="q730-chi-square-category-b">
+          <rect x="73" y="100" width="13" height="42" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <rect x="89" y="114" width="13" height="28" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="88" y="154" font-size="8" fill="#cce5ff">Type B</text>
+        </g>
+        <g id="q730-chi-square-category-c">
+          <rect x="119" y="100" width="13" height="42" fill="none" stroke="#c49be6" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <rect x="135" y="104" width="13" height="38" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <text x="134" y="154" font-size="8" fill="#cce5ff">Type C</text>
+        </g>
+        <g id="q730-chi-square-difference">
+          <path d="M61 82 V100 M58 82 H64 M58 100 H64" fill="none" stroke="#e3b264" stroke-width="1.4"/>
+          <text x="68" y="94" font-size="8.5" fill="#ffe3b0" text-anchor="start">Gap</text>
+        </g>
+        <g id="q730-chi-square-key">
+          <rect x="24" y="54" width="9" height="9" fill="none" stroke="#c49be6" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <text x="37" y="61.5" font-size="8.5" fill="#dfc3f5" text-anchor="start">Expected</text>
+          <rect x="92" y="54" width="9" height="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/>
+          <text x="105" y="61.5" font-size="8.5" fill="#c3f4e2" text-anchor="start">Obtained</text>
+        </g>
+        <g id="q730-chi-square-takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A nonparametric test of</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">counts, not of means</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

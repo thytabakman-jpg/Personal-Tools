@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q218-oedipus-complex-title q218-oedipus-complex-desc" data-purple-book-question="218" data-answer-index="1" data-concept-id="oedipus-complex" font-family="system-ui,sans-serif">
+  <title id="q218-oedipus-complex-title">Oedipus Complex</title>
+  <desc id="q218-oedipus-complex-desc">A triangle joins a young boy, his mother and his father. A purple arrow shows his wish for closeness with his mother. A dashed amber arrow shows rivalry with his father. In Freud's theory, the conflict ends when the boy identifies with his father.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q218-oedipus-complex-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Oedipus Complex</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Freud's phallic stage</text>
+        <g id="q218-oedipus-complex-mother">
+          <path d="M30 69 Q28.5 55 38 55 Q47.5 55 46 69 Q38 74 30 69 Z" fill="#7a5b9c" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="38" cy="64" r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+          <path d="M27 88 Q28 73 38 73 Q48 73 49 88 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="38" y="99" font-size="8.5" fill="#dfc3f5">Mother</text>
+        </g>
+        <g id="q218-oedipus-complex-father">
+          <g transform="translate(138 64) scale(1.12)" ><circle r="6" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M-11 21 Q-10 8.5 0 8.5 Q10 8.5 11 21 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="138" y="99" font-size="8.5" fill="#ffe3b0">Father</text>
+        </g>
+        <g id="q218-oedipus-complex-boy">
+          <g transform="translate(88 115) scale(0.8)" ><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-11 21 Q-10 8.5 0 8.5 Q10 8.5 11 21 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="88" y="142" font-size="8.5" fill="#cce5ff">Young boy</text>
+        </g>
+        <g id="q218-oedipus-complex-longing">
+          <path d="M77 110 L61 91 M61.3 97 L61 91 L66.8 92.2" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="43" y="117" font-size="8.5" fill="#dfc3f5">Wants her</text>
+          <text x="43" y="127" font-size="8.5" fill="#dfc3f5">attention</text>
+        </g>
+        <g id="q218-oedipus-complex-rivalry">
+          <path d="M99 110 L115 91" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+          <path d="M109.2 92.2 L115 91 L114.7 97" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="134" y="117" font-size="8.5" fill="#ffe3b0">Sees him</text>
+          <text x="134" y="127" font-size="8.5" fill="#ffe3b0">as a rival</text>
+        </g>
+        <g id="q218-oedipus-complex-resolution">
+          <rect x="18" y="149" width="140" height="15" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+          <text x="88" y="159.7" font-size="8.5" fill="#c3f4e2">Ends: he identifies with father</text>
+        </g>
+        <g id="q218-oedipus-complex-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Freud's most debated idea;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">in girls: Electra complex</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q5-piaget-stage-order-title q5-piaget-stage-order-desc" data-purple-book-question="5" data-answer-index="2" data-concept-id="piaget-stage-order" font-family="system-ui,sans-serif">
+  <title id="q5-piaget-stage-order-title">Piaget Stage Order</title>
+  <desc id="q5-piaget-stage-order-desc">A staircase of four steps. From the bottom: sensorimotor, preoperations, concrete operations and formal operations, with approximate ages. A figure on each step is taller than the one before.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q5-piaget-stage-order-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Piaget Stage Order</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">Four stages, one order</text>
+      <g id="q5-piaget-stage-order-stage-1">
+        <rect x="16" y="144" width="144" height="22" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="88.0" y="153.5" font-size="8" fill="#cce5ff" font-weight="bold">1. Sensorimotor</text>
+        <text x="88.0" y="162.5" font-size="7.5" fill="#83b7e8">Birth to 2</text>
+        <circle cx="24.5" cy="134.2" r="2.8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M19.9 142.5 Q19.9 137.8 24.5 137.8 Q29.1 137.8 29.1 142.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g id="q5-piaget-stage-order-stage-2">
+        <rect x="33" y="122" width="127" height="22" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="96.5" y="131.5" font-size="8" fill="#cce5ff" font-weight="bold">2. Preoperations</text>
+        <text x="96.5" y="140.5" font-size="7.5" fill="#83b7e8">2 to 7</text>
+        <circle cx="41.5" cy="110" r="3.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M35.6 120.5 Q35.6 114.5 41.5 114.5 Q47.4 114.5 47.4 120.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g id="q5-piaget-stage-order-stage-3">
+        <rect x="50" y="100" width="110" height="22" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="105.0" y="109.5" font-size="8" fill="#cce5ff" font-weight="bold">3. Concrete operations</text>
+        <text x="105.0" y="118.5" font-size="7.5" fill="#83b7e8">7 to 11</text>
+        <circle cx="58.5" cy="85.8" r="4.2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M51.4 98.5 Q51.4 91.2 58.5 91.2 Q65.6 91.2 65.6 98.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g id="q5-piaget-stage-order-stage-4">
+        <rect x="67" y="78" width="93" height="22" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="113.5" y="87.5" font-size="8" fill="#cce5ff" font-weight="bold">4. Formal operations</text>
+        <text x="113.5" y="96.5" font-size="7.5" fill="#83b7e8">12 and up</text>
+        <circle cx="113" cy="61.5" r="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M104.6 76.5 Q104.6 67.9 113 67.9 Q121.4 67.9 121.4 76.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g id="q5-piaget-stage-order-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: the order is fixed</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">Science: change is gradual</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

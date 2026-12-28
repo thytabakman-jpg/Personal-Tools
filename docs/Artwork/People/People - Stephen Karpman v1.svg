@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Stephen Karpman</title>
+<desc id="desc">Stephen Karpman, born in the 1930s. Drama triangle in transactional analysis (TA). Three roles, persecutor, rescuer and victim, stand at the corners. Two-way arrows show that people switch roles during the interaction. A drama is like a TA game, but with role switches. In place of a portrait: the 2014 book A Game Free Life, with a game die on the cover.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Stephen Karpman</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">Born 1930s</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">A Game</text><text x="32.5" y="26">Free Life</text></g>
+<g id="cover-emblem"><g transform="rotate(-12 32.500 56)"><rect x="19" y="42.500" width="27" height="27" rx="5" fill="#dcebfa"/><circle cx="26" cy="49.5" r="2.4" fill="#34587d"/><circle cx="39" cy="49.5" r="2.4" fill="#34587d"/><circle cx="32.5" cy="56" r="2.4" fill="#34587d"/><circle cx="26" cy="62.5" r="2.4" fill="#34587d"/><circle cx="39" cy="62.5" r="2.4" fill="#34587d"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 2014</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700">Drama triangle</text>
+<path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="karpman-drama-triangle"><text x="0" y="23" font-size="8" fill="#e5f2ff" text-anchor="start">persecutor</text><text x="82" y="23" font-size="8" fill="#e5f2ff" text-anchor="end">rescuer</text><g><circle cx="12" cy="37" r="9" fill="#5a4320" stroke="#e8b765" stroke-width="1.1"/><circle cx="9.3" cy="36.4" r="1" fill="#e5f2ff"/><circle cx="14.7" cy="36.4" r="1" fill="#e5f2ff"/><path d="M7 32.4 L10.7 34.4 M17 32.4 L13.3 34.4" stroke="#e8b765" stroke-width="1.2" stroke-linecap="round"/><path d="M8.6 41.6 Q12 38 15.4 41.6" fill="none" stroke="#e5f2ff" stroke-width="1.1" stroke-linecap="round"/></g><circle cx="66" cy="37" r="9" fill="#285b4a" stroke="#78d8b8" stroke-width="1.1"/><path d="M66 42.5 C57.5 36.5 61.5 31 66 34.8 C70.5 31 74.5 36.5 66 42.5Z" fill="#c3f4e2"/><g><circle cx="39" cy="86" r="9" fill="#294764" stroke="#83b7e8" stroke-width="1.1"/><circle cx="36.3" cy="84" r="1" fill="#e5f2ff"/><circle cx="41.7" cy="84" r="1" fill="#e5f2ff"/><path d="M35.6 90.6 Q39 87 42.4 90.6" fill="none" stroke="#e5f2ff" stroke-width="1.1" stroke-linecap="round"/></g><text x="39" y="106" font-size="8" fill="#e5f2ff" text-anchor="middle">victim</text><path d="M25 37 L53 37 M28.0 39.5 L25 37 L28.0 34.5 M50.0 39.5 L53 37 L50.0 34.5" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 47 L33 75.5 M16.7 50.8 L17.5 47 L21.1 48.4 M29.4 74.1 L33 75.5 L33.8 71.7" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.5 47 L45 75.5 M56.9 48.4 L60.5 47 L61.3 50.8 M44.2 71.7 L45 75.5 L48.6 74.1" fill="none" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="39" y="51" font-size="8" fill="#83b7e8" text-anchor="middle">switch</text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">TA: a drama is like a game,</text><text x="88" y="193">but players switch roles</text></g>
+</g></svg>

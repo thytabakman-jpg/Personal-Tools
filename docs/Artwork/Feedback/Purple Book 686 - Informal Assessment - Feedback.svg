@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q686-informal-title q686-informal-desc" data-purple-book-question="686" data-answer-index="2" data-concept-id="informal-assessment" font-family="system-ui,sans-serif">
+  <title id="q686-informal-title">Informal Assessment</title>
+  <desc id="q686-informal-desc">Four tiles show informal methods: a journal, a checklist, a sociogram of a group and an interview. A strip below contrasts them with a formal test, which has set rules and scoring.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q686-informal-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Informal Assessment</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Flexible, not standardised</text>
+        <g id="q686-informal-journal">
+          <rect x="17" y="52" width="68" height="45" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M37 57 H65 V82 H37 Z" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M42 57 V82 M47 64 H60 M47 70 H60 M47 76 H56" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="51" y="93" font-size="8.5" fill="#c3f4e2">Journal</text>
+        </g>
+        <g id="q686-informal-checklist">
+          <rect x="91" y="52" width="68" height="45" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M109 61 L112 64 L117 58 M109 70 L112 73 L117 67 M109 79 L112 82 L117 76 M122 62 H141 M122 71 H141 M122 80 H136" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="125" y="93" font-size="8.5" fill="#c3f4e2">Checklist</text>
+        </g>
+        <g id="q686-informal-sociogram">
+          <rect x="17" y="101" width="68" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M35 110 L51 122 L67 109 M51 122 L34 126 M51 122 L68 126" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="35" cy="110" r="3.6" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="67" cy="109" r="3.6" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="51" cy="121" r="3.6" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="34" cy="126" r="3.6" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="68" cy="126" r="3.6" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="51" y="139.5" font-size="8.5" fill="#c3f4e2">Sociogram</text>
+        </g>
+        <g id="q686-informal-interview">
+          <rect x="91" y="101" width="68" height="42" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="108" cy="112" r="4.75" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/><path d="M99.45 126.25 Q100.4 118.65 108 118.65 Q115.6 118.65 116.55 126.25 Z" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="142" cy="112" r="4.75" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2"/><path d="M133.45 126.25 Q134.4 118.65 142 118.65 Q149.6 118.65 150.55 126.25 Z" fill="#1b3049" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M117 105 H133 V114 H126 L123 118 L122 114 H117 Z" fill="#1b3049" stroke="#78d8b8" stroke-width="1.1" stroke-linejoin="round"/>
+          <text x="125" y="139.5" font-size="8.5" fill="#c3f4e2">Interview</text>
+        </g>
+        <g id="q686-informal-formal-contrast">
+          <rect x="17" y="148" width="142" height="16" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="159" font-size="8" fill="#cce5ff">Formal test: set rules and scoring</text>
+        </g>
+        <g id="q686-informal-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Also informal: self-reports</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">and case notes</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

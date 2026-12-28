@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q608-dichotomous-title q608-dichotomous-desc" data-purple-book-question="608" data-answer-index="2" data-concept-id="dichotomous-items" font-family="system-ui,sans-serif">
+  <title id="q608-dichotomous-title">Dichotomous Items</title>
+  <desc id="q608-dichotomous-desc">One statement forks to exactly two answers, true and false. A strip below shows a multipoint item, which has three or more choices.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q608-dichotomous-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Dichotomous Items</text>
+      <text x="88" y="41" font-size="10" fill="#83b7e8">Two opposing choices</text>
+      <g id="q608-dichotomous-statement">
+        <rect x="40" y="50" width="96" height="18" rx="5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="88" y="62" font-size="8.5" fill="#cce5ff">One statement</text>
+      </g>
+      <g id="q608-dichotomous-fork">
+        <path d="M88 69 V76 M88 76 L56 85 M88 76 L120 85" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q608-dichotomous-two-choices">
+        <circle cx="50" cy="104" r="19" fill="#285b4a" stroke="#78d8b8" stroke-width="1.6"/>
+        <text x="50" y="108" font-size="11" fill="#c3f4e2" font-weight="bold">True</text>
+        <circle cx="126" cy="104" r="19" fill="#4d3a63" stroke="#c49be6" stroke-width="1.6"/>
+        <text x="126" y="108" font-size="11" fill="#dfc3f5" font-weight="bold">False</text>
+        <text x="88" y="107" font-size="10" fill="#83b7e8">or</text>
+      </g>
+      <g id="q608-dichotomous-multipoint-contrast">
+        <rect x="18" y="132" width="140" height="30" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="27" y="145" font-size="8.5" fill="#e3b264" font-weight="bold" text-anchor="start">Multipoint item</text>
+        <text x="27" y="156" font-size="8.5" fill="#ffe3b0" text-anchor="start">3 or more choices</text>
+        <circle cx="117" cy="147" r="6" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="117" y="150" font-size="8" fill="#ffe3b0">A</text>
+        <circle cx="131" cy="147" r="6" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="131" y="150" font-size="8" fill="#ffe3b0">B</text>
+        <circle cx="145" cy="147" r="6" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="145" y="150" font-size="8" fill="#ffe3b0">C</text>
+      </g>
+      <g id="q608-dichotomous-takeaway" data-component="takeaway">
+        <text x="88" y="186" fill="#cce5ff">Example: true or false.</text>
+        <text x="88" y="199" fill="#cce5ff">The examinee picks a side</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

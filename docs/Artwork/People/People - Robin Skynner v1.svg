@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Robin Skynner</title>
+<desc id="desc">Robin Skynner, 1922–2000. British psychoanalytic family therapist, not B. F. Skinner. Picture: a person looks at an ordinary partner but sees a much larger, ideal figure drawn in dashes. Poor role models in childhood can lead to unrealistic expectations of people now. In place of a portrait: the 1983 book Families and How to Survive Them, written with John Cleese, with a lifebuoy on the cover.</desc>
+<g transform="translate(8.58 1.25) scale(.92)">
+<rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robin Skynner</text>
+<text x="88" y="36" font-size="10" fill="#83b7e8">1922–2000</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path id="book-cover" d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#285b7a" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path id="book-pages" d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="13">Families</text><text x="32.5" y="22">and How</text><text x="32.5" y="31">to Survive</text><text x="32.5" y="40">Them</text></g>
+<g id="cover-emblem" stroke-linejoin="round"><circle cx="32.5" cy="61.5" r="11" fill="none" stroke="#e5f2ff" stroke-width="7.2"/><circle cx="32.5" cy="61.5" r="11" fill="none" stroke="#d98f8f" stroke-width="6" stroke-dasharray="8.64 8.64" stroke-dashoffset="4.32"/><circle cx="32.5" cy="61.5" r="14.6" fill="none" stroke="#1b3049" stroke-width=".7"/><circle cx="32.5" cy="61.5" r="7.4" fill="none" stroke="#1b3049" stroke-width=".7"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1983</text>
+</g>
+<g id="theory-and-concepts" transform="translate(81 49)">
+<text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Psychoanalytic </tspan><tspan x="0" dy="11">family therapy</tspan></text>
+<path d="M0 16 H71" stroke="#83b7e8" stroke-opacity=".35"/>
+<g id="unrealistic-expectation"><g transform="translate(9 55) scale(1.15)" fill="#294764" stroke="#83b7e8" stroke-width="1.1"><circle cx="0" cy="-14.5" r="3.6"/><path d="M-6 0 Q-6 -9 0 -9 Q6 -9 6 0Z" stroke-linejoin="round"/></g><path d="M17 39 L40 26 M17 41 L46 45" fill="none" stroke="#e8b96a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/><g transform="translate(55 55) scale(1.85)" fill="none" stroke="#e8b96a" stroke-width=".65" stroke-dasharray="1.8 1.4"><circle cx="0" cy="-14.5" r="3.6"/><path d="M-6 0 Q-6 -9 0 -9 Q6 -9 6 0Z" stroke-linejoin="round"/></g><g transform="translate(55 55) scale(0.95)" fill="#294764" stroke="#83b7e8" stroke-width="1.1"><circle cx="0" cy="-14.5" r="3.6"/><path d="M-6 0 Q-6 -9 0 -9 Q6 -9 6 0Z" stroke-linejoin="round"/></g></g><g id="concept-1"><circle cx="3" cy="69" r="2.3" fill="#83b7e8"/><text x="10" y="72" font-size="9" fill="#e5f2ff"><tspan x="10">Unrealistic </tspan><tspan x="10" dy="11">expectations</tspan></text></g><g id="concept-2"><circle cx="3" cy="94" r="2.3" fill="#83b7e8"/><text x="10" y="97" font-size="9" fill="#e5f2ff"><tspan x="10">British; not </tspan><tspan x="10" dy="11">B. F. Skinner</tspan></text></g>
+</g>
+<path id="footer-divider" d="M12 164 H165" stroke="#83b7e8" stroke-opacity=".6"/>
+<g id="defining-contribution" text-anchor="middle" font-size="10" fill="#cce5ff"><text x="88" y="180">Poor childhood role models</text><text x="88" y="193">can distort later relationships</text></g>
+</g></svg>

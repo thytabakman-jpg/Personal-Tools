@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q966-cognitive-disputation-title q966-cognitive-disputation-desc" data-purple-book-question="966" data-answer-index="3" data-concept-id="cognitive-disputation" font-family="system-ui,sans-serif">
+  <title id="q966-cognitive-disputation-title">Cognitive Disputation</title>
+  <desc id="q966-cognitive-disputation-desc">A thought cloud holds the irrational belief I must be perfect. Three questions point at it: is there proof, is it logical, does it help. Below, a more balanced belief replaces it: I can make mistakes.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#B38FE5"/>
+    <g id="q966-cognitive-disputation-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Cognitive</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Disputation</text><text x="88" y="49" font-size="10" fill="#83b7e8">Question the belief</text>
+        <g id="q966-cognitive-disputation-irrational-belief">
+          <path transform="translate(0 6)" d="M36 82 Q20 82 22 70 Q24 60 38 62 Q46 52 62 57 Q80 49 96 56 Q114 50 126 59 Q148 56 152 69 Q154 82 138 82 Z" fill="#4d3a63" stroke="#B38FE5" stroke-width="1.3"/><text x="88" y="79" font-size="10" fill="#dfc3f5">“I must be perfect”</text>
+        </g>
+        <g id="q966-cognitive-disputation-three-questions">
+          <rect x="19" y="103" width="42" height="17" rx="8.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="40" y="114.5" font-size="8.5" fill="#ffe3b0">Proof?</text><path d="M40 101 V92.5 M36.5 96 L40 92 L43.5 96" fill="none" stroke="#e3b264" stroke-width="1.5"/><rect x="67" y="103" width="42" height="17" rx="8.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="114.5" font-size="8.5" fill="#ffe3b0">Logical?</text><path d="M88 101 V92.5 M84.5 96 L88 92 L91.5 96" fill="none" stroke="#e3b264" stroke-width="1.5"/><rect x="115" y="103" width="42" height="17" rx="8.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="136" y="114.5" font-size="8.5" fill="#ffe3b0">Helpful?</text><path d="M136 101 V92.5 M132.5 96 L136 92 L139.5 96" fill="none" stroke="#e3b264" stroke-width="1.5"/>
+        </g>
+        <g id="q966-cognitive-disputation-balanced-belief">
+          <path d="M88 123 V134 M84 130 L88 134.5 L92 130" fill="none" stroke="#78d8b8" stroke-width="1.6"/><rect x="24" y="138.5" width="128" height="24" rx="12" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="154" font-size="10" fill="#c3f4e2">“I can make mistakes”</text>
+        </g>
+        <g id="q966-cognitive-disputation-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">A method from Ellis’s REBT:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">dispute irrational beliefs</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

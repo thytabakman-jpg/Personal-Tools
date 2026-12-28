@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q597-basket-title q597-basket-desc" data-purple-book-question="597" data-answer-index="0" data-concept-id="in-basket-technique" font-family="system-ui,sans-serif">
+  <title id="q597-basket-title">In-Basket Technique</title>
+  <desc id="q597-basket-desc">A tray is piled with a memo, an email, a report and a complaint. A job candidate works through it. Arrows lead to what assessors watch: decide, prioritise, delegate and reply.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q597-basket-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="24" font-size="13" fill="#cce5ff" font-weight="bold">In-Basket Technique</text>
+      <text x="88.5" y="42" font-size="10" fill="#83b7e8">A manager's pile of work</text>
+      <g id="q597-basket-basket">
+          <g transform="translate(46 61) rotate(-5)"><rect x="-24" y="-8" width="48" height="17" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="0" y="3.5" font-size="8" fill="#ffe3b0">Complaint</text></g>
+          <g transform="translate(50 77) rotate(4)"><rect x="-24" y="-8" width="48" height="17" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="0" y="3.5" font-size="8" fill="#cce5ff">Report</text></g>
+          <g transform="translate(45 93) rotate(-3)"><rect x="-24" y="-8" width="48" height="17" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="0" y="3.5" font-size="8" fill="#cce5ff">Email</text></g>
+          <g transform="translate(49 108) rotate(2)"><rect x="-24" y="-8" width="48" height="17" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="0" y="3.5" font-size="8" fill="#cce5ff">Memo</text></g>
+          <path d="M16 104 L21 126 H75 L80 104" fill="none" stroke="#c49be6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 117 L21 126 H75 L77 117 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q597-basket-candidate">
+          <g transform="translate(28 136) scale(1)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <text x="40" y="147" font-size="8" fill="#cce5ff" text-anchor="start">Job candidate</text>
+      </g>
+      <g id="q597-basket-sort-arrow">
+          <path d="M84 92 H98 M93.5 87.5 L98.5 92 L93.5 96.5" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q597-basket-assessed-skills">
+          <text x="133.5" y="58" font-size="8" fill="#c3f4e2">Assessed on</text>
+          <rect x="106" y="63" width="55" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="133.5" y="74.5" font-size="8.5" fill="#c3f4e2">Prioritise</text>
+          <rect x="106" y="83" width="55" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="133.5" y="94.5" font-size="8.5" fill="#c3f4e2">Decide</text>
+          <rect x="106" y="103" width="55" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="133.5" y="114.5" font-size="8.5" fill="#c3f4e2">Delegate</text>
+          <rect x="106" y="123" width="55" height="17" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="133.5" y="134.5" font-size="8.5" fill="#c3f4e2">Reply</text>
+      </g>
+      <g id="q597-basket-takeaway" data-component="takeaway">
+        <text x="88.5" y="179.5" font-size="10" fill="#cce5ff">A job simulation to assess</text>
+        <text x="88.5" y="192.5" font-size="10" fill="#cce5ff">candidates for manager jobs</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
