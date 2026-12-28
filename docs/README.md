@@ -5,6 +5,8 @@
 
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
+**AI navigation from any folder:** Follow [wrong-entry recovery](AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) before editing. It routes the task to the correct job, repository and canonical source; this README remains the publishing contract.
+
 **Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
 
 **Dependency audit:** [Drawing Library Dependency Audit v1.0](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) documents runtime consumers, legacy URL contracts, script path assumptions, browser storage and the Phase 2 handoff. Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` for the complete current evidence.
