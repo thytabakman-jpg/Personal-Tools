@@ -1,5 +1,16 @@
 name: Drawing Library browser regression
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'Maintenance/Browser Library v1.py'
+      - 'Maintenance/Study Guide Library Link v1.py'
+      - '.github/workflows/browser-library.yml'
+      - 'docs/Drawings/**'
+      - 'docs/Feedback/**'
+      - 'docs/Library Catalogue v1.js'
+      - 'docs/Library App v1.js'
+      - 'docs/index.html'
   workflow_run:
     workflows: ['pages build and deployment']
     types: [completed]
@@ -23,6 +34,25 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check playwright
       - name: Verify Chrome is available
         run: command -v google-chrome || command -v chromium
+      - name: Wait for deployed Question 2 source to match checkout
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, time, urllib.request
+          local=pathlib.Path('docs/Drawings/combined-people-q2-v3.svg').read_bytes()
+          url='https://thytabakman-jpg.github.io/Personal-Tools/Drawings/combined-people-q2-v3.svg'
+          for attempt in range(40):
+              try:
+                  with urllib.request.urlopen(url+'?verify='+str(attempt),timeout=15) as response:
+                      live=response.read()
+                  if hashlib.sha256(live).digest()==hashlib.sha256(local).digest():
+                      print('Deployed Question 2 SVG matches checkout')
+                      break
+              except Exception as error:
+                  print('Waiting for Pages:',error)
+              if attempt==39: raise SystemExit('Published Question 2 SVG did not match checkout')
+              time.sleep(15)
+          PY
       - name: Exercise deployed Drawing Library in isolated browser profiles
         run: python3 "Maintenance/Browser Library v1.py"
       - name: Verify Study Guide origin can fetch canonical Drawing Library artwork
