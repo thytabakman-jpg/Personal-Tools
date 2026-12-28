@@ -24,7 +24,7 @@ const TABS=[
   {id:'triangle-etymology',label:'Triangle Etymology'},
   {id:'triangle-people',label:'Triangle People'}
 ];
-let active='q1', listView=false;
+let active='q1';
 const SOURCE_ID_RENAMES= {
   "001_ref-first-six-questions-feedback-v1-q1-feedback-a.svg": "crisis-intervention-feedback-q1.svg",
   "002_ref-first-six-questions-feedback-v1-q1-feedback-b.svg": "role-conversion-feedback-q1.svg",
@@ -1030,7 +1030,8 @@ for(const item of ITEMS){
   const copy=el('button','btn','Copy SVG');copy.onclick=async()=>{try{await ensureSvg(item);await navigator.clipboard.writeText(currentSvg(item));copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy SVG',1100)}catch(e){copy.textContent='Copy blocked'}};actions.append(copy);
   const download=el('button','btn','Download SVG');download.onclick=async()=>{try{await ensureSvg(item)}catch(e){alert('Could not load this SVG.');return}const blob=new Blob([currentSvg(item)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=downloadFilename(item);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};actions.append(download);
   const edit=el('button','btn','Edit SVG');edit.onclick=async()=>{try{await ensureSvg(item);openEditor(item)}catch(e){alert('Could not load this SVG.')}};actions.append(edit);
-  c.append(actions);g.append(c);
+  const actionToggle=el('button','btn compact-actions-toggle','Show actions');actionToggle.type='button';actionToggle.setAttribute('aria-expanded','false');actionToggle.setAttribute('aria-label','Show actions for '+item.title);actionToggle.onclick=()=>{const open=c.classList.toggle('actions-open');actionToggle.setAttribute('aria-expanded',String(open));actionToggle.textContent=open?'Hide actions':'Show actions';actionToggle.setAttribute('aria-label',(open?'Hide':'Show')+' actions for '+item.title)};
+  c.append(actionToggle,actions);g.append(c);
   item.card=c;item.img=img;item.ok=ok;item.fix=fix;item.del=del;
   cardByFile.set(item.file,c);
   jump.add(new Option(`${item.title} ${displayName(item)}`,item.file));
@@ -1072,7 +1073,7 @@ function renderJumpResults(){jumpResults.replaceChildren();const text=jumpSearch
 jumpSearch.addEventListener('input',renderJumpResults);renderJumpResults();
 q.oninput=st.onchange=render;
 jump.onchange=()=>{if(!jump.value)return;const item=ITEMS.find(i=>i.file===jump.value);if(!item)return;const n=questionNumber(item);if(n)active='q'+n;else if(item.bookQuestion)active='feedback';q.value='';st.value='';render();item.card.scrollIntoView({block:'center',behavior:'smooth'});jump.value=''};
-document.getElementById('v').onclick=()=>{listView=!listView;g.classList.toggle('list',listView)};
+const layoutButtons=[...document.querySelectorAll('#layoutChoices button')];function setLayout(layout){g.classList.toggle('list',layout==='list');g.classList.toggle('compact-grid',layout==='compact');layoutButtons.forEach(button=>{const selected=button.dataset.layout===layout;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}layoutButtons.forEach(button=>button.onclick=()=>setLayout(button.dataset.layout));setLayout('grid');
 bk.onchange=()=>{const checker=bk.value==='checker';g.style.setProperty('--preview-bg',checker?'#fff':bk.value);g.style.setProperty('--bk',checker?'transparent':bk.value);g.classList.toggle('checker-preview',checker);render()};
 document.getElementById('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
 const panel=el('div','edit-panel'),box=el('section','edit-box'),editorTitle=el('h2','', 'Edit SVG');editorTitle.style.margin='0';editorTitle.style.fontSize='16px';
