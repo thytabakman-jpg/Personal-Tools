@@ -21,3 +21,8 @@ Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset 
 
 
 Completion requires integrated source, documented evidence and limitations. Queue a useful subset for the shared release process when ready.
+
+
+## Job 6 detailed source and acceptance
+
+[Detailed dinosaur requirements](CLAUDE%20Job%206%20Extended%20Context.md). The original Microraptor anatomy guidance, source audit, skull/skeleton segmentation, semantic IDs, uncertainty and anatomical QA are retained there. Job 6 owns dinosaur work only, not publication. Deliver a tested, usable dinosaur section independently, and hand release evidence to [shared release](CLAUDE%20Release.md).
