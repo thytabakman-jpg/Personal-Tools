@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'Maintenance/Browser Library v1.py'
+      - 'Maintenance/Study Guide Library Link v1.py'
       - '.github/workflows/browser-library.yml'
   workflow_dispatch:
 permissions:
@@ -19,3 +20,5 @@ jobs:
         run: command -v google-chrome || command -v chromium
       - name: Exercise deployed Drawing Library in isolated browser profiles
         run: python3 "Maintenance/Browser Library v1.py"
+      - name: Verify Study Guide origin can fetch canonical Drawing Library artwork
+        run: python3 "Maintenance/Study Guide Library Link v1.py"
