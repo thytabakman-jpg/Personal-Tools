@@ -112,3 +112,19 @@ The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4
 6. When the live view disagrees with GitHub, inspect HTML, catalogue, app script, SVG URL and browser cache separately before changing artwork, removing entries or adding special-case rendering logic. Retain unrelated working code and documentation.
 
 This is a preventive regression procedure, not proof that every future cache or deployment problem is impossible.
+
+## One-source editing and synchronization
+
+**Canonical editing sources:** existing `docs/Drawings/`, `docs/Feedback/`, and the original files directly under `docs/` (catalogues, app, CSS, mappings, utilities, templates and workshop). These remain the only files to edit. `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` are generated organizational mirrors. The site currently loads organized runtime copies; an edit to a canonical source becomes live only after its mirror is refreshed and deployed. The original public asset URLs remain valid.
+
+After any canonical edit, run:
+
+```bash
+python3 "docs/Sync Library v1.py" --write
+python3 "docs/Sync Artwork v1.py" --write
+python3 "docs/Sync Library v1.py" --check
+python3 "docs/Sync Artwork v1.py" --check
+python3 "docs/Check Library v1.py"
+```
+
+Commit canonical and refreshed mirror files together. The `Verify canonical library sources` pull-request workflow rejects stale copies and missing catalogue links. The `Card Links v1.py` rename/replace operation invokes both synchronization commands automatically after a successful change. Other edit routes require the commands above; there is no claim of automatic GitHub-to-Pages propagation without a commit and deployment. Do not move or rename the legacy SVG URLs until external Study Guide consumers and saved browser edits have passed integration testing.
