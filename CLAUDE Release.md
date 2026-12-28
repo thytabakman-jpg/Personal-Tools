@@ -62,7 +62,6 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 ## Boundaries and completion
 
-- Use the verified self-hosted Actions runner on the owner's computer. Use approved local/self-hosted checks when available.
 - No new site, invented predecessor commit, bypassed approval, or overwrite of unrelated live edits.
 - **the shared release process RELEASE COMPLETE** applies to a particular release only after publication and independent live verification, with source SHA, release ID, destination, checks and limitations recorded.
 - Blocked deployment does not block upstream implementation-complete status. Documentation assignment alone is not approval to publish.
