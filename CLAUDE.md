@@ -85,7 +85,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 - After a change in `docs/`: run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
 - Python tools: use Python 3.12, as the workflows do, and run only the related tests in `Tests/`.
 - **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work, run the checks, commit to `main`, then reply with a short list of what was done.
-- Other work: use a branch and show the diff. Push or merge only when the user says so.
+- Other work: use a branch and inspect the diff. When the user's assigned task explicitly includes committing, pushing, integrating, or merging into the documented authoritative target (`main` for this Drawing Library), that instruction is authorization to complete those Git steps without a second confirmation. Verify checks, branch target, conflicts, and workflow triggers, then merge and report the resulting commit. Ask only when the requested Git operation was not authorized, scope materially changes, a protected action requires distinct authorization, or a genuine safety blocker remains. A request to do a job does not automatically authorize website publication or GitHub-hosted runner minutes; those retain their separate requirements. Do not stop at a PR or handoff when merging is part of the assignment.
 
 ## Upkeep
 
