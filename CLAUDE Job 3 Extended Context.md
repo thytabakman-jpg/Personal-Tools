@@ -1,3 +1,13 @@
+# Former Job 3 extended context: Historical educational composition research
+
+[Active Job 1B](CLAUDE%20Job%201.md) · [Active Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md)
+
+**ARCHIVED AS AN ACTIVE WORKSTREAM; DETAILS RETAINED FOR REFERENCE.** All educational composition work now belongs to Job 1B.1–1B.5. Technical variation selection/rendering and adaptive Learning Companion width remain with Job 2K/2L; deployment belongs to Job 6. Earlier instructions below about sequencing, first-six or priority cohorts, ownership, status, or starting Job 3 are superseded. Existing compositions are **unapproved candidates**, not standards. Preserve all source links, case studies, relationship-design insights, owner feedback and immutable source-card constraints below. Consult active Job 1B before performing any work.
+
+---
+
+## Original Job 3 research and decisions (historical, non-operative)
+
 # Job 3 extended context: All Answers, Combined People and variations
 
 [Job 3](CLAUDE%20Job%203.md) · [Shared context](CLAUDE%20Extended%20Context.md)
