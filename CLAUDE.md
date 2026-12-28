@@ -10,7 +10,7 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 
 - **My Drawing Library** (`docs/`): SVG teaching cards for the NCE exam, tied to the 1,100 Purple Book questions. This is the usual work area. [Live site](https://thytabakman-jpg.github.io/Personal-Tools/), published from `main`, folder `/docs`.
 - **Python tool system** (`Tools/`, `Core/`, `ICC/`, `Tests/`, `Maintenance/`, `Documentation/`): a separate system that the owner runs with ChatGPT and GitHub Actions. Leave it alone unless the task names it.
-- **Not here:** the Study Guide and Triangles app is in the private `ICC-System` repository, branch `study-guide-source-recovery`. The Ma Tovu Teleprompter is a separate live system. Do not assume automatic synchronization between them; Job 2 defines the verified technical workflow.
+- **Not here:** the Study Guide and Triangles app is in the private `ICC-System` repository, branch `study-guide-source-recovery`. The Ma Tovu Teleprompter is a separate live system. Do not assume automatic synchronization between them; Job 3 defines accepted-card integration; Job 5 defines interactive renderer reuse.
 
 ## Hard rules
 
@@ -95,3 +95,15 @@ Keep this file under about 8 KB, because every session pays for it. Put job-spec
 ## Deployment owner
 
 [CLAUDE Job 6.md](CLAUDE%20Job%206.md) owns release publication and live verification for Jobs 1, 2, 4 and 5 where applicable; existing authorised direct content and card rollout routes remain available. Those jobs close on tested, documented implementation integrated into the documented authoritative source branch; publication is a separate Job 6 gate. Job 6 supports qualified early releases without waiting for every upstream job. No GitHub-hosted runner minutes or live publication without applicable task-specific permission.
+
+
+## Current six-job navigation (authoritative)
+
+1. [Job 1 — Individual study cards](CLAUDE%20Job%201.md)
+2. [Job 2 — Study compositions](CLAUDE%20Job%202.md)
+3. [Job 3 — Study Guide integration and accepted-card updates](CLAUDE%20Job%203.md)
+4. [Job 4 — Triangle experience](CLAUDE%20Job%204.md)
+5. [Job 5 — Interactive visual library](CLAUDE%20Job%205.md)
+6. [Job 6 — Dinosaur visual library](CLAUDE%20Job%206.md)
+
+[Shared release and deployment](CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
