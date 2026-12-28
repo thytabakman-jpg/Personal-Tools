@@ -22,6 +22,10 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 **Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; Use the verified self-hosted Actions runner on the owner's computer. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
 
+## Job 5 interactive Triangle route
+
+Use the [nine-task Job 5 checklist](../CLAUDE%20Job%205.md#active-checklist), [Job 5 Evidence](Job%205%20Evidence%20v1.md) and [Job 5 Extended Context](../CLAUDE%20Job%205%20Extended%20Context.md). Preserve source-linked identity, semantic Triangle colours, actual Canvas/3D interaction, experimental isolation and existing Library tabs. Interactive previews must use a verified shared renderer/adapter; static captures must be labelled. Job 4 owns production choreography; shared release owns publication. Keep verified boxes and revision-bound evidence.
+
 ## Job 2 composition route
 
 For composition work, use the [20-task Job 2 checklist](../CLAUDE%20Job%202.md#assignment-and-checklist), [Job 2 Evidence](Job%202%20Evidence%20v1.md) and [Job 2 Extended Context](../CLAUDE%20Job%202%20Extended%20Context.md). Current stages are **2A Combined People, 2B All Answers, 2C Standards, 2D Pedagogy/visual QA, 2E GitHub alignment and handoff**. Older `2A.x` headings are reference material, not task status. Source compositions belong in canonical `docs/Drawings/` with root-level catalogue and question-map entries as applicable; organised mirrors are synchronized outputs. Distinguish candidate, reviewed, owner-approved and released compositions. [Job 3](../CLAUDE%20Job%203.md) owns native Study Guide integration and adaptive width. Record evidence and retain checked Job 2 boxes.
