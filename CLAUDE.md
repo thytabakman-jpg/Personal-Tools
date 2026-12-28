@@ -1,10 +1,10 @@
 # Claude Code repository guide
 
-Short guide, loaded in every session. The full background is in [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). **This file is orientation, not a task.** Wait for the user's request, then open only what that request needs. Do not open links just because they are listed here.
+Short orientation, loaded in every session. Full background: [CLAUDE Extended Context.md](CLAUDE%20Extended%20Context.md). On a new session, read this guide and ask exactly: **"Do you want me to start Job 1?"** Once the owner agrees, that approval starts the documented Job 1 → Job 2 → Job 3 → Job 4 → Job 5 → Job 6 sequence. Continue automatically between jobs; do not request fresh approval for routine next steps. For an explicit different assignment, follow that assignment instead.
 
 ## Messages to the owner
 
-Applies to all work, in every session. Send only (1) a question that needs an answer, or (2) finished work. No progress, no "still working", no notes on what was checked. If there is neither, say nothing.
+Applies to all work. Keep owner messages limited to the initial start question, genuinely necessary decisions after exhausting available evidence and independent work, and a concise completion or blocker handoff. Do not send routine progress updates. Before asking, investigate code, documents, history and alternatives; record unresolved questions, defer dependent tasks and finish all independent tasks first. Never leave the whole job idle because one subtask is blocked.
 
 ## What this repository is
 
@@ -15,15 +15,15 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 ## Hard rules
 
 1. Runner options: use suitable local checks or a verified self-hosted runner, including the owner's computer when available. Standard GitHub-hosted runners in public repositories are free for Actions compute; private hosted runners draw from included usage and may incur charges, while larger runners and storage may cost extra. GitHub-hosted runner minutes require explicit permission for the specific task. Before a push, pull request or dispatch, inspect workflow triggers, `runs-on`, permissions, side effects and applicable costs. For an authorized manual run, open Actions, select a workflow with `workflow_dispatch`, choose the branch and inputs, run it, then inspect the actual job and logs. Do not expose private files or secrets to public repositories. See https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow. On `main`, changes to `Documentation/`, `Tools/`, `Core/`, `ICC/`, `Tests/`, `Benchmarks/`, `Maintenance/`, `README.md`, `README GitHub Integration.md`, `Public Batch v1.json` or `.github/workflows/` can start workflows.
-2. Do not deploy or publish only because a file changed. Drawing Library GitHub Pages publication and Study Guide ChatGPT Sites publication are separate; a repository commit alone does not prove either site updated.
-3. Do not rename, move or restructure existing files unless asked. The owner's ChatGPT setup and saved browser data depend on current paths.
+2. Publish and deploy as part of an authorised job or release, following [CLAUDE Release.md](CLAUDE%20Release.md), including live verification. A changed file alone is not a release request; the approved job sequence includes its documented release steps. Drawing Library GitHub Pages and Study Guide ChatGPT Sites remain separate. Respect the explicit, task-specific GitHub-hosted runner permission rule in rule 1; choose an authorised alternative when available.
+3. Move, rename and restructure existing files and folders when necessary to complete the assigned job. Update all imports, links, catalogues, scripts, tests, deployment paths and instructions; verify references and browser data compatibility, and preserve content and recoverability. Do not treat existing paths as untouchable.
 4. This repository is public. Do not copy `ICC-System` content, personal data or secrets into it.
-5. Do not invent facts, dates, answers, decisions or test results. Report what you checked and what you did not.
+5. Do not invent facts, dates, answers, decisions or test results. Keep evidence, unresolved limitations and verification in the appropriate job documentation, not routine owner reports.
 6. Preserve completed artwork, editable SVG structure, colours and catalogue references unless the task changes them.
 
 ## Active workstreams
 
-Jobs 1–6 are active, with current ownership defined by the navigation below. Historical assignments in extended context are reference material, not current instructions. Job 2 owns educational compositions; Job 3 owns Study Guide integration and accepted-card updates; Job 6 owns dinosaur visuals. Publication is governed by the separate [shared release process](CLAUDE%20Release.md).
+**Job 1:** Audit and repair individual People, Feedback and Theory & Concepts cards. **Job 2:** Design and refine All Answers and Combined People compositions. **Job 3:** Integrate approved cards and compositions into the Study Guide, including mapping and refresh behaviour. **Job 4:** Repair and optimise Triangle transitions and interactions. **Job 5:** Organise and preview interactive visual objects in the Drawing Library. **Job 6:** Build the editable dinosaur anatomy visual library. Follow [shared release](CLAUDE%20Release.md) for publication.
 
 ## Where to look
 
@@ -45,7 +45,7 @@ Jobs 1–6 are active, with current ownership defined by the navigation below. H
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
 | What a linked file or another repository is for | Context: search for its name |
 
-Open the assigned job's short plan first, then only the relevant section of its linked extended context. No job is assigned by this guide.
+Open the current job's short plan first, then the relevant extended-context sections. Confirm actual paths and authoritative branches from the current repository tree before acting; repair stale links as part of the job. The owner's initial approval of the sequence assigns the jobs in order.
 
 ## Find things without loading large files
 
@@ -67,7 +67,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 ## Traps
 
-- **Two numbering systems.** Library tabs "Question 1" to "Question 6" are Purple Book 1046, 169, 361, 679, 1051 and 1095, in that order. Ask if "question 4" is unclear.
+- **Two numbering systems.** Library tabs "Question 1" to "Question 6" map to Purple Book 1046, 169, 361, 679, 1051 and 1095. Resolve references from the current mapping and context first; ask only if ambiguity remains material.
 - **The filename selects the tab.** The app looks for words such as `feedback`, `all-answers`, `etymology`, `knowledge` and `people` in the filename. A rename can move a card to a different tab.
 - **Blank is not done.** `Purple Book N - Option A` to `Option D` files are empty frames, hidden from the site on purpose. An authored card has a concept name in its filename. A People card can also be only a template.
 - **Browser edits are not saved work.** Only committed files in `docs/` are source.
@@ -85,16 +85,20 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 - After a change in `docs/`: run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
 - Python tools: use Python 3.12, as the workflows do, and run only the related tests in `Tests/`.
 - **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work, run the checks, commit to `main`, then reply with a short list of what was done.
-- Other work: use a branch and inspect the diff. When the user's assigned task explicitly includes committing, pushing, integrating, or merging into the documented authoritative target (`main` for this Drawing Library), that instruction is authorization to complete those Git steps without a second confirmation. Verify checks, branch target, conflicts, and workflow triggers, then merge and report the resulting commit. Ask only when the requested Git operation was not authorized, scope materially changes, a protected action requires distinct authorization, or a genuine safety blocker remains. A request to do a job does not automatically authorize website publication or GitHub-hosted runner minutes; those retain their separate requirements. Do not stop at a PR or handoff when merging is part of the assignment.
+- Other work: use a branch and inspect the diff. The owner's approval to run the documented job sequence authorises its in-scope edits, refactors, commits, integrations and merges to the documented authoritative target without repeated confirmation. Check workflow triggers and costs before any push. Do not consume GitHub-hosted runner minutes without explicit task-specific permission. Seek a decision only for materially new scope, a protected action, or an unresolved safety blocker. Do not stop at a PR when merge is part of the job.
+
+## Job completion and automatic handoff
+
+For every assigned job, maintain its short plan and extended context as living instructions. After each verified subtask, remove it from the active checklist or mark it complete in every active index that references it; retain durable technical guidance and links, but do not leave completed work presented as pending. Record only genuine remaining blockers, dependencies and necessary evidence. Reconcile the master guide, shared context, job cross-links and release status. When all in-scope work is complete, mark the job complete consistently and proceed automatically to the next numbered job without asking. When a subtask needs an unavailable owner decision, defer it, finish independent work and ask only at the end; never claim a blocked job complete. Release and live verification follow the shared release procedure and runner-cost restrictions.
 
 ## Upkeep
 
-Keep this file under about 8 KB, because every session pays for it. Put job-specific details and queues in each linked job extended-context file, shared details in `CLAUDE Extended Context.md`, and add a line here only if every session needs it.
+Keep this file concise because every session loads it. Put job-specific details and queues in each linked job extended-context file, shared details in `CLAUDE Extended Context.md`, and add a line here only if every session needs it.
 
 
 ## Deployment owner
 
-[Shared release and deployment](CLAUDE%20Release.md) owns release preparation, publication and live verification for Jobs 1–6. Implementations close on verified source integration; publication is a separate release gate, with a qualified early-release option. Never consume GitHub-hosted runner minutes without explicit task-specific permission.
+[Shared release and deployment](CLAUDE%20Release.md) owns release preparation, publication and live verification for Jobs 1–6. Implementations close on verified source integration; complete the applicable publication and live verification steps under the authorised shared release process, including qualified early releases. Never consume GitHub-hosted runner minutes without explicit task-specific permission.
 
 ## Current six-job navigation (authoritative)
 
@@ -105,4 +109,4 @@ Keep this file under about 8 KB, because every session pays for it. Put job-spec
 5. [Job 5 — Interactive visual library](CLAUDE%20Job%205.md)
 6. [Job 6 — Dinosaur visual library](CLAUDE%20Job%206.md)
 
-[Shared release and deployment](CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
+[Shared release and deployment](CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched; automatic next-job handoff follows completed work and updates the documentation. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
