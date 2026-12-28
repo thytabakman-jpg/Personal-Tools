@@ -1,22 +1,133 @@
 # Job 2: Study compositions
 
-## Assignment and required deliverables
+## Start here
 
-**Assignment:** Build actual **All Answers** and **Combined People** teaching compositions from approved individual artwork, starting with the first six Purple Book questions and expanding through the assigned question sets after representative designs receive owner review. The result is **viewable, editable, question-linked compositions in My Drawing Library**, supported by reusable design standards and evidence.
+**Goal:** Build and verify **Combined People** and **All Answers** compositions from existing canonical individual cards, establish evidence-based standards, evaluate and repair the compositions, then align their GitHub references and hand off native integration. **Work in order.**
 
-| Task | What Claude does | Concrete deliverable |
-|---|---|---|
-| **2A.1 All Answers** | For each assigned question, verify the [original question](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json), choose relevant [Feedback](docs/Feedback/) and [concept visuals](docs/Drawings/), and compose them to explain distinctions and answer relationships. | A working All Answers composition per completed question/variation, source references, accurate labels and rendered review. |
-| **2A.2 Combined People** | Select relevant [People cards](docs/People%20Catalogue%20v1.js), build arrangements showing supported chronology, contrasts and intellectual relationships, and refine them against owner feedback. | A working Combined People composition per completed question, with accurate people/relationship labels and source-card fidelity. |
-| **2A.3 Composition Standards** | Compare representative layouts and capture what works across different questions, screen sizes and visual densities. | Documented design criteria, examples, permitted variants and reusable layout decisions grounded in reviewed compositions. |
-| **2A.4 Evaluation** | Apply [Pedagogy reviews](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), source fact-checking, browser rendering and owner feedback; repair weak compositions and re-evaluate. | Reproducible comparisons, actual improved compositions, post-repair checks and clearly marked approval state. |
-| **2A.5 GitHub Alignment** | Register compositions, validate [source-slot references](docs/Library%20App%20v1.js), question/variation identity and dependencies, and prepare [Job 3](CLAUDE%20Job%203.md) integration. | Corrected canonical composition files, catalogue/manifest links, dependency records and revision-pinned integration handoff. |
+| Stage | Work | Checkboxes | Output |
+| --- | --- | ---: | --- |
+| [Phase 2A](#2a-combined-people-5-jobs) | Combined People | 5 | Owner-reviewed first-six People compositions |
+| [Phase 2B](#2b-all-answers-5-jobs) | All Answers | 5 | Owner-reviewed first-six answer compositions |
+| [Phase 2C](#2c-composition-standards-4-jobs) | Standards | 4 | Validated, adaptable design grammar |
+| [Phase 2D](#2d-pedagogy-and-visual-qa-4-jobs) | Pedagogy and visual QA | 4 | Repaired, rechecked compositions |
+| [Phase 2E](#2e-github-alignment-and-handoff-2-jobs) | Alignment and handoff | 2 | Revision-pinned integration contract |
 
-**First concrete batch:** Produce and review both composition families for the first six question identities: **1046, 169, 361, 679, 1051, 1095**. Begin with **Combined People**, then **All Answers**. Record existing candidates, preferred versions, exact requested changes and owner decisions. An existing candidate is not automatically an approved deliverable. After the first-six designs establish reliable standards, expand to the **priority 120** and subsequently the wider **1,100-question bank** as scoped in the [owner-led design context](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence). Count each question/variation and family separately; distinguish missing, candidate, reviewed, approved and released.
+**Workflow:** Read the next unchecked task → perform **Do** → produce **Deliver** → verify **Complete when** → record source SHA and evidence in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md) → change `[ ]` to `[x]` in this document → commit the output, evidence and checked status. Keep checked boxes; do not replace them with narrative claims. An existing SVG or a successful commit does not independently establish owner approval or a live release.
 
-**Where work goes:** Store canonical compositions and their source references in [Personal-Tools Drawings](docs/Drawings/) and register them through the relevant [Library catalogues](docs/Catalogues/) and [Library App](docs/Library%20App%20v1.js). Prepare and verify the [published mirrors](docs/Artwork/) using [Prepare Library](docs/Prepare%20Library%20v1.py) (`--write` before committing, `--check` to verify). [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py) remain the underlying utilities. Make compositions accessible in the [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) through the authorised [release process](CLAUDE%20Release.md). Hand Study Guide placement, variation selection and adaptive width to [Job 3](CLAUDE%20Job%203.md).
+**Primary links:** [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md) · [Detailed context](CLAUDE%20Job%202%20Extended%20Context.md) · [Historical composition design decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
-**Finish line:** Each completed composition exists in the Library, teaches an explicit relationship, preserves its source cards, displays correctly at representative sizes, has verified question/variation mappings, and has an owner-review state and source/release evidence. Completion of the first six is a separate milestone from completion of the 120 and 1,100-question scopes. Design notes or a collection of loose cards alone do not complete a composition.
+## Completion and handoff
+
+1. **Close a task only on evidence.** Verify its exact deliverable and acceptance condition, record canonical path, source revision, relevant question/variation identity, test results and owner-review state in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md), then tick its box. Verified no-change work needs an inspected SHA and test result.
+2. **Close a stage** when all its boxes are checked and its evidence row says DONE. A pending owner choice remains REVIEW REQUIRED and does not become approval by inference; complete all independent tasks while waiting.
+3. **Close Job 2** when **all 20 boxes are checked**, all five stages are DONE, the first-six milestone is accounted for in both families, all required owner decisions are documented and the Job 3/release handoffs are revision-pinned. Record **Job 2 status: DONE** in the evidence register.
+4. **If incomplete**, retain unchecked IDs and blockers, record the verified completed count out of 20 and proceed to other independent work. The priority 120 and full 1,100 are **subsequent explicitly bounded expansion batches**, not silently required for closing the first-six design milestone; track their scope separately when assigned.
+5. **Boundaries:** [Job 1](CLAUDE%20Job%201.md) owns original People, Feedback and Theory & Concepts cards. Job 2 owns their educational arrangement and composition approval. [Job 3](CLAUDE%20Job%203.md) owns native Study Guide selection, responsive width and integration. [Shared release](CLAUDE%20Release.md) owns publication. Source commits, published Library assets and deployed Study Guide revisions are distinct states.
+
+## Assignment and checklist
+
+**First-six original question IDs, in study order:** **1046, 169, 361, 679, 1051, 1095**. Begin with Combined People, then All Answers. Preserve existing candidates and source cards. Inspect the actual Purple Book [original question data](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json); distinguish original answers and variations by stable identity, never by A/B/C/D. Record candidate, reviewed, owner-approved and released states separately. Do not publish an unapproved candidate as if it were accepted.
+
+### Phase 1. Produce and verify both composition families
+
+#### 2A. Combined People: 5 jobs
+
+- [ ] **2A.1 Inventory and identity**
+  - **Do:** For each first-six question, inspect original question context, [People catalogue](docs/People%20Catalogue%20v1.js), existing [Drawings](docs/Drawings/), combined candidates, version slots and owner decisions. Distinguish candidate, accepted and absent compositions; trace canonical SVG and question identity.
+  - **Deliver:** Six-question People candidate/coverage register in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md), with links and SHAs.
+  - **Complete when:** All six are accounted for, including missing or disputed candidates; no guessed approval.
+- [ ] **2A.2 Relationship and chronology accuracy**
+  - **Do:** Check names, dates, theory contributions, chronology, intellectual influence, disagreements and direct versus inferred relationships against source evidence. Preserve the Freud–Lazarus disagreement and meaningful labels for Question 1; do not reduce the diagram to a gallery.
+  - **Deliver:** Corrected relationship annotations and source-backed People composition plan for all six, with any disputed assertions logged.
+  - **Complete when:** Every displayed historical/conceptual link has an evidence-backed meaning or has been removed.
+- [ ] **2A.3 Compose and repair**
+  - **Do:** Reuse approved whole [People cards](docs/People%20Catalogue%20v1.js) in coherent layouts; compare existing versions, keep strong features, and repair weak ones. Maintain source-slot fidelity and preserve editable [canonical SVGs](docs/Drawings/).
+  - **Deliver:** One working candidate per first-six original question (or a documented evidence-based no-People-content exception), with source IDs and render previews.
+  - **Complete when:** Each applicable composition opens in the Library and teaches an explicit supported relationship without altering the source cards.
+- [ ] **2A.4 Owner review and refinements**
+  - **Do:** Record actual owner preferences, rejected versions and accepted choices. For Question 1, preserve the requested Freud–Lazarus distinction; do not assume any earlier version was approved. Implement concrete requested changes and re-render.
+  - **Deliver:** Per-question owner-review disposition and changed SVGs where necessary.
+  - **Complete when:** Each applicable first-six composition has explicit approval or a documented owner decision resolving its scope; unresolved choices remain unchecked.
+- [ ] **2A.5 People family verification**
+  - **Do:** Inspect labels, source fidelity, mobile/desktop readability, clipping, layout and catalogue discoverability. Check source-slot references using [Check Library](docs/Check%20Library%20v1.py) plus actual browser rendering.
+  - **Deliver:** Revision-bound People render and integrity evidence for all six.
+  - **Complete when:** Every applicable People composition passes relevant checks and the family is recorded as verified, not merely authored.
+
+#### 2B. All Answers: 5 jobs
+
+- [ ] **2B.1 Question and answer identity audit**
+  - **Do:** Read each first-six original question, options, correct answer, explanations and available variations. Compare existing [Feedback](docs/Feedback%20Catalogue%20v1.js), [Theory & Concepts](docs/Library%20Catalogue%20v1.js), [question map](docs/Question%20Card%20Map%20v1.json) and candidate All Answers SVGs.
+  - **Deliver:** Six-question answer/concept/source coverage and candidate register in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md).
+  - **Complete when:** Every original answer identity and relevant concept is accounted for without assuming displayed letters are stable IDs.
+- [ ] **2B.2 Educational design**
+  - **Do:** For each question, define the intended learning distinction, meaningful comparison and selected source cards. Use multiple layouts where helpful; avoid mechanically displaying all options as separate boxes.
+  - **Deliver:** Six evidence-backed composition briefs identifying selected and deliberately omitted components.
+  - **Complete when:** Every proposed relationship advances the actual question learning goal and can be traced to the original content.
+- [ ] **2B.3 Compose and repair**
+  - **Do:** Reuse canonical [Feedback SVGs](docs/Feedback/) and [Theory & Concepts drawings](docs/Drawings/), repair existing candidates and preserve source-slot links. Keep educational layouts visually distinct where the content warrants it.
+  - **Deliver:** Six working All Answers compositions in canonical [Drawings](docs/Drawings/) with Library-visible catalogue records.
+  - **Complete when:** Each renders correctly, explains its question and retains reusable source-card identity.
+- [ ] **2B.4 Owner review and refinements**
+  - **Do:** Present actual rendered alternatives, record owner choices and implement specific changes; preserve preferred useful features from earlier versions. Do not infer approval from a published candidate.
+  - **Deliver:** Per-question review disposition and revision-pinned repaired compositions.
+  - **Complete when:** Each first-six All Answers composition has explicit owner approval and all requested in-scope repairs are verified.
+- [ ] **2B.5 All Answers family verification**
+  - **Do:** Independently check facts, titles, labels, answer identity, source references, visual hierarchy, desktop/mobile legibility and browser loading; verify no stale catalogue or old candidate takes precedence.
+  - **Deliver:** Six-question render/integrity matrix with exact source SHAs.
+  - **Complete when:** All six applicable compositions pass relevant checks and exceptions are resolved or explicitly owner-dispositioned.
+
+### Phase 2. Validate standards and improve the system
+
+#### 2C. Composition standards: 4 jobs
+
+- [ ] **2C.1 Compare representative designs**
+  - **Do:** Compare approved and rejected first-six examples from both families, including timeline versus network, compact versus wide, and different source densities.
+  - **Deliver:** Revision-pinned rendered comparisons and observed strengths/weaknesses.
+  - **Complete when:** Standards derive from actual comparisons rather than arbitrary legacy examples.
+- [ ] **2C.2 Define Combined People grammar**
+  - **Do:** Document chronology, supported relationships, labels, connectors, source-card fidelity, card scale, spacing and justified timeline/network variants.
+  - **Deliver:** Combined People section in [Job 2 Extended Context](CLAUDE%20Job%202%20Extended%20Context.md).
+  - **Complete when:** Another worker can reproduce the approved approach without erasing question-specific differences.
+- [ ] **2C.3 Define All Answers grammar**
+  - **Do:** Document source selection, answer/concept relationships, emphasis, comparative labels, flexible layouts, meaningful omissions and responsive readability.
+  - **Deliver:** All Answers section in [Job 2 Extended Context](CLAUDE%20Job%202%20Extended%20Context.md).
+  - **Complete when:** Standards explain when to use each composition pattern and its educational purpose.
+- [ ] **2C.4 Qualify the expansion contract**
+  - **Do:** Identify the bounded first-six acceptance result and define how a separately assigned priority-120 or wider-bank batch is inventoried, reviewed and counted.
+  - **Deliver:** Expansion protocol and batch template linked from [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md).
+  - **Complete when:** New batches have explicit scope, owner-review requirements, revision evidence and independent completion counts without falsely expanding the current milestone.
+
+#### 2D. Pedagogy and visual QA: 4 jobs
+
+- [ ] **2D.1 Factual and educational QA**
+  - **Do:** Verify that all first-six compositions teach correct distinctions, causal claims, chronology and historical relationships, with the right question/answer context.
+  - **Deliver:** Per-composition findings and repairs in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md).
+  - **Complete when:** All actionable factual defects are corrected and independently rechecked.
+- [ ] **2D.2 Native Pedagogy evaluation**
+  - **Do:** Apply relevant [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [implementation](Tools/pedagogy.py) checks with revision-bound inputs; assess instructional alignment and cognitive load. Distinguish tool limits from verified educational outcomes.
+  - **Deliver:** Recorded outputs, dispositions and implemented changes.
+  - **Complete when:** Every applicable composition is evaluated and each actionable finding repaired or explicitly resolved.
+- [ ] **2D.3 Browser and responsive QA**
+  - **Do:** Test actual Library rendering on representative wide/narrow viewports, including clipping, slot placement, labels, legibility and refresh. Report Companion width defects to Job 3, not as completed Job 2 work.
+  - **Deliver:** Before/after visual evidence and regression results.
+  - **Complete when:** First-six compositions pass applicable Library checks and known layout limitations are explicitly recorded.
+- [ ] **2D.4 Cross-family repair and recheck**
+  - **Do:** Compare shared colour meaning, source fidelity, labels, hierarchy and connector grammar across Combined People and All Answers; apply beneficial repairs without flattening intentional differences.
+  - **Deliver:** Revision-pinned improvement and recheck report.
+  - **Complete when:** System-wide defects are resolved and both families pass the revised shared criteria.
+
+### Phase 3. GitHub alignment and handoff
+
+#### 2E. GitHub alignment and handoff: 2 jobs
+
+- [ ] **2E.1 Canonical source and dependency alignment**
+  - **Do:** Reconcile [Drawings](docs/Drawings/), root-level [catalogues](docs/Library%20Catalogue%20v1.js), [question map](docs/Question%20Card%20Map%20v1.json), source-slot IDs and published mirrors. Run [Prepare Library](docs/Prepare%20Library%20v1.py) `--write` and `--check`, plus independent browser verification; preserve compatibility URLs and saved edits.
+  - **Deliver:** Corrected canonical compositions, catalogues, mirrored files, dependency evidence and verified commit SHA.
+  - **Complete when:** All applicable first-six references resolve consistently, no stale duplicate wins and validation evidence is recorded.
+- [ ] **2E.2 Integration and release handoff**
+  - **Do:** Supply [Job 3](CLAUDE%20Job%203.md) with approved composition IDs, original/variation identity, answer IDs, source-slot dependencies, intended destinations, unresolved technical constraints and source revisions. Supply [shared release](CLAUDE%20Release.md) with qualified subset, tests, rollback and publication requirements.
+  - **Deliver:** Revision-pinned handoff entries in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md).
+  - **Complete when:** Job 3 and release can act without rediscovering source identity; unfinished native integration or deployment is not falsely counted as Job 2 work.
 
 ## Purpose and learning outcome
 
@@ -47,26 +158,15 @@ The [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) explains 
 
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed work. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
-Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 3 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; mark completed Job 2 boxes checked in the authoritative tracker without erasing their evidence or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 3 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
 
 The current job assignment and numbering in this document take precedence over historical job numbers in the linked detailed context. Keep all applicable procedures, links and acceptance criteria; route release to the shared release process.
 
 [Detailed composition procedures and owner decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Individual cards](CLAUDE%20Job%201.md) · [Study Guide integration](CLAUDE%20Job%203.md) · [Release process](CLAUDE%20Release.md)
 
-## 2A. Educational Compositions
+## Legacy task labels and detailed reference
 
-**Owner-led design sequence:** Start with Combined People for each of the first six questions. Compare the existing options, refine them with the owner and reach one preferred composition per question. Record what the owner likes, dislikes and wants changed before extending the approach to the first 120 and eventually the full 1,100-question bank. Repeat the same owner-led design and documentation process for All Answers. Preserve useful question-specific differences and do not treat candidates or technical completion as owner approval. See [design decision context](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence).
-
-**This is the active educational composition scope.** Compositions reuse canonical cards and related visuals to teach meaningful relationships; they are not merely collections of cards. **There is not yet an approved universal example of what good looks like.** Existing compositions are candidates to inspect, critique and improve, not templates automatically approved for replication.
-
-| Subjob | Work | Completion evidence |
-|---|---|---|
-| **2A.1 All Answers** | Inventory and coverage; develop, compare and refine question- and variation-relevant conceptual compositions using existing Feedback and Theory & Concepts assets; evaluate labels, teaching objectives, layout, rendering and pedagogy. | Documented educational design, accurate source selection and answer associations, reviewed examples, verified repairs and coverage for the assigned scope. |
-| **2A.2 Combined People** | Inventory and coverage; develop, compare and refine People-by-question compositions with accurate chronology, influence/contrast/relationships, context, labels and reusable canonical People cards. | Evidence-based relationships, legible reviewed compositions, intact source cards, rendered checks and recorded decisions. |
-| **2A.3 Composition Standards** | Establish and validate what good looks like for each composition family, including intentional variants, reusable visual grammars, space, hierarchy, labels, readability, source reuse and pedagogical goals. | Explicit design criteria supported by representative rendered comparisons and owner review; standards refined from evidence rather than assumed from legacy examples. |
-| **2A.4 Evaluation** | Apply Pedagogy tools plus factual and visual assessment to compositions and cross-composition patterns: distinctions, cognitive load, chronology, meaningful relationships, learning-object alignment and actual improvement. | Revision-pinned findings, comparisons, prioritised fixes and re-evaluation; do not claim measured learning without learner evidence. |
-| **2A.5 GitHub Alignment** | Reconcile composition identities, manifests/source slots, labels, question and variation mappings, referenced canonical assets and intended destinations across both repositories. | Verified revisions and mappings, exact mismatches and resolutions; separate source correctness from live deployment. |
-
+Older notes refer to `2A.1 All Answers`, `2A.2 Combined People`, `2A.3 Standards`, `2A.4 Evaluation` and `2A.5 Alignment`. These labels are **historical only**. The authoritative 20-task tracker above uses **2A Combined People**, **2B All Answers**, **2C Standards**, **2D Pedagogy/QA**, and **2E Alignment/handoff**. Preserve historical design procedures in the [extended context](CLAUDE%20Job%202%20Extended%20Context.md); do not maintain a competing active table here.
 
 ## Latest owner direction
 
@@ -77,7 +177,7 @@ For Combined People, group options by question and refine the first six with the
 - **Labels:** Independently audit all applicable titles, subtitles, person and concept names, dates, question IDs, answer identities, filenames, catalogue entries, diagram annotations, relationship labels, category tags and displayed wording. Verify semantics and placement, not only spelling.
 - **Templates:** Individual People, Feedback and Theory & Concepts cards each follow their own approved standardized template and permitted variants. Compositions need **design standards**, not an arbitrary rigid one-size-fits-all arrangement. Preserve meaningful differences.
 - **Educational design:** State what the learner needs to understand before selecting visuals. All Answers need not show every Feedback card or one box per option. Combined People is not a gallery or an arbitrary timeline. Show supported connections, comparisons and distinctions, not invented historical influence.
-- **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to 1A.
+- **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to [Job 1](CLAUDE%20Job%201.md).
 - **Pedagogy:** Follow [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [Pedagogy implementation](Tools/pedagogy.py). Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
 - **Evidence:** Record scope, canonical IDs/paths, source and destination revisions, learning objective, relevant question/variation, chosen sources, template/standard, labels, rendered evidence, pedagogy result, defects, repair and owner-review status. Distinguish not reviewed, blocked, needs repair, verified and approved.
 - **Completion:** Close each bounded, revision-pinned audit/design scope when its checks, repairs and evidence are complete. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
