@@ -16,6 +16,18 @@
 
 **Primary links:** [Evidence/output register](docs/Job%201%20Evidence%20v1.md) · [Card Standards](docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
+## Completion and handoff
+
+**This section controls how Claude marks Job 1 finished.** Do not equate a commit, a generated report or a handoff with completed work.
+
+1. **Close each task:** Produce the linked **Deliver** output, verify **Complete when**, and record the relevant paths, source revisions, tests and any exceptions in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md). Change that task's `- [ ]` to `- [x]` **in this document** only after verification. If no edits were necessary, record the inspected revision and verified no-change result.
+2. **Close each family:** After every 1A item is checked, record **1A DONE** in the [completion register](docs/Job%201%20Evidence%20v1.md#completion-register); repeat for 1B and 1C. An unfinished task or unresolved required exception means the family remains **IN PROGRESS** or **BLOCKED**, not DONE.
+3. **Close the gates:** Check **1D** only after cross-family repairs and rechecks are recorded. Check **1E** only after reconciliation and any explicit Job 3 handoff are documented. Handed-off tasks remain owned by Job 3; do not count unfinished Job 1 work as completed merely because it was handed off.
+4. **Declare Job 1 DONE:** Confirm **all 19 boxes checked** (17 production plus 1D and 1E), all five stage statuses DONE, and the completion register contains the source revision, evidence links and verification results. Set **Job 1 status: DONE** in that register and commit both files together or in sequential traceable commits.
+5. **If incomplete:** Set **Job 1 status: IN PROGRESS** or **BLOCKED**, list each unchecked ID and its exact blocker, keep the boxes unchecked and report a verified completion count (checked/19), not an unsupported percentage. Continue independent work according to the six-job execution rules.
+
+**Completion authority:** This document owns the checkboxes; the [evidence register](docs/Job%201%20Evidence%20v1.md#completion-register) owns the recorded stage and overall status. Neither replaces the other. Publication is handled separately through the [shared release process](CLAUDE%20Release.md); never label a release live without verifying it, and never use GitHub-hosted runner minutes without explicit task-specific permission.
+
 ## Assignment and checklist
 
 **Production order:** Theory & Concepts → People → Feedback. Use existing catalogues and SVGs; check the 1,100-question source for omissions. Run individual Pedagogy reviews within each family. Cross-family Pedagogy and integration remain later gates.
