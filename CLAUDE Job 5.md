@@ -1,8 +1,12 @@
 # Job 5: Interactive visual library
 
+## Execution, documentation and handoff
+
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Resolve uncertainties from existing evidence before asking. Defer only genuinely decision-dependent tasks, complete every independent task, and ask about remaining blockers at the end. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. On verified completion, record completion consistently and automatically continue to Job 6. Do not request another routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md)
 
-This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once assigned, execute 5A–5H autonomously in order; no routine intermediate or final owner approval gate is required for documented in-scope work. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
+This workstream is activated by the owner's approval of the six-job sequence or an explicit assignment. Follow the autonomous execution and handoff rules above.
 
 **Identity:** The Drawing Library catalogue and authoring/preview experience for interactive Triangle objects. Dinosaur anatomical artwork and the dinosaur catalogue belong to [Job 6](CLAUDE%20Job%206.md); historical 5J references are non-operative.
 
