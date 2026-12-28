@@ -59,3 +59,14 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 **Early release:** The same command applies to `READY TO DEPLOY EARLY` when explicitly requested. Dot deploys only the designated qualified subset, not all open branches.
 
 **Safety:** If multiple ready releases have incompatible destinations, no exact candidate exists, or live reconciliation reveals a conflict, stop and report the precise blocker instead of guessing. Publication authorisation remains required where the site demands it; the command does not bypass that gate.
+
+
+## Owner shorthand and release packet (2026-12-28)
+
+**Owner command: “Dot, deploy Job 6.”** This is an instruction to find the latest **unambiguous READY TO DEPLOY** GitHub release packet for the existing target, not blanket authorisation to skip an exact release approval required by ChatGPT Sites. If no packet exists, multiple incompatible packets exist, or a live conflict appears, report the precise blocker.
+
+**GitHub-only preparation, retained in full:** finish source work and integration, tests and visual qualification, dependency mapping, candidate build, exact immutable source SHA, affected components, destination/site identity, release scope, known live overrides, preview/rollback information and status. The packet distinguishes regular and **READY TO DEPLOY EARLY** releases and records which upstream tasks are still open. GitHub never treats a merge as proof of live publication.
+
+**Dot-only steps:** retrieve the packet and exact source, inspect existing live site and reconcile ChatGPT-only overrides, use native Sites publication route and any required approval, then inspect live release and report release ID, source SHA, checks, and limitations. Dot does not repair upstream code, run GitHub Actions, create a new site or guess a predecessor commit.
+
+**Non-loss rule:** Moving publication into Job 6 changes ownership only. No source-card QA, composition design, variation selection, responsive layout, full Triangle transition matrix, performance optimisation, library preview/inspector, dinosaur anatomy, toolbar or acceptance test is cancelled. Maintain the detailed upstream checklists as the implementation contracts.
