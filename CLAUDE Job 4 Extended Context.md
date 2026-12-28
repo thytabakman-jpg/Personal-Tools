@@ -93,3 +93,8 @@ The owner experiences occasional computationally heavy animations on an older Wi
 5. Integrate the improvements into the overall Job 4 repair and verification loop. Briefly summarize what was changed, why it is cheaper and how equivalence was verified in the consolidated completion report.
 
 Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
+
+
+## Current implementation versus release ownership (2026-12-28)
+
+All transition choreography, element correspondence, full directed-edge matrix, repairs, repeated/reverse input, and proportionate performance verification above remain mandatory Job 4 implementation work. **Job 4 completes after verified source integration into the documented authoritative ICC-System target and a full evidence handoff; Job 6 owns ChatGPT Sites deployment, release reconciliation and live verification.** Earlier instructions to prepare a publication issue are optional handoff artefacts, not live-publication gates. A Job 6 early release of an independently qualified subset does not close unverified Job 4 tasks. The owner-facing Dot instruction is **“Dot, deploy Job 6.”** GitHub prepares the exact candidate; Dot performs only ChatGPT-specific publication and live readback.
