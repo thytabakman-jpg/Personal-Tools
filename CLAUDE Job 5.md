@@ -30,7 +30,6 @@ Four Triangle-related library tabs were reported in the earlier inspection; inve
 
 - **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](docs/Library%20App%20v1.js), [catalogue](docs/Library%20Catalogue%20v1.js), [drawings](docs/Drawings/) and [Library instructions](docs/AGENTS.md).
 - **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Job 2 shared infrastructure](CLAUDE%20Job%202.md) and [Job 4 transitions](CLAUDE%20Job%204.md).
-- **Toolbar and layout:** [Library page](docs/index.html) and [Library app](docs/Library%20App%20v1.js).
 - **Dinosaur inventory and checks:** [drawings](docs/Drawings/) and [Library validator](docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
 - **Release:** [Job 6](CLAUDE%20Job%206.md).
 
@@ -72,20 +71,6 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 **Execution boundaries:** This addition documents the requested features; it does not claim they are implemented. No GitHub-hosted runner minutes, deployment, production edits, or publication are authorized by this documentation change alone. Keep stable filenames and increment versions only when creating a separately versioned artifact.
 
 
-### 5K — Library toolbar and workspace layout
-
-**Progress:** The grouped, collapsible sidebar was implemented in source commit `6d94b2baf862cd887a00a11e20f898818a6065c6` and observed live. Drawing views appear first; Questions 1–6 appear last. Status and background choices and searchable jump replace visible dropdowns. Live checks covered sidebar collapse, Question 2 navigation, jump search, status filtering and opening the SVG editor. The remaining 5K acceptance work includes desktop/mobile measurements, keyboard and touch checks, and broader catalogue/editor regression; do not mark 5K complete until that evidence is recorded.
-
-
-- Audit the **current** My Drawing Library v2 top bar on desktop and mobile: measure its height, wrapping, occupied viewport area, duplicated controls, tab density, tool frequency and responsive behaviour. Record screenshots or measured evidence before proposing changes.
-- Reduce the top bar's vertical footprint and visual clutter while maximising the usable artwork canvas. Separate library navigation, object selection and editing actions; retain immediate access to frequent controls, and group infrequent actions in discoverable menus or expandable panels.
-- Preserve all existing controls and workflows, including keyboard shortcuts, selection state, editing tools, file operations, navigation, responsive behaviour and accessibility. Avoid hiding essential actions without an obvious route to them.
-- Evaluate a compact single-row toolbar where viewport width permits, with responsive overflow, clearly labelled controls and optional collapsible secondary panels. Choose the final arrangement based on actual interface inspection and usage rather than a predetermined mock-up.
-- Acceptance: compare before/after toolbar height and artwork viewport area at representative desktop and mobile sizes; verify every existing control remains reachable, focus/keyboard behaviour and touch targets work, and Feedback, People, All Answers and Triangle catalogue/editor flows remain intact. Record any deliberate UI changes and their rationale.
-
-**Boundary:** 5K covers the shared Drawing Library shell, not production Study Guide toolbar changes. This is approved scope documentation, not implementation or deployment authorisation.
-
-
 ## Support for transferred Triangle tasks (2026-12-28)
 
 **Job 5I supplies optional inspection tools, not primary ownership of the 27 transferred tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to Job 6. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
@@ -93,8 +78,8 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 
 ## Job 6 deployment separation (2026-12-28)
 
-Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector, dinosaur SVG workflow and toolbar. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [Job 6](CLAUDE%20Job%206.md). Job 5 does not own website publication or post-publication verification; Job 6 may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
+Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector and dinosaur SVG workflow. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [Job 6](CLAUDE%20Job%206.md). Job 5 does not own website publication or post-publication verification; Job 6 may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
 
 
 ## Shared infrastructure boundary (2026-12-28)
-Job 2C owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, including dinosaur anatomy and toolbar work. Independent library tasks can proceed while 2C is pending. Job 6 owns publication and live verification.
+Job 2C owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, including dinosaur anatomy. Independent library tasks can proceed while 2C is pending. Job 6 owns publication and live verification.

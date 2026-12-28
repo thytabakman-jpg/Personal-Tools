@@ -66,19 +66,10 @@ Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset 
 Cross-reference [Job 5](CLAUDE%20Job%205.md) for binding acceptance criteria. These are approved planning requirements, not completed implementations or deployment authorisation.
 
 
-### Toolbar and workspace redesign — detailed context (5K)
-
-The owner reports that My Drawing Library v2's top bar is excessively thick, cluttered and obstructs the artwork. This is a **shared library interface problem**, not solely a Triangle-object problem. Give it a dedicated subjob, 5K, coordinated with 5C catalogue organisation and 5F regression checks.
-
-Inspect the actual running interface and its current source before redesigning. Measure top-bar height, row wrapping and canvas space at desktop and phone widths. Inventory every visible action, identify duplicates and low-frequency controls, and distinguish navigation, editing, selection and file operations. Design a compact responsive toolbar, using grouped/overflow menus or collapsible secondary panels where they improve clarity. Preserve discoverability, keyboard shortcuts, touch accessibility and all existing functionality; no silent removal of tools.
-
-Verify before/after usable workspace area and all existing library tabs, including Feedback, People, All Answers and Triangle views. Do not count a conceptual mock-up as a repaired interface. Production Study Guide chrome is outside this subjob. No publication or runner use is implied.
-
-
 ## Current library implementation versus release ownership (2026-12-28)
 
-Preserve all existing 5A–5K implementation requirements: real Triangle renderer/adapter, inspection and slow-motion tools, object catalogue, performance, dinosaur anatomy and responsive toolbar. **Job 5 completes on integrated source plus implementation evidence. Job 6 owns publication and live verification of the existing Drawing Library or ChatGPT Sites destination, as applicable.** Any historical sentence assigning production Triangle publication to Job 4 or requiring live deployment for Job 5 completion is superseded. Do not interpret the transfer as deleting tests, artwork, anatomical QA, renderer parity or user-interface acceptance criteria.
+Preserve all existing 5A–5J implementation requirements: real Triangle renderer/adapter, inspection and slow-motion tools, object catalogue, performance and dinosaur anatomy. **Job 5 completes on integrated source plus implementation evidence. Job 6 owns publication and live verification of the existing Drawing Library or ChatGPT Sites destination, as applicable.** Any historical sentence assigning production Triangle publication to Job 4 or requiring live deployment for Job 5 completion is superseded. Do not interpret the transfer as deleting tests, artwork, anatomical QA, or renderer parity.
 
 
 ## Shared infrastructure boundary (2026-12-28)
-Job 2C owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, including dinosaur anatomy and toolbar work. Independent library tasks can proceed while 2C is pending. Job 6 owns publication and live verification.
+Job 2C owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, including dinosaur anatomy. Independent library tasks can proceed while 2C is pending. Job 6 owns publication and live verification.
