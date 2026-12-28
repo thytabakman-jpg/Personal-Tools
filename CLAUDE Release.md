@@ -30,6 +30,10 @@ Use GitHub Actions for assigned work with the verified self-hosted runner on the
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
+## Job 6 release handoff contract
+
+[Job 6](CLAUDE%20Job%206.md) owns source-confirmed dinosaur inventory, editable skull/skeleton SVG anatomy, scientifically qualified structure IDs, teaching labels, browser regressions and independent implementation handoff. [Job 6 Evidence](docs/Job%206%20Evidence%20v1.md) records specimen provenance, evidence versus inference, original and changed SHAs, non-destructive edit/rollback, qualified release subset and outstanding uncertainty. A source commit or static illustration is not proof of anatomical editability or live publication. Shared release owns destination deployment and live readback. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
+
 ## Job 5 release handoff contract
 
 [Job 5](CLAUDE%20Job%205.md) owns source-linked interactive Triangle catalogue, shared adapter, previews, transition inspector and Library-specific performance. [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md) records exact canonical/authoritative revisions, interactive versus static coverage, actual browser and intermediate-frame tests, experimental isolation, regressions, rollback and publication handoff. A successful Library source commit is not proof of GitHub Pages or ChatGPT Sites publication. Release owns the actual destination and live readback. No GitHub-hosted runner minutes without explicit task-specific permission.
