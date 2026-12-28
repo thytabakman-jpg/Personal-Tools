@@ -79,3 +79,44 @@ The owner moved technical variation selection (formerly Job 3D) and adaptive Lea
 | **2L Adaptive Learning Companion layout** | Allow wide compositions to use more horizontal room and ordinary tabs to return to a practical width, preserving question readability, responsive behaviour and tab switching | **OPEN — new scope** |
 
 **Boundary:** Job 3 owns educational content, composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
+
+
+## Transferred Triangle Transition Plan tasks (2026-12-28)
+
+**Primary ownership: baseline, release and live reconciliation.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 4 handles production repairs; deployment still requires separate authorisation.
+
+### Transferred task 1A: Identify authoritative source and live release
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Record branch, commit, live component versions and edits requiring preservation.
+- **Deliverable:** Source/live baseline record.
+- **Done when:** Exact source and live identities are documented; any uncertainty is explicitly flagged.
+- **Dependencies:** None.
+
+### Transferred task 8A: Reconcile release source
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Compare candidate with authoritative live base and preserve unrelated intentional edits.
+- **Deliverable:** Release-ready source and reconciliation record.
+- **Done when:** No unrelated live change is silently overwritten.
+- **Dependencies:** 1A, 7C.
+
+### Transferred task 8B: Publish qualified release
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Use the established deployment route; avoid GitHub-hosted runner minutes without task-specific permission.
+- **Deliverable:** Published version and source commit.
+- **Done when:** Deployment completed through an authorised route.
+- **Dependencies:** 8A.
+
+### Transferred task 8C: Verify live rendering
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Confirm live commit/version and recheck both directions, pointer cleanup, heartbeat, Behaviours and performance/OBS where accessible.
+- **Deliverable:** Live verification report with links or captures.
+- **Done when:** Published version matches qualified source; remaining limits are explicit.
+- **Dependencies:** 8B.
