@@ -157,6 +157,8 @@ This work has two tracks:
 1. **Unfinished cards:** Develop the educational design and artwork for cards that are blank or incomplete.
 2. **Existing artwork:** Review the cards that already have artwork. Preserve effective elements, repair weaknesses and redesign cards where the current visual does not teach the concept well.
 
+**Coverage, 2026-12-28:** all 120 priority questions have a Theory & Concepts card. The six openers use authored tab content. For the other 114, 43 questions use only cards that existed, and 71 needed one of 52 new cards. The question numbers are in the search words of each catalogue record; the full mapping is `THEORY_CARDS` in `link_library_sources.py` in ICC-System. An independent review found three defects, and they were fixed. The owner has not yet reviewed the 52 new cards. The 480 plain text-box drawings of the Study Guide are not a source for new cards.
+
 A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
 
 ##### Review and work queues

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1340" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Question 3: Therapeutic Approaches · V6 True Time Scale</title>
+<desc id="desc">Therapeutic approaches Where did the ideas come from, and where do they overlap? BORN 1856 1893 1895 1902 1904 1910 continued it Reworked psychoanalysis trained trained Berne SHARED METHOD: CONTRACTING Height is true to scale: more space means more years between births.</desc>
+<rect width="780" height="1340" fill="#000000"/>
+<rect x="24" y="84" width="732" height="2" rx="0" fill="#e82d42"/>
+<path d="M58 108 L58 1010" fill="none" stroke="#666666" stroke-width="2"></path><polygon points="58,1010 63.3,1000.3 52.7,1000.3" fill="#666666"></polygon><path d="M52 120 L63 120" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M52 638 L63 638" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M52 666 L63 666" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M52 764 L63 764" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M52 792 L63 792" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M52 876 L63 876" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M329 275 L329 646" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="329,646 334.3,636.3 323.7,636.3" fill="#fcbc56"></polygon><path d="M412 180 L507 180 L507 618" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="507,618 512.3,608.3 501.7,608.3" fill="#fcbc56"></polygon><path d="M246 700 L151 700 L151 744" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="151,744 156.3,734.3 145.7,734.3" fill="#fcbc56"></polygon><path d="M151 919 L151 940 L424 940" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="424,940 414.3,934.7 414.3,945.3" fill="#fcbc56"></polygon><path d="M507 1031 L507 1058" fill="none" stroke="#bfc77d" stroke-width="2"></path><path d="M685 947 L685 1058" fill="none" stroke="#bfc77d" stroke-width="2"></path>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.52">Therapeutic approaches</text>
+<text x="390" y="71" font-size="15" font-weight="400" fill="#cccccc" text-anchor="middle">Where did the ideas come from, and where do they overlap?</text>
+<text x="33" y="103" font-size="11" font-weight="700" fill="#cccccc" text-anchor="middle">BORN</text>
+<text x="47" y="124" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1856</text>
+<text x="47" y="642" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1893</text>
+<text x="47" y="670" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1895</text>
+<text x="47" y="768" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1902</text>
+<text x="47" y="796" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1904</text>
+<text x="47" y="880" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1910</text>
+<svg id="slot-12" x="246" y="100" width="166" height="175" data-source="Drawings/People - Sigmund Freud v1.svg"/>
+<svg id="slot-13" x="424" y="618" width="166" height="175" data-source="Drawings/People - Fritz Perls v1.svg"/>
+<svg id="slot-14" x="246" y="646" width="166" height="175" data-source="Drawings/People - Anna Freud v1.svg"/>
+<svg id="slot-15" x="68" y="744" width="166" height="175" data-source="Drawings/People - Erik Erikson v1.svg"/>
+<svg id="slot-16" x="602" y="772" width="166" height="175" data-source="Drawings/People - B. F. Skinner v1.svg"/>
+<svg id="slot-17" x="424" y="856" width="166" height="175" data-source="Drawings/People - Eric Berne v1.svg"/>
+<text x="338" y="452" font-size="12" font-weight="700" fill="#fcbc56" text-anchor="start">continued it</text>
+<text x="430" y="172" font-size="12" font-weight="700" fill="#fcbc56" text-anchor="start">Reworked psychoanalysis</text>
+<text x="156" y="691" font-size="11" font-weight="700" fill="#fcbc56" text-anchor="start">trained</text>
+<text x="331" y="930" font-size="12" font-weight="700" fill="#fcbc56" text-anchor="middle">trained Berne</text>
+<text x="596" y="1075" font-size="13" font-weight="700" fill="#bfc77d" text-anchor="middle">SHARED METHOD: CONTRACTING</text>
+<svg id="slot-23" x="466" y="1084" width="260" height="192" data-source="Drawings/knowledge-contracting-across-therapy-models.svg" data-view="16 92 328 242"/>
+<text x="390" y="1323" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">Height is true to scale: more space means more years between births.</text>
+</svg>

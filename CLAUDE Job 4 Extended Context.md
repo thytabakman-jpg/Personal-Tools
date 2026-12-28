@@ -23,7 +23,7 @@ Track origin, action, target, reverse action, expected/observed state, repeat/ra
 
 ## Execution checklist and evidence
 
-Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Document exact source revision and deployment identity; do not infer live publication from a commit.
+Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Document exact source revision and prepare the release issue for publication by the owner; live deployment is not part of this assignment.
 
 ## Conversation reconciliation: distinctive behaviour to preserve
 
@@ -32,3 +32,64 @@ The Triangle's holographic, transparent, per-object glow is a desired feature, n
 Keyboard intent includes Up deeper, Down back, Left/Right rotation within the level, repeatable wraparound and alternate Ctrl+Alt+W/A/S/D controls without losing arrow keys. Audit the known Thoughts/Feelings/Behaviours wraparound concern and distinguish it from the Intentional/Reactive/Habitual ring, previously reported to work. Verify against current code and actual browser input.
 
 A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
+
+
+## Binding transition acceptance contract
+
+When Job 4 is assigned, the following requirements are acceptance criteria, not requests for individual owner approval. Use current authoritative source and known-good rendered transitions to resolve exact geometry and timing; record the reference and measured values rather than inventing them.
+
+| Action or transition | Required behaviour |
+|---|---|
+| Up / Ctrl+Alt+W | Enter the selected deeper concept where a valid child exists, with continuous spatial movement from the current stage. |
+| Down / Ctrl+Alt+S | Return to the parent through the corresponding reverse spatial transition. |
+| Left / Ctrl+Alt+A | Rotate to the preceding concept at the same level. |
+| Right / Ctrl+Alt+D | Rotate to the next concept at the same level. |
+| Ring boundary | Continue in the same rotational direction through the boundary indefinitely, without a reset, discontinuity or dead end. |
+| Reverse navigation | Return to the correct state and geometry without accumulated drift or an unintended orientation change. |
+| Rapid or repeated input | Preserve valid state and coherent animation; no stuck controls, unintended skips, overlapping stale animations or corrupted geometry. |
+| Invalid edge | Preserve the intentional restriction and valid current state. |
+| Direct selection | Where implemented, reach the intended state with the existing spatial transition contract. |
+| Valence ↔ Energy | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Dominance ↔ Tension | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Neural / Felt entrance and exit | Bring these elements from underneath on entry and verify the corresponding coherent reverse movement. |
+| Moving midpoint rotation | Where required by the existing design, rotate about a moving midpoint to preserve line length throughout the animation, not merely at endpoints. |
+
+Maintain line continuity and correct orientation, camera staging, readable labels, Canvas rendering, transparency and per-object holographic glow. Do not substitute fade-in/fade-out, abrupt swaps, full-screen blur or opaque panels for the intended spatial motion. Verify line geometry at intermediate frames as well as endpoints. Preserve intentional differences between transitions rather than forcing a single generic animation.
+
+## Autonomous repair loop
+
+For each valid edge, record origin, destination, input, reference behaviour, expected geometry and timing, observed behaviour, pass/fail, repair and retest evidence. Include both directions and repeated cycles for every ring, especially Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual. Check actual keyboard input and renderer frames. Resolve ordinary implementation decisions using the existing design and reference transitions without requesting approval. Repeat the repair/test loop until the full applicable matrix passes. Mark completed steps in the job documentation and return one consolidated report; explicitly disclose unresolved or untested cases. Existing assignment and deployment permissions remain in force.
+
+
+## Mandatory element-level choreography specification (supersedes generic smoothness criteria)
+
+The animation is a persistent geometric transformation, combining gyroscope-like rotation, Transformer-like rearrangement and recursive zoom. A smooth animation that loses element identity fails. Before repairs, build a directed element correspondence matrix for EVERY valid transition, including terminal dives, Ought, Discrepancy, Full Triangle and all reverse paths. For each source line, vertex, marker, label and other semantic element, record its stable identity, source anchors, destination identity and anchors, path, pivot, length constraint, colour/label handoff, timing and reverse correspondence. Also account for every destination element: persistent, grown from a specified existing anchor, or entering via an explicitly documented spatial path. No unaccounted elements, arbitrary pairing by array index, teleportation, line fading, or renderer swaps that break continuity. Lines grow from existing lines or intentional origins; never fade in or out. Distinguish visual handoff from semantic equivalence.
+
+### Previously agreed choreography
+- Arousal dive: Valence travels to Energy; Dominance travels to Tension. Neural and Felt enter from underneath. These are visual handoffs only: destination chart labels, colours and values remain independent. Back reverses the same paths.
+- Pleasant, Unpleasant and Neutral each travel to their corresponding destination positions, retaining identity; never fade or replace them.
+- Where independently interpolated endpoints collapse a line, rotate around its moving midpoint. Preserve fixed-length bipolar axes where specified, including intermediate frames, and check endpoint anchors.
+- Full Triangle contains Thoughts triangle, Behaviours triangle and Feelings Valence/Arousal/Dominance coordinates. The three smaller structures remain; CBT connecting dots land on their exact centres. Keep semantic labels attached to corners or edges; relationship labels align to edges, without unnecessary leader lines.
+- Preserve shared geometric centres, intentional opposite-direction Feelings rotation where applicable, and the shared intersection of Feelings axes. Use psychological axis names rather than programming X/Y/Z labels in the UI.
+- Preserve distinct line identities and expressive line geometry; do not replace the line animation with a generic effect. Maintain semantic colours, readable labels, transparent OBS and per-object glow.
+- Apply the same continuity rules to every terminal dive, Ought, Discrepancy and Full Triangle transition, not only the Arousal example. Reverse paths must use the same correspondence and geometry.
+
+### Verification protocol
+Use a persistent geometric model or equivalent demonstrably continuous implementation, synchronized transition timing, stable anchors and coherent interruption handling. Inspect actual renderer frames at start, intermediate samples and end, plus reverse and rapid input. Verify every element's trajectory, anchor coincidence, line length where constrained, centre drift, label attachment/readability, clipping, colour semantics and absence of line fades or swaps. Record numeric tolerances justified by geometry and actual rendering; For undocumented edges, independently derive intentional mappings from the current geometry, semantic identities, established choreography and known-good transitions. Select and document a coherent mapping using these principles; ordinary design decisions are delegated to the implementer. Escalate only irreconcilable conflicts with explicit requirements, not the absence of a historical specification. Perform an independent analysis of the current renderer, runtime graph and geometry; use the Triangle visual editing/source documentation as context. No historical review document is required. Earlier implementation reports are not proof of current correctness. A passing destination state or subjective smoothness alone is insufficient. Completion requires the element-level matrix and evidence for all valid directed edges, with every mapping explicitly accounted for and verified against the established principles.
+
+
+## 4F: Performance optimization without visual compromise
+
+### Purpose and decision context
+
+The owner experiences occasional computationally heavy animations on an older Windows desktop (Intel i7-6700, Intel HD 530, 16 GB RAM). The purpose is to make the existing experience smoother by doing less unnecessary work, not to redesign it or qualify a particular machine. These specifications explain why efficiency matters; they are not test targets or acceptance requirements. OBS transparency and per-object glow explain the visual environment that existing behaviour must preserve.
+
+### Work to perform
+
+1. Inspect the actual animation/rendering implementation and identify avoidable work. Consider redundant geometry and trigonometry, repeated projections and matrix calculations, expensive shadows/glow/blur, overdraw, unchanged layers, redundant Canvas state changes, allocations and garbage collection, competing animation loops, layout reads and idle redraws. These are investigative leads, not a checklist of presumed defects.
+2. Determine which opportunities offer meaningful benefit with low risk. Consider mathematically equivalent algorithms, cached invariant geometry and transforms, reusable buffers, compatible draw batching, cached glow or static layers where equivalent, and synchronized requestAnimationFrame scheduling. Choose techniques based on the actual implementation; no particular optimization is mandatory.
+3. Preserve correct invalidation, transparency, z-order, blending, line identity, anchors, pivots, lengths, semantic labels, colours, timing and interruption/reversal behaviour. Do not trade away visual fidelity, resolution or choreography for efficiency.
+4. Verify the computational benefit using proportionate evidence appropriate to the change, such as operation counts, code analysis or lightweight measurements in the available environment. Compare affected rendered transitions, including intermediate frames and reversals, against the intended geometry. Revert regressions and rerun relevant regression checks.
+5. Integrate the improvements into the overall Job 4 repair and verification loop. Briefly summarize what was changed, why it is cheaper and how equivalence was verified in the consolidated completion report.
+
+Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
