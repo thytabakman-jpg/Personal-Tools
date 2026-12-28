@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Samuel Gladding</title>
-<desc id="desc">Samuel Gladding, 1945–2021. Group work: groups are a natural place for adolescents to learn. Career groups let them identify with peers and are cost effective. Picture: four teenagers in a group; one says “Me too!”. What they learn also helps in other parts of life. Portrait: neutral outline.</desc>
+<desc id="desc">Samuel Gladding, 1945–2021. Group work: groups are a natural place for adolescents to learn. Career groups let them identify with peers and are cost effective. Picture: four teenagers in a group; one says “Me too!”. What they learn also helps in other parts of life. In place of a portrait: Gladding’s textbook Group Work: A Counseling Specialty, first published in 1991. The cover shows a circle of chairs from above.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Samuel Gladding</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1945–2021</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M1 6 Q1 2 5 2 H60 V80 H5 Q1 80 1 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M60 80 V86 H5 Q1 86 1 83.5 Q1 80 5 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M5 83 H60" stroke="#83b7e8" stroke-width=".6"/><path d="M5.5 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="33" y="16">Group Work</text></g>
+<g id="cover-emblem"><text x="33" y="28" font-size="8" text-anchor="middle" fill="#cce5ff">A Counseling</text><text x="33" y="38" font-size="8" text-anchor="middle" fill="#cce5ff">Specialty</text><g id="circle-of-chairs" transform="translate(33 60)"><circle r="6" fill="#24435f" stroke="#83b7e8" stroke-width=".8"/><g fill="#b5cfe8" stroke="#e5f2ff" stroke-width=".5"><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(0)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(45)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(90)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(135)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(180)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(225)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(270)"/><rect x="-3.5" y="-14.5" width="7" height="5" rx="1.5" transform="rotate(315)"/></g></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1991</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Group work</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

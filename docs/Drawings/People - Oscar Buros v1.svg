@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Oscar Buros</title>
-<desc id="desc">Oscar K. Buros, 1905–1978. Founded the Mental Measurements Yearbook (MMY), which publishes expert reviews of tests. The Buros Center at the University of Nebraska continues it. Read reviews before choosing a test. Picture: the yearbook and a magnifying glass with a check mark. Portrait: neutral outline.</desc>
+<desc id="desc">Oscar K. Buros, 1905–1978. Founded the Mental Measurements Yearbook (MMY), which publishes expert reviews of tests. The Buros Center at the University of Nebraska continues it. Read reviews before choosing a test. Picture: the yearbook and a magnifying glass with a check mark. In place of a portrait: the first three Mental Measurements Yearbooks on a shelf: 1938, 1940 and the Third, 1949.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Oscar Buros</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1905–1978</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="yearbook-shelf"><g id="yearbook-1938"><rect x="2" y="10" width="17" height="69" rx="1.5" fill="#34587d" stroke="#9cc3e8"/><path d="M2 15 h17 M2 60 h17 M2 74 h17" stroke="#e5c67a" stroke-width="1"/><text transform="translate(13.5 57) rotate(-90)" font-size="8" font-weight="700" fill="#e5f2ff">Yearbook</text><text x="10.5" y="70" text-anchor="middle" font-size="8" font-weight="400" fill="#e5f2ff">’38</text></g>
+<g id="yearbook-1940"><rect x="21" y="5" width="17" height="74" rx="1.5" fill="#41658b" stroke="#9cc3e8"/><path d="M21 10 h17 M21 60 h17 M21 74 h17" stroke="#e5c67a" stroke-width="1"/><text transform="translate(32.5 57) rotate(-90)" font-size="8" font-weight="700" fill="#e5f2ff">Yearbook</text><text x="29.5" y="70" text-anchor="middle" font-size="8" font-weight="400" fill="#e5f2ff">’40</text></g>
+<g id="yearbook-1949"><rect x="40" y="2" width="18" height="77" rx="1.5" fill="#24435f" stroke="#9cc3e8"/><path d="M40 7 h18 M40 60 h18 M40 74 h18" stroke="#e5c67a" stroke-width="1"/><text transform="translate(52.0 57) rotate(-90)" font-size="8" font-weight="700" fill="#e5f2ff">Yearbook</text><text x="49.0" y="70" text-anchor="middle" font-size="8" font-weight="400" fill="#e5f2ff">’49</text></g>
+<path id="shelf" d="M0 79 H60 V83 H0Z" fill="#8fb1d2"/></g>
+<text id="object-caption" x="30" y="94" text-anchor="middle" font-size="8" fill="#a9cdee">1938 onward</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Test reviews</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

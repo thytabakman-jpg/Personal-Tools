@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Gerald Caplan</title>
-<desc id="desc">Gerald Caplan, 1917–2008. Mental health consultation: the consultant advises the consultee, who helps the client; a crossed line shows that the consultant does not see the client directly. Prevention levels: primary prevents a problem, secondary shortens or reduces it, tertiary limits the harm of long-term problems. Crisis intervention pioneer. Portrait: neutral outline.</desc>
+<desc id="desc">Gerald Caplan, 1917–2008. Mental health consultation: the consultant advises the consultee, who helps the client; a crossed line shows that the consultant does not see the client directly. Prevention levels: primary prevents a problem, secondary shortens or reduces it, tertiary limits the harm of long-term problems. Crisis intervention pioneer. In place of a portrait: his 1964 book, Principles of Preventive Psychiatry. An umbrella on the cover shows prevention.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Gerald Caplan</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1917–2008</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V76 H7 Q3 76 3 80Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 76 V82 H7 Q3 82 3 79.5 Q3 76 7 76Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 79 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V76" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" letter-spacing="-.1" fill="#e5f2ff"><text x="32.5" y="14">Principles of</text><text x="32.5" y="24">Preventive</text><text x="32.5" y="34">Psychiatry</text></g>
+<g id="cover-emblem" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path id="umbrella" d="M17 59 Q18 44 32.5 44 Q47 44 48 59 Q44 55.5 40.5 59 Q36.5 55.5 32.5 59 Q28.5 55.5 24.5 59 Q21 55.5 17 59Z" fill="#8fe0bd" fill-opacity=".25" stroke="#8fe0bd"/><path id="handle" d="M32.5 41.5 V44 M32.5 58 V68 Q32.5 71 35.5 71 Q38 71 38 68" stroke="#8fe0bd"/></g></g>
+<text id="object-caption" x="30" y="93" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1964</text>
+</g>
 <g id="portrait-note"><text x="47" y="151" font-size="8" fill="#83b7e8" text-anchor="middle">Mental health,</text><text x="47" y="160" font-size="8" fill="#83b7e8" text-anchor="middle">crisis pioneer</text></g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Consultation</text>

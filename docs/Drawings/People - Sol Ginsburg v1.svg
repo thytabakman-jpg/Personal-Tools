@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Sol Ginsburg</title>
-<desc id="desc">Sol Ginsburg, 1899–1960. Psychiatrist. Picture: the team of four behind the first developmental theory of occupational choice: Ginzberg, economist; Ginsburg, psychiatrist (highlighted); Axelrad, sociologist; Herma, psychologist. They left the matching model. Choice develops through fantasy, tentative and realistic periods. Neutral outline in place of a portrait.</desc>
+<desc id="desc">Sol Ginsburg, 1899–1960. Psychiatrist. Picture: the team of four behind the first developmental theory of occupational choice: Ginzberg, economist; Ginsburg, psychiatrist (highlighted); Axelrad, sociologist; Herma, psychologist. They left the matching model. Choice develops through fantasy, tentative and realistic periods. In place of a portrait: the team’s 1951 book, Occupational Choice, with a signpost on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Sol Ginsburg</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1899–1960</text></g>
-<g id="portrait" transform="translate(24.5 48) scale(0.75)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M1 5 Q1 1 5 1 H59 V55 H5 Q1 55 1 59Z" fill="#34587d" stroke="#9cc3e8" stroke-linejoin="round"/><path d="M59 55 V60 H5 Q1 60 1 57.8 Q1 55 5 55Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M5 57.5 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M3.4 1.6 V55" stroke="#24435f" stroke-width=".9"/><g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="31.4" y="12">Occupational</text><text x="31.4" y="22">Choice</text></g><g id="cover-emblem"><path id="signpost" d="M32.4 26 V52" stroke="#dcebfa" stroke-width="2" stroke-linecap="round"/><path d="M29 28 H46 L50 31.5 L46 35 H29Z" fill="#8fe0bd"/><path d="M36 38 H19 L15 41.5 L19 45 H36Z" fill="#9cc3e8"/></g></g>
+<text id="object-caption" x="30" y="70.5" text-anchor="middle" font-size="8" fill="#a9cdee">Co-author, 1951</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

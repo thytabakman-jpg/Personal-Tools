@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Samuel Slavson</title>
-<desc id="desc">Samuel Slavson, 1890–1981. Pioneer of group psychotherapy. The American Group Psychotherapy Association (AGPA) came from his work in 1943. Picture: children in an activity group build together around a table. Moreno’s work led to a different body, ASGPP, in 1942. Portrait: neutral outline.</desc>
+<desc id="desc">Samuel Slavson, 1890–1981. Pioneer of group psychotherapy. The American Group Psychotherapy Association (AGPA) came from his work in 1943. Picture: children in an activity group build together around a table. Moreno’s work led to a different body, ASGPP, in 1942. In place of a portrait: Slavson’s 1943 book, An Introduction to Group Therapy.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Samuel Slavson</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1890–1981</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="13" font-weight="500" textLength="47" lengthAdjust="spacingAndGlyphs">Introduction</text><text x="33.5" y="23">to Group</text><text x="33.5" y="33">Therapy</text></g>
+<g id="cover-emblem" fill="none" stroke="#b5cfe8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g id="circle-of-chairs"><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(0)"/><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(60)"/><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(120)"/><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(180)"/><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(240)"/><rect x="-4" y="-16.5" width="8" height="5.5" rx="1.5" transform="translate(33 60) rotate(300)"/><circle cx="33" cy="60" r="3"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1943</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Group therapy</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

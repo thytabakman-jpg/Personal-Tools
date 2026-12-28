@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">J. P. Guilford</title>
-<desc id="desc">J. P. Guilford, 1897–1987. With factor analysis he found 120 factors of intelligence, in his structure of intellect model. Divergent thinking makes many new ideas. Convergent thinking brings ideas together into one. Picture: on the left one point opens to three arrows, on the right three points meet at one. Portrait: neutral outline.</desc>
+<desc id="desc">J. P. Guilford, 1897–1987. With factor analysis he found 120 factors of intelligence, in his structure of intellect model. Divergent thinking makes many new ideas. Convergent thinking brings ideas together into one. Picture: on the left one point opens to three arrows, on the right three points meet at one. In place of a portrait: Guilford’s structure of intellect cube, with 4 contents, 6 products and 5 operations, which make 120 cells.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">J. P. Guilford</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1897–1987</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="structure-of-intellect-cube"><path id="contents-by-products" d="M2 26 h36 v54 h-36Z" fill="#34587d"/><path id="operations-by-contents" d="M2 26 l20 -17 h36 l-20 17Z" fill="#8fb1d2"/><path id="operations-by-products" d="M38 26 l20 -17 v54 l-20 17Z" fill="#24435f"/><path id="cube-cells" d="M2 80 V26 l20 -17 M11 80 V26 l20 -17 M20 80 V26 l20 -17 M29 80 V26 l20 -17 M38 80 V26 l20 -17 M2 26 h36 l20 -17 M2 35 h36 l20 -17 M2 44 h36 l20 -17 M2 53 h36 l20 -17 M2 62 h36 l20 -17 M2 71 h36 l20 -17 M2 80 h36 l20 -17 M6 22.6 h36 v54 M10 19.2 h36 v54 M14 15.8 h36 v54 M18 12.4 h36 v54 M22 9.0 h36 v54" fill="none" stroke="#dcebfa" stroke-width=".7" stroke-linejoin="round"/><path id="one-cell" d="M20 44 h9 v9 h-9Z" fill="#f0c36d" stroke="#fff" stroke-width=".7"/></g>
+<text id="object-caption" x="30" y="93" text-anchor="middle" font-size="8" fill="#a9cdee">Intellect cube</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">120 factors</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

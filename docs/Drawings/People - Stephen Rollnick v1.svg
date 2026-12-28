@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Stephen Rollnick</title>
-<desc id="desc">Stephen Rollnick, born 1952. Co-developed motivational interviewing with William Miller. Four processes in order: engage, focus, evoke, plan. The counsellor is a partner, not the expert. Used in healthcare. Neutral outline, not a likeness, with four rising steps for the four processes.</desc>
+<desc id="desc">Stephen Rollnick, born 1952. Co-developed motivational interviewing with William Miller. Four processes in order: engage, focus, evoke, plan. The counsellor is a partner, not the expert. Used in healthcare. In place of a portrait: the 1991 book Motivational Interviewing, by William Miller and Stephen Rollnick.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Stephen Rollnick</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1952–</text></g>
-<g id="portrait" transform="translate(17 48)"><path id="rollnick-outline" d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/>
-<g id="rollnick-four-process-steps"><path d="M12 90 V84 H21 V79 H30 V74 H39 V69 H48 V90Z" fill="#294764" stroke="#cce5ff" stroke-linejoin="round"/><circle cx="16.5" cy="80.5" r="2" fill="#78d8b8"/><circle cx="25.5" cy="75.5" r="2" fill="#78d8b8"/><circle cx="34.5" cy="70.5" r="2" fill="#78d8b8"/><circle cx="43.5" cy="65.5" r="2" fill="#78d8b8"/></g></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H59 V80 H7 Q3 80 3 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M5.5 2.5 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="400" fill="#e5f2ff"><text x="32.3" y="17">Motivational</text><text x="32.3" y="27">Interviewing</text></g>
+<g id="cover-emblem" stroke-linecap="round" stroke-linejoin="round"><path d="M16 38 H37 Q40 38 40 41 V50 Q40 53 37 53 H23 L17 58 V53 H16 Q13 53 13 50 V41 Q13 38 16 38Z" fill="#8fb1d2" stroke="#e5f2ff" stroke-width=".8"/><path d="M29 57 H50 Q53 57 53 60 V67 Q53 70 50 70 H49 V75 L43 70 H29 Q26 70 26 67 V60 Q26 57 29 57Z" fill="#285b4a" stroke="#78d8b8" stroke-width=".9"/><path d="M34 63.5 H45 M42 60.5 L45 63.5 L42 66.5" fill="none" stroke="#c3f4e2" stroke-width="1.4"/></g></g>
+<text id="object-caption" x="30" y="96" text-anchor="middle" font-size="8" fill="#a9cdee">Co-author, 1991</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="-1">Motivational </tspan><tspan x="0" y="10">interviewing</tspan></text>
 <path d="M0 15 H71" stroke="#83b7e8" stroke-opacity=".35"/>

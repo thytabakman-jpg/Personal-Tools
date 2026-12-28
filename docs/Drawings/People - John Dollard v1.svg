@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">John Dollard</title>
-<desc id="desc">John Dollard, 1900–1980. Frustration–aggression hypothesis, with Neal Miller: a blocked goal leads to frustration, and frustration leads to aggression. Picture: a person, a wall and a goal star. Dollard and Miller also joined Freud’s psychoanalytic ideas to learning theory. Portrait: neutral outline.</desc>
+<desc id="desc">John Dollard, 1900–1980. Frustration–aggression hypothesis, with Neal Miller: a blocked goal leads to frustration, and frustration leads to aggression. Picture: a person, a wall and a goal star. Dollard and Miller also joined Freud’s psychoanalytic ideas to learning theory. In place of a portrait: Dollard’s 1937 book, Caste and Class in a Southern Town, a study of one town in Mississippi.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Dollard</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1900–1980</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M1 6 Q1 2 5 2 H59 V80 H5 Q1 80 1 84Z" fill="#24435f" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H5 Q1 86 1 83.5 Q1 80 5 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M5 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M5.5 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="14">Caste and</text><text x="32.5" y="24">Class in a</text><text x="32.5" y="34">Southern</text><text x="32.5" y="44">Town</text></g>
+<g id="cover-emblem"><g id="town-street" stroke="#b5cfe8" stroke-width=".8" stroke-linejoin="round"><path d="M12 76 V63 H22 V76Z M22 76 V59 H33 V76Z" fill="#41658b"/><path d="M33 76 V66 L39 61 L45 66 V76Z" fill="#34587d"/><path d="M47.5 76 L49 62 M55 76 L53.5 62 M48.3 70 H54.2" fill="none"/><path d="M47 54 H55.5 V62 H47Z M46.5 54 L51.2 50.5 L56 54Z" fill="#8fb1d2"/><path d="M10 76 H56" fill="none"/></g><path d="M14.5 67 H16.5 M18 67 H20 M25 64 H27 M29 64 H31 M37.5 69 H40.5" stroke="#dcebfa" stroke-width="2"/><path d="M27.5 76 V71 M17 76 V72.5" stroke="#dcebfa" stroke-width="2.2"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1937</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)"><text font-size="10" fill="#cce5ff" font-weight="700">Frustration–</text><text y="11.5" font-size="10" fill="#cce5ff" font-weight="700">aggression</text>
 <path d="M0 17 H71" stroke="#83b7e8" stroke-opacity=".35"/><g id="blocked-goal"><circle cx="9" cy="27" r="3.6" fill="#cce5ff"/><path d="M9 31 V41 M9 41 L5 49 M9 41 L13 49" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M9 34 L17 34" stroke="#cce5ff" stroke-width="2" stroke-linecap="round"/>
 <path d="M22 24 H33 V49 H22Z" fill="#6f4c3c" stroke="#dba98f" stroke-width=".8"/><path d="M22 30.3 H33 M22 36.5 H33 M22 42.8 H33 M27.5 24 V30.3 M25 30.3 V36.5 M30 30.3 V36.5 M27.5 36.5 V42.8 M25 42.8 V49 M30 42.8 V49" stroke="#dba98f" stroke-width=".6"/>

@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Jane Loevinger</title>
-<desc id="desc">Jane Loevinger, 1918–2008. Seven rising steps, the highest labelled integrated, show ego development in seven stages with two transitions. The top is similar to Maslow’s self-actualised person. She used a sentence-completion test. Outline portrait.</desc>
+<desc id="desc">Jane Loevinger, 1918–2008. Seven rising steps, the highest labelled integrated, show ego development in seven stages with two transitions. The top is similar to Maslow’s self-actualised person. She used a sentence-completion test. In place of a portrait: a sheet of her Washington University Sentence Completion Test, with a pencil.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Jane Loevinger</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1918–2008</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="sentence-completion-sheet"><rect id="test-sheet" x="2" y="3" width="54" height="81" rx="2" fill="#dcebfa" stroke="#9cc3e8"/><g id="sentence-stem" font-size="8" font-weight="700" fill="#1b3049"><text x="6" y="16" textLength="46" lengthAdjust="spacingAndGlyphs">When people</text><text x="6" y="26">are helpless</text></g>
+<path id="written-answer" d="M7 35 Q9 30 11 34 T15 34 T19 34 T23 33 M27 34 Q29 30 31 34 T35 34 T39 33 M7 45 Q9 41 11 45 T15 45 T19 44" fill="none" stroke="#34587d" stroke-width="1.2" stroke-linecap="round"/><g id="answer-lines" stroke="#83b7e8" stroke-width=".8"><path d="M6 37.5 H52 M6 48.5 H52"/></g>
+<g id="more-sentence-stems"><path d="M6 58 H30 M6 72 H25" stroke="#41658b" stroke-width="2.2" stroke-linecap="round"/><path d="M34 59 H52 M6 65 H52 M29 73 H52 M6 79 H52" stroke="#83b7e8" stroke-width=".8"/></g>
+<g id="pencil" stroke-linejoin="round" transform="translate(23 46) rotate(42)"><path d="M0 0 L8 -3.6 V3.6Z" fill="#f3d3a5" stroke="#1b3049" stroke-width=".7"/><path d="M0 0 L2.8 -1.25 V1.25Z" fill="#1b3049"/><path d="M8 -3.6 H34 V3.6 H8Z" fill="#e0a458" stroke="#1b3049" stroke-width=".7"/><path d="M8 0 H34" stroke="#a87436" stroke-width=".7"/><path d="M34 -3.6 H37 V3.6 H34Z" fill="#8fb1d2" stroke="#1b3049" stroke-width=".7"/><path d="M37 -3.6 H39 Q41 -3.6 41 0 Q41 3.6 39 3.6 H37Z" fill="#d98f8f" stroke="#1b3049" stroke-width=".7"/></g></g>
+<text id="object-caption" x="30" y="96" text-anchor="middle" font-size="8" fill="#a9cdee">Her test sheet</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Ego stages</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

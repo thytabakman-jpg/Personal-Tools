@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">William O’Hanlon</title>
-<desc id="desc">William O’Hanlon, 1952–. Solution-oriented and possibility therapy. A person faces an open, bright door: the focus is the future. Uses strengths. Narrative therapy belongs to White and Epston. Portrait: neutral outline.</desc>
+<desc id="desc">William O’Hanlon, 1952–. Solution-oriented and possibility therapy. A person faces an open, bright door: the focus is the future. Uses strengths. Narrative therapy belongs to White and Epston. In place of a portrait: the 1989 book In Search of Solutions, by O’Hanlon and Michele Weiner-Davis.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">William O’Hanlon</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1952–</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M2 6 Q2 2 6 2 H59 V80 H6 Q2 80 2 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H6 Q2 86 2 83.5 Q2 80 6 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M6 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M7 2 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" fill="#e5f2ff"><text x="33.5" y="15">In Search</text><text x="33.5" y="25">of Solutions</text></g>
+<g id="cover-emblem" fill="none" stroke="#dcebfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g id="magnifying-glass"><circle cx="30" cy="48" r="13"/><path d="M39.500 57.500 L49 68" stroke-width="3.2"/><path d="M24 48 L28.500 52.500 L36.500 43.500" stroke="#8fe0bd" stroke-width="2"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee" textLength="56" lengthAdjust="spacingAndGlyphs">Co-author, 1989</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="9" fill="#cce5ff" font-weight="700">Solution-oriented</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

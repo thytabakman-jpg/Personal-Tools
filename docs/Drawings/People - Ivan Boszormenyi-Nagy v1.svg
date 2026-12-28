@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Ivan Boszormenyi-Nagy</title>
-<desc id="desc">Ivan Boszormenyi-Nagy, 1920–2007. Contextual, intergenerational family therapy. Relational ethics means fair give-and-take. An open family ledger lists who gave and who owes. Family legacy means expectations handed down the generations. Portrait: neutral outline.</desc>
+<desc id="desc">Ivan Boszormenyi-Nagy, 1920–2007. Contextual, intergenerational family therapy. Relational ethics means fair give-and-take. An open family ledger lists who gave and who owes. Family legacy means expectations handed down the generations. In place of a portrait: the 1973 book Invisible Loyalties, written with Geraldine Spark. Dotted ties join three generations on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="12" font-weight="bold" fill="#cce5ff">Ivan Boszormenyi-Nagy</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1920–2007</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">Invisible</text><text x="32.5" y="26">Loyalties</text></g>
+<g id="cover-emblem" fill="none" stroke="#8fe0bd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g id="invisible-ties" stroke-dasharray="1.6 2.6" stroke="#cce5ff"><path d="M22 41 L32.5 54 M43 41 L32.5 54 M32.5 54 L22 69 M32.5 54 L43 69 M22 41 V69 M43 41 V69"/></g><g id="three-generations" fill="#8fe0bd" stroke="#e5f2ff" stroke-width=".7"><circle cx="22" cy="40" r="4"/><circle cx="43" cy="40" r="4"/><circle cx="32.5" cy="54.5" r="4"/><circle cx="22" cy="70" r="4"/><circle cx="43" cy="70" r="4"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1973</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Contextual</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

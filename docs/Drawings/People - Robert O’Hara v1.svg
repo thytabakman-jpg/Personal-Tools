@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Robert O’Hara</title>
-<desc id="desc">Robert O’Hara. Decision-making theory with David Tiedeman. Steps in two phases: anticipate (explore, narrow down, choose), then implement (reality test, adjust). The theory draws on Erikson’s psychosocial stages. Portrait: neutral outline.</desc>
+<desc id="desc">Robert O’Hara. Decision-making theory with David Tiedeman. Steps in two phases: anticipate (explore, narrow down, choose), then implement (reality test, adjust). The theory draws on Erikson’s psychosocial stages. In place of a portrait: the 1963 book Career Development: Choice and Adjustment, by Tiedeman and O’Hara.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robert O’Hara</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H59 V80 H7 Q3 80 3 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M59 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H59" stroke="#83b7e8" stroke-width=".6"/><path d="M5.5 2.5 V80" stroke="#1b3049" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="400" fill="#e5f2ff"><text x="32.3" y="17">Career</text><text x="32.3" y="27">Development</text></g>
+<g id="cover-emblem" stroke-linecap="round" stroke-linejoin="round"><path d="M33 74 V58 M33 58 Q33 50 21 46 M33 58 Q33 50 45 46" fill="none" stroke="#dcebfa" stroke-width="4"/><path d="M24.5 43 L18.5 45 L22.5 50 M41.5 43 L47.5 45 L43.5 50" fill="none" stroke="#dcebfa" stroke-width="2"/><circle cx="33" cy="58" r="3.2" fill="#f0c36d" stroke="#24435f" stroke-width=".8"/></g></g>
+<text id="object-caption" x="30" y="96" text-anchor="middle" font-size="8" fill="#a9cdee">Co-author, 1963</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Decision theory</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

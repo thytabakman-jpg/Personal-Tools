@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Irving Lorge</title>
-<desc id="desc">Irving Lorge, 1905–1961. Group intelligence testing: the Lorge–Thorndike test, made with Robert L. Thorndike. Picture: a verbal test sheet with words and a nonverbal test sheet with shapes. Group tests are quick to give. Portrait: anonymous outline.</desc>
+<desc id="desc">Irving Lorge, 1905–1961. Group intelligence testing: the Lorge–Thorndike test, made with Robert L. Thorndike. Picture: a verbal test sheet with words and a nonverbal test sheet with shapes. Group tests are quick to give. In place of a portrait: the 1944 book The Teacher’s Word Book of 30,000 Words, by Edward L. Thorndike and Irving Lorge.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Irving Lorge</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1905–1961</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="12">The</text><text x="32.5" y="22">Teacher’s</text><text x="32.5" y="32">Word Book</text><text x="32.5" y="42">of 30,000</text><text x="32.5" y="52">Words</text></g>
+<g id="cover-emblem"><rect x="11.5" y="58" width="13" height="14" rx="2" fill="#24435f" stroke="#e5f2ff" stroke-width=".8"/><text x="18.0" y="68.4" text-anchor="middle" font-size="10" font-weight="700" fill="#e5f2ff">A</text><rect x="26" y="58" width="13" height="14" rx="2" fill="#285b4a" stroke="#e5f2ff" stroke-width=".8"/><text x="32.5" y="68.4" text-anchor="middle" font-size="10" font-weight="700" fill="#e5f2ff">B</text><rect x="40.5" y="58" width="13" height="14" rx="2" fill="#24435f" stroke="#e5f2ff" stroke-width=".8"/><text x="47.0" y="68.4" text-anchor="middle" font-size="10" font-weight="700" fill="#e5f2ff">C</text></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1944</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Group IQ tests</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

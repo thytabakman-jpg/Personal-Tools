@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Tatiana Tarasoff</title>
-<desc id="desc">Tatiana Tarasoff, died 1969. The victim in a landmark legal case, not a theorist. Picture: a counsellor heard a client threaten her life. The campus police were told, but no warning reached her. In 1976 the California Supreme Court let her parents sue. The case teaches the duty to warn and protect a person in serious danger. Portrait: anonymous outline.</desc>
+<desc id="desc">Tatiana Tarasoff, died 1969. The victim in a landmark legal case, not a theorist. Picture: a counsellor heard a client threaten her life. The campus police were told, but no warning reached her. In 1976 the California Supreme Court let her parents sue. The case teaches the duty to warn and protect a person in serious danger. In place of a portrait: the 1976 court decision, Tarasoff v. Regents, with a gavel.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Tatiana Tarasoff</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">Died 1969</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="court-decision"><path d="M7 2 H45 L54 11 V68 H7Z" fill="#dcebfa" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/><path d="M45 2 V11 H54Z" fill="#8fb1d2" stroke="#83b7e8" stroke-width=".8" stroke-linejoin="round"/>
+<g id="decision-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="30" y="21">Tarasoff v.</text><text x="30" y="31">Regents</text></g><path id="decision-lines" d="M13 38 H48 M13 44 H48 M13 50 H30" stroke="#6b90b6" stroke-width="1.1"/></g>
+<g id="gavel" stroke-linejoin="round"><path d="M8 75 H36 V81 H8Z" fill="#41658b" stroke="#b5cfe8" stroke-width=".9"/><g transform="rotate(20 22 63)"><path d="M29 61 H58 Q60 63 58 65 H29Z" fill="#a87436" stroke="#f3d3a5" stroke-width=".8"/><path d="M15 54 H29 V72 H15Z" fill="#a87436" stroke="#f3d3a5" stroke-width=".9"/><path d="M13.500 52 H30.500 V56 H13.500Z M13.500 70 H30.500 V74 H13.500Z" fill="#d9a566" stroke="#f3d3a5" stroke-width=".8"/></g></g>
+<text id="object-caption" x="30" y="91" text-anchor="middle" font-size="8" fill="#a9cdee">Ruling, 1976</text>
+</g>
 <g id="portrait-note"><text x="47" y="150" font-size="8" text-anchor="middle" fill="#cce5ff">legal case,</text><text x="47" y="159" font-size="8" text-anchor="middle" fill="#cce5ff">not a theorist</text></g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Duty to warn</tspan></text>

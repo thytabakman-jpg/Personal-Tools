@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">John Herma</title>
-<desc id="desc">John Herma. Psychologist. Worked with Ginzberg, Ginsburg and Axelrad on the early developmental theory of occupational choice. Picture: a level balance between wishes and reality, because in their first view career choice was a compromise. Neutral outline in place of a portrait.</desc>
+<desc id="desc">John Herma. Psychologist. Worked with Ginzberg, Ginsburg and Axelrad on the early developmental theory of occupational choice. Picture: a level balance between wishes and reality, because in their first view career choice was a compromise. In place of a portrait: the 1951 book Occupational Choice, by Ginzberg, Ginsburg, Axelrad and Herma, with a two-way signpost on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">John Herma</text>
 </g>
-<g id="portrait" transform="translate(21.5 48) scale(0.85)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 -3 Q3 -7 7 -7 H57 V64 H7 Q3 64 3 68Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 64 V70 H7 Q3 70 3 67.5 Q3 64 7 64Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 67 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 -7 V64" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="6" textLength="45" lengthAdjust="spacingAndGlyphs">Occupational</text><text x="32.5" y="16">Choice</text></g>
+<g id="cover-emblem"><path d="M32.5 62 V24" stroke="#b5cfe8" stroke-width="2.4" stroke-linecap="round"/><path d="M29 26 H45 L50 30.5 L45 35 H29Z" fill="#285b4a" stroke="#8fe0bd" stroke-width="1" stroke-linejoin="round"/><path d="M36 39 H20 L15 43.5 L20 48 H36Z" fill="#24435f" stroke="#e5f2ff" stroke-width="1" stroke-linejoin="round"/><path d="M23 62 H42" stroke="#b5cfe8" stroke-width="1.6" stroke-linecap="round"/></g></g>
+<text id="object-caption" x="30" y="79.5" text-anchor="middle" font-size="8" fill="#a9cdee">Co-author, 1951</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Developmental</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

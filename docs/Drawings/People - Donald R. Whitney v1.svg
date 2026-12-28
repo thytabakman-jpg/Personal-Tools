@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Donald R. Whitney</title>
-<desc id="desc">Donald R. Whitney, 1915–2007. Mann–Whitney U test, with Henry Mann: the scores of two unmatched groups are ranked in one list, shown as six bars in two colours with ranks 1 to 6. A nonparametric test. Portrait: neutral outline.</desc>
+<desc id="desc">Donald R. Whitney, 1915–2007. Mann–Whitney U test, with Henry Mann: the scores of two unmatched groups are ranked in one list, shown as six bars in two colours with ranks 1 to 6. A nonparametric test. In place of a portrait: the 1947 paper by Mann and Whitney, On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other. Two overlapping curves show the two groups.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Donald R. Whitney</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1915–2007</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="journal-paper"><path d="M5 5 H59 V86 H5Z" fill="#8fb1d2" stroke="#9cc3e8" stroke-width=".8"/><path d="M2 2 H46 L56 12 V83 H2Z" fill="#dcebfa" stroke="#83b7e8" stroke-width="1" stroke-linejoin="round"/><path d="M46 2 V12 H56Z" fill="#b5cfe8" stroke="#83b7e8" stroke-width=".8" stroke-linejoin="round"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="600" letter-spacing="-.1" fill="#1b3049"><text x="29" y="20">On a Test</text><text x="29" y="30">of Whether…</text></g>
+<g id="authors" text-anchor="middle" font-size="8" fill="#24435f"><text x="29" y="42">Mann and</text><text x="29" y="51">Whitney</text></g>
+<g id="two-distributions" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 77 C16 77 15 59 22 59 C29 59 28 77 37 77Z" fill="#41658b" fill-opacity=".35" stroke="#34587d"/><path d="M21 77 C30 77 29 59 36 59 C43 59 42 77 51 77Z" fill="#3f9f7c" fill-opacity=".35" stroke="#2f7d61"/><path d="M6 77 H52" stroke="#24435f"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Paper, 1947</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="9.3" fill="#cce5ff" font-weight="700">Mann–Whitney U</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

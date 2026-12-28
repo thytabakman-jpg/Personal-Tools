@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Lloyd Lofquist</title>
-<desc id="desc">Lloyd Lofquist. Theory of Work Adjustment (TWA) with René Dawis. Two arrows between a person and work show a fit in both directions: the person’s abilities fit the job and the job meets the person’s needs. This is person–environment correspondence (PEC). Portrait: neutral outline.</desc>
+<desc id="desc">Lloyd Lofquist. Theory of Work Adjustment (TWA) with René Dawis. Two arrows between a person and work show a fit in both directions: the person’s abilities fit the job and the job meets the person’s needs. This is person–environment correspondence (PEC). In place of a portrait: the Minnesota Importance Questionnaire, a form about work needs that he developed with colleagues. It asks a person to compare statements in pairs.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Lloyd Lofquist</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="questionnaire"><rect x="0" y="2" width="57" height="84" rx="2.5" fill="#dcebfa" stroke="#83b7e8"/><path d="M0 37 V4.5 Q0 2 2.5 2 H54.5 Q57 2 57 4.5 V37Z" fill="#34587d" stroke="#83b7e8"/>
+<g id="form-title" text-anchor="middle" font-size="8" font-weight="500" letter-spacing="-.1" fill="#e5f2ff"><text x="28.5" y="12">Minnesota</text><text x="28.5" y="22">Importance</text><text x="28.5" y="32">Questionnaire</text></g>
+<g id="paired-statements" stroke="#6488ad" stroke-width="1.5" stroke-linecap="round"><g><circle cx="9" cy="45" r="2.6" fill="#34587d" stroke="#34587d"/><path d="M15 45 H49"/><circle cx="9" cy="52.5" r="2.6" fill="none" stroke="#34587d"/><path d="M15 52.5 H43"/></g><path d="M6 60 H51" stroke="#b5cfe8" stroke-width=".8"/><g><circle cx="9" cy="67.5" r="2.6" fill="#34587d" stroke="#34587d"/><path d="M15 67.5 H49"/><circle cx="9" cy="75" r="2.6" fill="none" stroke="#34587d"/><path d="M15 75 H43"/></g></g>
+<g id="pencil" transform="translate(39 80) rotate(-45)" stroke="#24435f" stroke-width=".7" stroke-linejoin="round"><path d="M0 0 L5 -2.7 V2.700Z" fill="#f3d3a5"/><path d="M5 -2.7 H17 V2.7 H5Z" fill="#f0c36d"/><path d="M17 -2.7 H20 V2.7 H17Z" fill="#8fb1d2"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Work needs</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">TWA and PEC</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

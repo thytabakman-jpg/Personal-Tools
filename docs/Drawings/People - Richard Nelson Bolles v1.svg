@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Richard Nelson Bolles</title>
-<desc id="desc">Richard Nelson Bolles, 1927–2017. Job hunting. A person with a briefcase comes down under a parachute with coloured panels, for the manual What Color Is Your Parachute? Key ideas: build a network of people who can help, and pick the job you will enjoy. Portrait: neutral outline.</desc>
+<desc id="desc">Richard Nelson Bolles, 1927–2017. Job hunting. A person with a briefcase comes down under a parachute with coloured panels, for the manual What Color Is Your Parachute? Key ideas: build a network of people who can help, and pick the job you will enjoy. In place of a portrait: his job-hunting book, What Color Is Your Parachute?, first published in 1970, with a paint palette on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Richard Nelson Bolles</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">1927–2017</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path id="book-cover" d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#41658b" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path id="book-pages" d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">What Color</text><text x="32.5" y="26">Is Your</text><text x="32.5" y="36">Parachute?</text></g>
+<g id="cover-emblem" stroke-linejoin="round"><path id="paint-palette" d="M33 43 Q50 43 51 56 Q51 63 43 62.5 Q37 62 38 67 Q39 73 32 73 Q14 72 14 58 Q15 43 33 43Z" fill="#dcebfa" stroke="#1b3049" stroke-width="1"/><g id="paint-colours" stroke="#1b3049" stroke-width=".6"><circle cx="21" cy="55" r="3.4" fill="#6fa8dc"/><circle cx="29" cy="49" r="3.4" fill="#e8c27a"/><circle cx="39" cy="49.5" r="3.4" fill="#d98f8f"/><circle cx="45" cy="56" r="3.2" fill="#c6a5e8"/><circle cx="23" cy="64" r="3.4" fill="#78d8b8"/></g><circle cx="32" cy="66" r="2.2" fill="#41658b" stroke="#1b3049" stroke-width=".6"/></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1970</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Job hunting</text>
 <path d="M0 6 H71" stroke="#83b7e8" stroke-opacity=".35"/>
