@@ -45,12 +45,12 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 ## Current status
 The owner chose the **live link** on 2026-12-27. It is built. Details and the dated live check are in "Live link" in the extended context.
 
-**Job 2 is complete (2026-12-28).** Releases 1, 2 and 3 (ICC-System issues 44, 45 and 46) are live and checked. A changed library card shows in the Study Guide without a release. Do Job 2 work again only for a new kind of link, or if a live check fails.
+**Original Job 2 scope (2A–2J) is complete (2026-12-28).** Releases 1, 2 and 3 (ICC-System issues 44, 45 and 46) are live and checked. A changed library card shows in the Study Guide without a release. Do Job 2 work again only for a new kind of link, or if a live check fails.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
-- Last review: 2026-12-28. **All of 2A to 2J are done.**
+- Last review: 2026-12-28. **All of 2A to 2J are done; new 2K–2L are open.**
 - Study Guide source and release: resolve the current authoritative branch and inspect the live release for any new task. The dated release 3 check is recorded in the extended context; it does not establish the current live state.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
@@ -68,3 +68,14 @@ The sequence below describes how the completed Job 2 work was planned. Treat pil
 
 ## Definition of done
 Given an approved canonical change, the system identifies precisely affected destinations, validates their mapping and revisions, uses the correct documented route, verifies visible rendering and stored revision, reconciles deployable source, and prevents stale fallback resurrection. Repeating the same update is a no-op; conflicts halt safely; failure is recorded and recoverable. Completion must be evidenced by actual tests and readback, not a document or commit. See [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for test results, architecture requirements and existing tool references.
+
+## Newly assigned scope (2026-12-28)
+
+The owner moved technical variation selection (formerly Job 3D) and adaptive Learning Companion width (formerly Job 3B's layout requirement) into Job 2. This does not reopen the verified 2A–2J infrastructure work.
+
+| Subjob | Deliverable | Status |
+|---|---|---|
+| **2K Variation-aware composition selection** | Map original question and variation identity to the correct approved reusable composition/source slots, independent of shuffled answer letters; verify rendering, fallback and revision consistency | **OPEN — new scope** |
+| **2L Adaptive Learning Companion layout** | Allow wide compositions to use more horizontal room and ordinary tabs to return to a practical width, preserving question readability, responsive behaviour and tab switching | **OPEN — new scope** |
+
+**Boundary:** Job 3 owns educational content, composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
