@@ -2,6 +2,8 @@
 
 These instructions apply to the Drawing Library in this directory. Follow the user's current request and inspect the actual files before making changes.
 
+**Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; never consume GitHub-hosted runner minutes without explicit task-specific permission. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
+
 ## Find only what the task needs
 
 - Start with filenames and targeted searches. Open the relevant SVG and only the small number of examples needed to establish the applicable template.
