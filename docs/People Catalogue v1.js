@@ -2855,5 +2855,365 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "questions": [],
       "sourceUrl": "Drawings/People%20-%20Elisabeth%20K%C3%BCbler-Ross%20v1.svg"
     }
+  ],
+  [
+    387,
+    {
+      "file": "People - René Dawis v1.svg",
+      "source": "People",
+      "title": "René Dawis",
+      "words": "René Dawis René Dawis 1928–2026 Theory of Work Adjustment Co-author, 1984 Theory of Work Adjustment person work PEC: person– environment correspondence With Lofquist, equal partner The person fits the job, and the job meets their needs Rene",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Ren%C3%A9%20Dawis%20v1.svg"
+    }
+  ],
+  [
+    388,
+    {
+      "file": "People - Tom Andersen v1.svg",
+      "source": "People",
+      "title": "Tom Andersen",
+      "words": "Tom Andersen Tom Andersen 1936–2007 The Reflecting Team Book, 1991 Reflecting team family team 1 Team listens 2 Family listens Also: “Anderson” One-way mirror: the family hears the team, then responds Anderson",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Tom%20Andersen%20v1.svg"
+    }
+  ],
+  [
+    389,
+    {
+      "file": "People - William of Ockham v1.svg",
+      "source": "People",
+      "title": "William of Ockham",
+      "words": "William of Ockham William of Ockham c. 1287–1347 Cut the extras Occam’s Razor = parsimony simple complex Same data: choose the simpler Science: a guide, not a proof Interpret the results in the simplest way that fits Occam Occam's Razor parsimony",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20William%20of%20Ockham%20v1.svg"
+    }
+  ],
+  [
+    390,
+    {
+      "file": "People - Wolfgang Köhler v1.svg",
+      "source": "People",
+      "title": "Wolfgang Köhler",
+      "words": "Wolfgang Köhler Wolfgang Köhler 1887–1967 Insight learning too short joined: “aha!” Sultan the chimp, Tenerife Co-founder of Gestalt school Insight: the client suddenly sees what was not known Kohler",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Wolfgang%20K%C3%B6hler%20v1.svg"
+    }
+  ],
+  [
+    391,
+    {
+      "file": "People - Max Wertheimer v1.svg",
+      "source": "People",
+      "title": "Max Wertheimer",
+      "words": "Max Wertheimer Max Wertheimer 1880–1943 Phi phenomenon 1st 2nd seen Exam: the whole is greater than the sum of its parts Science: different from the sum Founded Gestalt psychology; Perls borrowed the name",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Max%20Wertheimer%20v1.svg"
+    }
+  ],
+  [
+    392,
+    {
+      "file": "People - Bluma Zeigarnik v1.svg",
+      "source": "People",
+      "title": "Bluma Zeigarnik",
+      "words": "Bluma Zeigarnik Bluma Zeigarnik 1900–1988 Zeigarnik effect ? finished unfinished Exam: unfinished is recalled better Science: not a reliable effect An open task leaves tension, like “unfinished business”",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Bluma%20Zeigarnik%20v1.svg"
+    }
+  ],
+  [
+    393,
+    {
+      "file": "People - Solomon Asch v1.svg",
+      "source": "People",
+      "title": "Solomon Asch",
+      "words": "Solomon Asch Solomon Asch 1907–1996 1 2 3 Which is equal? Conformity 1 1 1 1 all wrong agrees Exam: about 1/3 of the time Science: about 1 in 4 never did A group can sway an answer; three others can be enough",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Solomon%20Asch%20v1.svg"
+    }
+  ],
+  [
+    394,
+    {
+      "file": "People - Stanley Schachter v1.svg",
+      "source": "People",
+      "title": "Stanley Schachter",
+      "words": "Stanley Schachter Stanley Schachter 1922–1997 The Psychology of Affiliation Book, 1959 Affiliation High fear Low fear Exam: firstborns, only children most Science: mixed Emotion: arousal + label (+ Singer) Misery loves company that shares the same fear",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Stanley%20Schachter%20v1.svg"
+    }
+  ],
+  [
+    395,
+    {
+      "file": "People - Sandra Bem v1.svg",
+      "source": "People",
+      "title": "Sandra Bem",
+      "words": "Sandra Bem Sandra Bem 1944–2014 The Lenses of Gender Book, 1993 Androgyny Feminine Masculine Both: androgynous Sex roles: learned Bem Sex-Role Inventory, 1974 Without rigid sex roles, people can be more productive",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Sandra%20Bem%20v1.svg"
+    }
+  ],
+  [
+    396,
+    {
+      "file": "People - Margaret Mahler v1.svg",
+      "source": "People",
+      "title": "Margaret Mahler",
+      "words": "Margaret Mahler Margaret Mahler 1897–1985 Psychological Birth of the Human Infant With Pine and Bergman, 1975 Separation– individuation Symbiosis: as one Child: a self apart Exam: poor symbiosis can lead to psychosis Now: many causes Symbiosis: total dependence on the mother figure",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Margaret%20Mahler%20v1.svg"
+    }
+  ],
+  [
+    397,
+    {
+      "file": "People - René Spitz v1.svg",
+      "source": "People",
+      "title": "René Spitz",
+      "words": "René Spitz René Spitz 1887–1974 Grief Film, 1947 Maternal deprivation Anaclitic depression: loss at 6–8 months Hospitalism: harm from cold care Harlow: monkeys. Spitz: infants in institutions Rene",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Ren%C3%A9%20Spitz%20v1.svg"
+    }
+  ],
+  [
+    398,
+    {
+      "file": "People - Harry Stack Sullivan v1.svg",
+      "source": "People",
+      "title": "Harry Stack Sullivan",
+      "words": "Harry Stack Sullivan Harry Stack Sullivan 1892–1949 Interpersonal Theory of Psychiatry Book, 1953 Interpersonal theory Infancy Childhood Juvenile era Preadolescence Early adolescence Late adolescence Social forces over biology Neo-Freudian: relationships shape the personality",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Harry%20Stack%20Sullivan%20v1.svg"
+    }
+  ],
+  [
+    399,
+    {
+      "file": "People - Erich Fromm v1.svg",
+      "source": "People",
+      "title": "Erich Fromm",
+      "words": "Erich Fromm Erich Fromm 1900–1980 Neo-Freudian Culture Family Social character: shared traits Escape from Freedom, 1941 Stressed social factors, not only Freud’s drives",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Erich%20Fromm%20v1.svg"
+    }
+  ],
+  [
+    400,
+    {
+      "file": "People - George Kelly v1.svg",
+      "source": "People",
+      "title": "George Kelly",
+      "words": "George Kelly George Kelly 1905–1967 kind calm fair fun Repertory grid Personal constructs Fixed-role therapy Read it 3× a day; act, think, talk it Not rehearsal of one behaviour We see the world through our own personal constructs",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20George%20Kelly%20v1.svg"
+    }
+  ],
+  [
+    401,
+    {
+      "file": "People - William Masters v1.svg",
+      "source": "People",
+      "title": "William Masters",
+      "words": "William Masters William Masters 1915–2001 Sensate focus with V. Johnson touch 1 caress 2 sex 3 Only when relaxed: go to the next step Behavioural sex therapy in graded, no-pressure steps",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20William%20Masters%20v1.svg"
+    }
+  ],
+  [
+    402,
+    {
+      "file": "People - Virginia Johnson v1.svg",
+      "source": "People",
+      "title": "Virginia Johnson",
+      "words": "Virginia Johnson Virginia Johnson 1925–2013 Sensate focus with W. Masters anxiety calm relaxed touch → Like Wolpe: calm counters anxiety Counterconditioning used in behavioural sex therapy",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Virginia%20Johnson%20v1.svg"
+    }
+  ],
+  [
+    403,
+    {
+      "file": "People - Peggy Papp v1.svg",
+      "source": "People",
+      "title": "Peggy Papp",
+      "words": "Peggy Papp Peggy Papp 1923–2021 The Process of Change Book, 1983 Strategic family therapy Greek chorus team message therapist family Therapist can say no Team behind a one-way mirror comments on family change",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Peggy%20Papp%20v1.svg"
+    }
+  ],
+  [
+    404,
+    {
+      "file": "People - Claude Steiner v1.svg",
+      "source": "People",
+      "title": "Claude Steiner",
+      "words": "Claude Steiner Claude Steiner 1935–2017 Scripts People Live Book, 1974 Transactional analysis (TA) 3 unhealthy scripts No love No mind No joy Built on Berne’s TA Life script: a life plot decided early in childhood",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Claude%20Steiner%20v1.svg"
+    }
+  ],
+  [
+    405,
+    {
+      "file": "People - Violet Oaklander v1.svg",
+      "source": "People",
+      "title": "Violet Oaklander",
+      "words": "Violet Oaklander Violet Oaklander 1927–2021 Windows to Our Children Book, 1978 Gestalt play therapy Child draws “I am the tree” Axline: child-centred, nondirective Added Gestalt ideas to play: own the feelings, here and now",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Violet%20Oaklander%20v1.svg"
+    }
+  ],
+  [
+    406,
+    {
+      "file": "People - Jerome Frank v1.svg",
+      "source": "People",
+      "title": "Jerome Frank",
+      "words": "Jerome Frank Jerome Frank 1909–2005 Persuasion and Healing Book, 1961 Common factors Therapies share: trust setting rationale ritual 1960s therapy boom: from social upheaval Demoralised people regain hope and a sense of mastery",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Jerome%20Frank%20v1.svg"
+    }
+  ],
+  [
+    407,
+    {
+      "file": "People - Martin Seligman v1.svg",
+      "source": "People",
+      "title": "Martin Seligman",
+      "words": "Martin Seligman Martin Seligman b. 1942 Learned helplessness exit No control before: now does not try Now: passive is the default; control must be learned Positive psychology: strengths (Maslow coined the term)",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Martin%20Seligman%20v1.svg"
+    }
+  ],
+  [
+    408,
+    {
+      "file": "People - Stanley Strong v1.svg",
+      "source": "People",
+      "title": "Stanley Strong",
+      "words": "Stanley Strong Stanley Strong Counseling: An interpersonal influence process Article, 1968 Social influence Client sees: “EAT” E xpert seems skilled A ttractive “I like them” T rustworthy keeps secrets Counsellor’s social power is how the client sees them",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Stanley%20Strong%20v1.svg"
+    }
+  ],
+  [
+    409,
+    {
+      "file": "People - Derald Wing Sue v1.svg",
+      "source": "People",
+      "title": "Derald Wing Sue",
+      "words": "Derald Wing Sue Derald Wing Sue Multicultural competence Eyes down may show respect Micro- aggressions: daily slights Know your bias; never stereotype Sue & Sue: some Asian clients may like brief, directive help",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Derald%20Wing%20Sue%20v1.svg"
+    }
+  ],
+  [
+    410,
+    {
+      "file": "People - Clemmont Vontress v1.svg",
+      "source": "People",
+      "title": "Clemmont Vontress",
+      "words": "Clemmont Vontress Clemmont Vontress Cross- Cultural Counseling Co-author, 1999 Cross-cultural counselling Universal Ecological National Regional Racio-ethnic Climate shapes habits Existential view: we share human needs across cultures",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Clemmont%20Vontress%20v1.svg"
+    }
+  ],
+  [
+    411,
+    {
+      "file": "People - Victor Vroom v1.svg",
+      "source": "People",
+      "title": "Victor Vroom",
+      "words": "Victor Vroom Victor Vroom 1932–2023 Work and Motivation Book, 1964 Expectancy theory Expectancy: Can I do it? Instrumentality: Will I really get the reward? Valence: Do I want it? Motivation = E × I × V: if one is zero, so is the drive",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Victor%20Vroom%20v1.svg"
+    }
+  ],
+  [
+    412,
+    {
+      "file": "People - Elton Mayo v1.svg",
+      "source": "People",
+      "title": "Elton Mayo",
+      "words": "Elton Mayo Elton Mayo 1880–1949 Hawthorne effect Bright or dim light: output said to rise Exam: attention improves results Science: disputed With Roethlisberger: being watched can change behaviour",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Elton%20Mayo%20v1.svg"
+    }
+  ],
+  [
+    413,
+    {
+      "file": "People - Paul Hersey v1.svg",
+      "source": "People",
+      "title": "Paul Hersey",
+      "words": "Paul Hersey Paul Hersey 1931–2012 Management of Organizational Behavior Co-author, 1969 Situational leadership 3 2 4 1 High relat. Low relat. Low High Task: 1 low maturity 4 very high maturity With Blanchard: match the style to the member’s maturity",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Paul%20Hersey%20v1.svg"
+    }
+  ],
+  [
+    414,
+    {
+      "file": "People - Ken Blanchard v1.svg",
+      "source": "People",
+      "title": "Ken Blanchard",
+      "words": "Ken Blanchard Ken Blanchard b. 1939 Situational leadership Task: one-way Maintenance: two-way Leader Member Maturity varies by task With Hersey: more maturity, less direction from the leader",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Ken%20Blanchard%20v1.svg"
+    }
+  ],
+  [
+    415,
+    {
+      "file": "People - Lee Cronbach v1.svg",
+      "source": "People",
+      "title": "Lee Cronbach",
+      "words": "Lee Cronbach Lee Cronbach 1916–2001 Essentials of Psychological Testing Book, 1949 Coefficient alpha High α: items go together Low α: items do not agree KR-20: alpha for right/wrong items Internal consistency without splitting the test in halves alpha reliability",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20Lee%20Cronbach%20v1.svg"
+    }
+  ],
+  [
+    416,
+    {
+      "file": "People - William Stern v1.svg",
+      "source": "People",
+      "title": "William Stern",
+      "words": "William Stern William Stern 1871–1938 Ratio IQ Mental (MA) Actual (CA) ×100 12 10 → 120 Stern: MA ÷ CA Terman: × 100 Exam: MA/CA × 100 Now: deviation IQ compares you with your own age group",
+      "svg": null,
+      "questions": null,
+      "sourceUrl": "Drawings/People%20-%20William%20Stern%20v1.svg"
+    }
   ]
 ];
