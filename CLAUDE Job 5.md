@@ -3,11 +3,75 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
+## Start here
+
+**Learning and technical outcome:** A learner or editor can locate each real Triangle object, distinguish an interactive scene from a static illustration, explore the correct concepts and relationships using faithful source-linked controls, and inspect actual transitions without mistaking experimental edits for accepted production behaviour.
+
+| Phase | Task | Result |
+| --- | --- | --- |
+| 5A–5B | Inventory and classify | Actual objects, types, source revisions, state/dependency contracts |
+| 5C–5D | Catalogue and previews | Discoverable, correctly labelled entries and source-faithful previews |
+| 5E–5F | Shared runtime and compatibility | Single adapter/renderer contract, verified behaviour and library regressions |
+| 5G | Performance | Practical before/after improvement with equivalent rendering |
+| 5H | Completion | Reconciled evidence, documentation and release handoff |
+| 5I | Transition inspector | Real source-linked playback, seek, frame step and Original/Modified comparison |
+
+**Authoritative tracker:** Nine checkboxes, **5A–5I**, below. [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md) is the evidence register, not a second task list. Existing features and four previously reported Triangle tabs are **unverified until inspected**, not automatically absent or accepted. Keep checked tasks and their source revisions; never infer implementation from a design document or a published thumbnail.
+
+**Workflow:** For each task, perform **Do**, produce **Deliver**, verify **Complete when**, record actual source SHA, browser/runtime tests, semantic fidelity and limitations in the evidence register, then check the box and commit. Work on independent tasks while resolving missing cross-repository or owner decisions. A static screenshot is never counted as an interactive preview.
+
+**Key links:** [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md) · [Extended Context](CLAUDE%20Job%205%20Extended%20Context.md) · [Library App](docs/Library%20App%20v1.js) · [Library Catalogue](docs/Library%20Catalogue%20v1.js) · [Library instructions](docs/AGENTS.md) · [Triangle source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md) · [Job 4 choreography](CLAUDE%20Job%204.md) · [Shared release](CLAUDE%20Release.md).
+
+## Active checklist
+
+- [ ] **5A. Inventory real objects and current tabs**
+  - **Do:** Inspect the current Library's four reported Triangle-related tabs and the authoritative ICC-System source. Distinguish actual objects from states, variants, screenshots and duplicates. Record stable IDs, owners, dependency graph, source revisions, controls and existing preview status.
+  - **Deliver:** Source-linked object/tab inventory in [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md).
+  - **Complete when:** Every currently discoverable Triangle object and applicable production source is accounted for; uncertain identities are explicitly marked rather than invented.
+- [ ] **5B. Classify renderers and preview capabilities**
+  - **Do:** Classify SVG, Canvas, JavaScript, 3D and composites, including their data, security, state, input and revision dependencies. Decide interactive versus labelled static fallback from actual constraints.
+  - **Deliver:** Per-object renderer and capability matrix with public/private boundary decisions.
+  - **Complete when:** Every inventoried object has a justified preview mode, supported controls and documented limits; no private source or credentials are exposed.
+- [ ] **5C. Organise catalogue and tabs**
+  - **Do:** Preserve useful existing entries and other Library families. Add or repair stable catalogue IDs, meaningful grouping, source links and search/discovery without multiplying variants as separate canonical objects.
+  - **Deliver:** Canonical Library catalogue/tab changes and revision-bound discoverability evidence.
+  - **Complete when:** Every intended object is findable in the correct tab; no stale duplicate wins and Feedback, People and All Answers remain intact.
+- [ ] **5D. Implement faithful previews**
+  - **Do:** Use the authoritative renderer or a verified thin adapter for interactive objects; accurately label any static fallback. Preserve semantics, colours, line/label identity, transparency, per-object glow and supported navigation. Keep preview keyboard focus isolated.
+  - **Deliver:** Working source-linked Library previews with observed desktop/mobile behaviour.
+  - **Complete when:** Each interactive-labelled preview performs its advertised controls and transitions, and each static-labelled fallback is accurate with explicit limits.
+- [ ] **5E. Implement and verify shared renderer/adapter**
+  - **Do:** Establish one versioned interface for stable IDs, source revision, state, animation clock, dependencies, initialization, disposal and source-to-preview synchronization. Reuse production code where safe; do not fork a drifting Triangle engine into the public Library. Resolve private/public constraints explicitly.
+  - **Deliver:** Implemented adapter/renderer contract, compatibility tests and source-to-preview revision evidence.
+  - **Complete when:** Library preview and authoritative source agree for tested transitions, updates propagate by a documented trigger, and no second independent runtime or secret exposure is introduced.
+- [ ] **5F. Browser and regression verification**
+  - **Do:** Test real browser interaction, key isolation, state reset, resizing, multiple previews, repeated open/close, mobile/desktop, stale source revisions and failure recovery. Compare meaningful intermediate frames against Job 4's element-level contract, not just arrival state. Regression-test existing Library tabs.
+  - **Deliver:** Expected/observed browser and source-parity matrix, tests, defects and rechecks.
+  - **Complete when:** All advertised interactions and relevant regressions pass with actual renderer evidence; unsupported cases are labelled and unresolved defects remain open.
+- [ ] **5G. Resource and performance parity**
+  - **Do:** Inspect rendering and lifecycle cost; avoid hidden active renderers, duplicate animation loops, leaked listeners/contexts and unnecessary redraws. Apply justified optimizations and compare before/after visual and interaction behaviour with proportionate measurements or operation counts.
+  - **Deliver:** Revision-bound performance comparison and frame/interaction parity evidence.
+  - **Complete when:** A meaningful reduction in verified avoidable work is demonstrated without semantic, visual or interaction regression. Owner hardware and OBS are optional observations, not required benchmarks.
+- [ ] **5H. Reconcile documentation and handoff**
+  - **Do:** Reconcile 5A–5G and 5I against actual implementation; preserve durable technical links and existing owner decisions. Verify canonical/mirror/catalogue integrity, update evidence and provide exact source revisions, rollback and release instructions.
+  - **Deliver:** Verified object counts (interactive/static/limited), source SHAs, regression results, remaining blockers and release handoff in [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md).
+  - **Complete when:** Every other Job 5 task has a verified disposition, source integration is confirmed and the release process can act without rediscovering the implementation.
+- [ ] **5I. Triangle transition inspector and comparison**
+  - **Do:** Inventory actual production transitions and implement source-linked transition selection, logical-clock speeds **0.1×/0.25×/0.5×/1×/2×**, pause/resume, restart, deterministic seek/scrub, frame stepping, start/end inspection, per-object geometry and source-revision inspection, and synchronized Original/Modified views. Keep experimental edits isolated from accepted production; separate design defects from rendering cost.
+  - **Deliver:** Working Library inspector with baseline SHA, experimental revision, playback/seek tests, comparison frames, lifecycle tests and observed transition coverage.
+  - **Complete when:** Actual transitions including Feelings regular/full and reverse demonstrate deterministic controls, source parity, isolated experiments and no resource leaks or regressions. Unsupported transitions are counted and disclosed, not silently passed.
+
+## Completion and handoff
+
+**Close a task** only after its named deliverable and acceptance tests have exact revision-bound evidence; preserve checked boxes. **Close Job 5** only after **9/9** checkboxes and corresponding evidence statuses are DONE, the source-linked object inventory and advertised preview/inspector tests pass, existing Library regressions are clear, and the source integration and shared-release handoff are documented. If unfinished, record verified count/9, remaining IDs, blockers, affected objects and source revisions. A missing owner approval never turns an experimental preview into production.
+
+**Ownership:** Job 4 owns production Triangle choreography and defects. Job 5 owns Library discovery, shared adapter, preview, inspector and resource use. Job 3 consumes integration contracts for native Study Guide work. Dinosaur anatomy is Job 6's separate work. The **shared release process** owns publication and live readback, even if Job 6 coordinates a handoff. No GitHub-hosted Actions runner minutes without explicit task-specific permission.
+
 ## Execution, documentation and handoff
 
 **Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
-Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 6 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain verified 5A–5I checkboxes and their evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 6 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md)
 
@@ -75,10 +139,10 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 
 ## Support for transferred Triangle tasks (2026-12-28)
 
-**Job 5I supplies optional inspection tools, not primary ownership of the 27 transferred tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
+**Job 5I supplies optional inspection tools, not primary ownership of the transferred Job 4 transition tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
 
 
-## the shared release process deployment separation (2026-12-28)
+## Shared release deployment separation (2026-12-28)
 
 Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector workflow. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [the shared release process](CLAUDE%20Release.md). Job 5 does not own website publication or post-publication verification; the shared release process may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
 
