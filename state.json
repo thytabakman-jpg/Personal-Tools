@@ -31,6 +31,7 @@
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
         ".github/workflows/portable-source-export.yml": "5993e3bb6796ddbf23ce847317b87b7b9155aedc",
+        ".github/workflows/publish-drawing-library.yml": "b8140424ab5072b26711f1268d81edb61580f978",
         ".github/workflows/regression-library.yml": "4978289b508790977610c9fe41820c26dd3acea3",
         ".github/workflows/verify-artwork-mirror.yml": "3d57546a7038fde44f419eb7e981ea31fd246350",
         ".github/workflows/verify-library-docs.yml": "2115d002041a228f85c0b3b3e6d849a37c31b458",
@@ -1310,6 +1311,14 @@
         "kind": "document",
         "source_commit": "4430bfaf9e6be5c13bcf4ab2e82a40ef39489dfb"
       },
+      "ba51b912fe3d14610d6cec847450c57eac20c440": {
+        "after": "b8140424ab5072b26711f1268d81edb61580f978",
+        "before": null,
+        "disposition": "ADDED",
+        "key": ".github/workflows/publish-drawing-library.yml",
+        "kind": "source_files",
+        "source_commit": "9412f4ed418c6758c6fd67141045e73d34797f7e"
+      },
       "ba7a53a420eaecb541b7003026eea0de4b32eb75": {
         "after": "f86e5182aa8890f7911ebaf3fe1a4292afa9dca1",
         "before": "c922350590188ad3f243f476b6eec32cc2a4e650",
@@ -1697,15 +1706,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "5729d3a2bc86a2adcf36efc2c94a169121bd0bad",
+    "source_commit": "9412f4ed418c6758c6fd67141045e73d34797f7e",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "db63643a9fd6ff34cf56479afa4605bcb4f690a8ed80fc87aa6032875a522619",
-      "run_id": "52389409612",
-      "source_commit": "9a7b1d044b107cba70eee9b3792beba829f69af0",
+      "fingerprint": "e83592abcd61173dbb112064ebc232389c9586108459fcc9068a37432f1e2019",
+      "run_id": "52402164441",
+      "source_commit": "9412f4ed418c6758c6fd67141045e73d34797f7e",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1724,9 +1733,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "6d3335d8ba2e9eee53a1d8da1a3ebfc89faea2c7c48a3f4996d4925e7f18bb58",
-      "run_id": "52389956212",
-      "source_commit": "5729d3a2bc86a2adcf36efc2c94a169121bd0bad",
+      "fingerprint": "499714da7670356d58611cf6c329e79ef356635ca6f6e21686bcea61c2a8fd4d",
+      "run_id": "52402164441",
+      "source_commit": "9412f4ed418c6758c6fd67141045e73d34797f7e",
       "status": "PASS"
     }
   },
