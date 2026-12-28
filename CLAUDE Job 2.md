@@ -38,17 +38,17 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | 2E Transfer | [ ] | PARTIAL: the owner reported on 2026-12-28 that release 1 (issue 44) is live; release 2 (issue 45) is in progress | Live check results; both releases merged into `study-guide-source-recovery` |
 | 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Open question 816 on the live site, answer A: the subtitle must be "Is sadness the only concern?" (the copy stored in release 1 has the old subtitle) |
 | 2G Fast publishing | [ ] | PARTIAL: same evidence as 2F | Same live check, without a Study Guide release |
-| 2H Legacy retirement | [ ] | PARTIAL: all linked stored copies are current on the second branch; old answer drawings remain in the source. List made on 2026-12-28: 1,008 drawings, and no tab uses them | Owner approval for the deletion |
+| 2H Legacy retirement | [ ] | PARTIAL: all linked stored copies are current on the second branch; old answer drawings remain in the source. The owner left the decision to the agent on 2026-12-28. Removed on `claude/remove-old-drawings` (`4d28f9c`) | Release 3 (ICC-System issue 46), then a live check |
 | 2I Integrated verification | [ ] | PARTIAL: `test_library_link.mjs` and 480 answer checks pass locally | Live check after each release |
 | 2J Documentation reconciliation | [ ] | PARTIAL | Link/branch/source inventory verified and dated after implementation |
 
 ## Next executable task
 The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
 
-1. Release 1 (`claude/library-feedback-120`, `4ff6590`, ICC-System issue 44): live, as reported by the owner on 2026-12-28. The merge was not in `study-guide-source-recovery` on GitHub at that time (`deaba6e`).
-2. Release 2 (`claude/library-variations-80`, `34fa0eb`, issue 45): the 80 approved variation questions. This branch contains release 1 and merges without a conflict.
+1. Release 1 (`claude/library-feedback-120`, `4ff6590`, ICC-System issue 44): live, as reported by the owner on 2026-12-28. 
+2. Release 2 (`claude/library-variations-80`, `34fa0eb`, issue 45): the 80 approved variation questions. Both are merged into `study-guide-source-recovery` (`f897ea6`). The owner reported that the publication is in progress.
 3. Get the live check results of issues 44 and 45, and the question 816 check (2F).
-4. **Owner decision:** approve the deletion of the 1,008 unused old drawings. Then make a third small release.
+4. After issue 45 is live: release 3 (`claude/remove-old-drawings`, `4d28f9c`, issue 46). It removes the 1,008 unused old drawings.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
