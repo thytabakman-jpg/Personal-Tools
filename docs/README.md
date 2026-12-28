@@ -40,7 +40,7 @@ GitHub offers two Pages source modes: **Deploy from a branch** (choose branch an
 
 **Troubleshooting decision:** Old titles plus blank previews means the loaded catalogue still references SVGs that are missing at the served paths; establish *why* by inspecting served resources. Old `index.html` points to a deployment/source problem; current HTML with old catalogue suggests script caching or stale deployment of that asset; current catalogue with missing SVGs suggests broken paths or partial publishing; current files with stale visual results suggest browser state or caching. Do not delete more artwork, fabricate a deployment, or keep changing cache keys until the failing layer is identified.
 
-**Current Q1 intended inventory:** `combined-people-q1-question.svg` (Combined Front Runner) and `combined-people-q1-pick.svg` (Pick: Timeline to Scale), exactly two. The V1, V2, V3 and V6 candidate files were removed. A source commit alone is not evidence that the public site reflects that inventory.
+**Current Q1 intended inventory:** only `combined-people-q1-question.svg` (Combined Front Runner). The V1, V2, V3, V6 and Pick: Timeline to Scale candidates were removed. A source commit alone is not evidence that the public site reflects that inventory.
 
 ### Combined People verification
 
