@@ -22,22 +22,34 @@ This is the **evidence and output register**, not a second checklist. [Job 2](..
 
 ## Scope and owner decisions
 
-| Question ID | Family | Original/variation identity | Candidate canonical path/ID | Current revision | Status (missing/candidate/reviewed/approved/released) | Owner decision/evidence | Next action |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1046 | Combined People | | | | REVIEW REQUIRED | | |
-| 169 | Combined People | | | | REVIEW REQUIRED | | |
-| 361 | Combined People | | | | REVIEW REQUIRED | | |
-| 679 | Combined People | | | | REVIEW REQUIRED | | |
-| 1051 | Combined People | | | | REVIEW REQUIRED | | |
-| 1095 | Combined People | | | | REVIEW REQUIRED | | |
-| 1046 | All Answers | | | | REVIEW REQUIRED | | |
-| 169 | All Answers | | | | REVIEW REQUIRED | | |
-| 361 | All Answers | | | | REVIEW REQUIRED | | |
-| 679 | All Answers | | | | REVIEW REQUIRED | | |
-| 1051 | All Answers | | | | REVIEW REQUIRED | | |
-| 1095 | All Answers | | | | REVIEW REQUIRED | | |
+| Question ID | Family | Original/variation identity | Educational relevance | Candidate canonical path/ID | Current revision | Status (missing/candidate/reviewed/approved/released/exempt) | Owner decision/evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1046 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 169 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 361 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 679 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 1051 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 1095 | Combined People | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 1046 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 169 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 361 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 679 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 1051 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
+| 1095 | All Answers | | REVIEW REQUIRED | | | REVIEW REQUIRED | | |
 
 These rows are **identity prompts, not evidence that a composition exists**. Track all discovered candidates, preferred versions, owner changes, conflicts and render results in a linked revision-pinned report. Count original questions and variations separately, not by answer letter. The first six are the **design milestone**; expansion to the priority 120 and wider 1,100-question bank is conditional on approved design standards and an explicitly assigned expansion scope. Record expansion as a separately bounded batch; do not claim 1,100 finished because a first-six design is complete.
+
+## Educational design and review evidence
+
+For every applicable first-six composition, link a revision-pinned record with the following **five required teaching fields**: (1) learner question/objective, (2) central relationship or distinction, (3) specific visual encoding (placement, labels, connectors, scale) and its intended meaning, (4) likely misconception and corrective feature, and (5) supporting source and factual confidence. A list of reused cards alone is not teaching evidence. If a People composition lacks a meaningful educational role for a question, record the inspected original question and source, the reason, and an explicit owner disposition; do not create a decorative People gallery.
+
+**Review sequence:** Source accuracy → objective-to-visual alignment → alternative-layout comparison → independent rendering at representative widths → owner decision → repairs → post-repair factual/render check. Record what changed between before/after versions and what the change improved. Keep author judgement, native Pedagogy output, actual browser evidence and owner approval in separate fields; none substitutes for another.
+
+**Native Pedagogy run record (required for 2D.2):** source SHA and document/composition IDs; `review_task` arguments (`basis`, `kind`, `full`, supplied evidence and dimension reviews); result `status`, `coverage`, `missing_evidence`, relevant `results`; actionable findings; changed SHA; re-run results. Do not label a prose-only editorial review as native Pedagogy. A result of `OPEN` or missing evidence cannot be silently counted as a verified pass. The native tool does not certify learner performance or owner approval.
+
+**Owner decision log:** Record the actual message or review reference, date/context, question/family/variation, selected version, rejected version and reasons, requested corrections, and whether approval is explicit. Do not replace absent owner feedback with a guessed preference.
+
+**Expansion batch template:** Batch ID/scope | original question IDs and variation IDs | baseline source SHA | source-card coverage | compositions expected/applicable/exempt | reviewed and approved counts | QA and rendering evidence | target revisions | unresolved blockers | handoff SHA. Keep the first-six milestone separate from later batches.
 
 ## Task evidence
 
