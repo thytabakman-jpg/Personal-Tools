@@ -1,5 +1,23 @@
 name: Verify canonical library sources
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/Drawings/**'
+      - 'docs/Feedback/**'
+      - 'docs/Artwork/**'
+      - 'docs/App/**'
+      - 'docs/Catalogues/**'
+      - 'docs/Mappings/**'
+      - 'docs/Scripts/**'
+      - 'docs/Templates/**'
+      - 'docs/Workshops/**'
+      - 'docs/Library App v1.js'
+      - 'docs/Library Styles v1.css'
+      - 'docs/*Catalogue v1.js'
+      - 'docs/*v1.py'
+      - 'docs/Question Card Map v1.json'
+      - '.github/workflows/verify-library-sources.yml'
   pull_request:
     paths:
       - 'docs/Drawings/**'
