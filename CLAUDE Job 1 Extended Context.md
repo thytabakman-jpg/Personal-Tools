@@ -4,7 +4,10 @@
 
 ## Authoritative operating scope
 
-The active [Job 1 plan](CLAUDE%20Job%201.md) owns **1A Individual Educational Cards**: [People](#1a1-people-card-review), [Feedback](#1a2-feedback-card-review), [Theory & Concepts](#1a3-theory--concepts-card-review), [Evaluation](#1a4-educational-system-evaluation) and [GitHub Alignment](#1a5-cross-repository-github-alignment). **Educational compositions are owned by [Job 2](CLAUDE%20Job%202.md).** The preserved composition procedures below are technical reference material for [Job 2](CLAUDE%20Job%202.md), not an additional Job 1 queue. Historical batch sizes, question lists and examples provide context rather than current completion evidence.
+**Current execution order:** [1A.1 Theory & Concepts](#1a3-theory--concepts-card-review) → [1A.2 People](#1a1-people-card-review) → [1A.3 Feedback](#1a2-feedback-card-review) → [1A.4 cross-family Pedagogy](#1a4-educational-system-evaluation) → [1A.5 GitHub alignment](#1a5-cross-repository-github-alignment). The original procedure headings below retain legacy numbering as historical anchors; [Job 1 main](CLAUDE%20Job%201.md) owns current numbering, DONE status and sequence. [Master card standards](docs/Card%20Standards%20v1.md) define all three card families and their verification contract.
+
+
+The active [Job 1 plan](CLAUDE%20Job%201.md) owns **1A Individual Educational Cards**: [Theory & Concepts](#1a3-theory--concepts-card-review), [People](#1a1-people-card-review), [Feedback](#1a2-feedback-card-review), [Evaluation](#1a4-educational-system-evaluation) and [GitHub Alignment](#1a5-cross-repository-github-alignment). **Educational compositions are owned by [Job 2](CLAUDE%20Job%202.md).** The preserved composition procedures below are technical reference material for [Job 2](CLAUDE%20Job%202.md), not an additional Job 1 queue. Historical batch sizes, question lists and examples provide context rather than current completion evidence.
 
 ### 1A: Individual card procedures and source references
 
