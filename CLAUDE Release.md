@@ -30,6 +30,10 @@ Use GitHub Actions for assigned work with the verified self-hosted runner on the
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
+## Job 4 release handoff contract
+
+[Job 4](CLAUDE%20Job%204.md) owns Triangle runtime implementation, exhaustive directed-edge and semantic-element acceptance, real renderer tests and proportionate performance/visual parity. [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md) supplies integrated ICC-System source SHA, tested coverage, outstanding failures, regression commands, frames, rollback and release issue if useful. **An implementation pass is not live publication.** The shared release process owns deployment and live readback. No GitHub-hosted runner minutes without explicit task-specific permission.
+
 ## Job 3 release handoff contract
 
 [Job 3](CLAUDE%20Job%203.md) owns native Study Guide selection, adaptive width and accepted-card update propagation; [Job 3 Evidence](docs/Job%203%20Evidence%20v1.md) records source/target SHAs, original/variation identity, approved composition, render evidence, fallback, conflicts and rollback. Qualify a tested integration subset separately from publication. Verify the actual target revision and live readback before declaring a deployment successful. Do not consume GitHub-hosted Actions minutes without explicit task-specific permission.
