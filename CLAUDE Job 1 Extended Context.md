@@ -22,7 +22,7 @@ Use the family-specific QA procedures, label checks, pedagogy tools, evidence le
 
 **Composition Evaluation ([Job 2](CLAUDE%20Job%202.md)):** Use Pedagogy learning-object, instructional-alignment, representation, SVG/layout, learning-collection and bridge reviews as relevant. Supplement with source fact-checks, original question/variation review, actual browser render inspection and explicit judgement about whether the arrangement teaches better than isolated cards. Record systemic issues, prioritised fixes, post-repair review and owner approval separately from technical checks.
 
-**Composition GitHub Alignment ([Job 2](CLAUDE%20Job%202.md)):** Compare composition manifests, source-slot references, labels, question/answer/person/concept mappings, variations and intended destinations between `thytabakman-jpg/Personal-Tools` and `thytabakman-jpg/ICC-System`. Resolve current authoritative branches and revisions before comparison. Use Job 3's technical reference/sync mechanisms, including Job 3A for variation selection and Job 3B for adaptive width. the [shared release process](CLAUDE%20Release.md) owns live publication. Do not transfer private question text into the public Library repository.
+**Composition GitHub Alignment ([Job 2](CLAUDE%20Job%202.md)):** Compare composition manifests, source-slot references, labels, question/answer/person/concept mappings, variations and intended destinations between `thytabakman-jpg/Personal-Tools` and `thytabakman-jpg/ICC-System`. Resolve current authoritative branches and revisions before comparison. Use Job 3's technical reference/sync mechanisms, including Job 3A for variation selection and Job 3B for adaptive width. The [shared release process](CLAUDE%20Release.md) owns live publication. Do not transfer private question text into the public Library repository.
 
 ### Composition reference examples and decisions (not approved templates)
 
@@ -34,6 +34,20 @@ Record: subjob; audit scope and canonical inventory; source/destination SHA; que
 
 ---
 
+
+## Current task-to-procedure routing
+
+The following headings preserve their **historical numbers for inbound links only**. They are reference sections, not an alternate work queue. Claude must use the current [Job 1 checklist](CLAUDE%20Job%201.md#assignment-and-checklist) and [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) for tasks and deliverables.
+
+| Current task | Detailed procedure below | Output register |
+|---|---|---|
+| **1A Theory & Concepts** | [Legacy 1A.3 Theory & Concepts review](#1a3-theory--concepts-card-review), [visual standards](#theory--concepts-visual-standards) | 1A.1–1A.7 |
+| **1B People** | [Legacy 1A.1 People review](#1a1-people-card-review) | 1B.1–1B.5 |
+| **1C Feedback** | [Legacy 1A.2 Feedback review](#1a2-feedback-card-review), [Feedback design decisions](#feedback-card-design-decisions) | 1C.1–1C.5 |
+| **1D Cross-family Pedagogy** | [Legacy 1A.4 educational system evaluation](#1a4-educational-system-evaluation) | 1D |
+| **1E Source/Study Guide alignment** | [Legacy 1A.5 cross-repository alignment](#1a5-cross-repository-github-alignment) | 1E |
+
+Do not interpret the legacy `1A.1 People` heading as the current `1A.1 Corpus coverage` task. Do not interpret the legacy `1A.4 Educational system evaluation` as the current `1A.4 Finish artwork` task. **Job 2 owns composition design and Job 3 owns native Study Guide integration.** The shared release process owns publication.
 
 ## Individual card review
 
@@ -75,7 +89,7 @@ Evaluate individual-card effectiveness and system-level consistency across famil
 - Canonical Library: `thytabakman-jpg/Personal-Tools`, including [Drawings](docs/Drawings/), [Feedback](docs/Feedback/), People/Feedback catalogues, concept assets and [Question Card Map](docs/Question%20Card%20Map%20v1.json). Inspect actual tree and references rather than relying on these examples as an exhaustive list.
 - Study Guide: `thytabakman-jpg/ICC-System`; resolve its authoritative branch and consult `Projects/Study Guide/AGENTS.md`, current source mappings and deployment guidance before changing anything. Historical branch names and SHAs are not assumed current.
 - Compare exact canonical identity, content and approved template, labels, metadata, answer/concept/person associations, active source references and expected destinations. Identify old snapshots, duplicate active assets, broken links and stale mappings without deleting useful archives.
-- Use Job 3's established identity, link, sync and reconciliation mechanisms; route integration defects to Job 3. the shared release process owns deployment and publication. A successful GitHub edit does not prove the Study Guide website is updated.
+- Use Job 3's established identity, link, sync and reconciliation mechanisms; route integration defects to Job 3. The shared release process owns deployment and publication. A successful GitHub edit does not prove the Study Guide website is updated.
 - Record source revision, destination revision, live revision where inspectable, affected asset IDs, exact differences, resolution and verification. Avoid moving private question text into public repositories.
 
 
