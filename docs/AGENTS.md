@@ -4,6 +4,12 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 **Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; never consume GitHub-hosted runner minutes without explicit task-specific permission. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
 
+## Job 1 card-production route
+
+For a Job 1 assignment, begin with the [19-item execution checklist](../CLAUDE%20Job%201.md#assignment-and-checklist), [completion rules](../CLAUDE%20Job%201.md#completion-and-handoff), [evidence register](Job%201%20Evidence%20v1.md), [Card Standards](Card%20Standards%20v1.md) and [make-cards skill](../.claude/skills/make-cards/SKILL.md). **1A = Theory & Concepts, 1B = People, 1C = Feedback, 1D = cross-family Pedagogy, 1E = source/Study Guide alignment.** Older headings in the extended context use legacy numbers; consult its current task-to-procedure routing table rather than treating those headings as new assignments.
+
+Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical catalogues directly under `docs/`, and `docs/Question Card Map v1.json` where applicable. The `docs/Artwork/`, `docs/Catalogues/` and `docs/Mappings/` folders are synchronized mirrors. Record actual source paths, test evidence and commit SHA in Job 1 Evidence. The native `docs/Check Library v1.py` checks catalogue source paths, SVG syntax and composed slot references; it **does not** establish factual correctness, original-answer identity, actual browser legibility or live deployment. Use the corresponding independent checks before marking those items complete.
+
 ## Find only what the task needs
 
 - Start with filenames and targeted searches. Open the relevant SVG and only the small number of examples needed to establish the applicable template.
