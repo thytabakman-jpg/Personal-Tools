@@ -1,46 +1,22 @@
 # Job 1: Individual study cards
 
-## Assignment and required deliverables
+## Assignment: complete the existing cards in sequence
 
-**Assignment:** Finish the individual educational card system in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) by inspecting the actual canonical inventory, repairing deficient cards, producing required missing educational artwork and keeping source registrations accurate. The result is **working, reviewable cards in the Library**, backed by source files and verification evidence.
+Use the **existing catalogues and SVG files as the checklist**, rather than rebuilding an inventory. Check the 1,100-question source for omissions. Complete the five tasks in order: **Theory & Concepts, People, Feedback, cross-family Pedagogy, GitHub alignment**.
 
-| Task | What Claude does | Concrete deliverable |
-|---|---|---|
-| **1A.1 People** | Inventory [People catalogue](docs/People%20Catalogue%20v1.js) and [People SVGs](docs/Drawings/); repair missing, duplicated, inaccurate, unreadable or unfinished individual profiles and their labels. | Corrected/new canonical People SVGs, catalogue and mapping updates, rendered examples, a verified coverage ledger. |
-| **1A.2 Feedback** | Inventory [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js) and [Feedback SVGs](docs/Feedback/); match original answers, complete required artwork and explanations, repair templates, pairs and always-wrong variants. | Authored canonical Feedback SVGs, correct answer associations, catalogue updates, rendered checks and a coverage ledger distinguishing placeholders from completed cards. |
-| **1A.3 Theory & Concepts** | Inventory [concept drawings](docs/Drawings/); fact-check, improve explanatory diagrams, create missing required concept visuals and standardise approved variants. | Corrected/new editable concept SVGs, source registrations, rendered checks and a concept coverage ledger. |
-| **1A.4 Evaluation** | Run relevant [Pedagogy checks](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), inspect actual browser rendering and independently review factual quality; fix demonstrated systemic problems and repeat checks. | Reproducible findings, implemented repairs and post-repair evidence, with unverified learning outcomes labelled accurately. |
-| **1A.5 GitHub Alignment** | Reconcile canonical IDs, names, [question mappings](docs/Question%20Card%20Map%20v1.json) and source references with the [Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide); hand technical destination changes to [Job 3](CLAUDE%20Job%203.md). | Corrected Library sources and mappings, exact cross-repository discrepancy list, revision-pinned integration handoff. |
+**Completion rule:** Mark a task **DONE** only when its deliverables exist, applicable native [Pedagogy](Tools/pedagogy.py) checks have been run, actionable findings repaired and rechecked, and the source revisions and rendered evidence recorded. Otherwise use NOT STARTED, IN PROGRESS, BLOCKED or REVIEW REQUIRED. Do not pre-mark any task as DONE.
 
-**Where work goes:** Commit canonical SVG and catalogue repairs to [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), under [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) and the relevant root-level [catalogues](docs/). Synchronise [organised mirrors](docs/Artwork/) using [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py); confirm the [Library site](https://thytabakman-jpg.github.io/Personal-Tools/) displays the intended cards after the authorised [release process](CLAUDE%20Release.md). Preserve the [Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) integration boundary.
+| Task | Exact work | Measurable deliverable | Status |
+|---|---|---|---|
+| **1A.1 Theory & Concepts** | Go through **all 1,100 original [Purple Book questions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**; identify each distinct theory, concept, comparison and application; check the existing [Drawings](docs/Drawings/) for a matching educational card; research and repair missing, incomplete or inaccurate concepts. Run Pedagogy on each relevant card, implement recommendations and recheck. | **1,100/1,100 questions** mapped to required concepts, every concept linked to a verified SVG or explicit exception, actual corrected/new editable artwork, source links and checks. | NOT STARTED |
+| **1A.2 People** | Walk each existing [People catalogue](docs/People%20Catalogue%20v1.js) record and its SVG; cross-check original questions for missing people. Repair duplicates, missing profiles, historical facts, labels, portraits, layout and readability. Run Pedagogy on each relevant card, implement recommendations and recheck. | Every applicable People record and required person accounted for; corrected/new SVGs and catalogue entries; revision-pinned rendering and Pedagogy results. | NOT STARTED |
+| **1A.3 Feedback** | Walk each existing [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js) record and [Feedback SVG](docs/Feedback/); check answer identity, explanation, missing artwork, paired concepts, always-wrong variants and labels. Repair or create actual teaching artwork. Run Pedagogy on each relevant card, implement recommendations and recheck. | Every applicable Feedback record reviewed; placeholders distinguished from finished cards; corrected/new SVGs, catalogue and answer links, revision-pinned checks. | NOT STARTED |
+| **1A.4 Cross-family Pedagogy** | **After the three families**, evaluate them together with [Pedagogy](Tools/pedagogy.py): consistent colour meaning, visual grammar, terminology, hierarchy, accessibility and opportunities for shared improvements. Implement beneficial changes and recheck all affected families. | Cross-family issue/decision ledger, implemented improvements, before/after evidence, justified exceptions. | NOT STARTED |
+| **1A.5 GitHub Alignment** | **After 1A.4**, reconcile final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) assets, catalogues and [question mappings](docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide). Fix owned mismatches and hand native destination changes to [Job 3](CLAUDE%20Job%203.md). | Verified asset IDs, paths, labels and source/destination revisions; repaired discrepancies and precise remaining handoff. | NOT STARTED |
 
-**Finish line:** For each bounded family/scope, the actual cards exist and are discoverable, their content and labels are correct, the catalogue and mappings resolve, SVGs render at intended sizes, Pedagogy and factual findings are addressed, and source/release evidence is recorded. A report alone, a blank placeholder, a source commit without required live verification, or an unapproved visual does not count as a completed published card. Record outstanding approval or publication separately from verified source completion.
+**SMART tracking:** For each task record total applicable items, reviewed, repaired, verified, DONE and blocked counts, plus links to exact source commits and checks. These are targets, not claims of current progress. Work in the stated order; independent preparatory work may continue during a documented blocker.
 
-## Purpose and learning outcome
-
-Improve the accuracy, completeness, readability and teaching value of **individual** [People cards](docs/People%20Catalogue%20v1.js), [Feedback cards](docs/Feedback%20Catalogue%20v1.js) and [Theory & Concepts artwork](docs/Drawings/) in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). A successful card helps a learner identify, distinguish or apply its concept, has accurate labels and source mappings, follows the appropriate visual standard, and renders correctly. [Job 2](CLAUDE%20Job%202.md) arranges approved cards into compositions; [Job 3](CLAUDE%20Job%203.md) integrates accepted material into the [Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide).
-
-## Start here: direct task routes
-
-| Task | Source and instructions | Evidence |
-|---|---|---|
-| People | [People catalogue](docs/People%20Catalogue%20v1.js), [canonical Drawings](docs/Drawings/), [People review procedure](CLAUDE%20Job%201%20Extended%20Context.md#1a1-people-card-review) | Verified identity, claims, portrait, labels, mapping and rendering |
-| Feedback | [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js), [canonical Feedback SVGs](docs/Feedback/), [Feedback review procedure](CLAUDE%20Job%201%20Extended%20Context.md#1a2-feedback-card-review), [stop-sign template](docs/Feedback%20Templates/Stop%20Sign%20Template%20v1.svg) | Verified answer identity, explanation, variant, labels and rendering |
-| Theory & Concepts | [canonical Drawings](docs/Drawings/), [concept review procedure](CLAUDE%20Job%201%20Extended%20Context.md#1a3-theory--concepts-card-review), [card colour contract](Study%20Guide%20Card%20Colour%20System%20v1.1.md) | Verified concept, distinctions, artwork, labels and rendering |
-| Pedagogy evaluation | [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), [native implementation](Tools/pedagogy.py), [campaign review](Maintenance/pedagogy_campaign.py), [evaluation procedure](CLAUDE%20Job%201%20Extended%20Context.md#1a4-educational-system-evaluation) | Revision-bound findings, independent judgement and recheck |
-| Cross-repository alignment | [Question Card Map](docs/Question%20Card%20Map%20v1.json), [catalogues](docs/Catalogues/), [Study Guide source](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide), [alignment procedure](CLAUDE%20Job%201%20Extended%20Context.md#1a5-cross-repository-github-alignment) | Exact source/destination IDs, revisions, differences and resolutions |
-
-For any assigned question, follow the [question-to-card handoff](CLAUDE%20Job%201%20Extended%20Context.md#operational-handoff-from-question-to-approved-canonical-card). For the established visual exceptions and paired-answer logic, use [Feedback design decisions](CLAUDE%20Job%201%20Extended%20Context.md#feedback-card-design-decisions). For source editing and publication rules, use [Drawing Library AGENTS](docs/AGENTS.md), [Drawing Library README](docs/README.md) and [shared release process](CLAUDE%20Release.md).
-
-## Review sequence
-
-1. **Identify:** Establish the canonical [SVG](docs/Drawings/) or [Feedback SVG](docs/Feedback/), catalogue ID, original question and relevant [mapping](docs/Question%20Card%20Map%20v1.json).
-2. **Define:** State the intended learner action: identify, explain, distinguish or apply. Select the relevant [Pedagogy review](Documentation/Tool%20Specifications/Pedagogy%20Specification.md).
-3. **Inspect:** Verify facts, exact labels, source identity, approved template, SVG editability and actual rendered appearance.
-4. **Repair:** Make bounded source changes, preserve accepted artwork, and synchronise documented mirrors using [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py) when relevant.
-5. **Verify:** Run the applicable [library check](docs/Check%20Library%20v1.py), synchronisation checks and Pedagogy review; record source revision, observed evidence, remaining uncertainty and reviewer status.
-6. **Handoff:** Record completed and unresolved scope in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md), route compositions to [Job 2](CLAUDE%20Job%202.md), integration to [Job 3](CLAUDE%20Job%203.md) and publication to [shared release](CLAUDE%20Release.md).
-
+**Where finished work goes:** Canonical [Drawings](docs/Drawings/), [Feedback SVGs](docs/Feedback/), [catalogues](docs/Catalogues/) and [question mappings](docs/Question%20Card%20Map%20v1.json) in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools). Follow [master card standards](docs/Card%20Standards%20v1.md), [authoring rules](docs/AGENTS.md), and [card-making skill](.claude/skills/make-cards/SKILL.md). Sync [organised mirrors](docs/Artwork/) using [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py); run [Check Library](docs/Check%20Library%20v1.py), verify browser rendering and route publication through [shared release](CLAUDE%20Release.md).
 ## Execution, documentation and handoff
 
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed work. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
@@ -51,19 +27,9 @@ The current job assignment and numbering in this document take precedence over h
 
 [Detailed card procedures and sources](CLAUDE%20Job%201%20Extended%20Context.md) · [Composition job](CLAUDE%20Job%202.md) · [Shared release process](CLAUDE%20Release.md)
 
-## 1A. Individual Educational Cards
+## Detailed procedures
 
-**Evaluation objective:** Each family has a declared inventory, a learning objective for reviewed cards, verified content and labels, appropriate design, rendered evidence and revision-pinned repairs. The [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) distinguishes structural review from independently demonstrated learning.
-
-Each family audit independently includes inventory and coverage, factual and educational quality, standardized template and variants, **all labels and metadata**, visual/rendered checks, Pedagogy assessment, verified repairs and revision-pinned evidence.
-
-| Subjob | Work | Completion evidence |
-|---|---|---|
-| **1A.1 People** | All canonical People cards: identities, portrait fidelity, history, defining contributions, concepts, names/dates/titles/labels, mappings, template compliance and teaching value. | Scoped inventory; identity/coverage and factual checks; actual rendering; defects repaired or explicitly dispositioned. |
-| **1A.2 Feedback** | All canonical Feedback cards: question/answer identity, explanations, instructional artwork, labels, approved template/variants, coverage and pedagogy. | Answer and variation mappings, educational and rendered review, verified fixes and exceptions. |
-| **1A.3 Theory & Concepts** | All canonical concept cards: accuracy, distinctions, conceptual coverage, diagrams, titles/axes/annotations, approved template/variants and pedagogy. | Concept/source checks, rendered and educational review, verified fixes and exceptions. |
-| **1A.4 Evaluation** | Apply existing Pedagogy tools and independent expert/visual review across the individual card system; identify systemic weaknesses and measure changes where evidence permits. | Reproducible revision-pinned findings, prioritised remedies and re-evaluation. |
-| **1A.5 GitHub Alignment** | Reconcile individual-card canonical assets, labels, identities, catalogues, mappings and active references between Personal-Tools and ICC-System. | Exact cross-repository discrepancies, resolutions, tested revisions and remaining technical owners. |
+The [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) contains detailed card-family, Pedagogy and alignment procedures. The assignment and DONE criteria above govern execution and status.
 
 ## Shared standards and operating rules
 
