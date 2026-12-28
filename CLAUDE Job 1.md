@@ -1,51 +1,52 @@
-# Job 1: Educational Card Quality and Consistency
+# Job 1: Educational Cards and Compositions
 
-[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
+[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) · [Former Job 3 design history](CLAUDE%20Job%203%20Extended%20Context.md)
 
-This is a workstream plan, not an automatic startup instruction. Execute only work authorised by the owner. Follow [CLAUDE.md](CLAUDE.md). No GitHub-hosted runner minutes, deployment, deletion of useful assets, or unrelated changes without specific authorisation.
+This is an authorised workstream definition, not automatic permission to execute changes. Follow [CLAUDE.md](CLAUDE.md). Do not use GitHub-hosted Actions runner minutes, publish, deploy, delete assets or make unrelated changes without specific authorisation.
 
-**Identity:** End-to-end educational content quality and consistency of the three standardized canonical card families: People, Feedback, and Theory & Concepts, in My Drawing Library v2 and the Study Guide.
+**Mission:** Establish and maintain accurate, complete, properly labelled, visually coherent and pedagogically effective educational cards **and compositions** across My Drawing Library v2 and the Study Guide.
 
-**Mission:** Make every applicable card accurate, complete, appropriately labelled, pedagogically effective, visually clear, and compliant with its family's approved standardized template, with matching canonical identities and content across both repositories.
+**Scope:** The complete applicable canonical inventory and its educational destinations. Historical question cohorts, experiments and repair queues are references, not limits, acceptance criteria or evidence of current defects.
 
-**Scope:** The complete current card inventory and its required educational coverage, not any historical batch, production quota, question subset, or old defect queue. Audit actual repository state before declaring missing work. Existing artwork is an asset to improve, not a reason to regenerate.
+## 1A. Individual Educational Cards
 
-| Subjob | Assignment | Acceptance evidence |
+Each family audit independently includes inventory and coverage, factual and educational quality, standardized template and variants, **all labels and metadata**, visual/rendered checks, Pedagogy assessment, verified repairs and revision-pinned evidence.
+
+| Subjob | Work | Completion evidence |
 |---|---|---|
-| **1A People Cards** | Inventory and coverage; factual/historical accuracy; portrait and defining contributions; visual QA; standardized People template; titles, names, identifiers, catalogue labels and question links; Pedagogy review; repair and recheck. | Scoped inventory and source revision; mapped coverage; per-card findings and resolved defects; rendered checks and reviewed exceptions. |
-| **1B Feedback Cards** | Inventory and coverage; answer and question associations; correctness of explanations; meaningful teaching artwork; standardized Feedback template and approved variants; all displayed labels and metadata; Pedagogy review; repair and recheck. | Scoped inventory and source revision; answer/variation mapping checks; per-card findings and resolved defects; rendered checks and reviewed exceptions. |
-| **1C Theory & Concepts Cards** | Inventory and coverage; conceptual accuracy, distinctions, completeness, visual explanation, standardized Theory & Concepts template; all labels, concept names, cross-references and metadata; Pedagogy review; repair and recheck. | Scoped inventory and source revision; concept coverage and source validation; per-card findings and resolved defects; rendered checks and reviewed exceptions. |
-| **1D Evaluation** | Evaluate the complete educational card system using the existing Pedagogy tool plus independent subject-matter and rendered visual assessment; compare patterns across families, diagnose systemic issues and measure improvements where evidence allows. | Reproducible evaluation method, tested revision and scope, documented findings, prioritised systemic fixes and post-fix evaluation. |
-| **1E GitHub Alignment** | Compare canonical card identities, content, templates, labels, catalogue entries, versions, question/answer/concept/person mappings and active references between Personal-Tools (Library) and ICC-System (Study Guide); resolve verified mismatches through established Job 2 mechanisms. | Revision-pinned cross-repository reconciliation, exact discrepancies and resolutions, checked active references, and clear distinction between Git source, published Library and live Study Guide state. |
+| **1A.1 People** | All canonical People cards: identities, portrait fidelity, history, defining contributions, concepts, names/dates/titles/labels, mappings, template compliance and teaching value. | Scoped inventory; identity/coverage and factual checks; actual rendering; defects repaired or explicitly dispositioned. |
+| **1A.2 Feedback** | All canonical Feedback cards: question/answer identity, explanations, instructional artwork, labels, approved template/variants, coverage and pedagogy. | Answer and variation mappings, educational and rendered review, verified fixes and exceptions. |
+| **1A.3 Theory & Concepts** | All canonical concept cards: accuracy, distinctions, conceptual coverage, diagrams, titles/axes/annotations, approved template/variants and pedagogy. | Concept/source checks, rendered and educational review, verified fixes and exceptions. |
+| **1A.4 Evaluation** | Apply existing Pedagogy tools and independent expert/visual review across the individual card system; identify systemic weaknesses and measure changes where evidence permits. | Reproducible revision-pinned findings, prioritised remedies and re-evaluation. |
+| **1A.5 GitHub Alignment** | Reconcile individual-card canonical assets, labels, identities, catalogues, mappings and active references between Personal-Tools and ICC-System. | Exact cross-repository discrepancies, resolutions, tested revisions and remaining technical owners. |
 
-## Common requirements for 1A–1C
+## 1B. Educational Compositions
 
-Each card-family assignment independently includes: **inventory and coverage; content/factual QA; visual and template QA; pedagogy; label and classification QA; defect repair; and verification.** Do not split these into separate prerequisites that block work on the family. Check actual rendered appearance, not only SVG existence or source structure.
+**This is the active educational scope formerly tracked as Job 3.** Compositions reuse canonical cards and related visuals to teach meaningful relationships; they are not merely collections of cards. **There is not yet an approved universal example of what good looks like.** Existing compositions are candidates to inspect, critique and improve, not templates automatically approved for replication.
 
-**Labels are explicit acceptance criteria:** Verify card title and subtitle, person/concept name, question and answer identifiers, filenames, catalogue names, headings, diagram annotations, displayed text, taxonomy/category, and cross-references where applicable. Correct wording, spelling, consistency, semantics and placement. Do not assume every family has identical label fields.
+| Subjob | Work | Completion evidence |
+|---|---|---|
+| **1B.1 All Answers** | Inventory and coverage; develop, compare and refine question- and variation-relevant conceptual compositions using existing Feedback and Theory & Concepts assets; evaluate labels, teaching objectives, layout, rendering and pedagogy. | Documented educational design, accurate source selection and answer associations, reviewed examples, verified repairs and coverage for the assigned scope. |
+| **1B.2 Combined People** | Inventory and coverage; develop, compare and refine People-by-question compositions with accurate chronology, influence/contrast/relationships, context, labels and reusable canonical People cards. | Evidence-based relationships, legible reviewed compositions, intact source cards, rendered checks and recorded decisions. |
+| **1B.3 Composition Standards** | Establish and validate what good looks like for each composition family, including intentional variants, reusable visual grammars, space, hierarchy, labels, readability, source reuse and pedagogical goals. | Explicit design criteria supported by representative rendered comparisons and owner review; standards refined from evidence rather than assumed from legacy examples. |
+| **1B.4 Evaluation** | Apply Pedagogy tools plus factual and visual assessment to compositions and cross-composition patterns: distinctions, cognitive load, chronology, meaningful relationships, learning-object alignment and actual improvement. | Revision-pinned findings, comparisons, prioritised fixes and re-evaluation; do not claim measured learning without learner evidence. |
+| **1B.5 GitHub Alignment** | Reconcile composition identities, manifests/source slots, labels, question and variation mappings, referenced canonical assets and intended destinations across both repositories. | Verified revisions and mappings, exact mismatches and resolutions; separate source correctness from live deployment. |
 
-**Template discipline:** Identify the approved family-specific template and authorised variants from existing specifications and actual canonical exemplars. Check dimensions, layout, typography, linework, colour roles, SVG editability, clipping, readability and consistency. Preserve intentional educational differences; avoid homogenising the three families.
+## Shared standards and operating rules
 
-**Pedagogy:** Use [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), including learning-object, instructional-alignment, representation, SVG/layout and collection reviews where applicable. Tool output is diagnostic evidence, not proof of factual correctness, rendered quality or learner mastery. Supplement with independent subject-matter and visual checks.
+- **Labels:** Independently audit all applicable titles, subtitles, person and concept names, dates, question IDs, answer identities, filenames, catalogue entries, diagram annotations, relationship labels, category tags and displayed wording. Verify semantics and placement, not only spelling.
+- **Templates:** Individual People, Feedback and Theory & Concepts cards each follow their own approved standardized template and permitted variants. Compositions need **design standards**, not an arbitrary rigid one-size-fits-all arrangement. Preserve meaningful differences.
+- **Educational design:** State what the learner needs to understand before selecting visuals. All Answers need not show every Feedback card or one box per option. Combined People is not a gallery or an arbitrary timeline. Show supported connections, comparisons and distinctions, not invented historical influence.
+- **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to 1A.
+- **Pedagogy:** Follow [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and `Tools/pedagogy.py`. Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
+- **Evidence:** Record scope, canonical IDs/paths, source and destination revisions, learning objective, relevant question/variation, chosen sources, template/standard, labels, rendered evidence, pedagogy result, defects, repair and owner-review status. Distinguish not reviewed, blocked, needs repair, verified and approved.
+- **Completion:** Close each bounded, revision-pinned audit/design scope when its checks, repairs and evidence are complete. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
+- **Legacy:** Earlier queues, example compositions, named flagship questions, historical completion counts and former Job 3 execution orders are provenance, not current mandates. Preserve useful examples and specifications in the extended context without letting them govern scope.
 
-**Coverage:** Discover current canonical catalogues, assets, mappings and required destinations from both repositories. Distinguish required, not applicable, duplicate, intentionally pending, uncertain and genuinely missing. Avoid inferring educational completion from counts, filenames or nonempty SVGs.
+## Ownership boundaries
 
-## Execution and evidence
-
-1. Establish the current repository revisions and relevant published/live versions; enumerate the assigned family's actual inventory and canonical mappings. Historical notes are reference material only.
-2. Review each applicable card against its family's approved template, educational source, labels and teaching objective. Record per-card status and exact reproducible defects; preserve good work.
-3. Repair confirmed problems in bounded, traceable batches, respecting existing editing and source-link mechanisms. Recheck changed cards visually, factually and pedagogically.
-4. Run 1D for system-level comparison and evaluation, and 1E for cross-repository reconciliation. These can inform 1A–1C without becoming a universal prerequisite for starting them.
-5. Record tested source SHA, scope, counts, evidence links, open exceptions, responsible subjob, and next action in the extended context. Mark a subjob complete only for its explicitly recorded audit scope and revision; later new cards or changes are new work or documented regressions, not an infinite completion gate.
-
-## Responsibility boundaries
-
-**Job 1:** Canonical educational card content, family templates, labels, pedagogy, card QA, and evidence of alignment. **Job 2:** Technical asset identity, reference mechanics, integration and synchronisation. **Job 3:** Multi-card teaching compositions. **Job 5:** Drawing Library editing and authoring features. **Job 6:** Deployment and live publication. Escalate technical faults to the owning job; do not duplicate infrastructure or claim that a Git commit proves a live deployment.
-
-## Legacy documentation policy
-
-Old priority lists, previous missing-art classifications, obsolete counts, former execution sequences and completed repair campaigns are **historical provenance only**. They do not define the active scope, establish missing cards, or authorise recreation. Preserve useful identity mappings, educational instructions, specifications and recorded defects in the extended context, clearly separated from current tasks. Current status requires fresh evidence.
+**Job 1** owns educational content, individual card quality, composition design, teaching standards, labels, pedagogy and educational alignment evidence. **Job 2** owns technical source slots, reference/synchronisation infrastructure, automatic variation selection/rendering and adaptive Study Guide panel width. **Job 5** owns Library editing tools. **Job 6** owns deployment and live publication. Former **Job 3** is retired as a separate active educational workstream; its work is now **Job 1B**. Do not mistake a working reference slot or Git commit for educational approval or a live release.
 
 ## Definition of done
 
-For each assigned, revision-pinned scope: all applicable cards and labels are inventoried and assessed; confirmed defects are repaired or explicitly dispositioned with evidence; template and pedagogical checks are documented; relevant rendered behaviour is verified; and cross-repository discrepancies are resolved or precisely assigned to the technical owner. A later audit or new card does not invalidate a correctly closed earlier scope.
+For each recorded scope and revision, relevant cards or compositions are inventoried; their labels, sources, accuracy, teaching purpose, template or design standard, actual rendering and pedagogy are evaluated; confirmed defects are repaired or explicitly dispositioned; and cross-repository differences are resolved or precisely assigned. Record design approval separately from technical verification.
