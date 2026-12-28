@@ -63,6 +63,10 @@ The Drawing Library and existing drawings already exist. Inspect them, preserve 
 - Examine [Professional Boundaries and Related Theorists](docs/Drawings/professional-boundaries-people.svg) for useful ideas, without treating it as an ideal template. The current Question 3, 4 and 5 people examples also contain ideas worth examining, but the owner considers the current results poor overall. Identify useful elements and opportunities to improve them.
 - Demonstrate the design on representative questions and record where a People card is missing or unfinished.
 
+### 3B. Adaptive Learning Companion width
+
+The owner wants wide educational compositions, particularly Combined People, to have enough horizontal space for readable cards, chronology and relationships. A fixed narrow panel can undermine the teaching design even when the SVG itself is correct. Allow the Learning Companion to occupy more of the available screen when needed and less when it is not needed, while retaining usable question space. Inspect the actual Study Guide CSS, tab selection and SVG sizing before choosing an implementation. Prefer a small, inexpensive layout change; tab-aware sizing is one possible approach, not a mandated solution. Avoid unnecessary measurement loops or redesigns. Preserve canonical artwork, other tabs, narrow-screen behaviour and existing functionality. Check representative first-six questions, switching between People and ordinary tabs, and wide versus narrow compositions for clipping, distortion and readability. Job 3 owns this educational outcome; coordinate shared layout infrastructure with Job 2 as necessary. The exact current split and implementation remain to be investigated.
+
 ## Reference points
 
 - [Kinds of Information All Answers](docs/Drawings/all-answers-q4-kinds-of-information.svg)
