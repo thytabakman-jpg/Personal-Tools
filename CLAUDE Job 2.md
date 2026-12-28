@@ -42,8 +42,8 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2I Integrated verification~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
 | ~~2J Documentation reconciliation~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
 
-## Next executable task
-The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
+## Current status
+The owner chose the **live link** on 2026-12-27. It is built. Details and the dated live check are in "Live link" in the extended context.
 
 **Job 2 is complete (2026-12-28).** Releases 1, 2 and 3 (ICC-System issues 44, 45 and 46) are live and checked. A changed library card shows in the Study Guide without a release. Do Job 2 work again only for a new kind of link, or if a live check fails.
 
@@ -51,11 +51,12 @@ The owner chose the **live link** on 2026-12-27. It is built. Details: "Live lin
 
 ## End-of-session handoff (maintain, do not reset)
 - Last review: 2026-12-28. **All of 2A to 2J are done.**
-- Study Guide branches: see "Next executable task".
-- Not confirmed: publication and the state of the live site. This session has no access to the live Study Guide.
+- Study Guide source and release: resolve the current authoritative branch and inspect the live release for any new task. The dated release 3 check is recorded in the extended context; it does not establish the current live state.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
-## Priority and dependency order
+## Historical implementation sequence and continuing safeguards
+
+The sequence below describes how the completed Job 2 work was planned. Treat pilots, expansion and documentation refresh as historical steps, not outstanding assignments. Apply the safeguards to new work when relevant.
 - **2A DONE for Library reusable source slots.** Do not redo the known reference-slot demo. Carry published parity, Study Guide renderer compatibility and exported-snapshot limitations into 2D–2G.
 - Job 1 approves assets; Job 3 approves teaching compositions. Both may develop in parallel.
 - In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
