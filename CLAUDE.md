@@ -79,7 +79,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 - **Two numbering systems.** Library tabs "Question 1" to "Question 6" map to Purple Book 1046, 169, 361, 679, 1051 and 1095. Resolve references from the [current mapping](docs/Mappings/Question%20Card%20Map%20v1.json) and [context](CLAUDE%20Extended%20Context.md) first; ask only if ambiguity remains material.
 - **The filename selects the tab.** The app looks for words such as `feedback`, `all-answers`, `etymology`, `knowledge` and `people` in the filename. A rename can move a card to a different tab.
 - **Blank is not done.** `Purple Book N - Option A` to `Option D` files are empty frames, hidden from the site on purpose. An authored card has a concept name in its filename. A People card can also be only a template.
-- **Browser edits are not saved work.** Only committed files in `docs/` are source.
+- **Browser edits are not saved work.** Only committed files in [docs/](docs/) are source.
 - **A new SVG needs a catalogue record**, or the site does not show it.
 
 ## Feedback card rules in short
@@ -91,7 +91,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 ## Check and finish
 
-- After a canonical change in `docs/`: synchronise applicable organised mirrors using the documented sync scripts, then run `python3 "docs/Check Library v1.py"` (needs Node.js and a full checkout), then look at the card in the page through a local web server.
+- After a canonical change in [docs/](docs/): synchronise applicable organised mirrors using [Sync Library v1.py](docs/Sync%20Library%20v1.py) and [Sync Artwork v1.py](docs/Sync%20Artwork%20v1.py), then run [Check Library v1.py](docs/Check%20Library%20v1.py) (`python3 "docs/Check Library v1.py"`) (needs Node.js and a full checkout), then look at the card in the page through a local web server.
 - Python tools: use Python 3.12, as the workflows do, and run only the related tests in [Tests](Tests/).
 - **Card rollouts (owner's standing instruction):** when the owner asks for cards, do the work, run the checks, commit to `main`, then reply with a short list of what was done.
 - Other work: use a branch and inspect the diff. The owner's approval to run the documented job sequence authorises its in-scope edits, refactors, commits, integrations and merges to the documented authoritative target without repeated confirmation. Check workflow triggers and costs before any push. Do not consume GitHub-hosted runner minutes without explicit task-specific permission. Seek a decision only for materially new scope, a protected action, or an unresolved safety blocker. Do not stop at a PR when merge is part of the job.
