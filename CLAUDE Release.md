@@ -99,6 +99,8 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 
 ## Drawing Library asset replacement and cache regression (2026-12-28)
 
+**Technical boundary:** Drawing Library `main:/docs` is a GitHub Pages publication source; ICC-System `study-guide-source-recovery` is the separately governed Study Guide source. Never equate canonical source integration, generated mirror parity, Pages build completion, live browser asset freshness or ChatGPT Sites publication. Use `Prepare Library v1.py --write` then `--check` for Drawing Library source qualification, followed by the actual destination-specific publication verification.
+
 **Execution owner:** [Drawing Library README: required sequence](docs/README.md#live-page-and-github-pages-publication) and [one-command preparation](docs/README.md#phase-5-one-command-edit-preparation-and-regression-gates) are the canonical, detailed instructions. The checklist below preserves the known cache regression without creating a competing release route.
 
 The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
