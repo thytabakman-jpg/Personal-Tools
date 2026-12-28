@@ -302,3 +302,15 @@ The active job files govern current work and retain all existing subjobs: Job 1A
 **Owner shorthand:** “Dot, deploy Job 6.” GitHub supplies an exact, qualified release manifest; Dot performs only the native ChatGPT Sites actions and live readback. Job 6 may release a qualified subset early without waiting for every upstream job. No GitHub-hosted runner minutes without explicit task-specific permission. Verify the authoritative ICC-System integration branch rather than assuming that `main` is the deployed source.
 
 
+
+
+## Current six-job navigation (authoritative)
+
+1. [Job 1 — Individual study cards](CLAUDE%20Job%201.md)
+2. [Job 2 — Study compositions](CLAUDE%20Job%202.md)
+3. [Job 3 — Study Guide integration and accepted-card updates](CLAUDE%20Job%203.md)
+4. [Job 4 — Triangle experience](CLAUDE%20Job%204.md)
+5. [Job 5 — Interactive visual library](CLAUDE%20Job%205.md)
+6. [Job 6 — Dinosaur visual library](CLAUDE%20Job%206.md)
+
+[Shared release and deployment](CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
