@@ -52,13 +52,15 @@ A completed card is a **real, editable, registered educational SVG**, not a plac
 
 **Evidence:** Every applicable Feedback record reviewed, answer and variation IDs verified, authored-versus-placeholder status, repaired SVGs, catalogue links, Pedagogy and rendered checks per card.
 
-## Native Pedagogy and cross-family evaluation
+## Evaluation methods and integration gates (not card families)
 
 For **each individual family**, run applicable native [Pedagogy](../Tools/pedagogy.py) operations using revision-bound inputs; inspect learning objectives, instructional alignment, representation, conceptual distinctions, SVG/layout and accessibility as supported by the actual input. Record tool output and implement actionable recommendations; independently check factual accuracy and actual browser rendering.
 
-**After all three family reviews**, perform a separate **cross-family** evaluation: test whether the same concept uses consistent colour meaning, whether visual hierarchy and terms transfer effectively, whether similar teaching tasks benefit from a shared grammar, and whether family-specific exceptions remain useful. Implement beneficial repairs across all affected families, then re-run relevant checks. The [card colour proposal](../Study%20Guide%20Card%20Colour%20System%20v1.1.md) does not independently prove owner approval for universal recolouring; use the [Triangle colour contract](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md) for defined concepts.
+**Phase 2, after all three family reviews:** Perform a separate **cross-family** evaluation: test whether the same concept uses consistent colour meaning, whether visual hierarchy and terms transfer effectively, whether similar teaching tasks benefit from a shared grammar, and whether family-specific exceptions remain useful. Implement beneficial repairs across all affected families, then re-run relevant checks. The [card colour proposal](../Study%20Guide%20Card%20Colour%20System%20v1.1.md) does not independently prove owner approval for universal recolouring; use the [Triangle colour contract](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md) for defined concepts.
 
 ## Completion tracking and destination
+
+The only card-family rows are **Theory & Concepts, People and Feedback**. Individual Pedagogy is a required verification step within each family; cross-family Pedagogy is a separate system-wide improvement gate; GitHub alignment is the final integration gate. Track those gates separately from card counts.
 
 Use one row per reviewed card/concept or question mapping: `family | question_id | concept_or_person_or_answer_id | canonical_svg | catalogue_id | source_sha | facts_checked | labels_checked | rendered | pedagogy_checked | repairs_verified | owner_review | status | evidence_link`. Status values: **NOT STARTED**, **IN PROGRESS**, **BLOCKED**, **REVIEW REQUIRED**, **DONE**. Count DONE only with recorded evidence. The Job 1 task-level status is DONE only when its entire applicable scope meets the task's measurable acceptance criteria.
 
