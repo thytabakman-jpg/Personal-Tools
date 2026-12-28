@@ -7,6 +7,10 @@ description: Make, repair and verify individual Theory & Concepts, People and Fe
 
 For an assigned [Job 1](../../../CLAUDE%20Job%201.md) task, use its **Do / Deliver / Complete when** contract and [Job 1 Evidence](../../../docs/Job%201%20Evidence%20v1.md). Complete and commit each verified task's output, update the evidence register and then tick the checkbox in Job 1. Do not mark a whole family DONE before every applicable task is verified. The owner's standing rule for a six-job run is no intermediate progress messages; record blockers in the job documents and continue independent work. For a standalone card request, report the actual changes and limitations after committing.
 
+## Educational authority
+
+Follow [Card Standards](../../../docs/Card%20Standards%20v1.md) for the three individual families and the [Study Guide educational specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) for their distinct tab purposes. People teaches actual contributors, Theory & Concepts teaches transferable knowledge, and Feedback explains the selected answer in its question context. All Answers and Combined People are Job 2 compositions, not outputs of this skill. The [colour guidance](../../../Study%20Guide%20Card%20Colour%20System%20v1.1.md) contains proposals, not blanket recolouring approval. Use the current [Prepare Library](../../../docs/Prepare%20Library%20v1.py) verification route after canonical edits. Treat factual checks, native Pedagogy reviews and actual rendered inspection as separate evidence.
+
 ## Who does what
 
 The owner has approved these models for this skill. Pass `model` explicitly.
