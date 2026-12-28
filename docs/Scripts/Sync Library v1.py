@@ -28,6 +28,7 @@ MIRRORS = {
     "Sync Artwork v1.py": "Scripts/Sync Artwork v1.py",
     "Sync Library v1.py": "Scripts/Sync Library v1.py",
     "Audit Dependencies v1.py": "Scripts/Audit Dependencies v1.py",
+    "Prepare Library v1.py": "Scripts/Prepare Library v1.py",
     "Exposure Therapy Workshop v1.2.html": "Workshops/Exposure Therapy Workshop v1.2.html",
     "Composition Templates/Reuse Example v1.svg": "Templates/Composition/Reuse Example v1.svg",
     "Feedback Templates/Stop Sign Template v1.svg": "Templates/Feedback/Stop Sign Template v1.svg",
