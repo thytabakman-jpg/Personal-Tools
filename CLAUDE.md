@@ -86,3 +86,8 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 ## Upkeep
 
 Keep this file under about 8 KB, because every session pays for it. Put job-specific details and queues in each linked job extended-context file, shared details in `CLAUDE Extended Context.md`, and add a line here only if every session needs it.
+
+
+## Deployment owner
+
+[CLAUDE Job 6.md](CLAUDE%20Job%206.md) owns publication and live verification for Jobs 2, 4 and 5. Those jobs close on tested, documented implementation integrated into the documented authoritative source branch; publication is a separate Job 6 gate. Job 6 supports qualified early releases without waiting for every upstream job. No GitHub-hosted runner minutes or live publication without applicable task-specific permission.
