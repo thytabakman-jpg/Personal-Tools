@@ -44,12 +44,15 @@ with sync_playwright() as pw:
       const shown=sgNativeSvgFrame(stored,host);
       const frame=host.querySelector('iframe');
       if (!shown || !frame) return {available:true,shown,frame:!!frame};
-      for(let i=0;i<50;i++){
-        if(frame.srcdoc && !frame.srcdoc.includes('STORED FALLBACK')) break;
+      let current=frame;
+      for(let i=0;i<80;i++){
+        current=host.querySelector('iframe');
+        if(current && current.srcdoc && !current.srcdoc.includes('STORED FALLBACK')) break;
         await new Promise(resolve=>setTimeout(resolve,100));
       }
-      const result={available:true,shown,loaded:!!frame.srcdoc&&!frame.srcdoc.includes('STORED FALLBACK'),
-        valid:!!frame.srcdoc&&frame.srcdoc.includes('<svg')};
+      const result={available:true,shown,replaced:current!==frame,
+        loaded:!!current?.srcdoc&&!current.srcdoc.includes('STORED FALLBACK'),
+        valid:!!current?.srcdoc&&current.srcdoc.includes('<svg')};
       host.remove();
       return result;
     }""")
