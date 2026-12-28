@@ -21,9 +21,9 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | ~~2E Transfer~~ | ~~Put library cards in the Study Guide~~ | **DONE** 2026-12-28: releases 1 and 2 are live |
 | ~~2F Synchronisation~~ | ~~A changed card shows in every place that uses it~~ | **DONE** 2026-12-28: changed People cards show their new version on the live site |
 | ~~2G Fast publishing~~ | ~~Minimal-step live updates without ordinary site redeployment~~ | **DONE** 2026-12-28: a library change needs no Study Guide release |
-| 2H Legacy retirement | Replace superseded art; eliminate stale active references and reintroduction paths | Built; release 3 (issue 46) is not live yet |
-| 2I Verification | Automated checks and end-to-end readback/render/reconciliation | Live check passed for releases 1 and 2; repeat after release 3 |
-| 2J Documentation reconciliation | Refresh dated inventories, links, technical contracts and ownership after verified infrastructure changes | Branch inventory and Job 2 notes checked on 2026-12-28; close after release 3 |
+| ~~2H Legacy retirement~~ | ~~Replace superseded art; eliminate stale active references and reintroduction paths~~ | **DONE** 2026-12-28 |
+| ~~2I Verification~~ | ~~Automated checks and end-to-end readback/render/reconciliation~~ | **DONE** 2026-12-28 |
+| ~~2J Documentation reconciliation~~ | ~~Refresh dated inventories, links, technical contracts and ownership after verified infrastructure changes~~ | **DONE** 2026-12-28 |
 
 ## Persistent progress and evidence (update after every assigned task)
 A checked box means the **specified acceptance evidence** exists, not merely that code was written. Keep completed boxes checked across agent sessions; re-open only when a regression, changed contract, or failed verification is documented. Record the evidence URL/path, tested source SHA, destination revision, date, and remaining scope in the extended context. `[~]` is not a Markdown checkbox: use `[ ]` with **PARTIAL** or **BLOCKED** in the status text.
@@ -38,22 +38,19 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2E Transfer~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
 | ~~2F Synchronisation~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
 | ~~2G Fast publishing~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| 2H Legacy retirement | [ ] | PARTIAL: 552 unused drawings removed in the source (`550baf3`); the live site still has them | Release 3 (ICC-System issue 46), then a live check |
-| 2I Integrated verification | [ ] | PARTIAL: live check passed for releases 1 and 2 | Repeat the live check after release 3 |
-| 2J Documentation reconciliation | [ ] | PARTIAL: Job 2 notes and the branch inventory are current on 2026-12-28 | Final status after release 3 |
+| ~~2H Legacy retirement~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
+| ~~2I Integrated verification~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
+| ~~2J Documentation reconciliation~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
 
 ## Next executable task
 The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
 
-Releases 1 and 2 (ICC-System issues 44 and 45) are live and checked. One step is left:
-
-1. Release 3 (`study-guide-source-recovery`, `550baf3`, issue 46) removes 552 unused old drawings. Do not release `4d28f9c`: it also removed 456 drawings that Theory & Concepts uses.
-2. Then repeat the live check (method in the extended context, "Live check") and close 2H, 2I and 2J.
+**Job 2 is complete (2026-12-28).** Releases 1, 2 and 3 (ICC-System issues 44, 45 and 46) are live and checked. A changed library card shows in the Study Guide without a release. Do Job 2 work again only for a new kind of link, or if a live check fails.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
-- Last review: 2026-12-28. **2A to 2G are done.** 2H, 2I and 2J wait for release 3.
+- Last review: 2026-12-28. **All of 2A to 2J are done.**
 - Study Guide branches: see "Next executable task".
 - Not confirmed: publication and the state of the live site. This session has no access to the live Study Guide.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
