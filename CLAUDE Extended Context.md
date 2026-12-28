@@ -92,13 +92,13 @@ This section is a **context map**, not an active task request, implementation pl
 
 #### Six-job workstream map
 
-**Core distinction:** Job 1 creates canonical educational content; Job 2 provides technical reference, transfer and synchronization; Job 1B composes teaching layouts; Job 4 improves Triangle navigation; Job 5 catalogues interactive Triangle objects. These are independent but related workstreams, not startup assignments.
+**Core distinction (current):** Job 1 creates canonical educational cards; Job 2 composes teaching layouts; Job 3 handles Study Guide integration, mapping, responsive width and accepted-card updates; Job 4 improves production Triangle transitions; Job 5 catalogues and previews interactive Triangle objects; Job 6 develops dinosaur visuals. The shared release process owns publication. These are independent but related workstreams, not startup assignments.
 
 | Job | Workstream | Detailed context |
 |---|---|---|
 | [Job 1](CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | [Job 2](CLAUDE%20Job%202.md) | Technical infrastructure | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
-| Job 3 (retired) | Educational compositions transferred to [Job 1B](CLAUDE%20Job%201.md) | Composition requirements in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
+| Job 3 (active) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
 | [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
 | [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | [Job 6](CLAUDE%20Job%206.md) | Release and live verification | [Job 6 release plan](CLAUDE%20Job%206.md) |
@@ -243,7 +243,7 @@ The following are the 12 repositories visible in the connected GitHub account at
 
 ### [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools)
 
-This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1 (canonical cards), the Drawing Library side of Job 2 (technical infrastructure), Job 1B (compositions), and the library side of Job 5. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
+This is the public home of My Drawing Library, its canonical People and Feedback SVGs, catalogues, site code, and shared pedagogy tools. It directly owns Job 1 (canonical cards), the Drawing Library side of Job 3 (accepted-card integration), Job 2 (compositions), and the library side of Jobs 5 and 6. Its root CLAUDE.md is the passive context briefing; specific files are opened only when you assign a task.
 
 ### [ICC-System](https://github.com/thytabakman-jpg/ICC-System)
 
@@ -292,14 +292,14 @@ This public repository maintains a local-first browser extension for exporting a
 
 ## Six-job deployment ownership (2026-12-28)
 
-[Job 6: Release and deployment](CLAUDE%20Job%206.md) is the sole deployment and live-verification workstream for implementation handoffs from [Job 1](CLAUDE%20Job%201.md), [Job 2](CLAUDE%20Job%202.md), [Job 4](CLAUDE%20Job%204.md) and [Job 5](CLAUDE%20Job%205.md), where publication is needed. Existing authorised direct content and card rollout routes remain available. Upstream jobs close on verified implementation and authoritative source integration, not publication. Job 6 may deploy qualified subsets early with applicable publication approval, without waiting for all upstream jobs. For the Study Guide, verify current authoritative source branch before any main merge or site release; do not equate Git integration with publication.
+[Shared release and deployment](CLAUDE%20Release.md) is the publication and live-verification process for implementation handoffs from Jobs 1–6, where publication is needed. Existing authorised direct content and card rollout routes remain available. Upstream jobs close on verified implementation and authoritative source integration, not publication. Qualified subsets can deploy early with applicable publication approval. For the Study Guide, verify the current authoritative source branch before any merge or site release; do not equate Git integration with publication.
 
 
 ## Current six-job execution and release boundary (2026-12-28)
 
-The active job files govern current work and retain all existing subjobs: Job 1A educational source cards and Job 1B educational compositions; Job 2 shared static/interactive infrastructure, variation selection and responsive layout; Job 4 production Triangle runtime/transition quality; Job 5 interactive library, inspector and anatomy; Job 6 release/publication/live verification. Job 2A/2B/2C are separate open work. Job 4 owns 23 transferred production tasks, Job 6 owns the former transition plan's 1A and 8A–8C, and Job 5I provides inspection tools. The current job documents retain task-specific acceptance criteria; no scope is silently cancelled.
+The active job files govern current work: Job 1 individual educational source cards; Job 2 educational compositions; Job 3 Study Guide selection, adaptive layout and accepted-card integration; Job 4 production Triangle runtime and transitions; Job 5 interactive library and inspector; Job 6 dinosaur anatomical SVGs and catalogue. The shared release process owns source/live reconciliation, publication and live verification. Historical numbering in detailed contexts is provenance, not active ownership; retain the technical acceptance criteria and route each to its current owner.
 
-**Owner shorthand:** “Dot, deploy Job 6.” GitHub supplies an exact, qualified release manifest; Dot performs only the native ChatGPT Sites actions and live readback. Job 6 may release a qualified subset early without waiting for every upstream job. No GitHub-hosted runner minutes without explicit task-specific permission. Verify the authoritative ICC-System integration branch rather than assuming that `main` is the deployed source.
+**Owner shorthand:** “Dot, deploy the shared release process.” GitHub supplies an exact qualified release manifest; Dot performs only native ChatGPT Sites actions and live readback. Qualified subsets can deploy early. No GitHub-hosted runner minutes without explicit task-specific permission.
 
 
 
