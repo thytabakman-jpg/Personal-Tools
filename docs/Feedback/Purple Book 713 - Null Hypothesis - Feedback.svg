@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q713-null-title q713-null-desc" data-purple-book-question="713" data-answer-index="2" data-concept-id="null-hypothesis" font-family="system-ui,sans-serif">
+  <title id="q713-null-title">Null Hypothesis</title>
+  <desc id="q713-null-desc">Two outcome columns, one for the control group without the independent variable and one for the experimental group with it, reach exactly the same level. An equals sign joins them: the independent variable has no effect.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q713-null-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="28" font-size="13" font-weight="bold" fill="#cce5ff">Null Hypothesis</text>
+          <text x="88" y="44" font-size="10" fill="#83b7e8">No difference expected</text>
+        <g id="q713-null-same-level-line">
+          <path d="M20 80 H156" fill="none" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+          <text x="88" y="71" font-size="8.5" fill="#ffe3b0">Outcome: same level</text>
+          </g>
+        <g id="q713-null-control-group">
+          <rect x="26" y="80" width="38" height="48" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <circle cx="37" cy="95" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M31 105.5 Q31.5 100 37 100 Q42.5 100 43 105.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="53" cy="95" r="3.6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M47 105.5 Q47.5 100 53 100 Q58.5 100 59 105.5 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="45" y="121" font-size="8.5" fill="#cce5ff">same</text>
+          <text x="45" y="142" font-size="8.5" font-weight="bold" fill="#cce5ff">Control group</text>
+          <text x="45" y="153" font-size="8" fill="#cce5ff">no IV</text>
+          </g>
+        <g id="q713-null-experimental-group">
+          <rect x="112" y="80" width="38" height="48" rx="3" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <circle cx="123" cy="95" r="3.6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M117 105.5 Q117.5 100 123 100 Q128.5 100 129 105.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="139" cy="95" r="3.6" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M133 105.5 Q133.5 100 139 100 Q144.5 100 145 105.5 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="131" y="121" font-size="8.5" fill="#c3f4e2">same</text>
+          <text x="131" y="142" font-size="8.5" font-weight="bold" fill="#c3f4e2">Experimental</text>
+          <text x="131" y="153" font-size="8" fill="#c3f4e2">gets the IV</text>
+          </g>
+        <g id="q713-null-equals">
+          <circle cx="88" cy="104" r="11" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M83 101 H93 M83 107 H93" fill="none" stroke="#ffe3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        <g id="q713-null-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Null means nothing:</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">the IV does not affect DV</text>
+          </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

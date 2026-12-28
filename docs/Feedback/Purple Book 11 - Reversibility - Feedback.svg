@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q11-reversibility-title q11-reversibility-desc" data-purple-book-question="11" data-answer-index="3" data-concept-id="reversibility" font-family="system-ui,sans-serif">
+  <title id="q11-reversibility-title">Reversibility</title>
+  <desc id="q11-reversibility-desc">Water is poured from a short, wide glass into a tall, thin glass, and then poured back. The water returns to its first shape. The two arrows make a loop.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q11-reversibility-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Reversibility</text>
+      <text x="88" y="42" font-size="10" fill="#83b7e8">An action can be undone</text>
+      <g id="q11-reversibility-short-wide-glass">
+        <path d="M22 109 H62 V124 Q62 127 59 127 H25 Q22 127 22 124 Z" fill="#4d8fc4"/>
+        <path d="M22 96 V124 Q22 127 25 127 H59 Q62 127 62 124 V96" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q11-reversibility-tall-thin-glass">
+        <path d="M126 86 H144 V124 Q144 127 141 127 H129 Q126 127 126 124 Z" fill="#4d8fc4"/>
+        <path d="M126 76 V124 Q126 127 129 127 H141 Q144 127 144 124 V76" fill="none" stroke="#cce5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q11-reversibility-pour">
+        <path d="M46 86 Q82 54 118 74" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M112 67.5 L118.5 74.3 L109.5 76.5" fill="none" stroke="#e3b264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="84" y="82" font-size="9" fill="#ffe3b0">Pour</text>
+      </g>
+      <g id="q11-reversibility-pour-back">
+        <path d="M126 134 Q88 156 50 135.5" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M57 143 L49.5 135.2 L59.5 134" fill="none" stroke="#78d8b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="94" y="136" font-size="9" fill="#c3f4e2">Pour back</text>
+      </g>
+      <g id="q11-reversibility-stage">
+        <text x="88" y="163" font-size="8.5" fill="#83b7e8">Mastered in concrete operations</text>
+      </g>
+      <g id="q11-reversibility-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">The child can undo the</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">action in the mind</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q31-contact-comfort-title q31-contact-comfort-desc" data-purple-book-question="31" data-answer-index="1" data-concept-id="contact-comfort" font-family="system-ui,sans-serif">
+  <title id="q31-contact-comfort-title">Contact Comfort</title>
+  <desc id="q31-contact-comfort-desc">A baby monkey clings to a soft cloth surrogate mother, where it spent about 16 hours a day. The wire surrogate mother holds the milk bottle but stands alone, with about 1.5 hours a day.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q31-contact-comfort-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Contact Comfort</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Harlow’s baby monkeys</text>
+        <g id="q31-contact-comfort-cloth-mother">
+          <path d="M37 84 Q50 77 63 84 L70 137 H30 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 92 q3 3 6 0 t6 0 M39 108 q3 3 6 0 t6 0 M37 124 q3 3 6 0 t6 0 t6 0" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="68" r="11" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/>
+          <circle cx="46.5" cy="67" r="1.2" fill="#c3f4e2"/><circle cx="53.5" cy="67" r="1.2" fill="#c3f4e2"/><path d="M47 72 Q50 74 53 72" fill="none" stroke="#c3f4e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q31-contact-comfort-clinging-baby">
+          <path d="M74 118 Q85 120 82 109" fill="none" stroke="#b98a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="69" cy="110" rx="7" ry="10" fill="#b98a5e" stroke="#f0d0a5" stroke-width=".8"/>
+          <path d="M66 106 L54 102 M66 116 L55 118" fill="none" stroke="#b98a5e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="63" cy="94" r="2.6" fill="#f0d0a5"/><circle cx="76" cy="94" r="2.6" fill="#f0d0a5"/><circle cx="69" cy="96" r="6.8" fill="#b98a5e" stroke="#f0d0a5" stroke-width=".8"/><ellipse cx="68" cy="97.5" rx="4.4" ry="3.8" fill="#f0d0a5"/>
+          <circle cx="66.3" cy="96.5" r=".8" fill="#1b3049"/><circle cx="69.8" cy="96.5" r=".8" fill="#1b3049"/>
+        </g>
+        <g id="q31-contact-comfort-wire-mother">
+          <path d="M112 82 H136 L144 137 H104 Z M110 96 H138 M108 110 H140 M106 124 H142 M120 82 L117 137 M128 82 L131 137" fill="none" stroke="#a9b9c9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="124" cy="68" r="10" fill="none" stroke="#a9b9c9" stroke-width="1.4"/>
+          <circle cx="120.5" cy="67" r="1.2" fill="#a9b9c9"/><circle cx="127.5" cy="67" r="1.2" fill="#a9b9c9"/><path d="M121 72 Q124 74 127 72" fill="none" stroke="#a9b9c9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="119" y="96" width="10" height="19" rx="2.5" fill="#cce5ff" stroke="#83b7e8"/><rect x="120.5" y="92" width="7" height="4" fill="#83b7e8"/><path d="M124 92 V88" fill="none" stroke="#e3b264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q31-contact-comfort-hours">
+          <text x="50" y="150" font-size="8.5" font-weight="bold" fill="#c3f4e2">Soft cloth</text>
+          <text x="50" y="162" font-size="8.5" fill="#c3f4e2">~16 h a day</text>
+          <text x="124" y="150" font-size="8.5" font-weight="bold" fill="#cce5ff">Wire with milk</text>
+          <text x="124" y="162" font-size="8.5" fill="#cce5ff">~1.5 h a day</text>
+        </g>
+        <g id="q31-contact-comfort-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Soft touch, not food alone,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">builds attachment</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

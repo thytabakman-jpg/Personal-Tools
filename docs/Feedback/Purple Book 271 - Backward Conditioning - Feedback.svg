@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q271-backward-title q271-backward-desc" data-purple-book-question="271" data-answer-index="3" data-concept-id="backward-conditioning" font-family="system-ui,sans-serif">
+  <title id="q271-backward-title">Backward Conditioning</title>
+  <desc id="q271-backward-desc">Two rows compare the order of events. Forward: the bell comes before the food, and later the dog salivates to the bell. Backward: the food comes before the bell, and the dog does not salivate to the bell.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q271-backward-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="12" fill="#cce5ff" font-weight="bold">Backward Conditioning</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Food first, bell second</text>
+        <g id="q271-backward-column-labels">
+          <text x="137" y="59" font-size="8.5" fill="#cce5ff">Bell alone</text>
+        </g>
+        <g id="q271-backward-forward-order">
+          <text x="17" y="59" font-size="9" fill="#c3f4e2" font-weight="bold" text-anchor="start">Forward</text>
+          <g transform="translate(28 79) scale(1)"><path d="M-10 7 Q-7 4 -7 -2 Q-7 -9 0 -9 Q7 -9 7 -2 Q7 4 10 7 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linejoin="round"/><circle cy="10" r="2.2" fill="#e3b264"/><circle cy="-11" r="1.6" fill="#e3b264"/></g>
+          <path d="M43 79 H57 M53 75.5 L57 79 L53 82.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(74 79) scale(1)"><path d="M-8 1 Q-6 -8 0 -6 Q6 -9 8 1 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M-12 1 H12 L9 9 H-9 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <text x="28" y="101" font-size="8.5" fill="#cce5ff">CS</text>
+          <text x="74" y="101" font-size="8.5" fill="#cce5ff">US</text>
+          <path d="M92 79 H110 M106 75.5 L110 79 L106 82.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(136 78)"><path d="M-9 -7 Q-5 -11 1 -9 Q6 -8 7 -3 L13 -1 Q15 4 9 6 H2 Q-8 8 -9 -7 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M-9 -7 Q-15 -2 -12 6 Q-7 6 -5 -3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="3" cy="-3" r="1.2" fill="#cce5ff"/><circle cx="13" cy="0" r="1.7" fill="#cce5ff"/></g>
+          <path d="M148 86 q-2.6 4 0 5.2 q2.6 -1.2 0 -5.2 Z" fill="#83b7e8"/><path d="M153 89 q-2.6 4 0 5.2 q2.6 -1.2 0 -5.2 Z" fill="#83b7e8"/>
+          <text x="137" y="101" font-size="8.5" fill="#c3f4e2">Salivates</text>
+        </g>
+        <g id="q271-backward-row-divider">
+          <path d="M16 108 H160" fill="none" stroke="#83b7e8" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+        </g>
+        <g id="q271-backward-backward-order">
+          <text x="17" y="120" font-size="9" fill="#ffe3b0" font-weight="bold" text-anchor="start">Backward</text>
+          <g transform="translate(28 139) scale(1)"><path d="M-8 1 Q-6 -8 0 -6 Q6 -9 8 1 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.3"/><path d="M-12 1 H12 L9 9 H-9 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+          <path d="M46 139 H60 M56 135.5 L60 139 L56 142.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(76 138) scale(1)"><path d="M-10 7 Q-7 4 -7 -2 Q-7 -9 0 -9 Q7 -9 7 -2 Q7 4 10 7 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linejoin="round"/><circle cy="10" r="2.2" fill="#e3b264"/><circle cy="-11" r="1.6" fill="#e3b264"/></g>
+          <text x="28" y="161" font-size="8.5" fill="#cce5ff">US</text>
+          <text x="76" y="161" font-size="8.5" fill="#cce5ff">CS</text>
+          <path d="M92 139 H110 M106 135.5 L110 139 L106 142.5" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(136 138)"><path d="M-9 -7 Q-5 -11 1 -9 Q6 -8 7 -3 L13 -1 Q15 4 9 6 H2 Q-8 8 -9 -7 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><path d="M-9 -7 Q-15 -2 -12 6 Q-7 6 -5 -3 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="3" cy="-3" r="1.2" fill="#cce5ff"/><circle cx="13" cy="0" r="1.7" fill="#cce5ff"/></g>
+          <text x="137" y="161" font-size="8.5" fill="#ffe3b0">No response</text>
+        </g>
+        <g id="q271-backward-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: no conditioning</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Now: may signal “food over”</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q856-nonpayment-title q856-nonpayment-desc" data-purple-book-question="856" data-answer-index="3" data-concept-id="ending-counselling-for-nonpayment" font-family="system-ui,sans-serif">
+  <title id="q856-nonpayment-title">Ending Counselling for Nonpayment</title>
+  <desc id="q856-nonpayment-desc">A timeline. At the start, the disclosure statement explains the fee rule to the client. Later, a bill is not paid. Counselling may then end, with notice and a referral.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+      <g id="q856-nonpayment-heading">
+        <text x="88" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="#cce5ff">Ending Counselling</text><text x="88" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#cce5ff">for Nonpayment</text><text x="88" y="43.5" text-anchor="middle" font-size="10" fill="#83b7e8">Explain the fee rule first</text>
+      </g>
+    <g id="q856-nonpayment-art">
+      <g id="q856-nonpayment-timeline">
+        <path d="M22 107 H154 M150 103 L154 107 L150 111" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="38" cy="107" r="3.6" fill="#78d8b8" stroke="#1b3049"/>
+        <circle cx="88" cy="107" r="3.6" fill="#e3b264" stroke="#1b3049"/>
+        <circle cx="138" cy="107" r="3.6" fill="#83b7e8" stroke="#1b3049"/>
+      </g>
+      <g id="q856-nonpayment-start-disclosure">
+        <path d="M18 54 H51 L58 61 V98 H18 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M51 54 V61 H58" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="71" text-anchor="middle" font-size="8" font-weight="bold" fill="#c3f4e2">Fee rule</text>
+        <path d="M24 76.5 H51" fill="none" stroke="#78d8b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M31 87 L36 92 L45 82" fill="none" stroke="#78d8b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="121" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c3f4e2">Start:</text>
+        <text x="38" y="131" text-anchor="middle" font-size="8.5" fill="#c3f4e2">explained</text>
+      </g>
+      <g id="q856-nonpayment-unpaid-bill">
+        <path d="M68 54 H101 L108 61 V98 H68 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/><path d="M101 54 V61 H108" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88" y="71" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffe3b0">Bill</text>
+        <path d="M74 76.5 H101" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88" y="92" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffe3b0">UNPAID</text>
+        <text x="88" y="121" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffe3b0">Later:</text>
+        <text x="88" y="131" text-anchor="middle" font-size="8.5" fill="#ffe3b0">not paid</text>
+      </g>
+      <g id="q856-nonpayment-may-end">
+        <rect x="121" y="54" width="34" height="44" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <path d="M121 54 L139 58 V101 L121 98 Z" fill="#1b3049" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="135" cy="81" r="1.5" fill="#83b7e8"/>
+        <path d="M142 78 H152 M148 74 L152 78 L148 82" fill="none" stroke="#cce5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="138" y="121" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#cce5ff">Then:</text>
+        <text x="138" y="131" text-anchor="middle" font-size="8.5" fill="#cce5ff">may end</text>
+      </g>
+      <g id="q856-nonpayment-end-with-care">
+        <rect x="18" y="139" width="140" height="17" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="88" y="150.5" text-anchor="middle" font-size="8.5" fill="#c3f4e2">Give notice and offer referrals</text>
+      </g>
+    </g>
+    <g id="q856-nonpayment-takeaway" data-component="takeaway"><text x="88" y="180" text-anchor="middle" font-size="10" fill="#cce5ff">Ethical if the fee rule was</text><text x="88" y="193" text-anchor="middle" font-size="10" fill="#cce5ff">explained at the start</text></g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

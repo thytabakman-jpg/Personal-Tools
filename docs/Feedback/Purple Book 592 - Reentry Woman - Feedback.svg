@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q592-reentry-title q592-reentry-desc" data-purple-book-question="592" data-answer-index="3" data-concept-id="reentry-woman" font-family="system-ui,sans-serif">
+  <title id="q592-reentry-title">Reentry Woman</title>
+  <desc id="q592-reentry-desc">A woman moves along an arrow from a house, labelled work in the home, to a workplace building, labelled work outside the home. Below, a signpost with a question mark shows that career indecision is common.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q592-reentry-art" text-anchor="middle" font-size="10">
+      <text x="88.5" y="24" font-size="13" fill="#cce5ff" font-weight="bold">Reentry Woman</text>
+      <text x="88.5" y="42" font-size="10" fill="#83b7e8">From home to outside work</text>
+      <g id="q592-reentry-home">
+          <path d="M21 77 L43 55 L65 77" fill="none" stroke="#c49be6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 73 V101 H60 V73" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 101 V86 H48 V101" fill="none" stroke="#c49be6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="43" y="112" font-size="8.5" fill="#dfc3f5">Work in</text>
+          <text x="43" y="122" font-size="8.5" fill="#dfc3f5">the home</text>
+      </g>
+      <g id="q592-reentry-move">
+          <g transform="translate(88.5 67) scale(1.1)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+          <path d="M71 92 H105 M100 87 L105.5 92 L100 97" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q592-reentry-workplace">
+          <rect x="116" y="54" width="36" height="47" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <path d="M123 62 H128 M140 62 H145 M123 71 H128 M140 71 H145 M123 80 H128 M140 80 H145 M131.5 62 H136.5 M131.5 71 H136.5 M131.5 80 H136.5" fill="none" stroke="#78d8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M129 101 V89 H139 V101" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="134" y="112" font-size="8.5" fill="#c3f4e2">Work outside</text>
+          <text x="134" y="122" font-size="8.5" fill="#c3f4e2">the home</text>
+      </g>
+      <g id="q592-reentry-indecision">
+          <rect x="16" y="130" width="145" height="28" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <path d="M32 154 V136" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 136 H41 L44 139 L41 142 H32 Z M32 145 H23 L20 148 L23 151 H32 Z" fill="#1b3049" stroke="#e3b264" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="102" y="142" font-size="8.5" fill="#ffe3b0" font-weight="bold">Career indecision</text>
+          <text x="102" y="152.5" font-size="8.5" fill="#ffe3b0">is very common</text>
+      </g>
+      <g id="q592-reentry-takeaway" data-component="takeaway">
+        <text x="88.5" y="179.5" font-size="10" fill="#cce5ff">Not a promotion or a job</text>
+        <text x="88.5" y="192.5" font-size="10" fill="#cce5ff">switch. Age does not matter</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

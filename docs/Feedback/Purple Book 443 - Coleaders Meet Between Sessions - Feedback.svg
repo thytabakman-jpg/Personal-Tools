@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q443-meet-title q443-meet-desc" data-purple-book-question="443" data-answer-index="0" data-concept-id="coleaders-meet-between-sessions" font-family="system-ui,sans-serif">
+  <title id="q443-meet-title">Coleaders Meet Between Sessions</title>
+  <desc id="q443-meet-desc">Two rows compare what happens between group sessions. With no meeting, the two leaders' arrows point in opposite directions in the next session. With a meeting between sessions, both arrows point the same way.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q443-meet-art" text-anchor="middle" font-size="10">
+      <text x="88" y="16" font-size="12" font-weight="bold" fill="#cce5ff">Coleaders Meet</text>
+      <text x="88" y="29" font-size="12" font-weight="bold" fill="#cce5ff">Between Sessions</text>
+      <text x="88" y="43" font-size="10" fill="#83b7e8">Talk, then lead together</text>
+      <g id="q443-meet-no-meeting">
+        <rect x="14" y="49" width="148" height="53" rx="5" fill="#14263b" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="88" y="60" font-size="9" font-weight="bold" fill="#e3b264">No meeting</text>
+        <rect x="18" y="65" width="36" height="33" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="36" y="75" font-size="8" fill="#ffe3b0">Session</text>
+        <path d="M60 82 H116" fill="none" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+        <rect x="122" y="65" width="36" height="33" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="140" y="75" font-size="8" fill="#ffe3b0">Session</text>
+        <path d="M138 82 H127 M130.5 78.5 L127 82 L130.5 85.5 M142 90 H153 M149.5 86.5 L153 90 L149.5 93.5" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 86 H48 M44.5 82.5 L48 86 L44.5 89.5" fill="none" stroke="#e3b264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88" y="95" font-size="7.5" fill="#ffe3b0">Cross purposes</text>
+      </g>
+      <g id="q443-meet-meeting">
+        <rect x="14" y="106" width="148" height="53" rx="5" fill="#14263b" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="88" y="117" font-size="9" font-weight="bold" fill="#78d8b8">They meet</text>
+        <rect x="18" y="122" width="36" height="33" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="36" y="132" font-size="8" fill="#c3f4e2">Session</text>
+        <path d="M24 143 H48 M44.5 139.5 L48 143 L44.5 146.5" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="77" cy="127" r="3.83" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M70.11 138.47 Q70.88 132.35 77 132.35 Q83.12 132.35 83.89 138.47 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="99" cy="127" r="3.83" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M92.11 138.47 Q92.88 132.35 99 132.35 Q105.12 132.35 105.89 138.47 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M59 133 H65 M111 133 H117" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="88" y="152" font-size="7.5" fill="#c3f4e2">Plan and review</text>
+        <rect x="122" y="122" width="36" height="33" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="140" y="132" font-size="8" fill="#c3f4e2">Session</text>
+        <path d="M128 138 H152 M148.5 134.5 L152 138 L148.5 141.5 M128 147 H152 M148.5 143.5 L152 147 L148.5 150.5" fill="none" stroke="#78d8b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q443-meet-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Without meetings, coleaders</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">may work at cross purposes</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

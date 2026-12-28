@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q163-structuring-in-counselling-title q163-structuring-in-counselling-desc" data-purple-book-question="163" data-answer-index="3" data-concept-id="structuring-in-counselling" font-family="system-ui,sans-serif">
+  <title id="q163-structuring-in-counselling-title">Structuring in Counselling</title>
+  <desc id="q163-structuring-in-counselling-desc">In the first session a counsellor shows a client a plan with three lines: my role, your role and the process. A widening wedge below shows that a wider cultural gap needs more structuring.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q163-structuring-in-counselling-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Structuring in</text><text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Counselling</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Explain it at the start</text>
+        <g id="q163-structuring-in-counselling-counsellor"><g transform="translate(33 82) scale(1.25)"><circle r="4.25" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="34" y="111" font-size="8" fill="#cce5ff">Counsellor</text></g>
+        <g id="q163-structuring-in-counselling-client"><g transform="translate(143 82) scale(1.25)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="143" y="111" font-size="8" fill="#dfc3f5">Client</text></g>
+        <g id="q163-structuring-in-counselling-first-session-plan"><rect x="59" y="58" width="62" height="59" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="90" y="70" font-size="8.5" fill="#c3f4e2" font-weight="bold">First session</text><path d="M64 75 H116" fill="none" stroke="#78d8b8" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 83 l2 2 l4 -4.5" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><text x="73" y="86" font-size="8" fill="#c3f4e2" text-anchor="start">My role</text><path d="M63 95 l2 2 l4 -4.5" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><text x="73" y="98" font-size="8" fill="#c3f4e2" text-anchor="start">Your role</text><path d="M63 107 l2 2 l4 -4.5" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><text x="73" y="110" font-size="8" fill="#c3f4e2" text-anchor="start">Process</text></g>
+        <g id="q163-structuring-in-counselling-gap-wedge"><path d="M20 146 L156 128 V146 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><text x="64" y="129" font-size="8" fill="#ffe3b0">More structuring needed</text><text x="20" y="160" font-size="8" fill="#ffe3b0" text-anchor="start">Small cultural gap</text><text x="156" y="160" font-size="8" fill="#ffe3b0" text-anchor="end">Wide gap</text></g>
+        <g id="q163-structuring-in-counselling-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Describe roles and process</text><text x="88" y="199" font-size="10" fill="#cce5ff">in the initial session</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

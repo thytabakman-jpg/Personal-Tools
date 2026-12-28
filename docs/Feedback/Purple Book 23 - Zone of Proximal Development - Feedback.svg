@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q23-zone-of-proximal-development-title q23-zone-of-proximal-development-desc" data-purple-book-question="23" data-answer-index="0" data-concept-id="zone-of-proximal-development" font-family="system-ui,sans-serif">
+  <title id="q23-zone-of-proximal-development-title">Zone of Proximal Development</title>
+  <desc id="q23-zone-of-proximal-development-desc">Three bands. At the bottom a child builds a small tower alone. In the middle, the zone, a child builds a taller tower with a teacher. At the top is a very tall task that is not possible yet.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q23-zone-of-proximal-development-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Zone of Proximal</text>
+      <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Development</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Lev Vygotsky</text>
+      <g id="q23-zone-of-proximal-development-not-yet">
+        <rect x="18" y="56" width="140" height="27" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+        <text x="26" y="73" font-size="8.5" fill="#cce5ff" text-anchor="start">Not yet, even with help</text>
+        <path d="M136 78 V73 H141 V68 H146 V63 H151" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="q23-zone-of-proximal-development-zone-with-help">
+        <rect x="18" y="87" width="140" height="46" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="2"/>
+        <text x="26" y="102" font-size="9.5" fill="#c3f4e2" font-weight="bold" text-anchor="start">The zone</text>
+        <text x="26" y="114" font-size="8.5" fill="#c3f4e2" text-anchor="start">Can do it</text>
+        <text x="26" y="125" font-size="8.5" fill="#c3f4e2" text-anchor="start">with help</text>
+        <circle cx="93" cy="103.2" r="8.2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M79.1 128 Q79.1 113.8 93 113.8 Q106.9 113.8 106.9 128 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="119" cy="111.5" r="5.5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M109.8 128 Q109.8 118.5 119 118.5 Q128.2 118.5 128.2 128 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M103 113 L111 116" fill="none" stroke="#83b7e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="138" y="119" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="138" y="110" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="138" y="101" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+      </g>
+      <g id="q23-zone-of-proximal-development-alone">
+        <rect x="18" y="137" width="140" height="29" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+        <text x="26" y="155" font-size="8.5" fill="#cce5ff" text-anchor="start">Can do it alone</text>
+        <circle cx="119" cy="146.8" r="5.2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M110.2 162.5 Q110.2 153.5 119 153.5 Q127.8 153.5 127.8 162.5 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="138" y="153.5" width="9" height="9" rx="1" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+      </g>
+      <g id="q23-zone-of-proximal-development-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">The gap between skill alone</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">and skill with a teacher</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

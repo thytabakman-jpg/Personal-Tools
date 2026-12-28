@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q436-three-styles-title q436-three-styles-desc" data-purple-book-question="436" data-answer-index="1" data-concept-id="three-leadership-styles" font-family="system-ui,sans-serif">
+  <title id="q436-three-styles-title">Three Leadership Styles</title>
+  <desc id="q436-three-styles-desc">Three small scenes. Autocratic: a leader above sends orders down to members. Democratic: the leader and members share a circle with two-way arrows. Laissez faire: the leader stands apart while the members work with each other.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q436-three-styles-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+      <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Three Leadership</text>
+      <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Styles</text>
+      <text x="88" y="49" font-size="10" fill="#83b7e8">Lewin, Lippitt, White, 1939</text>
+      <g id="q436-three-styles-autocratic">
+        <rect x="14" y="56" width="148" height="34" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <g transform="translate(42 62) scale(0.75)"><circle r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M34 68 L27.5 73 M31.99 72.75 L27.5 73 L28.89 68.72" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50 68 L56.5 73 M55.11 68.72 L56.5 73 L52.01 72.75" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(24 78.5) scale(0.7)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(60 78.5) scale(0.7)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="118" y="70" font-size="9.5" font-weight="bold" fill="#cce5ff">Autocratic</text>
+        <text x="118" y="82" font-size="8.5" fill="#cce5ff">The leader orders</text>
+      </g>
+      <g id="q436-three-styles-democratic">
+        <rect x="14" y="93" width="148" height="34" rx="5" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+        <g transform="translate(42 98.5) scale(0.75)"><circle r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(24 114) scale(0.7)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(60 114) scale(0.7)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M34 103 L27.5 109 M31.95 108.35 L27.5 109 L28.51 104.61 M29.55 103.65 L34 103 L32.99 107.39" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50 103 L56.5 109 M55.49 104.61 L56.5 109 L52.05 108.35 M51.01 107.39 L50 103 L54.45 103.65" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M33 118 L51 118 M47.29 115.46 L51 118 L47.29 120.54 M36.71 120.54 L33 118 L36.71 115.46" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="118" y="107" font-size="9.5" font-weight="bold" fill="#c3f4e2">Democratic</text>
+        <text x="118" y="119" font-size="8.5" fill="#c3f4e2">All take part</text>
+      </g>
+      <g id="q436-three-styles-laissez-faire">
+        <rect x="14" y="130" width="148" height="34" rx="5" fill="#24405c" stroke="#83b7e8" stroke-width="1.2"/>
+        <g transform="translate(25 142) scale(0.75)"><circle r="4.25" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <path d="M36 134 V160" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+        <g transform="translate(46 148) scale(0.65)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(64 148) scale(0.65)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g transform="translate(55 135.5) scale(0.65)"><circle r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="118" y="144" font-size="9.5" font-weight="bold" fill="#cce5ff">Laissez faire</text>
+        <text x="118" y="156" font-size="8" fill="#cce5ff">Leader is hands-off</text>
+      </g>
+      <g id="q436-three-styles-takeaway" data-component="takeaway">
+        <text x="88" y="186" font-size="10" fill="#cce5ff">Democratic: best in most</text>
+        <text x="88" y="199" font-size="10" fill="#cce5ff">situations, but not in all</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q310-implosive-therapy-title q310-implosive-therapy-desc" data-purple-book-question="310" data-answer-index="0" data-concept-id="implosive-therapy" font-family="system-ui,sans-serif">
+  <title id="q310-implosive-therapy-title">Implosive Therapy</title>
+  <desc id="q310-implosive-therapy-desc">A client sits with closed eyes. A very large snake appears only inside the thought cloud. On the floor beside the client there is no real snake. A strip says that the scene may use psychoanalytic symbols.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q310-implosive-therapy-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Implosive Therapy</text><text x="88" y="42" font-size="10" fill="#83b7e8">Always in the imagination</text>
+        <g id="q310-implosive-therapy-imagined-scene"><path d="M72 104 Q54 103 57 88 Q47 74 63 66 Q70 51 91 55 Q108 46 124 55 Q146 51 150 68 Q165 78 154 91 Q152 106 132 103 Q118 111 102 105 Q86 111 72 104 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.3"/><g transform="translate(102 83) scale(1.25)"><path d="M-24 8 Q-17 -2 -9 6 Q-1 14 6 5 Q11 -2 9 -9 Q8 -16 16 -16" fill="none" stroke="#e3b264" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M-24 8 Q-17 -2 -9 6 Q-1 14 6 5 Q11 -2 9 -9 Q8 -16 16 -16" fill="none" stroke="#54452f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="18" cy="-16" rx="6.5" ry="4.6" fill="#54452f" stroke="#e3b264" stroke-width="1.3"/><circle cx="19.5" cy="-17.3" r="1.1" fill="#ffe3b0"/><path d="M24.5 -15.5 H28 L30.5 -17.5 M28 -15.5 L30.5 -13.5" fill="none" stroke="#e3b264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></g><circle cx="55" cy="105" r="3.2" fill="#4d3a63" stroke="#c49be6"/><circle cx="48" cy="111" r="2" fill="#4d3a63" stroke="#c49be6"/></g>
+        <g id="q310-implosive-therapy-client"><g transform="translate(34 117) scale(1.25)"><circle r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-11 18 Q-10 8.5 0 8.5 Q10 8.5 11 18 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g><path d="M29.5 117 Q31 118.8 32.5 117 M35.5 117 Q37 118.8 38.5 117" fill="none" stroke="#cce5ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g id="q310-implosive-therapy-no-real-snake"><rect x="68" y="117" width="84" height="22" rx="5" fill="none" stroke="#83b7e8" stroke-width="1.2" stroke-dasharray="3 3"/><text x="110" y="131" font-size="8.5" fill="#cce5ff">No real snake here</text></g>
+        <g id="q310-implosive-therapy-symbols"><rect x="14" y="150" width="148" height="15.5" rx="4" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" /><text x="88" y="160.8" font-size="8.5" fill="#dfc3f5">May use psychoanalytic symbols</text></g>
+        <g id="q310-implosive-therapy-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Implosive starts with i,</text><text x="88" y="199" font-size="10" fill="#cce5ff">and so does imagination</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

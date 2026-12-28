@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q967-origin-title q967-origin-desc" data-purple-book-question="967" data-answer-index="2" data-concept-id="family-of-origin" font-family="system-ui,sans-serif">
+  <title id="q967-origin-title">Family of Origin</title>
+  <desc id="q967-origin-desc">A family tree. An amber outline holds two parents, a sibling and You, which is the family of origin. You also link to a partner and a child below, which is the family you form later.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q967-origin-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Family of Origin</text><text x="88" y="42" font-size="10" fill="#83b7e8">The family you grew up in</text>
+        <g id="q967-origin-origin-outline"><rect x="18" y="52" width="140" height="66" rx="9" fill="#24405c" stroke="#e3b264" stroke-width="1.2"/><text x="127" y="68" font-size="8.5" fill="#ffe3b0" font-weight="bold">Family</text><text x="127" y="79" font-size="8.5" fill="#ffe3b0" font-weight="bold">of origin</text></g>
+        <g id="q967-origin-parents"><path d="M40 73 V86 H88 V73 M46 86 V97 M82 86 V97" fill="none" stroke="#83b7e8" stroke-width="1.3"/><rect x="33" y="63" width="14" height="14" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><circle cx="88" cy="70" r="7.5" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><text x="64" y="81" font-size="8" fill="#cce5ff">Parents</text></g>
+        <g id="q967-origin-siblings"><rect x="39" y="97" width="14" height="14" fill="#294764" stroke="#83b7e8" stroke-width="1.4"/><circle cx="82" cy="104" r="10" fill="#54452f" stroke="#e3b264" stroke-width="1.8"/><text x="82" y="107" font-size="8" fill="#ffe3b0" font-weight="bold">You</text></g>
+        <g id="q967-origin-family-formed-later"><path d="M82 114 V133 H46 M64 133 V146" fill="none" stroke="#78d8b8" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="39" y="126" width="14" height="14" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/><circle cx="64" cy="153" r="7.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.4"/><text x="120" y="138" font-size="8.5" fill="#c3f4e2">Family you</text><text x="120" y="149" font-size="8.5" fill="#c3f4e2">form later</text></g>
+        <g id="q967-origin-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Bowen: patterns learned</text><text x="88" y="199" font-size="10" fill="#cce5ff">here can repeat later</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

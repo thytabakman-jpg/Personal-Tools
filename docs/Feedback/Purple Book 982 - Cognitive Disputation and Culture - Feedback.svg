@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q982-culture-title q982-culture-desc" data-purple-book-question="982" data-answer-index="3" data-concept-id="cognitive-disputation-and-culture" font-family="system-ui,sans-serif">
+  <title id="q982-culture-title">Cognitive Disputation and Culture</title>
+  <desc id="q982-culture-desc">A therapist disputes a belief with the words, Why must family be first? The client stands inside a purple circle of family and culture that says, Family comes first. An amber jagged line shows the clash between the two messages.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q982-culture-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Cognitive Disputation</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">and Culture</text><text x="88" y="49" font-size="10" fill="#83b7e8">A criticism of REBT</text>
+        <g id="q982-culture-culture-circle"><circle cx="122" cy="98" r="38" fill="#30304f" stroke="#c49be6" stroke-width="1.4"/><text x="122" y="71" font-size="8.5" fill="#dfc3f5" font-weight="bold">Culture</text><g transform="translate(105 110) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(139 110) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><g transform="translate(122 108) scale(1.2)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g></g>
+        <g id="q982-culture-cultural-message"><rect x="93" y="77" width="58" height="23" rx="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="122" y="87" font-size="8" fill="#dfc3f5">Family</text><text x="122" y="96" font-size="8" fill="#dfc3f5">comes first</text></g>
+        <g id="q982-culture-therapist"><path d="M22 62 H65 Q69 62 69 66 V92 Q69 96 65 96 H48 L43 104 L39 96 H22 Q18 96 18 92 V66 Q18 62 22 62 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="43.5" y="73" font-size="8" fill="#cce5ff">Why must</text><text x="43.5" y="82.5" font-size="8" fill="#cce5ff">family</text><text x="43.5" y="92" font-size="8" fill="#cce5ff">be first?</text><g transform="translate(43 113) scale(1.3)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><text x="43" y="140" font-size="8.5" fill="#cce5ff">Therapist</text></g>
+        <g id="q982-culture-clash"><path d="M77 62 L72.5 71 L78 79 L72.5 88 L77 96" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linejoin="round"/></g>
+        <g id="q982-culture-adapt"><rect x="20" y="147" width="136" height="16" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><text x="88" y="158" font-size="8" fill="#c3f4e2">First ask what the belief means</text></g>
+        <g id="q982-culture-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Disputing a belief can go</text><text x="88" y="199" font-size="10" fill="#cce5ff">against cultural messages</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

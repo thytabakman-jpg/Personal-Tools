@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1023-sex-differences-title q1023-sex-differences-desc" data-purple-book-question="1023" data-answer-index="2" data-concept-id="sex-differences-in-suicide-method" font-family="system-ui,sans-serif">
+  <title id="q1023-sex-differences-title">Sex Differences in Suicide Method</title>
+  <desc id="q1023-sex-differences-desc">Two pairs of bars show the pattern only. For deaths by suicide the bar for men is longer. For attempts the bar for women is longer. Small text gives the exam pair of methods and a note on present data in the United States.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1023-sex-differences-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Sex Differences</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">in Suicide Method</text><text x="88" y="49" font-size="10" fill="#83b7e8">Deaths, attempts, methods</text>
+        <g id="q1023-sex-differences-deaths"><text x="19" y="64" font-size="8.5" fill="#cce5ff" font-weight="bold" text-anchor="start">Deaths by suicide</text><text x="19" y="76.5" font-size="8.5" fill="#cce5ff" text-anchor="start">Men</text><rect x="56" y="68" width="101" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="106.5" y="76.5" font-size="8.5" fill="#cce5ff" font-weight="bold">More</text><text x="19" y="90.5" font-size="8.5" fill="#dfc3f5" text-anchor="start">Women</text><rect x="56" y="82" width="27" height="11" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/></g>
+        <g id="q1023-sex-differences-attempts"><text x="19" y="106" font-size="8.5" fill="#cce5ff" font-weight="bold" text-anchor="start">Suicide attempts</text><text x="19" y="118.5" font-size="8.5" fill="#cce5ff" text-anchor="start">Men</text><rect x="56" y="110" width="45" height="11" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="19" y="132.5" font-size="8.5" fill="#dfc3f5" text-anchor="start">Women</text><rect x="56" y="124" width="101" height="11" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="106.5" y="132.5" font-size="8.5" fill="#dfc3f5" font-weight="bold">More</text></g>
+        <g id="q1023-sex-differences-methods-text"><text x="88" y="149" font-size="8" fill="#cce5ff">Exam: men, firearms; women, poison</text><text x="88" y="161" font-size="8" fill="#ffe3b0">Now (US): firearms lead for both</text></g>
+        <g id="q1023-sex-differences-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Men die more often;</text><text x="88" y="199" font-size="10" fill="#cce5ff">women attempt more often</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

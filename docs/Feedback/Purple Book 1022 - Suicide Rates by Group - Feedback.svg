@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1022-rates-by-group-title q1022-rates-by-group-desc" data-purple-book-question="1022" data-answer-index="3" data-concept-id="suicide-rates-by-group" font-family="system-ui,sans-serif">
+  <title id="q1022-rates-by-group-title">Suicide Rates by Group</title>
+  <desc id="q1022-rates-by-group-desc">Two columns compare exam figures for yearly suicide deaths per 100,000 people: about 12.5 for the general public and about 2 for African American women. A note says that both rates are now higher, with the same pattern.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1022-rates-by-group-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Suicide Rates</text><text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">by Group</text><text x="88" y="49" font-size="10" fill="#83b7e8">Deaths per 100,000 people</text>
+        <g id="q1022-rates-by-group-scale"><path d="M20 131 H156" stroke="#7892b0" stroke-width="1.2"/></g>
+        <g id="q1022-rates-by-group-general-public"><rect x="38" y="71" width="32" height="60" rx="2" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><text x="54" y="66" font-size="9" fill="#cce5ff" font-weight="bold">about 12.5</text><text x="54" y="142" font-size="8.5" fill="#cce5ff">General public</text></g>
+        <g id="q1022-rates-by-group-african-american-women"><rect x="106" y="121.4" width="32" height="9.6" rx="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><text x="122" y="116" font-size="9" fill="#dfc3f5" font-weight="bold">about 2</text><text x="122" y="142" font-size="8.5" fill="#dfc3f5">Black women</text><text x="122" y="92" font-size="9" fill="#dfc3f5">Exam: very</text><text x="122" y="102" font-size="9" fill="#dfc3f5">low rate</text></g>
+        <g id="q1022-rates-by-group-now-note"><rect x="15" y="148" width="146" height="16" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><text x="88" y="159" font-size="8.5" fill="#ffe3b0">Now: both higher, same pattern</text></g>
+        <g id="q1022-rates-by-group-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">A low group rate does not</text><text x="88" y="199" font-size="10" fill="#cce5ff">mean no risk: always assess</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

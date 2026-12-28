@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q331-labels-as-excuses-title q331-labels-as-excuses-desc" data-purple-book-question="331" data-answer-index="1" data-concept-id="labels-as-excuses" font-family="system-ui,sans-serif">
+  <title id="q331-labels-as-excuses-title">Labels as Excuses</title>
+  <desc id="q331-labels-as-excuses-desc">A client holds up a large diagnostic label that works like a permission slip. The slip ticks two boxes: act sick, and not responsible. Glasser rejected diagnosis for this reason. A note adds that a diagnosis now helps to guide care.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q331-labels-as-excuses-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <g id="q331-labels-as-excuses-heading"><text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Labels as Excuses</text><text x="88" y="42" font-size="10" fill="#83b7e8">Glasser on diagnosis</text></g>
+        <g id="q331-labels-as-excuses-client"><g transform="translate(38 94) scale(1.55)"><circle cx="0" cy="0" r="6" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M-11 19 Q-10 8.5 0 8.5 Q10 8.5 11 19 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="38" y="138" font-size="8.5" fill="#cce5ff">Client</text><path d="M52 116 Q61 114 66 106" fill="none" stroke="#83b7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="q331-labels-as-excuses-permission-label"><path d="M66 68 L78 55 H152 Q157 55 157 60 V130 Q157 135 152 135 H71 Q66 135 66 130 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="68" r="3.2" fill="#1b3049" stroke="#e3b264" stroke-width="1.2"/><text x="117" y="71" font-size="9.5" fill="#ffe3b0" font-weight="bold">DIAGNOSIS</text><text x="112" y="85" font-size="8.5" fill="#e3b264">Permission to:</text><path d="M74 91 H149" fill="none" stroke="#e3b264" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="75" y="97" width="10" height="10" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M77 102 L79.5 105 L84.5 97.5" fill="none" stroke="#ffe3b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="91" y="105.5" font-size="9" fill="#ffe3b0" text-anchor="start">act sick</text><rect x="75" y="115" width="10" height="10" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M77 120 L79.5 123 L84.5 115.5" fill="none" stroke="#ffe3b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="123.5" font-size="8" fill="#ffe3b0" text-anchor="start">not responsible</text></g>
+        <g id="q331-labels-as-excuses-present-practice"><text x="88" y="157" font-size="8.5" fill="#c3f4e2">Now: a diagnosis helps guide care</text></g>
+        <g id="q331-labels-as-excuses-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Exam: labels permit acting</text><text x="88" y="199" font-size="10" fill="#cce5ff">sick or irresponsible</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

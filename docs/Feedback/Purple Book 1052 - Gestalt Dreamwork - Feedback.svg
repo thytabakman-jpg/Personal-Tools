@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1052-dreamwork-title q1052-dreamwork-desc" data-purple-book-question="1052" data-answer-index="2" data-concept-id="gestalt-dreamwork" font-family="system-ui,sans-serif">
+  <title id="q1052-dreamwork-title">Gestalt Dreamwork</title>
+  <desc id="q1052-dreamwork-desc">A client speaks from inside a dream cloud that holds a house, a moon and a storm. Past-tense telling, I saw a storm, changes to present-tense telling, I am the storm. Each part of the dream stands for a part of the self. This is Gestalt work, not applied behaviour analysis.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q1052-dreamwork-art" text-anchor="middle" font-size="10" transform="translate(0 -6)">
+<text x="88.5" y="25" font-size="13" fill="#cce5ff" font-weight="bold">Gestalt Dreamwork</text>
+<text x="88.5" y="40" font-size="10" fill="#83b7e8">Tell the dream as if now</text>
+<g id="q1052-dreamwork-dream-cloud">
+  <path d="M74 100 Q58 101 58 88 Q56 76 68 74 Q68 58 86 60 Q95 48 111 55 Q126 47 136 58 Q152 57 152 72 Q163 76 159 88 Q156 101 142 100 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="96" r="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><circle cx="46" cy="101" r="2" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+</g>
+<g id="q1052-dreamwork-dream-parts">
+  <path d="M71 80 L80 72 L89 80 V93 H71 Z" fill="#54452f" stroke="#ffe3b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 93 V85 H83 V93" fill="none" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 63 A8 8 0 1 0 116 76 A7 7 0 0 1 112 63 Z" fill="#e3b264" stroke="#ffe3b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M127 79 Q122 79 122.5 74.5 Q123 71 127 71.5 Q129 65 135 67 Q141 66 142 72 Q147 73 146 77 Q145 79 142 79 Z" fill="#294764" stroke="#cce5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 80 L131 87 H137 L133 94" fill="none" stroke="#ffe3b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="q1052-dreamwork-client">
+  <g transform="translate(31 95) scale(1.2)"><circle cx="0" cy="0" r="5" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M-9 16 Q-8 7.5 0 7.5 Q8 7.5 9 16 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/></g>
+  <text x="33" y="127" font-size="8.5" fill="#cce5ff">Client</text>
+</g>
+<g id="q1052-dreamwork-change-to-present-tense">
+  <rect x="56" y="107" width="105" height="17" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+  <text x="108.5" y="118.5" font-size="8.5" fill="#ffe3b0">Not: “I saw a storm”</text>
+  <path d="M108.5 125.5 V132 M105 129 L108.5 132.5 L112 129" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56" y="134" width="105" height="17" rx="5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+  <text x="108.5" y="145.5" font-size="8.5" fill="#c3f4e2" font-weight="bold">Say: “I am the storm”</text>
+</g>
+<g id="q1052-dreamwork-school-contrast">
+  <text x="88.5" y="163" font-size="8" fill="#cce5ff">Gestalt, not behaviour therapy</text>
+</g>
+<g id="q1052-dreamwork-takeaway" data-component="takeaway">
+<text x="88.5" y="186" font-size="10" fill="#cce5ff">Each dream part can be</text>
+<text x="88.5" y="199" font-size="10" fill="#cce5ff">a part of the self (Perls)</text>
+</g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

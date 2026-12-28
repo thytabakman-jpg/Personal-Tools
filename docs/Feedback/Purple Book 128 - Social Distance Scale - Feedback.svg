@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q128-distance-title q128-distance-desc" data-purple-book-question="128" data-answer-index="1" data-concept-id="social-distance-scale" font-family="system-ui,sans-serif">
+  <title id="q128-distance-title">Social Distance Scale</title>
+  <desc id="q128-distance-desc">A scale with six rows. From top to bottom, a person accepts someone from another ethnic group as family, friend, neighbour, co-worker, visitor only, or not at all. The line between them becomes longer in each row, so more distance shows a more negative attitude.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q128-distance-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Social Distance Scale</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Emory Bogardus, 1920s</text>
+        <g id="q128-distance-question">
+          <text x="88" y="57" font-size="8.5" fill="#cce5ff" font-weight="bold">How close would I accept them?</text>
+        </g>
+        <g id="q128-distance-self-line">
+          <path d="M70 65 V161" fill="none" stroke="#cce5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q128-distance-steps">
+          <text x="18" y="76.0" font-size="8.5" fill="#c3f4e2" text-anchor="start">Family</text>
+          <path d="M70 73.0 H73" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(80 69.6) scale(0.8)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="18" y="92.5" font-size="8.5" fill="#c3f4e2" text-anchor="start">Friend</text>
+          <path d="M70 89.5 H87" fill="none" stroke="#78d8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(94 86.1) scale(0.8)" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="18" y="109.0" font-size="8.5" fill="#cce5ff" text-anchor="start">Neighbour</text>
+          <path d="M70 106.0 H101" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(108 102.6) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="18" y="125.5" font-size="8.5" fill="#cce5ff" text-anchor="start">Co-worker</text>
+          <path d="M70 122.5 H115" fill="none" stroke="#83b7e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(122 119.1) scale(0.8)" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="18" y="142.0" font-size="8.5" fill="#ffe3b0" text-anchor="start">Visitor only</text>
+          <path d="M70 139.0 H129" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(136 135.6) scale(0.8)" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+          <text x="18" y="158.5" font-size="8.5" fill="#ffe3b0" text-anchor="start">Keep out</text>
+          <path d="M70 155.5 H143" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(150 152.1) scale(0.8)" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g>
+        </g>
+        <g id="q128-distance-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Measures feelings toward</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">other ethnic groups</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

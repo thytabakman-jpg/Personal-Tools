@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q942-guided-imagery-title q942-guided-imagery-desc" data-purple-book-question="942" data-answer-index="2" data-concept-id="guided-imagery" font-family="system-ui,sans-serif">
+  <title id="q942-guided-imagery-title">Guided Imagery</title>
+  <desc id="q942-guided-imagery-desc">A person rests in a chair with closed eyes. A large thought cloud shows a calm scene with hills, a sun and water, and the person coping well in it.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q942-guided-imagery-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Guided Imagery</text><text x="88" y="42" font-size="10" fill="#83b7e8">Picture a helpful scene</text>
+        <g id="q942-guided-imagery-imagined-scene"><path d="M52 118 Q34 118 36 102 Q24 92 35 80 Q36 62 56 65 Q68 53 86 60 Q104 51 119 62 Q140 58 144 76 Q160 84 151 99 Q152 118 132 118 Z" fill="#24405c" stroke="#83b7e8" stroke-width="1.4"/><circle cx="66" cy="78" r="6.5" fill="#e3b264"/><path d="M44 106 Q60 84 76 99 Q98 72 120 96 Q132 88 144 106 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M58 112 Q63 109.5 68 112 T78 112 T88 112 T98 112 T108 112 T118 112" fill="none" stroke="#83b7e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(109 83) scale(0.85)" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"><circle r="4.25"/><path d="M-7.65 12.75 Q-6.8 5.95 0 5.95 Q6.8 5.95 7.65 12.75 Z"/></g><text x="115" y="75" font-size="8" fill="#dfc3f5">Coping well</text></g>
+        <g id="q942-guided-imagery-thought-trail"><g fill="#24405c" stroke="#83b7e8" stroke-width="1.2"><circle cx="55" cy="125" r="3.5"/><circle cx="48" cy="133" r="2.2"/></g></g>
+        <g id="q942-guided-imagery-client-at-rest"><circle cx="37" cy="140" r="6" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/><path d="M34 140 q1.3 1.5 2.6 0 M38.5 140 q1.3 1.5 2.6 0" fill="none" stroke="#dfc3f5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 164 Q27 148.5 37 148.5 Q47 148.5 47 164 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g id="q942-guided-imagery-steps"><text x="107" y="140" font-size="8.5" fill="#cce5ff">Relax, close the eyes,</text><text x="107" y="153" font-size="8.5" fill="#cce5ff">see and feel the scene</text></g>
+        <g id="q942-guided-imagery-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Pictured in the mind,</text><text x="88" y="199" font-size="10" fill="#cce5ff">not acted out</text></g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

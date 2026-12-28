@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q252-shadow-title q252-shadow-desc" data-purple-book-question="252" data-answer-index="2" data-concept-id="shadow" font-family="system-ui,sans-serif">
+  <title id="q252-shadow-title">Shadow</title>
+  <desc id="q252-shadow-desc">A shy person stands with arms held in. The large purple shadow cast on the wall behind stands with arms wide open and is outgoing: the opposite, denied side of the personality. The shadow can appear in dreams and in projection.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q252-shadow-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" fill="#cce5ff" font-weight="bold">Shadow</text><text x="88" y="42" font-size="10" fill="#83b7e8">Jung: the side we deny</text>
+        <g id="q252-shadow-wall-and-floor">
+          <path d="M17 139 H159" fill="none" stroke="#7892b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="q252-shadow-denied-side">
+          <circle cx="112" cy="75" r="10" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+          <path d="M103 90 H121 L118 113 L125 139 H116 L112 119 L108 139 H99 L106 113 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M104 93 L82 69 M120 93 L143 69" fill="none" stroke="#c49be6" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M105 94 L82 69 M119 94 L143 69" fill="none" stroke="#4d3a63" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M106 77 Q112 84 118 77" fill="none" stroke="#dfc3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M55 139 L99 139" fill="none" stroke="#c49be6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="144" y="112" font-size="9" fill="#c49be6" font-weight="bold">Denied:</text>
+          <text x="144" y="124" font-size="8.5" fill="#dfc3f5">outgoing</text>
+        </g>
+        <g id="q252-shadow-conscious-self">
+          <circle cx="45" cy="91" r="7" fill="#355a7d" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M37 102 H53 L52 121 L52 139 H46.5 L45 124 L43.5 139 H38 L38 121 Z" fill="#355a7d" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38.5 105 L41 115 L49 111 M51.5 105 L49 115 L41 111" fill="none" stroke="#83b7e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42.5 95 H47.5" fill="none" stroke="#cce5ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="45" y="66" font-size="9" fill="#83b7e8" font-weight="bold">Shown:</text>
+          <text x="45" y="78" font-size="8.5" fill="#cce5ff">shy</text>
+        </g>
+        <g id="q252-shadow-where-it-appears">
+          <rect x="17" y="146" width="142" height="17" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+          <text x="88" y="157.5" font-size="8.5" fill="#ffe3b0">Seen in dreams and projection</text>
+        </g>
+        <g id="q252-shadow-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">What we refuse to see in us</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">It is not always negative</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

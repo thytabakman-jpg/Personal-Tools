@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q959-native-american-health-risks-title q959-native-american-health-risks-desc" data-purple-book-question="959" data-answer-index="2" data-concept-id="native-american-health-risks" font-family="system-ui,sans-serif">
+  <title id="q959-native-american-health-risks-title">Native American Health Risks</title>
+  <desc id="q959-native-american-health-risks-desc">Two bars, alcohol problems and suicide, rise above a dashed line for the United States average. Below the ground, roots connect them with historical trauma, poverty and poor access to care.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q959-native-american-health-risks-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Native American</text>
+        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">Health Risks</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Hardship raises the risk</text>
+        <g id="q959-native-american-health-risks-raised-rates">
+          <rect x="20" y="62" width="46" height="58" rx="3" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
+          <rect x="74" y="62" width="46" height="58" rx="3" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" />
+          <text x="43" y="76" font-size="8.5" font-weight="bold" fill="#cce5ff">Alcohol</text>
+          <text x="43" y="86" font-size="8.5" font-weight="bold" fill="#cce5ff">problems</text>
+          <text x="97" y="81" font-size="8.5" font-weight="bold" fill="#dfc3f5">Suicide</text>
+        </g>
+        <g id="q959-native-american-health-risks-average-line">
+          <path d="M15 101 H126" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+          <text x="145" y="99" font-size="7.5" fill="#ffe3b0">US</text>
+          <text x="145" y="108" font-size="7.5" fill="#ffe3b0">average</text>
+        </g>
+        <g id="q959-native-american-health-risks-linked-roots">
+          <path d="M18 120 H158" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M43 120 V139 M43 120 Q52 132 80 139 M97 120 Q104 132 137 139 M97 120 Q95 131 90 139" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="15" y="140" width="46" height="23" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+          <rect x="65" y="140" width="42" height="23" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+          <rect x="111" y="140" width="50" height="23" rx="4" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" />
+          <text x="38" y="149.5" font-size="7.5" fill="#c3f4e2">Historical</text>
+          <text x="38" y="158.5" font-size="7.5" fill="#c3f4e2">trauma</text>
+          <text x="86" y="154" font-size="7.5" fill="#c3f4e2">Poverty</text>
+          <text x="136" y="149.5" font-size="7.5" fill="#c3f4e2">Poor access</text>
+          <text x="136" y="158.5" font-size="7.5" fill="#c3f4e2">to care</text>
+        </g>
+        <g id="q959-native-american-health-risks-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Exam: both risks are higher</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">Science: many do not drink</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

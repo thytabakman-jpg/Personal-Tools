@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q440-burnout-title q440-burnout-desc" data-purple-book-question="440" data-answer-index="0" data-concept-id="coleadership-and-burnout" font-family="system-ui,sans-serif">
+  <title id="q440-burnout-title">Coleadership and Burnout</title>
+  <desc id="q440-burnout-desc">The same heavy load of group demands is held up by one leader with a low battery, and by two coleaders with a fuller battery. Below, a shield shows that two leaders can watch over the safety of the group.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q440-burnout-art" text-anchor="middle" font-size="10">
+      <text x="88" y="16" font-size="12" font-weight="bold" fill="#cce5ff">Coleadership</text>
+      <text x="88" y="29" font-size="12" font-weight="bold" fill="#cce5ff">and Burnout</text>
+      <text x="88" y="43" font-size="10" fill="#83b7e8">A shared load is lighter</text>
+      <g id="q440-burnout-one-leader">
+        <rect x="15" y="50" width="70" height="76" rx="5" fill="#14263b" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="23" y="55" width="54" height="17" rx="2" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
+        <text x="50" y="66.5" font-size="8.5" fill="#ffe3b0">Demands</text>
+        <path d="M44 88 L37 74 M56 88 L63 74" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="82" r="4.25" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/><path d="M42.35 94.75 Q43.2 87.95 50 87.95 Q56.8 87.95 57.65 94.75 Z" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="50" y="106" font-size="8.5" fill="#ffe3b0">One leader</text>
+        <rect x="36" y="111" width="26" height="10" rx="2" fill="#14263b" stroke="#e3b264" stroke-width="1.2"/>
+        <rect x="62.8" y="114" width="2.4" height="4" fill="#e3b264"/>
+        <rect x="38.5" y="113.5" width="4.2" height="5" fill="#e3b264"/>
+      </g>
+      <g id="q440-burnout-two-coleaders">
+        <rect x="91" y="50" width="70" height="76" rx="5" fill="#14263b" stroke="#78d8b8" stroke-width="1.2"/>
+        <rect x="99" y="55" width="54" height="17" rx="2" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+        <text x="126" y="66.5" font-size="8.5" fill="#c3f4e2">Demands</text>
+        <path d="M107 88 L102 74 M145 88 L150 74" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="113" cy="82" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M105.35 94.75 Q106.2 87.95 113 87.95 Q119.8 87.95 120.65 94.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="139" cy="82" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/><path d="M131.35 94.75 Q132.2 87.95 139 87.95 Q145.8 87.95 146.65 94.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="126" y="106" font-size="8.5" fill="#c3f4e2">Two leaders</text>
+        <rect x="112" y="111" width="26" height="10" rx="2" fill="#14263b" stroke="#78d8b8" stroke-width="1.2"/>
+        <rect x="138.8" y="114" width="2.4" height="4" fill="#78d8b8"/>
+        <rect x="114.5" y="113.5" width="4.2" height="5" fill="#78d8b8"/>
+        <rect x="120.0" y="113.5" width="4.2" height="5" fill="#78d8b8"/>
+        <rect x="125.5" y="113.5" width="4.2" height="5" fill="#78d8b8"/>
+        <rect x="131.0" y="113.5" width="4.2" height="5" fill="#78d8b8"/>
+      </g>
+      <g id="q440-burnout-safety">
+        <rect x="15" y="131" width="146" height="27" rx="4" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+        <path d="M29 135 L38 138 V144 Q38 151 29 154.5 Q20 151 20 144 V138 Z" fill="none" stroke="#78d8b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 144.5 L28 147.5 L33.5 141.5" fill="none" stroke="#78d8b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="99" y="142.5" font-size="8.5" fill="#c3f4e2">Safer: one can lead while</text>
+        <text x="99" y="153" font-size="8.5" fill="#c3f4e2">one watches the group</text>
+      </g>
+      <g id="q440-burnout-takeaway" data-component="takeaway">
+        <text x="88" y="180" font-size="10" fill="#cce5ff">Coleadership can reduce</text>
+        <text x="88" y="193" font-size="10" fill="#cce5ff">burnout and support safety</text>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

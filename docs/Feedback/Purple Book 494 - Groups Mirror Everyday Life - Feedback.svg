@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q494-mirror-title q494-mirror-desc" data-purple-book-question="494" data-answer-index="3" data-concept-id="groups-mirror-everyday-life" font-family="system-ui,sans-serif">
+<title id="q494-mirror-title">Groups Mirror Everyday Life</title>
+<desc id="q494-mirror-desc">Three members talk in a group on the left. On the right, a standing mirror shows the same three people talking in everyday life, with symbols for home, work and friends.</desc>
+<g transform="translate(8.58 1.25) scale(0.92)">
+<rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+<g id="q494-mirror-art" text-anchor="middle" font-size="10">
+<g id="q494-mirror-heading">
+<text x="88.5" y="16" font-size="12" fill="#cce5ff" font-weight="bold">Groups Mirror</text>
+<text x="88.5" y="29" font-size="12" fill="#cce5ff" font-weight="bold">Everyday Life</text>
+<text x="88.5" y="43" font-size="10" fill="#83b7e8">A small model of social life</text>
+</g>
+<g id="q494-mirror-group">
+<text x="43" y="60" font-size="8.5" fill="#dfc3f5" font-weight="bold">In the group</text>
+<g transform="translate(2 7)">
+<g transform="translate(27 89) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(55 89) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<path d="M20 62 h14 v9 h-8 l-3 3 v-3 h-3 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M48 62 h14 v9 h-8 l-3 3 v-3 h-3 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(41 109) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M20 124 Q43 133 66 124" fill="none" stroke="#83b7e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="q494-mirror-link">
+<path d="M74 96 H86 M77 93 L74 96 L77 99 M83 93 L86 96 L83 99" fill="none" stroke="#78d8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="q494-mirror-mirror-of-life">
+<text x="127" y="60" font-size="8.5" fill="#c3f4e2" font-weight="bold">Everyday life</text>
+<rect x="91" y="65" width="72" height="67" rx="14" fill="#24443f" stroke="#78d8b8" stroke-width="1.2"/>
+<g transform="translate(86 7)">
+<g transform="translate(27 89) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(55 89) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<path d="M20 62 h14 v9 h-8 l-3 3 v-3 h-3 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M48 62 h14 v9 h-8 l-3 3 v-3 h-3 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(41 109) scale(1)">
+<circle cy="-6" r="4.25" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#4d3a63" stroke="#c49be6" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+<g id="q494-mirror-everyday-places">
+<path d="M17 148 L24 141 L31 148 V156 H17 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="34" y="155" font-size="8.5" fill="#cce5ff" text-anchor="start">Home</text>
+<rect x="66" y="145" width="14" height="11" rx="1.5" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<path d="M70 145 V142 H76 V145 M66 150 H80" fill="none" stroke="#78d8b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="83" y="155" font-size="8.5" fill="#cce5ff" text-anchor="start">Work</text>
+<g transform="translate(116 150) scale(0.72)">
+<circle cy="-6" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(125 150) scale(0.72)">
+<circle cy="-6" r="4.25" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+<path d="M-7.65 6.75 Q-6.8 -0.05 0 -0.05 Q6.8 -0.05 7.65 6.75 Z" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<text x="133" y="155" font-size="8.5" fill="#cce5ff" text-anchor="start">Peers</text>
+</g>
+<g id="q494-mirror-takeaway">
+<text x="88.5" y="180" font-size="10" fill="#cce5ff">People relate in a group</text>
+<text x="88.5" y="193" font-size="10" fill="#cce5ff">much as they do outside it</text>
+</g>
+</g>
+</g>
+<path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>

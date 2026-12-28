@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q352-cognitive-therapy-title q352-cognitive-therapy-desc" data-purple-book-question="352" data-answer-index="2" data-concept-id="cognitive-therapy" font-family="system-ui,sans-serif">
+  <title id="q352-cognitive-therapy-title">Cognitive Therapy</title>
+  <desc id="q352-cognitive-therapy-desc">A thought record with two columns. A friend does not reply. The first thought, she hates me, leads to feeling sad. After a check of the evidence, the thought she may be busy leads to feeling calmer. A strip lists depression, anxiety and phobias as uses.</desc>
+  <g transform="translate(8.58 1.25) scale(0.92)">
+    <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
+    <g id="q352-cognitive-therapy-art" text-anchor="middle" font-size="10">
+      <g transform="translate(0 -6)">
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Cognitive Therapy</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Aaron T. Beck (CT, CBT)</text>
+        <g id="q352-cognitive-therapy-thought-record">
+          <rect x="17" y="49" width="142" height="93" rx="5" fill="#22405d" stroke="#83b7e8" stroke-width="1.2"/>
+          <text x="88" y="60" font-size="7.5" fill="#cce5ff">Thought record: a friend is silent</text>
+          <path d="M17 65 H159" fill="none" stroke="#83b7e8" stroke-width="1"/>
+        </g>
+        <g id="q352-cognitive-therapy-first-thought">
+          <rect x="22" y="70" width="50" height="26" rx="9" fill="#3b3157" stroke="#B38FE5" stroke-width="1.2"/>
+          <circle cx="35" cy="100" r="2.3" fill="#3b3157" stroke="#B38FE5" stroke-width="1.2"/>
+          <text x="47.0" y="81.5" font-size="8.5" fill="#e2d3fa">“She</text>
+          <text x="47.0" y="91.5" font-size="8.5" fill="#e2d3fa">hates me”</text>
+          <path d="M47 99 V113 M43.5 109 L47 113 L50.5 109" fill="none" stroke="#83b7e8" stroke-width="1.4"/>
+          <rect x="27" y="117" width="40" height="18" rx="9" fill="#17474a" stroke="#00BCAA" stroke-width="1.2"/>
+          <text x="47" y="129" font-size="9" fill="#b9f3ec">Sad</text>
+        </g>
+        <g id="q352-cognitive-therapy-check-evidence">
+          <circle cx="87" cy="80" r="6.5" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/>
+          <path d="M91.8 84.8 L97 90" fill="none" stroke="#83b7e8" stroke-width="2.2"/>
+          <text x="88" y="103" font-size="8.5" fill="#cce5ff">Check</text>
+          <text x="88" y="113" font-size="8.5" fill="#cce5ff">evidence</text>
+          <path d="M78 121 H99" fill="none" stroke="#83b7e8" stroke-width="1.4"/><path d="M95 117.5 L99 121 L95 124.5" fill="none" stroke="#83b7e8" stroke-width="1.4"/>
+        </g>
+        <g id="q352-cognitive-therapy-tested-thought">
+          <rect x="104" y="70" width="50" height="26" rx="9" fill="#3b3157" stroke="#B38FE5" stroke-width="1.2"/>
+          <circle cx="117" cy="100" r="2.3" fill="#3b3157" stroke="#B38FE5" stroke-width="1.2"/>
+          <text x="129.0" y="81.5" font-size="8.5" fill="#e2d3fa">“She may</text>
+          <text x="129.0" y="91.5" font-size="8.5" fill="#e2d3fa">be busy”</text>
+          <path d="M129 99 V113 M125.5 109 L129 113 L132.5 109" fill="none" stroke="#83b7e8" stroke-width="1.4"/>
+          <rect x="107" y="117" width="44" height="18" rx="9" fill="#17474a" stroke="#00BCAA" stroke-width="1.2"/>
+          <text x="129" y="129" font-size="9" fill="#b9f3ec">Calmer</text>
+        </g>
+        <g id="q352-cognitive-therapy-uses">
+          <rect x="17" y="148" width="142" height="16" rx="8" fill="#285b4a" stroke="#78d8b8" stroke-width="1.2"/>
+          <text x="88" y="159" font-size="8.5" fill="#c3f4e2">Depression, anxiety, phobias</text>
+        </g>
+        <g id="q352-cognitive-therapy-takeaway" data-component="takeaway">
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Record distorted thoughts,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">test them, feel better</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>
+</svg>
