@@ -32,5 +32,29 @@ with sync_playwright() as pw:
     print("Cross-origin result:", result, flush=True)
     if not result.get("ok") or not result.get("svg") or result.get("invalid"):
         raise SystemExit("Study Guide origin cannot fetch valid Drawing Library SVG")
+    result = page.evaluate("""async () => {
+      if (typeof sgNativeSvgFrame !== 'function') {
+        return {available:false, reason:'Study Guide live renderer not exposed on this page'};
+      }
+      const host=document.createElement('div');
+      host.style.cssText='position:absolute;left:-10000px;width:300px;height:200px';
+      document.body.append(host);
+      const source='Drawings/People - Aaron Beck v1.svg';
+      const stored='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" data-library-source="'+source+'"><text>STORED FALLBACK</text></svg>';
+      const shown=sgNativeSvgFrame(stored,host);
+      const frame=host.querySelector('iframe');
+      if (!shown || !frame) return {available:true,shown,frame:!!frame};
+      for(let i=0;i<50;i++){
+        if(frame.srcdoc && !frame.srcdoc.includes('STORED FALLBACK')) break;
+        await new Promise(resolve=>setTimeout(resolve,100));
+      }
+      const result={available:true,shown,loaded:!!frame.srcdoc&&!frame.srcdoc.includes('STORED FALLBACK'),
+        valid:!!frame.srcdoc&&frame.srcdoc.includes('<svg')};
+      host.remove();
+      return result;
+    }""")
+    print("Study Guide live SVG renderer:", result, flush=True)
+    if not result.get("available") or not result.get("shown") or not result.get("loaded") or not result.get("valid"):
+        raise SystemExit("Study Guide live renderer did not replace the fallback with current Library art")
     browser.close()
 print("PASS: live Study Guide origin fetches canonical public artwork", flush=True)
