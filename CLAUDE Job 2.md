@@ -1,75 +1,18 @@
-# Job 2: Technical infrastructure
+# Job 2: Shared technical infrastructure
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md)
 
-This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
+Execute only assigned work. Follow [CLAUDE.md](CLAUDE.md). Job 2 owns shared visual references, rendering, identity, mapping, synchronization and integration across systems; Job 5 owns Drawing Library features and Job 4 production Triangle choreography. Job 6 owns publication.
 
-**Identity:** The canonical visual asset reference, editing, rendering and integration infrastructure connecting My Drawing Library and Study Guide. **Job 6 owns deployment and live publication.**
+**Completed and retired:** 2A–2J, verified 2026-12-28. Static SVG references, identity, destination mapping, compatibility, transfer, synchronization, fast updates, legacy retirement, verification and documentation are finished. Evidence and enduring contracts are in the extended context and Git history. Do not repeat unless a specific regression or changed contract is established.
 
-**Mission:** Author once, reuse everywhere, update with minimal manual effort, and prevent stale or competing copies.
+## Active checklist
 
-**Vision:** An approved asset can be revised once, reliably appear in every intended learning context, and survive reloads and future deployments without old art returning.
+- [ ] **2K** Variation-aware composition selection
+- [ ] **2L** Adaptive Learning Companion layout
+- [ ] **2M** Shared interactive visual infrastructure
 
-**Goal:** Connect existing working components through an explicit, traceable, revision-aware lifecycle, not a second content store or a rewrite of the renderer.
-
-| Subjob | Outcome | Evidence/status |
-|---|---|---|
-| ~~2A Live SVG references~~ | ~~Establish and test reusable source slots~~ | **DONE (Library scope)**: source-slot implementation, reusable fixture and Chromium evidence verified. Cross-application parity belongs to 2D–2G. |
-| ~~2B Asset identity/dependencies~~ | ~~Resolve stable card addresses, renames and dependencies~~ | **DONE**: the card path is the permanent address; `docs/Card Links v1.py` finds uses, renames and replaces |
-| ~~2C Destination mapping~~ | ~~Connect original question/answer/concept/variation to exact tab or resource~~ | **DONE** 2026-12-28: 120 of 120 questions and all variations mapped and live |
-| ~~2D Renderer compatibility~~ | ~~Verify fidelity and source-slot/export behaviour across Library and Study Guide~~ | **DONE** 2026-12-28: the live site matches the source build |
-| ~~2E Transfer~~ | ~~Put library cards in the Study Guide~~ | **DONE** 2026-12-28: releases 1 and 2 are live |
-| ~~2F Synchronisation~~ | ~~A changed card shows in every place that uses it~~ | **DONE** 2026-12-28: changed People cards show their new version on the live site |
-| ~~2G Fast publishing~~ | ~~Minimal-step live updates without ordinary site redeployment~~ | **DONE** 2026-12-28: a library change needs no Study Guide release |
-| ~~2H Legacy retirement~~ | ~~Replace superseded art; eliminate stale active references and reintroduction paths~~ | **DONE** 2026-12-28 |
-| ~~2I Verification~~ | ~~Automated checks and end-to-end readback/render/reconciliation~~ | **DONE** 2026-12-28 |
-| ~~2J Documentation reconciliation~~ | ~~Refresh dated inventories, links, technical contracts and ownership after verified infrastructure changes~~ | **DONE** 2026-12-28 |
-
-## Persistent progress and evidence (update after every assigned task)
-A checked box means the **specified acceptance evidence** exists, not merely that code was written. Keep completed boxes checked across agent sessions; re-open only when a regression, changed contract, or failed verification is documented. Record the evidence URL/path, tested source SHA, destination revision, date, and remaining scope in the extended context. `[~]` is not a Markdown checkbox: use `[ ]` with **PARTIAL** or **BLOCKED** in the status text.
-
-| Subjob | Done | Status at documentation review (2026-12-28) | Evidence needed to check off |
-|---|---|---|---|
-| ~~2A Library source slots~~ | [x] | **DONE**, Library scope; implementation and local Chromium evidence verified | Existing 874-card comparison and source-change reload evidence in extended context |
-| ~~2D Published Library / Study Guide parity~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2B Identity and dependencies~~ | [x] | **DONE** 2026-12-27 | Rename, second rename, replace, refused cases and reverse lookup tested on a full copy of the library |
-| ~~2C Destination crosswalk~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2D Renderer compatibility~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2E Transfer~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2F Synchronisation~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2G Fast publishing~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2H Legacy retirement~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2I Integrated verification~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-| ~~2J Documentation reconciliation~~ | [x] | **DONE** 2026-12-28 | [extended context](CLAUDE%20Job%202%20Extended%20Context.md): "Live check" |
-
-## Current status
-The owner chose the **live link** on 2026-12-27. It is built. Details and the dated live check are in "Live link" in the extended context.
-
-**Original Job 2 scope (2A–2J) is complete (2026-12-28).** Releases 1, 2 and 3 (ICC-System issues 44, 45 and 46) are live and checked. A changed library card shows in the Study Guide without a release. Do Job 2 work again only for a new kind of link, or if a live check fails.
-
-**Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
-
-## End-of-session handoff (maintain, do not reset)
-- Last review: 2026-12-28. **All of 2A to 2J are done; new 2K–2L are open.**
-- Study Guide source and release: resolve the current authoritative branch and inspect the live release for any new task. The dated release 3 check is recorded in the extended context; it does not establish the current live state.
-- At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
-
-## Historical implementation sequence and continuing safeguards
-
-The sequence below describes how the completed Job 2 work was planned. Treat pilots, expansion and documentation refresh as historical steps, not outstanding assignments. Apply the safeguards to new work when relevant.
-- **2A DONE for Library reusable source slots.** Do not redo the known reference-slot demo. Carry published parity, Study Guide renderer compatibility and exported-snapshot limitations into 2D–2G.
-- Job 1 approves assets; Job 1B approves teaching compositions. Both may develop in parallel.
-- In 2D–2F, distinguish a live Library slot from a flattened/exported SVG snapshot: an exported Study Guide copy does not automatically inherit source changes; design and verify explicit regeneration, transfer and reconciliation.
-- In 2H, separate historical copied `<g>` components and obsolete All Answers documentation from live-slot composition; preserve useful existing standalone artwork until verified replacement, and update README guidance without implying conversion is already complete.
-- Pilot 2E–2G on a small representative approved set, including Feedback, All Answers/Companion and a combined People composition. Determine whether live references or deterministic materialised snapshots are supported at each destination. Do not promise automatic sync unless demonstrated.
-- Apply 2H only after replacement readback, dependency checks and safe retirement planning. 2I is a gate on every stage, not just the last step.
-- As part of 2J, refresh the Study Guide Knowledge Web's dated inventory against its current authoritative branch, reconcile cross-repository documentation links and examples, and record the exact verified revision and remaining unknowns. Documentation updates follow verified implementation, not assumed success.
-- Expand from first-six pilots to the priority 120, then in bounded changed-family batches as mapping and approval allow. Respect existing API/batch limits, revision conflicts, private-source boundaries and budget.
-
-## Definition of done
-Given an approved canonical change, the system identifies precisely affected destinations, validates their mapping and revisions, uses the correct documented route, verifies visible rendering and stored revision, reconciles deployable source, and prevents stale fallback resurrection. Repeating the same update is a no-op; conflicts halt safely; failure is recorded and recoverable. Completion must be evidenced by actual tests and readback, not a document or commit. See [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for test results, architecture requirements and existing tool references.
-
-## Newly assigned scope (2026-12-28)
+## 2K and 2L — acceptance scope
 
 The owner moved technical variation selection (formerly Job 3D) and adaptive Learning Companion width (formerly Job 3B's layout requirement) into Job 2. This does not reopen the verified 2A–2J infrastructure work.
 
@@ -81,12 +24,13 @@ The owner moved technical variation selection (formerly Job 3D) and adaptive Lea
 **Boundary:** Job 1B owns educational composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
 
 
-## Transferred Triangle Plan ownership
 
-Original tasks 1A and 8A–8C have been moved to [Job 6](CLAUDE%20Job%206.md). They are no longer active Job 2 tasks.
 
-## Job 6 deployment separation (2026-12-28)
+## 2M. Shared interactive visual infrastructure (OPEN)
 
-**Job 2 owns implementation and integration, not deployment.** Complete 2K/2L and any assigned technical work with relevant tests, documented evidence and appropriate merge/integration into the authoritative source branch. Record **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand exact repository, source SHA, integration evidence, changed paths, destination, tests and limitations to [Job 6](CLAUDE%20Job%206.md). No live publication or post-publication acceptance is needed to close Job 2 implementation. Historical 2A–2J completed status remains intact.
+Transferred technical ownership from Job 5D–5F. Inventory authoritative ICC-System runtime dependencies with Job 5A–5B; establish a shared renderer or thin versioned adapter, stable object identity, source revisions, dependency/version requirements, update/invalidation and compatibility contract. Verify actual source-update propagation, rendering fidelity, geometry, semantic colours, transparency, glow, labels, state, supported input and revision consistency. Preserve private/public boundaries; no private source or credentials in public artifacts. Where runtime reuse is infeasible, document the exact constraint and supported fallback. Test shared renderer compatibility, resource lifecycle and regressions; do not create a parallel drifting engine. Job 4 owns production choreography; Job 5 owns catalogue, preview UI, inspector, library-specific profiling and end-user acceptance. Provide Job 5 with a tested interface and limitations. Existing static SVG infrastructure remains complete; do not redo it merely because interactive support is new.
 
-**Supersession:** Transferred plan tasks 1A, 8A, 8B and 8C and any source/live reconciliation or publication steps described above are now owned by Job 6. The historical task text remains for provenance only, **not an active Job 2 checklist**. Job 2 may supply implementation facts to Job 6. Early releases are Job 6 decisions under its own gate, not blockers to Job 2 completion.
+
+## Completion and handoff
+
+For each active task record exact source SHA, changed paths, test results, mapping or interface contract, known limitations and authoritative integration evidence in extended context. Preserve completed evidence; repeat updates safely, reject ambiguous mappings and revision conflicts, and retain recoverable fallback behavior. Job 1B owns educational composition approval. Mark implementation complete awaiting Job 6 release; hand exact repository, source SHA, destination and evidence to Job 6. Publication, live verification and transferred Triangle tasks 1A/8A–8C belong to Job 6. No unauthorized runner minutes, private-data transfer or live publication.
