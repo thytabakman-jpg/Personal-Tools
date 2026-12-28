@@ -4,7 +4,7 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 ## Messages to the owner
 
-Applies to all work. Keep owner messages limited to the initial start question, genuinely necessary decisions after exhausting available evidence and independent work, and a concise completion or blocker handoff. Do not send routine progress updates. Before asking, investigate code, documents, history and alternatives; record unresolved questions, defer dependent tasks and finish all independent tasks first. Never leave the whole job idle because one subtask is blocked.
+Applies to all work. Keep owner messages limited to the initial start question, a final summary of unresolved decisions after the full six-job pass and retry, and a concise completion or blocker handoff. Do not send routine progress updates. Use a bounded check of the directly relevant files, linked instructions and obvious references; avoid exhaustive searches. Make reasonable reversible decisions independently. If a decision cannot responsibly be made, record the precise question and missing information in that job's file, defer only dependent work, and continue without asking the owner. Never idle an entire job because one subtask is blocked.
 
 ## What this repository is
 
@@ -89,7 +89,7 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 
 ## Job completion and automatic handoff
 
-For every assigned job, maintain its short plan and extended context as living instructions. After each verified subtask, remove it from the active checklist or mark it complete in every active index that references it; retain durable technical guidance and links, but do not leave completed work presented as pending. Record only genuine remaining blockers, dependencies and necessary evidence. Reconcile the master guide, shared context, job cross-links and release status. When all in-scope work is complete, mark the job complete consistently and proceed automatically to the next numbered job without asking. When a subtask needs an unavailable owner decision, defer it, finish independent work and ask only at the end; never claim a blocked job complete. Release and live verification follow the shared release procedure and runner-cost restrictions.
+For every assigned job, maintain its short plan and extended context as living instructions. After each verified subtask, remove it from the active checklist or mark it complete in every active index that references it; retain durable technical guidance and links, but do not leave completed work presented as pending. Record only genuine remaining blockers, dependencies and necessary evidence. Reconcile the master guide, shared context, job cross-links and release status. At the end of each job, record its task inventory, verified completed count, defensible completion percentage, remaining tasks, exact blockers, unresolved questions and information needed to resolve them in that job's files. Then automatically proceed to the next job even if the current one is incomplete, without asking the owner. After Job 6, revisit blocked tasks across all six jobs using context gained later, without repeating broad investigations. Update all six reports and leave one concise overall summary. Never label blocked work complete. Release and live verification follow the shared release procedure and runner-cost restrictions.
 
 ## Upkeep
 
