@@ -47,3 +47,15 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 - No new site, invented predecessor commit, bypassed approval, or overwrite of unrelated live edits.
 - **Job 6 RELEASE COMPLETE** applies to a particular release only after publication and independent live verification, with source SHA, release ID, destination, checks and limitations recorded.
 - Blocked deployment does not block upstream implementation-complete status. Documentation assignment alone is not approval to publish.
+
+## Dot deployment contract — minimal ChatGPT-only role (2026-12-28)
+
+**GitHub owns everything possible before deployment:** source integration, testing, packaging, release manifest, dependencies, release notes, candidate SHA, destination, rollback instructions and the `READY TO DEPLOY` or `READY TO DEPLOY EARLY` status. A ready release must be self-contained and point to the exact immutable source commit and documented ChatGPT Sites deployment route. Never require Dot to investigate unfinished GitHub implementation work.
+
+**Dot owns only ChatGPT-side actions:** read the prepared GitHub handoff, inspect the current existing ChatGPT Site, reconcile any live-only overrides that cannot be handled in GitHub, use the native ChatGPT Sites publishing action with applicable exact approval, then inspect the live result and report the deployed release identity, source SHA and any blocker. Do not build or repair production code in Dot. Do not create a replacement site.
+
+**One-line owner command:** “Dot, deploy the latest GitHub Job 6 release marked READY TO DEPLOY to my existing ChatGPT site. Follow its exact manifest, preserve live edits, verify the result, and report the deployed commit. No GitHub-hosted runner minutes.”
+
+**Early release:** The same command applies to `READY TO DEPLOY EARLY` when explicitly requested. Dot deploys only the designated qualified subset, not all open branches.
+
+**Safety:** If multiple ready releases have incompatible destinations, no exact candidate exists, or live reconciliation reveals a conflict, stop and report the precise blocker instead of guessing. Publication authorisation remains required where the site demands it; the command does not bypass that gate.
