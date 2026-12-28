@@ -5,6 +5,8 @@
 
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
+**Drawing Library Knowledge Web:** [Task-to-source and change-impact index](Drawing%20Library%20Knowledge%20Web%20v1.md). Use it to recover from a wrong starting directory before editing.
+
 **AI navigation from any folder:** Follow [wrong-entry recovery](AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) before editing. It routes the task to the correct job, repository and canonical source; this README remains the publishing contract.
 
 **Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
