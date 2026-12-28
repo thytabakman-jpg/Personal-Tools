@@ -33,13 +33,15 @@ The [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) contains 
 
 ## Shared standards and operating rules
 
+The [master card standards](docs/Card%20Standards%20v1.md) define each card family and its Pedagogy and DONE requirements. The [assignment](#assignment-complete-the-existing-cards-in-sequence) governs sequence and measurable outputs.
+
 - **Labels:** Independently audit all applicable titles, subtitles, person and concept names, dates, question IDs, answer identities, filenames, catalogue entries, diagram annotations, relationship labels, category tags and displayed wording. Verify semantics and placement, not only spelling.
 - **Templates:** Individual People, Feedback and Theory & Concepts cards each follow their own approved standardized template and permitted variants. Compositions need **design standards**, not an arbitrary rigid one-size-fits-all arrangement. Preserve meaningful differences.
 - **Educational design:** State what the learner needs to understand before selecting visuals. All Answers need not show every Feedback card or one box per option. Combined People is not a gallery or an arbitrary timeline. Show supported connections, comparisons and distinctions, not invented historical influence.
 - **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to 1A.
-- **Pedagogy:** Follow [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [Pedagogy implementation](Tools/pedagogy.py). Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
+- **Pedagogy:** Apply the [native Pedagogy implementation](Tools/pedagogy.py) using the [specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) to each family, then across all three in 1A.4. Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
 - **Evidence:** Record scope, canonical IDs/paths, source and destination revisions, learning objective, relevant question/variation, chosen sources, template/standard, labels, rendered evidence, pedagogy result, defects, repair and owner-review status. Distinguish not reviewed, blocked, needs repair, verified and approved.
-- **Completion:** Close each bounded, revision-pinned audit/design scope when its checks, repairs and evidence are complete. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
+- **Completion:** Record DONE only when the entire task's measurable output is verified; track partial scopes separately. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
 - **Legacy:** Earlier queues, example compositions, named flagship questions, historical completion counts and former composition execution orders are provenance, not current mandates. Preserve useful examples and specifications in the extended context without letting them govern scope.
 
 
