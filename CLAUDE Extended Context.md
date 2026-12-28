@@ -117,7 +117,7 @@ This section connects the educational visual systems to their source documentati
 
 #### Shared visual design authority
 
-- [Study Guide Card Colour System v1.1.md](Study%20Guide%20Card%20Colour%20System%20v1.1.md) — proposed colour guidance for People, Feedback, and Theory and Concepts cards, including border and bullet treatment, neutral and mixed-concept cases, and the stop-sign exception. Review the guidance with the owner; it does not authorise a blanket recolouring.
+- [Study Guide Card Colour System v1.1.md](Documentation/Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) — proposed colour guidance for People, Feedback, and Theory and Concepts cards, including border and bullet treatment, neutral and mixed-concept cases, and the stop-sign exception. Review the guidance with the owner; it does not authorise a blanket recolouring.
 
 Consult only when the assigned task involves educational content or visual design:
 - [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)

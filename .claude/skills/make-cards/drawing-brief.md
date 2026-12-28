@@ -49,7 +49,7 @@ Colours have a meaning, and it stays the same for all cards of one question:
 
 ## 5. Frame and concept colours
 
-Follow `Study Guide Card Colour System v1.1.md` (repository root). In short:
+Follow `Documentation/Design Proposals/Study Guide Card Colour System v1.1.md`. In short:
 - Neutral blue `#83b7e8` is the default frame colour. If you are not sure, stay neutral.
 - Only when the card directly teaches one of these concepts, use its colour for the thin frame line, and for small bullets or accents: Thoughts `#B38FE5`, Feelings `#00BCAA`, Behaviours `#DB9046`.
 - Several concepts on one card: neutral frame, and each labelled object in its own concept colour.
