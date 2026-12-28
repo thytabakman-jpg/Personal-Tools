@@ -21,6 +21,10 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 5. Do not invent facts, dates, answers, decisions or test results. Report what you checked and what you did not.
 6. Preserve completed artwork, editable SVG structure, colours and catalogue references unless the task changes them.
 
+## Retired workstream
+
+**Job 3: RETIRED.** Its educational composition design, quality, labels, pedagogy and alignment responsibilities are now Job 1B. Technical variation routing and adaptive width remain Job 2K/2L. No separate Job 3 files or active assignments. Relevant historical design research is preserved inside Job 1 extended context.
+
 ## Where to look
 
 "Context" means `CLAUDE Extended Context.md`. Run `grep -n '^#'` on it, then read only the named section.
@@ -29,11 +33,11 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 |---|---|
 | Make, fill in or repair cards | The `make-cards` skill (`.claude/skills/make-cards/`) |
 | Edit or add any card | [docs/AGENTS.md](docs/AGENTS.md) (short), then the one SVG and its catalogue record |
-| People cards | [Job 1](CLAUDE%20Job%201.md): `1A. People`; detailed queues in its linked extended context. Template: `docs/Drawings/People - Thinker Template v1.svg` |
-| Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1B. Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
-| Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1C. Theory & Concepts` |
+| People cards | [Job 1](CLAUDE%20Job%201.md): `1A.1 People`; detailed current QA requirements in its linked extended context; historical queues are non-operative. Template: `docs/Drawings/People - Thinker Template v1.svg` |
+| Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1A.2 Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
+| Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1A.3 Theory & Concepts` |
 | SVG references, mapping, transfer, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (2A–2I); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
-| All Answers, Combined People, question/variation compositions | [Job 3](CLAUDE%20Job%203.md) (3A–3D); [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
+| All Answers, Combined People, question/variation compositions | [Job 1](CLAUDE%20Job%201.md): `1B.1–1B.5`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
 | 3D Triangle tabs in the library | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | Teaching quality or visual design | Context: `Shared visual design authority` |
