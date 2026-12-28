@@ -1,46 +1,119 @@
 # Job 1: Individual study cards
 
-## Assignment: three deliverable families, then two system gates
+## Start here
+
+**Goal:** Finish the three existing educational card families, then evaluate shared teaching design and verify Study Guide integration. **Work in order.**
+
+| Stage | Work | Checkboxes | Output |
+|---|---|---:|---|
+| [Phase 1A](#1a-theory--concepts-7-jobs) | Theory & Concepts | 7 | 1,100-question concept coverage and verified SVGs |
+| [Phase 1B](#1b-people-5-jobs) | People | 5 | Verified individual People SVGs |
+| [Phase 1C](#1c-feedback-5-jobs) | Feedback | 5 | Verified individual Feedback SVGs |
+| [Phase 2](#phase-2-system-wide-improvement-gate) | Cross-family Pedagogy | 1 gate | Implemented system improvements |
+| [Phase 3](#phase-3-integration-and-verification-gate) | GitHub/Study Guide alignment | 1 gate | Reconciled references and handoff |
+
+**Workflow:** Open the next unchecked item below → follow **Do** → create the named **Deliver** output in its linked destination → confirm **Complete when** → record evidence in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) → change `[ ]` to `[x]`. A report alone does not replace actual SVG/catalogue/mapping changes. If blocked, leave unchecked, record the blocker and continue independent work.
+
+**Primary links:** [Evidence/output register](docs/Job%201%20Evidence%20v1.md) · [Card Standards](docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
+
+## Assignment and checklist
 
 **Production:** Complete existing educational cards in order: **1A Theory & Concepts**, **1B People**, **1C Feedback**. The checklist below is the active task tracker; Claude edits these boxes in place as each independently verifiable job is finished. Use existing catalogues and SVGs as working lists; check the original 1,100-question source for omissions. Each family includes its **own Pedagogy evaluation, implementation of actionable recommendations and recheck**. These are three types of output, not five equivalent types of work.
 
 ### Phase 1. Produce and verify the three card families
 
-**17 independently checkable production jobs, each with an explicit named deliverable:** 7 for Theory & Concepts, 5 for People, and 5 for Feedback. Tick a box only after completing that specific deliverable and recording the source revision and evidence. These checkboxes track the **workflow**, not individual cards; keep per-card and per-question coverage in the existing catalogue/mapping records and linked evidence. No new inventory is required.
+**17 production tasks and 2 system gates, each with an explicit output:** 7 for Theory & Concepts, 5 for People, and 5 for Feedback. Tick a box only after completing that specific deliverable and recording the source revision and evidence. These checkboxes track the **workflow**, not individual cards; keep per-card and per-question coverage in the existing catalogue/mapping records and linked evidence. No new inventory is required.
 
 #### 1A. Theory & Concepts: 7 jobs
 
-- [ ] **1A.1 Corpus coverage:** Review all **1,100 [Purple Book questions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**, including stems, choices and explanations; identify every distinct theory, concept, comparison and relevant application using the [educational specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md). **Done:** 1,100/1,100 question IDs checked, coverage evidence linked. **Deliverable:** Complete the `1A.1 Question-to-concept coverage` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), with one row per question ID and links to extracted concepts.
-- [ ] **1A.2 Match existing assets:** Resolve required concepts against existing [Drawings](docs/Drawings/), [Library catalogue](docs/Library%20Catalogue%20v1.js) and [question map](docs/Question%20Card%20Map%20v1.json); identify real gaps, duplicates and inaccurate mappings without rebuilding the inventory. **Done:** every identified concept mapped to an existing card, a missing-card task or an explained exception. **Deliverable:** Complete the `1A.2 Concept-to-asset resolution` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), listing each distinct concept, canonical SVG/catalogue ID, gap or justified exception.
-- [ ] **1A.3 Research and fact-check:** Verify theory attribution, definitions, mechanisms, contrasts, examples and diagrams against appropriate sources; correct inaccuracies. **Done:** every in-scope concept has a recorded factual review and any discovered errors are repaired. **Deliverable:** Update factually incorrect canonical SVGs in [Drawings](docs/Drawings/) and fill the `1A.3 Research and factual corrections` evidence table with source links, findings and commit SHAs.
-- [ ] **1A.4 Finish artwork:** Create missing required cards and repair incomplete, inaccurate, unreadable or duplicate concept SVGs under [Drawings](docs/Drawings/) using [Card Standards](docs/Card%20Standards%20v1.md). **Done:** each required concept has usable editable artwork or an explicit unresolved exception. **Deliverable:** Commit every required missing or repaired concept SVG to [Drawings](docs/Drawings/), update the [Library catalogue](docs/Library%20Catalogue%20v1.js), and list added/changed SVG paths and commit SHAs under `1A.4 Artwork output` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md).
-- [ ] **1A.5 Individual Pedagogy:** Run applicable native [Pedagogy](Tools/pedagogy.py) reviews on every relevant concept card; implement actionable recommendations and recheck. **Done:** revision-linked per-card findings, repairs and rechecks. **Deliverable:** Fill the `1A.5 Concept Pedagogy` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with each card's tool output, accepted/rejected recommendations, actual SVG repair SHA and recheck result.
-- [ ] **1A.6 Registration and rendering:** Update canonical catalogue/question mappings, run [Check Library](docs/Check%20Library%20v1.py) and inspect actual rendered cards. **Done:** verified identity, discoverability, legibility and no known broken references. **Deliverable:** Commit corrected [Library catalogue](docs/Library%20Catalogue%20v1.js) and [question map](docs/Question%20Card%20Map%20v1.json) entries; record [Check Library](docs/Check%20Library%20v1.py) output and rendered examples in `1A.6 Registration and rendering`.
-- [ ] **1A.7 Close Theory & Concepts:** Record reviewed/required/verified counts, remaining exceptions and source evidence. **Done:** all prior 1A boxes complete and no unreported gaps; mark **1A DONE**. **Deliverable:** Fill `1A.7 Theory & Concepts closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with totals, remaining exceptions, verified SHAs and a link to each completed 1A task; tick the 1A boxes in this file.
+- [ ] **1A.1 Corpus coverage:**
+  - **Do:** Review all **1,100 [Purple Book questions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**, including stems, choices and explanations; identify every distinct theory, concept, comparison and relevant application using the [educational specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md).
+  - **Deliver:** Complete the `1A.1 Question-to-concept coverage` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), with one row per question ID and links to extracted concepts.
+  - **Complete when:** 1,100/1,100 question IDs checked, coverage evidence linked.
+- [ ] **1A.2 Match existing assets:**
+  - **Do:** Resolve required concepts against existing [Drawings](docs/Drawings/), [Library catalogue](docs/Library%20Catalogue%20v1.js) and [question map](docs/Question%20Card%20Map%20v1.json); identify real gaps, duplicates and inaccurate mappings without rebuilding the inventory.
+  - **Deliver:** Complete the `1A.2 Concept-to-asset resolution` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), listing each distinct concept, canonical SVG/catalogue ID, gap or justified exception.
+  - **Complete when:** every identified concept mapped to an existing card, a missing-card task or an explained exception.
+- [ ] **1A.3 Research and fact-check:**
+  - **Do:** Verify theory attribution, definitions, mechanisms, contrasts, examples and diagrams against appropriate sources; correct inaccuracies.
+  - **Deliver:** Update factually incorrect canonical SVGs in [Drawings](docs/Drawings/) and fill the `1A.3 Research and factual corrections` evidence table with source links, findings and commit SHAs.
+  - **Complete when:** every in-scope concept has a recorded factual review and any discovered errors are repaired.
+- [ ] **1A.4 Finish artwork:**
+  - **Do:** Create missing required cards and repair incomplete, inaccurate, unreadable or duplicate concept SVGs under [Drawings](docs/Drawings/) using [Card Standards](docs/Card%20Standards%20v1.md).
+  - **Deliver:** Commit every required missing or repaired concept SVG to [Drawings](docs/Drawings/), update the [Library catalogue](docs/Library%20Catalogue%20v1.js), and list added/changed SVG paths and commit SHAs under `1A.4 Artwork output` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md).
+  - **Complete when:** each required concept has usable editable artwork or an explicit unresolved exception.
+- [ ] **1A.5 Individual Pedagogy:**
+  - **Do:** Run applicable native [Pedagogy](Tools/pedagogy.py) reviews on every relevant concept card; implement actionable recommendations and recheck.
+  - **Deliver:** Fill the `1A.5 Concept Pedagogy` table in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with each card's tool output, accepted/rejected recommendations, actual SVG repair SHA and recheck result.
+  - **Complete when:** revision-linked per-card findings, repairs and rechecks.
+- [ ] **1A.6 Registration and rendering:**
+  - **Do:** Update canonical catalogue/question mappings, run [Check Library](docs/Check%20Library%20v1.py) and inspect actual rendered cards.
+  - **Deliver:** Commit corrected [Library catalogue](docs/Library%20Catalogue%20v1.js) and [question map](docs/Question%20Card%20Map%20v1.json) entries; record [Check Library](docs/Check%20Library%20v1.py) output and rendered examples in `1A.6 Registration and rendering`.
+  - **Complete when:** verified identity, discoverability, legibility and no known broken references.
+- [ ] **1A.7 Close Theory & Concepts:**
+  - **Do:** Record reviewed/required/verified counts, remaining exceptions and source evidence.
+  - **Deliver:** Fill `1A.7 Theory & Concepts closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with totals, remaining exceptions, verified SHAs and a link to each completed 1A task; tick the 1A boxes in this file.
+  - **Complete when:** all prior 1A boxes complete and no unreported gaps; mark **1A DONE**.
 
 #### 1B. People: 5 jobs
 
-- [ ] **1B.1 Coverage:** Walk the existing [People catalogue](docs/People%20Catalogue%20v1.js) and [People artwork](docs/Drawings/) and compare relevant names against the original question corpus. **Done:** all catalogue records and required people accounted for, with missing entries identified. **Deliverable:** Fill `1B.1 People coverage` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with each existing catalogue ID, original-question associations, missing people and disposition.
-- [ ] **1B.2 Accuracy and artwork:** Repair missing, duplicated, inaccurate, incomplete or unreadable profiles, including names, dates, contributions, portraits, labels and approved template. **Done:** all required People cards fact-checked and corrected. **Deliverable:** Commit repaired/new People SVGs to [Drawings](docs/Drawings/), correct the [People catalogue](docs/People%20Catalogue%20v1.js), and list every changed file and source SHA in `1B.2 People repairs`.
-- [ ] **1B.3 Individual Pedagogy:** Run native [Pedagogy](Tools/pedagogy.py) on every relevant People card; implement actionable recommendations and recheck. **Done:** revision-linked per-card findings and repairs. **Deliverable:** Fill `1B.3 People Pedagogy` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with per-card tool results, implemented changes, SVG SHAs and recheck results.
-- [ ] **1B.4 Registration and rendering:** Verify catalogue IDs, aliases, mappings, SVG rendering and display in [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). **Done:** no known missing/broken relevant card references. **Deliverable:** Commit corrected People catalogue/mapping references and record tested SVG IDs, render examples and [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) display results in `1B.4 People registration and rendering`.
-- [ ] **1B.5 Close People:** Record coverage, verification and unresolved exceptions. **Done:** prior 1B boxes complete; mark **1B DONE**. **Deliverable:** Complete `1B.5 People closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), including total, repaired, verified and blocked counts with evidence links; tick the 1B boxes.
+- [ ] **1B.1 Coverage:**
+  - **Do:** Walk the existing [People catalogue](docs/People%20Catalogue%20v1.js) and [People artwork](docs/Drawings/) and compare relevant names against the original question corpus.
+  - **Deliver:** Fill `1B.1 People coverage` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with each existing catalogue ID, original-question associations, missing people and disposition.
+  - **Complete when:** all catalogue records and required people accounted for, with missing entries identified.
+- [ ] **1B.2 Accuracy and artwork:**
+  - **Do:** Repair missing, duplicated, inaccurate, incomplete or unreadable profiles, including names, dates, contributions, portraits, labels and approved template.
+  - **Deliver:** Commit repaired/new People SVGs to [Drawings](docs/Drawings/), correct the [People catalogue](docs/People%20Catalogue%20v1.js), and list every changed file and source SHA in `1B.2 People repairs`.
+  - **Complete when:** all required People cards fact-checked and corrected.
+- [ ] **1B.3 Individual Pedagogy:**
+  - **Do:** Run native [Pedagogy](Tools/pedagogy.py) on every relevant People card; implement actionable recommendations and recheck.
+  - **Deliver:** Fill `1B.3 People Pedagogy` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with per-card tool results, implemented changes, SVG SHAs and recheck results.
+  - **Complete when:** revision-linked per-card findings and repairs.
+- [ ] **1B.4 Registration and rendering:**
+  - **Do:** Verify catalogue IDs, aliases, mappings, SVG rendering and display in [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/).
+  - **Deliver:** Commit corrected People catalogue/mapping references and record tested SVG IDs, render examples and [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) display results in `1B.4 People registration and rendering`.
+  - **Complete when:** no known missing/broken relevant card references.
+- [ ] **1B.5 Close People:**
+  - **Do:** Record coverage, verification and unresolved exceptions.
+  - **Deliver:** Complete `1B.5 People closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), including total, repaired, verified and blocked counts with evidence links; tick the 1B boxes.
+  - **Complete when:** prior 1B boxes complete; mark **1B DONE**.
 
 #### 1C. Feedback: 5 jobs
 
-- [ ] **1C.1 Coverage and identity:** Walk the existing [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js) and [Feedback SVGs](docs/Feedback/), check original question/answer/variation identities and distinguish placeholders from finished cards. **Done:** all applicable records checked and required gaps identified. **Deliverable:** Complete `1C.1 Feedback coverage` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), recording existing feedback IDs, original question/answer/variation IDs and placeholder/missing-art disposition.
-- [ ] **1C.2 Explanation and artwork:** Finish missing educational illustrations and repair incorrect explanations, labels, paired cards and always-wrong variants. **Done:** every required Feedback card contains meaningful, accurate teaching artwork or a documented exception. **Deliverable:** Commit corrected/new SVGs to [Feedback](docs/Feedback/) and corrected entries to [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js); list exact paths, answer IDs and commit SHAs in `1C.2 Feedback repairs`.
-- [ ] **1C.3 Individual Pedagogy:** Run native [Pedagogy](Tools/pedagogy.py) on every relevant Feedback card; implement actionable recommendations and recheck. **Done:** revision-linked per-card findings and repairs. **Deliverable:** Complete `1C.3 Feedback Pedagogy` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with per-card tool findings, accepted changes, repair SHAs and recheck results.
-- [ ] **1C.4 Registration and rendering:** Verify answer/question mappings, catalogue IDs, templates and actual rendered readability. **Done:** verified correct answer associations and no known broken relevant links. **Deliverable:** Commit corrected Feedback catalogue/question mappings; record tested answer identities, template checks and browser-render evidence in `1C.4 Feedback registration and rendering`.
-- [ ] **1C.5 Close Feedback:** Record coverage, verification and unresolved exceptions. **Done:** prior 1C boxes complete; mark **1C DONE**. **Deliverable:** Complete `1C.5 Feedback closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with totals, unresolved exceptions and source evidence; tick the 1C boxes.
+- [ ] **1C.1 Coverage and identity:**
+  - **Do:** Walk the existing [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js) and [Feedback SVGs](docs/Feedback/), check original question/answer/variation identities and distinguish placeholders from finished cards.
+  - **Deliver:** Complete `1C.1 Feedback coverage` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), recording existing feedback IDs, original question/answer/variation IDs and placeholder/missing-art disposition.
+  - **Complete when:** all applicable records checked and required gaps identified.
+- [ ] **1C.2 Explanation and artwork:**
+  - **Do:** Finish missing educational illustrations and repair incorrect explanations, labels, paired cards and always-wrong variants.
+  - **Deliver:** Commit corrected/new SVGs to [Feedback](docs/Feedback/) and corrected entries to [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js); list exact paths, answer IDs and commit SHAs in `1C.2 Feedback repairs`.
+  - **Complete when:** every required Feedback card contains meaningful, accurate teaching artwork or a documented exception.
+- [ ] **1C.3 Individual Pedagogy:**
+  - **Do:** Run native [Pedagogy](Tools/pedagogy.py) on every relevant Feedback card; implement actionable recommendations and recheck.
+  - **Deliver:** Complete `1C.3 Feedback Pedagogy` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with per-card tool findings, accepted changes, repair SHAs and recheck results.
+  - **Complete when:** revision-linked per-card findings and repairs.
+- [ ] **1C.4 Registration and rendering:**
+  - **Do:** Verify answer/question mappings, catalogue IDs, templates and actual rendered readability.
+  - **Deliver:** Commit corrected Feedback catalogue/question mappings; record tested answer identities, template checks and browser-render evidence in `1C.4 Feedback registration and rendering`.
+  - **Complete when:** verified correct answer associations and no known broken relevant links.
+- [ ] **1C.5 Close Feedback:**
+  - **Do:** Record coverage, verification and unresolved exceptions.
+  - **Deliver:** Complete `1C.5 Feedback closure` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with totals, unresolved exceptions and source evidence; tick the 1C boxes.
+  - **Complete when:** prior 1C boxes complete; mark **1C DONE**.
 
 ### Phase 2. System-wide improvement gate
 
-- [ ] **1D Cross-family Pedagogy (method, not card family):** Once 1A–1C are verified, evaluate the three families **together** using the [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [implementation](Tools/pedagogy.py). Compare semantic colours, hierarchy, terminology, accessibility, consistent teaching patterns and appropriate exceptions. **Implement** useful recommendations in affected cards and shared standards; repeat family-specific checks where changes occurred. Deliver a revision-linked cross-family decisions and repairs record. **Check only after all cross-family recommendations selected for implementation are applied and rechecked.** **Deliverable:** Complete `1D Cross-family decisions and implementation` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), update [Card Standards](docs/Card%20Standards%20v1.md) where warranted, commit actual cross-family SVG fixes and record before/after Pedagogy evidence.
+- [ ] **1D Cross-family Pedagogy (method, not card family):**
+  - **Do:** Once 1A–1C are verified, evaluate the three families **together** using the [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [implementation](Tools/pedagogy.py). Compare semantic colours, hierarchy, terminology, accessibility, consistent teaching patterns and appropriate exceptions. **Implement** useful recommendations in affected cards and shared standards; repeat family-specific checks where changes occurred. Deliver a revision-linked cross-family decisions and repairs record.
+  - **Deliver:** Complete `1D Cross-family decisions and implementation` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), update [Card Standards](docs/Card%20Standards%20v1.md) where warranted, commit actual cross-family SVG fixes and record before/after Pedagogy evidence.
+  - **Complete when:** **Check only after all cross-family recommendations selected for implementation are applied and rechecked.**
 
 ### Phase 3. Integration and verification gate
 
-- [ ] **1E GitHub and Study Guide alignment (verification, not card family):** After 1D, reconcile the final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) cards, catalogues and [question mappings](docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide). Fix discrepancies within Job 1's ownership; hand native destination changes to [Job 3](CLAUDE%20Job%203.md). Deliver verified IDs, source/target revisions, resolved discrepancies and exact remaining integration tasks. **Check only after source and destination references have been reconciled and the remaining Job 3 handoff is recorded.** **Deliverable:** Complete `1E GitHub and Study Guide reconciliation` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with exact source/target SHAs, verified mappings, repaired file paths and [Job 3](CLAUDE%20Job%203.md) handoff references.
+- [ ] **1E GitHub and Study Guide alignment (verification, not card family):**
+  - **Do:** After 1D, reconcile the final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) cards, catalogues and [question mappings](docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide). Fix discrepancies within Job 1's ownership; hand native destination changes to [Job 3](CLAUDE%20Job%203.md). Deliver verified IDs, source/target revisions, resolved discrepancies and exact remaining integration tasks.
+  - **Deliver:** Complete `1E GitHub and Study Guide reconciliation` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with exact source/target SHAs, verified mappings, repaired file paths and [Job 3](CLAUDE%20Job%203.md) handoff references.
+  - **Complete when:** **Check only after source and destination references have been reconciled and the remaining Job 3 handoff is recorded.**
 
 **Evidence location:** Update the existing [Job 1 Evidence v1](docs/Job%201%20Evidence%20v1.md) sections for each checklist item. A checkbox cannot be marked complete merely because a report exists: the specified source files, mapping changes, checks and evidence must also exist. If no changes are necessary, document a verified no-change result with a source revision.
 
@@ -64,7 +137,7 @@ The [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) contains 
 
 ## Shared standards and operating rules
 
-The [master card standards](docs/Card%20Standards%20v1.md) define each card family and its Pedagogy and DONE requirements. The [assignment](#assignment-three-deliverable-families-then-two-system-gates) governs sequence and measurable outputs.
+The [master card standards](docs/Card%20Standards%20v1.md) define each card family and its Pedagogy and DONE requirements. The [assignment](#assignment-and-checklist) governs sequence and measurable outputs.
 
 - **Labels:** Independently audit all applicable titles, subtitles, person and concept names, dates, question IDs, answer identities, filenames, catalogue entries, diagram annotations, relationship labels, category tags and displayed wording. Verify semantics and placement, not only spelling.
 - **Templates:** Individual People, Feedback and Theory & Concepts cards each follow their own approved standardized template and permitted variants. Compositions need **design standards**, not an arbitrary rigid one-size-fits-all arrangement. Preserve meaningful differences.
