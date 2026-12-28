@@ -1,5 +1,9 @@
 # My Drawing Library
 
+## Organized runtime and supporting files
+
+The active Drawing Library page now loads scripts and styles from `App/` and `Catalogues/`. The original root-level files remain as compatibility copies for existing tools and external consumers. Additional organizational mirrors are in `Mappings/`, `Scripts/`, `Templates/`, and `Workshops/`. **The original root-level scripts remain the executable versions:** their relative paths assume the `docs/` directory and the mirrors in `Scripts/` are not standalone command-line entry points. Do not independently edit both locations. When editing a canonical file, update its organized counterpart in the same change, and run the `Verify Drawing Library runtime layout` workflow. This is a compatibility-first intermediate architecture, not an automatic two-way synchronization system.
+
 
 ## Physical artwork organization
 
