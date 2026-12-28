@@ -64,3 +64,12 @@ The owner wants to reuse the kind of targeted anatomy correction possible with t
 Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset existence to verify), and additional dinosaurs identified by an audit of existing artwork. Track each entry's source asset, species/specimen, reference, editable structure, completeness, uncertain anatomy and next repair. The initial framework and catalogue are in Job 5; exhaustive reconstruction of every species remains separately tracked work.
 
 Cross-reference [Job 5](CLAUDE%20Job%205.md) for binding acceptance criteria. These are approved planning requirements, not completed implementations or deployment authorisation.
+
+
+### Toolbar and workspace redesign — detailed context (5K)
+
+The owner reports that My Drawing Library v2's top bar is excessively thick, cluttered and obstructs the artwork. This is a **shared library interface problem**, not solely a Triangle-object problem. Give it a dedicated subjob, 5K, coordinated with 5C catalogue organisation and 5F regression checks.
+
+Inspect the actual running interface and its current source before redesigning. Measure top-bar height, row wrapping and canvas space at desktop and phone widths. Inventory every visible action, identify duplicates and low-frequency controls, and distinguish navigation, editing, selection and file operations. Design a compact responsive toolbar, using grouped/overflow menus or collapsible secondary panels where they improve clarity. Preserve discoverability, keyboard shortcuts, touch accessibility and all existing functionality; no silent removal of tools.
+
+Verify before/after usable workspace area and all existing library tabs, including Feedback, People, All Answers and Triangle views. Do not count a conceptual mock-up as a repaired interface. Production Study Guide chrome is outside this subjob. No publication or runner use is implied.
