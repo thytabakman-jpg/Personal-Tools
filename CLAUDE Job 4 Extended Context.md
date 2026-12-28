@@ -32,3 +32,30 @@ The Triangle's holographic, transparent, per-object glow is a desired feature, n
 Keyboard intent includes Up deeper, Down back, Left/Right rotation within the level, repeatable wraparound and alternate Ctrl+Alt+W/A/S/D controls without losing arrow keys. Audit the known Thoughts/Feelings/Behaviours wraparound concern and distinguish it from the Intentional/Reactive/Habitual ring, previously reported to work. Verify against current code and actual browser input.
 
 A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
+
+
+## Binding transition acceptance contract
+
+When Job 4 is assigned, the following requirements are acceptance criteria, not requests for individual owner approval. Use current authoritative source and known-good rendered transitions to resolve exact geometry and timing; record the reference and measured values rather than inventing them.
+
+| Action or transition | Required behaviour |
+|---|---|
+| Up / Ctrl+Alt+W | Enter the selected deeper concept where a valid child exists, with continuous spatial movement from the current stage. |
+| Down / Ctrl+Alt+S | Return to the parent through the corresponding reverse spatial transition. |
+| Left / Ctrl+Alt+A | Rotate to the preceding concept at the same level. |
+| Right / Ctrl+Alt+D | Rotate to the next concept at the same level. |
+| Ring boundary | Continue in the same rotational direction through the boundary indefinitely, without a reset, discontinuity or dead end. |
+| Reverse navigation | Return to the correct state and geometry without accumulated drift or an unintended orientation change. |
+| Rapid or repeated input | Preserve valid state and coherent animation; no stuck controls, unintended skips, overlapping stale animations or corrupted geometry. |
+| Invalid edge | Preserve the intentional restriction and valid current state. |
+| Direct selection | Where implemented, reach the intended state with the existing spatial transition contract. |
+| Valence ↔ Energy | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Dominance ↔ Tension | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Neural / Felt entrance and exit | Bring these elements from underneath on entry and verify the corresponding coherent reverse movement. |
+| Moving midpoint rotation | Where required by the existing design, rotate about a moving midpoint to preserve line length throughout the animation, not merely at endpoints. |
+
+Maintain line continuity and correct orientation, camera staging, readable labels, Canvas rendering, transparency and per-object holographic glow. Do not substitute fade-in/fade-out, abrupt swaps, full-screen blur or opaque panels for the intended spatial motion. Verify line geometry at intermediate frames as well as endpoints. Preserve intentional differences between transitions rather than forcing a single generic animation.
+
+## Autonomous repair loop
+
+For each valid edge, record origin, destination, input, reference behaviour, expected geometry and timing, observed behaviour, pass/fail, repair and retest evidence. Include both directions and repeated cycles for every ring, especially Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual. Check actual keyboard input and renderer frames. Resolve ordinary implementation decisions using the existing design and reference transitions without requesting approval. Repeat the repair/test loop until the full applicable matrix passes. Mark completed steps in the job documentation and return one consolidated report; explicitly disclose unresolved or untested cases. Existing assignment, deployment and runner permissions remain in force.
