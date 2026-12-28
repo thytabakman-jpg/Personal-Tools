@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Thomas Stampfl</title>
-<desc id="desc">Thomas Stampfl, c. 1924–2005. Implosive therapy: a person imagines an intense fear scene, a snake in a thought cloud. It is always done in the imagination. Flooding is different: the person usually meets the real feared thing. Portrait is the template outline.</desc>
+<desc id="desc">Thomas Stampfl, c. 1924–2005. Implosive therapy: a person imagines an intense fear scene, a snake in a thought cloud. It is always done in the imagination. Flooding is different: the person usually meets the real feared thing. In place of a portrait: the 1967 paper Essentials of Implosive Therapy, written with Donald Levis. The arrows that point inward mean implosion.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Thomas Stampfl</text>
 <text x="88" y="36" font-size="10" fill="#83b7e8">c. 1924–2005</text></g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="journal-paper"><path d="M5 4 H60 V86 H5Z" fill="#41658b" stroke="#83b7e8" stroke-width=".7"/><path d="M0 1 H50 L57 8 V83 H0Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".9" stroke-linejoin="round"/><path d="M50 1 V8 H57Z" fill="#b5cfe8" stroke="#9cc3e8" stroke-width=".7" stroke-linejoin="round"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#1b3049"><text x="28.5" y="18">Essentials</text><text x="28.5" y="28" textLength="46" lengthAdjust="spacingAndGlyphs">of Implosive</text><text x="28.5" y="38">Therapy</text></g><g id="implosion"><path d="M6 45 H51" stroke="#83b7e8" stroke-width=".8"/><circle cx="28.500" cy="63" r="4.500" fill="#efa04e" stroke="#24435f" stroke-width=".6"/><g fill="none" stroke="#34587d" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/><path transform="rotate(60 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/><path transform="rotate(120 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/><path transform="rotate(180 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/><path transform="rotate(240 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/><path transform="rotate(300 28.500 63)" d="M28.500 47.500 V55.500 M26 53 L28.500 55.500 L31 53"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Paper, 1967</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0" y="0">Implosive </tspan><tspan x="0" y="11">therapy</tspan></text>
 <path d="M0 18 H71" stroke="#83b7e8" stroke-opacity=".35"/>

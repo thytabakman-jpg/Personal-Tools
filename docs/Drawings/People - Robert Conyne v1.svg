@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Robert Conyne</title>
-<desc id="desc">Robert Conyne. Group work grid. Rows are four levels: individual, interpersonal, organisation and community. Columns are three purposes: P prevent, C correct, E enhance. Each purpose can serve personal or task functions. Portrait: neutral outline.</desc>
+<desc id="desc">Robert Conyne. Group work grid. Rows are four levels: individual, interpersonal, organisation and community. Columns are three purposes: P prevent, C correct, E enhance. Each purpose can serve personal or task functions. In place of a portrait: the 1987 book Primary Preventive Counseling, with a shield on the cover.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Robert Conyne</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">Primary</text><text x="32.5" y="26" textLength="42" lengthAdjust="spacingAndGlyphs">Preventive</text><text x="32.5" y="36" textLength="42" lengthAdjust="spacingAndGlyphs">Counseling</text></g>
+<g id="cover-emblem"><path d="M32.500 43 L46 48 V58 Q46 70 32.500 76 Q19 70 19 58 V48Z" fill="#8fe0bd" fill-opacity=".35" stroke="#8fe0bd" stroke-width="1.500" stroke-linejoin="round"/><g fill="none" stroke="#dcebfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 59 L31 64.500 L40 53.500"/></g></g></g>
+<text id="object-caption" x="30" y="97" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 1987</text>
+</g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700">Group work grid</text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Douglas Sprenkle</title>
-<desc id="desc">Douglas Sprenkle. Circumplex model of family functioning, made with Olson and Russell. Picture: four levels of adaptability: rigid (straight line), structured (even steps), flexible (smooth wave) and chaotic (tangle). The two middle levels are balanced. Morphostasis is stability; morphogenesis is change. Portrait: neutral outline.</desc>
+<desc id="desc">Douglas Sprenkle. Circumplex model of family functioning, made with Olson and Russell. Picture: four levels of adaptability: rigid (straight line), structured (even steps), flexible (smooth wave) and chaotic (tangle). The two middle levels are balanced. Morphostasis is stability; morphogenesis is change. In place of a portrait: the 2009 book Common Factors in Couple and Family Therapy, written with Sean Davis and Jay Lebow.</desc>
 <g transform="translate(8.58 1.25) scale(.92)">
 <rect id="frame" x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
 <g id="identity" text-anchor="middle"><text x="88" y="21" font-size="13" font-weight="bold" fill="#cce5ff">Douglas Sprenkle</text>
 </g>
-<g id="portrait" transform="translate(17 48)"><path d="M4 93 Q4 68 16 62 L24 58 V49 Q12 44 12 26 Q12 5 30 5 Q48 5 48 26 Q48 44 36 49 V58 L44 62 Q56 68 56 93" fill="#83b7e8" fill-opacity=".14" stroke="#83b7e8" stroke-width="1.2"/></g>
-<g id="portrait-note"><text x="47" y="150" font-size="8" text-anchor="middle" fill="#cce5ff">with Olson</text><text x="47" y="159" font-size="8" text-anchor="middle" fill="#cce5ff">and Russell</text></g>
+<g id="portrait" data-kind="object" transform="translate(17 48)">
+<g id="book"><path d="M3 6 Q3 2 7 2 H57 V80 H7 Q3 80 3 84Z" fill="#34587d" stroke="#9cc3e8" stroke-width="1" stroke-linejoin="round"/><path d="M57 80 V86 H7 Q3 86 3 83.5 Q3 80 7 80Z" fill="#dcebfa" stroke="#9cc3e8" stroke-width=".8" stroke-linejoin="round"/><path d="M7 83 H57" stroke="#83b7e8" stroke-width=".6"/><path d="M8 2 V80" stroke="#24435f" stroke-width="1.2"/>
+<g id="cover-title" text-anchor="middle" font-size="8" font-weight="700" fill="#e5f2ff"><text x="32.5" y="16">Common</text><text x="32.5" y="26">Factors</text></g>
+<g id="cover-emblem"><circle cx="25.500" cy="56" r="12.500" fill="#83b7e8" fill-opacity=".45" stroke="#dcebfa"/><circle cx="39.500" cy="56" r="12.500" fill="#8fe0bd" fill-opacity=".45" stroke="#dcebfa"/><path d="M32.500 45.700 A12.500 12.500 0 0 1 32.500 66.300 A12.500 12.500 0 0 1 32.500 45.700Z" fill="#f0c987"/></g></g>
+<text id="object-caption" x="30" y="94.5" text-anchor="middle" font-size="8" fill="#a9cdee">Book, 2009</text>
+</g>
+<g id="portrait-note"><text x="47" y="152" font-size="8" text-anchor="middle" fill="#cce5ff">Model with</text><text x="47" y="160.5" font-size="8" text-anchor="middle" fill="#cce5ff">Olson, Russell</text></g>
 <g id="theory-and-concepts" transform="translate(81 49)">
 <text font-size="10" fill="#cce5ff" font-weight="700"><tspan x="0">Circumplex <tspan font-size="8" font-weight="400">model</tspan></tspan></text>
 <path d="M0 10 H71" stroke="#83b7e8" stroke-opacity=".35"/>

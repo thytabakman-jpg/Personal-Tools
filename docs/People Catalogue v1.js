@@ -1326,7 +1326,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Edward Bordin v1.svg",
       "source": "People",
       "title": "Edward Bordin",
-      "words": "Edward Bordin Edward Bordin 1913–1992 Psychodynamic Job Unconscious conflict Job-choice trouble: neurotic symptoms Working alliance: goals, tasks, bond Career choice can serve to solve unconscious conflicts",
+      "words": "Edward Bordin Edward Bordin 1913–1992 Psychological Counseling Book, 1955 Psychodynamic Job Unconscious conflict Job-choice trouble: neurotic symptoms Working alliance: goals, tasks, bond Career choice can serve to solve unconscious conflicts",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Edward%20Bordin%20v1.svg"
@@ -1578,7 +1578,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - James Framo v1.svg",
       "source": "People",
       "title": "James Framo",
-      "words": "James Framo James Framo 1922–2001 Psychoanalytic family therapy childhood adulthood Love–hate tie to parents Sessions with family of origin Childhood love–hate feelings shape adult relationships",
+      "words": "James Framo James Framo 1922–2001 Family-of- Origin Therapy Book, 1992 Psychoanalytic family therapy childhood adulthood Love–hate tie to parents Sessions with family of origin Childhood love–hate feelings shape adult relationships",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20James%20Framo%20v1.svg"
@@ -1602,7 +1602,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Thomas Stampfl v1.svg",
       "source": "People",
       "title": "Thomas Stampfl",
-      "words": "Thomas Stampfl Thomas Stampfl c. 1924–2005 Implosive therapy In imagination Flooding: usually real Implosive begins with I: always in the imagination",
+      "words": "Thomas Stampfl Thomas Stampfl c. 1924–2005 Essentials of Implosive Therapy Paper, 1967 Implosive therapy In imagination Flooding: usually real Implosive begins with I: always in the imagination",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Thomas%20Stampfl%20v1.svg"
@@ -1758,7 +1758,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Edgar Schein v1.svg",
       "source": "People",
       "title": "Edgar Schein",
-      "words": "Edgar Schein Edgar Schein 1928–2023 Career anchors Values Motives Competence Doctor–patient model: consultant diagnoses Process model: how, not content A career anchor is what guides a person’s career choices",
+      "words": "Edgar Schein Edgar Schein 1928–2023 Process Consultation Book, 1969 Career anchors Values Motives Competence Doctor–patient model: consultant diagnoses Process model: how, not content A career anchor is what guides a person’s career choices",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Edgar%20Schein%20v1.svg"
@@ -1770,7 +1770,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Nancy Schlossberg v1.svg",
       "source": "People",
       "title": "Nancy Schlossberg",
-      "words": "Nancy Schlossberg Nancy Schlossberg 1929– Adult career development Transitions S ituation S elf S upport S trategies S S S S old role new role 1970 study: trainees steered a woman off engineering",
+      "words": "Nancy Schlossberg Nancy Schlossberg 1929– Counseling Adults in Transition Book, 1984 Adult career development Transitions S ituation S elf S upport S trategies S S S S old role new role 1970 study: trainees steered a woman off engineering",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Nancy%20Schlossberg%20v1.svg"
@@ -1830,7 +1830,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Arnold Lazarus v1.svg",
       "source": "People",
       "title": "Arnold Lazarus",
-      "words": "Arnold Lazarus 1932–2013 Multimodal therapy BASIC I.D. seven modalities technical eclecticism match techniques to client needs thinker people",
+      "words": "Arnold Lazarus Arnold Lazarus 1932–2013 Multimodal Behavior Therapy Book, 1976 Multimodal BASIC I.D. 7 modalities Technical eclecticism Match techniques to the client's needs.",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Arnold%20Lazarus%20v1.svg"
@@ -1938,7 +1938,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Wubbolding v1.svg",
       "source": "People",
       "title": "Robert Wubbolding",
-      "words": "Robert Wubbolding Robert Wubbolding 1936– Built on Glasser’s work Reality therapy WDEP system W Wants What do I want? D Doing What do I do? E Evaluation Does it help? P Plan What will I do? Clients judge their own actions, then make a realistic plan",
+      "words": "Robert Wubbolding Robert Wubbolding 1936– Using Reality Therapy Book, 1988 Built on Glasser’s work Reality therapy WDEP system W Wants What do I want? D Doing What do I do? E Evaluation Does it help? P Plan What will I do? Clients judge their own actions, then make a realistic plan",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Wubbolding%20v1.svg"
@@ -1950,7 +1950,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Stephen Karpman v1.svg",
       "source": "People",
       "title": "Stephen Karpman",
-      "words": "Stephen Karpman Stephen Karpman Born 1930s Drama triangle persecutor rescuer victim switch TA: a drama is like a game, but players switch roles",
+      "words": "Stephen Karpman Stephen Karpman Born 1930s A Game Free Life Book, 2014 Drama triangle persecutor rescuer victim switch TA: a drama is like a game, but players switch roles",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Stephen%20Karpman%20v1.svg"
@@ -2166,7 +2166,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Mark Savickas v1.svg",
       "source": "People",
       "title": "Mark Savickas",
-      "words": "Mark Savickas Mark Savickas 1947– Life as a story Life themes Adaptability Narrative work Career construction theory: we make meaning from many jobs",
+      "words": "Mark Savickas Mark Savickas 1947– Career Counseling Book, 2011 Life as a story Life themes Adaptability Narrative work Career construction theory: we make meaning from many jobs",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Mark%20Savickas%20v1.svg"
@@ -2442,7 +2442,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - John Weakland v1.svg",
       "source": "People",
       "title": "John Weakland",
-      "words": "John Weakland John Weakland 1919–1995 Brief therapy MRI, Palo Alto First-order: same structure Second-order: new structure Watzlawick, Weakland, Fisch: aim for second-order change",
+      "words": "John Weakland John Weakland 1919–1995 Change Book, 1974 Brief therapy MRI, Palo Alto First-order: same structure Second-order: new structure Watzlawick, Weakland, Fisch: aim for second-order change",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20John%20Weakland%20v1.svg"
@@ -2526,7 +2526,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Barber v1.svg",
       "source": "People",
       "title": "Barber",
-      "words": "Barber Barber T. X. Barber Cognitive theory of hypnotism trance imagining Attitudes and expectations explain hypnosis, not a trance",
+      "words": "Barber Barber Hypnosis A Scientific Approach Book, 1969 T. X. Barber Cognitive theory of hypnotism trance imagining Attitudes and expectations explain hypnosis, not a trance",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Barber%20v1.svg"
@@ -2550,7 +2550,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Robert Conyne v1.svg",
       "source": "People",
       "title": "Robert Conyne",
-      "words": "Robert Conyne Robert Conyne Group work grid P C E Individual Interpersonal Organisation Community Personal or task A group can Prevent, Correct or Enhance",
+      "words": "Robert Conyne Robert Conyne Primary Preventive Counseling Book, 1987 Group work grid P C E Individual Interpersonal Organisation Community Personal or task A group can Prevent, Correct or Enhance",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Robert%20Conyne%20v1.svg"
@@ -2574,7 +2574,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Harry Gelatt v1.svg",
       "source": "People",
       "title": "Harry Gelatt",
-      "words": "Harry Gelatt Decision model Predictive: odds of each outcome Value: likes and dislikes Decision: personal rules Information fuels a decision, sorted into three systems thinker people",
+      "words": "Harry Gelatt Harry Gelatt Creative Decision Making Book, 1991 Decision model Predictive: odds of each outcome Value: likes and dislikes Decision: personal rules Information fuels a decision, sorted into three systems",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Harry%20Gelatt%20v1.svg"
@@ -2694,7 +2694,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Russell v1.svg",
       "source": "People",
       "title": "Russell",
-      "words": "Russell Russell Candyce Russell Circumplex model Adaptability chaotic flexible structured rigid Cohesion: bonding With Olson, Sprenkle: balance cohesion and adaptability",
+      "words": "Russell Russell Circumplex Model Co-editor, 1989 Candyce Russell Circumplex model Adaptability chaotic flexible structured rigid Cohesion: bonding With Olson, Sprenkle: balance cohesion and adaptability",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Russell%20v1.svg"
@@ -2718,7 +2718,7 @@ const LIBRARY_PEOPLE_DRAWINGS = [
       "file": "People - Douglas Sprenkle v1.svg",
       "source": "People",
       "title": "Douglas Sprenkle",
-      "words": "Douglas Sprenkle Douglas Sprenkle with Olson and Russell Circumplex model Adaptability levels: Rigid Structured Flexible Chaotic Morphostasis: stability Morphogenesis: change",
+      "words": "Douglas Sprenkle Douglas Sprenkle Common Factors Book, 2009 Model with Olson, Russell Circumplex model Adaptability levels: Rigid Structured Flexible Chaotic Morphostasis: stability Morphogenesis: change",
       "svg": null,
       "questions": null,
       "sourceUrl": "Drawings/People%20-%20Douglas%20Sprenkle%20v1.svg"
