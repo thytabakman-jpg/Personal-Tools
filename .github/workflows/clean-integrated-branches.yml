@@ -49,4 +49,13 @@ jobs:
             echo "Verified deletion: $branch" >> "$GITHUB_STEP_SUMMARY"
           done <<'BRANCHES'
           develop/local-ai 05edf47411f617ca3fb39a8df58855367cf9732a
+          drawing-library-browser-regression 8205a9f2fd16d3cdaa6c9e1049f72a83fc0e9202
+          drawing-library-dependency-audit bf74ef5909f9c4a8ca93350dfcd98d7c15945456
+          drawing-library-doc-reconciliation 6c7c4abfa72c08fb76c8e401142d3d1dca05afb6
+          drawing-library-regression-phase6 2230259c200edfc3fc20ed89f955a2086d21f267
+          drawing-library-runtime-layout 90d76de391bc37bbedcf450315390327678a110c
+          drawing-library-single-source ddbba6878e3ff3e04f9df156ccd89139f850f54d
+          drawing-library-structure-migration ba4dee9ab90146df09d6ad1fa1ca43cca4786a15
+          drawing-library-support-layout-completion fd8db1f53a62307264a2992546d755d4d832541d
+          drawing-library-automation-guardrails 362248b6ed5cfeb5eab7983ac0571c7f9571e91d
           BRANCHES
