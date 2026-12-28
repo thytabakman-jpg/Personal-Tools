@@ -19,7 +19,7 @@ This document supplies detailed source ownership, technical references and cross
 
 ## Navigation and source authority
 - [README.md](README.md) describes repository purpose, source status, and operational guidance; open it when repository-wide source ownership is relevant.
-- [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) maps file ownership and relationships. Its relationship/semantic qualification remains OPEN; it is not a runtime guarantee.
+- [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) maps file ownership and relationships. Verify relevant relationships against the current source before changing dependencies.
 - [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md), [Documentation/README.md](Documentation/README.md), and [tool specifications](Documentation/Tool%20Specifications/) are optional references for a later tool-specific assignment.
 - [docs/AGENTS.md](docs/AGENTS.md) and [docs/README.md](docs/README.md) describe Drawing Library conventions and source ownership. Committed SVGs and catalogues, not browser-local previews, are canonical.
 - The combined Study Guide/Triangles application lives in the private [ICC-System project](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) on `study-guide-source-recovery`, not repository `main`. Its project documentation is available if a later task concerns that application.
@@ -125,7 +125,7 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 ### Repository entry points and live sites
 
-**[README.md](README.md)**. This README is the entry map for README.md. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[README.md](README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/)**. This is the live Ma Tovu Teleprompter application. It is separate from the Drawing Library and Study Guide publication paths. The canonical source repository was not verified in this project context. Triangle visual conventions may be shared without automatic file synchronisation. Inspect its own live revisioned editing surface before any authorised edit.
 
@@ -134,7 +134,7 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 **[docs/AGENTS.md](docs/AGENTS.md)**. This is a scoped operating guide for agents working in its project. It describes how to find relevant files and choose bounded editing routes. It is distinct from the repository-wide project briefing in CLAUDE.md. Its instructions apply when work touches the corresponding project. Its presence does not create a new assignment or authorise an action.
 
-**[docs/README.md](docs/README.md)**. This README is the entry map for README.md. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[docs/README.md](docs/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[library app](docs/Library%20App%20v1.js)**. This is part of the Drawing Library's application implementation. It governs how the site presents or manages its source assets. The SVG files and catalogues remain separate canonical content sources. Use it for tasks involving app behaviour or the proposed People by Question view. A code change alone does not prove the live website has updated.
 
@@ -171,7 +171,7 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 **[canonical imported question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**. This is the imported original Purple Book question dataset. It supplies the existing question identities and answer context for the 1,100-question collection. People and Feedback work may require targeted records from it. The dataset belongs to the private ICC-System Study Guide source branch. Do not load the entire dataset or regenerate it simply to onboard.
 
-**[data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md)**. This README is the entry map for data ownership and editing constraints. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md)**. This is a focused authoring or editing reference for separate offline question packages. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
 
@@ -181,24 +181,24 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 **[ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md)**. This is the entry briefing for its own repository. It provides project context and points to authoritative documentation. It is not a transcript or a substitute for current source files. Use it when a task moves into that repository. Reading it does not authorise a new workstream.
 
-**[Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md)**. This README is the entry map for Study Guide README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[Study Guide AGENTS.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md)**. This is a scoped operating guide for agents working in its project. It describes how to find relevant files and choose bounded editing routes. It is distinct from the repository-wide project briefing in CLAUDE.md. Its instructions apply when work touches the corresponding project. Its presence does not create a new assignment or authorise an action.
 
-**[Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md)**. This README is the entry map for Study Guide resources index. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md)**. This README is the entry map for Purple Book resource README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md)**. This README is the entry map for Study Guide deployment README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md)**. This README is the entry map for Study Guide Purple Book UI README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md)**. This README is the entry map for Shared Study Guide resources. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 
 ### Triangle and Study Guide
 
-**[Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md)**. This README is the entry map for Triangle source overview. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[approved colour contract, including Teleprompter Triangle Visuals](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md)**. This reference concerns semantic colours used by the Triangle system. It helps distinguish approved meanings from arbitrary decoration. The written contract has a different role from the other colour references. Use it when a task changes Triangle visuals or colour-dependent presentations. Do not infer that modifying one repository updates another live system.
 
@@ -206,20 +206,20 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 **[colour-role test](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_triangle_colour_roles.mjs)**. This reference concerns semantic colours used by the Triangle system. It helps distinguish approved meanings from arbitrary decoration. The focused test has a different role from the other colour references. Use it when a task changes Triangle visuals or colour-dependent presentations. Do not infer that modifying one repository updates another live system.
 
-**[Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md)**. This README is the entry map for Triangle resources README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md)**. This README is the entry map for Triangle model README. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 
 ### Shared specifications and navigation
 
 **[Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
 
-**[Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md)**. This reference is a source or navigation entry for Tool Documentation Standard.md. It belongs to the Personal Tools and Drawing Library project context. It can help locate the correct owner or verify an implementation detail. Consult it only when a specific assignment needs that information. Its inclusion here is not an instruction to read or change it.
+**[Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[Documentation/README.md](Documentation/README.md)**. This README is the entry map for README.md. It describes the scope or ownership of its directory or subsystem. Use it to locate the correct source and related editing contracts. It is more relevant when the next task touches that subsystem. Do not treat its presence as a request to inspect or update the subsystem.
+**[Documentation/README.md](Documentation/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
-**[tool specification](Documentation/Tool%20Specifications/)**. This reference is a source or navigation entry for tool specification. It belongs to the Personal Tools and Drawing Library project context. It can help locate the correct owner or verify an implementation detail. Consult it only when a specific assignment needs that information. Its inclusion here is not an instruction to read or change it.
+**[tool specification](Documentation/Tool%20Specifications/)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[pedagogy specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Pedagogy%20Specification.md)**. This reference concerns the instructional design and educational communication system. It helps evaluate whether a visual teaches its intended concept clearly. The specification is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design. It is not an instruction to redesign completed cards on entry.
 
@@ -227,7 +227,7 @@ Use this directory to locate authoritative sources for a specific task. Entries 
 
 **[Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)**. This is the public-facing Drawing Library website. It is useful for seeing how committed SVGs and catalogues are presented. Browser-local edits are not equivalent to GitHub source changes. Its visible state may differ from an unpublished source commit. Use it for task-specific display checks rather than onboarding scans.
 
-**[Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md)**. This reference is a source or navigation entry for Visual Output Specification. It belongs to the Personal Tools and Drawing Library project context. It can help locate the correct owner or verify an implementation detail. Consult it only when a specific assignment needs that information. Its inclusion here is not an instruction to read or change it.
+**[Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
 
 **[Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
 
