@@ -1,5 +1,8 @@
 # Job 1: Individual study cards
 
+**Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
+
+
 ## Start here
 
 **Goal:** Finish the three existing educational card families, then evaluate shared teaching design and verify Study Guide integration. **Work in order.**
