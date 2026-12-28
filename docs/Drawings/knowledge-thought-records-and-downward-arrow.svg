@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 712" role="img" aria-labelledby="thought-records-title thought-records-desc" font-family="system-ui,sans-serif">
+<title id="thought-records-title">Thought Records and Downward Arrow</title>
+<desc id="thought-records-desc">Two CBT tools follow one example. First, a thought record, also called a thought log, is a form with four rows. Event: a manager writes, please see me at 3. Thought: I will lose my job. Result: fear, I cannot work. Another view: it may be about the new project. Second, the downward arrow of David D. Burns: a gold arrow goes down through three layers. The counsellor asks what each thought would mean until the client reaches the core belief: I am not good enough.</desc>
+<rect id="thought-records-frame" x="6" y="2" width="348" height="708" rx="20" fill="#1b3049" stroke="#83b7e8" stroke-width="1.8"/>
+<g id="thought-records-card-title">
+<text x="180" y="33" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Thought Records and</text>
+<text x="180" y="58" font-size="22" font-weight="700" fill="#cce5ff" text-anchor="middle">Downward Arrow</text>
+<text x="180" y="80" font-size="14" font-weight="400" fill="#83b7e8" text-anchor="middle">Two tools of cognitive behaviour therapy</text>
+</g>
+<g id="thought-records-thought-record" transform="translate(0 94)">
+<rect x="16" y="0" width="328" height="282" rx="12" fill="#294764"/>
+<text x="180" y="23" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1  Thought record</text>
+<text x="180" y="40" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">also called a thought log: see how a thought works</text>
+<rect x="24" y="50" width="312" height="190" rx="6" fill="#cce5ff"/>
+<rect x="28" y="54" width="100" height="44" rx="4" fill="#83b7e8"/>
+<text x="78" y="80.5" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">Event</text>
+<rect x="131" y="54" width="201" height="44" rx="4" fill="#16283d"/>
+<text x="141" y="72.5" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">“Please see me at 3,”</text>
+<text x="141" y="88.5" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">writes my manager.</text>
+<rect x="28" y="100.6" width="100" height="40" rx="4" fill="#B38FE5"/>
+<text x="78" y="125.1" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">Thought</text>
+<rect x="131" y="100.6" width="201" height="40" rx="4" fill="#16283d"/>
+<text x="141" y="125.1" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">“I will lose my job.”</text>
+<rect x="28" y="143.2" width="100" height="40" rx="4" fill="#00BCAA"/>
+<text x="78" y="167.7" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">Result</text>
+<rect x="131" y="143.2" width="201" height="40" rx="4" fill="#16283d"/>
+<text x="141" y="167.7" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">Fear; I cannot work.</text>
+<rect x="28" y="185.8" width="100" height="54" rx="4" fill="#f0c36d"/>
+<text x="78" y="217.3" font-size="13" font-weight="700" fill="#1b3049" text-anchor="middle">Another view</text>
+<rect x="131" y="185.8" width="201" height="54" rx="4" fill="#16283d"/>
+<text x="141" y="209.3" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">“It may be about the</text>
+<text x="141" y="225.3" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">new project.”</text>
+<text x="180" y="258" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Result = the emotion, the behaviour, or both.</text>
+<text x="180" y="272.5" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">Some records add the new, calmer feeling.</text>
+</g>
+<g id="thought-records-downward-arrow" transform="translate(0 384)">
+<rect x="16" y="0" width="328" height="276" rx="12" fill="#294764"/>
+<text x="180" y="23" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2  Downward arrow</text>
+<text x="180" y="40" font-size="12" font-weight="400" fill="#cce5ff" text-anchor="middle">David D. Burns: ask down to the core belief</text>
+<rect x="24" y="50" width="312" height="66" rx="8" fill="#23405c"/>
+<rect x="24" y="114" width="312" height="74" rx="0" fill="#1d3550"/>
+<rect x="24" y="186" width="312" height="82" rx="8" fill="#16283d"/>
+<path d="M44 60 H58 V220 H66 L51 240 L36 220 H44 Z" fill="#f0c36d"/>
+<rect x="78" y="58" width="246" height="30" rx="15" fill="#1b3049" stroke="#B38FE5" stroke-width="1.8"/>
+<text x="201" y="78" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">“I will lose my job.”</text>
+<text x="201" y="107" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="middle">If so, what would that mean?</text>
+<rect x="78" y="124" width="246" height="30" rx="15" fill="#1b3049" stroke="#B38FE5" stroke-width="1.8"/>
+<text x="201" y="144" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">“I let my family down.”</text>
+<text x="201" y="174" font-size="12.5" font-weight="600" fill="#f0c36d" text-anchor="middle">And what is the worst part of that?</text>
+<rect x="78" y="200" width="246" height="54" rx="14" fill="#B38FE5" stroke="#f0c36d" stroke-width="3"/>
+<text x="201" y="220" font-size="12" font-weight="700" fill="#1b3049" text-anchor="middle">Core belief</text>
+<text x="201" y="241" font-size="15" font-weight="700" fill="#1b3049" text-anchor="middle">“I am not good enough.”</text>
+</g>
+<g id="thought-records-footer">
+<text x="180" y="680" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Core issue still hidden? Ask downward.</text>
+<text x="180" y="697" font-size="12.5" font-weight="400" fill="#cce5ff" text-anchor="middle">A core belief is a belief, not a fact. Then test it.</text>
+</g>
+</svg>

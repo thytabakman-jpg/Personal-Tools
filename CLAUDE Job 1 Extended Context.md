@@ -159,6 +159,8 @@ This work has two tracks:
 
 **Coverage, 2026-12-28:** all 120 priority questions have a Theory & Concepts card. The six openers use authored tab content. For the other 114, 43 questions use only cards that existed, and 71 needed one of 52 new cards. The question numbers are in the search words of each catalogue record; the full mapping is `THEORY_CARDS` in `link_library_sources.py` in ICC-System. An independent review found three defects, and they were fixed. The owner has not yet reviewed the 52 new cards. The 480 plain text-box drawings of the Study Guide are not a source for new cards.
 
+**Coverage, all 1,100 questions (2026-12-28):** the other 980 questions are sorted by concept. 285 new cards (catalogue records 10071 to 10355) and 61 cards that existed cover them. The question numbers are in the search words of each catalogue record, after "Purple Book". Where the exam answer and current science differ, the card shows both ("Exam:" and "Now:" or "Science:"). The owner has not yet reviewed these cards. The Study Guide does not have them until a Job 2 release.
+
 A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
 
 ##### Review and work queues
