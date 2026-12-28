@@ -35,26 +35,26 @@ A checked box means the **specified acceptance evidence** exists, not merely tha
 | ~~2B Identity and dependencies~~ | [x] | **DONE** 2026-12-27 | Rename, second rename, replace, refused cases and reverse lookup tested on a full copy of the library |
 | 2C Destination crosswalk | [ ] | PARTIAL: all 120 questions mapped and checked; variations with the same answers use the same cards; the 50 variations with other answers have their own cards | Release of the 80 approved variation questions |
 | 2D Renderer compatibility | [ ] | PARTIAL: passed in a local build, including cards with more than one part | Same check on the live site |
-| 2E Transfer | [ ] | PARTIAL: one combined release is ready (ICC-System issue 44); not published | Release receipt and live check |
-| 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Change one published card and see it in the live Study Guide |
+| 2E Transfer | [ ] | PARTIAL: the owner reported on 2026-12-28 that release 1 (issue 44) is live; release 2 (issue 45) is in progress | Live check results; both releases merged into `study-guide-source-recovery` |
+| 2F Synchronisation | [ ] | PARTIAL: local change, offline, unsafe, missing and forwarding cases passed | Open question 816 on the live site, answer A: the subtitle must be "Is sadness the only concern?" (the copy stored in release 1 has the old subtitle) |
 | 2G Fast publishing | [ ] | PARTIAL: same evidence as 2F | Same live check, without a Study Guide release |
-| 2H Legacy retirement | [ ] | PARTIAL: all linked stored copies are current on the second branch; old answer drawings remain in the source | Release, then owner approval for a deletion list |
+| 2H Legacy retirement | [ ] | PARTIAL: all linked stored copies are current on the second branch; old answer drawings remain in the source. The owner left the decision to the agent on 2026-12-28. Removed on `claude/remove-old-drawings` (`4d28f9c`) | Release 3 (ICC-System issue 46), then a live check |
 | 2I Integrated verification | [ ] | PARTIAL: `test_library_link.mjs` and 480 answer checks pass locally | Live check after each release |
 | 2J Documentation reconciliation | [ ] | PARTIAL | Link/branch/source inventory verified and dated after implementation |
 
 ## Next executable task
 The owner chose the **live link** on 2026-12-27. It is built. Details: "Live link" in the extended context.
 
-1. The owner releases `claude/library-feedback-120` (`4ff6590`) through ChatGPT: ICC-System issue 44. It contains the first branch too.
-2. After the release, do the live checks in that issue, and change one published card to confirm that the live Study Guide shows it.
-3. Prepare a list of old drawings that nothing uses, and ask before deletion.
-4. After issue 44 is live: release `claude/library-variations-80` (`34fa0eb`), with the 80 approved variation questions. ICC-System issue 45 has the ChatGPT text.
+1. Release 1 (`claude/library-feedback-120`, `4ff6590`, ICC-System issue 44): live, as reported by the owner on 2026-12-28. 
+2. Release 2 (`claude/library-variations-80`, `34fa0eb`, issue 45): the 80 approved variation questions. Both are merged into `study-guide-source-recovery` (`f897ea6`). The owner reported that the publication is in progress.
+3. Get the live check results of issues 44 and 45, and the question 816 check (2F).
+4. After issue 45 is live: release 3 (`claude/remove-old-drawings`, `4d28f9c`, issue 46). It removes the 1,008 unused old drawings.
 
 **Stop condition:** stop before a live edit, deletion, deployment, paid runner, or private-data transfer unless separately authorised. An unavailable permission, ambiguous mapping or revision conflict is a blocker, not permission to improvise.
 
 ## End-of-session handoff (maintain, do not reset)
 - Last review: 2026-12-27. **2A and 2B are done.** 2C to 2I have local evidence and wait for the live check.
-- Study Guide branch: `claude/library-feedback-120` (`4ff6590`), not released. `study-guide-source-recovery` has only the first part (`b2142e2`).
+- Study Guide branches: see "Next executable task".
 - Not confirmed: publication and the state of the live site. This session has no access to the live Study Guide.
 - At handoff, append: completed subjob IDs; checked acceptance criteria; evidence links/SHAs; blocked decisions; exact next action; and whether live, Git, and rendered states match.
 
