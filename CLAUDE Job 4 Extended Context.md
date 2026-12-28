@@ -2,7 +2,7 @@
 
 [Job 4](CLAUDE%20Job%204.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
-Read `Current owner direction` in Job 4 first. It overrides this file where they differ.
+Read `Owner answers and binding execution direction` in Job 4 first. It overrides this file where they differ. Claude owns complete GitHub implementation, verification, integration and release preparation; GitHub Actions runner minutes are authorized for Job 4. ChatGPT performs only ChatGPT Sites deployment, with no duplicate review or approval gate.
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
@@ -25,7 +25,7 @@ Track origin, action, target, reverse action, expected/observed state, repeat/ra
 
 ## Execution checklist and evidence
 
-Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Document exact source revision and prepare the release issue for publication by the owner; live deployment is not part of this assignment.
+Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Complete GitHub integration and verification, document the exact deployable revision and release issue, then request ChatGPT Sites deployment only.
 
 ## Conversation reconciliation: distinctive behaviour to preserve
 
@@ -60,7 +60,7 @@ Maintain line continuity and correct orientation, camera staging, readable label
 
 ## Autonomous repair loop
 
-For each valid edge, record origin, destination, input, reference behaviour, expected geometry and timing, observed behaviour, pass/fail, repair and retest evidence. Include both directions and repeated cycles for every ring, especially Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual. Check actual keyboard input and renderer frames. Resolve ordinary implementation decisions using the existing design and reference transitions without requesting approval. Repeat the repair/test loop until the full applicable matrix passes. Mark completed steps in the job documentation and return one consolidated report; explicitly disclose unresolved or untested cases. Existing assignment and deployment permissions remain in force.
+For each valid edge, record origin, destination, input, reference behaviour, expected geometry and timing, observed behaviour, pass/fail, repair and retest evidence. Include both directions and repeated cycles for every ring, especially Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual. Check actual keyboard input and renderer frames. Resolve ordinary implementation decisions using the existing design and reference transitions without requesting approval. Repeat the repair/test loop until the full applicable matrix passes. Mark completed steps in the job documentation and return one consolidated report; explicitly disclose unresolved or untested cases. The owner answers in Job 4 govern assignment, runner and deployment permissions.
 
 
 ## Mandatory element-level choreography specification (supersedes generic smoothness criteria)
