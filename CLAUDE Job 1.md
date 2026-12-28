@@ -1,6 +1,6 @@
 # Job 1: Educational Cards and Compositions
 
-[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) · [Former Job 3 design history](CLAUDE%20Job%203%20Extended%20Context.md)
+[Shared context](CLAUDE%20Extended%20Context.md) · [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
 
 This is an authorised workstream definition, not automatic permission to execute changes. Follow [CLAUDE.md](CLAUDE.md). Do not use GitHub-hosted Actions runner minutes, publish, deploy, delete assets or make unrelated changes without specific authorisation.
 
@@ -22,7 +22,7 @@ Each family audit independently includes inventory and coverage, factual and edu
 
 ## 1B. Educational Compositions
 
-**This is the active educational scope formerly tracked as Job 3.** Compositions reuse canonical cards and related visuals to teach meaningful relationships; they are not merely collections of cards. **There is not yet an approved universal example of what good looks like.** Existing compositions are candidates to inspect, critique and improve, not templates automatically approved for replication.
+**This is the active educational composition scope.** Compositions reuse canonical cards and related visuals to teach meaningful relationships; they are not merely collections of cards. **There is not yet an approved universal example of what good looks like.** Existing compositions are candidates to inspect, critique and improve, not templates automatically approved for replication.
 
 | Subjob | Work | Completion evidence |
 |---|---|---|
@@ -41,11 +41,11 @@ Each family audit independently includes inventory and coverage, factual and edu
 - **Pedagogy:** Follow [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and `Tools/pedagogy.py`. Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
 - **Evidence:** Record scope, canonical IDs/paths, source and destination revisions, learning objective, relevant question/variation, chosen sources, template/standard, labels, rendered evidence, pedagogy result, defects, repair and owner-review status. Distinguish not reviewed, blocked, needs repair, verified and approved.
 - **Completion:** Close each bounded, revision-pinned audit/design scope when its checks, repairs and evidence are complete. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
-- **Legacy:** Earlier queues, example compositions, named flagship questions, historical completion counts and former Job 3 execution orders are provenance, not current mandates. Preserve useful examples and specifications in the extended context without letting them govern scope.
+- **Legacy:** Earlier queues, example compositions, named flagship questions, historical completion counts and former composition execution orders are provenance, not current mandates. Preserve useful examples and specifications in the extended context without letting them govern scope.
 
 ## Ownership boundaries
 
-**Job 1** owns educational content, individual card quality, composition design, teaching standards, labels, pedagogy and educational alignment evidence. **Job 2** owns technical source slots, reference/synchronisation infrastructure, automatic variation selection/rendering and adaptive Study Guide panel width. **Job 5** owns Library editing tools. **Job 6** owns deployment and live publication. Former **Job 3** is retired as a separate active educational workstream; its work is now **Job 1B**. Do not mistake a working reference slot or Git commit for educational approval or a live release.
+**Job 1** owns educational content, individual card quality, composition design, teaching standards, labels, pedagogy and educational alignment evidence. **Job 2** owns technical source slots, reference/synchronisation infrastructure, automatic variation selection/rendering and adaptive Study Guide panel width. **Job 5** owns Library editing tools. **Job 6** owns deployment and live publication. The separate educational composition workstream is retired; its substantive design work is in **Job 1B**. Do not mistake a working reference slot or Git commit for educational approval or a live release.
 
 ## Definition of done
 
