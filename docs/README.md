@@ -49,6 +49,8 @@ This checklist governs the normal iteration loop. The detailed diagnosis and ass
 
 ## Live page and GitHub Pages publication
 
+**Execution order:** The [one-pass contract](#one-pass-edit--live-verification-contract) is the sole ordered checklist. The details below are troubleshooting references, not another sequence to execute independently.
+
 **This is a GitHub Pages website, not a ChatGPT Sites deployment.** The authoritative source is [Personal-Tools `main`](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs), directory `/docs`; the destination is [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The Study Guide's ChatGPT Sites release procedure does not apply here.
 
 1. Follow the one-pass contract above, including canonical edits, preparation, self-hosted checks and source-link preservation.
@@ -65,7 +67,7 @@ GitHub offers two Pages source modes: **Deploy from a branch** (choose branch an
 
 **Mandatory completion gate:** A successful GitHub contents-API write, a changed cache-busting parameter, or a source-only check is **not** a published update. Before telling the user to look for a newly created or deleted card, establish the actual Pages source mode and deployment run, verify the served `index.html` and catalogue contain the change, and verify the referenced SVG renders. If live inspection is inaccessible, explicitly report **SOURCE COMMITTED; LIVE UNVERIFIED**, do not imply the user can already see it, and do not offer a cache-busting link as a substitute. If the user reports the card missing, investigate deployment and loaded HTML/catalogue/app resources before altering the SVG artwork. Do not make speculative source edits or trigger an unverified runner merely to force publication; diagnose the failing layer first.
 
-**Required sequence for a catalogue/card change:**
+**Catalogue/card verification details within the one-pass contract:**
 
 1. Identify all affected catalogue entries and actual `sourceUrl` assets. Distinguish `combined-people-q1-pick.svg` from `combined-people-q1-v6.svg`; preserve the named keeper(s). Search app, composition and catalogue references before deleting any SVG. Remove unwanted catalogue entries *and* unreferenced assets in a coordinated change; leave canonical source People cards untouched.
 2. Verify the local catalogue contains exactly the intended visible items, and that every remaining referenced SVG exists and parses. Use `docs/Check Library v1.py` and a browser render where available. The app uses `LIBRARY_DRAWINGS` from `docs/Library Catalogue v1.js` and renders one card for each item. A stale catalogue referencing a deleted SVG displays a title/empty or broken preview.
@@ -135,15 +137,7 @@ This is a preventive regression procedure, not proof that every future cache or 
 
 **Canonical editing sources:** existing `docs/Drawings/`, `docs/Feedback/`, and the original files directly under `docs/` (catalogues, app, CSS, mappings, utilities, templates and workshop). These remain the only files to edit. `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` are generated organizational mirrors. The site currently loads organized runtime copies; an edit to a canonical source becomes live only after its mirror is refreshed and deployed. The original public asset URLs remain valid.
 
-After any canonical edit, run:
-
-```bash
-python3 "docs/Sync Library v1.py" --write
-python3 "docs/Sync Artwork v1.py" --write
-python3 "docs/Sync Library v1.py" --check
-python3 "docs/Sync Artwork v1.py" --check
-python3 "docs/Check Library v1.py"
-```
+For the standard path, use `python3 "docs/Prepare Library v1.py" --write` and then `python3 "docs/Prepare Library v1.py" --check`, as specified below. For targeted diagnostics, `Sync Library v1.py`, `Sync Artwork v1.py` and `Check Library v1.py` remain available independently.
 
 Commit canonical and refreshed mirror files together. The `Verify canonical library sources` pull-request workflow rejects stale copies and missing catalogue links. The `Card Links v1.py` rename/replace operation invokes both synchronization commands automatically after a successful change. Other edit routes require the commands above; there is no claim of automatic GitHub-to-Pages propagation without a commit and deployment. Do not move or rename the legacy SVG URLs until external Study Guide consumers and saved browser edits have passed integration testing.
 
