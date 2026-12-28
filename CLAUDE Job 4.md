@@ -2,7 +2,7 @@
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md)
 
-This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
+This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once Job 4 is explicitly assigned, execute 4A–4E autonomously in order, including in-scope repairs and regression testing. No intermediate owner approval or final visual approval gate is required for documented behaviour. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
 
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
@@ -19,5 +19,15 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | 4C | Review spatial orientation, continuity, timing, easing and glow |
 | 4D | Fix verified functional and visual defects |
 | 4E | Retest complete relevant transition matrix and add regressions |
+
+## Autonomous execution and exit criteria
+
+1. Enumerate the authoritative runtime graph and establish the expected transition contract from the extended context and working reference transitions.
+2. Test every valid directed edge in the actual renderer, including reverse, repeated and rapid input.
+3. Repair reproduced deviations from the contract without redesigning working behaviour.
+4. Retest repaired edges, adjacent edges and the complete matrix; repeat repairs and tests until all pass.
+5. Update the audit records and mark each completed subjob done. Return one completion report with coverage counts, repairs, regression evidence, exact revision and live deployment status. Report “all clear” only when every applicable check passes; otherwise identify the remaining blocker and unverified coverage.
+
+Do not pause for routine implementation choices, defect confirmation, previews or individual approvals. Escalate only genuine blockers, conflicting design requirements that cannot be resolved from authoritative evidence, or actions outside granted permissions. Do not silently expand scope or claim publication without verification.
 
 Existing tests are a starting point, not evidence of complete transition coverage. Source is in private ICC-System, not the Drawing Library. Completion requires documented expected/observed results for every valid edge, visual inspection of the actual renderer, regression checks and exact source/release identity. See [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md).
