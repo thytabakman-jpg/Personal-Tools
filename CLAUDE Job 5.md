@@ -62,3 +62,14 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 - Acceptance: verify an existing Microraptor SVG's real object structure, demonstrate one non-destructive bone-level correction, demonstrate a skull import with explicit separation/uncertainty status, and show the dinosaur catalogue without affecting Triangle functionality.
 
 **Execution boundaries:** This addition documents the requested features; it does not claim they are implemented. No GitHub-hosted runner minutes, deployment, production edits, or publication are authorized by this documentation change alone. Keep stable filenames and increment versions only when creating a separately versioned artifact.
+
+
+### 5K — Library toolbar and workspace layout
+
+- Audit the **current** My Drawing Library v2 top bar on desktop and mobile: measure its height, wrapping, occupied viewport area, duplicated controls, tab density, tool frequency and responsive behaviour. Record screenshots or measured evidence before proposing changes.
+- Reduce the top bar's vertical footprint and visual clutter while maximising the usable artwork canvas. Separate library navigation, object selection and editing actions; retain immediate access to frequent controls, and group infrequent actions in discoverable menus or expandable panels.
+- Preserve all existing controls and workflows, including keyboard shortcuts, selection state, editing tools, file operations, navigation, responsive behaviour and accessibility. Avoid hiding essential actions without an obvious route to them.
+- Evaluate a compact single-row toolbar where viewport width permits, with responsive overflow, clearly labelled controls and optional collapsible secondary panels. Choose the final arrangement based on actual interface inspection and usage rather than a predetermined mock-up.
+- Acceptance: compare before/after toolbar height and artwork viewport area at representative desktop and mobile sizes; verify every existing control remains reachable, focus/keyboard behaviour and touch targets work, and Feedback, People, All Answers and Triangle catalogue/editor flows remain intact. Record any deliberate UI changes and their rationale.
+
+**Boundary:** 5K covers the shared Drawing Library shell, not production Study Guide toolbar changes. This is approved scope documentation, not implementation or deployment authorisation.
