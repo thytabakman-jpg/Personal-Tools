@@ -13,7 +13,7 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 - Organized, byte-identical artwork mirrors: `docs/Artwork/` (6,290 SVGs).
 - Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
 - Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
-- Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate Sync Library and Sync Artwork scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
+- Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
 
 ## Folder layout and future categories
 - `docs/Artwork/People/`
@@ -24,7 +24,7 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 - `docs/Artwork/Feedback/`
 - `docs/Artwork/Other/`
 - `docs/App/`, `docs/Catalogues/`, `docs/Templates/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`
-- `Documentation/Claude Jobs/` for non-entrypoint job plans, after all links are updated.
+- `Documentation/Claude Jobs/` contains the six canonical non-entrypoint job plans.
 
 ## Required migration gates
 1. Build a complete, deterministic old-to-new file map from a fresh main checkout. Preserve distinct versions and canonical originals.
@@ -37,4 +37,4 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` and `Documentation/Claude Jobs/` are prospective refinements, not claims of completed moves. Do not perform mass path changes without the gates above. See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for verified consumers and unresolved external risks.
+The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` remains a prospective refinement. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for verified consumers and unresolved external risks.

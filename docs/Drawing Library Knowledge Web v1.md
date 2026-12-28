@@ -10,13 +10,13 @@ Recover the correct work location from any entry point. This is a **navigation a
 
 | Request | Owner and source | Related consumers | Verification |
 | --- | --- | --- | --- |
-| Individual Theory & Concepts, People or Feedback artwork | [Job 1](../CLAUDE%20Job%201.md), [Card Standards](Card%20Standards%20v1.md), canonical [Drawings](Drawings/) / [Feedback](Feedback/) | Root-level catalogues, question map, compositions | [Job 1 Evidence](Job%201%20Evidence%20v1.md), SVG parsing, factual review and rendered card |
-| Combined People or All Answers | [Job 2](../CLAUDE%20Job%202.md), canonical [Drawings](Drawings/) | Source-card slots, approved question/variation identity, Job 3 | [Job 2 Evidence](Job%202%20Evidence%20v1.md), educational and rendered relationship review |
-| Study Guide card selection, responsive width or accepted-card updates | [Job 3](../CLAUDE%20Job%203.md), [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) | Cross-repository mapping and deployed Companion | [Job 3 Evidence](Job%203%20Evidence%20v1.md), target rendering and readback |
-| Production Triangle | [Job 4](../CLAUDE%20Job%204.md) | Study Guide renderer, keyboard/OBS interactions | [Job 4 Evidence](Job%204%20Evidence%20v1.md), behavioural and visual parity |
-| Interactive Drawing Library or Triangle previews | [Job 5](../CLAUDE%20Job%205.md), canonical [Library App v1.js](Library%20App%20v1.js) and [Library Styles v1.css](Library%20Styles%20v1.css) | Runtime `App/`, catalogues, live site | [Job 5 Evidence](Job%205%20Evidence%20v1.md), interactive browser behaviour |
-| Other currently assigned Job 6 work | [Job 6](../CLAUDE%20Job%206.md) | Check its actual current scope; do not assume an older Job 6 description | Assigned job evidence and explicit acceptance |
-| Publication and live availability | [Shared release](../CLAUDE%20Release.md), [Drawing Library README](README.md) | GitHub Pages and separately managed Study Guide site | Published SHA, served assets and live readback |
+| Individual Theory & Concepts, People or Feedback artwork | [Job 1](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md), [Card Standards](Card%20Standards%20v1.md), canonical [Drawings](Drawings/) / [Feedback](Feedback/) | Root-level catalogues, question map, compositions | [Job 1 Evidence](Job%201%20Evidence%20v1.md), SVG parsing, factual review and rendered card |
+| Combined People or All Answers | [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md), canonical [Drawings](Drawings/) | Source-card slots, approved question/variation identity, Job 3 | [Job 2 Evidence](Job%202%20Evidence%20v1.md), educational and rendered relationship review |
+| Study Guide card selection, responsive width or accepted-card updates | [Job 3](../Documentation/Claude%20Jobs/CLAUDE%20Job%203.md), [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) | Cross-repository mapping and deployed Companion | [Job 3 Evidence](Job%203%20Evidence%20v1.md), target rendering and readback |
+| Production Triangle | [Job 4](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) | Study Guide renderer, keyboard/OBS interactions | [Job 4 Evidence](Job%204%20Evidence%20v1.md), behavioural and visual parity |
+| Interactive Drawing Library or Triangle previews | [Job 5](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md), canonical [Library App v1.js](Library%20App%20v1.js) and [Library Styles v1.css](Library%20Styles%20v1.css) | Runtime `App/`, catalogues, live site | [Job 5 Evidence](Job%205%20Evidence%20v1.md), interactive browser behaviour |
+| Other currently assigned Job 6 work | [Job 6](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md) | Check its actual current scope; do not assume an older Job 6 description | Assigned job evidence and explicit acceptance |
+| Publication and live availability | [Shared release](../Documentation/Integration/CLAUDE%20Release.md), [Drawing Library README](README.md) | GitHub Pages and separately managed Study Guide site | Published SHA, served assets and live readback |
 
 ## Canonical sources versus generated mirrors
 
@@ -66,4 +66,4 @@ After integration, follow `docs/README.md` for Pages and inspect the **specific 
 
 ## Related entry points
 
-[Root CLAUDE.md](../CLAUDE.md) · [Drawing Library AGENTS](AGENTS.md) · [Drawing Library README](README.md) · [Organized Folders](Organized%20Folders%20v1.md) · [Repository Knowledge Web](../Documentation/Knowledge%20Web.md) · [Shared release](../CLAUDE%20Release.md)
+[Root CLAUDE.md](../CLAUDE.md) · [Drawing Library AGENTS](AGENTS.md) · [Drawing Library README](README.md) · [Organized Folders](Organized%20Folders%20v1.md) · [Repository Knowledge Web](../Documentation/Knowledge%20Web.md) · [Shared release](../Documentation/Integration/CLAUDE%20Release.md)

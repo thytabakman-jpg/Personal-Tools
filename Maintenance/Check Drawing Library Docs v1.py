@@ -6,10 +6,10 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CORE = [
-    "CLAUDE.md", "CLAUDE Extended Context.md", "CLAUDE Release.md",
+    "CLAUDE.md", "Documentation/Claude Extended Context/CLAUDE Extended Context.md", "Documentation/Integration/CLAUDE Release.md",
     "docs/AGENTS.md",
-    *[f"CLAUDE Job {i}.md" for i in range(1, 7)],
-    *[f"CLAUDE Job {i} Extended Context.md" for i in range(1, 7)],
+    *[f"Documentation/Claude Jobs/CLAUDE Job {i}.md" for i in range(1, 7)],
+    *[f"Documentation/Claude Extended Context/CLAUDE Job {i} Extended Context.md" for i in range(1, 7)],
 ]
 GUIDES = [
     DOCS / "Organized Folders v1.md",
@@ -39,7 +39,7 @@ for name in CORE:
 
 # Verify the operational contract, not only the existence of folder links.
 PREPARATION_GUIDES = [
-    "CLAUDE.md", "CLAUDE Release.md", "docs/AGENTS.md",
+    "CLAUDE.md", "Documentation/Integration/CLAUDE Release.md", "docs/AGENTS.md",
     "docs/README.md", "docs/Drawing Library Structure v1.md",
 ]
 for name in PREPARATION_GUIDES:

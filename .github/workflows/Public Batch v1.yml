@@ -123,7 +123,7 @@ jobs:
           if set(request) != {"source","start","count"}:
               raise ValueError("Expected source, start and count")
           source, start, count = (request[k] for k in ("source","start","count"))
-          if source not in ("README.md","README GitHub Integration.md","ICC/ICC Specification.md"):
+          if source not in ("README.md","Documentation/Integration/README GitHub Integration.md","ICC/ICC Specification.md"):
               raise ValueError("Select an approved public document")
           if type(start)!=int or type(count)!=int or start<1 or not 1<=count<=50:
               raise ValueError("Invalid paragraph range")

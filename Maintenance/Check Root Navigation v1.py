@@ -13,18 +13,23 @@ SHELVES = (
     "Documentation/Execution/README.md",
 )
 CANONICAL = (
-    "CLAUDE.md", "CLAUDE Release.md", "CLAUDE Extended Context.md",
-    "README.md", "README GitHub Integration.md",
+    "CLAUDE.md", "Documentation/Integration/CLAUDE Release.md", "Documentation/Claude Extended Context/CLAUDE Extended Context.md",
+    "README.md", "Documentation/Integration/README GitHub Integration.md",
     "Batch Execution v1.py", "Batch Execution v1.1.py",
     "Private Batch v1.py", "Public Batch v1.json",
-    *(f"CLAUDE Job {i}.md" for i in range(1, 7)),
-    *(f"CLAUDE Job {i} Extended Context.md" for i in range(1, 7)),
+    *(f"Documentation/Claude Jobs/CLAUDE Job {i}.md" for i in range(1, 7)),
+    *(f"Documentation/Claude Extended Context/CLAUDE Job {i} Extended Context.md" for i in range(1, 7)),
 )
 errors = []
 for relative in (*SHELVES, *CANONICAL):
     if not (ROOT / relative).is_file():
         errors.append(f"Missing canonical path: {relative}")
-for relative in ("README.md", *SHELVES):
+MOVED = tuple(path for path in CANONICAL if path.startswith("Documentation/"))
+for relative in MOVED:
+    old = ROOT / Path(relative).name
+    if old.exists():
+        errors.append(f"Obsolete root duplicate: {old.name}")
+for relative in ("README.md", "CLAUDE.md", *SHELVES, *MOVED, "docs/AGENTS.md", "docs/README.md", "docs/Drawing Library Knowledge Web v1.md", "Documentation/Knowledge Web.md", *[f"docs/Job {i} Evidence v1.md" for i in range(1, 7)]):
     path = ROOT / relative
     if not path.is_file():
         continue

@@ -1,6 +1,6 @@
 # Job 6 Evidence v1
 
-The [Job 6 checklist](../CLAUDE%20Job%206.md#active-checklist) owns eight task checkboxes. This file records source-linked scientific, editability, browser and completion evidence, not a second checklist. Existing assets and previous work must be inspected before receiving credit.
+The [Job 6 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) owns eight task checkboxes. This file records source-linked scientific, editability, browser and completion evidence, not a second checklist. Existing assets and previous work must be inspected before receiving credit.
 
 ## Completion register
 
@@ -88,6 +88,6 @@ If native [Pedagogy](../Tools/pedagogy.py) `review_task` executes, record `basis
 **Canonical Library source SHA, mirrors and catalogue checks:** __.  
 **Browser/scientific review results and limitations:** __.  
 **Rollback and independently qualified release subset:** __.  
-**Live publication:** Separately owned and verified by [shared release](../CLAUDE%20Release.md), not inferred from a GitHub commit.
+**Live publication:** Separately owned and verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md), not inferred from a GitHub commit.
 
 No GitHub-hosted Actions runner minutes without explicit task-specific permission. Preserve original assets and public IDs; never copy unsupported scientific assertions into the teaching catalogue.

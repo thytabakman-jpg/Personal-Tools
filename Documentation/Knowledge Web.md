@@ -17,7 +17,7 @@ The [repository goal](../README.md) and [Tool Documentation Standard](Tool%20Doc
 | Find a tool's governing contract | [Tool specifications](#tool-specifications-26) or [documentation index](README.md) |
 | Locate the current portable runtime | [Stable Library discovery and refresh](../README.md#1-freeze-the-source-and-discover-the-active-distribution); use Library root and source-equivalent manifests, not a numbered release pointer. |
 | Find executable code | [Tools directory](../Tools/) and [file registry](#4-file-registry) |
-| Discover available native operations and package scope | [Activation](../Core/activation.py), [Tool Continuity](Tool%20Continuity.md) and [GitHub integration](../README%20GitHub%20Integration.md) |
+| Discover available native operations and package scope | [Activation](../Core/activation.py), [Tool Continuity](Tool%20Continuity.md) and [GitHub integration](Integration/README%20GitHub%20Integration.md) |
 | Find verification or test evidence | [Tests directory](../Tests/), the governing specification and actual receipts |
 | Inspect dependencies or change impact | [Relationship types](#3-relationship-types), [explicit source relationships](#5-explicit-local-source-relationships), [change-impact guide](#6-change-impact-guide) |
 | Locate host execution or maintenance routes | [Capability Knowledge Base](Capability%20Knowledge%20Base.md), [Maintenance](../Maintenance/README.md) |
@@ -57,7 +57,7 @@ The registry preserves the earlier navigation content and includes all paths on 
 | [Batch Execution v1.1.py](../Batch%20Execution%20v1.1.py) | Revised local batch adapter | Check compatibility with the extracted tool release before use. |
 | [Private Batch v1.py](../Private%20Batch%20v1.py) | Local jobs processor | Reads jobs from standard input and writes to a new private output directory. |
 | [Public Batch v1.json](../Public%20Batch%20v1.json) | Public batch request | Changing this on main triggers the public workflow. Keep private data out. |
-| [README GitHub Integration.md](../README%20GitHub%20Integration.md) | GitHub integration and portable execution guidance | Operational source for repository/host integration; distinct from native tool semantics. |
+| [README GitHub Integration.md](Integration/README%20GitHub%20Integration.md) | GitHub integration and portable execution guidance | Operational source for repository/host integration; distinct from native tool semantics. |
 | [README.md](../README.md) | Repository goal, structure, development and status | Governs all components; navigates to Core, Documentation, Tools, Tests and the documentation standard. |
 
 ### Documentation (22)

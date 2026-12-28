@@ -1,6 +1,6 @@
 # Job 2 Evidence v1
 
-This is the **evidence and output register**, not a second checklist. [Job 2](../CLAUDE%20Job%202.md) owns the 20 task checkboxes. Preserve existing candidates and owner decisions; do not count an unverified composition as approved. A checked task requires revision-pinned output and the acceptance evidence stated in Job 2. No source edits, owner approvals or live deployments are inferred from this document.
+This is the **evidence and output register**, not a second checklist. [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) owns the 20 task checkboxes. Preserve existing candidates and owner decisions; do not count an unverified composition as approved. A checked task requires revision-pinned output and the acceptance evidence stated in Job 2. No source edits, owner approvals or live deployments are inferred from this document.
 
 ## Completion register
 
@@ -82,4 +82,4 @@ For every applicable first-six composition, link a revision-pinned record with t
 
 **Job 3 handoff:** Provide approved composition IDs, original question/variation and answer identity, canonical paths, slot dependencies, source SHA, fallback behaviour, intended Study Guide destination, unresolved mapping conflicts and revision evidence. Job 3 owns native selection, responsive Companion width and target integration.
 
-**Release handoff:** Provide source SHA, qualified subset, mirror parity, source/reference checks, rendered Library evidence, approval status and rollback. [Shared release](../CLAUDE%20Release.md) owns publication. Do not equate a GitHub commit, Pages publication or Study Guide deployment with one another. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
+**Release handoff:** Provide source SHA, qualified subset, mirror parity, source/reference checks, rendered Library evidence, approval status and rollback. [Shared release](../Documentation/Integration/CLAUDE%20Release.md) owns publication. Do not equate a GitHub commit, Pages publication or Study Guide deployment with one another. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.

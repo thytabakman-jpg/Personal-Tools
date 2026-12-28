@@ -1,16 +1,16 @@
 # Job 5 extended context: Interactive Triangle objects
 
-[Job 5](CLAUDE%20Job%205.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+[Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
 ## Current execution routing and pedagogy
 
-The authoritative [Job 5 checklist](CLAUDE%20Job%205.md#active-checklist) has **nine checkboxes (5A–5I)**. [Job 5 Evidence](docs/Job%205%20Evidence%20v1.md) holds the source-linked object inventory, classification, browser/preview fidelity, shared adapter, performance, inspector and completion evidence. Existing implementations require verification; the current evidence register starts at zero verified tasks, not zero implemented features.
+The authoritative [Job 5 checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) has **nine checkboxes (5A–5I)**. [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) holds the source-linked object inventory, classification, browser/preview fidelity, shared adapter, performance, inspector and completion evidence. Existing implementations require verification; the current evidence register starts at zero verified tasks, not zero implemented features.
 
 **Pedagogy gate:** Each interactive preview must faithfully communicate the source Triangle's conceptual identities, axes, labels, relationships and meaningful transitions. Verify intermediate frames and reverse navigation, not only final states. Catalogue and preview affordances must distinguish actual interaction from static art and sandboxed experimental modifications from accepted production. Record misconception/cognitive-load risks, observed defects, repairs and source revisions. Native Pedagogy output, when available, supplements actual browser and educational verification; do not claim a native run without executing it.
 
-**Source and release ownership:** Job 4 owns production Triangle choreography; Job 5 owns shared runtime/adapter, Library catalogue, previews, inspector and performance; Job 3 consumes the native integration interface. Dinosaur anatomy is a separate Job 6 workstream. The [shared release process](CLAUDE%20Release.md) owns publication and live readback, regardless of any Job 6 coordination. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
+**Source and release ownership:** Job 4 owns production Triangle choreography; Job 5 owns shared runtime/adapter, Library catalogue, previews, inspector and performance; Job 3 consumes the native integration interface. Dinosaur anatomy is a separate Job 6 workstream. The [shared release process](../Integration/CLAUDE%20Release.md) owns publication and live readback, regardless of any Job 6 coordination. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
 
 ## Preserved interactive visual requirements
 
@@ -22,7 +22,7 @@ The authoritative [Job 5 checklist](CLAUDE%20Job%205.md#active-checklist) has **
 - **Keep systems distinct:** The Drawing Library is a catalogue/authoring interface, not automatically the production Triangle runtime. Preserve keyboard interactions, navigation state, geometry, per-object glow, colours and established transition behaviour when integrating interactive previews. Do not disturb existing Feedback, People or All Answers tabs.
 - **Verify:** Confirm each intended visual is discoverable in the correct tab, its preview accurately represents the source, interactive controls work where supported, and no obsolete duplicate implementations or stale references are introduced. Document any unsupported behaviours and check both mobile and desktop presentation where relevant.
 
-**Optional reference pointers:** [Drawing Library application](docs/Library%20App%20v1.js), [Drawing Library documentation](docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+**Optional reference pointers:** [Drawing Library application](../../docs/Library%20App%20v1.js), [Drawing Library documentation](../../docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
 
 
 ## Inventory record
@@ -67,10 +67,10 @@ Inspect individual labels, lines and endpoints, orientation (including occasiona
 
 ### Dinosaur anatomy ownership
 
-The complete anatomical SVG and dinosaur inventory requirements now belong to [Job 6](CLAUDE%20Job%206.md). Preserve the original source details in that job's extended context.
+The complete anatomical SVG and dinosaur inventory requirements now belong to [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md). Preserve the original source details in that job's extended context.
 
 
-Cross-reference [Job 5](CLAUDE%20Job%205.md) for binding acceptance criteria. These are approved planning requirements, not completed implementations or deployment authorisation.
+Cross-reference [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) for binding acceptance criteria. These are approved planning requirements, not completed implementations or deployment authorisation.
 
 
 ## Current library implementation versus release ownership (2026-12-28)
@@ -83,4 +83,4 @@ Job 5 shared renderer owns shared runtime/adapter implementation, stable identit
 
 ## Repository layout cross-reference (current)
 
-For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
+For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.

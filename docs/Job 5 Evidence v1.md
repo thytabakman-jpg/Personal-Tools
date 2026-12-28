@@ -1,6 +1,6 @@
 # Job 5 Evidence v1
 
-The [Job 5 checklist](../CLAUDE%20Job%205.md#active-checklist) owns the nine task checkboxes. This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
+The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the nine task checkboxes. This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
 
 ## Completion register
 
@@ -81,6 +81,6 @@ Record tests for 0.1×, 0.25×, 0.5×, 1×, 2×, pause/resume, restart, start/en
 **Browser tests, source parity, performance and rollback:** __.  
 **Mirror synchronization and catalogue checks:** __.  
 **Release candidate and destination:** __.  
-**Live publication/readback:** Owned and independently verified by [shared release](../CLAUDE%20Release.md), not inferred from a source commit.
+**Live publication/readback:** Owned and independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md), not inferred from a source commit.
 
 No GitHub-hosted Actions runner minutes without explicit task-specific permission. Do not copy private runtime source or credentials into public evidence.

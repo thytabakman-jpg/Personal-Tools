@@ -5,7 +5,7 @@ description: Make, repair and verify individual Theory & Concepts, People and Fe
 
 # Make cards
 
-For an assigned [Job 1](../../../CLAUDE%20Job%201.md) task, use its **Do / Deliver / Complete when** contract and [Job 1 Evidence](../../../docs/Job%201%20Evidence%20v1.md). Complete and commit each verified task's output, update the evidence register and then tick the checkbox in Job 1. Do not mark a whole family DONE before every applicable task is verified. The owner's standing rule for a six-job run is no intermediate progress messages; record blockers in the job documents and continue independent work. For a standalone card request, report the actual changes and limitations after committing.
+For an assigned [Job 1](../../../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md) task, use its **Do / Deliver / Complete when** contract and [Job 1 Evidence](../../../docs/Job%201%20Evidence%20v1.md). Complete and commit each verified task's output, update the evidence register and then tick the checkbox in Job 1. Do not mark a whole family DONE before every applicable task is verified. The owner's standing rule for a six-job run is no intermediate progress messages; record blockers in the job documents and continue independent work. For a standalone card request, report the actual changes and limitations after committing.
 
 ## Educational authority
 

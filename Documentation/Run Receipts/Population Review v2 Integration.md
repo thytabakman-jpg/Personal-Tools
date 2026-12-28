@@ -29,4 +29,4 @@ for path, content in members.items():
     target.write_bytes(content.encode("utf-8"))
 ```
 
-The exact tracked [GitHub-first handoff](../../README%20GitHub%20Integration.md) and the [population capability document](../Population%20Opportunity%20Extensions.md) are now included in the live refresh contract and portable source export inventory. Future portable releases can be rebuilt from GitHub, rather than relying on the old candidate ZIP.
+The exact tracked [GitHub-first handoff](../Integration/README%20GitHub%20Integration.md) and the [population capability document](../Population%20Opportunity%20Extensions.md) are now included in the live refresh contract and portable source export inventory. Future portable releases can be rebuilt from GitHub, rather than relying on the old candidate ZIP.

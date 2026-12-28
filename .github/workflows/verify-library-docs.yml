@@ -2,8 +2,20 @@ name: Verify Drawing Library documentation
 on:
   pull_request:
     paths:
-      - 'CLAUDE*.md'
+      - 'CLAUDE.md'
+      - 'README.md'
+      - 'Documentation/Claude Jobs/**'
+      - 'Documentation/Claude Extended Context/**'
+      - 'Documentation/Integration/**'
+      - 'Maintenance/Check Root Navigation v1.py'
       - 'docs/AGENTS.md'
+      - 'docs/README.md'
+      - 'docs/Drawing Library Knowledge Web v1.md'
+      - 'docs/Job * Evidence v1.md'
+      - 'docs/Card Standards v1.md'
+      - 'docs/Drawing Library Structure v1.md'
+      - '.claude/skills/make-cards/**'
+      - 'Documentation/Knowledge Web.md'
       - 'docs/Organized Folders v1.md'
       - 'Documentation/Drawing Library Dependency Audit v1.0.md'
       - 'Maintenance/Check Drawing Library Docs v1.py'
@@ -18,4 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate shared paths and instruction links
-        run: python3 "Maintenance/Check Drawing Library Docs v1.py"
+        run: |
+          python3 "Maintenance/Check Drawing Library Docs v1.py"
+          python3 "Maintenance/Check Root Navigation v1.py"

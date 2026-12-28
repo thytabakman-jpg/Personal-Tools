@@ -1,6 +1,6 @@
 # Job 6: Dinosaur visual library
 
-**Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
+**Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
 ## Start here
@@ -18,17 +18,17 @@
 | 6G | Rendering and regression verification | Actual desktop/mobile and preservation checks |
 | 6H | Source alignment and release handoff | Revision-pinned evidence and independently releasable subset |
 
-**Authoritative checklist:** Eight checkboxes, **6A–6H**, below. [Job 6 Evidence](docs/Job%206%20Evidence%20v1.md) is the evidence register, not a competing task list. The original 6A anatomical framework and formerly 5J technical material remain below as reference procedures; the new 6A–6H tasks partition that work without deleting it. Inspect existing assets and implementation before creating anything. Zero verified tasks does not imply zero prior work.
+**Authoritative checklist:** Eight checkboxes, **6A–6H**, below. [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md) is the evidence register, not a competing task list. The original 6A anatomical framework and formerly 5J technical material remain below as reference procedures; the new 6A–6H tasks partition that work without deleting it. Inspect existing assets and implementation before creating anything. Zero verified tasks does not imply zero prior work.
 
 **Workflow:** For each task, complete **Do → Deliver → Complete when**, record the exact source path/SHA, scientific source or limitation, before/after SVG and observed browser/editability tests in Job 6 Evidence, then check the task and commit. Work on independent tasks if a specimen, reference or owner decision is unavailable. Never invent a species list, a fossil-supported boundary or an owner approval.
 
-**Primary links:** [Evidence register](docs/Job%206%20Evidence%20v1.md) · [Extended anatomical context](CLAUDE%20Job%206%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) · [Canonical drawings](docs/Drawings/) · [Library app](docs/Library%20App%20v1.js) · [Library instructions](docs/AGENTS.md) · [Shared release](CLAUDE%20Release.md).
+**Primary links:** [Evidence register](../../docs/Job%206%20Evidence%20v1.md) · [Extended anatomical context](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) · [Canonical drawings](../../docs/Drawings/) · [Library app](../../docs/Library%20App%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
 ## Active checklist
 
 - [ ] **6A. Audit dinosaur assets and references**
   - **Do:** Inspect actual canonical Library SVGs, catalogue entries and references for Microraptor, Wendiceratops, Daspletosaurus and any other discovered dinosaurs. Distinguish confirmed editable asset, image/reference only and not located. Identify species/specimen, provenance, completeness and fossil-supported versus inferred anatomy.
-  - **Deliver:** Source/SHA-linked candidate inventory and uncertainty register in [Job 6 Evidence](docs/Job%206%20Evidence%20v1.md).
+  - **Deliver:** Source/SHA-linked candidate inventory and uncertainty register in [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md).
   - **Complete when:** All known candidates have an evidence-backed status and relevant existing assets are accounted for without inventing missing species or asserting anatomical completeness.
 - [ ] **6B. Define and implement editable anatomical SVG structure**
   - **Do:** Inspect actual SVG DOM/path/group structure; design stable semantic IDs for supported bones, teeth, sutures, fenestrae and landmarks. Preserve original geometry, style and reference artwork. Distinguish directly supported boundaries, interpretive segmentation and unresolved regions; avoid falsely converting a silhouette or traced raster into separate verified bones.
@@ -56,7 +56,7 @@
   - **Complete when:** In-scope catalogue and anatomical operations work in the real Library without destructive edits or unrelated regressions; untested environments remain explicitly identified.
 - [ ] **6H. Reconcile evidence, source and release handoff**
   - **Do:** Confirm the actual source revisions, catalogue IDs, reference/provenance records, semantic SVG structure, mirrored assets, regression checks, remaining uncertainty and rollback. Package an independently releasable verified subset for the shared release process.
-  - **Deliver:** Final [Job 6 Evidence](docs/Job%206%20Evidence%20v1.md) reconciliation, implementation SHAs, tested counts, limitations and publication instructions.
+  - **Deliver:** Final [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md) reconciliation, implementation SHAs, tested counts, limitations and publication instructions.
   - **Complete when:** 6A–6G have verified dispositions and a release operator can identify the exact accepted source and rollback without rediscovering undocumented work.
 
 ## Completion and handoff
@@ -73,7 +73,7 @@ Once the owner approves the six-job sequence, execute this job autonomously, inc
 
 The current job assignment and numbering in this document take precedence over historical job numbers in the linked detailed context. Keep all applicable procedures, links and acceptance criteria; route release to the shared release process.
 
-Build a dinosaur section within My Drawing Library, independently deliverable from the Triangle and study-card work. Reuse shared interactive visual technology when it fits; do not require the other jobs to finish first. [Drawing Library assets](docs/Drawings/) · [Library validator](docs/Check%20Library%20v1.py) · [Shared release process](CLAUDE%20Release.md).
+Build a dinosaur section within My Drawing Library, independently deliverable from the Triangle and study-card work. Reuse shared interactive visual technology when it fits; do not require the other jobs to finish first. [Drawing Library assets](../../docs/Drawings/) · [Library validator](../../docs/Check%20Library%20v1.py) · [Shared release process](../Integration/CLAUDE%20Release.md).
 
 ### 6A — Dinosaur anatomical SVG framework and catalogue
 
@@ -96,8 +96,8 @@ Completion requires integrated source, documented evidence and limitations. Queu
 
 ## Job 6 detailed source and acceptance
 
-[Detailed dinosaur requirements](CLAUDE%20Job%206%20Extended%20Context.md). The original Microraptor anatomy guidance, source audit, skull/skeleton segmentation, semantic IDs, uncertainty and anatomical QA are retained there. Job 6 owns dinosaur work only, not publication. Deliver a tested, usable dinosaur section independently, and hand release evidence to [shared release](CLAUDE%20Release.md).
+[Detailed dinosaur requirements](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). The original Microraptor anatomy guidance, source audit, skull/skeleton segmentation, semantic IDs, uncertainty and anatomical QA are retained there. Job 6 owns dinosaur work only, not publication. Deliver a tested, usable dinosaur section independently, and hand release evidence to [shared release](../Integration/CLAUDE%20Release.md).
 
 ## Drawing Library repository layout and source ownership
 
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the dependency audit](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.

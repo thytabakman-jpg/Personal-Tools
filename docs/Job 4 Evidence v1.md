@@ -1,6 +1,6 @@
 # Job 4 Evidence v1
 
-The [Job 4 checklist](../CLAUDE%20Job%204.md) owns **29 task checkboxes** (six new 4A/4B/4D coverage tasks plus 23 transferred tasks with original IDs). This document is the single **evidence and output register**, not a second checklist. Historical 108 sampled transitions and previous repairs are candidates for reconciliation, not a complete acceptance result.
+The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns **29 task checkboxes** (six new 4A/4B/4D coverage tasks plus 23 transferred tasks with original IDs). This document is the single **evidence and output register**, not a second checklist. Historical 108 sampled transitions and previous repairs are candidates for reconciliation, not a complete acceptance result.
 
 ## Completion register
 
@@ -107,6 +107,6 @@ Use proportionate evidence of actual improvement. Do not require the owner's old
 **Regression commands and results:** __.  
 **Visual frame evidence and exceptions:** __.  
 **Release candidate, issue (if useful), rollback and deployment instructions:** __.  
-**Publication/live readback:** Not a Job 4 acceptance requirement; record only if independently verified by [shared release](../CLAUDE%20Release.md).
+**Publication/live readback:** Not a Job 4 acceptance requirement; record only if independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md).
 
 Do not consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Preserve existing source paths and historical links; do not copy private implementation source or private user data into this public register.

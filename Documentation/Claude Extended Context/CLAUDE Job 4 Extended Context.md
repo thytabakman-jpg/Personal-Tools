@@ -1,12 +1,12 @@
 # Job 4 extended context: Transition audit
 
-[Job 4](CLAUDE%20Job%204.md) · [Shared context](CLAUDE%20Extended%20Context.md)
+[Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
 ## Current execution routing and evidence
 
-The authoritative [Job 4 checklist](CLAUDE%20Job%204.md#start-here) retains **23 transferred executable tasks** with their original labels and adds **six coverage/acceptance tasks**, for **29 total checkboxes**. [Job 4 Evidence](docs/Job%204%20Evidence%20v1.md) owns revision-bound source, transition, element, performance and completion evidence. Do not delete existing transferred requirements, invent completion from earlier sampled recordings or create another competing task list.
+The authoritative [Job 4 checklist](../Claude%20Jobs/CLAUDE%20Job%204.md#start-here) retains **23 transferred executable tasks** with their original labels and adds **six coverage/acceptance tasks**, for **29 total checkboxes**. [Job 4 Evidence](../../docs/Job%204%20Evidence%20v1.md) owns revision-bound source, transition, element, performance and completion evidence. Do not delete existing transferred requirements, invent completion from earlier sampled recordings or create another competing task list.
 
 **Execution sequence:** 4A runtime graph/controls → 4B element correspondence and visual contract → transferred defect reproduction/repair (4C/4D in the original stage names) → 4D full-matrix acceptance and original 4E retest → **4F performance and parity** → separate shared-release handoff. The new task IDs 4A.1/4A.2, 4B.1/4B.2 and 4D.1/4D.2 are distinct from **Transferred 4A/4B/4C**, which are heartbeat/PAD tasks. The old `4F` name continues to mean performance, not release.
 
@@ -111,4 +111,4 @@ All transition choreography, element correspondence, full directed-edge matrix, 
 
 ## Repository layout cross-reference (current)
 
-For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
+For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.

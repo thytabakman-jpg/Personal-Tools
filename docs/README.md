@@ -102,7 +102,7 @@ GitHub offers two Pages source modes: **Deploy from a branch** (choose branch an
 
 The current first-three question compositions include [Q1](Drawings/combined-people-q1-question.svg), the [Q2 Combined Front Runner](Drawings/combined-people-q2-v3.svg), and [Q3](Drawings/combined-people-q3-question.svg). The superseded `combined-people-q2-question.svg` was deleted; never restore its catalogue entry as the default. Verify all three appear under Combined People, retain their linked source People cards and conceptual relationships, and match the latest accepted `main` content. The older `review/combined-people-three-compositions` branch diverges from `main`; do not merge its older SVGs wholesale or reintroduce the Q1 referral panel. If Pages is delayed or blocked, label the live state **UNVERIFIED**, not published.
 
-**Release ownership:** [Shared release process](../CLAUDE%20Release.md) owns publication and live verification across sites. Job 6 owns dinosaur artwork and catalogue work, not deployment. Drawing Library publication uses GitHub Pages; Dot's native ChatGPT Sites procedure applies only to the Study Guide.
+**Release ownership:** [Shared release process](../Documentation/Integration/CLAUDE%20Release.md) owns publication and live verification across sites. Job 6 owns dinosaur artwork and catalogue work, not deployment. Drawing Library publication uses GitHub Pages; Dot's native ChatGPT Sites procedure applies only to the Study Guide.
 
 ## Legacy standalone All Answers components (not live references)
 
@@ -130,7 +130,7 @@ The generated 3,920 Option A-D placeholders use only the established Feedback ca
 
 ## Reusable All Answers composition (design target)
 
-The reuse method now exists: live source slots, filled by the library page when it loads. Technical details, test results and limitations are in [Job 2 extended context](../CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
+The reuse method now exists: live source slots, filled by the library page when it loads. Technical details, test results and limitations are in [Job 2 extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
 

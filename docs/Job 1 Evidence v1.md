@@ -1,6 +1,6 @@
 # Job 1 Evidence v1
 
-This is the **output register**, not a second task checklist. [Job 1](../CLAUDE%20Job%201.md) owns all 19 completion checkboxes and their status. Existing catalogues, mappings and source SVGs remain canonical; these tables capture question coverage, findings, changed files and verification. Do not invent completion evidence, mark blank rows as reviewed or duplicate source inventories unnecessarily. Populate rows or link to revision-pinned generated reports where volumes are large. All entries begin unverified.
+This is the **output register**, not a second task checklist. [Job 1](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md) owns all 19 completion checkboxes and their status. Existing catalogues, mappings and source SVGs remain canonical; these tables capture question coverage, findings, changed files and verification. Do not invent completion evidence, mark blank rows as reviewed or duplicate source inventories unnecessarily. Populate rows or link to revision-pinned generated reports where volumes are large. All entries begin unverified.
 
 ## Completion register
 
@@ -17,7 +17,7 @@ This is the **output register**, not a second task checklist. [Job 1](../CLAUDE%
 | 1D Cross-family Pedagogy | NOT STARTED | 0/1 | Pending |
 | 1E Integration alignment | NOT STARTED | 0/1 | Pending |
 
-**Status vocabulary:** NOT STARTED, IN PROGRESS, BLOCKED, REVIEW REQUIRED, DONE. Update these rows whenever evidence verifies a task or changes its disposition. A task is complete only when its [Job 1 checklist](../CLAUDE%20Job%201.md#completion-and-handoff) box is checked and its required output and verification are linked below.
+**Status vocabulary:** NOT STARTED, IN PROGRESS, BLOCKED, REVIEW REQUIRED, DONE. Update these rows whenever evidence verifies a task or changes its disposition. A task is complete only when its [Job 1 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md#completion-and-handoff) box is checked and its required output and verification are linked below.
 
 **Status interpretation:** Zero verified tasks here is **not** a finding that zero cards have been created. Audit existing work first and credit each task only after its deliverable and acceptance evidence are checked.
 
@@ -28,7 +28,7 @@ This is the **output register**, not a second task checklist. [Job 1](../CLAUDE%
 
 ## Evidence conventions
 
-For every populated row, include the exact card or question ID, canonical file path, original source reference (do not copy private question text here), Git commit SHA, review outcome and recheck evidence. For large populations, link a **revision-pinned** generated report or canonical catalogue rather than pasting a second full inventory. Record actual inspection scope, not inferred coverage. The header-only tables below are templates, not completed evidence. After each independently verified task, commit its source output and evidence, then tick its checkbox in [Job 1](../CLAUDE%20Job%201.md). Reconcile the completion counts with the checked boxes before reporting status.
+For every populated row, include the exact card or question ID, canonical file path, original source reference (do not copy private question text here), Git commit SHA, review outcome and recheck evidence. For large populations, link a **revision-pinned** generated report or canonical catalogue rather than pasting a second full inventory. Record actual inspection scope, not inferred coverage. The header-only tables below are templates, not completed evidence. After each independently verified task, commit its source output and evidence, then tick its checkbox in [Job 1](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md). Reconcile the completion counts with the checked boxes before reporting status.
 
 ## 1A.1 Question-to-concept coverage
 
