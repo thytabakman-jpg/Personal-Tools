@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 860" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Question 1: Professional Boundaries · V6 True Time Scale</title>
 <desc id="desc">Professional boundaries How can a supervisor be supportive without becoming the therapist? BORN 1856 1902 1932 ANALYTIC FRAME Clear roles protect the work. PERSON-CENTRED Empathy and genuineness. FLEXIBILITY Weigh context and benefit. 46 years, then 30 Lazarus questions rigid rules. APPLY TO SUPERVISION Supervisor Support and keep your role Independent counsellor Gives the personal therapy refers Height is true to scale: more space means more years between births.</desc>
-<rect width="780" height="860" fill="#000000"/>
-<rect x="24" y="84" width="732" height="2" rx="0" fill="#e82d42"/>
-<rect x="114" y="761" width="228" height="64" rx="12" fill="#120b0c" stroke="#fcbc56" stroke-width="2"/>
-<rect x="438" y="761" width="228" height="64" rx="12" fill="#120b0c" stroke="#bfc77d" stroke-width="2"/>
-<path d="M75 115 L75 563" fill="none" stroke="#666666" stroke-width="2"></path><polygon points="75,563 80.3,553.3 69.7,553.3" fill="#666666"></polygon><path d="M69 138 L80 138" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M69 368 L80 368" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M69 518 L80 518" fill="none" stroke="#cccccc" stroke-width="2"></path><path d="M235 318 L235 498" fill="none" stroke="#fc6e32" stroke-width="2" stroke-dasharray="6 5"></path><circle cx="235" cy="318" r="4" fill="#fc6e32"></circle><path d="M343 793 L437 793" fill="none" stroke="#bfc77d" stroke-width="2"></path><polygon points="437,793 427.3,787.7 427.3,798.3" fill="#bfc77d"></polygon>
-<text x="390" y="46" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.52">Professional boundaries</text>
-<text x="390" y="71" font-size="15" font-weight="400" fill="#cccccc" text-anchor="middle">How can a supervisor be supportive without becoming the therapist?</text>
-<text x="50" y="103" font-size="11" font-weight="700" fill="#cccccc" text-anchor="middle">BORN</text>
-<text x="64" y="142" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1856</text>
-<text x="64" y="372" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1902</text>
-<text x="64" y="522" font-size="13" font-weight="700" fill="#cccccc" text-anchor="end">1932</text>
+<rect id="outer-frame" x="6" y="6" width="768" height="848" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<rect x="24" y="84" width="732" height="2" rx="0" fill="#83b7e8"/>
+<rect x="114" y="761" width="228" height="64" rx="12" fill="#253f5b" stroke="#e9bf83" stroke-width="2"/>
+<rect x="438" y="761" width="228" height="64" rx="12" fill="#253f5b" stroke="#8ad6c2" stroke-width="2"/>
+<path d="M75 115 L75 563" fill="none" stroke="#7892b0" stroke-width="2"></path><polygon points="75,563 80.3,553.3 69.7,553.3" fill="#7892b0"></polygon><path d="M69 138 L80 138" fill="none" stroke="#b9cadd" stroke-width="2"></path><path d="M69 368 L80 368" fill="none" stroke="#b9cadd" stroke-width="2"></path><path d="M69 518 L80 518" fill="none" stroke="#b9cadd" stroke-width="2"></path><path d="M235 318 L235 498" fill="none" stroke="#cbb2e9" stroke-width="2" stroke-dasharray="6 5"></path><circle cx="235" cy="318" r="4" fill="#cbb2e9"></circle><path d="M343 793 L437 793" fill="none" stroke="#8ad6c2" stroke-width="2"></path><polygon points="437,793 427.3,787.7 427.3,798.3" fill="#8ad6c2"></polygon>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#e5eef8" text-anchor="middle" letter-spacing="-0.52">Professional boundaries</text>
+<text x="390" y="71" font-size="15" font-weight="400" fill="#b9cadd" text-anchor="middle">How can a supervisor be supportive without becoming the therapist?</text>
+<text x="50" y="103" font-size="11" font-weight="700" fill="#b9cadd" text-anchor="middle">BORN</text>
+<text x="64" y="142" font-size="13" font-weight="700" fill="#b9cadd" text-anchor="end">1856</text>
+<text x="64" y="372" font-size="13" font-weight="700" fill="#b9cadd" text-anchor="end">1902</text>
+<text x="64" y="522" font-size="13" font-weight="700" fill="#b9cadd" text-anchor="end">1932</text>
 <svg id="slot-11" x="140" y="118" width="190" height="201" data-source="Drawings/People - Sigmund Freud v1.svg"/>
 <svg id="slot-12" x="520" y="348" width="190" height="201" data-source="Drawings/People - Carl Rogers v1.svg"/>
 <svg id="slot-13" x="140" y="498" width="190" height="201" data-source="Drawings/People - Arnold Lazarus v1.svg"/>
-<text x="355" y="173" font-size="13" font-weight="700" fill="#fcbc56" text-anchor="start">ANALYTIC FRAME</text>
-<text x="355" y="192" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">Clear roles protect the work.</text>
-<text x="520" y="573" font-size="13" font-weight="700" fill="#bfc77d" text-anchor="start">PERSON-CENTRED</text>
-<text x="520" y="592" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">Empathy and genuineness.</text>
-<text x="345" y="581" font-size="13" font-weight="700" fill="#fc6e32" text-anchor="start">FLEXIBILITY</text>
-<text x="345" y="600" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">Weigh context and benefit.</text>
-<text x="250" y="403" font-size="13" font-weight="700" fill="#fc6e32" text-anchor="start">46 years, then 30</text>
-<text x="250" y="422" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">Lazarus questions rigid rules.</text>
-<text x="390" y="749" font-size="13" font-weight="700" fill="#bfc77d" text-anchor="middle">APPLY TO SUPERVISION</text>
-<text x="228" y="785" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Supervisor</text>
-<text x="228" y="807" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Support and keep your role</text>
-<text x="552" y="785" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Independent counsellor</text>
-<text x="552" y="807" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Gives the personal therapy</text>
-<text x="390" y="784" font-size="12" font-weight="700" fill="#bfc77d" text-anchor="middle">refers</text>
-<text x="390" y="843" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">Height is true to scale: more space means more years between births.</text>
+<text x="355" y="173" font-size="13" font-weight="700" fill="#e9bf83" text-anchor="start">ANALYTIC FRAME</text>
+<text x="355" y="192" font-size="13" font-weight="400" fill="#e5eef8" text-anchor="start">Clear roles protect the work.</text>
+<text x="520" y="573" font-size="13" font-weight="700" fill="#8ad6c2" text-anchor="start">PERSON-CENTRED</text>
+<text x="520" y="592" font-size="13" font-weight="400" fill="#e5eef8" text-anchor="start">Empathy and genuineness.</text>
+<text x="345" y="581" font-size="13" font-weight="700" fill="#cbb2e9" text-anchor="start">FLEXIBILITY</text>
+<text x="345" y="600" font-size="13" font-weight="400" fill="#e5eef8" text-anchor="start">Weigh context and benefit.</text>
+<text x="250" y="403" font-size="13" font-weight="700" fill="#cbb2e9" text-anchor="start">46 years, then 30</text>
+<text x="250" y="422" font-size="13" font-weight="400" fill="#e5eef8" text-anchor="start">Lazarus questions rigid rules.</text>
+<text x="390" y="749" font-size="13" font-weight="700" fill="#8ad6c2" text-anchor="middle">APPLY TO SUPERVISION</text>
+<text x="228" y="785" font-size="16" font-weight="700" fill="#e5eef8" text-anchor="middle">Supervisor</text>
+<text x="228" y="807" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Support and keep your role</text>
+<text x="552" y="785" font-size="16" font-weight="700" fill="#e5eef8" text-anchor="middle">Independent counsellor</text>
+<text x="552" y="807" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Gives the personal therapy</text>
+<text x="390" y="784" font-size="12" font-weight="700" fill="#8ad6c2" text-anchor="middle">refers</text>
+<text x="390" y="843" font-size="11" font-weight="400" fill="#b9cadd" text-anchor="middle">Height is true to scale: more space means more years between births.</text>
 </svg>

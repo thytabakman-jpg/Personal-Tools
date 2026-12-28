@@ -39,6 +39,7 @@
 <g clip-path="url(#concept-excerpt-clip)">
 <svg id="component-contracting" data-source="Drawings/knowledge-contracting-across-therapy-models.svg" x="275" y="589" width="260" height="191.8293" data-view="16 92 328 242"/>
 </g>
+<rect id="contracting-excerpt-frame" x="275" y="589" width="260" height="191.8293" rx="9" fill="none" stroke="#83b7e8" stroke-width="2" pointer-events="none"/>
 <text id="layout-text-18" x="180" y="800" font-size="11" font-weight="700" fill="#83b7e8" text-anchor="middle">TRANSACTIONAL ANALYSIS</text>
 <text id="layout-text-19" x="633" y="772" font-size="11" font-weight="700" fill="#83b7e8" text-anchor="middle">BEHAVIOUR THERAPY</text>
 <text id="layout-text-20" x="390" y="800" font-size="10" font-weight="600" fill="#f0c36d" text-anchor="middle">Gold: shared method</text>

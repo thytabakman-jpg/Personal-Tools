@@ -1,32 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 1220" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Question 2: Culture and Rational Therapies · Pick: Two Groups</title>
 <desc id="desc">Cultural lenses and rational therapies Two different fields. CULTURAL RESEARCH EMIC ETIC From within Across cultures local meaning shared criteria RATIONAL THERAPIES Maultsby adapted the ABC model A Event B Belief C Result Arrow: documented influence.</desc>
-<rect width="450" height="1220" fill="#000000"/>
-<rect x="7" y="7" width="436" height="1206" rx="14" fill="none" stroke="#666666" stroke-width="2"/>
-<rect x="24" y="100" width="402" height="2" rx="0" fill="#e82d42"/>
-<rect x="19" y="121" width="412" height="428" rx="12" fill="#120b0c" stroke="#fcbc56" stroke-width="2"/>
-<rect x="19" y="559" width="412" height="608" rx="12" fill="#120b0c" stroke="#fc6e32" stroke-width="2"/>
-<path d="M225 350 L225 374" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="225,374 230.3,364.3 219.7,364.3" fill="#fcbc56"></polygon><circle cx="145" cy="450" r="38" fill="none" fill-opacity="1" stroke="#fcbc56" stroke-width="2"></circle><circle cx="145" cy="450" r="9" fill="#fcbc56" fill-opacity="1" stroke="#fcbc56" stroke-width="2"></circle><circle cx="280" cy="450" r="28" fill="none" fill-opacity="1" stroke="#bfc77d" stroke-width="2"></circle><circle cx="330" cy="450" r="28" fill="none" fill-opacity="1" stroke="#bfc77d" stroke-width="2"></circle><path d="M250 450 L360 450" fill="none" stroke="#bfc77d" stroke-width="2"></path><path d="M225 788 L225 848" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="225,848 230.3,838.3 219.7,838.3" fill="#fc6e32"></polygon><circle cx="115" cy="1086" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle><path d="M143 1086 L195 1086" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="195,1086 185.3,1080.7 185.3,1091.3" fill="#fc6e32"></polygon><circle cx="225" cy="1086" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle><path d="M253 1086 L305 1086" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="305,1086 295.3,1080.7 295.3,1091.3" fill="#fc6e32"></polygon><circle cx="335" cy="1086" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle>
-<text x="225" y="40" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Cultural lenses and rational therapies</text>
-<text x="225" y="70" font-size="14" font-weight="400" fill="#cccccc" text-anchor="middle">Two different fields.</text>
-<text x="225" y="146" font-size="14" font-weight="700" fill="#fcbc56" text-anchor="middle">CULTURAL RESEARCH</text>
+<rect id="outer-frame" x="6" y="6" width="438" height="1208" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<rect x="24" y="100" width="402" height="2" rx="0" fill="#83b7e8"/>
+<rect x="19" y="121" width="412" height="428" rx="12" fill="#253f5b" stroke="#e9bf83" stroke-width="2"/>
+<rect x="19" y="559" width="412" height="608" rx="12" fill="#253f5b" stroke="#cbb2e9" stroke-width="2"/>
+<path d="M225 350 L225 374" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="225,374 230.3,364.3 219.7,364.3" fill="#e9bf83"></polygon><circle cx="145" cy="450" r="38" fill="none" fill-opacity="1" stroke="#e9bf83" stroke-width="2"></circle><circle cx="145" cy="450" r="9" fill="#e9bf83" fill-opacity="1" stroke="#e9bf83" stroke-width="2"></circle><circle cx="280" cy="450" r="28" fill="none" fill-opacity="1" stroke="#8ad6c2" stroke-width="2"></circle><circle cx="330" cy="450" r="28" fill="none" fill-opacity="1" stroke="#8ad6c2" stroke-width="2"></circle><path d="M250 450 L360 450" fill="none" stroke="#8ad6c2" stroke-width="2"></path><path d="M225 788 L225 848" fill="none" stroke="#cbb2e9" stroke-width="2"></path><polygon points="225,848 230.3,838.3 219.7,838.3" fill="#cbb2e9"></polygon><circle cx="115" cy="1086" r="26" fill="#cbb2e9" fill-opacity="0.15" stroke="#cbb2e9" stroke-width="2"></circle><path d="M143 1086 L195 1086" fill="none" stroke="#cbb2e9" stroke-width="2"></path><polygon points="195,1086 185.3,1080.7 185.3,1091.3" fill="#cbb2e9"></polygon><circle cx="225" cy="1086" r="26" fill="#cbb2e9" fill-opacity="0.15" stroke="#cbb2e9" stroke-width="2"></circle><path d="M253 1086 L305 1086" fill="none" stroke="#cbb2e9" stroke-width="2"></path><polygon points="305,1086 295.3,1080.7 295.3,1091.3" fill="#cbb2e9"></polygon><circle cx="335" cy="1086" r="26" fill="#cbb2e9" fill-opacity="0.15" stroke="#cbb2e9" stroke-width="2"></circle>
+<text x="225" y="40" font-size="20" font-weight="700" fill="#e5eef8" text-anchor="middle">Cultural lenses and rational therapies</text>
+<text x="225" y="70" font-size="14" font-weight="400" fill="#b9cadd" text-anchor="middle">Two different fields.</text>
+<text x="225" y="146" font-size="14" font-weight="700" fill="#e9bf83" text-anchor="middle">CULTURAL RESEARCH</text>
 <svg id="slot-9" x="135" y="160" width="180" height="190" data-source="Drawings/People - Kenneth Pike v1.svg"/>
-<text x="145" y="397" font-size="17" font-weight="700" fill="#fcbc56" text-anchor="middle">EMIC</text>
-<text x="305" y="397" font-size="17" font-weight="700" fill="#bfc77d" text-anchor="middle">ETIC</text>
-<text x="145" y="510" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">From within</text>
-<text x="305" y="510" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Across cultures</text>
-<text x="145" y="531" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">local meaning</text>
-<text x="305" y="531" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">shared criteria</text>
-<text x="225" y="584" font-size="14" font-weight="700" fill="#fc6e32" text-anchor="middle">RATIONAL THERAPIES</text>
+<text x="145" y="397" font-size="17" font-weight="700" fill="#e9bf83" text-anchor="middle">EMIC</text>
+<text x="305" y="397" font-size="17" font-weight="700" fill="#8ad6c2" text-anchor="middle">ETIC</text>
+<text x="145" y="510" font-size="14" font-weight="700" fill="#e5eef8" text-anchor="middle">From within</text>
+<text x="305" y="510" font-size="14" font-weight="700" fill="#e5eef8" text-anchor="middle">Across cultures</text>
+<text x="145" y="531" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">local meaning</text>
+<text x="305" y="531" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">shared criteria</text>
+<text x="225" y="584" font-size="14" font-weight="700" fill="#cbb2e9" text-anchor="middle">RATIONAL THERAPIES</text>
 <svg id="slot-17" x="135" y="598" width="180" height="190" data-source="Drawings/People - Albert Ellis v1.svg"/>
-<text x="236" y="812" font-size="12" font-weight="700" fill="#fc6e32" text-anchor="start">Maultsby adapted the ABC</text>
-<text x="236" y="827.6" font-size="12" font-weight="700" fill="#fc6e32" text-anchor="start">model</text>
+<text x="236" y="812" font-size="12" font-weight="700" fill="#cbb2e9" text-anchor="start">Maultsby adapted the ABC</text>
+<text x="236" y="827.6" font-size="12" font-weight="700" fill="#cbb2e9" text-anchor="start">model</text>
 <svg id="slot-20" x="135" y="848" width="180" height="190" data-source="Drawings/People - Maxie Maultsby v1.svg"/>
-<text x="115" y="1093" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
-<text x="115" y="1131" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Event</text>
-<text x="225" y="1093" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
-<text x="225" y="1131" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Belief</text>
-<text x="335" y="1093" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
-<text x="335" y="1131" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Result</text>
-<text x="225" y="1195" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">Arrow: documented influence.</text>
+<text x="115" y="1093" font-size="18" font-weight="700" fill="#e5eef8" text-anchor="middle">A</text>
+<text x="115" y="1131" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Event</text>
+<text x="225" y="1093" font-size="18" font-weight="700" fill="#e5eef8" text-anchor="middle">B</text>
+<text x="225" y="1131" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Belief</text>
+<text x="335" y="1093" font-size="18" font-weight="700" fill="#e5eef8" text-anchor="middle">C</text>
+<text x="335" y="1131" font-size="13" font-weight="400" fill="#b9cadd" text-anchor="middle">Result</text>
+<text x="225" y="1195" font-size="11" font-weight="400" fill="#b9cadd" text-anchor="middle">Arrow: documented influence.</text>
 </svg>

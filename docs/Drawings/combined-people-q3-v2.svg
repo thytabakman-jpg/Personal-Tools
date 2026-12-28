@@ -1,26 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 900" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Question 3: Therapeutic Approaches · V2 Idea at the Centre</title>
 <desc id="desc">Therapeutic approaches Where did the ideas come from, and where do they overlap? continued it trained trained Berne SHARED: CONTRACTING BEHAVIOUR THERAPY TRANSACTIONAL ANALYSIS Reworked psychoanalysis GESTALT Empty-chair dialogue Yellow arrows: intellectual history. Dashed line: comparison, not influence.</desc>
-<rect width="780" height="900" fill="#000000"/>
-<rect x="24" y="84" width="732" height="2" rx="0" fill="#e82d42"/>
-<path d="M210 200 L295 200" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="295,200 285.3,194.7 285.3,205.3" fill="#fcbc56"></polygon><path d="M485 200 L570 200" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="570,200 560.3,194.7 560.3,205.3" fill="#fcbc56"></polygon><path d="M665 300 L665 400" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="665,400 670.3,390.3 659.7,390.3" fill="#fcbc56"></polygon><path d="M210 510 L235 510" fill="none" stroke="#bfc77d" stroke-width="2"></path><path d="M545 510 L570 510" fill="none" stroke="#bfc77d" stroke-width="2"></path><path d="M20 200 L8 200 L8 750 L295 750" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="295,750 285.3,744.7 285.3,755.3" fill="#fcbc56"></polygon>
-<text x="390" y="46" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.52">Therapeutic approaches</text>
-<text x="390" y="71" font-size="15" font-weight="400" fill="#cccccc" text-anchor="middle">Where did the ideas come from, and where do they overlap?</text>
+<rect id="outer-frame" x="6" y="6" width="768" height="888" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<rect x="24" y="84" width="732" height="2" rx="0" fill="#83b7e8"/>
+<path d="M210 200 L295 200" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="295,200 285.3,194.7 285.3,205.3" fill="#e9bf83"></polygon><path d="M485 200 L570 200" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="570,200 560.3,194.7 560.3,205.3" fill="#e9bf83"></polygon><path d="M665 300 L665 400" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="665,400 670.3,390.3 659.7,390.3" fill="#e9bf83"></polygon><path d="M210 510 L235 510" fill="none" stroke="#8ad6c2" stroke-width="2"></path><path d="M545 510 L570 510" fill="none" stroke="#8ad6c2" stroke-width="2"></path><path d="M20 200 L8 200 L8 750 L295 750" fill="none" stroke="#e9bf83" stroke-width="2"></path><polygon points="295,750 285.3,744.7 285.3,755.3" fill="#e9bf83"></polygon>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#e5eef8" text-anchor="middle" letter-spacing="-0.52">Therapeutic approaches</text>
+<text x="390" y="71" font-size="15" font-weight="400" fill="#b9cadd" text-anchor="middle">Where did the ideas come from, and where do they overlap?</text>
 <svg id="slot-5" x="20" y="100" width="190" height="201" data-source="Drawings/People - Sigmund Freud v1.svg"/>
 <svg id="slot-6" x="295" y="100" width="190" height="201" data-source="Drawings/People - Anna Freud v1.svg"/>
 <svg id="slot-7" x="570" y="100" width="190" height="201" data-source="Drawings/People - Erik Erikson v1.svg"/>
-<text x="252.5" y="171" font-size="11" font-weight="700" fill="#fcbc56" text-anchor="middle">continued it</text>
-<text x="527.5" y="189" font-size="11" font-weight="700" fill="#fcbc56" text-anchor="middle">trained</text>
+<text x="252.5" y="171" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="middle">continued it</text>
+<text x="527.5" y="189" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="middle">trained</text>
 <svg id="slot-10" x="20" y="400" width="190" height="201" data-source="Drawings/People - B. F. Skinner v1.svg"/>
 <svg id="slot-11" x="570" y="400" width="190" height="201" data-source="Drawings/People - Eric Berne v1.svg"/>
-<text x="657" y="353" font-size="11" font-weight="700" fill="#fcbc56" text-anchor="end">trained Berne</text>
-<text x="390" y="385" font-size="15" font-weight="700" fill="#bfc77d" text-anchor="middle">SHARED: CONTRACTING</text>
+<text x="657" y="353" font-size="11" font-weight="700" fill="#e9bf83" text-anchor="end">trained Berne</text>
+<text x="390" y="385" font-size="15" font-weight="700" fill="#8ad6c2" text-anchor="middle">SHARED: CONTRACTING</text>
 <svg id="slot-14" x="235" y="396" width="310" height="229" data-source="Drawings/knowledge-contracting-across-therapy-models.svg" data-view="16 92 328 242"/>
-<text x="115" y="615" font-size="11" font-weight="700" fill="#cccccc" text-anchor="middle">BEHAVIOUR THERAPY</text>
-<text x="665" y="615" font-size="11" font-weight="700" fill="#cccccc" text-anchor="middle">TRANSACTIONAL ANALYSIS</text>
+<rect id="contracting-excerpt-frame" x="235" y="396" width="310" height="229" rx="9" fill="none" stroke="#83b7e8" stroke-width="2" pointer-events="none"/>
+<text x="115" y="615" font-size="11" font-weight="700" fill="#b9cadd" text-anchor="middle">BEHAVIOUR THERAPY</text>
+<text x="665" y="615" font-size="11" font-weight="700" fill="#b9cadd" text-anchor="middle">TRANSACTIONAL ANALYSIS</text>
 <svg id="slot-17" x="295" y="650" width="190" height="201" data-source="Drawings/People - Fritz Perls v1.svg"/>
-<text x="20" y="738" font-size="12" font-weight="700" fill="#fcbc56" text-anchor="start">Reworked psychoanalysis</text>
-<text x="500" y="737" font-size="13" font-weight="700" fill="#cccccc" text-anchor="start">GESTALT</text>
-<text x="500" y="756" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">Empty-chair dialogue</text>
-<text x="390" y="883" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">Yellow arrows: intellectual history. Dashed line: comparison, not influence.</text>
+<text x="20" y="738" font-size="12" font-weight="700" fill="#e9bf83" text-anchor="start">Reworked psychoanalysis</text>
+<text x="500" y="737" font-size="13" font-weight="700" fill="#b9cadd" text-anchor="start">GESTALT</text>
+<text x="500" y="756" font-size="13" font-weight="400" fill="#e5eef8" text-anchor="start">Empty-chair dialogue</text>
+<text x="390" y="883" font-size="11" font-weight="400" fill="#b9cadd" text-anchor="middle">Yellow arrows: intellectual history. Dashed line: comparison, not influence.</text>
 </svg>
