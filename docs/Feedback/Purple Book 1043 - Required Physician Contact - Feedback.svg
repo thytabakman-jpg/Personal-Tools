@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1043-a-title q1043-a-desc" data-purple-book-question="1043" data-answer-index="0" font-family="system-ui,sans-serif">
   <title id="q1043-a-title">Required Physician Contact</title>
-  <desc id="q1043-a-desc">A client with a headache sits beside a primary care physician, or PCP. The link from that visit down to a must-contact duty for the counsellor is broken. The visit alone creates no duty to contact. Ontario (CRPO) note: try to reach the PCP, unless refused, unnecessary or harmful.</desc>
+  <desc id="q1043-a-desc">A client with a headache sits beside a primary care physician, or PCP. The link from that visit down to a must-contact duty for the counsellor is broken. The visit alone creates no duty to contact. A signed release plus a contract or a law can require it. Ontario (CRPO) note: try to reach the PCP, unless refused, unnecessary or harmful.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q1043-a-art" text-anchor="middle" transform="translate(0 -6)">
@@ -9,7 +9,7 @@
       <g id="q1043-a-broken-link"><path d="M88 99 V104 M88 118 V121" fill="none" stroke="#e3b264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 117.5 L88 121.5 L92 117.5" fill="none" stroke="#e3b264" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 107 L92 115 M92 107 L84 115" fill="none" stroke="#e3b264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="127" y="114" font-size="8.5" fill="#ffe3b0">not automatic</text></g>
       <g id="q1043-a-no-duty"><rect x="26" y="123" width="124" height="20" rx="7" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="3 3.5"/><g transform="translate(0 -17.5)"><circle cx="44" cy="145" r="4.46" fill="#294764" stroke="#83b7e8" stroke-width="1.2"/><path d="M35.97 158.39 Q36.85 151.25 44 151.25 Q51.15 151.25 52.03 158.39 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.2" stroke-linejoin="round"/></g><text x="98" y="136" font-size="8.5" fill="#ffe3b0">“Must contact PCP”</text></g>
       <g id="q1043-a-crpo-note"><rect x="12" y="146.5" width="152" height="21" rx="4" fill="#14263b" stroke="#e8b563" stroke-width="1"/><text x="88" y="155.2" font-size="7.6" fill="#cce5ff"><tspan font-weight="bold" fill="#ffd88f">Ontario (CRPO):</tspan> try to reach the PCP,</text><text x="88" y="164" font-size="7.6" fill="#cce5ff">unless refused, unnecessary or harmful.</text></g>
-      <g id="q1043-a-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Seeing a PCP does not by</text><text x="88" y="199" font-size="10" fill="#cce5ff">itself require contact</text></g>
+      <g id="q1043-a-takeaway" data-component="takeaway"><text x="88" y="186" font-size="10" fill="#cce5ff">Signed release plus a contract</text><text x="88" y="199" font-size="10" fill="#cce5ff">or a law can require it</text></g>
     </g>
   </g>
   <path d="M19.5 152 H160.5" stroke="#7892b0" stroke-width="1" stroke-opacity=".65"/>

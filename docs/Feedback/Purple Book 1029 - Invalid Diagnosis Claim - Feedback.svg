@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q1029-a-title q1029-a-desc" data-purple-book-question="1029" data-answer-index="0" font-family="system-ui,sans-serif">
   <title id="q1029-a-title">Invalid Diagnosis Claim</title>
-  <desc id="q1029-a-desc">Two manuals side by side. In DSM-IV, a dashed plate for binge-eating disorder sits in the section for further study. An arrow leads to DSM-5, where a solid plate sits in the eating disorders chapter beside anorexia and bulimia.</desc>
+  <desc id="q1029-a-desc">Two manuals side by side. In DSM-IV, a dashed plate for binge-eating disorder sits in the section for further study. An arrow leads to DSM-5, where a solid plate sits in the eating disorders chapter beside anorexia and bulimia. Some popular terms, such as orthorexia, are not DSM-5 diagnoses.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q1029-a-art" text-anchor="middle" font-size="10">
       <g transform="translate(0 -6)">
         <text x="88" y="22" font-size="12" fill="#cce5ff" font-weight="bold">Invalid Diagnosis</text>
         <text x="88" y="35" font-size="12" fill="#cce5ff" font-weight="bold">Claim</text>
-        <text x="88" y="49" font-size="10" fill="#83b7e8">BED has its own entry</text>
+        <text x="88" y="49" font-size="10" fill="#83b7e8">Some popular terms, not BED</text>
         <g id="q1029-a-dsm-iv-further-study">
           <rect x="15" y="60" width="58" height="104" rx="4" fill="#294764" stroke="#83b7e8" stroke-width="1.2" />
           <path d="M21 60 V164" fill="none" stroke="#83b7e8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
@@ -34,8 +34,8 @@
           <text x="129.5" y="156" font-size="8" fill="#cce5ff">and bulimia</text>
         </g>
         <g id="q1029-a-takeaway" data-component="takeaway">
-          <text x="88" y="186" font-size="10" fill="#cce5ff">DSM-5 lists binge-eating</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">disorder as a diagnosis</text>
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Orthorexia is not in DSM-5;</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">binge-eating disorder (BED) is</text>
         </g>
       </g>
     </g>

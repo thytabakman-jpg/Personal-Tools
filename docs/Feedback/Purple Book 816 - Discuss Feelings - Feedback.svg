@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q816-a-title q816-a-desc" data-purple-book-question="816" data-answer-index="0" font-family="system-ui,sans-serif">
   <title id="q816-a-title">Discuss Feelings</title>
-  <desc id="q816-a-desc">A counsellor and a child talk, with a teal speech bubble labelled Feelings between them. Below, a dashed amber box with a telephone shows that the report of suspected abuse is still to be made.</desc>
+  <desc id="q816-a-desc">A counsellor and a child talk, with a teal speech bubble labelled Feelings between them. Below, a dashed amber box with a telephone shows that suspected abuse needs a report too. Talking is enough when the child is only sad, for example because a friend moved away.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q816-a-art" text-anchor="middle" font-size="10">
       <g transform="translate(0 -6)">
         <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Discuss Feelings</text>
-        <text x="88" y="42" font-size="10" fill="#83b7e8">Kind, but not enough alone</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Is sadness the only concern?</text>
         <g id="q816-a-counsellor">
           <circle cx="35" cy="79" r="7.65" fill="#294764" stroke="#83b7e8" stroke-width="1.3"/><path d="M21.23 101.95 Q22.74 89.71 35 89.71 Q47.26 89.71 48.77 101.95 Z" fill="#294764" stroke="#83b7e8" stroke-width="1.3" stroke-linejoin="round"/>
           <text x="39" y="115" font-size="8.5" fill="#cce5ff">Counsellor</text>
@@ -23,12 +23,12 @@
         <g id="q816-a-report-still-to-make">
           <rect x="20" y="125" width="136" height="36" rx="5" fill="#54452f" stroke="#e3b264" stroke-width="1.2" stroke-dasharray="4 3"/>
           <path transform="translate(39 143) scale(1)" d="M-9 -8 L-5 -10 L-1.5 -4.5 L-4 -2 Q-2 2.5 2 4.5 L4.5 2 L10 5.5 L8 9.5 Q5.5 11 1 9 Q-7 5 -9.5 -3 Q-10.5 -6.5 -9 -8 Z" fill="#ffe3b0"/>
-          <text x="100" y="140" font-size="8.5" fill="#ffe3b0">Report of suspected</text>
-          <text x="100" y="152" font-size="8.5" fill="#ffe3b0">abuse: still to make</text>
+          <text x="100" y="140" font-size="8.5" fill="#ffe3b0">Suspected abuse:</text>
+          <text x="100" y="152" font-size="8.5" fill="#ffe3b0">a report is needed too</text>
         </g>
         <g id="q816-a-takeaway" data-component="takeaway">
-          <text x="88" y="186" font-size="10" fill="#cce5ff">Empathy supports the child;</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">it does not replace the report</text>
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Enough if a child is only sad,</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">as when a friend moves away</text>
         </g>
       </g>
     </g>

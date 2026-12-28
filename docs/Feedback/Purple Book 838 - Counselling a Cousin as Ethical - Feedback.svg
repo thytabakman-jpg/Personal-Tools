@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="q838-a-title q838-a-desc" data-purple-book-question="838" data-answer-index="0" font-family="system-ui,sans-serif">
-  <title id="q838-a-title">Counselling a Cousin as Ethical</title>
-  <desc id="q838-a-desc">A small family tree in amber joins the counsellor and the first cousin through their parents and shared grandparents. A dashed blue counselling link is added on top of that family tie.</desc>
+  <title id="q838-a-title">Counselling as Ethical</title>
+  <desc id="q838-a-desc">A small family tree in amber joins the counsellor and the first cousin through their parents and shared grandparents. A dashed blue counselling link is added on top of that family tie, with the words generally not ethical. Counselling is ethical when there is no other relationship, the counsellor is competent and the client consents.</desc>
   <g transform="translate(8.58 1.25) scale(0.92)">
     <rect x="7" y="0" width="163" height="204" rx="11" fill="#1b3049" stroke="#83b7e8"/>
     <g id="q838-a-art" text-anchor="middle" font-size="10">
       <g transform="translate(0 -6)">
-        <text x="88" y="22" font-size="12" font-weight="bold" fill="#cce5ff">Counselling a Cousin</text>
-        <text x="88" y="35" font-size="12" font-weight="bold" fill="#cce5ff">as Ethical</text>
-        <text x="88" y="49" font-size="10" fill="#83b7e8">Already joined by family</text>
+        <text x="88" y="26" font-size="13" font-weight="bold" fill="#cce5ff">Counselling as Ethical</text>
+        <text x="88" y="42" font-size="10" fill="#83b7e8">Is there another relationship?</text>
         <g id="q838-a-family-tree">
           <path d="M88 80 V88 M50 96 V88 H126 V96 M50 116 V121 M126 116 V121" fill="none" stroke="#e3b264" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           <rect x="55" y="60" width="66" height="20" rx="4" fill="#54452f" stroke="#e3b264" stroke-width="1.2"/>
@@ -27,11 +26,12 @@
         </g>
         <g id="q838-a-counselling-link">
           <path d="M66 141 H110" fill="none" stroke="#83b7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
-          <text x="88" y="135" font-size="8.5" fill="#cce5ff">Counsels?</text>
+          <text x="88" y="126" font-size="8.5" fill="#cce5ff">Generally</text>
+          <text x="88" y="136" font-size="8.5" fill="#cce5ff">not ethical</text>
         </g>
         <g id="q838-a-takeaway" data-component="takeaway">
-          <text x="88" y="186" font-size="10" fill="#cce5ff">Judgement can be biased:</text>
-          <text x="88" y="199" font-size="10" fill="#cce5ff">generally not ethical</text>
+          <text x="88" y="186" font-size="10" fill="#cce5ff">Ethical if no other tie, you are</text>
+          <text x="88" y="199" font-size="10" fill="#cce5ff">competent, and client consents</text>
         </g>
       </g>
     </g>
