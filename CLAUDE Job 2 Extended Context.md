@@ -4,6 +4,13 @@
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
+
+### Separate Study Guide Triangle performance deployment (v43)
+
+**Cross-project status only; not a Job 2A–2J deliverable.** On 2026-12-28 the owner supplied Dot's final live-verification receipt for the existing Study Guide website: native Sites **Route B release v43** from `ICC-System/study-guide-source-recovery` commit `30eaa47fd63d2e793ee90772e421fdfb17dc82a2`. Dot reported all **119 live component hashes** verified, with exactly five changed (`triangle/components/map/camera.js`, `triangle/components/runtime/animation.js`, `triangle/components/runtime/geometry.js`, `triangle/components/runtime/semantic-geometry.js`, `triangle/components/runtime/state.js`) and **114 unchanged**. Live Feelings regular/full/regular transitions and Arousal navigation passed; the previous release was retained for rollback and no paid runner minutes were used. Physical-PC frame-rate benchmarking was not performed and is separate follow-up work. Evidence is the owner's pasted Dot receipt, not an independent repeat of the final v43 inspection here.
+
+The authoritative deployment entry is [Study Guide Deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md#triangle-performance-release-v43-december-28-2026). **Do not reopen Claude Job 2** for this unrelated performance release: its own 2A–2J SVG infrastructure acceptance remains complete under the existing live-link verification.
+
 ## Agent operational map and single-source-of-truth rules
 
 This section is the **operational index**. The original 2A experimental report below remains historical evidence. Other historical descriptions and previous-job migration notes are context, not a fresh mandate. Do not repeat the architecture contract in new sections; link to this index and the implementation handoff.
