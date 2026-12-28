@@ -5,10 +5,10 @@
 <g id="heading" text-anchor="middle"><text x="450" y="45" font-size="26" font-weight="700" fill="#e5eef8">Cultural lenses and rational therapies</text><text x="450" y="75" font-size="16" fill="#b9cadd">Two fields. Which one interprets a client's culture?</text><path d="M24 94H876" stroke="#83b7e8"/><text x="235" y="126" font-size="17" font-weight="700" fill="#e9bf83">CULTURAL RESEARCH</text><text x="678" y="126" font-size="17" font-weight="700" fill="#cbb2e9">RATIONAL THERAPIES</text></g>
 <g id="birth-timeline">
  <path d="M450 170V1200" stroke="#83b7e8" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
- <g stroke="#83b7e8" stroke-width="2" fill="#1b3049"><circle cx="450" cy="220" r="6"/><circle cx="450" cy="244" r="6"/><circle cx="450" cy="700" r="6"/></g>
- <g font-size="15" font-weight="700" fill="#e5eef8"><text x="438" y="215" text-anchor="end">1912</text><text x="462" y="263">1913</text><text x="462" y="705">1932</text></g>
+ <g stroke="#83b7e8" stroke-width="2" fill="#1b3049"><rect x="415" y="210" width="70" height="20" rx="9"/><rect x="415" y="234" width="70" height="20" rx="9"/><rect x="415" y="684" width="70" height="32" rx="9"/></g>
+ <g font-size="15" font-weight="700" fill="#e5eef8" text-anchor="middle"><text x="450" y="225">1912</text><text x="450" y="249">1913</text><text x="450" y="706">1932</text></g>
  <g fill="#b9cadd" font-size="13" text-anchor="middle"><text x="450" y="312">1 year</text><text x="450" y="475">19 years</text></g>
- <g stroke="#7892b0" stroke-width="2" fill="none"><path d="M405 220H444"/><path d="M456 244H505"/><path d="M456 700H505"/></g>
+ <g stroke="#7892b0" stroke-width="2" fill="none"><path d="M405 220H415"/><path d="M485 244H505"/><path d="M485 700H505"/></g>
 </g>
 <g id="people">
  <svg id="person-pike" x="65" y="155" width="340" height="359" data-source="Drawings/People - Kenneth Pike v1.svg"/>
