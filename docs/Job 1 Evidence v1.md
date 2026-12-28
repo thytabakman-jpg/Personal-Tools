@@ -4,20 +4,22 @@ This is the **output register**, not a second task checklist. [Job 1](../CLAUDE%
 
 ## Completion register
 
-**Job 1 status:** NOT STARTED  
+**Job 1 status:** REVIEW REQUIRED (prior work exists; task-level evidence has not yet been reconciled)  
 **Verified task completion:** 0/19 (no Job 1 task evidence verified in this register yet)  
 **Evidence revision:** Not recorded  
 **Last verification:** Not performed
 
 | Stage | Status | Completed tasks | Evidence / source revision |
 |---|---|---:|---|
-| 1A Theory & Concepts | NOT STARTED | 0/7 | Pending |
-| 1B People | NOT STARTED | 0/5 | Pending |
-| 1C Feedback | NOT STARTED | 0/5 | Pending |
+| 1A Theory & Concepts | REVIEW REQUIRED | 0/7 verified | Existing work not yet audited against the seven acceptance criteria |
+| 1B People | REVIEW REQUIRED | 0/5 verified | Existing work not yet audited against the five acceptance criteria |
+| 1C Feedback | REVIEW REQUIRED | 0/5 verified | Existing work not yet audited against the five acceptance criteria |
 | 1D Cross-family Pedagogy | NOT STARTED | 0/1 | Pending |
 | 1E Integration alignment | NOT STARTED | 0/1 | Pending |
 
 **Status vocabulary:** NOT STARTED, IN PROGRESS, BLOCKED, REVIEW REQUIRED, DONE. Update these rows whenever evidence verifies a task or changes its disposition. A task is complete only when its [Job 1 checklist](../CLAUDE%20Job%201.md#completion-and-handoff) box is checked and its required output and verification are linked below.
+
+**Status interpretation:** Zero verified tasks here is **not** a finding that zero cards have been created. Audit existing work first and credit each task only after its deliverable and acceptance evidence are checked.
 
 **Open task IDs:** 1A.1–1A.7, 1B.1–1B.5, 1C.1–1C.5, 1D, 1E.  
 **Blockers and owner decisions:** None verified yet; record actual blockers here rather than assuming none exist.  
