@@ -1,0 +1,61 @@
+# Drawing Library Knowledge Web
+
+Version: 1.0 | Scope: `thytabakman-jpg/Personal-Tools/docs/` and the relevant Study Guide handoff.
+
+## Purpose and authority
+
+Recover the correct work location from any entry point. This is a **navigation and change-impact index**, not a new job plan, specification, approval register or proof of successful execution. Follow the [repository Knowledge Web](../Documentation/Knowledge%20Web.md) relationship model: **question → authoritative file → relevant relationship → verification evidence**. Current owner instructions, [CLAUDE.md](../CLAUDE.md), the assigned job and newest approved applicable standards govern decisions. Never infer that an indexed file is current or approved without inspecting its revision and role.
+
+## Start here by task
+
+| Request | Owner and source | Related consumers | Verification |
+| --- | --- | --- | --- |
+| Individual Theory & Concepts, People or Feedback artwork | [Job 1](../CLAUDE%20Job%201.md), [Card Standards](Card%20Standards%20v1.md), canonical [Drawings](Drawings/) / [Feedback](Feedback/) | Root-level catalogues, question map, compositions | [Job 1 Evidence](Job%201%20Evidence%20v1.md), SVG parsing, factual review and rendered card |
+| Combined People or All Answers | [Job 2](../CLAUDE%20Job%202.md), canonical [Drawings](Drawings/) | Source-card slots, approved question/variation identity, Job 3 | [Job 2 Evidence](Job%202%20Evidence%20v1.md), educational and rendered relationship review |
+| Study Guide card selection, responsive width or accepted-card updates | [Job 3](../CLAUDE%20Job%203.md), [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) | Cross-repository mapping and deployed Companion | [Job 3 Evidence](Job%203%20Evidence%20v1.md), target rendering and readback |
+| Production Triangle | [Job 4](../CLAUDE%20Job%204.md) | Study Guide renderer, keyboard/OBS interactions | [Job 4 Evidence](Job%204%20Evidence%20v1.md), behavioural and visual parity |
+| Interactive Drawing Library or Triangle previews | [Job 5](../CLAUDE%20Job%205.md), canonical [Library App v1.js](Library%20App%20v1.js) and [Library Styles v1.css](Library%20Styles%20v1.css) | Runtime `App/`, catalogues, live site | [Job 5 Evidence](Job%205%20Evidence%20v1.md), interactive browser behaviour |
+| Other currently assigned Job 6 work | [Job 6](../CLAUDE%20Job%206.md) | Check its actual current scope; do not assume an older Job 6 description | Assigned job evidence and explicit acceptance |
+| Publication and live availability | [Shared release](../CLAUDE%20Release.md), [Drawing Library README](README.md) | GitHub Pages and separately managed Study Guide site | Published SHA, served assets and live readback |
+
+## Canonical sources versus generated mirrors
+
+| Canonical editing source | Generated/navigation counterpart | Relationship |
+| --- | --- | --- |
+| `docs/Drawings/*.svg`, `docs/Feedback/*.svg` | `docs/Artwork/<category>/*.svg` | Generated artwork mirror; original URLs remain authoritative |
+| `docs/Library App v1.js`, `docs/Library Styles v1.css` | `docs/App/` | Runtime mirror loaded by site |
+| `docs/*Catalogue v1.js` | `docs/Catalogues/` | Catalogue mirror loaded by site |
+| `docs/Question Card Map v1.json` | `docs/Mappings/` | Mapping mirror |
+| Canonical `docs/*.py` | `docs/Scripts/` | Navigation mirror; scripts here are not independent CLI entrypoints |
+| `docs/Feedback Templates/`, `docs/Composition Templates/` | `docs/Templates/` | Template mirrors |
+| Canonical workshop under `docs/` | `docs/Workshops/` | Workshop mirror |
+
+Use [Organized Folders v1](Organized%20Folders%20v1.md) for exact paths and [Dependency Audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for observed consumers. `docs/index.html` is the page entry point, not a substitute for source authority. The browser's local edits are not GitHub commits.
+
+## Relationship types and change-impact procedure
+
+Reuse the repository Knowledge Web's seven distinct edge types: **runtime** (imports/loads), **specification** (defines contract), **verification** (tests), **governance** (constraints), **navigation** (links), **semantic** (conceptual relation), **provenance** (historical evidence). A link or nearby file does not establish a runtime dependency. A provenance document does not override a current approved job.
+
+1. Identify the user's actual task, repo, branch, job, question/variation and accepted source revision.
+2. Locate the canonical source through the table above, not from the current folder name or an organised mirror.
+3. Inspect the exact catalogue entries, source-slot `data-source` links, mappings, runtime consumers and target deployment route relevant to that change. Use [Card Links v1.py](Card%20Links%20v1.py) for card-use/rename impact rather than deleting old paths by hand.
+4. Modify the canonical source and preserve approved work. Regenerate mirrors using `python3 "docs/Prepare Library v1.py" --write` and verify using `--check` from the repository root. Record any safely removed unreferenced mirrors.
+5. Check automated validation **and** actual relevant rendered or live behaviour; record exact revisions and limitations in the job's evidence file. Do not equate a commit, mirror update or syntax check with live publication.
+6. If an expected source or relation is missing, use [wrong-entry recovery](AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) and escalate only genuine blocked decisions. Use permitted local or verified self-hosted compute; never consume GitHub-hosted Actions runner minutes without explicit task-specific permission.
+
+## Wrong-level recovery and validation scenarios
+
+| Entry point | Correct recovery |
+| --- | --- |
+| An SVG under `Artwork/` | Return to canonical `Drawings/` or `Feedback/`; locate its catalogue and original question identity |
+| JavaScript under `App/` or `Catalogues/` | Find its root-level `docs/` canonical counterpart and runtime consumer |
+| Script under `Scripts/` | Run the original `docs/*.py` from the repository root |
+| A Combined People image in the Study Guide | Determine whether the task belongs to Job 2 composition or Job 3 deployed selection |
+| An old job heading or historical knowledge document | Read the current job checklist and owner-approved standards before acting |
+| A GitHub commit that does not appear live | Follow shared release, compare served assets and actual rendered state |
+
+**Test expectation:** For each scenario, an agent identifies the repository, current task owner, canonical path, affected consumers and verification surface *before* changing anything. This table describes navigation checks; it does not claim an independent AI trial has passed.
+
+## Related entry points
+
+[Root CLAUDE.md](../CLAUDE.md) · [Drawing Library AGENTS](AGENTS.md) · [Drawing Library README](README.md) · [Organized Folders](Organized%20Folders%20v1.md) · [Repository Knowledge Web](../Documentation/Knowledge%20Web.md) · [Shared release](../CLAUDE%20Release.md)
