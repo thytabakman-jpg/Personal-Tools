@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 690" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Question 1: Professional Boundaries · V5 Question First</title>
+<desc id="desc">Professional boundaries How can a supervisor be supportive without becoming the therapist? A distressed supervisee asks you for counselling. THE MOVE Supervisor Support and keep your role Independent counsellor Gives the personal therapy refers WHO HELPS US SEE WHY? Frame Clear roles protect the work. Relationship Warmth does not need a second role. Flexibility Bend a rule only if it helps and does no harm. A visual history of ideas. No line here shows personal influence.</desc>
+<rect width="780" height="690" fill="#000000"/>
+<rect x="24" y="84" width="732" height="2" rx="0" fill="#e82d42"/>
+<rect x="61" y="101" width="658" height="54" rx="12" fill="#120b0c" stroke="#e82d42" stroke-width="2"/>
+<rect x="114" y="209" width="228" height="64" rx="12" fill="#120b0c" stroke="#fcbc56" stroke-width="2"/>
+<rect x="438" y="209" width="228" height="64" rx="12" fill="#120b0c" stroke="#bfc77d" stroke-width="2"/>
+<path d="M390 156 L390 176" fill="none" stroke="#bfc77d" stroke-width="2"></path><polygon points="390,176 395.3,166.3 384.7,166.3" fill="#bfc77d"></polygon><path d="M343 241 L437 241" fill="none" stroke="#bfc77d" stroke-width="2"></path><polygon points="437,241 427.3,235.7 427.3,246.3" fill="#bfc77d"></polygon><path d="M390 274 L390 330" fill="none" stroke="#666666" stroke-width="2"></path><path d="M135 330 L645 330" fill="none" stroke="#666666" stroke-width="2"></path><path d="M135 330 L135 360" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="135,360 140.3,350.3 129.7,350.3" fill="#fcbc56"></polygon><path d="M390 330 L390 360" fill="none" stroke="#bfc77d" stroke-width="2"></path><polygon points="390,360 395.3,350.3 384.7,350.3" fill="#bfc77d"></polygon><path d="M645 330 L645 360" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="645,360 650.3,350.3 639.7,350.3" fill="#fc6e32"></polygon>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.52">Professional boundaries</text>
+<text x="390" y="71" font-size="15" font-weight="400" fill="#cccccc" text-anchor="middle">How can a supervisor be supportive without becoming the therapist?</text>
+<text x="390" y="133" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">A distressed supervisee asks you for counselling.</text>
+<text x="390" y="197" font-size="13" font-weight="700" fill="#bfc77d" text-anchor="middle">THE MOVE</text>
+<text x="228" y="233" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Supervisor</text>
+<text x="228" y="255" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Support and keep your role</text>
+<text x="552" y="233" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Independent counsellor</text>
+<text x="552" y="255" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Gives the personal therapy</text>
+<text x="390" y="232" font-size="12" font-weight="700" fill="#bfc77d" text-anchor="middle">refers</text>
+<rect x="60" y="296" width="660" height="17" fill="#000000"/>
+<text x="390" y="309" font-size="13" font-weight="700" fill="#cccccc" text-anchor="middle">WHO HELPS US SEE WHY?</text>
+<svg id="slot-17" x="40" y="366" width="190" height="201" data-source="Drawings/People - Sigmund Freud v1.svg"/>
+<text x="135" y="595" font-size="17" font-weight="700" fill="#fcbc56" text-anchor="middle">Frame</text>
+<text x="135" y="618" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">Clear roles protect the work.</text>
+<svg id="slot-20" x="295" y="366" width="190" height="201" data-source="Drawings/People - Carl Rogers v1.svg"/>
+<text x="390" y="595" font-size="17" font-weight="700" fill="#bfc77d" text-anchor="middle">Relationship</text>
+<text x="390" y="618" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">Warmth does not need a</text>
+<text x="390" y="636.2" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">second role.</text>
+<svg id="slot-24" x="550" y="366" width="190" height="201" data-source="Drawings/People - Arnold Lazarus v1.svg"/>
+<text x="645" y="595" font-size="17" font-weight="700" fill="#fc6e32" text-anchor="middle">Flexibility</text>
+<text x="645" y="618" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">Bend a rule only if it helps</text>
+<text x="645" y="636.2" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">and does no harm.</text>
+<text x="390" y="673" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">A visual history of ideas. No line here shows personal influence.</text>
+</svg>

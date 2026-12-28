@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 940" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Question 2: Culture and Rational Therapies · V2 Idea at the Centre</title>
+<desc id="desc">Cultural lenses and rational therapies Two different fields. Only one is about how to read a culture. EMIC ETIC From within Across cultures local meaning shared criteria A SEPARATE FIELD: BELIEFS, NOT CULTURE adapted by A Event B Belief C Result Client’s own culture = EMIC, from Pike Solid arrow: documented influence. Dashed line: separate fields.</desc>
+<rect width="780" height="940" fill="#000000"/>
+<rect x="24" y="84" width="732" height="2" rx="0" fill="#e82d42"/>
+<rect x="141" y="871" width="498" height="38" rx="12" fill="#120b0c" stroke="#fcbc56" stroke-width="2"/>
+<path d="M390 300 L390 330" fill="none" stroke="#fcbc56" stroke-width="2"></path><polygon points="390,330 395.3,320.3 384.7,320.3" fill="#fcbc56"></polygon><circle cx="310" cy="406" r="38" fill="none" fill-opacity="1" stroke="#fcbc56" stroke-width="2"></circle><circle cx="310" cy="406" r="9" fill="#fcbc56" fill-opacity="1" stroke="#fcbc56" stroke-width="2"></circle><circle cx="445" cy="406" r="28" fill="none" fill-opacity="1" stroke="#bfc77d" stroke-width="2"></circle><circle cx="495" cy="406" r="28" fill="none" fill-opacity="1" stroke="#bfc77d" stroke-width="2"></circle><path d="M415 406 L525 406" fill="none" stroke="#bfc77d" stroke-width="2"></path><path d="M30 522 L750 522" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="6 5"></path><path d="M300 658 L480 658" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="480,658 470.3,652.7 470.3,663.3" fill="#fc6e32"></polygon><circle cx="280" cy="800" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle><path d="M308 800 L360 800" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="360,800 350.3,794.7 350.3,805.3" fill="#fc6e32"></polygon><circle cx="390" cy="800" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle><path d="M418 800 L470 800" fill="none" stroke="#fc6e32" stroke-width="2"></path><polygon points="470,800 460.3,794.7 460.3,805.3" fill="#fc6e32"></polygon><circle cx="500" cy="800" r="26" fill="#fc6e32" fill-opacity="0.15" stroke="#fc6e32" stroke-width="2"></circle>
+<text x="390" y="46" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.52">Cultural lenses and rational therapies</text>
+<text x="390" y="71" font-size="15" font-weight="400" fill="#cccccc" text-anchor="middle">Two different fields. Only one is about how to read a culture.</text>
+<svg id="slot-6" x="295" y="100" width="190" height="201" data-source="Drawings/People - Kenneth Pike v1.svg"/>
+<text x="310" y="353" font-size="17" font-weight="700" fill="#fcbc56" text-anchor="middle">EMIC</text>
+<text x="470" y="353" font-size="17" font-weight="700" fill="#bfc77d" text-anchor="middle">ETIC</text>
+<text x="310" y="466" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">From within</text>
+<text x="470" y="466" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Across cultures</text>
+<text x="310" y="487" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">local meaning</text>
+<text x="470" y="487" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">shared criteria</text>
+<text x="390" y="544" font-size="12" font-weight="700" fill="#fc6e32" text-anchor="middle">A SEPARATE FIELD: BELIEFS, NOT CULTURE</text>
+<svg id="slot-14" x="110" y="558" width="190" height="201" data-source="Drawings/People - Albert Ellis v1.svg"/>
+<svg id="slot-15" x="480" y="558" width="190" height="201" data-source="Drawings/People - Maxie Maultsby v1.svg"/>
+<text x="390" y="646" font-size="12" font-weight="700" fill="#fc6e32" text-anchor="middle">adapted by</text>
+<text x="280" y="807" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+<text x="280" y="845" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Event</text>
+<text x="390" y="807" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+<text x="390" y="845" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Belief</text>
+<text x="500" y="807" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<text x="500" y="845" font-size="13" font-weight="400" fill="#cccccc" text-anchor="middle">Result</text>
+<text x="390" y="896" font-size="16" font-weight="700" fill="#fcbc56" text-anchor="middle">Client’s own culture = EMIC, from Pike</text>
+<text x="390" y="923" font-size="11" font-weight="400" fill="#999999" text-anchor="middle">Solid arrow: documented influence. Dashed line: separate fields.</text>
+</svg>
