@@ -24,6 +24,10 @@ jobs:
               'Artwork/People/People - Aaron Beck v1.svg',
               'Artwork/All Answers/all-answers-q1-supervisory-boundaries-and-independent-counselling.svg',
               'Artwork/Combined People/combined-people-q1-question.svg',
+              'Drawings/combined-people-q2-v3.svg',
+              'Artwork/Combined People/combined-people-q2-v3.svg',
+              'Catalogues/Library Catalogue v1.js',
+              'App/Library App v1.js',
               'Artwork/Etymology/assertiveness-etymology.svg',
           ]
           for category in ('Feedback','Other'):
@@ -52,7 +56,7 @@ jobs:
                   except Exception as e:
                       errors.append(f'{path}: {e}')
               if not errors:
-                  print('LIVE VERIFIED: index and six representative artwork categories')
+                  print('LIVE VERIFIED: index, representative artwork, Q2 front runner, and runtime catalogue/app')
                   break
               print(f'Attempt {attempt+1}:',errors[:6])
               if attempt==29:
