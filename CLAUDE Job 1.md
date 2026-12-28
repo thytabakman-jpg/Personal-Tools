@@ -18,11 +18,11 @@
 
 ## Assignment and checklist
 
-**Production:** Complete existing educational cards in order: **1A Theory & Concepts**, **1B People**, **1C Feedback**. The checklist below is the active task tracker; Claude edits these boxes in place as each independently verifiable job is finished. Use existing catalogues and SVGs as working lists; check the original 1,100-question source for omissions. Each family includes its **own Pedagogy evaluation, implementation of actionable recommendations and recheck**. These are three types of output, not five equivalent types of work.
+**Production order:** Theory & Concepts → People → Feedback. Use existing catalogues and SVGs; check the 1,100-question source for omissions. Run individual Pedagogy reviews within each family. Cross-family Pedagogy and integration remain later gates.
 
 ### Phase 1. Produce and verify the three card families
 
-**17 production tasks and 2 system gates, each with an explicit output:** 7 for Theory & Concepts, 5 for People, and 5 for Feedback. Tick a box only after completing that specific deliverable and recording the source revision and evidence. These checkboxes track the **workflow**, not individual cards; keep per-card and per-question coverage in the existing catalogue/mapping records and linked evidence. No new inventory is required.
+**Scope:** 17 production tasks (7 Theory & Concepts, 5 People, 5 Feedback), followed by 2 system gates. These checkboxes track workflow, not individual cards. Existing catalogues and mappings remain the card-level inventory.
 
 #### 1A. Theory & Concepts: 7 jobs
 
@@ -115,13 +115,13 @@
   - **Deliver:** Complete `1E GitHub and Study Guide reconciliation` in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md) with exact source/target SHAs, verified mappings, repaired file paths and [Job 3](CLAUDE%20Job%203.md) handoff references.
   - **Complete when:** **Check only after source and destination references have been reconciled and the remaining Job 3 handoff is recorded.**
 
-**Evidence location:** Update the existing [Job 1 Evidence v1](docs/Job%201%20Evidence%20v1.md) sections for each checklist item. A checkbox cannot be marked complete merely because a report exists: the specified source files, mapping changes, checks and evidence must also exist. If no changes are necessary, document a verified no-change result with a source revision.
+**Evidence location:** Update [Job 1 Evidence v1](docs/Job%201%20Evidence%20v1.md) sections for each checklist item. A checkbox cannot be marked complete merely because a report exists: the specified source files, mapping changes, checks and evidence must also exist. If no changes are necessary, document a verified no-change result with a source revision.
 
 **DONE rule:** Mark **DONE** for a family only after all of its boxes are checked and its entire applicable scope has accurate, registered and rendered cards, individual Pedagogy findings implemented/rechecked, and source-linked evidence. Mark **DONE** for 1D only after cross-family improvements are implemented and rechecked. Mark **DONE** for 1E only after alignment evidence and handoffs are recorded. Otherwise use NOT STARTED, IN PROGRESS, BLOCKED or REVIEW REQUIRED. Track totals, reviewed, repaired and verified counts per family, without treating an inventory report as production.
 
-**Destination and source contracts:** Follow [master card standards](docs/Card%20Standards%20v1.md), [card-making skill](.claude/skills/make-cards/SKILL.md) and [Drawing Library instructions](docs/AGENTS.md). Commit editable cards to [Drawings](docs/Drawings/) and [Feedback](docs/Feedback/), update the root [catalogues](docs/Catalogues/) and [question map](docs/Question%20Card%20Map%20v1.json), synchronise [published mirrors](docs/Artwork/) using [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py), verify with [Check Library](docs/Check%20Library%20v1.py) and browser rendering, and use [shared release](CLAUDE%20Release.md) for publication.
+**Technical destinations and source contracts:** Follow [master card standards](docs/Card%20Standards%20v1.md), [card-making skill](.claude/skills/make-cards/SKILL.md) and [Drawing Library instructions](docs/AGENTS.md). Commit editable cards to [Drawings](docs/Drawings/) and [Feedback](docs/Feedback/), update the root [catalogues](docs/Catalogues/) and [question map](docs/Question%20Card%20Map%20v1.json), synchronise [published mirrors](docs/Artwork/) using [Sync Library](docs/Sync%20Library%20v1.py) and [Sync Artwork](docs/Sync%20Artwork%20v1.py), verify with [Check Library](docs/Check%20Library%20v1.py) and browser rendering, and use [shared release](CLAUDE%20Release.md) for publication.
 
-## Execution, documentation and handoff
+## Reference: execution, documentation and handoff
 
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed work. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
@@ -131,26 +131,22 @@ The current job assignment and numbering in this document take precedence over h
 
 [Detailed card procedures and sources](CLAUDE%20Job%201%20Extended%20Context.md) · [Composition job](CLAUDE%20Job%202.md) · [Shared release process](CLAUDE%20Release.md)
 
-## Detailed procedures
-
-The [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) contains detailed card-family, Pedagogy and alignment procedures. The assignment and DONE criteria above govern execution and status.
-
-## Shared standards and operating rules
+## Reference: shared standards and operating rules
 
 The [master card standards](docs/Card%20Standards%20v1.md) define each card family and its Pedagogy and DONE requirements. The [assignment](#assignment-and-checklist) governs sequence and measurable outputs.
 
 - **Labels:** Independently audit all applicable titles, subtitles, person and concept names, dates, question IDs, answer identities, filenames, catalogue entries, diagram annotations, relationship labels, category tags and displayed wording. Verify semantics and placement, not only spelling.
 - **Templates:** Individual People, Feedback and Theory & Concepts cards each follow their own approved standardized template and permitted variants. Compositions need **design standards**, not an arbitrary rigid one-size-fits-all arrangement. Preserve meaningful differences.
 - **Educational design:** State what the learner needs to understand before selecting visuals. All Answers need not show every Feedback card or one box per option. Combined People is not a gallery or an arbitrary timeline. Show supported connections, comparisons and distinctions, not invented historical influence.
-- **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to 1A.
-- **Pedagogy:** Apply the [native Pedagogy implementation](Tools/pedagogy.py) using the [specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) to each family, then across all three in 1A.4. Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
+- **Canonical reuse:** Do not alter individual source cards merely to make a composition fit. Preserve their internal content, geometry, colours and proportions; change surrounding arrangement, whole-card scale, connectors, composition labels and context. Route actual card defects to the relevant Phase 1 family (1A, 1B or 1C).
+- **Pedagogy:** Apply the [native Pedagogy implementation](Tools/pedagogy.py) using the [specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) to each family, then across all three in Phase 2 (1D). Automated checks do not establish factual truth, good browser rendering, owner approval or measured learning.
 - **Evidence:** Record scope, canonical IDs/paths, source and destination revisions, learning objective, relevant question/variation, chosen sources, template/standard, labels, rendered evidence, pedagogy result, defects, repair and owner-review status. Distinguish not reviewed, blocked, needs repair, verified and approved.
-- **Completion:** Record DONE only when the entire task's measurable output is verified; track partial scopes separately. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
+- **Completion:** Tick an item only when its named output and verification exist; track partial scopes separately. Future additions or regressions are new work, not an infinite completion condition. Do not block family audits while waiting for system-wide evaluation.
 - **Legacy:** Earlier queues, example compositions, named flagship questions, historical completion counts and former composition execution orders are provenance, not current mandates. Preserve useful examples and specifications in the extended context without letting them govern scope.
 
 
 [Job 1](CLAUDE%20Job%201.md) owns the educational quality of individual cards. [Job 2](CLAUDE%20Job%202.md) owns arrangements; [Job 3](CLAUDE%20Job%203.md) owns Study Guide integration. Each verified scope can be released independently.
 
-## Drawing Library repository layout and source ownership
+## Reference: Drawing Library repository layout and source ownership
 
 For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the dependency audit](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](docs/Drawings/), [docs/Feedback/](docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](docs/Artwork/), [docs/App/](docs/App/), [docs/Catalogues/](docs/Catalogues/), [docs/Mappings/](docs/Mappings/), [docs/Scripts/](docs/Scripts/), [docs/Templates/](docs/Templates/), and [docs/Workshops/](docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
