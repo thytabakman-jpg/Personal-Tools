@@ -1,5 +1,9 @@
 # My Drawing Library
 
+## Artwork navigation
+
+[Browse the complete SVG index](Artwork%20Index/README.md). The category indexes preserve existing canonical paths in `Drawings/` and `Feedback/`, keeping composed drawings, browser data and external Study Guide links intact. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
+
 **Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
 
 This directory contains the live page and the canonical source for the drawing library.
