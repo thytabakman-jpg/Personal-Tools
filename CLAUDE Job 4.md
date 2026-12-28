@@ -23,13 +23,12 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Investigate all transitions autonomously, repair clear defects and independently resolve ordinary geometric decisions using the established contract. Preserve working animation and keyboard mappings. Escalate only genuinely irreconcilable design conflicts or blockers. The owner is not required to supply a list of defective transitions before work begins.
 
-## Status (first pass)
+## Status
 
-ICC-System branch `claude/pensive-cori-jwgu7c`. Not merged into `study-guide-source-recovery`, not published.
+Merged into ICC-System `study-guide-source-recovery` at `fd85a5f`. Not published. Release steps: [ICC-System issue 50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Evidence: `Projects/Study Guide/Job 4 Transition Evidence.md` in ICC-System.
 
-- **Checked:** 108 transitions recorded frame by frame in Chromium, with no page errors. Only the worst ones were inspected by eye. No element-level matrix yet.
-- **Repaired:** the entered concept's name vanished on the first frame; going into the Full Triangle from a lower triangle showed a double image.
-- **Open:** Ought groups fade in on Back instead of moving; Ought tetrahedra to Full Triangle needs a mapping review; four test files still fail (`affect_leaf_continuity`, `containment_continuity`, `obs_readability`, `study_guide_references`); element-level matrix (4A, 4C, 4E); speed work (4F).
+- **Done:** 108 directed transitions recorded in Chromium with no page errors. Repaired: names vanishing on the first frame (graph zooms and Ought groups), a dim half-drawn branch fold, Feelings child triangles appearing from empty space. Faster point rotation. Node tests pass.
+- **Open:** element-by-element matrix with numeric tolerances (4A, 4C, 4E); check on the owner's computer and in OBS; other window sizes; Tzvi to confirm the Ought to Full Triangle mapping; more speed work (4F); four Python tests that fail with and without this change; Python browser tests not run.
 
 **Identity:** The existing Triangle navigation, spatial transitions and animation experience.
 
