@@ -73,3 +73,8 @@ The owner reports that My Drawing Library v2's top bar is excessively thick, clu
 Inspect the actual running interface and its current source before redesigning. Measure top-bar height, row wrapping and canvas space at desktop and phone widths. Inventory every visible action, identify duplicates and low-frequency controls, and distinguish navigation, editing, selection and file operations. Design a compact responsive toolbar, using grouped/overflow menus or collapsible secondary panels where they improve clarity. Preserve discoverability, keyboard shortcuts, touch accessibility and all existing functionality; no silent removal of tools.
 
 Verify before/after usable workspace area and all existing library tabs, including Feedback, People, All Answers and Triangle views. Do not count a conceptual mock-up as a repaired interface. Production Study Guide chrome is outside this subjob. No publication or runner use is implied.
+
+
+## Current library implementation versus release ownership (2026-12-28)
+
+Preserve all existing 5A–5K implementation requirements: real Triangle renderer/adapter, inspection and slow-motion tools, object catalogue, performance, dinosaur anatomy and responsive toolbar. **Job 5 completes on integrated source plus implementation evidence. Job 6 owns publication and live verification of the existing Drawing Library or ChatGPT Sites destination, as applicable.** Any historical sentence assigning production Triangle publication to Job 4 or requiring live deployment for Job 5 completion is superseded. Do not interpret the transfer as deleting tests, artwork, anatomical QA, renderer parity or user-interface acceptance criteria.
