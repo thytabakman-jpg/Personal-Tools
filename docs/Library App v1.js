@@ -1055,7 +1055,10 @@ function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
   for(const item of ITEMS){
-    const p=status[item.file]||'';const match=matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del');
+    const p=status[item.file]||'';
+    // Always expose the new Q2 Front Runner in Combined People, even with stale local filters.
+    const frontRunner=active==='combined-people'&&item.file==='combined-people-q2-front-runner.svg';
+    const match=frontRunner||(matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del'));
     item.card.hidden=!match;if(match)shown++;
     if(item.migrated && item.svg===null && (!edits[item.file] || hasSlots(edits[item.file]))){
       item.img.src=item.sourceUrl;
