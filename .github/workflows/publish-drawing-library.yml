@@ -1,8 +1,12 @@
 name: Publish Drawing Library (controlled)
-# This workflow is intentionally manual. Rapid main commits do not trigger deployments.
+# One-time activation on changes to this workflow only; routine artwork commits do not deploy.
 # Before first use: Settings > Pages > Build and deployment > Source: GitHub Actions.
 # Use the owner's verified self-hosted runner. Never change runs-on to ubuntu-latest.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-drawing-library.yml'
   workflow_dispatch:
 permissions:
   contents: read
