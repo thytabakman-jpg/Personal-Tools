@@ -12,7 +12,7 @@ The authoritative [Job 4 checklist](CLAUDE%20Job%204.md#start-here) retains **23
 
 **Pedagogy gate:** The animation must communicate the intended concept and transformation while preserving semantic identity, correct labels, colour meaning and learner attention. Check actual intermediate frames, reversals and intended meaning, not only arrival state or technical smoothness. Record misconception/cognitive-load risks and repairs. Native Pedagogy review, if runnable, supplements but cannot replace real renderer tests. No unexecuted native review may be represented as a native pass.
 
-**Performance gate:** Use proportionate practical evidence of improvement and intermediate-frame visual parity; no owner-hardware, OBS benchmark, mandatory FPS number or separate report is required. Record available observations and unavailable environments accurately. No GitHub-hosted runner minutes without explicit task-specific permission.
+**Performance gate:** Use proportionate practical evidence of improvement and intermediate-frame visual parity; no owner-hardware, OBS benchmark, mandatory FPS number or separate report is required. Record available observations and unavailable environments accurately. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
 
 ## Preserved transition requirements
 
