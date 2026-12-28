@@ -130,3 +130,9 @@ python3 "docs/Check Library v1.py"
 ```
 
 Commit canonical and refreshed mirror files together. The `Verify canonical library sources` pull-request workflow rejects stale copies and missing catalogue links. The `Card Links v1.py` rename/replace operation invokes both synchronization commands automatically after a successful change. Other edit routes require the commands above; there is no claim of automatic GitHub-to-Pages propagation without a commit and deployment. Do not move or rename the legacy SVG URLs until external Study Guide consumers and saved browser edits have passed integration testing.
+
+## Phase 5: one-command edit preparation and regression gates
+
+For any change to canonical artwork, application code, catalogues, mappings, templates or workshop files, run `python3 "docs/Prepare Library v1.py" --write` before committing. This one command refreshes all organized mirrors, verifies byte parity and catalogue references, and checks the syntax of the five JavaScript source files. To verify without modifying files, use `python3 "docs/Prepare Library v1.py" --check`. The command never stages, commits, pushes or deploys changes. Review the resulting diff, commit the canonical and mirror edits together, then merge and verify GitHub Pages.
+
+The `Verify canonical library sources` pull-request workflow now runs the same checks and deliberately corrupts one support mirror and one artwork mirror in temporary CI fixtures to prove stale files are rejected. The fixtures are restored before final verification. Card renames and replacements automatically invoke the preparation command. Other editing tools can invoke the same command after their writes; no background synchronization or automatic website publication is implied.

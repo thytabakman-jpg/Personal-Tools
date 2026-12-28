@@ -141,9 +141,8 @@ def move(old, new, replace):
     (ROOT / old).write_text(forward(new, current), encoding='utf-8')
     (ROOT / name).write_text(text, encoding='utf-8')
     app_path.write_text(app, encoding='utf-8')
-    # Keep organized copies in lockstep with canonical edits and forwarding SVGs.
-    for command in (('Sync Library v1.py', '--write'), ('Sync Artwork v1.py', '--write')):
-        subprocess.run([sys.executable, str(ROOT / command[0]), command[1]], check=True)
+    # Refresh and validate all published mirrors and catalogue references.
+    subprocess.run([sys.executable, str(ROOT / 'Prepare Library v1.py'), '--write'], check=True)
     print(f'{old} now shows {new}. Updated {len(used)} drawings that use it.')
     print('Next: run "docs/Check Library v1.py", then look at the card in the library page.')
 
