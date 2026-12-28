@@ -32,7 +32,7 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 - Preserve filenames, catalogue references, existing browser data migrations and links unless a requested change requires otherwise. Confirm references when adding, moving or renaming an SVG.
 - Keep SVG elements independently editable when practical, with descriptive group IDs for meaningful components. Preserve viewBox, transforms, definitions and visual appearance unless the task requires a change.
 - Check the relevant output and run appropriate local checks. Explain what was verified and any limitations.
-- Do not consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Inspect workflow triggers before pushes or pull requests; use a verified self-hosted runner or local checks when appropriate.
+- Runner options: use suitable local checks or a verified self-hosted runner, including the owner's computer when available. Standard GitHub-hosted runners in public repositories are free for Actions compute; private hosted runners draw from included usage and may incur charges, while larger runners and storage may cost extra. GitHub-hosted runner minutes require explicit permission for the specific task. Before a push, pull request or dispatch, inspect workflow triggers, `runs-on`, permissions, side effects and applicable costs. For an authorized manual run, open Actions, select a workflow with `workflow_dispatch`, choose the branch and inputs, run it, then inspect the actual job and logs. Do not expose private files or secrets to public repositories. See https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow.
 
 ## Feedback visibility
 
