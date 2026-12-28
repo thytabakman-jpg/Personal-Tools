@@ -1,5 +1,8 @@
 # Job 3: Study Guide integration
 
+**Owner-approved execution decisions:** Follow [the five current decisions](CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
+
+
 ## Start here
 
 **Learning and technical outcome:** Learners see the **correct approved composition for the original question or variation**, can interpret its intended educational relationship alongside readable question text, and receive verified updates to accepted cards without silently substituting experimental Library artwork. **Success evidence:** stable answer identity, correct composition-to-question alignment, readable visual meaning in the actual target, and source-to-target revision fidelity.
