@@ -8,6 +8,14 @@ This is an authorised workstream definition, not automatic permission to execute
 
 **Scope:** The complete applicable canonical inventory and its educational destinations. Historical question cohorts, experiments and repair queues are references, not limits, acceptance criteria or evidence of current defects.
 
+## Relevant links
+
+- **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [library instructions](docs/AGENTS.md) and [card-making guide](.claude/skills/make-cards/Guide.md).
+- **People:** [People catalogue](docs/People%20Catalogue%20v1.js), [drawings and individual cards](docs/Drawings/) and [thinker template](docs/Drawings/People%20-%20Thinker%20Template%20v1.svg).
+- **Feedback:** [Feedback cards](docs/Feedback/), [authored catalogue](docs/Feedback%20Catalogue%20v1.js), [blank catalogue](docs/Blank%20Feedback%20Catalogue%20v1.js) and [stop-sign template](docs/Feedback%20Templates/Stop%20Sign%20Template%20v1.svg).
+- **Theory and question mapping:** [Library catalogue](docs/Library%20Catalogue%20v1.js), [question card map](docs/Question%20Card%20Map%20v1.json), [private original question data](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json) and [question/People mappings](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json).
+- **Design and quality:** [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md), [card colours](Study%20Guide%20Card%20Colour%20System%20v1.1.md), [Library app](docs/Library%20App%20v1.js) and [Job 2 technical infrastructure](CLAUDE%20Job%202.md).
+
 ## 1A. Individual Educational Cards
 
 Each family audit independently includes inventory and coverage, factual and educational quality, standardized template and variants, **all labels and metadata**, visual/rendered checks, Pedagogy assessment, verified repairs and revision-pinned evidence.

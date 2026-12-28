@@ -98,14 +98,12 @@ This section is a **context map**, not an active task request, implementation pl
 |---|---|---|
 | [Job 1](CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | [Job 2](CLAUDE%20Job%202.md) | Technical infrastructure | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
-| Job 3 (retired) | Educational compositions transferred to [Job 1B](CLAUDE%20Job%201.md) | Historical design details now in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
+| Job 3 (retired) | Educational compositions transferred to [Job 1B](CLAUDE%20Job%201.md) | Composition requirements in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | [Job 4](CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
 | [Job 5](CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
 | [Job 6](CLAUDE%20Job%206.md) | Release and live verification | [Job 6 release plan](CLAUDE%20Job%206.md) |
 
-Historical priority (superseded: 2A–2J complete; active 2K–2M): continue Job 1B teaching layouts and complete Job 1A's assigned card QA; map all 1,100 and expand in bounded batches as resources permit. Job 1A and 1B may progress together. Jobs 4–5 remain separate. Only execute the task assigned by the owner.
 
-Historical numbering: former Job 2A remains 2A; former 2B-A/2B-B are now 3A/3B; former 3A is 2B–2C, 3B is 2E–2F, 3E is 2G, 3C is 2H, 3D is 2I. Former Job 4 and 5 remain unchanged. See job-specific extended context for preserved decisions and evidence.
 
 #### Shared visual design authority
 
@@ -299,9 +297,8 @@ This public repository maintains a local-first browser extension for exporting a
 
 ## Current six-job execution and release boundary (2026-12-28)
 
-The earlier planning snapshot that says Jobs 4–5 remain separate and Job 2A is the immediate priority is **historical**, not a current execution queue. The active job files govern current work and retain all existing subjobs: Job 1A educational source cards and Job 1B educational compositions; Job 2 shared static/interactive infrastructure, variation selection and responsive layout; Job 4 production Triangle runtime/transition quality; Job 5 interactive library, inspector, anatomy and toolbar; Job 6 release/publication/live verification. Job 2's original 2A–2J completion remains documented; new 2K/2L/2M are separate open work. Job 4 owns 23 transferred production tasks, Job 6 owns the former transition plan's 1A and 8A–8C, and Job 5I provides inspection tools. All task-specific acceptance criteria and historical evidence remain in their original job documents; no scope is silently cancelled.
+The active job files govern current work and retain all existing subjobs: Job 1A educational source cards and Job 1B educational compositions; Job 2 shared static/interactive infrastructure, variation selection and responsive layout; Job 4 production Triangle runtime/transition quality; Job 5 interactive library, inspector, anatomy and toolbar; Job 6 release/publication/live verification. Job 2A/2B/2C are separate open work. Job 4 owns 23 transferred production tasks, Job 6 owns the former transition plan's 1A and 8A–8C, and Job 5I provides inspection tools. The current job documents retain task-specific acceptance criteria; no scope is silently cancelled.
 
 **Owner shorthand:** “Dot, deploy Job 6.” GitHub supplies an exact, qualified release manifest; Dot performs only the native ChatGPT Sites actions and live readback. Job 6 may release a qualified subset early without waiting for every upstream job. No GitHub-hosted runner minutes without explicit task-specific permission. Verify the authoritative ICC-System integration branch rather than assuming that `main` is the deployed source.
 
 
-Current ownership: Job 2A–2J are retired completed work; 2K–2M are active. Job 2M owns shared interactive renderer/adapter and synchronization contracts. Job 5 owns library catalogue, previews, inspector, anatomy, toolbar and library-specific performance, consuming 2M rather than duplicating infrastructure. Job 6 owns publication.

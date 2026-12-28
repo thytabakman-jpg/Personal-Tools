@@ -23,7 +23,7 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 
 ## Retired workstream
 
-**Job 3: RETIRED.** Its educational composition design, quality, labels, pedagogy and alignment responsibilities are now Job 1B. Technical variation routing and adaptive width remain Job 2K/2L. No separate Job 3 files or active assignments. Relevant historical design research is preserved inside Job 1 extended context.
+**Job 3: RETIRED.** Its educational composition design, quality, labels, pedagogy and alignment responsibilities are now Job 1B. Technical variation routing and adaptive width remain Job 2A/2B. No separate Job 3 files or active assignments. Relevant historical design research is preserved inside Job 1 extended context.
 
 ## Where to look
 
@@ -36,7 +36,7 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 | People cards | [Job 1](CLAUDE%20Job%201.md): `1A.1 People`; detailed current QA requirements in its linked extended context; historical queues are non-operative. Template: `docs/Drawings/People - Thinker Template v1.svg` |
 | Feedback cards, new or repair | [Job 1](CLAUDE%20Job%201.md): `1A.2 Feedback`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md): Feedback card design decisions |
 | Theory & Concepts cards | [Job 1](CLAUDE%20Job%201.md): `1A.3 Theory & Concepts` |
-| Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (active 2K–2M; retired 2A–2J); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
+| Shared static/interactive renderer, references, mapping, synchronization and verification | [Job 2](CLAUDE%20Job%202.md) (active 2A–2C); [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) for tests and tool contracts |
 | All Answers, Combined People, question/variation compositions | [Job 1](CLAUDE%20Job%201.md): `1B.1–1B.5`; [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
 | Triangle transitions | [Job 4](CLAUDE%20Job%204.md); [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md); needs ICC-System access |
 | Interactive Triangle catalogue, inspector, dinosaur SVGs and library workspace | [Job 5](CLAUDE%20Job%205.md); [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
@@ -45,7 +45,7 @@ Applies to all work, in every session. Send only (1) a question that needs an an
 | Python tools | [Knowledge Web](Documentation/Knowledge%20Web.md): search for the tool name |
 | What a linked file or another repository is for | Context: search for its name |
 
-Open the assigned job's short plan first, then only the relevant section of its linked extended context. Historical job numbers are cross-referenced in shared context. No job is assigned by this guide.
+Open the assigned job's short plan first, then only the relevant section of its linked extended context. No job is assigned by this guide.
 
 ## Find things without loading large files
 

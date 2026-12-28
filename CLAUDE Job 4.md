@@ -21,6 +21,13 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 | 4E | Retest complete relevant transition matrix and add regressions |
 | 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
 
+## Relevant links
+
+- [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
+- **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
+- **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [Job 6 release](CLAUDE%20Job%206.md).
+
 ## Autonomous execution and exit criteria
 
 1. Enumerate the authoritative runtime graph and establish the expected transition contract from the extended context and working reference transitions.

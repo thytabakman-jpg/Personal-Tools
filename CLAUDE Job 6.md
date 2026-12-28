@@ -6,13 +6,19 @@
 
 **Mission:** Publish integrated and qualified changes to their **existing** websites, with a safe **DEPLOY EARLY** option. Never make publication a prerequisite for implementation completion in Jobs 2, 4 or 5.
 
+## Relevant links
+
+- **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
+- **Drawing Library:** [repository](https://github.com/thytabakman-jpg/Personal-Tools), [library publishing guidance](docs/README.md) and [existing live site](https://thytabakman-jpg.github.io/Personal-Tools/).
+- **Workstream handoffs:** [Job 1](CLAUDE%20Job%201.md), [Job 2](CLAUDE%20Job%202.md), [Job 4](CLAUDE%20Job%204.md) and [Job 5](CLAUDE%20Job%205.md).
+
 ## Independent completion and handoff
 
 - Jobs 1, 2, 4 and 5 are **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** when their own implementation acceptance passes, changes are committed and integrated into the documented authoritative source target, tests are recorded and an exact release handoff exists. Live publication and post-publication verification are not upstream completion gates. Existing authorised direct content and card rollout routes remain available.
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - Job 6 maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
-- Job 2A–2J are retired, completed and live verified; do not queue them again without a specific regression. Active Job 2K/2L/2M, Job 4 and Job 5 retain implementation acceptance. Job 5 is partially dependent on 2M, not on all of Job 2.
+- Job 2A, 2B and 2C, Job 4 and Job 5 retain their own implementation acceptance. Job 5 partially depends on 2C, not on all of Job 2.
 
 ## Subjobs
 
@@ -74,6 +80,6 @@ The original plan's **1A** source/live baseline, **8A** source reconciliation, *
 
 ## Shared runtime dependency and release grouping
 
-Job 2M supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified 2M interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C, 5J and 5K can progress independently, subject to their own tests. Job 5 does not depend on 2K or 2L. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs 2M; coordinate this without a circular completion gate.
+Job 2C supplies the shared interactive renderer/adapter, identity, synchronization and compatibility contract. Job 5D–5F and 5I depend on the relevant verified 2C interface; library-specific 5G profiling depends on the preview being available. Job 5A–5C, 5J and 5K can progress independently, subject to their own tests. Job 5 does not depend on 2A or 2B. Job 5H consolidates all applicable acceptance evidence. Inventory from 5A–5B informs 2C; coordinate this without a circular completion gate.
 
-Job 6 records exact compatible 2M and Job 5 source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including 2K, 2L, dinosaur and toolbar work) may release early without waiting for 2M or all of Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.
+Job 6 records exact compatible 2C and Job 5 source revisions for dependent releases. Include the required runtime in the same release or verify that a compatible version is already available at the destination. Independent qualified subsets (including 2A, 2B, dinosaur and toolbar work) may release early without waiting for 2C or all of Job 5. Keep the public/private source boundary and existing destination intact. GitHub prepares the dependency-qualified packet; Dot retains only ChatGPT-side publication and live verification. No new global completion lock.

@@ -2,35 +2,24 @@
 
 [Shared context](CLAUDE%20Extended%20Context.md) · [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md)
 
-Execute only assigned work. Follow [CLAUDE.md](CLAUDE.md). Job 2 owns shared visual references, rendering, identity, mapping, synchronization and integration across systems; Job 5 owns Drawing Library features and Job 4 production Triangle choreography. Job 6 owns publication.
-
-**Completed and retired:** 2A–2J, verified 2026-12-28. Static SVG references, identity, destination mapping, compatibility, transfer, synchronization, fast updates, legacy retirement, verification and documentation are finished. Evidence and enduring contracts are in the extended context and Git history. Do not repeat unless a specific regression or changed contract is established.
+Job 2 owns technical selection, layout, shared renderer, identity, mapping, synchronisation and integration. Job 1B owns educational composition decisions, Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and Job 6 owns release. Execute only assigned work and follow [CLAUDE.md](CLAUDE.md).
 
 ## Active checklist
 
-- [ ] **2K** Variation-aware composition selection
-- [ ] **2L** Adaptive Learning Companion layout
-- [ ] **2M** Shared interactive visual infrastructure
+- [ ] **2A. Variation-aware composition selection:** Map original questions and variations to the correct approved composition or reusable parts using stable answer identity. Handle reordered answers, missing assets and explicit fallback.
+- [ ] **2B. Adaptive Learning Companion layout:** Give wide compositions sufficient room while retaining question readability, normal widths for ordinary tabs, responsive behaviour and tab switching.
+- [ ] **2C. Shared interactive visual infrastructure:** Provide a shared renderer or thin versioned adapter, source identity, dependencies, synchronisation and compatibility for Job 5. Verify fidelity and update propagation without a second drifting runtime.
 
-## 2K and 2L — acceptance scope
+Detailed work, safeguards and acceptance tests are in [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md). Use existing verified static SVG infrastructure and do not repeat completed work unless a regression or changed contract requires it.
 
-The owner moved technical variation selection (formerly Job 3D) and adaptive Learning Companion width (formerly Job 3B's layout requirement) into Job 2. This does not reopen the verified 2A–2J infrastructure work.
+## Relevant links
 
-| Subjob | Deliverable | Status |
-|---|---|---|
-| **2K Variation-aware composition selection** | Map original question and variation identity to the correct approved reusable composition/source slots, independent of shuffled answer letters; verify rendering, fallback and revision consistency | **OPEN — new scope** |
-| **2L Adaptive Learning Companion layout** | Allow wide compositions to use more horizontal room and ordinary tabs to return to a practical width, preserving question readability, responsive behaviour and tab switching | **OPEN — new scope** |
-
-**Boundary:** Job 1B owns educational composition choices and owner visual approval. Job 2 owns selection logic, technical mappings, layout implementation, integration, and regression verification. Do not imply a variation composition is approved merely because its technical mapping works. See the extended context for acceptance checks. Neither new task is implemented or deployed by this documentation update.
-
-
-
-
-## 2M. Shared interactive visual infrastructure (OPEN)
-
-Transferred technical ownership from Job 5D–5F. Inventory authoritative ICC-System runtime dependencies with Job 5A–5B; establish a shared renderer or thin versioned adapter, stable object identity, source revisions, dependency/version requirements, update/invalidation and compatibility contract. Verify actual source-update propagation, rendering fidelity, geometry, semantic colours, transparency, glow, labels, state, supported input and revision consistency. Preserve private/public boundaries; no private source or credentials in public artifacts. Where runtime reuse is infeasible, document the exact constraint and supported fallback. Test shared renderer compatibility, resource lifecycle and regressions; do not create a parallel drifting engine. Job 4 owns production choreography; Job 5 owns catalogue, preview UI, inspector, library-specific profiling and end-user acceptance. Provide Job 5 with a tested interface and limitations. Existing static SVG infrastructure remains complete; do not redo it merely because interactive support is new.
-
+- **Library source slots:** [Library app](docs/Library%20App%20v1.js), [Library guidance](docs/README.md), [card link and dependency tool](docs/Card%20Links%20v1.py), [reuse example](docs/Composition%20Templates/Reuse%20Example%20v1.svg) and [Library validator](docs/Check%20Library%20v1.py).
+- **2A:** [question and answer data](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json), [question mappings](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json), [content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [Companion rendering](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/scripts/39-modules-companion-development.js).
+- **2B:** [Companion editing and layout contract](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) and [Study Guide source map](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md).
+- **2C:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Job 5](CLAUDE%20Job%205.md).
+- **Source boundary:** [Study Guide instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md); keep private question data and source out of the public repository.
 
 ## Completion and handoff
 
-For each active task record exact source SHA, changed paths, test results, mapping or interface contract, known limitations and authoritative integration evidence in extended context. Preserve completed evidence; repeat updates safely, reject ambiguous mappings and revision conflicts, and retain recoverable fallback behavior. Job 1B owns educational composition approval. Mark implementation complete awaiting Job 6 release; hand exact repository, source SHA, destination and evidence to Job 6. Publication, live verification and transferred Triangle tasks 1A/8A–8C belong to Job 6. No unauthorized runner minutes, private-data transfer or live publication.
+For each active task record the exact source and integration SHA, changes, mapping or interface contract, tests and limitations. Check actual rendering and preserve existing behaviour, safe conflict handling and recoverable fallback. Job 1B owns educational approval. Hand verified implementation to [Job 6](CLAUDE%20Job%206.md); publication and live verification are separate. No unauthorised GitHub-hosted runner minutes or publication.
