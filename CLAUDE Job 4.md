@@ -52,3 +52,215 @@ The owner experiences occasional computationally heavy animations on an older Wi
 5. Integrate the improvements into the overall Job 4 repair and verification loop. Briefly summarize what was changed, why it is cheaper and how equivalence was verified in the consolidated completion report.
 
 Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
+
+
+## Transferred Triangle Transition Plan tasks (2026-12-28)
+
+**Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; Job 2 handles publication.
+
+### Transferred task 1B: Capture Feelings transition defects (Job 4C/4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Reproduce both directions at multiple angles and record intermediate frames for axes, labels, heartbeat and lines.
+- **Deliverable:** Reproduction matrix and frame evidence.
+- **Done when:** Every owner-reported Feelings fault has reproducible steps or a recorded inability to reproduce.
+- **Dependencies:** 1A.
+
+### Transferred task 1C: Compare affected views and OBS (Job 4C/4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Check Thoughts, Behaviours and PAD variants against the specific reported defects; compare website and OBS when accessible.
+- **Deliverable:** Shared-versus-specific defect matrix.
+- **Done when:** Each checked view has an outcome; unavailable OBS access is stated.
+- **Dependencies:** 1A.
+
+### Transferred task 1D: Define geometry and object correspondence (Job 4A/4C)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Map each existing axis, triangle, centre, label, line endpoint and heartbeat from regular to full and back.
+- **Deliverable:** Object/anchor correspondence table.
+- **Done when:** Every moving element has a named identity, start, destination and anchor; no invented semantic connections.
+- **Dependencies:** 1B.
+
+### Transferred task 2A: Identify redundant pointer strokes (Job 4C)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Locate the renderer for short leader lines to labels at every Full Triangle depth, including Situation/Self/Other and Body/Felt/Neutral.
+- **Deliverable:** Exact removal scope and code locations.
+- **Done when:** Redundant strokes are distinguished from structural edges, PAD axes and meaningful connecting lines.
+- **Dependencies:** 1A.
+
+### Transferred task 2B: Remove redundant strokes (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Eliminate the identified decorative pointers centrally where feasible without modifying meaningful geometry.
+- **Deliverable:** Code change removing unwanted pointers.
+- **Done when:** Pointers are absent across Thoughts, Feelings and Behaviours Full Triangle levels; meaningful lines remain.
+- **Dependencies:** 2A.
+
+### Transferred task 2C: Verify pointer cleanup (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Inspect all affected levels, rotations, zooms and both transition directions.
+- **Deliverable:** Visual evidence and focused regression results.
+- **Done when:** No unintended line loss or detached endpoints.
+- **Dependencies:** 2B.
+
+### Transferred task 3A: Preserve identity through Feelings handoff (Job 4C/4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Make Valence, Arousal and Dominance and their child geometry follow corresponding paths rather than appearing as unrelated replacements.
+- **Deliverable:** Continuous regular-to-full object transformation.
+- **Done when:** Every axis reaches its defined destination and retains identity in intermediate frames.
+- **Dependencies:** 1D.
+
+### Transferred task 3B: Keep moving line endpoints attached (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Bind meaningful connecting lines to the actual moving objects through rotation and perspective changes.
+- **Deliverable:** Endpoint tracking correction.
+- **Done when:** No line detaches or points to a stale location in either direction.
+- **Dependencies:** 3A.
+
+### Transferred task 3C: Anchor the Feelings label (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Bind the label to its intended parent geometry and define its path through the handoff.
+- **Deliverable:** Stable Feelings label behaviour.
+- **Done when:** Label never drifts independently across tested angles and directions.
+- **Dependencies:** 1D, 3A.
+
+### Transferred task 3D: Complete reverse handoff (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Apply the same correspondence and anchoring to Full-to-Regular Feelings.
+- **Deliverable:** Correct reverse transition.
+- **Done when:** Reverse path has continuous identity, endpoints and labels without replacement-like swaps.
+- **Dependencies:** 3A, 3B, 3C.
+
+### Transferred task 4A: Reproduce heartbeat inversion (Job 4C)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Identify the precise angles, direction and projection in which the heartbeat or Arousal orientation flips.
+- **Deliverable:** Orientation reproduction case.
+- **Done when:** Inversion is reproducible or explicitly unconfirmed with tested angles listed.
+- **Dependencies:** 1B.
+
+### Transferred task 4B: Correct orientation and attachment (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Keep heartbeat waveform polarity upright and attached to Arousal during movement and rotation; preserve original art.
+- **Deliverable:** Heartbeat orientation code fix.
+- **Done when:** No upside-down waveform in reproduced cases or tested angle sweep.
+- **Dependencies:** 4A, 3A.
+
+### Transferred task 4C: Validate shared PAD artwork (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Check regular, full, both handoffs, related PAD views and OBS where accessible.
+- **Deliverable:** PAD orientation verification results.
+- **Done when:** Orientation remains correct and no shared-artwork regression appears.
+- **Dependencies:** 4B.
+
+### Transferred task 5A: Isolate midpoint swamp (Job 4C)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Capture the Behaviours Regular-to-Full midpoint and locate the stall, wandering, reversal or unintended representation swap.
+- **Deliverable:** Frame-specific cause and reproduction.
+- **Done when:** Midpoint fault is pinned to a concrete frame/state/code path.
+- **Dependencies:** 1A.
+
+### Transferred task 5B: Remove unintended intermediate motion (Job 4D)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Correct the faulty handoff while retaining intended visual design and semantic correspondence.
+- **Deliverable:** Continuous Behaviours forward transition.
+- **Done when:** No swamp, pause or unintended detour at the previously failing midpoint.
+- **Dependencies:** 5A.
+
+### Transferred task 5C: Validate reverse and interruptions (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Check Full-to-Regular, rotation, repeated toggles and interrupted input; retest other views if shared code changed.
+- **Deliverable:** Behaviours regression evidence.
+- **Done when:** All listed cases pass or remaining failures are explicitly documented.
+- **Dependencies:** 5B.
+
+### Transferred task 6A: Capture comparable performance baseline (Job 4F)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Measure frame pacing and script, drawing, layout and allocation costs during relevant transitions without changing their visuals.
+- **Deliverable:** Before-profile and visual reference capture.
+- **Done when:** Hotspots and test conditions are recorded; stutter is not mislabelled as a geometry defect.
+- **Dependencies:** 1A.
+
+### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Remove verified redundant per-frame work, redraws, calculations, allocations or DOM mutations without changing the successful transformation.
+- **Deliverable:** Scoped performance code changes.
+- **Done when:** Each optimisation names its measured or inspected cost and preserves visual behaviour.
+- **Dependencies:** 6A.
+
+### Transferred task 6C: Compare before and after (Job 4F)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Repeat identical transitions and compare frame pacing, visual frames, geometry, glow and input behaviour.
+- **Deliverable:** Before/after performance and parity report.
+- **Done when:** Benefits or lack of benefits are quantified; visual regressions are rejected.
+- **Dependencies:** 6B.
+
+### Transferred task 6D: Check target environments (Job 4F)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Test on the slower desktop and OBS where accessible; report any environment not available.
+- **Deliverable:** Environment performance results.
+- **Done when:** No unverified claim of desktop or OBS improvement.
+- **Dependencies:** 6C.
+
+### Transferred task 7A: Run focused automated checks (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Execute existing relevant tests and add narrowly scoped regression cases for pointers, anchors, orientation and handoffs.
+- **Deliverable:** Test output and any new regression tests.
+- **Done when:** Relevant tests pass or failures are recorded with owners and next actions.
+- **Dependencies:** 2C, 3E, 4C, 5C, 6C.
+
+### Transferred task 7B: Inspect visual and interaction matrix (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Check both directions, rotations, zoom, repeated toggles, rapid/interrupted input and reduced-motion mode.
+- **Deliverable:** Visual acceptance matrix.
+- **Done when:** Each scenario has pass/fail evidence, including intermediate frames.
+- **Dependencies:** 7A.
+
+### Transferred task 7C: Reconcile exceptions and limitations (Job 4E)
+
+- **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
+
+- [ ] **Work:** Record unresolved defects, accessibility constraints and any performance/OBS limitations separately from passing checks.
+- **Deliverable:** Release readiness record.
+- **Done when:** No incomplete task is represented as verified or done.
+- **Dependencies:** 7B.
