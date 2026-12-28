@@ -2,12 +2,14 @@
 
 ## Purpose and authority
 
-This is the shared design and review reference for the **three individual educational card families** in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/): Theory & Concepts, People and Feedback. [Job 1](../CLAUDE%20Job%201.md) defines execution order, measurable completion and status. This document explains the deliverable for each card family, what evidence is required and how to apply Pedagogy consistently. Preserve approved existing designs and meaningful family-specific differences.
+This is the shared **Drawing Library card-production and verification reference**, subordinate to the [Study Guide Learning Companion Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) for educational role and content selection. It is not a replacement for that existing authority. This is the shared design and review reference for the **three individual educational card families** in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/): Theory & Concepts, People and Feedback. [Job 1](../CLAUDE%20Job%201.md) defines execution order, measurable completion and status. This document explains the deliverable for each card family, what evidence is required and how to apply Pedagogy consistently. Preserve approved existing designs and meaningful family-specific differences.
 
 ## Source map
 
 | Source | Role |
 |---|---|
+| [Learning Companion Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) | **Authoritative educational roles, question-corpus selection, transferable depth and non-duplication across tabs** |
+| [Purple Book Pedagogy Profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md) | Existing Study Guide-specific visual teaching preferences and examples |
 | [Canonical Drawings](Drawings/) | Editable People and Theory & Concepts SVGs |
 | [People catalogue](People%20Catalogue%20v1.js) | Existing People records and stable identities |
 | [Feedback SVGs](Feedback/) | Editable Feedback artwork |
@@ -32,11 +34,13 @@ A completed card is a **real, editable, registered educational SVG**, not a plac
 
 **Deliverable:** One appropriate reusable visual for each distinct theory, concept or meaningful comparison required by the 1,100 Purple Book questions, allowing a single card to serve multiple questions and intentional paired or multi-object designs.
 
-**Procedure:** Read all 1,100 original questions, identify every theory/concept/contrast/application, compare against existing [Drawings](Drawings/) and [Question Card Map](Question%20Card%20Map%20v1.json), then research and repair genuinely missing or inaccurate material. Verify definitions, examples, stages, sequences, differences, application, diagrams, annotations and learning relevance. Use a shared width and legible hierarchy where established; allow height and internal visual structure to fit the idea. The [Job 1 concept procedures](../CLAUDE%20Job%201%20Extended%20Context.md#1a3-theory--concepts-card-review) include stage-system examples and special considerations.
+**Procedure:** Follow the [educational specification's content-selection procedure](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md): inspect the complete relevant question corpus, including stems, choices and explanations; count distinct question IDs, resolve compressed shared strings, distinguish essentials from adjacent transfer concepts and record justified exclusions. Read all 1,100 original questions, identify every theory/concept/contrast/application, compare against existing [Drawings](Drawings/) and [Question Card Map](Question%20Card%20Map%20v1.json), then research and repair genuinely missing or inaccurate material. Verify definitions, examples, stages, sequences, differences, application, diagrams, annotations and learning relevance. Use a shared width and legible hierarchy where established; allow height and internal visual structure to fit the idea. The [Job 1 concept procedures](../CLAUDE%20Job%201%20Extended%20Context.md#1a3-theory--concepts-card-review) include stage-system examples and special considerations.
 
 **Evidence:** 1,100-question coverage ledger, distinct concept IDs, mapped SVG paths, gaps/exception decisions, Pedagogy result per relevant card, rendered checks and revision-pinned repairs.
 
 ## People
+
+**Educational boundary:** Follow the [Study Guide's People tab definition](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md): teach contributors and their actual contributions, keeping biography proportionate; transferable theory belongs in Theory & Concepts.
 
 **Deliverable:** Accurate individual thinker/person cards for every relevant person represented by the original questions, linked to the existing [People catalogue](People%20Catalogue%20v1.js).
 
@@ -45,6 +49,8 @@ A completed card is a **real, editable, registered educational SVG**, not a plac
 **Evidence:** Every existing relevant People record reviewed; missing person decisions, corrected SVGs, updated catalogue and aliases, Pedagogy and rendered evidence per card.
 
 ## Feedback
+
+**Educational boundary:** Follow the [Study Guide's Feedback tab definition](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md): explain correctness in the selected question context, preserve original answer identity and avoid duplicating the transferable concept lesson.
 
 **Deliverable:** Accurate individual educational Feedback cards for the relevant original question answers, with meaningful explanatory artwork and correct associations.
 
