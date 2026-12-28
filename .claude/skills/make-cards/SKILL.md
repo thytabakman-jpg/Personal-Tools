@@ -1,11 +1,11 @@
 ---
 name: make-cards
-description: Make or finish teaching cards for My Drawing Library - Feedback cards for Purple Book questions and People cards for thinkers - then check them, commit to main and list what was done. Use when the owner asks to make, roll out, fill in, draw or repair cards, names a Purple Book question number for cards, or names a person for a People card. Not for All Answers compositions, Triangle work or the Study Guide.
+description: Make, repair and verify individual Theory & Concepts, People and Feedback teaching cards for My Drawing Library, including canonical source updates, catalogue/mapping synchronization and evidence. Not for compositions, Triangle work or native Study Guide integration. Use when the owner asks to make, roll out, fill in, draw or repair cards, names a Purple Book question number for cards, or names a person for a People card. Not for All Answers compositions, Triangle work or the Study Guide.
 ---
 
 # Make cards
 
-The owner's standing rule: no progress feedback. Ask only a question that blocks the work. Do the work, commit to `main`, then list what was done.
+For an assigned [Job 1](../../../CLAUDE%20Job%201.md) task, use its **Do / Deliver / Complete when** contract and [Job 1 Evidence](../../../docs/Job%201%20Evidence%20v1.md). Complete and commit each verified task's output, update the evidence register and then tick the checkbox in Job 1. Do not mark a whole family DONE before every applicable task is verified. The owner's standing rule for a six-job run is no intermediate progress messages; record blockers in the job documents and continue independent work. For a standalone card request, report the actual changes and limitations after committing.
 
 ## Who does what
 
@@ -27,12 +27,14 @@ Run commands from the repository root. `T` is a temporary folder outside the rep
 1. **Get the facts.**
    - Question: `python3 .claude/skills/make-cards/scripts/question.py 811 --cache "$T" > "$T/facts.txt"`. Several numbers are allowed.
    - Person: `python3 .claude/skills/make-cards/scripts/question.py --person Plato --cache "$T" > "$T/facts.txt"` finds each question that names them.
+   - Theory & Concepts: identify distinct transferable concepts from the relevant original questions and compare them against `docs/Library Catalogue v1.js` and `docs/Question Card Map v1.json`; do not invent a new question source or duplicate an existing concept card.
    - The source is the private `ICC-System` repository. If access fails, add that repository with read access and try again. Never copy its question text into this public repository. If access is not possible, stop and tell the owner. Do not guess a question from its filename.
 2. **Find the files.** `git -c core.quotepath=false ls-files docs | grep -E 'Purple Book 811 |People - Plato '`, and grep the catalogues for the same names.
    - Named file with a frame only ("Illustration to be added", "Blank thinker card"): fill in that file.
    - Finished artwork: do not redraw it unless the owner asked. Report it as already done.
    - Only `Option A` to `Option D` files: these are hidden blanks. Leave them. Create `docs/Feedback/Purple Book N - Concept Name - Feedback.svg` for each concept.
    - Same concept already has a card, a paired option ("A and B"), or a practice that is always wrong: follow "Feedback card rules in short" in `CLAUDE.md`. Search titles before you create a card.
+   - Theory & Concepts: search `docs/Drawings/` and the Library catalogue for canonical reusable cards; create a new concept SVG only when coverage demonstrates a real gap.
 3. **Draw.** Start the Opus agent. Its prompt needs only: "Read .claude/skills/make-cards/drawing-brief.md and follow it", the path of `facts.txt`, the exact list of files to edit or create with the option index of each, and the temporary folder.
 4. **Look and review.** Render the cards and look at them yourself:
    `node .claude/skills/make-cards/scripts/render.js "$T/cards.png" <svg files>`
@@ -40,10 +42,13 @@ Run commands from the repository root. `T` is a temporary folder outside the rep
 5. **Update the catalogue.** Set `words` to the question or person name plus all visible text on the card.
    - Feedback: `docs/Feedback Catalogue v1.js`. A new card needs a new record at the end of `LIBRARY_FEEDBACK`, in the same form as its neighbours, with `bookQuestion` and `optionIndex` (0 to 3).
    - People: `docs/People Catalogue v1.js`. Keep the position number of an existing record. A new person needs the next unused number.
-6. **Check.** Both must pass:
+   - Theory & Concepts: `docs/Library Catalogue v1.js`, preserving existing IDs; verify required `docs/Question Card Map v1.json` associations. Correct mapping identities only after checking the original source.
+6. **Check.** Run the relevant source and rendered checks:
    - `python3 "docs/Check Library v1.py"`
-   - `node .claude/skills/make-cards/scripts/check-page.js "Feedback|811|Graduate Course List" "People|Plato|Plato"`. Each item is tab, search text, and expected card title.
-7. **Commit to `main`.** Stage only the card files and catalogues. Run `git fetch origin main`. If `main` moved, merge it and repeat step 6. Then `git push origin HEAD:main`. Never force. Changes in `docs/` start no workflow; if you changed anything else, read hard rule 1 in `CLAUDE.md` first. If the push is refused, say so.
+   - `node .claude/skills/make-cards/scripts/check-page.js "Feedback|811|Graduate Course List" "People|Plato|Plato"`. Replace these examples with the **actual applicable tab, search term and expected card title**; omit irrelevant examples. Check Theory & Concepts with its actual library tab and card identity.
+   - Run applicable native [Pedagogy](../../../Tools/pedagogy.py) checks per [specification](../../../Documentation/Tool%20Specifications/Pedagogy%20Specification.md), implement actionable findings, re-render and record limitations. Native tool results alone do not certify factual accuracy or learner outcomes.
+   - Synchronise canonical files to the published mirrors with `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; run both `--check` commands. Preserve existing public paths and source references.
+7. **Commit to `main`.** Stage only the relevant canonical card files, catalogues, mappings, generated mirrors and Job 1 evidence/checklist updates. Run `git fetch origin main`. If `main` moved, merge it and repeat step 6. Then `git push origin HEAD:main`. Never force. Changes in `docs/` start no workflow; if you changed anything else, read hard rule 1 in `CLAUDE.md` first. If the push is refused, say so.
 
 ## Final message
 
