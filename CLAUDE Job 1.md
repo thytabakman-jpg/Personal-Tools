@@ -1,5 +1,9 @@
 # Job 1: Individual study cards
 
+## Execution, documentation and handoff
+
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Resolve uncertainties from existing evidence before asking. Defer only genuinely decision-dependent tasks, complete every independent task, and ask about remaining blockers at the end. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; remove finished work from active queues without erasing durable procedures or essential links. On verified completion, record completion consistently and automatically continue to Job 2. Do not request another routine approval. GitHub-hosted runner minutes still require explicit task-specific permission; use authorised alternatives.
+
 The current job assignment and numbering in this document take precedence over historical job numbers in the linked detailed context. Keep all applicable procedures, links and acceptance criteria; route release to the shared release process.
 
 [Detailed card procedures and sources](CLAUDE%20Job%201%20Extended%20Context.md) · [Composition job](CLAUDE%20Job%202.md) · [Shared release process](CLAUDE%20Release.md)
