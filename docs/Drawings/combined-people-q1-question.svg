@@ -1,12 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1150" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
 <title id="title">Question 1: Professional Boundaries · Combined Front Runner</title>
-<desc id="desc">Freud, Rogers, and Lazarus are arranged by birth order. A central diagram distinguishes supervision and therapy as separate roles. The connecting lines compare ideas, not historical influence.</desc>
-<rect id="outer-frame" x="6" y="6" width="888" height="708" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
-<g id="heading" text-anchor="middle"><text x="450" y="42" font-size="25" font-weight="700" fill="#e5eef8">Professional boundaries</text><text x="450" y="69" font-size="15" fill="#b9cadd">How can a supervisor be supportive without becoming the therapist?</text><path d="M24 85H876" stroke="#83b7e8"/></g>
-<g id="birth-order" fill="#b9cadd" stroke="#7892b0"><path d="M65 137V622" fill="none" stroke-width="2"/><path d="M60 153H70 M60 298H70 M60 455H70" fill="none" stroke-width="2"/><g stroke="none" text-anchor="end" font-size="13"><text x="53" y="157">1856</text><text x="53" y="302">1902</text><text x="53" y="459">1932</text></g><text x="53" y="115" font-size="10" stroke="none" text-anchor="end">BORN</text></g>
-<g id="people"><svg id="person-freud" x="95" y="133" width="190" height="201" data-source="Drawings/People - Sigmund Freud v1.svg"/><svg id="person-rogers" x="615" y="278" width="190" height="201" data-source="Drawings/People - Carl Rogers v1.svg"/><svg id="person-lazarus" x="95" y="435" width="190" height="201" data-source="Drawings/People - Arnold Lazarus v1.svg"/></g>
-<g id="central-roles" text-anchor="middle"><circle cx="365" cy="338" r="61" fill="#e9bf83" fill-opacity=".12" stroke="#e9bf83" stroke-width="2"/><circle cx="525" cy="338" r="61" fill="#8ad6c2" fill-opacity=".12" stroke="#8ad6c2" stroke-width="2"/><path d="M445 277V399" fill="none" stroke="#83b7e8" stroke-width="2" stroke-dasharray="6 5"/><text x="365" y="335" font-size="16" font-weight="700" fill="#e5eef8">Supervision</text><text x="365" y="354" font-size="12" fill="#b9cadd">your role</text><text x="525" y="335" font-size="16" font-weight="700" fill="#e5eef8">Therapy</text><text x="525" y="354" font-size="12" fill="#b9cadd">a separate role</text><text x="445" y="428" font-size="13" font-weight="700" fill="#b9cadd">Distinct roles · clear boundaries</text></g>
-<g id="concepts" font-size="13"><text x="310" y="175" font-weight="700" fill="#e9bf83">ANALYTIC FRAME</text><text x="310" y="195" fill="#e5eef8">Clear roles protect the work.</text><text x="615" y="511" font-weight="700" fill="#8ad6c2">PERSON-CENTRED</text><text x="615" y="531" fill="#e5eef8">Empathy and genuineness.</text><text x="310" y="518" font-weight="700" fill="#cbb2e9">FLEXIBILITY</text><text x="310" y="538" fill="#e5eef8">Weigh context and benefit.</text><text x="310" y="556" fill="#e5eef8">Avoid harm.</text></g>
-<g id="relationships" fill="none" stroke-width="2"><path d="M285 230H315V277" stroke="#e9bf83"/><path d="M615 356H588" stroke="#8ad6c2"/><path d="M285 487H310" stroke="#cbb2e9" stroke-dasharray="6 5"/></g>
-<g id="footer" text-anchor="middle" fill="#b9cadd"><text x="450" y="681" font-size="11">Birth order, not time to scale · Connections compare ideas, not personal influence</text></g>
+<desc id="desc">A central birth timeline separates the supervisory and therapeutic roles. Freud, Rogers and Lazarus connect to their birth years. Lazarus challenged excessive rigidity in traditional analytic boundaries; the dashed connection is an intellectual comparison, not a claim of personal influence.</desc>
+<rect id="outer-frame" x="6" y="6" width="888" height="1138" rx="14" fill="none" stroke="#83b7e8" stroke-width="2"/>
+<g id="heading" text-anchor="middle"><text x="450" y="42" font-size="25" font-weight="700" fill="#e5eef8">Professional boundaries</text><text x="450" y="69" font-size="15" fill="#b9cadd">How can a supervisor be supportive without becoming the therapist?</text><path d="M24 85H876" stroke="#83b7e8"/><text x="225" y="120" font-size="15" font-weight="700" fill="#e9bf83">SUPERVISION</text><text x="675" y="120" font-size="15" font-weight="700" fill="#8ad6c2">THERAPY</text></g>
+<g id="timeline" text-anchor="middle">
+ <path d="M450 180V397 M450 419V706 M450 728V961" stroke="#83b7e8" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
+ <g fill="#1b3049" stroke="#83b7e8" stroke-width="2"><rect x="415" y="210" width="70" height="32" rx="9"/><rect x="415" y="578" width="70" height="32" rx="9"/><rect x="415" y="818" width="70" height="32" rx="9"/></g>
+ <g fill="#e5eef8" font-size="15" font-weight="700"><text x="450" y="232">1856</text><text x="450" y="600">1902</text><text x="450" y="840">1932</text></g>
+ <g fill="#b9cadd" font-size="13"><text x="450" y="413">46 years</text><text x="450" y="722">30 years</text></g>
+ <path d="M350 226H415 M485 594H550 M350 834H415" stroke="#7892b0" stroke-width="2" fill="none"/>
+</g>
+<g id="people">
+ <svg id="person-freud" x="90" y="145" width="260" height="274.4444" data-source="Drawings/People - Sigmund Freud v1.svg"/>
+ <svg id="person-rogers" x="550" y="513" width="260" height="274.4444" data-source="Drawings/People - Carl Rogers v1.svg"/>
+ <svg id="person-lazarus" x="90" y="753" width="260" height="274.4444" data-source="Drawings/People - Arnold Lazarus v1.svg"/>
+</g>
+<g id="freud-lazarus-contrast">
+ <path d="M219 424V740" stroke="#cbb2e9" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+ <rect x="72" y="487" width="294" height="134" rx="12" fill="#1b3049" stroke="#cbb2e9" stroke-width="1.5"/>
+ <g text-anchor="middle"><text x="219" y="516" font-size="15" font-weight="700" fill="#cbb2e9">LAZARUS CHALLENGES</text><text x="219" y="540" font-size="14" fill="#e5eef8">rigid boundaries associated with</text><text x="219" y="561" font-size="14" fill="#e5eef8">Freud's analytic tradition.</text><text x="219" y="591" font-size="12" fill="#b9cadd">Flexibility: weigh benefit and harm.</text></g>
+</g>
+<g id="idea-notes" font-size="13"><text x="550" y="190" font-weight="700" fill="#e9bf83">ANALYTIC FRAME</text><text x="550" y="211" fill="#e5eef8">Clear roles protect the work.</text><text x="550" y="838" font-weight="700" fill="#8ad6c2">PERSON-CENTRED</text><text x="550" y="859" fill="#e5eef8">Empathy and genuineness.</text></g>
+<g id="footer" text-anchor="middle" fill="#b9cadd"><text x="450" y="1090" font-size="12">Birth dates are spaced to scale · Dashed link compares ideas, not personal influence</text></g>
 </svg>
