@@ -1,3 +1,66 @@
+# Job 1 extended context: Educational card quality and consistency
+
+[Job 1](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Pedagogy specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md)
+
+## Authoritative current scope and operating procedure
+
+**The current assignment is the entire canonical People, Feedback and Theory & Concepts card system across My Drawing Library v2 and the Study Guide.** The active subjobs are **1A People**, **1B Feedback**, **1C Theory & Concepts**, **1D Evaluation**, and **1E GitHub Alignment**. Each of 1A–1C includes its own inventory/coverage, content QA, template/visual QA, label QA, pedagogy, repair and verification. The [main Job 1 plan](CLAUDE%20Job%201.md) is authoritative for scope and completion criteria.
+
+**Do not execute the historical queues below as active creation assignments.** Their counts, groupings, labels and completion claims reflect earlier investigations. They are retained only to preserve useful source identities, question mappings, design decisions, reference links and evidence of prior work. Never use a historical queue as proof that a current card is absent or defective. Do not let a former production milestone limit the audit.
+
+### 1A. People card review
+
+- Enumerate all canonical People cards and their catalogue entries, aliases, person IDs and relevant question/concept associations. Resolve duplicates, missing or mislinked identities based on current source evidence.
+- Confirm name spelling, dates where displayed, historical and counselling claims, defining contributions, concepts and their distinctions. Review portraits for educational appropriateness and fidelity without assuming an SVG portrait is historically accurate.
+- Check the approved People template and legitimate variants: portrait group, concept panels, defining contribution, card proportions, semantic colour, typography, borders, legibility, clipping and actual browser rendering.
+- Check every applicable label: display name, title/subtitle, years, concept headings, contributions, file/catalogue identity, tags, associations and diagram annotations.
+- Run relevant Pedagogy learning-object, instructional-alignment, representation and SVG/layout reviews; independently assess educational accuracy and learner clarity.
+- Repair only evidenced problems; verify the resulting card and record exceptions.
+
+### 1B. Feedback card review
+
+- Enumerate all canonical Feedback cards and catalogue records, including question families, answer options, variations and approved paired/always-wrong patterns. Distinguish intentionally pending material from incorrect or missing coverage.
+- Check the exact question/answer association and whether the feedback teaches *why* an answer is correct or incorrect, not merely whether it is marked correct.
+- Validate the approved Feedback template and its approved variants, including dimensions, card title/subtitle, divider placement, shape, semantic colours, legibility, clipping and rendered visual content. Preserve special pair-card and stop-sign/always-wrong designs where authorised.
+- Check all applicable labels: question number, answer identity, title, subtitle, correctness indication, category, filename, catalogue metadata, concept labels and displayed text. Check that labels do not accidentally leak old answer-letter conventions.
+- Apply Pedagogy reviews for instructional alignment, visual representation and distinctions; verify facts and rendered artwork independently.
+- Repair only demonstrated defects, then recheck associations, artwork and labels.
+
+### 1C. Theory & Concepts card review
+
+- Enumerate canonical concept cards and their relationships to question mappings, concept catalogue, reusable assets and study destinations. Separate a reused concept from an accidental duplicate or coverage gap.
+- Validate conceptual definitions, examples, contrasts, application, terminology and relevant evidence; confirm that diagrams explain rather than merely decorate.
+- Audit the approved Theory & Concepts template and approved multi-object variants, including card width, structure, colour roles, typography, geometry, legibility, clipping and actual rendered behaviour.
+- Check all applicable labels: concept title, subtitle, definitions, diagram parts, axes, comparison terms, taxonomy, file/catalogue identity and cross-references.
+- Run Pedagogy reviews for learning objects, instructional alignment, representation and conceptual relationships; independently fact-check.
+- Repair verified defects and document rechecks.
+
+### 1D. Educational system evaluation
+
+Use the existing [Pedagogy Specification](Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and implementation entry points in `Tools/pedagogy.py`. Applicable operations include `review_task`, `review_learning_object`, `review_instructional_alignment`, `representation_candidates`, `review_palette_roles`, `inspect_svg`, `review_svg_layout`, `review_learning_collection`, `review_representation_bridges`, `recommend_design`, `affected_learning_objects`, and `review_population`. Use only operations relevant to the audited card and available evidence. `Maintenance/pedagogy_campaign.py` provides read-only, revision-pinned source review; it **does not certify** semantic accuracy, visual rendering or actual learning.
+
+Evaluate individual-card effectiveness and system-level consistency across families: learning objectives, useful distinctions, cognitive load, visual hierarchy, accessibility, conceptual bridges, redundancy and mismatches between stated and illustrated content. Prioritise repeatable systemic defects, propose bounded repairs and rerun the relevant evaluation after changes. Distinguish automated findings, expert judgement and measured learner outcomes.
+
+### 1E. Cross-repository GitHub alignment
+
+- Canonical Library: `thytabakman-jpg/Personal-Tools`, including `docs/Drawings/`, `docs/Feedback/`, People/Feedback catalogues, concept assets and `docs/Question Card Map v1.json`. Inspect actual tree and references rather than relying on these examples as an exhaustive list.
+- Study Guide: `thytabakman-jpg/ICC-System`; resolve its authoritative branch and consult `Projects/Study Guide/AGENTS.md`, current source mappings and deployment guidance before changing anything. Historical branch names and SHAs are not assumed current.
+- Compare exact canonical identity, content and approved template, labels, metadata, answer/concept/person associations, active source references and expected destinations. Identify old snapshots, duplicate active assets, broken links and stale mappings without deleting useful archives.
+- Use Job 2's established identity, link, sync and reconciliation mechanisms; route infrastructure defects to Job 2. Job 6 owns deployment and publication. A successful GitHub edit does not prove the Study Guide website is updated.
+- Record source revision, destination revision, live revision where inspectable, affected asset IDs, exact differences, resolution and verification. Avoid moving private question text into public repositories.
+
+### Evidence ledger and closeout
+
+For every audited card or bounded batch, record: card family; canonical path/ID; catalogue and destination references; source commit SHA; applicable template/variant; content/factual check; artwork/render check; label check; pedagogy result and tool limitations; defect severity and reproducible evidence; repair commit; post-repair recheck; unresolved exceptions and owner decisions. Use **verified**, **needs repair**, **blocked**, **not applicable**, or **not yet reviewed** rather than interpreting a file's existence as approval.
+
+A subjob can close for its stated audit inventory and tested revisions after its documented defects are resolved or explicitly dispositioned. New content and later regressions create a new audit scope. Do not require a promise of permanent perfection.
+
+---
+
+## Historical records and detailed source references (non-operative)
+
+The material below is retained intact for provenance and source details. **Any instructions, phase names, missing-art classifications, counts or next-step statements below that conflict with the authoritative current scope above are superseded and must not be executed.** In particular, historical numbered subjobs and batch-first plans are not the active Job 1 structure.
+
 # Job 1 extended context: Canonical educational cards
 
 [Job 1](CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md)
