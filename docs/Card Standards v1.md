@@ -66,6 +66,8 @@ For **each individual family**, run applicable native [Pedagogy](../Tools/pedago
 
 ## Completion tracking and destination
 
+Use the [17-item Job 1 production checklist](../CLAUDE%20Job%201.md#phase-1-produce-and-verify-the-three-card-families) as the single task-status authority: 7 Theory & Concepts, 5 People and 5 Feedback boxes. Cross-family Pedagogy and GitHub alignment are separate phase gates. Do not create a competing checklist in this standards document. Mark a box only after its stated evidence and acceptance criteria are met; per-card coverage remains in canonical records and supporting evidence.
+
 The only card-family rows are **Theory & Concepts, People and Feedback**. Individual Pedagogy is a required verification step within each family; cross-family Pedagogy is a separate system-wide improvement gate; GitHub alignment is the final integration gate. Track those gates separately from card counts.
 
 Use one row per reviewed card/concept or question mapping: `family | question_id | concept_or_person_or_answer_id | canonical_svg | catalogue_id | source_sha | facts_checked | labels_checked | rendered | pedagogy_checked | repairs_verified | owner_review | status | evidence_link`. Status values: **NOT STARTED**, **IN PROGRESS**, **BLOCKED**, **REVIEW REQUIRED**, **DONE**. Count DONE only with recorded evidence. The Job 1 task-level status is DONE only when its entire applicable scope meets the task's measurable acceptance criteria.
