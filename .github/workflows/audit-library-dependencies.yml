@@ -1,0 +1,23 @@
+name: Audit Drawing Library dependencies
+on:
+  pull_request:
+    paths:
+      - 'docs/Audit Dependencies v1.py'
+      - '.github/workflows/audit-library-dependencies.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run full dependency audit
+        run: python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json
+      - name: Publish full audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: drawing-library-dependency-audit
+          path: dependency-audit.json
+          retention-days: 30
