@@ -73,3 +73,8 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 - Acceptance: compare before/after toolbar height and artwork viewport area at representative desktop and mobile sizes; verify every existing control remains reachable, focus/keyboard behaviour and touch targets work, and Feedback, People, All Answers and Triangle catalogue/editor flows remain intact. Record any deliberate UI changes and their rationale.
 
 **Boundary:** 5K covers the shared Drawing Library shell, not production Study Guide toolbar changes. This is approved scope documentation, not implementation or deployment authorisation.
+
+
+## Support for transferred Triangle tasks (2026-12-28)
+
+**Job 5I supplies optional inspection tools, not primary ownership of the 27 transferred tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4, while baseline reconciliation, publication and live verification belong to Job 2. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
