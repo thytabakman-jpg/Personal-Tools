@@ -1,6 +1,6 @@
 # Claude extended context
 
-Full project background for this repository. [CLAUDE.md](CLAUDE.md) is the short guide that loads in every Claude session; this file is opened only when a task needs more detail.
+Technical reference for My Drawing Library, the Study Guide, their educational visuals and related systems. [CLAUDE.md](CLAUDE.md) defines the primary assignment and current execution rules.
 
 **Navigate by section.** List the headings and read the section relevant to the assigned task:
 
@@ -13,10 +13,6 @@ To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_E
 **Upkeep:** Keep shared technical context here; maintain active checklists and completion evidence in the linked job plans and extended contexts.
 ---
 
-## Role and use of this reference
-
-This document supplies detailed source ownership, technical references and cross-repository relationships for Claude's primary assignment: developing My Drawing Library and integrating accepted educational visuals with the Study Guide. [CLAUDE.md](CLAUDE.md) governs session startup, current job execution and communication. Use the relevant section here when the assigned task needs its details.
-
 ## Navigation and source authority
 - [README.md](README.md) describes repository purpose, source status, and operational guidance; open it when repository-wide source ownership is relevant.
 - [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md) maps file ownership and relationships. Verify relevant relationships against the current source before changing dependencies.
@@ -24,7 +20,7 @@ This document supplies detailed source ownership, technical references and cross
 - [docs/AGENTS.md](docs/AGENTS.md) and [docs/README.md](docs/README.md) describe Drawing Library conventions and source ownership. Committed SVGs and catalogues, not browser-local previews, are canonical.
 - The combined Study Guide/Triangles application lives in the private [ICC-System project](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide) on `study-guide-source-recovery`, not repository `main`. Its project documentation is available if a later task concerns that application.
 
-## Working method
+## Source-to-verification workflow
 1. Identify the actual owning repository, branch, file, and applicable contract; use targeted search rather than loading the whole repository.
 2. Inspect the relevant source, tests, references, and impact before editing. Do not invent prior decisions, requirements, or test results.
 3. Keep changes scoped; preserve visual templates, SVG editability, catalogue references, and established conventions unless the task requires changes.
@@ -32,8 +28,8 @@ This document supplies detailed source ownership, technical references and cross
 5. Do not deploy or publish merely because code was changed. Check the actual source and release path first.
 6. Never consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Inspect workflow triggers before committing, pushing, or opening PRs; prefer local checks or an explicitly authorized verified self-hosted route.
 
-## Continuity
-This file cannot import prior ChatGPT or Claude conversations. Read tracked decisions and project documentation; ask for a handoff when a decision is missing. Do not copy private ICC-System contents into this public repository.
+## Continuity and privacy
+Use tracked decisions and project documentation for previous work. When a required decision is absent, request a handoff. Keep private [ICC-System](https://github.com/thytabakman-jpg/ICC-System) material within its authorised repository and publication boundaries.
 
 ## SVG systems: direct documentation
 - **My Drawing Library v2:** [docs/AGENTS.md](docs/AGENTS.md), [docs/README.md](docs/README.md), [library app](docs/Library%20App%20v1.js), [catalogue](docs/Library%20Catalogue%20v1.js), [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js), [SVG drawings](docs/Drawings/) and [Feedback SVGs](docs/Feedback/). Individual SVG files and catalogue records are committed source; browser-local edits are not publication.
@@ -41,7 +37,7 @@ This file cannot import prior ChatGPT or Claude conversations. Read tracked deci
 - **Triangles visuals:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
 - **Ma Tovu Teleprompter:** [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/). Its revisioned SVG document/block editor is a separate live system; no verified GitHub source or renderer contract was located in this repository. Do not treat Drawing Library SVG files as teleprompter source or claim automatic synchronization. For edits, inspect the live teleprompter's document/block IDs and revisioned editing interface first.
 
-## Quick reference: canonical colour, question and SVG sources
+## Source contracts by task
 
 Follow the exact source and editing contract before changing anything. Separate systems do not automatically synchronize or publish.
 
@@ -78,15 +74,9 @@ Follow the exact source and editing contract before changing anything. Separate 
 
 ---
 
-## Educational visual systems and design context
+## Educational design and workstream relationships
 
 This section connects the educational visual systems to their source documentation, design conventions and current workstreams. Use task-relevant references.
-
-#### Where this fits
-
-- [Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
-- [CLAUDE.md](CLAUDE.md) contains the repository-wide guidance; [Drawing Library AGENTS.md](docs/AGENTS.md) contains the library-specific operating contract.
-- [Drawing Library Knowledge Web](Documentation/Knowledge%20Web.md) and [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md) locate ownership and relationships.
 
 #### Six-job workstream map
 
@@ -119,118 +109,71 @@ The first six Study Guide questions are particularly important polished teaching
 
 Preserved in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) under Feedback card design decisions.
 
-## Annotated reference directory
+## Task-based reference directory
 
-Use this directory to locate authoritative sources for a specific task. Entries describe the role of each destination; follow the relevant link for detailed instructions.
+Use the owning source for a task. These links are navigation, while the source file supplies the detailed contract. Follow [CLAUDE.md](CLAUDE.md) for session execution and [CLAUDE Release.md](CLAUDE%20Release.md) for publication.
 
 ### Repository entry points and live sites
 
-**[README.md](README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/)**. This is the live Ma Tovu Teleprompter application. It is separate from the Drawing Library and Study Guide publication paths. The canonical source repository was not verified in this project context. Triangle visual conventions may be shared without automatic file synchronisation. Inspect its own live revisioned editing surface before any authorised edit.
-
+- [README.md](README.md): Source reference for this section; open for the task-specific contract.
+- [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/): This is the live Ma Tovu Teleprompter application. The canonical source repository was not verified in this project context.
 
 ### Drawing Library sources
 
-**[docs/AGENTS.md](docs/AGENTS.md)**. This is a scoped operating guide for agents working in its project. It describes how to find relevant files and choose bounded editing routes. It is distinct from the repository-wide project briefing in CLAUDE.md. Its instructions apply when work touches the corresponding project. Its presence does not create a new assignment or authorise an action.
-
-**[docs/README.md](docs/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[library app](docs/Library%20App%20v1.js)**. This is part of the Drawing Library's application implementation. It governs how the site presents or manages its source assets. The SVG files and catalogues remain separate canonical content sources. Use it for tasks involving app behaviour or the proposed People by Question view. A code change alone does not prove the live website has updated.
-
-**[catalogue](docs/Library%20Catalogue%20v1.js)**. This catalogue indexes other library drawings. It connects library records with their SVG asset locations and metadata. Use a targeted record search when a task involves a particular question, person, or drawing. The catalogue is an index, not the artwork itself. Check the referenced SVG before concluding what has been completed.
-
-**[Feedback catalogue](docs/Feedback%20Catalogue%20v1.js)**. This catalogue indexes authored Feedback cards. It connects library records with their SVG asset locations and metadata. Use a targeted record search when a task involves a particular question, person, or drawing. The catalogue is an index, not the artwork itself. Check the referenced SVG before concluding what has been completed.
-
-**[SVG drawings](docs/Drawings/)**. This directory contains individual drawing and People SVG assets. Each SVG can be a canonical source for later question-level compositions. Its size makes a complete directory read unsuitable for onboarding. Locate assets by question number, person, or concept when a task calls for them. Preserve completed source artwork when creating compositions that reuse it.
-
-**[Feedback SVGs](docs/Feedback/)**. This directory contains individual Feedback answer-option SVG assets. Each SVG can be a canonical source for later question-level compositions. Its size makes a complete directory read unsuitable for onboarding. Locate assets by question number, person, or concept when a task calls for them. Preserve completed source artwork when creating compositions that reuse it.
-
-**[People catalogue](docs/People%20Catalogue%20v1.js)**. This catalogue indexes People cards. It connects library records with their SVG asset locations and metadata. Use a targeted record search when a task involves a particular question, person, or drawing. The catalogue is an index, not the artwork itself. Check the referenced SVG before concluding what has been completed.
-
-**[Existing thinker template](docs/Drawings/People%20-%20Thinker%20Template%20v1.svg)**. This SVG provides an existing visual starting point for People cards. It belongs to the Drawing Library rather than the Study Guide runtime. Its layout can guide creation of additional thinker profiles. A template-only card is not evidence that its educational content is complete. Preserve the established design while adding verified content for an assigned person.
-
-**[Blank Feedback catalogue](docs/Blank%20Feedback%20Catalogue%20v1.js)**. This catalogue indexes blank Feedback placeholders. It connects library records with their SVG asset locations and metadata. Use a targeted record search when a task involves a particular question, person, or drawing. The catalogue is an index, not the artwork itself. Check the referenced SVG before concluding what has been completed.
-
-**[Q4: Kinds of Information](docs/Drawings/all-answers-q4-kinds-of-information.svg)**. This is an existing All Answers teaching composition for one of the first six questions. It is a concrete visual example, not a general template mandate. Its current artwork is standalone rather than confirmed to embed live source SVGs. Inspect its actual layout before proposing changes to the composition system. The design goal is reusable canonical assets without losing pedagogical clarity.
-
-**[Q5: Parenting Styles](docs/Drawings/all-answers-q5-parenting-styles.svg)**. This is an existing All Answers teaching composition for one of the first six questions. It is a concrete visual example, not a general template mandate. Its current artwork is standalone rather than confirmed to embed live source SVGs. Inspect its actual layout before proposing changes to the composition system. The design goal is reusable canonical assets without losing pedagogical clarity.
-
+- [docs/AGENTS.md](docs/AGENTS.md): It describes how to find relevant files and choose bounded editing routes. Its instructions apply when work touches the corresponding project.
+- [docs/README.md](docs/README.md): Source reference for this section; open for the task-specific contract.
+- [library app](docs/Library%20App%20v1.js): It governs how the site presents or manages its source assets. Use it for tasks involving app behaviour or the proposed People by Question view.
+- [catalogue](docs/Library%20Catalogue%20v1.js): This catalogue indexes other library drawings. It connects library records with their SVG asset locations and metadata.
+- [Feedback catalogue](docs/Feedback%20Catalogue%20v1.js): This catalogue indexes authored Feedback cards. It connects library records with their SVG asset locations and metadata.
+- [SVG drawings](docs/Drawings/): This directory contains individual drawing and People SVG assets. Each SVG can be a canonical source for later question-level compositions.
+- [Feedback SVGs](docs/Feedback/): This directory contains individual Feedback answer-option SVG assets. Each SVG can be a canonical source for later question-level compositions.
+- [People catalogue](docs/People%20Catalogue%20v1.js): This catalogue indexes People cards. It connects library records with their SVG asset locations and metadata.
+- [Existing thinker template](docs/Drawings/People%20-%20Thinker%20Template%20v1.svg): This SVG provides an existing visual starting point for People cards. Its layout can guide creation of additional thinker profiles.
+- [Blank Feedback catalogue](docs/Blank%20Feedback%20Catalogue%20v1.js): This catalogue indexes blank Feedback placeholders. It connects library records with their SVG asset locations and metadata.
+- [Q4: Kinds of Information](docs/Drawings/all-answers-q4-kinds-of-information.svg): This is an existing All Answers teaching composition for one of the first six questions. It is a concrete visual example, not a general template mandate.
+- [Q5: Parenting Styles](docs/Drawings/all-answers-q5-parenting-styles.svg): This is an existing All Answers teaching composition for one of the first six questions. It is a concrete visual example, not a general template mandate.
 
 ### Study Guide and Purple Book
 
-**[ICC-System repository](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide)**. This reference is a source or navigation entry for ICC-System repository. It belongs to the Study Guide and Triangle project context. It can help locate the correct owner or verify an implementation detail. Consult it only when a specific assignment needs that information. Its inclusion here is not an instruction to read or change it.
-
-**[Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md)**. This is a focused authoring or editing reference for Companion tab editing. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
-
-**[answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md)**. This is a focused authoring or editing reference for answer and question content editing. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
-
-**[static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md)**. This is a focused authoring or editing reference for static SVG resource authoring. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
-
-**[Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md)**. This is a focused authoring or editing reference for Triangle visual editing. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
-
-**[canonical imported question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**. This is the imported original Purple Book question dataset. It supplies the existing question identities and answer context for the 1,100-question collection. People and Feedback work may require targeted records from it. The dataset belongs to the private ICC-System Study Guide source branch. Do not load the entire dataset or regenerate it simply to onboard.
-
-**[data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md)**. This is a focused authoring or editing reference for separate offline question packages. It identifies a particular kind of source or supported operation. Its workflow is relevant only when a user requests that kind of change. Different editors and asset stores do not automatically synchronise. Read the exact route before performing an authorised edit.
-
-**[Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)**. This is a navigation map for the Study Guide. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
-
-**[Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)**. This reference concerns the instructional design and educational communication system. It helps evaluate whether a visual teaches its intended concept clearly. The Study Guide profile is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design. It is not an instruction to redesign completed cards on entry.
-
-**[ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md)**. This is the entry briefing for its own repository. It provides project context and points to authoritative documentation. It is not a transcript or a substitute for current source files. Use it when a task moves into that repository. Reading it does not authorise a new workstream.
-
-**[Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Study Guide AGENTS.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md)**. This is a scoped operating guide for agents working in its project. It describes how to find relevant files and choose bounded editing routes. It is distinct from the repository-wide project briefing in CLAUDE.md. Its instructions apply when work touches the corresponding project. Its presence does not create a new assignment or authorise an action.
-
-**[Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
+- [ICC-System repository](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide): It can help locate the correct owner or verify an implementation detail.
+- [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [canonical imported question dataset](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json): This is the imported original Purple Book question dataset. It supplies the existing question identities and answer context for the 1,100-question collection.
+- [data ownership and editing constraints](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/README.md): Source reference for this section; open for the task-specific contract.
+- [separate offline question packages](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/QUESTION_PACKAGES.md): Its workflow is relevant only when a user requests that kind of change. Read the exact route before performing an authorised edit.
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
+- [Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md): The Study Guide profile is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design.
+- [ICC-System root CLAUDE.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/CLAUDE.md): It is not a transcript or a substitute for current source files. Use it when a task moves into that repository.
+- [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/README.md): Source reference for this section; open for the task-specific contract.
+- [Study Guide AGENTS.md](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md): It describes how to find relevant files and choose bounded editing routes. Its instructions apply when work touches the corresponding project.
+- [Study Guide resources index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/README.md): Source reference for this section; open for the task-specific contract.
+- [Purple Book resource README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/README.md): Source reference for this section; open for the task-specific contract.
+- [Study Guide deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md): Source reference for this section; open for the task-specific contract.
+- [Study Guide Purple Book UI README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/purple-book/README.md): Source reference for this section; open for the task-specific contract.
+- [Shared Study Guide resources](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/shared/README.md): Source reference for this section; open for the task-specific contract.
 
 ### Triangle and Study Guide
 
-**[Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[approved colour contract, including Teleprompter Triangle Visuals](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md)**. This reference concerns semantic colours used by the Triangle system. It helps distinguish approved meanings from arbitrary decoration. The written contract has a different role from the other colour references. Use it when a task changes Triangle visuals or colour-dependent presentations. Do not infer that modifying one repository updates another live system.
-
-**[runtime palette and named concept colours](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/palettes.js)**. This reference concerns semantic colours used by the Triangle system. It helps distinguish approved meanings from arbitrary decoration. The runtime palette has a different role from the other colour references. Use it when a task changes Triangle visuals or colour-dependent presentations. Do not infer that modifying one repository updates another live system.
-
-**[colour-role test](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_triangle_colour_roles.mjs)**. This reference concerns semantic colours used by the Triangle system. It helps distinguish approved meanings from arbitrary decoration. The focused test has a different role from the other colour references. Use it when a task changes Triangle visuals or colour-dependent presentations. Do not infer that modifying one repository updates another live system.
-
-**[Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
+- [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md): Source reference for this section; open for the task-specific contract.
+- [approved colour contract, including Teleprompter Triangle Visuals](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
+- [runtime palette and named concept colours](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/palettes.js): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
+- [colour-role test](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tests/test_triangle_colour_roles.mjs): It helps distinguish approved meanings from arbitrary decoration. Use it when a task changes Triangle visuals or colour-dependent presentations.
+- [Triangle resources README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/README.md): Source reference for this section; open for the task-specific contract.
+- [Triangle model README](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/README.md): Source reference for this section; open for the task-specific contract.
 
 ### Shared specifications and navigation
 
-**[Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
-
-**[Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Documentation/README.md](Documentation/README.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[tool specification](Documentation/Tool%20Specifications/)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[pedagogy specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Pedagogy%20Specification.md)**. This reference concerns the instructional design and educational communication system. It helps evaluate whether a visual teaches its intended concept clearly. The specification is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design. It is not an instruction to redesign completed cards on entry.
-
-**[pedagogy implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/pedagogy.py)**. This reference concerns the instructional design and educational communication system. It helps evaluate whether a visual teaches its intended concept clearly. The implementation is relevant to its own layer of that system. Consult it when a task involves explanation quality, layout, or learning design. It is not an instruction to redesign completed cards on entry.
-
-**[Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)**. This is the public-facing Drawing Library website. It is useful for seeing how committed SVGs and catalogues are presented. Browser-local edits are not equivalent to GitHub source changes. Its visible state may differ from an unpublished source commit. Use it for task-specific display checks rather than onboarding scans.
-
-**[Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md)**. Consult this source for the owning subsystem's scope, maintained files and relevant editing instructions.
-
-**[Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md)**. This is a navigation map for the Personal Tools repository. It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components. Its links are pointers, not instructions to inspect every dependency. Its relationship claims require confirmation against the actual source when making changes.
-
+- [Documentation/Knowledge Web.md](Documentation/Knowledge%20Web.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
+- [Documentation/Tool Documentation Standard.md](Documentation/Tool%20Documentation%20Standard.md): Source reference for this section; open for the task-specific contract.
+- [Documentation/README.md](Documentation/README.md): Source reference for this section; open for the task-specific contract.
+- [tool specification](Documentation/Tool%20Specifications/): Source reference for this section; open for the task-specific contract.
+- [pedagogy specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Pedagogy%20Specification.md): Consult it when a task involves explanation quality, layout, or learning design.
+- [pedagogy implementation](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Tools/pedagogy.py): Consult it when a task involves explanation quality, layout, or learning design.
+- [Live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/): This is the public-facing Drawing Library website. Browser-local edits are not equivalent to GitHub source changes.
+- [Visual Output Specification](Documentation/Visual%20Output%20Specification%20v1.0.md): Source reference for this section; open for the task-specific contract.
+- [Knowledge Web Explorer Specification](Documentation/Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
 
 ## Related repository directory
 
@@ -301,6 +244,8 @@ The active job files govern current work: Job 1 individual educational source ca
 
 ## Job navigation
 
+The current plans own tasks and acceptance criteria; use these links to open the relevant plan directly.
+
 1. [Job 1 — Individual study cards](CLAUDE%20Job%201.md)
 2. [Job 2 — Study compositions](CLAUDE%20Job%202.md)
 3. [Job 3 — Study Guide integration and accepted-card updates](CLAUDE%20Job%203.md)
@@ -312,4 +257,4 @@ The active job files govern current work: Job 1 individual educational source ca
 
 ## Drawing Library source layout
 
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the dependency audit](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the dependency audit](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
