@@ -4,7 +4,7 @@
 
 This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once assigned, execute 5A–5H autonomously in order; no routine intermediate or final owner approval gate is required for documented in-scope work. Follow [CLAUDE.md](CLAUDE.md); no runner minutes, deployment or unrelated changes without applicable authorisation.
 
-**Identity:** The Drawing Library catalogue and authoring/preview experience for interactive Triangle objects.
+**Identity:** The Drawing Library catalogue and authoring/preview experience for interactive Triangle objects. Dinosaur anatomical artwork and the dinosaur catalogue belong to [Job 6](CLAUDE%20Job%206.md); historical 5J references are non-operative.
 
 **Mission:** Make interactive visual objects discoverable and reusable without pretending they are static teaching cards.
 
@@ -31,7 +31,7 @@ Four Triangle-related library tabs were reported in the earlier inspection; inve
 - **Anatomical SVG work (the separate dinosaur job):** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) describes component-level source editing and visual review. Claude may not have access; use the equivalent practices in [Library instructions](docs/AGENTS.md). Group bones and landmarks only when supported by source evidence; this is not an automatic anatomy-separation tool.
 - **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](docs/Library%20App%20v1.js), [catalogue](docs/Library%20Catalogue%20v1.js), [drawings](docs/Drawings/) and [Library instructions](docs/AGENTS.md).
 - **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [shared runtime specification](CLAUDE%20Job%203%20Extended%20Context.md#2c-shared-interactive-visual-infrastructure) and [Job 4 transitions](CLAUDE%20Job%204.md).
-- **Dinosaur inventory and checks:** [drawings](docs/Drawings/) and [Library validator](docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
+- **Job 6 dinosaur inventory and checks (cross-reference only):** [drawings](docs/Drawings/) and [Library validator](docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
 - **Release:** [the shared release process](CLAUDE%20Release.md).
 
 ## Autonomous execution and binding acceptance criteria
