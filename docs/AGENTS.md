@@ -6,6 +6,21 @@
 **GitHub Actions execution rule:** Use GitHub Actions for assigned work with the verified self-hosted runner on the owner's computer in the public repository. Check `runs-on`, workflow triggers and runner status before execution; do not switch to GitHub-hosted compute or paid runners without explicit task-specific authorisation. Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
 
+## Knowledge Web navigation model
+
+Use the existing [Personal Tools Knowledge Web](../Documentation/Knowledge%20Web.md) as the architectural pattern, not as a replacement for the Drawing Library's task-specific authorities. Its route is **question → authoritative file → relevant relationship → verification evidence**. Distinguish runtime, specification, verification, governance, navigation, semantic and provenance links. A linked file is not automatically an editing source or proof of completion.
+
+| What the AI needs | Authoritative route | Important relationship | Verification |
+| --- | --- | --- | --- |
+| Individual People, Theory & Concepts or Feedback card | [Job 1](../CLAUDE%20Job%201.md), [Card Standards](Card%20Standards%20v1.md), canonical `Drawings/` or `Feedback/` | Catalogue, question mapping, composed consumers | [Job 1 Evidence](Job%201%20Evidence%20v1.md), SVG and rendered checks |
+| Combined People or All Answers | [Job 2](../CLAUDE%20Job%202.md), canonical `Drawings/` composition | Source-card slots and question/variation identity; Job 3 consumes approved work | [Job 2 Evidence](Job%202%20Evidence%20v1.md), rendered relationship review |
+| Study Guide selection, width or accepted-card propagation | [Job 3](../CLAUDE%20Job%203.md), ICC-System authoritative source | Cross-repository mapping and deployed consumer | [Job 3 Evidence](Job%203%20Evidence%20v1.md), actual Study Guide readback |
+| Triangle production or interactive Library preview | [Job 4](../CLAUDE%20Job%204.md) or [Job 5](../CLAUDE%20Job%205.md), according to runtime ownership | Shared renderer and adapter versus production behaviour | Relevant job evidence and observed interaction |
+| Library site code, catalogues or SVG publishing mirrors | [Organized Folders](Organized%20Folders%20v1.md), canonical `docs/` files | Generated `App/`, `Catalogues/`, `Artwork/` and other mirrors | [Prepare Library](Prepare%20Library%20v1.py) checks, browser and live readback |
+| Publication or release status | [Shared release](../CLAUDE%20Release.md), [Library publishing](README.md) | Source commit → build → served assets → actual user-visible result | Exact published revision and observed live response |
+
+**Change-impact test:** Before editing, identify the canonical owner, direct consumers, generated mirrors, verification evidence and publication destination. Follow only relationships relevant to the assignment; do not turn this index into a second job plan. If any of those identities is unknown, navigate to its authority before changing files. Historical provenance is not current implementation authority.
+
 ## Wrong-entry recovery: find the right level before editing
 
 **Use this route even when the session starts inside a deep folder, a mirrored file, a historical job document, or a live website.** Do not assume the current directory, open tab or first search result is the editing authority.
