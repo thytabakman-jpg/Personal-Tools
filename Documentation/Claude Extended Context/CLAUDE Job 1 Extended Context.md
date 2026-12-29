@@ -111,7 +111,7 @@ Use the selected priority question families where assigned, alongside the comple
 Use these documents together:
 
 - [Pedagogy Specification](../Tool%20Specifications/Pedagogy%20Specification.md)
-- [Study Guide Pedagogy Profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)
+- [Study Guide Pedagogy Profile](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/pedagogy-profile.md)
 - [Study Guide Card Colour System](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md), including its linked Triangle colour rules
 
 Before designing a card, identify what the learner needs to understand, distinguish or apply. Select a visual arrangement that communicates that idea, such as a sequence, comparison, matrix, process or relationship.
@@ -180,7 +180,7 @@ These are existing design decisions to preserve when the user later assigns Feed
 
 ## Operational handoff: from question to approved canonical card
 
-For an assigned question, start with its **original Purple Book number** (not position in the priority queue). Read the exact question and original answers from the private [book.json](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json), then inspect the existing question/People mappings in [bookMappings.json](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json) and [peopleData.json](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/peopleData.json). These private files are references, not data to copy into the public repository. Next inspect the [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [People catalogue](../../docs/People%20Catalogue%20v1.js), [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/) before deciding anything is missing.
+For an assigned question, start with its **original Purple Book number** (not position in the priority queue). Read the exact question and original answers from the private [book.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/book.json), then inspect the existing question/People mappings in [bookMappings.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json) and [peopleData.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/peopleData.json). These private files are references, not data to copy into the public repository. Next inspect the [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [People catalogue](../../docs/People%20Catalogue%20v1.js), [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/) before deciding anything is missing.
 
 **Per-question checklist:** record (1) original question ID and exact answer identity; (2) relevant People identities, including cases absent from the current mapping; (3) Feedback card IDs and whether each is authored, blank, inaccurate, or approved; (4) Theory & Concepts IDs and whether the visual exists and teaches the concept; (5) shared assets that already cover multiple questions; (6) missing work, reviewer decision and verification evidence. Do not use filenames or file size alone as proof of completion. Check the current source for each item when worked.
 
@@ -257,7 +257,7 @@ The owner wants wide educational compositions, particularly Combined People, to 
 - [Professional Boundaries and Related Theorists](../../docs/Drawings/professional-boundaries-people.svg)
 - [People catalogue](../../docs/People%20Catalogue%20v1.js)
 - [Library application](../../docs/Library%20App%20v1.js)
-- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Knowledge%20Web.md)
+- [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Knowledge%20Web.md)
 
 ## Open decisions
 
