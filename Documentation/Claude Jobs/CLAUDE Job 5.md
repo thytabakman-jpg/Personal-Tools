@@ -21,7 +21,7 @@
 
 **Workflow:** For each task, perform **Do**, produce **Deliver**, verify **Complete when**, record actual source SHA, browser/runtime tests, semantic fidelity and limitations in the evidence register, then check the box and commit. Work on independent tasks while resolving missing cross-repository or owner decisions. A static screenshot is never counted as an interactive preview.
 
-**Key links:** [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) · [Extended Context](../Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md) · [Library App](../../docs/Library%20App%20v1.js) · [Library Catalogue](../../docs/Library%20Catalogue%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Triangle source](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md) · [Job 4 choreography](CLAUDE%20Job%204.md) · [Shared release](../Integration/CLAUDE%20Release.md).
+**Key links:** [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) · [Extended Context](../Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md) · [Library App](../../docs/Library%20App%20v1.js) · [Library Catalogue](../../docs/Library%20Catalogue%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Triangle source](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md) · [Job 4 choreography](CLAUDE%20Job%204.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
 ## Active checklist
 
@@ -121,7 +121,7 @@ Four Triangle-related library tabs were reported in the earlier inspection; inve
 
 - **Anatomical SVG work (the separate dinosaur job):** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) describes component-level source editing and visual review. Claude may not have access; use the equivalent practices in [Library instructions](../../docs/AGENTS.md). Group bones and landmarks only when supported by source evidence; this is not an automatic anatomy-separation tool.
 - **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](../../docs/Library%20App%20v1.js), [catalogue](../../docs/Library%20Catalogue%20v1.js), [drawings](../../docs/Drawings/) and [Library instructions](../../docs/AGENTS.md).
-- **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [shared runtime specification](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md#2c-shared-interactive-visual-infrastructure) and [Job 4 transitions](CLAUDE%20Job%204.md).
+- **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [shared runtime specification](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md#2c-shared-interactive-visual-infrastructure) and [Job 4 transitions](CLAUDE%20Job%204.md).
 - **Job 6 dinosaur inventory and checks (cross-reference only):** [drawings](../../docs/Drawings/) and [Library validator](../../docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
 - **Release:** [the shared release process](../Integration/CLAUDE%20Release.md).
 
@@ -157,7 +157,7 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 
 ## Support for transferred Triangle tasks (2026-12-28)
 
-**Job 5I supplies optional inspection tools, not primary ownership of the transferred Job 4 transition tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
+**Job 5I supplies optional inspection tools, not primary ownership of the transferred Job 4 transition tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
 
 
 ## Shared release deployment separation (2026-12-28)
