@@ -35,7 +35,7 @@ jobs:
           test "$(jq -r .ahead_by <<<"$comparison")" = 5
           test "$(jq -r '.files | length' <<<"$comparison")" = 7
           for path in Maintenance/yaml_inventory.py Maintenance/test_yaml_inventory.py 'Maintenance/YAML Inventory Specification.md'; do
-            test "$(get "$api/contents/$path?ref=main" | jq -r .sha)" = "$(get "$api/contents/$path?ref=$branch" | jq -r .sha)"
+            test "$(get "$api/contents/${path// /%20}?ref=main" | jq -r .sha)" = "$(get "$api/contents/${path// /%20}?ref=$branch" | jq -r .sha)"
           done
           for path in 'Documentation/Knowledge Web.md' Documentation/README.md Maintenance/README.md; do
             get "$api/contents/$path?ref=main" | jq -r .content | base64 -d | grep -qi 'yaml.inventory\|yaml_inventory'
