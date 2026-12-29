@@ -97,6 +97,28 @@ jobs:
               git cat-file -e "$main:docs/Drawings/combined-people-q2-v3.svg"
               git cat-file -e "$main:docs/Drawings/combined-people-q2-front-runner.svg"
               rm -f "$catalogue"
+            elif [[ "$branch" == "docs/drawing-library-asset-regression" || "$branch" == "runner-policy-self-hosted" ]]; then
+              # Retire historical documentation variants only when the canonical
+              # integration guide contains their useful release clarification and
+              # the approved computing policy. Never import restrictive runner rules.
+              if [[ "$branch" == "docs/drawing-library-asset-regression" ]]; then
+                [[ "$actual" == "fe8ee82af8e5144900377d04ef49da5d394f9e91" && "$ahead" == 6 ]] || { echo "Unexpected asset-regression branch history"; exit 1; }
+              else
+                [[ "$actual" == "cef627dfe4a63cd70b639e6f115132d463625008" && "$ahead" == 5 ]] || { echo "Unexpected runner-policy branch history"; exit 1; }
+              fi
+              git fetch --no-tags --depth=1 origin "$main"
+              for required in "CLAUDE.md" "docs/AGENTS.md" "docs/README.md" "Documentation/Integration/CLAUDE Release.md"; do
+                git cat-file -e "$main:$required" || { echo "Missing current guide: $required"; exit 1; }
+              done
+              policy=$(mktemp); release=$(mktemp); library=$(mktemp)
+              git show "$main:CLAUDE.md" > "$policy"
+              git show "$main:Documentation/Integration/CLAUDE Release.md" > "$release"
+              git show "$main:docs/README.md" > "$library"
+              grep -Fq 'For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.' "$policy"
+              grep -Fq "For the Study Guide's ChatGPT Sites releases, Dot owns only ChatGPT-side actions" "$release"
+              grep -Fq "This is a GitHub Pages website, not a ChatGPT Sites deployment" "$library"
+              grep -Fq 'Mandatory completion gate' "$library"
+              rm -f "$policy" "$release" "$library"
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -124,4 +146,6 @@ jobs:
           cleanup/feedback-obsolete-filenames 4654d897b7440316832e24d60bcb47285334af1d
           drawing-library-physical-layout 70b525f750826c2f7e9010e427330ed935377074
           repair/q2-front-runner-catalogue-id c8dae1fbc0a68c37b35f1b3060d1694e15826805
+          docs/drawing-library-asset-regression fe8ee82af8e5144900377d04ef49da5d394f9e91
+          runner-policy-self-hosted cef627dfe4a63cd70b639e6f115132d463625008
           BRANCHES
