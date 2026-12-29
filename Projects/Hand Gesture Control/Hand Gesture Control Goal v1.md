@@ -38,7 +38,15 @@ Compare these paths before deciding:
 2. Create an OBS plugin using suitable code, software and design ideas from Hand Gesture Control.
 3. Combine a standalone gesture application with an OBS plugin or other bridge.
 
-Investigate whether OBS is open source, licensing and compatibility, ease of use, performance, camera handling, maintainability, and what each option can actually control. The preferred approach is an open decision. If integrated into OBS, retain the full hand control interface, potentially opened as a separate window from an OBS Tools menu item. Confirm what is possible before deciding.
+Investigate whether OBS is open source, licensing and compatibility, ease of use, performance, camera handling, maintainability, and what each option can actually control. The current preferred direction is an OBS-only plugin, integrated into OBS, unless investigation identifies a compelling reason for another architecture. Retain the full hand control interface, potentially opened as a separate window from an OBS Tools menu item. Make detailed settings available to both the user and an AI, with advanced complexity hidden when not needed. Investigate an open-source release, including the existing application's MIT licence, third-party licences and OBS plugin compatibility before deciding how to distribute it.
+
+## OBS sources and Triangle integration
+
+The goal is flexible gesture actions across OBS sources, with actual capabilities dependent on the type of source and available OBS interfaces. Investigate whether OBS can provide the required Triangle controls directly or whether the Triangle site also needs an integration module. Preserve flexibility for presentations and future uses.
+
+## Tracking and feedback
+
+Automatic tracking on OBS startup is acceptable, with an on/off setting to consider. Offer a toggle for gesture feedback. The user can view the feedback on another screen or hide or close it when not wanted; investigate a separate window or dock.
 
 ## 5. Camera selection on the home screen
 
@@ -51,4 +59,4 @@ The user currently uses a camera for gesture control that is separate from the c
 - The supplied Hand Gesture Control README describes custom gestures and keyboard shortcuts; the supplied notices identify the application's code as MIT licensed. Its dependencies have their own licences.
 - Candidate source: [HandGestureSoftware](https://github.com/Agni-glitch/HandGestureSoftware).
 - [OBS Libre Macros](https://github.com/ogmkp/obs-libre-macros) is one previously identified candidate for source-specific Interact access; compatibility and suitability remain unverified.
-- First collect the user's ideas in this document. Next, organise and research the options, then make decisions together. No implementation or specific module is approved by this document.
+- First collect the user's ideas in this document. Next, organise and research the options, then make decisions together. The OBS plugin is the current preferred direction, with technical feasibility and licensing still to be verified; no implementation or specific module is approved by this document.
