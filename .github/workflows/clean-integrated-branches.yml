@@ -74,6 +74,15 @@ jobs:
                 if grep -Fqx -- "$deleted" "$main_file"; then echo "Obsolete mapping still in main"; exit 1; fi
               done < "$branch_file.removed"
               rm -f "$branch_file" "$branch_file.removed" "$main_file"
+            elif [[ "$branch" == "drawing-library-physical-layout" ]]; then
+              # Branch-only migration validation, superseded by main's canonical checks.
+              [[ "$actual" == "70b525f750826c2f7e9010e427330ed935377074" && "$ahead" == 1 ]] || { echo "Unexpected migration branch history"; exit 1; }
+              git fetch --no-tags --depth=2 origin "$actual"
+              [[ "$(git diff-tree --no-commit-id --name-only -r "$actual")" == ".github/workflows/drawing-library-migration.yml" ]] || { echo "Unexpected migration branch files"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$main"
+              for required in ".github/workflows/verify-artwork-mirror.yml" ".github/workflows/verify-library-layout.yml" "docs/Check Artwork Mirror v1.py" "docs/Check Library v1.py" "docs/Prepare Library v1.py"; do
+                git cat-file -e "$main:$required" || { echo "Missing replacement verification: $required"; exit 1; }
+              done
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -99,4 +108,5 @@ jobs:
           drawing-library-phase7-safe-cleanup cf162c57a515e60a8e9991962dff855f137437a1
           fix/portable-export-benchmarks-v1.52 35238dc1744f3ccaa6fae18b985f5281e0a627ab
           cleanup/feedback-obsolete-filenames 4654d897b7440316832e24d60bcb47285334af1d
+          drawing-library-physical-layout 70b525f750826c2f7e9010e427330ed935377074
           BRANCHES
