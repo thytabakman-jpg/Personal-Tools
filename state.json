@@ -26,7 +26,7 @@
         ".github/workflows/Public Batch v1.yml": "7e0c58f1645875669d468473a1a6987e7995d82b",
         ".github/workflows/audit-library-dependencies.yml": "6290b7419e931ec865acef208d4af60916fed2a6",
         ".github/workflows/browser-library.yml": "a165d0da8e92a4c9e990ef2aa2a6d7487da392f8",
-        ".github/workflows/clean-integrated-branches.yml": "4ec3c8662a360f17d112e93ce8b39f5db6366644",
+        ".github/workflows/clean-integrated-branches.yml": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
         ".github/workflows/drawing-library-integrity.yml": "6835ef4d315a1948c970155279db4d397bd77e53",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
@@ -533,6 +533,14 @@
         "key": "ICC/icc.py",
         "kind": "source_files",
         "source_commit": "cc844e84319cb0485b4185ca415bd4c96b31c0b8"
+      },
+      "40e0fbca31f27a93f4de2bee57ab36c74ccd9e8c": {
+        "after": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
+        "before": "4ec3c8662a360f17d112e93ce8b39f5db6366644",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/clean-integrated-branches.yml",
+        "kind": "source_files",
+        "source_commit": "e6dd6669161759a89ede307a57b6a4cfb864b4d0"
       },
       "4416d0f54436591277dca6b580960606c349f9e5": {
         "after": "995023846b080eb7edd4de23c246663a383e23e3",
@@ -1769,7 +1777,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "3812b97d0d01caa91fba758e8c0f45917f233e80",
+    "source_commit": "e6dd6669161759a89ede307a57b6a4cfb864b4d0",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -1796,9 +1804,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "c0ef71e0aceb7e3d2b8984d369635e7f19c8b857205e842c07de08750eb12c69",
-      "run_id": "52451215913",
-      "source_commit": "3812b97d0d01caa91fba758e8c0f45917f233e80",
+      "fingerprint": "9ee389c496fa61b1026206d060bfba00f84a6598b7cde602aaa2c4234fa5f7ce",
+      "run_id": "52464778137",
+      "source_commit": "e6dd6669161759a89ede307a57b6a4cfb864b4d0",
       "status": "PASS"
     }
   },
