@@ -13,16 +13,16 @@ The public Personal-Tools GitHub Actions workflow uses standard hosted Linux
 runners only, with PR validation, source-change admission and an hourly scheduled
 reconciliation on main. The private or forked repository guards disable these
 jobs. No private source, user data, credentials or arbitrary commands are inputs.
-The separate execution-state branch stores durable per-job source fingerprint,
+The internal mutable Git tag `persistent-native-state` stores durable per-job source fingerprint,
 commit, attempt, run identity and detailed receipt. Successful unchanged jobs
 are skipped. Failed jobs retry once on the same input, then remain explicitly
-blocked until inputs change. A non-fast-forward state push fails rather than
-overwriting another writer. Workflow concurrency is local to this state branch,
+blocked until inputs change. An exact-ref lease rejects a changed state rather than
+overwriting another writer. Workflow concurrency is local to this state reference,
 not a cross-project or computer-wide gate. Source main is never modified by
 the scheduler. GitHub Actions schedules can be delayed or missed; a later tick
 reconciles changed and retryable work, not missed-time assumptions.
 
-Local use on an authorized checkout:
+The former `execution-state` branch was migrated into the tag with its commit history intact. The workflow fails closed if both state references are missing. Recover state from the tag and retain the exact commit identity when auditing; the tag moves as new receipts are recorded. Do not treat it as a release tag.\n\nLocal use on an authorized checkout:
 ```sh
 python -m unittest Maintenance.test_portfolio_runner -v
 python Maintenance/portfolio_runner.py --state-dir /path/to/persistent/state
@@ -37,7 +37,7 @@ tested, authorized workload adapters. Keep goal authority in existing records.
 
 ## Explicit public project intake (pilot)
 
-The same runner accepts a bounded JSON intake at `Maintenance/portfolio_jobs.json` on the source branch, with an exact public repository, full commit, operation and route per job. Only reviewed adapters for two public repositories are admitted. The adapters retrieve pinned public source without credentials, never run remote repository code, and return narrow static test-readiness evidence with target identity and source hashes. The existing schedule and state branch retain one receipt per job and skip unchanged successes; retries remain bounded. A retired intake entry does not erase prior receipts. Interruption before durable state push can repeat a read-only operation; this is at-least-once, not exactly-once execution. No private project details enter the public intake. The two initial jobs are useful regression preflights, not execution of their full test suites. Private Windows dispatch, capacity and unattended recovery need independent qualification. Trello remains goal authority and the private Desktop register remains the planning handoff. No new scheduler or paid route is introduced.
+The same runner accepts a bounded JSON intake at `Maintenance/portfolio_jobs.json` on the source branch, with an exact public repository, full commit, operation and route per job. Only reviewed adapters for two public repositories are admitted. The adapters retrieve pinned public source without credentials, never run remote repository code, and return narrow static test-readiness evidence with target identity and source hashes. The existing schedule and state reference retain one receipt per job and skip unchanged successes; retries remain bounded. A retired intake entry does not erase prior receipts. Interruption before durable state push can repeat a read-only operation; this is at-least-once, not exactly-once execution. No private project details enter the public intake. The two initial jobs are useful regression preflights, not execution of their full test suites. Private Windows dispatch, capacity and unattended recovery need independent qualification. Trello remains goal authority and the private Desktop register remains the planning handoff. No new scheduler or paid route is introduced.
 
 ## Receipt-to-Plan feedback
 
