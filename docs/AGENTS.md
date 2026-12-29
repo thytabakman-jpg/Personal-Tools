@@ -49,7 +49,7 @@ Use the [eight-task Job 6 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job
 
 ## Job 5 interactive Triangle route
 
-Use the [nine-task Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist), [Job 5 Evidence](Job%205%20Evidence%20v1.md) and [Job 5 Extended Context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md). Preserve source-linked identity, semantic Triangle colours, actual Canvas/3D interaction, experimental isolation and existing Library tabs. Interactive previews must use a verified shared renderer/adapter; static captures must be labelled. Job 4 owns production choreography; shared release owns publication. Keep verified boxes and revision-bound evidence.
+Use the [eleven-task Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist), [Job 5 Evidence](Job%205%20Evidence%20v1.md) and [Job 5 Extended Context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md). Preserve source-linked identity, semantic Triangle colours, actual Canvas/3D interaction, experimental isolation and existing Library tabs. Interactive previews must use a verified shared renderer/adapter; static captures must be labelled. Job 4 owns production choreography; shared release owns publication. Keep verified boxes and revision-bound evidence.
 
 ## Job 2 composition route
 
