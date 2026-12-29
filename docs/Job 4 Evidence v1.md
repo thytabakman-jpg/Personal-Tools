@@ -62,7 +62,7 @@ The transferred IDs remain their original identifiers; e.g. **Transferred 4A** i
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Derive the complete edge list from the actual [graph](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js). Include direct selection, depth, rotation, wraparound, invalid actions, rapid input, reverse and interruptions where applicable. Record the enumerated total, passed, failed and untested counts. Do not extrapolate from 108 historical samples.
+Derive the complete edge list from the actual [graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js). Include direct selection, depth, rotation, wraparound, invalid actions, rapid input, reverse and interruptions where applicable. Record the enumerated total, passed, failed and untested counts. Do not extrapolate from 108 historical samples.
 
 ## Element-level correspondence
 
