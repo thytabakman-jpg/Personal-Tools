@@ -2,7 +2,7 @@
 
 Non-breaking navigation only. Canonical SVG paths remain unchanged.
 
-21 SVGs at a2faf06413839682a72827c7b17272e27debb432.
+16 linked SVGs in this index (historical snapshot; current mirror contains 17 Combined People SVGs).
 
 - [combined-people-q1-question.svg](../../Artwork/Combined%20People/combined-people-q1-question.svg)
 - [combined-people-q1-v4.svg](../../Artwork/Combined%20People/combined-people-q1-v4.svg)
