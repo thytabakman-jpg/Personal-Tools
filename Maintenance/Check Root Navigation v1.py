@@ -44,7 +44,7 @@ for relative in SHELVES:
         errors.append(f"Root README missing shelf: {relative}")
 # Ensure every tracked top-level directory has a root navigation entry.
 root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for directory in sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".git")):
+for directory in sorted(p for p in ROOT.iterdir() if p.is_dir() and p.name != ".git"):
     if directory.name == "__pycache__":
         continue
     if f"[`{directory.name}/`]" not in root_readme:
