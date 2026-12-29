@@ -1,6 +1,6 @@
 # Artwork navigation
 
-Non-breaking categorized indexes of 6290 SVGs. These links retain original canonical addresses. This is not a physical file migration.
+Non-breaking categorized indexes of canonical SVGs. These links retain original canonical addresses. This is not a physical file migration. Category counts below are historical index snapshots and require reconciliation with the current Git tree before use as inventory totals.
 
 - [People](People/README.md): 262
 - [All Answers](All%20Answers/README.md): 6
