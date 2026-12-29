@@ -13,6 +13,18 @@
 
 **Dependency audit:** [Drawing Library Dependency Audit v1.0](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) documents runtime consumers, legacy URL contracts, script path assumptions, browser storage and the Phase 2 handoff. Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` for the complete current evidence.
 
+## Folder authority quick map
+
+| Location | Responsibility | Edit authority |
+|---|---|---|
+| `Drawings/`, `Feedback/` | Stable public SVG source paths | Canonical SVGs; edit here |
+| `Artwork/`, `Artwork Index/` | Categorized SVG copies and browse indexes | Generated/navigation output; do not independently edit SVG copies |
+| `Composition Templates/`, `Feedback Templates/` | Original template locations | Canonical template sources |
+| `Templates/Composition/`, `Templates/Feedback/` | Organized template copies | Generated mirrors; do not independently edit |
+| `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/` | Organized runtime and supporting copies | Generated mirrors; original files directly under `docs/` remain canonical |
+
+This is a path-ownership map, not a migration instruction. The two template pairs are intentional canonical-to-mirror relationships, not duplicate authorities. See [Organized Folders](Organized%20Folders%20v1.md) for exact file mappings. Preserve published paths and browser identities.
+
 ## Organized runtime and supporting files
 
 The active Drawing Library page now loads scripts and styles from `App/` and `Catalogues/`. The original root-level files remain canonical editing sources for existing tools and external consumers. Additional organizational mirrors are in `Mappings/`, `Scripts/`, `Templates/`, and `Workshops/`. **The original root-level scripts remain the executable versions:** their relative paths assume the `docs/` directory and the mirrors in `Scripts/` are not standalone command-line entry points. Do not independently edit both locations. When editing a canonical file, run `python3 "docs/Prepare Library v1.py" --write` and `--check` to regenerate organized counterparts and validate. `Sync Library v1.py` remains the underlying targeted synchronisation command; the `Verify canonical library sources` workflow is an additional independent check on authorized free compute, not a prerequisite to local verification. This is a compatibility-first intermediate architecture, not an automatic two-way synchronization system.
