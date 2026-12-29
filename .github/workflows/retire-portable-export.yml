@@ -38,7 +38,7 @@ jobs:
           test "$(jq -r '.files[0].filename' <<<"$comparison")" = .github/workflows/portable-source-export.yml
           mainworkflow=$(get "$api/contents/.github/workflows/portable-source-export.yml?ref=main" | jq -r .content | base64 -d)
           grep -q "branches: \[main\]" <<<"$mainworkflow"
-          grep -q 'ref: ${{ github.sha }}' <<<"$mainworkflow"
+          grep -q 'ref: .*github.sha' <<<"$mainworkflow"
           grep -q 'actions/upload-artifact@v4' <<<"$mainworkflow"
           test "$(get "$api/branches/$branch" | jq -r .commit.sha)" = "$expected"
           curl -fsSL -X DELETE "${headers[@]}" "$api/git/refs/heads/$branch"
