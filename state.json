@@ -26,7 +26,7 @@
         ".github/workflows/Public Batch v1.yml": "7e0c58f1645875669d468473a1a6987e7995d82b",
         ".github/workflows/audit-library-dependencies.yml": "6290b7419e931ec865acef208d4af60916fed2a6",
         ".github/workflows/browser-library.yml": "a165d0da8e92a4c9e990ef2aa2a6d7487da392f8",
-        ".github/workflows/clean-integrated-branches.yml": "df4019229632d5a5911769651f315916fd8773e0",
+        ".github/workflows/clean-integrated-branches.yml": "4ec3c8662a360f17d112e93ce8b39f5db6366644",
         ".github/workflows/drawing-library-integrity.yml": "6835ef4d315a1948c970155279db4d397bd77e53",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "c18a095f624ea2b828c0272254ba920cb822c30b",
@@ -1382,6 +1382,14 @@
         "kind": "source_files",
         "source_commit": "1346e2212c621ba7e77c5f71e41b0a2d8b42c2af"
       },
+      "bf772c514ea1c310b1ad10fec85ca93c1be79317": {
+        "after": "4ec3c8662a360f17d112e93ce8b39f5db6366644",
+        "before": "df4019229632d5a5911769651f315916fd8773e0",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/clean-integrated-branches.yml",
+        "kind": "source_files",
+        "source_commit": "3812b97d0d01caa91fba758e8c0f45917f233e80"
+      },
       "c0767d5a9bcc486f6abca715e9de3b99e7f63985": {
         "after": "dd80eb8673c11940b7e4eba03b22f4243d5f104f",
         "before": "8e6f0430860c18457ce8cdb20544729ead9a0610",
@@ -1761,7 +1769,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "6f17fb8fcb9e4bbd82070a5e8e44ed8df8c0575b",
+    "source_commit": "3812b97d0d01caa91fba758e8c0f45917f233e80",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -1788,9 +1796,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "4c4ea78d03fdbedffc782eaf11351e9af2fc213ec90d31cedc4225f48ffaf82b",
-      "run_id": "52441050364",
-      "source_commit": "6f17fb8fcb9e4bbd82070a5e8e44ed8df8c0575b",
+      "fingerprint": "c0ef71e0aceb7e3d2b8984d369635e7f19c8b857205e842c07de08750eb12c69",
+      "run_id": "52451215913",
+      "source_commit": "3812b97d0d01caa91fba758e8c0f45917f233e80",
       "status": "PASS"
     }
   },
