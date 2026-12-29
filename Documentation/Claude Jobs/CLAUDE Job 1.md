@@ -17,7 +17,7 @@
 
 **Workflow:** Open the next unchecked item below → follow **Do** → create the named **Deliver** output in its linked destination → confirm **Complete when** → record evidence in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md) → change `[ ]` to `[x]` → commit the evidence and checkbox update with the verified output. A report alone does not replace actual SVG/catalogue/mapping changes. If blocked, leave unchecked, record the blocker and continue independent work.
 
-**Primary links:** [Make Cards procedure](../../.claude/skills/make-cards/SKILL.md) · [Evidence/output register](../../docs/Job%201%20Evidence%20v1.md) · [Card Standards](../../docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
+**Primary links:** [Make Cards procedure](../../.claude/skills/make-cards/SKILL.md) · [Evidence/output register](../../docs/Job%201%20Evidence%20v1.md) · [Card Standards](../../docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
 ## Completion and handoff
 
@@ -46,7 +46,7 @@ As part of the existing individual-card coverage, registration and rendering tas
 #### 1A. Theory & Concepts: 7 jobs
 
 - [ ] **1A.1 Corpus coverage:**
-  - **Do:** Review all **1,100 [Purple Book questions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/purple-book/data/book.json)**, including stems, choices and explanations; identify every distinct theory, concept, comparison and relevant application using the [educational specification](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md).
+  - **Do:** Review all **1,100 [Purple Book questions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/book.json)**, including stems, choices and explanations; identify every distinct theory, concept, comparison and relevant application using the [educational specification](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md).
   - **Deliver:** Complete the `1A.1 Question-to-concept coverage` table in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md), with one row per question ID and links to extracted concepts.
   - **Complete when:** 1,100/1,100 question IDs checked, coverage evidence linked.
 - [ ] **1A.2 Match existing assets:**
@@ -130,7 +130,7 @@ As part of the existing individual-card coverage, registration and rendering tas
 ### Phase 3. Integration and verification gate
 
 - [ ] **1E GitHub and Study Guide alignment (verification, not card family):**
-  - **Do:** After 1D, reconcile the final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) cards, catalogues and [question mappings](../../docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/study-guide-source-recovery/Projects/Study%20Guide). Fix discrepancies within Job 1's ownership; hand native destination changes to [Job 3](CLAUDE%20Job%203.md). Deliver verified IDs, source/target revisions, resolved discrepancies and exact remaining integration tasks.
+  - **Do:** After 1D, reconcile the final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) cards, catalogues and [question mappings](../../docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide). Fix discrepancies within Job 1's ownership; hand native destination changes to [Job 3](CLAUDE%20Job%203.md). Deliver verified IDs, source/target revisions, resolved discrepancies and exact remaining integration tasks.
   - **Deliver:** Complete `1E GitHub and Study Guide reconciliation` in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md) with exact source/target SHAs, verified mappings, repaired file paths and [Job 3](CLAUDE%20Job%203.md) handoff references.
   - **Complete when:** **Check only after source and destination references have been reconciled and the remaining Job 3 handoff is recorded.**
 
