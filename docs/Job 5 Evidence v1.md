@@ -1,11 +1,11 @@
 # Job 5 Evidence v1
 
-The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the nine task checkboxes. This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
+The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the eleven task checkboxes (5A–5I, 5K and 5L). This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
 
 ## Completion register
 
 **Job 5 status:** REVIEW REQUIRED (existing implementation not yet reconciled)  
-**Verified task completion:** 0/9 in this register  
+**Verified task completion:** 0/11 in this register  
 **Last verification:** Not performed  
 **Canonical Personal-Tools SHA:** Not recorded  
 **Authoritative ICC-System source SHA:** Not recorded  
@@ -75,7 +75,7 @@ Record tests for 0.1×, 0.25×, 0.5×, 1×, 2×, pause/resume, restart, start/en
 
 **Objects inventoried:** __; **interactive:** __; **static:** __; **limited/blocked:** __.  
 **Transition inspector coverage:** __ / __ inventoried applicable transitions.  
-**Verified tasks:** __ / 9; remaining IDs and blockers: __.  
+**Verified tasks:** __ / 11; remaining IDs and blockers: __.  
 **Canonical Library and adapter revisions:** __.  
 **Authoritative Triangle source revision:** __.  
 **Browser tests, source parity, performance and rollback:** __.  
