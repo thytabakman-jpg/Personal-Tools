@@ -42,7 +42,23 @@ jobs:
               [[ "$(gh api -X GET "repos/$repo/actions/runs" -f branch="$branch" -f status="$status" -F per_page=1 --jq .total_count)" == 0 ]] || { echo "Active workflow: $branch"; exit 1; }
             done
             ahead=$(gh api "repos/$repo/compare/$main...$actual" --jq .ahead_by)
-            [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
+            if [[ "$branch" == "fix/portable-export-benchmarks-v1.52" ]]; then
+              # Exact reviewed commit: its only change added benchmark/protocol coverage.
+              # Do not waive the ancestry gate for any other divergent branch.
+              [[ "$actual" == "35238dc1744f3ccaa6fae18b985f5281e0a627ab" && "$ahead" == 1 ]] || { echo "Unexpected portable export branch history"; exit 1; }
+              git fetch --no-tags --depth=2 origin "$actual"
+              [[ "$(git diff-tree --no-commit-id --name-only -r "$actual")" == ".github/workflows/portable-source-export.yml" ]] || { echo "Unexpected changed files"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$main"
+              file=$(mktemp)
+              git show "$main:.github/workflows/portable-source-export.yml" > "$file"
+              grep -Fq -- "'Benchmarks/**'" "$file"
+              grep -Fq -- "'Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
+              grep -Fq -- "'Benchmarks','Core','Tools','ICC','Tests'" "$file"
+              grep -Fq -- "'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
+              rm -f "$file"
+            else
+              [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
+            fi
             [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" == "$main" ]] || { echo "Main changed; retry after review"; exit 1; }
             git push --atomic --force-with-lease="$ref:$actual" origin ":$ref"
             [[ -z "$(git ls-remote --heads origin "$ref")" ]]
@@ -63,4 +79,5 @@ jobs:
           claude/modest-brown-12rrmi 40a0e74312e431e084d7919fe4612e1b82ecc71a
           claude/stoic-knuth-1yr9pn 3421244bc654895987e87f064f9046210a62518f
           drawing-library-phase7-safe-cleanup cf162c57a515e60a8e9991962dff855f137437a1
+          fix/portable-export-benchmarks-v1.52 35238dc1744f3ccaa6fae18b985f5281e0a627ab
           BRANCHES
