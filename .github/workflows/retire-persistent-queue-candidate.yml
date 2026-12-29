@@ -1,0 +1,56 @@
+name: Retire superseded persistent queue candidate
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-persistent-queue-candidate.yml']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  retire:
+    if: github.repository == 'thytabakman-jpg/Personal-Tools'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify implementation supersession and retire
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/thytabakman-jpg/Personal-Tools
+          branch=feature/persistent-execution-queue
+          expected=9f4483b9e176ad770125c8d47befa658080f8428
+          headers=(-H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json')
+          get() { curl -fsSL "${headers[@]}" "$1"; }
+          test "$(get "$api/branches/$branch" | jq -r .commit.sha)" = "$expected"
+          test "$(get "$api/branches/$branch" | jq -r .protected)" = false
+          test "$(get "$api/pulls?state=open&head=thytabakman-jpg%3A$branch" | jq length)" = 0
+          test "$(get "$api/pulls?state=open&base=$branch" | jq length)" = 0
+          for state in queued in_progress waiting requested pending; do
+            test "$(get "$api/actions/runs?branch=$branch&status=$state&per_page=1" | jq -r .total_count)" = 0
+          done
+          for path in Maintenance/portfolio_runner.py Maintenance/test_portfolio_runner.py; do
+            get "$api/contents/$path?ref=main" | jq -r .content | base64 -d > "/tmp/main-$(basename "$path")"
+            get "$api/contents/$path?ref=$branch" | jq -r .content | base64 -d > "/tmp/branch-$(basename "$path")"
+          done
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          for p in ('portfolio_runner.py','test_portfolio_runner.py'):
+              a=ast.parse(Path('/tmp/main-'+p).read_text())
+              b=ast.parse(Path('/tmp/branch-'+p).read_text())
+              def functions(tree):
+                  return {node.name for node in ast.walk(tree) if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))}
+              assert functions(b)<=functions(a),f'{p}: missing functions'
+          PY
+          for path in '.github/workflows/persistent-native-execution.yml' 'Maintenance/Persistent%20Native%20Execution.md'; do
+            main=$(get "$api/contents/$path?ref=main" | jq -r .content | base64 -d)
+            branchtext=$(get "$api/contents/$path?ref=$branch" | jq -r .content | base64 -d)
+            test -n "$main"
+            test -n "$branchtext"
+          done
+          test "$(get "$api/branches/$branch" | jq -r .commit.sha)" = "$expected"
+          curl -fsSL -X DELETE "${headers[@]}" "$api/git/refs/heads/$branch"
+          test "$(curl -sSL -o /dev/null -w '%{http_code}' "${headers[@]}" "$api/branches/$branch")" = 404
