@@ -119,6 +119,26 @@ jobs:
               grep -Fq "This is a GitHub Pages website, not a ChatGPT Sites deployment" "$library"
               grep -Fq 'Mandatory completion gate' "$library"
               rm -f "$policy" "$release" "$library"
+            elif [[ "$branch" == "claude/quirky-einstein-w8ueu7" ]]; then
+              # 52 original knowledge SVGs are present; 49 are byte-identical to main.
+              # The other three have newer main versions and are intentionally retained.
+              [[ "$actual" == "1de444ac01eb8f50cca13ecf0d7b43608c3f97f2" && "$ahead" == 1 ]] || { echo "Unexpected knowledge branch history"; exit 1; }
+              git fetch --no-tags --depth=2 origin "$actual"
+              git fetch --no-tags --depth=1 origin "$main"
+              mapfile -t svg_files < <(git diff-tree --no-commit-id --name-only -r "$actual")
+              [[ "${#svg_files[@]}" == 52 ]] || { echo "Unexpected knowledge SVG count"; exit 1; }
+              differing=()
+              for file in "${svg_files[@]}"; do
+                [[ "$file" == docs/Drawings/knowledge-*.svg ]] || { echo "Unexpected knowledge file: $file"; exit 1; }
+                git cat-file -e "$main:$file" || { echo "Missing knowledge SVG: $file"; exit 1; }
+                old_blob=$(git rev-parse "$actual:$file")
+                new_blob=$(git rev-parse "$main:$file")
+                [[ "$old_blob" == "$new_blob" ]] || differing+=("$file")
+              done
+              [[ "${#differing[@]}" == 3 ]] || { echo "Unexpected knowledge differences"; exit 1; }
+              [[ "${differing[0]}" == "docs/Drawings/knowledge-certification-and-licensure.svg" ]] || exit 1
+              [[ "${differing[1]}" == "docs/Drawings/knowledge-diagnosis-prognosis-recommendations.svg" ]] || exit 1
+              [[ "${differing[2]}" == "docs/Drawings/knowledge-dsm-and-icd.svg" ]] || exit 1
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -148,4 +168,5 @@ jobs:
           repair/q2-front-runner-catalogue-id c8dae1fbc0a68c37b35f1b3060d1694e15826805
           docs/drawing-library-asset-regression fe8ee82af8e5144900377d04ef49da5d394f9e91
           runner-policy-self-hosted cef627dfe4a63cd70b639e6f115132d463625008
+          claude/quirky-einstein-w8ueu7 1de444ac01eb8f50cca13ecf0d7b43608c3f97f2
           BRANCHES
