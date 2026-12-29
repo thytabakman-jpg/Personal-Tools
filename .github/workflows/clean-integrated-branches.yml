@@ -83,6 +83,20 @@ jobs:
               for required in ".github/workflows/verify-artwork-mirror.yml" ".github/workflows/verify-library-layout.yml" "docs/Check Artwork Mirror v1.py" "docs/Check Library v1.py" "docs/Prepare Library v1.py"; do
                 git cat-file -e "$main:$required" || { echo "Missing replacement verification: $required"; exit 1; }
               done
+            elif [[ "$branch" == "repair/q2-front-runner-catalogue-id" ]]; then
+              # Retire obsolete catalogue-ID collision repair; current catalogue uses V3.
+              [[ "$actual" == "c8dae1fbc0a68c37b35f1b3060d1694e15826805" && "$ahead" == 1 ]] || { echo "Unexpected Q2 ID branch history"; exit 1; }
+              git fetch --no-tags --depth=2 origin "$actual"
+              [[ "$(git diff-tree --no-commit-id --name-only -r "$actual")" == "docs/Library Catalogue v1.js" ]] || { echo "Unexpected Q2 ID files"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$main"
+              catalogue=$(mktemp)
+              git show "$main:docs/Library Catalogue v1.js" > "$catalogue"
+              grep -Fq -- '"file":"combined-people-q2-v3.svg"' "$catalogue" || { echo "Missing current Q2 card"; exit 1; }
+              grep -Fq -- '"title":"Question 2: Cultural Lenses · Combined Front Runner"' "$catalogue" || { echo "Missing current Front Runner title"; exit 1; }
+              if grep -Fq -- '"file":"combined-people-q2-front-runner.svg"' "$catalogue"; then echo "Q2 legacy entry still active"; exit 1; fi
+              git cat-file -e "$main:docs/Drawings/combined-people-q2-v3.svg"
+              git cat-file -e "$main:docs/Drawings/combined-people-q2-front-runner.svg"
+              rm -f "$catalogue"
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -109,4 +123,5 @@ jobs:
           fix/portable-export-benchmarks-v1.52 35238dc1744f3ccaa6fae18b985f5281e0a627ab
           cleanup/feedback-obsolete-filenames 4654d897b7440316832e24d60bcb47285334af1d
           drawing-library-physical-layout 70b525f750826c2f7e9010e427330ed935377074
+          repair/q2-front-runner-catalogue-id c8dae1fbc0a68c37b35f1b3060d1694e15826805
           BRANCHES
