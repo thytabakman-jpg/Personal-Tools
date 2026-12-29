@@ -2,6 +2,8 @@ name: Persistent native execution
 on:
   pull_request:
     paths:
+      - 'Maintenance/native_state_store.sh'
+      - 'Maintenance/test_native_state_store.py'
       - 'Maintenance/portfolio_runner.py'
       - 'Maintenance/portfolio_feedback.py'
       - 'Maintenance/capability_inventory.py'
@@ -20,6 +22,8 @@ on:
       - 'ICC/**'
       - 'Tests/**'
       - 'Documentation/**'
+      - 'Maintenance/native_state_store.sh'
+      - 'Maintenance/test_native_state_store.py'
       - 'Maintenance/portfolio_runner.py'
       - 'Maintenance/portfolio_feedback.py'
       - 'Maintenance/capability_inventory.py'
@@ -45,7 +49,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory -v
+      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory Maintenance.test_native_state_store -v
       - name: Execute actual native tools and verify restart deduplication
         shell: bash
         run: |
@@ -78,21 +82,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory -v
+      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory Maintenance.test_native_state_store -v
       - name: Recover persistent queue state
+        id: state
         shell: bash
         run: |
           set -euo pipefail
-          state="$RUNNER_TEMP/portfolio-state"
-          existing="$(git ls-remote --heads origin refs/heads/execution-state)"
-          if [[ -n "$existing" ]]; then
-            git fetch --no-tags origin refs/heads/execution-state
-            git worktree add --detach "$state" FETCH_HEAD
-            test -f "$state/state.json"
-          else
-            git worktree add --detach "$state" HEAD
-            git -C "$state" switch --orphan execution-state
-          fi
+          expected=$(bash Maintenance/native_state_store.sh recover "$RUNNER_TEMP/portfolio-state")
+          echo "expected=$expected" >> "$GITHUB_OUTPUT"
       - name: Execute changed and retryable jobs
         id: execute
         shell: bash
@@ -106,16 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          state="$RUNNER_TEMP/portfolio-state"
-          test -f "$state/state.json"
-          git -C "$state" add -- state.json
-          for f in "$state"/source-architecture.json "$state"/native-integration.json "$state"/project-*.json; do
-            if [[ -f "$f" ]]; then git -C "$state" add -- "$(basename "$f")"; fi
-          done
-          if ! git -C "$state" diff --cached --quiet; then
-            git -C "$state" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Persist bounded native execution receipts"
-            git -C "$state" push origin HEAD:refs/heads/execution-state
-          fi
+          bash Maintenance/native_state_store.sh persist "$RUNNER_TEMP/portfolio-state" '${{ steps.state.outputs.expected }}'
       - name: Surface failed or exhausted work
         shell: bash
         run: test "${{ steps.execute.outputs.exit_code }}" = 0
