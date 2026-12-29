@@ -70,6 +70,8 @@ This checklist governs the normal iteration loop. The detailed diagnosis and ass
 
 **Execution order:** The [one-pass contract](#one-pass-edit--live-verification-contract) is the sole ordered checklist. The details below are troubleshooting references, not another sequence to execute independently.
 
+**Cross-site boundary:** Personal-Tools `main:/docs` is the authoritative Drawing Library source, not the Study Guide's bundled source. The Study Guide lives in `ICC-System` `main:/Projects/Study Guide/` and publishes through a separate ChatGPT Sites process. Editing a Drawing Library SVG or catalogue does **not** automatically update a separately embedded or answer-linked Study Guide component. Trace the Study Guide's actual content mapping, admission, component-release and publication path before claiming cross-site parity. A Drawing Library Pages deployment is not evidence that the Study Guide site changed.
+
 **This is a GitHub Pages website, not a ChatGPT Sites deployment.** The authoritative source is [Personal-Tools `main`](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs), directory `/docs`; the destination is [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The Study Guide's ChatGPT Sites release procedure does not apply here.
 
 1. Follow the one-pass contract above, including canonical edits, preparation, self-hosted checks and source-link preservation.
