@@ -42,6 +42,13 @@ for relative in ("README.md", "CLAUDE.md", *SHELVES, *MOVED, "docs/AGENTS.md", "
 for relative in SHELVES:
     if relative.replace(" ", "%20") not in (ROOT / "README.md").read_text(encoding="utf-8"):
         errors.append(f"Root README missing shelf: {relative}")
+# Ensure every tracked top-level directory has a root navigation entry.
+root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+for directory in sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".git")):
+    if directory.name == "__pycache__":
+        continue
+    if f"[`{directory.name}/`]" not in root_readme:
+        errors.append(f"Root README missing directory map entry: {directory.name}/")
 for error in errors:
     print("FAIL:", error, file=sys.stderr)
 print(f"Root navigation: {len(SHELVES)} shelves, {len(CANONICAL)} canonical paths, {len(errors)} errors")
