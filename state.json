@@ -65,6 +65,9 @@
         "Documentation/Tool Specifications/Verify Specification.md": "6df9745f5cc115e132c83e32f6212c5938bd184c",
         "ICC/ICC Specification.md": "3c6cd8b0b5c13caac83e9338a6c16fc773e6cc94",
         "ICC/icc.py": "1bd41148beb4e5ac6bb02ba5b7d247bd2ca9229d",
+        "Tools/Resource Monitor Native Core v1.py": "d06885d80fa81a5a77b3a99b4ee1528fccfb9298",
+        "Tools/Resource Monitor Policy v1.py": "be66964e4c6627df29d5dd510c50bdcd7ba924fd",
+        "Tools/Resource Monitor Review v1.py": "7468ac57a9dd74853cd88094b922a6ca306d4400",
         "Tools/architect.py": "9676c1412e7dd17ae142766f6c5d7a915a37a79c",
         "Tools/consolidate.py": "778bc54b8119989827a8d7d4d753c5f7fa175e1f",
         "Tools/currentness.py": "84699ea10b3cdef90a19eebfe1189f3df7985b4f",
@@ -94,6 +97,14 @@
       }
     },
     "pending": {
+      "01ce733ca60c84256b4ae650195dc898d7d699fd": {
+        "after": "7468ac57a9dd74853cd88094b922a6ca306d4400",
+        "before": null,
+        "disposition": "ADDED",
+        "key": "Tools/Resource Monitor Review v1.py",
+        "kind": "source_files",
+        "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1"
+      },
       "0369eca6c490c5dd56e88f564ae28fd7289ed82f": {
         "after": "b44a9aa2425fb1d530a04a711479023c48961dc0",
         "before": "cdf207c9a9ae1568f956df7fc50977f1caac27e7",
@@ -237,6 +248,14 @@
         "key": ".github/workflows/publish-drawing-library.yml",
         "kind": "source_files",
         "source_commit": "91881b5d0f0c0b968585368978293488b542a175"
+      },
+      "19ea6465c0eef0333f4a4ca8ffbda42d60ab9bb7": {
+        "after": "d06885d80fa81a5a77b3a99b4ee1528fccfb9298",
+        "before": null,
+        "disposition": "ADDED",
+        "key": "Tools/Resource Monitor Native Core v1.py",
+        "kind": "source_files",
+        "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1"
       },
       "1a4e888bb6cfb95f7e1a04aab797f3f3be90cc2b": {
         "after": "2fb11e53fbc1c539426cc3cfdc578e5c4691f3fd",
@@ -1102,6 +1121,14 @@
         "kind": "source_files",
         "source_commit": "44bd1ac62801cabf0eb1417e778e7daea13846de"
       },
+      "94d62188b8a9acd75d14c9253da8e17f44f70c15": {
+        "after": "be66964e4c6627df29d5dd510c50bdcd7ba924fd",
+        "before": null,
+        "disposition": "ADDED",
+        "key": "Tools/Resource Monitor Policy v1.py",
+        "kind": "source_files",
+        "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1"
+      },
       "95d99ab9993b6b64069078296a7cea7817165980": {
         "after": "92de3c7dd42dee36dd03e723c1e2b8bdfbffa8af",
         "before": "de7d04ce742460039033b8a5d2a52e0c56e9c5d2",
@@ -1785,15 +1812,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "02c5fd2ae2e63b81cc2ac6c0a3b3884115df09bf",
+    "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "ceb9d3840d9ce2cc7042d1e2d11ea2eca6b8af6bd5b060472126c9afab942b2a",
-      "run_id": "52468427359",
-      "source_commit": "c296e0bf23ad3a892e88fc0f5f67fc5a57506d94",
+      "fingerprint": "e0ba834fae8b94e3ed5746ab6d93599890cf6cbf571a809f57237b6880c37924",
+      "run_id": "52555154497",
+      "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1812,9 +1839,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "f4d9a944183134e63c7984138635ec892e5ad69ccf69f1cde5e5906bbd8848aa",
-      "run_id": "52555114193",
-      "source_commit": "02c5fd2ae2e63b81cc2ac6c0a3b3884115df09bf",
+      "fingerprint": "647f3d952f300cbc88a036e3f06353fa01474e49adbc4a7991bcaff8219ad670",
+      "run_id": "52555154497",
+      "source_commit": "01269dc0725808630fecad6cf44c197beed8f0c1",
       "status": "PASS"
     }
   },
