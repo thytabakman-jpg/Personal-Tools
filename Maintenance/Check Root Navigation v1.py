@@ -29,7 +29,7 @@ for relative in MOVED:
     old = ROOT / Path(relative).name
     if old.exists():
         errors.append(f"Obsolete root duplicate: {old.name}")
-for relative in ("README.md", "CLAUDE.md", *SHELVES, *MOVED, "docs/AGENTS.md", "docs/README.md", "docs/Drawing Library Knowledge Web v1.md", "Documentation/Knowledge Web.md", *[f"docs/Job {i} Evidence v1.md" for i in range(1, 7)]):
+for relative in ("README.md", "CLAUDE.md", *SHELVES, *MOVED, "docs/AGENTS.md", "docs/README.md", "docs/Organized Folders v1.md", "docs/Drawing Library Structure v1.md", "docs/Drawing Library Knowledge Web v1.md", "Documentation/Knowledge Web.md", *[f"docs/Job {i} Evidence v1.md" for i in range(1, 7)]):
     path = ROOT / relative
     if not path.is_file():
         continue
