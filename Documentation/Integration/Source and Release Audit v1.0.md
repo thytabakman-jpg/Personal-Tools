@@ -16,6 +16,51 @@ Trace why edits to My Drawing Library can fail to appear in the expected Study G
 4. **Publication evidence is revision-specific**: Pages build runs were observed for Personal-Tools; latest documentation change triggered Pages run `52439868395`, which was still in progress at audit time. A queued or running deployment is not proof that the live site serves the changed revision.
 5. **Unverified Study Guide ingestion**: The inspected Study Guide build uses its own source layout. No automatic, authoritative Personal-Tools-to-Study-Guide feedback import was established by this audit. Treat direct source-to-consumer parity as OPEN until actual mappings and the release path are traced.
 
+## Branch consolidation inventory (39 non-main branches)
+
+All 39 remote non-main branch refs were compared with `main` using GitHub commit ancestry comparison.
+
+**Already contained, zero ahead (5):** `claude/fervent-galileo-982n2e`; `claude/lean-context`; `claude/modest-brown-12rrmi`; `claude/stoic-knuth-1yr9pn`; `drawing-library-phase7-safe-cleanup`. Their commit history is contained in `main` at the time of comparison. These are first-pass retirement candidates, pending checks for open PRs, external workflow consumers, release pointers and current branch identity.
+
+**Divergent, commits ahead of main (33):**
+- `audit/resource-monitor-review` (40)
+- `claude/pensive-cori-jwgu7c` (8)
+- `claude/pensive-goodall-l92off` (3)
+- `claude/quirky-einstein-w8ueu7` (1)
+- `cleanup/feedback-obsolete-filenames` (1)
+- `codex/reorganize-claude-jobs` (16)
+- `combined-people-q2-timeline-artwork` (7)
+- `docs/drawing-library-asset-regression` (6)
+- `drawing-library-physical-layout` (1)
+- `feature/local-yaml-inventory` (5)
+- `feature/persistent-execution-queue` (1)
+- `fix/drawing-library-asset-loading` (3)
+- `fix/goal-benchmark-open-conflict-status` (3)
+- `fix/portable-export-benchmarks-v1.52` (1)
+- `fix/q2-front-runner-catalogue-order` (2)
+- `fix/q2-replace-v3-with-front-runner` (2)
+- `goal/source-backed-domain-qualification-v1` (16)
+- `goal-ai-capability-guide-2026-12-10` (3)
+- `goal-semantic-evaluation-2026-12-10` (12)
+- `maintenance/portable-source-export` (2)
+- `pd-global-determination-candidate` (1)
+- `plan-mathematical-model-v1` (25)
+- `prose-load-bearing-recovery` (1)
+- `qualification/desktop-quiet-window` (4)
+- `release/controlled-pages-publishing` (1)
+- `repair/drawing-library-publishing-reliability` (1)
+- `repair/goal-inference-and-icc-no-reason` (24)
+- `repair/library-publish-idempotency` (4)
+- `repair/q2-front-runner-catalogue-id` (1)
+- `research/goal-reconceptualization-candidate-v1` (53)
+- `review/combined-people-three-compositions` (3)
+- `runner-policy-self-hosted` (5)
+- `svg-repair/etymology-component-ids` (4)
+
+**Unrelated Git history (1):** `execution-state`. GitHub compare returned `404 No common ancestor between main and execution-state`. Do not treat this as a routine merge or delete; inspect its independent tree, role, consumers and preservation route.
+
+Ahead counts describe Git commits, not unique surviving functionality. Divergent branches require per-file/content comparison, reconciliation and preservation decisions. No branch deletions or merges were performed in this inventory.
+
 ## Recommended investigation order
 1. **Map one representative Feedback card end-to-end**, from canonical SVG through catalogue, organized mirror, Pages deployment, Study Guide question mapping, component admission and live Study Guide release. Record precise filenames, hashes and consumers. Do not modify artwork as part of tracing.
 2. **Audit Personal-Tools branch divergence** by grouping zero-ahead branches, unique-change branches and active release/deployment work. Preserve all unique work. Do not import the old ICC-System cleanup mechanism blindly.
