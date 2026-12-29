@@ -56,6 +56,24 @@ jobs:
               grep -Fq -- "'Benchmarks','Core','Tools','ICC','Tests'" "$file"
               grep -Fq -- "'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
               rm -f "$file"
+            elif [[ "$branch" == "cleanup/feedback-obsolete-filenames" ]]; then
+              # Reviewed exact branch commit: only removes 24 obsolete filename aliases.
+              [[ "$actual" == "4654d897b7440316832e24d60bcb47285334af1d" && "$ahead" == 1 ]] || { echo "Unexpected feedback cleanup history"; exit 1; }
+              git fetch --no-tags --depth=2 origin "$actual"
+              [[ "$(git diff-tree --no-commit-id --name-only -r "$actual")" == "docs/Library App v1.js" ]] || { echo "Unexpected feedback cleanup files"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$main"
+              branch_file=$(mktemp)
+              main_file=$(mktemp)
+              git show "$actual:docs/Library App v1.js" > "$branch_file"
+              git show "$main:docs/Library App v1.js" > "$main_file"
+              # Every deleted mapping in this exact commit must also be absent from main.
+              git diff-tree -p --no-ext-diff "$actual^" "$actual" -- 'docs/Library App v1.js' |
+                grep '^-' | grep -v '^---' | sed 's/^-//' > "$branch_file.removed"
+              [[ "$(wc -l < "$branch_file.removed")" -eq 24 ]] || { echo "Unexpected feedback deletion count"; exit 1; }
+              while IFS= read -r deleted; do
+                if grep -Fqx -- "$deleted" "$main_file"; then echo "Obsolete mapping still in main"; exit 1; fi
+              done < "$branch_file.removed"
+              rm -f "$branch_file" "$branch_file.removed" "$main_file"
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -80,4 +98,5 @@ jobs:
           claude/stoic-knuth-1yr9pn 3421244bc654895987e87f064f9046210a62518f
           drawing-library-phase7-safe-cleanup cf162c57a515e60a8e9991962dff855f137437a1
           fix/portable-export-benchmarks-v1.52 35238dc1744f3ccaa6fae18b985f5281e0a627ab
+          cleanup/feedback-obsolete-filenames 4654d897b7440316832e24d60bcb47285334af1d
           BRANCHES
