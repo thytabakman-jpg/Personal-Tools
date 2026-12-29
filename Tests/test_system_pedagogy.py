@@ -13,7 +13,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def inventory():
     modules={}
-    for p in sorted((ROOT/'Tools').glob('*.py'))+[ROOT/'ICC'/'icc.py']:
+    # Files with non-module names are research artifacts, not native tool packages.
+    for p in sorted(p for p in (ROOT/'Tools').glob('*.py') if p.stem.isidentifier())+[ROOT/'ICC'/'icc.py']:
         name='.'.join(p.relative_to(ROOT).with_suffix('').parts)
         m=importlib.import_module(name)
         modules[name]=tuple(sorted(k for k,v in vars(m).items() if not k.startswith('_')
