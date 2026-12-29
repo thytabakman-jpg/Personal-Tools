@@ -58,4 +58,9 @@ jobs:
           drawing-library-structure-migration ba4dee9ab90146df09d6ad1fa1ca43cca4786a15
           drawing-library-support-layout-completion fd8db1f53a62307264a2992546d755d4d832541d
           drawing-library-automation-guardrails 362248b6ed5cfeb5eab7983ac0571c7f9571e91d
+          claude/fervent-galileo-982n2e e0f8a11b0e7833abdb8024218cbd41ccbb1486d0
+          claude/lean-context 66f92faa68f466ec9ee51543dc4a316d1e8298ab
+          claude/modest-brown-12rrmi 40a0e74312e431e084d7919fe4612e1b82ecc71a
+          claude/stoic-knuth-1yr9pn 3421244bc654895987e87f064f9046210a62518f
+          drawing-library-phase7-safe-cleanup cf162c57a515e60a8e9991962dff855f137437a1
           BRANCHES
