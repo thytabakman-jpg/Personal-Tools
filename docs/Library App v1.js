@@ -13,7 +13,7 @@ const combinedPositions=[];
 ITEMS.forEach((item,index)=>{if(/combined-people|people-by-question/i.test(item.file))combinedPositions.push(index)});
 const combinedByQuestion=combinedPositions.map(index=>ITEMS[index]).sort((a,b)=>{
   const number=item=>{const value=Array.isArray(item.questions)&&item.questions.length===1?Number(item.questions[0]):Number(item.file.match(/q(\d+)(?:[-_.]|$)/i)?.[1]);return Number.isFinite(value)&&value>0?value:Infinity};
-  return number(a)-number(b);
+  return number(a)-number(b) || (a.file==='combined-people-q2-front-runner.svg'?-1:b.file==='combined-people-q2-front-runner.svg'?1:0);
 });
 combinedPositions.forEach((index,i)=>{ITEMS[index]=combinedByQuestion[i]});
 // Load the current titled-card revision instead of a stale browser-cached SVG.
