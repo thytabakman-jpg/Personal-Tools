@@ -1,7 +1,7 @@
 """Host-side bounded execution queue; no AI service or ChatGPT required.
 
 Fixed native jobs and explicitly enrolled public static preflights share one
-state branch. No arbitrary commands, private inputs, or source mutation.
+state reference. No arbitrary commands, private inputs, or source mutation.
 """
 from __future__ import annotations
 
