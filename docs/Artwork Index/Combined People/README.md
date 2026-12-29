@@ -2,7 +2,7 @@
 
 Non-breaking navigation only. Canonical SVG paths remain unchanged.
 
-16 linked SVGs in this index (historical snapshot; current mirror contains 17 Combined People SVGs).
+17 linked SVGs in the current Combined People mirror.
 
 - [combined-people-q1-question.svg](../../Artwork/Combined%20People/combined-people-q1-question.svg)
 - [combined-people-q1-v4.svg](../../Artwork/Combined%20People/combined-people-q1-v4.svg)
@@ -16,6 +16,7 @@ Non-breaking navigation only. Canonical SVG paths remain unchanged.
 - [combined-people-q2-v4.svg](../../Artwork/Combined%20People/combined-people-q2-v4.svg)
 - [combined-people-q2-v5.svg](../../Artwork/Combined%20People/combined-people-q2-v5.svg)
 - [combined-people-q2-v6.svg](../../Artwork/Combined%20People/combined-people-q2-v6.svg)
+- [combined-people-q3-question.svg](../../Artwork/Combined%20People/combined-people-q3-question.svg)
 - [combined-people-q3-pick-a.svg](../../Artwork/Combined%20People/combined-people-q3-pick-a.svg)
 - [combined-people-q3-v1.svg](../../Artwork/Combined%20People/combined-people-q3-v1.svg)
 - [combined-people-q3-v5.svg](../../Artwork/Combined%20People/combined-people-q3-v5.svg)
