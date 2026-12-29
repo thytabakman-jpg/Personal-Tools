@@ -18,14 +18,14 @@ The scripts under `Scripts/` are navigation copies, **not standalone command-lin
 ## Publish workflow
 
 1. Edit only canonical files.
-2. Run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`.
-3. Run both synchronizers with `--check` and run `python3 "docs/Check Library v1.py"`.
+2. Run `python3 "docs/Prepare Library v1.py" --write` to regenerate both sets of mirrors.
+3. Run `python3 "docs/Prepare Library v1.py" --check` to verify mirror parity and references.
 4. Commit the canonical edits and generated mirrors together; the pull-request workflows enforce parity.
 5. Merge into `main`, wait for GitHub Pages deployment, then verify the live page.
 
 No symlinks, redirects or automatic background commits are assumed. Existing public SVG addresses and saved browser identities remain unchanged.
 
-See [dependency audit](../../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md), [structure specification](Drawing%20Library%20Structure%20v1.md) and [Drawing Library README](../README.md).
+See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md), [structure specification](Drawing%20Library%20Structure%20v1.md) and [Drawing Library README](../README.md).
 
 ## Current editing and verification entry point
 
