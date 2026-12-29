@@ -22,7 +22,7 @@ The authoritative [Job 5 checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-
 - **Keep systems distinct:** The Drawing Library is a catalogue/authoring interface, not automatically the production Triangle runtime. Preserve keyboard interactions, navigation state, geometry, per-object glow, colours and established transition behaviour when integrating interactive previews. Do not disturb existing Feedback, People or All Answers tabs.
 - **Verify:** Confirm each intended visual is discoverable in the correct tab, its preview accurately represents the source, interactive controls work where supported, and no obsolete duplicate implementations or stale references are introduced. Document any unsupported behaviours and check both mobile and desktop presentation where relevant.
 
-**Optional reference pointers:** [Drawing Library application](../../docs/Library%20App%20v1.js), [Drawing Library documentation](../../docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+**Optional reference pointers:** [Drawing Library application](../../docs/Library%20App%20v1.js), [Drawing Library documentation](../../docs/README.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
 
 
 ## Inventory record
