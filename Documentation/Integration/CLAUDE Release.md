@@ -56,6 +56,10 @@
 
 For Drawing Library GitHub Pages, source integration, Pages publication and live asset freshness are **distinct**. Inspect the published catalogue script version, SVG URL version, served SVG bytes and actual normal library view before recording LIVE VERIFIED. A successful source commit is not evidence that the page has updated. Use authorized free compute for qualification and report any publication blockers accurately.
 
+## Drawing Library publishing-speed investigation
+
+Measure the current Drawing Library path from source integration through GitHub Pages build, deployment and live readback, including queueing, build steps, overlapping deployments and relevant cache behavior. Use actual run and revision evidence; distinguish GitHub processing from editing, validation and verification time. Investigate whether the existing Jekyll build is required for the current site, and compare feasible faster approaches using permitted free computing. Preserve the existing site, routes, canonical assets, deployment integrity and live verification; measure before and after and record trade-offs and remaining delays. Coordinate any implementation with the existing Drawing Library release contract. A backend connection alone does not prove faster publication. Do not treat this investigation as complete without observed evidence.
+
 ## Subjobs
 
 | Subjob | Deliverable | Status |

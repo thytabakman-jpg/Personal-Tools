@@ -31,6 +31,10 @@
 
 **Completion authority:** This document owns the checkboxes; the [evidence register](../../docs/Job%201%20Evidence%20v1.md#completion-register) owns the recorded stage and overall status. Neither replaces the other. Publication is handled separately through the [shared release process](../Integration/CLAUDE%20Release.md); never label a release live without verifying it, and never use paid or limited Actions allowances without explicit task-specific permission.
 
+## Drawing Library connection: individual card ownership
+
+As part of the existing individual-card coverage, registration and rendering tasks, verify that each in-scope People, Feedback and Theory & Concepts card has an accurate stable catalogue identity, question/answer association where applicable, canonical SVG path and relevant catalogue/mapping references. Correct errors in Job 1's owned files and record the source revision and evidence in the existing Job 1 register. Provide these verified identities and references to the Job 5 connection; do not create a competing card registry. When the owner requests a change to an individual card, Job 1 owns the content and artwork repair, relevant source checks and rendered verification; Job 5 owns the connection used to request or retrieve it. The shared release process owns publication and live verification. Existing Job 1 checkboxes and completion requirements remain in force.
+
 ## Assignment and checklist
 
 **Production order:** Theory & Concepts → People → Feedback. Use existing catalogues and SVGs; check the 1,100-question source for omissions. Run individual Pedagogy reviews within each family. Cross-family Pedagogy and integration remain later gates.

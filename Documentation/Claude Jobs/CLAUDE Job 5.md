@@ -73,6 +73,12 @@
   - **Complete when:** The owner can continue using the Library while ChatGPT reads a newly changed card status without taking control of the screen, with observed end-to-end evidence and clear limitations.
 
 
+## Drawing Library connection: identity, source information and requested changes
+
+Build the connection so ChatGPT can read an exact card's stable identity, category, question and variation where applicable, including the status the owner selected; resolve the canonical SVG, relevant catalogue/mapping records, generated mirrors and known composition consumers from existing authoritative sources. Distinguish unavailable or ambiguous information from verified identity; do not create an independent competing source of truth. Provide a backend route for explicitly requested card changes, preserving concurrent edits and existing choices, using the existing preparation and validation procedures and reporting actual results. Job 1 owns individual People, Feedback and Theory & Concepts card identity and content; Job 2 owns Combined People and All Answers composition identity, source slots and design. The shared release process owns publication and live verification. This extends 5K–5L and does not claim the connection is already implemented.
+
+**Acceptance:** Demonstrate identification and source/dependency retrieval for at least one individual card and one composition, including an ambiguous or missing identity case. Demonstrate a requested, reversible change through the supported backend route, canonical and mirror checks, and accurate reporting of source and release status while the owner retains control of the screen. Record exact revisions and actual tests in Job 5 Evidence. Do not equate local preview, source commit or a selected Delete status with a published change or authorization to delete source.
+
 ## Completion and handoff
 
 **Close a task** only after its named deliverable and acceptance tests have exact revision-bound evidence; preserve checked boxes. **Close Job 5** only after **11/11** checkboxes and corresponding evidence statuses are DONE, the source-linked object inventory and advertised preview/inspector tests pass, existing Library regressions are clear, and the source integration and shared-release handoff are documented. If unfinished, record verified count/11, remaining IDs, blockers, affected objects and source revisions. A missing owner approval never turns an experimental preview into production.
