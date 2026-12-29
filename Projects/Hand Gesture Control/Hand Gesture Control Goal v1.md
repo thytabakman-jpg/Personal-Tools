@@ -60,3 +60,45 @@ The user currently uses a camera for gesture control that is separate from the c
 - Candidate source: [HandGestureSoftware](https://github.com/Agni-glitch/HandGestureSoftware).
 - [OBS Libre Macros](https://github.com/ogmkp/obs-libre-macros) is one previously identified candidate for source-specific Interact access; compatibility and suitability remain unverified.
 - First collect the user's ideas in this document. Next, organise and research the options, then make decisions together. The OBS plugin is the current preferred direction, with technical feasibility and licensing still to be verified; no implementation or specific module is approved by this document.
+
+## 6. Research findings and integration-first strategy
+
+The user explicitly prioritizes assembling existing, proven components over building replacements. Reuse existing libraries, interfaces, recognition algorithms, UI patterns and build infrastructure wherever practical. Custom code is for adapters, orchestration, missing functionality and integration. Compare maturity, maintenance, compatibility and licensing before adopting any candidate. Do not rewrite a working component merely to make it native to OBS.
+
+### Candidate components and answers to research questions
+
+| Area | Candidate / finding | Remaining verification |
+| --- | --- | --- |
+| OBS plugin and installation | [Official OBS plugin template](https://github.com/obsproject/obs-plugintemplate), [frontend API](https://docs.obsproject.com/reference-frontend-api); native Tools menu, Qt windows and docks; independently installed plugin | Installed OBS version, Windows 10 compatibility, packaging and update route |
+| Gesture engine | [HandGestureSoftware](https://github.com/Agni-glitch/HandGestureSoftware): reuse capture, MediaPipe detection, recognition, stability, custom poses, calibration, profiles and action mapping; retain existing UI where practical | Inspect actual source and interfaces, determine minimal adapter and reuse boundary |
+| Open-source release | Original app MIT; OBS GPL; supplied notices list MediaPipe/model and OpenCV Apache-2.0, Qt/PySide6 and other dependencies under their own terms | Audit actual versions, redistribution obligations, GPL compatibility and process boundaries before release |
+| AI access | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk); expose the same application operations used by the manual UI | Secure authorized local connection and compatibility with target AI clients; MCP is not automatic full application control |
+| OBS actions | [OBS WebSocket](https://github.com/obsproject/obs-websocket) and native OBS APIs; prefer direct commands over global simulated keys | Inventory available actions, source types and missing capabilities |
+| Browser sources / Triangles | [OBS Browser HID](https://github.com/phedders/obs-browser-hid) is a candidate for source-targeted keyboard events; retain OBS Libre Macros as another candidate | Inspect candidate code, licence, maintenance and OBS compatibility; test focus-independent input, no leakage to foreground apps, and all relevant Triangles shortcuts; add a Triangles adapter only if needed |
+| Cameras | Windows camera enumeration and existing capture engine; select one active camera, optional temporary previews | Stable device identification, camera sharing with OBS/Zoom, unplug/reconnect and failure handling |
+| Performance | Existing README documents 640x480 default, frame skipping, FPS cap and no-preview CLI options; developer measured 11–20 ms typical detection on their machine | Benchmark on user's Windows 10 i7-6700 / Intel HD 530 with OBS and Zoom; do not assume equivalent performance |
+| Startup and feedback | OBS Tools menu, optional auto-start, pause/stop, detachable feedback window or dock | Verify lifecycle, hidden preview resource savings, and clean shutdown |
+
+### Recommended architecture (provisional)
+
+Deliver one OBS plugin experience, with the existing Python gesture engine running as a managed background process if feasible. The plugin manages its lifecycle, settings and direct OBS command routing. Keep the manual interface accessible from OBS Tools and provide optional detachable feedback. AI and manual controls share the same underlying operations. Use authenticated local IPC between components; keep camera processing local. A separate process is preferred initially to preserve Python reuse and isolate engine failures, not to create a second user-facing application. Compare this with an in-process implementation only if evidence warrants it.
+
+### Incremental implementation plan
+
+Each phase must deliver a usable benefit and pass relevant validation before proceeding.
+
+1. Reuse and compatibility audit: inventory existing source, APIs, licences and installed OBS version; select components and document exact versions. Deliver a reproducible integration recipe and component decision record.
+2. Direct source control: test existing OBS commands and browser-source input with Triangles, without gestures or foreground keyboard leakage. Deliver working source-targeted control.
+3. Gesture integration: connect the existing recognition and mapping engine to those commands, preserving custom gestures and practice mode. Deliver usable gesture-driven presentations.
+4. OBS packaging and interface: integrate lifecycle and Tools menu entry, retain manual settings, add camera switching, optional previews and feedback. Deliver a single installable OBS plugin experience.
+5. AI integration: expose shared operations through MCP, verify authorized access and manual parity. Deliver optional AI configuration and control.
+6. Release validation: measure resource use alongside OBS/Zoom, verify failure recovery, installation/uninstallation, licensing notices and open-source distribution readiness.
+
+No implementation or hardware testing has occurred yet. The candidate integrations are not final selections; verify them before adopting. Do not choose specific hand poses now.
+
+For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
+
+Technical references:
+- https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+- https://docs.github.com/en/actions/concepts/runners/self-hosted-runners
