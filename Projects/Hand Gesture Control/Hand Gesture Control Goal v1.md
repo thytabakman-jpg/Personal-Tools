@@ -8,6 +8,8 @@ Develop the ideas for making Hand Gesture Control more useful with AI assistants
 
 Find a high-quality, widely used standard or reusable module that allows ChatGPT and other AI assistants to connect to, operate and control the application internally. Review existing modules already used in the user's projects as well as external alternatives. Consider how an assistant could run the program, inspect its state and control its features. Investigate what different AI systems actually support before selecting an approach.
 
+The goal is broad AI access to the program and its functions, while keeping the complete interface usable independently without AI. Avoid arbitrary limits tied to today's use; keep controls and configurations flexible for future needs.
+
 ## 2. Direct OBS connection
 
 Find a reusable module or integration that connects the gesture controls directly to OBS.
@@ -24,6 +26,10 @@ Investigate whether direct OBS commands can meet these behaviours and how they i
 
 Find an existing module or plugin that expands the commands and hotkeys available in OBS. Determine whether this belongs in the direct connection, an existing OBS extension or a separate component. Explore better access to OBS features, including interaction with the Triangles browser source.
 
+## Flexible presentation controls
+
+Triangles and other presentations are the main initial use, but gesture actions and mappings need to remain configurable for other uses. Triangles already has keyboard controls; investigate expanding its available commands so gestures can access more functions. Complex shortcuts are acceptable because gestures can trigger them. Specific hand poses and their mappings are decisions for later and can change.
+
 ## 4. Architecture question
 
 Compare these paths before deciding:
@@ -32,11 +38,11 @@ Compare these paths before deciding:
 2. Create an OBS plugin using suitable code, software and design ideas from Hand Gesture Control.
 3. Combine a standalone gesture application with an OBS plugin or other bridge.
 
-Investigate whether OBS is open source, licensing and compatibility, ease of use, performance, camera handling, maintainability, and what each option can actually control. The preferred approach is an open decision.
+Investigate whether OBS is open source, licensing and compatibility, ease of use, performance, camera handling, maintainability, and what each option can actually control. The preferred approach is an open decision. If integrated into OBS, retain the full hand control interface, potentially opened as a separate window from an OBS Tools menu item. Confirm what is possible before deciding.
 
 ## 5. Camera selection on the home screen
 
-Add a small box or preview for each functioning camera on the Home screen, so the user can see whether each camera works and click one to select it as the active gesture camera. Make switching cameras straightforward without navigating into Settings.
+Add a small box or preview for each functioning camera on the Home screen, so the user can see whether each camera works and click one to select it as the active gesture camera. Make switching cameras straightforward without navigating into Settings. Cycling through cameras with a preview on the Home screen is acceptable; an optional Show All / Hide control could display multiple previews temporarily. Avoid keeping all cameras and previews running continuously, to reduce computation and GPU load. Verify device availability and actual resource costs.
 
 The user currently uses a camera for gesture control that is separate from the camera used with OBS and Zoom. This allows hand movements outside the view of the person on Zoom. Preserve that flexibility and investigate camera access and sharing limitations.
 
