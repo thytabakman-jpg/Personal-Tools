@@ -10,7 +10,7 @@ permissions:
 jobs:
   retire:
     if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, Windows, X64, icc-desktop-primary]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Verify exact obsolete branch and delete
@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          if ($env:RUNNER_ENVIRONMENT -ne 'self-hosted') { throw 'Self-hosted runner required' }
+          if ($env:GITHUB_REPOSITORY -ne 'thytabakman-jpg/Personal-Tools') { throw 'Wrong repository' }
           $repo = 'thytabakman-jpg/Personal-Tools'
           $branch = 'release/controlled-pages-publishing'
           $expected = '5918b6ed1445d5e4f34174dec7b39af60fedd228'
