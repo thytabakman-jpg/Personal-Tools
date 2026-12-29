@@ -59,7 +59,7 @@ def review(owner,receipt):
 
 class StrategyTests(unittest.TestCase):
     def test_catalogue_matches_portable_families_and_actual_operations(self):
-        modules={p.stem for p in Path('Tools').glob('*.py') if p.stem != 'pd'}
+        modules={p.stem for p in Path('Tools').glob('*.py') if p.stem != 'pd' and p.stem.isidentifier()}
         names=lambda f:f.lower().replace(' ','_').replace('-','')
         self.assertEqual(modules,{names(f) for f in STRATEGIES})
         self.assertEqual(set(STRATEGIES),set(operations()))

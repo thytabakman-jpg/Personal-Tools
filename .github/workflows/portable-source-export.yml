@@ -12,12 +12,17 @@ on:
       - 'Maintenance/**'
       - 'Documentation/Integration/README GitHub Integration.md'
       - '.github/workflows/portable-source-export.yml'
+  pull_request:
+    paths:
+      - 'Tests/test_system_pedagogy.py'
+      - 'Tests/test_tool_strategies.py'
+      - '.github/workflows/portable-source-export.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   export:
-    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.event.repository.private == false && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -49,7 +54,7 @@ jobs:
               hashes[path] = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
           support = {}
           specs = [p for p in subprocess.check_output(['git','ls-files','-z','Documentation/Tool Specifications']).decode().split('\0') if p.endswith(' Specification.md')]
-          for path in specs + ['ICC/ICC Specification.md', 'Documentation/Visual Output Specification v1.0.md', 'Documentation/Population Opportunity Extensions.md', 'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md', 'Documentation/Root Cause Applications v1.md', 'Documentation/Tool Collaboration Strategies v1.md', 'Documentation/Tool Collaboration and Optimization v1.md', 'Documentation/Tool Collaboration and Optimization v2.md', 'Documentation/Tool Continuity.md', 'Documentation/PD Portable Restoration v1.md', 'Documentation/Integration/README GitHub Integration.md']:
+          for path in specs + ['Tools/Resource Monitor Evaluation v1.ps1', 'ICC/ICC Specification.md', 'Documentation/Visual Output Specification v1.0.md', 'Documentation/Population Opportunity Extensions.md', 'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md', 'Documentation/Root Cause Applications v1.md', 'Documentation/Tool Collaboration Strategies v1.md', 'Documentation/Tool Collaboration and Optimization v1.md', 'Documentation/Tool Collaboration and Optimization v2.md', 'Documentation/Tool Continuity.md', 'Documentation/PD Portable Restoration v1.md', 'Documentation/Integration/README GitHub Integration.md']:
               data = subprocess.check_output(['git','show',f'{commit}:{path}'])
               dest = root / path
               dest.parent.mkdir(parents=True,exist_ok=True)
