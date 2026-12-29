@@ -38,7 +38,7 @@ jobs:
             test "$(get "$api/contents/${path// /%20}?ref=main" | jq -r .sha)" = "$(get "$api/contents/${path// /%20}?ref=$branch" | jq -r .sha)"
           done
           for path in 'Documentation/Knowledge Web.md' Documentation/README.md Maintenance/README.md; do
-            get "$api/contents/${path// /%20}?ref=main" | jq -r .content | base64 -d | grep -qi 'yaml.inventory\|yaml_inventory'
+            grep -qi 'yaml.inventory\|yaml_inventory' <<<"$(get "$api/contents/${path// /%20}?ref=main" | jq -r .content | base64 -d)"
           done
           test "$(get "$api/branches/$branch" | jq -r .commit.sha)" = "$expected"
           curl -fsSL -X DELETE "${headers[@]}" "$api/git/refs/heads/$branch"
