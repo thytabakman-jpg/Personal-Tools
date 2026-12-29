@@ -181,4 +181,5 @@ jobs:
           runner-policy-self-hosted cef627dfe4a63cd70b639e6f115132d463625008
           claude/quirky-einstein-w8ueu7 1de444ac01eb8f50cca13ecf0d7b43608c3f97f2
           claude/pensive-goodall-l92off f33fe77c59a5970a0511ef7a789ccf0bb4d27041
+          claude/pensive-cori-jwgu7c c6554d6bb5966cc94fcf5aa5db2df9e33f12f337
           BRANCHES
