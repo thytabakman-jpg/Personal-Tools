@@ -40,6 +40,8 @@ The folders below are the current top-level layout. This map describes **existin
 | [`Core/`](Core/) | Personal Tools Python implementation. | [`README.md`](README.md) |
 | [`Documentation/`](Documentation/) | Personal Tools specifications and supporting documentation. | [`Documentation/README.md`](Documentation/README.md) |
 | [`ICC/`](ICC/) | ICC execution entry point and its contract. | [`ICC/`](ICC/) |
+| [`Historical Records/`](Historical%20Records/) | Retained historical material, not current operating instructions. | [`Historical Records/`](Historical%20Records/) |
+| [`Projects/`](Projects/) | Scoped project-specific work and specifications. | [`Projects/`](Projects/) |
 | [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
 | [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
 | [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |
