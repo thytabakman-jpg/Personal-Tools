@@ -139,6 +139,17 @@ jobs:
               [[ "${differing[0]}" == "docs/Drawings/knowledge-certification-and-licensure.svg" ]] || exit 1
               [[ "${differing[1]}" == "docs/Drawings/knowledge-diagnosis-prognosis-recommendations.svg" ]] || exit 1
               [[ "${differing[2]}" == "docs/Drawings/knowledge-dsm-and-icd.svg" ]] || exit 1
+            elif [[ "$branch" == "claude/pensive-goodall-l92off" ]]; then
+              # Preserve read-only findings; current Job 1 evidence has corrected moved links.
+              [[ "$actual" == "f33fe77c59a5970a0511ef7a789ccf0bb4d27041" && "$ahead" == 3 ]] || { echo "Unexpected Claude review history"; exit 1; }
+              git fetch --no-tags --depth=1 origin "$actual"
+              git fetch --no-tags --depth=1 origin "$main"
+              [[ "$(git rev-parse "$actual:docs/Card Review 2026-12-28.md")" == "$(git rev-parse "$main:docs/Card Review 2026-12-28.md")" ]] || { echo "Missing preserved review"; exit 1; }
+              git cat-file -e "$main:Documentation/Claude Jobs/CLAUDE Job 1.md"
+              job1=$(mktemp)
+              git show "$main:docs/Job 1 Evidence v1.md" > "$job1"
+              grep -Fq 'Documentation/Claude%20Jobs/CLAUDE%20Job%201.md' "$job1" || { echo "Missing corrected Job 1 link"; exit 1; }
+              rm -f "$job1"
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }
             fi
@@ -169,4 +180,5 @@ jobs:
           docs/drawing-library-asset-regression fe8ee82af8e5144900377d04ef49da5d394f9e91
           runner-policy-self-hosted cef627dfe4a63cd70b639e6f115132d463625008
           claude/quirky-einstein-w8ueu7 1de444ac01eb8f50cca13ecf0d7b43608c3f97f2
+          claude/pensive-goodall-l92off f33fe77c59a5970a0511ef7a789ccf0bb4d27041
           BRANCHES
