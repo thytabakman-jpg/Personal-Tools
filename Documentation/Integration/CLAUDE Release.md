@@ -17,7 +17,7 @@
 
 ## Relevant links
 
-- **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
+- **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
 - **Drawing Library:** [repository](https://github.com/thytabakman-jpg/Personal-Tools), [library publishing guidance](../../docs/README.md) and [existing live site](https://thytabakman-jpg.github.io/Personal-Tools/).
 - **Workstream handoffs:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md), [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) and [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md).
 
@@ -27,7 +27,7 @@
 - Each handoff records completed subjobs, repository, exact source SHA, working/integration branches and merge evidence, changed paths/components, target destination, tests and limits, dependencies, and rollback considerations. If source integration is incomplete, use **READY FOR INTEGRATION** instead.
 - the shared release process maintains a separate release ledger for each job and release: **NOT QUEUED / QUEUED / QUALIFYING / READY FOR APPROVAL / READY TO DEPLOY / READY TO DEPLOY EARLY / PUBLISHED / LIVE VERIFIED / BLOCKED**, with exact source and destination revisions. Publication does not retroactively change upstream implementation status.
 - Complete authorized Git integration without repeat approval: if the assignment explicitly includes merge/integration to the authoritative target, resolve conflicts, verify the exact diff and checks, merge, and confirm the resulting SHA in the same task. A PR, review packet, or `READY FOR INTEGRATION` status is not the requested final outcome when merging was assigned. Do not mistake publication approval for Git merge approval. Before Git writes inspect workflow triggers and use authorized free compute. If a protected rule or workflow makes the merge unsafe or impossible, report that precise blocker rather than asking for routine reconfirmation.
-- Merge into `main` where it is the authoritative integration target. For the Study Guide, `study-guide-source-recovery` has been the authoritative branch; verify its current authority and any promotion to `main` from ICC-System's instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
+- Merge into `main` where it is the authoritative integration target. For the Study Guide, ICC-System documents `main` as the canonical Git source after retirement of the former recovery branch; recheck current repository instructions before merging. Never force a main merge, discard unrelated changes or equate a merge with deployment.
 - Job 2 compositions, Job 3 integration, Job 4 Triangle production, Job 5 interactive library and Job 6 dinosaurs retain independent implementation acceptance. Job 5's shared runtime integration coordinates with Job 3's interface contract, not with all of Job 2.
 
 ## Job 6 release handoff contract
@@ -128,7 +128,7 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 
 **Review boundary:** The [Drawing Library one-pass contract](../../docs/README.md#one-pass-edit--live-verification-contract) is the operational checklist; the details here are a regression reference, not a second publishing sequence.
 
-**Technical boundary:** Drawing Library `main:/docs` is a GitHub Pages publication source; ICC-System `study-guide-source-recovery` is the separately governed Study Guide source. Never equate canonical source integration, generated mirror parity, Pages build completion, live browser asset freshness or ChatGPT Sites publication. Use `Prepare Library v1.py --write` then `--check` for Drawing Library source qualification, followed by the actual destination-specific publication verification.
+**Technical boundary:** Drawing Library `main:/docs` is a GitHub Pages publication source; ICC-System `main:/Projects/Study Guide` is the separately governed Study Guide Git source. Never equate canonical source integration, generated mirror parity, Pages build completion, live browser asset freshness or ChatGPT Sites publication. Use `Prepare Library v1.py --write` then `--check` for Drawing Library source qualification, followed by the actual destination-specific publication verification.
 
 **Execution owner:** [Drawing Library README: required sequence](../../docs/README.md#live-page-and-github-pages-publication) and [one-command preparation](../../docs/README.md#phase-5-one-command-edit-preparation-and-regression-gates) are the canonical, detailed instructions. The checklist below preserves the known cache regression without creating a competing release route.
 
