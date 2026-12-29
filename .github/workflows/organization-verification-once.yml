@@ -1,0 +1,25 @@
+name: One-time Personal-Tools organization verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/organization-verification-once.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Root navigation and documentation links
+        run: |
+          python3 "Maintenance/Check Root Navigation v1.py"
+          python3 "Maintenance/Check Drawing Library Docs v1.py"
+      - name: Canonical source and artwork mirror integrity
+        run: python3 "docs/Prepare Library v1.py" --check
+      - name: Published layout integrity
+        run: |
+          python3 "docs/Check Library v1.py"
+          python3 "docs/Sync Library v1.py" --check
+          python3 "docs/Sync Artwork v1.py" --check
