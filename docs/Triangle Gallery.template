@@ -245,8 +245,8 @@ dialog::backdrop {
 /* === Responsive === */
 @media(max-width:520px) {
   header {
-  padding:10px
-}
+    padding:10px
+  }
 .grid {
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:7px
@@ -281,8 +281,8 @@ nav button {
   padding:6px
 }
 .inspector-controls {
-  grid-template-columns:repeat(2,minmax(0,1fr))
-}
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
 
 }
 
