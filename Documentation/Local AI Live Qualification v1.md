@@ -1,5 +1,8 @@
 # Local AI live qualification
 
+> **Research evidence, not a current production admission.** This records a dated desktop qualification and does not authorize model loading or a persistent service. Requalify on the current machine and code before operational use.
+
+
 Desktop session of 6 December 2026, Toronto time. The gate deferred the smaller model. No model configuration has earned admission to production. The bounded qualification launcher is an isolated candidate. There is no recurring service registration.
 
 ## Installation and client
