@@ -1,5 +1,8 @@
 name: Drawing Library artwork integrity
 on:
+  push:
+    branches: [main]
+    paths: ['.github/validation-requests/drawing-library-integrity.json']
   pull_request:
     paths:
       - 'docs/Artwork/**'
