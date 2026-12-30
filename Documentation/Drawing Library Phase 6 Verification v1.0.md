@@ -6,7 +6,7 @@ Drawing Library: https://thytabakman-jpg.github.io/Personal-Tools/
 
 Study Guide: https://tzvis-study-guide.victoriouslarch1.chatgpt.site/
 
-Public repository: `thytabakman-jpg/Personal-Tools`. Study Guide authoritative source is the private `thytabakman-jpg/ICC-System` branch `study-guide-source-recovery`, not the public Drawing Library repository. Study Guide uses `Projects/Study Guide/Deployment/src/shared/diagram-spec.js` for `data-library-source` and composed `data-source` artwork, with a stored fallback. Its existing `Deployment/tests/test_library_link.mjs` covers current cards, forwarding compositions, unsafe files and fallback behaviour in an isolated test. Do not copy private Study Guide files into the public repository.
+Public repository: `thytabakman-jpg/Personal-Tools`. At the time of this historical verification, the Study Guide source was tracked on the private `thytabakman-jpg/ICC-System` branch `study-guide-source-recovery`. The current [Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) identifies `ICC-System` `main` under `Projects/Study Guide/` as the canonical Git source and states that the recovery branch was merged and retired. This report is historical evidence, not a current branch-routing instruction. Study Guide uses `Projects/Study Guide/Deployment/src/shared/diagram-spec.js` for `data-library-source` and composed `data-source` artwork, with a stored fallback. Its existing `Deployment/tests/test_library_link.mjs` covers current cards, forwarding compositions, unsafe files and fallback behaviour in an isolated test. Do not copy private Study Guide files into the public repository.
 
 ## Executed verification
 
