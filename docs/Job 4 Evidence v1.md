@@ -4,58 +4,77 @@ The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns *
 
 ## Completion register
 
-**Job 4 status:** REVIEW REQUIRED (existing repairs and historical evidence have not been reconciled)  
-**Verified task completion:** 0/29 verified in this register  
-**Last verification:** Not performed  
-**Authoritative source SHA:** Not recorded  
-**Release state:** Not assessed independently
+**Reconciliation performed:** 2026-12-29 (source inspection only; no new test execution).  
+**ICC-System inspected main-head candidate:** [`cc2be9d3f8a53e9ddca3d4eedca9546e3db55b8c`](https://github.com/thytabakman-jpg/ICC-System/commit/cc2be9d3f8a53e9ddca3d4eedca9546e3db55b8c), from the latest repository commit listing at inspection. Individual source blob SHAs below are more precise than a historical release claim.  
+**Verified task completion:** **0/29** under each task's complete acceptance contract; **this does not mean zero implemented**.  
+**Source evidence:** Current graph, navigation, map camera, PAD renderer, animation, focused test source; [historical transition report](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md).  
+**Historical tests:** 108 directed transitions recorded with zero page errors on an older candidate; source-level handoff regression test exists. Neither was rerun here.  
+**Live/OBS:** Not independently tested; shared release owns publication.
 
-| Stage | Status | Evidence | Blocker |
+| Stage | Status | Evidence | Remaining acceptance |
 | --- | --- | --- | --- |
-| 4A Runtime graph and navigation | REVIEW REQUIRED | Pending exhaustive graph and input audit | |
-| 4B Element correspondence | REVIEW REQUIRED | Pending complete mapping and intermediate frames | |
-| 4C Defect reproduction and repair | REVIEW REQUIRED | Pending transferred-task reconciliation | |
-| 4D Full matrix and pedagogy/visual acceptance | REVIEW REQUIRED | Pending complete directed-edge regression | |
-| 4F Performance and visual parity | REVIEW REQUIRED | Pending proportionate before/after evidence | |
-| Release handoff | REVIEW REQUIRED | Pending exact integrated SHA and release record | |
+| 4A Runtime graph and navigation | IN PROGRESS | Runtime graph and navigation found; historical navigation checks | Enumerate all directed edges; execute real key, wrap and interruption matrix |
+| 4B Element correspondence | IN PROGRESS | PAD tip-growth and orientation geometry present | Complete per-element anchors and intermediate-frame evidence |
+| 4C Defect reproduction and repair | IN PROGRESS | Several historical fixes exist | Resolve pointer, Feelings, heartbeat and Behaviours-specific acceptance gaps |
+| 4D Full matrix and pedagogy/visual acceptance | IN PROGRESS | 108 historical sampled transitions; focused regression test exists | Current complete matrix, pedagogy and visual parity |
+| 4F Performance and visual parity | IN PROGRESS | Occupancy and rotation optimisation; local benchmark reported | Comparable current benefit and visual parity evidence |
+| Release handoff | REVIEW REQUIRED | Historical source/release reports | Final integrated source SHA, results and limits |
 
-**Meaning of zero verified:** No task has been credited in this register yet; it does **not** mean no repairs exist. Use NOT STARTED, IN PROGRESS, REVIEW REQUIRED, BLOCKED or DONE. Do not mark a stage DONE while any mapped task is unverified. Reconcile the checklist and task table before reporting completion.
+### Reconciled task inventory
 
-## Task-level evidence
+**Interpretation:** “Implementation present” means code exists, not that the task's entire acceptance contract passes. “Partial evidence” means some relevant work exists but the deliverable is incomplete. “Review required” means current inspection cannot establish the specific requested repair. All remain unchecked until task-specific acceptance evidence exists. This is a source-only review; no browser or hardware claims are made.
 
-The transferred IDs remain their original identifiers; e.g. **Transferred 4A** is the heartbeat reproduction task, not the **new stage 4A**. Use the `Transferred` prefix when linking ambiguous IDs.
+| Task ID | Source or evidence inspected | Reconciliation outcome |
+| --- | --- | --- |
+| 4A.1 | graph.js; navigation.js | SOURCE FOUND; exhaustive edge inventory not produced |
+| 4A.2 | navigation.js; existing navigation checks reported in ICC-System commit cc2be9d | PARTIAL EVIDENCE; full live control matrix not run |
+| 4B.1 | map/camera.js; runtime/pad.js | PARTIAL EVIDENCE; no complete object correspondence table |
+| 4B.2 | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; 108 sampled transitions, no full element acceptance |
+| 4D.1 | Deployment/tests/test_transition_handoff_fixes.mjs; historical transition report | PARTIAL EVIDENCE; no current complete matrix execution |
+| 4D.2 | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; no final pedagogical and before/after review |
+| Transferred 1B | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; Feelings transitions sampled, angles and defect matrix incomplete |
+| Transferred 1C | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; other views sampled, OBS not established |
+| Transferred 1D | map/camera.js; runtime/pad.js | PARTIAL EVIDENCE; axis tip mapping present, complete anchor table absent |
+| Transferred 2A | map/camera.js | REVIEW REQUIRED; pointer removal scope not demonstrated |
+| Transferred 2B | map/camera.js | REVIEW REQUIRED; no confirmed removal of decorative leader strokes |
+| Transferred 2C | Job 4 Transition Evidence.md | REVIEW REQUIRED; no focused pointer regression evidence |
+| Transferred 3A | map/camera.js: PAD tip growth; test_transition_handoff_fixes.mjs | IMPLEMENTED IN PART; continuous identity of all PAD elements unverified |
+| Transferred 3B | map/camera.js; runtime/pad.js | REVIEW REQUIRED; moving endpoint attachment not demonstrated |
+| Transferred 3C | runtime/pad.js; map/camera.js | REVIEW REQUIRED; Feelings label path not accepted |
+| Transferred 3D | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; reverse sampled, complete reverse contract unverified |
+| Transferred 4A | runtime/pad.js | REVIEW REQUIRED; inversion reproduction angles not recorded |
+| Transferred 4B | runtime/pad.js: affectCompassFrame rightVec | IMPLEMENTATION PRESENT; orientation sweep not run |
+| Transferred 4C | Job 4 Transition Evidence.md | REVIEW REQUIRED; PAD variants/OBS acceptance missing |
+| Transferred 5A | Job 4 Transition Evidence.md | REVIEW REQUIRED; Behaviours-specific midpoint reproduction not isolated |
+| Transferred 5B | map/camera.js; historical branch-fold repair | PARTIAL EVIDENCE; general midpoint repair, Behaviours-specific pass unverified |
+| Transferred 5C | Job 4 Transition Evidence.md | REVIEW REQUIRED; interruption/reverse test matrix missing |
+| Transferred 6A | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; historical local microbenchmark and visual baseline |
+| Transferred 6B | map/camera.js: occupancy; historical point-rotation optimisation | IMPLEMENTATION PRESENT; specific scoped benefit needs confirmation |
+| Transferred 6C | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; microbenchmark not complete before/after visual parity |
+| Transferred 6D | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; older desktop/OBS explicitly not measured |
+| Transferred 7A | Deployment/tests/test_transition_handoff_fixes.mjs | TEST EXISTS; not executed in this reconciliation |
+| Transferred 7B | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; 108 sampled, incomplete rotations/interruption/reduced motion |
+| Transferred 7C | Job 4 Transition Evidence.md | PARTIAL EVIDENCE; historical exceptions documented, final release readiness open |
 
-| Task ID | Deliverable or source path | Inspected/changed SHA | Actual tests and frames | Result / limitations | Verified by/date |
-| --- | --- | --- | --- | --- | --- |
-| 4A.1 | | | | REVIEW REQUIRED | |
-| 4A.2 | | | | REVIEW REQUIRED | |
-| 4B.1 | | | | REVIEW REQUIRED | |
-| 4B.2 | | | | REVIEW REQUIRED | |
-| 4D.1 | | | | REVIEW REQUIRED | |
-| 4D.2 | | | | REVIEW REQUIRED | |
-| Transferred 1B | | | | REVIEW REQUIRED | |
-| Transferred 1C | | | | REVIEW REQUIRED | |
-| Transferred 1D | | | | REVIEW REQUIRED | |
-| Transferred 2A | | | | REVIEW REQUIRED | |
-| Transferred 2B | | | | REVIEW REQUIRED | |
-| Transferred 2C | | | | REVIEW REQUIRED | |
-| Transferred 3A | | | | REVIEW REQUIRED | |
-| Transferred 3B | | | | REVIEW REQUIRED | |
-| Transferred 3C | | | | REVIEW REQUIRED | |
-| Transferred 3D | | | | REVIEW REQUIRED | |
-| Transferred 4A | | | | REVIEW REQUIRED | |
-| Transferred 4B | | | | REVIEW REQUIRED | |
-| Transferred 4C | | | | REVIEW REQUIRED | |
-| Transferred 5A | | | | REVIEW REQUIRED | |
-| Transferred 5B | | | | REVIEW REQUIRED | |
-| Transferred 5C | | | | REVIEW REQUIRED | |
-| Transferred 6A | | | | REVIEW REQUIRED | |
-| Transferred 6B | | | | REVIEW REQUIRED | |
-| Transferred 6C | | | | REVIEW REQUIRED | |
-| Transferred 6D | | | | REVIEW REQUIRED | |
-| Transferred 7A | | | | REVIEW REQUIRED | |
-| Transferred 7B | | | | REVIEW REQUIRED | |
-| Transferred 7C | | | | REVIEW REQUIRED | |
+### Pinned source files inspected
+
+| File in ICC-System | Blob SHA |
+| --- | --- |
+| `Projects/Study Guide/Resources/triangle/components/model/graph.js` | `4eefe0a0d72c23aa3d8eb80bca46c7d247721e24` |
+| `Projects/Study Guide/Resources/triangle/components/runtime/navigation.js` | `8c89cd15e04f8ad2dffeee731e7c488ecd345f15` |
+| `Projects/Study Guide/Resources/triangle/components/map/camera.js` | `6148ca5ed1c7c376edd3eb20e625ff3277b75a8b` |
+| `Projects/Study Guide/Resources/triangle/components/runtime/pad.js` | `08fde4b56e656f5e9b51468338a732da898c1603` |
+| `Projects/Study Guide/Resources/triangle/components/runtime/animation.js` | `37ed87c76b783723aba0c95c0014eaf33e9cc182` |
+| `Projects/Study Guide/Deployment/tests/test_transition_handoff_fixes.mjs` | `8bc368a65434ba5d72ed78cb6c81a825ad3f3022` |
+| `Projects/Study Guide/Job 4 Transition Evidence.md` | `c3f4b3fa1fcb2d5ac3bbd560b98c916656a3b172` |
+
+### Next execution order
+
+1. Generate a machine-checkable directed-edge inventory from the actual graph and input handlers, including invalid actions and ring wrap.
+2. Execute existing focused tests on a pinned source checkout and attach command/output; do not infer success from test files.
+3. Reproduce pointer lines, Feelings identity/labels/endpoints, heartbeat orientation and Behaviours midpoint; credit already-working repairs after actual checks.
+4. Complete element and intermediate-frame matrices, full regression, pedagogy review and proportionate performance comparison.
+5. Mark each of the 29 checkboxes only with exact acceptance evidence, then record the integrated SHA and hand off to shared release.
 
 ## Runtime directed-edge inventory
 
@@ -109,4 +128,4 @@ Use proportionate evidence of actual improvement. Do not require the owner's old
 **Release candidate, issue (if useful), rollback and deployment instructions:** __.  
 **Publication/live readback:** Not a Job 4 acceptance requirement; record only if independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md).
 
-Do not consume GitHub-hosted Actions runner minutes without explicit task-specific permission. Preserve existing source paths and historical links; do not copy private implementation source or private user data into this public register.
+For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task. Preserve existing source paths and historical links; do not copy private implementation source or private user data into this public register.
