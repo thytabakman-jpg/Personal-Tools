@@ -120,6 +120,116 @@ The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns *
 
 **Acceptance limitation:** The actual renderer has not been launched in this audit. No keyboard keypresses, screenshots, 108-transition replay, frame-by-frame visual mapping or OBS observations were performed. Accordingly 4A.1, 4A.2, 4B.1 and 4B.2 remain open; a static code audit cannot establish full Phase 2 completion.
 
+## Phase 2 expanded static inventory and executable source assertions
+
+**Scope and status:** This section exhaustively lists authored **graph containment/terminal pairs** and **within-space authored relationships** from the inspected graph blob. It does **not** enumerate runtime-only detail records, map targets, all keyboard state combinations, or per-frame geometry. All rows are **STATIC ONLY**, not verified browser transitions. A relationship is not a containment edge. Special Ought groups are not ordinary terminal dives.
+
+### Authored containment and terminal pairs (39 pairs; 78 directional candidates)
+
+| Parent space | Child ID | Topology | Runtime qualification | Browser result |
+| --- | --- | --- | --- | --- |
+| `root` | `Thoughts` | containment | standard candidate | STATIC ONLY |
+| `root` | `Feelings` | containment | standard candidate | STATIC ONLY |
+| `root` | `Behaviours` | containment | standard candidate | STATIC ONLY |
+| `Thoughts` | `Ought` | containment | standard candidate | STATIC ONLY |
+| `Thoughts` | `Is` | containment | standard candidate | STATIC ONLY |
+| `Thoughts` | `Want` | containment | standard candidate | STATIC ONLY |
+| `Feelings` | `Valence` | containment | standard candidate | STATIC ONLY |
+| `Feelings` | `Dominance` | containment | standard candidate | STATIC ONLY |
+| `Feelings` | `Arousal` | containment | standard candidate | STATIC ONLY |
+| `Behaviours` | `Intentional` | containment | standard candidate | STATIC ONLY |
+| `Behaviours` | `Habitual` | containment | standard candidate | STATIC ONLY |
+| `Behaviours` | `Reactive` | containment | standard candidate | STATIC ONLY |
+| `Ought` | `Be` | terminal | native group / special | STATIC ONLY |
+| `Ought` | `Do` | terminal | native group / special | STATIC ONLY |
+| `Ought` | `Reason` | terminal | native group / special | STATIC ONLY |
+| `Is` | `Actuality` | terminal | standard candidate | STATIC ONLY |
+| `Is` | `Possibility` | terminal | standard candidate | STATIC ONLY |
+| `Is` | `Necessity` | terminal | standard candidate | STATIC ONLY |
+| `Want` | `Desire` | terminal | standard candidate | STATIC ONLY |
+| `Want` | `Goal` | terminal | standard candidate | STATIC ONLY |
+| `Want` | `Value` | terminal | standard candidate | STATIC ONLY |
+| `Valence` | `Pleasant` | terminal | standard candidate | STATIC ONLY |
+| `Valence` | `Unpleasant` | terminal | standard candidate | STATIC ONLY |
+| `Valence` | `Neutral` | terminal | standard candidate | STATIC ONLY |
+| `Dominance` | `Self` | terminal | standard candidate | STATIC ONLY |
+| `Dominance` | `Situation` | terminal | standard candidate | STATIC ONLY |
+| `Dominance` | `Others` | terminal | standard candidate | STATIC ONLY |
+| `Arousal` | `Neural` | terminal | standard candidate | STATIC ONLY |
+| `Arousal` | `Bodily` | terminal | standard candidate | STATIC ONLY |
+| `Arousal` | `Felt` | terminal | standard candidate | STATIC ONLY |
+| `Intentional` | `Choice` | terminal | standard candidate | STATIC ONLY |
+| `Intentional` | `Planning` | terminal | standard candidate | STATIC ONLY |
+| `Intentional` | `Execution` | terminal | standard candidate | STATIC ONLY |
+| `Habitual` | `Context` | terminal | standard candidate | STATIC ONLY |
+| `Habitual` | `Repetition` | terminal | standard candidate | STATIC ONLY |
+| `Habitual` | `Automaticity` | terminal | standard candidate | STATIC ONLY |
+| `Reactive` | `Orienting` | terminal | standard candidate | STATIC ONLY |
+| `Reactive` | `Approach` | terminal | standard candidate | STATIC ONLY |
+| `Reactive` | `Defence` | terminal | standard candidate | STATIC ONLY |
+
+### Authored within-space semantic relationships (39 relations)
+
+| Space | Relationship | Endpoint A | Endpoint B | Selection semantics |
+| --- | --- | --- | --- | --- |
+| `root` | `Appraisal` | `Thoughts` | `Feelings` | relation selection; geometry/visibility dependent |
+| `root` | `Affective feedback` | `Feelings` | `Behaviours` | relation selection; geometry/visibility dependent |
+| `root` | `Direction` | `Behaviours` | `Thoughts` | relation selection; geometry/visibility dependent |
+| `Thoughts` | `Discrepancy` | `Ought` | `Is` | special relation dive |
+| `Thoughts` | `Unfulfilled desire` | `Is` | `Want` | relation selection; geometry/visibility dependent |
+| `Thoughts` | `Tension` | `Want` | `Ought` | relation selection; geometry/visibility dependent |
+| `Feelings` | `Affective agency` | `Valence` | `Dominance` | relation selection; geometry/visibility dependent |
+| `Feelings` | `Activated agency` | `Dominance` | `Arousal` | relation selection; geometry/visibility dependent |
+| `Feelings` | `Affective activation` | `Arousal` | `Valence` | relation selection; geometry/visibility dependent |
+| `Behaviours` | `Readjustment` | `Intentional` | `Habitual` | relation selection; geometry/visibility dependent |
+| `Behaviours` | `Automatic responding` | `Habitual` | `Reactive` | relation selection; geometry/visibility dependent |
+| `Behaviours` | `Modulation` | `Reactive` | `Intentional` | relation selection; geometry/visibility dependent |
+| `Ought` | `Normative agency` | `Be` | `Do` | relation selection; geometry/visibility dependent |
+| `Ought` | `Justification` | `Do` | `Reason` | relation selection; geometry/visibility dependent |
+| `Ought` | `Grounding` | `Reason` | `Be` | relation selection; geometry/visibility dependent |
+| `Is` | `Contingency` | `Actuality` | `Possibility` | relation selection; geometry/visibility dependent |
+| `Is` | `Constraint` | `Possibility` | `Necessity` | relation selection; geometry/visibility dependent |
+| `Is` | `Necessary truth` | `Necessity` | `Actuality` | relation selection; geometry/visibility dependent |
+| `Want` | `Goal formation` | `Desire` | `Goal` | relation selection; geometry/visibility dependent |
+| `Want` | `Self-concordance` | `Goal` | `Value` | relation selection; geometry/visibility dependent |
+| `Want` | `Preference` | `Value` | `Desire` | relation selection; geometry/visibility dependent |
+| `Valence` | `Ambivalence` | `Pleasant` | `Unpleasant` | relation selection; geometry/visibility dependent |
+| `Valence` | `Negative contrast` | `Unpleasant` | `Neutral` | relation selection; geometry/visibility dependent |
+| `Valence` | `Positive contrast` | `Neutral` | `Pleasant` | relation selection; geometry/visibility dependent |
+| `Dominance` | `Mastery` | `Self` | `Situation` | relation selection; geometry/visibility dependent |
+| `Dominance` | `Influence` | `Situation` | `Others` | relation selection; geometry/visibility dependent |
+| `Dominance` | `Interpersonal agency` | `Others` | `Self` | relation selection; geometry/visibility dependent |
+| `Arousal` | `Autonomic regulation` | `Neural` | `Bodily` | relation selection; geometry/visibility dependent |
+| `Arousal` | `Interoception` | `Bodily` | `Felt` | relation selection; geometry/visibility dependent |
+| `Arousal` | `Conscious activation` | `Felt` | `Neural` | relation selection; geometry/visibility dependent |
+| `Intentional` | `Strategizing` | `Choice` | `Planning` | relation selection; geometry/visibility dependent |
+| `Intentional` | `Implementation` | `Planning` | `Execution` | relation selection; geometry/visibility dependent |
+| `Intentional` | `Volition` | `Execution` | `Choice` | relation selection; geometry/visibility dependent |
+| `Habitual` | `Consistent practice` | `Context` | `Repetition` | relation selection; geometry/visibility dependent |
+| `Habitual` | `Habit formation` | `Repetition` | `Automaticity` | relation selection; geometry/visibility dependent |
+| `Habitual` | `Triggering` | `Automaticity` | `Context` | relation selection; geometry/visibility dependent |
+| `Reactive` | `Opportunity recognition` | `Orienting` | `Approach` | relation selection; geometry/visibility dependent |
+| `Reactive` | `Competition` | `Approach` | `Defence` | relation selection; geometry/visibility dependent |
+| `Reactive` | `Threat detection` | `Defence` | `Orienting` | relation selection; geometry/visibility dependent |
+
+### Source-level assertions executed in connector analysis
+
+The following 9 assertions were evaluated against the **fetched UTF-8 source strings** in a JavaScript execution environment; 9 passed, 0 failed. These are *source-presence assertions*, not Node/browser regression tests and not proof of correct runtime outcomes.
+
+- PASS: shortcut dispatch
+- PASS: modifiers guard
+- PASS: wraparound index
+- PASS: depth-only skip
+- PASS: map eligibility
+- PASS: Ought special selection
+- PASS: relation dive
+- PASS: deferred busy input
+- PASS: LCA route
+
+**Pinned blobs:** graph `4eefe0a0d72c23aa3d8eb80bca46c7d247721e24`; input `93b6fae7dda9ebd5ef0ec6fb284bdbd985dd2224`; navigation `8c89cd15e04f8ad2dffeee731e7c488ecd345f15`.
+
+**Unclosed Phase 2 gates:** runtime detail registry and map eligibility inventory; actual keypresses and wrap cycles in a browser; real intermediate/reverse frames for every element, label and semantic axis. No test runner/browser is exposed by the connected GitHub file interface; the local working container has no network route to clone GitHub. These gates remain open rather than being falsely counted as passes.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
