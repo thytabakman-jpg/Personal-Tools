@@ -1,3 +1,10 @@
+## 2026-12-29 late session: source-derived 3D graph cards, partial phase delivery
+
+- Replaced two invented graph preview records with **91 records extracted from ICC-System's authoritative `Resources/triangle/components/model/graph.js`**: 13 graph spaces, 39 child terminals and 39 authored semantic relationships. See `docs/Catalogues/Triangle 3D Source Records v1.js` (commit `6af765e`). Each record has one stable ID and can appear in multiple 3D tabs without copying the record.
+- `docs/App/Triangle 3D Objects v1.js` (commit `9c3ebb3`) now creates isolated cards for individual graph nodes, edges and spaces. Its world vertex placement follows the canonical `geometry.js` unit-circle coordinate rule, but it is **not the full native Canvas renderer** and does not reproduce the production styles, 3D terminal geometry, line artwork, or animations. Cards mount lazily when visible. Existing Drawing Views are unchanged.
+- `tools/sync_triangle_graph.py` (commit `da7f688`) provides a repeatable one-way catalogue export from an authorised ICC-System checkout. It has **not been run or tested in a local checkout**; the initial catalogue was produced by parsing the canonical GitHub source. The generated catalogue and scripts must be qualified before claiming sync reliability.
+- Coverage: Terminal Objects, Lines & Artwork, Ends, Shapes & Layers and Labels & Colours have graph-derived entries; **Transitions has no native transition objects yet**. The full requirement to display the real production Triangle components, exact geometry and transitions remains OPEN. No live-site or publishing verification is claimed for these commits.
+
 # Job 5 Evidence v1
 
 The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the eleven task checkboxes (5A–5I, 5K and 5L). This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
