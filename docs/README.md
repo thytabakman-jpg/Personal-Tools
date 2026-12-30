@@ -1,5 +1,12 @@
 # My Drawing Library
 
+## Start here
+
+- **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md) or search [Drawings](Drawings/) and [Feedback](Feedback/).
+- **Edit artwork:** Change the original SVG in `Drawings/` or `Feedback/`. `Artwork/` contains organised copies; regenerate them with [Prepare Library v1.py](Prepare%20Library%20v1.py).
+- **Edit the library:** The original app and catalogue files are directly in `docs/`; `App/` and `Catalogues/` contain published copies. See the folder map below.
+- **Study Guide and Triangles:** Their source is in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide); use its project guide for editing and release routes.
+
 **Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
