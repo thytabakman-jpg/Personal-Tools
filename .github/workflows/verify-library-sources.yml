@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/validation-requests/verify-library-sources.json'
       - 'docs/Drawings/**'
       - 'docs/Feedback/**'
       - 'docs/Artwork/**'
