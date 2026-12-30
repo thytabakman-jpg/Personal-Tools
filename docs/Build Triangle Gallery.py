@@ -5,10 +5,19 @@ Do not use private repository source, authorization, cookies or learner endpoint
 No production scripts are executed while extracting. The published output is a
 derived view, not an independent source of geometry. Fail closed on source drift.
 """
-import argparse, hashlib, json, pathlib, re, urllib.request
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import urllib.request
 
+# === Published source and local output location ===
 SOURCE = "https://tzvis-study-guide.victoriouslarch1.chatgpt.site/"
 ROOT = pathlib.Path(__file__).resolve().parent
+
+
+# === Fail-closed source extraction ===
 def extract(html, name):
     start = "/*SGCOMPONENT:triangle:components/" + name + ".js:BEGIN*/"
     end = start.replace(":BEGIN", ":END")
@@ -16,15 +25,22 @@ def extract(html, name):
         raise ValueError("Missing or ambiguous published component: " + name)
     return html.split(start, 1)[1].split(end, 1)[0].strip()
 
+
+
 def section(source, start, end):
     i = source.index(start)
     j = source.index(end, i + len(start))
     return source[i:j].strip()
 
+# === Public renderer assembly and digest ===
 def build(html):
+    component_names = (
+        "model/graph", "model/palettes", "runtime/colour",
+        "runtime/state", "runtime/geometry", "runtime/semantic-geometry", "runtime/pad",
+    )
     graph, palettes, colour, state, geom, semantic, pad = (
-        extract(html, n) for n in ("model/graph", "model/palettes", "runtime/colour",
-            "runtime/state", "runtime/geometry", "runtime/semantic-geometry", "runtime/pad"))
+        extract(html, name) for name in component_names
+    )
     match = re.search(r'<script id="triangleVisualData" type="application/json">\s*(.*?)</script>', html, re.S)
     if not match:
         raise ValueError("Published visual definitions missing")
@@ -34,6 +50,7 @@ def build(html):
     if gyro.count(old) != 1:
         raise ValueError("Published gyroscope adapter needs review")
     gyro = gyro.replace(old, "const tilt=visual.tilt+.10*Math.sin(p*.82)+(previewGyroPitch||0),yaw=.16*Math.sin(s*.95)+(previewGyroYaw||0)")
+    # Dependency order is significant: model and palettes precede rendering.
     fragments = [
         "const triangleVisualDefinitions=" + json.dumps(visuals, ensure_ascii=False, separators=(",",":")) + ";",
         graph,palettes,colour,"const color = k => palettes[paletteMode][k] || '#b3c7df';",
@@ -51,11 +68,12 @@ def build(html):
     assert template.count("/*__PUBLIC_TRIANGLE_RENDERER__*/")==1
     return template.replace("/*__PUBLIC_TRIANGLE_RENDERER__*/",renderer).replace("__SOURCE_DIGEST__",digest), digest
 
+# === Command-line input, qualification, and output ===
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output",type=pathlib.Path,required=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=pathlib.Path, required=True)
     parser.add_argument("--published-html",type=pathlib.Path,help="Previously retrieved public HTML for offline qualification")
-    args=parser.parse_args()
+    args = parser.parse_args()
     if args.published_html:
         source=args.published_html.read_text()
     else:
@@ -64,10 +82,12 @@ def main():
             if response.geturl()!=SOURCE or "text/html" not in response.headers.get("Content-Type",""):
                 raise ValueError("Unexpected published source response")
             raw=response.read(60_000_001)
-            if len(raw)>60_000_000: raise ValueError("Published source exceeds bound")
+            if len(raw) > 60_000_000:
+                raise ValueError("Published source exceeds bound")
             source=raw.decode()
     page,digest=build(source)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(page)
     print("PASS generated gallery from published renderer SHA256",digest)
-if __name__=="__main__":main()
+if __name__ == "__main__":
+    main()

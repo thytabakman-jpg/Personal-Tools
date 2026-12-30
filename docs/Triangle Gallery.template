@@ -245,8 +245,8 @@ dialog::backdrop {
 /* === Responsive === */
 @media(max-width:520px) {
   header {
-  padding:10px
-}
+    padding:10px
+  }
 .grid {
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:7px
@@ -281,12 +281,13 @@ nav button {
   padding:6px
 }
 .inspector-controls {
-  grid-template-columns:repeat(2,minmax(0,1fr))
-}
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
 
 }
 
 </style>
+<!-- === Gallery document sections: styles, filters, inspector, renderer, frame loop === -->
 <!-- === Header & Toolbar === -->
 <header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
 <!-- === Main Gallery Grid === -->
