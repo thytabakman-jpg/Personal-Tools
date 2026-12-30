@@ -1,5 +1,7 @@
+// === Generated catalogue provenance ===
 // GENERATED Triangle export catalogue. Canonical authoring source: ICC-System.
 // Re-export after source changes; never edit generated artwork in this repository.
+// === Exported component records ===
 const TRIANGLE_COMPONENT_EXPORTS=[{
   file:"triangle-source-ought-g-main.svg",
   triangleComponentId:"Ought:G",
