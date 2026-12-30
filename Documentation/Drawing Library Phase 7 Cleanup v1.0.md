@@ -1,5 +1,7 @@
 # Drawing Library Phase 7 Cleanup v1.0
 
+> **Historical branch-review snapshot.** The candidate and retained-branch lists below describe the review point when this report was written, not the current remote branch inventory. Recheck actual remote refs, ahead commits, open PRs, protections and active workflows against the latest `main` before any deletion. Do not use this report alone as deletion authorization or proof that a listed branch still exists.
+
 ## Safe branch retirement
 
 The cleanup workflow `.github/workflows/clean-integrated-branches.yml` now includes nine Drawing Library reorganization branches proven to have **zero commits ahead of main** at the review point. The workflow verifies each exact branch SHA, no open PR, no protection, no active workflow and zero ahead commits against the *current* main before deleting it. It stops without deleting a changed or unmerged branch.
