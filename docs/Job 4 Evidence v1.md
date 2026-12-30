@@ -246,6 +246,14 @@ The test uses Node's `vm` to execute the **actual authored graph**, `triangleGra
 
 **Run from repository root:** `node "Projects/Study Guide/Deployment/tests/test_job4_navigation_contract.mjs"`. Record actual output, exit status and the tested commit SHA before crediting acceptance. The test does not simulate DOM focus or render intermediate animation frames; actual browser and element mapping gates remain open.
 
+## Phase 2 actual JavaScript execution result (2026-12-29)
+
+**PASS, executed in the connected V8 JavaScript runtime:** fetched the exact `ICC-System` source blobs and evaluated the actual `triangleGraphFocusOrder` and `navigationRoute` function bodies, using the authored `data` graph. Assertions passed for 13 spaces, 39 unique parent/child pairs (12 space containment and 27 terminal), 39 within-space relationships with valid endpoints, 13 authored focus orders, **169 ordered routes** between graph spaces and **432 individual route steps** with correct adjacency and destinations. Nine additional keyboard/selection source-contract assertions passed. No failing assertion was observed in this run.
+
+**Tested source blobs:** graph `4eefe0a0d72c23aa3d8eb80bca46c7d247721e24`; input `93b6fae7dda9ebd5ef0ec6fb284bdbd985dd2224`; navigation `8c89cd15e04f8ad2dffeee731e7c488ecd345f15`. This was an actual JavaScript execution of the fetched function bodies, **not** an execution of the committed Node test file and **not** a browser session. The committed Node test remains available for reproducible local CI runs.
+
+**Acceptance boundary:** graph routing and focus ordering now have passing execution evidence. Browser keyboard delivery, native Ought/detail activation, map eligibility, rapid interruptions and stable semantic geometry at start/mid/end frames remain untested. Therefore Phase 2's full 4A.2/4B.1/4B.2 gates remain OPEN; the phase is not certified complete.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
