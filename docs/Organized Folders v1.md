@@ -13,7 +13,7 @@ The site loads `docs/index.html`, which imports the organized `App/` and `Catalo
 | `Workshops/` | Exposure Therapy workshop HTML | `docs/Exposure Therapy Workshop v1.2.html` |
 | `Artwork/` | Categorized SVG copies | `docs/Drawings/`, `docs/Feedback/` |
 
-The scripts under `Scripts/` are navigation copies, **not standalone command-line entrypoints**. Execute the canonical scripts from the repository root. Some canonical utilities rely on their location under `docs/`.
+The scripts under `Scripts/` are navigation copies, **not standalone command-line entrypoints**. Execute the canonical scripts from the repository root. Some canonical utilities rely on their location under `docs/`. For a fresh dependency inventory on the checked-out revision, run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json`; historical dependency-audit documents are snapshots, not current file counts or removal authority. The scanner does not cover every SVG, generated index, external Study Guide consumer or browser-saved reference, so inspect those separately before deleting or moving assets.
 
 ## Publish workflow
 
