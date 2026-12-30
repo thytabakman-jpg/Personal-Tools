@@ -1,5 +1,8 @@
 # Resource Monitor Evaluation v1
 
+> **Experimental evaluation, not an approved production controller.** Refresh desktop measurements and current source before making admission or scheduling decisions. Preserve this file while the evaluation remains unresolved.
+
+
 **Status:** Isolated measurement candidate; not approved for production.
 
 **Document goal:** Measure the overhead and telemetry reliability of a lightweight, self-accounting Windows resource monitor before designing a persistent adaptive controller.
