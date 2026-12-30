@@ -2,6 +2,17 @@
 
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
+
+## Triangle Defence delivery gate (2026-12-30)
+
+**Not live-verified.** The six-response Defence source was committed in ICC-System at `89df74a85bb4d4e8e612c4dcd65a3db5539237db`, after the current Drawing Library animated-gallery integration (`9c51d0d48833e50ffb8872dfe30fbae4b52bf420`). Source implementation is not a Drawing Library delivery.
+
+The dependency direction is **ICC-System canonical Triangle geometry -> qualified Study Guide Sites publication -> Personal-Tools `docs/Build Triangle Gallery.py` extraction from that published HTML -> `docs/Build Library Site.py` / Publish Drawing Library -> live Drawing Library verification**. The public gallery deliberately extracts the *published* renderer, not private ICC-System source; rebuilding the library before the Study Guide release re-imports the old Defence. Do not bypass this boundary by copying private runtime source into Personal-Tools.
+
+Completion evidence requires all of the following, recorded with exact source and deployed revisions: (1) six distinct Fight, Flight, Freeze, Submission, Avoidance and Guarding animations pass full integrated application qualification; (2) authorised Study Guide release is live and its public geometry includes the six-response renderer; (3) regenerated Triangle Gallery embeds the new published-renderer digest; (4) Drawing Library Pages is published; (5) a live browser check opens **3D Objects > Terminal Objects > Defence**, confirms all six are simultaneously visible, independently moving locally within the shared floating frame, and verifies rotation, pause, reset and reduced-motion behaviour. A successful commit, unit test, build, queued workflow or stale gallery is not a substitute for the final live check.
+
+If publication or verification is blocked, record the specific blocker and keep status **NOT DELIVERED**. This cross-repository delivery gate supplements the shared release ledger in [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md).
+
 ## Start here
 
 - **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md), including [Feedback by original question number](Artwork%20Index/Feedback/README.md) and [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md). All index links open canonical SVGs, not mirrors.
