@@ -1046,28 +1046,12 @@ for(const item of ITEMS){
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
 for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
-// Job 5: Triangle tabs host the authoritative Study Guide renderer, not copied SVG scenes.
-// The Study Guide controls its own build, release and assets. This is a viewer only.
-const TRIANGLE_PAD_URL='https://tzvis-study-guide.victoriouslarch1.chatgpt.site/';
-const trianglePadHost=el('section','triangle-pad-host');
-trianglePadHost.style.cssText='display:none;width:100%;min-height:560px;grid-column:1/-1';
-const trianglePadHeading=el('h2','', 'Triangle Display PAD');
-const trianglePadHelp=el('p','view-help','This is the existing Study Guide Triangle renderer. Its imagery and controls come from the same published site, not a second Library copy. Use the Display PAD to navigate to a concept.');
-const trianglePadFrame=el('iframe');trianglePadFrame.title='Authoritative Triangle Display PAD';trianglePadFrame.loading='lazy';trianglePadFrame.referrerPolicy='no-referrer';trianglePadFrame.style.cssText='width:100%;height:min(76vh,850px);min-height:480px;border:1px solid #7775;border-radius:12px;background:transparent';
-const trianglePadLink=el('a','btn','Open Display PAD in a new tab');trianglePadLink.href=TRIANGLE_PAD_URL;trianglePadLink.target='_blank';trianglePadLink.rel='noopener noreferrer';
-const trianglePadNote=el('p','view-help','If this site blocks embedding, use the link above. The Library does not maintain a separate renderer or Triangle images.');
-trianglePadHost.append(trianglePadHeading,trianglePadHelp,trianglePadFrame,trianglePadLink,trianglePadNote);
-g.prepend(trianglePadHost);
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
-  const padTab=active.startsWith('triangle-');
-  trianglePadHost.style.display=padTab?'block':'none';
-  if(padTab && !trianglePadFrame.src)trianglePadFrame.src=TRIANGLE_PAD_URL;
-  if(!padTab && trianglePadFrame.src)trianglePadFrame.removeAttribute('src');
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
   for(const item of ITEMS){
     const p=status[item.file]||'';
-    const match=!padTab&&matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del');
+    const match=matches(item,active)&&(item.file+' '+item.title+' '+item.words).toLowerCase().includes(t)&&(st.value?(p||'none')===st.value:p!=='del');
     item.card.hidden=!match;if(match)shown++;
     if(item.migrated && item.svg===null && (!edits[item.file] || hasSlots(edits[item.file]))){
       item.img.src=item.sourceUrl;
@@ -1086,8 +1070,8 @@ function render(){
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
   const hint=active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
-  viewHelp.textContent=padTab?label+' · Shared Triangle Display PAD. The authoritative renderer and images load from the Study Guide site.':label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
-  let empty=g.querySelector('.empty-state');if(!shown&&!padTab){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
+  viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
+  let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
 const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
 function setSidebarOpen(open){sidebar.hidden=!open;sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
