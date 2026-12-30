@@ -2,6 +2,12 @@
 
 The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the eleven task checkboxes (5A–5I, 5K and 5L). This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
 
+## Owner-approved shared Display PAD contract (2026-12-29)
+
+**Decision recorded, implementation not yet verified.** The Triangle section uses interactive Display PAD objects, **not canonical standalone SVG cards**. Both My Drawing Library and Study Guide/Triangle must use **the identical canonical renderer and Triangle imagery/assets** from ICC-System. A change to a canonical image, geometry, label, colour, glow or transition is authored once and propagated to both viewers through a single versioned shared runtime/asset pipeline. Cross-site cache invalidation, version identity and release steps must be tested; do not imply a GitHub commit automatically updates both live sites. See [Job 5 specification](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#owner-decision-one-authoritative-triangle-display-pad-and-identical-imagery-2026-12-29) and [extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md#current-owner-decision-identical-triangle-display-pad-in-both-locations-2026-12-29).
+
+**Verification required:** canonical PAD source path/SHA; object ID and state contract; image/asset provenance; Library embedding and focus isolation; before/after same-image comparison in both viewers; release/cache propagation; no duplicate editable image or renderer; Original/Modified inspector isolation. Status: **OPEN**, no browser test or deployment claim.
+
 ## Completion register
 
 **Job 5 status:** REVIEW REQUIRED (existing implementation not yet reconciled)  
