@@ -11,7 +11,7 @@
 
 **Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
 
-**Dependency audit:** [Drawing Library Dependency Audit v1.0](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) documents runtime consumers, legacy URL contracts, script path assumptions, browser storage and the Phase 2 handoff. Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` for the complete current evidence.
+**Current dependency checks:** Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` from the repository root to generate a fresh candidate-reference inventory for the checked-out revision. This scanner excludes large SVG directories and generated artwork indexes; its matches are not proof of active use, and it cannot identify every external Study Guide or browser-storage consumer. Preserve `docs/Drawings/` and `docs/Feedback/` public URL identities, catalogue `sourceUrl` references, composition `data-source` references, browser saved edits/status and legacy script entrypoints unless a separately verified migration covers every consumer. Use [Organized Folders](Organized%20Folders%20v1.md) for source/mirror ownership and [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for cross-site verification. Historical audit snapshots are evidence, not the current source of truth.
 
 ## Folder authority quick map
 
