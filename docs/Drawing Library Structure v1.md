@@ -1,6 +1,6 @@
-# Drawing Library reorganization
+# Drawing Library structure and migration safeguards
 
-Status: historical reorganization specification. The artwork and supporting-file layout was merged into `main` when this record was written. The current file inventory, release state and remaining work require a fresh check against `main` and the deployed site; this document is not a live completion tracker.
+This is the standing layout and migration contract. For current paths and counts, use the [generated artwork index](Artwork%20Index/README.md) and [folder authority guide](Organized%20Folders%20v1.md), not a historical inventory.
 
 ## Authority
 - Canonical publishing source: `main:/docs`; verify the exact deployed revision separately.
@@ -8,16 +8,15 @@ Status: historical reorganization specification. The artwork and supporting-file
 - Existing `docs/AGENTS.md`, `docs/README.md`, and `CLAUDE.md` remain authoritative until migration tests pass.
 - Do not remove original files or forwarding SVGs until every reference and deployed path is reconciled.
 
-## Documented layout (revalidate against current `main`)
-- Canonical public artwork: `docs/Feedback/` and `docs/Drawings/`. Historical snapshot counts were 5,520 and 770 SVGs respectively; re-count the current `main` checkout before relying on those numbers.
-- Organized artwork mirrors: `docs/Artwork/`. The historical snapshot counted 6,290 SVG copies; verify the current inventory and byte parity with `python3 "docs/Prepare Library v1.py" --check` before claiming those counts or parity remain current.
+## Current layout
+- Canonical public artwork: `docs/Feedback/` and `docs/Drawings/`. Browse [direct canonical paths](Artwork%20Index/README.md); regenerate indexes when names change.
+- Organized artwork mirrors: `docs/Artwork/`. Verify the current inventory and byte parity with `python3 "docs/Prepare Library v1.py" --check`.
 - Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
 - Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
 - Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
 
-## Documented and proposed folder categories
+## Existing mirror categories
 - `docs/Artwork/People/`
-- `docs/Artwork/Theory and Concepts/`
 - `docs/Artwork/All Answers/`
 - `docs/Artwork/Combined People/`
 - `docs/Artwork/Etymology/`
@@ -37,4 +36,4 @@ Status: historical reorganization specification. The artwork and supporting-file
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-The organized folders exist, but canonical paths remain deliberately available. Verify whether `docs/Artwork/Theory and Concepts/` exists in the current checkout before treating that category as implemented; its listing above is a planned layout, not verified current inventory. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.
+The organized folders exist, but canonical paths remain deliberately available. There is no separate Theory and Concepts artwork mirror category in this layout; knowledge-prefixed drawings can be browsed in the [Other index](Artwork%20Index/Other/Knowledge.md). Verify catalogue membership before editing. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.

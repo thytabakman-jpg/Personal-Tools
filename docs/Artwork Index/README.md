@@ -1,10 +1,12 @@
 # Artwork navigation
 
-Non-breaking categorized indexes of canonical SVGs. These links retain original canonical addresses. This is not a physical file migration. Counts below reflect the current Git tree. The Combined People subindex has been reconciled to all 17 current SVGs.
+Find the canonical SVG to edit. These generated indexes link to `Drawings/` and `Feedback/`, never to the byte-identical `Artwork/` mirror. File counts describe paths, not completed teaching cards.
 
-- [People](People/README.md): 262
-- [All Answers](All%20Answers/README.md): 6
-- [Combined People](Combined%20People/README.md): 17
-- [Etymology](Etymology/README.md): 37
-- [Other](Other/README.md): 444
-- [Feedback](Feedback/README.md): 5520
+- [People (262)](People/README.md)
+- [All Answers (6)](All%20Answers/README.md)
+- [Combined People (17)](Combined%20People/README.md)
+- [Etymology (37)](Etymology/README.md)
+- [Other (444)](Other/README.md)
+- [Feedback by Purple Book question (5520)](Feedback/README.md)
+
+Refresh after adding, removing or renaming artwork: `python3 "docs/Artwork Index/Refresh Index.py" --write`. Verify with `--check`. See the [folder guide](../Organized%20Folders%20v1.md).

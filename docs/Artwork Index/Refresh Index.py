@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Refresh browse-only indexes from canonical filenames; no SVGs are changed."""
+from argparse import ArgumentParser
+from collections import defaultdict
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+INDEX = Path(__file__).resolve().parent
+DOCS = INDEX.parent
+
+def link(name, target):
+    return f"- [{name.replace('[', '&#91;').replace(']', '&#93;')}]({quote(target, safe='/')})\n"
+
+def page(title, rel, files, source):
+    out = f"# {title}\n\n[Back to artwork index]({rel})\n\n{len(files)} canonical SVG paths. Links open editing sources, not mirrors.\n\n"
+    return out + "".join(link(p.name, source + p.name) for p in files)
+
+def build():
+    drawings = sorted((DOCS / "Drawings").glob("*.svg"), key=lambda p:p.name.casefold())
+    feedback = sorted((DOCS / "Feedback").glob("*.svg"), key=lambda p:p.name.casefold())
+    cats = defaultdict(list)
+    for p in drawings:
+        n = p.name.lower()
+        category = ("People" if n.startswith("people - ") else
+                    "Combined People" if "combined-people" in n else
+                    "All Answers" if "all-answers" in n else
+                    "Etymology" if "etymology" in n else "Other")
+        cats[category].append(p)
+    out = {}
+    root = "# Artwork navigation\n\nFind the canonical SVG to edit. These generated indexes link to `Drawings/` and `Feedback/`, never to the byte-identical `Artwork/` mirror. File counts describe paths, not completed teaching cards.\n\n"
+    for category in ("People", "All Answers", "Combined People", "Etymology", "Other"):
+        files = cats[category]
+        if category == "Other":
+            theory = [p for p in files if p.name.lower().startswith("knowledge-")]
+            rest = [p for p in files if p not in theory]
+            out["Other/README.md"] = "# Other artwork\n\n[Back to artwork index](../README.md)\n\n" + link(f"Knowledge-prefixed concepts ({len(theory)})", "Knowledge.md") + link(f"Remaining drawings ({len(rest)})", "Remaining.md") + "\nClassification uses filenames, not catalogue membership. Check the catalogue before editing.\n"
+            out["Other/Knowledge.md"] = page("Knowledge-prefixed concepts", "README.md", theory, "../../Drawings/")
+            out["Other/Remaining.md"] = page("Remaining drawings", "README.md", rest, "../../Drawings/")
+        else:
+            out[f"{category}/README.md"] = page(category, "../README.md", files, "../../Drawings/")
+        root += link(f"{category} ({len(files)})", f"{category}/README.md")
+    groups = defaultdict(list)
+    def number(p):
+        m = re.match(r"Purple Book (\d+) ", p.name)
+        return int(m.group(1)) if m else None
+    for p in feedback:
+        n = number(p)
+        start = ((n-1)//50)*50+1 if n is not None and n > 0 else None
+        groups[start].append(p)
+    root += link(f"Feedback by Purple Book question ({len(feedback)})", "Feedback/README.md")
+    root += '\nRefresh after adding, removing or renaming artwork: `python3 "docs/Artwork Index/Refresh Index.py" --write`. Verify with `--check`. See the [folder guide](../Organized%20Folders%20v1.md).\n'
+    out["README.md"] = root
+    menu = "# Feedback by Purple Book question\n\n[Back to artwork index](../README.md)\n\nSelect a numeric range. These are original Purple Book numbers, not the Study Guide display order. Option A-D filenames are scaffolds, not completed teaching cards; other filenames still require catalogue and artwork review.\n\n"
+    for start in sorted(groups, key=lambda n: (n is None, n or 0)):
+        files = sorted(groups[start], key=lambda p: (number(p) or 0, p.name.casefold()))
+        title = f"Questions {start}–{start+49}" if start is not None else "Unnumbered feedback"
+        fname = f"Questions {start:04d}-{start+49:04d}.md" if start is not None else "Unnumbered.md"
+        menu += link(f"{title} ({len(files)} paths)", fname)
+        out["Feedback/"+fname] = page(title, "README.md", files, "../../Feedback/")
+    menu += "\nAll original public SVG addresses remain unchanged.\n"
+    out["Feedback/README.md"] = menu
+    return out
+
+def main():
+    parser = ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    expected = build()
+    stale = []
+    for rel, text in expected.items():
+        path = INDEX / rel
+        if not path.is_file() or path.read_bytes() != text.encode("utf-8"):
+            stale.append(rel)
+            if args.write:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(text.encode("utf-8"))
+    # Only flag obsolete generated range pages; never delete unknown user files.
+    extra = [p.relative_to(INDEX).as_posix() for p in (INDEX/"Feedback").glob("Questions *.md") if p.relative_to(INDEX).as_posix() not in expected]
+    for rel in stale: print("Updated:" if args.write else "Stale:", rel)
+    for rel in extra: print("Obsolete range (review):", rel)
+    print(f"Index pages: {len(expected)}; stale: {len(stale)}; obsolete ranges: {len(extra)}")
+    return int(bool(extra or (stale and args.check)))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

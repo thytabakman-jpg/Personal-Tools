@@ -2,7 +2,7 @@
 
 ## Start here
 
-- **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md) or search [Drawings](Drawings/) and [Feedback](Feedback/).
+- **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md), including [Feedback by original question number](Artwork%20Index/Feedback/README.md) and [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md). All index links open canonical SVGs, not mirrors.
 - **Edit artwork:** Change the original SVG in `Drawings/` or `Feedback/`. `Artwork/` contains organised copies; regenerate them with [Prepare Library v1.py](Prepare%20Library%20v1.py).
 - **Edit the library:** The original app and catalogue files are directly in `docs/`; `App/` and `Catalogues/` contain published copies. See the folder map below.
 - **Study Guide and Triangles:** Their source is in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide); use its project guide for editing and release routes.
@@ -59,7 +59,7 @@ The `Artwork/` directory contains byte-identical copies of the canonical SVGs, o
 
 ## Artwork navigation
 
-[Browse the complete SVG index](Artwork%20Index/README.md). The category indexes preserve existing canonical paths in `Drawings/` and `Feedback/`, keeping composed drawings, browser data and external Study Guide links intact. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
+[Browse the complete SVG index](Artwork%20Index/README.md). The category indexes link directly to canonical paths in `Drawings/` and `Feedback/`; Feedback is divided into numeric ranges of 50 original Purple Book questions. Index counts reflect SVG paths, not finished artwork. After adding, deleting or renaming a canonical SVG, regenerate the index with `python3 "docs/Artwork Index/Refresh Index.py" --write` and verify with `--check` from the repository root. This browse-only generator does not edit artwork, catalogues, IDs or runtime mirrors. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
 
 **Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
 
@@ -176,7 +176,7 @@ The live Drawing Library lists authored Feedback records, not the 3,920 generate
 
 The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
 
-1. `docs/index.html` loads `Library Catalogue v1.js` and `Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
+1. `docs/index.html` loads `Catalogues/Library Catalogue v1.js` and `App/Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
 2. When replacing an existing SVG without renaming it, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a NEW stable version query (for example `Drawings/example.svg?v=revision-2`). Replacing file bytes alone can leave a cached old preview.
 3. When adding or changing catalogue entries, verify unique numeric IDs, correct category and question, source URL, search/status behaviour and the normal Combined People view. Avoid overriding user filters or localStorage deletion state to force a card visible.
 4. Bump the static catalogue script version when catalogue contents change, and the app script version when app code changes. Keep both tags valid and loadable; validate JavaScript syntax and referenced SVG paths.

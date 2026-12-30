@@ -18,6 +18,10 @@ Recover the correct work location from any entry point. This is a **navigation a
 | Dinosaur anatomy and editable fossil-informed artwork | [Job 6](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md), [Job 6 Evidence](Job%206%20Evidence%20v1.md) | Canonical artwork, source-linked anatomy and scientific/editability constraints; confirm current checklist before implementation | Actual editable SVGs, source evidence, rendering checks and explicit acceptance |
 | Publication and live availability | [Shared release](../Documentation/Integration/CLAUDE%20Release.md), [Drawing Library README](README.md) | GitHub Pages and separately managed Study Guide site | Published SHA, served assets and live readback |
 
+## Find a canonical artwork file
+
+Use the [Artwork Index](Artwork%20Index/README.md) for direct canonical links, [Feedback by original question number](Artwork%20Index/Feedback/README.md) for the largest folder, or [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md) for a narrower search. Verify the matching catalogue record before editing. Regenerate browse-only indexes after path changes with `python3 "docs/Artwork Index/Refresh Index.py" --write` and `--check`; mirror preparation is a separate operation.
+
 ## Canonical sources versus generated mirrors
 
 | Canonical editing source | Generated/navigation counterpart | Relationship |

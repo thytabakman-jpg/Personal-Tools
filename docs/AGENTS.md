@@ -63,6 +63,8 @@ Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical c
 
 ## Find only what the task needs
 
+- Open the [canonical artwork index](Artwork%20Index/README.md) first for browsing, or its [numeric Feedback index](Artwork%20Index/Feedback/README.md) for an original Purple Book question. The index links to the editable source, not `Artwork/`. After an SVG path is added, removed or renamed, run `python3 "docs/Artwork Index/Refresh Index.py" --write` and `--check` separately from mirror preparation.
+
 - Start with filenames and targeted searches. Open the relevant SVG and only the small number of examples needed to establish the applicable template.
 - Use `rg --files docs/Drawings docs/Feedback` and filter by a person's name, concept, or Purple Book question number. Quote paths containing spaces.
 - Search for a particular record or function in the catalogue or app, then read the surrounding lines. Avoid loading entire large files into the conversation when a targeted search answers the question. Expand the search when needed for correctness.
@@ -112,7 +114,7 @@ The application intentionally excludes `LIBRARY_BLANK_FEEDBACK` from the visible
 
 The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
 
-1. `docs/index.html` loads `Library Catalogue v1.js` and `Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
+1. `docs/index.html` loads `Catalogues/Library Catalogue v1.js` and `App/Library App v1.js` with explicit static versioned query strings, in that order. Do not restore runtime `document.write` with `Date.now()` or introduce ad hoc Q2 visibility overrides.
 2. When replacing an existing SVG without renaming it, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a NEW stable version query (for example `Drawings/example.svg?v=revision-2`). Replacing file bytes alone can leave a cached old preview.
 3. When adding or changing catalogue entries, verify unique numeric IDs, correct category and question, source URL, search/status behaviour and the normal Combined People view. Avoid overriding user filters or localStorage deletion state to force a card visible.
 4. Bump the static catalogue script version when catalogue contents change, and the app script version when app code changes. Keep both tags valid and loadable; validate JavaScript syntax and referenced SVG paths.
