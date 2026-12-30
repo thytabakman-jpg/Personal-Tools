@@ -13,7 +13,7 @@ The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns *
 
 | Stage | Status | Evidence | Remaining acceptance |
 | --- | --- | --- | --- |
-| 4A Runtime graph and navigation | IN PROGRESS | Runtime graph and navigation found; historical navigation checks | Enumerate all directed edges; execute real key, wrap and interruption matrix |
+| 4A Runtime graph and navigation | IN PROGRESS | Graph topology enumerated; input.js keyboard mapping and ring wrap statically traced | Enumerate special runtime edges; execute real key, wrap and interruption matrix |
 | 4B Element correspondence | IN PROGRESS | PAD tip-growth and orientation geometry present | Complete per-element anchors and intermediate-frame evidence |
 | 4C Defect reproduction and repair | IN PROGRESS | Several historical fixes exist | Resolve pointer, Feelings, heartbeat and Behaviours-specific acceptance gaps |
 | 4D Full matrix and pedagogy/visual acceptance | IN PROGRESS | 108 historical sampled transitions; focused regression test exists | Current complete matrix, pedagogy and visual parity |
@@ -95,6 +95,30 @@ The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns *
 **Element mapping source inspection:** `map/camera.js` blob `6148ca5ed1c7c376edd3eb20e625ff3277b75a8b` includes PAD child growth from axis tips and regular/full-map handoff code; `runtime/pad.js` blob `08fde4b56e656f5e9b51468338a732da898c1603` includes projected axis frames and ECG transverse orientation. These are partial implementation anchors, **not** a completed edge × element identity table. Full 4B.1/4B.2 acceptance remains open.
 
 **Next required evidence:** identify the actual keyboard event owner and test every shortcut and wrap boundary; enumerate detail and mode edges from live eligibility; construct the element identity table with intermediate and reverse frames; run tests on the pinned integrated revision.
+
+## Phase 2 keyboard contract and semantic mapping audit (2026-12-29)
+
+**Keyboard owner found:** `ICC-System/Projects/Study Guide/Resources/triangle/components/runtime/input.js`, blob `93b6fae7dda9ebd5ef0ec6fb284bdbd985dd2224`. Static source audit, not an executed browser test.
+
+| Input | Source contract | Status |
+| --- | --- | --- |
+| Up / Ctrl+Alt+W | Activate focused eligible choice, or first choice when no focus | CODE CONFIRMED; runtime untested |
+| Down / Ctrl+Alt+S | `triangleKeyBack()` → `stageParent()` | CODE CONFIRMED; runtime untested |
+| Left / Right | Traverse authored ordered perimeter, including visible relationship labels | CODE CONFIRMED; runtime untested |
+| Ctrl+Alt+A / Ctrl+Alt+D | Same lateral keys but skip choices without `depth` eligibility | CODE CONFIRMED; runtime untested; **not equivalent** to plain Left/Right |
+| Ring wrap | `(currentIndex + step + choices.length) % choices.length` with eligible-choice scan | CODE CONFIRMED; root and Behaviours actual visual rings untested |
+| Space | Toggle regular/full map and queue identity restoration | CODE CONFIRMED; runtime untested |
+| H | Home | CODE CONFIRMED; runtime untested |
+| Held/rapid input | Repeated Space/Home ignored; while busy non-repeat input deferred via `afterMotion`; latest command wins | CODE CONFIRMED; no browser interruption test |
+| Input exclusion | Modified non-shortcut keys, dialogs, study mode, settings, editable fields and companion excluded | CODE CONFIRMED; accessibility/browser test pending |
+
+**Ordering:** `triangleGraphFocusOrder(space)` starts with the authored closing relationship, then alternates child nodes and authored relationships; it appends any remaining authored relationships. It does **not** infer every pairwise edge. The full-map keyboard list filters real visible/activatable SVG targets and uses the same authored order. Hence the 78 static parent/child movements do not enumerate every keyboard choice or interaction state.
+
+**Special-state mapping:** `triangleKeyChoices()` handles (a) full-map nodes, relations and portals, (b) native Ought presentation groups and their detail IDs, (c) active detail/anchor children, (d) ordinary node and visible relation choices. `navigation.js` treats Discrepancy in Thoughts as a relation dive, terminal graph leaves as leaf dives, and Ought native groups as non-leaf selections. These require separate transition and element correspondence rows rather than a fabricated one-to-one graph-edge mapping.
+
+**Element correspondence currently grounded in code:** graph-space containment uses `stepTo` with outer/inner camera and semantic-space transition identity; leaf dive uses `beginLeafDive`; Discrepancy uses a relation tile or camera origin anchor; regular/full map uses camera handoff, shared occupancy and PAD tip projection; PAD/heartbeat uses oriented axis geometry. This identifies mapping *families*, not every individual line, marker, vertex and label. For 4B.1, the missing deliverable is a frame-derived table per directed edge with stable semantic IDs, anchors, reverse paths and entrances/exits.
+
+**Acceptance limitation:** The actual renderer has not been launched in this audit. No keyboard keypresses, screenshots, 108-transition replay, frame-by-frame visual mapping or OBS observations were performed. Accordingly 4A.1, 4A.2, 4B.1 and 4B.2 remain open; a static code audit cannot establish full Phase 2 completion.
 
 ## Runtime directed-edge inventory
 
