@@ -122,3 +122,9 @@ Record tests for 0.1×, 0.25×, 0.5×, 1×, 2×, pause/resume, restart, start/en
 **Live publication/readback:** Owned and independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md), not inferred from a source commit.
 
 No GitHub-hosted Actions runner minutes without explicit task-specific permission. Do not copy private runtime source or credentials into public evidence.
+
+## 2026-12-30: animated object gallery candidate
+
+The approved standalone gallery UI is integrated into the six existing 3D categories. `Build Triangle Gallery.py` extracts only allowlisted visual modules from the existing public Study Guide HTML and generates `Triangle Gallery.html` during the existing Drawing Library Pages build; `Triangle Gallery.template` owns only the gallery interface and adapter. No private repository renderer files or learner data are copied into Personal-Tools. The generated gallery records the SHA-256 of its renderer. Refresh via the existing Publish Drawing Library workflow (publish=true) after a Study Guide renderer release; every ordinary Pages build also refreshes it. Prior graph inventory remains available via the previous-inventory toggle. Actual native containment transitions are not implemented; do not mark Job 5I complete.
+
+Local qualification: public renderer SHA-256 `73ce365b68178ea04c6be6e6fcf0300585d834659f970760545db44f3142d559`; 71 object previews changed pixels over logical time using Node Canvas with native Path2D; generated script and Library integration passed Node syntax checks. Full Pages build / actual browser review remain separately verifiable. Existing Study Guide released HTML was read only; no production change.

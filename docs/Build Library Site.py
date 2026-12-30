@@ -47,6 +47,7 @@ def main():
     for path in skipped:
         if not (output / path).is_file() or (output / path).read_bytes() != (DOCS / path).read_bytes():
             raise SystemExit(f"Generated URL differs from original tracked copy: {path}")
+    subprocess.run([sys.executable, str(DOCS / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
     print(f"PASS: staged {len(list(output.rglob('*.svg')))} SVG paths; verified {len(skipped)} previously tracked mirror URLs")
     return 0
 
