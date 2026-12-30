@@ -5,7 +5,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ['.github/workflows/verify-library-live.yml']
+    paths: ['.github/workflows/verify-library-live.yml', '.github/validation-requests/verify-library-live.json']
   workflow_dispatch:
 permissions:
   contents: read
