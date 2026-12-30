@@ -31,6 +31,12 @@ The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-
 
 Use NOT STARTED, IN PROGRESS, REVIEW REQUIRED, BLOCKED and DONE. Zero verified in this register is **not** a claim that no work exists. Record source SHAs, observed results and owner decisions before marking tasks DONE.
 
+## 2026-12-30 component-category implementation, partial
+
+- Personal-Tools commit `cc453661d5c9c62d5a55fa7d22bd09bda9e0024a` adds six category tabs and a many-to-many category index for **existing Library Triangle SVG records**, keyed by the existing single `item.file` identity. No duplicate cards or artwork sources are generated. Commit `282b554aedd4d302177f8dccf219b36455173d64` updates the HTML script cache version.
+- The current classification is **provisional filename/title matching**, not a native Triangle component inventory. It does not expose the canonical Canvas/3D runtime, native terminal objects, ends or transitions. Empty categories do not prove native objects are absent. Browser, production parity and published-site verification remain unperformed. No 5A–5I checkbox is newly verified by these changes alone.
+- The ICC-System canonical source was inspected: `Projects/Study Guide/Resources/triangle/data/visuals.json` holds detail-object `main` and `companion` SVG payloads; `Projects/Study Guide/Resources/triangle/components/model/graph.js` owns graph identities. This private repository is not an appropriate direct cross-origin asset URL for a public browser. A public-safe versioned component endpoint/adapter must be established before native cards can reuse those source records. Preserve canonical identity and avoid copying assets into the public repo.
+
 ## 2026-12-29 shared Display PAD integration, first implementation
 
 - **Source:** [Personal-Tools commit `e2702ecd`](https://github.com/thytabakman-jpg/Personal-Tools/commit/e2702ecd654c2bd3229574b643d458cde81d189a), `docs/Library App v1.js`. The four existing Triangle tabs now display one embedded `https://tzvis-study-guide.victoriouslarch1.chatgpt.site/` viewer instead of their separate SVG-card grid. The iframe is loaded only when a Triangle tab is active and removed when leaving it; an external-link fallback remains available if framing is denied. No renderer, Canvas geometry or image assets were copied into Personal-Tools.
