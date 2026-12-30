@@ -15,6 +15,14 @@
 
 **Mission:** Publish integrated and qualified changes to their **existing** websites, with a safe **DEPLOY EARLY** option. Never make publication a prerequisite for implementation completion in Jobs 2, 4 or 5.
 
+## Cross-repository source and publication boundaries
+
+- Drawing Library canonical source: `Personal-Tools` `main:/docs`. Edit original SVGs in `docs/Drawings/` and `docs/Feedback/`, plus canonical application and catalogue sources under `docs/`; organized folders are generated mirrors.
+- Study Guide canonical source: `ICC-System` `main:/Projects/Study Guide/`, including its `Resources` and `Deployment/src` source layout. Its release pointer and ChatGPT Sites publication are separate from Personal-Tools GitHub Pages.
+- Updating a Drawing Library SVG, syncing its mirrors or publishing GitHub Pages does **not** automatically update a separately bundled Study Guide answer diagram. Verify the exact question-to-card mapping, the consumer's source selection and both live publications before claiming cross-site parity.
+- Connector or GitHub website edits do not install or invoke an optional local pre-commit hook. After editing canonical library sources, regenerate mirrors with `python3 "docs/Prepare Library v1.py" --write` and verify with `--check`. Check the revision deployed to Pages rather than relying on queued workflow status.
+- For branch retirement, inspect the *current* branch ref and merge base, unique commits, PRs, protections and workflow consumers. Historical branch counts are not deletion authorization.
+
 ## Relevant links
 
 - **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
