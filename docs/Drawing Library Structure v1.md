@@ -1,6 +1,6 @@
 # Drawing Library reorganization
 
-Status: artwork and supporting-file layout merged into `main`. The current release state is determined by the latest successful Pages workflow, not by this document. Remaining phases cover documentation reconciliation, integration testing and cleanup.
+Status: historical reorganization specification. The artwork and supporting-file layout was merged into `main` when this record was written. The current file inventory, release state and remaining work require a fresh check against `main` and the deployed site; this document is not a live completion tracker.
 
 ## Authority
 - Current live source: `main:/docs`.
@@ -9,8 +9,8 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 - Do not remove original files or forwarding SVGs until every reference and deployed path is reconciled.
 
 ## Current layout
-- Canonical public artwork: `docs/Feedback/` (5,520 SVGs) and `docs/Drawings/` (770 SVGs).
-- Organized, byte-identical artwork mirrors: `docs/Artwork/` (6,290 SVGs).
+- Canonical public artwork: `docs/Feedback/` and `docs/Drawings/`. Historical snapshot counts were 5,520 and 770 SVGs respectively; re-count the current `main` checkout before relying on those numbers.
+- Organized artwork mirrors: `docs/Artwork/`. The historical snapshot counted 6,290 SVG copies; verify the current inventory and byte parity with `python3 "docs/Prepare Library v1.py" --check` before claiming those counts or parity remain current.
 - Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
 - Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
 - Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
@@ -37,4 +37,4 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` remains a prospective refinement. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.
+The organized folders exist, but canonical paths remain deliberately available. Verify whether `docs/Artwork/Theory and Concepts/` exists in the current checkout before treating that category as implemented; its listing above is a planned layout, not verified current inventory. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.
