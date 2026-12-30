@@ -269,6 +269,12 @@ The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blo
 
 **Limitations:** These are real handler executions with mocked DOM/stage state, not browser event dispatch, OBS keyboard forwarding, canvas rendering, or full graph/element correspondence. The mock's deferred callback executes immediately, so it does not verify animation timing or asynchronous command replacement. **Phase 2 remains open** pending rendered input and frame acceptance; do not count this as a complete 4A.2 or 4B.2 pass.
 
+## Phase 2 held-key route preservation repair
+
+**Defect identified:** the held-key repair introduced a route-interruption hazard: `afterMotion` cleared `pending` on every repeat while a transition was active. A held direction could discard intermediate steps of a multi-step route. **Source repair committed to ICC-System main:** [navigation `bf03209e`](https://github.com/thytabakman-jpg/ICC-System/commit/bf03209e11b71ead3509706493c61cd5fffaf4dd) adds `preserveRoute` for deferred commands; [input `e9303178`](https://github.com/thytabakman-jpg/ICC-System/commit/e93031784033996918746fefdd83c57cec8b572c) passes that option only for repeat events. A fresh command still clears stale route state. [Regression guard `4b09dc86`](https://github.com/thytabakman-jpg/ICC-System/commit/4b09dc86a213520414bd60f482e2e33b94eb063d) updates the test.
+
+**Executed JavaScript behaviour test PASS (2 cases):** using the actual `clearPendingTriangleRoute` and `afterMotion` functions from navigation blob `aac79cae3e5bdd05e801849ba10184ed3018e7c8`, simulated a busy transition with two pending route steps and destination selection. A repeat preserved both steps and destination; a subsequent fresh command cleared the stale steps and destination. This is a real function execution with mocked scheduling, **not browser rendering**.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
