@@ -25,18 +25,19 @@
       "source_files": {
         ".github/workflows/Public Batch v1.yml": "7e0c58f1645875669d468473a1a6987e7995d82b",
         ".github/workflows/audit-library-dependencies.yml": "6290b7419e931ec865acef208d4af60916fed2a6",
-        ".github/workflows/browser-library.yml": "a165d0da8e92a4c9e990ef2aa2a6d7487da392f8",
+        ".github/workflows/browser-library.yml": "c4c00e3a46c625941c576f4d1fa43e1b6c5c6bf7",
         ".github/workflows/clean-integrated-branches.yml": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
-        ".github/workflows/drawing-library-integrity.yml": "6835ef4d315a1948c970155279db4d397bd77e53",
+        ".github/workflows/drawing-library-integrity.yml": "3cf264769991cdf57fc3dcdc951234fd0880c848",
         ".github/workflows/goal-frame-tests.yml": "93aff23788da18c08244ae4e7a84b75ffb461244",
         ".github/workflows/persistent-native-execution.yml": "9ddc83cd59993a3a874a779081e2e0cd7b95c1d6",
         ".github/workflows/portable-source-export.yml": "0964420c02975cd7f2d3c4acc54f3f37a346ed23",
+        ".github/workflows/publish-drawing-library.yml": "94014ee7e1d73ee84eadbb609a9da1fef2119b9f",
         ".github/workflows/regression-library.yml": "4978289b508790977610c9fe41820c26dd3acea3",
-        ".github/workflows/verify-artwork-mirror.yml": "3d57546a7038fde44f419eb7e981ea31fd246350",
+        ".github/workflows/verify-artwork-mirror.yml": "8b894688c9b74af01f4d42bb78c30c1c9bdf74ac",
         ".github/workflows/verify-library-docs.yml": "5e7f793c67e6c05eb30bf122a058597cc2f86507",
-        ".github/workflows/verify-library-layout.yml": "b22105d8643e77dad965776124355183ecbeb73b",
-        ".github/workflows/verify-library-live.yml": "e346ae887cea6d327186719ab1dfd4f2af391c7a",
-        ".github/workflows/verify-library-sources.yml": "4904337bbb0388b07491021aee6a1f508368fdb3",
+        ".github/workflows/verify-library-layout.yml": "e1c3bda2deaa90dfe784515152d6a744f142fb47",
+        ".github/workflows/verify-library-live.yml": "539883a3c38d8c10320caf97411b4dab09609961",
+        ".github/workflows/verify-library-sources.yml": "8e11851e3d8f45b4b7f2f590947e67e0c86b14e0",
         "Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -641,6 +642,14 @@
         "kind": "source_files",
         "source_commit": "9a7b1d044b107cba70eee9b3792beba829f69af0"
       },
+      "4aba83ebce92f6c1ac6520fe7db7608bb56460b7": {
+        "after": "c4c00e3a46c625941c576f4d1fa43e1b6c5c6bf7",
+        "before": "a165d0da8e92a4c9e990ef2aa2a6d7487da392f8",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/browser-library.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
+      },
       "4ae992dc60ffb2751e8544bf4c4ad68edaae3f28": {
         "after": "8cf36164e19932dd0789844c79dd05a0f5beb7b2",
         "before": "0a9a6a58bd676bc7b7d9024099e68cb8aeee4a05",
@@ -841,6 +850,14 @@
         "kind": "source_files",
         "source_commit": "7d3842c7e8b859b0f608384fe214705843255e62"
       },
+      "6e01fbb988a5ffa307eb70d4bb165fb6492c9411": {
+        "after": "8e11851e3d8f45b4b7f2f590947e67e0c86b14e0",
+        "before": "4904337bbb0388b07491021aee6a1f508368fdb3",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-sources.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
+      },
       "6e8b38726b289ee857083205aad6e3cd0cdc6200": {
         "after": "f50d9dfe0e7e58bc07f9ca3c33796761fde83a89",
         "before": "e6a5bd90f2d0e2016344f37f75a74732b51d8258",
@@ -888,6 +905,14 @@
         "key": "Documentation/Tool Specifications/Question Specification.md",
         "kind": "source_files",
         "source_commit": "8c30348a748b1a437a784e333e83179a4091bb16"
+      },
+      "7603bec5b701fa60750cdf7a1de3ad3a1f957906": {
+        "after": "539883a3c38d8c10320caf97411b4dab09609961",
+        "before": "e346ae887cea6d327186719ab1dfd4f2af391c7a",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-live.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
       },
       "76e3ccf8d393d453d6cee85e0ec36fe3ebb942e7": {
         "after": "591009529eb54a25017b312a987a977a9569cc0c",
@@ -1057,6 +1082,14 @@
         "kind": "source_files",
         "source_commit": "eeea5070ef1bf9bb00062bca5a2eb8418434cdb0"
       },
+      "8c2b77dde7f8b92c4a36858779772534bda4e87d": {
+        "after": "94014ee7e1d73ee84eadbb609a9da1fef2119b9f",
+        "before": null,
+        "disposition": "ADDED",
+        "key": ".github/workflows/publish-drawing-library.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
+      },
       "8d8bd963f654b7cb0de96d961872ea4637110834": {
         "after": "283d677972fd6de4509dcf5da4b229e30210735d",
         "before": "e6bfe66b9fb8fb976b126561260491a560612b1e",
@@ -1160,6 +1193,14 @@
         "key": "Documentation/Tool Specifications/Currentness Specification.md",
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
+      },
+      "98dd4dce76d3302b49bd07a4ad69e82a5de47b6f": {
+        "after": "3cf264769991cdf57fc3dcdc951234fd0880c848",
+        "before": "6835ef4d315a1948c970155279db4d397bd77e53",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/drawing-library-integrity.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
       },
       "99026bfc9de64d84e980bf962aca716b5dc40584": {
         "after": "75cbbc45661933b95f5a796776f6ec0397327dd4",
@@ -1553,6 +1594,14 @@
         "kind": "source_files",
         "source_commit": "eedca4529b4cefdcf4a00e325b88a68af2fee5d9"
       },
+      "cce39a037b72a8198f695f3ebaf358686c7f1941": {
+        "after": "e1c3bda2deaa90dfe784515152d6a744f142fb47",
+        "before": "b22105d8643e77dad965776124355183ecbeb73b",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-layout.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
+      },
       "ce17b09ef21075bc84752b39ee4ce66709d9a501": {
         "after": "907163caef2a7bdc1d837fa5a47a986fe70d30c7",
         "before": "1acd27905a69fcf72680e3dde6c0ee74a5abda2a",
@@ -1817,6 +1866,14 @@
         "kind": "source_files",
         "source_commit": "aae866e3a4f0ae743c83e296f563f10263cd377b"
       },
+      "fb53c72714addfd5c044efcef60e816055047968": {
+        "after": "8b894688c9b74af01f4d42bb78c30c1c9bdf74ac",
+        "before": "3d57546a7038fde44f419eb7e981ea31fd246350",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-artwork-mirror.yml",
+        "kind": "source_files",
+        "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
+      },
       "fd3ed77d7dba9ac8f760b909bf77c05bc0609cd3": {
         "after": "75bd1bda970dee4abb6caf72a7540fa3065beb6f",
         "before": "71d5bf518a8971d46cc7f56080a3c1e5490ec97f",
@@ -1836,15 +1893,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "b14012482fd953ac51084c43851a28ba08569d15",
+    "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "ce926d3341bad048c86fcf57823c7dba3a78f34b0db51f4fd00c3a587f0eb716",
-      "run_id": "52645711667",
-      "source_commit": "b7fe0b73b4d0def9cb4e9b9f81698de910e12681",
+      "fingerprint": "712fac9a2e9dce77ac8e6cac99d5ca6bb20b5dcdd0eec55397058e54bc4860a9",
+      "run_id": "52662796621",
+      "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1863,9 +1920,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "7c35e1a5b2d9322bd95da8ebb9146c6b6e4400179589fd8295378fbdaedc35b9",
-      "run_id": "52647367741",
-      "source_commit": "b14012482fd953ac51084c43851a28ba08569d15",
+      "fingerprint": "a761ff1124eec5746f0581946a26f66ea6fa1e719a24ccdb3cde85393f502a31",
+      "run_id": "52662796621",
+      "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c",
       "status": "PASS"
     }
   },
