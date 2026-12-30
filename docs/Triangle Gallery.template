@@ -1,13 +1,308 @@
+<!--
+  Triangle Gallery.template
+  -------------------------
+  Template used by Build Triangle Gallery.py to produce the public
+  3D Object Gallery for My Drawing Library.
+
+  Build placeholders (must be preserved exactly):
+  - /*__PUBLIC_TRIANGLE_RENDERER__*/  ← injected renderer code
+  - __SOURCE_DIGEST__                ← SHA-256 of the injected renderer
+-->
 <!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
-*{box-sizing:border-box}body{margin:0;background:#081322;color:#eaf3ff;font:14px system-ui,sans-serif}header{position:sticky;top:0;z-index:2;background:#101b2b;border-bottom:1px solid #29415b;padding:15px 20px}h1{margin:0 0 6px;font-size:22px}nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}button,input{font:inherit;background:#182b40;color:#eaf3ff;border:1px solid #40566f;border-radius:6px;padding:8px 10px}button{cursor:pointer}button[aria-pressed=true]{background:#304e69;border-color:#a7ccf5}input{width:min(300px,100%)}main{max-width:1440px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:12px}.card{background:#101b2b;border:1px solid #29415b;border-radius:9px;overflow:hidden;min-width:0}.card h2{font-size:15px;margin:12px 12px 0}.card p{color:#a1b5ca;font-size:12px;margin:4px 12px 10px}.viewport{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#0a1525;touch-action:pan-y}.meta{color:#9fb2c8;font-size:12px;margin:6px 0}footer{padding:20px;color:#a1b5ca}button:focus-visible{outline:2px solid #c3dfff}
-.card[hidden]{display:none!important}select,textarea{font:inherit;background:#182b40;color:#eaf3ff;border:1px solid #40566f;border-radius:6px;padding:8px}select{max-width:100%}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.toolbar input[type=search]{flex:1;min-width:135px}.card-controls{display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px}.card-controls button{padding:6px 9px;font-size:12px}.card-controls select{font-size:12px;padding:5px;flex:1;min-width:105px}.card[data-status=good]{border-color:#5c9f87}.card[data-status=fix]{border-color:#c99d5c}.card[data-status=hide]{opacity:.65}.card .viewport:focus{outline:2px solid #9abdf1;outline-offset:-2px}.reviewline{color:#a8bed4;font-size:11px;padding:0 12px 10px;min-height:12px}dialog{color:#eaf3ff;background:#101b2b;border:1px solid #40566f;border-radius:12px;width:min(920px,96vw);max-height:94dvh;padding:0;overflow:auto}dialog::backdrop{background:#040a14d9}.inspector-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #29415b}.inspector-head h2{margin:0;font-size:18px}.inspector-view{display:block;width:100%;max-height:46vh;object-fit:contain;background:#0a1525;touch-action:none}.inspector-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;padding:14px 16px}.inspector-controls label{display:flex;flex-direction:column;gap:4px;color:#c7d8e9;font-size:12px}.inspector-controls input[type=range]{width:100%;padding:0}.inspector-controls textarea{width:100%;min-height:70px}.inspector-controls .wide{grid-column:1/-1}.inspector-meta{padding:0 16px 14px;font-size:12px;color:#9fb2c8;overflow-wrap:anywhere}.note{font-size:11px;color:#9fb2c8}.viewport{cursor:grab}.viewport:active{cursor:grabbing}.card button:focus-visible,dialog button:focus-visible{outline:2px solid #c3dfff}@media(max-width:520px){header{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card h2{font-size:13px;margin:8px 8px 0}.card p{font-size:10px;margin:3px 8px 5px}.card-controls{padding:5px;gap:4px}.card-controls button{font-size:11px;padding:5px}.card-controls select{min-width:0;width:100%;flex-basis:100%}nav{gap:4px;margin-top:8px}nav button{font-size:11px;padding:6px}.inspector-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header><main><p class="meta" id="count"></p><div class="grid" id="grid"></div></main><dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><canvas class="inspector-view" id="inspectCanvas" width="400" height="300" tabindex="0" aria-label="Interactive object viewport"></canvas><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Flat artwork rotates as a plane, without artificial thickness. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog><footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
+/* === Base & Reset === */
+
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:#081322;
+  color:#eaf3ff;
+  font:14px system-ui,sans-serif
+}
+/* === Layout === */
+header {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#101b2b;
+  border-bottom:1px solid #29415b;
+  padding:15px 20px
+}
+h1 {
+  margin:0 0 6px;
+  font-size:22px
+}
+nav {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+button,input {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px 10px
+}
+button {
+  cursor:pointer
+}
+button[aria-pressed=true] {
+  background:#304e69;
+  border-color:#a7ccf5
+}
+input {
+  width:min(300px,100%)
+}
+main {
+  max-width:1440px;
+  margin:auto;
+  padding:16px
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));
+  gap:12px
+}
+/* === Cards === */
+.card {
+  background:#101b2b;
+  border:1px solid #29415b;
+  border-radius:9px;
+  overflow:hidden;
+  min-width:0
+}
+.card h2 {
+  font-size:15px;
+  margin:12px 12px 0
+}
+.card p {
+  color:#a1b5ca;
+  font-size:12px;
+  margin:4px 12px 10px
+}
+.viewport {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  background:#0a1525;
+  touch-action:pan-y
+}
+.meta {
+  color:#9fb2c8;
+  font-size:12px;
+  margin:6px 0
+}
+footer {
+  padding:20px;
+  color:#a1b5ca
+}
+button:focus-visible {
+  outline:2px solid #c3dfff
+}
+
+.card[hidden] {
+  display:none!important
+}
+select,textarea {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px
+}
+select {
+  max-width:100%
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px
+}
+.toolbar input[type=search] {
+  flex:1;
+  min-width:135px
+}
+/* === Card Controls === */
+.card-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:9px 10px
+}
+.card-controls button {
+  padding:6px 9px;
+  font-size:12px
+}
+.card-controls select {
+  font-size:12px;
+  padding:5px;
+  flex:1;
+  min-width:105px
+}
+.card[data-status=good] {
+  border-color:#5c9f87
+}
+.card[data-status=fix] {
+  border-color:#c99d5c
+}
+.card[data-status=hide] {
+  opacity:.65
+}
+.card .viewport:focus {
+  outline:2px solid #9abdf1;
+  outline-offset:-2px
+}
+.reviewline {
+  color:#a8bed4;
+  font-size:11px;
+  padding:0 12px 10px;
+  min-height:12px
+}
+/* === Inspector Dialog === */
+dialog {
+  color:#eaf3ff;
+  background:#101b2b;
+  border:1px solid #40566f;
+  border-radius:12px;
+  width:min(920px,96vw);
+  max-height:94dvh;
+  padding:0;
+  overflow:auto
+}
+dialog::backdrop {
+  background:#040a14d9
+}
+.inspector-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-bottom:1px solid #29415b
+}
+.inspector-head h2 {
+  margin:0;
+  font-size:18px
+}
+.inspector-view {
+  display:block;
+  width:100%;
+  max-height:46vh;
+  object-fit:contain;
+  background:#0a1525;
+  touch-action:none
+}
+.inspector-controls {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:12px;
+  padding:14px 16px
+}
+.inspector-controls label {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  color:#c7d8e9;
+  font-size:12px
+}
+.inspector-controls input[type=range] {
+  width:100%;
+  padding:0
+}
+.inspector-controls textarea {
+  width:100%;
+  min-height:70px
+}
+.inspector-controls .wide {
+  grid-column:1/-1
+}
+.inspector-meta {
+  padding:0 16px 14px;
+  font-size:12px;
+  color:#9fb2c8;
+  overflow-wrap:anywhere
+}
+.note {
+  font-size:11px;
+  color:#9fb2c8
+}
+.viewport {
+  cursor:grab
+}
+.viewport:active {
+  cursor:grabbing
+}
+.card button:focus-visible,dialog button:focus-visible {
+  outline:2px solid #c3dfff
+}
+/* === Responsive === */
+@media(max-width:520px) {
+  header {
+  padding:10px
+}
+.grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px
+}
+.card h2 {
+  font-size:13px;
+  margin:8px 8px 0
+}
+.card p {
+  font-size:10px;
+  margin:3px 8px 5px
+}
+.card-controls {
+  padding:5px;
+  gap:4px
+}
+.card-controls button {
+  font-size:11px;
+  padding:5px
+}
+.card-controls select {
+  min-width:0;
+  width:100%;
+  flex-basis:100%
+}
+nav {
+  gap:4px;
+  margin-top:8px
+}
+nav button {
+  font-size:11px;
+  padding:6px
+}
+.inspector-controls {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+}
+
+</style>
+<!-- === Header & Toolbar === -->
+<header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
+<!-- === Main Gallery Grid === -->
+<main><p class="meta" id="count"></p><div class="grid" id="grid"></div></main>
+<!-- === Inspector Dialog === -->
+<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><canvas class="inspector-view" id="inspectCanvas" width="400" height="300" tabindex="0" aria-label="Interactive object viewport"></canvas><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Flat artwork rotates as a plane, without artificial thickness. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
+<!-- === Footer === -->
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
 <script>
 'use strict';
+// === Constants & Initial State ===
 let previewGyroYaw=0,previewGyroPitch=0;
 let ctx,W=400,H=300,isGyroPhase=0,isGyroPrecession=0,parentSpinAngle=0,parentTumbleAngle=0,parentRockPhase=0,padPhase=0,feelingsGyroSpinAngle=0,feelingsGyroPrecessionAngle=0,tumbleSpeed=3;
 const reduced=false,spin=true,affectDemoPaused=false,links=true,axisValues={Valence:50,Arousal:50,Dominance:50};
 /*__PUBLIC_TRIANGLE_RENDERER__*/
+// === Category & Record Definitions ===
 const categories=['All','Shapes & Layers','Terminal Objects','Lines & Artwork','Ends','Labels & Colours','Transitions'];
 const recs=[
  {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
@@ -24,6 +319,7 @@ const $=id=>document.getElementById(id);
 const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
 const kindNames={triangle:'Native triangle geometry',gyro:'Native gyroscope',tetra:'Native tetrahedron',pad:'Native three-axis geometry',axis:'Native axis artwork',glyph:'Native animated terminal glyph · planar artwork',relation:'Native animated relationship artwork · planar artwork'};
 // Native spatial geometry retains its renderer; planar glyphs orbit as zero-thickness artwork.
+// === Utility Functions ===
 const planar=r=>r.kind==='glyph'||r.kind==='relation';
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
@@ -51,6 +347,7 @@ const makeButton=(name,fn)=>{const b=document.createElement('button');b.textCont
 function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
 function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
 function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
+// === Card Creation ===
 for(const r of recs){
  Object.assign(r,defaults());
  r.id=r.kind+':'+(r.edge?r.space+':'+r.edge.a+':'+r.edge.b:r.key||r.name);
@@ -78,6 +375,7 @@ function update(){
  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
  $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
 }
+// === Event Handling & Controls ===
 query.addEventListener('input',update);$('statusFilter').onchange=update;
 $('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=playing?'Pause all':'Play all';$('motionToggle').setAttribute('aria-pressed',String(playing));update()};
 $('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
@@ -85,6 +383,7 @@ $('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>
 query.value=new URLSearchParams(location.search).get('q')||'';
 window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update()};update();
 const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=inspectCanvas.getContext('2d');
+// === Inspector Logic ===
 function syncInspector(){
  if(!selected)return;const r=selected;
  $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
@@ -116,6 +415,7 @@ inspectCanvas.addEventListener('pointermove',e=>{if(!drag||!selected)return;cons
 inspectCanvas.addEventListener('pointerup',()=>drag=null);inspectCanvas.addEventListener('pointercancel',()=>drag=null);
 inspectCanvas.addEventListener('wheel',e=>{if(!selected)return;e.preventDefault();selected.zoom=clamp(selected.zoom*Math.exp(-e.deltaY*.001),.5,2.5);syncInspector();drawInspector()},{passive:false});
 inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selected;if(e.key===' '){pauseSelected()}else if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();syncInspector();drawInspector()});
+// === Rendering ===
 function draw(r,t){
  ctx=r.ctx;W=r.canvas.width;H=r.canvas.height;
  ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(W/2+(r.panX||0),H/2+(r.panY||0));ctx.scale(r.zoom||1,r.zoom||1);ctx.rotate(r.roll||0);ctx.translate(-W/2,-H/2);try{isGyroPhase=t*SEMANTIC_PHASE_RATE;isGyroPrecession=t*.30;
@@ -148,5 +448,6 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
+// === Initialisation ===
 requestAnimationFrame(tick);
 </script></html>
