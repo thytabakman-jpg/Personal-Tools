@@ -1,3 +1,33 @@
+## 2026-12-30 Phase 1: canonical renderer replacement contract (source inspection)
+
+**Scope and status:** Architecture inventory and integration contract only. No runtime, build or publishing behaviour changed. This is partial evidence for Job 5A/5B, not completion of their full inventory or browser tests.
+
+### Inspected source revisions
+
+- ICC-System `Deployment/src/triangle/manifest.json` blob `cde30486dabb1272b6e2a89ced114ad3e5d3a84b`: 5 CSS and 42 JavaScript entries in declared concatenation order, including graph, object registry, semantics, visual definitions, palette, state, geometry, labels, PAD, semantic geometry, animation, navigation, input and presentation. **Do not treat the current seven-fragment gallery extraction as a complete production dependency closure.**
+- ICC-System `Resources/triangle/components/runtime/state.js` blob `05aad0216f6d39bcc5bf0589e07c5e5bad3908fd`: module-scope mutable path/selection, camera, hit regions, phases, animation and settings; `localStorage`, `matchMedia` and global clock references. A multi-card adapter must isolate runtime instances and persistence/keyboard scope, not merely swap a global Canvas `ctx`.
+- ICC-System `Resources/triangle/components/runtime/geometry.js` blob `287df65e80ca7bbed246435c4041506b31eaf0a9`: `C`/`ctx`, `ResizeObserver`, `W`/`H`, projection, scene painter; depends on motion state, semantics and PAD.
+- ICC-System `Resources/triangle/components/runtime/animation.js` blob `0324455e40406cbd043366aced21e077030fd35a`: frame orchestration, navigation transitions and geometry; depends on shared state and renderer.
+- ICC-System `Resources/triangle/components/runtime/pad.js` blob `62d8dd2ca12cc76efc08681cc1ce78cc22b5b3b6`: Feelings PAD axes, geometry and animation, not a standalone interchangeable image.
+- Personal-Tools `docs/App/Triangle 3D Objects v1.js` blob `df6e35308fa61527d8f1e6544806134a018ce7ff`: existing card UI, `window.renderTriangle3DObjects(active,query)`, lazy card creation and per-card pointer rotation; **independent simplified drawing logic** must be retired only after replacement parity.
+- Personal-Tools `docs/Catalogues/Triangle 3D Source Records v1.js` blob `49ccdceec899ca46d2e05a39b0a811ee435b8f7a`: generated IDs `space:<space>`, `node:<space>:<node>`, `edge:<space>:<a>:<b>`, `glyph:<name>`, `transition:<name>`; `categories[]` supports many-to-many tab membership. Existing evidence records 124 entries (13 spaces, 39 terminals, 39 edges, 27 glyphs, 6 motion paths); **these are source-derived records, not verified complete native visual coverage**.
+- Personal-Tools `docs/Library App v1.js` blob `4ef51b6e441b4a78797087f9d5103a4808f0aca5`: six `3d-*` tabs coexist with six `triangle-*` tabs. The latter and other drawing families are separate routes; do not conflate or delete them.
+- Personal-Tools `docs/Build Triangle Gallery.py` blob `b2eeada287b9aa145274a4a1f974823c42ad22e0`: fetches published Study Guide, extracts seven components, filters `triangleVisualData` to Thoughts only, slices source by textual sentinels, injects a gyro patch and `/*__PUBLIC_TRIANGLE_RENDERER__*/` with `__SOURCE_DIGEST__`. This is **not** a stable canonical build.
+- Personal-Tools `docs/Triangle Gallery.template` blob `0bde0c2f0038d4795c96c6ecf7449c858d5173de`: gallery grid, filters, per-card review statuses, inspector, animation controls and source digest; preserve the user-facing features while changing the renderer.
+- Personal-Tools `docs/Build Library Site.py` blob `d210a2ec7ca304dffb7fd6bc25d1ec354d7c7c21`: staged site build invokes `Build Triangle Gallery.py`, so the dependency on published Study Guide is transitive. Source contains literal `\\n` sequences in its staging block; syntax/execution qualification is pending.
+
+### Phase 2 integration interface to implement in ICC-System
+
+One public-safe, versioned Triangle-only build with a component-view adapter. Suggested *contract*, not an existing API:
+`mount({element, componentId, initialState, sourceRevision, mode}) -> {setState, play, pause, seek, resize, dispose, getRevision}`.
+Each mounted card owns Canvas/context, camera, selected component, animation clock, listeners and disposal. Source graph, visual definitions, colour semantics, geometry and motion implementation stay canonical; `componentId` resolves through a single generated registry and retains `categories[]` across tabs. `mode` separates static object isolation from native transition inspection. Existing Study Guide/OBS entry points remain unchanged.
+
+**Public/private gate:** Publish only an audited Triangle-only artifact, no learner/Study Guide data, host sync, secrets or private endpoints. The package is generated from ICC-System, pinned by revision and digest; Personal-Tools consumes the artifact without scraping ChatGPT Sites. Preserve existing Library card status storage, tabs, URLs and all-card visibility; offscreen cards can suspend rendering, not disappear from browsing.
+
+**Acceptance gate before deleting old renderer:** render `node:Is:Necessity`, `node:Is:Possibility`, `edge:Is:Necessity:Actuality` (Necessary truth), and Feelings/PAD native components against production at identical camera and motion state; confirm independent simultaneous cards, cross-tab ID/status persistence, transitions, keyboard containment, cleanup, public payload audit, source SHA, cache invalidation and OBS/Study Guide regressions. No browser parity or deployment verification has yet been run.
+
+**Open inventory before 5A/5B can be checked:** enumerate native PAD sub-elements, all visual registry identities and renderer dependencies, current `triangle-*` tab consumers, source-to-card initial-state mappings, the exact existing review/status persistence keys and current release/publishing entry points. Verify actual repository checkouts and staged build execution before implementing or removing anything.
+
 ## 2026-12-29 follow-up: native registry and motion inventory
 
 - Extended the source-derived catalogue to **124 records**: 13 spaces, 39 graph terminals, 39 semantic edges, 27 named reviewed native terminal glyphs, and six identified production motion paths. The glyph names are from `geometry.js:reviewedTerminalGlyph`; the transition identifiers are tied to production animation/geometry functions.
