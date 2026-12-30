@@ -275,6 +275,10 @@ The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blo
 
 **Executed JavaScript behaviour test PASS (2 cases):** using the actual `clearPendingTriangleRoute` and `afterMotion` functions from navigation blob `aac79cae3e5bdd05e801849ba10184ed3018e7c8`, simulated a busy transition with two pending route steps and destination selection. A repeat preserved both steps and destination; a subsequent fresh command cleared the stale steps and destination. This is a real function execution with mocked scheduling, **not browser rendering**.
 
+## Phase 3 visual repairs (started 2026-12-29)
+
+**Branch-fold semantic-label opacity repair:** [ICC-System commit `c6d854bd5f635b55897290f38727a2f9230fde47`](https://github.com/thytabakman-jpg/ICC-System/commit/c6d854bd5f635b55897290f38727a2f9230fde47) changes `Resources/triangle/components/map/camera.js` so `mapBranchFoldFrame` no longer forces every text/glyph's opacity to `1` on ordinary frames. It preserves each element's authored opacity, suppressing visibility only at a mathematically edge-on frame where inverse-label compensation cannot be computed. The previous unconditional `mapFoldStyle(el,'opacity',labelFrameStable?1:0)` could brighten subdued labels during the fold. This is a source-level repair; no before/after browser capture or rendered visual acceptance is claimed. Phase 2's unfinished browser gates remain explicitly open while Phase 3 proceeds by owner direction.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
