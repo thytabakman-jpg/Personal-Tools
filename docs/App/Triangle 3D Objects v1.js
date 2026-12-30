@@ -15,6 +15,15 @@
    const heading=document.createElement('b');heading.textContent=record.title;
    const detail=document.createElement('div');detail.className='subtitle';
    detail.textContent=record.space+' · '+record.kind+' · ICC-System graph source';
+   if(record.kind==='glyph'||record.kind==='transition'){
+     const info=document.createElement('div');info.className='subtitle';
+     info.textContent=record.kind==='glyph'
+       ?'Native reviewed terminal glyph in ICC-System. The production Canvas symbol has not been exported; no substitute artwork is displayed.'
+       :'Native motion path in ICC-System. Animation is not yet exported; no substitute transition is displayed.';
+     const owner=document.createElement('code');owner.textContent=record.source;
+     card.append(heading,detail,info,owner);
+     return card;
+   }
    const canvas=document.createElement('canvas');canvas.width=500;canvas.height=300;
    canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;cursor:grab;border-radius:8px;background:#101b2b';
    canvas.setAttribute('aria-label','Rotate '+record.title+' component preview');
