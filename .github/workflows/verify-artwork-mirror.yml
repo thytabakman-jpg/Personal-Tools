@@ -1,5 +1,8 @@
 name: Verify Artwork Mirror
 on:
+  push:
+    branches: [main]
+    paths: ['.github/validation-requests/verify-artwork-mirror.json']
   pull_request:
     paths:
       - 'docs/Artwork/**'
