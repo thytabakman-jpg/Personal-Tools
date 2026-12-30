@@ -2,6 +2,9 @@
 
 [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Release](../Integration/CLAUDE%20Release.md)
 
+
+**Cross-system authority:** [ICC-System Claude guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/CLAUDE.md) and [Study Guide source guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) describe the separate Study Guide/Triangles system. Job 6 owns editable dinosaur artwork in Personal-Tools; a Library asset is not automatically an approved Study Guide asset or a deployed Triangle component.
+
 ## Current task routing and educational acceptance
 
 The authoritative [Job 6 checklist](../Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) contains **eight tasks, 6A–6H**. [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md) records source-confirmed asset availability, specimen/provenance, anatomy element IDs, uncertainty, targeted edits, browser tests, scientific/Pedagogy QA and release handoff. The older single **6A** anatomical framework and historical **5J** content are preserved below as detailed requirements, not a second active task queue.
