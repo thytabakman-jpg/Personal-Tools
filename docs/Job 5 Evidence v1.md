@@ -31,6 +31,12 @@ The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-
 
 Use NOT STARTED, IN PROGRESS, REVIEW REQUIRED, BLOCKED and DONE. Zero verified in this register is **not** a claim that no work exists. Record source SHAs, observed results and owner decisions before marking tasks DONE.
 
+## First canonical component integration investigation (2026-12-30)
+
+- Verified live `get_triangle_object({object_id:"Ought:G"})` returns `status: OK`, a revision-bound canonical object named **Root-normative grammar**, with separate `main` and `companion` SVG records. Live release inspection returned base `835cf5b0615b7d4243cbc4e3f0c1396e7b0b259ce80967ca163d841b58d6d0dc`. This confirms a real component and a read interface **to the connected assistant**, not a public browser-readable API.
+- **Integration blocker:** Public GitHub Pages cannot directly call the authenticated private Study Guide connector, and no public-safe read-only component endpoint or embedded component route has been established. Exporting a one-time copy of `main` to Personal-Tools would violate the owner requirement of one image/source and automatic updates. Therefore no copied image or misleading fake shared preview was committed.
+- **Next executable prerequisite:** Add a read-only, publicly accessible and cache-versioned component-scoped view/feed to the authoritative Study Guide site, explicitly exposing approved public artwork and stable object IDs without credentials or learner data; verify its public URL, CSP and CORS. Then consume that URL from the Library using `Ought:G` as the first test, confirm the same source revision and image after one canonical edit, and only then generalise to other categories.
+
 ## 2026-12-30 component-category implementation, partial
 
 - Personal-Tools commit `cc453661d5c9c62d5a55fa7d22bd09bda9e0024a` adds six category tabs and a many-to-many category index for **existing Library Triangle SVG records**, keyed by the existing single `item.file` identity. No duplicate cards or artwork sources are generated. Commit `282b554aedd4d302177f8dccf219b36455173d64` updates the HTML script cache version.
