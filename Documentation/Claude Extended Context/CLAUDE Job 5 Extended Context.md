@@ -6,7 +6,7 @@ Read only the sections needed for an assigned task. Historical findings are not 
 
 ## Current execution routing and pedagogy
 
-The authoritative [Job 5 checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) has **nine checkboxes (5A–5I)**. [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) holds the source-linked object inventory, classification, browser/preview fidelity, shared adapter, performance, inspector and completion evidence. Existing implementations require verification; the current evidence register starts at zero verified tasks, not zero implemented features.
+The authoritative [Job 5 checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) has **eleven checkboxes (5A–5I and 5K–5L)**. [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) holds the source-linked object inventory, classification, browser/preview fidelity, shared adapter, performance, inspector and completion evidence. Existing implementations require verification; the current evidence register starts at zero verified tasks, not zero implemented features.
 
 **Pedagogy gate:** Each interactive preview must faithfully communicate the source Triangle's conceptual identities, axes, labels, relationships and meaningful transitions. Verify intermediate frames and reverse navigation, not only final states. Catalogue and preview affordances must distinguish actual interaction from static art and sandboxed experimental modifications from accepted production. Record misconception/cognitive-load risks, observed defects, repairs and source revisions. Native Pedagogy output, when available, supplements actual browser and educational verification; do not claim a native run without executing it.
 
