@@ -230,6 +230,14 @@ The following 9 assertions were evaluated against the **fetched UTF-8 source str
 
 **Unclosed Phase 2 gates:** runtime detail registry and map eligibility inventory; actual keypresses and wrap cycles in a browser; real intermediate/reverse frames for every element, label and semantic axis. No test runner/browser is exposed by the connected GitHub file interface; the local working container has no network route to clone GitHub. These gates remain open rather than being falsely counted as passes.
 
+## Phase 2 final static qualification and execution boundary
+
+An additional eight source-presence assertions passed against `runtime/input.js` blob `93b6fae7dda9ebd5ef0ec6fb284bdbd985dd2224`: authored focus order; full-map portal activation; native Ought group enumeration; detail registry traversal; visible-node eligibility; visible-relationship eligibility; Back dispatch; and focus restoration. Together with the prior nine, **17/17 static source assertions passed**. These checks are deliberately not represented as browser tests.
+
+**Execution attempt:** The connected browser tool was attempted but returned: “Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.” The local runtime has Chromium installed but no checked-out ICC-System repository and no connector-to-container file bridge. Consequently a meaningful browser test against the current authored Triangle is unavailable in this session. A blank Chromium smoke test would not verify Job 4 and was not substituted.
+
+**Phase 2 disposition:** **BLOCKED ON RUNTIME ACCESS, NOT DONE.** Static authored graph and keyboard navigation contracts have been recorded, but real input acceptance and exhaustive per-element intermediate-frame correspondence cannot be certified from source text alone. To close Phase 2, open ChatGPT in the connected browser-extension context with the Study Guide Triangle live page, or supply a mounted source checkout/test artefact. Then execute real keypress and reverse/wrap tests, capture frames, record exact SHA and check every element mapping. This is an execution dependency, not permission to advance to Phase 3.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
