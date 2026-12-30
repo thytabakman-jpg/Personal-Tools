@@ -2,7 +2,7 @@
 
 [Back to artwork index](README.md)
 
-49 canonical SVG paths. Links open editing sources, not mirrors.
+50 canonical SVG paths. Links open editing sources, not mirrors.
 
 - [behavioural-and-cognitive-therapies-people.svg](../../Drawings/behavioural-and-cognitive-therapies-people.svg)
 - [clinical-supervision-knowledge.svg](../../Drawings/clinical-supervision-knowledge.svg)
@@ -53,3 +53,4 @@
 - [triangle-learn-watkins-ought-to-be.svg](../../Drawings/triangle-learn-watkins-ought-to-be.svg)
 - [triangle-learn-watkins-ought-to-do.svg](../../Drawings/triangle-learn-watkins-ought-to-do.svg)
 - [triangle-learn-watkins-reason-sensitive.svg](../../Drawings/triangle-learn-watkins-reason-sensitive.svg)
+- [triangle-source-ought-g-main.svg](../../Drawings/triangle-source-ought-g-main.svg)
