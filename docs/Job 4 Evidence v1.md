@@ -254,6 +254,15 @@ The test uses Node's `vm` to execute the **actual authored graph**, `triangleGra
 
 **Acceptance boundary:** graph routing and focus ordering now have passing execution evidence. Browser keyboard delivery, native Ought/detail activation, map eligibility, rapid interruptions and stable semantic geometry at start/mid/end frames remain untested. Therefore Phase 2's full 4A.2/4B.1/4B.2 gates remain OPEN; the phase is not certified complete.
 
+## Phase 2 implemented navigation repairs
+
+Two source repairs have been committed to `ICC-System/main`:
+
+1. [`fffbdab7742c1fc75428c025bb5b90c7badca9c6`](https://github.com/thytabakman-jpg/ICC-System/commit/fffbdab7742c1fc75428c025bb5b90c7badca9c6): Ctrl+Alt+W/A/S/D now resolves physical `KeyboardEvent.code` when available, avoiding altered printable `event.key` under Ctrl+Alt on some keyboard layouts. Existing character fallback remains.
+2. [`5bc0da61a3617dfc47226ad5b4a4a15be6d40b7e`](https://github.com/thytabakman-jpg/ICC-System/commit/5bc0da61a3617dfc47226ad5b4a4a15be6d40b7e): while a motion is busy, held arrow/alternate directional key repeats now update the latest deferred command instead of being discarded. Space/Home repeats remain suppressed; `afterMotion` retains latest-command-wins semantics.
+
+The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_job4_navigation_contract.mjs) has corresponding source guards, committed as `62bcd3579228bd95948eeb896612655e851fab0e` and `b01180a82160cf1eeeb4bff14d0406572d05bd5f`. These are **implemented repairs**, but not independently verified in the actual browser. No claim of animation parity or Phase 2 acceptance is made.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
