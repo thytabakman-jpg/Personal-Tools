@@ -5,10 +5,17 @@ Do not use private repository source, authorization, cookies or learner endpoint
 No production scripts are executed while extracting. The published output is a
 derived view, not an independent source of geometry. Fail closed on source drift.
 """
-import argparse, hashlib, json, pathlib, re, urllib.request
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import urllib.request
 
+# === Published source and local output location ===
 SOURCE = "https://tzvis-study-guide.victoriouslarch1.chatgpt.site/"
 ROOT = pathlib.Path(__file__).resolve().parent
+# === Fail-closed source extraction ===
 def extract(html, name):
     start = "/*SGCOMPONENT:triangle:components/" + name + ".js:BEGIN*/"
     end = start.replace(":BEGIN", ":END")
@@ -21,6 +28,7 @@ def section(source, start, end):
     j = source.index(end, i + len(start))
     return source[i:j].strip()
 
+# === Public renderer assembly and digest ===
 def build(html):
     graph, palettes, colour, state, geom, semantic, pad = (
         extract(html, n) for n in ("model/graph", "model/palettes", "runtime/colour",
@@ -51,6 +59,7 @@ def build(html):
     assert template.count("/*__PUBLIC_TRIANGLE_RENDERER__*/")==1
     return template.replace("/*__PUBLIC_TRIANGLE_RENDERER__*/",renderer).replace("__SOURCE_DIGEST__",digest), digest
 
+# === Command-line input, qualification, and output ===
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=pathlib.Path,required=True)
