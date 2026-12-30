@@ -37,4 +37,4 @@ Status: artwork and supporting-file layout merged into `main`. The current relea
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` remains a prospective refinement. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for verified consumers and unresolved external risks.
+The organized folders exist, but canonical paths remain deliberately available. `docs/Artwork/Theory and Concepts/` remains a prospective refinement. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.
