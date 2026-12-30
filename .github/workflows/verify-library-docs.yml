@@ -1,5 +1,8 @@
 name: Verify Drawing Library documentation
 on:
+  push:
+    branches: [main]
+    paths: ['.github/validation-requests/verify-library-docs.json']
   pull_request:
     paths:
       - 'CLAUDE.md'
