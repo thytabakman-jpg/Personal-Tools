@@ -31,6 +31,12 @@ The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-
 
 Use NOT STARTED, IN PROGRESS, REVIEW REQUIRED, BLOCKED and DONE. Zero verified in this register is **not** a claim that no work exists. Record source SHAs, observed results and owner decisions before marking tasks DONE.
 
+## 2026-12-29 shared Display PAD integration, first implementation
+
+- **Source:** [Personal-Tools commit `e2702ecd`](https://github.com/thytabakman-jpg/Personal-Tools/commit/e2702ecd654c2bd3229574b643d458cde81d189a), `docs/Library App v1.js`. The four existing Triangle tabs now display one embedded `https://tzvis-study-guide.victoriouslarch1.chatgpt.site/` viewer instead of their separate SVG-card grid. The iframe is loaded only when a Triangle tab is active and removed when leaving it; an external-link fallback remains available if framing is denied. No renderer, Canvas geometry or image assets were copied into Personal-Tools.
+- **Current limitation:** This is a source-level integration, **not** proof that the ChatGPT Sites origin permits iframe embedding, that the page opens directly to its Triangle Display PAD, or that a particular Library object maps to an initial state. It loads the existing combined Study Guide site, not a new purpose-built embeddable route. No browser/device test or live GitHub Pages publication/readback was performed. A separate website release still controls when source changes to the canonical renderer become visible.
+- **Next:** Verify iframe permissions and real interactive behaviour in the published Library. If framing is blocked, create a safe embeddable route or versioned shared bundle owned by ICC-System rather than copying images. Add stable object-ID/deep-link selection and isolated keyboard focus; test original/modified inspector on the same runtime. Reconcile the Library's historical Triangle SVG catalogue entries without deleting unrelated canonical artwork or breaking links. Keep 5A–5I OPEN until their full criteria pass.
+
 ## 5A–5B. Object and renderer inventory
 
 | Stable object ID | Actual tab/group | Source repository/path/SHA | SVG/Canvas/JS/3D/composite | State/data dependencies | Controls and lifecycle | Interactive/static/limited preview | Security and public/private boundary | Observed result |
