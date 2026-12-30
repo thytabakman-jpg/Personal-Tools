@@ -3,6 +3,9 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
+
+**Cross-system authority:** [ICC-System Claude guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/CLAUDE.md) and [Study Guide source guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) describe the separate Study Guide/Triangles system. Job 6 owns editable dinosaur artwork in Personal-Tools; a Library asset is not automatically an approved Study Guide asset or a deployed Triangle component.
+
 ## Start here
 
 **Outcome:** My Drawing Library provides a discoverable dinosaur catalogue and a reversible, genuinely editable SVG anatomy workflow. Learners can identify supported bones, teeth, sutures, fenestrae and landmarks while distinguishing fossil evidence from inference; editors can correct a named structure without destroying the original artwork or adjacent anatomy.
