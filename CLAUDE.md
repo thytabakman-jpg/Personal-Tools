@@ -10,7 +10,7 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 **Job 4 execution:** [29-task Triangle checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md#start-here) · [transition/element/performance evidence](docs/Job%204%20Evidence%20v1.md) · [extended choreography](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%204%20Extended%20Context.md). Historical sampled transitions and transferred tasks require current verification; original 4F remains performance. Release publication is separate.
 
-**Job 5 execution:** [nine-task Library/inspector checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) · [source-linked evidence](docs/Job%205%20Evidence%20v1.md) · [technical context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md). Job 4 owns production Triangle choreography; Job 5 owns Library adapter/previews/inspector; shared release owns publication.
+**Job 5 execution:** [eleven-task Library/inspector checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) · [source-linked evidence](docs/Job%205%20Evidence%20v1.md) · [technical context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md). Job 4 owns production Triangle choreography; Job 5 owns Library adapter/previews/inspector; shared release owns publication.
 
 **Job 6 execution:** [eight-task dinosaur anatomy checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
 
