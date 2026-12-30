@@ -15,10 +15,10 @@
  function sync(){
    const category=categories[active];
    if(!category)return;
-   const url='Triangle%20Gallery.html?'+new URLSearchParams({category,q:query}).toString();
+   const url='Triangle%20Gallery.html?'+new URLSearchParams({category,q:query,v:'rotation-1'}).toString();
    link.href=url;
    if(!iframe){
-     iframe=document.createElement('iframe');iframe.title='Interactive Triangle object gallery';
+     iframe=document.createElement('iframe');iframe.title='Interactive Triangle object gallery';iframe.allowFullscreen=true;
      iframe.style.cssText='display:block;width:100%;height:84vh;min-height:420px;border:0;border-radius:8px;background:#081322';
      iframe.src=url;iframe.addEventListener('load',()=>sync());
      panel.append(iframe);
