@@ -293,6 +293,10 @@ Added [`Deployment/tests/test_job4_phase3_geometry.mjs`](https://github.com/thyt
 
 Owner requested prioritising noticeable improvements rather than only subtle defects. [ICC-System commit `fb8915c3`](https://github.com/thytabakman-jpg/ICC-System/commit/fb8915c3908f4f4637dba9c759b6443f6e2a7cbe) adjusts `foldChildPreviews` so child outlines stay visible through 82% of the fold instead of beginning their fade at 65%. The named preview geometry still reaches its target at 80%; the remaining 18% crossfade now follows that arrival rather than preceding it. This is a source-level choreography improvement, not yet a rendered comparison. Check overlap/brightness and reverse motion before accepting visual parity.
 
+## Phase 3 performance and glitch acceptance gate
+
+The owner explicitly requires **no increase in rendering cost or animation glitches** for the identity-preserving transformation architecture. [Job 4 specification commit `ddc847b5`](https://github.com/thytabakman-jpg/Personal-Tools/commit/ddc847b5c45428363aa04820ca8aa0dfa306c9cf) adds a mandatory Behaviours-first pilot, equivalent before/after frame pacing and allocation comparison where accessible, visual identity correspondence, reverse/rapid/interrupted/reduced-motion checks, and an optimise-or-revert rule on material regressions. **Status: OPEN.** No benchmark or browser acceptance has yet established parity; prior geometry tests do not satisfy this gate.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
