@@ -344,11 +344,11 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Dependencies:** 7B.
 
 
-## the shared release process deployment separation (2026-12-28)
+## Shared release process deployment separation (2026-12-28)
 
-Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (`main` is canonical after retirement of the recovery branch; reverify before integration), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING JOB 6 RELEASE** and hand the release package to [shared release process](../Integration/CLAUDE%20Release.md). Job 4 does **not** require a live deployment, live FPS measurement, or the shared release process completion to close its own documented implementation scope.
+Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (`main` is canonical after retirement of the recovery branch; reverify before integration), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING SHARED RELEASE** and hand the release package to [shared release process](../Integration/CLAUDE%20Release.md). Job 4 does **not** require a live deployment, live FPS measurement, or the shared release process completion to close its own documented implementation scope.
 
-Any historical wording about publishing, release issues or live acceptance is a **the shared release process handoff**, not a Job 4 completion gate. the shared release process can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
+Any historical wording about publishing, release issues or live acceptance is a **shared release process handoff**, not a Job 4 completion gate. The shared release process can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
 
 ## Drawing Library repository layout and source ownership
 
