@@ -4,6 +4,14 @@
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
+## Current owner decision: identical Triangle Display PAD in both locations (2026-12-29)
+
+The Triangle section is **interactive Display PAD content**, not a collection of canonical SVG artwork cards. My Drawing Library is to **load the same authoritative Display PAD renderer, image/geometry assets, labels, semantic colours, glow, animation and navigation** used by the Study Guide/Triangle. There must be **one canonical Triangle source** in ICC-System, not duplicated images or independently edited renderers in Personal-Tools. Editing a canonical Triangle image or renderer once must reach both viewing locations through a documented shared entry point and release/cache mechanism.
+
+Implementation route: inventory the existing Library Triangle tabs and actual PAD entry point; identify a stable object-ID/initial-state interface; choose a public-safe shared embed or versioned bundle without exposing private source or learner data; integrate focus and lifecycle isolation; reuse the exact runtime for the Original/Modified transition inspector; verify a real canonical visual change in both viewers with source SHAs, identical intermediate frames and cache/version checks. If cross-origin framing is prohibited, use a single canonical versioned build distributed to both sites, never a manually maintained second renderer. An iframe or link alone does not guarantee automatic update propagation across separately deployed sites.
+
+The existing Library may separately catalogue SVG artwork; **do not conflate those SVG catalogue entries with the Triangle section's interactive objects**. Preserve Feedback, People, All Answers and other artwork families. Job 4 retains ownership of Triangle animation changes, Job 5 owns embedding and inspection, and shared release owns publication. No task is complete merely because this decision is documented. [Binding Job 5 specification](../Claude%20Jobs/CLAUDE%20Job%205.md#owner-decision-one-authoritative-triangle-display-pad-and-identical-imagery-2026-12-29).
+
 ## Current execution routing and pedagogy
 
 The authoritative [Job 5 checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) has **eleven checkboxes (5A–5I and 5K–5L)**. [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) holds the source-linked object inventory, classification, browser/preview fidelity, shared adapter, performance, inspector and completion evidence. Existing implementations require verification; the current evidence register starts at zero verified tasks, not zero implemented features.
