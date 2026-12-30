@@ -13,6 +13,18 @@
 
 **Current dependency checks:** Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` from the repository root to generate a fresh candidate-reference inventory for the checked-out revision. This scanner excludes large SVG directories and generated artwork indexes; its matches are not proof of active use, and it cannot identify every external Study Guide or browser-storage consumer. Preserve `docs/Drawings/` and `docs/Feedback/` public URL identities, catalogue `sourceUrl` references, composition `data-source` references, browser saved edits/status and legacy script entrypoints unless a separately verified migration covers every consumer. Use [Organized Folders](Organized%20Folders%20v1.md) for source/mirror ownership and [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for cross-site verification. Historical audit snapshots are evidence, not the current source of truth.
 
+## Repeatable dependency and publication verification
+
+Run from the repository root against the latest checked-out `main`:
+
+```sh
+python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json
+python3 "docs/Prepare Library v1.py" --check
+python3 "docs/Regression Library v1.py" --local
+```
+
+For a full release, also use `Maintenance/Browser Library v1.py` for browser-based Drawing Library checks and `Maintenance/Study Guide Library Link v1.py` for the separate Study Guide integration. `docs/Regression Library v1.py --live` compares deployed bytes and is meaningful only after the corresponding GitHub Pages deployment finishes. Verify the exact deployed revision, not merely a successful commit or queued workflow. Browser smoke tests use isolated storage and do not prove the owner's saved edits or every artwork mapping. Check cross-repository consumers before changing SVG paths, catalogue identities or stored browser keys. Refer to [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for the complete release contract.
+
 ## Folder authority quick map
 
 | Location | Responsibility | Edit authority |
