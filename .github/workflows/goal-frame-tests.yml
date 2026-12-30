@@ -5,6 +5,7 @@ on:
     branches:
       - "main"
     paths:
+      - '.github/validation-requests/goal-frame-tests.json'
       - "Tools/goal.py"
       - "Tools/multiobject.py"
       - "Tools/show_me_the_math.py"
