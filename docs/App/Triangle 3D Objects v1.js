@@ -7,9 +7,11 @@
 (function(){
  const host=document.getElementById('g');
  if(!host||typeof TRIANGLE_3D_SOURCE_RECORDS==='undefined')return;
+ // === Canonical source records and cached cards ===
  const records=TRIANGLE_3D_SOURCE_RECORDS;
  const spaces=new Map(records.filter(r=>r.kind==='layer').map(r=>[r.space,r]));
  const views=new Map();
+ // === Construct one isolated component preview ===
  function build(record){
    const card=document.createElement('article');card.className='c triangle3d-card';card.dataset.triangle3d=record.id;
    const heading=document.createElement('b');heading.textContent=record.title;
@@ -30,11 +32,13 @@
    const reset=document.createElement('button');reset.type='button';reset.className='btn';reset.textContent='Reset rotation';
    const ctx=canvas.getContext('2d');let yaw=.35,pitch=.55,drag=null;
    const group=spaces.get(record.space);const nodes=group?.nodes||[];
+   // Model-space nodes are projected independently of the production renderer.
    const world=nodes.map((name,i)=>{const a=Math.PI/2+i*2*Math.PI/nodes.length;return {name,x:Math.cos(a),y:0,z:Math.sin(a)}});
    const proj=p=>{const x=p.x*Math.cos(yaw)-p.z*Math.sin(yaw),z=p.x*Math.sin(yaw)+p.z*Math.cos(yaw);
      const y=p.y*Math.cos(pitch)-z*Math.sin(pitch),depth=p.y*Math.sin(pitch)+z*Math.cos(pitch);
      const scale=95*4.8/(4.8+depth);return {x:250+x*scale,y:150+y*scale}};
    const edgeKey=e=>e.a+'|'+e.b;
+   // === Preview drawing: edges first, then labelled nodes ===
    function draw(){
      if(!ctx)return;ctx.clearRect(0,0,500,300);
      const pts=world.map(proj), edges=group?.edges||[];
@@ -51,12 +55,14 @@
        ctx.fillStyle=['#8b7be7','#5dbac4','#e3ad66'][i%3];ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fill();
        ctx.fillStyle='#f3f7ff';ctx.textAlign='center';ctx.font='bold 13px system-ui';ctx.fillText(nodes[i],p.x,p.y-17)});
    }
+   // === Pointer rotation and camera reset ===
    canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
    canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-drag.y)*.012));drag={x:e.clientX,y:e.clientY};draw()});
    canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
    reset.onclick=()=>{yaw=.35;pitch=.55;draw()};
    card.append(heading,detail,canvas,reset);draw();return card;
  }
+ // === Public filtering and lazy card creation ===
  window.renderTriangle3DObjects=function(active,query){
    const is3d=active.startsWith('3d-');let shown=0;
    const term=(query||'').toLowerCase();
