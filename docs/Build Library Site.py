@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Build the complete static Drawing Library in an isolated output directory.
+
+Original public paths are preserved. Generated artwork and support copies are
+recreated from canonical sources even when a checkout still has tracked mirrors.
+The source checkout is never modified.
+"""
+import argparse
+import pathlib
+import runpy
+import shutil
+import subprocess
+import sys
+
+DOCS = pathlib.Path(__file__).resolve().parent
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=pathlib.Path)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output.exists() or output == DOCS or DOCS in output.parents or output in DOCS.parents:
+        parser.error("Output must be a new directory outside the canonical docs tree")
+    support = set(runpy.run_path(str(DOCS / "Sync Library v1.py"))["MIRRORS"].values())
+    skipped = []
+    def ignore(directory, names):
+        relative = pathlib.Path(directory).relative_to(DOCS)
+        omit = []
+        for name in names:
+            path = relative / name
+            if name == "__pycache__" or name.endswith(".pyc"):
+                omit.append(name)
+            elif path.as_posix() in support or (
+                path.parts[0] == "Artwork" and path.suffix.lower() == ".svg"
+            ):
+                omit.append(name)
+                skipped.append(path)
+        return omit
+    shutil.copytree(DOCS, output, ignore=ignore)
+    for script in ("Sync Library v1.py", "Sync Artwork v1.py"):
+        for mode in ("--write", "--check"):
+            subprocess.run([sys.executable, str(output / script), mode], check=True)
+    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--check"], check=True)
+    # When pre-migration copies are available, prove each generated file is
+    # byte-identical to the existing URL, including every artwork mirror.
+    for path in skipped:
+        if not (output / path).is_file() or (output / path).read_bytes() != (DOCS / path).read_bytes():
+            raise SystemExit(f"Generated URL differs from original tracked copy: {path}")
+    print(f"PASS: staged {len(list(output.rglob('*.svg')))} SVG paths; verified {len(skipped)} previously tracked mirror URLs")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
