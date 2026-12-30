@@ -1,3 +1,10 @@
+## 2026-12-29 follow-up: native registry and motion inventory
+
+- Extended the source-derived catalogue to **124 records**: 13 spaces, 39 graph terminals, 39 semantic edges, 27 named reviewed native terminal glyphs, and six identified production motion paths. The glyph names are from `geometry.js:reviewedTerminalGlyph`; the transition identifiers are tied to production animation/geometry functions.
+- Updated the sync script to parse the canonical glyph registry and validate transition owners. Its execution against a checkout and a byte-for-byte parity test are not yet verified.
+- Glyph and transition entries now appear in their corresponding tabs as **source identifiers, not fabricated Canvas drawings**. Native terminal symbols, 3D geometry, production line artwork and animations are not rendered in the Library. The user-requested phase is therefore **not complete**.
+- Publication of these commits and live visual QA are not yet verified.
+
 ## 2026-12-29 late session: source-derived 3D graph cards, partial phase delivery
 
 - Replaced two invented graph preview records with **91 records extracted from ICC-System's authoritative `Resources/triangle/components/model/graph.js`**: 13 graph spaces, 39 child terminals and 39 authored semantic relationships. See `docs/Catalogues/Triangle 3D Source Records v1.js` (commit `6af765e`). Each record has one stable ID and can appear in multiple 3D tabs without copying the record.
