@@ -1,5 +1,8 @@
 # Population Review v2 integration record
 
+> **Completed integration receipt.** Retained for exact provenance and evidence-capsule recovery; this is not a live setup or release instruction. Consult current repository READMEs for operational steps.
+
+
 Source archive: Personal Tools Population Review v2.zip; SHA-256 `467dc6c33cefc84fc2d09c5bbefb4d034a97b313a8ffd9d01dcdea9638af6d62`. Its common release base was Personal Tools v1.25.zip (SHA-256 `bcd0417a41b594896abc373c2a5f4d80a388f04a203b71350536080fc28956c7`), pinned to GitHub commit `1a6db05a175c129a327e03f83712c7b79c6c1557`. The GitHub integration branch was based on `117f35a7323bab45bf56eebf35feeb2c95856ae3`.
 
 ## Complete archive-member disposition
