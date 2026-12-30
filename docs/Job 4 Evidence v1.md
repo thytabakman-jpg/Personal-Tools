@@ -76,6 +76,26 @@ The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns *
 4. Complete element and intermediate-frame matrices, full regression, pedagogy review and proportionate performance comparison.
 5. Mark each of the 29 checkboxes only with exact acceptance evidence, then record the integrated SHA and hand off to shared release.
 
+## Phase 2 graph-derived inventory (2026-12-29)
+
+**Method:** Parsed the `data` object from the current `ICC-System/Projects/Study Guide/Resources/triangle/components/model/graph.js` blob `4eefe0a0d72c23aa3d8eb80bca46c7d247721e24`. Enumerated each authored containment child once in each direction. This is a **static topology count**, not a browser navigation pass, and not a complete valid-input matrix.
+
+| Static category | Unique pairs | Directed candidates | Qualification |
+| --- | ---: | ---: | --- |
+| Graph-space parent/child (`data[child]` exists) | 12 | 24 | Enter/back are implemented by navigation route; current browser execution not checked |
+| Terminal children (`data[child]` absent) | 27 | 54 | Includes Ought Be/Do/Reason, whose native-group semantics differ from ordinary leaf dives |
+| **Graph-derived total** | **39** | **78** | Not a full count of valid runtime actions |
+
+**Graph spaces:** `root`, `Thoughts`, `Feelings`, `Behaviours`, `Ought`, `Is`, `Want`, `Valence`, `Dominance`, `Arousal`, `Intentional`, `Habitual`, `Reactive`.
+
+**Additional actions excluded from the 78:** Discrepancy relation dive/back, Ought native detail selection, special detail records, regular/full-map mode handoffs, lateral jumps between graph spaces, rotations, ring wrap, invalid actions and repeated/interrupting input. Historical 108 recorded transitions are a different test inventory and must not be compared numerically to 78 as if their scope matched.
+
+**Navigation source inspection:** `runtime/navigation.js` blob `8c89cd15e04f8ad2dffeee731e7c488ecd345f15` defines `navigationRoute` (lowest common ancestor routing), `stepTo` and `completeNavigation`, `afterMotion` (latest queued deliberate action), `visualBack`, `select`, and `selectRelation`. These are implementation evidence only. The keyboard handler itself, including Ctrl+Alt+W/A/S/D and ring wrap, has **not yet been traced to its owning file or executed**. No pass is claimed for 4A.2.
+
+**Element mapping source inspection:** `map/camera.js` blob `6148ca5ed1c7c376edd3eb20e625ff3277b75a8b` includes PAD child growth from axis tips and regular/full-map handoff code; `runtime/pad.js` blob `08fde4b56e656f5e9b51468338a732da898c1603` includes projected axis frames and ECG transverse orientation. These are partial implementation anchors, **not** a completed edge × element identity table. Full 4B.1/4B.2 acceptance remains open.
+
+**Next required evidence:** identify the actual keyboard event owner and test every shortcut and wrap boundary; enumerate detail and mode edges from live eligibility; construct the element identity table with intermediate and reverse frames; run tests on the pinned integrated revision.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
