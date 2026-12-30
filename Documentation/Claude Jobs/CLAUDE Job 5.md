@@ -35,6 +35,8 @@
 
 **Acceptance:** The same Triangle object and image identities resolve to the same canonical source revision in both viewers; edits are made once, propagate via documented release/cache mechanics, and produce visual/behavioural parity. Confirm with actual browser frames, keyboard interactions, source revision checks, update propagation and rollback. Job 4 owns changes to the underlying Triangle choreography; Job 5 owns the shared viewing integration. This decision refines tasks 5A–5I without adding checklist items or marking unverified work complete.
 
+**Execution clarification:** Tasks 5A–5E and 5I apply the [single authoritative Display PAD decision](#owner-decision-one-authoritative-triangle-display-pad-and-identical-imagery-2026-12-29). Do not interpret “preview” as recreating a static SVG card. The Library's Triangle viewer loads the actual PAD; separate SVG catalogue entries remain distinct artwork. Every Triangle image and visual element shares its canonical source across both websites, with versioned releases and cache checks.
+
 ## Active checklist
 
 - [ ] **5A. Inventory real objects and current tabs**
