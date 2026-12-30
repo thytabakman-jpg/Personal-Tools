@@ -416,6 +416,15 @@ inspectCanvas.addEventListener('pointermove',e=>{if(!drag||!selected)return;cons
 inspectCanvas.addEventListener('pointerup',()=>drag=null);inspectCanvas.addEventListener('pointercancel',()=>drag=null);
 inspectCanvas.addEventListener('wheel',e=>{if(!selected)return;e.preventDefault();selected.zoom=clamp(selected.zoom*Math.exp(-e.deltaY*.001),.5,2.5);syncInspector();drawInspector()},{passive:false});
 inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selected;if(e.key===' '){pauseSelected()}else if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();syncInspector();drawInspector()});
+// === Renderer navigation map ===
+// draw(r, t): shared canvas entry point for gallery cards and inspector.
+// drawCard(r): renders an individual gallery preview.
+// drawInspector(): renders the selected object in the enlarged inspector.
+// tick(now): advances animation and refreshes visible previews.
+// Camera orientation is assembled in draw(); planar artwork orientation is
+// prepared by orientArtwork(). Source geometry comes from the injected
+// /*__PUBLIC_TRIANGLE_RENDERER__*/ block above.
+// The gallery previews are independent canvases, not the Study Guide stage.
 // === Rendering ===
 function draw(r,t){
  ctx=r.ctx;W=r.canvas.width;H=r.canvas.height;
