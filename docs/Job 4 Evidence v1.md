@@ -297,6 +297,10 @@ Owner requested prioritising noticeable improvements rather than only subtle def
 
 The owner explicitly requires **no increase in rendering cost or animation glitches** for the identity-preserving transformation architecture. [Job 4 specification commit `ddc847b5`](https://github.com/thytabakman-jpg/Personal-Tools/commit/ddc847b5c45428363aa04820ca8aa0dfa306c9cf) adds a mandatory Behaviours-first pilot, equivalent before/after frame pacing and allocation comparison where accessible, visual identity correspondence, reverse/rapid/interrupted/reduced-motion checks, and an optimise-or-revert rule on material regressions. **Status: OPEN.** No benchmark or browser acceptance has yet established parity; prior geometry tests do not satisfy this gate.
 
+## Phase 3 child-outline identity timing correction
+
+[ICC-System commit `0f9fa627`](https://github.com/thytabakman-jpg/ICC-System/commit/0f9fa627c45ea765581e55a83c795e1be16badf8) changes the ordinary named child-outline preview to use the shared `q=motionSmooth(u/.8)` geometry clock rather than raw `u`. The preview now reaches its named destination corners at 80% of the handoff and remains fully visible until 82%, avoiding the previous geometry/fade mismatch. Source-level check **PASS** at eight sampled times (0, .2, .4, .6, .8, .82, .9, 1): destination reached at .8 and fade begins at .82. **Not browser-rendered; no frame pacing or glitch comparison.** The complete identity-preserving Canvas-to-map architecture and no-regression acceptance gate remain OPEN.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
