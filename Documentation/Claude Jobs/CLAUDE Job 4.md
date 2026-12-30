@@ -278,6 +278,16 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** All listed cases pass or remaining failures are explicitly documented.
 - **Dependencies:** 5B.
 
+### Phase 3 owner acceptance gate: continuous transformation without added rendering cost or glitches (2026-12-29)
+
+The owner prioritises visibly continuous, identity-preserving transformation over fade-and-replace, **without increased rendering cost or animation glitches**. This is a mandatory acceptance gate for the proposed architecture, not a claim that it has already passed.
+
+- Start with **Behaviours** as a limited pilot. Preserve named vertex/line identity, semantic colours, label attachment and holographic transparency from first through last frame. Avoid a temporary duplicate representation where direct geometric interpolation is viable. Extend to Thoughts and Feelings only after the pilot passes.
+- Capture a **before baseline** and an **after comparison** for equivalent transitions on the same runtime, viewport, animation settings and input sequence. Include at least median and worst-case or p95 frame duration when timing is accessible, plus DOM/Canvas allocations or redraw counts when useful. Keep a source-level operation-count comparison when a renderer is unavailable, but do not treat it as proof of equal frame pacing.
+- **Pass:** no meaningful increase in frame time, allocations, dropped frames or memory growth; no new freezes, jumps, detached lines/labels, flicker or midpoint swaps. Test forward, reverse, rapid repeated toggles, rotation, interruption and reduced-motion mode. A material regression blocks rollout; optimise or revert the pilot rather than accepting prettier but less reliable animation.
+- Prefer lightweight 2D interpolation and reuse of existing render surfaces; avoid per-frame Canvas creation, redundant DOM nodes and heavyweight 3D work. Verify behaviour in the slower desktop/OBS environment when available; explicitly record unavailable environments rather than claiming a pass.
+- Keep the gate **OPEN** until both visual correspondence and comparable computational evidence are recorded. This gate tightens tasks 5A–5C, 6A–6D and 7A–7C; it does not replace them or relax their existing requirements.
+
 ### Transferred task 6A: Capture comparable performance baseline (Job 4F)
 
 The owner selected practical evidence of improvement and visual parity. Detailed profiling, physical desktop access and OBS benchmarks are not mandatory; use the smallest evidence that supports the actual change.
