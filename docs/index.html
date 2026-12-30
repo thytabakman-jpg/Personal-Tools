@@ -2,7 +2,7 @@
 <header class="library-header"><div class="topbar"><button class="btn sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="librarySidebar">◀ Hide sidebar</button><h1>My Drawing Library v2</h1><input type="search" id="q" placeholder="Search words in your drawings" aria-label="Search words in your drawings"></div></header>
 <div class="library-layout"><aside id="librarySidebar" class="library-sidebar" aria-label="Library controls">
 <details open><summary>Drawing views</summary><nav class="sidebar-nav" id="fl" aria-label="Drawing library tabs"></nav></details>
-<details><summary>3D Objects</summary><nav class="sidebar-nav" id="object3dFilters" aria-label="3D object categories"></nav><p class="view-help">3D renderer components are not yet imported. Existing SVG cards remain under Drawing views.</p></details>
+<details><summary>3D Objects</summary><nav class="sidebar-nav" id="object3dFilters" aria-label="3D object categories"></nav><p class="view-help">Interactive graph previews are available in Shapes & Layers. Full native Triangle renderer integration remains in progress.</p></details>
 <details><summary>Status</summary><div class="choice-list" id="statusChoices"><button type="button" data-value="">All status</button><button type="button" data-value="none">Unmarked</button><button type="button" data-value="fix">Needs fixing</button><button type="button" data-value="ok">Looks good</button><button type="button" data-value="del">Deleted</button></div></details>
 <details><summary>Jump to drawing</summary><label class="visually-hidden" for="jumpSearch">Find a drawing</label><input type="search" id="jumpSearch" placeholder="Find a drawing"><div id="jumpResults" class="jump-results" aria-live="polite"></div></details>
 <details><summary>Display</summary><div class="choice-heading">Drawing background</div><div class="choice-list" id="backgroundChoices"><button type="button" data-value="checker">Transparency checkerboard</button><button type="button" data-value="#111d2e">Study Guide navy</button><button type="button" data-value="#ffffff">White</button><button type="button" data-value="#000000">Black</button><button type="button" data-value="#808080">Grey</button></div><div class="choice-heading">Layout</div><div class="choice-list" id="layoutChoices"><button type="button" data-layout="grid">Grid</button><button type="button" data-layout="compact">Compact grid</button><button type="button" data-layout="list">List</button></div><div class="choice-heading">Theme</div><button class="btn" id="th">Light / Dark</button></details>
@@ -14,4 +14,5 @@
 <script src="Catalogues/Feedback%20Catalogue%20v1.js"></script>
 <script src="Catalogues/Blank%20Feedback%20Catalogue%20v1.js"></script>
 <script src="Catalogues/Triangle%20Component%20Exports%20v1.js?v=1"></script>
-<script src="App/Library%20App%20v1.js?v=separate-3d-navigation-20261230-1"></script></body></html>
+<script src="App/Library%20App%20v1.js?v=interactive-3d-20261230-1"></script>
+<script src="App/Triangle%203D%20Objects%20v1.js?v=1"></script></body></html>
