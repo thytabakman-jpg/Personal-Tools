@@ -279,6 +279,10 @@ The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blo
 
 **Branch-fold semantic-label opacity repair:** [ICC-System commit `c6d854bd5f635b55897290f38727a2f9230fde47`](https://github.com/thytabakman-jpg/ICC-System/commit/c6d854bd5f635b55897290f38727a2f9230fde47) changes `Resources/triangle/components/map/camera.js` so `mapBranchFoldFrame` no longer forces every text/glyph's opacity to `1` on ordinary frames. It preserves each element's authored opacity, suppressing visibility only at a mathematically edge-on frame where inverse-label compensation cannot be computed. The previous unconditional `mapFoldStyle(el,'opacity',labelFrameStable?1:0)` could brighten subdued labels during the fold. This is a source-level repair; no before/after browser capture or rendered visual acceptance is claimed. Phase 2's unfinished browser gates remain explicitly open while Phase 3 proceeds by owner direction.
 
+## Phase 3 Feelings Compass handoff clipping repair
+
+**Source repair:** [ICC-System commit `a0eace7561e9be7604db4f5d64a9deaa076b48dd`](https://github.com/thytabakman-jpg/ICC-System/commit/a0eace7561e9be7604db4f5d64a9deaa076b48dd) enlarges the transparent handoff paint bounds in `map/camera.js` `mapAffectHandoff` from `Math.max(5,f.length*.20)` to `Math.max(5,f.length*.65)`. The handoff painter draws transverse/off-axis Compass artwork, not only the axis endpoints; the former endpoint-only margin risked clipping heartbeat, rings or vine at oblique projected poses. This is a targeted, reversible source change; no captured frames establish a visual pass. Verify at oblique poses, in both handoff directions, and compare rendering cost because a larger offscreen surface can be more expensive. **Phase 3 remains in progress.**
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
