@@ -32,6 +32,13 @@ def section(source, start, end):
     j = source.index(end, i + len(start))
     return source[i:j].strip()
 
+# === Extraction contract and assembly order ===
+# Source: published Study Guide HTML, not private repository files.
+# extract() requires exactly one BEGIN/END marker for each named component.
+# section() selects bounded runtime fragments; marker drift fails the build.
+# build() retains source dependency order and a narrowly scoped gyro preview
+# adapter. The adapter is intentionally fail-closed if its source changes.
+# The output digest identifies the exact injected public renderer.
 # === Public renderer assembly and digest ===
 def build(html):
     component_names = (
