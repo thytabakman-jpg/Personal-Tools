@@ -1,5 +1,8 @@
 name: Verify Drawing Library runtime layout
 on:
+  push:
+    branches: [main]
+    paths: ['.github/validation-requests/verify-library-layout.json']
   pull_request:
     paths:
       - 'docs/App/**'
