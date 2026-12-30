@@ -41,6 +41,15 @@ const TABS=[
   {id:'triangle-layers',label:'Triangle · Shapes & Layers'},
   {id:'triangle-labels',label:'Triangle · Labels & Colours'}
 ];
+// 3D objects have their own navigation namespace. SVG exports remain in Drawing views.
+const OBJECT3D_TABS=[
+  {id:'3d-terminal',label:'Terminal Objects'},
+  {id:'3d-lines',label:'Lines & Artwork'},
+  {id:'3d-ends',label:'Ends'},
+  {id:'3d-transitions',label:'Transitions'},
+  {id:'3d-layers',label:'Shapes & Layers'},
+  {id:'3d-labels',label:'Labels & Colours'}
+];
 let active='combined-people';
 const SOURCE_ID_RENAMES= {
   "001_ref-first-six-questions-feedback-v1-q1-feedback-a.svg": "crisis-intervention-feedback-q1.svg",
@@ -897,6 +906,8 @@ function displayName(item){
   return `${groupFor(item)}${question?` · Q${question}`:''}`;
 }
 function matches(item,tab){
+  // 3D geometry and motion require genuine native renderer exports, not SVG proxies.
+  if(tab.startsWith('3d-'))return false;
   const qn=questionNumber(item),f=item.file.toLowerCase(),title=item.title.toLowerCase();
   if(/^q[1-6]$/.test(tab))return qn===Number(tab.slice(1));
   if(tab==='feedback')return /feedback/.test(f);
@@ -1074,6 +1085,10 @@ for(const item of ITEMS){
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
 for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
+for(const tab of OBJECT3D_TABS){
+  const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;
+  b.onclick=()=>{active=tab.id;render()};document.getElementById('object3dFilters').append(b);
+}
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
@@ -1097,7 +1112,7 @@ function render(){
   for(const b of document.querySelectorAll('.sidebar-nav .filter-btn')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=TABS.find(t=>t.id===active)?.label||'';
-  const hint=Object.hasOwn(TRIANGLE_CATEGORY_RULES,active)?'Existing SVG records matching this category are shown provisionally. Native Triangle Canvas/3D component extraction and shared source-linked previews are not yet available; these are not a complete inventory.':active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
+  const hint=active.startsWith('3d-')?'3D renderer objects are not connected yet. These categories are reserved for native Triangle components, not exported SVG cards.':Object.hasOwn(TRIANGLE_CATEGORY_RULES,active)?'Existing SVG records matching this category are shown provisionally. Native Triangle Canvas/3D component extraction and shared source-linked previews are not yet available; these are not a complete inventory.':active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
