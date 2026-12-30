@@ -25,7 +25,7 @@ The scripts under `Scripts/` are navigation copies, **not standalone command-lin
 
 No symlinks, redirects or automatic background commits are assumed. Existing public SVG addresses and saved browser identities remain unchanged.
 
-See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md), [structure specification](Drawing%20Library%20Structure%20v1.md) and [Drawing Library README](../README.md).
+See [dependency audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md), [structure specification](Drawing%20Library%20Structure%20v1.md) and [Drawing Library README](README.md).
 
 ## Current editing and verification entry point
 
