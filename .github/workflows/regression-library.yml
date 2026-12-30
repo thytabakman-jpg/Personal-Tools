@@ -1,5 +1,8 @@
 name: Drawing Library phase 6 regression
 on:
+  push:
+    branches: [main]
+    paths: ['.github/validation-requests/regression-library.json']
   pull_request:
     paths:
       - 'docs/Regression Library v1.py'
