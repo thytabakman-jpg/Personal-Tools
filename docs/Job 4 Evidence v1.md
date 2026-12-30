@@ -283,6 +283,12 @@ The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blo
 
 **Source repair:** [ICC-System commit `a0eace7561e9be7604db4f5d64a9deaa076b48dd`](https://github.com/thytabakman-jpg/ICC-System/commit/a0eace7561e9be7604db4f5d64a9deaa076b48dd) enlarges the transparent handoff paint bounds in `map/camera.js` `mapAffectHandoff` from `Math.max(5,f.length*.20)` to `Math.max(5,f.length*.65)`. The handoff painter draws transverse/off-axis Compass artwork, not only the axis endpoints; the former endpoint-only margin risked clipping heartbeat, rings or vine at oblique projected poses. This is a targeted, reversible source change; no captured frames establish a visual pass. Verify at oblique poses, in both handoff directions, and compare rendering cost because a larger offscreen surface can be more expensive. **Phase 3 remains in progress.**
 
+## Phase 3 geometry regression and execution
+
+Added [`Deployment/tests/test_job4_phase3_geometry.mjs`](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_job4_phase3_geometry.mjs) in [commit `91b090e8`](https://github.com/thytabakman-jpg/ICC-System/commit/91b090e8fc6ea17111c76557ff3aaaa06c17936e). The Node test checks three named geometry families at seven frames each, finite positions, exact endpoints, noncollapsed first edges, mirrored midpoint and the label-opacity and handoff-margin source guards.
+
+**Executed JavaScript function check PASS:** evaluated the actual `mapAssemblyFrame` from `map/camera.js` blob `d6e1907050e19085a7daa9a391088e086e0103f0` with the same three geometry families × seven frames = **21 geometry frames**. Finite geometry, noncollapsed first edges, exact endpoints and visual-source guards passed. This execution did **not** run the committed Node file or use a browser. Behaviours in-browser midpoint, pointer cleanup and all rendered visual parity remain OPEN; Phase 3 is not complete.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
