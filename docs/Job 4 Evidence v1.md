@@ -263,6 +263,12 @@ Two source repairs have been committed to `ICC-System/main`:
 
 The [navigation contract test](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_job4_navigation_contract.mjs) has corresponding source guards, committed as `62bcd3579228bd95948eeb896612655e851fab0e` and `b01180a82160cf1eeeb4bff14d0406572d05bd5f`. These are **implemented repairs**, but not independently verified in the actual browser. No claim of animation parity or Phase 2 acceptance is made.
 
+## Phase 2 keyboard handler execution (2026-12-29)
+
+**PASS: eight behavioural cases** executed by evaluating the actual `triangleKeyboard` and `runStageKey` function bodies extracted from `runtime/input.js` blob `07ccc46a260d4f6c7c7d0ba359c6aeabbb3815d9` with a mocked stage environment and authored-choice fixture. Observed: initial Left selects last choice; Right wraps last-to-first; ordinary Right traverses a relationship; Ctrl+Alt+D and Ctrl+Alt+A skip a non-depth relationship in opposite directions; Ctrl+Alt+W activates the focused node even when `event.key` is a non-letter and `event.code` is `KeyW`; Ctrl+Alt+S invokes Back; held ArrowRight during a busy transition dispatches to the deferred-command path. No assertion failed.
+
+**Limitations:** These are real handler executions with mocked DOM/stage state, not browser event dispatch, OBS keyboard forwarding, canvas rendering, or full graph/element correspondence. The mock's deferred callback executes immediately, so it does not verify animation timing or asynchronous command replacement. **Phase 2 remains open** pending rendered input and frame acceptance; do not count this as a complete 4A.2 or 4B.2 pass.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
