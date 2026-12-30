@@ -30,7 +30,7 @@ Recover the correct work location from any entry point. This is a **navigation a
 | `docs/Feedback Templates/`, `docs/Composition Templates/` | `docs/Templates/` | Template mirrors |
 | Canonical workshop under `docs/` | `docs/Workshops/` | Workshop mirror |
 
-Use [Organized Folders v1](Organized%20Folders%20v1.md) for exact paths and [Dependency Audit](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) for observed consumers. `docs/index.html` is the page entry point, not a substitute for source authority. The browser's local edits are not GitHub commits.
+Use [Organized Folders v1](Organized%20Folders%20v1.md) for exact paths and [current dependency checks](README.md) for observed consumers. `docs/index.html` is the page entry point, not a substitute for source authority. The browser's local edits are not GitHub commits.
 
 ## Relationship types and change-impact procedure
 
