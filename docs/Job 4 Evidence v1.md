@@ -289,6 +289,10 @@ Added [`Deployment/tests/test_job4_phase3_geometry.mjs`](https://github.com/thyt
 
 **Executed JavaScript function check PASS:** evaluated the actual `mapAssemblyFrame` from `map/camera.js` blob `d6e1907050e19085a7daa9a391088e086e0103f0` with the same three geometry families × seven frames = **21 geometry frames**. Finite geometry, noncollapsed first edges, exact endpoints and visual-source guards passed. This execution did **not** run the committed Node file or use a browser. Behaviours in-browser midpoint, pointer cleanup and all rendered visual parity remain OPEN; Phase 3 is not complete.
 
+## Phase 3 visible choreography priority
+
+Owner requested prioritising noticeable improvements rather than only subtle defects. [ICC-System commit `fb8915c3`](https://github.com/thytabakman-jpg/ICC-System/commit/fb8915c3908f4f4637dba9c759b6443f6e2a7cbe) adjusts `foldChildPreviews` so child outlines stay visible through 82% of the fold instead of beginning their fade at 65%. The named preview geometry still reaches its target at 80%; the remaining 18% crossfade now follows that arrival rather than preceding it. This is a source-level choreography improvement, not yet a rendered comparison. Check overlap/brightness and reverse motion before accepting visual parity.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
