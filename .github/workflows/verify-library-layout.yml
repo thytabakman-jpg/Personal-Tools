@@ -19,11 +19,13 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Generate isolated compatibility site
+        run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Check byte-identical compatibility copies and index references
         run: |
           python3 - <<'PY'
           import pathlib, re
-          root=pathlib.Path('docs')
+          root=pathlib.Path('_library-stage')
           mapping={
             'Library App v1.js':'App/Library App v1.js',
             'Library Styles v1.css':'App/Library Styles v1.css',
@@ -59,4 +61,4 @@ jobs:
       - name: Verify canonical library
         run: python3 "docs/Check Library v1.py"
       - name: Verify artwork mirror
-        run: python3 "docs/Sync Artwork v1.py" --check
+        run: python3 "docs/Sync Artwork v1.py" --check --root _library-stage

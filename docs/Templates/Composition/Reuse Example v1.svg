@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 640" role="group" aria-label="Technical example of source slots: two Feedback cards, a People card, a repeated card and part of a Theory and Concepts drawing" font-family="system-ui,sans-serif">
-  <!-- Technical example for Job 2A, not a teaching layout. The library page fills each slot with the current card when it loads. -->
-  <svg id="sem" data-source="Feedback/Purple Book 679 - Standard Error of Measurement (SEM) - Feedback.svg" x="5" y="5" width="180" height="190"/>
-  <svg id="norm-sample" data-source="Feedback/Purple Book 679 - Norm Sample - Feedback.svg" x="195" y="5" width="180" height="190"/>
-  <svg id="baumrind" data-source="Drawings/People - Diana Baumrind v1.svg" x="5" y="200" width="180" height="190"/>
-  <svg id="norm-sample-small" data-source="Feedback/Purple Book 679 - Norm Sample - Feedback.svg" x="240" y="247" width="90" height="95"/>
-  <svg id="parenting-matrix" data-source="Drawings/parenting-styles-matrix-knowledge.svg" data-view="0 0 360 244" data-label="Parenting styles by demandingness and responsiveness" x="10" y="395" width="360" height="244"/>
-</svg>

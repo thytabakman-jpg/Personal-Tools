@@ -41,11 +41,17 @@ def category(path):
     return "Other"
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
+    parser.add_argument("--root", type=pathlib.Path, help="isolated site staging directory")
     args = parser.parse_args()
+    if args.write and (args.root is None or args.root.resolve() == ROOT):
+        parser.error("--write requires an isolated staging --root; use Build Library Site.py")
+    if args.root:
+        ROOT = args.root.resolve()
     sources = sorted([*ROOT.joinpath("Drawings").glob("*.svg"), *ROOT.joinpath("Feedback").glob("*.svg")])
     expected = {ROOT / "Artwork" / category(src) / src.name: src for src in sources}
     existing = set((ROOT / "Artwork").rglob("*.svg"))

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish validated artifact after Pages source is switched to GitHub Actions
+        description: Publish the validated artifact (pushes to main publish automatically)
         type: boolean
         default: false
 permissions:
@@ -45,13 +45,13 @@ jobs:
           print("PASS: all", len(files), "static resource URLs preserved byte-for-byte")
           PY
       - name: Upload Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
         uses: actions/upload-pages-artifact@v4
         with:
           path: _library-site
           retention-days: 1
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

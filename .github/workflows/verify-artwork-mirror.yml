@@ -15,5 +15,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Generate isolated compatibility site
+        run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Validate SVG mirror
-        run: python3 "docs/Check Artwork Mirror v1.py"
+        run: python3 "_library-stage/Check Artwork Mirror v1.py"

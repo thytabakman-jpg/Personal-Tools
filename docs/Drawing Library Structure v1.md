@@ -1,5 +1,7 @@
 # Drawing Library structure and migration safeguards
 
+**Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
+
 This is the standing layout and migration contract. For current paths and counts, use the [generated artwork index](Artwork%20Index/README.md) and [folder authority guide](Organized%20Folders%20v1.md), not a historical inventory.
 
 ## Authority
@@ -10,12 +12,12 @@ This is the standing layout and migration contract. For current paths and counts
 
 ## Current layout
 - Canonical public artwork: `docs/Feedback/` and `docs/Drawings/`. Browse [direct canonical paths](Artwork%20Index/README.md); regenerate indexes when names change.
-- Organized artwork mirrors: `docs/Artwork/`. Verify the current inventory and byte parity with `python3 "docs/Prepare Library v1.py" --check`.
+- Generated artwork mirror URLs: `Artwork/` in the published site. Verify byte parity in the staged build; they are not tracked SVGs.
 - Canonical app, catalogues, scripts, mappings, workshop and templates remain at their original `docs/` paths.
-- Organized support mirrors: `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Workshops/`, `docs/Templates/`.
+- Generated support URLs: `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/`, `Templates/` in the published site.
 - Edit canonical files, then run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check` before committing. The separate `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` scripts remain targeted diagnostic utilities. Review the diff and verify publication separately.
 
-## Existing mirror categories
+## Generated public mirror categories
 - `docs/Artwork/People/`
 - `docs/Artwork/All Answers/`
 - `docs/Artwork/Combined People/`
@@ -36,4 +38,4 @@ This is the standing layout and migration contract. For current paths and counts
 8. Merge only after validation. Verify GitHub Pages publication separately and compare served assets to the merged commit. Do not claim live success from a merge alone.
 
 ## Scope guard
-The organized folders exist, but canonical paths remain deliberately available. There is no separate Theory and Concepts artwork mirror category in this layout; knowledge-prefixed drawings can be browsed in the [Other index](Artwork%20Index/Other/Knowledge.md). Verify catalogue membership before editing. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.
+The organized URL families are generated on publication; canonical paths remain deliberately available. There is no separate Theory and Concepts artwork mirror category in this layout; knowledge-prefixed drawings can be browsed in the [Other index](Artwork%20Index/Other/Knowledge.md). Verify catalogue membership before editing. The six job plans, seven contexts and two integration guides now reside in their Documentation folders. Do not perform mass path changes without the gates above. See [current dependency refresh instructions](README.md) for verified consumers and unresolved external risks.

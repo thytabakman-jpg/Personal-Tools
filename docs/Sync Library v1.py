@@ -4,8 +4,8 @@
 Canonical source is the established docs/ path. Organized runtime/catalogue
 files are deployed copies; never edit them independently. Preserves legacy URLs.
 Usage:
-  python3 "docs/Sync Library v1.py" --check
-  python3 "docs/Sync Library v1.py" --write
+  python3 "docs/Sync Library v1.py" --check --root /path/to/staged/site
+  python3 "docs/Sync Library v1.py" --write --root /path/to/staged/site
 """
 import argparse
 import pathlib
@@ -52,11 +52,17 @@ def sync(write):
     return int(bool(stale) and not write)
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
+    parser.add_argument("--root", type=pathlib.Path, help="isolated site staging directory")
     args = parser.parse_args()
+    if args.write and (args.root is None or args.root.resolve() == ROOT):
+        parser.error("--write requires an isolated staging --root; use Build Library Site.py")
+    if args.root:
+        ROOT = args.root.resolve()
     return sync(args.write)
 
 if __name__ == "__main__":

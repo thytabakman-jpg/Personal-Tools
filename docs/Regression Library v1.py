@@ -11,6 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
+import subprocess
+import tempfile
 import time
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
@@ -112,11 +114,23 @@ def live_checks(samples):
     return errors
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--local", action="store_true")
     mode.add_argument("--live", action="store_true")
+    parser.add_argument("--root", type=Path, help="reuse a prepared site staging directory")
     args = parser.parse_args()
+    if args.root:
+        ROOT = args.root.resolve()
+        return verify(args)
+    with tempfile.TemporaryDirectory(prefix="drawing-library-regression-") as temp:
+        staging = Path(temp) / "site"
+        subprocess.run([sys.executable, str(ROOT / "Build Library Site.py"), "--output", str(staging)], check=True)
+        ROOT = staging
+        return verify(args)
+
+def verify(args):
     errors, samples = local_checks()
     if args.live and not errors:
         # Allow normal Pages propagation before treating a version mismatch as a defect.

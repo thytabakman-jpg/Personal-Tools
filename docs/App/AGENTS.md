@@ -1,7 +1,5 @@
-# App: AI entry-point recovery
+# App: generated publication paths
 
-**Do not edit generated mirrors independently.** JavaScript and CSS here are runtime mirrors. Edit the matching canonical root-level `docs/Library App v1.js` or `docs/Library Styles v1.css`.
+This directory is a compatibility namespace, not an editable source folder. Its published files are generated into an isolated staging directory by [Build Library Site.py](../Build%20Library%20Site.py). Only this guide is tracked here.
 
-Navigate to the [Drawing Library Knowledge Web](../Drawing%20Library%20Knowledge%20Web%20v1.md) to identify the task owner, canonical source, consumers and verification evidence. Read the [Drawing Library agent instructions](../AGENTS.md) and [organised folder map](../Organized%20Folders%20v1.md) before making changes. Use the owner's current assignment and approved standards; do not assume the current folder is authoritative.
-
-After canonical edits, run `python3 "docs/Prepare Library v1.py" --write` and `--check` from the repository root when applicable. Verify relevant rendered/live results separately. For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.
+Edit `../My Drawing Library v2.html` and its runtime scripts instead. See [the source ownership and navigation guide](../README.md) and [the organized folder map](../Organized%20Folders%20v1.md) for exact paths and checks. Do not add generated copies to Git. Existing website URLs are kept by the publication build.

@@ -16,6 +16,8 @@ on:
       - 'docs/Library Styles v1.css'
       - 'docs/*Catalogue v1.js'
       - 'docs/*v1.py'
+      - 'docs/Build Library Site.py'
+      - 'docs/Artwork Index/**'
       - 'docs/Question Card Map v1.json'
       - '.github/workflows/verify-library-sources.yml'
   pull_request:
@@ -35,6 +37,8 @@ on:
       - 'docs/*v1.py'
       - 'docs/Question Card Map v1.json'
       - 'docs/Prepare Library v1.py'
+      - 'docs/Build Library Site.py'
+      - 'docs/Artwork Index/**'
       - '.github/workflows/verify-library-sources.yml'
   workflow_dispatch:
 permissions:
@@ -45,31 +49,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Check all canonical and mirrored assets, catalogue references and JavaScript syntax
-        run: python3 "docs/Prepare Library v1.py" --check
-      - name: Prove stale support mirror is rejected
+      - name: Check source-only layout and prepare site
         run: |
+          python3 "docs/Prepare Library v1.py" --check
+          python3 - <<'PY'
+          import pathlib, subprocess, runpy
+          paths = subprocess.check_output(['git','ls-files','-z','docs']).decode().split('\0')
+          support = set(runpy.run_path('docs/Sync Library v1.py')['MIRRORS'].values())
+          copies = [p for p in paths if (p.startswith('docs/Artwork/') and p.endswith('.svg')) or p.removeprefix('docs/') in support]
+          assert not copies, f'Generated files tracked in source: {copies[:10]}'
+          PY
+          python3 "docs/Build Library Site.py" --output _library-stage
+      - name: Prove stale compatibility copies are rejected
+        run: |
+          set -e
+          printf '\n/* CI stale-copy fixture */\n' >> "_library-stage/App/Library Styles v1.css"
+          if python3 "docs/Sync Library v1.py" --check --root _library-stage; then exit 1; fi
+          python3 "docs/Sync Library v1.py" --write --root _library-stage
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('docs/App/Library Styles v1.css')
-          p.write_bytes(p.read_bytes()+b'\n/* CI stale-copy fixture */\n')
+          p = next(Path('_library-stage/Artwork/Feedback').glob('*.svg'))
+          p.write_bytes(p.read_bytes() + b'\n<!-- CI stale-copy fixture -->\n')
           PY
-          if python3 "docs/Sync Library v1.py" --check; then
-            echo "ERROR: stale runtime mirror was accepted"
-            exit 1
-          fi
-          git restore -- "docs/App/Library Styles v1.css"
-      - name: Prove stale artwork mirror is rejected
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=next(Path('docs/Artwork/Feedback').glob('*.svg'))
-          p.write_bytes(p.read_bytes()+b'\n<!-- CI stale-copy fixture -->\n')
-          PY
-          if python3 "docs/Sync Artwork v1.py" --check; then
-            echo "ERROR: stale artwork mirror was accepted"
-            exit 1
-          fi
-          git restore -- docs/Artwork
-      - name: Final clean verification
-        run: python3 "docs/Prepare Library v1.py" --check
+          if python3 "docs/Sync Artwork v1.py" --check --root _library-stage; then exit 1; fi
+          python3 "docs/Sync Artwork v1.py" --write --root _library-stage
+          python3 "_library-stage/Prepare Library v1.py" --check

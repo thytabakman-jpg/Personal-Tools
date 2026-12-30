@@ -1,5 +1,7 @@
 # Shared release and deployment process
 
+**Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
+
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
@@ -20,7 +22,7 @@
 - Drawing Library canonical source: `Personal-Tools` `main:/docs`. Edit original SVGs in `docs/Drawings/` and `docs/Feedback/`, plus canonical application and catalogue sources under `docs/`; organized folders are generated mirrors.
 - Study Guide canonical source: `ICC-System` `main:/Projects/Study Guide/`, including its `Resources` and `Deployment/src` source layout. Its release pointer and ChatGPT Sites publication are separate from Personal-Tools GitHub Pages.
 - Updating a Drawing Library SVG, syncing its mirrors or publishing GitHub Pages does **not** automatically update a separately bundled Study Guide answer diagram. Verify the exact question-to-card mapping, the consumer's source selection and both live publications before claiming cross-site parity.
-- Connector or GitHub website edits do not install or invoke an optional local pre-commit hook. After editing canonical library sources, regenerate mirrors with `python3 "docs/Prepare Library v1.py" --write` and verify with `--check`. Check the revision deployed to Pages rather than relying on queued workflow status.
+- Connector or GitHub website edits do not install or invoke an optional local pre-commit hook. After editing canonical library sources, refresh source browse indexes with `python3 "docs/Prepare Library v1.py" --write` and verify with `--check`; the custom Pages build generates compatibility paths. Check the revision deployed to Pages rather than relying on queued workflow status.
 - For branch retirement, inspect the *current* branch ref and merge base, unique commits, PRs, protections and workflow consumers. Historical branch counts are not deletion authorization.
 
 ## Relevant links
@@ -136,7 +138,7 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 
 **Review boundary:** The [Drawing Library one-pass contract](../../docs/README.md#one-pass-edit--live-verification-contract) is the operational checklist; the details here are a regression reference, not a second publishing sequence.
 
-**Technical boundary:** Drawing Library `main:/docs` is a GitHub Pages publication source; ICC-System `main:/Projects/Study Guide` is the separately governed Study Guide Git source. Never equate canonical source integration, generated mirror parity, Pages build completion, live browser asset freshness or ChatGPT Sites publication. Use `Prepare Library v1.py --write` then `--check` for Drawing Library source qualification, followed by the actual destination-specific publication verification.
+**Technical boundary:** Drawing Library `main:/docs` is the canonical input to the GitHub Actions Pages publication workflow; ICC-System `main:/Projects/Study Guide` is the separately governed Study Guide Git source. Never equate canonical source integration, generated mirror parity, Pages build completion, live browser asset freshness or ChatGPT Sites publication. Use `Prepare Library v1.py --write` then `--check` for Drawing Library source qualification, followed by the actual destination-specific publication verification.
 
 **Execution owner:** [Drawing Library README: required sequence](../../docs/README.md#live-page-and-github-pages-publication) and [one-command preparation](../../docs/README.md#phase-5-one-command-edit-preparation-and-regression-gates) are the canonical, detailed instructions. The checklist below preserves the known cache regression without creating a competing release route.
 

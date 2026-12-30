@@ -1,7 +1,7 @@
 name: Verify Drawing Library live assets
 on:
   workflow_run:
-    workflows: ['pages build and deployment']
+    workflows: ['Publish Drawing Library']
     types: [completed]
   push:
     branches: [main]
@@ -11,11 +11,13 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Generate isolated compatibility site
+        run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Wait for Pages and compare published artwork
         shell: bash
         run: |
@@ -23,7 +25,7 @@ jobs:
           base='https://thytabakman-jpg.github.io/Personal-Tools'
           python3 - <<'PY'
           import hashlib, pathlib, time, urllib.parse, urllib.request
-          root=pathlib.Path('docs')
+          root=pathlib.Path('_library-stage')
           examples=[
               'Artwork/People/People - Aaron Beck v1.svg',
               'Artwork/All Answers/all-answers-q1-supervisory-boundaries-and-independent-counselling.svg',

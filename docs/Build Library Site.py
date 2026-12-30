@@ -39,8 +39,9 @@ def main():
     shutil.copytree(DOCS, output, ignore=ignore)
     for script in ("Sync Library v1.py", "Sync Artwork v1.py"):
         for mode in ("--write", "--check"):
-            subprocess.run([sys.executable, str(output / script), mode], check=True)
+            subprocess.run([sys.executable, str(DOCS / script), mode, "--root", str(output)], check=True)
     subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--check"], check=True)
+    subprocess.run([sys.executable, str(output / "Check Artwork Mirror v1.py")], check=True)
     # When pre-migration copies are available, prove each generated file is
     # byte-identical to the existing URL, including every artwork mirror.
     for path in skipped:
