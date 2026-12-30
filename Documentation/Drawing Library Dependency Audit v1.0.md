@@ -1,5 +1,7 @@
 # Drawing Library Dependency Audit v1.0
 
+> **Historical baseline, not a current inventory (reviewed 2026-12-29).** The recorded counts, references and Phase 2 checklist describe the checkout at `78924333c25a69e358dc19f55a604436b2e1eb69`. A GitHub comparison on 2026-12-29 found `main` 652 commits ahead of that baseline. Do not use the counts or unchecked phase items as current status without rerunning `docs/Audit Dependencies v1.py` on the latest `main` and checking the later [Phase 6 verification](Drawing%20Library%20Phase%206%20Verification%20v1.0.md) and [Phase 7 cleanup](Drawing%20Library%20Phase%207%20Cleanup%20v1.0.md) records. The compatibility warnings below remain relevant until independently reverified.
+
 ## Scope and evidence
 
 Repository: `thytabakman-jpg/Personal-Tools`. Audit branch: `drawing-library-dependency-audit`, based on `main` commit `78924333c25a69e358dc19f55a604436b2e1eb69`. GitHub Actions run [52383540695](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/52383540695) passed and uploaded the full machine-readable `drawing-library-dependency-audit` artifact. Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` to reproduce. The scanner examines tracked text files, excluding the large SVG directories and generated artwork indexes. It reports candidate references, not a proof that every reference is executable or every external consumer is known.
