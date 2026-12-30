@@ -1,52 +1,64 @@
-/* Source-derived interactive 3D graph-object previews, independent of SVG Drawing views.
-   Data is a published snapshot of ICC-System graph.js; this is NOT the full Triangle renderer. */
-const TRIANGLE_3D_OBJECTS=[
- {id:"root",title:"Psychology",kind:"shape",nodes:["Thoughts","Feelings","Behaviours"],edges:[[0,1,"Appraisal"],[1,2,"Affective feedback"],[2,0,"Direction"]]},
- {id:"Thoughts",title:"Thoughts",kind:"shape",nodes:["Ought","Is","Want"],edges:[[0,1,"Discrepancy"],[1,2,"Unfulfilled desire"],[2,0,"Tension"]]}
-];
+/* Canonical graph-derived component inspector.
+ * Source: ICC-System triangle/components/model/graph.js.
+ * Layout world coordinates follow triangle/components/runtime/geometry.js coords():
+ * [cos(pi/2 + i*2pi/n), 0, sin(pi/2 + i*2pi/n)].
+ * This is an isolated component viewer, NOT the complete production renderer.
+ */
 (function(){
  const host=document.getElementById('g');
- if(!host)return;
- const cards=[];
- const radians=n=>n*Math.PI/180;
- function make(obj){
-  const card=document.createElement('article');card.className='c triangle3d-card';card.dataset.triangle3d=obj.id;
-  const title=document.createElement('b');title.textContent=obj.title;
-  const subtitle=document.createElement('div');subtitle.className='subtitle';subtitle.textContent='Interactive 3D graph preview · ICC-System source snapshot · '+obj.id;
-  const canvas=document.createElement('canvas');canvas.width=600;canvas.height=360;canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;cursor:grab;background:#101b2b;border-radius:10px';
-  canvas.setAttribute('aria-label','Drag to rotate the '+obj.title+' 3D graph');
-  const help=document.createElement('div');help.className='subtitle';help.textContent='Drag to rotate · Reset restores original orientation';
-  const reset=document.createElement('button');reset.className='btn';reset.textContent='Reset view';
-  const ctx=canvas.getContext('2d');let yaw=.42,pitch=.35,drag=null;
-  const points=obj.nodes.map((name,i)=>{const a=2*Math.PI*i/obj.nodes.length-Math.PI/2;return {name,x:Math.cos(a),y:Math.sin(a),z:i%2?.25:-.25}});
-  function project(p){
-   const x=p.x*Math.cos(yaw)-p.z*Math.sin(yaw),z=p.x*Math.sin(yaw)+p.z*Math.cos(yaw);
-   const y=p.y*Math.cos(pitch)-z*Math.sin(pitch),depth=p.y*Math.sin(pitch)+z*Math.cos(pitch);
-   const scale=110*3.4/(3.4+depth);
-   return {x:300+x*scale,y:180+y*scale,depth};
-  }
-  function draw(){
-   ctx.clearRect(0,0,600,360);const pts=points.map(project);
-   ctx.lineWidth=2;ctx.strokeStyle='#91b6e2';
-   for(const [a,b,label] of obj.edges){const p=pts[a],q=pts[b];ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.fillStyle='#d0deed';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(label,(p.x+q.x)/2,(p.y+q.y)/2-8)}
-   pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,13,0,2*Math.PI);ctx.fillStyle=['#8b7be7','#5dbac4','#e3ad66'][i%3];ctx.fill();ctx.fillStyle='#f3f7ff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(points[i].name,p.x,p.y-23)});
-  }
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.012));drag={x:e.clientX,y:e.clientY};draw()});
-  canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});
-  reset.onclick=()=>{yaw=.42;pitch=.35;draw()};
-  card.append(title,subtitle,canvas,help,reset);draw();return card;
+ if(!host||typeof TRIANGLE_3D_SOURCE_RECORDS==='undefined')return;
+ const records=TRIANGLE_3D_SOURCE_RECORDS;
+ const spaces=new Map(records.filter(r=>r.kind==='layer').map(r=>[r.space,r]));
+ const views=new Map();
+ function build(record){
+   const card=document.createElement('article');card.className='c triangle3d-card';card.dataset.triangle3d=record.id;
+   const heading=document.createElement('b');heading.textContent=record.title;
+   const detail=document.createElement('div');detail.className='subtitle';
+   detail.textContent=record.space+' · '+record.kind+' · ICC-System graph source';
+   const canvas=document.createElement('canvas');canvas.width=500;canvas.height=300;
+   canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;cursor:grab;border-radius:8px;background:#101b2b';
+   canvas.setAttribute('aria-label','Rotate '+record.title+' component preview');
+   const reset=document.createElement('button');reset.type='button';reset.className='btn';reset.textContent='Reset rotation';
+   const ctx=canvas.getContext('2d');let yaw=.35,pitch=.55,drag=null;
+   const group=spaces.get(record.space);const nodes=group?.nodes||[];
+   const world=nodes.map((name,i)=>{const a=Math.PI/2+i*2*Math.PI/nodes.length;return {name,x:Math.cos(a),y:0,z:Math.sin(a)}});
+   const proj=p=>{const x=p.x*Math.cos(yaw)-p.z*Math.sin(yaw),z=p.x*Math.sin(yaw)+p.z*Math.cos(yaw);
+     const y=p.y*Math.cos(pitch)-z*Math.sin(pitch),depth=p.y*Math.sin(pitch)+z*Math.cos(pitch);
+     const scale=95*4.8/(4.8+depth);return {x:250+x*scale,y:150+y*scale}};
+   const edgeKey=e=>e.a+'|'+e.b;
+   function draw(){
+     if(!ctx)return;ctx.clearRect(0,0,500,300);
+     const pts=world.map(proj), edges=group?.edges||[];
+     for(const e of edges){
+       if(record.kind==='terminal'&&e.a!==record.node&&e.b!==record.node)continue;
+       if(record.kind==='line'&&edgeKey(e)!==edgeKey(record.edge))continue;
+       const a=nodes.indexOf(e.a),b=nodes.indexOf(e.b);if(a<0||b<0)continue;
+       ctx.strokeStyle='#91b6e2';ctx.lineWidth=record.kind==='line'?4:2;ctx.beginPath();
+       ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke();
+       if(record.kind==='line'){ctx.fillStyle='#e6f0ff';ctx.textAlign='center';ctx.font='13px system-ui';ctx.fillText(e.label,(pts[a].x+pts[b].x)/2,(pts[a].y+pts[b].y)/2-10)}
+     }
+     pts.forEach((p,i)=>{if(record.kind==='terminal'&&nodes[i]!==record.node)return;
+       if(record.kind==='line'&&nodes[i]!==record.edge.a&&nodes[i]!==record.edge.b)return;
+       ctx.fillStyle=['#8b7be7','#5dbac4','#e3ad66'][i%3];ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fill();
+       ctx.fillStyle='#f3f7ff';ctx.textAlign='center';ctx.font='bold 13px system-ui';ctx.fillText(nodes[i],p.x,p.y-17)});
+   }
+   canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+   canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-drag.y)*.012));drag={x:e.clientX,y:e.clientY};draw()});
+   canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+   reset.onclick=()=>{yaw=.35;pitch=.55;draw()};
+   card.append(heading,detail,canvas,reset);draw();return card;
  }
- for(const obj of TRIANGLE_3D_OBJECTS){const card=make(obj);host.append(card);cards.push({obj,card})}
  window.renderTriangle3DObjects=function(active,query){
-  let visible=0;
-  for(const {obj,card} of cards){
-   const match=active==='3d-layers'&&(obj.title+' '+obj.id+' '+obj.nodes.join(' ')).toLowerCase().includes(query.toLowerCase());
-   card.hidden=!match;if(match)visible++;
-  }
-  return visible;
+   const is3d=active.startsWith('3d-');let shown=0;
+   const term=(query||'').toLowerCase();
+   for(const record of records){
+     const match=is3d&&record.categories.includes(active)&&(record.title+' '+record.space+' '+record.id).toLowerCase().includes(term);
+     let card=views.get(record.id);
+     if(match&&!card){card=build(record);views.set(record.id,card);host.append(card)}
+     if(card)card.hidden=!match;
+     if(match)shown++;
+   }
+   return shown;
  };
- // The Library app has already performed its first render before this module loads.
- // Synchronise initial visibility immediately; subsequent tab changes call the bridge.
- window.renderTriangle3DObjects(document.querySelector('.sidebar-nav .filter-btn.active')?.dataset.tab||'',document.getElementById('q')?.value||'');
+ window.renderTriangle3DObjects('', '');
 })();
