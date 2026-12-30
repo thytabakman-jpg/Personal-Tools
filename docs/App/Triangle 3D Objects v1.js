@@ -46,4 +46,7 @@ const TRIANGLE_3D_OBJECTS=[
   }
   return visible;
  };
+ // The Library app has already performed its first render before this module loads.
+ // Synchronise initial visibility immediately; subsequent tab changes call the bridge.
+ window.renderTriangle3DObjects(document.querySelector('.sidebar-nav .filter-btn.active')?.dataset.tab||'',document.getElementById('q')?.value||'');
 })();
