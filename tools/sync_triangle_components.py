@@ -29,9 +29,9 @@ for component_id, obj in sorted(objects.items()):
     if not isinstance(obj, dict):
         continue
     svg = obj.get("main")
-    if not isinstance(svg, str) or not re.match(r"^\\s*<svg\\b", svg, re.I):
+    if not isinstance(svg, str) or not re.match(r"^\s*<svg\b", svg, re.I):
         continue
-    if re.search(r"<script\\b|<foreignObject\\b|\\bon\\w+\\s*=|(?:href|src)\\s*=\\s*['\\\"](?:https?:|javascript:)", svg, re.I):
+    if re.search(r"<script\b|<foreignObject\b|\bon\w+\s*=|(?:href|src)\s*=\s*['\\\"](?:https?:|javascript:)", svg, re.I):
         raise SystemExit(f"Unsafe SVG markup for {component_id}; export stopped.")
     slug = re.sub(r"[^a-z0-9]+", "-", component_id.lower()).strip("-")
     filename = f"triangle-source-{slug}-main.svg"
@@ -50,6 +50,6 @@ for component_id, obj in sorted(objects.items()):
     })
 if not records:
     raise SystemExit("No valid main SVGs; refusing empty catalogue.")
-catalogue = "// Generated from ICC-System; do not hand-edit.\\nconst TRIANGLE_COMPONENT_EXPORTS=" + json.dumps(records, ensure_ascii=False, indent=2) + ";\\n"
+catalogue = "// Generated from ICC-System; do not hand-edit.\nconst TRIANGLE_COMPONENT_EXPORTS=" + json.dumps(records, ensure_ascii=False, indent=2) + ";\n"
 (OUT / "Catalogues" / "Triangle Component Exports v1.js").write_text(catalogue, encoding="utf-8")
 print(f"Exported {len(records)} canonical main SVGs; review and publish the Library diff.")
