@@ -20,7 +20,7 @@ Recover the correct work location from any entry point. This is a **navigation a
 
 ## Find a canonical artwork file
 
-Use the [Artwork Index](Artwork%20Index/README.md) for direct canonical links, [Feedback by original question number](Artwork%20Index/Feedback/README.md) for the largest folder, or [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md) for a narrower search. Verify the matching catalogue record before editing. Regenerate browse-only indexes after path changes with `python3 "docs/Artwork Index/Refresh Index.py" --write` and `--check`; mirror preparation is a separate operation.
+Use the [Artwork Index](Artwork%20Index/README.md) for direct canonical links, [Feedback by original question number](Artwork%20Index/Feedback/README.md) for the largest folder, or [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md) for a narrower search. Verify the matching catalogue record before editing. The normal Prepare Library command refreshes and checks browse-only indexes along with mirror preparation. For targeted navigation work, use `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check`.
 
 ## Canonical sources versus generated mirrors
 

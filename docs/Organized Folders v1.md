@@ -18,7 +18,7 @@ The scripts under `Scripts/` are navigation copies, **not standalone command-lin
 
 ## Find files without opening a huge folder
 
-Start with [Artwork navigation](Artwork%20Index/README.md). The index groups Feedback by original question number and splits the Other category into knowledge-prefixed concepts and remaining drawings. These are filename groups, not an assertion of catalogue membership or completed artwork. GitHub may truncate large directory listings; use these links or a local filename search instead. Run `python3 "docs/Artwork Index/Refresh Index.py" --write` after any canonical artwork path change, and `--check` to verify coverage. The normal mirror preparation remains separate.
+Start with [Artwork navigation](Artwork%20Index/README.md). The index groups Feedback by original question number and splits the Other category into knowledge-prefixed concepts and remaining drawings. These are filename groups, not an assertion of catalogue membership or completed artwork. GitHub may truncate large directory listings; use these links or a local filename search instead. The normal Prepare Library command refreshes and checks the index automatically. For targeted navigation work, run `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check`.
 
 ## Publish workflow
 

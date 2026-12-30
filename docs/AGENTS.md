@@ -63,7 +63,7 @@ Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical c
 
 ## Find only what the task needs
 
-- Open the [canonical artwork index](Artwork%20Index/README.md) first for browsing, or its [numeric Feedback index](Artwork%20Index/Feedback/README.md) for an original Purple Book question. The index links to the editable source, not `Artwork/`. After an SVG path is added, removed or renamed, run `python3 "docs/Artwork Index/Refresh Index.py" --write` and `--check` separately from mirror preparation.
+- Open the [canonical artwork index](Artwork%20Index/README.md) first for browsing, or its [numeric Feedback index](Artwork%20Index/Feedback/README.md) for an original Purple Book question. The index links to the editable source, not `Artwork/`. The normal Prepare Library command refreshes and validates the index after SVG path changes. For targeted navigation checks, use `python3 "docs/Artwork Index/Refresh Index.py" --check`.
 
 - Start with filenames and targeted searches. Open the relevant SVG and only the small number of examples needed to establish the applicable template.
 - Use `rg --files docs/Drawings docs/Feedback` and filter by a person's name, concept, or Purple Book question number. Quote paths containing spaces.

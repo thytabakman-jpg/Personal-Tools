@@ -19,6 +19,8 @@ def page(title, rel, files, source):
 def build():
     drawings = sorted((DOCS / "Drawings").glob("*.svg"), key=lambda p:p.name.casefold())
     feedback = sorted((DOCS / "Feedback").glob("*.svg"), key=lambda p:p.name.casefold())
+    if not drawings or not feedback:
+        raise SystemExit('Complete Drawings/ and Feedback/ checkout required; index unchanged')
     cats = defaultdict(list)
     for p in drawings:
         n = p.name.lower()
@@ -86,4 +88,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
