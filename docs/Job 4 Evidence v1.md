@@ -238,6 +238,14 @@ An additional eight source-presence assertions passed against `runtime/input.js`
 
 **Phase 2 disposition:** **BLOCKED ON RUNTIME ACCESS, NOT DONE.** Static authored graph and keyboard navigation contracts have been recorded, but real input acceptance and exhaustive per-element intermediate-frame correspondence cannot be certified from source text alone. To close Phase 2, open ChatGPT in the connected browser-extension context with the Study Guide Triangle live page, or supply a mounted source checkout/test artefact. Then execute real keypress and reverse/wrap tests, capture frames, record exact SHA and check every element mapping. This is an execution dependency, not permission to advance to Phase 3.
 
+## Phase 2 executable regression added
+
+New tracked test: [`Deployment/tests/test_job4_navigation_contract.mjs`](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_job4_navigation_contract.mjs), introduced on ICC-System main in commit [`43e49044d87b8b16a09304269076114a5fc9ca99`](https://github.com/thytabakman-jpg/ICC-System/commit/43e49044d87b8b16a09304269076114a5fc9ca99).
+
+The test uses Node's `vm` to execute the **actual authored graph**, `triangleGraphFocusOrder` and `navigationRoute` from the repository. It asserts 13 graph spaces, 39 parent/child pairs, 39 relationships, ordered focus across all 13 spaces, and all 169 ordered routes between graph spaces, plus source contracts for shortcuts, cyclic focus, depth-only eligibility, input deferral, Ought groups, detail children and Discrepancy. This is a real executable test artifact, **not an executed passing result**.
+
+**Run from repository root:** `node "Projects/Study Guide/Deployment/tests/test_job4_navigation_contract.mjs"`. Record actual output, exit status and the tested commit SHA before crediting acceptance. The test does not simulate DOM focus or render intermediate animation frames; actual browser and element mapping gates remain open.
+
 ## Runtime directed-edge inventory
 
 | Source state/level | Destination state/level | Action/key | Reverse edge | Valid/invalid rationale | Expected state and visual transition | Observed state | Source SHA | Result |
