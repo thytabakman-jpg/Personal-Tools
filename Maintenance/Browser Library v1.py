@@ -113,6 +113,25 @@ with sync_playwright() as playwright:
     check(combined_mobile.count() == 1, "Mobile Combined People tab exists")
     page.locator("#sidebarToggle").click()
     check(sidebar.is_visible(), "Mobile sidebar reopens with button")
+    check(page.locator(".library-header").evaluate(
+        "(el) => getComputedStyle(el).position") == "static",
+        "Mobile Library header scrolls with page")
+    terminal = page.locator("#object3dFilters button[data-tab='3d-terminal']")
+    check(terminal.count() == 1, "Mobile Terminal Objects category exists")
+    terminal.click()
+    frame = page.locator("iframe[title='Interactive Triangle object gallery']")
+    frame.wait_for(timeout=60000)
+    page.wait_for_function("""() => {
+      const f=document.querySelector('iframe[title="Interactive Triangle object gallery"]');
+      return f && f.contentDocument?.documentElement.classList.contains('embedded-gallery');
+    }""", timeout=60000)
+    check(frame.evaluate("""f => getComputedStyle(
+        f.contentDocument.querySelector('header')).display === 'none'"""),
+        "Embedded mobile Gallery hides duplicate navigation")
+    check(frame.evaluate("""f => {
+        const d=f.contentDocument;
+        return d.querySelector('link[href="Triangle%20Gallery%20Presentation.css"]') !== null;
+    }"""), "Gallery presentation CSS loads independently of renderer")
     mobile.close()
     browser.close()
 print("BROWSER REGRESSION PASSED", flush=True)
