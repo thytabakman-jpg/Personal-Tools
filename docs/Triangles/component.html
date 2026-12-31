@@ -2165,7 +2165,7 @@ main>header,.toolbar,#companion,#dimensionPanel,footer,#status,.stage-controls{d
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="6d78b6fa390a4f3280908d8a947c710bfb6601e0"/>
+<meta name="triangle-component-source" content="8101a170783a6d0a97ece3befd620891db6c6c89"/>
 </head>
 <body>
   <!-- === Application Shell === -->
@@ -5244,18 +5244,37 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
    }
    case 'Goal':{
     const target = [.34, 0], source = [-.78, 0];
-    ring(target, .33, c, .56);
-    ring(target, .18, c, .9);
-    bulb(target, .055);
+    // Formation, travel and arrival share the host's pause-aware semantic clock.
+    const phase = reduced ? .85 : v;
+    const form = reduced ? 1 : smooth(phase / .28);
+    const travel = reduced ? 1 : smooth((phase - .30) / .42);
+    const arrival = reduced ? .45 : smooth((phase - .70) / .08) * (1 - smooth((phase - .88) / .12));
+    const settle = reduced ? 1 : 1 - smooth((phase - .91) / .09);
+    const path = Array.from({length: 33}, (_, i) => {
+     const u = i / 32;
+     return [source[0] + (target[0] - source[0]) * u, -.16 * Math.sin(pi * u)];
+    });
+    // Separate sparks converge into a stable, legible target.
+    for (let i = 0; i < 8; i++) {
+     const a = 2 * pi * i / 8 + .4;
+     const radius = .48 - .28 * form;
+     dot([target[0] + radius * Math.cos(a), target[1] + radius * Math.sin(a)],
+         .025, c, .40 * (1 - form) * settle);
+    }
+    ring(target, .33, c, .56 * form * settle);
+    ring(target, .18, c, .90 * form * settle);
     for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
      stroke([target[0] + .24 * x, target[1] + .24 * y],
-            [target[0] + .40 * x, target[1] + .40 * y], c, .65);
+            [target[0] + .40 * x, target[1] + .40 * y], c, .65 * form * settle);
     }
-    const approach = [target[0] - .37, 0];
-    stroke(source, approach, c, .55);
-    bulb(source, .045);
-    pulse(source, approach, v, c, gate(v));
-    ring(target, .35 + .025 * f, c, .25);
+    dot(target, .055, c, (.45 + .50 * form) * settle);
+    poly(path, c, .48 * form * settle, 1);
+    dot(source, .045, c, .9 * settle);
+    if (!reduced && phase >= .30 && phase < .77) {
+     trace(path, travel, c, form * settle);
+    }
+    ring(target, .35 + .025 * arrival, c, .32 * arrival * settle, 1.5);
+    dot(target, .11, c, .22 * arrival * settle);
     lab([.24, .58], 'Intended outcome');
     break;
    }
