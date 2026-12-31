@@ -3,6 +3,14 @@
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
 
+## Standalone Triangles publication route
+
+**Scope:** The standalone Triangle website is hosted at https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ and uses the generated release files in [`docs/Triangles/`](Triangles/). Canonical source stays in [ICC-System's Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), with fixed Triangle scaffold under [Deployment/src/triangle](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Deployment/src/triangle). The combined Study Guide ChatGPT Sites publisher is **not** a standalone Triangle publication route.
+
+**Current gap:** The existing [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml) publishes the site files but does not regenerate the complete standalone Triangle runtime from ICC-System. The component and graph sync scripts export catalogues/SVGs, not the full Canvas application. Before publishing a geometry repair, identify or implement a reproducible qualified standalone build, update `Triangles/release.json` with the exact source revision and artifact hashes, run relevant tests, then verify the GitHub Pages site and OBS browser-source mode. Do not edit generated release HTML as canonical source, and do not treat a successful Pages workflow as proof of source freshness.
+
+**Independence contract:** Editing, building, testing, hosting and OBS operation for standalone Triangles must not depend on ChatGPT Sites, ChatGPT Library, ChatGPT APIs, or a ChatGPT publication approval. Keep Study Guide source, website and learner data unchanged during standalone publication.
+
 ## Triangle Defence delivery gate (2026-12-30)
 
 **Not live-verified.** The six-response Defence source was committed in ICC-System at `89df74a85bb4d4e8e612c4dcd65a3db5539237db`, after the current Drawing Library animated-gallery integration (`9c51d0d48833e50ffb8872dfe30fbae4b52bf420`). Source implementation is not a Drawing Library delivery.
