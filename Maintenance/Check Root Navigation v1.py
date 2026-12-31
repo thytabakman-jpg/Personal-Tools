@@ -29,7 +29,23 @@ for relative in MOVED:
     old = ROOT / Path(relative).name
     if old.exists():
         errors.append(f"Obsolete root duplicate: {old.name}")
-for relative in ("README.md", "CLAUDE.md", *SHELVES, *MOVED, "docs/AGENTS.md", "docs/README.md", "docs/Organized Folders v1.md", "docs/Drawing Library Structure v1.md", "docs/Drawing Library Knowledge Web v1.md", "Documentation/Knowledge Web.md", *[f"docs/Job {i} Evidence v1.md" for i in range(1, 7)]):
+# Validate local navigation guides at every depth, not just selected shelves.
+GUIDES = {
+    *SHELVES, *MOVED,
+    "README.md", "CLAUDE.md",
+    "docs/Organized Folders v1.md",
+    "docs/Drawing Library Structure v1.md",
+    "docs/Drawing Library Knowledge Web v1.md",
+    "Documentation/Knowledge Web.md",
+    *(f"docs/Job {i} Evidence v1.md" for i in range(1, 7)),
+}
+GUIDES.update(
+    p.relative_to(ROOT).as_posix()
+    for p in ROOT.rglob("*.md")
+    if p.name in {"README.md", "AGENTS.md", "CLAUDE.md"}
+    and ".git" not in p.relative_to(ROOT).parts
+)
+for relative in sorted(GUIDES):
     path = ROOT / relative
     if not path.is_file():
         continue
