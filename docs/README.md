@@ -1,19 +1,45 @@
 # My Drawing Library
 
-**Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
+> **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
+## Site roles and direct links
 
-## Three-site responsibility and navigation
+| Site | Job | Controls | Canonical owner |
+|---|---|---|---|
+| [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) | **Primary presentation and display application** | Full Triangle navigation, model display, geometry, animation, keyboard interaction and [OBS display](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) | [ICC-System Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) and [fixed application scaffold](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Deployment/src/triangle) |
+| [My Drawing Library v2](https://thytabakman-jpg.github.io/Personal-Tools/) | **Inspect Study Guide artwork** | SVG catalogue, artwork search and review, Feedback, Theory & Concepts and People | [Personal-Tools canonical Drawings](Drawings/) and [Feedback](Feedback/), plus original app/catalogue files in `docs/` |
+| [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) ([Terminal Objects](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html?category=Terminal+Objects)) | **Inspect Triangle visual artwork** | Individual object inspection, filtering, rotation and review | Qualified [Triangle component](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/component.html) from ICC-System; [Gallery template](Triangle%20Gallery.template) and [presentation CSS](Triangle%20Gallery%20Presentation.css) in Personal-Tools |
 
-**[Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) (primary presentation application):** The [Interactive Triangles website](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) is the primary application for presenting, navigating and displaying the Triangle system. It controls the full interactive experience: model, visual relationships, geometry, animations, keyboard navigation and [OBS presentation mode](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Canonical Triangle source and renderer ownership remain in [ICC-System's Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) and its [standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure); qualified public artifacts are published in [Personal-Tools/docs/Triangles](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs/Triangles). The [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) is an inspection consumer, not a competing source of truth.
+**Responsibility:** [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) is the parent *presentation application*, not the editing source for Study Guide SVGs. [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) inspects Study Guide artwork. [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) inspects the visual objects used by Interactive Triangles. Preserve all three sites and their URLs.
 
-**[My Drawing Library v2](https://thytabakman-jpg.github.io/Personal-Tools/) (Study Guide artwork inspection):** [My Drawing Library v2](https://thytabakman-jpg.github.io/Personal-Tools/) is the catalogue for finding, inspecting, organising and reviewing Study Guide artwork, including Feedback, Theory & Concepts, People and other SVGs. Canonical library SVGs live in [Personal-Tools/docs/Drawings](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs/Drawings) and [Personal-Tools/docs/Feedback](https://github.com/thytabakman-jpg/Personal-Tools/tree/main/docs/Feedback). The Library does not own the [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) presentation renderer. Triangle-specific visual inspection belongs in the separate [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html), linked directly from the Library rather than requiring an embedded duplicate viewing interface.
+**Current versus intended navigation (do not confuse them):** **Current implementation:** [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) embeds the [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) through [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js). **Owner-approved target, not yet implemented or live-verified:** replace that embedded viewer with a direct Library → Gallery link; add clear Gallery → Library and Gallery → Interactive Triangles links. Keep the [Interactive Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) unchanged. A README edit does not deploy this navigation change.
 
-**[Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) (Triangle visual artwork inspection):** The [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) is the dedicated inspection interface for Triangle objects, including [Terminal Objects](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html?category=Terminal+Objects) and animated geometry. It provides browsing, filtering, rotation and review of individual visuals outside the full [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) presentation application. It uses the qualified [Triangle component release](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/component.html) originating in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) and controls its inspection interface, not the canonical Triangle model. Navigation must provide clear paths to both [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) and [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/).
+## Task router: where to go next
 
-**Navigation and publication contract:** Preserve all three existing sites and URLs: [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) and [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/). Intended navigation is Library → Gallery, Gallery → Library and Interactive Triangles, and Interactive Triangles → Gallery/Library where appropriate. Removing an embedded Library gallery viewer must not delete artwork, canonical files, review data, Gallery functionality or any of the three sites. Publishing canonical Triangle changes requires the [ICC-System standalone qualification procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure) and corresponding [Personal-Tools publishing workflow](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/.github/workflows/publish-drawing-library.yml); a source commit alone is not a live update. Validate the live release revision and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) independently. The [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) is a separate consumer and is not modified by this navigation-only work.
+| If the request is… | Start at… | Done only when… |
+|---|---|---|
+| Find or inspect Study Guide artwork | [Artwork Index](Artwork%20Index/README.md), [Feedback index](Artwork%20Index/Feedback/README.md), [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) | Correct canonical SVG identified |
+| Edit Study Guide SVG or catalogue | [Canonical Drawings](Drawings/), [Feedback](Feedback/), [library app source](Library%20App%20v1.js), [catalogue source](Library%20Catalogue%20v1.js) | [One-pass edit-to-live contract](#one-pass-edit--live-verification-contract) passes |
+| Inspect a Triangle visual or terminal object | [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html), [Terminal Objects](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html?category=Terminal+Objects) | Correct visual and release observed |
+| Change Triangle geometry, animation or presentation | [ICC-System Triangle README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md) and [visual editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) | Qualified [standalone release](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure) published and verified |
+| Change Gallery layout or Library → Gallery navigation | [Gallery template](Triangle%20Gallery.template), [Gallery presentation CSS](Triangle%20Gallery%20Presentation.css), [Library integration](App/Triangle%20Animated%20Gallery.js) | Relevant desktop/mobile browser views verified; renderer hashes remain valid |
+| Publish Library changes | [One-pass workflow](#one-pass-edit--live-verification-contract), [Pages workflow](../.github/workflows/publish-drawing-library.yml) | Actual live bytes and browser behaviour verified |
+| Recover from the wrong folder or unclear owner | [Drawing Library Knowledge Web](Drawing%20Library%20Knowledge%20Web%20v1.md), [AGENTS.md wrong-entry recovery](AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) | Canonical owner and consumer identified |
 
-## Independent native Gallery presentation (candidate repair)
+## Authority, publishing and safety in brief
+
+- **Library source:** Edit canonical SVGs in [Drawings](Drawings/) and [Feedback](Feedback/), and original source files directly in `docs/`. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` contain generated compatibility copies; never edit those as independent sources. See [Organized Folders](Organized%20Folders%20v1.md).
+- **Triangle source:** Edit [ICC-System canonical Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), not generated [Personal-Tools/docs/Triangles](Triangles/) release files. Qualify the complete release using the [standalone procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). The [Gallery builder](Build%20Triangle%20Gallery.py) checks hashes and revision consistency.
+- **Publishing:** [Publish Drawing Library](../.github/workflows/publish-drawing-library.yml) publishes staged files, but **does not rebuild Triangle source**. Follow the [one-pass Library workflow](#one-pass-edit--live-verification-contract) or [Triangle standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure), as appropriate. Never claim a commit, PR or queued run is a live deployment.
+- **Protection:** Preserve public SVG URLs, catalogue IDs, browser-saved edits, learner data, the [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) boundary and [OBS display](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Follow [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md). Use only authorised free/local/self-hosted computing.
+
+## Detailed contracts and operational references
+
+The sections below retain their detailed commands, checks and historical evidence. Use the task router above to select the relevant section rather than executing every procedure in sequence.
+
+**Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [site builder](Build%20Library%20Site.py) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
+
+## Native Gallery presentation: current implementation and pending navigation change
 
 The native Triangle renderer release in `docs/Triangles/` is immutable and qualified in ICC-System.
 `docs/Build Triangle Gallery.py` validates the original release receipt and all three
@@ -24,11 +50,11 @@ This stylesheet is owned by Personal-Tools and does not alter the qualified
 `docs/Triangle Gallery.template` remains part of the private renderer build;
 changes to its script or structural contract still require a new qualified release.
 
-The embedded Library view uses `docs/App/Triangle Animated Gallery.js` and
+**Current implementation (not the approved end state):** The embedded Library view uses [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js) and
 marks its same-origin Gallery frame `embedded-gallery` on narrow screens to
 hide duplicated internal navigation. The parent Library continues to provide
 navigation and search. Verify both the embedded mobile view and the standalone
-Gallery after publication. This separation is a candidate until live checks pass.
+Gallery after publication. **Pending change:** replace the Library embed with a direct Gallery link and add return navigation; do not report it as completed until the UI is deployed and live-verified.
 
 ## Standalone Triangles publication route
 
@@ -38,7 +64,7 @@ Gallery after publication. This separation is a candidate until live checks pass
 
 **Independence contract:** Editing, building, testing, hosting and OBS operation for standalone Triangles must not depend on ChatGPT Sites, ChatGPT Library, ChatGPT APIs, or a ChatGPT publication approval. Keep Study Guide source, website and learner data unchanged during standalone publication.
 
-## Triangle Defence delivery gate (2026-12-30)
+## Historical case study: Triangle Defence delivery gate (2026-12-30)
 
 **Not live-verified.** The six-response Defence source was committed in ICC-System at `89df74a85bb4d4e8e612c4dcd65a3db5539237db`, after the current Drawing Library animated-gallery integration (`9c51d0d48833e50ffb8872dfe30fbae4b52bf420`). Source implementation is not a Drawing Library delivery.
 
@@ -114,7 +140,7 @@ After a repair is committed, refresh the live page after GitHub Pages has finish
 
 Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
 
-## Repeatable edit-to-live workflow
+## Reference: repeatable edit-to-live workflow
 
 **Single entry point for preparation:** `python3 "docs/Prepare Library v1.py" --write` refreshes the browse indexes and runs source checks. Follow with `python3 "docs/Prepare Library v1.py" --check` for a read-only parity check. Optionally install the local pre-commit guard once per clone using `--install-hook`; it does not install remotely. Review the generated diff and stage canonical and index files together. The [one-pass contract below](#one-pass-edit--live-verification-contract) governs integration and release; there is no second publishing mechanism.
 
@@ -136,7 +162,7 @@ Feedback filenames include the Purple Book question number and concept. All Answ
 
 This checklist governs the normal iteration loop. The detailed diagnosis and asset-integrity rules below remain authoritative.
 
-## Live page and GitHub Pages publication
+## Reference: live page and GitHub Pages publication
 
 **Execution order:** The [one-pass contract](#one-pass-edit--live-verification-contract) is the sole ordered checklist. The details below are troubleshooting references, not another sequence to execute independently.
 
@@ -211,7 +237,7 @@ The six existing All Answers SVGs are standalone, not live embeddings. The goal 
 The live Drawing Library lists authored Feedback records, not the 3,920 generated blank Option A-D placeholder records. The blank SVG files and their catalogue remain in the repository as unfinished scaffolds, but they are not shown as teaching cards. For example, `Purple Book 147 - Option C - Feedback.svg` is a blank frame, not an authored explanation. The established stop-sign template applies to categorically wrong practices, while paired concepts and combined answer choices may be better represented by reusable concept cards rather than a literal one-card-per-letter structure. See the root [CLAUDE.md](../CLAUDE.md) for the design decisions; no new work is implied by reading them.
 
 
-## Drawing Library asset replacement and cache regression (2026-12-28)
+## Historical case study: Drawing Library asset replacement and cache regression (2026-12-28)
 
 The verified Question 2 Combined People repair is on `main` at commit `cb5dacce4d113357db43e54b8dad305b418a9e0d` (PR #24). The user confirmed the replacement became visible. Preserve this working mechanism when modifying catalogue, app, or SVG files:
 
@@ -232,7 +258,7 @@ For the standard path, use `python3 "docs/Prepare Library v1.py" --write` and th
 
 Commit canonical files and refreshed browse indexes only; the workflow generates compatibility copies. The `Verify canonical library sources` pull-request workflow rejects stale copies and missing catalogue links. The `Card Links v1.py` rename/replace operation invokes source preparation automatically after a successful change. Other edit routes require the commands above; there is no claim of automatic GitHub-to-Pages propagation without a commit and deployment. Do not move or rename the legacy SVG URLs until external Study Guide consumers and saved browser edits have passed integration testing.
 
-## Phase 5: one-command edit preparation and regression gates
+## Reference: one-command edit preparation and regression gates
 
 For any change to canonical artwork, application code, catalogues, mappings, templates or workshop files, run `python3 "docs/Prepare Library v1.py" --write` before committing. This one command refreshes the canonical browse index and verifies catalogue references; the isolated site builder verifies mirror byte parity, and checks the syntax of the five JavaScript source files. To verify without modifying files, use `python3 "docs/Prepare Library v1.py" --check`. The command never stages, commits, pushes or deploys changes. Review the resulting diff, commit the canonical and mirror edits together, then merge and verify GitHub Pages.
 
