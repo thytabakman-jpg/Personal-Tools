@@ -5,8 +5,8 @@
   3D Object Gallery for My Drawing Library.
 
   Build placeholders (must be preserved exactly):
-  - /*__PUBLIC_TRIANGLE_RENDERER__*/  ← injected renderer code
-  - __SOURCE_DIGEST__                ← SHA-256 of the injected renderer
+  - PUBLIC_TRIANGLE_RENDERER marker  ← injected renderer code
+  - SOURCE_DIGEST marker            ← SHA-256 of the injected renderer
 -->
 <!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
 /* === Base & Reset === */
@@ -423,7 +423,7 @@ inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selecte
 // tick(now): advances animation and refreshes visible previews.
 // Camera orientation is assembled in draw(); planar artwork orientation is
 // prepared by orientArtwork(). Source geometry comes from the injected
-// /*__PUBLIC_TRIANGLE_RENDERER__*/ block above.
+// PUBLIC_TRIANGLE_RENDERER block above.
 // The gallery previews are independent canvases, not the Study Guide stage.
 // === Rendering ===
 function draw(r,t){
