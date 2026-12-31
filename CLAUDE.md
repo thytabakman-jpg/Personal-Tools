@@ -20,9 +20,15 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 **Job 6 execution:** [eight-task dinosaur anatomy checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
 
-## Contextual navigation rule
+## Contextual navigation and complete-repair rule
 
-For every actionable reference to a source file, procedure, test, owner, or evidence register, link directly to its canonical file or exact section where the reference appears. Repeated verified links are welcome; duplicated governing rules are not. Preserve the repository's current authority and privacy boundaries. Validate links and anchors before declaring navigation work complete.
+Begin at the [root task router](README.md#start-here-task-ownership-and-navigation). Determine the task's **canonical editing owner** before selecting files: [Drawing Library SVGs and interface](docs/README.md), [ICC-System interactive Triangle source](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), or [Personal Tools Python implementation](Documentation/README.md). Do not infer ownership from the current folder, a generated public mirror, a gallery, or a similarly named file. For a deep or wrong entry point, use [Drawing Library recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
+
+For every actionable reference to a source file, procedure, test, owner, or evidence register, link directly to its canonical file or exact section. Repeated verified links are welcome; duplicated governing rules are not. Validate links and anchors before declaring navigation complete.
+
+**A structural repair is a complete unit of work, not a preparation-only stage.** In the same phase, identify affected consumers, implement the source repair, update imports and generated references, verify relevant behaviour, integrate the work into `main`, publish affected surfaces and check the actual live release. Rewrite affected existing README/AGENTS instructions in place. Do not count an audit, new map, pending PR, source qualification or unverified Pages build as a finished phase. If an actual permission, qualification or publication blocker remains, report it precisely and mark the phase incomplete. Avoid paid or limited computing without task-specific permission.
+
+**Future-proof navigation:** Route by task and source authority first; maintain specific file paths only at the point where they are operationally needed. When later phases consolidate directories, update the affected links and ownership descriptions within those phases. Do not add another master index or permanent compatibility wrapper to compensate for an obsolete layout.
 
 ## What this repository is
 
