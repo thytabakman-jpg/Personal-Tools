@@ -3,6 +3,23 @@
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
 
+## Independent native Gallery presentation (candidate repair)
+
+The native Triangle renderer release in `docs/Triangles/` is immutable and qualified in ICC-System.
+`docs/Build Triangle Gallery.py` validates the original release receipt and all three
+artifact hashes **before** installing the public Gallery. The public `Triangle Gallery.html`
+then links `docs/Triangle Gallery Presentation.css` for layout-only adjustments.
+This stylesheet is owned by Personal-Tools and does not alter the qualified
+`docs/Triangles/gallery.html` or `release.json`. The existing pinned
+`docs/Triangle Gallery.template` remains part of the private renderer build;
+changes to its script or structural contract still require a new qualified release.
+
+The embedded Library view uses `docs/App/Triangle Animated Gallery.js` and
+marks its same-origin Gallery frame `embedded-gallery` on narrow screens to
+hide duplicated internal navigation. The parent Library continues to provide
+navigation and search. Verify both the embedded mobile view and the standalone
+Gallery after publication. This separation is a candidate until live checks pass.
+
 ## Standalone Triangles publication route
 
 **Scope:** The standalone Triangle website is hosted at https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ and uses the generated release files in [`docs/Triangles/`](Triangles/). Canonical source stays in [ICC-System's Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), with fixed Triangle scaffold under [Deployment/src/triangle](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Deployment/src/triangle). The combined Study Guide ChatGPT Sites publisher is **not** a standalone Triangle publication route.
