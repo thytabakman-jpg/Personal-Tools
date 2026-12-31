@@ -28,7 +28,7 @@
 
 ## Authority, publishing and safety in brief
 
-- **Library source:** Edit canonical SVGs in [Drawings](Drawings/) and [Feedback](Feedback/), and original source files directly in `docs/`. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` contain generated compatibility copies; never edit those as independent sources. See [Organized Folders](Organized%20Folders%20v1.md).
+- **Library source:** Edit canonical SVGs in [Drawings](Drawings/) and [Feedback](Feedback/), and original source files directly in `docs/` for the Library. The [Workshop application](../Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html) is the separate canonical Workshop source. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` contain generated compatibility copies; never edit those as independent sources. See [Organized Folders](Organized%20Folders%20v1.md).
 - **Triangle source:** Edit [ICC-System canonical Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), not generated [Personal-Tools/docs/Triangles](Triangles/) release files. Qualify the complete release using the [standalone procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). The [Gallery builder](Build%20Triangle%20Gallery.py) checks hashes and revision consistency.
 - **Publishing:** [Publish Drawing Library](../.github/workflows/publish-drawing-library.yml) publishes staged files, but **does not rebuild Triangle source**. Follow the [one-pass Library workflow](#one-pass-edit--live-verification-contract) or [Triangle standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure), as appropriate. Never claim a commit, PR or queued run is a live deployment.
 - **Protection:** Preserve public SVG URLs, catalogue IDs, browser-saved edits, learner data, the [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) boundary and [OBS display](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Follow [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md). Use only authorised free/local/self-hosted computing.
@@ -112,7 +112,7 @@ For a full release, also use `Maintenance/Browser Library v1.py` for browser-bas
 | `Artwork/`, `Artwork Index/` | Generated public SVG copies and tracked browse indexes | Generated/navigation output; do not independently edit SVG copies |
 | `Composition Templates/`, `Feedback Templates/` | Original template locations | Canonical template sources |
 | `Templates/Composition/`, `Templates/Feedback/` | Organized template copies | Generated mirrors; do not independently edit |
-| `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/` | Organized runtime and supporting copies | Generated mirrors; original files directly under `docs/` remain canonical |
+| `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/` | Organized runtime and supporting copies | Generated mirrors; Library originals under `docs/`, Workshop source under `Applications/Exposure Therapy Workshop/` |
 
 This is a path-ownership map, not a migration instruction. The two template pairs are intentional canonical-to-mirror relationships, not duplicate authorities. See [Organized Folders](Organized%20Folders%20v1.md) for exact file mappings. Preserve published paths and browser identities.
 
@@ -250,7 +250,7 @@ This is a preventive regression procedure, not proof that every future cache or 
 
 ## One-source editing and synchronization
 
-**Canonical editing sources:** existing `docs/Drawings/`, `docs/Feedback/`, and the original files directly under `docs/` (catalogues, app, CSS, mappings, utilities, templates and workshop). These remain the only files to edit. `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` are generated organizational mirrors. The site loads generated runtime copies; canonical source becomes live only after the workflow builds and deploys them. The original public asset URLs remain valid.
+**Canonical editing sources:** existing `docs/Drawings/`, `docs/Feedback/`, and the original Library files directly under `docs/` (catalogues, app, CSS, mappings, utilities and templates), plus the [canonical Workshop application source](../Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html). These remain the only files to edit. `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` are generated organizational mirrors. The site loads generated runtime copies; canonical source becomes live only after the workflow builds and deploys them. The original public asset URLs remain valid.
 
 For the standard path, use `python3 "docs/Prepare Library v1.py" --write` and then `python3 "docs/Prepare Library v1.py" --check`, as specified below. For targeted diagnostics, `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references.
 

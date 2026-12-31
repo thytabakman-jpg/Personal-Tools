@@ -19,6 +19,10 @@ This repository contains two independently maintained systems: the [My Drawing L
 
 **Structural migration rule:** Move or delete files only after tracing actual imports, generated paths, workflow references, catalogue references and external URLs. Repair consumers in the same change. Keep compatibility paths only where an identified live consumer requires them; avoid permanent forwarding layers for unverified hypothetical consumers. Later phases update their affected navigation in place, rather than accumulating addenda.
 
+## Direct route: Exposure Therapy Workshop
+
+Edit the [canonical Workshop source](Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html), not the generated [root public Workshop URL](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) or [Workshops compatibility URL](https://thytabakman-jpg.github.io/Personal-Tools/Workshops/Exposure%20Therapy%20Workshop%20v1.2.html). [Build Library Site](docs/Build%20Library%20Site.py) stages both byte-identical URLs using the existing [Sync Library](docs/Sync%20Library%20v1.py) mirror contract. The embedded renderer is preserved during the internal move; future renderer deduplication is a separate verified phase.
+
 ## Direct route: standalone Triangles
 
 For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or its OBS clean display, go directly to the [ICC-System standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). ICC-System owns the canonical Triangle source and private qualification; this repository owns the reviewed public release files under [`docs/Triangles/`](docs/Triangles/) and the existing GitHub Pages publication route. This does **not** use ChatGPT Sites and does **not** retire or modify the combined Study Guide website. A source commit, qualified export, public release commit and verified live Pages result are separate evidence.

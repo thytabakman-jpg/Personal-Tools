@@ -1,6 +1,6 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Evidence reviewed; implementation phases not yet completed.  
+**Status:** Phase 1 source move committed; staging and live publication verification remain pending. No implementation phase is closed until its live acceptance checks pass.  
 **Last reviewed:** 2026-12-31  
 **Next action:** [Phase 1: Personal-Tools internal Workshop source separation](#phase-1-personal-tools-internal-workshop-source-separation), then continue independently verified internal movements before any cross-repository transfers.  
 **Rule:** This is the current work queue. When a phase is delivered and verified, record its result, reassess the remaining work and renumber the **remaining** phases. Do not append another running investigation to the top of the plan.
@@ -69,6 +69,8 @@ Personal-Tools/
     └── Triangles/                         [PUBLISHED OUTPUT, NOT CANONICAL SOURCE]
         ├── index.html; gallery.html; component.html; release.json
 ```
+
+**Workshop source relocation:** `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` is now the editable source; the previous tracked `docs/Exposure Therapy Workshop v1.2.html` is removed, while both public URLs are staged by the existing builder and sync script. This is a source migration, not a workshop redesign. The before tree remains the pre-migration baseline.
 
 **Existing special case:** [`docs/App/AGENTS.md`](../../docs/App/AGENTS.md) correctly identifies [`Triangle Animated Gallery.js`](../../docs/App/Triangle%20Animated%20Gallery.js) as a legacy tracked exception. Its external consumers are unverified; do not delete it as a cosmetic cleanup. The earlier Hand Gesture Control one-file folder has already been retired; its complete [proposal](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md) is retained.
 
@@ -158,11 +160,11 @@ A movement is **complete** only after source and consumer paths are updated, app
 
 ### Phase 1: Personal-Tools internal Workshop source separation
 
-**Movement:** Move the **editable source** for [Exposure Therapy Workshop v1.2.html](../../docs/Exposure%20Therapy%20Workshop%20v1.2.html) into `Applications/Exposure Therapy Workshop/`, while retaining the exact public `docs/Exposure Therapy Workshop v1.2.html` route as a **generated or copied publication artifact**. Do not move the public URL or break links. First inspect its embedded assets, references and Pages staging mechanism; if a source move cannot be made safely without a build change, include that build change in this phase rather than leaving two editable copies.
+**Movement:** Move the **editable source** for [Exposure Therapy Workshop v1.2.html](../../Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html) into `Applications/Exposure Therapy Workshop/`, while retaining the exact public `docs/Exposure Therapy Workshop v1.2.html` route as a **generated or copied publication artifact**. Do not move the public URL or break links. First inspect its embedded assets, references and Pages staging mechanism; if a source move cannot be made safely without a build change, include that build change in this phase rather than leaving two editable copies.
 
 **Independent benefit:** The first real application source/public-output boundary in Personal-Tools, without touching ICC-System or the other sites.
 
-**Confirmation:** Rebuild reproducibly; verify source→published byte/content parity or documented transformations, links and assets; verify Workshop live URL and unrelated Library/Gallery/Triangles routes; update [root router](../../README.md), [docs router](../../docs/README.md) and any workshop instructions. Keep prior public artifact for rollback.
+**Confirmation:** Rebuild reproducibly; verify source→published byte/content parity for BOTH the root Workshop URL and `Workshops/` compatibility URL, links and assets; verify Workshop live URL and unrelated Library/Gallery/Triangles routes; update [root router](../../README.md), [docs router](../../docs/README.md) and any workshop instructions. Keep prior public artifact for rollback. **Implementation record:** source blob `1b68dc2d8a050086df2c9899f4847efe111d2b26` moved without content edits; builder stages root output and existing Sync Library generates the compatibility URL. Publication/readback and full local tests not yet verified. Do not mark phase complete until they are.
 
 ### Phase 2: Personal-Tools internal Gallery source grouping
 

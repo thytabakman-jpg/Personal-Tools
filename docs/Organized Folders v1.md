@@ -10,7 +10,7 @@
 | `docs/Question Card Map v1.json` | `Mappings/` |
 | Original `docs/*.py` | `Scripts/` |
 | `docs/Composition Templates/`, `docs/Feedback Templates/` | `Templates/` |
-| `docs/Exposure Therapy Workshop v1.2.html` | `Workshops/` |
+| `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` (canonical; staged at `docs/Exposure Therapy Workshop v1.2.html`) | `Workshops/` |
 | [Artwork Index](Artwork%20Index/README.md) | Browse-only canonical SVG links |
 
 The source folders retain all canonical file names, catalogue IDs, composition links and public original URLs. GitHub directory guides in the generated URL families point back to source. To browse the category hierarchy, use the Artwork Index instead of opening a huge folder. The original GitHub mirror-file URLs are historical Git paths; use the original canonical file or the equivalent existing Pages URL.

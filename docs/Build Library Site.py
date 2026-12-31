@@ -37,6 +37,15 @@ def main():
                 skipped.append(path)
         return omit
     shutil.copytree(DOCS, output, ignore=ignore)
+    # Publish the Workshop from its one canonical application source.
+    # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
+    workshop_source = DOCS.parent / "Applications" / "Exposure Therapy Workshop" / "Exposure Therapy Workshop v1.2.html"
+    if not workshop_source.is_file():
+        raise SystemExit(f"Missing canonical Workshop source: {workshop_source}")
+    workshop_public = output / "Exposure Therapy Workshop v1.2.html"
+    shutil.copyfile(workshop_source, workshop_public)
+    if workshop_public.read_bytes() != workshop_source.read_bytes():
+        raise SystemExit("Workshop staged bytes differ from canonical application source")
     for script in ("Sync Library v1.py", "Sync Artwork v1.py"):
         for mode in ("--write", "--check"):
             subprocess.run([sys.executable, str(DOCS / script), mode, "--root", str(output)], check=True)
