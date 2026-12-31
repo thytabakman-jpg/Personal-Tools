@@ -12,7 +12,7 @@
 
 **Responsibility:** [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) is the parent *presentation application*, not the editing source for Study Guide SVGs. [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) inspects Study Guide artwork. [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) inspects the visual objects used by Interactive Triangles. Preserve all three sites and their URLs.
 
-**Current versus intended navigation (do not confuse them):** **Current implementation:** [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) embeds the [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) through [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js). **Owner-approved target, not yet implemented or live-verified:** replace that embedded viewer with a direct Library → Gallery link; add clear Gallery → Library and Gallery → Interactive Triangles links. Keep the [Interactive Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) unchanged. A README edit does not deploy this navigation change.
+**Current versus intended navigation (do not confuse them):** **Source implementation committed; live verification pending:** [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) now links directly to the [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) instead of loading [the former embed](App/Triangle%20Animated%20Gallery.js) from [index.html](index.html). The [Gallery builder](Build%20Triangle%20Gallery.py) injects links back to the Library and onward to [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) without changing qualified renderer bytes. These changes are **not confirmed live** until Pages publication and browser verification. Keep the [Interactive Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) unchanged. A README edit does not deploy this navigation change.
 
 ## Task router: where to go next
 
@@ -50,11 +50,11 @@ This stylesheet is owned by Personal-Tools and does not alter the qualified
 `docs/Triangle Gallery.template` remains part of the private renderer build;
 changes to its script or structural contract still require a new qualified release.
 
-**Current implementation (not the approved end state):** The embedded Library view uses [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js) and
+**Historical embed implementation (no longer loaded by the Library index):** [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js) previously
 marks its same-origin Gallery frame `embedded-gallery` on narrow screens to
 hide duplicated internal navigation. The parent Library continues to provide
 navigation and search. Verify both the embedded mobile view and the standalone
-Gallery after publication. **Pending change:** replace the Library embed with a direct Gallery link and add return navigation; do not report it as completed until the UI is deployed and live-verified.
+Gallery after publication. **Replacement navigation is committed in source but not live-verified.** The embed code remains as an unused compatibility file; do not delete it without a dependency audit.
 
 ## Standalone Triangles publication route
 
