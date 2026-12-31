@@ -79,6 +79,35 @@ jobs:
           print('PASS: canonical Library builder and stable wrapper are structurally consistent')
           PY
           python3 "docs/Build Library Site.py" --output _library-stage
+      - name: Reject invalid Gallery candidate and verify immutable qualified fallback
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, subprocess, sys, tempfile
+          source = pathlib.Path('Applications/Triangle Gallery')
+          pinned = '18fe4ba5741497ef619258559f7142383b487010'
+          names = ('docs/Triangles/release.json', 'docs/Triangles/index.html',
+                   'docs/Triangles/component.html', 'docs/Triangles/gallery.html',
+                   'Applications/Triangle Gallery/Triangle Gallery.template',
+                   'Applications/Triangle Gallery/Triangle Gallery Presentation.css',
+                   'Applications/Triangle Gallery/Build Triangle Gallery.py')
+          with tempfile.TemporaryDirectory() as tmp:
+              root = pathlib.Path(tmp)
+              for name in names:
+                  dst = root / name
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  dst.write_bytes(subprocess.check_output(['git', 'show', f'{pinned}:{name}']))
+              app = root / 'Applications/Triangle Gallery'
+              qualified = root / 'qualified.html'
+              subprocess.run([sys.executable, str(app / 'Build Triangle Gallery.py'), '--output', str(qualified)], check=True)
+              digest = hashlib.sha256(qualified.read_bytes()).hexdigest()
+              template = app / 'Triangle Gallery.template'
+              template.write_bytes(template.read_bytes() + b'\n<!-- rejected fixture -->')
+              bad = subprocess.run([sys.executable, str(app / 'Build Triangle Gallery.py'), '--output', str(root / 'rejected.html')], capture_output=True)
+              assert bad.returncode != 0, 'Unqualified Gallery was accepted'
+              assert not (root / 'rejected.html').exists(), 'Unqualified Gallery was written'
+              assert hashlib.sha256(qualified.read_bytes()).hexdigest() == digest, 'Qualified artifact changed'
+              print('PASS: invalid Gallery rejected; pinned qualified artifact remains unchanged')
+          PY
       - name: Prove stale compatibility copies are rejected
         run: |
           set -e
