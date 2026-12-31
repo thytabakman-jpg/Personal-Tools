@@ -20,3 +20,9 @@
   .inspector-head { padding: 8px; }
   .inspector-controls { padding: 8px; gap: 8px; }
 }
+
+/* The parent Library already supplies category navigation and search. */
+@media (max-width: 700px) {
+  .embedded-gallery header { display: none; }
+  .embedded-gallery main { padding-top: 4px; }
+}
