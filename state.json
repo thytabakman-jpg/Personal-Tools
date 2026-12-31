@@ -25,7 +25,7 @@
       "source_files": {
         ".github/workflows/Public Batch v1.yml": "7e0c58f1645875669d468473a1a6987e7995d82b",
         ".github/workflows/audit-library-dependencies.yml": "6290b7419e931ec865acef208d4af60916fed2a6",
-        ".github/workflows/browser-library.yml": "ef382e5048e42f4ddca54d5453b27c72e49ecd08",
+        ".github/workflows/browser-library.yml": "f19430b5eba1c948f3340a44a01361de20b6f9a3",
         ".github/workflows/clean-integrated-branches.yml": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
         ".github/workflows/drawing-library-integrity.yml": "abc85c5fae33d2df1f7b446315db9549dfb78c1f",
         ".github/workflows/goal-frame-tests.yml": "5de258c76d5cd723a5cc473ac5965b3b722956b8",
@@ -36,7 +36,7 @@
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
         ".github/workflows/verify-library-docs.yml": "fd0bfe3c707855e7a6296d7c8ed12205e3dda3eb",
         ".github/workflows/verify-library-layout.yml": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
-        ".github/workflows/verify-library-live.yml": "6b1b8145b08ff509e81bc4b56d47c37dbc73b72b",
+        ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
         ".github/workflows/verify-library-sources.yml": "a805980c690fafb96970a12040978219f8b01f02",
         "Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
@@ -257,6 +257,14 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "42006f1318335bd62f3fc2d6d8eca42fc5a957cf"
+      },
+      "17f8b600e4a4fc43d911a3cf035d9dddf79fbe14": {
+        "after": "dff49bb00ef3a30ee182d00563d9e131672fb066",
+        "before": "6b1b8145b08ff509e81bc4b56d47c37dbc73b72b",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-live.yml",
+        "kind": "source_files",
+        "source_commit": "ab94132f961b0bebc8e62db609072aece9538ae7"
       },
       "18b730ac0ae34d1e4105871915948848a3b7a512": {
         "after": "be070b9e3b42b7b5c6348369aca8143bdeac2f73",
@@ -537,6 +545,14 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "361159f8c1d69fc86d4eb88e84f964c32db8e1e3"
+      },
+      "37f82e3498becbb4cd527923b3886e0fe775d01b": {
+        "after": "f19430b5eba1c948f3340a44a01361de20b6f9a3",
+        "before": "ef382e5048e42f4ddca54d5453b27c72e49ecd08",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/browser-library.yml",
+        "kind": "source_files",
+        "source_commit": "ab94132f961b0bebc8e62db609072aece9538ae7"
       },
       "38a281823003b5643ea917da72e598872c7d40b1": {
         "after": "7e0c58f1645875669d468473a1a6987e7995d82b",
@@ -1965,15 +1981,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "59328868c958600bfa9db9439de79ba3be670ed3",
+    "source_commit": "ab94132f961b0bebc8e62db609072aece9538ae7",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "1d6516639f37a63e6a5321d68470194fc4b020fe4f3f849020854bace594aadf",
-      "run_id": "52871162417",
-      "source_commit": "59328868c958600bfa9db9439de79ba3be670ed3",
+      "fingerprint": "6f1e0ddf54f7957a23e35eb3eb6b19299277462b2ed941a2258bfb6fdc52df15",
+      "run_id": "52920444933",
+      "source_commit": "ab94132f961b0bebc8e62db609072aece9538ae7",
       "status": "PASS"
     },
     "project-exporter": {
@@ -1992,9 +2008,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "8ca31604fe64c0c8f60d366202244c7c8e4c5da8f9c85c1dc61bb87e702eb072",
-      "run_id": "52871162417",
-      "source_commit": "59328868c958600bfa9db9439de79ba3be670ed3",
+      "fingerprint": "a035225638d0f6aa3493f08cb4272979f06ee28b3d91f4a536cbdea924d035cf",
+      "run_id": "52920444933",
+      "source_commit": "ab94132f961b0bebc8e62db609072aece9538ae7",
       "status": "PASS"
     }
   },
