@@ -40,13 +40,16 @@
 
 ## Current hierarchy and proposed target hierarchy
 
-**Evidence boundary:** These are **selected but broad tracked-tree views of both repositories on `main`, checked 2026-12-31**, not claims that every nested file has been inspected. The full file-by-file ledger is required before a particular move. The `before` trees are current locations; the `after` trees are **desired ownership and grouping**, not yet completed changes. Application sources and generated public routes are deliberately distinct. Neither repository's current top-level folders may be discarded on the basis of naming alone.
+**Evidence boundary:** The **Current** trees below reflect tracked source paths on `main` after commit `91e7c1f`; they are selected hierarchy views, not a file-by-file audit. The historical pre-migration location is recorded in Phase 1's movement ledger. The **After** trees describe the desired final architecture, not completed changes. Application sources and generated public routes are deliberately distinct. Neither repository's current top-level folders may be discarded on the basis of naming alone.
 
-### Before: Personal-Tools (public)
+### Current: Personal-Tools (public; after Phase 1 source movement)
 
 ```text
 Personal-Tools/
 ├── README.md; CLAUDE.md
+├── Applications/
+│   └── Exposure Therapy Workshop/
+│       └── Exposure Therapy Workshop v1.2.html [CANONICAL EDITABLE SOURCE]
 ├── .claude/; .github/workflows/             [AGENTS + LIBRARY/PAGES + BATCH]
 ├── Core/; Tools/; Tests/; Maintenance/     [PERSONAL TOOLS IMPLEMENTATION]
 ├── Benchmarks/; ICC/                      [EXECUTION / ICC SUPPORT]
@@ -65,16 +68,16 @@ Personal-Tools/
     ├── Library App v1.js; Library Styles v1.css; *Catalogue v1.js
     ├── Triangle Gallery.template; Triangle Gallery Presentation.css
     ├── Build Triangle Gallery.py; Build Library Site.py; Sync Library v1.py
-    ├── Exposure Therapy Workshop v1.2.html [WORKSHOP SOURCE + PUBLIC ROUTE]
+    ├── Exposure Therapy Workshop v1.2.html [GENERATED IN SITE STAGING; NOT TRACKED]
     └── Triangles/                         [PUBLISHED OUTPUT, NOT CANONICAL SOURCE]
         ├── index.html; gallery.html; component.html; release.json
 ```
 
-**Workshop source relocation:** `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` is now the editable source; the previous tracked `docs/Exposure Therapy Workshop v1.2.html` is removed, while both public URLs are staged by the existing builder and sync script. This is a source migration, not a workshop redesign. The before tree remains the pre-migration baseline.
+**Phase 1 movement ledger:** Before: tracked `docs/Exposure Therapy Workshop v1.2.html` (blob `1b68dc2d8a050086df2c9899f4847efe111d2b26`). Current: tracked `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` (same blob). The previous tracked path is absent from `main`. The site builder stages the root URL and Sync Library stages the `Workshops/` compatibility URL. This is a source migration, not a workshop redesign. **Source verification passed** in [run 53051717357](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717357); [Pages publication run 53051717310](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717310) is still pending final publication/live readback. Do not mark the phase complete on source verification alone.
 
 **Existing special case:** [`docs/App/AGENTS.md`](../../docs/App/AGENTS.md) correctly identifies [`Triangle Animated Gallery.js`](../../docs/App/Triangle%20Animated%20Gallery.js) as a legacy tracked exception. Its external consumers are unverified; do not delete it as a cosmetic cleanup. The earlier Hand Gesture Control one-file folder has already been retired; its complete [proposal](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md) is retained.
 
-### Before: ICC-System (private)
+### Current: ICC-System (private; unchanged by Phase 1)
 
 ```text
 ICC-System/
