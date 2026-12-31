@@ -1,22 +1,23 @@
 # Personal Tools and My Drawing Library
 
-## Repository root navigation
+## Start here: task ownership and navigation
 
-This repository contains two related areas: the **My Drawing Library** website and artwork under [`docs/`](docs/), and the **Personal Tools** Python system under [`Core/`](Core/) and [`Tools/`](Tools/). Use the links below to enter the correct area without guessing from filenames.
+This repository contains two independently maintained systems: the [My Drawing Library](docs/README.md), which owns educational SVG artwork and its public site, and [Personal Tools](Documentation/README.md), which owns Python utilities and supporting code. **Choose the system by the task, not by the current folder or a similar-looking filename.** The current [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the inventory; the links below identify the editing authority.
 
-| Start here | Purpose |
-|---|---|
-| [`CLAUDE.md`](CLAUDE.md) | AI-agent entry point, active job routing, permissions and release links. |
-| [`CLAUDE Release.md`](Documentation/Integration/CLAUDE%20Release.md) | Drawing Library integration, publication and verification procedure. |
-| [`CLAUDE Job 1.md`](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md) through [`CLAUDE Job 6.md`](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md) | Six separately scoped Drawing Library assignments; matching Extended Context files supply supporting details. |
-| [`docs/README.md`](docs/README.md) | Drawing Library developer orientation and canonical-versus-mirror rules. |
-| [`docs/Drawing Library Knowledge Web v1.md`](docs/Drawing%20Library%20Knowledge%20Web%20v1.md) | Drawing Library task, authority and dependency navigation. |
-| [`docs/AGENTS.md`](docs/AGENTS.md) | Recovery when an agent enters at the wrong folder or mirror. |
-| [`Documentation/README.md`](Documentation/README.md) | Personal Tools system documentation and specifications. |
-| [`Documentation/Knowledge Web.md`](Documentation/Knowledge%20Web.md) | Personal Tools knowledge navigation, distinct from the Drawing Library Knowledge Web. |
-| [`README GitHub Integration.md`](Documentation/Integration/README%20GitHub%20Integration.md) | GitHub-first portable runtime and Library refresh contract. |
-| [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
-| [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
+| Task | Canonical starting point | Publication or verification |
+|---|---|---|
+| Find, create, or edit educational SVGs | [Drawing Library task router](docs/README.md), [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) | [Library release procedure](Documentation/Integration/CLAUDE%20Release.md) |
+| Inspect Triangle 3D artwork or change geometry and animation | [ICC-System Triangle source](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) | [Standalone Triangle release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure) |
+| Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
+| Change Python tools | [Core](Core/), [Tools](Tools/), [Personal Tools documentation](Documentation/README.md) | [Tests](Tests/) and task-specific verification |
+| Find an agent's task-specific instructions | [Agent entry point](CLAUDE.md), [Drawing Library agent instructions](docs/AGENTS.md) | The relevant source-specific release procedure |
+| Recover from an unfamiliar or generated path | [Drawing Library wrong-entry recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) | Verify canonical source and actual consumer before editing |
+
+**Authority rule:** One canonical editing source per asset or implementation. Generated mirrors, public pages, galleries and indexes are consumers or navigation aids, not competing editing locations. A link to another repository does not transfer ownership. Preserve distinct educational SVGs and interactive 3D objects; do not conflate them merely because both depict Triangles.
+
+**Complete-change rule:** Every assigned structural repair includes its own scoped dependency inspection, source changes, consumer/path updates, relevant tests, integration into `main`, affected publication, live verification, and direct repair of stale README/AGENTS text. Do not close a phase with only an audit, plan, unmerged branch, passing source test, or unverified deployment. If a genuine blocker prevents completion, identify the exact blocker and leave the phase explicitly incomplete. Never use paid or limited compute without task-specific authorization.
+
+**Structural migration rule:** Move or delete files only after tracing actual imports, generated paths, workflow references, catalogue references and external URLs. Repair consumers in the same change. Keep compatibility paths only where an identified live consumer requires them; avoid permanent forwarding layers for unverified hypothetical consumers. Later phases update their affected navigation in place, rather than accumulating addenda.
 
 ## Direct route: standalone Triangles
 
