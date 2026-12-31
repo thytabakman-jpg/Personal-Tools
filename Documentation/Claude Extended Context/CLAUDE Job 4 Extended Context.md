@@ -107,7 +107,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 
 ## Current implementation versus release ownership (2026-12-28)
 
-All transition choreography, element correspondence, full directed-edge matrix, repairs, repeated/reverse input, and proportionate performance verification above remain mandatory Job 4 implementation work. **Job 4 completes after verified source integration into the documented authoritative ICC-System target and a full evidence handoff; the shared release process owns ChatGPT Sites deployment, release reconciliation and live verification.** Earlier instructions to prepare a publication issue are optional handoff artefacts, not live-publication gates. An early release of an independently qualified subset does not close unverified Job 4 tasks. The owner-facing Dot instruction is **“Dot, deploy the shared release process.”** GitHub prepares the exact candidate; Dot performs only ChatGPT-specific publication and live readback.
+All transition choreography, element correspondence, full directed-edge matrix, repairs, repeated/reverse input, and proportionate performance verification above remain mandatory Job 4 implementation work. **Job 4 owns verified source integration and evidence. For authorised standalone Triangle updates, follow the ICC-System standalone release procedure through GitHub Pages publication and live verification.** A handoff or publication issue alone is not proof of a live release. Publish independently qualified subsets without claiming unverified Job 4 tasks are complete. The Study Guide has its own separate publication route.
 
 ## Repository layout cross-reference (current)
 
