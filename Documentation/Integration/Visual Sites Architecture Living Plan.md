@@ -1,8 +1,8 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Stage 1 (Personal-Tools internal architecture) complete: previously qualified application source migrations remain intact; remaining tool/infrastructure groups have resolved KEEP decisions and the documentation navigation repair is merged. Stage 2 (ICC-System internal architecture) is active; its two private internal phases precede Stage 3's three cross-repository phases.
+**Status:** Stage 1 (Personal-Tools internal architecture) complete: previously qualified application source migrations remain intact; remaining tool/infrastructure groups have resolved KEEP decisions and the documentation navigation repair is merged. Stage 2 (ICC-System internal architecture) is complete: its source-boundary and private infrastructure dispositions are merged. Stage 3 (cross-repository source migration) is active.
 **Last updated:** 2026-12-31.  
-**Next action:** [Stage 2, Phase 1: Educational application source ownership](#phase-1-educational-application-source-ownership).
+**Next action:** [Stage 3, Phase 1: Cross-repository Triangle application transfer](#phase-1-cross-repository-triangle-application-transfer).
 **Rule:** This document describes **what exists now, the intended end state, and only unfinished work**. After a phase completes, update the current hierarchy and ownership links, remove its active-phase instructions, renumber the remaining phases from 1, and revise the next action. Git commits and workflow logs hold historical detail; this document is not a migration diary.
 
 ## Navigation and architectural goal
@@ -97,6 +97,8 @@ ICC-System/
 
 
 
+**Stage 2 closure (2026-12-31):** [ICC PR #70](https://github.com/thytabakman-jpg/ICC-System/pull/70) established exact shared Companion data, renderer, SVG and host editor owners; [ICC PR #71](https://github.com/thytabakman-jpg/ICC-System/pull/71) recorded KEEP dispositions for private ICC infrastructure, reserved scaffold, historical recovery, navigation and host release assets in the [ICC Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Knowledge%20Web.md). The protected Triangle resource/scaffold split and the distinct uppercase educational/lowercase ICC projects are intentional, so no physical relocation was justified within the private repository. The [Study Guide source qualification](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53057616687) passed on the merged Phase 1 commit using self-hosted runner Desktop-2. PR #71 is navigation-only; no runtime or live site was changed or separately browser-qualified by that merge. ICC `main` after the disposition is `5072f374f3dbc26509986ac6c55d03aead2cf736`. This closes **internal ownership clarification**, not the Stage 3 physical source migration or a certification of ICC runtime cutover.
+
 ## Target architecture
 
 ### Personal-Tools (one primary repository)
@@ -168,27 +170,9 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Qualification basis:** [Portable source export run 53056083792](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53056083792) and [persistent native execution run 53056083791](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53056083791) both completed successfully on the source-inventory update. Documentation repairs [#53](https://github.com/thytabakman-jpg/Personal-Tools/pull/53), [#54](https://github.com/thytabakman-jpg/Personal-Tools/pull/54) and [#55](https://github.com/thytabakman-jpg/Personal-Tools/pull/55) merged to main. No runtime code or pinned paths changed, so no new Windows execution or website deployment was required. **Limit:** External Windows invocations were not independently executed; this does not validate unobserved external consumers. The KEEP decisions intentionally preserve their current paths, avoiding a claim that unknown consumers were migrated. Git history provides rollback.
 
-## Stage 2: ICC-System internal architecture
+## Active phases: Stage 3 cross-repository source migration
 
-### Phase 1: Educational application source ownership
-
-**Movement:** Within the **private** ICC-System repository, verify and, only where independently beneficial, repair the Triangle resource/scaffold source boundaries and clarify Study Guide/Purple Book/Companion ownership **without transferring anything publicly yet**. Inspect [source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/manifest.json), [resource README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md), [dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md), mixed tools/tests and Study Guide consumers. **The protected scaffold/admitted resource split is intentional, not automatically a defect. KEEP it when its admission, publication and consumer contracts justify it; move only where an actual source/consumer defect and durable final owner are demonstrated.** Split this phase into separate complete moves if needed.
-
-**Independent benefit:** The private educational applications have unambiguous owners, discoverable entrypoints and independently verifiable builds even if the public migration is delayed. Every MOVE or REPAIR IN PLACE must improve the present structure and remain appropriate after Stage 3; otherwise record KEEP.
-
-**Confirmation:** Source ownership tests, Triangle browser/geometry/OBS checks, Study Guide startup and Companion/learner-state regression, manifest parity, self-hosted qualification and relevant current deployment readback. Preserve private rollback.
-
-### Phase 2: Private ICC infrastructure and tool-system ownership
-
-**Movement:** Audit `architecture/`, `runtime/`, `integration/`, `semantic_objects/`, lowercase `projects/`, `Navigation/`, `validation/`, `Persistent Host Releases/` and historical/recovery areas against [ICC root README](https://github.com/thytabakman-jpg/ICC-System/blob/main/README.md) and [Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Knowledge%20Web.md). Classify each source group as **KEEP, MOVE, REPAIR IN PLACE or RETIRE**, with its actual consumers and governance status recorded. Perform only verified, independently useful **internal** relocations that repair a concrete owner/consumer problem. Do not move sensitive history, unapproved runtime responsibilities or archival bundles as an assumed part of the Study Guide migration.
-
-**Independent benefit:** Clear private infrastructure ownership and a tested classification of what can eventually be public.
-
-**Confirmation:** ICC navigation, source-ownership and runtime/validation tests, operational route checks, rollback and an explicit public/private classification ledger. A justified keep decision is recorded, not falsely counted as a completed movement.
-
-## Stage 3: Cross-repository source migration (after Stage 2)
-
-The following phases begin only after Stage 2 closes. Each remains independently qualified, published and verified; no public transfer occurs during Stage 2.
+Stage 1 and Stage 2 internal ownership work is complete. These remaining phases are the cross-repository physical source migration. Each must be independently qualified, published and verified.
 
 ### Phase 1: Cross-repository Triangle application transfer
 
@@ -234,13 +218,11 @@ The following is source evidence, not proof that every application has been brow
 
 **Migration implication:** The existing ICC-System Triangle source split and cross-repository standalone release are documented **current-state facts**, not a decision to preserve that ownership permanently. Their tests, dependency maps and workflow contracts are evidence to use when executing the planned file and repository move.
 
-**Evidence limit:** Inventory figures reflect the earlier snapshot, not current live counts. Relevant source files were selectively inspected, not every file body or full Git history.
+**Evidence limit:** ICC `main` has 453 tracked files at the Stage 2 closure snapshot, including 346 under `Projects/Study Guide/`; this is a source-tree count, not current live output. Relevant source files were selectively inspected, not every file body or full Git history.
 
 
 ## Open questions and safeguards
 
-- **Phase 1, private educational source:** Which Triangle runtime/scaffold/education/markup files are truly standalone-owned, Study Guide-owned or shared? Verify the [lexical dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md) with real builds and browser tests.
-- **Phase 2, ICC infrastructure:** What private/runtime/tool-system material is an independent governed project rather than an application migration candidate? What history must remain private?
 - **Stage 3 Phase 1, public Triangles:** Can the complete renderer/build/test source be publicly imported without exposing private history, tokens or restricted material? Preserve OBS, hashes and Gallery behaviour.
 - **Stage 3 Phase 2, public Study Guide:** Can all necessary source be publicly disclosed without exposing learner data, credentials or private operational records? What remains private? Confirm the existing [120-question/variation mapping evidence](../../docs/Job%203%20Evidence%20v1.md), live overrides and the on-demand sync contract before cutover.
 - **Stage 3 Phase 3, closure:** Which eligible ICC tools merit actual movement, and which private ICC responsibilities make retaining the private repository necessary?
