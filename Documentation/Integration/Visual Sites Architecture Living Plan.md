@@ -123,45 +123,68 @@ ICC-System/
 
 ### Target: Personal-Tools (after migration)
 
+The preferred architecture consolidates the **current split Triangle resource and fixed-scaffold source** into one application-owned `src/` tree. The existing manifest's ordering, resource replacement contract and Study Guide adapters must be audited before moving each file. This is a **design target**, not evidence that the move has occurred.
+
 ```text
 Personal-Tools/
 ├── README.md; CLAUDE.md
-├── Documentation/Integration/
-│   └── Visual Sites Architecture Living Plan.md
 ├── Projects/
-│   └── Triangles/                             [NEW CANONICAL SOURCE OWNER]
-│       ├── README.md; AGENTS.md              [SOURCE + CONSUMER + RELEASE MAP]
-│       ├── components/
-│       │   ├── runtime/                       [MOVE CANONICAL RENDERER]
-│       │   ├── map/                           [MOVE STANDALONE MAP]
-│       │   ├── model/                         [MOVE CANONICAL OBJECT MODEL]
-│       │   ├── styles/                        [MOVE/SPLIT BY ACTUAL CONSUMER]
-│       │   └── education/                     [REVIEW; DO NOT BLINDLY MOVE]
-│       ├── data/                              [MOVE TRIANGLE-OWNED VISUAL DATA]
-│       ├── markup/                            [MOVE STANDALONE UI; REVIEW COMPANION]
-│       ├── app/ or src/                       [MOVE NEEDED SHELL/BOOTSTRAP/ADAPTERS]
-│       ├── tools/                             [MIGRATE STANDALONE BUILD + QUALIFICATION]
-│       └── tests/                             [MIGRATE STANDALONE REGRESSIONS]
-├── docs/                                     [PUBLISHED SITE + ARTWORK, NOT SOURCE]
-│   ├── Drawings/; Feedback/                   [KEEP CANONICAL EDUCATIONAL SVGs]
-│   ├── Artwork/; Artwork Index/              [KEEP INTENTIONAL OUTPUT/INDEX]
-│   ├── Triangle Gallery.template             [KEEP OR REHOME ONLY WITH BUILD UPDATE]
-│   ├── Build Triangle Gallery.py             [ADAPT TO LOCAL SOURCE/RELEASE]
-│   ├── Build Library Site.py                 [DECOUPLE IN PHASE 1]
-│   └── Triangles/                            [GENERATED QUALIFIED PUBLIC RELEASE]
+│   └── Triangles/                             [CANONICAL STANDALONE APPLICATION]
+│       ├── README.md; AGENTS.md              [SOURCE, CONSUMERS, BUILD, RELEASE]
+│       ├── src/
+│       │   ├── runtime/                       [GEOMETRY, INPUT, NAVIGATION, DISPLAY]
+│       │   ├── model/                         [GRAPH, SEMANTICS, OBJECT REGISTRY]
+│       │   ├── map/                           [CAMERA, MAP, OCCUPANCY]
+│       │   ├── presentation/                  [STYLES, STAGE, TOOLBARS, SHELL]
+│       │   ├── education/                     [ONLY VERIFIED STANDALONE CONSUMERS]
+│       │   ├── adapters/                      [GALLERY/OBS/EMBEDDING CONTRACTS]
+│       │   └── data/                          [VISUAL DEFINITIONS AND DATA]
+│       ├── build/                             [MANIFEST, BUILD, RELEASE QUALIFICATION]
+│       └── tests/                             [UNIT, BROWSER, SOURCE, RELEASE CHECKS]
+├── docs/                                     [LIBRARY SOURCE + PAGES PUBLIC ROUTES]
+│   ├── Drawings/; Feedback/                   [CANONICAL EDUCATIONAL SVGs; KEEP]
+│   ├── Artwork/; Artwork Index/              [COMPATIBILITY + INDEX; KEEP CONTRACT]
+│   ├── App/                                  [PUBLIC URL NAMESPACE + LEGACY EXCEPTION]
+│   ├── Triangle Gallery.template             [GALLERY SOURCE; KEEP UNTIL AUDITED]
+│   ├── Triangle Gallery Presentation.css
+│   ├── Build Triangle Gallery.py             [ADAPT TO LOCAL QUALIFIED COMPONENT]
+│   ├── Build Library Site.py                 [INDEPENDENT LIBRARY PUBLISHING]
+│   ├── index.html                            [DRAWING LIBRARY]
+│   ├── Triangle Gallery.html                 [PUBLISHED GALLERY ROUTE]
+│   └── Triangles/                            [GENERATED, QUALIFIED PUBLIC OUTPUT]
 │       ├── index.html
 │       ├── gallery.html
 │       ├── component.html
 │       └── release.json
+├── Documentation/
+│   ├── Design Proposals/                     [GESTURE RESEARCH, NOT APP SOURCE]
+│   └── Integration/
+│       └── Visual Sites Architecture Living Plan.md
 └── .github/workflows/
-    ├── publish-drawing-library.yml           [KEEP; UPDATE AS NEEDED]
+    ├── publish-drawing-library.yml          [LIBRARY RELEASE OWNER]
     ├── ...existing Library verification
-    └── triangle-standalone-release.yml       [MOVE/REPLACE RELEASE OWNERSHIP HERE]
+    └── triangle-standalone-release.yml      [LOCAL TRIANGLE RELEASE OWNER]
 ```
 
-The earlier Hand Gesture Control proposal was preserved under [Design Proposals](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md); it is research, not a functioning app or a Triangle migration dependency. The old single-document `Projects/Hand Gesture Control/` folder was retired.
+**Design decisions:** `Projects/Triangles/src/` is editable application source; `docs/Triangles/` is qualified public output, never a competing editing authority. The dedicated Gallery is a consumer of the **same canonical renderer**, not a second 3D model source. Educational SVGs remain in `docs/Drawings/` and `docs/Feedback/`. Existing generated public compatibility namespaces remain intact. Do not relocate unrelated Python utilities or Study Guide content merely to make the tree symmetrical.
 
-The `Projects/Triangles/` destination is a **proposed concrete target**, not a claim that the directory already exists. `app/ or src/` is deliberately unresolved until the manifest and import graph determine the correct structure. A final migration manifest must replace these placeholders with exact source-to-destination paths **before file moves**.
+**Classification before implementation:** Current `Resources/triangle/components/runtime/`, `map/` and `model/` are candidates for the matching `src/` areas; `Deployment/src/triangle/` contributes the protected manifest, shell, bootstrap, registry and adapters, **not** an entire second application. Classify each `education/`, `markup/`, `styles/`, tool and test file by actual standalone versus Study Guide consumers. Keep manifest load order and public component interfaces intact even if the physical layout changes.
+
+**Legacy App exception:** [`docs/App/AGENTS.md`](../../docs/App/AGENTS.md) now identifies [`Triangle Animated Gallery.js`](../../docs/App/Triangle%20Animated%20Gallery.js) as a tracked legacy adapter, not generated output or the canonical Gallery. The current [Library HTML](../../docs/index.html) does not load it. Its external consumers remain unverified; **do not move or delete it until repository and published-route references are checked**. This is a documented exception, not evidence that all `docs/App/` files belong in the new Triangle source tree.
+
+The [Hand Gesture Control proposal](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md) was moved into Design Proposals; the old single-document project folder was retired. It is not part of this migration.
+
+### Safe source-migration sequence
+
+Each stage is a complete, independently valuable delivery with an explicit stop condition:
+
+1. **Publication isolation:** Make Library artwork publication independent of a newly unqualified Gallery candidate; retain the last qualified Gallery, release hashes, rollback and existing public routes. Validate both an approved artwork update and rejection of an invalid Gallery. Publish and verify live.
+2. **Application-owned build and qualification:** Establish `Projects/Triangles/` with source ownership, manifest-compatible build, tests and a qualified output produced **within Personal-Tools**. Initially leave ICC-System canonical files and its existing publication unchanged. This stage is complete when the new build is reproducible and equivalent, not when empty folders or documentation appear.
+3. **Switch standalone publication authority:** Make Personal-Tools release the qualified Triangle and Gallery from its own build, preserving `docs/Triangles/` paths, OBS mode, keyboard/navigation and the Gallery inspection interface. Verify the live site. Keep the previous release and ICC source available for rollback until verification passes.
+4. **Separate Study Guide consumers:** Migrate or retain education, markup, styles, adapters and tests based on proven consumer ownership; update Study Guide references and its on-demand Learning Companion artwork sync. Qualify Study Guide without publishing it unnecessarily. Retire ICC's standalone export and obsolete renderer authority only when no active consumer depends on them.
+5. **Close hierarchy and navigation:** Update root/section README and AGENTS routing, the Knowledge Web, source maps and workflows to the verified final tree. Retire only proven-unused legacy files (including the `docs/App/` adapter if justified), confirm public compatibility URLs, and publish any independently qualified site changes.
+
+**Mandatory move ledger before Stage 2:** Record `old path → new path → owner → actual consumers → keep/move/split/retire → import/build change → test → release/rollback impact` for every Triangle-owned file, including the mixed ICC tools/tests and workflows. Stage 2 may proceed with the verified standalone subset while ambiguous Study Guide consumers stay in place. No paid runner minutes; use authorised local/self-hosted execution.
 
 ### Target: ICC-System (after migration)
 
