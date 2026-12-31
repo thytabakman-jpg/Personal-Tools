@@ -7,6 +7,14 @@
 
 > This is a living execution plan, not a historical checklist. The goal and non-negotiable outcomes remain at the top. Completed work moves into a compact **Completed outcomes** log; the remaining phases are renumbered 1, 2, 3… after each review. Do not preserve obsolete phase numbers for their own sake.
 
+## Quick navigation
+
+**Start here:** [Goal](#1-goal) · [Evidence and unresolved questions](#2-current-evidence-and-unresolved-questions) · [Active phases](#3-active-phases) · [Review and renumber protocol](#4-review-and-renumber-protocol) · [Completed outcomes](#5-completed-outcomes) · [Decisions and risks](#6-decisions-and-risks) · [Current status and next action](#7-current-status-and-next-action).
+
+**Follow the work:** [Phase 1: Library publishing](#phase-1--remove-unrelated-librarygallery-publication-coupling) · [Phase 2: artwork sync](#phase-2--establish-approved-educational-artwork-synchronization) · [Phase 3: Triangle ownership](#phase-3--consolidate-standalone-triangle-source-ownership) · [Phase 4: Gallery and Study Guide](#phase-4--simplify-the-gallery-and-retire-obsolete-combined-triangle-runtime) · [Phase 5: documentation](#phase-5--documentation-hierarchy-and-release-closure). **Rebuild these phase links when phases are renumbered.**
+
+**Navigation standard for every future edit:** Embed links *at the point of use*, not only in a references section. Link each phase to its canonical files, dependency/consumer, test or qualification instructions, deployment workflow, and live verification URL. Prefer repository-relative links for Personal-Tools files and full GitHub URLs for ICC-System. Distinguish editable source from generated output and historical evidence. When a phase closes, replace obsolete references and check that all links still resolve. A named file without a navigable link is a navigation defect unless no stable URL exists.
+
 ## 1. Goal
 
 Make the three GitHub Pages visual experiences and the separately deployed Study Guide easy to maintain, navigate, update and publish, with **one canonical source for each kind of artwork** and no unnecessary cross-repository release coordination.
@@ -15,20 +23,20 @@ The public experiences retain distinct jobs:
 
 | Experience | Role | URL |
 | --- | --- | --- |
-| Interactive Triangles | Primary 3D presentation, navigation, animation and OBS display | https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ |
-| Triangle Object Gallery | Inspect, search, rotate and review the *same* 3D objects, not copies | https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html |
-| My Drawing Library v2 | Inspect/manage educational SVG artwork for **all** learning guides, including Triangle Learn, Explore, Compare, Etymology, People and Feedback | https://thytabakman-jpg.github.io/Personal-Tools/ |
-| Study Guide | Questions, learning-guide content, approved artwork integrations and learner data | https://tzvis-study-guide.victoriouslarch1.chatgpt.site/ |
+| [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) | Primary 3D presentation, navigation, animation and OBS display | https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ |
+| [Triangle Object Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) | Inspect, search, rotate and review the *same* 3D objects, not copies | https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html |
+| [My Drawing Library v2](https://thytabakman-jpg.github.io/Personal-Tools/) | Inspect/manage educational SVG artwork for **all** learning guides, including Triangle Learn, Explore, Compare, Etymology, People and Feedback | https://thytabakman-jpg.github.io/Personal-Tools/ |
+| [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | Questions, learning-guide content, approved artwork integrations and learner data | https://tzvis-study-guide.victoriouslarch1.chatgpt.site/ |
 
 The three GitHub Pages URLs are pages under **one Personal-Tools Pages deployment**, not three hosting services.
 
 ### Desired ownership
 
-- **Personal-Tools:** canonical educational SVGs, the Drawing Library, Triangle Object Gallery, and (subject to source/dependency audit) the canonical standalone 3D Triangle renderer, model and application.
-- **ICC-System:** Study Guide application, question/learning content, live editing and ChatGPT Sites deployment.
-- **Cross-repository integration:** an explicit, reproducible, one-way *approved-artwork synchronization* from Personal-Tools to Study Guide, keyed by stable question/artwork/slot identities. It must preserve unrelated Study Guide content and intentional live overrides. A source commit is not proof of live publication.
+- **[Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools):** canonical educational SVGs, the Drawing Library, Triangle Object Gallery, and (subject to source/dependency audit) the canonical standalone 3D Triangle renderer, model and application.
+- **[ICC-System](https://github.com/thytabakman-jpg/ICC-System):** Study Guide application, question/learning content, live editing and ChatGPT Sites deployment.
+- **Cross-repository integration:** see [Job 3 integration instructions](../Claude%20Jobs/CLAUDE%20Job%203.md), [question-card map](../../docs/Question%20Card%20Map%20v1.json), and [Study Guide companion editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md); an explicit, reproducible, one-way *approved-artwork synchronization* from Personal-Tools to Study Guide, keyed by stable question/artwork/slot identities. It must preserve unrelated Study Guide content and intentional live overrides. A source commit is not proof of live publication.
 - **Old combined Triangle half:** it does **not** need to remain functional. Removing it is acceptable if the Study Guide itself, learner data and relevant learning-guide artwork remain intact. Keep a working link from the Study Guide to the standalone Triangle website.
-- **OBS:** retain standalone clean display, keyboard interaction and working published output.
+- **[OBS](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1):** retain standalone clean display, keyboard interaction and working published output.
 
 **No migration is authorised merely by this plan.** Verify the real dependency graph and existing completed migrations before moving source. Never introduce a second canonical 3D artwork collection.
 
@@ -42,10 +50,10 @@ Documentation-first sources:
 - Actual code entry points: [Library site builder](../../docs/Build%20Library%20Site.py), [Gallery builder](../../docs/Build%20Triangle%20Gallery.py), [Gallery template](../../docs/Triangle%20Gallery.template), [Pages workflow](../../.github/workflows/publish-drawing-library.yml).
 
 Established from documentation/code inspection on 2026-12-31:
-- Canonical Triangle runtime/model presently lives in ICC-System; its qualified `index.html`, `component.html`, `gallery.html` and `release.json` are exported into `Personal-Tools/docs/Triangles/`.
+- Canonical Triangle runtime/model presently lives in [ICC-System Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle); its qualified `index.html`, `component.html`, `gallery.html` and `release.json` are exported into [Personal-Tools/docs/Triangles/](../../docs/Triangles/).
 - The Gallery references the public Triangle component; it is **not** a second canonical 3D renderer.
-- `Build Library Site.py` calls `Build Triangle Gallery.py`. The latter checks the qualified Triangle receipt and artifact hashes, so an unrelated Gallery mismatch can block a Library build.
-- The Library's educational SVGs live in canonical `docs/Drawings/` and `docs/Feedback/`; `docs/Artwork/`, `docs/App/` and related compatibility trees are generated mirrors, not new editing authorities.
+- [Build Library Site.py](../../docs/Build%20Library%20Site.py) calls [Build Triangle Gallery.py](../../docs/Build%20Triangle%20Gallery.py). The latter checks the qualified Triangle receipt and artifact hashes, so an unrelated Gallery mismatch can block a Library build.
+- The Library's educational SVGs live in canonical [docs/Drawings/](../../docs/Drawings/) and [docs/Feedback/](../../docs/Feedback/); `docs/Artwork/`, `docs/App/` and related compatibility trees are generated mirrors, not new editing authorities.
 - The Study Guide lives in ICC-System and has a separate ChatGPT Sites publication and live-edit state. Its approved educational SVG integrations are not automatically updated when Library files change.
 - Source documentation previously described some navigation changes as committed but **not yet live-verified**.
 
@@ -65,7 +73,7 @@ Still to verify before migration:
 
 **Outcome:** Educational SVG and Drawing Library updates can build and publish even when a Triangle Gallery release/template is independently invalid or pending, without silently publishing a broken Gallery.
 
-**Work:** Trace current site builder and workflow; isolate Gallery generation/validation from Library-only changes while preserving the last qualified public Gallery or an explicit independently qualified Gallery release. Define failure boundaries and regression checks. Do not relax public-data checks for Triangle releases.
+**Work:** Trace the [Library site builder](../../docs/Build%20Library%20Site.py), [Gallery builder](../../docs/Build%20Triangle%20Gallery.py), [Gallery presentation CSS](../../docs/Triangle%20Gallery%20Presentation.css), and [Pages workflow](../../.github/workflows/publish-drawing-library.yml); isolate Gallery generation/validation from Library-only changes while preserving the last qualified public Gallery or an explicit independently qualified Gallery release. Define failure boundaries and regression checks. Do not relax public-data checks for Triangle releases.
 
 **Done when:** Demonstrate a Library-only change publishes independently; a bad Gallery candidate is rejected without blocking the unrelated Library release; verify actual live Library and existing Gallery behavior. Update the relevant existing build/publishing documentation.
 
@@ -73,7 +81,7 @@ Still to verify before migration:
 
 **Outcome:** A repeatable mapping and synchronization process updates the correct Study Guide learning-guide slots from approved Personal-Tools artwork, without creating a second editing authority.
 
-**Work:** Inventory current question maps, catalogue IDs, slot IDs, existing Job 3/Study Guide integration scripts and live-edit reconciliation. Reuse existing mappings. Define manifest or script inputs, approval status, revision/hash, preview/diff, missing/conflict reporting, idempotency, and separate deployment/live-readback. Distinguish SVG source updates from Study Guide-specific teaching text.
+**Work:** Inventory the [question-card map](../../docs/Question%20Card%20Map%20v1.json), [artwork index](../../docs/Artwork%20Index/README.md), [Job 3 integration instructions](../Claude%20Jobs/CLAUDE%20Job%203.md), [Study Guide source guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md), and [companion live-edit procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) for current question maps, catalogue IDs, slot IDs, integration scripts and reconciliation. Reuse existing mappings. Define manifest or script inputs, approval status, revision/hash, preview/diff, missing/conflict reporting, idempotency, and separate deployment/live-readback. Distinguish SVG source updates from Study Guide-specific teaching text.
 
 **Done when:** Demonstrate at least one real approved artwork change mapped, synchronized and verified in the Study Guide through its supported editing/deployment route; unchanged and conflicting entries remain safe. Document the exact operational command and rollback/reconciliation route.
 
@@ -81,7 +89,7 @@ Still to verify before migration:
 
 **Outcome:** Interactive Triangles and Object Gallery use one canonical 3D model/renderer under Personal-Tools, with a qualified public build that no longer needs manual ICC-System export.
 
-**Work:** First complete the deep source/layout/import/history audit. Choose the smallest viable ownership move (candidate: `Projects/Triangles/` for editable source and `docs/Triangles/` for published output), but do not treat this path as preapproved. Preserve source ownership, no duplicate object definitions, all required public-data gates, keyboard/animation/OBS and stable URLs.
+**Work:** First complete the deep source/layout/import/history audit using [Personal-Tools hierarchy](../../README.md), [organised folders](../../docs/Organized%20Folders%20v1.md), [ICC-System Triangle source](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle), [fixed scaffold](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Deployment/src/triangle), and [standalone release instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). Choose the smallest viable ownership move (candidate: `Projects/Triangles/` for editable source and `docs/Triangles/` for published output), but do not treat this path as preapproved. Preserve source ownership, no duplicate object definitions, all required public-data gates, keyboard/animation/OBS and stable URLs.
 
 **Done when:** A canonical Personal-Tools edit produces a qualified, published standalone Triangle and matching Gallery renderer; both live views show the same revision and objects. No ICC-System Triangle export is needed for future releases.
 
@@ -89,7 +97,7 @@ Still to verify before migration:
 
 **Outcome:** Gallery-specific layout and navigation can evolve without forcing a 3D renderer rebuild when no renderer contract changed; Study Guide remains functional without its obsolete Triangle presentation half.
 
-**Work:** Separate Gallery presentation from renderer contracts; verify Gallery↔Library↔Triangles navigation and mobile layout. Trace and remove only obsolete Study Guide Triangle UI/runtime dependencies; retain learning-guide SVG integration and a standalone Triangle link. Coordinate with current Study Guide live overrides and release procedures.
+**Work:** Separate [Gallery presentation](../../docs/Triangle%20Gallery%20Presentation.css) and [template](../../docs/Triangle%20Gallery.template) from [renderer contracts](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md); verify Gallery↔Library↔Triangles navigation and mobile layout. Trace and remove only obsolete Study Guide Triangle UI/runtime dependencies; retain learning-guide SVG integration and a standalone Triangle link. Coordinate with current Study Guide live overrides and release procedures.
 
 **Done when:** Independent Gallery UI changes qualify and publish; standalone Triangle and OBS remain functional; Study Guide launches directly in Study Guide mode, preserves learner data and artwork, and links to standalone Triangles. Verify both public destinations.
 
@@ -97,7 +105,7 @@ Still to verify before migration:
 
 **Outcome:** An AI or human starting in either repository can identify the canonical source, consumer, build, deployment and verification path without guessing.
 
-**Work:** Update existing root and local README/AGENTS/CLAUDE/Knowledge Web instructions **in place**, rather than accumulating contradictory addenda. Remove obsolete references after verifying no consumers. Run deep hierarchy and AI-navigation checks; make only meaningful moves, preserving intentional historical and generated boundaries.
+**Work:** Update existing [root README](../../README.md), [CLAUDE](../../CLAUDE.md), [Drawing Library README](../../docs/README.md), [AGENTS](../../docs/AGENTS.md), [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md), [repository Knowledge Web](../Knowledge%20Web.md) and [ICC-System Study Guide README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) instructions **in place**, rather than accumulating contradictory addenda. Remove obsolete references after verifying no consumers. Run deep hierarchy and AI-navigation checks; make only meaningful moves, preserving intentional historical and generated boundaries.
 
 **Done when:** Documentation and code agree, links resolve, current release routes work, and live URLs plus source revisions are recorded.
 
