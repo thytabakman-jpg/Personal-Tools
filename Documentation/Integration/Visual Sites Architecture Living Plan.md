@@ -156,11 +156,46 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 ### Phase 1: Personal-Tools internal tool and infrastructure source cleanup
 
-**Movement and decision:** Audit [Core](../../Core/), [Tools](../../Tools/), [ICC](../../ICC/), [Benchmarks](../../Benchmarks/), [Maintenance](../../Maintenance/), root batch entrypoints and [execution index](../Execution/README.md). Trace imports, scripts, CLI commands, workflows, tests, packaging, documented commands and external consumers for each cohesive group. Record KEEP, MOVE or REPAIR IN PLACE with evidence. Keep distinct, correctly owned modules in place; move a cohesive group only for a demonstrated ownership/navigation defect when all affected consumers can be updated atomically. Preserve the documented active root execution paths. If several independent repairs are justified, finish and verify each as a self-contained change. Close the phase with an explicit disposition for every group, not an unbounded audit.
+**Stage:** 1 of 3 (Personal-Tools internal architecture). This is the only remaining active Stage 1 phase. It must finish before the ICC-System internal phases. The destination is the [target architecture](#target-architecture), not a temporary intermediate layout.
 
-**Independent benefit:** Fewer misleading entrypoints without breaking working personal automation or runner routes.
+**Outcome:** Establish a definitive, evidence-based disposition for every cohesive Personal-Tools tool/infrastructure group and complete any durable repairs on `main`. A justified KEEP is a successful disposition, not a failed migration. A list of candidates or documentation-only audit is not phase completion.
 
-**Confirmation:** Existing unit/CLI tests, real command invocations, workflow path references, README/AGENTS navigation and a rollback. No change to paid runner usage.
+#### Work package 1: Freeze actual ownership and consumers
+
+1. Read the [root README](../../README.md), [root CLAUDE](../../CLAUDE.md), [Personal Tools documentation](../README.md), [Knowledge Web](../Knowledge%20Web.md), [execution index](../Execution/README.md), [Maintenance guide](../../Maintenance/README.md), applicable AGENTS files, tests and workflow instructions. Respect documented design decisions before diagnosing a defect.
+2. Inventory tracked source under [Core](../../Core/), [Tools](../../Tools/), [ICC](../../ICC/), [Benchmarks](../../Benchmarks/), [Maintenance](../../Maintenance/), [Tests](../../Tests/), root batch entrypoints and relevant `.github/workflows/`. Distinguish portable reasoning modules, ICC controller, benchmark fixtures, host-side maintenance, Windows resource-monitor/qualification utilities and externally invoked entrypoints.
+3. For each cohesive group, trace static and dynamic imports, file/path strings, CLI calls, test fixtures, package/build manifests, workflows, README/AGENTS/Knowledge Web links and known external consumers. Record what is verified versus unknown. A filename resemblance is not evidence of duplication or obsolescence.
+
+**Output:** A current, reviewable ownership/consumer matrix tied to actual paths and evidence. Keep it in this living plan until Stage 1 closes; do not create a competing permanent architecture authority.
+
+#### Work package 2: Decide against both architectural horizons
+
+For every group, record exactly one **KEEP**, **MOVE** or **REPAIR IN PLACE** disposition. The decision must name: current owner/path; present defect or reason to keep; verified consumers; immediate benefit and test; expected final owner/path after the arrival of Triangles, Study Guide and eligible ICC tools; migration compatibility; risk/rollback; and unresolved external consumers.
+
+**Mandatory two-horizon gate:** A MOVE or REPAIR IN PLACE is permitted only when it is **independently beneficial now** and **still coherent in the final architecture**. Reject speculative `Shared/` abstractions, cosmetic grouping, temporary staging folders and movements that later migration would predictably undo. An unknown external consumer blocks deleting its current supported path until resolved. No requirement to manufacture a move when the existing boundary is correct.
+
+**Known starting hypotheses, not approved moves:**
+- `Core/` and `Tools/` have separate documented reasoning responsibilities; inspect before altering.
+- `ICC/icc.py` is a bounded controller; `Benchmarks/` contains evaluation fixtures. Their distinction is intentional unless consumer evidence contradicts it.
+- `Maintenance/` is host-side. The Windows resource-monitor and quiet-window scripts in `Tools/` merit consumer tracing, **not automatic relocation**.
+- The root `Batch Execution v1.py`, `Batch Execution v1.1.py`, `Private Batch v1.py` and `Public Batch v1.json` are active, distinct entrypoints under the [execution contract](../Execution/README.md). Preserve their exact paths unless a fully traced, durable improvement passes both horizons.
+
+#### Work package 3: Execute bounded, independently useful repairs
+
+For each approved MOVE or REPAIR IN PLACE, make one complete change: source, imports, CLI callers, workflows, tests, packaging, README/AGENTS/Knowledge Web navigation and any required compatibility route. Avoid speculative forwarding layers; retain compatibility only for an identified live consumer. If there are multiple independent repairs, finish and verify one before starting the next. Do not modify Drawing Library, Gallery, Workshop, Triangles or Study Guide canonical source merely to satisfy a tools-folder reorganisation.
+
+#### Work package 4: Qualify, merge and verify
+
+1. Run the smallest sufficient existing focused unit and CLI tests for each affected group; verify real documented invocation paths and affected workflow selectors. Run broader regression only where the change warrants it.
+2. Confirm unchanged external/public entrypoints, published routes, canonical artwork and generated mirrors. A tools-only change does not require a website deployment. If publication is affected, use its existing qualified release process and verify live behaviour.
+3. Use only authorised free/local/self-hosted computing, never paid or limited runner minutes. Do not add new gates, workflows or infrastructure without demonstrated necessity.
+4. Merge qualified changes into `main`; reread `main` to verify the resulting paths and references. Preserve rollback through Git history and existing releases. Report failures or unknown consumers explicitly rather than declaring success.
+
+#### Work package 5: Close Stage 1 and hand off Stage 2
+
+Check that every inventoried group has a final KEEP/MOVE/REPAIR IN PLACE decision, every approved repair is merged and verified, no broken references remain, and the resulting Personal-Tools layout makes sense both now and after the planned migrations. Update the **current** tree, ownership links and phase navigation in this living plan **in place**. Remove this completed active phase, renumber the remaining phases starting at 1, set the next action to ICC-System internal Study Guide/Triangle disentanglement, and mark Stage 1 closed. Historical commits/PRs are the audit trail; do not retain a stale active-phase checklist.
+
+**Stop condition:** If a real consumer, privacy boundary, runner qualification or publication dependency blocks one repair, isolate and report that blocker; finish unrelated safe repairs without falsely marking Stage 1 complete.
 
 ### Phase 2: ICC-System internal Study Guide and Triangle source disentanglement
 
