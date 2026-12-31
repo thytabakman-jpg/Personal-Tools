@@ -1,8 +1,8 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Stage 1 (Personal-Tools internal architecture) complete: previously qualified application source migrations remain intact; remaining tool/infrastructure groups have resolved KEEP decisions and the documentation navigation repair is merged. Stage 2 (ICC-System internal architecture) is next.
+**Status:** Stage 1 (Personal-Tools internal architecture) complete: previously qualified application source migrations remain intact; remaining tool/infrastructure groups have resolved KEEP decisions and the documentation navigation repair is merged. Stage 2 (ICC-System internal architecture) is active; its two private internal phases precede Stage 3's three cross-repository phases.
 **Last updated:** 2026-12-31.  
-**Next action:** [Phase 1: ICC-System internal Study Guide and Triangle source disentanglement](#phase-1-icc-system-internal-study-guide-and-triangle-source-disentanglement).
+**Next action:** [Stage 2, Phase 1: Educational application source ownership](#phase-1-educational-application-source-ownership).
 **Rule:** This document describes **what exists now, the intended end state, and only unfinished work**. After a phase completes, update the current hierarchy and ownership links, remove its active-phase instructions, renumber the remaining phases from 1, and revise the next action. Git commits and workflow logs hold historical detail; this document is not a migration diary.
 
 ## Navigation and architectural goal
@@ -150,7 +150,7 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Three stages, in order:** **Stage 1: Personal-Tools internal architecture**, **Stage 2: ICC-System internal architecture**, **Stage 3: cross-repository source migration**. Phases are independently useful units within a stage; stage boundaries are not individual phases. Finish and verify every active Stage 1 phase before starting Stage 2, and finish Stage 2 before Stage 3. Each justified physical change must include its consumers, tests, documentation, merge and relevant publication verification. If a proposed movement has no demonstrated benefit, record a definite keep decision and close that candidate rather than inventing churn.
 
-**Two-horizon value gate (mandatory for every Stage 1 change):** A proposed move or in-place repair must deliver a concrete, independently verifiable benefit **now** and remain a coherent ownership decision in the **final target architecture after Stages 2 and 3**. Trace the anticipated arrival of Triangles, Study Guide and eligible ICC tools before approving placement. Reject temporary staging folders, speculative shared abstractions, cosmetic relocations, and changes that would predictably be reversed during cross-repository migration. For each MOVE or REPAIR IN PLACE decision, record the present defect, immediate measurable benefit, final owner/location, future consumers, migration compatibility, and tests. If either horizon fails, KEEP the current structure and document why. Do not delay a justified, durable repair merely because later stages are unfinished.
+**Two-horizon value gate (mandatory for every remaining Stage 2 and Stage 3 change):** A proposed move or in-place repair must deliver a concrete, independently verifiable benefit **now** and remain a coherent ownership decision in the **final target architecture after Stages 2 and 3**. Trace the anticipated arrival of Triangles, Study Guide and eligible ICC tools before approving placement. Reject temporary staging folders, speculative shared abstractions, cosmetic relocations, and changes that would predictably be reversed during cross-repository migration. For each MOVE or REPAIR IN PLACE decision, record the present defect, immediate measurable benefit, final owner/location, future consumers, migration compatibility, and tests. If either horizon fails, KEEP the current structure and document why. Do not delay a justified, durable repair merely because later stages are unfinished.
 
 **Stage 1 disposition, verified against the current source and final target (2026-12-31):** No internal source relocation was warranted. The separate ownership boundaries remain useful after public-eligible applications migrate into `Applications/`; they do not imply an invented `Shared/` layer. Final group decisions:
 
@@ -168,23 +168,29 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Qualification basis:** [Portable source export run 53056083792](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53056083792) and [persistent native execution run 53056083791](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53056083791) both completed successfully on the source-inventory update. Documentation repairs [#53](https://github.com/thytabakman-jpg/Personal-Tools/pull/53), [#54](https://github.com/thytabakman-jpg/Personal-Tools/pull/54) and [#55](https://github.com/thytabakman-jpg/Personal-Tools/pull/55) merged to main. No runtime code or pinned paths changed, so no new Windows execution or website deployment was required. **Limit:** External Windows invocations were not independently executed; this does not validate unobserved external consumers. The KEEP decisions intentionally preserve their current paths, avoiding a claim that unknown consumers were migrated. Git history provides rollback.
 
-### Phase 1: ICC-System internal Study Guide and Triangle source disentanglement
+## Stage 2: ICC-System internal architecture
 
-**Movement:** Within the **private** ICC-System repository, consolidate the Triangle resource/scaffold source boundaries into an explicit application-owned layout and isolate Study Guide/Purple Book/Companion ownership **without transferring anything publicly yet**. Inspect [source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/manifest.json), [resource README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md), [dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md), mixed tools/tests and Study Guide consumers. **Do not undo the intentional scaffold/resource split until a compatible build and both consumers pass.** Split this phase into separate complete moves if needed.
+### Phase 1: Educational application source ownership
 
-**Independent benefit:** The private applications become navigable and independently buildable even if the public migration is delayed.
+**Movement:** Within the **private** ICC-System repository, verify and, only where independently beneficial, repair the Triangle resource/scaffold source boundaries and clarify Study Guide/Purple Book/Companion ownership **without transferring anything publicly yet**. Inspect [source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/manifest.json), [resource README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md), [dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md), mixed tools/tests and Study Guide consumers. **The protected scaffold/admitted resource split is intentional, not automatically a defect. KEEP it when its admission, publication and consumer contracts justify it; move only where an actual source/consumer defect and durable final owner are demonstrated.** Split this phase into separate complete moves if needed.
+
+**Independent benefit:** The private educational applications have unambiguous owners, discoverable entrypoints and independently verifiable builds even if the public migration is delayed. Every MOVE or REPAIR IN PLACE must improve the present structure and remain appropriate after Stage 3; otherwise record KEEP.
 
 **Confirmation:** Source ownership tests, Triangle browser/geometry/OBS checks, Study Guide startup and Companion/learner-state regression, manifest parity, self-hosted qualification and relevant current deployment readback. Preserve private rollback.
 
-### Phase 2: ICC-System internal ICC runtime/tool-system grouping
+### Phase 2: Private ICC infrastructure and tool-system ownership
 
-**Movement:** Audit `architecture/`, `runtime/`, `integration/`, `semantic_objects/`, lowercase `projects/`, `Navigation/`, `validation/`, `Persistent Host Releases/` and historical/recovery areas against [ICC root README](https://github.com/thytabakman-jpg/ICC-System/blob/main/README.md) and [Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Knowledge%20Web.md). Perform only verified, independently useful **internal** relocations that repair a concrete owner/consumer problem. Do not move sensitive history, unapproved runtime responsibilities or archival bundles as an assumed part of the Study Guide migration.
+**Movement:** Audit `architecture/`, `runtime/`, `integration/`, `semantic_objects/`, lowercase `projects/`, `Navigation/`, `validation/`, `Persistent Host Releases/` and historical/recovery areas against [ICC root README](https://github.com/thytabakman-jpg/ICC-System/blob/main/README.md) and [Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Knowledge%20Web.md). Classify each source group as **KEEP, MOVE, REPAIR IN PLACE or RETIRE**, with its actual consumers and governance status recorded. Perform only verified, independently useful **internal** relocations that repair a concrete owner/consumer problem. Do not move sensitive history, unapproved runtime responsibilities or archival bundles as an assumed part of the Study Guide migration.
 
 **Independent benefit:** Clear private infrastructure ownership and a tested classification of what can eventually be public.
 
 **Confirmation:** ICC navigation, source-ownership and runtime/validation tests, operational route checks, rollback and an explicit public/private classification ledger. A justified keep decision is recorded, not falsely counted as a completed movement.
 
-### Phase 3: Cross-repository Triangle application transfer
+## Stage 3: Cross-repository source migration (after Stage 2)
+
+The following phases begin only after Stage 2 closes. Each remains independently qualified, published and verified; no public transfer occurs during Stage 2.
+
+### Phase 1: Cross-repository Triangle application transfer
 
 **Movement:** After private-source screening, transfer the **verified standalone Triangle application** from ICC-System into `Personal-Tools/Applications/Triangles/`, including its required source, manifest/build, tests and independent release workflow. Keep the existing [live Triangle route](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) and [Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html). Retire ICC's standalone cross-repository export only **after** the Personal-Tools release is qualified and live.
 
@@ -192,7 +198,7 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Confirmation:** Source edit→build→hash qualification→Pages publication; live navigation, animations, OBS, Gallery inspection and rollback. Retain Study Guide functionality while its own move remains pending.
 
-### Phase 4: Cross-repository Study Guide application transfer
+### Phase 2: Cross-repository Study Guide application transfer
 
 **Movement:** Transfer only **public-cleared** Study Guide/Purple Book/Learning Companion application source, tests and deployment tooling into `Personal-Tools/Applications/Study Guide/`. Keep [the existing Study Guide site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) and its independent publication process. Integrate the approved Drawing Library artwork sync locally, preserving variation mapping, overrides and learner data. If privacy screening fails for any required component, isolate it behind a documented private boundary instead of publishing it.
 
@@ -200,7 +206,7 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Confirmation:** [artwork map](../../docs/Question%20Card%20Map%20v1.json), [linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py), [Companion editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md), variation/conflict/idempotency tests, Study Guide startup, actual live site publication and learner-data/override preservation. Do not consume ChatGPT Sites publication merely to exercise an unrelated Triangle release.
 
-### Phase 5: Cross-repository eligible ICC tools and final ownership closure
+### Phase 3: Cross-repository eligible ICC tools and final ownership closure
 
 **Movement:** Transfer each independently cleared and genuinely useful ICC tool/infrastructure component into its appropriate Personal-Tools owner; split into separate completed phases as needed. Remove obsolete cross-repository adapters and duplicated editing authorities only after both old and new consumers are proven. Retain private or historically governed ICC material in the private repository. Update [Personal-Tools README](../../README.md), [CLAUDE](../../CLAUDE.md), [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md), [ICC README](https://github.com/thytabakman-jpg/ICC-System/blob/main/README.md) and affected AGENTS/release instructions **in place**.
 
@@ -218,7 +224,7 @@ The following is source evidence, not proof that every application has been brow
 | --- | --- |
 | [Personal-Tools recursive `main` tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main): approximately 6,629 tracked file paths at the inventory snapshot, 44 directory entries, maximum file depth 5. | Large canonical artwork folders dominate counts; do not equate file volume with duplicate architecture. |
 | [ICC-System recursive `main` tree](https://github.com/thytabakman-jpg/ICC-System/tree/main): approximately 453 tracked file paths at the inventory snapshot, 67 directory entries, maximum file depth 8. | Existing source, tests and nested agent documentation are substantial. |
-| [Library builder](../../docs/Build%20Library%20Site.py) invokes [Gallery builder](../../docs/Build%20Triangle%20Gallery.py). [Three verification workflows](../../.github/workflows/verify-library-sources.yml) also use the combined builder: [layout](../../.github/workflows/verify-library-layout.yml), [mirror](../../.github/workflows/verify-artwork-mirror.yml). | Phase 3 publication isolation needs a consumer-wide regression matrix, not one changed workflow. |
+| [Library builder](../../docs/Build%20Library%20Site.py) invokes [Gallery builder](../../docs/Build%20Triangle%20Gallery.py). [Three verification workflows](../../.github/workflows/verify-library-sources.yml) also use the combined builder: [layout](../../.github/workflows/verify-library-layout.yml), [mirror](../../.github/workflows/verify-artwork-mirror.yml). | Gallery publication isolation requires a consumer-wide regression matrix, not one changed workflow. |
 | [ICC standalone workflow](https://github.com/thytabakman-jpg/ICC-System/blob/main/.github/workflows/triangle-standalone-release.yml) pins Gallery template commit `85765d5e26aa261b5c0da4a3c69549e9dc74746f`; [Gallery builder](../../docs/Build%20Triangle%20Gallery.py) checks the current template blob. | Check cross-repository template/receipt compatibility before changing release gates. |
 | [Library live verification](../../.github/workflows/verify-library-live.yml) compares staged source revision and live output, including Triangle artifacts. | Preserve deterministic staging and revision readback. |
 | [Library linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py) and [cross-origin browser test](../../Maintenance/Study%20Guide%20Library%20Link%20v1.py) already exist. | Complete existing synchronization; do not invent a second pipeline. |
@@ -235,9 +241,9 @@ The following is source evidence, not proof that every application has been brow
 
 - **Phase 1, private educational source:** Which Triangle runtime/scaffold/education/markup files are truly standalone-owned, Study Guide-owned or shared? Verify the [lexical dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md) with real builds and browser tests.
 - **Phase 2, ICC infrastructure:** What private/runtime/tool-system material is an independent governed project rather than an application migration candidate? What history must remain private?
-- **Phase 3, public Triangles:** Can the complete renderer/build/test source be publicly imported without exposing private history, tokens or restricted material? Preserve OBS, hashes and Gallery behaviour.
-- **Phase 4, public Study Guide:** Can all necessary source be publicly disclosed without exposing learner data, credentials or private operational records? What remains private? Confirm the existing [120-question/variation mapping evidence](../../docs/Job%203%20Evidence%20v1.md), live overrides and the on-demand sync contract before cutover.
-- **Phase 5, closure:** Which eligible ICC tools merit actual movement, and which private ICC responsibilities make retaining the private repository necessary?
+- **Stage 3 Phase 1, public Triangles:** Can the complete renderer/build/test source be publicly imported without exposing private history, tokens or restricted material? Preserve OBS, hashes and Gallery behaviour.
+- **Stage 3 Phase 2, public Study Guide:** Can all necessary source be publicly disclosed without exposing learner data, credentials or private operational records? What remains private? Confirm the existing [120-question/variation mapping evidence](../../docs/Job%203%20Evidence%20v1.md), live overrides and the on-demand sync contract before cutover.
+- **Stage 3 Phase 3, closure:** Which eligible ICC tools merit actual movement, and which private ICC responsibilities make retaining the private repository necessary?
 - **Release cadence:** Independent Gallery/Triangles/Library publication must never force a Study Guide ChatGPT Sites publication. Keep site URLs and source/release boundaries distinct even within one repository.
 
 **Always preserve:** public-data/privacy gates, source hashes, approved artwork, learner state, live overrides, rollback, OBS, published URLs, and the distinction between **committed**, **qualified**, **deployed** and **live-verified**.
