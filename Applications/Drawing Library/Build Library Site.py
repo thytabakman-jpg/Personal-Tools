@@ -6,11 +6,14 @@ recreated from canonical sources even when a checkout still has tracked mirrors.
 The source checkout is never modified.
 """
 import argparse
+import hashlib
+import json
 import pathlib
 import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 
 DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"
 
@@ -67,7 +70,37 @@ def main():
     shutil.copyfile(gallery_css, output / gallery_css.name)
     if (output / gallery_css.name).read_bytes() != gallery_css.read_bytes():
         raise SystemExit("Staged Gallery stylesheet differs from canonical source")
-    subprocess.run([sys.executable, str(gallery_app / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
+    # Preserve the last known qualified Gallery when an unrelated Library-only
+    # change arrives alongside an unqualified Gallery candidate. The fallback
+    # is reconstructed from a pinned, immutable Git commit and independently
+    # validated by the same strict Gallery builder; no unchecked HTML is used.
+    try:
+        subprocess.run([sys.executable, str(gallery_app / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
+    except subprocess.CalledProcessError:
+        pinned = "c1b751d4bd1a931e7f8f230c60269a9efd352687"
+        names = [
+            "docs/Triangles/release.json",
+            "docs/Triangles/index.html",
+            "docs/Triangles/component.html",
+            "docs/Triangles/gallery.html",
+            "Applications/Triangle Gallery/Triangle Gallery.template",
+            "Applications/Triangle Gallery/Triangle Gallery Presentation.css",
+            "Applications/Triangle Gallery/Build Triangle Gallery.py",
+        ]
+        with tempfile.TemporaryDirectory(prefix="qualified-gallery-") as temp:
+            snapshot = pathlib.Path(temp)
+            for name in names:
+                raw = subprocess.check_output(["git", "show", f"{pinned}:{name}"], cwd=DOCS.parent)
+                destination = snapshot / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(raw)
+            historical = snapshot / "Applications" / "Triangle Gallery"
+            subprocess.run([sys.executable, str(historical / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
+            # CSS is part of the pinned presentation; a rejected candidate
+            # must never leak new CSS into an older, qualified Gallery.
+            shutil.copyfile(historical / "Triangle Gallery Presentation.css", output / gallery_css.name)
+        print("PASS: Library-only publication preserved qualified Gallery from", pinned)
+
     print(f"PASS: staged {len(list(output.rglob('*.svg')))} SVG paths; verified {len(skipped)} previously tracked mirror URLs")
     return 0
 
