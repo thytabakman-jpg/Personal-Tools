@@ -18,6 +18,10 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 **Job 6 execution:** [eight-task dinosaur anatomy checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
 
+## Contextual navigation rule
+
+For every actionable reference to a source file, procedure, test, owner, or evidence register, link directly to its canonical file or exact section where the reference appears. Repeated verified links are welcome; duplicated governing rules are not. Preserve the repository's current authority and privacy boundaries. Validate links and anchors before declaring navigation work complete.
+
 ## What this repository is
 
 [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) is the GitHub repository for [My Drawing Library](docs/), its public website, editable educational SVG artwork and supporting application files, alongside a [Python tools system](README.md), tests, maintenance utilities and documentation. The Drawing Library is published at [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The related [Study Guide and Triangle application](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) is maintained in [ICC-System](https://github.com/thytabakman-jpg/ICC-System). Together, the Drawing Library and Study Guide support the creation, organisation, presentation and reuse of educational visuals.
