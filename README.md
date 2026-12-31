@@ -18,6 +18,10 @@ This repository contains two related areas: the **My Drawing Library** website a
 | [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
 | [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
 
+## Direct route: standalone Triangles
+
+For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or its OBS clean display, go directly to the [ICC-System standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). ICC-System owns the canonical Triangle source and private qualification; this repository owns the reviewed public release files under [`docs/Triangles/`](docs/Triangles/) and the existing GitHub Pages publication route. This does **not** use ChatGPT Sites and does **not** retire or modify the combined Study Guide website. A source commit, qualified export, public release commit and verified live Pages result are separate evidence.
+
 ## Cross-system ownership boundaries
 
 This repository owns its canonical Drawing Library artwork, website source and Personal Tools implementations. It does not become the canonical source for the Study Guide merely because the Study Guide consumes Library artwork. For educational application edits, start at [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md); for its publication, follow the [Study Guide deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). For existing ICC128 runtime changes, start at [Take-5](https://github.com/thytabakman-jpg/Take-5/blob/main/MIGRATION_STATE.yaml). For the shared repository portfolio map, follow [Research-System routing](https://github.com/thytabakman-jpg/Research-System/blob/main/portfolio-operations/README.md#repository-routing).
