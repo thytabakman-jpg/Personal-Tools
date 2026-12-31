@@ -2,6 +2,12 @@
 
 **Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). All versioned release receipts below are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
+## Resource-monitoring and host-execution ownership
+
+The [resource-monitor evaluation and safety boundaries](Resource%20Monitor%20Evaluation%20v1.md) govern the Windows telemetry experiments. Their current implementations are in [Tools](../Tools/): [read-only PowerShell evaluation](../Tools/Resource%20Monitor%20Evaluation%20v1.ps1), [native Win32 sampler](../Tools/Resource%20Monitor%20Native%20Core%20v1.py), [pure admission policy](../Tools/Resource%20Monitor%20Policy%20v1.py), [cross-tool review](../Tools/Resource%20Monitor%20Review%20v1.py) and [quiet-window qualification](../Tools/Quiet%20Window%20Qualification%20v1.ps1). The quiet-window script uses [local AI](../Tools/local_ai.py) by a fixed relative path. The review and portable export also reference current Tools paths. These are evaluation and bounded policy components, not an installed persistent scheduler.
+
+[Maintenance](../Maintenance/README.md) owns separate host-side operational utilities, not an alternative copy of these experimental Tools modules. [Root batch entrypoints](Execution/README.md) retain their distinct active paths. Before relocating any of these files, reconcile actual consumers, portable-export inclusion and Windows invocation paths; do not infer ownership from PowerShell/Python file types alone.
+
 ## Educational representation and journey review
 
 [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110) introduces two optional native audits and scoped cross-tool guidance for instructional transitions, symbol families, narrative discovery and representation ownership. Synthetic tests do not establish learner performance.
