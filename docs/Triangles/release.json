@@ -1,12 +1,12 @@
 {
   "schema": "triangle-native-library-release-v1",
-  "source_revision": "6d78b6fa390a4f3280908d8a947c710bfb6601e0",
+  "source_revision": "8101a170783a6d0a97ece3befd620891db6c6c89",
   "template_git_blob": "2667b1eb0abbd786eac365e217dc5805a9037139",
   "public_data_gate": "passed",
   "files": {
     "index.html": {
-      "sha256": "523d637e46458e1f57f2536f647b29f592257bf1441968c3b57e2b7a1c227c63",
-      "bytes": 1133346,
+      "sha256": "9144f68690ed0788358daf057f62b3dee03c4f6ef27000592f8706ed597467e0",
+      "bytes": 1134406,
       "url_hosts": [
         "cancercontrol.cancer.gov",
         "dictionary.apa.org",
@@ -22,8 +22,8 @@
       ]
     },
     "component.html": {
-      "sha256": "e0110573118508997db46b627a5c3be490f6432c6218a545de6d15ce5e469162",
-      "bytes": 1144003,
+      "sha256": "a95a634048321d565ae7b10417c6a2bae8a2e2f8353da401011333bb836625be",
+      "bytes": 1145063,
       "url_hosts": [
         "cancercontrol.cancer.gov",
         "dictionary.apa.org",
@@ -39,7 +39,7 @@
       ]
     },
     "gallery.html": {
-      "sha256": "ee60db0b3500d30056615e776896f0845312468ff3af3c87851ec5f72788f867",
+      "sha256": "1530decc80e97e2883bc1bf7b01f9b9e55d1fc80fee90bd361cfe7cd3f39eb01",
       "bytes": 34751,
       "url_hosts": []
     }
