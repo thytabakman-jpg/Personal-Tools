@@ -50,10 +50,11 @@ The first three are routes in **one** [Personal-Tools GitHub Pages workflow](../
 Personal-Tools/
 ├── README.md; CLAUDE.md
 ├── Documentation/
+│   ├── Design Proposals/
+│   │   └── Hand Gesture Control Goal v1.md   [RETAINED RESEARCH; NOT APP SOURCE]
 │   └── Integration/
 │       └── Visual Sites Architecture Living Plan.md  [THIS PLAN]
-├── Projects/
-│   └── Hand Gesture Control/                  [EXISTING; KEEP]
+├── Projects/                                  [NO HAND GESTURE APP SOURCE]
 ├── docs/                                       [GITHUB PAGES OUTPUT + LIBRARY]
 │   ├── index.html; README.md; AGENTS.md
 │   ├── Drawings/; Feedback/                     [CANONICAL EDUCATIONAL SVGs; KEEP]
@@ -128,7 +129,6 @@ Personal-Tools/
 ├── Documentation/Integration/
 │   └── Visual Sites Architecture Living Plan.md
 ├── Projects/
-│   ├── Hand Gesture Control/                  [KEEP]
 │   └── Triangles/                             [NEW CANONICAL SOURCE OWNER]
 │       ├── README.md; AGENTS.md              [SOURCE + CONSUMER + RELEASE MAP]
 │       ├── components/
@@ -158,6 +158,8 @@ Personal-Tools/
     ├── ...existing Library verification
     └── triangle-standalone-release.yml       [MOVE/REPLACE RELEASE OWNERSHIP HERE]
 ```
+
+The earlier Hand Gesture Control proposal was preserved under [Design Proposals](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md); it is research, not a functioning app or a Triangle migration dependency. The old single-document `Projects/Hand Gesture Control/` folder was retired.
 
 The `Projects/Triangles/` destination is a **proposed concrete target**, not a claim that the directory already exists. `app/ or src/` is deliberately unresolved until the manifest and import graph determine the correct structure. A final migration manifest must replace these placeholders with exact source-to-destination paths **before file moves**.
 
