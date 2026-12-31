@@ -2165,7 +2165,7 @@ main>header,.toolbar,#companion,#dimensionPanel,footer,#status,.stage-controls{d
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="822da850147e8088f0c18e3e0172006d7b76efed"/>
+<meta name="triangle-component-source" content="6d78b6fa390a4f3280908d8a947c710bfb6601e0"/>
 </head>
 <body>
   <!-- === Application Shell === -->
@@ -4939,7 +4939,17 @@ function longestTriangleEdge([a,b,c]){
     }
     return {lo,hi,length};
 }
-function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null}={}){
+// A relationship owns the centre of its edge. Split the actual coloured edge,
+// rather than painting an opaque mask over it (the stage remains transparent).
+function relationshipEdgeSegments(a,b,clearance=0){
+    const length=Math.hypot(b.x-a.x,b.y-a.y);
+    if(!Number.isFinite(length)||length<=2||!Number.isFinite(clearance)||clearance<=0)return [[a,b]];
+    // Even an edge-on triangle retains a short connection at each endpoint.
+    const t=Math.min(.45,clearance/length);
+    const point=u=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,color:a.color});
+    return [[a,point(.5-t)],[point(.5+t),b]];
+}
+function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null,edgeClearances=null}={}){
     ctx.save();ctx.lineJoin='round';polygon(pts);
     // Soft chromatic surface, not a flat opaque fill. Child opacity is independently adjustable.
     ctx.save();ctx.clip();const [a,b,c]=pts;const determinant=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
@@ -4951,7 +4961,7 @@ function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null}={})
         ctx.drawImage(surfaceTexture(pts.map(p => p.color)), 0, 0, 1, 1);
     }
     ctx.restore();
-    if(faceAlpha<1){ctx.save();ctx.globalAlpha*=1-faceAlpha;if(glow){ctx.shadowColor=accent;ctx.shadowBlur=hot?18:10;}line(lo,hi,lo.color,hi.color,hot?3.1:2.6,.96);ctx.restore();}
+    if(faceAlpha<1){ctx.save();ctx.globalAlpha*=1-faceAlpha;if(glow){ctx.shadowColor=accent;ctx.shadowBlur=hot?18:10;}relationshipEdgeSegments(lo,hi,edgeClearances?.[pts.findIndex((p,i)=>p===lo&&pts[(i+1)%3]===hi||p===hi&&pts[(i+1)%3]===lo)]||0).forEach(([a,b])=>line(a,b,lo.color,hi.color,hot?3.1:2.6,.96));ctx.restore();}
     if(faceAlpha>0){ctx.save();ctx.globalAlpha*=faceAlpha;
     if (glow) {
         ctx.save();
@@ -4960,11 +4970,11 @@ function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null}={})
         ctx.strokeStyle = accent;
         ctx.lineWidth = width;
         ctx.globalAlpha *= .65;
-        polygon(pts);
-        ctx.stroke();
+        if(!edgeClearances){polygon(pts);ctx.stroke();}
+        else for(let i=0;i<3;i++)for(const [a,b] of relationshipEdgeSegments(pts[i],pts[(i+1)%3],edgeClearances[i])){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
         ctx.restore();
     }
-    for(let i=0;i<3;i++)line(pts[i],pts[(i+1)%3],pts[i].color,pts[(i+1)%3].color,width,.95);ctx.restore();}
+    for(let i=0;i<3;i++)for(const [a,b] of relationshipEdgeSegments(pts[i],pts[(i+1)%3],edgeClearances?.[i]))line(a,b,pts[i].color,pts[(i+1)%3].color,width,.95);ctx.restore();}
     ctx.restore();
 }
 
@@ -6052,6 +6062,7 @@ function drawScene(k, camera, opts = {}) {
     ctx.globalAlpha *= alpha;
     const localEdgeHits = [], labelItems = [];
     const relationshipsByNode = sceneRelationshipIndex(data[k].relationships);
+    const edgeClearances=pts.map((a,i)=>{const b=pts[(i+1)%pts.length],record=relationshipsByNode.get(a.n)?.get(b.n);if(!record||!links)return 0;const length=Math.hypot(b.x-a.x,b.y-a.y);return detail>0&&coreAlpha>0&&k!=='root'&&typeof Path2D!=='undefined'&&length>=48&&relationGlyphPaths(record.label)?relationGlyphRadius(length,camera.zoom*scale)*1.12:0;});
     ctx.save();clipVisualGeometry();
     // The same three coloured edges are present in the miniature portal and in the expanded scene.
     if (!camera.xray && detail > 0) {
@@ -6064,12 +6075,22 @@ function drawScene(k, camera, opts = {}) {
             ctx.fill();
             ctx.strokeStyle = '#91afc95c';
             ctx.lineWidth = 1;
+            // The face's base is also a relationship edge: respect its glyph
+            // clearance rather than redrawing a continuous line over the art.
+            const edgeIndex=pts.findIndex((p,i)=>
+                (p===f[1]&&pts[(i+1)%pts.length]===f[2])||
+                (p===f[2]&&pts[(i+1)%pts.length]===f[1]));
+            ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[1].x,f[1].y);
+            ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[2].x,f[2].y);
+            for(const [from,to] of relationshipEdgeSegments(f[1],f[2],edgeClearances[edgeIndex]||0)){
+                ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);
+            }
             ctx.stroke();
         }
         ctx.restore();
     }
     // Preserve parent connections beneath transparent, rotating child outlines.
-    if(coreAlpha>0){ctx.save();ctx.globalAlpha*=coreAlpha;triangleCore(pts, displayConceptColour(k), { glow, width: coreWidth, surface: parentSurface });ctx.restore();}
+    if(coreAlpha>0){ctx.save();ctx.globalAlpha*=coreAlpha;triangleCore(pts, displayConceptColour(k), { glow, width: coreWidth, surface: parentSurface,edgeClearances });ctx.restore();}
     if (detail > 0) {
         ctx.save();
         ctx.globalAlpha *= detail;
@@ -6079,12 +6100,7 @@ function drawScene(k, camera, opts = {}) {
             if(!record)continue;
             const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
             const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
-            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
-            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
-            // Continuous outward displacement, including edge-on orientations.
-            const norm=Math.sqrt(dx*dx+dy*dy+16);
-            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
-            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
+            // Paint selection underneath the glyph so no highlight crosses its strokes.
             if (selectedRelation === label || hoverRelation === label) {
                 ctx.save();
                 ctx.globalAlpha *= selectedRelation === label ? .92 : .58;
@@ -6093,9 +6109,16 @@ function drawScene(k, camera, opts = {}) {
                 ctx.lineCap = 'round';
                 ctx.shadowColor = '#b7e7ff';
                 ctx.shadowBlur = selectedRelation === label ? 13 : 8;
-                ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+                for(const [from,to] of relationshipEdgeSegments(a,b,edgeClearances[i])){ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();}
                 ctx.restore();
             }
+            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
+            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
+            // Continuous outward displacement, including edge-on orientations.
+            const norm=Math.sqrt(dx*dx+dy*dy+16);
+            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
+            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
+
         }
         const sorted = [...pts].sort((a, b) => b.z - a.z);
         for (const p of sorted)
