@@ -906,8 +906,6 @@ function displayName(item){
   return `${groupFor(item)}${question?` · Q${question}`:''}`;
 }
 function matches(item,tab){
-  // 3D geometry and motion require genuine native renderer exports, not SVG proxies.
-  if(tab.startsWith('3d-'))return false;
   const qn=questionNumber(item),f=item.file.toLowerCase(),title=item.title.toLowerCase();
   if(/^q[1-6]$/.test(tab))return qn===Number(tab.slice(1));
   if(tab==='feedback')return /feedback/.test(f);
@@ -1111,13 +1109,12 @@ function render(){
     for(const [button,key] of [[item.ok,'ok'],[item.fix,'fix'],[item.del,'del']]){button.classList.toggle('active',p===key);if(key==='del')button.textContent=p==='del'?'Restore':'Delete'}
     if(matches(item,active)&&p!=='del'){total++;if(p==='ok')good++}
   }
-  if(typeof window.renderTriangle3DObjects==='function')shown+=window.renderTriangle3DObjects(active,t);
   for(const b of document.querySelectorAll('.sidebar-nav .filter-btn')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
   const label=[...TABS,...OBJECT3D_TABS].find(t=>t.id===active)?.label||'';
-  const hint=active.startsWith('3d-')?'These are individual canonical graph nodes, layers and semantic edges. Canvas styling, terminal geometry and transitions are not yet exported.':Object.hasOwn(TRIANGLE_CATEGORY_RULES,active)?'Existing SVG records matching this category are shown provisionally. Native Triangle Canvas/3D component extraction and shared source-linked previews are not yet available; these are not a complete inventory.':active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
-  viewHelp.textContent=label+' · '+shown+(active.startsWith('3d-')?' source-derived components':' visible SVG'+(shown===1?'':'s'))+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
-  let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent=active.startsWith('3d-')?'No matching 3D objects in this category yet. Existing SVG drawings remain under Drawing views.':'No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
+  const hint=Object.hasOwn(TRIANGLE_CATEGORY_RULES,active)?'Existing SVG records matching this category are shown provisionally. Native Triangle Canvas/3D component extraction and shared source-linked previews are not yet available; these are not a complete inventory.':active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
+  viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
+  let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
 const sidebar=document.getElementById('librarySidebar'),sidebarToggle=document.getElementById('sidebarToggle');
 function setSidebarOpen(open){sidebar.hidden=!open;sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.textContent=open?'◀ Hide sidebar':'▶ Show sidebar'}
