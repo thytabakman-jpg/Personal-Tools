@@ -352,3 +352,21 @@ See [Population Opportunity Extensions](Documentation/Population%20Opportunity%2
 ## Current shared collaboration and optimization
 
 See [Tool Collaboration and Optimization v1](Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md). Ordinary ICC defaults to 4 distinct successful families and 10 direct calls; explicit larger budgets remain available. An optional Core collaboration session uses a default shared 100-call ceiling and preserves application identities, nested receipts and direct profile limits. Native functions remain independently callable. Semantic discovery and host qualification remain open. Prior release receipts are historical, not current defaults.
+
+<!-- REPOSITORY-DIRECTORY:START -->
+## Repository directory
+
+This directory is synchronized from a private registry. Follow each repository's own instructions for its authoritative source and release process.
+
+| Repository | Purpose |
+|---|---|
+| [`AI-Conversation-Exporter`](https://github.com/thytabakman-jpg/AI-Conversation-Exporter) | Conversation export utilities |
+| [`Local-File-Renamer`](https://github.com/thytabakman-jpg/Local-File-Renamer) | Local file renaming |
+| [`PaperForge`](https://github.com/thytabakman-jpg/PaperForge) | Document tooling |
+| [`Personal-Tools`](https://github.com/thytabakman-jpg/Personal-Tools) | Drawing Library and personal tools |
+| [`Take-2`](https://github.com/thytabakman-jpg/Take-2) | Earlier Take generation |
+| [`Take-3`](https://github.com/thytabakman-jpg/Take-3) | Earlier Take generation |
+| [`Take-4`](https://github.com/thytabakman-jpg/Take-4) | Earlier Take generation |
+| [`Take-5`](https://github.com/thytabakman-jpg/Take-5) | Working ICC controller |
+
+<!-- REPOSITORY-DIRECTORY:END -->
