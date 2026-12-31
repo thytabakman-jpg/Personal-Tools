@@ -3,6 +3,16 @@
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
 
+## Three-site responsibility and navigation
+
+**Interactive Triangles (primary presentation application):** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ is the primary application for presenting, navigating and displaying the Triangle system. It controls the full interactive experience: model, visual relationships, geometry, animations, keyboard navigation and OBS presentation mode (https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Canonical Triangle source and renderer ownership remain in ICC-System; qualified public artifacts are published to Personal-Tools. The Gallery is an inspection consumer, not a competing source of truth.
+
+**My Drawing Library v2 (Study Guide artwork inspection):** https://thytabakman-jpg.github.io/Personal-Tools/ is the catalogue for finding, inspecting, organising and reviewing Study Guide artwork, including Feedback, Theory & Concepts, People and other SVGs. Canonical library SVGs live in Personal-Tools `docs/Drawings/` and `docs/Feedback/`. The Library does not own the Triangle presentation renderer. Triangle-specific visual inspection belongs in the separate Gallery, linked directly from the Library rather than requiring an embedded duplicate viewing interface.
+
+**Triangle Gallery (Triangle visual artwork inspection):** https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html is the dedicated inspection interface for Triangle objects, including terminal objects and animated geometry. It provides browsing, filtering, rotation and review of individual visuals outside the full presentation application. It uses the qualified Triangle component release originating in ICC-System and controls its inspection interface, not the canonical Triangle model. Navigation must provide clear paths to both the Library and the primary Interactive Triangles application.
+
+**Navigation and publication contract:** Preserve all three existing sites and URLs. The intended navigation is Library → Gallery, Gallery → Library and Interactive Triangles, and Interactive Triangles → Gallery/Library where appropriate. Removing an embedded Library gallery viewer must not delete artwork, canonical files, review data, Gallery functionality, or any of the three sites. Publishing canonical Triangle changes requires the qualified ICC-System release and corresponding Personal-Tools publication; a source commit alone is not a live update. Validate the live revision and OBS independently. The Study Guide is a separate consumer and is not modified by this navigation-only work.
+
 ## Independent native Gallery presentation (candidate repair)
 
 The native Triangle renderer release in `docs/Triangles/` is immutable and qualified in ICC-System.
