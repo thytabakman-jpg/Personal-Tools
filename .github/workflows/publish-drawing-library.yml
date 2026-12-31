@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'Applications/Drawing Library/**'
       - 'Applications/Triangle Gallery/**'
       - 'Applications/Exposure Therapy Workshop/**'
       - '.github/workflows/publish-drawing-library.yml'
