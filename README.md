@@ -8,7 +8,7 @@ This repository contains two independently maintained systems: the [My Drawing L
 |---|---|---|
 | Find, create, or edit educational SVGs | [Drawing Library task router](docs/README.md), [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) | [Library release procedure](Documentation/Integration/CLAUDE%20Release.md) |
 | Inspect Triangle 3D artwork or change geometry and animation | [ICC-System Triangle source](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) | [Standalone Triangle release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure) |
-| Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
+| Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md); [canonical Gallery application](Applications/Triangle%20Gallery/) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
 | Change Python tools | [Core](Core/), [Tools](Tools/), [Personal Tools documentation](Documentation/README.md) | [Tests](Tests/) and task-specific verification |
 | Find an agent's task-specific instructions | [Agent entry point](CLAUDE.md), [Drawing Library agent instructions](docs/AGENTS.md) | The relevant source-specific release procedure |
 | Recover from an unfamiliar or generated path | [Drawing Library wrong-entry recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) | Verify canonical source and actual consumer before editing |

@@ -11,7 +11,8 @@ import json
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parent
+APP = Path(__file__).resolve().parent
+ROOT = APP.parent.parent / "docs"
 
 def build():
     root = ROOT / "Triangles"
@@ -21,7 +22,7 @@ def build():
     revision = receipt["source_revision"]
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Invalid canonical Triangle source revision")
-    template = (ROOT / "Triangle Gallery.template").read_bytes().replace(b"\r\n", b"\n")
+    template = (APP / "Triangle Gallery.template").read_bytes().replace(b"\r\n", b"\n")
     blob = hashlib.sha1(("blob " + str(len(template)) + "\0").encode() + template).hexdigest()
     if blob != receipt["template_git_blob"]:
         raise ValueError("Gallery UI changed; regenerate qualified release from canonical renderer")
@@ -47,7 +48,7 @@ def build():
     if b'"/Personal-Tools/Triangles/component.html"' not in gallery or b'tzvis-study-guide' in gallery:
         raise ValueError("Gallery must point only to its qualified public component endpoint")
     # Qualified renderer bytes stay immutable; only the public copy loads CSS.
-    stylesheet = ROOT / "Triangle Gallery Presentation.css"
+    stylesheet = APP / "Triangle Gallery Presentation.css"
     if not stylesheet.is_file() or not stylesheet.read_bytes().strip():
         raise ValueError("Missing independent Gallery presentation stylesheet")
     marker = b"</style>"

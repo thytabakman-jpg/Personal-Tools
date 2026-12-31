@@ -60,7 +60,14 @@ def main():
     for path in skipped:
         if not (output / path).is_file() or (output / path).read_bytes() != (DOCS / path).read_bytes():
             raise SystemExit(f"Generated URL differs from original tracked copy: {path}")
-    subprocess.run([sys.executable, str(DOCS / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
+    gallery_app = DOCS.parent / "Applications" / "Triangle Gallery"
+    gallery_css = gallery_app / "Triangle Gallery Presentation.css"
+    if not gallery_css.is_file():
+        raise SystemExit(f"Missing canonical Gallery stylesheet: {gallery_css}")
+    shutil.copyfile(gallery_css, output / gallery_css.name)
+    if (output / gallery_css.name).read_bytes() != gallery_css.read_bytes():
+        raise SystemExit("Staged Gallery stylesheet differs from canonical source")
+    subprocess.run([sys.executable, str(gallery_app / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
     print(f"PASS: staged {len(list(output.rglob('*.svg')))} SVG paths; verified {len(skipped)} previously tracked mirror URLs")
     return 0
 

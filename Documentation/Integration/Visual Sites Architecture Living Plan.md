@@ -1,8 +1,8 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Workshop source migration and Pages deployment completed. Current work begins with **Phase 1: Gallery source grouping**.  
+**Status:** Gallery source grouping implemented on main; publication and live acceptance pending. Next active phase becomes Drawing Library grouping after acceptance.  
 **Last updated:** 2026-12-31.  
-**Next action:** [Phase 1: Gallery source grouping](#phase-1-personal-tools-internal-gallery-source-grouping).  
+**Next action:** Verify Gallery source-grouping deployment and live acceptance; then advance to Drawing Library source grouping.  
 **Rule:** This document describes **what exists now, the intended end state, and only unfinished work**. After a phase completes, update the current hierarchy and ownership links, remove its active-phase instructions, renumber the remaining phases from 1, and revise the next action. Git commits and workflow logs hold historical detail; this document is not a migration diary.
 
 ## Navigation and architectural goal
@@ -28,8 +28,11 @@ These are **selected, actual tracked-source paths on main**, not an exhaustive l
 Personal-Tools/
 ├── README.md; CLAUDE.md
 ├── Applications/
-│   └── Exposure Therapy Workshop/
-│       └── Exposure Therapy Workshop v1.2.html [CANONICAL EDITABLE SOURCE]
+│   ├── Exposure Therapy Workshop/
+│   │   └── Exposure Therapy Workshop v1.2.html [CANONICAL EDITABLE SOURCE]
+│   └── Triangle Gallery/
+│       ├── Triangle Gallery.template; Triangle Gallery Presentation.css
+│       └── Build Triangle Gallery.py       [CANONICAL GALLERY SOURCE]
 ├── .claude/; .github/workflows/             [AGENTS + LIBRARY/PAGES + BATCH]
 ├── Core/; Tools/; Tests/; Maintenance/     [PERSONAL TOOLS IMPLEMENTATION]
 ├── Benchmarks/; ICC/                      [EXECUTION / ICC SUPPORT]
@@ -46,8 +49,8 @@ Personal-Tools/
     ├── App/; Catalogues/; Mappings/; Scripts/; Templates/; Workshops/
     │                                      [PUBLISHED COMPATIBILITY NAMESPACES]
     ├── Library App v1.js; Library Styles v1.css; *Catalogue v1.js
-    ├── Triangle Gallery.template; Triangle Gallery Presentation.css
-    ├── Build Triangle Gallery.py; Build Library Site.py; Sync Library v1.py
+    ├── Triangle Gallery Presentation.css  [GENERATED PUBLIC OUTPUT; NOT TRACKED]
+    ├── Build Library Site.py; Sync Library v1.py
     ├── Exposure Therapy Workshop v1.2.html [GENERATED IN SITE STAGING; NOT TRACKED]
     └── Triangles/                         [PUBLISHED OUTPUT, NOT CANONICAL SOURCE]
         ├── index.html; gallery.html; component.html; release.json
@@ -142,11 +145,11 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 ### Phase 1: Personal-Tools internal Gallery source grouping
 
-**Movement:** After tracing consumers, relocate the Gallery's editable [template](../../docs/Triangle%20Gallery.template), [presentation CSS](../../docs/Triangle%20Gallery%20Presentation.css) and [builder](../../docs/Build%20Triangle%20Gallery.py) into `Applications/Triangle Gallery/`, with explicit build entrypoints and tests. Preserve `docs/Triangle Gallery.html` and the same qualified Triangle component. **Do not** move or delete the legacy [App adapter](../../docs/App/Triangle%20Animated%20Gallery.js) until its external consumers are verified; keep a compatibility path only for proven consumers.
+**Movement:** Relocate the Gallery's editable [template](../../Applications/Triangle%20Gallery/Triangle%20Gallery.template), [presentation CSS](../../Applications/Triangle%20Gallery/Triangle%20Gallery%20Presentation.css) and [builder](../../Applications/Triangle%20Gallery/Build%20Triangle%20Gallery.py) into `Applications/Triangle Gallery/`, with explicit build entrypoints and tests. Preserve `docs/Triangle Gallery.html` and the same qualified Triangle component. **Do not** move or delete the legacy [App adapter](../../docs/App/Triangle%20Animated%20Gallery.js) until its external consumers are verified; keep a compatibility path only for proven consumers.
 
 **Independent benefit:** One discoverable Gallery source owner without changing the Triangle renderer's repository.
 
-**Confirmation:** Positive/negative release-hash tests, responsive browser/gallery inspection, old public URL, object selection, rotation, source hashes, and unaffected Library/OBS routes. Keep the last qualified Gallery if a new candidate fails.
+**Confirmation:** Positive/negative release-hash tests, responsive browser/gallery inspection, old public URL, object selection, rotation, source hashes, and unaffected Library/OBS routes. Keep the last qualified Gallery if a new candidate fails. **Implementation:** canonical files moved byte-identically; existing `docs/Build Library Site.py` now stages the canonical CSS and invokes the relocated builder. ICC-System's release workflow fetches a pinned historical template commit, so the pinned URL remains valid. **Acceptance remains pending** until publication and live checks pass.
 
 ### Phase 2: Personal-Tools internal Drawing Library source grouping and publication isolation
 
