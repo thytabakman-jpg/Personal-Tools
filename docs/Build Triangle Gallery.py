@@ -46,6 +46,14 @@ def build():
     gallery = pages["gallery.html"]
     if b'"/Personal-Tools/Triangles/component.html"' not in gallery or b'tzvis-study-guide' in gallery:
         raise ValueError("Gallery must point only to its qualified public component endpoint")
+    # Qualified renderer bytes stay immutable; only the public copy loads CSS.
+    stylesheet = ROOT / "Triangle Gallery Presentation.css"
+    if not stylesheet.is_file() or not stylesheet.read_bytes().strip():
+        raise ValueError("Missing independent Gallery presentation stylesheet")
+    marker = b"</style>"
+    if gallery.count(marker) != 1:
+        raise ValueError("Unexpected native Gallery style boundary")
+    gallery = gallery.replace(marker, marker + b'\n<link rel="stylesheet" href="Triangle%20Gallery%20Presentation.css">', 1)
     return gallery, revision
 
 def main():

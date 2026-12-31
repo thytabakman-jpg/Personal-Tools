@@ -1,0 +1,28 @@
+/* Public Gallery presentation only. Renderer release bytes stay immutable.
+   This file is intentionally independent of ICC-System's qualified export. */
+@media (max-width: 700px) {
+  header { position: static; top: auto; padding: 8px 10px; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header nav { gap: 4px; margin-top: 6px; }
+  header nav button { padding: 5px 7px; font-size: 12px; }
+  main { padding: 8px; }
+  .grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .card h2 { margin: 8px 9px 0; }
+  .card p { margin: 3px 9px 5px; }
+  .card-controls { padding: 6px 8px; gap: 4px; }
+  .card-controls button { padding: 5px 7px; }
+  .reviewline { min-height: 0; padding: 0 8px 5px; }
+  .viewport { width: 100%; aspect-ratio: 4/3; }
+}
+@media (max-width: 420px) {
+  .toolbar { gap: 4px; }
+  .toolbar input[type=search] { min-width: 0; }
+  .inspector-head { padding: 8px; }
+  .inspector-controls { padding: 8px; gap: 8px; }
+}
+
+/* The parent Library already supplies category navigation and search. */
+@media (max-width: 700px) {
+  .embedded-gallery header { display: none; }
+  .embedded-gallery main { padding-top: 4px; }
+}

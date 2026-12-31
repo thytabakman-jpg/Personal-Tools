@@ -57,9 +57,15 @@
       iframe.title = 'Interactive Triangle object gallery';
       iframe.allowFullscreen = true;
       iframe.style.cssText =
-        'display:block;width:100%;height:84vh;min-height:420px;border:0;border-radius:8px;background:#081322';
+        'display:block;width:100%;height:84vh;min-height:0;border:0;border-radius:8px;background:#081322';
+      if (window.matchMedia('(max-width:700px)').matches) iframe.style.height = '78dvh';
       iframe.src = url;
-      iframe.addEventListener('load', () => sync());
+      iframe.addEventListener('load', () => {
+        if (window.matchMedia('(max-width:700px)').matches) {
+          try { iframe.contentDocument?.documentElement.classList.add('embedded-gallery'); } catch (e) {}
+        }
+        sync();
+      });
       panel.append(iframe);
     }
 
