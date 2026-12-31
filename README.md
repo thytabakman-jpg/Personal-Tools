@@ -18,6 +18,12 @@ This repository contains two related areas: the **My Drawing Library** website a
 | [`Maintenance/`](Maintenance/) and [`Tests/`](Tests/) | Maintenance scripts and regression tests. |
 | [`.github/workflows/`](.github/workflows/) | GitHub workflow definitions; inspect authorization and runner selection before execution. |
 
+## Cross-system ownership boundaries
+
+This repository owns its canonical Drawing Library artwork, website source and Personal Tools implementations. It does not become the canonical source for the Study Guide merely because the Study Guide consumes Library artwork. For educational application edits, start at [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md); for its publication, follow the [Study Guide deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). For existing ICC128 runtime changes, start at [Take-5](https://github.com/thytabakman-jpg/Take-5/blob/main/MIGRATION_STATE.yaml). For the shared repository portfolio map, follow [Research-System routing](https://github.com/thytabakman-jpg/Research-System/blob/main/portfolio-operations/README.md#repository-routing).
+
+These links are routing guidance only; they do not transfer ownership, approve source migration, or authorize deployment. Confirm the destination's current authority and live state before changing downstream consumers.
+
 ## Task-oriented documentation shelves
 
 - [Claude jobs](Documentation/Claude%20Jobs/README.md): six active job plans and their evidence.
