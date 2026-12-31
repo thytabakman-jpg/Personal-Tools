@@ -16,6 +16,7 @@ with sync_playwright() as p:
     page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
     page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
     def painted(frame):
+        frame.wait_for_url("**/Triangles/component.html?*", wait_until="domcontentloaded")
         assert urlsplit(frame.url).path == "/Personal-Tools/Triangles/component.html"
         assert parse_qs(urlsplit(frame.url).query)["revision"] == [REVISION]
         assert frame.locator('meta[name="triangle-component-source"]').get_attribute("content") == REVISION
