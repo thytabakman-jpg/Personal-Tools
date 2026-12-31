@@ -8,11 +8,6 @@ on:
       - 'Maintenance/Browser Native Triangle Gallery.py'
       - 'Maintenance/Study Guide Library Link v1.py'
       - '.github/workflows/browser-library.yml'
-      - 'docs/Drawings/**'
-      - 'docs/Feedback/**'
-      - 'docs/Library Catalogue v1.js'
-      - 'docs/Library App v1.js'
-      - 'docs/index.html'
   workflow_run:
     workflows: ['Publish Drawing Library']
     types: [completed]
@@ -20,18 +15,33 @@ on:
     paths:
       - 'Maintenance/Browser Library v1.py'
       - 'Maintenance/Study Guide Library Link v1.py'
+      - 'Maintenance/Browser Native Triangle Gallery.py'
       - 'Documentation/Drawing Library Phase 6 Verification v1.0.md'
       - '.github/workflows/browser-library.yml'
   workflow_dispatch:
+    inputs:
+      verify_study_guide_origin:
+        description: 'Also test the separate live Study Guide integration'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push')
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source revision
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Qualification source: $EXPECTED_SHA"
       - name: Install Playwright Python driver
         run: python3 -m pip install --disable-pip-version-check playwright
       - name: Verify Chrome is available
@@ -57,8 +67,27 @@ jobs:
           PY
       - name: Exercise deployed Drawing Library in isolated browser profiles
         run: python3 "Maintenance/Browser Library v1.py"
-      - name: Verify Study Guide origin can fetch canonical Drawing Library artwork
-        run: python3 "Maintenance/Study Guide Library Link v1.py"
       - name: Verify live native Triangle gallery component endpoints
-        if: github.event_name != 'pull_request'
         run: python3 "Maintenance/Browser Native Triangle Gallery.py"
+  candidate-syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate candidate test syntax without claiming live deployment
+        run: python3 -m py_compile "Maintenance/Browser Library v1.py" "Maintenance/Browser Native Triangle Gallery.py" "Maintenance/Study Guide Library Link v1.py"
+  study-guide-origin:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_study_guide_origin == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Playwright Python driver
+        run: python3 -m pip install --disable-pip-version-check playwright
+      - name: Verify the separate Study Guide's ability to fetch canonical public artwork
+        run: python3 "Maintenance/Study Guide Library Link v1.py"

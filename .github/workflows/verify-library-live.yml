@@ -16,6 +16,15 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source revision
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Qualification source: $EXPECTED_SHA"
       - name: Generate isolated compatibility site
         run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Wait for Pages and compare published artwork
@@ -52,8 +61,8 @@ jobs:
               try:
                   with urllib.request.urlopen(base, timeout=12) as response:
                       html=response.read()
-                  if b'Library' not in html:
-                      errors.append('index.html unexpected')
+                  if hashlib.sha256(html).digest()!=hashlib.sha256((root/'index.html').read_bytes()).digest():
+                      errors.append('content mismatch: index.html')
               except Exception as e:
                   errors.append(f'index: {e}')
               for path in examples:
