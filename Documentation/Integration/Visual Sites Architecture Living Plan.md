@@ -1,8 +1,8 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Phase 1 source move committed; staging and live publication verification remain pending. No implementation phase is closed until its live acceptance checks pass.  
+**Status:** Phase 1 source move, source verification, Pages build and Pages deployment succeeded. Direct HTTP/browser readback of both Workshop URLs is not independently confirmed, so Phase 1 remains open for that last acceptance check.  
 **Last reviewed:** 2026-12-31  
-**Next action:** [Phase 1: Personal-Tools internal Workshop source separation](#phase-1-personal-tools-internal-workshop-source-separation), then continue independently verified internal movements before any cross-repository transfers.  
+**Next action:** Complete direct live readback of both Workshop URLs for [Phase 1](#phase-1-personal-tools-internal-workshop-source-separation), then proceed to [Phase 2](#phase-2-personal-tools-internal-gallery-source-grouping).  
 **Rule:** This is the current work queue. When a phase is delivered and verified, record its result, reassess the remaining work and renumber the **remaining** phases. Do not append another running investigation to the top of the plan.
 
 ## Start here
@@ -73,7 +73,7 @@ Personal-Tools/
         ├── index.html; gallery.html; component.html; release.json
 ```
 
-**Phase 1 movement ledger:** Before: tracked `docs/Exposure Therapy Workshop v1.2.html` (blob `1b68dc2d8a050086df2c9899f4847efe111d2b26`). Current: tracked `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` (same blob). The previous tracked path is absent from `main`. The site builder stages the root URL and Sync Library stages the `Workshops/` compatibility URL. This is a source migration, not a workshop redesign. **Source verification passed** in [run 53051717357](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717357); [Pages publication run 53051717310](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717310) is still pending final publication/live readback. Do not mark the phase complete on source verification alone.
+**Phase 1 movement ledger:** Before: tracked `docs/Exposure Therapy Workshop v1.2.html` (blob `1b68dc2d8a050086df2c9899f4847efe111d2b26`). Current: tracked `Applications/Exposure Therapy Workshop/Exposure Therapy Workshop v1.2.html` (same blob). The previous tracked path is absent from `main`. The site builder stages the root URL and Sync Library stages the `Workshops/` compatibility URL. This is a source migration, not a workshop redesign. **Source verification passed** in [run 53051717357](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717357); [Pages publication run 53051717310](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717310) **completed successfully**, including staged URL parity, Jekyll resource verification and deployment. Direct HTTP/browser readback of the two live Workshop URLs remains unverified by the available tools. Do not mark the phase complete on source verification alone.
 
 **Existing special case:** [`docs/App/AGENTS.md`](../../docs/App/AGENTS.md) correctly identifies [`Triangle Animated Gallery.js`](../../docs/App/Triangle%20Animated%20Gallery.js) as a legacy tracked exception. Its external consumers are unverified; do not delete it as a cosmetic cleanup. The earlier Hand Gesture Control one-file folder has already been retired; its complete [proposal](../Design%20Proposals/Hand%20Gesture%20Control%20Goal%20v1.md) is retained.
 
@@ -167,7 +167,7 @@ A movement is **complete** only after source and consumer paths are updated, app
 
 **Independent benefit:** The first real application source/public-output boundary in Personal-Tools, without touching ICC-System or the other sites.
 
-**Confirmation:** Rebuild reproducibly; verify source→published byte/content parity for BOTH the root Workshop URL and `Workshops/` compatibility URL, links and assets; verify Workshop live URL and unrelated Library/Gallery/Triangles routes; update [root router](../../README.md), [docs router](../../docs/README.md) and any workshop instructions. Keep prior public artifact for rollback. **Implementation record:** source blob `1b68dc2d8a050086df2c9899f4847efe111d2b26` moved without content edits; builder stages root output and existing Sync Library generates the compatibility URL. Publication/readback and full local tests not yet verified. Do not mark phase complete until they are.
+**Confirmation:** Rebuild reproducibly; verify source→published byte/content parity for BOTH the root Workshop URL and `Workshops/` compatibility URL, links and assets; verify Workshop live URL and unrelated Library/Gallery/Triangles routes; update [root router](../../README.md), [docs router](../../docs/README.md) and any workshop instructions. Keep prior public artifact for rollback. **Implementation record:** source blob `1b68dc2d8a050086df2c9899f4847efe111d2b26` moved without content edits; builder stages root output and existing Sync Library generates the compatibility URL. Source verification and the Pages build/deployment passed; independent direct live HTTP/browser readback and any additional local browser regressions are not yet verified. Do not mark phase complete until they are.
 
 ### Phase 2: Personal-Tools internal Gallery source grouping
 
@@ -283,8 +283,8 @@ After **each completed physical movement**:
 
 ### Completed outcomes
 
-_No implementation phase completed. Documentation investigation and this plan are preparatory evidence, not published software repairs._
+**Phase 1 (partially accepted):** Commit [91e7c1f](https://github.com/thytabakman-jpg/Personal-Tools/commit/91e7c1f785ab4d4a3519e3647949e813b198b6ba) moved the Workshop source with identical Git blob and repaired builder and ownership documentation. [Source verification 53051717357](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717357) passed. [Publish Drawing Library 53051717310](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53051717310) passed, including the Pages deployment. [Hierarchy correction 2d3834b](https://github.com/thytabakman-jpg/Personal-Tools/commit/2d3834b391d6465086d7a4a4be5ec930352f285a) updated the current tracked-tree view. **Outstanding:** independent direct HTTP/browser readback of both Workshop URLs and any applicable visual regression; do not represent those as performed.
 
 ### Current next action
 
-Start [Phase 1](#phase-1-personal-tools-internal-workshop-source-separation): trace the Workshop's local dependencies and publishing route, relocate its editable source inside Personal-Tools, update the same repository's builder/links and documentation, and verify the existing live URL. **No ICC-System file is moved publicly in this phase.** If a technical dependency makes the Workshop move unsafe, document the exact blocker and choose the next independently deliverable **internal** Personal-Tools move, not a premature cross-repository transfer.
+Complete the **last Phase 1 live acceptance**: directly fetch the [root Workshop URL](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) and the [Workshops compatibility URL](https://thytabakman-jpg.github.io/Personal-Tools/Workshops/Exposure%20Therapy%20Workshop%20v1.2.html), confirm both serve the correct byte-identical content and the Workshop functions in a browser. The source verification and Pages deployment already passed. Once direct readback is confirmed, mark Phase 1 complete and make [Phase 2](#phase-2-personal-tools-internal-gallery-source-grouping) the current work item; do not redo the move or change the final hierarchy.
