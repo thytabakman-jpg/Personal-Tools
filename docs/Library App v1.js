@@ -8,9 +8,6 @@ const ITEMS = LIBRARY_DRAWINGS.map(item => ({...item, migrated: true}));
 // not teaching cards; keeping them out of the visible catalogue prevents duplicate outlines.
 // The blank SVG source files remain on disk until a separate, verified cleanup is authorised.
 ITEMS.push(...LIBRARY_FEEDBACK);
-// Generated, revision-tracked Triangle exports are read-only mirrors of ICC-System.
-// Identity is stable across export revisions and across multiple category tabs.
-if(typeof TRIANGLE_COMPONENT_EXPORTS!=='undefined')ITEMS.push(...TRIANGLE_COMPONENT_EXPORTS.map(record=>({...record,migrated:true})));
 // Keep Combined People layouts together by their question, preserving their order within each question.
 const combinedPositions=[];
 ITEMS.forEach((item,index)=>{if(/combined-people|people-by-question/i.test(item.file))combinedPositions.push(index)});
@@ -866,7 +863,7 @@ function questionNumber(item){
   const m=item.file.match(/q([1-6])(?:[-_.]|$)/i);if(m)return Number(m[1]);
   const sg=item.file.match(/sg-(\d+)/i);return sg&&QUESTION_BY_SG[Number(sg[1])]||null;
 }
-function triangleView(item){if(item.triangleComponentId)return 'triangle-learn';const mapped=TRIANGLE_VIEW_BY_ID[item.file];if(mapped)return mapped;const match=item.file.match(/^triangle-(learn|explore)-/i);return match?'triangle-'+match[1].toLowerCase():null}
+function triangleView(item){const mapped=TRIANGLE_VIEW_BY_ID[item.file];if(mapped)return mapped;const match=item.file.match(/^triangle-(learn|explore)-/i);return match?'triangle-'+match[1].toLowerCase():null}
 function isTriangle(item){return Boolean(triangleView(item))}
 // Component categories are many-to-many: every view references the same item identity.
 // This registry currently covers *existing Library records only*. It does not claim
