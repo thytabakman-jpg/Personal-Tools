@@ -31,13 +31,13 @@
         ".github/workflows/goal-frame-tests.yml": "5de258c76d5cd723a5cc473ac5965b3b722956b8",
         ".github/workflows/persistent-native-execution.yml": "9ddc83cd59993a3a874a779081e2e0cd7b95c1d6",
         ".github/workflows/portable-source-export.yml": "0964420c02975cd7f2d3c4acc54f3f37a346ed23",
-        ".github/workflows/publish-drawing-library.yml": "3f172d884bfb93cea2d8e8a205cc563f20b093e7",
+        ".github/workflows/publish-drawing-library.yml": "2664b59c7a4eb73b7da0ac89f592926ac7a0cf00",
         ".github/workflows/regression-library.yml": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
         ".github/workflows/verify-library-docs.yml": "fd0bfe3c707855e7a6296d7c8ed12205e3dda3eb",
         ".github/workflows/verify-library-layout.yml": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
         ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
-        ".github/workflows/verify-library-sources.yml": "0b3387033005f89a391739a99060e1abf93ddc3f",
+        ".github/workflows/verify-library-sources.yml": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
         "Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -98,6 +98,14 @@
       }
     },
     "pending": {
+      "01cb46f0f9bad4625ed1fbfc71ff7cf41217e409": {
+        "after": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
+        "before": "0b3387033005f89a391739a99060e1abf93ddc3f",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-sources.yml",
+        "kind": "source_files",
+        "source_commit": "a3c0288a5dbae72d2b533cc671c97d6cf9c15972"
+      },
       "01ce733ca60c84256b4ae650195dc898d7d699fd": {
         "after": "7468ac57a9dd74853cd88094b922a6ca306d4400",
         "before": null,
@@ -1978,6 +1986,14 @@
         "kind": "source_files",
         "source_commit": "89ccf0baa456140736c43c334d7559df050b0c3c"
       },
+      "fca177f2ef4d6b080b9ffd5a09de5c59d5ad0a30": {
+        "after": "2664b59c7a4eb73b7da0ac89f592926ac7a0cf00",
+        "before": "3f172d884bfb93cea2d8e8a205cc563f20b093e7",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/publish-drawing-library.yml",
+        "kind": "source_files",
+        "source_commit": "a3c0288a5dbae72d2b533cc671c97d6cf9c15972"
+      },
       "fd3ed77d7dba9ac8f760b909bf77c05bc0609cd3": {
         "after": "75bd1bda970dee4abb6caf72a7540fa3065beb6f",
         "before": "71d5bf518a8971d46cc7f56080a3c1e5490ec97f",
@@ -1997,15 +2013,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "18fe4ba5741497ef619258559f7142383b487010",
+    "source_commit": "a3c0288a5dbae72d2b533cc671c97d6cf9c15972",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "3fdaaac8531ad5f565964578094338fd3accbb4d0553f1b7ba623fe92039c354",
-      "run_id": "53053467932",
-      "source_commit": "18fe4ba5741497ef619258559f7142383b487010",
+      "fingerprint": "1a271a18668db5a1f5e3757d2eeab41b4c93c3a40a9465b9f642da19e2b98f1a",
+      "run_id": "53054582429",
+      "source_commit": "a3c0288a5dbae72d2b533cc671c97d6cf9c15972",
       "status": "PASS"
     },
     "project-exporter": {
@@ -2024,9 +2040,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "de22214d3e35dd04a7e2e937399a343e88f7d70735501933d2351ac30c6bee69",
-      "run_id": "53053467932",
-      "source_commit": "18fe4ba5741497ef619258559f7142383b487010",
+      "fingerprint": "1d4fcad8c47ff84c540cb495316c9c5ae46ef185200da8fd162b80ff6c2edf7c",
+      "run_id": "53054582429",
+      "source_commit": "a3c0288a5dbae72d2b533cc671c97d6cf9c15972",
       "status": "PASS"
     }
   },
