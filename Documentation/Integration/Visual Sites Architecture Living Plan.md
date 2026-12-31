@@ -8,10 +8,11 @@
 ## Start here
 
 1. [Goal and ownership](#goal-and-ownership): what must remain true.
-2. [Active phases](#active-phases): what to implement next, with linked source, tests and live checks.
-3. [Evidence that changes the plan](#evidence-that-changes-the-plan): confirmed findings and implications.
-4. [Open questions and safeguards](#open-questions-and-safeguards): what is not proven.
-5. [Completion and replanning](#completion-and-replanning): how to close work without stale phases.
+2. [Current and target hierarchies](#current-hierarchy-and-proposed-target-hierarchy): what exists in each repository, what moves and what remains.
+3. [Active phases](#active-phases): what to implement next, with linked source, tests and live checks.
+4. [Evidence that changes the plan](#evidence-that-changes-the-plan): confirmed findings and implications.
+5. [Open questions and safeguards](#open-questions-and-safeguards): what is not proven.
+6. [Completion and replanning](#completion-and-replanning): how to close work without stale phases.
 
 **Navigation convention:** Put links where an action or architectural claim is made. Link editable source, consumers, tests, release procedures and live destinations. Prefer relative Personal-Tools paths and full ICC-System URLs. Distinguish **verified source evidence**, **documented claims**, and **unverified live behaviour**. Avoid duplicating the same explanation in every section.
 
@@ -38,6 +39,157 @@ The first three are routes in **one** [Personal-Tools GitHub Pages workflow](../
 - [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) owns Study Guide questions, learner state and publication. Its **only routine cross-site content input** is approved Learning Companion artwork from the Drawing Library, via the [existing linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py). Synchronize intentionally, then deploy occasionally through the existing ChatGPT Sites process. Preserve [live override precedence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md). Ordinary Triangle renderer, Gallery and Library edits must **not** trigger Study Guide publication.
 - The obsolete **embedded** Triangle presentation may be retired. This does **not** authorise removing Study Guide learning content, SVG consumers, learner state, editing or rollback.
 - Use authorised local/self-hosted or free qualification. No paid or limited runner minutes without specific authorisation.
+
+## Current hierarchy and proposed target hierarchy
+
+**This is the core migration specification.** The diagrams below describe **tracked source paths on `main` as inspected 2026-12-31**, followed by a **proposed target**, not an already completed migration. They focus on the affected subtrees rather than pretending to show every unrelated repository file. An arrow indicates a planned ownership move; `KEEP` indicates intentional retention; `REVIEW` means the actual import/consumer graph determines whether a file moves, stays or is split. Preserve every linked source, test and release contract in the phases below.
+
+### Current: Personal-Tools (before migration)
+
+```text
+Personal-Tools/
+├── README.md; CLAUDE.md
+├── Documentation/
+│   └── Integration/
+│       └── Visual Sites Architecture Living Plan.md  [THIS PLAN]
+├── Projects/
+│   └── Hand Gesture Control/                  [EXISTING; KEEP]
+├── docs/                                       [GITHUB PAGES OUTPUT + LIBRARY]
+│   ├── index.html; README.md; AGENTS.md
+│   ├── Drawings/; Feedback/                     [CANONICAL EDUCATIONAL SVGs; KEEP]
+│   ├── Artwork/; Artwork Index/                [GENERATED/INDEX; KEEP BY CONTRACT]
+│   ├── App/Triangle Animated Gallery.js
+│   ├── Triangle Gallery.template
+│   ├── Triangle Gallery Presentation.css
+│   ├── Build Triangle Gallery.py
+│   ├── Build Library Site.py
+│   ├── Sync Library v1.py; Sync Artwork v1.py
+│   └── Triangles/                              [PUBLISHED ARTIFACTS, NOT SOURCE]
+│       ├── index.html
+│       ├── gallery.html
+│       ├── component.html
+│       └── release.json
+└── .github/workflows/
+    ├── publish-drawing-library.yml
+    ├── verify-library-sources.yml
+    ├── verify-library-layout.yml
+    ├── verify-artwork-mirror.yml
+    └── verify-library-live.yml
+```
+
+**Current defect in ownership:** Personal-Tools hosts the standalone Triangle output and Gallery, but the authoritative renderer and standalone export workflow are still located in ICC-System. The Library builder also invokes the Gallery builder, coupling otherwise independent changes. The existing educational artwork folders are **not** the files being moved out of the Library.
+
+### Current: ICC-System (before migration)
+
+```text
+ICC-System/
+├── README.md; CLAUDE.md; Knowledge Web.md
+├── Projects/
+│   └── Study Guide/
+│       ├── README.md; AGENTS.md
+│       ├── Resources/
+│       │   └── triangle/                       [CURRENT CANONICAL COMPONENT SOURCE]
+│       │       ├── components/
+│       │       │   ├── runtime/                 [11 JS files: geometry, input, etc.]
+│       │       │   ├── map/                     [camera, map, occupancy]
+│       │       │   ├── model/                   [graph, concepts, palettes, etc.]
+│       │       │   ├── styles/                  [base, companion, presentation, etc.]
+│       │       │   └── education/               [Learning Companion + teaching UI]
+│       │       ├── data/visuals.json
+│       │       ├── markup/                      [stage, toolbar, companion, etc.]
+│       │       └── README.md + architecture notes
+│       └── Deployment/
+│           ├── src/triangle/                    [PROTECTED SCAFFOLD + ADAPTERS]
+│           │   ├── manifest.json
+│           │   ├── shell.template.html
+│           │   ├── component-*-*.js
+│           │   └── components/                  [bootstrap, registry, bundles]
+│           ├── tools/
+│           │   ├── source_layout.py
+│           │   ├── build_triangle_component.py
+│           │   ├── qualify_triangle_public_export.py
+│           │   ├── qualify_triangle_library_release.py
+│           │   ├── link_library_sources.py      [STUDY GUIDE SYNC; KEEP]
+│           │   └── ...other Study Guide tools
+│           └── tests/                           [MIXED TRIANGLE/STUDY GUIDE TESTS]
+└── .github/workflows/
+    ├── triangle-standalone-release.yml          [CROSS-REPO EXPORT]
+    ├── triangle-component-branch-verification.yml
+    └── study-guide-main-qualification.yml       [KEEP STUDY GUIDE]
+```
+
+**Important:** The resource/scaffold split is documented and intentional **in the current build**. The migration must account for both sides, not copy only the `Resources/triangle/` folder. The `education/`, `markup/`, styles, adapters and mixed tests need file-by-file consumer classification before assigning their final owners.
+
+### Target: Personal-Tools (after migration)
+
+```text
+Personal-Tools/
+├── README.md; CLAUDE.md
+├── Documentation/Integration/
+│   └── Visual Sites Architecture Living Plan.md
+├── Projects/
+│   ├── Hand Gesture Control/                  [KEEP]
+│   └── Triangles/                             [NEW CANONICAL SOURCE OWNER]
+│       ├── README.md; AGENTS.md              [SOURCE + CONSUMER + RELEASE MAP]
+│       ├── components/
+│       │   ├── runtime/                       [MOVE CANONICAL RENDERER]
+│       │   ├── map/                           [MOVE STANDALONE MAP]
+│       │   ├── model/                         [MOVE CANONICAL OBJECT MODEL]
+│       │   ├── styles/                        [MOVE/SPLIT BY ACTUAL CONSUMER]
+│       │   └── education/                     [REVIEW; DO NOT BLINDLY MOVE]
+│       ├── data/                              [MOVE TRIANGLE-OWNED VISUAL DATA]
+│       ├── markup/                            [MOVE STANDALONE UI; REVIEW COMPANION]
+│       ├── app/ or src/                       [MOVE NEEDED SHELL/BOOTSTRAP/ADAPTERS]
+│       ├── tools/                             [MIGRATE STANDALONE BUILD + QUALIFICATION]
+│       └── tests/                             [MIGRATE STANDALONE REGRESSIONS]
+├── docs/                                     [PUBLISHED SITE + ARTWORK, NOT SOURCE]
+│   ├── Drawings/; Feedback/                   [KEEP CANONICAL EDUCATIONAL SVGs]
+│   ├── Artwork/; Artwork Index/              [KEEP INTENTIONAL OUTPUT/INDEX]
+│   ├── Triangle Gallery.template             [KEEP OR REHOME ONLY WITH BUILD UPDATE]
+│   ├── Build Triangle Gallery.py             [ADAPT TO LOCAL SOURCE/RELEASE]
+│   ├── Build Library Site.py                 [DECOUPLE IN PHASE 1]
+│   └── Triangles/                            [GENERATED QUALIFIED PUBLIC RELEASE]
+│       ├── index.html
+│       ├── gallery.html
+│       ├── component.html
+│       └── release.json
+└── .github/workflows/
+    ├── publish-drawing-library.yml           [KEEP; UPDATE AS NEEDED]
+    ├── ...existing Library verification
+    └── triangle-standalone-release.yml       [MOVE/REPLACE RELEASE OWNERSHIP HERE]
+```
+
+The `Projects/Triangles/` destination is a **proposed concrete target**, not a claim that the directory already exists. `app/ or src/` is deliberately unresolved until the manifest and import graph determine the correct structure. A final migration manifest must replace these placeholders with exact source-to-destination paths **before file moves**.
+
+### Target: ICC-System (after migration)
+
+```text
+ICC-System/
+├── README.md; CLAUDE.md; Knowledge Web.md
+├── Projects/
+│   └── Study Guide/
+│       ├── README.md; AGENTS.md
+│       ├── Resources/
+│       │   └── ...Study Guide-owned learning content and Companion consumers
+│       │       [KEEP genuine consumers; retire standalone Triangle authority]
+│       └── Deployment/
+│           ├── src/                            [STUDY GUIDE APPLICATION ONLY]
+│           │   └── ...Study Guide-owned host/Companion code
+│           ├── tools/
+│           │   ├── link_library_sources.py     [KEEP ON-DEMAND ARTWORK SYNC]
+│           │   └── ...Study Guide build/publish/qualification
+│           └── tests/                           [KEEP STUDY GUIDE + COMPANION TESTS]
+└── .github/workflows/
+    └── study-guide-main-qualification.yml       [KEEP STUDY GUIDE PIPELINE]
+```
+
+**Retire after verification:** ICC-System's obsolete standalone Triangle source authority, its standalone export workflow and any no-longer-used embedded presentation code. **Do not delete** the Study Guide's actual Learning Companion consumers, learner data, question content, overrides, or tests. A surviving Study Guide file with `triangle` in its name is not automatically a migration failure if its consumer is genuine and its authority is documented.
+
+### Required move ledger and acceptance checks
+
+Before Phase 3 changes files, create a file-by-file move ledger from the two complete tracked trees. For every affected source, record **current path → target path → owner → consumers → move/keep/split/retire → build/test change → publication impact**. In particular, classify the current `Resources/triangle/components/education/`, `Resources/triangle/markup/`, `Deployment/src/triangle/`, the mixed `Deployment/tools/` and `Deployment/tests/` entries, and both Triangle workflows. The diagrams are **directory-level targets**, not permission to infer ownership from filenames alone.
+
+A migration is complete only when the new Personal-Tools source builds and publishes the same qualified Triangle and Gallery, ICC-System builds the Study Guide without the retired standalone source/export dependency, Learning Companion synchronization still works on demand, and all live routes, OBS, learner state, hashes and rollback checks pass. Document the final exact tree and any justified deviations from this proposed layout.
 
 ## Active phases
 
