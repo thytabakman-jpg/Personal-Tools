@@ -116,6 +116,7 @@ with sync_playwright() as playwright:
     check(page.locator(".library-header").evaluate(
         "(el) => getComputedStyle(el).position") == "static",
         "Mobile Library header scrolls with page")
+    page.locator("#object3dFilters").evaluate("(el) => { el.closest('details').open = true; }")
     terminal = page.locator("#object3dFilters button[data-tab='3d-terminal']")
     check(terminal.count() == 1, "Mobile Terminal Objects category exists")
     terminal.click()
