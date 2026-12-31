@@ -31,13 +31,13 @@
         ".github/workflows/goal-frame-tests.yml": "5de258c76d5cd723a5cc473ac5965b3b722956b8",
         ".github/workflows/persistent-native-execution.yml": "9ddc83cd59993a3a874a779081e2e0cd7b95c1d6",
         ".github/workflows/portable-source-export.yml": "0964420c02975cd7f2d3c4acc54f3f37a346ed23",
-        ".github/workflows/publish-drawing-library.yml": "94014ee7e1d73ee84eadbb609a9da1fef2119b9f",
+        ".github/workflows/publish-drawing-library.yml": "3f172d884bfb93cea2d8e8a205cc563f20b093e7",
         ".github/workflows/regression-library.yml": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
         ".github/workflows/verify-library-docs.yml": "fd0bfe3c707855e7a6296d7c8ed12205e3dda3eb",
         ".github/workflows/verify-library-layout.yml": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
         ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
-        ".github/workflows/verify-library-sources.yml": "a805980c690fafb96970a12040978219f8b01f02",
+        ".github/workflows/verify-library-sources.yml": "0b3387033005f89a391739a99060e1abf93ddc3f",
         "Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
         "Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -746,6 +746,14 @@
         "kind": "source_files",
         "source_commit": "9a7b1d044b107cba70eee9b3792beba829f69af0"
       },
+      "5b37ee5631b331a922bd9184785ead78b8fb2388": {
+        "after": "3f172d884bfb93cea2d8e8a205cc563f20b093e7",
+        "before": "94014ee7e1d73ee84eadbb609a9da1fef2119b9f",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/publish-drawing-library.yml",
+        "kind": "source_files",
+        "source_commit": "25058041a11427590f1cd997615aec8784294dfb"
+      },
       "5e6ebfc29a7d2ce733de09a272198ac4590e47dc": {
         "after": "e22f01c73707a652c70dbb80a09f656f83eae0bf",
         "before": "56d8582e0f58410291f284fed577249c023ff4e2",
@@ -1329,6 +1337,14 @@
         "key": "Documentation/Tool Specifications/Show Me The Math Specification.md",
         "kind": "source_files",
         "source_commit": "9bd390567b0563d8c9edf9b6be8983ae96a54404"
+      },
+      "a655cd24290c9cd98d58b488d59a511026985434": {
+        "after": "0b3387033005f89a391739a99060e1abf93ddc3f",
+        "before": "a805980c690fafb96970a12040978219f8b01f02",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-sources.yml",
+        "kind": "source_files",
+        "source_commit": "25058041a11427590f1cd997615aec8784294dfb"
       },
       "a68b39bba00be3f390add0047a7889681901dc3e": {
         "after": "9576d550418e869e4e15e0ccb2f6196d21826082",
@@ -1981,7 +1997,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "89bdf5d3617060ac6428a7307f221d1c1ab1bbad",
+    "source_commit": "25058041a11427590f1cd997615aec8784294dfb",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -2008,9 +2024,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "ea1b8071c7bd7aca47a337fb50dbeb7d41479c867b4a4bb50bd2d139192a6acd",
-      "run_id": "53052283236",
-      "source_commit": "89bdf5d3617060ac6428a7307f221d1c1ab1bbad",
+      "fingerprint": "89cf26b7ce9e3d182716c8f423ba266eefc62fd3c44553626daa9459942a0c66",
+      "run_id": "53052713515",
+      "source_commit": "25058041a11427590f1cd997615aec8784294dfb",
       "status": "PASS"
     }
   },
