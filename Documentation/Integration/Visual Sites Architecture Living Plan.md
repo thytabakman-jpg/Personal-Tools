@@ -17,21 +17,21 @@
 
 ## Goal and ownership
 
-Maintain four distinct, connected experiences:
+Maintain four distinct, connected experiences with **different release cadences**. The operational objective is to update Triangles and its Gallery frequently on GitHub Pages **without consuming ChatGPT Sites publication allowance**. The Study Guide stays comparatively stable; its only routine upstream dependency is approved **Learning Companion educational artwork** from My Drawing Library, synchronized on demand and published to ChatGPT Sites occasionally. This is **not** a mandate to migrate the Study Guide off ChatGPT Sites.
 
 | Experience | Job and live destination |
 | --- | --- |
 | [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) | Primary 3D presentation, keyboard controls, animation and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). |
 | [Triangle Object Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) | Inspect and rotate the **same** 3D objects through the shared renderer, not a duplicate collection. |
 | [My Drawing Library v2](https://thytabakman-jpg.github.io/Personal-Tools/) | Canonical educational SVG artwork for **all** learning guides, including Triangle Learn, Explore, Compare, Etymology, People and Feedback. |
-| [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | Questions, learning-guide content, approved artwork integration, live edits and learner data. |
+| [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | Comparatively stable questions, learner data and Learning Companion; occasional approved artwork sync and ChatGPT Sites deployment. |
 
 The first three are routes in **one** [Personal-Tools GitHub Pages workflow](../../.github/workflows/publish-drawing-library.yml). The Study Guide is a separately published [ICC-System application](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md).
 
 **Ownership rules:**
 - [Personal-Tools](../../README.md) owns canonical educational SVGs in [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/), plus Library and Gallery presentation. Generated [Artwork](../../docs/Artwork/) and [compatibility mirrors](../../docs/Organized%20Folders%20v1.md) are **not** competing editing authorities.
 - [ICC-System](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md) **currently** owns the canonical Triangle renderer source, with intentionally split resource and fixed-scaffold directories. Its [standalone release workflow](https://github.com/thytabakman-jpg/ICC-System/blob/main/.github/workflows/triangle-standalone-release.yml) exports qualified public output to Personal-Tools. Do not describe a Personal-Tools source move as already decided.
-- [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) owns Study Guide questions, content and publication. Approved Library artwork can be linked or synchronized through the [existing linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py); preserve [live override precedence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md).
+- [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) owns Study Guide questions, learner state and publication. Its **only routine cross-site content input** is approved Learning Companion artwork from the Drawing Library, via the [existing linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py). Synchronize intentionally, then deploy occasionally through the existing ChatGPT Sites process. Preserve [live override precedence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md). Ordinary Triangle renderer, Gallery and Library edits must **not** trigger Study Guide publication.
 - The obsolete **embedded** Triangle presentation may be retired. This does **not** authorise removing Study Guide learning content, SVG consumers, learner state, editing or rollback.
 - Use authorised local/self-hosted or free qualification. No paid or limited runner minutes without specific authorisation.
 
@@ -53,17 +53,17 @@ Each phase has an independent deliverable, a negative/positive test, a release b
 
 ### Phase 2: Verify and complete existing artwork synchronization
 
-**Deliverable:** Approved educational SVG changes reach the correct Study Guide question/variation/learning-guide slots using existing source and mapping authority, with safe no-op and conflict behaviour.
+**Deliverable:** A simple, reliable **on-demand Learning Companion sync script** updates the correct Study Guide question/variation/companion slots from approved Drawing Library SVG sources. After synchronization, the Study Guide can be published **occasionally**, without tying routine Triangle/Library changes to ChatGPT Sites allowance.
 
 **Reuse first:** [Question Card Map](../../docs/Question%20Card%20Map%20v1.json), [artwork index](../../docs/Artwork%20Index/README.md), [Job 3 acceptance and variation contract](../Claude%20Jobs/CLAUDE%20Job%203.md), [existing linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py), and [Study Guide editing guidance](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md). The documented defaults cover **120 original questions**, but that is not proof of complete live placement. [Job 3 Evidence](../../docs/Job%203%20Evidence%20v1.md) records **0/3 verified**.
 
 **Implement:** Run the existing linker's dry-run and compare original and variation IDs, approval status, source revision/hash, fallback copies and live overrides. Add **only** missing validation, diff/conflict, idempotency or propagation behaviour. Use the [existing cross-origin Chromium test](../../Maintenance/Study%20Guide%20Library%20Link%20v1.py) for Library SVG fetch/render checks, and the [Study Guide Companion readback contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) for actual activated edits. A Git fallback update is **not** a live store update.
 
-**Complete only when:** At least one approved artwork change is mapped, synchronized, published and read back in the [live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/); variation and conflict cases are tested; learner data and intentional overrides are preserved.
+**Complete only when:** At least one approved Learning Companion artwork change is mapped, synchronized on demand, published and read back in the [live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/); variation and conflict cases are tested; learner data and intentional overrides are preserved.
 
 ### Phase 3: Fix proven Triangle release/ownership friction
 
-**Deliverable:** One authoritative 3D renderer produces a qualified standalone Triangle and Gallery with a repeatable, low-friction release. **A folder move is optional, not the deliverable.**
+**Deliverable:** One authoritative 3D renderer produces frequently releasable standalone Triangles and Gallery on GitHub Pages **without requiring ChatGPT Sites publication or its usage allowance**. **A folder move is optional, not the deliverable.**
 
 **Evidence to build on:** The [Triangle source README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md), [source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/manifest.json), [dependency findings](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_FINDINGS.md) and [dependency map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md) document an intentional resource/scaffold split. The dependency scanner is lexical, not a fully qualified runtime graph. The [standalone workflow](https://github.com/thytabakman-jpg/ICC-System/blob/main/.github/workflows/triangle-standalone-release.yml) already builds independently of ChatGPT Sites.
 
@@ -108,6 +108,7 @@ The following is **source evidence from 2026-12-31**, not proof that tests or de
 ## Open questions and safeguards
 
 - **Phase 1:** Does the pinned Gallery template blob differ from current source, and what qualified Gallery can safely be retained? Test invalid candidate rejection and valid Library-only staging.
+- **Release cadence:** Confirm that routine Triangle/Gallery/Library changes never invoke ChatGPT Sites publishing. ChatGPT Sites is reserved for occasional Study Guide updates after an intentional Learning Companion sync.
 - **Phase 2:** What percentage of original/variation/slot mappings are correct? What happens to accepted live overrides, no-op updates, missing IDs and source revisions? Use [Job 3 Evidence](../../docs/Job%203%20Evidence%20v1.md) rather than treating documented 120-question defaults as verified live coverage.
 - **Phase 3:** Is any remaining dependency on ICC-System source a meaningful maintenance defect, or is the existing independent standalone export sufficient? Validate the [lexical dependency inventory](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_DEPENDENCY_MAP.md) with build/browser checks.
 - **Phase 4:** Which embedded Triangle files are still used by Study Guide educational content or host code? Inspect the actual consumer graph before removal.
