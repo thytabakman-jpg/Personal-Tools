@@ -18,6 +18,8 @@ on:
       - 'docs/*Catalogue v1.js'
       - 'docs/*v1.py'
       - 'docs/Build Library Site.py'
+      - 'Applications/Triangle Gallery/**'
+      - 'Applications/Exposure Therapy Workshop/**'
       - 'docs/Artwork Index/**'
       - 'docs/Question Card Map v1.json'
       - '.github/workflows/verify-library-sources.yml'
@@ -39,6 +41,8 @@ on:
       - 'docs/Question Card Map v1.json'
       - 'docs/Prepare Library v1.py'
       - 'docs/Build Library Site.py'
+      - 'Applications/Triangle Gallery/**'
+      - 'Applications/Exposure Therapy Workshop/**'
       - 'docs/Artwork Index/**'
       - '.github/workflows/verify-library-sources.yml'
   workflow_dispatch:
