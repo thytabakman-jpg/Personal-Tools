@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Generate and verify complete URL-compatible site
         run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Build Pages using the existing Jekyll pipeline
