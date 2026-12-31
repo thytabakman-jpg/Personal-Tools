@@ -1,0 +1,591 @@
+<!--
+  Triangle Gallery.template
+  -------------------------
+  Template used by Build Triangle Gallery.py to produce the public
+  3D Object Gallery for My Drawing Library.
+
+  Build placeholders (must be preserved exactly):
+  - PUBLIC_TRIANGLE_RENDERER marker  ← injected renderer code
+  - SOURCE_DIGEST marker            ← SHA-256 of the injected renderer
+-->
+<!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
+/* === Base & Reset === */
+
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:#081322;
+  color:#eaf3ff;
+  font:14px system-ui,sans-serif
+}
+/* === Layout === */
+header {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#101b2b;
+  border-bottom:1px solid #29415b;
+  padding:15px 20px
+}
+h1 {
+  margin:0 0 6px;
+  font-size:22px
+}
+nav {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+button,input {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px 10px
+}
+button {
+  cursor:pointer
+}
+button[aria-pressed=true] {
+  background:#304e69;
+  border-color:#a7ccf5
+}
+input {
+  width:min(300px,100%)
+}
+main {
+  max-width:1440px;
+  margin:auto;
+  padding:16px
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));
+  gap:12px
+}
+/* === Cards === */
+.card {
+  background:#101b2b;
+  border:1px solid #29415b;
+  border-radius:9px;
+  overflow:hidden;
+  min-width:0
+}
+.card h2 {
+  font-size:15px;
+  margin:12px 12px 0
+}
+.card p {
+  color:#a1b5ca;
+  font-size:12px;
+  margin:4px 12px 10px
+}
+.viewport {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  background:#0a1525;
+  touch-action:pan-y
+}
+.meta {
+  color:#9fb2c8;
+  font-size:12px;
+  margin:6px 0
+}
+footer {
+  padding:20px;
+  color:#a1b5ca
+}
+button:focus-visible {
+  outline:2px solid #c3dfff
+}
+
+.card[hidden] {
+  display:none!important
+}
+select,textarea {
+  font:inherit;
+  background:#182b40;
+  color:#eaf3ff;
+  border:1px solid #40566f;
+  border-radius:6px;
+  padding:8px
+}
+select {
+  max-width:100%
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px
+}
+.toolbar input[type=search] {
+  flex:1;
+  min-width:135px
+}
+/* === Card Controls === */
+.card-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:9px 10px
+}
+.card-controls button {
+  padding:6px 9px;
+  font-size:12px
+}
+.card-controls select {
+  font-size:12px;
+  padding:5px;
+  flex:1;
+  min-width:105px
+}
+.card[data-status=good] {
+  border-color:#5c9f87
+}
+.card[data-status=fix] {
+  border-color:#c99d5c
+}
+.card[data-status=hide] {
+  opacity:.65
+}
+.card .viewport:focus {
+  outline:2px solid #9abdf1;
+  outline-offset:-2px
+}
+.reviewline {
+  color:#a8bed4;
+  font-size:11px;
+  padding:0 12px 10px;
+  min-height:12px
+}
+/* === Inspector Dialog === */
+dialog {
+  color:#eaf3ff;
+  background:#101b2b;
+  border:1px solid #40566f;
+  border-radius:12px;
+  width:min(920px,96vw);
+  max-height:94dvh;
+  padding:0;
+  overflow:auto
+}
+dialog::backdrop {
+  background:#040a14d9
+}
+.inspector-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-bottom:1px solid #29415b
+}
+.inspector-head h2 {
+  margin:0;
+  font-size:18px
+}
+.inspector-view {
+  display:block;
+  width:100%;
+  max-height:46vh;
+  object-fit:contain;
+  background:#0a1525;
+  touch-action:none
+}
+.inspector-controls {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:12px;
+  padding:14px 16px
+}
+.inspector-controls label {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  color:#c7d8e9;
+  font-size:12px
+}
+.inspector-controls input[type=range] {
+  width:100%;
+  padding:0
+}
+.inspector-controls textarea {
+  width:100%;
+  min-height:70px
+}
+.inspector-controls .wide {
+  grid-column:1/-1
+}
+.inspector-meta {
+  padding:0 16px 14px;
+  font-size:12px;
+  color:#9fb2c8;
+  overflow-wrap:anywhere
+}
+.note {
+  font-size:11px;
+  color:#9fb2c8
+}
+.viewport {
+  cursor:grab
+}
+.viewport:active {
+  cursor:grabbing
+}
+.card button:focus-visible,dialog button:focus-visible {
+  outline:2px solid #c3dfff
+}
+/* === Responsive === */
+@media(max-width:520px) {
+  header {
+    padding:10px
+  }
+.grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px
+}
+.card h2 {
+  font-size:13px;
+  margin:8px 8px 0
+}
+.card p {
+  font-size:10px;
+  margin:3px 8px 5px
+}
+.card-controls {
+  padding:5px;
+  gap:4px
+}
+.card-controls button {
+  font-size:11px;
+  padding:5px
+}
+.card-controls select {
+  min-width:0;
+  width:100%;
+  flex-basis:100%
+}
+nav {
+  gap:4px;
+  margin-top:8px
+}
+nav button {
+  font-size:11px;
+  padding:6px
+}
+.inspector-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
+}
+
+.viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}.inspector-view{height:min(46vh,540px)}
+</style>
+<!-- === Gallery document sections: styles, filters, inspector, renderer, frame loop === -->
+<!-- === Header & Toolbar === -->
+<header><h1>Triangle Objects</h1><div class="toolbar"><input id="query" type="search" placeholder="Search objects" aria-label="Search objects"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select><button id="motionToggle" aria-pressed="true">Pause all</button><select id="globalSpeed" aria-label="Gallery animation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="exportReview">Export review</button></div><nav id="filters" aria-label="Object categories"></nav></header>
+<!-- === Main Gallery Grid === -->
+<main><p class="meta" id="count"></p><div class="grid" id="grid"></div></main>
+<!-- === Inspector Dialog === -->
+<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Flat artwork rotates as a plane, without artificial thickness. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
+<!-- === Footer === -->
+<footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Native Triangle renderer: 822da850147e8088f0c18e3e0172006d7b76efed</span></footer>
+<script>
+'use strict';
+// === Constants & Initial State ===
+let previewGyroYaw=0,previewGyroPitch=0;
+let ctx,W=400,H=300,isGyroPhase=0,isGyroPrecession=0,parentSpinAngle=0,parentTumbleAngle=0,parentRockPhase=0,padPhase=0,feelingsGyroSpinAngle=0,feelingsGyroPrecessionAngle=0,tumbleSpeed=3;
+const reduced=false,spin=true,affectDemoPaused=false,links=true,axisValues={Valence:50,Arousal:50,Dominance:50};
+const data={"root":{"nodes":["Thoughts","Feelings","Behaviours"],"relationships":[{"a":"Thoughts","b":"Feelings","label":"Appraisal"},{"a":"Feelings","b":"Behaviours","label":"Affective feedback"},{"a":"Behaviours","b":"Thoughts","label":"Direction"}]},"Thoughts":{"nodes":["Ought","Is","Want"],"relationships":[{"a":"Ought","b":"Is","label":"Discrepancy"},{"a":"Is","b":"Want","label":"Unfulfilled desire"},{"a":"Want","b":"Ought","label":"Tension"}]},"Feelings":{"nodes":["Valence","Dominance","Arousal"],"relationships":[{"a":"Valence","b":"Dominance","label":"Affective agency"},{"a":"Dominance","b":"Arousal","label":"Activated agency"},{"a":"Arousal","b":"Valence","label":"Affective activation"}]},"Behaviours":{"nodes":["Intentional","Habitual","Reactive"],"relationships":[{"a":"Intentional","b":"Habitual","label":"Readjustment"},{"a":"Habitual","b":"Reactive","label":"Automatic responding"},{"a":"Reactive","b":"Intentional","label":"Modulation"}]},"Ought":{"nodes":["Be","Do","Reason"],"relationships":[{"a":"Be","b":"Do","label":"Normative agency"},{"a":"Do","b":"Reason","label":"Justification"},{"a":"Reason","b":"Be","label":"Grounding"}]},"Is":{"nodes":["Actuality","Possibility","Necessity"],"relationships":[{"a":"Actuality","b":"Possibility","label":"Contingency"},{"a":"Possibility","b":"Necessity","label":"Constraint"},{"a":"Necessity","b":"Actuality","label":"Necessary truth"}]},"Want":{"nodes":["Desire","Goal","Value"],"relationships":[{"a":"Desire","b":"Goal","label":"Goal formation"},{"a":"Goal","b":"Value","label":"Self-concordance"},{"a":"Value","b":"Desire","label":"Preference"}]},"Valence":{"nodes":["Pleasant","Unpleasant","Neutral"],"relationships":[{"a":"Pleasant","b":"Unpleasant","label":"Ambivalence"},{"a":"Unpleasant","b":"Neutral","label":"Negative contrast"},{"a":"Neutral","b":"Pleasant","label":"Positive contrast"}]},"Dominance":{"nodes":["Self","Situation","Others"],"relationships":[{"a":"Self","b":"Situation","label":"Mastery"},{"a":"Situation","b":"Others","label":"Influence"},{"a":"Others","b":"Self","label":"Interpersonal agency"}]},"Arousal":{"nodes":["Neural","Bodily","Felt"],"relationships":[{"a":"Neural","b":"Bodily","label":"Autonomic regulation"},{"a":"Bodily","b":"Felt","label":"Interoception"},{"a":"Felt","b":"Neural","label":"Conscious activation"}]},"Intentional":{"nodes":["Choice","Planning","Execution"],"relationships":[{"a":"Choice","b":"Planning","label":"Strategizing"},{"a":"Planning","b":"Execution","label":"Implementation"},{"a":"Execution","b":"Choice","label":"Volition"}]},"Habitual":{"nodes":["Context","Repetition","Automaticity"],"relationships":[{"a":"Context","b":"Repetition","label":"Consistent practice"},{"a":"Repetition","b":"Automaticity","label":"Habit formation"},{"a":"Automaticity","b":"Context","label":"Triggering"}]},"Reactive":{"nodes":["Orienting","Approach","Defence"],"relationships":[{"a":"Orienting","b":"Approach","label":"Opportunity recognition"},{"a":"Approach","b":"Defence","label":"Competition"},{"a":"Defence","b":"Orienting","label":"Threat detection"}]}};
+const TERMINAL_MOTION_SCALE={"Be":true,"Do":true,"Reason":true,"Actuality":true,"Possibility":true,"Necessity":true,"Desire":true,"Goal":true,"Value":true,"Pleasant":true,"Unpleasant":true,"Neutral":true,"Self":true,"Situation":true,"Others":true,"Neural":true,"Bodily":true,"Felt":true,"Choice":true,"Planning":true,"Execution":true,"Context":true,"Repetition":true,"Automaticity":true,"Orienting":true,"Approach":true,"Defence":true};
+const RELATION_GLYPH_PATHS={"Discrepancy":true,"Unfulfilled desire":true,"Tension":true,"Affective agency":true,"Activated agency":true,"Affective activation":true,"Readjustment":true,"Automatic responding":true,"Modulation":true,"Normative agency":true,"Justification":true,"Grounding":true,"Contingency":true,"Constraint":true,"Necessary truth":true,"Goal formation":true,"Self-concordance":true,"Preference":true,"Ambivalence":true,"Negative contrast":true,"Positive contrast":true,"Mastery":true,"Influence":true,"Interpersonal agency":true,"Autonomic regulation":true,"Interoception":true,"Conscious activation":true,"Strategizing":true,"Implementation":true,"Volition":true,"Consistent practice":true,"Habit formation":true,"Triggering":true,"Opportunity recognition":true,"Competition":true,"Threat detection":true};
+const thoughtsVisual={"relationLabels":{"Discrepancy":"Normative relation","Unfulfilled desire":"Attainment","Tension":"Alignment"}};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const nativeOptions={"sourceUrl":"/Personal-Tools/Triangles/component.html","sourceRevision":"822da850147e8088f0c18e3e0172006d7b76efed"};
+/* Triangle component viewer transport, independent of the production stage.
+ * The renderer page is built from ICC-System's canonical Triangle runtime.
+ * This adapter never draws substitute geometry and never embeds Study Guide.
+ * Contract version 1. A renderer page must explicitly implement this protocol.
+ */
+(function (root) {
+  'use strict';
+  const PROTOCOL = 'triangle-component-v1';
+  const METHODS = new Set(['setState', 'play', 'pause', 'seek', 'resize', 'step']);
+  let serial = 0;
+
+  function mount({ element, componentId, sourceUrl, sourceRevision, initialState = {}, mode = 'object' }) {
+    if (!(element instanceof HTMLElement)) throw new TypeError('mount.element must be an HTMLElement');
+    if (typeof componentId !== 'string' || !componentId.trim()) throw new TypeError('componentId is required');
+    if (typeof sourceRevision !== 'string' || !/^[a-f0-9]{40,64}$/i.test(sourceRevision)) {
+      throw new TypeError('A pinned source revision is required');
+    }
+    const url = new URL(sourceUrl, root.location.href);
+    if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost')) {
+      throw new TypeError('Only HTTPS or local development renderer URLs are allowed');
+    }
+    const token = 'triangle-view-' + (++serial);
+    url.searchParams.set('componentId', componentId);
+    url.searchParams.set('revision', sourceRevision);
+    url.searchParams.set('mode', mode);
+    const frame = root.document.createElement('iframe');
+    frame.title = 'Triangle component: ' + componentId;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
+    let ready = false;
+    let disposed = false;
+    const pending = [];
+    let lastError = null;
+    const onMessage = event => {
+      if (disposed || event.source !== frame.contentWindow || event.origin !== 'null') return;
+      const data = event.data;
+      if (!data || data.protocol !== PROTOCOL || data.token !== token) return;
+      if (data.type === 'error') {
+        lastError = data.message || 'Native component renderer failed';
+        frame.dataset.componentError = lastError;
+        frame.dispatchEvent(new CustomEvent('triangle-component-error', {detail: {componentId, message: lastError}}));
+        return;
+      }
+      if (data.type === 'ready' && data.revision !== sourceRevision) {
+        lastError = 'Renderer source revision mismatch';
+        frame.dataset.componentError = lastError;
+        return;
+      }
+      if (data.type === 'ready' && data.revision === sourceRevision) {
+        ready = true;
+        send('setState', initialState);
+        while (pending.length) {
+          const [method, payload] = pending.shift();
+          send(method, payload);
+        }
+      }
+    };
+    function send(method, payload = {}) {
+      if (disposed) return;
+      if (!METHODS.has(method)) throw new TypeError('Unsupported renderer method: ' + method);
+      if (!ready) { pending.push([method, payload]); return; }
+      frame.contentWindow.postMessage({protocol: PROTOCOL, token, method, payload}, '*');
+    }
+    root.addEventListener('message', onMessage);
+    url.searchParams.set('token', token);
+    frame.src = url.href;
+    element.appendChild(frame);
+    return Object.freeze({
+      setState: state => send('setState', state),
+      play: () => send('play'),
+      pause: () => send('pause'),
+      seek: time => send('seek', {time}),
+      step: frames => send('step', {frames}),
+      isReady: () => ready && !disposed,
+      resize: dimensions => send('resize', dimensions),
+      getRevision: () => sourceRevision,
+      getError: () => lastError,
+      dispose: () => {
+        if (disposed) return;
+        disposed = true;
+        pending.length = 0;
+        root.removeEventListener('message', onMessage);
+        frame.remove();
+      }
+    });
+  }
+  root.TriangleComponentTransport = Object.freeze({protocol: PROTOCOL, mount});
+})(window);
+
+/* Drawing Library consumer adapter. The UI owns its existing review IDs,
+ * notes, filters, camera controls and timeline. Native renderers own painting.
+ * No dependency on Study Guide HTML or private repository credentials.
+ */
+(function(root){
+  'use strict';
+  const views=new WeakMap();
+  function nativeId(r){
+    switch(r.kind){
+      case 'triangle':return 'space:'+r.key;
+      case 'gyro':return 'space:Is';
+      case 'tetra':return 'group:Ought:Four';
+      case 'pad':return 'space:Feelings';
+      case 'axis':return 'axis:Feelings:'+r.key;
+      case 'glyph':return 'glyph:'+r.key;
+      case 'relation':return 'edge:'+r.space+':'+r.edge.a+':'+r.edge.b;
+      default:throw Error('No canonical viewer identity: '+r.kind);
+    }
+  }
+  function mount(host,record,options){
+    const id=nativeId(record);
+    const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
+      sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,mode:'isolated'});
+    const frame=host.querySelector('iframe');
+    frame.loading='eager';
+    frame.style.pointerEvents='none';
+    frame.tabIndex=-1;
+    let lastState='',lastTime=null;
+    function render(r,t){
+      const error=controller.getError();
+      if(error)throw Error(error);
+      if(!controller.isReady())return;
+      const state={yaw:r.yaw||0,pitch:r.pitch||0,roll:r.roll||0,zoom:r.zoom||1,panX:r.panX||0,panY:r.panY||0};
+      const key=JSON.stringify(state);
+      if(key!==lastState){controller.setState(state);lastState=key;}
+      // Use the existing gallery's shared timeline, including global speed,
+      // per-object playback rate, pause, restart and exact frame stepping.
+      if(t!==lastTime){controller.seek(t);lastTime=t;}
+    }
+    return {id,controller,render,dispose(){controller.dispose();}};
+  }
+  function render(record,time,options){
+    const host=record.canvas,id=nativeId(record);
+    let view=views.get(host);
+    if(view&&view.id!==id){view.dispose();view=null;}
+    if(!view){view=mount(host,record,options);views.set(host,view);}
+    view.render(record,time);
+  }
+  function dispose(host){const view=views.get(host);if(view){view.dispose();views.delete(host);}}
+  root.NativeTriangleGallery=Object.freeze({nativeId,mount,render,dispose});
+})(window);
+
+// === Category & Record Definitions ===
+const categories=['All','Shapes & Layers','Terminal Objects','Lines & Artwork','Ends','Labels & Colours','Transitions'];
+const recs=[
+ {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
+ {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Shapes & Layers','Labels & Colours']},
+ {name:'Is',kind:'gyro',cats:['Shapes & Layers','Terminal Objects','Labels & Colours']},
+ {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
+ {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
+ ...['Valence','Arousal','Dominance'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
+ ...Object.keys(TERMINAL_MOTION_SCALE).map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
+ ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>RELATION_GLYPH_PATHS[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
+];
+const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
+const $=id=>document.getElementById(id);
+const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
+const kindNames={triangle:'Native triangle geometry',gyro:'Native gyroscope',tetra:'Native tetrahedron',pad:'Native three-axis geometry',axis:'Native axis artwork',glyph:'Native animated terminal glyph · planar artwork',relation:'Native animated relationship artwork · planar artwork'};
+// Native spatial geometry retains its renderer; planar glyphs orbit as zero-thickness artwork.
+// === Utility Functions ===
+const planar=r=>r.kind==='glyph'||r.kind==='relation';
+const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
+function rotateKey(r,key){
+ if(key==='ArrowLeft'||key==='ArrowRight')orbit(r,key==='ArrowRight'?.1:-.1,0);
+ else if(key==='ArrowUp'||key==='ArrowDown')orbit(r,0,key==='ArrowDown'?.1:-.1);
+ else if(key.toLowerCase()==='q'||key.toLowerCase()==='e')r.roll=wrapAngle(r.roll+(key.toLowerCase()==='e'?.1:-.1));
+ else return false;
+ return true;
+}
+// Orthographic projection of the two basis vectors of the original artwork plane.
+// All source paths, labels, colours and animation remain unmodified; no invented depth.
+
+const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+const defaults=()=>({yaw:0,pitch:0,roll:0,zoom:1,panX:0,panY:0,speed:1,time:0,paused:false});
+let filter=new URLSearchParams(location.search).get('category')||'All';if(!categories.includes(filter))filter='All';let playing=true,globalRate=1,selected=null,review={};
+try{review=JSON.parse(localStorage.getItem('triangle-object-gallery-review-v2')||'{}')||{}}catch(e){}
+function persist(){try{localStorage.setItem('triangle-object-gallery-review-v2',JSON.stringify(review))}catch(e){$('sourceInfo').textContent='Browser storage unavailable; export your review to preserve it.'}}
+const observer=new IntersectionObserver(es=>{for(const e of es){const r=e.target.record;if(e.isIntersecting&&!e.target.hidden)visible.add(r);else{visible.delete(r);NativeTriangleGallery.dispose(r.canvas)}}},{threshold:0});
+const makeButton=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=fn;return b};
+function statusSelect(value,fn){const el=document.createElement('select');for(const [v,name] of statusOptions){const option=document.createElement('option');option.value=v;option.textContent=name;el.append(option)}el.value=value;el.setAttribute('aria-label','Object review status');el.onchange=()=>fn(el.value);return el}
+function reviewStatus(r,value){r.status=value;review[r.id]={status:value,notes:r.notes};r.card.dataset.status=value;r.statusSelect.value=value;if(selected===r)$('inspectStatus').value=value;persist();update()}
+function syncCard(r){r.pauseButton.textContent=r.paused?'Play':'Pause';r.pauseButton.setAttribute('aria-pressed',String(!r.paused));r.statusSelect.value=r.status;r.card.dataset.status=r.status;r.noteLine.textContent=r.notes?'Review note saved':''}
+// === Card Creation ===
+for(const r of recs){
+ Object.assign(r,defaults());
+ r.id=r.kind+':'+(r.edge?r.space+':'+r.edge.a+':'+r.edge.b:r.key||r.name);
+ r.status=review[r.id]?.status||'none';r.notes=review[r.id]?.notes||'';
+ const card=document.createElement('article');card.className='card';card.record=r;r.card=card;
+ const heading=document.createElement('h2');heading.textContent=r.name;
+ const caption=document.createElement('p');caption.textContent=kindNames[r.kind];
+ const canvas=document.createElement('div');canvas.className='viewport';canvas.tabIndex=0;canvas.setAttribute('aria-label',r.name+' animated preview. Drag or use arrow keys to rotate; Enter to inspect.');r.canvas=canvas;r.ctx=null;
+ let cardDrag=null,dragged=false;
+ canvas.addEventListener('pointerdown',e=>{dragged=false;if(e.button!==0)return;cardDrag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(!cardDrag)return;const dx=e.clientX-cardDrag.x,dy=e.clientY-cardDrag.y;if(!dragged&&Math.hypot(dx,dy)<3)return;dragged=true;orbit(r,dx*.012,dy*.008);cardDrag={x:e.clientX,y:e.clientY};drawCard(r)});
+ canvas.addEventListener('pointerup',()=>cardDrag=null);canvas.addEventListener('pointercancel',()=>{cardDrag=null;dragged=false});
+ canvas.onclick=()=>{if(!dragged)openInspector(r);dragged=false};
+ canvas.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openInspector(r);return}if(e.key===' '){e.preventDefault();r.paused=!r.paused;syncCard(r);return}if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();drawCard(r)});
+ const row=document.createElement('div');row.className='card-controls';
+ r.pauseButton=makeButton('Pause',()=>{r.paused=!r.paused;syncCard(r);if(selected===r)syncInspector()});
+ r.statusSelect=statusSelect(r.status,v=>reviewStatus(r,v));r.noteLine=document.createElement('div');r.noteLine.className='reviewline';
+ row.append(makeButton('Inspect',()=>openInspector(r)),r.pauseButton,makeButton('−',()=>{r.zoom=clamp(r.zoom-.15,.5,2.5);drawCard(r)}),makeButton('+',()=>{r.zoom=clamp(r.zoom+.15,.5,2.5);drawCard(r)}),r.statusSelect);
+ card.append(heading,caption,canvas,row,r.noteLine);grid.append(card);cards.push(r);observer.observe(card);syncCard(r);
+}
+for(const cat of categories){const b=makeButton(cat,()=>{filter=cat;update()});nav.append(b)}
+function update(){
+ let n=0;const q=query.value.trim().toLowerCase(),st=$('statusFilter').value;
+ for(const r of cards){const show=(filter==='All'||r.cats.includes(filter))&&(r.name+' '+r.id).toLowerCase().includes(q)&&(!st?r.status!=='hide':r.status===st);r.card.hidden=!show;if(!show){visible.delete(r);NativeTriangleGallery.dispose(r.canvas);}if(show)n++}
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
+ $('count').textContent=n?n+' objects · '+(playing?'continuous motion':'motion paused'):filter==='Transitions'?'Native transition playback is not yet available.':'No matching objects.';
+}
+// === Event Handling & Controls ===
+query.addEventListener('input',update);$('statusFilter').onchange=update;
+$('motionToggle').onclick=()=>{playing=!playing;$('motionToggle').textContent=playing?'Pause all':'Play all';$('motionToggle').setAttribute('aria-pressed',String(playing));update()};
+$('globalSpeed').onchange=()=>globalRate=Number($('globalSpeed').value);
+$('exportReview').onclick=()=>{const payload={version:2,records:cards.filter(r=>r.status!=='none'||r.notes).map(r=>({id:r.id,name:r.name,status:r.status,notes:r.notes,source:sourceName(r)}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='triangle-object-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+query.value=new URLSearchParams(location.search).get('q')||'';
+window.gallerySetFilter=(category,search,status)=>{if(categories.includes(category))filter=category;query.value=search||'';$('statusFilter').value=({ok:'good',del:'hide',fix:'fix',none:'none'})[status]||'';update()};update();
+const dialog=$('inspector'),inspectCanvas=$('inspectCanvas'),inspectCtx=null;
+// === Inspector Logic ===
+function syncInspector(){
+ if(!selected)return;const r=selected;
+ $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
+ $('inspectPause').textContent=r.paused?'Play':'Pause';
+ for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).value=String(r[k]);
+ $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
+ $('sourceInfo').textContent='Source: ICC-System / Projects/Study Guide/Resources/triangle/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
+ refreshTime();
+}
+function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
+function openInspector(r){selected=r;syncInspector();if(!dialog.open)dialog.showModal();drawInspector();inspectCanvas.focus()}
+$('closeInspector').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{NativeTriangleGallery.dispose(inspectCanvas);selected=null});
+function stepObject(direction){const list=cards.filter(r=>!r.card.hidden);if(!list.length)return;let i=list.indexOf(selected);if(i<0)i=0;openInspector(list[(i+direction+list.length)%list.length])}
+$('prevObject').onclick=()=>stepObject(-1);$('nextObject').onclick=()=>stepObject(1);
+function pauseSelected(){if(!selected)return;selected.paused=!selected.paused;syncCard(selected);syncInspector()}
+$('inspectPause').onclick=pauseSelected;
+$('restartObject').onclick=()=>{if(selected){selected.time=0;refreshTime();drawInspector();drawCard(selected)}};
+function stepFrame(n){if(!selected)return;selected.paused=true;selected.time=Math.max(0,selected.time+n/30);syncCard(selected);syncInspector();drawInspector();drawCard(selected)}
+$('framePrev').onclick=()=>stepFrame(-1);$('frameNext').onclick=()=>stepFrame(1);
+$('resetView').onclick=()=>{if(!selected)return;for(const k of ['yaw','pitch','roll','zoom','panX','panY'])selected[k]=defaults()[k];syncInspector();drawInspector();drawCard(selected)};
+$('fullScreen').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.()}else if(inspectCanvas.requestFullscreen){inspectCanvas.requestFullscreen().catch(()=>{})}};
+for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).oninput=()=>{if(selected){selected[k]=Number($(id).value);drawInspector();drawCard(selected)}};
+$('timeControl').oninput=()=>{if(selected){selected.time=Number($('timeControl').value);selected.paused=true;syncCard(selected);$('inspectPause').textContent='Play';refreshTime();drawInspector();drawCard(selected)}};
+$('inspectStatus').onchange=()=>{if(selected)reviewStatus(selected,$('inspectStatus').value)};
+$('inspectNotes').oninput=()=>{if(!selected)return;selected.notes=$('inspectNotes').value;review[selected.id]={status:selected.status,notes:selected.notes};syncCard(selected);persist()};
+let drag=null;
+inspectCanvas.addEventListener('pointerdown',e=>{if(!selected)return;drag={x:e.clientX,y:e.clientY,pan:e.shiftKey};inspectCanvas.setPointerCapture(e.pointerId)});
+inspectCanvas.addEventListener('pointermove',e=>{if(!drag||!selected)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){selected.panX=clamp(selected.panX+dx*.6,-90,90);selected.panY=clamp(selected.panY+dy*.6,-65,65)}else{orbit(selected,dx*.012,dy*.008)}drag.x=e.clientX;drag.y=e.clientY;syncInspector();drawInspector()});
+inspectCanvas.addEventListener('pointerup',()=>drag=null);inspectCanvas.addEventListener('pointercancel',()=>drag=null);
+inspectCanvas.addEventListener('wheel',e=>{if(!selected)return;e.preventDefault();selected.zoom=clamp(selected.zoom*Math.exp(-e.deltaY*.001),.5,2.5);syncInspector();drawInspector()},{passive:false});
+inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selected;if(e.key===' '){pauseSelected()}else if(e.key==='+'||e.key==='='){r.zoom=clamp(r.zoom+.1,.5,2.5)}else if(e.key==='-'){r.zoom=clamp(r.zoom-.1,.5,2.5)}else if(!rotateKey(r,e.key))return;e.preventDefault();syncInspector();drawInspector()});
+// === Renderer navigation map ===
+// draw(r, t): shared canvas entry point for gallery cards and inspector.
+// drawCard(r): renders an individual gallery preview.
+// drawInspector(): renders the selected object in the enlarged inspector.
+// tick(now): advances animation and refreshes visible previews.
+// Camera orientation is assembled in draw(); planar artwork orientation is
+// prepared by orientArtwork(). Source geometry comes from the injected
+// PUBLIC_TRIANGLE_RENDERER block above.
+// The gallery previews are independent canvases, not the Study Guide stage.
+// === Rendering ===
+function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}
+
+function drawCard(r){draw(r,r.time)}
+function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas,ctx:inspectCtx},selected.time)}
+let last=0,previous=null;window.galleryStats={frames:0,errors:[]};
+function tick(now){
+ if(now-last>=32){
+  const dt=previous===null?0:Math.min(.1,(now-previous)/1000);last=now;previous=now;
+  for(const r of cards)if(playing&&!r.paused)r.time+=dt*globalRate*r.speed;
+  for(const r of visible){if(r.card.hidden)continue;try{drawCard(r)}catch(e){if(!r.failed){r.failed=true;window.galleryStats.errors.push(r.name+': '+e.message);console.error(r.name,e)}}}
+  if(selected&&dialog.open){try{drawInspector();refreshTime()}catch(e){if(!selected.inspectFailed){selected.inspectFailed=true;window.galleryStats.errors.push('Inspector '+selected.name+': '+e.message)}}}
+  window.galleryStats.frames++;
+ }
+ requestAnimationFrame(tick);
+}
+// === Initialisation ===
+requestAnimationFrame(tick);
+</script></html>

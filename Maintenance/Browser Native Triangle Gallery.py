@@ -1,0 +1,40 @@
+"""Verify the deployed Gallery uses the live, revision-pinned native Canvas."""
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from playwright.sync_api import sync_playwright
+
+BASE = "https://thytabakman-jpg.github.io/Personal-Tools/"
+REVISION = json.loads(Path("docs/Triangles/release.json").read_text())["source_revision"]
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"), headless=True)
+    page = browser.new_page(viewport={"width":1440,"height":1000})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(BASE + "Triangle%20Gallery.html", wait_until="domcontentloaded")
+    page.wait_for_function("typeof window.gallerySetFilter === 'function' && document.querySelectorAll('.card').length === 71")
+    page.wait_for_function("document.querySelectorAll('.card iframe').length >= 3")
+    def painted(frame):
+        assert urlsplit(frame.url).path == "/Personal-Tools/Triangles/component.html"
+        assert parse_qs(urlsplit(frame.url).query)["revision"] == [REVISION]
+        assert frame.locator('meta[name="triangle-component-source"]').get_attribute("content") == REVISION
+        frame.wait_for_function("""() => {const c=document.querySelector('#space'); if(!c||!c.width||!c.height)return false;
+         const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+         let count=0; for(let i=3;i<d.length;i+=4)if(d[i]&&++count>100)return true; return false;}""")
+    frames = page.locator(".card iframe")
+    for i in range(3):
+        frame = frames.nth(i).element_handle().content_frame()
+        painted(frame)
+    page.evaluate("window.gallerySetFilter('Terminal Objects','Necessity','')")
+    card = page.locator(".card:not([hidden])").filter(has_text="Necessity").first
+    card.get_by_role("button",name="Inspect").click()
+    inspector = page.locator("#inspectCanvas iframe")
+    inspector.wait_for()
+    painted(inspector.element_handle().content_frame())
+    page.locator("#closeInspector").click()
+    assert page.locator("#inspectCanvas iframe").count() == 0
+    assert not errors, errors
+    assert not page.evaluate("window.galleryStats.errors"), page.evaluate("window.galleryStats.errors")
+    print("LIVE NATIVE GALLERY VERIFIED: 71-card catalogue, simultaneous native canvases, revision-pinned inspector, and disposal")
+    browser.close()

@@ -36,6 +36,10 @@ jobs:
               'App/Library App v1.js',
               'Artwork/Etymology/assertiveness-etymology.svg',
               'Triangles/index.html',
+              'Triangles/component.html',
+              'Triangles/gallery.html',
+              'Triangles/release.json',
+              'Triangle Gallery.html',
           ]
           for category in ('Feedback','Other'):
               matches=sorted((root/'Artwork'/category).glob('*.svg'))
@@ -63,7 +67,7 @@ jobs:
                   except Exception as e:
                       errors.append(f'{path}: {e}')
               if not errors:
-                  print('LIVE VERIFIED: index, representative artwork, Q2 front runner, runtime catalogue/app, and standalone Triangles')
+                  print('LIVE VERIFIED: index, representative artwork, Q2 front runner, runtime catalogue/app, and native Triangles/gallery release')
                   break
               print(f'Attempt {attempt+1}:',errors[:6])
               if attempt==29:

@@ -1,0 +1,47 @@
+{
+  "schema": "triangle-native-library-release-v1",
+  "source_revision": "822da850147e8088f0c18e3e0172006d7b76efed",
+  "template_git_blob": "2667b1eb0abbd786eac365e217dc5805a9037139",
+  "public_data_gate": "passed",
+  "files": {
+    "index.html": {
+      "sha256": "2b4e60b40191f30f7867a533420699cb8cff01f708fec1513ccfc320fffb2676",
+      "bytes": 1131117,
+      "url_hosts": [
+        "cancercontrol.cancer.gov",
+        "dictionary.apa.org",
+        "doi.org",
+        "plato.stanford.edu",
+        "pmc.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "scholars.duke.edu",
+        "thytabakman-jpg.github.io",
+        "www.nature.com",
+        "www.sciencedirect.com",
+        "www.w3.org"
+      ]
+    },
+    "component.html": {
+      "sha256": "dcca05847d4691a50c06d0b1c9cdead22baa6dbd5dadaba37ad6049be9c15398",
+      "bytes": 1141774,
+      "url_hosts": [
+        "cancercontrol.cancer.gov",
+        "dictionary.apa.org",
+        "doi.org",
+        "plato.stanford.edu",
+        "pmc.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "scholars.duke.edu",
+        "thytabakman-jpg.github.io",
+        "www.nature.com",
+        "www.sciencedirect.com",
+        "www.w3.org"
+      ]
+    },
+    "gallery.html": {
+      "sha256": "1c11c2087f1e282162c6e1401339664358520186355b875093b2ffd0b25504ea",
+      "bytes": 34751,
+      "url_hosts": []
+    }
+  }
+}
