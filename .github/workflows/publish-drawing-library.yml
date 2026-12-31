@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'Applications/Triangle Gallery/**'
+      - 'Applications/Exposure Therapy Workshop/**'
       - '.github/workflows/publish-drawing-library.yml'
   workflow_dispatch:
     inputs:
