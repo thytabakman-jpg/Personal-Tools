@@ -66,6 +66,18 @@ jobs:
           copies = [p for p in paths if (p.startswith('docs/Artwork/') and p.endswith('.svg')) or p.removeprefix('docs/') in support]
           assert not copies, f'Generated files tracked in source: {copies[:10]}'
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import ast
+          app = Path('Applications/Drawing Library/Build Library Site.py')
+          wrapper = Path('docs/Build Library Site.py')
+          assert app.is_file() and wrapper.is_file(), 'Missing canonical builder or compatibility wrapper'
+          ast.parse(app.read_text(encoding='utf-8'))
+          ast.parse(wrapper.read_text(encoding='utf-8'))
+          assert 'Applications' in wrapper.read_text(encoding='utf-8') and 'Drawing Library' in wrapper.read_text(encoding='utf-8')
+          assert 'DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"' in app.read_text(encoding='utf-8')
+          print('PASS: canonical Library builder and stable wrapper are structurally consistent')
+          PY
           python3 "docs/Build Library Site.py" --output _library-stage
       - name: Prove stale compatibility copies are rejected
         run: |
