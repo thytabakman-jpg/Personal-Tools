@@ -1,12 +1,26 @@
 """Verify the deployed Gallery uses the live, revision-pinned native Canvas."""
 import json
 import shutil
+import time
+import urllib.request
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE = "https://thytabakman-jpg.github.io/Personal-Tools/"
 REVISION = json.loads(Path("docs/Triangles/release.json").read_text())["source_revision"]
+# A source-push check may start just before the Pages deployment. Never test stale renderer bytes.
+for attempt in range(40):
+    try:
+        with urllib.request.urlopen(BASE + "Triangles/release.json", timeout=12) as response:
+            if json.load(response)["source_revision"] == REVISION:
+                break
+    except Exception:
+        pass
+    if attempt == 39:
+        raise RuntimeError("Qualified native Triangle release not live")
+    time.sleep(5)
+
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"), headless=True)
     page = browser.new_page(viewport={"width":1440,"height":1000})
@@ -34,6 +48,7 @@ with sync_playwright() as p:
     inspector.wait_for()
     painted(inspector.element_handle().content_frame())
     page.locator("#closeInspector").click()
+    page.locator("#inspectCanvas iframe").wait_for(state="detached")
     assert page.locator("#inspectCanvas iframe").count() == 0
     assert not errors, errors
     assert not page.evaluate("window.galleryStats.errors"), page.evaluate("window.galleryStats.errors")

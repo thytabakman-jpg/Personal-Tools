@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/validation-requests/browser-library.json'
       - 'Maintenance/Browser Library v1.py'
+      - 'Maintenance/Browser Native Triangle Gallery.py'
       - 'Maintenance/Study Guide Library Link v1.py'
       - '.github/workflows/browser-library.yml'
       - 'docs/Drawings/**'
@@ -59,5 +60,5 @@ jobs:
       - name: Verify Study Guide origin can fetch canonical Drawing Library artwork
         run: python3 "Maintenance/Study Guide Library Link v1.py"
       - name: Verify live native Triangle gallery component endpoints
-        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         run: python3 "Maintenance/Browser Native Triangle Gallery.py"
