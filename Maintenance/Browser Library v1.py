@@ -7,6 +7,7 @@ Requires pip install playwright and a local Chromium/Chrome executable.
 import os
 import shutil
 import sys
+from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
 URL = os.environ.get("LIBRARY_URL", "https://thytabakman-jpg.github.io/Personal-Tools/")
@@ -117,22 +118,20 @@ with sync_playwright() as playwright:
         "(el) => getComputedStyle(el).position") == "static",
         "Mobile Library header scrolls with page")
     page.locator("#object3dFilters").evaluate("(el) => { el.closest('details').open = true; }")
-    terminal = page.locator("#object3dFilters button[data-tab='3d-terminal']")
-    check(terminal.count() == 1, "Mobile Terminal Objects category exists")
+    # The six 3D categories are direct links to the existing native Gallery.
+    categories = ("Terminal Objects", "Lines & Artwork", "Ends",
+                  "Transitions", "Shapes & Layers", "Labels & Colours")
+    for category in categories:
+        link = page.locator("#object3dFilters a.filter-btn", has_text=category)
+        check(link.count() == 1, f"Mobile {category} Gallery link exists")
+        check(link.get_attribute("href") ==
+              "Triangle%20Gallery.html?category=" + quote(category),
+              f"{category} links to the correct Gallery category")
+    terminal = page.locator("#object3dFilters a.filter-btn", has_text="Terminal Objects")
     terminal.click()
-    frame = page.locator("iframe[title='Interactive Triangle object gallery']")
-    frame.wait_for(timeout=60000)
-    page.wait_for_function("""() => {
-      const f=document.querySelector('iframe[title="Interactive Triangle object gallery"]');
-      return f && f.contentDocument?.documentElement.classList.contains('embedded-gallery');
-    }""", timeout=60000)
-    check(frame.evaluate("""f => getComputedStyle(
-        f.contentDocument.querySelector('header')).display === 'none'"""),
-        "Embedded mobile Gallery hides duplicate navigation")
-    check(frame.evaluate("""f => {
-        const d=f.contentDocument;
-        return d.querySelector('link[href="Triangle%20Gallery%20Presentation.css"]') !== null;
-    }"""), "Gallery presentation CSS loads independently of renderer")
+    page.wait_for_url("**/Triangle%20Gallery.html?category=Terminal%20Objects", timeout=60000)
+    check(page.locator("body").count() == 1,
+          "Mobile Terminal Objects opens the standalone Gallery without an embedded iframe")
     mobile.close()
     browser.close()
 print("BROWSER REGRESSION PASSED", flush=True)
