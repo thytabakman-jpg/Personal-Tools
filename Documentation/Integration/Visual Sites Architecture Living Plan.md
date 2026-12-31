@@ -1,6 +1,6 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Gallery source grouping completed, published and user smoke-tested; the next active phase is Drawing Library source grouping. The user's Gallery check was positive but qualified ('relatively well'), not an exhaustive browser regression.  
+**Status:** Gallery migration completed and published. Stage 1 remains active: Drawing Library builder grouping is implemented; further Library ownership and release isolation, followed by tool/infrastructure audit, remain open. The user's Gallery check was positive but qualified ('relatively well'), not an exhaustive browser regression.  
 **Last updated:** 2026-12-31.  
 **Next action:** [Phase 1: Drawing Library source grouping](#phase-1-personal-tools-internal-drawing-library-source-grouping-and-publication-isolation).  
 **Rule:** This document describes **what exists now, the intended end state, and only unfinished work**. After a phase completes, update the current hierarchy and ownership links, remove its active-phase instructions, renumber the remaining phases from 1, and revise the next action. Git commits and workflow logs hold historical detail; this document is not a migration diary.
@@ -28,6 +28,9 @@ These are **selected, actual tracked-source paths on main**, not an exhaustive l
 Personal-Tools/
 ├── README.md; CLAUDE.md
 ├── Applications/
+│   ├── Drawing Library/
+│   │   ├── Build Library Site.py            [CANONICAL ISOLATED SITE BUILDER]
+│   │   └── README.md                        [APP OWNER / MIGRATION BOUNDARY]
 │   ├── Exposure Therapy Workshop/
 │   │   └── Exposure Therapy Workshop v1.2.html [CANONICAL EDITABLE SOURCE]
 │   └── Triangle Gallery/
@@ -51,7 +54,8 @@ Personal-Tools/
     │                                      [PUBLISHED COMPATIBILITY NAMESPACES]
     ├── Library App v1.js; Library Styles v1.css; *Catalogue v1.js
     ├── Triangle Gallery Presentation.css  [GENERATED PUBLIC OUTPUT; NOT TRACKED]
-    ├── Build Library Site.py; Sync Library v1.py
+    ├── Build Library Site.py              [COMPATIBILITY COMMAND WRAPPER]
+    ├── Sync Library v1.py
     ├── Exposure Therapy Workshop v1.2.html [GENERATED IN SITE STAGING; NOT TRACKED]
     └── Triangles/                         [PUBLISHED OUTPUT, NOT CANONICAL SOURCE]
         ├── index.html; gallery.html; component.html; release.json
@@ -146,15 +150,15 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 ### Phase 1: Personal-Tools internal Drawing Library source grouping and publication isolation
 
-**Movement:** Group the **editable Library application, catalogue, build and validation sources** under `Applications/Drawing Library/` where consumer tracing supports it. Retain canonical educational SVGs at [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/), and keep existing `docs/` compatibility URLs. Update [Build Library Site.py](../../docs/Build%20Library%20Site.py) and [Pages workflow](../../.github/workflows/publish-drawing-library.yml) to build from the new local source layout and to preserve the last qualified Gallery when publishing a Library-only change. Avoid duplicating editable sources.
+**Movement:** Continue grouping **editable Library application, catalogue, build and validation sources** under `Applications/Drawing Library/` only where consumer tracing supports it. The canonical site builder now lives there, with the original `docs/Build Library Site.py` preserved as a stable compatibility command wrapper. Retain canonical educational SVGs at [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/), and keep existing `docs/` compatibility URLs. Update [Build Library Site.py](../../docs/Build%20Library%20Site.py) and [Pages workflow](../../.github/workflows/publish-drawing-library.yml) to build from the new local source layout and to preserve the last qualified Gallery when publishing a Library-only change. Avoid duplicating editable sources.
 
-**Independent benefit:** A clear Library source/output boundary plus artwork releases no longer blocked by unrelated unqualified Gallery candidates.
+**Independent benefit:** A clear Library source/output boundary plus artwork releases no longer blocked by unrelated unqualified Gallery candidates. **Do not weaken the Gallery receipt/hash gate to achieve this**: preserve the last qualified Gallery via a verifiable, immutable release artifact or explicitly keep publication blocked until such a mechanism is proven.
 
 **Confirmation:** [source verification](../../.github/workflows/verify-library-sources.yml), [layout](../../.github/workflows/verify-library-layout.yml), [artwork mirror](../../.github/workflows/verify-artwork-mirror.yml), [live readback](../../.github/workflows/verify-library-live.yml), positive Library-only publication, deliberate invalid Gallery rejection, and unchanged live Gallery/Triangles.
 
 ### Phase 2: Personal-Tools internal tool and infrastructure source cleanup
 
-**Movement:** Audit [Core](../../Core/), [Tools](../../Tools/), [ICC](../../ICC/), [Benchmarks](../../Benchmarks/), root batch entrypoints and [execution index](../Execution/README.md). Relocate **only** a verified cohesive tool source group whose consumers can be updated atomically; preserve active root execution paths where documented. If several independent groups exist, split this phase into one finished movement per group.
+**Movement:** Audit [Core](../../Core/), [Tools](../../Tools/), [ICC](../../ICC/), [Benchmarks](../../Benchmarks/), root batch entrypoints and [execution index](../Execution/README.md). Keep distinct, correctly owned existing modules in place; only move a cohesive group when its current location demonstrably impedes ownership or navigation. Relocate **only** a verified cohesive tool source group whose consumers can be updated atomically; preserve active root execution paths where documented. If several independent groups exist, split this phase into one finished movement per group.
 
 **Independent benefit:** Fewer misleading entrypoints without breaking working personal automation or runner routes.
 

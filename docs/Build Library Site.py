@@ -1,75 +1,10 @@
 #!/usr/bin/env python3
-"""Build the complete static Drawing Library in an isolated output directory.
+"""Compatibility entry point; canonical site builder lives in Applications/Drawing Library/.
 
-Original public paths are preserved. Generated artwork and support copies are
-recreated from canonical sources even when a checkout still has tracked mirrors.
-The source checkout is never modified.
+Existing workflows and command examples may continue using this stable path.
 """
-import argparse
-import pathlib
+from pathlib import Path
 import runpy
-import shutil
-import subprocess
-import sys
-
-DOCS = pathlib.Path(__file__).resolve().parent
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True, type=pathlib.Path)
-    args = parser.parse_args()
-    output = args.output.resolve()
-    if output.exists() or output == DOCS or DOCS in output.parents or output in DOCS.parents:
-        parser.error("Output must be a new directory outside the canonical docs tree")
-    support = set(runpy.run_path(str(DOCS / "Sync Library v1.py"))["MIRRORS"].values())
-    skipped = []
-    def ignore(directory, names):
-        relative = pathlib.Path(directory).relative_to(DOCS)
-        omit = []
-        for name in names:
-            path = relative / name
-            if name == "__pycache__" or name.endswith(".pyc"):
-                omit.append(name)
-            elif path.as_posix() in support or (
-                path.parts[0] == "Artwork" and path.suffix.lower() == ".svg"
-            ):
-                omit.append(name)
-                skipped.append(path)
-        return omit
-    shutil.copytree(DOCS, output, ignore=ignore)
-    # Publish the Workshop from its one canonical application source.
-    # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
-    workshop_source = DOCS.parent / "Applications" / "Exposure Therapy Workshop" / "Exposure Therapy Workshop v1.2.html"
-    if not workshop_source.is_file():
-        raise SystemExit(f"Missing canonical Workshop source: {workshop_source}")
-    workshop_public = output / "Exposure Therapy Workshop v1.2.html"
-    shutil.copyfile(workshop_source, workshop_public)
-    if workshop_public.read_bytes() != workshop_source.read_bytes():
-        raise SystemExit("Workshop staged bytes differ from canonical application source")
-    for script in ("Sync Library v1.py", "Sync Artwork v1.py"):
-        for mode in ("--write", "--check"):
-            subprocess.run([sys.executable, str(DOCS / script), mode, "--root", str(output)], check=True)
-    # The staged site is generated output: regenerate its browse index after
-    # adding/removing canonical artwork, then validate the resulting pages.
-    # This never modifies the tracked docs source or the original SVGs.
-    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--write"], check=True)
-    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--check"], check=True)
-    subprocess.run([sys.executable, str(output / "Check Artwork Mirror v1.py")], check=True)
-    # When pre-migration copies are available, prove each generated file is
-    # byte-identical to the existing URL, including every artwork mirror.
-    for path in skipped:
-        if not (output / path).is_file() or (output / path).read_bytes() != (DOCS / path).read_bytes():
-            raise SystemExit(f"Generated URL differs from original tracked copy: {path}")
-    gallery_app = DOCS.parent / "Applications" / "Triangle Gallery"
-    gallery_css = gallery_app / "Triangle Gallery Presentation.css"
-    if not gallery_css.is_file():
-        raise SystemExit(f"Missing canonical Gallery stylesheet: {gallery_css}")
-    shutil.copyfile(gallery_css, output / gallery_css.name)
-    if (output / gallery_css.name).read_bytes() != gallery_css.read_bytes():
-        raise SystemExit("Staged Gallery stylesheet differs from canonical source")
-    subprocess.run([sys.executable, str(gallery_app / "Build Triangle Gallery.py"), "--output", str(output / "Triangle Gallery.html")], check=True)
-    print(f"PASS: staged {len(list(output.rglob('*.svg')))} SVG paths; verified {len(skipped)} previously tracked mirror URLs")
-    return 0
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "Applications" / "Drawing Library" / "Build Library Site.py"), run_name="__main__")
