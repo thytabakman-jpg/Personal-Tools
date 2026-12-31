@@ -54,6 +54,14 @@ def build():
     if gallery.count(marker) != 1:
         raise ValueError("Unexpected native Gallery style boundary")
     gallery = gallery.replace(marker, marker + b'\n<link rel="stylesheet" href="Triangle%20Gallery%20Presentation.css">', 1)
+    # Public navigation only: keep the qualified renderer release bytes unchanged.
+    header = b"<header>"
+    if gallery.count(header) != 1:
+        raise ValueError("Unexpected native Gallery header boundary")
+    links = (b'<div class="gallery-site-links" aria-label="Related sites">'
+             b'<a href="./">My Drawing Library</a>'
+             b'<a href="Triangles/">Interactive Triangles</a></div>')
+    gallery = gallery.replace(header, header + links, 1)
     return gallery, revision
 
 def main():
