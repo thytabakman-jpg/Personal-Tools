@@ -1086,8 +1086,10 @@ for(const item of ITEMS){
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
 for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
 for(const tab of OBJECT3D_TABS){
-  const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;
-  b.onclick=()=>{active=tab.id;render()};document.getElementById('object3dFilters').append(b);
+  // 3D categories belong to the native Triangle Gallery, not the SVG card filters.
+  const link=el('a','filter-btn',tab.label);
+  link.href='Triangle%20Gallery.html?category='+encodeURIComponent(tab.label);
+  document.getElementById('object3dFilters').append(link);
 }
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
