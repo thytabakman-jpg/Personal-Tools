@@ -55,6 +55,7 @@ The folders below are the current top-level layout. This map describes **existin
 | [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
 | [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
 | [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |
+| [`tools/`](tools/) | Repository support tooling. | [`tools/`](tools/) |
 | [`docs/`](docs/) | Published Drawing Library, canonical SVGs, application, catalogues and compatibility mirrors. | [`docs/README.md`](docs/README.md) |
 
 **Root-level file groups:** `README.md` and `CLAUDE.md` are orientation entry points; the four batch files remain executable inputs and entry points. The six job plans, seven technical contexts and two integration contracts now live in their respective Documentation shelves. The colour-system proposal lives in `Documentation/Design Proposals/`.

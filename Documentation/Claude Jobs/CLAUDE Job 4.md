@@ -59,7 +59,7 @@
 
 **Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all five work stages and the release handoff have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
 
-**Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the shared release process owns ChatGPT Sites deployment and live verification. The optional release issue is a handoff artefact, not proof of live publication. No paid or limited Actions allowances without explicit task-specific permission.
+**Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the standalone release procedure owns GitHub Pages deployment and live verification; Study Guide ChatGPT Sites publication is separate. The optional release issue is a handoff artefact, not proof of live publication. No paid or limited Actions allowances without explicit task-specific permission.
 
 ## Execution, documentation and handoff
 
@@ -390,3 +390,7 @@ Any historical wording about publishing, release issues or live acceptance is a 
 ## Drawing Library repository layout and source ownership
 
 Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplies the job instructions and the separate Drawing Library. For artwork dependencies, use [Personal-Tools CLAUDE.md](../../CLAUDE.md) and [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) as current source-of-truth entry points. Canonical artwork is edited under `docs/Drawings/`, `docs/Feedback/` or the original source path identified by those guides. The categorized `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility trees are **generated at site-build time**, not synchronized Git mirrors. Use `docs/Prepare Library v1.py --write` and `--check`; the `Publish Drawing Library` workflow builds isolated site output with `docs/Build Library Site.py`. Do not reintroduce obsolete sync scripts or generated files into source control. Preserve public artwork URLs and IDs. Job 4 task IDs and acceptance criteria are unchanged.
+
+## Library dependency reference
+
+See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](../../docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.

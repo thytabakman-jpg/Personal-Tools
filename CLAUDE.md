@@ -188,3 +188,7 @@ These five decisions govern current assigned work across Jobs 1–6, Drawing Lib
 5. **Compute fallback:** Prefer equivalent permitted local execution or the owner's verified self-hosted runner when the preferred workflow is unavailable or prohibited. Verify triggers and `runs-on` before any operation that may start Actions. **Never use paid computing or consume limited computing allowances without explicit task-specific permission.** If no equivalent permitted route exists, defer only the blocked check, record the limitation and continue independent work; never claim an unrun test passed.
 
 For implementation details, follow [Drawing Library instructions](docs/AGENTS.md), [one-command preparation](docs/Prepare%20Library%20v1.py), [card standards](docs/Card%20Standards%20v1.md) and [release authority](Documentation/Integration/CLAUDE%20Release.md). These decisions do not grant a new website publication approval or override a platform-required approval.
+
+## Library dependency reference
+
+See [dependency audit procedure](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
