@@ -35,6 +35,8 @@
 
 ## 3. Jobs: each leaves a usable improvement
 
+**Scope of the remaining jobs:** Public standalone Triangles and its Gallery already have their own [current source and release authority](../../Applications/Triangles/README.md). The work below tracks the distinct public/private Study Guide source-pin, qualification, publication and migration-administration concerns. Historical run IDs document evidence at their dates, not an instruction to rebuild the public renderer.
+
 Jobs are **ordered by migration dependency**, not by the value of their outcomes. Job 3's workflow simplification can be performed independently of full Job 2 admission. Job 5's administrative cleanup can remove demonstrably obsolete material before publication, but final migration closure waits for Job 4.
 
 ### Job 1. Reconcile public source ownership
