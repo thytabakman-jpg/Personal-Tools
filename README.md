@@ -4,19 +4,26 @@ Historical case studies and superseded policies have been relocated to [archived
 
 
 
-## Reader verification exercise
+## Start here: choose the canonical owner
 
-For a new task, start with [task ownership](#start-here-task-ownership-and-navigation), open the named owner, then verify its actual editable file and one consumer or publication destination. A successful route identifies the current owner, an executable verification step and whether release is separate. If an older receipt conflicts with a current owner, retain it as history rather than treating it as an instruction. For a source move, check both the new canonical path and any generated compatibility mirror before editing.
+Use [task ownership and navigation](#start-here-task-ownership-and-navigation) to identify the source that actually controls the requested change. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
 
-## Document structure and reading order
+| Request | First owner | Verification or release |
+|---|---|---|
+| Educational SVG, Feedback, People or catalogue | [Drawing Library task router](docs/README.md) | [Library release guide](Documentation/Integration/CLAUDE%20Release.md) |
+| Native 3D geometry, motion, OBS or Triangle endpoints | [Standalone Triangles](Applications/Triangles/README.md) | [Triangles release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
+| Gallery interface, rotation or object inspection | [Triangle Gallery](Applications/Triangle%20Gallery/README.md) | [Existing Pages publisher](.github/workflows/publish-drawing-library.yml) |
+| Combined Study Guide and learner-facing deployment | [Private Study Guide authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
+| Public-safe Study Guide modules in this repository | [Reviewed source group](Applications/Study%20Guide/README.md) | Its synthetic fixtures; not a live deployment |
+| Python tools and tool selection | [Tool documentation](Documentation/README.md) | [Specifications](Documentation/Tool%20Specifications/) and [Tests](Tests/) |
+| Portable runtime and ChatGPT Library refresh | [GitHub integration](Documentation/Integration/README%20GitHub%20Integration.md) | Verify current source equivalence and persistent retrieval |
+| Existing root batch commands | [Execution index](Documentation/Execution/README.md) | Check the exact caller and input contract |
 
-**Current instructions live in the task router and the linked subsystem owners.** Later sections retain tool contracts, point-in-time evidence and release history. When two instructions conflict, use the more specific current owner and verify its implementation; do not silently adopt an older numerical policy or release claim.
+**Authority:** Each asset has one editable owner. Generated pages, mirrors, indexes and historical receipts are not alternate sources. Follow the more specific current owner when descriptions differ, and confirm actual code and consumers rather than trusting documentation alone.
 
-This root file is a **task router with historical reference sections**, not a sequential manual. Historical test counts, release receipts and tool inventories are snapshots, not current operational evidence. The [task table](#start-here-task-ownership-and-navigation) is the default entry. The [root directory map](#root-directory-map) is an inventory. [Tool selection](#select-a-tool), [architecture](#architecture-and-operating-principles) and [development](#development-and-use) explain current tool operation. The [portable release synchronization](#portable-release-synchronization) section governs the current distribution procedure, while its receipts preserve historical evidence; verify their status against code and current release evidence. Do not use older tool receipts to override the [current Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) or [Library](docs/README.md) authorities.
+**Execution:** Make a scoped repair, verify the affected behaviour using existing checks, integrate and publish only where the task requires publication. Do not introduce extra gates, workflows or paid compute. Before moving or deleting a file, trace actual imports, references, generated paths and live URLs.
 
-## Reading map
-
-**Fast route:** [Task ownership](#start-here-task-ownership-and-navigation) → canonical source → its tests and release. For a broad inventory use [Root directory map](#root-directory-map); for tool semantics use [Tools documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md); for historical material use the relevant later section only after confirming the current owner. The remainder of this long README contains distinct tool contracts and historical context, not a single sequential onboarding procedure.
+**Other entry points:** [Root directory map](#root-directory-map) for inventory; [Documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation; [archived README evidence](Documentation/History/Readme%20Evidence/README.md) for historical context only.
 
 ## Root file placement and wrong-entry recovery
 
