@@ -4,6 +4,8 @@
 
 This folder owns the reviewed assessment, navigation, competency, learning-state logic and presentation modules and UI assets listed in [owned-source.json](owned-source.json). The files retain their established logical `Deployment/src` or `Resources` relative paths. The inventory defines the exact reviewed source group; it is not an instruction to disclose any other source.
 
+**Task boundary:** For a public-safe module defect, inspect the exact entry in [owned-source.json](owned-source.json), edit only the reviewed source and run the fixtures below. For private questions, learner data, integrated assembly or live deployment, follow the linked ICC-System owner. Passing these fixtures does not authorize or establish a live-site update.
+
 The isolated fixtures exercise these modules with invented shape questions, a fictional case and in-memory state. The integrated fixture runs the real bootstrap/data decoder, repository, original/variation selection, cohort and scoring contracts on 20 invented inputs. From this folder run:
 
 ```
