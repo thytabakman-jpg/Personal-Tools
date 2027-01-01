@@ -4,6 +4,8 @@
 
 # Job 4 extended context: Transition audit
 
+**For agents entering through this document:**
+
 [Job 4](CLAUDE%20Job%204.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
 Read `Owner answers and binding execution direction` in Job 4 first. It overrides this file where they differ. Claude owns complete GitHub implementation, verification, integration and release preparation; GitHub Actions runner minutes are authorized for Job 4. ChatGPT performs only ChatGPT Sites deployment, with no duplicate review or approval gate.
