@@ -13,11 +13,13 @@
 
 ## Starting Point
 
+
 ### Reader acceptance test
 
 For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
 
 ## Ownership and Authority
+
 
 ### Reading order and authority
 
@@ -27,6 +29,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 4. **Diagnose only when necessary:** use [archived incident evidence](../Documentation/History/Readme%20Evidence/docs__README.md) for relevant regressions, never as current publication instructions.
 
 ## Navigation
+
 
 ### Site roles and direct links
 
@@ -65,7 +68,35 @@ The sections below contain task-specific commands and checks. Use the task route
 
 **Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) (also callable through the [legacy command path](Build%20Library%20Site.py)) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
+
+### Folder authority quick map
+
+| Location | Responsibility | Edit authority |
+|---|---|---|
+| `Drawings/`, `Feedback/` | Stable public SVG source paths | Canonical SVGs; edit here |
+| `Artwork/`, `Artwork Index/` | Generated public SVG copies and tracked browse indexes | Generated/navigation output; do not independently edit SVG copies |
+| `Composition Templates/`, `Feedback Templates/` | Original template locations | Canonical template sources |
+| `Templates/Composition/`, `Templates/Feedback/` | Organized template copies | Generated mirrors; do not independently edit |
+| `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/` | Organized runtime and supporting copies | Generated mirrors; Library originals under `docs/`, Workshop source under `Applications/Exposure Therapy Workshop/` |
+
+This is a path-ownership map, not a migration instruction. The two template pairs are intentional canonical-to-mirror relationships, not duplicate authorities. See [Organized Folders](Organized%20Folders%20v1.md) for exact file mappings. Preserve published paths and browser identities.
+
+### Generated runtime and artwork compatibility URLs
+
+**Source synchronization diagnostics:** `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references. The `Card Links v1.py` rename/replace operation invokes source preparation after a successful change; other edit routes use the preparation commands below. Commit canonical sources and refreshed browse indexes, not generated mirrors. Preserve legacy SVG URLs until Study Guide consumers and saved browser edits have been verified.
+
+The application loads `App/` and `Catalogues/` URLs; the full generated site also serves `Artwork/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/`. These are produced by the isolated build, not tracked duplicate files. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` for source preparation. Run `python3 "docs/Build Library Site.py" --output _library-stage` to generate a clean local preview and verify mirror parity. Reinstall the managed Git pre-commit hook using `--install-hook` in existing clones; it stages only canonical browse indexes. No GitHub mirror URLs are used as editing sources.
+
+### Artwork navigation
+
+[Browse the complete SVG index](Artwork%20Index/README.md). The category indexes link directly to canonical paths in `Drawings/` and `Feedback/`; Feedback is divided into numeric ranges of 50 original Purple Book questions. Index counts reflect SVG paths, not finished artwork. The standard `Prepare Library v1.py --write` now refreshes this index before regenerating mirrors, and `--check` rejects stale pages. For a targeted browse-only repair, use `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check` from the repository root. The index generator does not edit artwork, catalogues, IDs or runtime mirrors. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
+
+**Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
+
+This directory contains the live page and the canonical source for the drawing library.
+
 ## Operating Instructions
+
 
 ### Native Gallery presentation and navigation
 
@@ -98,41 +129,6 @@ Use the [task router](#task-router-where-to-go-next) to select the owner, [autho
 
 **Current dependency checks:** Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` from the repository root to generate a fresh candidate-reference inventory for the checked-out revision. This scanner excludes large SVG directories and generated artwork indexes; its matches are not proof of active use, and it cannot identify every external Study Guide or browser-storage consumer. Preserve `docs/Drawings/` and `docs/Feedback/` public URL identities, catalogue `sourceUrl` references, composition `data-source` references, browser saved edits/status and legacy script entrypoints unless a separately verified migration covers every consumer. Use [Organized Folders](Organized%20Folders%20v1.md) for source/mirror ownership and [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for cross-site verification. Historical audit snapshots are evidence, not the current source of truth.
 
-## Verification and Completion
-
-### Repeatable dependency and publication verification
-
-See [Drawing Library publication and verification](Publication%20and%20Verification.md#repeatable-dependency-and-publication-verification).
-
-## Navigation
-
-### Folder authority quick map
-
-| Location | Responsibility | Edit authority |
-|---|---|---|
-| `Drawings/`, `Feedback/` | Stable public SVG source paths | Canonical SVGs; edit here |
-| `Artwork/`, `Artwork Index/` | Generated public SVG copies and tracked browse indexes | Generated/navigation output; do not independently edit SVG copies |
-| `Composition Templates/`, `Feedback Templates/` | Original template locations | Canonical template sources |
-| `Templates/Composition/`, `Templates/Feedback/` | Organized template copies | Generated mirrors; do not independently edit |
-| `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Workshops/` | Organized runtime and supporting copies | Generated mirrors; Library originals under `docs/`, Workshop source under `Applications/Exposure Therapy Workshop/` |
-
-This is a path-ownership map, not a migration instruction. The two template pairs are intentional canonical-to-mirror relationships, not duplicate authorities. See [Organized Folders](Organized%20Folders%20v1.md) for exact file mappings. Preserve published paths and browser identities.
-
-### Generated runtime and artwork compatibility URLs
-
-**Source synchronization diagnostics:** `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references. The `Card Links v1.py` rename/replace operation invokes source preparation after a successful change; other edit routes use the preparation commands below. Commit canonical sources and refreshed browse indexes, not generated mirrors. Preserve legacy SVG URLs until Study Guide consumers and saved browser edits have been verified.
-
-The application loads `App/` and `Catalogues/` URLs; the full generated site also serves `Artwork/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/`. These are produced by the isolated build, not tracked duplicate files. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` for source preparation. Run `python3 "docs/Build Library Site.py" --output _library-stage` to generate a clean local preview and verify mirror parity. Reinstall the managed Git pre-commit hook using `--install-hook` in existing clones; it stages only canonical browse indexes. No GitHub mirror URLs are used as editing sources.
-
-### Artwork navigation
-
-[Browse the complete SVG index](Artwork%20Index/README.md). The category indexes link directly to canonical paths in `Drawings/` and `Feedback/`; Feedback is divided into numeric ranges of 50 original Purple Book questions. Index counts reflect SVG paths, not finished artwork. The standard `Prepare Library v1.py --write` now refreshes this index before regenerating mirrors, and `--check` rejects stale pages. For a targeted browse-only repair, use `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check` from the repository root. The index generator does not edit artwork, catalogues, IDs or runtime mirrors. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
-
-**Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
-
-This directory contains the live page and the canonical source for the drawing library.
-
-## Operating Instructions
 
 ### Reference: detailed edit-to-live workflow (not an additional gate)
 
@@ -162,3 +158,10 @@ The reusable composition design and its implementation status are documented in 
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-one-command-edit-preparation-and-regression-gates).
 
+
+## Verification and Completion
+
+
+### Repeatable dependency and publication verification
+
+See [Drawing Library publication and verification](Publication%20and%20Verification.md#repeatable-dependency-and-publication-verification).
