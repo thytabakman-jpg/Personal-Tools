@@ -2,9 +2,11 @@
 
 This directory owns the **editable public Gallery presentation source**, not the canonical Triangle renderer or educational SVG artwork.
 
-- [Triangle Gallery.template](Triangle%20Gallery.template): qualified Gallery UI template. Its Git blob is checked against the native Triangle release receipt; any template change requires a newly qualified release from ICC-System.
+- [Triangle Gallery.template](Triangle%20Gallery.template): qualified Gallery UI template. Its Git blob is checked against the native Triangle release receipt; any template change requires the current [Triangles release qualification](../Triangles/README.md#start-here-change--live-website), not an assumption that a historical ICC-System publisher remains authoritative.
 - [Triangle Gallery Presentation.css](Triangle%20Gallery%20Presentation.css): Gallery-only presentation CSS, copied unchanged to the existing public root URL by the [site builder](../../docs/Build%20Library%20Site.py).
 - [Build Triangle Gallery.py](Build%20Triangle%20Gallery.py): validates `docs/Triangles/release.json`, the three qualified Triangle artifacts, template hash and component endpoint, then produces the existing `Triangle Gallery.html` public route.
+
+**Navigation for a Gallery glyph defect:** [native glyph dispatch](../Triangles/staged/components/runtime/geometry.js#L364) → [native projection](../Triangles/staged/components/runtime/geometry.js#L56) → [adapter camera forwarding](../Triangles/staged/component-gallery-adapter.js#L18-L37) → [Gallery build](Build%20Triangle%20Gallery.py). Edit the owning source, not the generated Gallery page.
 
 **Canonical public renderer:** [Personal-Tools standalone Triangles](../Triangles/README.md), specifically [native geometry and camera projection](../Triangles/staged/components/runtime/geometry.js) and [shared Gallery transport](../Triangles/staged/component-gallery-adapter.js). [ICC-System Triangle resources](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) remain a separate private Study Guide compatibility and publication concern. Historical ICC release workflows and pinned templates are provenance, not current public renderer ownership.
 
