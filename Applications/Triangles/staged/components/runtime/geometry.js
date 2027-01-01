@@ -1,15 +1,16 @@
 /*
- * geometry.js | Native Canvas geometry and scene renderer
+ * geometry.js | Native Canvas camera, geometry and scene renderer
  *
  * OWNERSHIP
  * - Canonical renderer for standalone Triangles and the shared Gallery.
  * - Concatenated in staged/manifest.json order; relies on state.js, animation.js,
  *   semantic-geometry.js and pad.js runtime bindings. No independent Gallery painter.
+ * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
  * TERMINAL REVIEW CONTRACT
- * - All 27 canonical identities use reviewedTerminalGlyph; terminalGlyph
+ * - All 27 canonical identities use reviewedTerminalGlyph in terminal-objects.js; terminalGlyph
  *   retains only a generic fallback for identities outside that registry.
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
  *   intentional screen-aligned overlays. Shared helpers own faces, paths,
@@ -30,7 +31,7 @@
  *    Projected occupancy and common Canvas drawing primitives.
  * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
  *    Scene shapes, child portals and terminal transitions.
- * 4. TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
+ * 4. In terminal-objects.js: TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
  *    modalAlternativesModel -> necessityContextsModel -> actionRouteModel ->
  *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
  *    reviewedTerminalGlyph -> terminalGlyph
