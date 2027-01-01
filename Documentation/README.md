@@ -14,7 +14,7 @@ This document routes current tool guidance and implementation references. **For 
 | Investigate past work | [Repository Knowledge Web](Knowledge%20Web.md) | Verify against current code and tests before applying historical claims |
 
 
-**Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). All versioned release receipts below are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
+**Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). Versioned release receipts are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
 ## Resource-monitoring and host-execution ownership
 
