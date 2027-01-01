@@ -606,7 +606,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
   const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
-   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:[centre[0]+u,centre[1]+v,centre[2]];});
+   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
+    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
+    [centre[0]+u,centre[1]+v,centre[2]];});
   for(let i=1;i<pts.length;i++)spatialLine(pts[i-1],pts[i],opacity);
  };
  // Shared branch renderer is the executable semantic invariant: Choice and
@@ -701,8 +703,21 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    case 'Reason':{const a=[-.78,-.35],b=[-.78,.35],j=[-.08,0],z=[.76,0],q=cyc(t*.15),weight=.3+.45*f,ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility');
     stroke(a,j,ca,.75,1+weight);stroke(b,j,cb,.75,1.75-weight);bulb(a,.05,ca);bulb(b,.05,cb);ring(j,.12,c,.76);forward(a,j,unit(q/.43),ca);forward(b,j,unit((q-.07)/.43),cb);
     stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
-   case 'Actuality':
-    ring([0,0],.35,c,.36);ring([0,0],.12+.23*f,c,.65*(1-f));dot([0,0],.17,c,.15);bulb([0,0],.095);break;
+   case 'Actuality': {
+    // Actuality is one realised state, not a menu of alternatives.
+    // The enclosing world-space meridians convey a bounded 3D state;
+    // the solid, depth-scaled centre distinguishes it from Possibility.
+    const centre=[0,0,0],radius=.37;
+    spatialLoop(centre,radius,'yz',.40);
+    spatialLoop(centre,radius,'xy',.30);
+    for(const latitude of [-.19,.19]){
+     const section=Math.sqrt(radius*radius-latitude*latitude);
+     spatialLoop([0,latitude,0],section,'xz',.26);
+    }
+    spatialNode(centre,.16,.96);
+    lab([0,.70],'Realised state');
+    break;
+   }
    // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
    // across contexts. The third related concept, Choice, is drawn below in
    // the action-process family: it commits to one of the same alternatives.
