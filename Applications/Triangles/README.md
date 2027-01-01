@@ -14,16 +14,24 @@ A request to fix or improve the **public Triangles website** includes implementa
    ```
 
    This prepares and verifies the release; **it does not publish**. Use a fresh output directory. The preparation script runs the native browser regression suite, public-data audit, release-hash checks and rollback capture.
-3. Publish **only the four qualified generated files** from the candidate into `docs/Triangles/`: `index.html`, `component.html`, `gallery.html`, `release.json`. Preserve their exact bytes and the rollback receipt. Use the existing review/merge path and [Pages workflow](../../.github/workflows/publish-drawing-library.yml); do not hand-edit the generated HTML.
+3. Publish **only the four qualified generated files** from the candidate into `docs/Triangles/`: `index.html`, `component.html`, `gallery.html`, `release.json`. Preserve their exact bytes and the rollback receipt. Use the repository's existing qualified-artifact merge path and [Pages workflow](../../.github/workflows/publish-drawing-library.yml); do not hand-edit the generated HTML.
 4. Confirm the Pages deployment and read back the live [Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/), its release receipt and Gallery route. Verify the intended change plus navigation, animation, reduced motion and OBS query mode. Physical OBS Interact requires the owner's equipment; record it as unverified when unavailable.
 
-**Completion rule:** A source commit, passing unit tests, prepared candidate or queued workflow is **not** a live release. Continue through publication and read-back when the tools permit. If a concrete tool or environment limitation prevents completion, identify the blocker and explicitly report **not published**. Do not invent extra approvals or make subjective artwork grading a universal prerequisite. Preserve privacy, rollback and existing live consumers.
+**Completion rule:** A source commit, passing unit tests, prepared candidate or queued workflow is **not** a live release. Continue through publication and read-back when the tools permit. Before declaring an execution blocker, discover the existing authorised self-hosted workflow, inspect its dispatch mechanism and runner availability, and attempt an available qualified execution route. Never bypass release qualification or substitute unverified generated HTML. If no authorised route is executable, identify the precise blocker and explicitly report **not published**. Do not invent extra approvals or make subjective artwork grading a universal prerequisite. Preserve privacy, rollback and existing live consumers.
 
 For a quick local build only:
 
 ```powershell
 python Applications/Triangles/tools/build.py --verify --output triangle-local-build
 ```
+
+## Execution recovery when a release stalls
+
+1. Inspect the actual repository workflows, runner labels and latest relevant runs rather than assuming an older README describes current automation.
+2. Prefer an existing authorised **self-hosted Windows** build/qualification route; preserve the user's no-paid-hosted-minutes constraint. Check whether the connected GitHub tools can dispatch, monitor, download artifacts and commit qualified outputs. A tool that can edit files but cannot dispatch a workflow is not itself a publishing route.
+3. If the ordinary route is unavailable, investigate another already-authorised route that runs the **same** preparation, native browser tests, public-data audit and exact-byte publication. Do not invent a second release process, bypass qualification, or alter repository protections merely to make progress.
+4. After a qualified build, update exactly the four generated files, confirm the actual Pages deployment and read back live content. Distinguish **source committed**, **release qualified**, **Pages deployed** and **live verified**.
+5. Report **not published** only after concrete available execution paths have been checked. State the exact unavailable capability and next executable action. Do not stop at an optional visual-review or approval gate.
 
 ## Where to edit
 
