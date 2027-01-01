@@ -71,16 +71,16 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 5. Remove obsolete migration administration
 
-**State: Not complete. Scoped cleanup can happen earlier; final closure follows Job 4.**
+**State: Active-navigation cleanup complete for the reviewed source migration; historical records retained in place and explicitly labelled. Final release/rollback reconciliation remains Job 4.**
 
 1. Compare actual owners, pins, deployed release, consumers and navigation before editing instructions.
-2. Remove or archive **verified obsolete** migration-only notes and unused editable copies; retain consumed compatibility routes.
+2. Label historical migration records as historical in place where they contain valuable provenance. Do not relocate files or break inbound links merely to create an archive folder. Retain consumed compatibility routes.
 3. Keep reusable Git migration and file-history techniques in the existing GitHub operations documentation, not duplicated in this plan.
 4. Update local README/AGENTS instructions and this page with exact canonical owners, release identity and rollback.
 
 **Independent value:** Less misleading documentation and fewer competing editing locations.
 
-**Close when:** No known active navigation contradicts verified ownership, and the final release and rollback are documented. Never claim final closure before Job 4.
+**Close when:** No known active navigation contradicts verified ownership, and the final release and rollback are documented. The historical-document classification is complete for the reviewed Study Guide/Triangle records, but final closure awaits Job 4.
 
 ## 4. Technical entry points
 
