@@ -125,7 +125,7 @@ Select by the judgment or result needed, not by a prescribed sequence. A tool ma
 | [Local AI](Tool%20Specifications/Local%20AI%20Specification.md) | Request an attributed proposal or explicit OPEN from an admitted local model. | No model installation, remote fallback, execution authority, independent verification or demonstrated live inference. |
 | [Core](Core.md) | Own admitted common operations and contracts | Not an independent reasoning tool, router or default dependency |
 
-For proposed tool identities and unresolved overlaps, consult the [responsibility map](Knowledge%20Web.md#9-tool-responsibility-map-and-candidate-dispositions). Maintain it using the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh); candidate rows do not change the current tool inventory.
+For proposed tool identities and unresolved overlaps, consult the [source relationship map](Knowledge%20Web.md#5-explicit-local-source-relationships). Maintain it using the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh); source relationships do not change the current tool inventory.
 
 ## Persistent system navigation
 
