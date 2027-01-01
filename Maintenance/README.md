@@ -2,6 +2,8 @@
 
 Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime.
 
+**AI navigation:** [Choose task owner](#choose-the-existing-maintenance-owner) · [Library publishing](#personal-tools-library-release-publishing) · [Persistent execution](#persistent-native-execution) · [YAML inventory](#local-yaml-inventory) · [GitHub maintenance](#github-maintenance) · [Verification](#verification-and-refresh). Select only the relevant existing procedure.
+
 ## Choose the existing maintenance owner
 
 | Task | Existing section |
