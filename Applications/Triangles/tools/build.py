@@ -48,6 +48,8 @@ def build(component=False):
         ('<meta name="website-release-witness" content="study-guide-v1.1-integration-candidate"/>',''),
         ('<meta name="pb-hosted" content="false"/>',''),
         ('<button type="button" id="studyModeSwitch" class="study-mode-switch">Explore Triangles</button>',''),
+        ("<h1 data-triangle-title=\"Tzvi\'s Triangles\">Tzvi\'s Study Guide</h1>","<h1 data-triangle-title=\"Tzvi\'s Triangles\">Tzvi\'s Triangles</h1>"),
+        ('<p data-triangle-subtitle="Explore thoughts, feelings and behaviours">Counselling practice and interactive learning</p>','<p data-triangle-subtitle="Explore thoughts, feelings and behaviours">Explore thoughts, feelings and behaviours</p>'),
         ('<!--SG-OBS-STUDY-START--><!--SG-OBS-STUDY-END-->',''),
     ):
         if shell.count(old)!=1: raise ValueError("Unexpected shell boundary: "+old)
