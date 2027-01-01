@@ -96,7 +96,14 @@ function stageCentreY() {
     const bands = labelBands();
     return (bands.clipTop + bands.clipBottom) / 2;
 }
-function sceneScale(){const b=labelBands(),nominal=W<500?Math.min(W*.275,H*.28):Math.min(W*.34,H*.37);return Math.max(1,Math.min(nominal,(b.clipBottom-b.clipTop)/(2*1.32)));}
+function sceneScale() {
+    const bands = labelBands();
+    const nominal = W < 500
+        ? Math.min(W * .275, H * .28)
+        : Math.min(W * .34, H * .37);
+    const available = (bands.clipBottom - bands.clipTop) / (2 * 1.32);
+    return Math.max(1, Math.min(nominal, available));
+}
 function clipVisualGeometry() {
     const bands = labelBands();
     ctx.beginPath();
@@ -310,7 +317,10 @@ function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null,edge
 // The portal radius is the same one used by node(), not an arbitrary
 // foreground starting size. One camera interpolation serves every graph leaf.
 // Model-space limits scale with the camera, not against it.
-function terminalPortalRadius(p,zoomFactor=p.sceneCamera?.zoom??1){return zoomFactor*Math.max(5,sceneScale()*childSize/100*(p.f||1));}
+function terminalPortalRadius(p, zoomFactor = p.sceneCamera?.zoom ?? 1) {
+    const baseRadius = sceneScale() * childSize / 100 * (p.f || 1);
+    return zoomFactor * Math.max(5, baseRadius);
+}
 function terminalPortal(k,camera){
  if(dimensionalSpaces.has(current())){const lens=affectLensAnchors(current(),origin(camera),camera.zoom).find(q=>q.n===k);if(lens)return {at:lens,r:lens.r};}
  if(current()==='Is'){
@@ -553,6 +563,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   line(aa,bb,c,c,width(w),opacity,paint);
  };
  const spatialNode=(v3,size=.045,opacity=.85)=>{
+  if(opacity<=0)return;
   const q=spatial(v3);paint.save();paint.globalAlpha*=opacity;
   paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*size*q.f),0,2*pi);
   paint.fillStyle=c;paint.fill();paint.restore();
@@ -585,6 +596,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
  };
 
+ // Painter case map (canonical identities; search the exact case label):
+ // Ontology and action: Be, Do, Reason, Desire, Goal, Value.
+ // Modal: Actuality, Possibility, Necessity; Choice reuses the same
+ //   modalAlternativesModel() geometry with a committed route.
+ // Experience: Pleasant, Unpleasant, Neutral, Neural, Bodily, Felt.
+ // Agency and context: Self, Situation, Others, Context.
+ // Action process: Planning, Execution, Repetition, Automaticity.
+ // Reactive: Orienting, Approach, Defence.
+ // Model functions above own semantic structure; helpers above own painting.
  paint.save();
  try{
   switch(k){
@@ -1331,7 +1351,12 @@ function relationPathPoint(d,unit){
  const s=path.segments[Math.min(relationSegmentIndex(path.segments,at),path.segments.length-1)];
  const t=motionUnit((at-s.start)/s.size);return [s.a[0]+(s.b[0]-s.a[0])*t,s.a[1]+(s.b[1]-s.a[1])*t];
 }
-function relationSignalPath(points){return points.map(p=>p.map((q,i)=>(i?'L':'M')+q.map(x=>x.toFixed(4)).join(' ')).join(' ')).join(' ');}
+function relationSignalPath(points) {
+    return points.map(path => path.map((point, index) => {
+        const command = index ? 'L' : 'M';
+        return command + point.map(value => value.toFixed(4)).join(' ');
+    }).join(' ')).join(' ');
+}
 function relationWave(amplitude,crest,gate=null,from=-1,to=1){
  const points=[];for(let n=0;n<=40;n++){
   const x=from+(to-from)*n/40;const envelope=Math.exp(-Math.pow((x-crest)/.27,2));
