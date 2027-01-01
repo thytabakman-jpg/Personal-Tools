@@ -40,12 +40,14 @@
       // per-object playback rate, pause, restart and exact frame stepping.
       if(t!==lastTime){controller.seek(t);lastTime=t;}
     }
-    return {id,controller,render,dispose(){controller.dispose();}};
+    return {id,sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,controller,render,dispose(){controller.dispose();}};
   }
   function render(record,time,options){
     const host=record.canvas,id=nativeId(record);
     let view=views.get(host);
-    if(view&&view.id!==id){view.dispose();view=null;}
+    if(view&&(view.id!==id||view.sourceUrl!==options.sourceUrl||view.sourceRevision!==options.sourceRevision)){
+      view.dispose();views.delete(host);view=null;
+    }
     if(!view){view=mount(host,record,options);views.set(host,view);}
     view.render(record,time);
   }
