@@ -158,5 +158,5 @@ Commit canonical files and refreshed browse indexes only; the workflow generates
 
 ## Reference: one-command edit preparation and regression gates
 
-See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-onecommand-edit-preparation-and-regression-gates).
+See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-one-command-edit-preparation-and-regression-gates).
 
