@@ -604,6 +604,25 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
  const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
+ // Planning and Execution share the exact same authored route and progress
+ // distances. Only its spatial presentation changes; do not fork the model.
+ const actionSpatialRoute=()=>actionRouteModel().points.map(([x,y],index)=>[x,y,[.12,-.20,.22,-.16,.10][index]]);
+ const actionSpatialPoint=(points,distances,u)=>{
+  const segment=Math.max(0,distances.findIndex((d,i)=>i>0&&u<=d)-1);
+  const i=segment>=0?segment:points.length-2;
+  const fraction=unit((u-distances[i])/(distances[i+1]-distances[i]));
+  return points[i].map((value,axis)=>value+(points[i+1][axis]-value)*fraction);
+ };
+ const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
+  for(let i=0;i<points.length-1;i++){
+   const a=points[i],b=points[i+1];
+   if(!dashed){spatialLine(a,b,opacity,1.25);continue;}
+   for(let j=0;j<5;j++){
+    const interpolate=u=>a.map((value,axis)=>value+(b[axis]-value)*u);
+    spatialLine(interpolate(j/5),interpolate((j+.55)/5),opacity);
+   }
+  }
+ };
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
   const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
@@ -681,9 +700,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     agent(a,.12,.12);arrow([-.30,0],b,c,.62);forward([-.30,0],b,v);ring(b,.075,c,.65);
     lab([0,.77],'External affordance');
     break;}
-   case 'Execution':{const {points:pts,distances:dist}=actionRouteModel(),q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
-    poly(pts,c,.40);for(let i=0;i<pts.length-1;i++){const part=unit((u-dist[i])/(dist[i+1]-dist[i]));if(part>0)stroke(pts[i],mix(pts[i],pts[i+1],part),c,.90*fade,1.9);}
-    pts.forEach((p,i)=>{ring(p,.069,c,.56);if(u+1e-9>=dist[i])dot(p,.049,c,fade);});trace(pts,u,c,fade*gate(u));lab([0,.65],'Action in progress');
+   case 'Execution':{
+    const {distances:dist}=actionRouteModel(),points=actionSpatialRoute();
+    const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
+    actionSpatialRoutePaint(points,.28);
+    // Completed sections form a continuous 3D trail, unlike Planning's
+    // uncommitted dashes. Progress uses the same model arc-length fractions.
+    for(let i=0;i<points.length-1;i++){
+     const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
+     if(part>0)spatialLine(points[i],points[i].map((value,axis)=>value+(points[i+1][axis]-value)*part),.93*fade,2);
+    }
+    spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
+    spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
+    lab([0,.65],'Action in progress');
     break;}
    case 'Context': {
     poly([[-.77, -.50], [.77, -.50], [.77, .50], [-.77, .50]], c, .53, 1, true);
@@ -867,20 +896,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;
    }
    case 'Planning': {
-     const {points}=actionRouteModel();
-     const phase = cyc(t * .15), progress = unit(phase / .82);
-     for (let i = 0; i < points.length - 1; i++) {
-       for (let j = 0; j < 5; j++) {
-         stroke(mix(points[i], points[i + 1], j / 5),
-                mix(points[i], points[i + 1], (j + .55) / 5), c, .65);
-       }
-     }
-     points.forEach((point, index) => {
-       ring(point, .077, c, .77);
-       lab([point[0], point[1] + .19], String(index + 1));
-     });
-     trace(points, progress, c, gate(phase));
-     lab([0, .65], 'Anticipated steps');
+     const {distances}=actionRouteModel(),points=actionSpatialRoute();
+     const phase=cyc(t*.15),progress=unit(phase/.82);
+     // Dashed 3D segments indicate an anticipated route, not completed action.
+     actionSpatialRoutePaint(points,.68,true);
+     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
+     const cursor=actionSpatialPoint(points,distances,progress);
+     spatialNode(cursor,.052,.82*gate(phase));
+     lab([0,.65],'Anticipated steps');
      break;
    }
    case 'Repetition':{
