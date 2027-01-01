@@ -22,6 +22,8 @@ The existing [private Study Guide project](https://github.com/thytabakman-jpg/IC
 
 The [standalone Triangles source](../Triangles/README.md) and Drawing Library artwork remain their own canonical owners. The remaining application source groupings are subject to a separate disclosure and dependency review under the living plan.
 
-## Reviewed source and private admission
+## Ownership and Authority
+
+### Reviewed source and private admission
 
 The authoritative current file inventory is [`owned-source.json`](owned-source.json), with admission recorded in [`modules.json`](modules.json) and remaining staging in [`staged-source.json`](staged-source.json). Check these manifests and the [private ICC-System source pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json) for exact file counts, hashes and admitted revision; do not rely on a historical count or qualification run in this README. The private build retains learner data, integrated assembly and live publication authority in ICC-System. Synthetic fixture success is not evidence of a live deployment; use the [private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) to reconcile a separately authorised release.
