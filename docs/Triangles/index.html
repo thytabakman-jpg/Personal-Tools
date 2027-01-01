@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="48f8e1e47b8b62e114b4831dbe75f16b3cee3712"/>
+<meta name="triangle-standalone-source" content="6a3fb678bfdd8379a21fb4d574fa3327398ec53f"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -6282,9 +6282,25 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
  // A stable value provides an orientation in a field of possible directions.
  case 'Value':{
-  const o=[0,0,0],tip=[.49,-.45,.35];shell(o,.60,.24);
-  for(const q of [[.52,.32,-.31],[-.51,-.19,.28],[-.25,.50,-.36]])arrow(o,q,.23,.8);
-  arrow(o,tip,.96,2.1);spatialNode(o,.14);lab([0,.79],'Guiding direction');break;}
+  // Value is a stable internal compass, not a goal or an attractive target.
+  // The fixed reference axis remains visible as three different choices
+  // rotate around it. Only the aligned choice receives a clear emphasis.
+  const o=[0,0,0],north=[0,.60,.16],south=[0,-.46,-.12];
+  const options=[[-.54,-.16,-.28],[.55,-.16,.27],[0,.51,.35]];
+  const phase=reduced?.65:cyc(t*.12),chosen=phase<.33?0:phase<.66?1:2;
+  spatialLoop(o,.45,'xz',.28);
+  spatialLine(south,north,.84,1.65);
+  spatialNode(north,.10,.93);spatialNode(o,.10,.88);
+  for(let i=0;i<options.length;i++){
+   const q=options[i],active=i===chosen;
+   spatialLine(o,q,active?.73:.24,active?1.7:1);
+   spatialNode(q,active?.105:.055,active?.92:.43);
+   if(active)seek([o,q],reduced?1:unit((phase-i/3)*3),c,.075);
+  }
+  // A compass needle points to the same reference regardless of the
+  // selected action. It is not an arrow toward any of the choices.
+  arrow([0,-.12,0],north,.95,2.0);
+  lab([0,.79],'Stable principle · changing choices');break;}
  // Bodily activation propagates through spatial physiological channels.
  case 'Bodily':{
   const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
@@ -6309,15 +6325,24 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   lab([0,.78],'Sensation becomes felt');break;}
  case 'Self':{
   const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
-  shell(o,.69,.24);agent(o,.21);
-  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],reduced?1:cyc(v+i*.23),c,.06);});
-  lab([0,.82],'Self-directed responses');break;}
+  // A stable agent evaluates several possible directions; the self is
+  // the common origin, not an anonymous sphere of outgoing arrows.
+  agent(o,.24);spatialLoop(o,.39,'xz',.40);
+  spatialFarToNear(ends,p=>p).forEach((q,i)=>{
+   spatialLine(o,q,.22,1);spatialNode(q,.065,.44);
+   if(i===2){arrow(o,q,.92,1.8);seek([o,q],reduced?1:cyc(v),c,.075);}
+  });
+  lab([0,.82],'One agent · many responses');break;}
  case 'Situation':{
-  const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
-  box([0,0,0],[1.54,.95,1.02],.12,c,true);
-  for(const z of [-.39,.39])box([wall[0],wall[1],z],[.15,.82,.32],.40);
-  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],reduced?1:v);
-  lab([0,.83],'External affordance');break;}
+  const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
+  // A situation is a particular obstacle and available route, unlike
+  // Context's distributed background conditions.
+  agent(a,.17);spatialNode(b,.13,.88);
+  box(barrier,[.12,.53,.37],.45);
+  const detour=[a,[-.28,-.38,-.20],[.25,-.38,.10],b];
+  beamPath(detour,.62,1.5);seek(detour,reduced?1:v,c,.08);
+  arrow(detour[2],b,.80,1.5);
+  lab([0,.83],'Obstacle · available path');break;}
  case 'Context':{
   const cue=[-.43,.02,.28],response=[.48,.02,-.25];
   // Context is the surrounding conditions that change a cue's meaning,
@@ -6349,11 +6374,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
   if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
  case 'Desire':{
-  const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.13);spatialNode(b,.16);shell(b,.23,.36);
-  for(let j=0;j<5;j++){const theta=j*2*pi/5,pts=Array.from({length:18},(_,i)=>{
-   const u=i/17,rad=.31*Math.sin(pi*u);return [-.68+1.34*u,rad*Math.cos(theta),-.32+.64*u+rad*Math.sin(theta)];});
-   beamPath(pts,.38,1);seek(pts,reduced?1:cyc(v+j*.12),c,.06);}
-  lab([0,.79],'Attraction');break;}
+  const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.17);spatialNode(b,.15);shell(b,.25,.34);
+  // One strong attraction with two faint alternative impulses avoids
+  // five overlapping paths that read as a tangled cable.
+  const primary=[a,[-.25,.18,-.18],[.22,.12,.13],b];
+  beamPath(primary,.86,1.65);seek(primary,reduced?1:cyc(v),c,.09);
+  for(const y of [-.35,.35]){
+   const q=[-.12,y,.05];spatialLine(a,q,.23,1);arrow(q,b,.25,1);
+  }
+  lab([0,.79],'Attraction toward wanted');break;}
  case 'Goal':{
   const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
    form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
