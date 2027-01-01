@@ -29,7 +29,7 @@ For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Too
 
 ## Cross-system ownership boundaries
 
-This repository owns its canonical Drawing Library artwork, website source and Personal Tools implementations. It does not become the canonical source for the Study Guide merely because the Study Guide consumes Library artwork. For educational application edits, start at [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md); for its publication, follow the [Study Guide deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). For existing ICC128 runtime changes, start at [Take-5](https://github.com/thytabakman-jpg/Take-5/blob/main/MIGRATION_STATE.yaml). For the shared repository portfolio map, follow [Research-System routing](https://github.com/thytabakman-jpg/Research-System/blob/main/portfolio-operations/README.md#repository-routing).
+This repository owns its canonical Drawing Library artwork, website source and Personal Tools implementations. It owns the explicitly reviewed public-safe Study Guide application source in [Applications/Study Guide](Applications/Study%20Guide/README.md), while ICC-System retains private educational data, integrated assembly and publication. Consuming Library artwork alone does not transfer that artwork's ownership. For educational application edits, start at [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md); for its publication, follow the [Study Guide deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). For existing ICC128 runtime changes, start at [Take-5](https://github.com/thytabakman-jpg/Take-5/blob/main/MIGRATION_STATE.yaml). For the shared repository portfolio map, follow [Research-System routing](https://github.com/thytabakman-jpg/Research-System/blob/main/portfolio-operations/README.md#repository-routing).
 
 These links are routing guidance only; they do not transfer ownership, approve source migration, or authorize deployment. Confirm the destination's current authority and live state before changing downstream consumers.
 
@@ -51,12 +51,12 @@ The folders below are the current top-level layout. This map describes **existin
 |---|---|---|
 | [`.claude/`](.claude/) | Claude-specific agent support and configuration. | [`CLAUDE.md`](CLAUDE.md) |
 | [`.github/`](.github/) | GitHub configuration, automation and workflow definitions. | [`.github/workflows/`](.github/workflows/) |
+| [`Applications/`](Applications/) | Canonical source for public visual applications, including the reviewed Study Guide code group. | [`Applications/Study Guide/README.md`](Applications/Study%20Guide/README.md) |
 | [`Benchmarks/`](Benchmarks/) | Performance and comparison fixtures. | [`Benchmarks/`](Benchmarks/) |
 | [`Core/`](Core/) | Personal Tools Python implementation. | [`README.md`](README.md) |
 | [`Documentation/`](Documentation/) | Personal Tools specifications and supporting documentation. | [`Documentation/README.md`](Documentation/README.md) |
 | [`ICC/`](ICC/) | ICC execution entry point and its contract. | [`ICC/`](ICC/) |
 | [`Historical Records/`](Historical%20Records/) | Retained historical material, not current operating instructions. | [`Historical Records/`](Historical%20Records/) |
-| [`Projects/`](Projects/) | Scoped project-specific work and specifications. | [`Projects/`](Projects/) |
 | [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
 | [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
 | [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |
