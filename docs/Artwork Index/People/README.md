@@ -11,7 +11,9 @@
 **Finding the right person:** Search this alphabetical list by name, then confirm the intended concept, catalogue entry and actual consuming view before editing. These are source paths, not proof that a card is published, complete or pedagogically approved. Preserve distinct versions until their consumers have been traced.
 
 
-## A
+## Navigation
+
+### A
 
 - [People - Aaron Beck v1.svg](../../Drawings/People%20-%20Aaron%20Beck%20v1.svg)
 - [People - Abraham Arden Brill v1.svg](../../Drawings/People%20-%20Abraham%20Arden%20Brill%20v1.svg)
@@ -30,7 +32,7 @@
 - [People - Arthur Jensen v1.svg](../../Drawings/People%20-%20Arthur%20Jensen%20v1.svg)
 - [People - Arthur S. Otis v1.svg](../../Drawings/People%20-%20Arthur%20S.%20Otis%20v1.svg)
 
-## B
+### B
 
 - [People - B. F. Skinner v1.svg](../../Drawings/People%20-%20B.%20F.%20Skinner%20v1.svg)
 - [People - Barber v1.svg](../../Drawings/People%20-%20Barber%20v1.svg)
@@ -39,7 +41,7 @@
 - [People - Bluma Zeigarnik v1.svg](../../Drawings/People%20-%20Bluma%20Zeigarnik%20v1.svg)
 - [People - Bruce Tuckman v1.svg](../../Drawings/People%20-%20Bruce%20Tuckman%20v1.svg)
 
-## C
+### C
 
 - [People - Carl Friedrich Gauss v1.svg](../../Drawings/People%20-%20Carl%20Friedrich%20Gauss%20v1.svg)
 - [People - Carl Gustav Jung v1.svg](../../Drawings/People%20-%20Carl%20Gustav%20Jung%20v1.svg)
@@ -57,7 +59,7 @@
 - [People - Cloe Madanes v1.svg](../../Drawings/People%20-%20Cloe%20Madanes%20v1.svg)
 - [People - Conway Lloyd Morgan v1.svg](../../Drawings/People%20-%20Conway%20Lloyd%20Morgan%20v1.svg)
 
-## D
+### D
 
 - [People - Daniel Goleman v1.svg](../../Drawings/People%20-%20Daniel%20Goleman%20v1.svg)
 - [People - Daniel Levinson v1.svg](../../Drawings/People%20-%20Daniel%20Levinson%20v1.svg)
@@ -77,7 +79,7 @@
 - [People - Donald Super v1.svg](../../Drawings/People%20-%20Donald%20Super%20v1.svg)
 - [People - Douglas Sprenkle v1.svg](../../Drawings/People%20-%20Douglas%20Sprenkle%20v1.svg)
 
-## E
+### E
 
 - [People - Edgar Schein v1.svg](../../Drawings/People%20-%20Edgar%20Schein%20v1.svg)
 - [People - Edmund Griffith Williamson v1.svg](../../Drawings/People%20-%20Edmund%20Griffith%20Williamson%20v1.svg)
@@ -98,7 +100,7 @@
 - [People - Erich Fromm v1.svg](../../Drawings/People%20-%20Erich%20Fromm%20v1.svg)
 - [People - Erik Erikson v1.svg](../../Drawings/People%20-%20Erik%20Erikson%20v1.svg)
 
-## F
+### F
 
 - [People - Floyd Henry Allport v1.svg](../../Drawings/People%20-%20Floyd%20Henry%20Allport%20v1.svg)
 - [People - Francine Shapiro v1.svg](../../Drawings/People%20-%20Francine%20Shapiro%20v1.svg)
@@ -113,7 +115,7 @@
 - [People - Fritz Perls v1.svg](../../Drawings/People%20-%20Fritz%20Perls%20v1.svg)
 - [People - Fyodor Dostoevsky v1.svg](../../Drawings/People%20-%20Fyodor%20Dostoevsky%20v1.svg)
 
-## G
+### G
 
 - [People - Gene Glass v1.svg](../../Drawings/People%20-%20Gene%20Glass%20v1.svg)
 - [People - George Gazda v1.svg](../../Drawings/People%20-%20George%20Gazda%20v1.svg)
@@ -125,7 +127,7 @@
 - [People - Glidden Ross Benefield v1.svg](../../Drawings/People%20-%20Glidden%20Ross%20Benefield%20v1.svg)
 - [People - Gregory Bateson v1.svg](../../Drawings/People%20-%20Gregory%20Bateson%20v1.svg)
 
-## H
+### H
 
 - [People - Harry Gelatt v1.svg](../../Drawings/People%20-%20Harry%20Gelatt%20v1.svg)
 - [People - Harry Harlow v1.svg](../../Drawings/People%20-%20Harry%20Harlow%20v1.svg)
@@ -136,7 +138,7 @@
 - [People - Herbert Graf (Little Hans) v1.svg](../../Drawings/People%20-%20Herbert%20Graf%20%28Little%20Hans%29%20v1.svg)
 - [People - Hermann Rorschach v1.svg](../../Drawings/People%20-%20Hermann%20Rorschach%20v1.svg)
 
-## I
+### I
 
 - [People - Insoo Kim Berg v1.svg](../../Drawings/People%20-%20Insoo%20Kim%20Berg%20v1.svg)
 - [People - Irvin Yalom v1.svg](../../Drawings/People%20-%20Irvin%20Yalom%20v1.svg)
@@ -145,7 +147,7 @@
 - [People - Ivan Boszormenyi-Nagy v1.svg](../../Drawings/People%20-%20Ivan%20Boszormenyi-Nagy%20v1.svg)
 - [People - Ivan Pavlov v1.svg](../../Drawings/People%20-%20Ivan%20Pavlov%20v1.svg)
 
-## J
+### J
 
 - [People - J. P. Guilford v1.svg](../../Drawings/People%20-%20J.%20P.%20Guilford%20v1.svg)
 - [People - Jacob Levy Moreno v1.svg](../../Drawings/People%20-%20Jacob%20Levy%20Moreno%20v1.svg)
@@ -177,7 +179,7 @@
 - [People - Josef Breuer v1.svg](../../Drawings/People%20-%20Josef%20Breuer%20v1.svg)
 - [People - Joseph Wolpe v1.svg](../../Drawings/People%20-%20Joseph%20Wolpe%20v1.svg)
 
-## K
+### K
 
 - [People - Karen Horney v1.svg](../../Drawings/People%20-%20Karen%20Horney%20v1.svg)
 - [People - Karl Jaspers v1.svg](../../Drawings/People%20-%20Karl%20Jaspers%20v1.svg)
@@ -188,7 +190,7 @@
 - [People - Konrad Lorenz v1.svg](../../Drawings/People%20-%20Konrad%20Lorenz%20v1.svg)
 - [People - Kurt Lewin v1.svg](../../Drawings/People%20-%20Kurt%20Lewin%20v1.svg)
 
-## L
+### L
 
 - [People - Lauretta Bender v1.svg](../../Drawings/People%20-%20Lauretta%20Bender%20v1.svg)
 - [People - Lawrence Kohlberg v1.svg](../../Drawings/People%20-%20Lawrence%20Kohlberg%20v1.svg)
@@ -202,7 +204,7 @@
 - [People - Ludwig Binswanger v1.svg](../../Drawings/People%20-%20Ludwig%20Binswanger%20v1.svg)
 - [People - Ludwig von Bertalanffy v1.svg](../../Drawings/People%20-%20Ludwig%20von%20Bertalanffy%20v1.svg)
 
-## M
+### M
 
 - [People - Mara Selvini Palazzoli v1.svg](../../Drawings/People%20-%20Mara%20Selvini%20Palazzoli%20v1.svg)
 - [People - Margaret Mahler v1.svg](../../Drawings/People%20-%20Margaret%20Mahler%20v1.svg)
@@ -224,7 +226,7 @@
 - [People - Murray Bowen v1.svg](../../Drawings/People%20-%20Murray%20Bowen%20v1.svg)
 - [People - Muzafer Sherif v1.svg](../../Drawings/People%20-%20Muzafer%20Sherif%20v1.svg)
 
-## N
+### N
 
 - [People - Nancy Chodorow v1.svg](../../Drawings/People%20-%20Nancy%20Chodorow%20v1.svg)
 - [People - Nancy Schlossberg v1.svg](../../Drawings/People%20-%20Nancy%20Schlossberg%20v1.svg)
@@ -233,11 +235,11 @@
 - [People - Neal Miller v1.svg](../../Drawings/People%20-%20Neal%20Miller%20v1.svg)
 - [People - Norbert Wiener v1.svg](../../Drawings/People%20-%20Norbert%20Wiener%20v1.svg)
 
-## O
+### O
 
 - [People - Oscar Buros v1.svg](../../Drawings/People%20-%20Oscar%20Buros%20v1.svg)
 
-## P
+### P
 
 - [People - P. T. Barnum v1.svg](../../Drawings/People%20-%20P.%20T.%20Barnum%20v1.svg)
 - [People - Paul Hersey v1.svg](../../Drawings/People%20-%20Paul%20Hersey%20v1.svg)
@@ -248,7 +250,7 @@
 - [People - Philip Zimbardo v1.svg](../../Drawings/People%20-%20Philip%20Zimbardo%20v1.svg)
 - [People - Plato v1.svg](../../Drawings/People%20-%20Plato%20v1.svg)
 
-## R
+### R
 
 - [People - Raymond Cattell v1.svg](../../Drawings/People%20-%20Raymond%20Cattell%20v1.svg)
 - [People - Raymond Corsini v1.svg](../../Drawings/People%20-%20Raymond%20Corsini%20v1.svg)
@@ -277,7 +279,7 @@
 - [People - Rudolf Dreikurs v1.svg](../../Drawings/People%20-%20Rudolf%20Dreikurs%20v1.svg)
 - [People - Russell v1.svg](../../Drawings/People%20-%20Russell%20v1.svg)
 
-## S
+### S
 
 - [People - Salvador Minuchin v1.svg](../../Drawings/People%20-%20Salvador%20Minuchin%20v1.svg)
 - [People - Samuel Gladding v1.svg](../../Drawings/People%20-%20Samuel%20Gladding%20v1.svg)
@@ -298,7 +300,7 @@
 - [People - Steven C. Hayes v1.svg](../../Drawings/People%20-%20Steven%20C.%20Hayes%20v1.svg)
 - [People - Søren Kierkegaard v1.svg](../../Drawings/People%20-%20S%C3%B8ren%20Kierkegaard%20v1.svg)
 
-## T
+### T
 
 - [People - Tatiana Tarasoff v1.svg](../../Drawings/People%20-%20Tatiana%20Tarasoff%20v1.svg)
 - [People - Thinker Template v1.svg](../../Drawings/People%20-%20Thinker%20Template%20v1.svg)
@@ -308,11 +310,11 @@
 - [People - Théodore Simon v1.svg](../../Drawings/People%20-%20Th%C3%A9odore%20Simon%20v1.svg)
 - [People - Tom Andersen v1.svg](../../Drawings/People%20-%20Tom%20Andersen%20v1.svg)
 
-## U
+### U
 
 - [People - Urie Bronfenbrenner v1.svg](../../Drawings/People%20-%20Urie%20Bronfenbrenner%20v1.svg)
 
-## V
+### V
 
 - [People - Victor Vroom v1.svg](../../Drawings/People%20-%20Victor%20Vroom%20v1.svg)
 - [People - Viktor Frankl v1.svg](../../Drawings/People%20-%20Viktor%20Frankl%20v1.svg)
@@ -321,7 +323,7 @@
 - [People - Virginia Johnson v1.svg](../../Drawings/People%20-%20Virginia%20Johnson%20v1.svg)
 - [People - Virginia Satir v1.svg](../../Drawings/People%20-%20Virginia%20Satir%20v1.svg)
 
-## W
+### W
 
 - [People - W. Allen Wallis v1.svg](../../Drawings/People%20-%20W.%20Allen%20Wallis%20v1.svg)
 - [People - Wilhelm Reich v1.svg](../../Drawings/People%20-%20Wilhelm%20Reich%20v1.svg)
