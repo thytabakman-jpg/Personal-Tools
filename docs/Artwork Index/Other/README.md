@@ -1,5 +1,7 @@
 # Other artwork
 
+**For agents entering through this document:**
+
 [Back to artwork index](../README.md)
 
 - [Knowledge-prefixed concepts (395)](Knowledge.md)
