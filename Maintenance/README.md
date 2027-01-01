@@ -55,7 +55,7 @@ Windows command:
 py -3 "C:\path\to\Personal-Tools\Maintenance\yaml_inventory.py" --repo "C:\path\to\Reaserch" --output-dir "$env:USERPROFILE\Documents\Reaserch YAML Inventory" --expected-count 725
 ~~~
 
-The expected count compares tracked paths with the captured 725-file Reaserch main baseline. Local commit and tree identity are included in the output.
+The inventory check compares tracked paths against the maintenance tool's configured reference; inspect its current implementation before treating a mismatch as a defect. Local commit and tree identity are included in the output.
 
 ## GitHub Maintenance
 
