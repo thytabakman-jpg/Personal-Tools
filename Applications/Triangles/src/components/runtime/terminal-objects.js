@@ -574,14 +574,21 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   // One action recurs in three successive depth-separated episodes.
   // Unlike Automaticity, no cue triggers a single response; each orbit
   // completes before the next begins. Earlier episodes remain as traces.
-  const depths=[-.34,0,.34],cycle=reduced?1:cyc(t*.10),episode=cycle*3;
-  depths.forEach((z,index)=>{
+  const episodes=[[-.43,-.13,-.35],[0,.15,0],[.43,-.13,.35]];
+  const cycle=reduced?1:cyc(t*.10),episode=cycle*3;
+  episodes.forEach(([cx,cy,z],index)=>{
    const progress=unit(episode-index),active=episode>=index;
-   spatialLoop([0,0,z],.46,'xy',active?.30+.22*progress:.16);
+   // Separate each episode in screen space as well as depth: three
+   // coincident circles collapse into one from the default camera.
+   const radius=.26;
+   spatialLoop([cx,cy,z],radius,'xy',active?.32+.26*progress:.14);
    if(active){
     const angle=-pi/2+2*pi*progress;
-    spatialNode([.46*Math.cos(angle),.46*Math.sin(angle),z],.09+.02*progress,.55+.40*progress);
+    spatialNode([cx+radius*Math.cos(angle),cy+radius*Math.sin(angle),z],
+     .075+.018*progress,.55+.40*progress);
    }
+   if(index<episodes.length-1)
+    spatialLine([cx+radius*.75,cy,z],episodes[index+1],.25,1);
   });
   lab([0,.79],'Repeated action');break;}
  case 'Automaticity':{
