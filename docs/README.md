@@ -1,7 +1,5 @@
 # My Drawing Library
 
-Historical case studies and superseded policies have been relocated to [archived README evidence](../Documentation/History/Readme%20Evidence/docs__README.md). The archive is not current operating authority.
-
 
 > **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
