@@ -13,7 +13,7 @@
  * Coordinate-space contract:
  *   cameraVector(worldXYZ, camera) -> rotatedXYZ (no viewport scaling).
  *   project(worldXYZ, camera) -> screenXY, depth and perspective factor.
- *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint) -> Canvas glyph.
+ *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint, hostCamera) -> Canvas glyph.
  *   drawScene(space, camera, options) -> scene composition and hit registrations.
  * Camera controls enter via the native component transport; Gallery does not paint
  * terminal artwork independently. The reviewed glyph painter receives the host camera alongside its screen
@@ -464,6 +464,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Native camera projection in glyph-local screen coordinates. cameraVector()
  // preserves the host's handedness, parent motion, yaw and pitch. The glyph
  // anchor/radius remain controlled by the terminal portal's existing layout.
+ // Glyph-local world coordinates use the same rigid camera rotation and
+ // perspective constant as project(). The screen anchor/radius are supplied by
+ // the caller; do not apply sceneScale(), pan or zoom again at this boundary.
+ // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
  const spatial=(v3)=>{
   const [xx,yy,depth]=cameraVector(v3,hostCamera);
   const f3=4.8/(4.8+depth);
