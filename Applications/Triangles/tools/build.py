@@ -57,6 +57,10 @@ def build(component=False):
     # This is a standalone Triangle, not the Study Guide's default workspace.
     shell=shell.replace('document.body.classList.add("study-mode");','void 0;')
     if component:
+        revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+        if not re.fullmatch(r"[0-9a-f]{40}",revision):
+            raise ValueError("Invalid component source revision")
+        shell=shell.replace("</head>",'<meta name="triangle-component-source" content="'+revision+'"/>\n</head>',1)
         css += "\nhtml,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}main>header,.toolbar,#companion,#dimensionPanel,footer,#status,.stage-controls{display:none!important}#stage{position:relative}#space{display:block;width:100%;height:100%}"
         shell=shell.replace('<main data-app-version="11.24">','<main data-app-version="11.24" data-triangle-component="true">')
     else:
