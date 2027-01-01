@@ -21,6 +21,15 @@
  * pilot is not host-camera equivalent. Repair requires tracing that call boundary
  * and proving camera-responsive output before extending the pilot.
  *
+ * Responsibility zones (source order; use symbols instead of fixed line numbers):
+ * 1. cameraVector/project/coords: coordinate conversion and camera projection.
+ * 2. projectedHull/forEachAlphaSpan and polygon/line/text: shared drawing utilities.
+ * 3. portalGeometry/triangleCore/drawLeafDive: scene shapes and transitions.
+ * 4. reviewedTerminalGlyph/terminalGlyph: terminal identity and glyph painting.
+ * 5. relationGlyphFrame/drawRelationGlyph: relationship animation and painting.
+ * 6. drawCurrent/drawScene: scene dispatch, hit registrations and composition.
+ * These zones share manifest-scoped runtime bindings; do not split or reorder
+ * without validating the manifest, camera behaviour, Gallery and OBS.
  * AI function index (search these exact symbols; source locations move as code evolves):
  * cameraVector / project: authoritative world-to-screen camera and perspective.
  * reviewedTerminalGlyph / terminalGlyph: 27 reviewed terminal identities and fallback.
