@@ -1,12 +1,10 @@
 # Personal Tools and My Drawing Library
 
-Historical case studies and superseded policies have been relocated to [archived README evidence](Documentation/History/Readme Evidence/README.md). The archive is not current operating authority.
-
-
+Historical case studies and superseded policies are kept in [archived README evidence](Documentation/History/Readme%20Evidence/README.md), not in the active operating instructions.
 
 ## Start here: choose the canonical owner
 
-Use [task ownership and navigation](#start-here-task-ownership-and-navigation) to identify the source that actually controls the requested change. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
+Choose the task's canonical owner in the table below; [the detailed task router](#start-here-task-ownership-and-navigation) covers exceptional paths and evidence boundaries. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
 
 | Request | First owner | Verification or release |
 |---|---|---|
@@ -14,10 +12,10 @@ Use [task ownership and navigation](#start-here-task-ownership-and-navigation) t
 | Native 3D geometry, motion, OBS or Triangle endpoints | [Standalone Triangles](Applications/Triangles/README.md) | [Triangles release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
 | Gallery interface, rotation or object inspection | [Triangle Gallery](Applications/Triangle%20Gallery/README.md) | [Existing Pages publisher](.github/workflows/publish-drawing-library.yml) |
 | Combined Study Guide and learner-facing deployment | [Private Study Guide authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
-| Public-safe Study Guide modules in this repository | [Reviewed source group](Applications/Study%20Guide/README.md) | Its synthetic fixtures; not a live deployment |
+| Public-safe Study Guide modules in this repository | [Reviewed source group](Applications/Study%20Guide/README.md) | [Study Guide verification contract](Applications/Study%20Guide/README.md); not a live deployment |
 | Python tools and tool selection | [Tool documentation](Documentation/README.md) | [Specifications](Documentation/Tool%20Specifications/) and [Tests](Tests/) |
-| Portable runtime and ChatGPT Library refresh | [GitHub integration](Documentation/Integration/README%20GitHub%20Integration.md) | Verify current source equivalence and persistent retrieval |
-| Existing root batch commands | [Execution index](Documentation/Execution/README.md) | Check the exact caller and input contract |
+| Portable runtime and ChatGPT Library refresh | [GitHub integration](Documentation/Integration/README%20GitHub%20Integration.md) | [Portable README generation contract](Documentation/Integration/README%20GitHub%20Integration.md#portable-readme-generation-contract) |
+| Existing root batch commands | [Execution index](Documentation/Execution/README.md) | [Execution contracts](Documentation/Execution/README.md) and exact caller |
 
 **Authority:** Each asset has one editable owner. Generated pages, mirrors, indexes and historical receipts are not alternate sources. Follow the more specific current owner when descriptions differ, and confirm actual code and consumers rather than trusting documentation alone.
 
