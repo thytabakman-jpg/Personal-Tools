@@ -638,6 +638,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const spatialFarToNear=(items,position)=>items.map((item,index)=>({
   item,index,depth:coordinates.depth(position(item))
  })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
+ // Responsibility boundary: model functions above define what the objects
+ // mean. The following sampler consumes their world-space routes without
+ // projecting or painting; subsequent helpers alone own camera and Canvas.
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
  // One XYZ interpolation contract for animated routes and dashed geometry.
@@ -654,6 +657,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const span=distances[i+1]-distances[i];
   return spatialMix(points[i],points[i+1],span>0?unit((progress-distances[i])/span):0);
  };
+ // World-space paths retain the host camera for every vertex. Use for
+ // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>{
+  if(opacity<=0||points.length<2)return;
+  // Project each world-space vertex once; adjoining segments share the exact
+  // same camera-space result, including their perspective and screen position.
+  const projected=points.map(spatial);
+  for(let i=1;i<projected.length;i++)
+   line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
+  if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
+ };
  // Solid routes share the path projector: every waypoint is transformed once.
  // Dashed routes interpolate in XYZ before projection to preserve perspective.
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
@@ -665,17 +679,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
    }
   }
- };
- // World-space paths retain the host camera for every vertex. Use for
- // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
- const spatialPath=(points,opacity=.75,w=1,close=false)=>{
-  if(opacity<=0||points.length<2)return;
-  // Project each world-space vertex once; adjoining segments share the exact
-  // same camera-space result, including their perspective and screen position.
-  const projected=points.map(spatial);
-  for(let i=1;i<projected.length;i++)
-   line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
-  if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
  };
  // A filled face and its outline share one set of projected XYZ vertices.
  // This prevents duplicate camera work and eliminates fill/outline drift.
@@ -704,6 +707,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     [centre[0]+u,centre[1]+v,centre[2]];});
   spatialPath(pts,opacity,1,true);
  };
+ // Responsibility boundary: the model supplies routes and commitment state;
+ // this painter only applies depth order, perspective and visual emphasis.
  // Shared branch renderer is the executable semantic invariant: Choice and
  // Possibility use identical world-space routes. Selection only changes visual
  // emphasis and introduces a moving commitment marker.
