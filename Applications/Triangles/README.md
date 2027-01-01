@@ -1,35 +1,27 @@
-# Triangles: copy-first migration (not live)
+# Triangles — independent migration candidate
 
-This directory is a migration candidate on the `stage3-triangles-copy-first` branch, **not** the current canonical published Triangle application.
+**Status:** Stage 3 Phase 1 Job 1 qualified; Job 2 active; Job 3 not started. This branch is not production. Follow the [authoritative living plan](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md).
 
 ## Source and execution
 
-The Triangle source candidate has been transferred directly into `staged/` on this isolated branch. Its current build entrypoint is `tools/build.py`. The private ICC-System repository remains authoritative for the currently published application until controlled cutover.
+The reviewed public Triangle source is in `staged/`: manifest, 51 CSS/JS resources, nine markup fragments, shell, public-only Companion renderer/data, sanitised visuals and native component adapters. Private originals and production ownership remain in ICC-System until controlled cutover.
 
-The [read-only verification workflow](../../.github/workflows/triangle-copy-first-migration.yml) checks out this branch only, validates Python and JavaScript, and generates standalone and component HTML on a self-hosted Windows runner. It requires **no private repository checkout, token, source copying, write permission, automatic commit or publication**.
-
-For local verification, run:
+Local build:
 
 ```powershell
 python Applications/Triangles/tools/build.py --verify --output triangle-local-build
 ```
 
-Run browser checks against the generated HTML for navigation, animations, Companion, OBS and component messaging. No build or browser qualification result is recorded yet. The old `tools/copy_first.py` and `tools/public_export.py` remain as migration provenance, not prerequisites to verify the transferred candidate.
+Independent release preparation (Windows, Python, Node 22 and installed Edge):
 
-## Completion boundary
+```powershell
+python Applications/Triangles/tools/prepare_release.py --output triangle-release-candidate
+```
 
-Job 1 requires the complete public-cleared source, an independently runnable local build, verified standalone and component behaviour, and qualified regression coverage. Job 2 prepares a release; Job 3 performs the separately approved cutover. Existing live Triangle, Gallery, Drawing Library and Study Guide sites retain their current ownership until then.
+The release command uses local source, the canonical Gallery template, public-data checks, the native browser regression suite and existing release hashes for rollback. It does not publish. Its first complete qualification is [run 53069328708](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53069328708), pending at this update; exact tested candidate `347767ef27d61037e51a149a2d33fd7694752628`. ICC provides the self-hosted execution environment only.
 
-## Direct source transfer status
+## Verified boundary
 
-The 51 manifest-listed Triangle CSS/JS files, nine markup fragments, manifest, shell, both component adapters, shared diagram validator, public-only Companion renderer, Triangle-only Companion data and sanitised visual data have been copied directly into `staged/` on this branch. This avoids a new private checkout credential for the initial transfer. The copy is **not yet a verified independent runtime**: local build and browser qualification remain outstanding. Do not deploy or cut over based on file presence alone.
+Job 1 passed [run 53068173084](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53068173084) at `f7626fc6703573bee3cd311d2f0b152548e538f4`: independent checkout/build, generated HTML validation, 12 component browser tests, normal standalone rendering and transparent OBS query mode. Source-level review removed private research links and owner-only editing functionality. Physical OBS and live release verification remain outstanding.
 
-## Verification record: 2026-12-31
-
-GitHub-source static audit: **passed**. All 51 manifest-listed CSS/JS paths, all nine markup fragments, and the manifest, shell, component adapters, visual data, public Companion data, read-only Companion renderer and diagram validator were fetched and inspected on this migration branch. No checked file contained `publisher-mcp`, `edit-content` or `Limits-of-Justification`; JavaScript and inline JSON did not contain a closing `</script` boundary; visual data contained no `github.com/` research link. The shell has exactly one occurrence of each of the 11 Triangle template slots, and the builder's expected shell replacement boundaries exist.
-
-**Not verified:** execution of `tools/build.py`, JavaScript parsing, actual browser rendering, navigation, animations, OBS behaviour, component embedding and regression tests. No Actions run was observed for the previous execution-request commit. Static inspection is not a substitute for a successful independent build or browser smoke test. Do not merge or deploy until these remaining checks pass.
-
-## Verification workflow simplification
-
-The earlier copy-and-commit workflow was replaced by read-only verification of the already transferred files. The candidate remains isolated; the workflow does not publish or merge. Browser interaction remains a separate required qualification. The workflow run is not yet confirmed.
+Job 2 must pass complete release qualification and retain exact candidate/rollback evidence before closure. Job 3 publishes through existing GitHub Pages and verifies live routes before retiring the old export. The Study Guide and all live sites remain untouched. No paid runners or private checkout credentials are required for the public candidate build.
