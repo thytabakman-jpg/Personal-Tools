@@ -9,7 +9,9 @@
 
 ## Starting Point
 
-### Current task routing and educational acceptance
+### Starting Point
+
+#### Current task routing and educational acceptance
 
 The authoritative [Job 6 checklist](../Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) contains **eight tasks, 6A–6H**. [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md) records source-confirmed asset availability, specimen/provenance, anatomy element IDs, uncertainty, targeted edits, browser tests, scientific/Pedagogy QA and release handoff. The older single **6A** anatomical framework and historical **5J** content are preserved below as detailed requirements, not a second active task queue.
 
@@ -21,7 +23,9 @@ The authoritative [Job 6 checklist](../Claude%20Jobs/CLAUDE%20Job%206.md#active-
 
 ## Role and Scope
 
-### Preserved original anatomical scope (formerly Job 5J)
+### Role and Scope
+
+#### Preserved original anatomical scope (formerly Job 5J)
 
 The owner wants to reuse targeted anatomical corrections possible with the Microraptor artwork for other dinosaurs, especially skulls. A skull consists of multiple bones and landmarks, not one editable bone. Separate semantic vector elements where supported by the source; retain sutures, teeth, fenestrae, relationships, specimen provenance and uncertain reconstruction explicitly. Do not assert that current Microraptor bones are separate until inspecting the SVG DOM/path structure. Preserve raster references and original art; automatic tracing alone does not establish scientifically accurate bone separation.
 
@@ -29,7 +33,9 @@ Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset 
 
 ## Verification and Completion
 
-### Independent execution and verification
+### Verification and Completion
+
+#### Independent execution and verification
 
 - Audit actual existing artwork and source structure before designing a new dinosaur section. Preserve all useful assets and avoid duplicates.
 - Catalogue dinosaur visuals by species/specimen, source, reference and completeness; distinguish scientifically supported reconstruction from inference.
@@ -40,12 +46,16 @@ Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset 
 
 ## Ownership and Authority
 
-### Source references
+### Ownership and Authority
+
+#### Source references
 
 [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) · [Drawings](../../docs/Drawings/) · [Library application](../../docs/Library%20App%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [SVG component repair plugin](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) · [Job 5 interactive previews](../Claude%20Jobs/CLAUDE%20Job%205.md).
 
 ## Navigation
 
-### Repository layout cross-reference (current)
+### Navigation
+
+#### Repository layout cross-reference (current)
 
 For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
