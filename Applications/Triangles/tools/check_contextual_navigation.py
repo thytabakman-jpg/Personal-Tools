@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote
 import re
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[3]
 DOCS = (
@@ -55,6 +56,22 @@ for path, names in SYMBOLS.items():
         checked += 1
         if not re.search(DECL.format(name=re.escape(name)), content):
             errors.append(f"{path}: missing declared symbol {name}")
+# Confirm that documented native owners are actually included in the production bundle.
+manifest = json.loads((ROOT / "Applications/Triangles/staged/manifest.json").read_text(encoding="utf-8"))
+loaded = set(manifest.get("js", ()))
+for path in (
+    "components/runtime/geometry.js",
+    "components/runtime/semantic-geometry.js",
+    "components/runtime/animation.js",
+    "components/runtime/presentation-display.js",
+):
+    checked += 1
+    if path not in loaded:
+        errors.append(f"Applications/Triangles/staged/manifest.json: missing production owner {path}")
+checked += 1
+if "components/runtime/terminal-3d-primitives.js" in loaded:
+    errors.append("Applications/Triangles/staged/manifest.json: experimental duplicate projector entered production bundle")
+
 for problem in errors:
     print("FAIL:", problem)
 print(f"Contextual navigation: {checked} checks; {len(errors)} failures")
