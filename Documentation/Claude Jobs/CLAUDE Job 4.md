@@ -7,6 +7,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Outcome:** The Triangle's valid controls navigate to the intended concept with continuous, meaningful 3D choreography. Every semantic line, vertex, marker and label has a documented identity through forward, reverse and interrupted transitions. Existing holographic transparency, Canvas geometry and per-object glow remain intact. Performance repairs reduce verified avoidable work without changing what the learner sees.
@@ -26,7 +27,15 @@
 
 **Primary links:** [Job 4 Evidence](../../docs/Job%204%20Evidence%20v1.md) · [Extended Context](../Claude%20Extended%20Context/CLAUDE%20Job%204%20Extended%20Context.md) · [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) · [Navigation runtime](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js) · [Existing transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
+## Ownership and Authority
+
+
+### Drawing Library repository layout and source ownership
+
+Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplies the job instructions and the separate Drawing Library. For artwork dependencies, use [Personal-Tools CLAUDE.md](../../CLAUDE.md) and [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) as current source-of-truth entry points. Canonical artwork is edited under `docs/Drawings/`, `docs/Feedback/` or the original source path identified by those guides. The categorized `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility trees are **generated at site-build time**, not synchronized Git mirrors. Use `docs/Prepare Library v1.py --write` and `--check`; the `Publish Drawing Library` workflow builds isolated site output with `docs/Build Library Site.py`. Do not reintroduce obsolete sync scripts or generated files into source control. Preserve public artwork URLs and IDs. Job 4 task IDs and acceptance criteria are unchanged.
+
 ## Navigation
+
 
 ### 4A. Runtime graph and navigation
 
@@ -39,7 +48,16 @@
   - **Deliver:** Input/state matrix with expected/observed transitions, reproducible defects and actual environment/revision.
   - **Complete when:** All applicable input contracts are verified, including reverse/wraparound and no stuck or stale state; unresolved failures remain open.
 
+
+### Relevant links
+
+- [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md).
+- **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
+- **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](../Integration/CLAUDE%20Release.md).
+
 ## Operating Instructions
+
 
 ### 4B. Element correspondence and visual contract
 
@@ -52,62 +70,6 @@
   - **Deliver:** Revision-bound visual/choreography matrix and defect list with actual renderer frames.
   - **Complete when:** Every directed edge is accounted for with element-level verification, and each distinct choreography has intermediate/reverse evidence; defects are routed to repairs, not declared passing.
 
-## Verification and Completion
-
-### 4D. Full matrix acceptance
-
-- [ ] **4D.1 Execute complete transition regression**
-  - **Do:** After repairs, run the complete valid directed-edge matrix, reverse and wraparound cycles, rapid/repeated/interrupt tests, and relevant automated checks against the exact integrated source revision. Record actual pass/fail/untested counts.
-  - **Deliver:** Revision-pinned full transition matrix, test commands/results, and renderer screenshots or frame evidence.
-  - **Complete when:** Every applicable valid edge and semantic-element contract passes, or the task remains open with precise unresolved failures and coverage.
-- [ ] **4D.2 Confirm pedagogical and visual parity**
-  - **Do:** Independently inspect whether the learner can track which concept/axis/relationship is transforming across depth, rotation and reverse; check correct labels, continuity, semantic colours and cognitive load. Compare before/after representative frames and recheck affected edges after performance changes.
-  - **Deliver:** Pedagogy/visual review with source revisions, actual observations, repaired issues, before/after evidence and native-tool limitations.
-  - **Complete when:** The final rendered transitions preserve instructional meaning and visual identity, with actionable findings repaired and rechecked. A native Pedagogy result alone cannot establish browser parity.
-
-### Completion and handoff
-
-**Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all five work stages and the release handoff have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
-
-**Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the standalone release procedure owns GitHub Pages deployment and live verification; Study Guide ChatGPT Sites publication is separate. The optional release issue is a handoff artefact, not proof of live publication. No paid or limited Actions allowances without explicit task-specific permission.
-
-### Execution, documentation and handoff
-
-**Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
-
-When Job 4 is explicitly assigned (including as a standalone job), execute it autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain verified Job 4 task checkboxes as checked and keep their evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue to Job 5 only when the owner has explicitly assigned the full six-job sequence; a standalone Job 4 assignment stops after Job 4's handoff. For a six-job assignment, revisit its blockers after later jobs; for standalone Job 4, document unresolved blockers in the Job 4 evidence register and report them at handoff. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. For a six-job assignment, use the consolidated six-job reporting contract. For a standalone Job 4 assignment, report only Job 4's verified count, outstanding work and exact source revision; keep detailed evidence in the job files. Do not request routine approval. Use authorized free compute; paid or limited allowances require explicit task-specific permission.
-
-[Shared context](../Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md) · [Job 4 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%204%20Extended%20Context.md)
-
-This workstream is activated by an explicit standalone Job 4 assignment or by approval of the six-job sequence. Follow the autonomous execution and handoff rules above.
-
-**Identity:** The existing Triangle navigation, spatial transitions and animation experience.
-
-**Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.
-
-**Vision:** Every valid navigation action behaves consistently in both directions and at every level.
-
-**Goal:** Audit the complete valid transition matrix, repair actual defects and verify the result without flattening the intended visual design.
-
-| Subjob | Deliverable |
-|---|---|
-| 4A | Enumerate runtime states and valid transitions |
-| 4B | Verify keys, alternate controls, repeated input, depth and wraparound |
-| 4C | Review spatial orientation, continuity, timing, easing and glow |
-| 4D | Fix verified functional and visual defects |
-| 4E | Retest complete relevant transition matrix and add regressions |
-| 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
-
-## Navigation
-
-### Relevant links
-
-- [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md).
-- **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
-- **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
-- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](../Integration/CLAUDE%20Release.md).
-
-## Operating Instructions
 
 ### Autonomous execution and exit criteria
 
@@ -401,14 +363,54 @@ Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish impleme
 
 Any historical wording about publishing, release issues or live acceptance is a **shared release process handoff**, not a Job 4 completion gate. The shared release process can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
 
-## Ownership and Authority
-
-### Drawing Library repository layout and source ownership
-
-Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplies the job instructions and the separate Drawing Library. For artwork dependencies, use [Personal-Tools CLAUDE.md](../../CLAUDE.md) and [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) as current source-of-truth entry points. Canonical artwork is edited under `docs/Drawings/`, `docs/Feedback/` or the original source path identified by those guides. The categorized `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility trees are **generated at site-build time**, not synchronized Git mirrors. Use `docs/Prepare Library v1.py --write` and `--check`; the `Publish Drawing Library` workflow builds isolated site output with `docs/Build Library Site.py`. Do not reintroduce obsolete sync scripts or generated files into source control. Preserve public artwork URLs and IDs. Job 4 task IDs and acceptance criteria are unchanged.
-
-## Operating Instructions
 
 ### Library dependency reference
 
 See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](../../docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
+
+## Verification and Completion
+
+
+### 4D. Full matrix acceptance
+
+- [ ] **4D.1 Execute complete transition regression**
+  - **Do:** After repairs, run the complete valid directed-edge matrix, reverse and wraparound cycles, rapid/repeated/interrupt tests, and relevant automated checks against the exact integrated source revision. Record actual pass/fail/untested counts.
+  - **Deliver:** Revision-pinned full transition matrix, test commands/results, and renderer screenshots or frame evidence.
+  - **Complete when:** Every applicable valid edge and semantic-element contract passes, or the task remains open with precise unresolved failures and coverage.
+- [ ] **4D.2 Confirm pedagogical and visual parity**
+  - **Do:** Independently inspect whether the learner can track which concept/axis/relationship is transforming across depth, rotation and reverse; check correct labels, continuity, semantic colours and cognitive load. Compare before/after representative frames and recheck affected edges after performance changes.
+  - **Deliver:** Pedagogy/visual review with source revisions, actual observations, repaired issues, before/after evidence and native-tool limitations.
+  - **Complete when:** The final rendered transitions preserve instructional meaning and visual identity, with actionable findings repaired and rechecked. A native Pedagogy result alone cannot establish browser parity.
+
+### Completion and handoff
+
+**Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all five work stages and the release handoff have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
+
+**Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the standalone release procedure owns GitHub Pages deployment and live verification; Study Guide ChatGPT Sites publication is separate. The optional release issue is a handoff artefact, not proof of live publication. No paid or limited Actions allowances without explicit task-specific permission.
+
+### Execution, documentation and handoff
+
+**Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
+
+When Job 4 is explicitly assigned (including as a standalone job), execute it autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain verified Job 4 task checkboxes as checked and keep their evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue to Job 5 only when the owner has explicitly assigned the full six-job sequence; a standalone Job 4 assignment stops after Job 4's handoff. For a six-job assignment, revisit its blockers after later jobs; for standalone Job 4, document unresolved blockers in the Job 4 evidence register and report them at handoff. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. For a six-job assignment, use the consolidated six-job reporting contract. For a standalone Job 4 assignment, report only Job 4's verified count, outstanding work and exact source revision; keep detailed evidence in the job files. Do not request routine approval. Use authorized free compute; paid or limited allowances require explicit task-specific permission.
+
+[Shared context](../Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md) · [Job 4 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%204%20Extended%20Context.md)
+
+This workstream is activated by an explicit standalone Job 4 assignment or by approval of the six-job sequence. Follow the autonomous execution and handoff rules above.
+
+**Identity:** The existing Triangle navigation, spatial transitions and animation experience.
+
+**Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.
+
+**Vision:** Every valid navigation action behaves consistently in both directions and at every level.
+
+**Goal:** Audit the complete valid transition matrix, repair actual defects and verify the result without flattening the intended visual design.
+
+| Subjob | Deliverable |
+|---|---|
+| 4A | Enumerate runtime states and valid transitions |
+| 4B | Verify keys, alternate controls, repeated input, depth and wraparound |
+| 4C | Review spatial orientation, continuity, timing, easing and glow |
+| 4D | Fix verified functional and visual defects |
+| 4E | Retest complete relevant transition matrix and add regressions |
+| 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
