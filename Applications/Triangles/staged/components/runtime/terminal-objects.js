@@ -3,12 +3,22 @@
  * Loaded after geometry.js in staged/manifest.json; shares the native
  * Canvas, projection, camera and motion runtime. No second renderer.
  *
- * PURPOSE AND SUCCESS
- * - Preserve all 27 reviewed terminal meanings with one spatial camera,
- *   coherent motion, depth cues and readable small/expanded presentations.
- * - The same implementation serves standalone Triangles and Gallery.
- * - Unknown identities use the existing generic fallback, not a second
- *   reviewed-identity renderer.
+ * FILE GOAL AND BOUNDARY
+ * - Own the canonical terminal concept models, 27 glyph compositions,
+ *   their local motion choreography and the reusable terminal paint primitives.
+ * - Consume the host's camera, Canvas and motion helpers; do not own the
+ *   camera, navigation, gallery integration, publication or graph taxonomy.
+ * - Preserve one source for standalone Triangles and Gallery. Unknown
+ *   identities retain the existing compatibility fallback.
+ * - Preserve a light holographic visual language: depth conveys meaning;
+ *   opaque volume is not the default or a proxy for pedagogical quality.
+ *
+ * FILE-LEVEL SUCCESS
+ * - One discoverable identity registry, one shared painter, and concept
+ *   models that remain testable without Canvas or camera state.
+ * - Clear ownership and no duplicated host runtime or generated output.
+ * - Readable small and expanded presentations, with meaningful static
+ *   states when motion is reduced.
  *
  * AI NAVIGATION (search symbols, not line numbers)
  * 1. TERMINAL_MOTION_SCALE -> DEFENCE_RESPONSES -> defenceMotionFrame:
