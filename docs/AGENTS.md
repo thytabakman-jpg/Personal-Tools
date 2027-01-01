@@ -1,5 +1,7 @@
 # Drawing Library: AI navigation
 
+**For agents entering through this document:**
+
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. [Artwork](Artwork/AGENTS.md), [App](App/AGENTS.md), [Catalogues](Catalogues/AGENTS.md), [Mappings](Mappings/AGENTS.md), [Scripts](Scripts/AGENTS.md), [Templates](Templates/AGENTS.md) and [Workshops](Workshops/AGENTS.md) compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run `Prepare Library v1.py --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
 **Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
