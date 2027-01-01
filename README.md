@@ -8,6 +8,12 @@ This root file is a **router plus retained system history**, not a sequential ma
 
 **Fast route:** [Task ownership](#start-here-task-ownership-and-navigation) → canonical source → its tests and release. For a broad inventory use [Root directory map](#root-directory-map); for tool semantics use [Tools documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md); for historical material use the relevant later section only after confirming the current owner. The remainder of this long README contains distinct tool contracts and historical context, not a single sequential onboarding procedure.
 
+## Root file placement and wrong-entry recovery
+
+The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Historical Records/`](Historical%20Records/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
+
+For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-task-ownership-and-navigation) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
+
 ## Start here: task ownership and navigation
 
 This repository contains two independently maintained systems: the [My Drawing Library](docs/README.md), which owns educational SVG artwork and its public site, and [Personal Tools](Documentation/README.md), which owns Python utilities and supporting code. **Choose the system by the task, not by the current folder or a similar-looking filename.** The current [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the inventory; the links below identify the editing authority.
