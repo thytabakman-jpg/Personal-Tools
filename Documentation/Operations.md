@@ -431,9 +431,6 @@ For grounded ICC, `outcome_revision` is an optional callback returning a reliabl
 
 The existing shared collaboration layer owns timing via `Core.performance.Metrics`; a persistent execution host may set one private absolute `PERSONAL_TOOLS_STATE_DIR` and use the sole `performance.sqlite3` destination. Never put diagnostic data into project files, public repositories, user-facing artifacts, separate ad hoc logs or Library uploads. With no authorized persistent destination, no fallback file is created. Full ICC flushes quietly. Other bound phases can use the same session metrics; no new logging gate or user-facing report is required. This does not establish persistent host configuration, full ChatGPT latency instrumentation or website publication.
 
-## Verification and Completion
-
-
 ### Adaptive Plan implementation
 
 A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](../ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](../ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
