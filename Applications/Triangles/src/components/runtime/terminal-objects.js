@@ -393,6 +393,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
     // The two centres retain distinct Z positions for perspective/parallax.
     spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
+    // Distinct depth meridians keep current and ideal recognisable edge-on.
+    spatialLoop(a,.18,'yz',.27);spatialLoop(b,.18,'yz',.27);
     spatialNode(a,.075);spatialNode(b,.075);
     spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
     spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
@@ -517,6 +519,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   }));
   channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
   for(const x of [-.63,0,.63])spatialLoop([x,0,0],.28,'yz',.22);
+  // One longitudinal contour ties the transverse physiological channels
+  // into a readable volume instead of disconnected edge-on cross sections.
+  spatialLoop([0,0,0],.37,'xz',.16);
   lab([0,.79],'Bodily activation');break;}
  // Felt intensity is one subjective experience, not another physiological path.
  case 'Felt':{
@@ -643,6 +648,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  case 'Others':{
   const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
   agent(a,.19);agent(b,.19);
+  // Two separate interaction volumes make reciprocity visible from either side.
+  spatialLoop(a,.24,'yz',.21);spatialLoop(b,.24,'yz',.21);
   const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
   for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,reduced?.54:cyc(q+i*.46),c,.085);}
   lab([0,.80],'Reciprocal influence');break;}
@@ -675,7 +682,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.70,.12,-.35],b=[.70,-.10,.35],route=[a,[-.18,0,-.07],[.28,-.02,.16],b],
    phase=reduced?.82:cyc(t*.19),response=unit((phase-.20)/.46);
   box(a,[.20,.20,.20],phase<.20?.70:.38);spatialNode(a,.08,phase<.20?.95:.50);
-  spatialNode(b,.13);beamPath(route,.42+.40*response,2.4);
+  spatialNode(b,.13);spatialLoop(b,.20,'yz',.24);
+  beamPath(route,.42+.40*response,2.4);
   arrow(route[2],b,.40+.54*response,2.1);
   seek(route,response,c,.095,.40+.58*response);
   lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;}
