@@ -281,9 +281,19 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const box=(centre,size,opacity=.22,col=c,open=false)=>{
   const v=Array.from({length:8},(_,i)=>centre.map((x,j)=>x+size[j]*(((i>>j)&1) ? .5 : -.5)));
   const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
-  const faces=ids.filter((_,i)=>!open||i!==0).map(f=>f.map(i=>v[i]));
-  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((x,i)=>x+q[i]/4),[0,0,0]))
-    .forEach((f,i)=>spatialFace(f,0,opacity*.72,.85,col));
+  // Deduplicate shared face edges: drawing each face separately doubled
+  // several strokes and made transparent enclosures appear heavy.
+  const edges=new Set();
+  for(const face of ids.filter((_,i)=>!open||i!==0)){
+   for(let i=0;i<face.length;i++){
+    const a=face[i],b=face[(i+1)%face.length];
+    edges.add(Math.min(a,b)+':'+Math.max(a,b));
+   }
+  }
+  for(const edge of edges){
+   const [a,b]=edge.split(':').map(Number);
+   spatialLine(v[a],v[b],opacity*.72,.85,col);
+  }
   return v;
  };
  // A shaped body has its own three world-space dimensions; the orientation
