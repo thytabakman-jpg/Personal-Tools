@@ -18,6 +18,15 @@ const inputs={sharedText:[],sharedKnowledge:{},blueprints:config,book:{questions
 const document={getElementById:id=>Object.hasOwn(inputs,id)?{textContent:JSON.stringify(inputs[id])}:null};
 const ctx=vm.createContext({console,document,window:{},structuredClone,fixtureRotation:rotation,fixtureVariant:variant,fixtureFirst:first});
 const modules=JSON.parse(contents('owned-source.json'));
+const admitted=JSON.parse(contents('modules.json'));
+const staged=JSON.parse(contents('staged-source.json'));
+assert.equal(modules.length,36,'Reviewed public inventory changed; re-audit ownership');
+assert.equal(admitted.length,19,'Private-admitted source group changed; update boundary with evidence');
+assert.equal(staged.length,17,'Staged source group changed; update boundary with evidence');
+assert.equal(new Set(modules).size,modules.length,'Duplicate reviewed source paths');
+assert.deepEqual([...new Set([...admitted,...staged])].sort(),[...modules].sort(),'Admitted and staged groups must partition reviewed source');
+assert.equal(admitted.filter(p=>staged.includes(p)).length,0,'Admitted and staged groups overlap');
+for(const p of modules)assert.ok(contents(p).length>0,'Missing or empty reviewed source: '+p);
 function load(n){const p=modules.find(p=>p.includes('/'+n+'-')&&p.endsWith('.js'));if(!p)throw Error('Missing module '+n);vm.runInContext(contents(p),ctx,{filename:p});}
 load('01');
 vm.runInContext("fixtureRotation.curriculum.approvedVariationIds.push('NCE-B'+fixtureFirst.id+'-V-'+PB.util.hash(JSON.stringify([fixtureVariant.kind,fixtureVariant.stem,fixtureVariant.choices||null,fixtureVariant.key]))); PB.storage={load:(k,v)=>v,save:()=>{},getRaw:()=>null,parseRaw:(s,v)=>v,readRaw:(k,v)=>v};",ctx);
