@@ -2,9 +2,33 @@
  * terminal-objects.js | Canonical terminal artwork and spatial primitives.
  * Loaded after geometry.js in staged/manifest.json; shares the native
  * Canvas, projection, camera and motion runtime. No second renderer.
+ *
+ * PURPOSE AND SUCCESS
+ * - Preserve all 27 reviewed terminal meanings with one spatial camera,
+ *   coherent motion, depth cues and readable small/expanded presentations.
+ * - The same implementation serves standalone Triangles and Gallery.
+ * - Unknown identities use the existing generic fallback, not a second
+ *   reviewed-identity renderer.
+ *
+ * AI NAVIGATION (search symbols, not line numbers)
+ * 1. TERMINAL_MOTION_SCALE -> DEFENCE_RESPONSES -> defenceMotionFrame:
+ *    pacing and the six illustrative defence responses.
+ * 2. modalAlternativesModel -> necessityContextsModel -> actionRouteModel
+ *    -> orientApproachModel: concept-level geometry and distinctions.
+ * 3. REVIEWED_TERMINAL_IDENTITIES -> terminalSpatialPainter:
+ *    reviewed identity inventory and shared XYZ faces, paths and surfaces.
+ * 4. reviewedTerminalGlyph: identity-specific artwork and movement.
+ * 5. terminalGlyph: compatibility fallback for unreviewed identities.
+ *
+ * EDITING AND VERIFICATION
+ * - Keep semantic models separate from Canvas and camera projection.
+ * - Preserve Possibility versus Choice commitment and Necessity invariance.
+ * - Preserve camera parity, reduced motion, small-radius legibility and
+ *   standalone/Gallery/OBS behaviour; verify visuals, not XYZ data alone.
+ * - Integration and release procedure: Applications/Triangles/README.md.
  */
-// === Terminal glyph registry and choreography ===
-// All 27 canonical terminal identities are reviewed by this painter.
+// === Motion profiles and defence choreography ===
+// All 27 canonical terminal identities are reviewed by this module.
 // One renderer serves miniature and expanded leaves; unknown identities retain
 // the legacy terminalGlyph() fallback for compatibility.
 // Semantic pacing is per glyph, not tied to camera speed or radius.
@@ -68,6 +92,7 @@ function defenceMotionFrame(t,index,still=false){
 //   Repetition. Do not assume these groups imply identical visual semantics.
 // Visual constraints: glyphs use one concept colour, support small radii,
 // reduced motion and the same host camera as the standalone and Gallery.
+// === Pure semantic models and progress ===
 // Shared progress normalization for pure terminal semantic models.
 // Keeps model evaluation independent of Canvas, camera and frame clocks.
 function terminalProgress(progress) {
@@ -133,6 +158,7 @@ function orientApproachModel(identity,progress=0){
 // Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
 // The array is intentionally separate from the painter so AI tools can audit
 // coverage without entering the Canvas drawing implementation.
+// === Reviewed terminal identity registry ===
 const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
@@ -161,6 +187,7 @@ function actionSpatialPoint(points,distances,u){
 // Shared spatial artwork primitives for canonical leaves and Ought details.
 // Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
 // for text; no automatic XY relief, duplicate camera or generic shape fallback.
+// === Shared spatial painter and 3D primitives ===
 function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
@@ -302,6 +329,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
 }
+// === Canonical reviewed terminal glyph artwork ===
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
@@ -570,6 +598,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
 // The 27 canonical identities are handled above. This generic fallback
 // is only for unreviewed identities; removed legacy per-identity branches were
 // unreachable because reviewedTerminalGlyph returns first for all 27.
+// === Unreviewed-identity compatibility fallback ===
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
  const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
