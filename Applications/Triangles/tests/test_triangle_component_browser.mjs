@@ -88,7 +88,7 @@ window.runTests=async()=>{
   await sleep(100);moving=await snapshot(pad);
   if(moving.spin&&moving.padPhase>changed.padPhase&&moving.hash!==changed.hash)break;
  }
- check(moving.spin&&moving.padPhase>changed.padPhase&&moving.hash!==changed.hash,'Native canvas animates through transport play');
+ check(moving.spin&&moving.padPhase>changed.padPhase&&moving.hash!==changed.hash,'Native canvas animates through transport play: '+JSON.stringify({before:changed,after:moving}));
  pad.controller.pause();await sleep(150);const paused=await snapshot(pad);await sleep(150);const held=await snapshot(pad);
  check(!held.spin&&held.padPhase===paused.padPhase,'Native affect clock pauses');
  terminal.controller.dispose();check(!terminal.frame.isConnected,'Component disposal unmounts only its iframe');
