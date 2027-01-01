@@ -9,5 +9,3 @@ Option A-D placeholder filenames identify unfinished scaffolds, not completed te
 ## Blank-card visual contract
 
 A blank placeholder contains only the established frame and divider: a 180 × 190 SVG viewBox with a translated/scaled 163 × 204 inner frame of radius 11 and its horizontal divider. Do not add dashed boxes, panels, titles, subtitles or explanatory art to a blank scaffold. For categorically wrong practices use the established stop-sign treatment; paired concepts or combined choices can use reusable concept cards. Refer to [CLAUDE.md](../../CLAUDE.md) for design decisions.
-
-Historical generation counts and baseline examples are preserved in the [README evidence archive](../../Documentation/History/Readme%20Evidence/README.md#feedback-blank-generation-baseline-historical).
