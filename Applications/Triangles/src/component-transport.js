@@ -35,22 +35,27 @@
     let disposed = false;
     const pending = [];
     let lastError = null;
+    function fail(message) {
+      if (lastError) return;
+      lastError = message;
+      ready = false;
+      pending.length = 0;
+      frame.dataset.componentError = message;
+      frame.dispatchEvent(new CustomEvent('triangle-component-error', {detail: {componentId, message}}));
+    }
     const onMessage = event => {
       if (disposed || event.source !== frame.contentWindow || event.origin !== 'null') return;
       const data = event.data;
       if (!data || data.protocol !== PROTOCOL || data.token !== token) return;
       if (data.type === 'error') {
-        lastError = data.message || 'Native component renderer failed';
-        frame.dataset.componentError = lastError;
-        frame.dispatchEvent(new CustomEvent('triangle-component-error', {detail: {componentId, message: lastError}}));
+        fail(data.message || 'Native component renderer failed');
         return;
       }
       if (data.type === 'ready' && data.revision !== sourceRevision) {
-        lastError = 'Renderer source revision mismatch';
-        frame.dataset.componentError = lastError;
+        fail('Renderer source revision mismatch');
         return;
       }
-      if (data.type === 'ready' && data.revision === sourceRevision) {
+      if (data.type === 'ready' && data.revision === sourceRevision && !ready && !lastError) {
         ready = true;
         send('setState', initialState);
         while (pending.length) {
@@ -60,7 +65,7 @@
       }
     };
     function send(method, payload = {}) {
-      if (disposed) return;
+      if (disposed || lastError) return;
       if (!METHODS.has(method)) throw new TypeError('Unsupported renderer method: ' + method);
       if (!ready) { pending.push([method, payload]); return; }
       frame.contentWindow.postMessage({protocol: PROTOCOL, token, method, payload}, '*');
