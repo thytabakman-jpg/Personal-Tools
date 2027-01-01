@@ -8,6 +8,8 @@ Historical case studies and superseded policies have been relocated to [archived
 **Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
 
+**AI navigation:** [Change to live website](#start-here-change--live-website) · [3D terminal navigation](#function-level-navigation-3d-terminal-change) · [Renderer responsibilities](#renderer-responsibility-map) · [Editable sources](#where-to-edit) · [Preserved boundaries](#boundaries-to-preserve). Use the relevant route; acceptance examples are not additional steps.
+
 ## Standalone release acceptance test
 
 Given a terminal-symbol or geometry repair, locate the actual editable source under [`staged/`](staged/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
