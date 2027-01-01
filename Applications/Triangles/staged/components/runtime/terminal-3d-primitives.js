@@ -1,6 +1,9 @@
-/* Additive, pure terminal-object 3D geometry helpers.
+/* EXPERIMENTAL / NON-PRODUCTION: additive, pure terminal-object 3D geometry helpers.
  * No Canvas, DOM, global camera, frame clock or Gallery ownership.
- * Not included in the production manifest until a qualified pilot.
+ * Not included in the production manifest. Its rotate/project implementations duplicate
+ * native cameraVector/project in staged/components/runtime/geometry.js; do not wire
+ * this module into production without consolidating with that authoritative projector.
+ * See Applications/Triangles/Documentation/Terminal Object Audit.md for the pilot disposition.
  */
 (function(root,factory){
   const api=factory();
