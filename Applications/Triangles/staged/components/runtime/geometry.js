@@ -648,10 +648,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Faces are local XYZ polygons; far faces paint before near faces.
  const spatialSurface=(faces,opacity=.22)=>{
   if(opacity<=0)return;
-  const ordered=faces.filter(vertices=>vertices.length>=3).map(vertices=>{
+  const ordered=faces.filter(vertices=>vertices.length>=3).map((vertices,index)=>{
    const projected=vertices.map(spatial);
-   return {projected,depth:projected.reduce((sum,q)=>sum+q.z,0)/projected.length};
-  }).sort((a,b)=>b.depth-a.depth);
+   return {projected,index,depth:projected.reduce((sum,q)=>sum+q.z,0)/projected.length};
+  }).sort((a,b)=>b.depth-a.depth||a.index-b.index);
   for(const {projected} of ordered){
    paint.save();paint.globalAlpha*=opacity;paint.fillStyle=c;
    paint.beginPath();
@@ -808,6 +808,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
      spatialLoop(centre,loopRadius,loopPlane,.48);
+     // The same invariant has a genuine face in every context, rather
+     // than only a wire outline. Draw the translucent face first so its
+     // edges and centre remain readable at small portal sizes.
+     spatialSurface([vertices],.13);
      spatialPath(vertices,.91,1.3,true);
      spatialNode(centre,.025,.58);
     });
