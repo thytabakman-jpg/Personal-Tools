@@ -5,7 +5,9 @@
  */
 function installTriangleIsolatedView(spec) {
   const {kind,space,name,record}=spec;
-  const planar=kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
+  // Only relationship artwork is authored on a plane. Terminal node glyphs
+  // contain native XYZ geometry and must retain their 3D camera projection.
+  const planar=kind==='edge';
   let time=0,rate=1,roll=0,orbitPitch=0;
   const canonicalRings=isGyroRings;
   // Camera offsets belong to this instance; the same native ring projection
