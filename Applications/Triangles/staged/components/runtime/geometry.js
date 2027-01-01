@@ -547,25 +547,50 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
    case 'Actuality':
     ring([0,0],.35,c,.36);ring([0,0],.12+.23*f,c,.65*(1-f));dot([0,0],.17,c,.15);bulb([0,0],.095);break;
+   // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
+   // across contexts. The third related concept, Choice, is drawn below in
+   // the action-process family: it commits to one of the same alternatives.
    case 'Possibility': {
-    // Three real depth-separated futures remain simultaneously accessible.
-    const start=[-.82,0,0],junction=[-.28,0,0];
-    const ends=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
-    spatialLine(start,junction,.8,1.3);spatialNode(start,.055);spatialNode(junction,.055);
-    ends.forEach((end,i)=>{spatialLine(junction,end,.70,1.2);spatialLoop(end,.105,'yz',.52);
-      spatialNode(end,.052,.92);});
-    lab([0,.82],'Available alternatives');break;
+    // Three simultaneously accessible futures, separated in actual depth.
+    // No branch is privileged: equal stroke weight encodes equal availability.
+    const origin = [-.82, 0, 0];
+    const fork = [-.28, 0, 0];
+    const alternatives = [
+     [.69, -.44, -.48],
+     [.84, 0, .05],
+     [.69, .44, .48]
+    ];
+    spatialLine(origin, fork, .8, 1.3);
+    spatialNode(origin, .055);
+    spatialNode(fork, .055);
+    alternatives.forEach(endpoint => {
+     spatialLine(fork, endpoint, .70, 1.2);
+     spatialLoop(endpoint, .105, 'yz', .52);
+     spatialNode(endpoint, .052, .92);
+    });
+    lab([0, .82], 'Available alternatives');
+    break;
    }
    case 'Necessity': {
-    // Different spatial contexts, one unchanged invariant through all of them.
-    const contexts=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
-    contexts.forEach((q,i)=>{
-     spatialLoop(q,.25,'yz',.48);
-     const a=[q[0],q[1]-.115,q[2]],b=[q[0],q[1]+.07,q[2]-.105],d=[q[0],q[1]+.07,q[2]+.105];
-     spatialLine(a,b,.91,1.3);spatialLine(b,d,.91,1.3);spatialLine(d,a,.91,1.3);
-     spatialNode(q,.025,.58);
+    // The contexts differ in 3D location, while the same triangular invariant
+    // appears inside each one. Necessity is not a single selected alternative.
+    const contexts = [
+     [-.57, 0, -.46],
+     [0, 0, .34],
+     [.57, 0, -.26]
+    ];
+    contexts.forEach(centre => {
+     spatialLoop(centre, .25, 'yz', .48);
+     const lower = [centre[0], centre[1] - .115, centre[2]];
+     const upperNear = [centre[0], centre[1] + .07, centre[2] - .105];
+     const upperFar = [centre[0], centre[1] + .07, centre[2] + .105];
+     spatialLine(lower, upperNear, .91, 1.3);
+     spatialLine(upperNear, upperFar, .91, 1.3);
+     spatialLine(upperFar, lower, .91, 1.3);
+     spatialNode(centre, .025, .58);
     });
-    lab([0,.70],'Same invariant in every context');break;
+    lab([0, .70], 'Same invariant in every context');
+    break;
    }
    case 'Desire':{
     const source = [-.67, 0], destination = [.67, 0];
@@ -689,22 +714,36 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
    case 'Choice': {
-    // Alternatives remain visible; a single path becomes committed.
-    const start=[-.82,0,0],junction=[-.28,0,0];
-    const ends=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
-    const phase=cyc(t*.13);
-    spatialLine(start,junction,.82,1.2);spatialNode(start,.052);spatialNode(junction,.052);
-    ends.forEach((end,i)=>{
-     const chosen=i===1,opacity=chosen?.98:.34;
-     spatialLine(junction,end,opacity,chosen?2.1:1);
-     spatialLoop(end,chosen?.12:.085,'yz',opacity*.75);
-     spatialNode(end,.05,opacity);
-     if(chosen){const progress=unit(phase/.57);
-      const q=junction.map((v,j)=>v+(end[j]-v)*progress);
-      spatialNode(q,.055,phase<.57?.94:.25);
+    // A choice is a commitment, not the disappearance of other possibilities.
+    // All three depth-separated options remain visible; one route is emphasised
+    // and receives a moving marker. This contrasts with Possibility above.
+    const origin = [-.82, 0, 0];
+    const fork = [-.28, 0, 0];
+    const alternatives = [
+     [.69, -.44, -.48],
+     [.84, 0, .05],
+     [.69, .44, .48]
+    ];
+    const selectedIndex = 1;
+    const phase = cyc(t * .13);
+    spatialLine(origin, fork, .82, 1.2);
+    spatialNode(origin, .052);
+    spatialNode(fork, .052);
+    alternatives.forEach((endpoint, index) => {
+     const selected = index === selectedIndex;
+     const opacity = selected ? .98 : .34;
+     spatialLine(fork, endpoint, opacity, selected ? 2.1 : 1);
+     spatialLoop(endpoint, selected ? .12 : .085, 'yz', opacity * .75);
+     spatialNode(endpoint, .05, opacity);
+     if (selected) {
+      const progress = unit(phase / .57);
+      const marker = fork.map((coordinate, axis) =>
+       coordinate + (endpoint[axis] - coordinate) * progress);
+      spatialNode(marker, .055, phase < .57 ? .94 : .25);
      }
     });
-    lab([0,.82],'One selected option');break;
+    lab([0, .82], 'One selected option');
+    break;
    }
    case 'Planning': {
      const points = [[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
