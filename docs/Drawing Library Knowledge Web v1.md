@@ -23,7 +23,7 @@ Recover the correct work location from any entry point. This is a **navigation a
 
 ## Public Triangle function navigation
 
-For a 3D terminal or Gallery rendering issue: [native camera](../Applications/Triangles/staged/components/runtime/geometry.js#L37) → [projection](../Applications/Triangles/staged/components/runtime/geometry.js#L59) → [terminal dispatch](../Applications/Triangles/staged/components/runtime/geometry.js#L367) → [Gallery transport and camera forwarding](../Applications/Triangles/staged/component-gallery-adapter.js#L23-L38). [Terminal semantics](../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md) and [standalone release](../Applications/Triangles/README.md) are separate authorities. The [Gallery presentation owner](../Applications/Triangle%20Gallery/README.md) does not own native geometry.
+For a 3D terminal or Gallery rendering issue: [native camera](../Applications/Triangles/staged/components/runtime/geometry.js) → [projection](../Applications/Triangles/staged/components/runtime/geometry.js) → [terminal dispatch](../Applications/Triangles/staged/components/runtime/geometry.js) → [Gallery transport and camera forwarding](../Applications/Triangles/staged/component-gallery-adapter.js). [Terminal semantics](../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md) and [standalone release](../Applications/Triangles/README.md) are separate authorities. The [Gallery presentation owner](../Applications/Triangle%20Gallery/README.md) does not own native geometry.
 
 ## Find a canonical artwork file
 
