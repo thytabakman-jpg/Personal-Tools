@@ -1,6 +1,6 @@
 # Triangle Gallery application source
 
-This directory owns the **editable public Gallery presentation source**, not the canonical Triangle renderer or educational SVG artwork.
+This directory owns the **editable public Gallery presentation source**, not the canonical Triangle renderer or educational SVG artwork. The [Triangles README](../Triangles/README.md) owns public native renderer and standalone publication. The [Visual Sites Living Plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) owns migration state. Historical ICC-System workflow references are provenance, not an instruction to transfer public source ownership back.
 
 - [Triangle Gallery.template](Triangle%20Gallery.template): qualified Gallery UI template. Its Git blob is checked against the native Triangle release receipt; any template change requires the current [Triangles release qualification](../Triangles/README.md#start-here-change--live-website), not an assumption that a historical ICC-System publisher remains authoritative.
 - [Triangle Gallery Presentation.css](Triangle%20Gallery%20Presentation.css): Gallery-only presentation CSS, copied unchanged to the existing public root URL by the [site builder](../../docs/Build%20Library%20Site.py).
