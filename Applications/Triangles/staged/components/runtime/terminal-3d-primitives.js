@@ -7,6 +7,15 @@
  * API contract: rotate/project/path/face/sortFaces are isolated experiment utilities;
  * callers must not assume equivalence with host camera roll, parent tumble, pan or
  * viewport scaling. This module is intentionally NOT the canonical runtime API.
+ * Function contracts:
+ *   vector/camera validate finite inputs and positive zoom.
+ *   rotate applies local yaw and pitch only, not native parent tumble/spin.
+ *   project uses caller-supplied focal, scale and origin; returns null behind
+ *   the near plane. path returns per-point projections (possibly null).
+ *   face returns null if any vertex is clipped; sortFaces orders far to near.
+ * These are testable experimental semantics, not evidence of production parity.
+ * Migration decision: keep the isolated experiment intact until callers and
+ * tests are audited; never register it as a second native projector.
  * Geometry-only consumers may use sortFaces, but production camera work belongs
  * to native geometry.js. Retain until experimental tests/consumers are audited.
  */
