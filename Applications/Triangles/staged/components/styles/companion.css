@@ -1,0 +1,874 @@
+/* AI cascade note: companion layout, controls, curriculum cards, geometry refinements, and icon-only controls are organised in successive sections. Later declarations may intentionally override earlier rules; trace selector specificity and viewport conditions before deduplicating. */
+/* Learning companion and source-map presentation. */
+.companion-head {
+  position:sticky;
+  top:-19px;
+  background:#101d2e;
+  z-index:2;
+  padding:5px 0 10px;
+  border-bottom:1px solid var(--line)
+}
+.lesson-card {
+  background:#122438;
+  border:1px solid #2c435a;
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0
+}
+.lesson-card p:last-child {
+  margin:0
+}
+.lesson-card h3 {
+  margin:0 0 7px
+}
+.example {
+  border-left:2px solid var(--accent,#a3bdd9);
+  padding-left:10px;
+  color:#d2e2f3!important
+}
+.axis {
+  margin:13px 0
+}
+.axis-title {
+  font-size:12px;
+  font-weight:600;
+  color:#e0efff;
+  display:flex;
+  justify-content:space-between
+}
+.axis input {
+  width:100%;
+  margin:9px 0 2px;
+  accent-color:var(--axis-color,#8bd2d9);
+  cursor:pointer
+}
+.axis-labels {
+  display:flex;
+  justify-content:space-between;
+  gap:3px;
+  color:#a4bbd1;
+  font-size:10px
+}
+.axis-labels span:nth-child(2) {
+  text-align:center
+}
+.axis-labels span:last-child {
+  text-align:right
+}
+.axis-note {
+  font-size:11px!important;
+  margin:5px 0 0!important
+}
+.mini-triangle {
+  width:100%;
+  display:block;
+  margin:8px 0
+}
+.rel .meaning {
+  display:block;
+  margin-top:5px;
+  font-size:11px;
+  line-height:1.45;
+  color:#a5bad0
+}
+.portal[aria-pressed=true] {
+  border-color:var(--c);
+  background:#23384f
+}
+.palette-row {
+  display:grid;
+  grid-template-columns:13px 1fr auto;
+  gap:8px;
+  align-items:center;
+  padding:7px 0;
+  border-bottom:1px solid #263a50;
+  font-size:11px
+}
+.palette-row i {
+  width:13px;
+  height:13px;
+  border-radius:4px;
+  background:var(--c)
+}
+.palette-row code {
+  font-size:10px;
+  color:#b5c8df
+}
+.palette-select {
+  width:100%;
+  background:#1b3046;
+  color:var(--ink);
+  border:1px solid #3b536e;
+  border-radius:7px;
+  padding:8px;
+  font:inherit;
+  font-size:12px
+}
+.map-dialog {
+  width:min(96vw,1450px);
+  height:min(94vh,1200px);
+  max-width:none;
+  max-height:none;
+  border:1px solid #405c77;
+  border-radius:15px;
+  background:#0d192a;
+  color:var(--ink);
+  padding:0;
+  overflow:hidden
+}
+.map-dialog::backdrop {
+  background:#030910c9;
+  backdrop-filter:blur(5px)
+}
+.map-shell {
+  display:flex;
+  flex-direction:column;
+  height:100%
+}
+.map-head {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px 15px;
+  border-bottom:1px solid var(--line);
+  background:#101d2e
+}
+.map-head strong {
+  font-size:14px
+}
+.map-scroll {
+  flex:1;
+  overflow:auto;
+  min-height:0;
+  padding:12px;
+  background:var(--bg)
+}
+.map-svg {
+  margin:auto;
+  width:100%;
+  min-width:0
+}
+.map-svg svg {
+  display:block;
+  width:100%;
+  height:auto;
+  color:#eaf3ff
+}
+.map-note {
+  font-size:11px;
+  color:var(--muted);
+  padding:8px 15px;
+  border-top:1px solid var(--line)
+}
+.selected-leaf {
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:6px
+}
+.concept-source a {
+  color:#a5d7fc;
+  text-decoration:underline
+}
+.companion-body[hidden] {
+  display:none
+}
+.mode-caption {
+  font-size:10px;
+  color:var(--muted)
+}
+@media(max-width:800px) {
+  .companion-head {
+    position:static
+  }
+  .map-dialog {
+    width:96vw;
+    height:92vh
+  }
+  .map-head .spacer {
+    display:none
+  }
+  .map-head strong {
+    width:100%
+  }
+}
+
+
+@media(min-width:1000px) {
+  .toolbar button {
+    padding:7px 9px
+  }
+}
+
+
+.option-review {
+  margin:12px 0;
+  padding:10px;
+  border:1px solid #344d67;
+  border-radius:9px;
+  background:#0e1c2c
+}
+.option-review>summary {
+  cursor:pointer;
+  font-size:12px;
+  font-weight:650;
+  color:#c9def2
+}
+.option-review-item {
+  padding:9px 0;
+  border-top:1px solid #2b4058
+}
+.option-review-item h4 {
+  margin:3px 0 5px
+}
+.option-review-item p {
+  margin:4px 0;
+  font-size:11px
+}
+.option-review-item:first-of-type {
+  margin-top:8px
+}
+
+/* Motion controls and responsive companion/map refinements. */
+.workspace.companion-closed {
+  grid-template-columns:minmax(0,1fr)
+}
+#companion[hidden] {
+  display:none
+}
+.companion-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+.companion-title button {
+  font-size:16px;
+  padding:0 8px;
+  line-height:1.6
+}
+.companion-head {
+  padding-top:0
+}
+.companion-details {
+  border-top:1px solid #2b4058;
+  margin-top:16px;
+  padding:10px 0
+}
+.companion-details>summary {
+  font-size:12px;
+  color:#bcd0e7;
+  cursor:pointer
+}
+.concept-entry {
+  background:#14263a;
+  border:1px solid #2c435a;
+  border-radius:9px;
+  margin:7px 0;
+  overflow:hidden
+}
+.concept-entry summary {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 11px;
+  cursor:pointer;
+  list-style:none
+}
+.concept-entry summary::-webkit-details-marker {
+  display:none
+}
+.concept-entry summary:after {
+  content:'›';
+  margin-left:auto;
+  color:#9cb5d0;
+  font-size:17px;
+  line-height:1;
+  transition:transform .15s
+}
+.concept-entry[open] summary:after {
+  transform:rotate(90deg)
+}
+.concept-entry[open] {
+  border-color:var(--c)
+}
+.concept-entry-body {
+  padding:0 11px 12px
+}
+.concept-entry-body p {
+  margin:6px 0 10px
+}
+.concept-entry-body .mini-triangle {
+  max-height:120px
+}
+.concept-entry-body .example {
+  font-size:11px
+}
+.concept-entry-body button {
+  width:100%;
+  margin-top:5px
+}
+.current-spectrum {
+  margin:10px 0
+}
+.concept-source {
+  margin-top:16px!important;
+  font-size:10px!important
+}
+
+/* Click regions are parent-document controls, never SVG scripts or links. */
+.triangle-hotspot {
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:6px;
+  cursor:pointer
+}
+.triangle-hotspot:hover,.triangle-hotspot:focus-visible {
+  background:#a3bdd922!important;
+  border-color:#a3bdd9!important;
+  outline:2px solid #e0efff;
+  outline-offset:-2px
+}
+
+
+/* Consistent compact tabs, visible selection and comfortable reading. */
+.companion-tabs button:focus-visible,.lesson-card button:focus-visible {
+  outline:2px solid #8bd2d9;
+  outline-offset:2px
+}
+
+.lesson-card {
+  line-height:1.55
+}
+
+.lesson-card h2,.lesson-card h3 {
+  overflow-wrap:anywhere
+}
+
+ 
+/* Keep the panel's grid track and sticky controls unscaled. The content
+   reflows at the reading scale instead of transforming the workspace. */
+#companion .companion-reading-zoom {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:7px 0;
+  color:var(--muted);
+  font-size:11px
+}
+
+#companion .companion-reading-zoom button {
+  min-height:32px;
+  min-width:34px;
+  padding:4px 7px;
+  white-space:nowrap
+}
+
+#companion #companionZoomReset {
+  font-variant-numeric:tabular-nums;
+  min-width:55px
+}
+
+body.study-mode #companion .companion-reading-zoom {
+  display:none
+}
+
+#companion #conceptPanel,#companion #crumb {
+  zoom:var(--companion-reading-scale,1);
+  overflow-wrap:anywhere
+}
+
+
+/* Companion instructional cards and controls. */
+.companion-tabs {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:4px;
+  margin:10px 0 13px;
+  flex-wrap:wrap
+}
+
+.companion-tabs button {
+  min-width:0;
+  min-height:36px;
+  white-space:normal;
+  line-height:1.2;
+  flex:1;
+  padding:7px 3px;
+  font-size:11px
+}
+
+.companion-tabs [aria-selected=true] {
+  color:var(--ink);
+  background:#29435e;
+  border-color:#7896b4
+}
+
+.companion-tabs button[aria-selected=true] {
+  background:#29435e;
+  border-color:#8eb5d6;
+  color:#fff
+}
+
+.companion-view[hidden] {
+  display:none
+}
+
+.companion-view h2 {
+  margin:8px 0 7px
+}
+
+.companion-view h3 {
+  margin:18px 0 8px
+}
+
+.lesson-card,.model-note,.feedback-card,.practice-card,.comparison-card,.guided-card {
+  background:#122438;
+  border:1px solid #2c435a;
+  border-radius:10px;
+  padding:12px;
+  margin:10px 0
+}
+
+.lesson-card p,.model-note p,.feedback-card p,.practice-card p,.comparison-card p,.guided-card p {
+  margin:6px 0
+}
+
+.lesson-card .example,.concept-card .example,.relation-card .example {
+  border-left:2px solid var(--accent,#8bb5d8);
+  padding-left:9px;
+  color:#d2e2f3
+}
+
+.model-note {
+  border-left:3px solid #d5ae6b;
+  background:#19283a
+}
+
+.model-note strong {
+  display:block;
+  font-size:11px;
+  color:#f0d7a6;
+  margin-bottom:4px
+}
+
+.concept-grid,.relation-grid,.comparison-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px
+}
+
+.concept-card,.relation-card,.cross-card {
+  background:#14263a;
+  border:1px solid #2c435a;
+  border-radius:9px;
+  padding:10px;
+  margin:7px 0
+}
+
+.concept-card {
+  border-left:3px solid var(--accent,#8bb5d8)
+}
+
+.concept-card h4,.relation-card h4,.cross-card h4 {
+  font-size:13px;
+  margin:0 0 5px;
+  color:#eff7ff
+}
+
+.concept-card p,.relation-card p,.cross-card p {
+  font-size:11px;
+  color:#b7cbe0;
+  margin:6px 0;
+  line-height:1.5
+}
+
+.concept-card .type-label {
+  font-size:10px;
+  color:#a9c5df;
+  letter-spacing:.02em;
+  margin-bottom:5px
+}
+
+.card-actions {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:8px
+}
+
+.card-actions button {
+  font-size:10px;
+  padding:5px 8px
+}
+
+.relation-card {
+  border-left:3px solid #7fa5c7
+}
+
+.relation-endpoints {
+  font-size:10px;
+  color:#9fb7cf;
+  margin-bottom:5px
+}
+
+.relationship-select {
+  width:100%;
+  text-align:left;
+  background:#14263a;
+  border:1px solid #2c435a;
+  padding:10px;
+  margin:6px 0
+}
+
+.relationship-select[aria-pressed=true] {
+  border-color:#b4d8f4;
+  background:#213b54
+}
+
+.cross-card {
+  border-left:3px solid #bd9bdc
+}
+
+.axis-group {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:4px
+}
+
+.current-spectrum {
+  background:#14263a;
+  border:1px solid #2c435a;
+  border-radius:9px;
+  padding:10px;
+  margin:8px 0
+}
+
+.axis-note {
+  line-height:1.45
+}
+
+.mode-tag {
+  display:inline-flex;
+  align-items:center;
+  border:1px solid #46617d;
+  border-radius:999px;
+  padding:2px 7px;
+  font-size:9px;
+  color:#b9d0e7;
+  margin:3px 4px 3px 0
+}
+
+.model-stat {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  border-bottom:1px solid #293e54;
+  padding:7px 0;
+  font-size:11px;
+  color:#c1d2e4
+}
+
+.model-stat strong {
+  color:#f0f6ff;
+  font-variant-numeric:tabular-nums
+}
+
+.select-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:9px 0
+}
+
+.select-row label {
+  font-size:10px;
+  color:#9eb5ce;
+  display:block
+}
+
+.select-row select {
+  width:100%;
+  margin-top:4px;
+  background:#1b3046;
+  color:var(--ink);
+  border:1px solid #3b536e;
+  border-radius:7px;
+  padding:8px;
+  font:inherit;
+  font-size:11px
+}
+
+.compare-col {
+  background:#14263a;
+  border:1px solid #2c435a;
+  border-radius:9px;
+  padding:10px;
+  min-width:0
+}
+
+.compare-col h4 {
+  margin:0 0 7px;
+  color:#fff
+}
+
+.compare-col p {
+  font-size:11px;
+  color:#b7cbe0
+}
+
+.choice-list {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:6px;
+  margin:10px 0
+}
+
+.choice-option {
+  width:100%;
+  text-align:left;
+  padding:9px 10px;
+  background:#14263a;
+  border:1px solid #38516b;
+  font-size:11px
+}
+
+.choice-option[aria-pressed=true] {
+  border-color:#8fc6ee;
+  background:#203a53
+}
+
+.choice-option.is-answer {
+  border-color:#79c6a0;
+  background:#183a34
+}
+
+.choice-option.is-wrong {
+  border-color:#d98d8d;
+  background:#412a34
+}
+
+.feedback-card.correct {
+  border-color:#4c9d7d
+}
+
+.feedback-card.incorrect {
+  border-color:#b77979
+}
+
+.feedback-title {
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:5px
+}
+
+.feedback-card.correct .feedback-title {
+  color:#8ee0b7
+}
+
+.feedback-card.incorrect .feedback-title {
+  color:#ffb1a9
+}
+
+.original-answer {
+  font-size:10px;
+  color:#a8bfd7;
+  background:#0d1a2a;
+  border-radius:6px;
+  padding:7px;
+  margin:8px 0
+}
+
+.compare-pair {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin:8px 0
+}
+
+.compare-pair>div {
+  min-width:0;
+  background:#0e1c2c;
+  border:1px solid #30465e;
+  border-radius:8px;
+  padding:8px
+}
+
+.compare-pair h5 {
+  font-size:11px;
+  margin:0 0 5px
+}
+
+.compare-pair p {
+  font-size:10px;
+  color:#b7cbe0;
+  overflow-wrap:anywhere
+}
+
+.companion-actions {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:10px 0
+}
+
+.companion-actions button {
+  font-size:11px
+}
+
+.guide-progress {
+  height:4px;
+  background:#263b52;
+  border-radius:9px;
+  overflow:hidden;
+  margin:7px 0
+}
+
+.guide-progress span {
+  display:block;
+  height:100%;
+  background:#8cc9e9
+}
+
+.small-muted {
+  font-size:10px!important;
+  color:#8ea9c3!important
+}
+
+
+.root-research-svg {
+  max-height:none!important;
+  overflow:visible
+}
+.root-research-card .lens-buttons button {
+  flex:1;
+  min-height:40px
+}
+.root-research-card .lens-buttons button[aria-pressed="true"] {
+  outline:2px solid #b3c7df;
+  outline-offset:-2px
+}
+.root-research-card a {
+  overflow-wrap:anywhere
+}
+
+
+/* Companion curriculum additions: preserve the approved navy/semantic palette. */
+.curriculum-card {
+   border-color: #39536d;
+}
+
+.curriculum-card .teaching-svg {
+   display:block;
+   width:100%;
+   max-width:560px;
+   margin:.5rem auto;
+   height:auto;
+}
+
+.curriculum-card .lens-buttons {
+   margin:.6rem 0;
+}
+
+.curriculum-card .lens-buttons button[aria-pressed="true"],.curriculum-card .choice-option[aria-pressed="true"] {
+   outline:2px solid #91ABC8;
+   outline-offset:2px;
+}
+
+.curriculum-card button:focus-visible,.curriculum-card a:focus-visible {
+   outline:2px solid #EAF3FF;
+   outline-offset:3px;
+}
+
+.curriculum-card .curriculum-source-link {
+   display:block;
+   margin-top:.45rem;
+   overflow-wrap:anywhere;
+   line-height:1.4;
+}
+
+.curriculum-card .curriculum-reference {
+   border-top:1px solid #39536d;
+   padding-top:.7rem;
+   margin-top:.6rem;
+   overflow-wrap:anywhere;
+}
+
+.curriculum-card .comparison-grid {
+   min-width:0;
+}
+
+.curriculum-card .choice-option {
+   overflow-wrap:anywhere;
+   white-space:normal;
+}
+
+
+/* Companion geometry revision: natural SVG aspect ratio, consistent coordinate scaling. */
+#companion .teaching-svg {
+   max-height:none;
+   max-width:560px;
+   width:100%;
+   height:auto;
+   margin:8px auto;
+}
+
+#companion .mini-triangle {
+   max-height:none;
+   height:auto;
+}
+
+
+@media(max-width:420px) {
+  .select-row {
+    grid-template-columns:1fr
+  }
+  .companion-tabs button {
+    font-size:10px
+  }
+  .compare-pair {
+    grid-template-columns:1fr
+  }
+}
+
+
+/* Icon-only Triangle Companion controls: source paths shared with the Study Guide. */
+.companion-tabs button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:5px;
+  white-space:nowrap;
+  color:#c7a0ff;
+  border-color:#63448e
+}
+
+.companion-tabs button svg {
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none
+}
+
+.companion-tabs button[aria-selected=true] {
+  background:#392657;
+  border-color:#b88af4;
+  color:#e5d0ff
+}
+
+.companion-tabs button:focus-visible {
+  outline:2px solid #c7a0ff;
+  outline-offset:2px
+}
+
+
+/* Hide only the Triangle Companion's reading-size and diagram sizing controls. */
+#triangleWorkspace #companion .companion-reading-zoom,
+#triangleWorkspace #companion [data-triangle-learn-visual] > button[aria-pressed] {
+  display:none
+}
