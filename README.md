@@ -2,7 +2,9 @@
 
 ## Document structure and reading order
 
-This root file is a **router plus retained system history**, not a sequential manual. The [task table](#start-here-task-ownership-and-navigation) is the default entry. The [root directory map](#root-directory-map) is an inventory. [Tool selection](#select-a-tool), [architecture](#architecture-and-operating-principles) and [development](#development-and-use) explain current tool operation. The [portable release synchronization](#portable-release-synchronization) section and later receipts preserve operational and historical detail; verify their status against code and current release evidence. Do not use older tool receipts to override the [current Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) or [Library](docs/README.md) authorities.
+**Current instructions live in the task router and the linked subsystem owners.** Later sections retain tool contracts, point-in-time evidence and release history. When two instructions conflict, use the more specific current owner and verify its implementation; do not silently adopt an older numerical policy or release claim.
+
+This root file is a **router plus retained system history**, not a sequential manual. The [task table](#start-here-task-ownership-and-navigation) is the default entry. The [root directory map](#root-directory-map) is an inventory. [Tool selection](#select-a-tool), [architecture](#architecture-and-operating-principles) and [development](#development-and-use) explain current tool operation. The [portable release synchronization](#portable-release-synchronization) section governs the current distribution procedure, while its receipts preserve historical evidence; verify their status against code and current release evidence. Do not use older tool receipts to override the [current Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) or [Library](docs/README.md) authorities.
 
 ## Reading map
 
@@ -153,7 +155,9 @@ The source-grounded routes include executable regressions for incomplete coverag
 
 Use normal collaborative ICC `run_full` with ten primary families, four other-family assistants per primary, and shared default 100-call ceiling. Earlier four-primary and twelve-call statements are historical, not current instructions. Prose now supports `audit_sense_links` for declared cross-occurrence semantic identity; structural checks and semantic correctness remain distinct.
 
-# Personal Tools
+## Personal Tools: native reasoning tools and historical implementation evidence
+
+The following tool-family descriptions, counts and release receipts describe the state recorded when written. For current execution policy use [Current full collaboration policy (v2)](#current-full-collaboration-policy-v2), [tool selection](#select-a-tool), and the linked specifications. For the current distribution, resolve the [stable Library discovery contract](#portable-release-synchronization) rather than treating a version number below as current.
 
 For economical full or scoped collaboration, use the [execution and delivery guidance](Documentation/Integration/README%20GitHub%20Integration.md#economical-execution-and-delivery): a compact first view, exact receipt retrieval, evidence-revision-aware intermediate review reuse, and a single optional private timing sink. Capacity, modularity and independent final verification remain intact.
 
@@ -237,7 +241,9 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 
 Every material repository change invokes the [change-triggered system refresh](Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
 
-## Status
+## Status: recorded evidence, not live release authority
+
+The counts and version identifiers in this section are historical snapshots. Confirm current test results, source inventory and release evidence through [Documentation index](Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
 Five standalone continuity refinements are integrated in source (Reconcile, Currentness, Observe, Architect and Plan), with 437 passing local scoped tests. The combined ICC and continuity changes are included in verified portable v1.23. See the [individual refinement receipt](Documentation/README.md#individual-continuity-refinement).
 
@@ -378,9 +384,9 @@ See [Population Opportunity Extensions](Documentation/Population%20Opportunity%2
 [GitHub-first tool integration and refresh](Documentation/Integration/README%20GitHub%20Integration.md) is the exact tracked handoff included in each successor runtime ZIP. Integrate authorized improvements in GitHub before refreshing or retiring their candidate. Do not allow a ZIP-only implementation to disappear on refresh.
 
 
-## Current shared collaboration and optimization
+## Historical collaboration policy (v1, superseded)
 
-See [Tool Collaboration and Optimization v1](Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md). Ordinary ICC defaults to 4 distinct successful families and 10 direct calls; explicit larger budgets remain available. An optional Core collaboration session uses a default shared 100-call ceiling and preserves application identities, nested receipts and direct profile limits. Native functions remain independently callable. Semantic discovery and host qualification remain open. Prior release receipts are historical, not current defaults.
+[Tool Collaboration and Optimization v1](Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md) records the earlier four-family and ten-call ICC defaults. **Do not use these as current defaults.** The active [v2 full collaboration policy](#current-full-collaboration-policy-v2) governs full ICC; scoped operations retain their own explicit contracts. The v1 document remains available for historical comparison, not as a competing execution authority.
 
 <!-- REPOSITORY-DIRECTORY:START -->
 ## Repository directory
