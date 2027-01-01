@@ -7,6 +7,10 @@ Inputs: canonical staged renderer, qualified Gallery template and catalogue.
 Outputs: candidate HTML pages, catalogue, hashes and release receipt.
 Verification: native component browser suite, public-data audit and rollback data.
 Boundary: never writes into docs/Triangles or publishes a live release.
+Pedagogy/release contract: the candidate is checked as a coherent standalone,
+component and Gallery trio. Source-level 3D improvements are not proof of
+visual teaching quality; verify rendered terminal semantics and camera parity
+before claiming a visual pass. The receipt records qualification, not pedagogy.
 Owner: Applications/Triangles/README.md documents the publication procedure.
 """
 import argparse
