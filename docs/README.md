@@ -2,6 +2,11 @@
 
 > **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
+
+## Reader acceptance test
+
+For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
+
 ## Reading order and authority
 
 1. **Locate a task:** use [task router](#task-router-where-to-go-next) and [site roles](#site-roles-and-direct-links).
