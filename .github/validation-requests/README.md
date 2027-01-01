@@ -2,6 +2,8 @@
 
 **For agents entering through this document:**
 
+## Navigation
+
 Use a single inert JSON request file under this directory on main when manual Actions dispatch is unavailable. These existing workflows run on standard GitHub-hosted Ubuntu in this public repository; verify public visibility and free execution eligibility first. No private inputs, credentials, paths, commands, or user content belong in a public request or log.
 
 | Request filename | Existing workflow | Scope |
@@ -20,6 +22,6 @@ Create the selected file if absent, or replace its request identifier with a fre
 
 Use the narrowest relevant check. Retain publisher serialization and native state-store serialization because they guard shared state; Goal Frame supersedes obsolete runs on the same branch. Existing dependency-audit, source-export and batch artifact routes have their own storage/authorization boundaries; no new route is added for them. Site publication remains governed by the existing publisher and separate authorization.
 
-### Exact release evidence and independent integration checks
+#### Exact release evidence and independent integration checks
 
 For automatic post-publication validation, [live asset verification](../workflows/verify-library-live.yml) and [browser regression](../workflows/browser-library.yml) check out the successful publishing workflow's exact head SHA, not the current default-branch tip. Direct requests check their own event SHA and compare the served bytes with that source. A newer concurrently published release can supersede the checked revision: inspect the successful newer publication and its own verification rather than interpreting a stale run as a release regression. The Drawing Library browser checks are independent of the separate Study Guide service; its read-only cross-origin integration check is available via the explicit browser-workflow manual input. Pull requests check candidate test syntax, not a future live release. Normal site-source changes are verified after the Pages workflow instead of launching a duplicate browser job before Pages finishes.
