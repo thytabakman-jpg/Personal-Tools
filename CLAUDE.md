@@ -2,13 +2,19 @@
 
 **For agents entering through this document:**
 
-## Ownership and Authority
+## Role and Scope
 
-### Instruction priority and document roles
 
-**Task-first path:** identify the task in the table below; follow the linked canonical README and exact source symbols; inspect real imports, manifest, tests and consumers; then use the owning release procedure. The [repository root README](README.md) routes ownership, the [Knowledge Web](Documentation/Knowledge%20Web.md) maps dependencies, and [Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) and [Drawing Library](docs/README.md) own their respective implementation-specific instructions. The remaining sections provide operating conventions and task context; current source evidence and owning release instructions take precedence.
+### What this repository is
+
+[Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) is the GitHub repository for [My Drawing Library](docs/), its public website, editable educational SVG artwork and supporting application files, alongside a [Python tools system](README.md), tests, maintenance utilities and documentation. The Drawing Library is published at [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The related [Study Guide and Triangle application](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) is maintained in [ICC-System](https://github.com/thytabakman-jpg/ICC-System). Together, the Drawing Library and Study Guide support the creation, organisation, presentation and reuse of educational visuals.
+
+### Claude's overall assignment
+
+Claude's primary work is to **develop, improve and maintain My Drawing Library and its integration with the Study Guide**. That includes creating and repairing educational cards, composing visuals, maintaining interactive displays and Triangle behaviour, keeping source files and catalogues consistent, integrating approved work across the two repositories, and verifying releases to the existing websites. The six [job plans](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md) divide this work into specific assignments; [CLAUDE Release.md](Documentation/Integration/CLAUDE%20Release.md) coordinates publication. Other repository systems are available for their documented purposes and are worked on when the assignment calls for them.
 
 ## Starting Point
+
 
 ### Fast task router (read this first)
 
@@ -46,7 +52,25 @@ Short orientation, loaded in every session. Full background: [CLAUDE Extended Co
 
 **Job 6 execution:** [eight-task dinosaur anatomy checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](Documentation/Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
 
+## Ownership and Authority
+
+
+### Instruction priority and document roles
+
+**Task-first path:** identify the task in the table below; follow the linked canonical README and exact source symbols; inspect real imports, manifest, tests and consumers; then use the owning release procedure. The [repository root README](README.md) routes ownership, the [Knowledge Web](Documentation/Knowledge%20Web.md) maps dependencies, and [Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) and [Drawing Library](docs/README.md) own their respective implementation-specific instructions. The remaining sections provide operating conventions and task context; current source evidence and owning release instructions take precedence.
+
+
+### Deployment owner
+
+[Shared release and deployment](Documentation/Integration/CLAUDE%20Release.md) owns release preparation, publication and live verification for Jobs 1–6. Implementations close on verified source integration; complete the applicable publication and live verification steps under the authorised shared release process, including qualified early releases. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer.
+
+
+### Instruction authority and conflict resolution
+
+For current job scope and remaining deliverables, each `Documentation/Claude Jobs/CLAUDE Job N.md` owns its job; its corresponding extended context holds technical details, not competing task ownership. `Documentation/Claude Extended Context/CLAUDE Extended Context.md` owns shared technical references, `docs/AGENTS.md` and `docs/README.md` own Drawing Library editing and verification, and `Documentation/Integration/CLAUDE Release.md` alone owns cross-job release handoffs and live publication. `Documentation/Knowledge Web.md` is navigation, not a second specification; `Documentation/README.md` governs the separate portable tools documentation. When older passages disagree with these current owners, use the owning document and repair stale navigation rather than silently discarding technical details. Git integration explicitly assigned by the owner is authorised independently of publication; inspect workflow triggers and runner costs before writes. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer.
+
 ## Navigation
+
 
 ### Contextual navigation and complete-repair rule
 
@@ -58,30 +82,6 @@ For every actionable reference to a source file, procedure, test, owner, or evid
 
 **Future-proof navigation:** Route by task and source authority first; maintain specific file paths only at the point where they are operationally needed. When later phases consolidate directories, update the affected links and ownership descriptions within those phases. Do not add another master index or permanent compatibility wrapper to compensate for an obsolete layout.
 
-## Role and Scope
-
-### What this repository is
-
-[Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) is the GitHub repository for [My Drawing Library](docs/), its public website, editable educational SVG artwork and supporting application files, alongside a [Python tools system](README.md), tests, maintenance utilities and documentation. The Drawing Library is published at [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/). The related [Study Guide and Triangle application](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) is maintained in [ICC-System](https://github.com/thytabakman-jpg/ICC-System). Together, the Drawing Library and Study Guide support the creation, organisation, presentation and reuse of educational visuals.
-
-### Claude's overall assignment
-
-Claude's primary work is to **develop, improve and maintain My Drawing Library and its integration with the Study Guide**. That includes creating and repairing educational cards, composing visuals, maintaining interactive displays and Triangle behaviour, keeping source files and catalogues consistent, integrating approved work across the two repositories, and verifying releases to the existing websites. The six [job plans](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md) divide this work into specific assignments; [CLAUDE Release.md](Documentation/Integration/CLAUDE%20Release.md) coordinates publication. Other repository systems are available for their documented purposes and are worked on when the assignment calls for them.
-
-## Operating Instructions
-
-### Systems and their relationships
-
-- **Drawing Library:** [docs/](docs/) contains the [website entry point](docs/index.html), [live website](https://thytabakman-jpg.github.io/Personal-Tools/), [SVG drawings](docs/Drawings/), [Feedback cards](docs/Feedback/), [catalogues](docs/Catalogues/), [question mappings](docs/Mappings/), [templates](docs/Templates/) and [workshops](docs/Workshops/). The [Drawing Library README](docs/README.md) explains editing and publishing.
-- **Artwork and application organisation:** [Drawings](docs/Drawings/) and [Feedback](docs/Feedback/) are canonical SVG editing locations; [Artwork](docs/Artwork/) is the navigation guide to generated public mirrors, and [Artwork Index](docs/Artwork%20Index/README.md) provides navigation. Canonical root-level [Library App v1.js](docs/Library%20App%20v1.js), [Library Styles v1.css](docs/Library%20Styles%20v1.css) and catalogue sources are the editing authorities. Organised [App](docs/App/) and [Catalogues](docs/Catalogues/) compatibility paths are generated for the published site by the documented build; do not edit generated mirrors as sources. [Scripts](docs/Scripts/), [Mappings](docs/Mappings/), [Templates](docs/Templates/) and [Workshops](docs/Workshops/) provide supporting organisation. Follow [Organized Folders v1](docs/Organized%20Folders%20v1.md) and [Drawing Library Structure v1](docs/Drawing%20Library%20Structure%20v1.md). For current preparation use [Prepare Library v1.py](docs/Prepare%20Library%20v1.py) (`--write` before commit, `--check` for verification); [Sync Library v1.py](docs/Sync%20Library%20v1.py) and [Sync Artwork v1.py](docs/Sync%20Artwork%20v1.py) remain underlying synchronisation utilities.
-- **Study Guide and Triangles:** [ICC-System](https://github.com/thytabakman-jpg/ICC-System) owns the [Study Guide project](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) and its private compatibility Triangle source; Personal-Tools owns the public standalone Triangle experience. [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) coordinates accepted-card integration, [Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) covers Triangle behaviour, and [Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md) develops interactive library capabilities. Use the Study Guide project's instructions to confirm its current source branch and release process.
-- **Python tools and supporting infrastructure:** [Tools](Tools/), [Core](Core/), [ICC](ICC/), [Tests](Tests/), [Benchmarks](Benchmarks/), [Maintenance](Maintenance/) and [Documentation](Documentation/) support tool execution, testing and maintenance. See the [repository README](README.md), [GitHub integration guide](Documentation/Integration/README%20GitHub%20Integration.md) and [Knowledge Web](Documentation/Knowledge%20Web.md).
-
-### Execution capability check after navigation
-
-Before changing Drawing Library files, establish whether this session has a complete executable repository checkout or only GitHub connector access. Follow [Drawing Library execution-route recovery](docs/Drawing%20Library%20Knowledge%20Web%20v1.md#execution-route-recovery-after-navigation). Do not stop at a failed local clone without checking independent connected repository access and permitted execution alternatives. Do not substitute connector-only source writes for canonical-to-mirror preparation, rendered checks or live verification. Existing workflows can verify a prepared checkout but do not automatically prepare or repair arbitrary artwork. Preserve the exact computing authorization above.
-
-## Navigation
 
 ### Claude's navigation guide
 
@@ -93,24 +93,6 @@ Before changing Drawing Library files, establish whether this session has a comp
 
 **Job documentation (persistent working record):** At the end of each job, update that job's main file and relevant extended context with its task inventory, verified completion percentage, finished and unfinished tasks, exact blockers, unresolved questions and the specific evidence or decisions needed. Keep unfinished work in the active queue. These questions are for a future session to resolve, **not messages to send in chat**. Revisit blockers after Job 6 using newly acquired context and update the records again.
 
-## Exceptions and Boundaries
-
-### Hard rules
-
-1. Runner options: use suitable local checks or a verified self-hosted runner, including the owner's computer when available. Standard GitHub-hosted runners in public repositories are free for Actions compute; private hosted runners draw from included usage and may incur charges, while larger runners and storage may cost extra. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer. Before a push, pull request or dispatch, inspect workflow triggers, `runs-on`, permissions, side effects and applicable costs. For an authorized manual run, open Actions, select a workflow with `workflow_dispatch`, choose the branch and inputs, run it, then inspect the actual job and logs. Do not expose private files or secrets to public repositories. See https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow. On `main`, changes to [Documentation](Documentation/), [Tools](Tools/), [Core](Core/), [ICC](ICC/), [Tests](Tests/), [Benchmarks](Benchmarks/), [Maintenance](Maintenance/), [README.md](README.md), [README GitHub Integration.md](Documentation/Integration/README%20GitHub%20Integration.md), [Public Batch v1.json](Public%20Batch%20v1.json) or [GitHub workflows](.github/workflows/) can start workflows.
-2. Publish and deploy as part of an authorised job or release, following [CLAUDE Release.md](Documentation/Integration/CLAUDE%20Release.md), including live verification. The approved job sequence includes its documented release steps; use the [release process](Documentation/Integration/CLAUDE%20Release.md) to qualify and verify each publication. Drawing Library GitHub Pages and Study Guide ChatGPT Sites remain separate. Follow rule 1's authorized free Actions route.
-3. Move, rename and restructure existing files and folders when necessary to complete the assigned job. Update all imports, links, catalogues, scripts, tests, deployment paths and instructions; verify references and browser data compatibility, and preserve content and recoverability. Preserve working compatibility paths until their consumers and migration checks are reconciled.
-4. This repository is public. Do not copy [ICC-System](https://github.com/thytabakman-jpg/ICC-System) content, personal data or secrets into it.
-5. Do not invent facts, dates, answers, decisions or test results. Keep evidence, unresolved limitations and verification in the appropriate job documentation, not routine owner reports.
-6. Preserve completed artwork, editable SVG structure, colours and catalogue references unless the task changes them.
-
-## Operating Instructions
-
-### Active workstreams
-
-**Use these plans to turn the overall assignment into concrete work.** **[Job 1](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md):** Produce and verify individual Theory & Concepts, People and Feedback cards, followed by cross-family Pedagogy and source/Study Guide alignment. **[Job 2](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md):** Build and verify Combined People and All Answers compositions using the [20-task checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md#assignment-and-checklist) and [evidence register](docs/Job%202%20Evidence%20v1.md). **[Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md):** Integrate approved cards and compositions into the Study Guide, including mapping and refresh behaviour. **[Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md):** Repair and optimise Triangle transitions and interactions. **[Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md):** Organise and preview interactive visual objects in the Drawing Library. **[Job 6](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md):** Build the editable dinosaur anatomy visual library. Follow [shared release](Documentation/Integration/CLAUDE%20Release.md) for publication. Job 3 uses its [3-task acceptance checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) and [evidence register](docs/Job%203%20Evidence%20v1.md).
-
-## Navigation
 
 ### Where to look
 
@@ -153,7 +135,57 @@ grep -n -E '^(async )?function ' "docs/Library App v1.js" | cut -c1-120
 
 A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial clone, use `git show "HEAD:<path>"` for a file that is not on disk.
 
+
+### Current six-job navigation (authoritative)
+
+1. [Job 1 — Individual study cards](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md)
+2. [Job 2 — Study compositions](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md)
+3. [Job 3 — Study Guide integration and accepted-card updates](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md)
+4. [Job 4 — Triangle experience](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md)
+5. [Job 5 — Interactive visual library](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md)
+6. [Job 6 — Dinosaur visual library](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md)
+
+[Shared release and deployment](Documentation/Integration/CLAUDE%20Release.md) coordinates releases across the six jobs. Each job has an independent implementation completion and may be released alone or batched; automatic next-job handoff follows completed work and updates the documentation. Use the current job plans for ownership; preserved historical references provide background. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. Promote accepted artwork into the Study Guide through [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) integration and verification.
+
+### Drawing Library repository layout and source ownership
+
+For Drawing Library work in [thytabakman-jpg/Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the current dependency checks](docs/README.md). Canonical editing sources remain [docs/Drawings/](docs/Drawings/), [docs/Feedback/](docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](docs/Artwork/), [docs/App/](docs/App/), [docs/Catalogues/](docs/Catalogues/), [docs/Mappings/](docs/Mappings/), [docs/Scripts/](docs/Scripts/), [docs/Templates/](docs/Templates/), and [docs/Workshops/](docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets. For the normal edit path, run [Prepare Library v1.py](docs/Prepare%20Library%20v1.py) (`python3 "docs/Prepare Library v1.py" --write` followed by `--check`) to update and verify both mirror families; the separate `docs/Sync Library v1.py`, `docs/Sync Artwork v1.py` and `docs/Check Library v1.py` scripts remain available for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
+
+### Current navigation quick routes
+
+- **Assigned job:** [Job 1](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md), [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md), [Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md), [Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md), [Job 6](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md). Each job plan owns its active tasks; extended contexts supply technical reference.
+- **Individual cards:** [Card Standards](docs/Card%20Standards%20v1.md), [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), [make-cards skill](.claude/skills/make-cards/SKILL.md).
+- **Compositions:** [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md). **Study Guide integration:** [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) and ICC-System's authoritative branch.
+- **Library editing:** [AGENTS](docs/AGENTS.md), [README](docs/README.md), [folder map](docs/Organized%20Folders%20v1.md), [Prepare Library](docs/Prepare%20Library%20v1.py). Edit canonical files, not generated mirrors.
+- **Release:** [CLAUDE Release](Documentation/Integration/CLAUDE%20Release.md) and destination-specific publication instructions. Source integration and live verification are separate.
+
+This section provides navigation only; retain the detailed technical and educational contracts in their owning documents.
+
+
+### Library dependency reference
+
+See [dependency audit procedure](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
+
 ## Operating Instructions
+
+
+### Systems and their relationships
+
+- **Drawing Library:** [docs/](docs/) contains the [website entry point](docs/index.html), [live website](https://thytabakman-jpg.github.io/Personal-Tools/), [SVG drawings](docs/Drawings/), [Feedback cards](docs/Feedback/), [catalogues](docs/Catalogues/), [question mappings](docs/Mappings/), [templates](docs/Templates/) and [workshops](docs/Workshops/). The [Drawing Library README](docs/README.md) explains editing and publishing.
+- **Artwork and application organisation:** [Drawings](docs/Drawings/) and [Feedback](docs/Feedback/) are canonical SVG editing locations; [Artwork](docs/Artwork/) is the navigation guide to generated public mirrors, and [Artwork Index](docs/Artwork%20Index/README.md) provides navigation. Canonical root-level [Library App v1.js](docs/Library%20App%20v1.js), [Library Styles v1.css](docs/Library%20Styles%20v1.css) and catalogue sources are the editing authorities. Organised [App](docs/App/) and [Catalogues](docs/Catalogues/) compatibility paths are generated for the published site by the documented build; do not edit generated mirrors as sources. [Scripts](docs/Scripts/), [Mappings](docs/Mappings/), [Templates](docs/Templates/) and [Workshops](docs/Workshops/) provide supporting organisation. Follow [Organized Folders v1](docs/Organized%20Folders%20v1.md) and [Drawing Library Structure v1](docs/Drawing%20Library%20Structure%20v1.md). For current preparation use [Prepare Library v1.py](docs/Prepare%20Library%20v1.py) (`--write` before commit, `--check` for verification); [Sync Library v1.py](docs/Sync%20Library%20v1.py) and [Sync Artwork v1.py](docs/Sync%20Artwork%20v1.py) remain underlying synchronisation utilities.
+- **Study Guide and Triangles:** [ICC-System](https://github.com/thytabakman-jpg/ICC-System) owns the [Study Guide project](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) and its private compatibility Triangle source; Personal-Tools owns the public standalone Triangle experience. [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) coordinates accepted-card integration, [Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) covers Triangle behaviour, and [Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md) develops interactive library capabilities. Use the Study Guide project's instructions to confirm its current source branch and release process.
+- **Python tools and supporting infrastructure:** [Tools](Tools/), [Core](Core/), [ICC](ICC/), [Tests](Tests/), [Benchmarks](Benchmarks/), [Maintenance](Maintenance/) and [Documentation](Documentation/) support tool execution, testing and maintenance. See the [repository README](README.md), [GitHub integration guide](Documentation/Integration/README%20GitHub%20Integration.md) and [Knowledge Web](Documentation/Knowledge%20Web.md).
+
+### Execution capability check after navigation
+
+Before changing Drawing Library files, establish whether this session has a complete executable repository checkout or only GitHub connector access. Follow [Drawing Library execution-route recovery](docs/Drawing%20Library%20Knowledge%20Web%20v1.md#execution-route-recovery-after-navigation). Do not stop at a failed local clone without checking independent connected repository access and permitted execution alternatives. Do not substitute connector-only source writes for canonical-to-mirror preparation, rendered checks or live verification. Existing workflows can verify a prepared checkout but do not automatically prepare or repair arbitrary artwork. Preserve the exact computing authorization above.
+
+
+### Active workstreams
+
+**Use these plans to turn the overall assignment into concrete work.** **[Job 1](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md):** Produce and verify individual Theory & Concepts, People and Feedback cards, followed by cross-family Pedagogy and source/Study Guide alignment. **[Job 2](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md):** Build and verify Combined People and All Answers compositions using the [20-task checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md#assignment-and-checklist) and [evidence register](docs/Job%202%20Evidence%20v1.md). **[Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md):** Integrate approved cards and compositions into the Study Guide, including mapping and refresh behaviour. **[Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md):** Repair and optimise Triangle transitions and interactions. **[Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md):** Organise and preview interactive visual objects in the Drawing Library. **[Job 6](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md):** Build the editable dinosaur anatomy visual library. Follow [shared release](Documentation/Integration/CLAUDE%20Release.md) for publication. Job 3 uses its [3-task acceptance checklist](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) and [evidence register](docs/Job%203%20Evidence%20v1.md).
+
 
 ### Traps
 
@@ -170,7 +202,13 @@ A single card SVG is small (about 1 to 2 KB), so read it directly. In a partial 
 - For paired or combined options ("A and B", IV and DV in either order), reuse the single concept cards side by side. Correctness belongs to the option, not to the concept card.
 - Ordinary cards keep the 163 × 204 frame and the title, subtitle and footer style.
 
+
+### Continuous documentation maintenance
+
+Keep documentation accurate **as part of the work**, not only at the end of a job. Whenever you discover, diagnose or resolve a problem, or change a source path, workflow, ownership boundary, dependency, test, deployment method or accepted standard, update the relevant authoritative instructions, job checklist, extended context, evidence register and affected cross-links in the same task. Preserve useful existing details and links; correct outdated or contradictory guidance rather than adding a competing set of instructions. Record the actual fix, source revision and verification evidence, and remove obsolete directions only after confirming they are no longer used. A repaired issue is not fully closed until the instructions that would cause it to recur are repaired too. Do not delay independent work for documentation-only blockers; record them and continue under the documented recovery rules.
+
 ## Verification and Completion
+
 
 ### Check and finish
 
@@ -190,54 +228,18 @@ For every assigned job, maintain its short plan and extended context as living i
 Keep this file concise because every session loads it. Put job-specific details and queues in each linked job extended-context file, shared details in [CLAUDE Extended Context.md](Documentation/Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md), and reserve additions here for guidance relevant to every session.
 
 
-## Ownership and Authority
-
-### Deployment owner
-
-[Shared release and deployment](Documentation/Integration/CLAUDE%20Release.md) owns release preparation, publication and live verification for Jobs 1–6. Implementations close on verified source integration; complete the applicable publication and live verification steps under the authorised shared release process, including qualified early releases. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer.
-
-## Navigation
-
-### Current six-job navigation (authoritative)
-
-1. [Job 1 — Individual study cards](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md)
-2. [Job 2 — Study compositions](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md)
-3. [Job 3 — Study Guide integration and accepted-card updates](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md)
-4. [Job 4 — Triangle experience](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md)
-5. [Job 5 — Interactive visual library](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md)
-6. [Job 6 — Dinosaur visual library](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md)
-
-[Shared release and deployment](Documentation/Integration/CLAUDE%20Release.md) coordinates releases across the six jobs. Each job has an independent implementation completion and may be released alone or batched; automatic next-job handoff follows completed work and updates the documentation. Use the current job plans for ownership; preserved historical references provide background. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. Promote accepted artwork into the Study Guide through [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) integration and verification.
-
-### Drawing Library repository layout and source ownership
-
-For Drawing Library work in [thytabakman-jpg/Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](docs/Organized%20Folders%20v1.md) and [the current dependency checks](docs/README.md). Canonical editing sources remain [docs/Drawings/](docs/Drawings/), [docs/Feedback/](docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](docs/Artwork/), [docs/App/](docs/App/), [docs/Catalogues/](docs/Catalogues/), [docs/Mappings/](docs/Mappings/), [docs/Scripts/](docs/Scripts/), [docs/Templates/](docs/Templates/), and [docs/Workshops/](docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets. For the normal edit path, run [Prepare Library v1.py](docs/Prepare%20Library%20v1.py) (`python3 "docs/Prepare Library v1.py" --write` followed by `--check`) to update and verify both mirror families; the separate `docs/Sync Library v1.py`, `docs/Sync Artwork v1.py` and `docs/Check Library v1.py` scripts remain available for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
-
-## Ownership and Authority
-
-### Instruction authority and conflict resolution
-
-For current job scope and remaining deliverables, each `Documentation/Claude Jobs/CLAUDE Job N.md` owns its job; its corresponding extended context holds technical details, not competing task ownership. `Documentation/Claude Extended Context/CLAUDE Extended Context.md` owns shared technical references, `docs/AGENTS.md` and `docs/README.md` own Drawing Library editing and verification, and `Documentation/Integration/CLAUDE Release.md` alone owns cross-job release handoffs and live publication. `Documentation/Knowledge Web.md` is navigation, not a second specification; `Documentation/README.md` governs the separate portable tools documentation. When older passages disagree with these current owners, use the owning document and repair stale navigation rather than silently discarding technical details. Git integration explicitly assigned by the owner is authorised independently of publication; inspect workflow triggers and runner costs before writes. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer.
-
-## Navigation
-
-### Current navigation quick routes
-
-- **Assigned job:** [Job 1](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](Documentation/Claude%20Jobs/CLAUDE%20Job%202.md), [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md), [Job 4](Documentation/Claude%20Jobs/CLAUDE%20Job%204.md), [Job 5](Documentation/Claude%20Jobs/CLAUDE%20Job%205.md), [Job 6](Documentation/Claude%20Jobs/CLAUDE%20Job%206.md). Each job plan owns its active tasks; extended contexts supply technical reference.
-- **Individual cards:** [Card Standards](docs/Card%20Standards%20v1.md), [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md), [make-cards skill](.claude/skills/make-cards/SKILL.md).
-- **Compositions:** [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md). **Study Guide integration:** [Job 3](Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) and ICC-System's authoritative branch.
-- **Library editing:** [AGENTS](docs/AGENTS.md), [README](docs/README.md), [folder map](docs/Organized%20Folders%20v1.md), [Prepare Library](docs/Prepare%20Library%20v1.py). Edit canonical files, not generated mirrors.
-- **Release:** [CLAUDE Release](Documentation/Integration/CLAUDE%20Release.md) and destination-specific publication instructions. Source integration and live verification are separate.
-
-This section provides navigation only; retain the detailed technical and educational contracts in their owning documents.
-
-## Operating Instructions
-
-### Continuous documentation maintenance
-
-Keep documentation accurate **as part of the work**, not only at the end of a job. Whenever you discover, diagnose or resolve a problem, or change a source path, workflow, ownership boundary, dependency, test, deployment method or accepted standard, update the relevant authoritative instructions, job checklist, extended context, evidence register and affected cross-links in the same task. Preserve useful existing details and links; correct outdated or contradictory guidance rather than adding a competing set of instructions. Record the actual fix, source revision and verification evidence, and remove obsolete directions only after confirming they are no longer used. A repaired issue is not fully closed until the instructions that would cause it to recur are repaired too. Do not delay independent work for documentation-only blockers; record them and continue under the documented recovery rules.
-
 ## Exceptions and Boundaries
+
+
+### Hard rules
+
+1. Runner options: use suitable local checks or a verified self-hosted runner, including the owner's computer when available. Standard GitHub-hosted runners in public repositories are free for Actions compute; private hosted runners draw from included usage and may incur charges, while larger runners and storage may cost extra. Use an authorized free runner, including a standard GitHub-hosted runner for a public repository or the owner's computer. Before a push, pull request or dispatch, inspect workflow triggers, `runs-on`, permissions, side effects and applicable costs. For an authorized manual run, open Actions, select a workflow with `workflow_dispatch`, choose the branch and inputs, run it, then inspect the actual job and logs. Do not expose private files or secrets to public repositories. See https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow. On `main`, changes to [Documentation](Documentation/), [Tools](Tools/), [Core](Core/), [ICC](ICC/), [Tests](Tests/), [Benchmarks](Benchmarks/), [Maintenance](Maintenance/), [README.md](README.md), [README GitHub Integration.md](Documentation/Integration/README%20GitHub%20Integration.md), [Public Batch v1.json](Public%20Batch%20v1.json) or [GitHub workflows](.github/workflows/) can start workflows.
+2. Publish and deploy as part of an authorised job or release, following [CLAUDE Release.md](Documentation/Integration/CLAUDE%20Release.md), including live verification. The approved job sequence includes its documented release steps; use the [release process](Documentation/Integration/CLAUDE%20Release.md) to qualify and verify each publication. Drawing Library GitHub Pages and Study Guide ChatGPT Sites remain separate. Follow rule 1's authorized free Actions route.
+3. Move, rename and restructure existing files and folders when necessary to complete the assigned job. Update all imports, links, catalogues, scripts, tests, deployment paths and instructions; verify references and browser data compatibility, and preserve content and recoverability. Preserve working compatibility paths until their consumers and migration checks are reconciled.
+4. This repository is public. Do not copy [ICC-System](https://github.com/thytabakman-jpg/ICC-System) content, personal data or secrets into it.
+5. Do not invent facts, dates, answers, decisions or test results. Keep evidence, unresolved limitations and verification in the appropriate job documentation, not routine owner reports.
+6. Preserve completed artwork, editable SVG structure, colours and catalogue references unless the task changes them.
+
 
 ### Owner-approved execution decisions (2026-12-28)
 
@@ -250,9 +252,3 @@ These five decisions govern current assigned work across Jobs 1–6, Drawing Lib
 5. **Compute fallback:** Prefer equivalent permitted local execution or the owner's verified self-hosted runner when the preferred workflow is unavailable or prohibited. Verify triggers and `runs-on` before any operation that may start Actions. **Never use paid computing or consume limited computing allowances without explicit task-specific permission.** If no equivalent permitted route exists, defer only the blocked check, record the limitation and continue independent work; never claim an unrun test passed.
 
 For implementation details, follow [Drawing Library instructions](docs/AGENTS.md), [one-command preparation](docs/Prepare%20Library%20v1.py), [card standards](docs/Card%20Standards%20v1.md) and [release authority](Documentation/Integration/CLAUDE%20Release.md). These decisions do not grant a new website publication approval or override a platform-required approval.
-
-## Navigation
-
-### Library dependency reference
-
-See [dependency audit procedure](Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
