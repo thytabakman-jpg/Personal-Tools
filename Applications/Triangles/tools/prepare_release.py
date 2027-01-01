@@ -1,0 +1,51 @@
+"""Prepare a non-publishing release and verify it with the existing browser suite."""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from release_source import source_revision, build_component_page, build_standalone_page
+from build_native_gallery_preview import build, TEMPLATE_BLOB
+from triangle_release_catalogue import catalogue
+from qualify_triangle_public_export import audit_html
+
+ROOT = Path(__file__).resolve().parents[3]
+APP = Path(__file__).resolve().parents[1]
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    out = args.output.resolve()
+    if out.exists():
+        raise ValueError("Use a new output directory")
+    if out.is_relative_to(ROOT / "docs"):
+        raise ValueError("Never stage into published docs")
+    template = (ROOT / "Applications/Triangle Gallery/Triangle Gallery.template").read_bytes().replace(b"\r\n", b"\n")
+    blob = hashlib.sha1(("blob " + str(len(template)) + "\0").encode() + template).hexdigest()
+    if blob != TEMPLATE_BLOB:
+        raise ValueError("Unreviewed Gallery template: " + blob)
+    pages = {"index.html": build_standalone_page(), "component.html": build_component_page(), "gallery.html": build(template.decode("utf-8"))}
+    out.mkdir(parents=True)
+    files = {}
+    for name, page in pages.items():
+        raw = page.encode("utf-8")
+        (out / name).write_bytes(raw)
+        files[name] = audit_html(raw, page, renderer=name != "gallery.html")
+    cat = out / "catalogue.json"
+    cat.write_text(json.dumps(catalogue(), ensure_ascii=False), encoding="utf-8")
+    subprocess.run(["node", str(APP / "tests/test_triangle_component_browser.mjs"), str(out / "component.html"), source_revision(), str(out / "index.html"), str(cat), str(out / "gallery.html")], check=True)
+    rollback = ROOT / "docs/Triangles"
+    old = json.loads((rollback / "release.json").read_text(encoding="utf-8"))
+    for name, entry in old["files"].items():
+        raw = (rollback / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError("Rollback artifact mismatch: " + name)
+    (out / "rollback.json").write_text(json.dumps(old, indent=2), encoding="utf-8")
+    receipt = {"schema": "triangle-native-library-release-v1", "source_revision": source_revision(), "template_git_blob": blob, "public_data_gate": "passed", "files": files}
+    (out / "release.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print("INDEPENDENT RELEASE QUALIFIED", json.dumps(receipt))
+
+if __name__ == "__main__":
+    main()
