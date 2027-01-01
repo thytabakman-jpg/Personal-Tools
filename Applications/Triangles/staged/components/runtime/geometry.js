@@ -674,12 +674,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    paint.closePath();paint.fill();paint.restore();
   }
  };
+ // A loop has 40 distinct world-space vertices. The shared path renderer
+ // closes it with the original projected first vertex, avoiding a redundant
+ // 41st projection and guaranteeing an identical seam under camera motion.
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
-  const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
+  const pts=Array.from({length:40},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
-  spatialPath(pts,opacity);
+  spatialPath(pts,opacity,1,true);
  };
  // Shared branch renderer is the executable semantic invariant: Choice and
  // Possibility use identical world-space routes. Selection only changes visual
