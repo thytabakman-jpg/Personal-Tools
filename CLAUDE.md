@@ -1,5 +1,7 @@
 # Claude Code repository guide
 
+**For agents entering through this document:**
+
 ## Instruction priority and document roles
 
 **Task-first path:** identify the task in the table below; follow the linked canonical README and exact source symbols; inspect real imports, manifest, tests and consumers; then use the owning release procedure. The [repository root README](README.md) routes ownership, the [Knowledge Web](Documentation/Knowledge%20Web.md) maps dependencies, and [Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) and [Drawing Library](docs/README.md) own their respective implementation-specific instructions. The remaining sections provide operating conventions and task context; current source evidence and owning release instructions take precedence.
