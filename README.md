@@ -31,7 +31,7 @@ The root is an entry point, not a default storage location. Keep application imp
 
 For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-task-ownership-and-navigation) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
 
-## Detailed task ownership and navigation
+## Start here: task ownership and navigation
 
 This repository contains two major ownership domains: the [visual applications and Drawing Library](Applications/), with canonical educational artwork and the public Library site under [docs/](docs/README.md), and [Personal Tools Python utilities](Documentation/README.md), with implementation under [Core/](Core/) and [Tools/](Tools/). Within the visual domain, standalone [Triangles](Applications/Triangles/README.md), [Triangle Gallery](Applications/Triangle%20Gallery/README.md), [Exposure Therapy Workshop](Applications/Exposure%20Therapy%20Workshop/) and the reviewed [Study Guide source group](Applications/Study%20Guide/README.md) have distinct source and publication boundaries. **Choose the owner by task, not by the current folder or a similar-looking filename.** The current [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the inventory; the links below identify the editing authority.
 
