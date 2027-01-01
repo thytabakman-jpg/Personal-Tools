@@ -12,8 +12,8 @@ import json
 
 ROOT = Path(__file__).resolve().parents[3]
 DOCS = (
-    "README.md", "CLAUDE.md", "Documentation/README.md",
-    "Documentation/Knowledge Web.md", "docs/README.md",
+    "README.md", "CLAUDE.md", "Reasoning/Documentation/README.md",
+    "Reasoning/Documentation/Knowledge Web.md", "docs/README.md",
     "docs/Drawing Library Knowledge Web v1.md",
     "Applications/Triangles/README.md",
     "Applications/Triangles/Documentation/Terminal Object Audit.md",

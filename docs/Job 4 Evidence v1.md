@@ -1,6 +1,6 @@
 # Job 4 Evidence v1
 
-The [Job 4 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%204.md) owns **29 task checkboxes** (six new 4A/4B/4D coverage tasks plus 23 transferred tasks with original IDs). This document is the single **evidence and output register**, not a second checklist. Historical 108 sampled transitions and previous repairs are candidates for reconciliation, not a complete acceptance result.
+The [Job 4 checklist](../Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%204.md) owns **29 task checkboxes** (six new 4A/4B/4D coverage tasks plus 23 transferred tasks with original IDs). This document is the single **evidence and output register**, not a second checklist. Historical 108 sampled transitions and previous repairs are candidates for reconciliation, not a complete acceptance result.
 
 ## Completion register
 
@@ -340,7 +340,7 @@ For each valid edge, account for every line, vertex, marker, label and relevant 
 
 For every distinct transition type and any known defect, record (1) learner's intended concept/relationship, (2) semantic identities and expected spatial transformation, (3) actual intermediate visual frames and observed interpretation, (4) misconception or cognitive-load risk, (5) corrective repair and recheck, and (6) source SHA and rendering environment. A correct final state does not establish that the intervening animation teaches the right relationship.
 
-If native [Pedagogy](../Tools/pedagogy.py) `review_task` is run, record exact `basis`, `kind`, `full`, supplied evidence, coverage, results, missing evidence, changes and rerun. Otherwise label the assessment **manual/editorial**. Neither a native result nor static code review establishes actual rendered choreography or learner comprehension.
+If native [Pedagogy](../Reasoning/Tools/pedagogy.py) `review_task` is run, record exact `basis`, `kind`, `full`, supplied evidence, coverage, results, missing evidence, changes and rerun. Otherwise label the assessment **manual/editorial**. Neither a native result nor static code review establishes actual rendered choreography or learner comprehension.
 
 ## Performance and parity
 
@@ -358,6 +358,6 @@ Use proportionate evidence of actual improvement. Do not require the owner's old
 **Regression commands and results:** __.  
 **Visual frame evidence and exceptions:** __.  
 **Release candidate, issue (if useful), rollback and deployment instructions:** __.  
-**Publication/live readback:** Not a Job 4 acceptance requirement; record only if independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md).
+**Publication/live readback:** Not a Job 4 acceptance requirement; record only if independently verified by [shared release](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md).
 
 For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task. Preserve existing source paths and historical links; do not copy private implementation source or private user data into this public register.

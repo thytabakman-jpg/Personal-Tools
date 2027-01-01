@@ -10,4 +10,4 @@ This directory primarily reserves the `App/` **public URL namespace**. The [Libr
 
 **Cleanup gate:** Before retiring or relocating the legacy adapter, search actual imports, published URL requests, historical references and release tests. If there are no supported consumers, remove it as a separate verified cleanup with updated documentation. Do not merge it into the new standalone Triangle source simply because its name contains `Triangle`.
 
-See the [Drawing Library router](../README.md), [folder authority map](../Organized%20Folders%20v1.md), and [migration plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md). Preserve existing public URL contracts until their consumers are verified.
+See the [Drawing Library router](../README.md), [folder authority map](../Organized%20Folders%20v1.md), and [migration plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md). Preserve existing public URL contracts until their consumers are verified.

@@ -7,10 +7,11 @@ on:
     paths:
       - 'CLAUDE.md'
       - 'README.md'
-      - 'Documentation/Claude Jobs/**'
-      - 'Documentation/Claude Extended Context/**'
-      - 'Documentation/Integration/**'
-      - 'Maintenance/Check Root Navigation v1.py'
+      - 'Infrastructure/Visual Operations/Claude Jobs/**'
+      - 'Infrastructure/Visual Operations/Claude Extended Context/**'
+      - 'Infrastructure/Visual Operations/**'
+      - 'Reasoning/Documentation/Integration/**'
+      - 'Infrastructure/Maintenance/Check Root Navigation v1.py'
       - 'docs/AGENTS.md'
       - 'docs/README.md'
       - 'Applications/Triangles/README.md'
@@ -19,10 +20,10 @@ on:
       - 'docs/Card Standards v1.md'
       - 'docs/Drawing Library Structure v1.md'
       - '.claude/skills/make-cards/**'
-      - 'Documentation/Knowledge Web.md'
+      - 'Reasoning/Documentation/Knowledge Web.md'
       - 'docs/Organized Folders v1.md'
-      - 'Documentation/Drawing Library Dependency Audit v1.0.md'
-      - 'Maintenance/Check Drawing Library Docs v1.py'
+      - 'Applications/Drawing Library/Drawing Library Dependency Audit v1.0.md'
+      - 'Infrastructure/Maintenance/Check Drawing Library Docs v1.py'
       - '.github/workflows/verify-library-docs.yml'
   workflow_dispatch:
 permissions:
@@ -35,5 +36,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate shared paths and instruction links
         run: |
-          python3 "Maintenance/Check Drawing Library Docs v1.py"
-          python3 "Maintenance/Check Root Navigation v1.py"
+          python3 "Infrastructure/Maintenance/Check Drawing Library Docs v1.py"
+          python3 "Infrastructure/Maintenance/Check Root Navigation v1.py"

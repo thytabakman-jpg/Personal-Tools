@@ -2,37 +2,37 @@ name: Persistent native execution
 on:
   pull_request:
     paths:
-      - 'Maintenance/native_state_store.sh'
-      - 'Maintenance/test_native_state_store.py'
-      - 'Maintenance/portfolio_runner.py'
-      - 'Maintenance/portfolio_feedback.py'
-      - 'Maintenance/capability_inventory.py'
-      - 'Maintenance/test_capability_inventory.py'
-      - 'Maintenance/goal_intake.py'
-      - 'Maintenance/test_goal_intake.py'
-      - 'Maintenance/test_portfolio_feedback.py'
-      - 'Maintenance/portfolio_jobs.json'
-      - 'Maintenance/test_portfolio_runner.py'
+      - 'Infrastructure/Maintenance/native_state_store.sh'
+      - 'Infrastructure/Maintenance/test_native_state_store.py'
+      - 'Infrastructure/Maintenance/portfolio_runner.py'
+      - 'Infrastructure/Maintenance/portfolio_feedback.py'
+      - 'Infrastructure/Maintenance/capability_inventory.py'
+      - 'Infrastructure/Maintenance/test_capability_inventory.py'
+      - 'Infrastructure/Maintenance/goal_intake.py'
+      - 'Infrastructure/Maintenance/test_goal_intake.py'
+      - 'Infrastructure/Maintenance/test_portfolio_feedback.py'
+      - 'Infrastructure/Maintenance/portfolio_jobs.json'
+      - 'Infrastructure/Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
   push:
     branches: [main]
     paths:
-      - 'Tools/**'
-      - 'Core/**'
-      - 'ICC/**'
-      - 'Tests/**'
-      - 'Documentation/**'
-      - 'Maintenance/native_state_store.sh'
-      - 'Maintenance/test_native_state_store.py'
-      - 'Maintenance/portfolio_runner.py'
-      - 'Maintenance/portfolio_feedback.py'
-      - 'Maintenance/capability_inventory.py'
-      - 'Maintenance/test_capability_inventory.py'
-      - 'Maintenance/goal_intake.py'
-      - 'Maintenance/test_goal_intake.py'
-      - 'Maintenance/test_portfolio_feedback.py'
-      - 'Maintenance/portfolio_jobs.json'
-      - 'Maintenance/test_portfolio_runner.py'
+      - 'Reasoning/Tools/**'
+      - 'Reasoning/Core/**'
+      - 'Reasoning/ICC/**'
+      - 'Reasoning/Tests/**'
+      - 'Reasoning/Documentation/**'
+      - 'Infrastructure/Maintenance/native_state_store.sh'
+      - 'Infrastructure/Maintenance/test_native_state_store.py'
+      - 'Infrastructure/Maintenance/portfolio_runner.py'
+      - 'Infrastructure/Maintenance/portfolio_feedback.py'
+      - 'Infrastructure/Maintenance/capability_inventory.py'
+      - 'Infrastructure/Maintenance/test_capability_inventory.py'
+      - 'Infrastructure/Maintenance/goal_intake.py'
+      - 'Infrastructure/Maintenance/test_goal_intake.py'
+      - 'Infrastructure/Maintenance/test_portfolio_feedback.py'
+      - 'Infrastructure/Maintenance/portfolio_jobs.json'
+      - 'Infrastructure/Maintenance/test_portfolio_runner.py'
       - '.github/workflows/persistent-native-execution.yml'
   schedule:
     - cron: '23 * * * *'
@@ -49,18 +49,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory Maintenance.test_native_state_store -v
+      - run: PYTHONPATH=Reasoning:. python -m unittest Infrastructure.Maintenance.test_portfolio_runner Infrastructure.Maintenance.test_portfolio_feedback Infrastructure.Maintenance.test_goal_intake Infrastructure.Maintenance.test_capability_inventory Infrastructure.Maintenance.test_native_state_store -v
       - name: Execute actual native tools and verify restart deduplication
         shell: bash
         run: |
           set -euo pipefail
-          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
-          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state" | tee "$RUNNER_TEMP/resume.json"
+          python Infrastructure/Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
+          python Infrastructure/Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state" | tee "$RUNNER_TEMP/resume.json"
           python -c 'import json,sys; assert json.load(open(sys.argv[1]))["executed"] == []' "$RUNNER_TEMP/resume.json"
       - name: Package exact tested host adapter source for independent retrieval
         shell: bash
         run: |
-          tar -czf "$RUNNER_TEMP/goal-intake-runtime.tar.gz" Maintenance/goal_intake.py Maintenance/portfolio_runner.py Maintenance/portfolio_feedback.py Maintenance/capability_inventory.py Tools/plan.py
+          tar -czf "$RUNNER_TEMP/goal-intake-runtime.tar.gz" Infrastructure/Maintenance/goal_intake.py Infrastructure/Maintenance/portfolio_runner.py Infrastructure/Maintenance/portfolio_feedback.py Infrastructure/Maintenance/capability_inventory.py Reasoning/Tools/plan.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -82,20 +82,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest Maintenance.test_portfolio_runner Maintenance.test_portfolio_feedback Maintenance.test_goal_intake Maintenance.test_capability_inventory Maintenance.test_native_state_store -v
+      - run: PYTHONPATH=Reasoning:. python -m unittest Infrastructure.Maintenance.test_portfolio_runner Infrastructure.Maintenance.test_portfolio_feedback Infrastructure.Maintenance.test_goal_intake Infrastructure.Maintenance.test_capability_inventory Infrastructure.Maintenance.test_native_state_store -v
       - name: Recover persistent queue state
         id: state
         shell: bash
         run: |
           set -euo pipefail
-          expected=$(bash Maintenance/native_state_store.sh recover "$RUNNER_TEMP/portfolio-state")
+          expected=$(bash Infrastructure/Maintenance/native_state_store.sh recover "$RUNNER_TEMP/portfolio-state")
           echo "expected=$expected" >> "$GITHUB_OUTPUT"
       - name: Execute changed and retryable jobs
         id: execute
         shell: bash
         run: |
           set +e
-          python Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
+          python Infrastructure/Maintenance/portfolio_runner.py --state-dir "$RUNNER_TEMP/portfolio-state"
           result=$?
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
           exit 0
@@ -103,7 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash Maintenance/native_state_store.sh persist "$RUNNER_TEMP/portfolio-state" '${{ steps.state.outputs.expected }}'
+          bash Infrastructure/Maintenance/native_state_store.sh persist "$RUNNER_TEMP/portfolio-state" '${{ steps.state.outputs.expected }}'
       - name: Surface failed or exhausted work
         shell: bash
         run: test "${{ steps.execute.outputs.exit_code }}" = 0
