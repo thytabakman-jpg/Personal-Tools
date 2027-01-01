@@ -2,7 +2,7 @@
 
 **Mission:** Give every visual application one verified editing authority without breaking its existing website, consumers, private data, OBS use or rollback.
 
-**Current position (verified 2027-01-01):** All 36 previously public-reviewed Study Guide files are now explicitly pinned by Git blob in ICC-System. Public PRs #72 and #73 and private PRs #82 and #84 are merged. The final 16-file qualification [run 53085866823](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) passed. The public staged inventory is empty. The merged private pin points to public revision `e396855ab3ecdbda6a4a8e72e496d0af88bf1f35`. Post-merge public synthetic fixture and private build checks are queued. This source-pin migration changed no application source bytes and is not itself a production publication.
+**Current position (verified 2027-01-01):** All 36 previously public-reviewed Study Guide files are now explicitly pinned by Git blob in ICC-System. Public PRs #72 and #73 and private PRs #82 and #84 are merged. The final 16-file qualification [run 53085866823](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) passed. The public staged inventory is empty. The merged private pin points to public revision `e396855ab3ecdbda6a4a8e72e496d0af88bf1f35`. Post-merge public synthetic fixtures and private build/artifact checks passed in [run 53086408674](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53086408674). The post-merge full source qualification is independently running. This source-pin migration changed no application source bytes and is not itself a production publication.
 
 **Next action:** Confirm post-merge checks, then close the source ownership and admission work. Job 4 remains a distinct live-release reconciliation task: inspect the actual deployed predecessor and source delta, select no-op or the existing private publisher as warranted, and verify exact live identity. Do not manufacture a new release for a pin-only change or assume unrelated unreleased source is already live.
 
@@ -50,7 +50,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 3. Make qualification and release gates proportionate
 
-**State: Partially repaired by [private PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78).**
+**State: Relevant qualification route working. [Private PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78).**
 
 1. Inspect the current workflow, required checks and release conditions. **Do not repeat** PR #78's Markdown-only trigger and superseded-run fixes.
 2. Identify only demonstrably redundant checks. Preserve source integrity, privacy, reproducibility and release approvals.
