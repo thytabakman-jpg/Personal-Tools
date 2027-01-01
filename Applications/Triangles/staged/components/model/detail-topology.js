@@ -16,6 +16,8 @@ const detailAnchors = new Set([
     ...Object.values(data).flatMap(space => space.nodes)
 ]);
 const detailRegistry = tdObjectIndex(triangleVisualDefinitions.detailObjects, detailAnchors);
+// Stable semantic-edge lookup; does not alter navigation or Canvas drawing.
+const relationshipRegistry = tdRelationshipIndex(data);
 
 // Detail lookup and immediate graph-space membership.
 const detailRecord = k => detailRegistry.byId.get(k) || null;
