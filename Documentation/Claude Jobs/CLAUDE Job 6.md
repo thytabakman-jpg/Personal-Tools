@@ -8,7 +8,9 @@
 
 **Cross-system authority:** [ICC-System Claude guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/CLAUDE.md) and [Study Guide source guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) describe the separate Study Guide/Triangles system. Job 6 owns editable dinosaur artwork in Personal-Tools; a Library asset is not automatically an approved Study Guide asset or a deployed Triangle component.
 
-## Start here
+## Starting Point
+
+### Start here
 
 **Outcome:** My Drawing Library provides a discoverable dinosaur catalogue and a reversible, genuinely editable SVG anatomy workflow. Learners can identify supported bones, teeth, sutures, fenestrae and landmarks while distinguishing fossil evidence from inference; editors can correct a named structure without destroying the original artwork or adjacent anatomy.
 
@@ -29,7 +31,9 @@
 
 **Primary links:** [Evidence register](../../docs/Job%206%20Evidence%20v1.md) · [Extended anatomical context](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) · [Canonical drawings](../../docs/Drawings/) · [Library app](../../docs/Library%20App%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
-## Active checklist
+## Operating Instructions
+
+### Active checklist
 
 - [ ] **6A. Audit dinosaur assets and references**
   - **Do:** Inspect actual canonical Library SVGs, catalogue entries and references for Microraptor, Wendiceratops, Daspletosaurus and any other discovered dinosaurs. Distinguish confirmed editable asset, image/reference only and not located. Identify species/specimen, provenance, completeness and fossil-supported versus inferred anatomy.
@@ -64,13 +68,15 @@
   - **Deliver:** Final [Job 6 Evidence](../../docs/Job%206%20Evidence%20v1.md) reconciliation, implementation SHAs, tested counts, limitations and publication instructions.
   - **Complete when:** 6A–6G have verified dispositions and a release operator can identify the exact accepted source and rollback without rediscovering undocumented work.
 
-## Completion and handoff
+## Verification and Completion
+
+### Completion and handoff
 
 **Close a task** only when its acceptance evidence and source revision are recorded. **Close Job 6** only with **8/8 verified checkboxes**, corresponding evidence statuses DONE, independently editable source-confirmed anatomy demonstrations, scientific/pedagogical QA, browser regressions and release handoff. If incomplete, report verified count/8, remaining IDs, specimen-specific blockers and tested source SHA. An independently qualified subset may be handed off for early release without claiming all eight tasks are done.
 
 **Ownership:** Job 6 owns dinosaur anatomy and its Library section. Job 5 owns shared Triangle preview/adapter infrastructure and can be reused without blocking independent dinosaur work. Job 4 owns production Triangle choreography. The **shared release process** owns publication and live verification, not Job 6. No paid or limited Actions allowances without explicit task-specific permission.
 
-## Execution, documentation and handoff
+### Execution, documentation and handoff
 
 **Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
@@ -80,7 +86,7 @@ The current job assignment and numbering in this document take precedence over h
 
 Build a dinosaur section within My Drawing Library, independently deliverable from the Triangle and study-card work. Reuse shared interactive visual technology when it fits; do not require the other jobs to finish first. [Drawing Library assets](../../docs/Drawings/) · [Library validator](../../docs/Check%20Library%20v1.py) · [Shared release process](../Integration/CLAUDE%20Release.md).
 
-### 6A — Dinosaur anatomical SVG framework and catalogue
+#### 6A — Dinosaur anatomical SVG framework and catalogue
 
 - Build a reusable, **editable SVG** anatomy workflow for skeletons and skulls; preserve original source art and styles. Identify bones, teeth, sutures, fenestrae and landmarks where anatomically meaningful; give separable elements stable semantic IDs and sensible grouping.
 - Record articulations, anatomical constraints, provenance, reference species/specimen, uncertainty and fossil-supported vs inferred reconstruction. Never treat a traced silhouette or flattened raster as already separated bones; flag ambiguous/hidden boundaries for manual scientific review.
@@ -89,7 +95,7 @@ Build a dinosaur section within My Drawing Library, independently deliverable fr
 - Acceptance: verify an existing Microraptor SVG's real object structure, demonstrate one non-destructive bone-level correction, demonstrate a skull import with explicit separation/uncertainty status, and show the dinosaur catalogue without affecting Triangle functionality.
 
 
-### Anatomical SVG and dinosaur inventory — detailed context (formerly 5J)
+#### Anatomical SVG and dinosaur inventory — detailed context (formerly 5J)
 
 The owner wants to reuse the kind of targeted anatomy correction possible with the Microraptor artwork for other dinosaurs, especially skulls. A skull consists of multiple bones and landmarks, not one editable bone. Separate semantic vector elements where supported by the source; retain sutures, teeth, fenestrae, relationships, specimen provenance and uncertain reconstruction explicitly. Do not assert that current Microraptor bones are separate until inspecting the SVG DOM/path structure. Preserve raster references and original art; automatic tracing alone does not establish scientifically accurate bone separation.
 
@@ -99,10 +105,12 @@ Initial inventory candidates: Microraptor, Wendiceratops, Daspletosaurus (asset 
 Completion requires integrated source, documented evidence and limitations. Queue a useful subset for the shared release process when ready.
 
 
-## Job 6 detailed source and acceptance
+### Job 6 detailed source and acceptance
 
 [Detailed dinosaur requirements](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). The original Microraptor anatomy guidance, source audit, skull/skeleton segmentation, semantic IDs, uncertainty and anatomical QA are retained there. Job 6 owns dinosaur work only, not publication. Deliver a tested, usable dinosaur section independently, and hand release evidence to [shared release](../Integration/CLAUDE%20Release.md).
 
-## Drawing Library repository layout and source ownership
+## Ownership and Authority
+
+### Drawing Library repository layout and source ownership
 
 For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
