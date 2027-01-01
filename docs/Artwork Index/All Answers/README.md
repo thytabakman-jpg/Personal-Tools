@@ -13,6 +13,8 @@
 - [all-answers-q5-parenting-styles.svg](../../Drawings/all-answers-q5-parenting-styles.svg)
 - [all-answers-q6-therapeutic-approaches-and-a-distinct-technique.svg](../../Drawings/all-answers-q6-therapeutic-approaches-and-a-distinct-technique.svg)
 
-## Reusable All Answers composition (design target)
+## Operating Instructions
+
+### Reusable All Answers composition (design target)
 
 The six indexed SVGs are standalone canonical drawings, not live embedded compositions. The Library has a source-slot reuse mechanism, but these six drawings have not been converted to use it. The [Job 2 extended context](../../../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map) owns the technical implementation and limitations; the [Job 2 plan](../../../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) owns the proposed Q4 and Q5 demonstrations, source reuse, relationships and learning-sequence acceptance. Do not infer completion from the existence of the reuse mechanism.
