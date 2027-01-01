@@ -258,13 +258,13 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 
 Every material repository change invokes the [change-triggered system refresh](Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
 
-## Status: recorded evidence, not live release authority
+## Qualification status: verify current evidence
 
 The following recorded counts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
 Five standalone continuity refinements are integrated in source (Reconcile, Currentness, Observe, Architect and Plan), with 437 passing local scoped tests. The combined ICC and continuity changes are included in verified portable v1.23. See the [individual refinement receipt](Documentation/README.md).
 
-Twenty-six tools have source implementations; twenty-five are in the in-scope source inventory and verified v1.25 portable distribution. The 64 scoped Python files and exact Pedagogy support specification match pinned GitHub source. All 478 tests passed after independent persistent Library retrieval, including the adaptive Plan phase lifecycle and earlier dependency handoff. Compared with v1.24, 61 Python files are unchanged, two modified and one added. Plan returns dependency-ready phases and supports authorized adaptive implementation through ICC; autonomous semantic generation and production host integration remain OPEN. Local AI live inference, resource-monitor production qualification, deferred PD/PDAudit and independent fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md).
+Tool availability and portable distribution scope must be determined from the current source inventory and verified runtime manifest, not a recorded release version. The 64 scoped Python files and exact Pedagogy support specification match pinned GitHub source. All 478 tests passed after independent persistent Library retrieval, including the adaptive Plan phase lifecycle and earlier dependency handoff. Compared with v1.24, 61 Python files are unchanged, two modified and one added. Plan returns dependency-ready phases and supports authorized adaptive implementation through ICC; autonomous semantic generation and production host integration remain OPEN. Local AI live inference, resource-monitor production qualification, deferred PD/PDAudit and independent fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md).
 
 ## Bounded execution and integration
 
