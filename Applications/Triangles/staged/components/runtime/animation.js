@@ -6,6 +6,14 @@
  * Invariant: Keep the requestAnimationFrame clock and reduced-motion/phase semantics intact.
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
+/* MOTION / PEDAGOGY CONTRACT
+ * The clock here drives shared scenes and navigation, not a separate terminal
+ * animation system. A terminal's motion must clarify its semantic change:
+ * alternatives remain alternatives; a chosen route becomes committed;
+ * an invariant persists across contexts. Verify the same meaning in a
+ * stationary frame and under reduced motion. Preserve final-frame navigation
+ * completion and Gallery timeline seeking when adjusting interpolation.
+ */
 /* === Frame orchestration and transition rendering === */
 /* Triangle frame orchestration. Uses shared navigation, camera, phase, and Canvas state. */
 // Portal interpolation is pure; drawZoom and draw retain renderer side effects.
