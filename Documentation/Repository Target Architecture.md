@@ -96,7 +96,7 @@ References:
 - [Python Packaging User Guide: src versus flat](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
 - [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## Implemented root slice\n\nTwo files formerly in `Historical Records/` were copied to `Archive/`, compared byte-for-byte as UTF-8 content through GitHub, and then removed from their old locations. This is a real root-level consolidation; all other category moves remain proposed. No runtime, Pages or import paths were changed by this slice.\n\n## Required safeguards
+## Implemented root slice\n\nTwo files formerly in `Historical Records/` were copied to `Archive/`, compared byte-for-byte as UTF-8 content through GitHub, and then removed from their old locations. This is a real root-level consolidation; all other category moves remain proposed. The obsolete `Documentation/History/` tree was also relocated without content changes to `Archive/Documentation History/`. No runtime, Pages or import paths were changed by these historical-content slices. The rest of the root redesign remains unfinished.\n\n## Required safeguards
 
 - Existing canonical Drawing Library SVGs under `docs/` are not disposable build output. Move them only after verifying a lossless source and publication path.
 - Preserve published URLs, OBS, native Triangles geometry, Gallery and Study Guide boundaries.
