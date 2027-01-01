@@ -489,8 +489,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Felt intensity is one subjective experience, not another physiological path.
  case 'Felt':{
   const o=[0,0,0],intensity=.26+.69*f;
-  shell(o,.49,.34);shell(o,.24+.21*intensity,.38);
-  spatialNode(o,.14+.15*intensity,.97);lab([0,.78],'Felt intensity');break;}
+  // Felt is an embodied inner signal: outer awareness, an internal
+  // fluctuating sensation and a clear path between them.
+  shell(o,.50,.20);
+  const sensation=[0,-.10,.22],awareness=[0,.46,-.22];
+  spatialNode(sensation,.13+.10*intensity,.92);
+  spatialLoop(sensation,.21+.09*intensity,'xz',.30);
+  arrow(sensation,awareness,.64,1.4);
+  spatialNode(awareness,.085,.72);
+  lab([0,.78],'Sensation becomes felt');break;}
  case 'Self':{
   const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
   shell(o,.69,.24);agent(o,.21);
@@ -503,11 +510,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],reduced?1:v);
   lab([0,.83],'External affordance');break;}
  case 'Context':{
-  const o=[0,0,0],cue=[-.30,.16,.29];
-  box(o,[1.45,1.08,1.12],.18,c,true);
-  box([-.47,-.21,-.36],[.31,.28,.25],.33);box([.44,.20,-.35],[.31,.41,.26],.33);
-  spatialNode(cue,.14);shell(cue,.20+.07*f,reduced?.42:.18+.27*(1-f));
-  lab([0,.82],'Stable setting · cue');break;}
+  const cue=[-.43,.02,.28],response=[.48,.02,-.25];
+  // Context is the surrounding conditions that change a cue's meaning,
+  // not simply a stack of boxes.
+  const anchors=[[-.65,.49,-.42],[.61,.49,-.40],[-.58,-.44,-.32],[.60,-.42,.36]];
+  anchors.forEach(p=>{spatialNode(p,.07,.48);spatialLine(p,cue,.20,1);});
+  spatialNode(cue,.14,.93);shell(cue,.22+.04*f,.34);
+  arrow(cue,response,.80,1.7);spatialNode(response,.12,.84);
+  lab([0,.82],'Surroundings shape response');break;}
  case 'Orienting':{
   const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
   const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
@@ -547,9 +557,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
   spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
   spatialNode(a,.09,.95,lo);spatialNode(b,.09,.95,hi);
-  spatialLoop(m,.16,'yz',.52,mid);
+  spatialLoop(m,.16,'yz',.40,mid);
   const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
-  spatialNode(p,.17,.98,col);shell(p,.23+.03*f,.33,col);
+  spatialNode(p,.15,.98,col);
+  if(k==='Neutral'){
+   // Balanced forces cancel rather than merely placing a marker at zero.
+   arrow([-.39,.25,-.16],[-.11,.25,0],.62,1.35,lo);
+   arrow([.39,-.25,.16],[.11,-.25,0],.62,1.35,hi);
+   spatialLoop(m,.29,'xz',.48,mid);
+  }else if(k==='Pleasant'){
+   arrow(m,p,.74,1.65,hi);shell(p,.25+.04*f,.35,hi);
+  }else{
+   arrow(m,p,.74,1.65,lo);shell(p,.25+.04*f,.35,lo);
+  }
   lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
  case 'Neural':{
   const soma=[-.33,0,0],q=reduced?.80:cyc(t*.17);
