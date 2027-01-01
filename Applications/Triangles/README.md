@@ -1,6 +1,6 @@
 # Triangles: canonical standalone source and publishing
 
-Historical case studies and superseded policies have been relocated to [archived README evidence](../../../Documentation/History/Readme Evidence/Applications__Triangles__README.md). The archive is not current operating authority.
+Historical case studies and superseded policies have been relocated to [archived README evidence](../../Documentation/History/Readme Evidence/Applications__Triangles__README.md). The archive is not current operating authority.
 
 
 **Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
