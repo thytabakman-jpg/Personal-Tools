@@ -6,7 +6,7 @@
 
 A request to fix or improve the **public Triangles website** includes implementation **and publication**, not merely a source commit.
 
-1. Edit the canonical `staged/` files. Identify the native component identities and consumers before changing them; Gallery uses the shared renderer, not a second artwork implementation.
+1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical `staged/` files. Gallery uses the shared renderer, not a second artwork implementation.
 2. Run the focused tests and repair failures. For a complete standalone release, prepare the existing release candidate on authorised local/self-hosted Windows with Python, Node 22 and Edge:
 
    ```powershell
@@ -47,6 +47,8 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 | Release preparation and regression tests | `tools/prepare_release.py`, `tests/` |
 | Qualified Pages output (generated, not editable source) | `../../docs/Triangles/` |
 | Broader ownership and private Study Guide boundaries | [Visual Sites Living Plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) |
+
+**Permanent capabilities, not migration tasks:** the native 3D camera (`cameraVector()` and `project(v,camera)`), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The experimental `terminal-3d-primitives.js` is not production authority.
 
 The `reviewedTerminalGlyph()` accepted-name dispatch in `geometry.js` is the current effective reviewed-terminal registry. `model/object-registry.js` registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
 
