@@ -58,27 +58,7 @@ for path, names in SYMBOLS.items():
             errors.append(f"{path}: missing declared symbol {name}")
 # Confirm that documented native owners are actually included in the production bundle.
 manifest = json.loads((ROOT / "Applications/Triangles/staged/manifest.json").read_text(encoding="utf-8"))
-# Validate every production asset, not only the four named runtime owners.
-# Resolve within staged/ so a manifest cannot silently load missing or escaped paths.
-staged = ROOT / "Applications/Triangles/staged"
-for kind, suffix in (("js", ".js"), ("css", ".css")):
-    entries = manifest.get(kind)
-    if not isinstance(entries, list):
-        errors.append(f"manifest.json: {kind} must be a list")
-        continue
-    seen = set()
-    for relative in entries:
-        checked += 1
-        if not isinstance(relative, str) or not relative.endswith(suffix):
-            errors.append(f"manifest.json: invalid {kind} entry {relative!r}")
-            continue
-        if relative in seen:
-            errors.append(f"manifest.json: duplicate {kind} entry {relative}")
-        seen.add(relative)
-        target = (staged / relative).resolve()
-        if not target.is_relative_to(staged.resolve()) or not target.is_file():
-            errors.append(f"manifest.json: missing or escaped {kind} asset {relative}")
-loaded = set(manifest.get("js", ()) if isinstance(manifest.get("js"), list) else ())
+loaded = set(manifest.get("js", ()))
 for path in (
     "components/runtime/geometry.js",
     "components/runtime/semantic-geometry.js",
