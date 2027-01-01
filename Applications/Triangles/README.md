@@ -9,13 +9,15 @@
 
 **AI navigation:** [Change to live website](#start-here-change--live-website) · [Stalled release recovery](#execution-recovery-when-a-release-stalls) · [3D terminal navigation](#function-level-navigation-3d-terminal-change) · [Renderer responsibilities](#renderer-responsibility-map) · [Editable sources](#where-to-edit) · [Preserved boundaries](#boundaries-to-preserve). Use the relevant route; acceptance examples are not additional steps.
 
-## Terminal-object assessment: find the right tools first
+## Starting Point
+
+### Terminal-object assessment: find the right tools first
 
 For a request to grade, improve or repair all terminal objects, distinguish **assessment** from **implementation**. Start with the [Terminal Object Architecture and Pedagogy](Documentation/Terminal%20Object%20Audit.md) for the 27-identity inventory, five-part design contract and close conceptual contrasts. Use the [native Pedagogy specification](../../Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [native tool-selection route](../../Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) for the actual assessment method and availability. Do not represent a manual review as execution of a native tool. If the user requests “RTC”, identify and verify its exact current specification before claiming an RTC grade; there is no verified `RTC Specification.md` at the standard Tool Specifications path.
 
 Inspect each identity in [the canonical glyph registry](staged/components/runtime/terminal-objects.js) through [the native camera](staged/components/runtime/geometry.js) and [Gallery adapter](staged/component-gallery-adapter.js). Record conceptual distinctions, meaningful XYZ depth, semantic motion, reduced-motion legibility and the rendered result separately. Source code that constructs 3D points does **not** alone prove the object looks or teaches in 3D. Repair only demonstrated weaknesses in the existing shared renderer, then use [the existing release procedure](#start-here-change--live-website) when publication is part of the request. Do not add a second camera, a new workflow or a separate Gallery glyph implementation.
 
-## Repair work versus publication: no artificial gate
+### Repair work versus publication: no artificial gate
 
 **Source repair is independently executable.** For a request to inspect, grade, fix or improve terminal objects, continue the source-level find → repair → focused check (when executable) → commit cycle across remaining objects. Browser screenshots, owner interaction, complete release preparation and Pages read-back are **not prerequisites for the next independent source repair**. An unavailable browser or workflow dispatcher blocks only the verification or publication step that actually needs it; do not stop unrelated repairs or ask the owner to change devices merely to continue source work.
 
@@ -23,11 +25,15 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 
 **Publication remains a separate completion milestone.** When the request includes live publication, retain the existing qualified four-artifact release process below, and attempt the authorised execution route when available. Never hand-edit generated Pages HTML or claim that a source commit is live. An unavailable publication capability does not undo completed source improvements or create a new approval gate. Report source completion and publication status separately, without repeatedly rechecking the same known unavailable capability during each object repair.
 
-## Standalone release acceptance test
+## Verification and Completion
+
+### Standalone release acceptance test
 
 Given a terminal-symbol or geometry repair, locate the actual editable source under [`staged/`](staged/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
 
-## Start here: change → live website
+## Operating Instructions
+
+### Start here: change → live website
 
 A request explicitly including **live publication** includes both implementation and publication. Work on source repairs continues independently when publication capability is unavailable; do not conflate source completion with a live release.
 
@@ -50,7 +56,7 @@ For a quick local build only:
 python Applications/Triangles/tools/build.py --verify --output triangle-local-build
 ```
 
-## Execution recovery when a release stalls
+### Execution recovery when a release stalls
 
 1. Inspect the actual repository workflows, runner labels and latest relevant runs rather than assuming an older README describes current automation.
 2. Prefer an existing authorised **self-hosted Windows** build/qualification route; preserve the user's no-paid-hosted-minutes constraint. Check whether the connected GitHub tools can dispatch, monitor, download artifacts and commit qualified outputs. A tool that can edit files but cannot dispatch a workflow is not itself a publishing route.
@@ -58,7 +64,9 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 4. After a qualified build, update exactly the four generated files, confirm the actual Pages deployment and read back live content. Distinguish **source committed**, **release qualified**, **Pages deployed** and **live verified**.
 5. Report **not published** only after concrete available execution paths have been checked. State the exact unavailable capability and next executable action. Do not stop at an optional visual-review or approval gate.
 
-## Function-level navigation: 3D terminal change
+## Navigation
+
+### Function-level navigation: 3D terminal change
 
 Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/terminal-objects.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `terminalSpatialPainter()` provides native XYZ beams, nodes, shells, arrows, faces and solids; Ought peer groups and research details consume it in [semantic-geometry.js](staged/components/runtime/semantic-geometry.js). This is a navigational chain, not an additional release process.
 
@@ -66,7 +74,7 @@ Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](staged
 
 **Local reference-integrity check:** run `python3 Applications/Triangles/tools/check_contextual_navigation.py` from the repository root. The [checker](tools/check_contextual_navigation.py) detects missing local Markdown destinations, drifting line-number anchors and missing declared production symbols in the documented camera, semantic layout, animation and Gallery adapter modules. It does not validate external URLs, runtime invocation or pedagogical quality; inspect actual callers and tests for those questions. This check runs locally and does not require hosted Actions minutes.
 
-## Navigation acceptance examples
+### Navigation acceptance examples
 
 Use these examples to verify that contextual navigation reaches the existing owner **before** proposing new code. Each route names a stable function or responsibility; search the linked file for the symbol, then inspect its actual callers and manifest membership. A file link alone is not evidence that a function is invoked.
 
@@ -80,7 +88,9 @@ Use these examples to verify that contextual navigation reaches the existing own
 
 **Navigation pass criterion:** starting from the [root task router](../../README.md), [Claude guide](../../CLAUDE.md), [repository Knowledge Web](../../Documentation/Knowledge%20Web.md), [Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) or this README, the first concrete implementation route for a terminal 3D repair must lead to the production geometry functions above. If it leads to an experimental helper, historical plan or generated page as the editing authority, repair the route at its entry point. This is a documentation check, not a substitute for browser or release verification.
 
-## Renderer responsibility map
+## Ownership and Authority
+
+### Renderer responsibility map
 
 The runtime is assembled in [manifest order](staged/manifest.json), so functions in different files share the application context. The renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
 
@@ -97,7 +107,7 @@ The runtime is assembled in [manifest order](staged/manifest.json), so functions
 
 The two runtime files are now separate in [manifest order](staged/manifest.json), with `terminal-objects.js` immediately after `geometry.js`. They share the same application bindings and camera. Any further split must preserve load order and be verified against native browser, Gallery and OBS behaviour. The table is an internal navigation map, not a new implementation layer.
 
-## Where to edit
+### Where to edit
 
 | Concern | Canonical path |
 | --- | --- |
@@ -117,7 +127,9 @@ The two runtime files are now separate in [manifest order](staged/manifest.json)
 
 The `reviewedTerminalGlyph()` accepted-name dispatch in `terminal-objects.js` is the current effective reviewed-terminal registry. [object-registry.js](staged/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
 
-## Boundaries to preserve
+## Exceptions and Boundaries
+
+### Boundaries to preserve
 
 - Public Triangles and Gallery share native component identities and rendering; the Gallery owns presentation, not duplicate terminal artwork.
 - `docs/Triangles/` contains generated release artifacts. Keep private question banks, learner records and private Study Guide build/publisher out of public Pages.
