@@ -11,18 +11,24 @@
 
 **Native 3D terminal-object assessment:** use the [Triangles assessment and repair route](../Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first), not this SVG catalogue's artwork or Gallery presentation instructions. That route connects semantic evaluation, the native Pedagogy specification and the canonical renderer without creating another process.
 
-## Reader acceptance test
+## Starting Point
+
+### Reader acceptance test
 
 For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
 
-## Reading order and authority
+## Ownership and Authority
+
+### Reading order and authority
 
 1. **Locate a task:** use [task router](#task-router-where-to-go-next) and [site roles](#site-roles-and-direct-links).
 2. **Trace editable sources:** use [folder authority](#folder-authority-quick-map) and the [Drawing Library Knowledge Web](Drawing%20Library%20Knowledge%20Web%20v1.md); public Triangles 3D edits belong to the [Triangles source](../Applications/Triangles/README.md), not an SVG mirror.
 3. **Verify a change:** use [one-pass edit-to-live verification](#one-pass-edit--live-verification-contract) and the [Pages workflow](../.github/workflows/publish-drawing-library.yml). Source commit and live publication are different states.
 4. **Diagnose only when necessary:** use [archived incident evidence](../Documentation/History/Readme%20Evidence/docs__README.md) for relevant regressions, never as current publication instructions.
 
-## Site roles and direct links
+## Navigation
+
+### Site roles and direct links
 
 | Site | Job | Controls | Canonical owner |
 |---|---|---|---|
@@ -34,7 +40,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 
 **Navigation:** The Library's Drawing views are for educational SVGs, including Triangle Learn, Explore, Etymology and People. The separate Triangle Gallery sidebar section links to the full Gallery and each of its six native categories: Terminal Objects, Lines & Artwork, Ends, Transitions, Shapes & Layers, and Labels & Colours. The former provisional SVG filters for these six categories are removed; all canonical SVG catalogue records, public URLs and saved review data remain intact. The Gallery builder supplies return navigation to the Library and Interactive Triangles without changing the qualified renderer bytes. Verify the published Library and Gallery routes after each navigation change.
 
-## Task router: where to go next
+### Task router: where to go next
 
 | If the request is… | Start at… | Done only when… |
 |---|---|---|
@@ -46,28 +52,30 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 | Publish Library changes | [One-pass workflow](#one-pass-edit--live-verification-contract), [Pages workflow](../.github/workflows/publish-drawing-library.yml) | Actual live bytes and browser behaviour verified |
 | Recover from the wrong folder or unclear owner | [Drawing Library Knowledge Web](Drawing%20Library%20Knowledge%20Web%20v1.md), [AGENTS.md wrong-entry recovery](AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) | Canonical owner and consumer identified |
 
-## Authority, publishing and safety in brief
+### Authority, publishing and safety in brief
 
 - **Library source:** Edit canonical SVGs in [Drawings](Drawings/) and [Feedback](Feedback/), and the original Library app/catalogue files directly in `docs/`. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) lives in `Applications/Drawing Library/`; its [docs entry point](Build%20Library%20Site.py) is a compatibility wrapper. The [Workshop application](../Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html) is the separate canonical Workshop source. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` contain generated compatibility copies; never edit those as independent sources. See [Organized Folders](Organized%20Folders%20v1.md).
 - **Triangle source:** Edit [Personal-Tools canonical Triangle source](../Applications/Triangles/), not generated [Personal-Tools/docs/Triangles](Triangles/) release files. Qualify the complete release using the [standalone procedure](../Applications/Triangles/README.md#start-here-change--live-website). The [Gallery builder](../Applications/Triangle%20Gallery/Build%20Triangle%20Gallery.py) checks hashes and revision consistency.
 - **Publishing:** [Publish Drawing Library](../.github/workflows/publish-drawing-library.yml) publishes staged files, but **does not rebuild Triangle source**. Follow the [one-pass Library workflow](#one-pass-edit--live-verification-contract) or [Triangle standalone release procedure](../Applications/Triangles/README.md#start-here-change--live-website), as appropriate. Never claim a commit, PR or queued run is a live deployment.
 - **Protection:** Preserve public SVG URLs, catalogue IDs, browser-saved edits, learner data, the [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) boundary and [OBS display](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Follow [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md). Use only authorised free/local/self-hosted computing.
 
-## Detailed contracts and operational references
+### Detailed contracts and operational references
 
 The sections below contain task-specific commands and checks. Use the task router above to select the relevant procedure rather than executing every procedure in sequence.
 
 **Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) (also callable through the [legacy command path](Build%20Library%20Site.py)) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
-## Native Gallery presentation and navigation
+## Operating Instructions
+
+### Native Gallery presentation and navigation
 
 Gallery presentation, qualified build inputs and navigation verification are owned by the [Triangle Gallery application guide](../Applications/Triangle%20Gallery/README.md).
 
-## Standalone Triangles publication route
+### Standalone Triangles publication route
 
 Use the [canonical standalone Triangles release guide](../Applications/Triangles/README.md#start-here-change--live-website) for renderer ownership, qualification and publication.
 
-## Source editing and operational safeguards
+### Source editing and operational safeguards
 
 **Permanent edits:** Update the canonical source files named in the [folder authority map](#folder-authority-quick-map), not generated mirrors or browser-local previews. Commit the source changes, publish through the existing Pages workflow, then verify the live result. Browser local storage is not a source-of-truth replacement.
 
@@ -90,11 +98,15 @@ Use the [task router](#task-router-where-to-go-next) to select the owner, [autho
 
 **Current dependency checks:** Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` from the repository root to generate a fresh candidate-reference inventory for the checked-out revision. This scanner excludes large SVG directories and generated artwork indexes; its matches are not proof of active use, and it cannot identify every external Study Guide or browser-storage consumer. Preserve `docs/Drawings/` and `docs/Feedback/` public URL identities, catalogue `sourceUrl` references, composition `data-source` references, browser saved edits/status and legacy script entrypoints unless a separately verified migration covers every consumer. Use [Organized Folders](Organized%20Folders%20v1.md) for source/mirror ownership and [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for cross-site verification. Historical audit snapshots are evidence, not the current source of truth.
 
-## Repeatable dependency and publication verification
+## Verification and Completion
+
+### Repeatable dependency and publication verification
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#repeatable-dependency-and-publication-verification).
 
-## Folder authority quick map
+## Navigation
+
+### Folder authority quick map
 
 | Location | Responsibility | Edit authority |
 |---|---|---|
@@ -106,13 +118,13 @@ See [Drawing Library publication and verification](Publication%20and%20Verificat
 
 This is a path-ownership map, not a migration instruction. The two template pairs are intentional canonical-to-mirror relationships, not duplicate authorities. See [Organized Folders](Organized%20Folders%20v1.md) for exact file mappings. Preserve published paths and browser identities.
 
-## Generated runtime and artwork compatibility URLs
+### Generated runtime and artwork compatibility URLs
 
 **Source synchronization diagnostics:** `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references. The `Card Links v1.py` rename/replace operation invokes source preparation after a successful change; other edit routes use the preparation commands below. Commit canonical sources and refreshed browse indexes, not generated mirrors. Preserve legacy SVG URLs until Study Guide consumers and saved browser edits have been verified.
 
 The application loads `App/` and `Catalogues/` URLs; the full generated site also serves `Artwork/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/`. These are produced by the isolated build, not tracked duplicate files. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` for source preparation. Run `python3 "docs/Build Library Site.py" --output _library-stage` to generate a clean local preview and verify mirror parity. Reinstall the managed Git pre-commit hook using `--install-hook` in existing clones; it stages only canonical browse indexes. No GitHub mirror URLs are used as editing sources.
 
-## Artwork navigation
+### Artwork navigation
 
 [Browse the complete SVG index](Artwork%20Index/README.md). The category indexes link directly to canonical paths in `Drawings/` and `Feedback/`; Feedback is divided into numeric ranges of 50 original Purple Book questions. Index counts reflect SVG paths, not finished artwork. The standard `Prepare Library v1.py --write` now refreshes this index before regenerating mirrors, and `--check` rejects stale pages. For a targeted browse-only repair, use `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check` from the repository root. The index generator does not edit artwork, catalogues, IDs or runtime mirrors. For a local read-only dependency inventory, run `python3 "docs/Inventory Library v1.py"`.
 
@@ -120,31 +132,33 @@ The application loads `App/` and `Catalogues/` URLs; the full generated site als
 
 This directory contains the live page and the canonical source for the drawing library.
 
-## Reference: detailed edit-to-live workflow (not an additional gate)
+## Operating Instructions
+
+### Reference: detailed edit-to-live workflow (not an additional gate)
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-detailed-edit-to-live-workflow-not-an-additional-gate).
 
-## One-pass edit → live verification contract
+### One-pass edit → live verification contract
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#one-pass-edit-live-verification-contract).
 
-## Reference: live page and GitHub Pages publication
+### Reference: live page and GitHub Pages publication
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-live-page-and-github-pages-publication).
 
-## Local checks
+### Local checks
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#local-checks).
 
-## Feedback source and scaffold reference
+### Feedback source and scaffold reference
 
 Detailed Feedback coverage, placeholder geometry and catalogue rules are maintained in [the canonical Feedback guide](Feedback/README.md#blank-feedback-coverage).
 
-## All Answers composition reference
+### All Answers composition reference
 
 The reusable composition design and its implementation status are documented in the [All Answers index](Artwork%20Index/All%20Answers/README.md#reusable-all-answers-composition-design-target).
 
-## Reference: one-command edit preparation and regression gates
+### Reference: one-command edit preparation and regression gates
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-one-command-edit-preparation-and-regression-gates).
 
