@@ -568,11 +568,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,cyc(q+i*.46),c,.085);}
   lab([0,.80],'Reciprocal influence');break;}
  case 'Repetition':{
-  // Successive repetitions accumulate in depth, rather than spinning one icon.
-  const rings=[-.34,0,.34];for(const z of rings)spatialLoop([0,0,z],.46,'xy',.48);
-  const a=t*.83,points=rings.map(z=>[.46*Math.cos(a),.46*Math.sin(a),z]);
-  spatialFarToNear(points,p=>p).forEach(p=>spatialNode(p,.105));
-  spatialLine(points[0],points[2],.38,1.2);lab([0,.79],'Repeated action');break;}
+  // One action recurs in three successive depth-separated episodes.
+  // Unlike Automaticity, no cue triggers a single response; each orbit
+  // completes before the next begins. Earlier episodes remain as traces.
+  const depths=[-.34,0,.34],cycle=cyc(t*.10),episode=cycle*3;
+  depths.forEach((z,index)=>{
+   const progress=unit(episode-index),active=episode>=index;
+   spatialLoop([0,0,z],.46,'xy',active?.30+.22*progress:.16);
+   if(active){
+    const angle=-pi/2+2*pi*progress;
+    spatialNode([.46*Math.cos(angle),.46*Math.sin(angle),z],.09+.02*progress,.55+.40*progress);
+   }
+  });
+  lab([0,.79],'Repeated action');break;}
  case 'Automaticity':{
   const a=[-.70,.12,-.35],b=[.70,-.10,.35],route=[a,[-.18,0,-.07],[.28,-.02,.16],b],phase=cyc(t*.19);
   box(a,[.20,.20,.20],.58);spatialNode(b,.13);
