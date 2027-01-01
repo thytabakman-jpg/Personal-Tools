@@ -12,32 +12,8 @@ Read `Owner answers and binding execution direction` in Job 4 first. It override
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
-## Exceptions and Boundaries
-
-### Preserved transition requirements
-
-**Goal:** Systematically verify the transition experience for every valid combination of Triangle states and navigation actions, then repair defects without destroying the intentional animation, visual character or interaction model. This is an **assigned-workstream description, not permission to start a scan, edit, deploy or test on entry**.
-
-- **Build the transition matrix when assigned:** Identify the actual state graph and all permitted state-to-state transitions, including navigation between levels, movement among Thoughts/Feelings/Behaviours, Is/Ought/Want, other nested axes or concepts, forward/back depth, rotation, wraparound and direct selection where implemented. Do not assume a simple Cartesian product if some transitions are intentionally disallowed. Include reversals, repeated commands, fast input, starting and ending states, and alternate keyboard shortcuts where applicable.
-- **Check function and feel separately:** Verify the correct destination, state consistency, key mapping, uninterrupted navigation, reversibility and infinite wrap where specified. Also inspect continuity, orientation, spatial movement, easing, timing, camera behaviour, object glow, labels and the distinctive animation quality the user values. A transition that merely reaches the correct state is not automatically acceptable.
-- **Preserve intentional effects:** Existing 3D movement, spatial staging and per-object glow are design features, not technical debt to flatten, simplify or remove. Avoid full-screen blur, background panels or replacing 3D transitions with abrupt static swaps unless the user explicitly requests such a change.
-- **Verify real rendering:** Test the actual Triangle renderer and its keyboard interactions rather than judging solely from static SVGs or code inspection. Record each tested transition, expected versus observed behaviour, visual issues and the exact source/release verified. Distinguish defects from intentional restrictions; do not claim complete coverage without enumerating and checking the full valid matrix.
-- **Source boundaries:** The combined Triangle/Study Guide application's active source is in the private ICC-System `study-guide-source-recovery` branch; the Drawing Library and teleprompter have separate editing and rendering contracts. Changes to one do not imply synchronisation to another.
-
-**Optional reference pointers:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md).
-
-
-## Verification and Completion
-
-### Audit record
-
-Track origin, action, target, reverse action, expected/observed state, repeat/rapid input behaviour, visual continuity, renderer version, test result and repair status. Separate functional failures from aesthetic concerns and intentional restrictions. Verify known arrow and alternate keyboard behaviour against current authoritative source; do not treat a previous fix as proof of current live behaviour.
-
-### Execution checklist and evidence
-
-Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Complete GitHub integration and verification, document the exact deployable revision and release issue, then request ChatGPT Sites deployment only.
-
 ## Operating Instructions
+
 
 ### Conversation reconciliation: distinctive behaviour to preserve
 
@@ -48,31 +24,6 @@ Arrow keys work and are settled: Left and Right go around the triangle in a full
 A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
 
 
-## Verification and Completion
-
-### Binding transition acceptance contract
-
-When Job 4 is assigned, the following requirements are acceptance criteria, not requests for individual owner approval. Use current authoritative source and known-good rendered transitions to resolve exact geometry and timing; record the reference and measured values rather than inventing them.
-
-| Action or transition | Required behaviour |
-|---|---|
-| Up / Ctrl+Alt+W | Enter the selected deeper concept where a valid child exists, with continuous spatial movement from the current stage. |
-| Down / Ctrl+Alt+S | Return to the parent through the corresponding reverse spatial transition. |
-| Left / Ctrl+Alt+A | Move to the preceding item around the triangle (a highlight; Up opens it). |
-| Right / Ctrl+Alt+D | Move to the next item around the triangle (a highlight; Up opens it). |
-| Ring boundary | Continue in the same rotational direction through the boundary indefinitely, without a reset, discontinuity or dead end. |
-| Reverse navigation | Return to the correct state and geometry without accumulated drift or an unintended orientation change. |
-| Rapid or repeated input | Preserve valid state and coherent animation; no stuck controls, unintended skips, overlapping stale animations or corrupted geometry. |
-| Invalid edge | Preserve the intentional restriction and valid current state. |
-| Direct selection | Where implemented, reach the intended state with the existing spatial transition contract. |
-| Valence ↔ Energy | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
-| Dominance ↔ Tension | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
-| Neural / Felt entrance and exit | Bring these elements from underneath on entry and verify the corresponding coherent reverse movement. |
-| Moving midpoint rotation | Where required by the existing design, rotate about a moving midpoint to preserve line length throughout the animation, not merely at endpoints. |
-
-Maintain line continuity and correct orientation, camera staging, readable labels, Canvas rendering, transparency and per-object holographic glow. Do not substitute fade-in/fade-out, abrupt swaps, full-screen blur or opaque panels for the intended spatial motion. Verify line geometry at intermediate frames as well as endpoints. Preserve intentional differences between transitions rather than forcing a single generic animation.
-
-## Operating Instructions
 
 ### Autonomous repair loop
 
@@ -111,3 +62,53 @@ The owner experiences occasional computationally heavy animations on an older Wi
 5. Integrate the improvements into the overall Job 4 repair and verification loop. Briefly summarize what was changed, why it is cheaper and how equivalence was verified in the consolidated completion report.
 
 Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
+
+## Verification and Completion
+
+
+### Audit record
+
+Track origin, action, target, reverse action, expected/observed state, repeat/rapid input behaviour, visual continuity, renderer version, test result and repair status. Separate functional failures from aesthetic concerns and intentional restrictions. Verify known arrow and alternate keyboard behaviour against current authoritative source; do not treat a previous fix as proof of current live behaviour.
+
+### Execution checklist and evidence
+
+Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Complete GitHub integration and verification, document the exact deployable revision and release issue, then request ChatGPT Sites deployment only.
+
+
+### Binding transition acceptance contract
+
+When Job 4 is assigned, the following requirements are acceptance criteria, not requests for individual owner approval. Use current authoritative source and known-good rendered transitions to resolve exact geometry and timing; record the reference and measured values rather than inventing them.
+
+| Action or transition | Required behaviour |
+|---|---|
+| Up / Ctrl+Alt+W | Enter the selected deeper concept where a valid child exists, with continuous spatial movement from the current stage. |
+| Down / Ctrl+Alt+S | Return to the parent through the corresponding reverse spatial transition. |
+| Left / Ctrl+Alt+A | Move to the preceding item around the triangle (a highlight; Up opens it). |
+| Right / Ctrl+Alt+D | Move to the next item around the triangle (a highlight; Up opens it). |
+| Ring boundary | Continue in the same rotational direction through the boundary indefinitely, without a reset, discontinuity or dead end. |
+| Reverse navigation | Return to the correct state and geometry without accumulated drift or an unintended orientation change. |
+| Rapid or repeated input | Preserve valid state and coherent animation; no stuck controls, unintended skips, overlapping stale animations or corrupted geometry. |
+| Invalid edge | Preserve the intentional restriction and valid current state. |
+| Direct selection | Where implemented, reach the intended state with the existing spatial transition contract. |
+| Valence ↔ Energy | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Dominance ↔ Tension | Morph the corresponding line continuously, retaining its identity through the transition; verify both directions. |
+| Neural / Felt entrance and exit | Bring these elements from underneath on entry and verify the corresponding coherent reverse movement. |
+| Moving midpoint rotation | Where required by the existing design, rotate about a moving midpoint to preserve line length throughout the animation, not merely at endpoints. |
+
+Maintain line continuity and correct orientation, camera staging, readable labels, Canvas rendering, transparency and per-object holographic glow. Do not substitute fade-in/fade-out, abrupt swaps, full-screen blur or opaque panels for the intended spatial motion. Verify line geometry at intermediate frames as well as endpoints. Preserve intentional differences between transitions rather than forcing a single generic animation.
+
+## Exceptions and Boundaries
+
+
+### Preserved transition requirements
+
+**Goal:** Systematically verify the transition experience for every valid combination of Triangle states and navigation actions, then repair defects without destroying the intentional animation, visual character or interaction model. This is an **assigned-workstream description, not permission to start a scan, edit, deploy or test on entry**.
+
+- **Build the transition matrix when assigned:** Identify the actual state graph and all permitted state-to-state transitions, including navigation between levels, movement among Thoughts/Feelings/Behaviours, Is/Ought/Want, other nested axes or concepts, forward/back depth, rotation, wraparound and direct selection where implemented. Do not assume a simple Cartesian product if some transitions are intentionally disallowed. Include reversals, repeated commands, fast input, starting and ending states, and alternate keyboard shortcuts where applicable.
+- **Check function and feel separately:** Verify the correct destination, state consistency, key mapping, uninterrupted navigation, reversibility and infinite wrap where specified. Also inspect continuity, orientation, spatial movement, easing, timing, camera behaviour, object glow, labels and the distinctive animation quality the user values. A transition that merely reaches the correct state is not automatically acceptable.
+- **Preserve intentional effects:** Existing 3D movement, spatial staging and per-object glow are design features, not technical debt to flatten, simplify or remove. Avoid full-screen blur, background panels or replacing 3D transitions with abrupt static swaps unless the user explicitly requests such a change.
+- **Verify real rendering:** Test the actual Triangle renderer and its keyboard interactions rather than judging solely from static SVGs or code inspection. Record each tested transition, expected versus observed behaviour, visual issues and the exact source/release verified. Distinguish defects from intentional restrictions; do not claim complete coverage without enumerating and checking the full valid matrix.
+- **Source boundaries:** The combined Triangle/Study Guide application's active source is in the private ICC-System `study-guide-source-recovery` branch; the Drawing Library and teleprompter have separate editing and rendering contracts. Changes to one do not imply synchronisation to another.
+
+**Optional reference pointers:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md).
+
