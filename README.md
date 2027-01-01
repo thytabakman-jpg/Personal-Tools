@@ -7,7 +7,7 @@ This repository contains two independently maintained systems: the [My Drawing L
 | Task | Canonical starting point | Publication or verification |
 |---|---|---|
 | Find, create, or edit educational SVGs | [Drawing Library task router](docs/README.md), [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) | [Library release procedure](Documentation/Integration/CLAUDE%20Release.md) |
-| Inspect Triangle 3D artwork or change geometry and animation | [Canonical Triangles application](Applications/Triangles/) | [Independent release procedure](Applications/Triangles/README.md#publish-a-standalone-release) |
+| Inspect Triangle 3D artwork or change geometry and animation | [Canonical Triangles application](Applications/Triangles/) | [Independent release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
 | Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md); [canonical Gallery application](Applications/Triangle%20Gallery/) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
 | Change Python tools | [Core](Core/), [Tools](Tools/), [Personal Tools documentation](Documentation/README.md) | [Tests](Tests/) and task-specific verification |
 | Find an agent's task-specific instructions | [Agent entry point](CLAUDE.md), [Drawing Library agent instructions](docs/AGENTS.md) | The relevant source-specific release procedure |
@@ -25,7 +25,7 @@ Edit the [canonical Workshop source](Applications/Exposure%20Therapy%20Workshop/
 
 ## Direct route: standalone Triangles
 
-For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or OBS clean display, go to the [independent release procedure](Applications/Triangles/README.md#publish-a-standalone-release). Personal-Tools owns the canonical public application and reviewed generated artifacts under `docs/Triangles/`; the existing Pages workflow publishes them. The private Study Guide compatibility copy in ICC-System is not an independent standalone release authority. Do not modify or deploy the Study Guide as part of standalone publication.
+For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or OBS clean display, go to the [independent release procedure](Applications/Triangles/README.md#start-here-change--live-website). Personal-Tools owns the canonical public application and reviewed generated artifacts under `docs/Triangles/`; the existing Pages workflow publishes them. The private Study Guide compatibility copy in ICC-System is not an independent standalone release authority. Do not modify or deploy the Study Guide as part of standalone publication.
 
 ## Cross-system ownership boundaries
 
