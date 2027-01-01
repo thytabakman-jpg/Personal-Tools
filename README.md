@@ -260,7 +260,7 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 ## Status: recorded evidence, not live release authority
 
-The counts and version identifiers in this section are historical snapshots. Confirm current test results, source inventory and release evidence through [Documentation index](Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
+The following recorded counts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
 Five standalone continuity refinements are integrated in source (Reconcile, Currentness, Observe, Architect and Plan), with 437 passing local scoped tests. The combined ICC and continuity changes are included in verified portable v1.23. See the [individual refinement receipt](Documentation/README.md).
 
