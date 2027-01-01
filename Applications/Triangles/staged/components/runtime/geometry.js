@@ -712,10 +712,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Agency and context: Self, Situation, Others, Context.
  // Action process: Planning, Execution, Repetition, Automaticity.
  // Reactive: Orienting, Approach, Defence.
+ // Per-identity implementation contract (27 canonical cases):
+ // 1. Identity and semantics come from k and the shared semantic models.
+ // 2. Authored coordinates remain local; XYZ uses coordinates.project/depth.
+ // 3. Screen-space illustration and labels use coordinates.overlay only.
+ // 4. Motion uses shared phase/timing; appearance uses shared colour and paint.
+ // 5. Each case paints and exits; shared helpers own projection and primitives.
+ // Case headings below expose the coordinate mode for architectural auditing.
+ // Modes describe current implementation, not approval of remaining flat art.
  // Model functions above own semantic structure; helpers above own painting.
  paint.save();
  try{
   switch(k){
+   // Terminal Be | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Be':{
     // Current and ideal are distinct positions in one shared 3D frame.
     // The connecting distance is the discrepancy; camera rotation reveals
@@ -731,18 +740,23 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
     lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
    }
+   // Terminal Do | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
     const q=cyc(t*.16),u=unit((q-.23)/.55),o=gate(u);if(q<.27)ring(a,.14+.045*osc(t*2),c,.75);trace(pts,u,c,o);ring(b,.12,c,.65+.22*o);
     lab([-.60,.53],'Obligation');lab([.52,.40],'Possible action');break;}
+   // Terminal Value | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Value':{
     ring([0,0],.58,c,.42);const a=-Math.PI/2+.22*Math.sin(t*.6),tip=[.62*Math.cos(a),.62*Math.sin(a)],back=[-.24*Math.cos(a),-.24*Math.sin(a)];
     arrow(back,tip,c,.95);bulb([0,0],.07);lab([0,.83],'Direction');break;
    }
+   // Terminal Bodily | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Bodily':{const amp=.10+.24*f,wave=(u,j=0)=>[-.86+1.72*u,amp*Math.sin(pi*u)*Math.sin(6*pi*u-t+j*.38)];
     for(let j=-2;j<=2;j++)poly(Array.from({length:65},(_,i)=>wave(i/64,j)),c,j===0?.92:.13+.09*(2-Math.abs(j)),j===0?1.55:1.1);
     if(r>=18){const q=cyc(t*.22);dot(wave(q),.065,c,.25*gate(q));}lab([0,.60],'Bodily activation');break;}
+   // Terminal Felt | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Felt':{ring([0,0],.55,c,.45,1.1);const intensity=.26+.69*f;
     for(let j=5;j>=1;j--)dot([0,0],.08+j*.075*intensity,c,.055+.025*(6-j));bulb([0,0],.06+.07*intensity);ring([0,0],.34*intensity,c,.55,1.2);lab([0,.80],'Felt intensity');break;}
+   // Terminal Self | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Self': {
     const centre = [0, 0];
     ring(centre, .66, c, .40);
@@ -757,12 +771,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     }
     lab([0,.83],'Self-directed responses');
     break;}
+   // Terminal Situation | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Situation':{const a=[-.48,0],b=[.65,0],g=.12+.22*f;
     poly([[-.78,-.55],[.78,-.55],[.78,.55],[-.78,.55]],c,.42,1,true);
     stroke([.20,-.55],[.20,-g],c,.87,2.8);stroke([.20,g],[.20,.55],c,.87,2.8);
     agent(a,.12,.12);arrow([-.30,0],b,c,.62);forward([-.30,0],b,v);ring(b,.075,c,.65);
     lab([0,.77],'External affordance');
     break;}
+   // Terminal Execution | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Execution':{
     const {distances:dist,spatialPoints:points}=actionRouteModel();
     const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
@@ -777,24 +793,29 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
     lab([0,.65],'Action in progress');
     break;}
+   // Terminal Context | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Context': {
     poly([[-.77, -.50], [.77, -.50], [.77, .50], [-.77, .50]], c, .53, 1, true);
     poly([[-.58, -.32], [-.35, -.32], [-.35, -.13], [-.58, -.13]], c, .35, 1, true);
     poly([[.35, -.32], [.57, -.32], [.57, -.13], [.35, -.13]], c, .35, 1, true);
     stroke([.30, .29], [.57, .29], c, .36, 2);
     const cue=[-.24,.15];cueGlyph(cue);ring(cue,.15+.09*f,c,.55*(1-f));lab([0,.77],'Stable setting · cue');break;}
+   // Terminal Orienting | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Orienting':{const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
     const {agentStart,stimulus:target,focusStart,attention}=orientApproachModel('Orienting',u);
     agent(agentStart);stimulus(target);stroke(focusStart,[.56,0],c,.20);
     ring(attention,.12,c,.72*o,1.4);ring(attention,.17,c,.20*o);lab([0,.62],'Attention shifts');
     break;}
+   // Terminal Approach | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Approach':{const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
     const {agentStart,stimulus:target,agentPosition}=orientApproachModel('Approach',u);
     stimulus(target);stroke(agentStart,target,c,.20);ring(agentStart,.13,c,.20);agent(agentPosition,.13,.13,o);arrow([agentPosition[0]-.18,0],[agentPosition[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
     break;}
+   // Terminal Reason | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Reason':{const a=[-.78,-.35],b=[-.78,.35],j=[-.08,0],z=[.76,0],q=cyc(t*.15),weight=.3+.45*f,ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility');
     stroke(a,j,ca,.75,1+weight);stroke(b,j,cb,.75,1.75-weight);bulb(a,.05,ca);bulb(b,.05,cb);ring(j,.12,c,.76);forward(a,j,unit(q/.43),ca);forward(b,j,unit((q-.07)/.43),cb);
     stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
+   // Terminal Actuality | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Actuality': {
     // Actuality is one realised state, not a menu of alternatives.
     // The enclosing world-space meridians convey a bounded 3D state;
@@ -813,12 +834,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
    // across contexts. The third related concept, Choice, is drawn below in
    // the action-process family: it commits to one of the same alternatives.
+   // Terminal Possibility | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Possibility': {
     // Unselected branch set: accessibility without commitment.
     drawModalAlternatives('Possibility');
     lab([0,.82],'Available alternatives');
     break;
    }
+   // Terminal Necessity | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Necessity': {
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
@@ -833,6 +856,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0,.70],'Same invariant in every context');
     break;
    }
+   // Terminal Desire | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Desire':{
     const source = [-.67, 0], destination = [.67, 0];
     bulb(source, .08);
@@ -850,6 +874,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0, .56], 'Attraction');
     break;
    }
+   // Terminal Goal | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Goal':{
     const target = [.34, 0], source = [-.78, 0];
     // Formation, travel and arrival share the host's pause-aware semantic clock.
@@ -886,13 +911,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([.24, .58], 'Intended outcome');
     break;
    }
+   // Terminal Pleasant | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Pleasant':
+   // Terminal Unpleasant | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Unpleasant':
+   // Terminal Neutral | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Neutral':{
     const a=[-.82,0],m=[0,0],b=[.82,0],lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
     stroke(a,m,lo,.8,1.3,mid);stroke(m,b,mid,.8,1.3,hi);bulb(a,.045,lo);bulb(b,.045,hi);stroke([0,-.065],[0,.065],mid,.8);const x=k==='Neutral'?0:k==='Pleasant'?.56:-.56,col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
     dot([x,0],.10+.045*f,col,.12+.07*f);ring([x,0],.095,col,.52+.28*f);dot([x,0],.052,col,.96);lab([-.55,.28],'Unpleasant',lo);lab([.55,.28],'Pleasant',hi);break;
    }
+   // Terminal Neural | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Neural':{
     const soma=[-.35,0],branches=[
       [[-.52,-.10],[-.68,-.24],[-.84,-.40]],
@@ -949,17 +978,20 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
       }
     });
     lab([-.36,.74],'Neuron');lab([.54,.54],'Signal');break;}
+   // Terminal Others | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Others':{const a=[-.51,0],b=[.51,0],q=cyc(t*.17),w=.3+.65*osc(t*.53),w2=.3+.65*osc(t*.73+1.8);
     ring(a,.26+.08*w2,c,.36+.30*w2);ring(b,.26+.08*w,c,.36+.30*w);
     agent(a,.10,.10);agent(b,.10,.10);const l=[-.32,-.14],h=[.32,-.14],l2=[-.32,.14],h2=[.32,.14];
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
+   // Terminal Choice | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Choice': {
     // Same branch set; one committed option retains visible alternatives.
     drawModalAlternatives('Choice',cyc(t*.13));
     lab([0,.82],'One selected option');
     break;
    }
+   // Terminal Planning | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Planning': {
      const {distances,spatialPoints:points}=actionRouteModel();
      const phase=cyc(t*.15),progress=unit(phase/.82);
@@ -971,11 +1003,13 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      lab([0,.65],'Anticipated steps');
      break;
    }
+   // Terminal Repetition | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Repetition':{
     const radius=.48,a=t*.83;ring([0,0],radius,c,.73,1.2);
     arrow([radius*Math.cos(-.43),radius*Math.sin(-.43)],[radius,0],c,.9);
     bulb([radius*Math.cos(a),radius*Math.sin(a)],.06);break;
    }
+   // Terminal Automaticity | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Automaticity': {
      const cue = [-.72, 0], response = [.72, 0];
      const phase = cyc(t * .19);
@@ -993,6 +1027,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      lab([.62, .31], 'Response');
      break;
    }
+   // Terminal Defence | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Defence':{
     DEFENCE_RESPONSES.forEach((_,index)=>{
      const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle);
