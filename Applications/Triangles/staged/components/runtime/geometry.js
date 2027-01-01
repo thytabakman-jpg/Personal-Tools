@@ -12,18 +12,19 @@
 /*
  * Coordinate-space contract:
  *   cameraVector(worldXYZ, camera) -> rotatedXYZ (no viewport scaling).
- *   project(worldXYZ, camera) -> screenXY, depth and perspective factor.
+ *   projectCameraVector(localXYZ, camera, screenAnchor, pixelScale) -> screenXY, depth and perspective factor.
+ *   project(worldXYZ, camera) -> viewport-anchored screenXY, depth and perspective factor.
  *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint, hostCamera) -> Canvas glyph.
  *   drawScene(space, camera, options) -> scene composition and hit registrations.
  * Camera controls enter via the native component transport; Gallery does not paint
  * terminal artwork independently. The reviewed glyph painter receives the host camera alongside its screen
- * anchor/radius. The three-object pilot calls cameraVector() through spatial(),
- * and shares projectCameraVector() with project(), using its caller-owned anchor/scale.
+ * anchor/radius. The three-object pilot uses spatial() to call the shared
+ * projectCameraVector() projector with its caller-owned anchor and scale.
  * Verify camera-responsive output, zoom/pan parity and Gallery behaviour before
  * extending the pilot.
  *
  * Responsibility zones (source order; use symbols instead of fixed line numbers):
- * 1. cameraVector/project/coords: coordinate conversion and camera projection.
+ * 1. cameraVector/projectCameraVector/project/coords: coordinate conversion and camera projection.
  * 2. projectedHull/forEachAlphaSpan and polygon/line/text: shared drawing utilities.
  * 3. portalGeometry/triangleCore/drawLeafDive: scene shapes and transitions.
  * 4. reviewedTerminalGlyph/terminalGlyph: terminal identity and glyph painting.
@@ -32,7 +33,7 @@
  * These zones share manifest-scoped runtime bindings; do not split or reorder
  * without validating the manifest, camera behaviour, Gallery and OBS.
  * AI function index (search these exact symbols; source locations move as code evolves):
- * cameraVector / project: authoritative world-to-screen camera and perspective.
+ * cameraVector / projectCameraVector / project: authoritative camera rotation and shared perspective.
  * reviewedTerminalGlyph / terminalGlyph: 27 reviewed terminal identities and fallback.
  * drawCurrent / drawScene: navigation state to painted scene.
  * relationGlyphFrame / drawRelationGlyph: relationship semantics and painting.
