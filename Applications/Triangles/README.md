@@ -36,10 +36,12 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 | [staged/](staged/) | Editable standalone application, including the manifest, shell, components, data, markup and Gallery transport. The name is a source location, not a deployment candidate. |
 | [tools/](tools/) | Application build, release preparation, output checks and navigation validation. |
 | [tests/](tests/) | Focused model, geometry, Gallery lifecycle and browser regression tests. |
-| [Documentation/](Documentation/) | Application design references, including terminal semantics and a separate exploratory gesture-control proposal. The latter is not implemented Triangles functionality. |
+| [Documentation/](Documentation/) | Application design references, including terminal semantics. |
 | [README.md](README.md) | This application entry point and release route. |
 
 The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
+
+Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
 
 ### Renderer responsibility map
 
@@ -120,7 +122,7 @@ A request explicitly including **live publication** includes both implementation
    ```
 
    This prepares and verifies the release; **it does not publish**. Use a fresh output directory. The preparation script runs the native browser regression suite, public-data audit, release-hash checks and rollback capture.
-3. Publish **only the four qualified generated files** from the candidate into `docs/Triangles/`: `index.html`, `component.html`, `gallery.html`, `release.json`. Preserve their exact bytes and the rollback receipt. Use the repository's existing qualified-artifact merge path and [Pages workflow](../../.github/workflows/publish-drawing-library.yml); do not hand-edit the generated HTML.
+3. Publish **only the four qualified generated files** from the candidate into `docs/Triangles/`: `index.html`, `component.html`, `gallery.html`, `release.json`. Preserve their exact bytes and the rollback receipt. On a qualifying main-branch source change, the existing [self-hosted build workflow](../../.github/workflows/build-triangles-on-change.yml) prepares the candidate and commits the four files; the [Pages workflow](../../.github/workflows/publish-drawing-library.yml) handles publication after the build. Inspect the actual run and its result; do not hand-edit generated HTML.
 4. Confirm the Pages deployment and read back the live [Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/), its release receipt and Gallery route. Verify the intended change plus navigation, animation, reduced motion and OBS query mode. Physical OBS Interact requires the owner's equipment; record it as unverified when unavailable.
 
 **Completion rule:** A source commit, passing unit tests, prepared candidate or queued workflow is **not** a live release. Continue through publication and read-back when the tools permit. Before declaring an execution blocker, discover the existing authorised self-hosted workflow, inspect its dispatch mechanism and runner availability, and attempt an available qualified execution route. Never bypass release qualification or substitute unverified generated HTML. If no authorised route is executable, identify the precise blocker and explicitly report **not published**. Do not invent extra approvals or make subjective artwork grading a universal prerequisite. Preserve privacy, rollback and existing live consumers.
