@@ -221,6 +221,8 @@ try{
   function receive(event){const message=JSON.parse(event.data);if(message.id!==id)return;ws.removeEventListener('message',receive);clearTimeout(timer);if(message.error)reject(Error(JSON.stringify(message.error)));else resolve(message.result);}
   ws.addEventListener('message',receive);ws.send(JSON.stringify({id,method,params}));
  });
+ // Exercise normal-motion behavior consistently across runner settings.
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  let boot;
  for(let n=0;n<100;n++){
   boot=await call('Runtime.evaluate',{expression:"({ready:document.readyState,run:typeof window.runTests,title:document.title})",returnByValue:true});
