@@ -1,5 +1,7 @@
 # Connector-triggered validation
 
+**For agents entering through this document:**
+
 Use a single inert JSON request file under this directory on main when manual Actions dispatch is unavailable. These existing workflows run on standard GitHub-hosted Ubuntu in this public repository; verify public visibility and free execution eligibility first. No private inputs, credentials, paths, commands, or user content belong in a public request or log.
 
 | Request filename | Existing workflow | Scope |
