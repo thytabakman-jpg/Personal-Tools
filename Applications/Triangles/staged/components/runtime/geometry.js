@@ -719,7 +719,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // 4. Motion uses shared phase/timing; appearance uses shared colour and paint.
  // 5. Each case paints and exits; shared helpers own projection and primitives.
  // Case headings below expose the coordinate mode for architectural auditing.
- // Modes describe current implementation, not approval of remaining flat art.
+ // Modes include delegated helper calls; they describe implementation, not approval of flat art.
  // Model functions above own semantic structure; helpers above own painting.
  paint.save();
  try{
@@ -834,7 +834,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
    // across contexts. The third related concept, Choice, is drawn below in
    // the action-process family: it commits to one of the same alternatives.
-   // Terminal Possibility | screen-space illustration | shared motion, colour and coordinate contract.
+   // Terminal Possibility | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
    case 'Possibility': {
     // Unselected branch set: accessibility without commitment.
     drawModalAlternatives('Possibility');
@@ -984,7 +984,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     agent(a,.10,.10);agent(b,.10,.10);const l=[-.32,-.14],h=[.32,-.14],l2=[-.32,.14],h2=[.32,.14];
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
-   // Terminal Choice | screen-space illustration | shared motion, colour and coordinate contract.
+   // Terminal Choice | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
    case 'Choice': {
     // Same branch set; one committed option retains visible alternatives.
     drawModalAlternatives('Choice',cyc(t*.13));
