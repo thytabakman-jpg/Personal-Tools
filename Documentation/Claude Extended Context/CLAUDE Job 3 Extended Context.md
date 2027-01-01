@@ -1,5 +1,7 @@
 # Job 3 extended context: Study Guide integration
 
+**For agents entering through this document:**
+
 The current job assignment and numbering in this document take precedence over historical job numbers in the linked detailed context. Keep all applicable procedures, links and acceptance criteria; route release to the shared release process.
 
 **Current routing:** 3A selection, 3B adaptive width and 3C accepted-card updates. The former 2C runtime contract belongs to Job 5. Source-slot lifecycle, transfer records, regression checks and safeguards below remain applicable to Job 3 where relevant. For accepted existing assets investigate immediate, refresh and deployment paths without treating Library experiments as accepted content.
