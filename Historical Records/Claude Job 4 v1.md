@@ -10,7 +10,9 @@
 
 This is a workstream plan, not a startup instruction. Execute only the work explicitly assigned by the owner. Once Job 4 is explicitly assigned, execute 4A–4F autonomously in order, including in-scope repairs and regression testing. No intermediate owner approval or final visual approval gate is required for documented behaviour. Follow [CLAUDE.md](CLAUDE.md); no deployment or unrelated changes without applicable authorisation.
 
-## Owner answers and binding execution direction
+## Ownership and Authority
+
+### Owner answers and binding execution direction
 
 1. Job 4 remains necessary. Independently identify defective transitions; the owner does not need to name each one.
 2. Preserve the Thoughts/Feelings/Behaviours → Full Triangle transition as the gold standard, and preserve other working transitions.
@@ -29,7 +31,9 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Investigate all transitions autonomously, repair clear defects and independently resolve ordinary geometric decisions using the established contract. Preserve working animation and keyboard mappings. Escalate only genuinely irreconcilable design conflicts or blockers. The owner is not required to supply a list of defective transitions before work begins.
 
-## Status
+## Verification and Completion
+
+### Status
 
 Merged into ICC-System `study-guide-source-recovery` at `fd85a5f`. Not published. Release steps: [ICC-System issue 50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Evidence: `Projects/Study Guide/Job 4 Transition Evidence.md` in ICC-System.
 
@@ -53,7 +57,9 @@ Merged into ICC-System `study-guide-source-recovery` at `fd85a5f`. Not published
 | 4E | Retest complete relevant transition matrix and add regressions |
 | 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
 
-## Autonomous execution and exit criteria
+## Operating Instructions
+
+### Autonomous execution and exit criteria
 
 1. Enumerate the authoritative runtime graph and establish the expected transition contract from the extended context and working reference transitions.
 2. Test every valid directed edge in the actual renderer, including reverse, repeated and rapid input.
@@ -69,13 +75,13 @@ Existing tests are a starting point, not evidence of complete transition coverag
 **Mandatory element-level gate:** The transition matrix must include a complete source-to-destination correspondence for every line, vertex, marker and label, with intentional paths, anchors, pivots, length constraints and reverse mappings. Apply the extended context's mandatory choreography specification to every valid directed edge. Smoothness and correct destination alone do not pass. No line fades or identity-breaking swaps. Verify intermediate renderer frames and include the element-level evidence in the final report.
 
 
-## 4F: Performance optimization without visual compromise
+### 4F: Performance optimization without visual compromise
 
-### Purpose and decision context
+#### Purpose and decision context
 
 The owner experiences occasional computationally heavy animations on an older Windows desktop (Intel i7-6700, Intel HD 530, 16 GB RAM). The purpose is to make the existing experience smoother by doing less unnecessary work, not to redesign it or qualify a particular machine. These specifications explain why efficiency matters; they are not test targets or acceptance requirements. OBS transparency and per-object glow explain the visual environment that existing behaviour must preserve.
 
-### Work to perform
+#### Work to perform
 
 1. Inspect the actual animation/rendering implementation and identify avoidable work. Consider redundant geometry and trigonometry, repeated projections and matrix calculations, expensive shadows/glow/blur, overdraw, unchanged layers, redundant Canvas state changes, allocations and garbage collection, competing animation loops, layout reads and idle redraws. These are investigative leads, not a checklist of presumed defects.
 2. Determine which opportunities offer meaningful benefit with low risk. Consider mathematically equivalent algorithms, cached invariant geometry and transforms, reusable buffers, compatible draw batching, cached glow or static layers where equivalent, and synchronized requestAnimationFrame scheduling. Choose techniques based on the actual implementation; no particular optimization is mandatory.
