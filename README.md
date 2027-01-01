@@ -1,5 +1,9 @@
 # Personal Tools and My Drawing Library
 
+## Document structure and reading order
+
+This root file is a **router plus retained system history**, not a sequential manual. The [task table](#start-here-task-ownership-and-navigation) is the default entry. The [root directory map](#root-directory-map) is an inventory. [Tool selection](#select-a-tool), [architecture](#architecture-and-operating-principles) and [development](#development-and-use) explain current tool operation. The [portable release synchronization](#portable-release-synchronization) section and later receipts preserve operational and historical detail; verify their status against code and current release evidence. Do not use older tool receipts to override the [current Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md) or [Library](docs/README.md) authorities.
+
 ## Reading map
 
 **Fast route:** [Task ownership](#start-here-task-ownership-and-navigation) → canonical source → its tests and release. For a broad inventory use [Root directory map](#root-directory-map); for tool semantics use [Tools documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md); for historical material use the relevant later section only after confirming the current owner. The remainder of this long README contains distinct tool contracts and historical context, not a single sequential onboarding procedure.
