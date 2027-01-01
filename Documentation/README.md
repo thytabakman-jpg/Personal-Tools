@@ -1,5 +1,7 @@
 # Tool documentation
 
+**AI navigation:** [Current task routes](#start-here-current-task-routes) · [Tool selection](#tool-selection-and-boundaries) · [Persistent navigation](#persistent-system-navigation) · [Optional controller](#optional-controller) · [Continuity protocol](#tool-continuity-and-terminology). Follow the task owner first; the other sections are reference material.
+
 ## Start here: current task routes
 
 This document routes current tool guidance and implementation references. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
