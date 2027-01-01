@@ -59,6 +59,8 @@ The expected count compares tracked paths with the captured 725-file Reaserch ma
 
 ## GitHub Maintenance
 
+**Decision boundary:** Inventory and plan first. Delete a branch only when ancestry, open-PR usage, protection status and explicit authorization all permit it. Unknown or nonintegrated work stays intact. This section governs branch cleanup, not application release publishing.
+
 [Implementation](github_maintenance.py) and [focused tests](test_github_maintenance.py).
 
 ### Job and authority
