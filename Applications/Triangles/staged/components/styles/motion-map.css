@@ -1,0 +1,604 @@
+/* AI cascade note: map layout, motion, controls, handoff, and responsive refinements appear in successive sections. Later rules can intentionally refine earlier selectors; preserve cascade order when editing. */
+.map-scroll {
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:none
+}
+.map-svg {
+  position:relative;
+  flex:none;
+  will-change:transform;
+  transform-origin:center;
+  user-select:none
+}
+.map-svg svg {
+  overflow:visible
+}
+.map-svg svg [data-map-node],.map-svg svg [data-map-relation] {
+  cursor:pointer;
+  outline:none
+}
+.map-svg svg [data-map-node]:focus-visible {
+  stroke:#fff!important;
+  stroke-width:4!important
+}
+.map-svg svg [data-map-node]:hover {
+  filter:brightness(1.4)
+}
+.map-svg svg .map-hit {
+  fill:transparent;
+  stroke:transparent;
+  stroke-width:20;
+  pointer-events:all
+}
+.map-svg svg .map-hit:hover {
+  fill:#d8ecff0b;
+  stroke:#d8ecff77
+}
+.map-svg svg text[data-map-node]:hover,.map-svg svg text[data-map-relation]:hover {
+  font-weight:700;
+  fill:#fff
+}
+.map-svg svg.hide-relationships text[data-relation] {
+  visibility:hidden
+}
+.map-svg svg .map-hit:focus {
+  stroke:#eaf3ff;
+  stroke-width:4
+}
+.map-scroll:active {
+  cursor:grabbing
+}
+@media(max-width:800px) {
+  .workspace.companion-closed {
+    grid-template-columns:1fr
+  }
+  .companion-title {
+    padding-top:4px
+  }
+  .map-head {
+    gap:5px
+  }
+  .map-head button {
+    padding:6px 8px
+  }
+}
+
+
+/* Workspace and stage motion layout. */
+.workspace {
+  grid-template-columns:minmax(0,1fr) minmax(370px,430px)
+}
+
+#companion {
+  min-width:0
+}
+
+.edge-selected {
+  filter:drop-shadow(0 0 6px #fff)
+}
+
+.settings-panel {
+  max-height:min(82vh,680px);
+  overflow:auto;
+  overscroll-behavior:contain
+}
+
+.settings-group {
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:#8fa9c4;
+  border-top:1px solid #30465e;
+  padding-top:10px;
+  margin-top:12px
+}
+
+.setting input[type=range] {
+  accent-color:#a6d0ee
+}
+
+@media(max-width:800px) {
+  .workspace {
+    grid-template-columns:1fr
+  }
+}
+
+
+#motionLabDialog {
+  background:#101d2e;
+  color:var(--ink);
+  border:1px solid #48627c;
+  border-radius:14px;
+  width:min(920px,94vw);
+  max-height:92vh;
+  padding:16px;
+  overflow:auto
+}
+#motionLabDialog::backdrop {
+  background:#080f1ce0
+}
+.motion-lab-grid,.motion-lab-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.motion-lab-grid h3 {
+  font-size:14px;
+  margin:8px 0
+}
+.motion-lab-grid .teaching-svg {
+  max-height:245px
+}
+.motion-lab-controls label {
+  display:grid;
+  font-size:12px;
+  gap:5px
+}
+.motion-lab-controls input {
+  width:100%;
+  accent-color:#6acddb
+}
+@media(max-width:600px) {
+  .motion-lab-grid,.motion-lab-controls {
+    grid-template-columns:1fr
+  }
+  .motion-lab-grid .teaching-svg {
+    max-height:160px
+  }
+}
+
+
+/* View controls are local to the corresponding visual. */
+.stage .zoom {
+  display:flex;
+  z-index:5;
+  align-items:center
+}
+
+.dimension-active .zoom button:not(#stageFullscreen) {
+  display:none
+}
+
+.map-bottom-controls {
+  display:flex;
+  justify-content:flex-end;
+  gap:5px;
+  padding:8px 12px;
+  background:#101d2e;
+  border-top:1px solid var(--line)
+}
+
+.map-bottom-controls button {
+  font-size:16px;
+  min-width:35px;
+  padding:5px 9px
+}
+
+#stage:fullscreen,#stage.pb-expanded {
+  width:100vw;
+  height:100dvh;
+  max-height:none;
+  background:#080f1c
+}
+
+#stage.pb-expanded {
+  position:fixed;
+  inset:0;
+  z-index:10000
+}
+
+.map-shell:fullscreen {
+  width:100vw;
+  height:100dvh;
+  background:#0d192a
+}
+
+#mapDialog.pb-expanded {
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:0;
+  border-radius:0
+}
+
+
+#mapDialog.pb-expanded::backdrop {
+  background:#080f1c
+}
+
+
+/* Reserve the bottom-right control footprint, including narrow touch screens. */
+@media (max-width: 540px) {
+  .stage .hint {
+    max-width:calc(100% - 184px);
+    line-height:1.25;
+    bottom:14px;
+    left:12px
+  }
+}
+
+
+.context-model-view {
+  width:100%;
+  max-width:1100px;
+  min-width:0
+}
+.context-model-view h3 {
+  margin:0 0 4px;
+  font-size:14px
+}
+.context-model-view p {
+  margin:0 0 4px
+}
+.context-model-frame {
+  width:100%;
+  height:320px;
+  min-width:0;
+  border:0;
+  display:block;
+  overflow:hidden;
+  background:transparent
+}
+.interactive-evidence-model {
+  margin-top:12px
+}
+.dimension-active #dimensionPanel {
+  align-content:start;
+  overscroll-behavior:contain
+}
+
+
+.map-scope-controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:8px 12px;
+  border-bottom:1px solid var(--line);
+  font-size:12px
+}
+.map-scope-controls label {
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+.map-scope-controls select {
+  max-width:170px;
+  color:inherit;
+  background:#142438;
+  border:1px solid #39536d;
+  border-radius:6px;
+  padding:5px 8px
+}
+.map-svg svg [data-scoped-map] [data-map-node] {
+  cursor:pointer
+}
+
+@media(min-width:801px) {
+  .workspace {
+    transition:grid-template-columns .36s ease;
+    grid-template-columns:minmax(0,1fr) clamp(370px,31vw,430px)
+  }
+  .workspace.companion-closed {
+    grid-template-columns:minmax(0,1fr) 0px
+  }
+  .workspace #companion {
+    min-width:0;
+    transition:opacity .28s ease,transform .36s ease
+  }
+  .workspace.companion-closed #companion {
+    opacity:0;
+    transform:translateX(30px);
+    pointer-events:none
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .workspace,.workspace #companion {
+    transition:none!important
+  }
+}
+
+
+/* Text remains upright when the map spins; authored local transforms remain intact. */
+#mapSvg text {
+  rotate:none
+}
+
+
+#mapSvg svg {
+  display:block;
+  overflow:hidden;
+}
+
+#mapSvg.hide-relationships [data-map-layer="global"] [data-relation-line] {
+  visibility:hidden;
+}
+
+#mapSvg [data-map-group] polygon:hover {
+  fill-opacity:.12;
+}
+
+
+#mapSvg .map-details-collapsed [data-anchor-kind="vertex"],#mapSvg .map-details-collapsed [data-anchor-kind="edge"],#mapSvg .map-details-collapsed [data-vertex-connector],#mapSvg .map-details-collapsed [data-relation-line],#mapSvg .map-details-collapsed circle {
+  display:none;
+}
+
+
+/* v3.17: one stage surface, one toolbar, one camera-safe content rectangle. */
+#stage {
+  background:var(--triangle-stage-background,#080f1c)!important
+}
+
+#stage.full-map-active #space,#stage.full-map-active .overlay,#stage.full-map-active .hint,#stage.full-map-active #dimensionPanel {
+  visibility:hidden!important;
+  pointer-events:none!important
+}
+
+#mapPanel[hidden] {
+  display:none!important
+}
+
+#mapPanel {
+  position:absolute;
+  inset:0;
+  display:block;
+  background:var(--triangle-map-panel-background,#080f1c)!important;
+  z-index:2;
+  min-width:0;
+  min-height:0;
+  overflow:hidden
+}
+
+#mapScroll {
+  position:absolute;
+  inset:0;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:var(--triangle-map-scroll-background,#080f1c)!important;
+  overflow:hidden;
+  display:block;
+  touch-action:none
+}
+
+#mapSvg.map-svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  display:block;
+  overflow:hidden;
+  transform:none
+}
+
+#mapSvg svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:transparent
+}
+
+#mapPanel,#mapScroll,#mapSvg,#mapSvg svg {
+  filter:none!important;
+  box-shadow:none!important
+}
+
+/* Triangle-only toolbar layout; study configuration has its own owner. */
+body:not(.study-mode) .toolbar {
+  height:56px;
+  min-height:56px;
+  max-height:56px;
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  overflow:visible;
+  gap:8px;
+  padding:8px 12px;
+  transition:gap .22s ease,padding .22s ease
+}
+
+body:not(.study-mode) .toolbar>button {
+  flex:0 0 auto;
+  white-space:nowrap
+}
+
+body:not(.study-mode) .toolbar>.spacer {
+  flex:1 1 0;
+  min-width:8px
+}
+
+body:not(.study-mode) .toolbar-scroll {
+  display:flex;
+  align-items:center;
+  flex:1 1 auto;
+  min-width:0;
+  height:100%;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  flex-wrap:nowrap;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain
+}
+
+body:not(.study-mode) .toolbar-scroll::-webkit-scrollbar {
+  display:none
+}
+
+body:not(.study-mode) .toolbar-scroll>* {
+  flex-shrink:0
+}
+
+body:not(.study-mode) .toolbar-scroll #fullMap {
+  width:122px;
+  min-width:122px;
+  flex:0 0 122px
+}
+
+body:not(.study-mode) .toolbar-scroll #spin {
+  width:92px;
+  min-width:92px;
+  flex:0 0 92px
+}
+
+body:not(.study-mode) .toolbar #settings {
+  position:relative;
+  right:auto;
+  flex:0 0 auto;
+  margin:0;
+  z-index:4;
+  background:#101e30
+}
+
+body:not(.study-mode) .toolbar .settings-panel {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:8px;
+  z-index:10
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #mapPanel,#mapScroll,#mapSvg {
+    scroll-behavior:auto!important
+  }
+}
+
+
+[data-triangle-key-focus="true"] {
+  outline:2px solid #a9d9ff;
+  outline-offset:3px
+}
+
+#dimensionPanel [data-triangle-key-focus="true"] {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+  box-shadow:0 0 6px currentColor
+}
+
+
+/* The focus indication belongs to the visible map label, not the duplicate polygon. */
+#mapSvg svg text:is([data-map-node],[data-map-relation]):is(:focus-visible,[data-triangle-key-focus="true"]) {
+  font-weight:700;
+  stroke:#080f1c;
+  paint-order:stroke fill;
+  filter:drop-shadow(0 0 2px currentColor) brightness(1.35)
+}
+
+#mapSvg svg text[data-triangle-key-focus="true"] {
+  outline:none;
+  filter:drop-shadow(0 0 2px currentColor) brightness(1.5)
+}
+
+#mapSvg svg polygon[data-triangle-key-focus="true"] {
+  stroke:#a9d9ff!important;
+  stroke-width:4!important
+}
+
+#mapSvg svg [aria-disabled="true"] {
+  cursor:default
+}
+
+
+/* Brief actual-surface handoff; input ownership switches immediately. */
+#stage.full-map-active.map-handoff:not(.dimension-active) #space {
+  visibility:visible!important;
+  pointer-events:none!important
+}
+
+#stage.full-map-active.map-handoff.dimension-active #dimensionPanel:not([hidden]) {
+  visibility:visible!important;
+  pointer-events:none!important
+}
+
+#mapPanel[inert] {
+  pointer-events:none!important
+}
+
+#mapSvg text[data-map-return-focus="true"] {
+  animation:map-return-cue 1.6s ease-out both
+}
+
+@keyframes map-return-cue {
+  0% {
+    filter:brightness(1.35) drop-shadow(0 0 2px #b3d4ed99)
+  }
+  100% {
+    filter:none
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #mapSvg text[data-map-return-focus="true"] {
+    animation:none;
+    filter:brightness(1.18)
+  }
+}
+
+
+/* Full Triangle: real child triangle surfaces and vertex-attached terminal objects. */
+#mapSvg svg .map-branch-hit {
+   pointer-events:stroke;
+   cursor:pointer;
+}
+
+#mapSvg svg text:is([data-map-node],[data-map-relation]) {
+   pointer-events:bounding-box;
+}
+
+#mapSvg svg .map-floating-portal {
+   cursor:pointer;
+   outline:none;
+}
+
+#mapSvg svg .map-portal-hit {
+   pointer-events:all;
+}
+
+#mapSvg svg .map-floating-portal:is(:hover,:focus-visible,[data-triangle-key-focus="true"]) .map-portal-visual {
+   filter:brightness(1.3) drop-shadow(0 0 3px #a9d9ff88);
+}
+
+#mapSvg svg .map-branch-hit[data-map-portal]:is(:hover,:focus-visible,[data-triangle-key-focus="true"]) {
+   fill:#a9d9ff0b;
+   stroke:#a9d9ff99;
+   stroke-width:2;
+}
+
+#mapSvg svg .map-edge-hit {
+   pointer-events:stroke;
+   cursor:pointer;
+}
+
+#mapSvg svg .map-edge-hit:is(:hover,:focus-visible,[data-triangle-key-focus="true"]) {
+   stroke:#a9d9ff44;
+   stroke-width:6;
+}
+
+#mapSvg svg .map-details-collapsed .map-edge-hit {
+   display:none;
+}
+
+#mapSvg svg .map-floating-portal[aria-hidden="true"] {
+   pointer-events:none;
+}
+
+
+/* Keyboard cue follows the real map geometry as well as its readable label. */
+#mapSvg [data-triangle-key-geometry="true"] {
+  filter:brightness(1.45) drop-shadow(0 0 3px #a9d9ff)
+}
+
+#mapSvg svg .map-edge-hit[data-triangle-key-focus="true"] {
+  outline:none
+}
