@@ -37,6 +37,20 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
 
+## Navigation acceptance examples
+
+Use these examples to verify that contextual navigation reaches the existing owner **before** proposing new code. Each route names a stable function or responsibility; search the linked file for the symbol, then inspect its actual callers and manifest membership. A file link alone is not evidence that a function is invoked.
+
+| Request | First implementation to inspect | Meaning and consumer | Avoid |
+| --- | --- | --- | --- |
+| Make a terminal object genuinely three-dimensional | [`cameraVector()`, `project()`, `reviewedTerminalGlyph()` in geometry.js](staged/components/runtime/geometry.js) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) and [Gallery adapter](staged/component-gallery-adapter.js) | Introducing a second camera or promoting the [experimental primitives](staged/components/runtime/terminal-3d-primitives.js) without consolidation |
+| Change semantic position or depth | [`semanticSpec()` and `semanticProject()` in semantic-geometry.js](staged/components/runtime/semantic-geometry.js) | [Native camera/projector](staged/components/runtime/geometry.js) and [manifest](staged/manifest.json) | Treating semantic coordinates as screen pixels |
+| Repair motion or transitions | [animation.js](staged/components/runtime/animation.js) | [Native renderer](staged/components/runtime/geometry.js) and [state](staged/components/runtime/state.js) | Adding an independent frame clock |
+| Change Gallery camera behaviour | [Gallery adapter](staged/component-gallery-adapter.js) | [Native component transport](staged/) and [Gallery README](../Triangle%20Gallery/README.md) | Copying glyph painting into Gallery |
+| Change OBS glow | [presentation-display.js](staged/components/runtime/presentation-display.js) | [Native renderer](staged/components/runtime/geometry.js) | Replacing foreground pixels with a second renderer |
+
+**Navigation pass criterion:** starting from the [root task router](../../README.md), [Claude guide](../../CLAUDE.md), [repository Knowledge Web](../../Documentation/Knowledge%20Web.md), [Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) or this README, the first concrete implementation route for a terminal 3D repair must lead to the production geometry functions above. If it leads to an experimental helper, historical plan or generated page as the editing authority, repair the route at its entry point. This is a documentation check, not a substitute for browser or release verification.
+
 ## Renderer responsibility map
 
 The runtime is assembled in [manifest order](staged/manifest.json), so functions in different files share the application context. The two larger renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
