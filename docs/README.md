@@ -161,24 +161,15 @@ See [Drawing Library publication and verification](Publication%20and%20Verificat
 
 From a complete repository checkout, run `python3 "docs/Check Library v1.py"` to check catalogue references, duplicate filenames, and SVG syntax. Node.js is required to read the catalogue. Run the site through a local web server when testing changes because the browser loads SVG files separately.
 
-## Blank Feedback coverage
+## Feedback source and scaffold reference
 
-The 1,100 original Purple Book questions each have four answer options. The original 120 question families (491 authored SVG files at the documented blank-generation baseline) were preserved when the additional blanks were created. For the other 980 question families, 3,920 blank 163 × 204 SVG cards are stored in `Feedback/` as `Purple Book N - Option A - Feedback.svg` through Option D. The `Blank Feedback Catalogue v1.js` file registers these as `artworkStatus: 'blank'`; the site loads it before `Library App v1.js`. Do not mistake blank placeholders for completed teaching art. The 120 pre-existing question families are deliberately excluded even if their existing file counts differ from four; audit those separately before generating additional options. Re-running generation must not overwrite existing SVGs.
-
-## Blank Feedback template correction
-
-The generated 3,920 Option A-D placeholders use only the established Feedback card frame and divider: a 180 × 190 SVG viewBox, translated/scaled 163 × 204 inner frame with radius 11, and horizontal divider at the existing position. No additional dashed boxes, decorative panels, titles, subtitles or explanatory artwork. Existing authored cards are preserved.
+Detailed Feedback coverage, placeholder geometry and catalogue rules are maintained in [the canonical Feedback guide](Feedback/README.md#blank-feedback-coverage).
 
 ## Reusable All Answers composition (design target)
 
 The reuse method now exists: live source slots, filled by the library page when it loads. Technical details and current limitations are in [Job 2 extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
-
-## Visible Feedback catalogue and unfinished scaffolds
-
-The live Drawing Library lists authored Feedback records, not the 3,920 generated blank Option A-D placeholder records. The blank SVG files and their catalogue remain in the repository as unfinished scaffolds, but they are not shown as teaching cards. For example, `Purple Book 147 - Option C - Feedback.svg` is a blank frame, not an authored explanation. The established stop-sign template applies to categorically wrong practices, while paired concepts and combined answer choices may be better represented by reusable concept cards rather than a literal one-card-per-letter structure. See the root [CLAUDE.md](../CLAUDE.md) for the design decisions; no new work is implied by reading them.
-
 
 ## One-source editing and synchronization
 
