@@ -491,6 +491,19 @@ function actionRouteModel(){
  lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
  return {points,distances};
 }
+// Orienting changes the location of attention; Approach changes the agent's
+// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
+function orientApproachModel(identity,progress=0){
+ if(identity!=='Orienting'&&identity!=='Approach')return null;
+ const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
+ const u=Math.max(0,Math.min(1,progress));
+ const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
+ return {
+  agentStart,stimulus,focusStart,
+  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
+  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
+ };
+}
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -649,12 +662,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     poly([[.35, -.32], [.57, -.32], [.57, -.13], [.35, -.13]], c, .35, 1, true);
     stroke([.30, .29], [.57, .29], c, .36, 2);
     const cue=[-.24,.15];cueGlyph(cue);ring(cue,.15+.09*f,c,.55*(1-f));lab([0,.77],'Stable setting · cue');break;}
-   case 'Orienting':{const a=[-.40,0],b=[.67,0],q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
-    agent(a);stimulus(b);stroke([-.22,0],[.56,0],c,.20);
-    const focus=mix([-.22,0],b,u);ring(focus,.12,c,.72*o,1.4);ring(focus,.17,c,.20*o);lab([0,.62],'Attention shifts');
+   case 'Orienting':{const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
+    const {agentStart,stimulus:target,focusStart,attention}=orientApproachModel('Orienting',u);
+    agent(agentStart);stimulus(target);stroke(focusStart,[.56,0],c,.20);
+    ring(attention,.12,c,.72*o,1.4);ring(attention,.17,c,.20*o);lab([0,.62],'Attention shifts');
     break;}
-   case 'Approach':{const a=[-.40,0],b=[.67,0],q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94),pos=mix(a,b,.72*u);
-    stimulus(b);stroke(a,b,c,.20);ring(a,.13,c,.20);agent(pos,.13,.13,o);arrow([pos[0]-.18,0],[pos[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
+   case 'Approach':{const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
+    const {agentStart,stimulus:target,agentPosition}=orientApproachModel('Approach',u);
+    stimulus(target);stroke(agentStart,target,c,.20);ring(agentStart,.13,c,.20);agent(agentPosition,.13,.13,o);arrow([agentPosition[0]-.18,0],[agentPosition[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
     break;}
    case 'Reason':{const a=[-.78,-.35],b=[-.78,.35],j=[-.08,0],z=[.76,0],q=cyc(t*.15),weight=.3+.45*f,ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility');
     stroke(a,j,ca,.75,1+weight);stroke(b,j,cb,.75,1.75-weight);bulb(a,.05,ca);bulb(b,.05,cb);ring(j,.12,c,.76);forward(a,j,unit(q/.43),ca);forward(b,j,unit((q-.07)/.43),cb);
