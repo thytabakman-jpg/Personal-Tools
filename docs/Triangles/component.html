@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="8d4fcf63a163f2a026dd158eeb304d8048a6c92b"/>
+<meta name="triangle-component-source" content="c854dc93926a44834d9546950a0fdd0ed626d739"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -3367,7 +3367,8 @@ function pathTo(k) {
  * Outputs: validated detail-object lookup and parent/child relationships.
  * Invariants: Graph spaces own anchors; detail content owns descendants;
  * parent validation is iterative rather than depth-limited.
- * Terminal identity dispatch lives in runtime/geometry.js: reviewedTerminalGlyph().
+ * Terminal identity dispatch lives in runtime/terminal-objects.js:
+ * REVIEWED_TERMINAL_IDENTITIES and reviewedTerminalGlyph().
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 function tdObjectIndex(records,anchors){
@@ -4085,7 +4086,183 @@ const spaceEvidence = {
 
 /* ===== model/visual-definitions.js ===== */
 // Load the shared visual model once, before colour and runtime consumers.
+// Also owns RELATION_GLYPH_PATHS: authored relationship silhouettes consumed
+// by animation.js for frame choreography and geometry.js for Canvas painting.
 const triangleVisualDefinitions=JSON.parse(document.getElementById('triangleVisualData').textContent);
+
+// === Relationship glyph path registry ===
+// Relationship line symbols: shared normalized paths, one semantic design per authored
+// non-root relationship. The map uses the same shape; no new graph edges or axes.
+const RELATION_GLYPH_PATHS = {
+ "Discrepancy": [
+  "M-0.85 -0.85H0.85V0.85H-0.85Z M0 -0.85V0.85 M-0.85 0H0.85",
+  "M-0.7 -0.7H-0.15V-0.15H-0.7Z M0.15 0.15H0.7V0.7H0.15Z"
+ ],
+ "Unfulfilled desire": [
+  "M-1 0Q-0.35 -0.85 0.28 0 M0.57 0 A0.37 0.37 0 1 0 1.31 0 A0.37 0.37 0 1 0 0.57 0",
+  "M-0.8 0Q-0.35 -0.5 0.28 0 L0.04 -0.23 M0.28 0L-0.04 0.12"
+ ],
+ "Tension": [
+  "M-1 0H-0.2L-0.46 -0.26 M-0.2 0L-0.46 0.26",
+  "M1 0H0.2L0.46 -0.26 M0.2 0L0.46 0.26"
+ ],
+ "Affective agency": [
+  "M-0.95 0A0.55 0.55 0 1 0 0.15 0A0.55 0.55 0 1 0 -0.95 0 M-0.4 0H0.9",
+  "M0.2 -0.65Q0.8 0 0.2 0.65 M0.6 -0.85Q1.2 0 0.6 0.85"
+ ],
+ "Activated agency": [
+  "M-1 0Q-0.75 -0.25 -0.5 0T0 0Q0.25 -0.7 0.5 0T1 0",
+  "M-0.85 0.55L0.88 -0.55 M0.56 -0.57L0.88 -0.55L0.78 -0.23"
+ ],
+ "Affective activation": [
+  "M-1 0Q-0.75 -0.85 -0.5 0T0 0T0.5 0T1 0",
+  "M-1 0Q-0.75 0.38 -0.5 0T0 0T0.5 0T1 0"
+ ],
+ "Readjustment": [
+  "M-0.7 -0.35A0.68 0.68 0 1 1 -0.45 0.53 M-0.7 -0.35L-0.78 -0.02 M-0.7 -0.35L-0.37 -0.33",
+  "M-0.2 0Q0.2 0.05 0.95 -0.65 M0.64 -0.6L0.95 -0.65L0.91 -0.32"
+ ],
+ "Automatic responding": [
+  "M-1 0H-0.55L-0.32 -0.65L0.03 0.65L0.28 0H1",
+  "M0.5 0H1L0.73 -0.25 M1 0L0.73 0.25"
+ ],
+ "Modulation": [
+  "M-1 0Q-0.75 -1 -0.5 0T0 0Q0.25 -0.35 0.5 0T1 0",
+  "M0 -0.78V0.78 M0.17 -0.46V0.46"
+ ],
+ "Normative agency": [
+  "M-0.8 -0.65V0.5H0.7 M-0.8 -0.65H-0.45",
+  "M-0.65 0.35L-0.1 -0.2L0.22 0.05L0.95 -0.62 M0.65 -0.62H0.95V-0.32"
+ ],
+ "Justification": [
+  "M-0.85 0.65H0.85 M-0.64 0.25H0.64 M-0.4 -0.15H0.4",
+  "M0 0.65V-0.8 M-0.22 -0.5L0 -0.8L0.22 -0.5"
+ ],
+ "Grounding": [
+  "M-0.9 0.7H0.9 M-0.65 0.7V0.3H0.65V0.7 M-0.4 0.3V-0.15H0.4V0.3",
+  "M0 -0.15V-0.75 M-0.2 -0.5L0 -0.75L0.2 -0.5"
+ ],
+ "Contingency": [
+  "M-1 0H-0.35Q0.1 0 0.8 0.65",
+  "M-0.35 0Q0.1 0 0.8 -0.65"
+ ],
+ "Constraint": [
+  "M-1 -0.75L0.3 -0.2H1 M-1 0.75L0.3 0.2H1",
+  "M-0.8 0H0.95"
+ ],
+ "Necessary truth": [
+  "M-0.87 0A0.87 0.87 0 1 0 0.87 0A0.87 0.87 0 1 0 -0.87 0",
+  "M-0.45 0L-0.12 0.35L0.48 -0.4"
+ ],
+ "Goal formation": [
+  "M-1 -0.6Q-0.25 -0.6 0.45 0 M-1 0.6Q-0.25 0.6 0.45 0",
+  "M0.48 0A0.25 0.25 0 1 0 0.98 0A0.25 0.25 0 1 0 0.48 0"
+ ],
+ "Self-concordance": [
+  "M-0.95 0A0.65 0.65 0 1 0 0.35 0A0.65 0.65 0 1 0 -0.95 0",
+  "M-0.35 0A0.65 0.65 0 1 0 0.95 0A0.65 0.65 0 1 0 -0.35 0 M-0.2 0L0 0.22L0.24 -0.22"
+ ],
+ "Preference": [
+  "M-1 0H-0.45L0.9 -0.65 M-0.45 0L0.9 0.65",
+  "M-0.45 0L0.9 -0.65 M0.59 -0.66L0.9 -0.65L0.74 -0.38"
+ ],
+ "Ambivalence": [
+  "M-0.9 0Q-0.5 -0.9 0 0T0.9 0",
+  "M-0.9 0Q-0.5 0.9 0 0T0.9 0"
+ ],
+ "Negative contrast": [
+  "M-1 0H1 M-0.7 0V0.72H0V0",
+  "M-0.7 0V0.72H0"
+ ],
+ "Positive contrast": [
+  "M-1 0H1 M0 0V-0.72H0.7V0",
+  "M0 0V-0.72H0.7"
+ ],
+ "Mastery": [
+  "M-0.9 0A0.45 0.45 0 1 0 0 0A0.45 0.45 0 1 0 -0.9 0 M0.12 -0.7V0.7H0.95V-0.7Z",
+  "M-0.45 0H0.55L0.32 -0.22 M0.55 0L0.32 0.22"
+ ],
+ "Influence": [
+  "M-0.9 0H0.9 M-0.72 -0.55Q0 0.4 0.72 -0.55 M-0.72 0.55Q0 -0.4 0.72 0.55",
+  "M-0.72 -0.55Q0 0.4 0.72 -0.55"
+ ],
+ "Interpersonal agency": [
+  "M-0.9 0A0.32 0.32 0 1 0 -0.26 0A0.32 0.32 0 1 0 -0.9 0 M0.26 0A0.32 0.32 0 1 0 0.9 0A0.32 0.32 0 1 0 0.26 0",
+  "M-0.55 -0.45Q0 -0.95 0.55 -0.45 M0.55 0.45Q0 0.95 -0.55 0.45"
+ ],
+ "Autonomic regulation": [
+  "M-1 0Q-0.8 -0.65 -0.6 0T-0.2 0 M0.2 0Q0.4 -0.65 0.6 0T1 0",
+  "M-0.2 0Q0 -0.35 0.2 0 M0.2 0Q0 0.35 -0.2 0"
+ ],
+ "Interoception": [
+  "M-0.85 0L-0.6 -0.5L-0.25 0.5L0 0 M0.18 0A0.4 0.4 0 1 0 0.98 0A0.4 0.4 0 1 0 0.18 0",
+  "M-0.6 0.7Q0.05 0.9 0.58 0.45"
+ ],
+ "Conscious activation": [
+  "M-0.95 0L-0.5 -0.55L0 0L-0.5 0.55Z M0 0L0.55 -0.55L0.95 0L0.55 0.55Z",
+  "M-0.5 0H0.55"
+ ],
+ "Strategizing": [
+  "M-1 0H-0.5L0.1 -0.65H0.95 M-0.5 0L0.1 0.65H0.95 M-0.5 0H0.95",
+  "M-1 0H-0.5L0.1 -0.65H0.95"
+ ],
+ "Implementation": [
+  "M-1 0H-0.5V-0.4H0V-0.7H0.95 M-1 0.5H0.95",
+  "M-1 0.5L-0.5 0.15L0 -0.15L0.95 -0.7"
+ ],
+ "Volition": [
+  "M-1 0H1 M-0.25 -0.55V0.55 M0.25 -0.55V0.55",
+  "M-0.8 0L0.92 0L0.63 -0.26 M0.92 0L0.63 0.26"
+ ],
+ "Consistent practice": [
+  "M-0.95 0Q-0.7 -0.6 -0.45 0T0.05 0T0.55 0T1 0",
+  "M-0.95 0Q-0.7 0.6 -0.45 0T0.05 0T0.55 0T1 0"
+ ],
+ "Habit formation": [
+  "M-0.95 -0.6Q0.95 -0.6 0.95 0Q0.95 0.6 -0.95 0.6",
+  "M-0.95 0Q-0.52 -0.42 -0.1 0T0.75 0"
+ ],
+ "Triggering": [
+  "M-0.95 -0.55V0.55 M-0.95 0H-0.58",
+  "M-0.58 0H-0.1L0.1 -0.6L0.3 0.6L0.5 0H1"
+ ],
+ "Opportunity recognition": [
+  "M-0.95 0Q-0.35 -0.7 0.25 0Q-0.35 0.7 -0.95 0Z M-0.35 -0.23A0.23 0.23 0 1 0 -0.35 0.23A0.23 0.23 0 1 0 -0.35 -0.23",
+  "M0.25 0H0.95L0.7 -0.25 M0.95 0L0.7 0.25"
+ ],
+ "Competition": [
+  "M-0.95 -0.55L0.62 0.45L0.31 0.42 M0.62 0.45L0.48 0.16",
+  "M0.95 -0.55L-0.62 0.45L-0.31 0.42 M-0.62 0.45L-0.48 0.16"
+ ],
+ "Threat detection": [
+  "M-0.95 0Q-0.4 -0.7 0.15 0Q-0.4 0.7 -0.95 0Z M0.4 0.55L0.72 -0.55L1.04 0.55Z",
+  "M0.72 -0.25V0.12 M0.72 0.3V0.38"
+ ],
+ "Striving": [
+  "M-1 0.65Q-0.55 0.2 0 -0.05T0.95 -0.65",
+  "M0.58 -0.66L0.95 -0.65L0.86 -0.29"
+ ],
+ "Self-determination": [
+  "M-0.95 0A0.5 0.5 0 1 0 0.05 0A0.5 0.5 0 1 0 -0.95 0 M0.05 0H0.95",
+  "M-0.45 0L0.8 0L0.5 -0.25 M0.8 0L0.5 0.25"
+ ],
+ "Commitment": [
+  "M-0.95 0H0.95 M-0.55 -0.45H0.55V0.45H-0.55Z",
+  "M-0.35 0L-0.08 0.22L0.36 -0.25"
+ ],
+ "Monitoring": [
+  "M-0.8 -0.45H0.8V0.45H-0.8Z M-0.65 0H0.65",
+  "M-0.65 0.3Q-0.2 -0.55 0.25 0.1T0.65 -0.3"
+ ],
+ "Valuation": [
+  "M-0.95 0H0.95 M0 -0.65V0.65 M-0.7 0.45L0.7 -0.45",
+  "M-0.7 0.45L0.7 -0.45 M0.43 -0.46L0.7 -0.45L0.65 -0.2"
+ ],
+ "Impulse management": [
+  "M-0.95 0Q-0.72 -0.95 -0.48 0T0 0 M0 -0.68V0.68 M0 0H0.95",
+  "M0.25 0Q0.45 -0.22 0.65 0T0.95 0"
+ ]
+};
 
 /* ===== model/palettes.js ===== */
 // Approved OKLCH-balanced colour tree (Triangles Colour Dial v2). Keep the neutral root unchanged.
@@ -4724,26 +4901,29 @@ function renderDetailCompanion(d,viewName){
 }
 
 /*
- * geometry.js | Native Canvas geometry and scene renderer
+ * geometry.js | Native Canvas camera, geometry and scene renderer
  *
  * OWNERSHIP
- * - Canonical renderer for standalone Triangles and the shared Gallery.
- * - Concatenated in staged/manifest.json order; relies on state.js, animation.js,
- *   semantic-geometry.js and pad.js runtime bindings. No independent Gallery painter.
+ * - Canonical camera, projection and scene assembly for standalone Triangles
+ *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
+ * - Concatenated in staged/manifest.json order; shares state, animation,
+ *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
+ * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
  * TERMINAL REVIEW CONTRACT
- * - All 27 canonical identities use reviewedTerminalGlyph; terminalGlyph
+ * - All 27 canonical identities use reviewedTerminalGlyph in terminal-objects.js; terminalGlyph
  *   retains only a generic fallback for identities outside that registry.
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
- *   intentional screen-aligned overlays. Shared helpers own faces, paths,
- *   loops and route painting; do not reintroduce independent projectors.
+ *   intentional screen-aligned overlays. terminal-objects.js owns terminal
+ *   faces, loops and route painting; do not reintroduce projectors.
  * - The canonical cases use authored XYZ geometry with screen-aligned labels.
  *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
  *   A projected line alone does not establish volumetric form: evaluate
  *   silhouette, occlusion, lighting and conceptual legibility in motion.
- * - Semantic source of truth: modalAlternativesModel and necessityContextsModel;
+ * - Terminal semantic models: modalAlternativesModel and necessityContextsModel
+ *   in terminal-objects.js;
  *   visual changes must retain alternative/commitment/invariant distinctions.
  * - Paint order and Gallery camera forwarding are integration contracts;
  *   changing the glyph projector alone cannot establish Gallery parity.
@@ -4755,20 +4935,16 @@ function renderDetailCompanion(d,viewName){
  *    Projected occupancy and common Canvas drawing primitives.
  * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
  *    Scene shapes, child portals and terminal transitions.
- * 4. TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
- *    modalAlternativesModel -> necessityContextsModel -> actionRouteModel ->
- *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
- *    reviewedTerminalGlyph -> terminalGlyph
- *    Semantic models, 27 canonical painters, and generic fallback.
- *    Inside terminalSpatialPainter, search terminalCoordinateContract,
- *    spatialPath, spatialFace, spatialLoop and drawModalAlternatives.
- * 5. drawCurrent -> node -> drawScene
+ * 4. drawCurrent -> node -> drawScene
  *    State-driven rendering dispatch, terminal presentation and scene assembly.
- * 6. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
+ * 5. visual-definitions.js: RELATION_GLYPH_PATHS -> animation.js:
+ *    RELATION_MOTION -> relationGlyphFrame ->
  *    drawRelationGlyph -> sceneRelationshipIndex -> sceneEdgeClearances
  *    Relationship semantics, animation, depth presentation and clearances.
- * 7. registerSceneLabelHits -> layoutSceneLabels -> renderSceneLabel
- *    Label placement, visibility and hit registration.
+ * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
+ *    Label-hit registration, relationship lookup and scene composition.
+ * For terminal semantic models, artwork and fallback, open terminal-objects.js
+ * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
  * - WorldXYZ: [x,y,z] before camera rotation.
@@ -5135,585 +5311,7 @@ function drawLeafDive(k,interactive=true){
  if(interactive){hit=[];edgeHit=[];}
  if(raw>=1&&motion)leafTransition=null;
 }
-// === Terminal glyph registry and choreography ===
-// All 27 canonical terminal identities are reviewed by this painter.
-// One renderer serves miniature and expanded leaves; unknown identities retain
-// the legacy terminalGlyph() fallback for compatibility.
-// Semantic pacing is per glyph, not tied to camera speed or radius.
-// Stationary meanings breathe; directed actions have a readable onset, travel and hold.
-const TERMINAL_MOTION_SCALE=Object.freeze({
- Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
- Desire:1.2,Goal:1.15,Value:1.7,
- Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
- Neural:1.4,Bodily:1.05,Felt:1.85,
- Self:1.3,Situation:1.65,Others:1.3,
- Choice:1.5,Planning:1.35,Execution:1.35,
- Context:1.9,Repetition:1.7,Automaticity:1.5,
- Orienting:1.5,Approach:1.5,Defence:1.5
-});
-// Six illustrative biological responses, not additional graph concepts.
-// The shared orbit moves the local reference frames; each response has its
-// own bounded clock and organism/stimulus geometry in that frame.
-const DEFENCE_RESPONSES=Object.freeze([
- ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
- ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
-]);
-function defenceMotionFrame(t,index,still=false){
- const [name,period,offset]=DEFENCE_RESPONSES[index];
- const cycle=still?.50:motionCycle(t/period+offset);
- const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
- const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
- const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
- const angle=t*.075+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
- const radius=.58+.014*Math.sin(t*.31);
- const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
- // Local +x points towards the diamond threat. No local cue or agent teleports.
- let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
- switch(name){
-  case 'Fight':
-   x+=.050*response;rx+=.008+.017*response;ry+=.008+.024*response;
-   cue+=.070*response;break;
-  case 'Flight':
-   x-=.137*escape;rx+=.012+.014*escape;ry-=.010+.016*escape;break;
-  case 'Freeze':
-   rigidity=1;break;
-  case 'Submission':
-   x-=.020*response;y+=.045*response;rx-=.006+.008*response;ry-=.020+.025*response;break;
-  case 'Avoidance':
-   x+=.039*response;y-=.151*response;rx-=.012;ry+=.012;break;
-  case 'Guarding':
-   guard=response;break;
- }
- return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
-}
-// AI CONTRACT: terminal painter, NOT a concept classifier.
-// Input k is an exact canonical identity; at is a screen-space anchor, r is
-// its pixel radius, detail gates text, paint is the target Canvas context,
-// hostCamera owns 3D orientation. Return true only when this function painted
-// the identity; false delegates to terminalGlyph's legacy fallback.
-// Semantic grouping for edit routing (not a replacement for canonical names):
-// - Modal: Actuality / Possibility / Necessity / Choice.
-// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
-// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
-//   Neutral / Orienting / Approach / Defence / Automaticity.
-// - Context and agency: Be / Reason / Self / Situation / Others / Context /
-//   Repetition. Do not assume these groups imply identical visual semantics.
-// Visual constraints: glyphs use one concept colour, support small radii,
-// reduced motion and the same host camera as the standalone and Gallery.
-// Shared progress normalization for pure terminal semantic models.
-// Keeps model evaluation independent of Canvas, camera and frame clocks.
-function terminalProgress(progress) {
- return Math.max(0,Math.min(1,progress));
-}
-// Semantic model for the two modal branch glyphs. This returns world-space
-// geometry and a commitment state, with no Canvas, camera or animation access.
-// Contract: both concepts expose the same alternatives; Choice differs only
-// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
-function modalAlternativesModel(identity,progress=0){
- if(identity!=='Possibility'&&identity!=='Choice')return null;
- const origin=[-.82,0,0],fork=[-.28,0,0];
- const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
- const selectedIndex=identity==='Choice'?1:null;
- const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
- const clamped=terminalProgress(progress);
- const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
- return {origin,fork,endpoints,selectedIndex,marker};
-}
-// Necessity encodes one identical invariant in several distinct contexts.
-// Context placement is world-space; local vertices are relative to each centre.
-// This model is independent of Canvas, camera, animation and screen scale.
-function necessityContextsModel(){
- const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
- const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
- return centres.map(centre=>({
-  centre,
-  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
-  loopRadius:.25,
-  loopPlane:'yz'
- }));
-}
-// Planning and Execution share one ordered route. The former displays
-// anticipated steps; the latter traverses that exact route by arc length.
-// This model has no Canvas or animation dependencies.
-function actionRouteModel(){
- const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
- // One authored route owns both its 2D semantic plan and its 3D rendering.
- // Arc-length progress must use the actual XYZ path, not a flattened XY path:
- // otherwise the cursor visibly accelerates through depth-bearing segments.
- const depths=[.12,-.20,.22,-.16,.10];
- const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
- const lengths=spatialPoints.slice(1).map((point,i)=>
-  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
- const total=lengths.reduce((sum,length)=>sum+length,0);
- const distances=[0];
- lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
- return {points,spatialPoints,distances};
-}
-// Orienting changes the location of attention; Approach changes the agent's
-// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
-function orientApproachModel(identity,progress=0){
- if(identity!=='Orienting'&&identity!=='Approach')return null;
- const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
- const u=terminalProgress(progress);
- const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
- return {
-  agentStart,stimulus,focusStart,
-  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
-  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
- };
-}
-// Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
-// The array is intentionally separate from the painter so AI tools can audit
-// coverage without entering the Canvas drawing implementation.
-const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
-  'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
-  'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
-  'Neural', 'Bodily', 'Felt', 'Self', 'Situation', 'Others',
-  'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
-  'Automaticity', 'Orienting', 'Approach', 'Defence'
-]);
-// Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
-// camera, screen anchor or terminal state is read here. Keep it independently
-// testable and avoid rebuilding these closures for every terminal paint.
-function spatialMix(a,b,u){
- return a.map((value,axis)=>value+(b[axis]-value)*u);
-}
-function actionSpatialPoint(points,distances,u){
- // At or beyond the final waypoint, remain at the destination rather than
- // wrapping to the first segment. Both action identities use this sampler.
- if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
- const progress=motionUnit(u);
- if(progress>=distances[distances.length-1])return points[points.length-1].slice();
- let i=0;
- while(i<points.length-2&&progress>distances[i+1])i++;
- const span=distances[i+1]-distances[i];
- return spatialMix(points[i],points[i+1],span>0?motionUnit((progress-distances[i])/span):0);
-}
-
-// Shared spatial artwork primitives for canonical leaves and Ought details.
-// Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
-// for text; no automatic XY relief, duplicate camera or generic shape fallback.
-function terminalSpatialPainter(at,r,hostCamera,paint,c){
- const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
- const spatial=coordinates.project;
- const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
- const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
-  if(opacity<=0)return;
-  const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
-  const length=Math.hypot(...delta);
-  if(length<1e-6){spatialNode(a,.022*w,opacity,col);return;}
-  // A four-sided world-space beam: two independent cross-section axes
-  // provide volume from oblique cameras, not merely one flat ribbon.
-  const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
-  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],
-   u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  const normalise=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);};
-  const axis=normalise(cross(delta,reference));
-  const second=normalise(cross(delta,axis));
-  const radius=.023*w;
-  const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
-  const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
-  // Cache each beam corner's camera projection and depth once. Neural and
-  // Bodily draw hundreds of beams per frame; recomputing corners for every
-  // adjacent face needlessly multiplies camera transforms.
-  const corners=offsets.map(offset=>{
-   const start=shift(a,offset),end=shift(b,offset);
-   return {near:spatial(start),far:spatial(end),
-    nearDepth:coordinates.depth(start),farDepth:coordinates.depth(end)};
-  });
-  // Draw distant faces first using the existing host-camera depth.
-  const faces=corners.map((corner,i)=>{
-   const next=corners[(i+1)%corners.length];
-   const vertices=[corner.near,corner.far,next.far,next.near];
-   const depth=(corner.nearDepth+corner.farDepth+
-    next.nearDepth+next.farDepth)/4;
-   return {vertices,depth,i};
-  }).sort((x,y)=>y.depth-x.depth);
-  const baseAlpha=paint.globalAlpha;
-  paint.save();
-  for(const {vertices,i} of faces){
-   paint.globalAlpha=baseAlpha*opacity*(i===0?.90:i===1?.67:i===2?.38:.54);
-   paint.fillStyle=col;
-   paint.beginPath();
-   vertices.forEach((q,j)=>{if(j)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
-   paint.closePath();paint.fill();
-  }
-  paint.restore();
-  line(spatial(a),spatial(b),col,col,width(w)*.48,opacity*.82,paint);
- };
- // Native camera depth controls apparent radius. A local highlight gives
- // projected junctions a readable spherical volume without another projector.
- const spatialNode=(v3,size=.045,opacity=.85,col=c)=>{
-  if(opacity<=0)return;
-  const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
-  paint.save();paint.globalAlpha*=opacity;
-  paint.beginPath();paint.arc(q.x,q.y,radius,0,2*pi);
-  if(radius>=2.2){
-   const light=paint.createRadialGradient(q.x-radius*.28,q.y-radius*.30,radius*.08,q.x,q.y,radius);
-   light.addColorStop(0,'#ffffff');
-   light.addColorStop(.25,col);
-   light.addColorStop(1,'#101b31');
-   paint.fillStyle=light;
-  }else paint.fillStyle=col;
-  paint.fill();paint.restore();
- };
- // Camera-space positive z is farther away. Stable far-to-near order keeps
- // near branches and repeated context markers legible during host rotation.
- const spatialFarToNear=(items,position)=>terminalFarToNear(items,position,coordinates.depth);
- const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1,col=c)=>{
-  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
-  const projected=vertices.map(spatial);
-  if(fillOpacity>0){
-   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=col;
-   paint.beginPath();
-   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
-   paint.closePath();paint.fill();paint.restore();
-  }
-  if(edgeOpacity>0){
-   for(let i=0;i<projected.length;i++)
-    line(projected[i],projected[(i+1)%projected.length],col,col,width(edgeWidth),edgeOpacity,paint);
-  }
- };
- // A loop has 24 distinct world-space vertices. The shared path renderer
- // closes it with the original projected first vertex, avoiding a redundant
- // 25th projection and guaranteeing an identical seam under camera motion.
- const spatialLoop=(centre,rad,plane='yz',opacity=.48,col=c)=>{
-  const pts=Array.from({length:24},(_,i)=>{const a=i*2*pi/24,u=rad*Math.cos(a),v=rad*Math.sin(a);
-   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
-    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
-    [centre[0]+u,centre[1]+v,centre[2]];});
-  // Reuse the same four-faced native world-space beam as other terminals.
-  // This removes the old single-ribbon loop surface and keeps camera depth,
-  // thickness and material treatment consistent at every orientation.
-  for(let i=0;i<pts.length;i++)
-   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.8,col);
-
- };
- // Paths have authored XYZ vertices and share the same shaded beam.
- const path=(points,opacity=.8,w=1,col=c,closed=false)=>{
-  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w,col);
-  if(closed&&points.length>2)spatialLine(points.at(-1),points[0],opacity,w,col);
- };
- const shell=(centre,rad,opacity=.35,col=c)=>{
-  for(const plane of ['xy','yz','xz'])spatialLoop(centre,rad,plane,opacity,col);
- };
- const arrow=(a,b,opacity=.8,w=1,col=c)=>{
-  const delta=b.map((v,i)=>v-a[i]),n=Math.hypot(...delta);if(n<1e-5)return;
-  const axis=delta.map(v=>v/n),ref=Math.abs(axis[1])<.9?[0,1,0]:[1,0,0];
-  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  const norm=u=>{const l=Math.hypot(...u);return u.map(v=>v/l);};
-  const u=norm(cross(axis,ref)),v=norm(cross(axis,u));
-  const length=Math.min(.16,n*.34),base=b.map((x,i)=>x-axis[i]*length);
-  spatialLine(a,base,opacity,w,col);
-  const corners=Array.from({length:6},(_,i)=>{const t=i*pi/3;return base.map((x,j)=>x+length*.44*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));});
-  const faces=corners.map((q,i)=>[q,corners[(i+1)%6],b]);
-  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((v,i)=>v+q[i]/3),[0,0,0]))
-    .forEach(f=>spatialFace(f,opacity*.74,opacity*.35,.65,col));
- };
- // Rectangular volume, with optional open front to express accessible space.
- const box=(centre,size,opacity=.22,col=c,open=false)=>{
-  const v=Array.from({length:8},(_,i)=>centre.map((x,j)=>x+size[j]*(((i>>j)&1) ? .5 : -.5)));
-  const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
-  const faces=ids.filter((_,i)=>!open||i!==0).map(f=>f.map(i=>v[i]));
-  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((x,i)=>x+q[i]/4),[0,0,0]))
-    .forEach((f,i)=>spatialFace(f,opacity*(.62+i*.07),opacity+.22,.85,col));
-  return v;
- };
- // A shaped body has its own three world-space dimensions; the orientation
- // transform is supplied by the authored scene rather than the screen.
- const ellipsoid=(centre,radii,transform=v=>v,opacity=.95,col=c)=>{
-  const ring=(lat,i)=>{const lon=i*pi/4;return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);};
-  const faces=[];
-  for(let j=0;j<4;j++)for(let i=0;i<8;i++){
-   const a=-pi/2+j*pi/4,b=a+pi/4;
-   faces.push({v:[ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i)],shade:.48+.46*(.5+.5*Math.cos(i*pi/4+j*.35))});
-  }
-  spatialFarToNear(faces,f=>f.v.reduce((a,q)=>a.map((v,i)=>v+q[i]/4),[0,0,0]))
-   .forEach(f=>spatialFace(f.v,opacity*f.shade,0,1,col));
- };
- return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
-  line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
-}
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
- const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
- const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
- const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
-  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
- const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
- const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
- const seek=(pts,u,col=c,size=.09,opacity=1)=>{
-  const a=unit(u)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(a));
-  spatialNode(spatialMix(pts[i],pts[i+1],a-i),size,opacity,col);
- };
- const agent=(p,size=.15,opacity=1)=>{spatialNode(p,size,opacity);shell(p,size*1.25,.20*opacity);};
- const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
-  if(opacity<=0||points.length<2)return;
-  if(!dashed){
-   // Action routes are physical world-space paths, not screen-space ink.
-   // Shared beam faces expose direction and depth during camera rotation.
-   for(let i=1;i<points.length;i++)
-    spatialLine(points[i-1],points[i],opacity,1.25);
-   return;
-  }
-  for(let i=0;i<points.length-1;i++){
-   const a=points[i],b=points[i+1];
-   for(let j=0;j<5;j++){
-    spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
-   }
-  }
- };
- const drawModalAlternatives=(identity,phase=0)=>{
-  const progress=unit(phase/.57);
-  const model=modalAlternativesModel(identity,progress);
-  if(!model)return;
-  const {origin,fork,endpoints,selectedIndex,marker}=model;
-  const selectedMode=selectedIndex!==null;
-  spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
-  spatialNode(origin,selectedMode?.052:.055);
-  spatialNode(fork,selectedMode?.052:.055);
-  spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
-   const selected=selectedMode&&index===selectedIndex;
-   const opacity=selectedMode?(selected?.98:.34):.70;
-   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
-   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
-   spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
-  });
-  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
- };
-
- paint.save();
- try{switch(k){
-   case 'Be':{
-    // Current and ideal are distinct positions in one shared 3D frame.
-    // The connecting distance is the discrepancy; camera rotation reveals
-    // the separation without altering its meaning or the screen-space labels.
-    const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
-    // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
-    // The two centres retain distinct Z positions for perspective/parallax.
-    spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
-    spatialNode(a,.075);spatialNode(b,.075);
-    spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
-    spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
-    spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
-    spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
-    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
-   }
-   case 'Execution':{
-    const {distances:dist,spatialPoints:points}=actionRouteModel();
-    const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
-    actionSpatialRoutePaint(points,.28);
-    // Completed sections form a continuous 3D trail, unlike Planning's
-    // uncommitted dashes. Progress uses the same model arc-length fractions.
-    for(let i=0;i<points.length-1;i++){
-     const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
-     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
-    }
-    spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
-    spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
-    lab([0,.65],'Action in progress');
-    break;}
-   case 'Actuality': {
-    // Actuality is one realised state, not a menu of alternatives.
-    // The enclosing world-space meridians convey a bounded 3D state;
-    // the solid, depth-scaled centre distinguishes it from Possibility.
-    const centre=[0,0,0],radius=.37;
-    spatialLoop(centre,radius,'yz',.40);
-    spatialLoop(centre,radius,'xy',.30);
-    for(const latitude of [-.19,.19]){
-     const section=Math.sqrt(radius*radius-latitude*latitude);
-     spatialLoop([0,latitude,0],section,'xz',.26);
-    }
-    spatialNode(centre,.16,.96);
-    lab([0,.70],'Realised state');
-    break;
-   }
-   case 'Possibility': {
-    // Unselected branch set: accessibility without commitment.
-    drawModalAlternatives('Possibility');
-    lab([0,.82],'Available alternatives');
-    break;
-   }
-   case 'Necessity': {
-    // One invariant across distinct contexts, not one selected alternative.
-    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
-     spatialLoop(centre,loopRadius,loopPlane,.48);
-     // The same invariant has a genuine face in every context, rather
-     // than only a wire outline. Draw the translucent face first so its
-     // edges and centre remain readable at small portal sizes.
-     spatialFace(vertices,.13,.91,1.3);
-     spatialNode(centre,.025,.58);
-    });
-    lab([0,.70],'Same invariant in every context');
-    break;
-   }
-   case 'Choice': {
-    // Same branch set; one committed option retains visible alternatives.
-    drawModalAlternatives('Choice',cyc(t*.13));
-    lab([0,.82],'One selected option');
-    break;
-   }
-   case 'Planning': {
-     const {distances,spatialPoints:points}=actionRouteModel();
-     const phase=cyc(t*.15),progress=unit(phase/.82);
-     // Dashed 3D segments indicate an anticipated route, not completed action.
-     actionSpatialRoutePaint(points,.68,true);
-     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
-     const cursor=actionSpatialPoint(points,distances,progress);
-     spatialNode(cursor,.052,.82*gate(phase));
-     lab([0,.65],'Anticipated steps');
-     break;
-   }
-
- // Obligation is a gate between a subject and an action, not a flat arrow.
- case 'Do':{
-  const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
-  box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);arrow(gateAt,b,.88,1.6);
-  beamPath(route,.55,1.2);seek(route,cyc(t*.16));lab([0,.77],'Obligation to act');break;}
- // A stable value provides an orientation in a field of possible directions.
- case 'Value':{
-  const o=[0,0,0],tip=[.49,-.45,.35];shell(o,.60,.24);
-  for(const q of [[.52,.32,-.31],[-.51,-.19,.28],[-.25,.50,-.36]])arrow(o,q,.23,.8);
-  arrow(o,tip,.96,2.1);spatialNode(o,.14);lab([0,.79],'Guiding direction');break;}
- // Bodily activation propagates through spatial physiological channels.
- case 'Bodily':{
-  const phase=cyc(t*.22),amp=.10+.25*f;
-  const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
-   const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
-   return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
-  }));
-  channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
-  for(const x of [-.63,0,.63])spatialLoop([x,0,0],.28,'yz',.22);
-  lab([0,.79],'Bodily activation');break;}
- // Felt intensity is one subjective experience, not another physiological path.
- case 'Felt':{
-  const o=[0,0,0],intensity=.26+.69*f;
-  shell(o,.49,.34);shell(o,.24+.21*intensity,.38);
-  spatialNode(o,.14+.15*intensity,.97);lab([0,.78],'Felt intensity');break;}
- case 'Self':{
-  const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
-  shell(o,.69,.24);agent(o,.21);
-  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],cyc(v+i*.23),c,.06);});
-  lab([0,.82],'Self-directed responses');break;}
- case 'Situation':{
-  const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
-  box([0,0,0],[1.54,.95,1.02],.12,c,true);
-  for(const z of [-.39,.39])box([wall[0],wall[1],z],[.15,.82,.32],.40);
-  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],v);
-  lab([0,.83],'External affordance');break;}
- case 'Context':{
-  const o=[0,0,0],cue=[-.30,.16,.29];
-  box(o,[1.45,1.08,1.12],.18,c,true);
-  box([-.47,-.21,-.36],[.31,.28,.25],.33);box([.44,.20,-.35],[.31,.41,.26],.33);
-  spatialNode(cue,.14);shell(cue,.20+.07*f,.45*(1-f));
-  lab([0,.82],'Stable setting · cue');break;}
- case 'Orienting':{
-  const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
-  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
-  const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
-  agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
-  arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
-  lab([0,.80],'Attention shifts');break;}
- case 'Approach':{
-  const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
-  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
-  const p=[model.agentPosition[0],0,-.30+.63*.72*u];
-  shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
-  agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
-  lab([0,.80],'Distance closes');break;}
- case 'Reason':{
-  const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
-    ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=cyc(t*.15);
-  spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
-  arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);arrow(j,z,.78,1.5);
-  shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
-  if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
- case 'Desire':{
-  const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.13);spatialNode(b,.16);shell(b,.23,.36);
-  for(let j=0;j<5;j++){const theta=j*2*pi/5,pts=Array.from({length:18},(_,i)=>{
-   const u=i/17,rad=.31*Math.sin(pi*u);return [-.68+1.34*u,rad*Math.cos(theta),-.32+.64*u+rad*Math.sin(theta)];});
-   beamPath(pts,.38,1);seek(pts,cyc(v+j*.12),c,.06);}
-  lab([0,.79],'Attraction');break;}
- case 'Goal':{
-  const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
-   form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
-  const points=[a,[-.37,-.18,-.17],[-.05,-.18,.10],b];
-  spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);spatialNode(b,.09+.06*form);
-  beamPath(points,.62,1.4);seek(points,travel,c,.085);
-  lab([0,.80],'Intended outcome');break;}
- case 'Pleasant': case 'Unpleasant': case 'Neutral':{
-  const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
-   lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
-  spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
-  spatialNode(a,.09,.95,lo);spatialNode(b,.09,.95,hi);
-  spatialLoop(m,.16,'yz',.52,mid);
-  const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
-  spatialNode(p,.17,.98,col);shell(p,.23+.03*f,.33,col);
-  lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
- case 'Neural':{
-  const soma=[-.33,0,0],q=cyc(t*.17);
-  // Radial dendrites receive signals across three axes, then a single axon
-  // conducts activity to terminal branches. The soma is a visible volume.
-  const branches=Array.from({length:6},(_,i)=>{const a=i*pi/3;return [
-   [-.83,.42*Math.cos(a),.42*Math.sin(a)],[-.61,.27*Math.cos(a),.27*Math.sin(a)],soma];});
-  branches.forEach((p,i)=>{beamPath(p,.78,1.4);spatialNode(p[0],.045);seek(p,unit((q-i*.035)/.40),c,.055,gate(unit((q-i*.035)/.40)));});
-  spatialNode(soma,.20+.035*f);shell(soma,.25,.35);
-  const ax=[soma,[-.10,0,0],[.17,.02,.09],[.39,-.02,.14],[.57,0,.20]];
-  beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
-  for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
-  for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
-  lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
- case 'Others':{
-  const a=[-.49,0,-.36],b=[.49,0,.36],q=cyc(t*.17);
-  agent(a,.19);agent(b,.19);
-  const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
-  for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,cyc(q+i*.46),c,.085);}
-  lab([0,.80],'Reciprocal influence');break;}
- case 'Repetition':{
-  // Successive repetitions accumulate in depth, rather than spinning one icon.
-  const rings=[-.34,0,.34];for(const z of rings)spatialLoop([0,0,z],.46,'xy',.48);
-  const a=t*.83,points=rings.map(z=>[.46*Math.cos(a),.46*Math.sin(a),z]);
-  spatialFarToNear(points,p=>p).forEach(p=>spatialNode(p,.105));
-  spatialLine(points[0],points[2],.38,1.2);lab([0,.79],'Repeated action');break;}
- case 'Automaticity':{
-  const a=[-.70,.12,-.35],b=[.70,-.10,.35],route=[a,[-.18,0,-.07],[.28,-.02,.16],b],phase=cyc(t*.19);
-  box(a,[.20,.20,.20],.58);spatialNode(b,.13);
-  beamPath(route,.85,2.4);arrow(route[2],b,.94,2.1);
-  seek(route,unit(phase/.80),c,.095);lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;}
- case 'Defence':{
-  // Six independently clocked organism–threat relations retain their
-  // existing response frames, now placed on a spatial ring with a real body.
-  DEFENCE_RESPONSES.forEach((_,index)=>{
-   const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle),z=.27*Math.sin(f.angle);
-   const local=(x,y)=>[f.origin[0]+x*cs-y*sn,f.origin[1]+x*sn+y*cs,z+x*.40];
-   const [x,y]=f.agent,body=local(x,y),threat=local(f.cue,0);
-   art.ellipsoid(body,[f.rx*1.12,f.ry*1.12,Math.max(.055,f.rx*.82)],v=>motionRotateVector(v,[0,0,1],f.angle),.98);
-   if(f.rigidity)art.shell(body,.103,.43);
-   // Threat is a separate angular solid, not a second organism.
-   box(threat,[.072,.072,.072],.60);
-   if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
-   if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
-  });break;}
- }}finally{paint.restore();}
- return true;
-}
-// The 27 canonical identities are handled above. This generic fallback
-// is only for unreviewed identities; removed legacy per-identity branches were
-// unreachable because reviewedTerminalGlyph returns first for all 27.
-function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
- if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
- const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
- const angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle);
- const pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)});
- const centre=pos(0,0),moving=pos(.46*Math.cos(t),.36*Math.sin(t));
- ctx.save();
- ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;
- ctx.beginPath();ctx.ellipse(centre.x,centre.y,r*.52,r*(.40+.10*f),angle,0,2*Math.PI);ctx.stroke();
- ctx.fillStyle=c;ctx.beginPath();ctx.arc(moving.x,moving.y,detail?4:Math.max(1,4*.43),0,2*Math.PI);ctx.fill();
- ctx.restore();
-}
+// Terminal artwork and its fallback are defined in terminal-objects.js.
 // === Return emphasis ===
 // Emphasize the restored child only once the parent has settled.
 function drawReturnContext(){
@@ -5824,216 +5422,6 @@ function node(p, k, hot, detail = 1) {
     const at=semanticAnchor(p),radius=terminalPortalRadius(p);
     p.terminalHit={x:at.x,y:at.y,r:radius};
     terminalGlyph(k,at,radius,0,p.sceneCamera||cameraFor(k));
-}
-// === Relationship glyph path registry ===
-// Relationship line symbols: shared normalized paths, one semantic design per authored
-// non-root relationship. The map uses the same shape; no new graph edges or axes.
-const RELATION_GLYPH_PATHS = {
- "Discrepancy": [
-  "M-0.85 -0.85H0.85V0.85H-0.85Z M0 -0.85V0.85 M-0.85 0H0.85",
-  "M-0.7 -0.7H-0.15V-0.15H-0.7Z M0.15 0.15H0.7V0.7H0.15Z"
- ],
- "Unfulfilled desire": [
-  "M-1 0Q-0.35 -0.85 0.28 0 M0.57 0 A0.37 0.37 0 1 0 1.31 0 A0.37 0.37 0 1 0 0.57 0",
-  "M-0.8 0Q-0.35 -0.5 0.28 0 L0.04 -0.23 M0.28 0L-0.04 0.12"
- ],
- "Tension": [
-  "M-1 0H-0.2L-0.46 -0.26 M-0.2 0L-0.46 0.26",
-  "M1 0H0.2L0.46 -0.26 M0.2 0L0.46 0.26"
- ],
- "Affective agency": [
-  "M-0.95 0A0.55 0.55 0 1 0 0.15 0A0.55 0.55 0 1 0 -0.95 0 M-0.4 0H0.9",
-  "M0.2 -0.65Q0.8 0 0.2 0.65 M0.6 -0.85Q1.2 0 0.6 0.85"
- ],
- "Activated agency": [
-  "M-1 0Q-0.75 -0.25 -0.5 0T0 0Q0.25 -0.7 0.5 0T1 0",
-  "M-0.85 0.55L0.88 -0.55 M0.56 -0.57L0.88 -0.55L0.78 -0.23"
- ],
- "Affective activation": [
-  "M-1 0Q-0.75 -0.85 -0.5 0T0 0T0.5 0T1 0",
-  "M-1 0Q-0.75 0.38 -0.5 0T0 0T0.5 0T1 0"
- ],
- "Readjustment": [
-  "M-0.7 -0.35A0.68 0.68 0 1 1 -0.45 0.53 M-0.7 -0.35L-0.78 -0.02 M-0.7 -0.35L-0.37 -0.33",
-  "M-0.2 0Q0.2 0.05 0.95 -0.65 M0.64 -0.6L0.95 -0.65L0.91 -0.32"
- ],
- "Automatic responding": [
-  "M-1 0H-0.55L-0.32 -0.65L0.03 0.65L0.28 0H1",
-  "M0.5 0H1L0.73 -0.25 M1 0L0.73 0.25"
- ],
- "Modulation": [
-  "M-1 0Q-0.75 -1 -0.5 0T0 0Q0.25 -0.35 0.5 0T1 0",
-  "M0 -0.78V0.78 M0.17 -0.46V0.46"
- ],
- "Normative agency": [
-  "M-0.8 -0.65V0.5H0.7 M-0.8 -0.65H-0.45",
-  "M-0.65 0.35L-0.1 -0.2L0.22 0.05L0.95 -0.62 M0.65 -0.62H0.95V-0.32"
- ],
- "Justification": [
-  "M-0.85 0.65H0.85 M-0.64 0.25H0.64 M-0.4 -0.15H0.4",
-  "M0 0.65V-0.8 M-0.22 -0.5L0 -0.8L0.22 -0.5"
- ],
- "Grounding": [
-  "M-0.9 0.7H0.9 M-0.65 0.7V0.3H0.65V0.7 M-0.4 0.3V-0.15H0.4V0.3",
-  "M0 -0.15V-0.75 M-0.2 -0.5L0 -0.75L0.2 -0.5"
- ],
- "Contingency": [
-  "M-1 0H-0.35Q0.1 0 0.8 0.65",
-  "M-0.35 0Q0.1 0 0.8 -0.65"
- ],
- "Constraint": [
-  "M-1 -0.75L0.3 -0.2H1 M-1 0.75L0.3 0.2H1",
-  "M-0.8 0H0.95"
- ],
- "Necessary truth": [
-  "M-0.87 0A0.87 0.87 0 1 0 0.87 0A0.87 0.87 0 1 0 -0.87 0",
-  "M-0.45 0L-0.12 0.35L0.48 -0.4"
- ],
- "Goal formation": [
-  "M-1 -0.6Q-0.25 -0.6 0.45 0 M-1 0.6Q-0.25 0.6 0.45 0",
-  "M0.48 0A0.25 0.25 0 1 0 0.98 0A0.25 0.25 0 1 0 0.48 0"
- ],
- "Self-concordance": [
-  "M-0.95 0A0.65 0.65 0 1 0 0.35 0A0.65 0.65 0 1 0 -0.95 0",
-  "M-0.35 0A0.65 0.65 0 1 0 0.95 0A0.65 0.65 0 1 0 -0.35 0 M-0.2 0L0 0.22L0.24 -0.22"
- ],
- "Preference": [
-  "M-1 0H-0.45L0.9 -0.65 M-0.45 0L0.9 0.65",
-  "M-0.45 0L0.9 -0.65 M0.59 -0.66L0.9 -0.65L0.74 -0.38"
- ],
- "Ambivalence": [
-  "M-0.9 0Q-0.5 -0.9 0 0T0.9 0",
-  "M-0.9 0Q-0.5 0.9 0 0T0.9 0"
- ],
- "Negative contrast": [
-  "M-1 0H1 M-0.7 0V0.72H0V0",
-  "M-0.7 0V0.72H0"
- ],
- "Positive contrast": [
-  "M-1 0H1 M0 0V-0.72H0.7V0",
-  "M0 0V-0.72H0.7"
- ],
- "Mastery": [
-  "M-0.9 0A0.45 0.45 0 1 0 0 0A0.45 0.45 0 1 0 -0.9 0 M0.12 -0.7V0.7H0.95V-0.7Z",
-  "M-0.45 0H0.55L0.32 -0.22 M0.55 0L0.32 0.22"
- ],
- "Influence": [
-  "M-0.9 0H0.9 M-0.72 -0.55Q0 0.4 0.72 -0.55 M-0.72 0.55Q0 -0.4 0.72 0.55",
-  "M-0.72 -0.55Q0 0.4 0.72 -0.55"
- ],
- "Interpersonal agency": [
-  "M-0.9 0A0.32 0.32 0 1 0 -0.26 0A0.32 0.32 0 1 0 -0.9 0 M0.26 0A0.32 0.32 0 1 0 0.9 0A0.32 0.32 0 1 0 0.26 0",
-  "M-0.55 -0.45Q0 -0.95 0.55 -0.45 M0.55 0.45Q0 0.95 -0.55 0.45"
- ],
- "Autonomic regulation": [
-  "M-1 0Q-0.8 -0.65 -0.6 0T-0.2 0 M0.2 0Q0.4 -0.65 0.6 0T1 0",
-  "M-0.2 0Q0 -0.35 0.2 0 M0.2 0Q0 0.35 -0.2 0"
- ],
- "Interoception": [
-  "M-0.85 0L-0.6 -0.5L-0.25 0.5L0 0 M0.18 0A0.4 0.4 0 1 0 0.98 0A0.4 0.4 0 1 0 0.18 0",
-  "M-0.6 0.7Q0.05 0.9 0.58 0.45"
- ],
- "Conscious activation": [
-  "M-0.95 0L-0.5 -0.55L0 0L-0.5 0.55Z M0 0L0.55 -0.55L0.95 0L0.55 0.55Z",
-  "M-0.5 0H0.55"
- ],
- "Strategizing": [
-  "M-1 0H-0.5L0.1 -0.65H0.95 M-0.5 0L0.1 0.65H0.95 M-0.5 0H0.95",
-  "M-1 0H-0.5L0.1 -0.65H0.95"
- ],
- "Implementation": [
-  "M-1 0H-0.5V-0.4H0V-0.7H0.95 M-1 0.5H0.95",
-  "M-1 0.5L-0.5 0.15L0 -0.15L0.95 -0.7"
- ],
- "Volition": [
-  "M-1 0H1 M-0.25 -0.55V0.55 M0.25 -0.55V0.55",
-  "M-0.8 0L0.92 0L0.63 -0.26 M0.92 0L0.63 0.26"
- ],
- "Consistent practice": [
-  "M-0.95 0Q-0.7 -0.6 -0.45 0T0.05 0T0.55 0T1 0",
-  "M-0.95 0Q-0.7 0.6 -0.45 0T0.05 0T0.55 0T1 0"
- ],
- "Habit formation": [
-  "M-0.95 -0.6Q0.95 -0.6 0.95 0Q0.95 0.6 -0.95 0.6",
-  "M-0.95 0Q-0.52 -0.42 -0.1 0T0.75 0"
- ],
- "Triggering": [
-  "M-0.95 -0.55V0.55 M-0.95 0H-0.58",
-  "M-0.58 0H-0.1L0.1 -0.6L0.3 0.6L0.5 0H1"
- ],
- "Opportunity recognition": [
-  "M-0.95 0Q-0.35 -0.7 0.25 0Q-0.35 0.7 -0.95 0Z M-0.35 -0.23A0.23 0.23 0 1 0 -0.35 0.23A0.23 0.23 0 1 0 -0.35 -0.23",
-  "M0.25 0H0.95L0.7 -0.25 M0.95 0L0.7 0.25"
- ],
- "Competition": [
-  "M-0.95 -0.55L0.62 0.45L0.31 0.42 M0.62 0.45L0.48 0.16",
-  "M0.95 -0.55L-0.62 0.45L-0.31 0.42 M-0.62 0.45L-0.48 0.16"
- ],
- "Threat detection": [
-  "M-0.95 0Q-0.4 -0.7 0.15 0Q-0.4 0.7 -0.95 0Z M0.4 0.55L0.72 -0.55L1.04 0.55Z",
-  "M0.72 -0.25V0.12 M0.72 0.3V0.38"
- ],
- "Striving": [
-  "M-1 0.65Q-0.55 0.2 0 -0.05T0.95 -0.65",
-  "M0.58 -0.66L0.95 -0.65L0.86 -0.29"
- ],
- "Self-determination": [
-  "M-0.95 0A0.5 0.5 0 1 0 0.05 0A0.5 0.5 0 1 0 -0.95 0 M0.05 0H0.95",
-  "M-0.45 0L0.8 0L0.5 -0.25 M0.8 0L0.5 0.25"
- ],
- "Commitment": [
-  "M-0.95 0H0.95 M-0.55 -0.45H0.55V0.45H-0.55Z",
-  "M-0.35 0L-0.08 0.22L0.36 -0.25"
- ],
- "Monitoring": [
-  "M-0.8 -0.45H0.8V0.45H-0.8Z M-0.65 0H0.65",
-  "M-0.65 0.3Q-0.2 -0.55 0.25 0.1T0.65 -0.3"
- ],
- "Valuation": [
-  "M-0.95 0H0.95 M0 -0.65V0.65 M-0.7 0.45L0.7 -0.45",
-  "M-0.7 0.45L0.7 -0.45 M0.43 -0.46L0.7 -0.45L0.65 -0.2"
- ],
- "Impulse management": [
-  "M-0.95 0Q-0.72 -0.95 -0.48 0T0 0 M0 -0.68V0.68 M0 0H0.95",
-  "M0.25 0Q0.45 -0.22 0.65 0T0.95 0"
- ]
-};
-// === Relationship motion profiles ===
-// Motion describes the relation, not a physiological measurement or a causal claim.
-// One shared semantic clock; bounded local transforms and continuous periodic envelopes.
-// A glyph is a small event, evaluated from the existing pause-aware semantic clock.
-// Periods are illustrative choreography, never physiological measurements.
-const RELATION_MOTION = {
- 'Discrepancy':['compare',3.4], 'Unfulfilled desire':['reach',3.2],
- 'Tension':['strain',3.2], 'Affective agency':['radiate',2.8],
- 'Activated agency':['activate',2.6], 'Affective activation':['wave',2.8],
- 'Readjustment':['adjust',3.6], 'Automatic responding':['respond',2.2],
- 'Modulation':['dampen',3.0], 'Normative agency':['apply',3.2],
- 'Justification':['support',3.4], 'Grounding':['foundation',3.8],
- 'Contingency':['alternatives',3.4], 'Constraint':['filter',3.2],
- 'Necessary truth':['invariant',5.4], 'Goal formation':['arrive',3.0],
- 'Self-concordance':['fit',3.6], 'Preference':['choose',3.2],
- 'Ambivalence':['coexist',3.8], 'Negative contrast':['lower',3.2],
- 'Positive contrast':['higher',3.2], 'Mastery':['master',3.4],
- 'Influence':['responding-wave',3.6], 'Interpersonal agency':['exchange',3.8],
- 'Autonomic regulation':['feedback',3.6], 'Interoception':['sense',2.8],
- 'Conscious activation':['related',3.4], 'Strategizing':['consider',3.8],
- 'Implementation':['steps',3.4], 'Volition':['commit-action',3.2],
- 'Consistent practice':['repeat',2.6], 'Habit formation':['learn',6.4],
- 'Triggering':['cue-response',2.4], 'Opportunity recognition':['orient',3.0],
- 'Competition':['compete',3.4], 'Threat detection':['detect',3.2],
- 'Striving':['climb',3.4], 'Self-determination':['initiate',3.2],
- 'Commitment':['persist',5.2], 'Monitoring':['read',3.2],
- 'Valuation':['weigh',3.6], 'Impulse management':['hold-release',3.4]
-};
-function relationPhaseOffset(label){
- let h=0;for(let i=0;i<label.length;i++)h=(h*31+label.charCodeAt(i))>>>0;
- return (h%997)/997;
-}
-function relationMotion(label,seconds){
- const period=(RELATION_MOTION[label]||['',3.2])[1];
- const phase=motionCycle(seconds/period+relationPhaseOffset(label));
- return {phase,power:motionEnvelope(phase,.08,.22,.66,.94),opacity:.9};
 }
 // === Relationship path sampling ===
 // Flatten authored normalized SVG paths once; disconnected strokes remain disconnected.
@@ -6153,92 +5541,6 @@ function relationWave(amplitude,crest,gate=null,from=-1,to=1){
   const x=from+(to-from)*n/40;const envelope=Math.exp(-Math.pow((x-crest)/.27,2));
   const a=amplitude*(gate!==null&&x>0?gate:1);points.push([x,-a*envelope*Math.sin((x-crest)*11)]);
  }return points.map((p,i)=>(i?'L':'M')+p.map(x=>x.toFixed(4)).join(' ')).join(' ');
-}
-// === Relationship frame evaluation ===
-// AI CONTRACT: a relationship is a directed semantic connection, not just
-// decorative motion. The canonical label selects its path silhouettes;
-// relationMotion supplies time; traces and lights are frame-local overlays.
-// Return an array of layer records. An unknown label returns [] and is not
-// evidence that the relationship itself is absent from the semantic model.
-// staticOnly disables motion while retaining the base silhouettes; never
-// substitute a frozen intermediate frame for the static teaching state.
-function relationGlyphFrame(label,seconds,staticOnly=false){
- const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
- const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
- if(staticOnly)return layers;
- const p=relationMotion(label,seconds).phase;
- const ramp=(a,b)=>motionRamp(p,a,b),env=(a,b,c,d)=>motionEnvelope(p,a,b,c,d);
- const hold=env(.12,.28,.70,.97),recovery=1-ramp(.78,1),flow=Math.sin(Math.PI*p)**2;
- const trace=(index,a,b,{reverse=false,head=true,tail=.24,strength=1,rangeStart=0,rangeEnd=1}={})=>{
-  if(p<a||p>b)return;const u=(p-a)/(b-a),position=rangeStart+(rangeEnd-rangeStart)*(reverse?1-u:u);
-  const alpha=Math.min(1,u*12,(1-u)*12)*strength;
-  if(alpha<=0)return;
-  const layer=layers[index],from=Math.max(rangeStart,reverse?position:position-tail),to=Math.min(rangeEnd,reverse?position+tail:position);
-  layer.traces.push({segments:relationStrokeInterval(layer.d,from,to),opacity:alpha});
-  if (head) {
-   const segments = relationStrokeInterval(
-    layer.d,
-    Math.max(rangeStart, position - .035),
-    Math.min(rangeEnd, position + .035)
-   );
-   if (segments.length) layer.lights.push({segments, opacity: alpha});
-  }
- };
- const draw=(index,a,b)=>{const u=ramp(a,b)*recovery;if(u>0)layers[index].traces.push({segments:relationStrokeInterval(layers[index].d,0,u),opacity:hold});};
- const beat=env(.16,.20,.24,.33)-.55*env(.30,.34,.38,.48);
- switch(label){
- case 'Discrepancy':trace(0,.05,.32);draw(1,.30,.48);trace(1,.48,.78,{head:false,tail:.5});break;
- case 'Unfulfilled desire':layers[1].sx=1+.22*hold;trace(1,.08,.60);break;
- case 'Tension':{
-  const bow=.44*hold;
-  layers[0].d=`M-1 0Q-.65 ${-bow} -.2 0L-.46 -.26 M-.2 0L-.46 .26`;
-  layers[1].d=`M1 0Q.65 ${bow} .2 0L.46 -.26 M.2 0L.46 .26`;
-  trace(0,.06,.40);trace(1,.06,.40);break;}
- case 'Affective agency':layers[1].sx=layers[1].sy=.72+.50*hold;trace(0,.02,.25);trace(1,.22,.77,{head:false,tail:.22});break;
- case 'Activated agency':layers[0].d=relationWave(.42*flow,-1.5+3*ramp(.02,.45));trace(1,.38,.80);break;
- case 'Affective activation':layers[0].d=relationWave(.65*flow,-1.5+3*p);layers[1].d=relationWave(-.32*flow,-1.8+3*p);trace(0,.10,.84,{head:false,tail:.20});break;
- case 'Readjustment':trace(0,.02,.45);layers[1].d=`M-.2 0Q.2 ${.42*hold} .95 -.65 M.64 -.6L.95 -.65L.91 -.32`;draw(1,.42,.66);break;
- case 'Automatic responding':layers[0].d=`M-1 0H-.55L-.32 ${-.18-.68*beat}L.03 ${.18+.68*beat}L.28 0H1`;trace(0,.02,.19);trace(1,.33,.65);break;
- case 'Modulation':layers[0].d=relationWave(.78*flow,-1.5+3*p,.23);draw(1,.20,.36);trace(0,.08,.86,{head:false,tail:.17});break;
- case 'Normative agency':trace(0,.03,.30);draw(1,.29,.72);trace(1,.35,.77);break;
- case 'Justification':trace(0,.04,.45,{reverse:true,head:false,tail:.30});draw(1,.40,.70);break;
- case 'Grounding':trace(0,.04,.52,{head:false,tail:.32});trace(1,.49,.78);break;
- case 'Contingency':trace(0,.05,.43);trace(1,.48,.86);break;
- case 'Constraint':layers[0].sy=1-.30*hold;trace(0,.06,.40,{head:false,tail:.16});trace(1,.35,.84);break;
- case 'Necessary truth':draw(1,.08,.25);break;
- case 'Goal formation':layers[0].sy=1-.24*hold;trace(0,.02,.48,{head:false,tail:.35});draw(1,.43,.64);layers[1].sx=layers[1].sy=1+.16*env(.47,.54,.60,.72);break;
- case 'Self-concordance':layers[0].x=.13*hold;layers[1].x=-.13*hold;trace(0,.05,.38,{head:false});trace(1,.35,.76,{head:false,tail:.35});break;
- case 'Preference':trace(0,.03,.27,{head:false,tail:.14,strength:.55});draw(1,.28,.64);trace(1,.34,.77);break;
- case 'Ambivalence':layers[0].sy=.85+.25*Math.sin(2*Math.PI*p);layers[1].sy=.85+.25*Math.sin(2*Math.PI*p+.9);trace(0,.08,.84);trace(1,.13,.89,{reverse:true});break;
- case 'Negative contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=.16*hold;break;
- case 'Positive contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=-.16*hold;break;
- case 'Mastery':trace(1,.06,.51);draw(0,.49,.78);break;
- case 'Influence':layers[0].d=`M-.9 0H.9 M-.72 -.55Q0 ${.4+.35*env(.08,.28,.39,.55)} .72 -.55 M-.72 .55Q0 ${-.4-.22*env(.38,.53,.66,.83)} .72 .55`;trace(1,.12,.65);break;
- case 'Interpersonal agency':trace(1,.05,.45,{tail:.14,rangeEnd:.5});trace(1,.49,.91,{tail:.14,rangeStart:.5});break;
- case 'Autonomic regulation':layers[0].d=relationWave(.58*flow,-1.5+3*p,.52);trace(1,.29,.74,{head:false,tail:.28});break;
- case 'Interoception':layers[0].d=`M-.85 0L-.6 ${-.16-.48*beat}L-.25 ${.16+.48*beat}L0 0 M.18 0A.4 .4 0 1 0 .98 0A.4 .4 0 1 0 .18 0`;trace(1,.36,.78);break;
- case 'Conscious activation':trace(0,.04,.48,{tail:.30});trace(1,.35,.72);layers[0].opacity=.76+.18*env(.08,.24,.65,.92);break;
- case 'Strategizing':trace(0,.04,.38,{tail:.15,head:false,strength:.6});trace(0,.30,.51,{reverse:true,tail:.12,strength:.5});draw(1,.54,.82);break;
- case 'Implementation':trace(0,.04,.68,{tail:.20});draw(1,.31,.81);break;
- case 'Volition':trace(1,.12,.78,{tail:.34});draw(1,.55,.72);break;
- case 'Consistent practice':trace(0,.03,.45,{tail:.22});trace(0,.50,.92,{tail:.22});trace(1,.03,.92,{head:false,tail:.16,strength:.5});break;
- case 'Habit formation':{const training=env(.04,.60,.75,.99);layers[1].sy=1-.65*training;for(let n=0;n<3;n++)trace(1,.04+n*.29,.27+n*.29,{tail:.28});break;}
- case 'Triggering':draw(0,.04,.15);layers[1].d=`M-.58 0H-.1L.1 ${-.12-.65*env(.22,.26,.33,.44)}L.3 ${.12+.65*env(.22,.26,.33,.44)}L.5 0H1`;trace(1,.25,.76);break;
- case 'Opportunity recognition':trace(0,.03,.38,{head:false,tail:.16});layers[1].sx=.80+.20*hold;trace(1,.34,.80);break;
- case 'Competition':layers[0].x=.24*Math.sin(2*Math.PI*p);layers[1].x=-layers[0].x;trace(0,.06,.48);trace(1,.48,.90);break;
- case 'Threat detection':trace(0,.03,.35,{head:false,tail:.14});draw(1,.35,.46);trace(1,.47,.68,{head:false,tail:.55});break;
- case 'Striving':trace(0,.05,.79,{tail:.30});draw(1,.65,.80);break;
- case 'Self-determination':trace(0,.03,.26,{head:false,tail:.28});trace(1,.28,.79,{tail:.34});break;
- case 'Commitment':trace(0,.02,.35,{tail:.20});draw(1,.32,.48);break;
- case 'Monitoring':trace(1,.05,.83,{tail:.22});draw(0,.48,.55);break;
- case 'Valuation':trace(1,.10,.78,{tail:.30});layers[1].x=.12*Math.sin(2*Math.PI*p);layers[1].y=-layers[1].x;break;
- case 'Impulse management':
-  layers[0].d = relationWave(.78 * flow, -1.5 + 1.5 * ramp(.02, .30), null, -1, 0) + ' M0 -.68V.68 M0 0H.95';
-  layers[1].d = relationWave(.20 * flow, .10 + 1.15 * ramp(.49, .90), null, .25, .95);
-  trace(1, .52, .91, {head: false, tail: .26});
-  break;
- }
- return layers;
 }
 // === Relationship glyph painting ===
 const relationGlyphCache=new Map();
@@ -6505,6 +5807,636 @@ function drawScene(k, camera, opts = {}) {
     return pts;
 }
 
+
+/*
+ * terminal-objects.js | Canonical terminal artwork and spatial primitives.
+ * Loaded after geometry.js in staged/manifest.json; shares the native
+ * Canvas, projection, camera and motion runtime. No second renderer.
+ *
+ * FILE GOAL AND BOUNDARY
+ * - Own the canonical terminal concept models, 27 glyph compositions,
+ *   their local motion choreography and the reusable terminal paint primitives.
+ * - Consume the host's camera, Canvas and motion helpers; do not own the
+ *   camera, navigation, gallery integration, publication or graph taxonomy.
+ * - Preserve one source for standalone Triangles and Gallery. Unknown
+ *   identities retain the existing compatibility fallback.
+ * - Preserve a light holographic visual language: depth conveys meaning;
+ *   opaque volume is not the default or a proxy for pedagogical quality.
+ *
+ * FILE-LEVEL SUCCESS
+ * - One discoverable identity registry, one shared painter, and concept
+ *   models that remain testable without Canvas or camera state.
+ * - Clear ownership and no duplicated host runtime or generated output.
+ * - Readable small and expanded presentations, with meaningful static
+ *   states when motion is reduced.
+ *
+ * AI NAVIGATION (search symbols, not line numbers)
+ * 1. TERMINAL_MOTION_SCALE -> DEFENCE_RESPONSES -> defenceMotionFrame:
+ *    pacing and the six illustrative defence responses.
+ * 2. modalAlternativesModel -> necessityContextsModel -> actionRouteModel
+ *    -> orientApproachModel: concept-level geometry and distinctions.
+ * 3. REVIEWED_TERMINAL_IDENTITIES -> terminalSpatialPainter:
+ *    reviewed identity inventory and shared XYZ faces, paths and surfaces.
+ * 4. reviewedTerminalGlyph: identity-specific artwork and movement.
+ * 5. terminalGlyph: compatibility fallback for unreviewed identities.
+ *
+ * EDITING AND VERIFICATION
+ * - Keep semantic models separate from Canvas and camera projection.
+ * - Preserve Possibility versus Choice commitment and Necessity invariance.
+ * - Preserve camera parity, reduced motion, small-radius legibility and
+ *   standalone/Gallery/OBS behaviour; verify visuals, not XYZ data alone.
+ * - Integration and release procedure: Applications/Triangles/README.md.
+ */
+// === Motion profiles and defence choreography ===
+// All 27 canonical terminal identities are reviewed by this module.
+// One renderer serves miniature and expanded leaves; unknown identities retain
+// the legacy terminalGlyph() fallback for compatibility.
+// Semantic pacing is per glyph, not tied to camera speed or radius.
+// Stationary meanings breathe; directed actions have a readable onset, travel and hold.
+const TERMINAL_MOTION_SCALE=Object.freeze({
+ Be:1.9,Do:1.35,Reason:1.4,Actuality:2,Possibility:2,Necessity:1.9,
+ Desire:1.2,Goal:1.15,Value:1.7,
+ Pleasant:1.9,Unpleasant:1.9,Neutral:1.9,
+ Neural:1.4,Bodily:1.05,Felt:1.85,
+ Self:1.3,Situation:1.65,Others:1.3,
+ Choice:1.5,Planning:1.35,Execution:1.35,
+ Context:1.9,Repetition:1.7,Automaticity:1.5,
+ Orienting:1.5,Approach:1.5,Defence:1.5
+});
+// Six illustrative biological responses, not additional graph concepts.
+// The shared orbit moves the local reference frames; each response has its
+// own bounded clock and organism/stimulus geometry in that frame.
+const DEFENCE_RESPONSES=Object.freeze([
+ ['Fight',5.8,.04],['Flight',4.9,.22],['Freeze',7.1,.41],
+ ['Submission',6.7,.58],['Avoidance',6.1,.73],['Guarding',7.6,.89]
+]);
+function defenceMotionFrame(t,index,still=false){
+ const [name,period,offset]=DEFENCE_RESPONSES[index];
+ const cycle=still?.50:motionCycle(t/period+offset);
+ const approach=motionSmooth(cycle/.28)*(1-motionSmooth((cycle-.66)/.34));
+ const response=motionSmooth((cycle-.18)/.22)*(1-motionSmooth((cycle-.70)/.30));
+ const escape=motionSmooth((cycle-.27)/.13)*(1-motionSmooth((cycle-.64)/.36));
+ const angle=t*.075+index*2*Math.PI/DEFENCE_RESPONSES.length-Math.PI/2;
+ const radius=.58+.014*Math.sin(t*.31);
+ const origin=[radius*Math.cos(angle),radius*Math.sin(angle)];
+ // Local +x points towards the diamond threat. No local cue or agent teleports.
+ let x=-.073,y=0,rx=.079,ry=.082,cue=.205-.060*approach,guard=0,rigidity=0;
+ switch(name){
+  case 'Fight':
+   x+=.050*response;rx+=.008+.017*response;ry+=.008+.024*response;
+   cue+=.070*response;break;
+  case 'Flight':
+   x-=.137*escape;rx+=.012+.014*escape;ry-=.010+.016*escape;break;
+  case 'Freeze':
+   rigidity=1;break;
+  case 'Submission':
+   x-=.020*response;y+=.045*response;rx-=.006+.008*response;ry-=.020+.025*response;break;
+  case 'Avoidance':
+   x+=.039*response;y-=.151*response;rx-=.012;ry+=.012;break;
+  case 'Guarding':
+   guard=response;break;
+ }
+ return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
+}
+// AI CONTRACT: terminal painter, NOT a concept classifier.
+// Input k is an exact canonical identity; at is a screen-space anchor, r is
+// its pixel radius, detail gates text, paint is the target Canvas context,
+// hostCamera owns 3D orientation. Return true only when this function painted
+// the identity; false delegates to terminalGlyph's legacy fallback.
+// Semantic grouping for edit routing (not a replacement for canonical names):
+// - Modal: Actuality / Possibility / Necessity / Choice.
+// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
+// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
+//   Neutral / Orienting / Approach / Defence / Automaticity.
+// - Context and agency: Be / Reason / Self / Situation / Others / Context /
+//   Repetition. Do not assume these groups imply identical visual semantics.
+// Visual constraints: glyphs use one concept colour, support small radii,
+// reduced motion and the same host camera as the standalone and Gallery.
+// === Pure semantic models and progress ===
+// Shared progress normalization for pure terminal semantic models.
+// Keeps model evaluation independent of Canvas, camera and frame clocks.
+function terminalProgress(progress) {
+ return Math.max(0,Math.min(1,progress));
+}
+// Semantic model for the two modal branch glyphs. This returns world-space
+// geometry and a commitment state, with no Canvas, camera or animation access.
+// Contract: both concepts expose the same alternatives; Choice differs only
+// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
+function modalAlternativesModel(identity,progress=0){
+ if(identity!=='Possibility'&&identity!=='Choice')return null;
+ const origin=[-.82,0,0],fork=[-.28,0,0];
+ const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+ const selectedIndex=identity==='Choice'?1:null;
+ const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
+ const clamped=terminalProgress(progress);
+ const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
+ return {origin,fork,endpoints,selectedIndex,marker};
+}
+// Necessity encodes one identical invariant in several distinct contexts.
+// Context placement is world-space; local vertices are relative to each centre.
+// This model is independent of Canvas, camera, animation and screen scale.
+function necessityContextsModel(){
+ const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+ const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
+ return centres.map(centre=>({
+  centre,
+  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
+  loopRadius:.25,
+  loopPlane:'yz'
+ }));
+}
+// Planning and Execution share one ordered route. The former displays
+// anticipated steps; the latter traverses that exact route by arc length.
+// This model has no Canvas or animation dependencies.
+function actionRouteModel(){
+ const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const lengths=spatialPoints.slice(1).map((point,i)=>
+  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
+ const total=lengths.reduce((sum,length)=>sum+length,0);
+ const distances=[0];
+ lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
+ return {points,spatialPoints,distances};
+}
+// Orienting changes the location of attention; Approach changes the agent's
+// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
+function orientApproachModel(identity,progress=0){
+ if(identity!=='Orienting'&&identity!=='Approach')return null;
+ const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
+ const u=terminalProgress(progress);
+ const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
+ return {
+  agentStart,stimulus,focusStart,
+  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
+  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
+ };
+}
+// Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
+// The array is intentionally separate from the painter so AI tools can audit
+// coverage without entering the Canvas drawing implementation.
+// === Reviewed terminal identity registry ===
+const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
+  'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
+  'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
+  'Neural', 'Bodily', 'Felt', 'Self', 'Situation', 'Others',
+  'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
+  'Automaticity', 'Orienting', 'Approach', 'Defence'
+]);
+// Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
+// camera, screen anchor or terminal state is read here. Keep it independently
+// testable and avoid rebuilding these closures for every terminal paint.
+function spatialMix(a,b,u){
+ return a.map((value,axis)=>value+(b[axis]-value)*u);
+}
+function actionSpatialPoint(points,distances,u){
+ // At or beyond the final waypoint, remain at the destination rather than
+ // wrapping to the first segment. Both action identities use this sampler.
+ if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
+ const progress=motionUnit(u);
+ if(progress>=distances[distances.length-1])return points[points.length-1].slice();
+ let i=0;
+ while(i<points.length-2&&progress>distances[i+1])i++;
+ const span=distances[i+1]-distances[i];
+ return spatialMix(points[i],points[i+1],span>0?motionUnit((progress-distances[i])/span):0);
+}
+
+// Shared spatial artwork primitives for canonical leaves and Ought details.
+// Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
+// for text; no automatic XY relief, duplicate camera or generic shape fallback.
+// === Shared spatial painter and 3D primitives ===
+function terminalSpatialPainter(at,r,hostCamera,paint,c){
+ const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
+ const spatial=coordinates.project;
+ const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
+ // Spatial meaning comes from authored XYZ coordinates and camera parallax.
+ // A luminous projected stroke is the default; physical beams made simple
+ // conceptual relationships appear heavy and competed with their labels.
+ const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
+  if(opacity<=0)return;
+  const qa=spatial(a),qb=spatial(b);
+  line(qa,qb,col,col,width(w)*.82,opacity,paint);
+ };
+ // Native camera depth controls apparent radius. A soft transparent highlight
+ // keeps junctions legible without implying a solid material.
+ const spatialNode=(v3,size=.045,opacity=.85,col=c)=>{
+  if(opacity<=0)return;
+  const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
+  paint.save();paint.globalAlpha*=opacity;
+  paint.beginPath();paint.arc(q.x,q.y,radius,0,2*pi);
+  if(radius>=2.2){
+   // Keep nodes translucent and luminous rather than shaded as opaque balls.
+   const light=paint.createRadialGradient(q.x,q.y,0,q.x,q.y,radius);
+   light.addColorStop(0,col);
+   light.addColorStop(.28,col);
+   light.addColorStop(1,'rgba(16,27,49,0)');
+   paint.fillStyle=light;
+  }else paint.fillStyle=col;
+  paint.fill();paint.restore();
+ };
+ // Camera-space positive z is farther away. Stable far-to-near order keeps
+ // near branches and repeated context markers legible during host rotation.
+ const spatialFarToNear=(items,position)=>terminalFarToNear(items,position,coordinates.depth);
+ const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1,col=c)=>{
+  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
+  const projected=vertices.map(spatial);
+  if(fillOpacity>0){
+   paint.save();paint.globalAlpha*=Math.min(fillOpacity,.12);paint.fillStyle=col;
+   paint.beginPath();
+   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();paint.restore();
+  }
+  if(edgeOpacity>0){
+   for(let i=0;i<projected.length;i++)
+    line(projected[i],projected[(i+1)%projected.length],col,col,width(edgeWidth),edgeOpacity,paint);
+  }
+ };
+ // A loop has 24 distinct world-space vertices. The shared path renderer
+ // closes it with the original projected first vertex, avoiding a redundant
+ // 25th projection and guaranteeing an identical seam under camera motion.
+ const spatialLoop=(centre,rad,plane='yz',opacity=.48,col=c)=>{
+  const pts=Array.from({length:24},(_,i)=>{const a=i*2*pi/24,u=rad*Math.cos(a),v=rad*Math.sin(a);
+   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
+    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
+    [centre[0]+u,centre[1]+v,centre[2]];});
+  // Retain world-space loops without turning each edge into a solid tube.
+  for(let i=0;i<pts.length;i++)
+   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.8,col);
+
+ };
+ // Paths retain authored XYZ vertices and use the same restrained stroke.
+ const path=(points,opacity=.8,w=1,col=c,closed=false)=>{
+  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w,col);
+  if(closed&&points.length>2)spatialLine(points.at(-1),points[0],opacity,w,col);
+ };
+ const shell=(centre,rad,opacity=.35,col=c)=>{
+  for(const plane of ['xy','yz','xz'])spatialLoop(centre,rad,plane,opacity,col);
+ };
+ const arrow=(a,b,opacity=.8,w=1,col=c)=>{
+  const delta=b.map((v,i)=>v-a[i]),n=Math.hypot(...delta);if(n<1e-5)return;
+  const axis=delta.map(v=>v/n),ref=Math.abs(axis[1])<.9?[0,1,0]:[1,0,0];
+  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const norm=u=>{const l=Math.hypot(...u);return u.map(v=>v/l);};
+  const u=norm(cross(axis,ref)),v=norm(cross(axis,u));
+  const length=Math.min(.16,n*.34),base=b.map((x,i)=>x-axis[i]*length);
+  spatialLine(a,base,opacity,w,col);
+  const corners=Array.from({length:6},(_,i)=>{const t=i*pi/3;return base.map((x,j)=>x+length*.44*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));});
+  // Open wireframe arrowhead: retain world-space direction without a solid cone.
+  for(let i=0;i<corners.length;i+=2)spatialLine(corners[i],b,opacity*.72,w*.8,col);
+ };
+ // Light spatial enclosure, with optional open front to express accessible space.
+ const box=(centre,size,opacity=.22,col=c,open=false)=>{
+  const v=Array.from({length:8},(_,i)=>centre.map((x,j)=>x+size[j]*(((i>>j)&1) ? .5 : -.5)));
+  const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+  // Deduplicate shared face edges: drawing each face separately doubled
+  // several strokes and made transparent enclosures appear heavy.
+  const edges=new Set();
+  for(const face of ids.filter((_,i)=>!open||i!==0)){
+   for(let i=0;i<face.length;i++){
+    const a=face[i],b=face[(i+1)%face.length];
+    edges.add(Math.min(a,b)+':'+Math.max(a,b));
+   }
+  }
+  for(const edge of edges){
+   const [a,b]=edge.split(':').map(Number);
+   spatialLine(v[a],v[b],opacity*.72,.85,col);
+  }
+  return v;
+ };
+ // A shaped body has its own three world-space dimensions; the orientation
+ // transform is supplied by the authored scene rather than the screen.
+ const ellipsoid=(centre,radii,transform=v=>v,opacity=.95,col=c)=>{
+  const ring=(lat,i)=>{const lon=i*pi/4;return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);};
+  // Sparse latitude and longitude contours read as a light hologram,
+  // without the repeated polygon edges of a faceted solid.
+  for(const lat of [-pi/4,0,pi/4]){
+   const contour=Array.from({length:16},(_,i)=>{
+    const lon=i*2*pi/16;
+    return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);
+   });
+   path(contour,opacity*(lat===0?.55:.34),.8,col,true);
+  }
+  for(const i of [0,2,4,6]){
+   const meridian=Array.from({length:13},(_,j)=>ring(-pi/2+j*pi/12,i));
+   path(meridian,opacity*.32,.75,col);
+  }
+ };
+ return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
+  line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
+}
+// Shared scene-composition operations. These consume the existing painter;
+// they do not own camera projection, semantic models or Canvas lifecycle.
+function terminalCompositionHelpers(art,c,r,detail){
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,
+  farToNear:spatialFarToNear,path:beamPath,shell}=art;
+ const unit=motionUnit;
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
+ const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ const seek=(pts,u,col=c,size=.09,opacity=1)=>{
+  const a=unit(u)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(a));
+  spatialNode(spatialMix(pts[i],pts[i+1],a-i),size,opacity,col);
+ };
+ const agent=(p,size=.15,opacity=1)=>{spatialNode(p,size,opacity);shell(p,size*1.25,.20*opacity);};
+ const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
+  if(opacity<=0||points.length<2)return;
+  if(!dashed){
+   // Routes retain authored world-space XYZ coordinates; the host camera
+   // supplies parallax without adding opaque beam faces.
+   for(let i=1;i<points.length;i++)
+    spatialLine(points[i-1],points[i],opacity,1.25);
+   return;
+  }
+  for(let i=0;i<points.length-1;i++){
+   const a=points[i],b=points[i+1];
+   for(let j=0;j<5;j++){
+    spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
+   }
+  }
+ };
+ const drawModalAlternatives=(identity,phase=0)=>{
+  const progress=unit(phase/.57);
+  const model=modalAlternativesModel(identity,progress);
+  if(!model)return;
+  const {origin,fork,endpoints,selectedIndex,marker}=model;
+  const selectedMode=selectedIndex!==null;
+  spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
+  spatialNode(origin,selectedMode?.052:.055);
+  spatialNode(fork,selectedMode?.052:.055);
+  spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
+   const selected=selectedMode&&index===selectedIndex;
+   const opacity=selectedMode?(selected?.98:.34):.70;
+   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
+   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
+  });
+  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
+ };
+
+ return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+}
+// === Canonical reviewed terminal glyph artwork ===
+// This dispatcher composes identity-specific scenes from the semantic models
+// and shared painter. Keep a case here only when its meaning needs a distinct
+// composition; avoid separate per-identity rendering engines.
+// Internal case order is not a taxonomy. Use the identity registry for coverage.
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
+ const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
+  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
+ const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
+  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
+ const {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=
+  terminalCompositionHelpers(art,c,r,detail);
+
+ paint.save();
+ try{switch(k){
+   case 'Be':{
+    // Current and ideal are distinct positions in one shared 3D frame.
+    // The connecting distance is the discrepancy; camera rotation reveals
+    // the separation without altering its meaning or the screen-space labels.
+    const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
+    // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
+    // The two centres retain distinct Z positions for perspective/parallax.
+    spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
+    spatialNode(a,.075);spatialNode(b,.075);
+    spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
+    spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
+    spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
+    spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
+    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
+   }
+   case 'Execution':{
+    const {distances:dist,spatialPoints:points}=actionRouteModel();
+    const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
+    actionSpatialRoutePaint(points,.28);
+    // Completed sections form a continuous 3D trail, unlike Planning's
+    // uncommitted dashes. Progress uses the same model arc-length fractions.
+    for(let i=0;i<points.length-1;i++){
+     const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
+     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
+    }
+    spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
+    spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
+    lab([0,.65],'Action in progress');
+    break;}
+   case 'Actuality': {
+    // Actuality is one realised state, not a menu of alternatives.
+    // The enclosing world-space meridians convey a bounded 3D state;
+    // the solid, depth-scaled centre distinguishes it from Possibility.
+    const centre=[0,0,0],radius=.37;
+    spatialLoop(centre,radius,'yz',.40);
+    spatialLoop(centre,radius,'xy',.30);
+    for(const latitude of [-.19,.19]){
+     const section=Math.sqrt(radius*radius-latitude*latitude);
+     spatialLoop([0,latitude,0],section,'xz',.26);
+    }
+    spatialNode(centre,.16,.96);
+    lab([0,.70],'Realised state');
+    break;
+   }
+   case 'Possibility': {
+    // Unselected branch set: accessibility without commitment.
+    drawModalAlternatives('Possibility');
+    lab([0,.82],'Available alternatives');
+    break;
+   }
+   case 'Necessity': {
+    // One invariant across distinct contexts, not one selected alternative.
+    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
+     spatialLoop(centre,loopRadius,loopPlane,.48);
+     // The same invariant has a genuine face in every context, rather
+     // than only a wire outline. Draw the translucent face first so its
+     // edges and centre remain readable at small portal sizes.
+     spatialFace(vertices,.035,.78,1.05);
+     spatialNode(centre,.025,.58);
+    });
+    lab([0,.70],'Same invariant in every context');
+    break;
+   }
+   case 'Choice': {
+    // Same branch set; one committed option retains visible alternatives.
+    drawModalAlternatives('Choice',reduced?1:cyc(t*.13));
+    lab([0,.82],'One selected option');
+    break;
+   }
+   case 'Planning': {
+     const {distances,spatialPoints:points}=actionRouteModel();
+     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
+     // Dashed 3D segments indicate an anticipated route, not completed action.
+     actionSpatialRoutePaint(points,.68,true);
+     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
+     const cursor=actionSpatialPoint(points,distances,progress);
+     spatialNode(cursor,.052,.82*gate(phase));
+     lab([0,.65],'Anticipated steps');
+     break;
+   }
+
+ // Obligation is a gate between a subject and an action, not a flat arrow.
+ case 'Do':{
+  const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
+  box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);arrow(gateAt,b,.88,1.6);
+  beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
+ // A stable value provides an orientation in a field of possible directions.
+ case 'Value':{
+  const o=[0,0,0],tip=[.49,-.45,.35];shell(o,.60,.24);
+  for(const q of [[.52,.32,-.31],[-.51,-.19,.28],[-.25,.50,-.36]])arrow(o,q,.23,.8);
+  arrow(o,tip,.96,2.1);spatialNode(o,.14);lab([0,.79],'Guiding direction');break;}
+ // Bodily activation propagates through spatial physiological channels.
+ case 'Bodily':{
+  const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
+  const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
+   const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
+   return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
+  }));
+  channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
+  for(const x of [-.63,0,.63])spatialLoop([x,0,0],.28,'yz',.22);
+  lab([0,.79],'Bodily activation');break;}
+ // Felt intensity is one subjective experience, not another physiological path.
+ case 'Felt':{
+  const o=[0,0,0],intensity=.26+.69*f;
+  shell(o,.49,.34);shell(o,.24+.21*intensity,.38);
+  spatialNode(o,.14+.15*intensity,.97);lab([0,.78],'Felt intensity');break;}
+ case 'Self':{
+  const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
+  shell(o,.69,.24);agent(o,.21);
+  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],reduced?1:cyc(v+i*.23),c,.06);});
+  lab([0,.82],'Self-directed responses');break;}
+ case 'Situation':{
+  const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
+  box([0,0,0],[1.54,.95,1.02],.12,c,true);
+  for(const z of [-.39,.39])box([wall[0],wall[1],z],[.15,.82,.32],.40);
+  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],reduced?1:v);
+  lab([0,.83],'External affordance');break;}
+ case 'Context':{
+  const o=[0,0,0],cue=[-.30,.16,.29];
+  box(o,[1.45,1.08,1.12],.18,c,true);
+  box([-.47,-.21,-.36],[.31,.28,.25],.33);box([.44,.20,-.35],[.31,.41,.26],.33);
+  spatialNode(cue,.14);shell(cue,.20+.07*f,reduced?.42:.18+.27*(1-f));
+  lab([0,.82],'Stable setting · cue');break;}
+ case 'Orienting':{
+  const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
+  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
+  const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
+  agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
+  arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
+  lab([0,.80],'Attention shifts');break;}
+ case 'Approach':{
+  const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
+  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
+  const p=[model.agentPosition[0],0,-.30+.63*.72*u];
+  shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
+  agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
+  lab([0,.80],'Distance closes');break;}
+ case 'Reason':{
+  const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
+    ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=reduced?.86:cyc(t*.15);
+  spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
+  arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);arrow(j,z,.78,1.5);
+  shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
+  if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
+ case 'Desire':{
+  const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.13);spatialNode(b,.16);shell(b,.23,.36);
+  for(let j=0;j<5;j++){const theta=j*2*pi/5,pts=Array.from({length:18},(_,i)=>{
+   const u=i/17,rad=.31*Math.sin(pi*u);return [-.68+1.34*u,rad*Math.cos(theta),-.32+.64*u+rad*Math.sin(theta)];});
+   beamPath(pts,.38,1);seek(pts,reduced?1:cyc(v+j*.12),c,.06);}
+  lab([0,.79],'Attraction');break;}
+ case 'Goal':{
+  const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
+   form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
+  const points=[a,[-.37,-.18,-.17],[-.05,-.18,.10],b];
+  spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);spatialNode(b,.09+.06*form);
+  beamPath(points,.62,1.4);seek(points,travel,c,.085);
+  lab([0,.80],'Intended outcome');break;}
+ case 'Pleasant': case 'Unpleasant': case 'Neutral':{
+  const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
+   lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
+  spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
+  spatialNode(a,.09,.95,lo);spatialNode(b,.09,.95,hi);
+  spatialLoop(m,.16,'yz',.52,mid);
+  const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
+  spatialNode(p,.17,.98,col);shell(p,.23+.03*f,.33,col);
+  lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
+ case 'Neural':{
+  const soma=[-.33,0,0],q=reduced?.80:cyc(t*.17);
+  // Radial dendrites receive signals across three axes, then a single axon
+  // conducts activity to terminal branches. The soma is a visible volume.
+  const branches=Array.from({length:6},(_,i)=>{const a=i*pi/3;return [
+   [-.83,.42*Math.cos(a),.42*Math.sin(a)],[-.61,.27*Math.cos(a),.27*Math.sin(a)],soma];});
+  branches.forEach((p,i)=>{beamPath(p,.78,1.4);spatialNode(p[0],.045);seek(p,unit((q-i*.035)/.40),c,.055,gate(unit((q-i*.035)/.40)));});
+  spatialNode(soma,.20+.035*f);shell(soma,.25,.35);
+  const ax=[soma,[-.10,0,0],[.17,.02,.09],[.39,-.02,.14],[.57,0,.20]];
+  beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
+  for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
+  for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
+  lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
+ case 'Others':{
+  const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
+  agent(a,.19);agent(b,.19);
+  const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
+  for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,reduced?.54:cyc(q+i*.46),c,.085);}
+  lab([0,.80],'Reciprocal influence');break;}
+ case 'Repetition':{
+  // One action recurs in three successive depth-separated episodes.
+  // Unlike Automaticity, no cue triggers a single response; each orbit
+  // completes before the next begins. Earlier episodes remain as traces.
+  const depths=[-.34,0,.34],cycle=reduced?1:cyc(t*.10),episode=cycle*3;
+  depths.forEach((z,index)=>{
+   const progress=unit(episode-index),active=episode>=index;
+   spatialLoop([0,0,z],.46,'xy',active?.30+.22*progress:.16);
+   if(active){
+    const angle=-pi/2+2*pi*progress;
+    spatialNode([.46*Math.cos(angle),.46*Math.sin(angle),z],.09+.02*progress,.55+.40*progress);
+   }
+  });
+  lab([0,.79],'Repeated action');break;}
+ case 'Automaticity':{
+  // A cue precedes a rapid learned response. Unlike Repetition, this
+  // illustrates one cue-triggered episode, not three recurring actions.
+  const a=[-.70,.12,-.35],b=[.70,-.10,.35],route=[a,[-.18,0,-.07],[.28,-.02,.16],b],
+   phase=reduced?.82:cyc(t*.19),response=unit((phase-.20)/.46);
+  box(a,[.20,.20,.20],phase<.20?.70:.38);spatialNode(a,.08,phase<.20?.95:.50);
+  spatialNode(b,.13);beamPath(route,.42+.40*response,2.4);
+  arrow(route[2],b,.40+.54*response,2.1);
+  seek(route,response,c,.095,.40+.58*response);
+  lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;}
+ case 'Defence':{
+  // Six independently clocked organism–threat relations retain their
+  // existing response frames, now placed on a spatial ring with a real body.
+  DEFENCE_RESPONSES.forEach((_,index)=>{
+   const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle),z=.27*Math.sin(f.angle);
+   const local=(x,y)=>[f.origin[0]+x*cs-y*sn,f.origin[1]+x*sn+y*cs,z+x*.40];
+   const [x,y]=f.agent,body=local(x,y),threat=local(f.cue,0);
+   art.ellipsoid(body,[f.rx*1.12,f.ry*1.12,Math.max(.055,f.rx*.82)],v=>motionRotateVector(v,[0,0,1],f.angle),.98);
+   if(f.rigidity)art.shell(body,.103,.43);
+   // Threat is a separate angular solid, not a second organism.
+   box(threat,[.072,.072,.072],.60);
+   if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
+   if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
+  });break;}
+ }}finally{paint.restore();}
+ return true;
+}
+// The 27 canonical identities are handled above. This generic fallback
+// is only for unreviewed identities; removed legacy per-identity branches were
+// unreachable because reviewedTerminalGlyph returns first for all 27.
+// === Unreviewed-identity compatibility fallback ===
+function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
+ if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
+ const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
+ const angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle);
+ const pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)});
+ const centre=pos(0,0),moving=pos(.46*Math.cos(t),.36*Math.sin(t));
+ ctx.save();
+ ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;
+ ctx.beginPath();ctx.ellipse(centre.x,centre.y,r*.52,r*(.40+.10*f),angle,0,2*Math.PI);ctx.stroke();
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(moving.x,moving.y,detail?4:Math.max(1,4*.43),0,2*Math.PI);ctx.fill();
+ ctx.restore();
+}
 
 /*
  * AI architecture map: runtime/labels.js
@@ -7317,27 +7249,28 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
- * Ought peer groups, Thoughts product space, scene dispatch and navigation zoom.
+ * Ought peer groups, Thoughts product space and semantic scene dispatch.
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
- * Boundary: runtime/geometry.js owns production cameraVector/project and
- * reviewedTerminalGlyph; this module does not own the 27 terminal glyph registry.
+ * Boundary: runtime/geometry.js owns production cameraVector/project;
+ * runtime/terminal-objects.js owns reviewedTerminalGlyph and the 27 glyph identities.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 /*
  * SEMANTIC VS TERMINAL BOUNDARY
  * This file maps named concepts into spatial stages (e.g. affect axes,
  * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
- * If a terminal appears flat, inspect reviewedTerminalGlyph in geometry.js
- * before changing these semantic layouts. If a stage axis appears wrong,
+ * If a terminal appears flat, inspect reviewedTerminalGlyph() and
+ * terminalSpatialPainter() in terminal-objects.js before changing these
+ * semantic layouts; geometry.js owns the camera. If a stage axis appears wrong,
  * inspect semanticSpec/semanticProject and the matching hit-test conversion.
  * Pedagogical invariant: axis direction and concept identity survive camera
  * motion; decorative perspective must not reverse meaning or selection.
  *
  * Responsibility zones (source order): semantic identities and projection;
  * affect and valence coordinates; Is gyroscope; Ought geometry;
- * Thoughts product space; semantic scene dispatch; affect alternatives;
- * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
+ * Thoughts product space; semantic scene dispatch; affect alternatives.
+ * Semantic dive navigation now belongs to runtime/navigation.js. These zones share manifest-scoped bindings with geometry.js.
  * Do not split or reorder without checking manifest order, hit registration,
  * camera projection, animation, Gallery and OBS consumers.
  * Function navigation (search symbols rather than fixed line numbers):
@@ -8280,214 +8213,13 @@ function drawAny(k, camera, opts = {}) {
         ? semanticScene(k, camera, opts)
         : drawScene(k, camera, opts);
 }
-// Pure camera choreography for a semantic dive. The existing easing and
-// camera offsets are shared by the parent and child render paths.
-function semanticDiveCamera(progress, base, outerBase, anchor) {
-    const travel = ease(clamp(progress / .88, 0, 1));
-    const outerScale = 1 + 1.35 * travel;
-    const diveAt = {
-        x: base.x - (anchor.x - outerBase.x) * outerScale,
-        y: base.y - (anchor.y - outerBase.y) * outerScale
-    };
-    const outerAt = {
-        x: outerBase.x + (diveAt.x - outerBase.x) * travel,
-        y: outerBase.y + (diveAt.y - outerBase.y) * travel
-    };
-    const outerAlpha = 1 - ease(clamp((progress - .68) / .32, 0, 1));
-    return {outerScale, outerAt, outerAlpha};
-}
-
-// Resolve the source geometry for a semantic dive before camera interpolation.
-// The PAD, Is, and ordinary parent scenes have distinct authored anchors.
-function semanticDiveSource(navigation) {
-    if (navigation.outer === 'Feelings' && feelingsMode === 'pad') {
-        const sourceFrame = semanticProject('Feelings', navigation.outerCamera, origin(navigation.outerCamera), 1);
-        const axis = semanticSpec('Feelings').axes.find(item => item.n === navigation.inner);
-        const direction = axis?.v || [1, 0, 0];
-        return {
-            anchor: sourceFrame([0, 0, 0]),
-            startFrame: ([x, y, z]) => sourceFrame(direction.map(value => value * x)),
-            startNative: sourceFrame
-        };
-    }
-    if (navigation.outer === 'Is') {
-        const outerFrame = semanticProject('Is', navigation.outerCamera, origin(navigation.outerCamera), 1);
-        const anchor = isGyroAnchor(navigation.inner, outerFrame);
-        return {anchor, startFrame: anchor ? semanticPreviewFrame(navigation.inner, anchor) : undefined};
-    }
-    const source = coords(navigation.outer, navigation.outerCamera)
-        .find(point => point.n === navigation.inner);
-    return {
-        anchor: source ? semanticAnchor(source) : undefined,
-        startFrame: source ? semanticPreviewFrame(navigation.inner, source) : undefined
-    };
-}
-
-function semanticZoom(navigation, time) {
-    // Terminal frame uses the same renderer as the following idle frame.
-    if (motionTransitionProgress(navigation, time) >= 1) {
-        completeNavigation();
-        drawCurrent(true);
-        return;
-    }
-    const a = navigation;
-    const {raw, p} = motionContainmentProgress(a, time);
-    const base = origin(a.innerCamera);
-    const outerBase = origin(a.outerCamera);
-    const {anchor, startFrame, startNative} = semanticDiveSource(a);
-    if (!anchor) {
-        completeNavigation();
-        return;
-    }
-    const dest = semanticProject(a.inner, a.innerCamera, base, 1);
- // Move the camera toward the selected object while the same geometry expands from its anchor.
- const {outerScale,outerAt,outerAlpha}=semanticDiveCamera(p,base,outerBase,anchor);
- if(outerAlpha>.001){
-  if(semanticSpace(a.outer)&&!(a.outer==='Feelings'&&feelingsMode==='triangle')){
-   const outerFrame=semanticProject(a.outer,a.outerCamera,outerAt,outerScale);
-   semanticDraw(a.outer, outerFrame, {
-    detail: 1,
-    alpha: outerAlpha,
-    exclude: a.inner,
-    excludeAxes: a.outer === 'Feelings' && semanticNames.includes(a.inner) ? semanticNames : null,
-    zoomFactor: a.outerCamera.zoom
-   });
-   if (semanticNames.includes(a.outer)) {
-    const scale = outerScale * a.outerCamera.zoom;
-    drawAffectModelB(a.outer, outerAlpha, outerAt, scale, outerAlpha);
-    drawAffectLenses(a.outer, {at: outerAt, scale, alpha: outerAlpha, labelAlpha: outerAlpha});
-   }
-  } else {
-   drawScene(a.outer, a.outerCamera, {
-    alpha: outerAlpha,
-    scale: outerScale,
-    at: {
-     x: outerAt.x - (a.outerCamera.panX || 0) * outerScale,
-     y: outerAt.y - (a.outerCamera.panY || 0) * outerScale
-    },
-    exclude: a.inner,
-    labelAlpha: outerAlpha,
-    departAlpha: 1 - ease(clamp(p / .22, 0, 1))
-   });
-  }
- }
- const morph=ease(clamp((p-.04)/.96,0,1));
- const frame=v=>{
-  const q=startFrame(v),r=dest(v);
-  // The selected geometry travels with the expanding parent camera until its own scale takes over.
-  const moved={x:outerAt.x+(q.x-outerBase.x)*outerScale,y:outerAt.y+(q.y-outerBase.y)*outerScale};
-  return {x:moved.x+(r.x-moved.x)*morph,y:moved.y+(r.y-moved.y)*morph,z:(q.z||0)*(1-morph)+(r.z||0)*morph,f:1};
- };
- const fromPad=a.outer==='Feelings'&&feelingsMode==='pad';
- if (startNative) {
-  frame.affectNative = (name, projectAxis) => affectAttachSpatial(
-   projectAxis,
-   name,
-   vertex => {
-    const projected = startNative(vertex);
-    return {
-     x: outerAt.x + (projected.x - outerBase.x) * outerScale,
-     y: outerAt.y + (projected.y - outerBase.y) * outerScale,
-     z: projected.z || 0
-    };
-   },
-   1 - morph
-  );
- }
- // The parent renderer excludes the selected portal. Its replacement must
- // therefore already be visible at the first frame, including on Back.
- const innerAlpha=1;
- const detail=fromPad?1:ease(clamp((p-.12)/.88,0,1));
- const sourceZoom=a.outerCamera.zoom*outerScale;
- const zoomFactor=sourceZoom+(a.innerCamera.zoom-sourceZoom)*morph;
- if (semanticSpace(a.inner)) {
-  semanticDraw(a.inner, frame, {
-   detail,
-   alpha: innerAlpha,
-   zoomFactor,
-   drawAxisLines: true,
-   axisCaptionAlpha: fromPad ? motionRamp(p, .12, 1) : null,
-   axisSourceLabelAlpha: fromPad ? 1 - motionRamp(p, 0, .65) : 0
-  });
- }
- if(semanticNames.includes(a.inner)){
-  // Assemble the auxiliary model and semantic lenses from the selected
-  // parent's portal instead of revealing a stationary, completed scene.
-  // One shared transform carries every label, glyph and Model B axis.
-  // Use the same interpolated semantic frame as the primary geometry.
-  // Independent interpolation of the auxiliary scene made Model B and the
-  // related lenses appear to fade in at a different position and speed.
-  const sourceCentre=frame([0,0,0]);
-  const sourceUnit=frame([1,0,0]);
-  const targetCentre=dest([0,0,0]);
-  const targetUnit=dest([1,0,0]);
-  const sourceRadius=Math.hypot(sourceUnit.x-sourceCentre.x,sourceUnit.y-sourceCentre.y);
-  const targetRadius=Math.max(1e-6,Math.hypot(targetUnit.x-targetCentre.x,targetUnit.y-targetCentre.y));
-  const at={x:base.x+sourceCentre.x-targetCentre.x,
-            y:base.y+sourceCentre.y-targetCentre.y};
-  const scale=a.innerCamera.zoom*Math.max(.02,sourceRadius/targetRadius);
-  const alpha=ease(clamp(p/.32,0,1));
-  const assembly=morph; // Keep auxiliary unfolding on the same clock as endpoint travel.
-  drawAffectModelB(a.inner,alpha,at,scale,alpha,assembly,!fromPad);
-  if(fromPad){
-   // The two unselected PAD axes are the actual source geometry for the
-   // auxiliary model axes. Interpolate their endpoints, not their opacity.
-   const parentFrame=semanticProject('Feelings',a.outerCamera,outerAt,outerScale);
-   const layout=affectStageLayout(base,1),bounds=layout.b;
-   const low=valenceBPoint(bounds,0,0),right=valenceBPoint(bounds,1,0),top=valenceBPoint(bounds,0,1);
-   const unfold=Math.max(1e-6,clamp(assembly,0,1));
-   const targetPoint=point=>({
-    x:at.x+scale*(point.x-base.x),
-    y:at.y+scale*(layout.axis.y+unfold*(point.y-layout.axis.y)-base.y)
-   });
-   const axesByName=Object.fromEntries(semanticSpec('Feelings').axes.map(axis=>[axis.n,axis]));
-   // Explicit source identities for each destination. Keep the established visual
-   // mapping, but make it independent of the source array's incidental order.
-   const axisRoutes={
-    Valence:{x:'Arousal',y:'Dominance'},
-    Arousal:{x:'Valence',y:'Dominance'},
-    Dominance:{x:'Valence',y:'Arousal'}
-   };
-   const destinations={x:[low,right],y:[low,top]};
-   const colours=affectModelBAxisColours(a.inner);
-   const blend=(source,target)=>({x:source.x+(target.x-source.x)*morph,y:source.y+(target.y-source.y)*morph});
-   const sourceCentre=parentFrame([0,0,0]);
-   ctx.save();
-   ctx.globalAlpha *= 1 - morph;
-   const radius = Math.max(...Object.values(axesByName).map(axis => {
-    const point = parentFrame(axis.v);
-    return Math.hypot(point.x - sourceCentre.x, point.y - sourceCentre.y);
-   }));
-   affectCentre(sourceCentre, radius, padPhase, zoomFactor);
-   ctx.restore();
-   Object.entries(axisRoutes[a.inner]).forEach(([destination,sourceName])=>{
-    const axis=axesByName[sourceName];
-    const sourceLo=parentFrame(axis.v.map(v=>-v)),sourceHi=parentFrame(axis.v);
-    const [targetLo,targetHi]=destinations[destination].map(targetPoint);
-    const c=colours[destination];
-    const lo=blend(sourceLo,targetLo),hi=blend(sourceHi,targetHi);
-    const midpoint=blend(sourceCentre,targetLo);
-    const project=u=>{
-     const a=u<0?lo:midpoint,b=u<0?midpoint:hi,t=u<0?u+1:u;
-     return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
-    };
-    affectAttachSpatial(project,sourceName,parentFrame,1-morph);
-    ctx.save();
-    ctx.globalAlpha*=1-morph;
-    affectAxisPulse(project,sourceName,affectAxisLineState(sourceName),1,zoomFactor);
-    ctx.restore();
-    ctx.save();ctx.globalAlpha*=morph;line(lo,hi,c,c,1.7,.85);affectAxisBulb(hi,c,2);ctx.restore();
-   });
-  }
-  drawAffectLenses(a.inner,{at,scale,alpha,labelAlpha:alpha});
- }
- if(raw>=1)completeNavigation();
-}
 
 /*
  * AI architecture map: runtime/animation.js
- * Purpose: Canvas frame orchestration and portal transitions.
- * Entry points: interpolatePortalVertices, drawZoom, advanceScenePhases and draw.
+ * Purpose: Canvas frame orchestration, portal transitions and relationship motion choreography.
+ * Entry points: RELATION_MOTION, relationMotion, relationGlyphFrame,
+ * interpolatePortalVertices,
+ * drawZoom, advanceScenePhases and draw.
  * Dependencies: geometry.js paints scenes; state.js supplies phase and transition records; navigation.js initiates motion.
  * Invariant: Keep the requestAnimationFrame clock and reduced-motion/phase semantics intact.
  * This module is concatenated into the shared Triangle runtime in manifest order.
@@ -8502,6 +8234,132 @@ function semanticZoom(navigation, time) {
  */
 /* === Frame orchestration and transition rendering === */
 /* Triangle frame orchestration. Uses shared navigation, camera, phase, and Canvas state. */
+// === Relationship motion profiles and semantic timing ===
+// Motion describes the relation, not a physiological measurement or a causal claim.
+// One shared semantic clock; bounded local transforms and continuous periodic envelopes.
+// A glyph is a small event, evaluated from the existing pause-aware semantic clock.
+// Periods are illustrative choreography, never physiological measurements.
+const RELATION_MOTION = {
+ 'Discrepancy':['compare',3.4], 'Unfulfilled desire':['reach',3.2],
+ 'Tension':['strain',3.2], 'Affective agency':['radiate',2.8],
+ 'Activated agency':['activate',2.6], 'Affective activation':['wave',2.8],
+ 'Readjustment':['adjust',3.6], 'Automatic responding':['respond',2.2],
+ 'Modulation':['dampen',3.0], 'Normative agency':['apply',3.2],
+ 'Justification':['support',3.4], 'Grounding':['foundation',3.8],
+ 'Contingency':['alternatives',3.4], 'Constraint':['filter',3.2],
+ 'Necessary truth':['invariant',5.4], 'Goal formation':['arrive',3.0],
+ 'Self-concordance':['fit',3.6], 'Preference':['choose',3.2],
+ 'Ambivalence':['coexist',3.8], 'Negative contrast':['lower',3.2],
+ 'Positive contrast':['higher',3.2], 'Mastery':['master',3.4],
+ 'Influence':['responding-wave',3.6], 'Interpersonal agency':['exchange',3.8],
+ 'Autonomic regulation':['feedback',3.6], 'Interoception':['sense',2.8],
+ 'Conscious activation':['related',3.4], 'Strategizing':['consider',3.8],
+ 'Implementation':['steps',3.4], 'Volition':['commit-action',3.2],
+ 'Consistent practice':['repeat',2.6], 'Habit formation':['learn',6.4],
+ 'Triggering':['cue-response',2.4], 'Opportunity recognition':['orient',3.0],
+ 'Competition':['compete',3.4], 'Threat detection':['detect',3.2],
+ 'Striving':['climb',3.4], 'Self-determination':['initiate',3.2],
+ 'Commitment':['persist',5.2], 'Monitoring':['read',3.2],
+ 'Valuation':['weigh',3.6], 'Impulse management':['hold-release',3.4]
+};
+// === Relationship frame evaluation ===
+// AI CONTRACT: a relationship is a directed semantic connection, not just
+// decorative motion. The canonical label selects its path silhouettes;
+// relationMotion supplies time; traces and lights are frame-local overlays.
+// Return an array of layer records. An unknown label returns [] and is not
+// evidence that the relationship itself is absent from the semantic model.
+// staticOnly disables motion while retaining the base silhouettes; never
+// substitute a frozen intermediate frame for the static teaching state.
+function relationGlyphFrame(label,seconds,staticOnly=false){
+ const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
+ const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
+ if(staticOnly)return layers;
+ const p=relationMotion(label,seconds).phase;
+ const ramp=(a,b)=>motionRamp(p,a,b),env=(a,b,c,d)=>motionEnvelope(p,a,b,c,d);
+ const hold=env(.12,.28,.70,.97),recovery=1-ramp(.78,1),flow=Math.sin(Math.PI*p)**2;
+ const trace=(index,a,b,{reverse=false,head=true,tail=.24,strength=1,rangeStart=0,rangeEnd=1}={})=>{
+  if(p<a||p>b)return;const u=(p-a)/(b-a),position=rangeStart+(rangeEnd-rangeStart)*(reverse?1-u:u);
+  const alpha=Math.min(1,u*12,(1-u)*12)*strength;
+  if(alpha<=0)return;
+  const layer=layers[index],from=Math.max(rangeStart,reverse?position:position-tail),to=Math.min(rangeEnd,reverse?position+tail:position);
+  layer.traces.push({segments:relationStrokeInterval(layer.d,from,to),opacity:alpha});
+  if (head) {
+   const segments = relationStrokeInterval(
+    layer.d,
+    Math.max(rangeStart, position - .035),
+    Math.min(rangeEnd, position + .035)
+   );
+   if (segments.length) layer.lights.push({segments, opacity: alpha});
+  }
+ };
+ const draw=(index,a,b)=>{const u=ramp(a,b)*recovery;if(u>0)layers[index].traces.push({segments:relationStrokeInterval(layers[index].d,0,u),opacity:hold});};
+ const beat=env(.16,.20,.24,.33)-.55*env(.30,.34,.38,.48);
+ switch(label){
+ case 'Discrepancy':trace(0,.05,.32);draw(1,.30,.48);trace(1,.48,.78,{head:false,tail:.5});break;
+ case 'Unfulfilled desire':layers[1].sx=1+.22*hold;trace(1,.08,.60);break;
+ case 'Tension':{
+  const bow=.44*hold;
+  layers[0].d=`M-1 0Q-.65 ${-bow} -.2 0L-.46 -.26 M-.2 0L-.46 .26`;
+  layers[1].d=`M1 0Q.65 ${bow} .2 0L.46 -.26 M.2 0L.46 .26`;
+  trace(0,.06,.40);trace(1,.06,.40);break;}
+ case 'Affective agency':layers[1].sx=layers[1].sy=.72+.50*hold;trace(0,.02,.25);trace(1,.22,.77,{head:false,tail:.22});break;
+ case 'Activated agency':layers[0].d=relationWave(.42*flow,-1.5+3*ramp(.02,.45));trace(1,.38,.80);break;
+ case 'Affective activation':layers[0].d=relationWave(.65*flow,-1.5+3*p);layers[1].d=relationWave(-.32*flow,-1.8+3*p);trace(0,.10,.84,{head:false,tail:.20});break;
+ case 'Readjustment':trace(0,.02,.45);layers[1].d=`M-.2 0Q.2 ${.42*hold} .95 -.65 M.64 -.6L.95 -.65L.91 -.32`;draw(1,.42,.66);break;
+ case 'Automatic responding':layers[0].d=`M-1 0H-.55L-.32 ${-.18-.68*beat}L.03 ${.18+.68*beat}L.28 0H1`;trace(0,.02,.19);trace(1,.33,.65);break;
+ case 'Modulation':layers[0].d=relationWave(.78*flow,-1.5+3*p,.23);draw(1,.20,.36);trace(0,.08,.86,{head:false,tail:.17});break;
+ case 'Normative agency':trace(0,.03,.30);draw(1,.29,.72);trace(1,.35,.77);break;
+ case 'Justification':trace(0,.04,.45,{reverse:true,head:false,tail:.30});draw(1,.40,.70);break;
+ case 'Grounding':trace(0,.04,.52,{head:false,tail:.32});trace(1,.49,.78);break;
+ case 'Contingency':trace(0,.05,.43);trace(1,.48,.86);break;
+ case 'Constraint':layers[0].sy=1-.30*hold;trace(0,.06,.40,{head:false,tail:.16});trace(1,.35,.84);break;
+ case 'Necessary truth':draw(1,.08,.25);break;
+ case 'Goal formation':layers[0].sy=1-.24*hold;trace(0,.02,.48,{head:false,tail:.35});draw(1,.43,.64);layers[1].sx=layers[1].sy=1+.16*env(.47,.54,.60,.72);break;
+ case 'Self-concordance':layers[0].x=.13*hold;layers[1].x=-.13*hold;trace(0,.05,.38,{head:false});trace(1,.35,.76,{head:false,tail:.35});break;
+ case 'Preference':trace(0,.03,.27,{head:false,tail:.14,strength:.55});draw(1,.28,.64);trace(1,.34,.77);break;
+ case 'Ambivalence':layers[0].sy=.85+.25*Math.sin(2*Math.PI*p);layers[1].sy=.85+.25*Math.sin(2*Math.PI*p+.9);trace(0,.08,.84);trace(1,.13,.89,{reverse:true});break;
+ case 'Negative contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=.16*hold;break;
+ case 'Positive contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=-.16*hold;break;
+ case 'Mastery':trace(1,.06,.51);draw(0,.49,.78);break;
+ case 'Influence':layers[0].d=`M-.9 0H.9 M-.72 -.55Q0 ${.4+.35*env(.08,.28,.39,.55)} .72 -.55 M-.72 .55Q0 ${-.4-.22*env(.38,.53,.66,.83)} .72 .55`;trace(1,.12,.65);break;
+ case 'Interpersonal agency':trace(1,.05,.45,{tail:.14,rangeEnd:.5});trace(1,.49,.91,{tail:.14,rangeStart:.5});break;
+ case 'Autonomic regulation':layers[0].d=relationWave(.58*flow,-1.5+3*p,.52);trace(1,.29,.74,{head:false,tail:.28});break;
+ case 'Interoception':layers[0].d=`M-.85 0L-.6 ${-.16-.48*beat}L-.25 ${.16+.48*beat}L0 0 M.18 0A.4 .4 0 1 0 .98 0A.4 .4 0 1 0 .18 0`;trace(1,.36,.78);break;
+ case 'Conscious activation':trace(0,.04,.48,{tail:.30});trace(1,.35,.72);layers[0].opacity=.76+.18*env(.08,.24,.65,.92);break;
+ case 'Strategizing':trace(0,.04,.38,{tail:.15,head:false,strength:.6});trace(0,.30,.51,{reverse:true,tail:.12,strength:.5});draw(1,.54,.82);break;
+ case 'Implementation':trace(0,.04,.68,{tail:.20});draw(1,.31,.81);break;
+ case 'Volition':trace(1,.12,.78,{tail:.34});draw(1,.55,.72);break;
+ case 'Consistent practice':trace(0,.03,.45,{tail:.22});trace(0,.50,.92,{tail:.22});trace(1,.03,.92,{head:false,tail:.16,strength:.5});break;
+ case 'Habit formation':{const training=env(.04,.60,.75,.99);layers[1].sy=1-.65*training;for(let n=0;n<3;n++)trace(1,.04+n*.29,.27+n*.29,{tail:.28});break;}
+ case 'Triggering':draw(0,.04,.15);layers[1].d=`M-.58 0H-.1L.1 ${-.12-.65*env(.22,.26,.33,.44)}L.3 ${.12+.65*env(.22,.26,.33,.44)}L.5 0H1`;trace(1,.25,.76);break;
+ case 'Opportunity recognition':trace(0,.03,.38,{head:false,tail:.16});layers[1].sx=.80+.20*hold;trace(1,.34,.80);break;
+ case 'Competition':layers[0].x=.24*Math.sin(2*Math.PI*p);layers[1].x=-layers[0].x;trace(0,.06,.48);trace(1,.48,.90);break;
+ case 'Threat detection':trace(0,.03,.35,{head:false,tail:.14});draw(1,.35,.46);trace(1,.47,.68,{head:false,tail:.55});break;
+ case 'Striving':trace(0,.05,.79,{tail:.30});draw(1,.65,.80);break;
+ case 'Self-determination':trace(0,.03,.26,{head:false,tail:.28});trace(1,.28,.79,{tail:.34});break;
+ case 'Commitment':trace(0,.02,.35,{tail:.20});draw(1,.32,.48);break;
+ case 'Monitoring':trace(1,.05,.83,{tail:.22});draw(0,.48,.55);break;
+ case 'Valuation':trace(1,.10,.78,{tail:.30});layers[1].x=.12*Math.sin(2*Math.PI*p);layers[1].y=-layers[1].x;break;
+ case 'Impulse management':
+  layers[0].d = relationWave(.78 * flow, -1.5 + 1.5 * ramp(.02, .30), null, -1, 0) + ' M0 -.68V.68 M0 0H.95';
+  layers[1].d = relationWave(.20 * flow, .10 + 1.15 * ramp(.49, .90), null, .25, .95);
+  trace(1, .52, .91, {head: false, tail: .26});
+  break;
+ }
+ return layers;
+}
+
+// === Relationship motion phase and envelope ===
+function relationPhaseOffset(label){
+ let h=0;for(let i=0;i<label.length;i++)h=(h*31+label.charCodeAt(i))>>>0;
+ return (h%997)/997;
+}
+function relationMotion(label,seconds){
+ const period=(RELATION_MOTION[label]||['',3.2])[1];
+ const phase=motionCycle(seconds/period+relationPhaseOffset(label));
+ return {phase,power:motionEnvelope(phase,.08,.22,.66,.94),opacity:.9};
+}
+
 // Portal interpolation is pure; drawZoom and draw retain renderer side effects.
 // Blend matching portal vertices in destination coordinates without changing their identities.
 function interpolatePortalVertices(target, portalPoints, anchor, destination, at, scale, ratio, morph) {
@@ -8681,6 +8539,8 @@ requestAnimationFrame(draw);
  *   admit a depth transition.
  * - Selection handlers maintain the current path, relation and return context.
  * - Motion initializers set transition records; animation.js paints the frames.
+ * - semanticDiveCamera(), semanticDiveSource() and semanticZoom() own the
+ *   semantic containment transition and its camera choreography.
  *
  * Runtime dependencies: state.js owns shared selection/camera records;
  * geometry.js and object-hit.js render and hit-test the selected identity;
@@ -8941,6 +8801,211 @@ function selectRelation(label) {
 }
 
 
+
+// === Semantic containment navigation and camera transition ===
+// Pure camera choreography for a semantic dive. The existing easing and
+// camera offsets are shared by the parent and child render paths.
+function semanticDiveCamera(progress, base, outerBase, anchor) {
+    const travel = ease(clamp(progress / .88, 0, 1));
+    const outerScale = 1 + 1.35 * travel;
+    const diveAt = {
+        x: base.x - (anchor.x - outerBase.x) * outerScale,
+        y: base.y - (anchor.y - outerBase.y) * outerScale
+    };
+    const outerAt = {
+        x: outerBase.x + (diveAt.x - outerBase.x) * travel,
+        y: outerBase.y + (diveAt.y - outerBase.y) * travel
+    };
+    const outerAlpha = 1 - ease(clamp((progress - .68) / .32, 0, 1));
+    return {outerScale, outerAt, outerAlpha};
+}
+
+// Resolve the source geometry for a semantic dive before camera interpolation.
+// The PAD, Is, and ordinary parent scenes have distinct authored anchors.
+function semanticDiveSource(navigation) {
+    if (navigation.outer === 'Feelings' && feelingsMode === 'pad') {
+        const sourceFrame = semanticProject('Feelings', navigation.outerCamera, origin(navigation.outerCamera), 1);
+        const axis = semanticSpec('Feelings').axes.find(item => item.n === navigation.inner);
+        const direction = axis?.v || [1, 0, 0];
+        return {
+            anchor: sourceFrame([0, 0, 0]),
+            startFrame: ([x, y, z]) => sourceFrame(direction.map(value => value * x)),
+            startNative: sourceFrame
+        };
+    }
+    if (navigation.outer === 'Is') {
+        const outerFrame = semanticProject('Is', navigation.outerCamera, origin(navigation.outerCamera), 1);
+        const anchor = isGyroAnchor(navigation.inner, outerFrame);
+        return {anchor, startFrame: anchor ? semanticPreviewFrame(navigation.inner, anchor) : undefined};
+    }
+    const source = coords(navigation.outer, navigation.outerCamera)
+        .find(point => point.n === navigation.inner);
+    return {
+        anchor: source ? semanticAnchor(source) : undefined,
+        startFrame: source ? semanticPreviewFrame(navigation.inner, source) : undefined
+    };
+}
+
+function semanticZoom(navigation, time) {
+    // Terminal frame uses the same renderer as the following idle frame.
+    if (motionTransitionProgress(navigation, time) >= 1) {
+        completeNavigation();
+        drawCurrent(true);
+        return;
+    }
+    const a = navigation;
+    const {raw, p} = motionContainmentProgress(a, time);
+    const base = origin(a.innerCamera);
+    const outerBase = origin(a.outerCamera);
+    const {anchor, startFrame, startNative} = semanticDiveSource(a);
+    if (!anchor) {
+        completeNavigation();
+        return;
+    }
+    const dest = semanticProject(a.inner, a.innerCamera, base, 1);
+ // Move the camera toward the selected object while the same geometry expands from its anchor.
+ const {outerScale,outerAt,outerAlpha}=semanticDiveCamera(p,base,outerBase,anchor);
+ if(outerAlpha>.001){
+  if(semanticSpace(a.outer)&&!(a.outer==='Feelings'&&feelingsMode==='triangle')){
+   const outerFrame=semanticProject(a.outer,a.outerCamera,outerAt,outerScale);
+   semanticDraw(a.outer, outerFrame, {
+    detail: 1,
+    alpha: outerAlpha,
+    exclude: a.inner,
+    excludeAxes: a.outer === 'Feelings' && semanticNames.includes(a.inner) ? semanticNames : null,
+    zoomFactor: a.outerCamera.zoom
+   });
+   if (semanticNames.includes(a.outer)) {
+    const scale = outerScale * a.outerCamera.zoom;
+    drawAffectModelB(a.outer, outerAlpha, outerAt, scale, outerAlpha);
+    drawAffectLenses(a.outer, {at: outerAt, scale, alpha: outerAlpha, labelAlpha: outerAlpha});
+   }
+  } else {
+   drawScene(a.outer, a.outerCamera, {
+    alpha: outerAlpha,
+    scale: outerScale,
+    at: {
+     x: outerAt.x - (a.outerCamera.panX || 0) * outerScale,
+     y: outerAt.y - (a.outerCamera.panY || 0) * outerScale
+    },
+    exclude: a.inner,
+    labelAlpha: outerAlpha,
+    departAlpha: 1 - ease(clamp(p / .22, 0, 1))
+   });
+  }
+ }
+ const morph=ease(clamp((p-.04)/.96,0,1));
+ const frame=v=>{
+  const q=startFrame(v),r=dest(v);
+  // The selected geometry travels with the expanding parent camera until its own scale takes over.
+  const moved={x:outerAt.x+(q.x-outerBase.x)*outerScale,y:outerAt.y+(q.y-outerBase.y)*outerScale};
+  return {x:moved.x+(r.x-moved.x)*morph,y:moved.y+(r.y-moved.y)*morph,z:(q.z||0)*(1-morph)+(r.z||0)*morph,f:1};
+ };
+ const fromPad=a.outer==='Feelings'&&feelingsMode==='pad';
+ if (startNative) {
+  frame.affectNative = (name, projectAxis) => affectAttachSpatial(
+   projectAxis,
+   name,
+   vertex => {
+    const projected = startNative(vertex);
+    return {
+     x: outerAt.x + (projected.x - outerBase.x) * outerScale,
+     y: outerAt.y + (projected.y - outerBase.y) * outerScale,
+     z: projected.z || 0
+    };
+   },
+   1 - morph
+  );
+ }
+ // The parent renderer excludes the selected portal. Its replacement must
+ // therefore already be visible at the first frame, including on Back.
+ const innerAlpha=1;
+ const detail=fromPad?1:ease(clamp((p-.12)/.88,0,1));
+ const sourceZoom=a.outerCamera.zoom*outerScale;
+ const zoomFactor=sourceZoom+(a.innerCamera.zoom-sourceZoom)*morph;
+ if (semanticSpace(a.inner)) {
+  semanticDraw(a.inner, frame, {
+   detail,
+   alpha: innerAlpha,
+   zoomFactor,
+   drawAxisLines: true,
+   axisCaptionAlpha: fromPad ? motionRamp(p, .12, 1) : null,
+   axisSourceLabelAlpha: fromPad ? 1 - motionRamp(p, 0, .65) : 0
+  });
+ }
+ if(semanticNames.includes(a.inner)){
+  // Assemble the auxiliary model and semantic lenses from the selected
+  // parent's portal instead of revealing a stationary, completed scene.
+  // One shared transform carries every label, glyph and Model B axis.
+  // Use the same interpolated semantic frame as the primary geometry.
+  // Independent interpolation of the auxiliary scene made Model B and the
+  // related lenses appear to fade in at a different position and speed.
+  const sourceCentre=frame([0,0,0]);
+  const sourceUnit=frame([1,0,0]);
+  const targetCentre=dest([0,0,0]);
+  const targetUnit=dest([1,0,0]);
+  const sourceRadius=Math.hypot(sourceUnit.x-sourceCentre.x,sourceUnit.y-sourceCentre.y);
+  const targetRadius=Math.max(1e-6,Math.hypot(targetUnit.x-targetCentre.x,targetUnit.y-targetCentre.y));
+  const at={x:base.x+sourceCentre.x-targetCentre.x,
+            y:base.y+sourceCentre.y-targetCentre.y};
+  const scale=a.innerCamera.zoom*Math.max(.02,sourceRadius/targetRadius);
+  const alpha=ease(clamp(p/.32,0,1));
+  const assembly=morph; // Keep auxiliary unfolding on the same clock as endpoint travel.
+  drawAffectModelB(a.inner,alpha,at,scale,alpha,assembly,!fromPad);
+  if(fromPad){
+   // The two unselected PAD axes are the actual source geometry for the
+   // auxiliary model axes. Interpolate their endpoints, not their opacity.
+   const parentFrame=semanticProject('Feelings',a.outerCamera,outerAt,outerScale);
+   const layout=affectStageLayout(base,1),bounds=layout.b;
+   const low=valenceBPoint(bounds,0,0),right=valenceBPoint(bounds,1,0),top=valenceBPoint(bounds,0,1);
+   const unfold=Math.max(1e-6,clamp(assembly,0,1));
+   const targetPoint=point=>({
+    x:at.x+scale*(point.x-base.x),
+    y:at.y+scale*(layout.axis.y+unfold*(point.y-layout.axis.y)-base.y)
+   });
+   const axesByName=Object.fromEntries(semanticSpec('Feelings').axes.map(axis=>[axis.n,axis]));
+   // Explicit source identities for each destination. Keep the established visual
+   // mapping, but make it independent of the source array's incidental order.
+   const axisRoutes={
+    Valence:{x:'Arousal',y:'Dominance'},
+    Arousal:{x:'Valence',y:'Dominance'},
+    Dominance:{x:'Valence',y:'Arousal'}
+   };
+   const destinations={x:[low,right],y:[low,top]};
+   const colours=affectModelBAxisColours(a.inner);
+   const blend=(source,target)=>({x:source.x+(target.x-source.x)*morph,y:source.y+(target.y-source.y)*morph});
+   const sourceCentre=parentFrame([0,0,0]);
+   ctx.save();
+   ctx.globalAlpha *= 1 - morph;
+   const radius = Math.max(...Object.values(axesByName).map(axis => {
+    const point = parentFrame(axis.v);
+    return Math.hypot(point.x - sourceCentre.x, point.y - sourceCentre.y);
+   }));
+   affectCentre(sourceCentre, radius, padPhase, zoomFactor);
+   ctx.restore();
+   Object.entries(axisRoutes[a.inner]).forEach(([destination,sourceName])=>{
+    const axis=axesByName[sourceName];
+    const sourceLo=parentFrame(axis.v.map(v=>-v)),sourceHi=parentFrame(axis.v);
+    const [targetLo,targetHi]=destinations[destination].map(targetPoint);
+    const c=colours[destination];
+    const lo=blend(sourceLo,targetLo),hi=blend(sourceHi,targetHi);
+    const midpoint=blend(sourceCentre,targetLo);
+    const project=u=>{
+     const a=u<0?lo:midpoint,b=u<0?midpoint:hi,t=u<0?u+1:u;
+     return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+    };
+    affectAttachSpatial(project,sourceName,parentFrame,1-morph);
+    ctx.save();
+    ctx.globalAlpha*=1-morph;
+    affectAxisPulse(project,sourceName,affectAxisLineState(sourceName),1,zoomFactor);
+    ctx.restore();
+    ctx.save();ctx.globalAlpha*=morph;line(lo,hi,c,c,1.7,.85);affectAxisBulb(hi,c,2);ctx.restore();
+   });
+  }
+  drawAffectLenses(a.inner,{at,scale,alpha,labelAlpha:alpha});
+ }
+ if(raw>=1)completeNavigation();
+}
 
 /* ===== education/state.js ===== */
 let companionOpen=true, activeCompanionView='Learn';
