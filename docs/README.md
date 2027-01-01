@@ -60,24 +60,11 @@ The sections below contain task-specific commands and checks. Use the task route
 
 ## Native Gallery presentation and navigation
 
-The native Triangle renderer release in `docs/Triangles/` is immutable and qualified from Personal-Tools source.
-`Applications/Triangle Gallery/Build Triangle Gallery.py` validates the original release receipt and all three
-artifact hashes **before** installing the public Gallery. The public `Triangle Gallery.html`
-then links `Applications/Triangle Gallery/Triangle Gallery Presentation.css` for layout-only adjustments.
-This stylesheet is owned by Personal-Tools and does not alter the qualified
-`docs/Triangles/gallery.html` or `release.json`. The existing pinned
-`Applications/Triangle Gallery/Triangle Gallery.template` is qualified by the public renderer build;
-changes to its script or structural contract still require a new qualified release.
-
-**Current navigation:** The Library uses direct category links to the dedicated Gallery, not an embedded object view. Verify Library-to-Gallery navigation, Gallery-to-Library return navigation and standalone mobile Gallery after publication. The unused compatibility file [`Triangle Animated Gallery.js`](App/Triangle%20Animated%20Gallery.js) is not an active entry point; retain it until its consumers have been checked.
+Gallery presentation, qualified build inputs and navigation verification are owned by the [Triangle Gallery application guide](../Applications/Triangle%20Gallery/README.md).
 
 ## Standalone Triangles publication route
 
-**Scope:** The standalone Triangle website is hosted at https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ and uses the generated release files in [`docs/Triangles/`](Triangles/). Canonical source is in [Personal-Tools Triangles](../Applications/Triangles/). ICC-System retains only the private Study Guide compatibility copy. The combined Study Guide ChatGPT Sites publisher is **not** a standalone Triangle publication route.
-
-**Build and release:** Use the [canonical standalone build procedure](../Applications/Triangles/README.md#start-here-change--live-website) to generate and qualify all four files on a clean Personal-Tools revision through authorized local Python/Node or private self-hosted Windows. The [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml) publishes these files but does not regenerate Triangle runtime. Verify the public-data gate, exact release manifest and hashes, then open a Personal-Tools PR; after merge, verify the live URL and OBS Browser Source. Do not edit generated HTML as canonical source.
-
-**Independence contract:** Editing, building, testing, hosting and OBS operation for standalone Triangles must not depend on ChatGPT Sites, ChatGPT Library, ChatGPT APIs, or a ChatGPT publication approval. Keep Study Guide source, website and learner data unchanged during standalone publication.
+Use the [canonical standalone Triangles release guide](../Applications/Triangles/README.md#start-here-change--live-website) for renderer ownership, qualification and publication.
 
 ## Start here
 
