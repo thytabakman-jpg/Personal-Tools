@@ -16,8 +16,9 @@
  * These are testable experimental semantics, not evidence of production parity.
  * Migration decision: keep the isolated experiment intact until callers and
  * tests are audited; never register it as a second native projector.
- * Geometry-only consumers may use sortFaces, but production camera work belongs
- * to native geometry.js. Retain until experimental tests/consumers are audited.
+ * Production camera work belongs to native geometry.js. No production consumer
+ * is established by this experiment or its tests; audit actual imports before
+ * promoting, replacing or deleting these helpers.
  */
 (function(root,factory){
   const api=factory();
