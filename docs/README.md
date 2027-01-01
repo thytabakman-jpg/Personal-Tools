@@ -52,7 +52,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 
 ## Detailed contracts and operational references
 
-The sections below retain their detailed commands, checks and historical evidence. Use the task router above to select the relevant section rather than executing every procedure in sequence.
+The sections below contain task-specific commands and checks. Use the task router above to select the relevant procedure rather than executing every procedure in sequence.
 
 **Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) (also callable through the [legacy command path](Build%20Library%20Site.py)) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
