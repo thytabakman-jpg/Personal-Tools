@@ -576,15 +576,33 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Depth-bearing artwork below instead uses projectCameraVector via spatial().
  const coordinates=terminalCoordinateContract(hostCamera,at,r);
  const p=coordinates.overlay;
+ // The remaining screen-authored concepts retain their original XY semantics,
+ // but their marks now occupy a gently curved XYZ relief. The canonical camera
+ // owns projection; only labels stay in the screen-aligned overlay.
+ const reliefIdentities=new Set(['Do','Value','Bodily','Felt','Self','Situation',
+  'Context','Orienting','Approach','Reason','Desire','Goal','Pleasant',
+  'Unpleasant','Neutral','Neural','Others','Repetition','Automaticity','Defence']);
+ const relief=reliefIdentities.has(k);
+ const lift=(a)=>{
+  const x=a[0],y=a[1];
+  // Distinct conceptual depth: action travels forward, experience expands,
+  // relational/defensive structures distribute around the observer.
+  const radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
+  const z=radial?.20*(1-Math.min(1,x*x+y*y)):
+   ['Do','Reason','Desire','Goal','Approach','Automaticity','Situation'].includes(k)? .25*x+.07*y:
+   .17*Math.sin(Math.PI*x)*Math.cos(Math.PI*y*.6);
+  return [x,y,z];
+ };
  const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
- const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;line(p(a),p(b),col,col2,width(w),opacity,paint);};
+ const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;if(relief){spatialLine(lift(a),lift(b),opacity,w,col);return;}line(p(a),p(b),col,col2,width(w),opacity,paint);};
  const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
-   if(opacity<=0)return;const q=p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad),0,2*pi);
+   if(opacity<=0)return;if(relief&&!outline){spatialNode(lift(a),rad,opacity,col);return;}const q=relief?spatial(lift(a)):p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad*(relief?q.f:1)),0,2*pi);
    if(outline){paint.strokeStyle=col;paint.lineWidth=width(w);paint.stroke();}else{paint.fillStyle=col;paint.fill();}paint.restore();
  };
  const bulb=(a,rad=.045,col=c)=>{dot(a,rad*1.7,col,.15);dot(a,rad,col,.95);};
- const ring=(a,rad,col=c,opacity=.55,w=1)=>dot(a,rad,col,opacity,true,w);
+ const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){const centre=lift(a);const pts=Array.from({length:32},(_,i)=>{const angle=i*2*pi/32;return [centre[0]+rad*Math.cos(angle),centre[1]+rad*Math.sin(angle),centre[2]+.035*Math.sin(angle)];});for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);return;}dot(a,rad,col,opacity,true,w);};
  const poly=(pts,col=c,opacity=.75,w=1,close=false)=>{
+   if(relief){for(let i=1;i<pts.length;i++)spatialLine(lift(pts[i-1]),lift(pts[i]),opacity,w,col);if(close&&pts.length>2)spatialLine(lift(pts[pts.length-1]),lift(pts[0]),opacity,w,col);return;}
    paint.save();paint.globalAlpha*=opacity;paint.strokeStyle=col;paint.lineWidth=width(w);paint.lineCap='round';paint.lineJoin='round';paint.beginPath();
    pts.forEach((a,i)=>{const q=p(a);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});if(close)paint.closePath();paint.stroke();paint.restore();
  };
@@ -642,7 +660,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // a real world-space radius and a shaded side surface. All four side vertices
  // use the same canonical projector as the terminal's other XYZ geometry.
  // The silhouette changes with host rotation without introducing a 3D engine.
- const spatialLine=(a,b,opacity=.8,w=1)=>{
+ const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
   if(opacity<=0)return;
   const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
   const length=Math.hypot(...delta);
@@ -661,15 +679,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   paint.save();paint.globalAlpha*=opacity;
   paint.beginPath();paint.moveTo(qa.x,qa.y);paint.lineTo(qb.x,qb.y);
   paint.lineTo(rb.x,rb.y);paint.lineTo(ra.x,ra.y);paint.closePath();
-  paint.fillStyle=c;paint.globalAlpha*=.34;paint.fill();
+  paint.fillStyle=col;paint.globalAlpha*=.34;paint.fill();
   paint.restore();
   // A narrow highlight follows the projected beam centre. The side surface
   // remains visible when the camera rotates; this is not a screen-space stroke.
-  line(spatial(a),spatial(b),c,c,width(w)*.65,opacity,paint);
+  line(spatial(a),spatial(b),col,col,width(w)*.65,opacity,paint);
  };
  // Native camera depth controls apparent radius. A local highlight gives
  // projected junctions a readable spherical volume without another projector.
- const spatialNode=(v3,size=.045,opacity=.85)=>{
+ const spatialNode=(v3,size=.045,opacity=.85,col=c)=>{
   if(opacity<=0)return;
   const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
   paint.save();paint.globalAlpha*=opacity;
@@ -677,10 +695,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   if(radius>=2.2){
    const light=paint.createRadialGradient(q.x-radius*.28,q.y-radius*.30,radius*.08,q.x,q.y,radius);
    light.addColorStop(0,'#ffffff');
-   light.addColorStop(.25,c);
+   light.addColorStop(.25,col);
    light.addColorStop(1,'#101b31');
    paint.fillStyle=light;
-  }else paint.fillStyle=c;
+  }else paint.fillStyle=col;
   paint.fill();paint.restore();
  };
  // Camera-space positive z is farther away. Stable far-to-near order keeps
