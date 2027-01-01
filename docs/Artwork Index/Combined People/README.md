@@ -4,6 +4,8 @@
 
 17 canonical SVG paths. Links open editing sources, not mirrors.
 
+**Selection guide:** These filenames include questions, candidate picks and versioned variants. A higher `v` number is not evidence of approval or current publication. Identify the intended question and catalogue record, inspect the actual SVG and its consuming page, and verify which version is selected before editing or replacing anything. Do not delete alternate versions merely because they have similar names.
+
 - [combined-people-q1-question.svg](../../Drawings/combined-people-q1-question.svg)
 - [combined-people-q1-v4.svg](../../Drawings/combined-people-q1-v4.svg)
 - [combined-people-q1-v5.svg](../../Drawings/combined-people-q1-v5.svg)
