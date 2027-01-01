@@ -6,6 +6,8 @@ Historical case studies and superseded policies have been relocated to [archived
 > **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
 
+**Fast path:** Identify the task in [Task router](#task-router-where-to-go-next), edit its canonical source, follow the existing [edit-to-live verification contract](#one-pass-edit--live-verification-contract), and verify the actual consumer. A source commit, passing test and published site are distinct outcomes. For standalone 3D objects, use the [Triangles owner](../Applications/Triangles/README.md); for private Study Guide publication, use the [ICC-System deployment authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). This fast path is navigation, not a new release process.
+
 ## Reader acceptance test
 
 For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
