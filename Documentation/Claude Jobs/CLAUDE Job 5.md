@@ -42,6 +42,10 @@ Build the connection so ChatGPT can read an exact card's stable identity, catego
 
 For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
 
+### Shared infrastructure boundary (2026-12-28)
+Job 5 shared infrastructure owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve all functional acceptance criteria. Independent library tasks can proceed while the shared runtime is being built. the shared release process owns publication and live verification.
+
+
 ## Navigation
 
 
@@ -160,8 +164,6 @@ These requirements extend Job 5's existing 5A–5H workstream; preserve its orig
 Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector workflow. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [the shared release process](../Integration/CLAUDE%20Release.md). Job 5 does not own website publication or post-publication verification; the shared release process may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
 
 
-### Shared infrastructure boundary (2026-12-28)
-Job 5 shared infrastructure owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve all functional acceptance criteria. Independent library tasks can proceed while the shared runtime is being built. the shared release process owns publication and live verification.
 
 ## Verification and Completion
 
