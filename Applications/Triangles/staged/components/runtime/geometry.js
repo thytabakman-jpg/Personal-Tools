@@ -2,9 +2,10 @@
  * geometry.js | Native Canvas camera, geometry and scene renderer
  *
  * OWNERSHIP
- * - Canonical renderer for standalone Triangles and the shared Gallery.
- * - Concatenated in staged/manifest.json order; relies on state.js, animation.js,
- *   semantic-geometry.js and pad.js runtime bindings. No independent Gallery painter.
+ * - Canonical camera, projection and scene assembly for standalone Triangles
+ *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
+ * - Concatenated in staged/manifest.json order; shares state, animation,
+ *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
  * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
@@ -13,13 +14,14 @@
  * - All 27 canonical identities use reviewedTerminalGlyph in terminal-objects.js; terminalGlyph
  *   retains only a generic fallback for identities outside that registry.
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
- *   intentional screen-aligned overlays. Shared helpers own faces, paths,
- *   loops and route painting; do not reintroduce independent projectors.
+ *   intentional screen-aligned overlays. terminal-objects.js owns terminal
+ *   faces, loops and route painting; do not reintroduce projectors.
  * - The canonical cases use authored XYZ geometry with screen-aligned labels.
  *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
  *   A projected line alone does not establish volumetric form: evaluate
  *   silhouette, occlusion, lighting and conceptual legibility in motion.
- * - Semantic source of truth: modalAlternativesModel and necessityContextsModel;
+ * - Terminal semantic models: modalAlternativesModel and necessityContextsModel
+ *   in terminal-objects.js;
  *   visual changes must retain alternative/commitment/invariant distinctions.
  * - Paint order and Gallery camera forwarding are integration contracts;
  *   changing the glyph projector alone cannot establish Gallery parity.
@@ -31,20 +33,15 @@
  *    Projected occupancy and common Canvas drawing primitives.
  * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
  *    Scene shapes, child portals and terminal transitions.
- * 4. In terminal-objects.js: TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
- *    modalAlternativesModel -> necessityContextsModel -> actionRouteModel ->
- *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
- *    reviewedTerminalGlyph -> terminalGlyph
- *    Semantic models, 27 canonical painters, and generic fallback.
- *    Inside terminalSpatialPainter, search terminalCoordinateContract,
- *    spatialPath, spatialFace, spatialLoop and drawModalAlternatives.
- * 5. drawCurrent -> node -> drawScene
+ * 4. drawCurrent -> node -> drawScene
  *    State-driven rendering dispatch, terminal presentation and scene assembly.
- * 6. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
+ * 5. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
  *    drawRelationGlyph -> sceneRelationshipIndex -> sceneEdgeClearances
  *    Relationship semantics, animation, depth presentation and clearances.
- * 7. registerSceneLabelHits -> layoutSceneLabels -> renderSceneLabel
- *    Label placement, visibility and hit registration.
+ * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
+ *    Label-hit registration, relationship lookup and scene composition.
+ * For terminal semantic models, artwork and fallback, open terminal-objects.js
+ * and follow its local AI navigation map.
  *
  * COORDINATE CONTRACT
  * - WorldXYZ: [x,y,z] before camera rotation.
