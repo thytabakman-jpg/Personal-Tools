@@ -1,5 +1,7 @@
 # Feedback by Purple Book question
 
+**For agents entering through this document:**
+
 [Back to artwork index](../README.md)
 
 Select a numeric range. These are original Purple Book numbers, not the Study Guide display order. Option A-D filenames are scaffolds, not completed teaching cards; other filenames still require catalogue and artwork review.
