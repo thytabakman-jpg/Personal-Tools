@@ -6,7 +6,7 @@ Historical case studies and superseded policies are kept in [archived README evi
 
 **AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
 
-## Start here: choose the canonical owner
+**Terminal-object pedagogy and 3D repair:** go directly to the [Triangles assessment and repair route](Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first). It identifies the 27-object semantic audit, native Pedagogy specification, renderer and Gallery consumer. This is the same canonical Triangles owner as the table below, not a separate workflow.\n\n## Start here: choose the canonical owner
 
 Choose the task's canonical owner in the table below; [the detailed task router](#start-here-choose-the-canonical-owner) covers exceptional paths and evidence boundaries. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
 
