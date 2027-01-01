@@ -756,7 +756,13 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Dashed routes interpolate in XYZ before projection to preserve perspective.
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   if(opacity<=0||points.length<2)return;
-  if(!dashed){spatialPath(points,opacity,1.25);return;}
+  if(!dashed){
+   // Action routes are physical world-space paths, not screen-space ink.
+   // Shared beam faces expose direction and depth during camera rotation.
+   for(let i=1;i<points.length;i++)
+    spatialLine(points[i-1],points[i],opacity,1.25);
+   return;
+  }
   for(let i=0;i<points.length-1;i++){
    const a=points[i],b=points[i+1];
    for(let j=0;j<5;j++){
