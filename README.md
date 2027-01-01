@@ -24,7 +24,7 @@ Choose the task's canonical owner in the table below; [the detailed task router]
 
 **Execution:** Make a scoped repair, verify the affected behaviour using existing checks, integrate and publish only where the task requires publication. Do not introduce extra gates, workflows or paid compute. Before moving or deleting a file, trace actual imports, references, generated paths and live URLs.
 
-**Other entry points (reference, not additional steps):** [Root directory map](#root-directory-map) for inventory; [Documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation; [archived README evidence](Documentation/History/Readme%20Evidence/README.md) for historical context only.
+**Other entry points (reference, not additional steps):** [Root directory map](#root-directory-map) for inventory; [Documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation.
 
 ## Root file placement and wrong-entry recovery
 
