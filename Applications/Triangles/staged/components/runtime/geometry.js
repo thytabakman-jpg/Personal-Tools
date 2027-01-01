@@ -480,11 +480,17 @@ function necessityContextsModel(){
 // This model has no Canvas or animation dependencies.
 function actionRouteModel(){
  const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
- const lengths=points.slice(1).map((point,i)=>Math.hypot(point[0]-points[i][0],point[1]-points[i][1]));
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const lengths=spatialPoints.slice(1).map((point,i)=>
+  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
  const total=lengths.reduce((sum,length)=>sum+length,0);
  const distances=[0];
  lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
- return {points,distances};
+ return {points,spatialPoints,distances};
 }
 // Orienting changes the location of attention; Approach changes the agent's
 // location. Both share a fixed agent/stimulus frame, without Canvas coupling.
@@ -603,24 +609,54 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  };
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
- const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
+ const spatialFarToNear=(items,position)=>items.map((item,index)=>({
+  item,index,depth:spatial(position(item)).z
+ })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
- const actionSpatialRoute=()=>actionRouteModel().points.map(([x,y],index)=>[x,y,[.12,-.20,.22,-.16,.10][index]]);
+ // One XYZ interpolation contract for animated routes and dashed geometry.
+ // Keep every coordinate in world space until the shared camera projects it.
+ const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
  const actionSpatialPoint=(points,distances,u)=>{
-  const segment=Math.max(0,distances.findIndex((d,i)=>i>0&&u<=d)-1);
-  const i=segment>=0?segment:points.length-2;
-  const fraction=unit((u-distances[i])/(distances[i+1]-distances[i]));
-  return points[i].map((value,axis)=>value+(points[i+1][axis]-value)*fraction);
+  // At or beyond the final waypoint, remain at the destination rather than
+  // wrapping to the first segment. Planning and Execution share this sampler.
+  if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
+  const progress=unit(u);
+  if(progress>=distances[distances.length-1])return points[points.length-1].slice();
+  let i=0;
+  while(i<points.length-2&&progress>distances[i+1])i++;
+  const span=distances[i+1]-distances[i];
+  return spatialMix(points[i],points[i+1],span>0?unit((progress-distances[i])/span):0);
  };
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   for(let i=0;i<points.length-1;i++){
    const a=points[i],b=points[i+1];
    if(!dashed){spatialLine(a,b,opacity,1.25);continue;}
    for(let j=0;j<5;j++){
-    const interpolate=u=>a.map((value,axis)=>value+(b[axis]-value)*u);
-    spatialLine(interpolate(j/5),interpolate((j+.55)/5),opacity);
+    spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
    }
+  }
+ };
+ // World-space paths retain the host camera for every vertex. Use for
+ // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>{
+  if(opacity<=0||points.length<2)return;
+  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w);
+  if(close)spatialLine(points[points.length-1],points[0],opacity,w);
+ };
+ // Depth-sorted solid faces supply occlusion, not just perspective wireframes.
+ // Faces are local XYZ polygons; far faces paint before near faces.
+ const spatialSurface=(faces,opacity=.22)=>{
+  if(opacity<=0)return;
+  const ordered=faces.filter(vertices=>vertices.length>=3).map((vertices,index)=>{
+   const projected=vertices.map(spatial);
+   return {projected,index,depth:projected.reduce((sum,q)=>sum+q.z,0)/projected.length};
+  }).sort((a,b)=>b.depth-a.depth||a.index-b.index);
+  for(const {projected} of ordered){
+   paint.save();paint.globalAlpha*=opacity;paint.fillStyle=c;
+   paint.beginPath();
+   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();paint.restore();
   }
  };
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
@@ -628,7 +664,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
-  for(let i=1;i<pts.length;i++)spatialLine(pts[i-1],pts[i],opacity);
+  spatialPath(pts,opacity);
  };
  // Shared branch renderer is the executable semantic invariant: Choice and
  // Possibility use identical world-space routes. Selection only changes visual
@@ -665,9 +701,21 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  paint.save();
  try{
   switch(k){
-   case 'Be':{const a=[-.48,.08],b=[.48,.08];ring(a,.23,c,.72);ring(b,.23,c,.95);bulb(a,.075);bulb(b,.075);
-    const y=-.31;stroke([a[0],y],[b[0],y],c,.45+.45*f,1.3);stroke([a[0],y-.07],[a[0],y+.07]);stroke([b[0],y-.07],[b[0],y+.07]);ring(a,.25+.035*f,c,.26);ring(b,.25+.035*f,c,.26);
-    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;}
+   case 'Be':{
+    // Current and ideal are distinct positions in one shared 3D frame.
+    // The connecting distance is the discrepancy; camera rotation reveals
+    // the separation without altering its meaning or the screen-space labels.
+    const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
+    // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
+    // The two centres retain distinct Z positions for perspective/parallax.
+    spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
+    spatialNode(a,.075);spatialNode(b,.075);
+    spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
+    spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
+    spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
+    spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
+    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
+   }
    case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
     const q=cyc(t*.16),u=unit((q-.23)/.55),o=gate(u);if(q<.27)ring(a,.14+.045*osc(t*2),c,.75);trace(pts,u,c,o);ring(b,.12,c,.65+.22*o);
     lab([-.60,.53],'Obligation');lab([.52,.40],'Possible action');break;}
@@ -701,14 +749,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0,.77],'External affordance');
     break;}
    case 'Execution':{
-    const {distances:dist}=actionRouteModel(),points=actionSpatialRoute();
+    const {distances:dist,spatialPoints:points}=actionRouteModel();
     const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
     actionSpatialRoutePaint(points,.28);
     // Completed sections form a continuous 3D trail, unlike Planning's
     // uncommitted dashes. Progress uses the same model arc-length fractions.
     for(let i=0;i<points.length-1;i++){
      const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
-     if(part>0)spatialLine(points[i],points[i].map((value,axis)=>value+(points[i+1][axis]-value)*part),.93*fade,2);
+     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
     }
     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
     spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
@@ -760,9 +808,11 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
      spatialLoop(centre,loopRadius,loopPlane,.48);
-     for(let index=0;index<vertices.length;index++){
-      spatialLine(vertices[index],vertices[(index+1)%vertices.length],.91,1.3);
-     }
+     // The same invariant has a genuine face in every context, rather
+     // than only a wire outline. Draw the translucent face first so its
+     // edges and centre remain readable at small portal sizes.
+     spatialSurface([vertices],.13);
+     spatialPath(vertices,.91,1.3,true);
      spatialNode(centre,.025,.58);
     });
     lab([0,.70],'Same invariant in every context');
@@ -896,7 +946,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;
    }
    case 'Planning': {
-     const {distances}=actionRouteModel(),points=actionSpatialRoute();
+     const {distances,spatialPoints:points}=actionRouteModel();
      const phase=cyc(t*.15),progress=unit(phase/.82);
      // Dashed 3D segments indicate an anticipated route, not completed action.
      actionSpatialRoutePaint(points,.68,true);
