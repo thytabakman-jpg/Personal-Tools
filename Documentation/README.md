@@ -2,7 +2,7 @@
 
 ## Start here: current task routes
 
-This document combines active tool guidance and historical research/implementation notes. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
+This document combines active tool guidance and historical research/implementation notes. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
 
 | Task | Current authority | Evidence or execution |
 | --- | --- | --- |
