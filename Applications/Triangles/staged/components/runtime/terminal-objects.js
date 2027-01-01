@@ -506,14 +506,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   spatialNode(cue,.14);shell(cue,.20+.07*f,.45*(1-f));
   lab([0,.82],'Stable setting · cue');break;}
  case 'Orienting':{
-  const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
+  const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
   const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
   const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
   agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
   arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
   lab([0,.80],'Attention shifts');break;}
  case 'Approach':{
-  const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
+  const q=reduced?.77:cyc(t*.16),u=smooth((q-.09)/.68),o=reduced?1:fadeCycle(q,.09,.77,.94);
   const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
   const p=[model.agentPosition[0],0,-.30+.63*.72*u];
   shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
