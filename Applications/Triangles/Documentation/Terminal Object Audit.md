@@ -46,6 +46,18 @@ The first code pilot changed `Possibility`, `Choice` and `Necessity` in `reviewe
 
 **Known limitation:** This pilot uses a local spatial projection within the glyph painter; it is not yet proven to share all of the application's camera behaviour. The isolated `terminal-3d-primitives.js` helper is not wired into the production manifest. Reconcile these with the existing native projection before expanding the family. The code commit alone does **not** prove a published release.
 
+## Five-part object design contract
+
+For every new or revised terminal object, record these five decisions in the implementation or focused tests, not a new tracking document:
+
+1. **Concept:** One sentence defining the idea being taught.
+2. **Contrast:** The closest misleading neighbour and the visible distinction (for example, possibility has multiple open futures; choice commits to one).
+3. **Geometry:** Explicit world-space objects, relationships, camera-dependent depth and the silhouette that carries meaning. Distinguish world coordinates from local glyph coordinates and screen pixels.
+4. **Motion:** The semantic event over time, with a meaningful static or reduced-motion state; avoid movement solely for decoration.
+5. **Evidence:** A focused executable assertion for geometry/selection/animation and a native integration check in both standalone Triangles and Gallery. Aesthetic screenshots may refine quality, but are not a universal prerequisite.
+
+**Camera integration requirement:** The pilot's glyph-local `spatial()` currently rotates and projects with its own yaw/pitch, independent of the host camera. That is transitional code, not the desired final architecture. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. Keep the experimental `terminal-3d-primitives.js` out of the production manifest unless it is reconciled into the single canonical projection implementation.
+
 ## Pedagogical design rules
 
 1. **Meaning first:** State what the concept means, what it is *not*, and what the viewer is expected to notice before choosing geometry.
@@ -57,6 +69,6 @@ The first code pilot changed `Possibility`, `Choice` and `Necessity` in `reviewe
 
 ## Practical repair sequence
 
-Read the current implementation, choose the highest-value weak concept, repair the canonical glyph, run focused tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
+Read the current implementation, apply the five-part design contract to the highest-value weak concept, repair the canonical glyph, run focused and native integration tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
 
 **Current known work:** The 27-object source inventory is complete; the three-object pilot is committed; isolated geometry tests exist; the pilot's production qualification and live publication have not been established in this audit. Recheck Git commits, generated release hashes and the actual website rather than treating this paragraph as an evergreen status.
