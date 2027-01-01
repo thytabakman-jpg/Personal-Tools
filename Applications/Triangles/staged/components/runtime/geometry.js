@@ -575,7 +575,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const fadeCycle=motionFadeCycle,smooth=motionSmooth;
  const agent=(a,rx=.13,ry=rx,opacity=1,angle=0,phase=0)=>{
    if(opacity<=0)return;
-   const pts = Array.from({length: 37}, (_, i) => {
+   // The outline is explicitly closed by poly(); do not repeat its first vertex.
+   const pts = Array.from({length: 36}, (_, i) => {
     const theta = i * 2 * pi / 36;
     const wobble = 1 + .075 * Math.sin(3 * theta + (t + phase) * .75);
     const x = rx * wobble * Math.cos(theta);
