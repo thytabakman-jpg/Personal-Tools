@@ -40,7 +40,7 @@ window.addEventListener('message',event=>{
  let visible=0,hash=2166136261;
  for(let i=0;i<pixels.length;i+=4){if(pixels[i+3])visible++;if(i%32===0){hash=Math.imul(hash^pixels[i],16777619);hash=Math.imul(hash^pixels[i+3],16777619);}}
  window.parent.postMessage({type:'triangle-test-result',id:event.data.id, state:{
-   current:current(),selected,selectedRelation,feelingsMode,spin,yaw,pitch,zoom,padPhase,isGyroPhase,
+   current:current(),selected,selectedRelation,feelingsMode,spin,reduced,affectDemoPaused,yaw,pitch,zoom,padPhase,isGyroPhase,
    isolated:testIsolated?.state(),visible,hash:hash>>>0,width:C.width,height:C.height,panX,panY,oughtNativeView,details:[...testPaint.details],
    pad:[...testPaint.pad],terminals:[...testPaint.terminals],lines:[...testPaint.lines]
  }},'*');
