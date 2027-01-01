@@ -37,12 +37,21 @@ def main():
     cat.write_text(json.dumps(catalogue(), ensure_ascii=False), encoding="utf-8")
     subprocess.run(["node", str(APP / "tests/test_triangle_component_browser.mjs"), str(out / "component.html"), source_revision(), str(out / "index.html"), str(cat), str(out / "gallery.html")], check=True)
     rollback = ROOT / "docs/Triangles"
-    old = json.loads((rollback / "release.json").read_text(encoding="utf-8"))
+    # Read canonical Git bytes, not Windows checkout-translated HTML.
+    rollback_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    def old_bytes(name):
+        return subprocess.check_output(["git", "show", rollback_revision + ":docs/Triangles/" + name], cwd=ROOT)
+    old = json.loads(old_bytes("release.json"))
+    backup = out / "rollback"
+    backup.mkdir()
     for name, entry in old["files"].items():
-        raw = (rollback / name).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+        raw = old_bytes(name)
+        print("Rollback", name, "git", hashlib.sha256(raw).hexdigest(), "checkout", hashlib.sha256((rollback / name).read_bytes()).hexdigest())
+        if len(raw) != entry["bytes"] or hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError("Rollback artifact mismatch: " + name)
-    (out / "rollback.json").write_text(json.dumps(old, indent=2), encoding="utf-8")
+        (backup / name).write_bytes(raw)
+    (backup / "release.json").write_bytes(old_bytes("release.json"))
+    (out / "rollback.json").write_text(json.dumps({"git_revision": rollback_revision, "release": old}, indent=2), encoding="utf-8")
     receipt = {"schema": "triangle-native-library-release-v1", "source_revision": source_revision(), "template_git_blob": blob, "public_data_gate": "passed", "files": files}
     (out / "release.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print("INDEPENDENT RELEASE QUALIFIED", json.dumps(receipt))
