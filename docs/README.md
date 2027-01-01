@@ -66,7 +66,9 @@ Gallery presentation, qualified build inputs and navigation verification are own
 
 Use the [canonical standalone Triangles release guide](../Applications/Triangles/README.md#start-here-change--live-website) for renderer ownership, qualification and publication.
 
-## Start here
+## Source editing and operational safeguards
+
+The [task router](#task-router-where-to-go-next) determines the owner. This section supplies source locations and safeguards after that choice; it is not a second starting procedure.
 
 - **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md), including [Feedback by original question number](Artwork%20Index/Feedback/README.md) and [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md). All index links open canonical SVGs, not mirrors.
 - **Edit artwork:** Change the original SVG in `Drawings/` or `Feedback/`. [Build Library Site.py](Build%20Library%20Site.py) generates the organized Pages copies.
