@@ -33,7 +33,6 @@ def main():
     # A private link or privileged editor path halts the transfer before a commit.
     candidates = list(dict.fromkeys(manifest["css"] + manifest["js"]))
     candidates += [
-        "data/visuals.json",
         "markup/brand.html", "markup/toolbar-navigation.html",
         "markup/toolbar-controls.html", "markup/settings.html",
         "markup/map.html", "markup/stage-controls.html",
@@ -45,6 +44,8 @@ def main():
         re.IGNORECASE,
     )
     copied = 0
+    (destination / "staged").mkdir(parents=True, exist_ok=True)
+    (destination / "staged/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     for relative in dict.fromkeys(candidates):
         p = Path(relative)
         if p.is_absolute() or ".." in p.parts or "\\\\" in relative:
