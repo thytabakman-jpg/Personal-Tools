@@ -2013,7 +2013,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "dedd5bc60ba0895b9cfed157535ec3d6d9ecbe20",
+    "source_commit": "8f4d62c640391bed22b48afcb081167b91ffa4d5",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -2040,9 +2040,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "12f76d6b5e3e69cceadd28e4aaf2bb350bc075a2c72354a41ecda2ef233adbe2",
-      "run_id": "53069406681",
-      "source_commit": "dedd5bc60ba0895b9cfed157535ec3d6d9ecbe20",
+      "fingerprint": "14dbd77a8c0f0d4f5e1fa0534e7f05627467a0cbc6dcfa52fc841ddfcf3ae4a0",
+      "run_id": "53069987140",
+      "source_commit": "8f4d62c640391bed22b48afcb081167b91ffa4d5",
       "status": "PASS"
     }
   },
