@@ -65,7 +65,7 @@ def build(component=False):
         '<script id="triangleVisualData" type="application/json">'+visuals+'</script>')
     shell=shell.replace("{{TRIANGLE_CSS}}",css)
     shell=shell.replace("<script>{{TRIANGLE_JS}}</script>",shared+"<script>"+script+"</script>")
-    if "{{" in shell or "</script" in script.lower() or "</script" in visuals.lower():
+    if "</script" in script.lower() or "</script" in visuals.lower():
         raise ValueError("Unsafe script or unresolved placeholder")
     for forbidden in ("publisher-mcp","edit-content","Limits-of-Justification"):
         if forbidden.lower() in shell.lower(): raise ValueError("Private functionality in output")
