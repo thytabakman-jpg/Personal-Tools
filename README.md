@@ -4,6 +4,8 @@ Historical case studies and superseded policies are kept in [archived README evi
 
 **Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
 
+**AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Detailed task routes](#start-here-task-ownership-and-navigation) · [Root inventory](#root-directory-map) · [Native tool routes](#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
+
 ## Start here: choose the canonical owner
 
 Choose the task's canonical owner in the table below; [the detailed task router](#start-here-task-ownership-and-navigation) covers exceptional paths and evidence boundaries. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
