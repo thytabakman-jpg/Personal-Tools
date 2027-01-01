@@ -79,6 +79,8 @@ def main():
     outputs={"index.html":build(False),"component.html":build(True)}
     if not all("<canvas" in v and "triangleVisualData" in v and "companionTabsData" in v for v in outputs.values()):
         raise SystemExit("Smoke check failed")
+    if outputs["index.html"] == outputs["component.html"]:
+        raise SystemExit("Component isolation missing")
     if args.output:
         args.output.mkdir(parents=True,exist_ok=True)
         for name,value in outputs.items(): (args.output/name).write_text(value,encoding="utf-8")
