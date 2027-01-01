@@ -644,7 +644,11 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      a[1] + x * Math.sin(angle) + y * Math.cos(angle)
     ];
    });
-   dot(a,Math.min(rx,ry)*.72,c,.14*opacity);poly(pts,c,.82*opacity,1.4,true);dot(a,.055,c,.95*opacity);
+   // A depth-scaled body conveys the agent as a volume; the surrounding
+   // contour still communicates orientation and response motion.
+   if(relief)spatialNode(lift(a),Math.min(rx,ry)*.76,.48*opacity);
+   else dot(a,Math.min(rx,ry)*.72,c,.14*opacity);
+   poly(pts,c,.82*opacity,1.4,true);dot(a,.055,c,.95*opacity);
  };
  const stimulus=b=>{ring(b,.085,c,.70);dot(b,.035,c,.85);};
  const cueGlyph=(a,rad=.11,opacity=1)=>{poly([[a[0]-rad,a[1]],[a[0],a[1]-rad],[a[0]+rad,a[1]],[a[0],a[1]+rad]],c,opacity,1.5,true);dot(a,.035,c,.8*opacity);};
