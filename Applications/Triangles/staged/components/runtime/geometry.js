@@ -41,6 +41,47 @@
  * Glyph-local spatial() uses the shared projector with caller-owned screen anchor/radius.
  * Keep this source as the native renderer shared by standalone Triangles and Gallery.
  */
+/*
+ * AI EDIT CONTRACT (source of truth: implementations below; verify before editing)
+ *
+ * ROUTE: camera/zoom/projection -> cameraVector -> projectCameraVector -> project.
+ *   Glyph-local 3D: reviewedTerminalGlyph -> spatial -> projectCameraVector.
+ *   Invariant: scene project() owns viewport pan/zoom; glyph caller owns screen
+ *   anchor/radius. Never multiply glyph scale by sceneScale() or camera.zoom.
+ * ROUTE: terminal teaching artwork -> reviewedTerminalGlyph -> terminalGlyph.
+ *   Identity contract: accepted list in reviewedTerminalGlyph is the reviewed
+ *   set; return false delegates unknown identities to terminalGlyph fallback.
+ *   Pedagogical distinction: Possibility = accessible branches without
+ *   commitment; Choice = selected branch with others retained; Necessity =
+ *   unchanged invariant repeated across distinct contexts. The three cases
+ *   share depth semantics but are NOT interchangeable glyphs.
+ * ROUTE: relationship teaching artwork -> relationGlyphFrame ->
+ *   relationGlyphPaths -> drawRelationGlyph; relationSignalPath carries motion.
+ * ROUTE: visual hit/navigation -> drawScene -> registerSceneLabelHits.
+ * ROUTE: display/OBS -> drawScene; runtime/presentation-display.js samples
+ *   the painted output. Keep render and occupancy semantics consistent.
+ *
+ * COORDINATE TYPES (conceptual; this concatenated script has no TS types):
+ *   WorldXYZ = [number, number, number] before camera rotation.
+ *   RotatedXYZ = [number, number, number] after cameraVector.
+ *   ScreenPoint = {x:number, y:number} in Canvas CSS pixels.
+ *   ProjectedPoint = {x:number, y:number, z:number, f:number}.
+ *   Camera = {yaw:number, pitch:number, zoom:number, panX?:number,
+ *             panY?:number}; parent spin/tumble also affect rotation.
+ *
+ * EDIT/TEST MAP:
+ *   Projection changes -> tests/geometry-projection.test.cjs AND native
+ *   browser qualification (camera, Gallery, OBS, zoom/pan).
+ *   Terminal identity changes -> Documentation/Terminal Object Audit.md,
+ *   native browser qualification; inspect reduced-motion and small radius.
+ *   Scene/occupancy changes -> native browser qualification and OBS review.
+ *   The Node projection test isolates exact production function bodies; it
+ *   does not replace integrated browser verification.
+ *
+ * AVOID: independent camera maths in glyphs; copying terminal renderer into
+ * Gallery; reordering manifest-bound functions without dependency review;
+ * interpreting 2D screen overlap as proof of 3D semantic geometry.
+ */
 /* === Production Canvas geometry and scene renderer === */
 /* AI navigation: section headings delimit projection, raster occupancy, drawing primitives, portal geometry, and later scene rendering. Preserve the coordinate-space assumptions at each call site; screen coordinates, world vectors, and camera transforms are not interchangeable. */
 /* ===== runtime/geometry.js ===== */
