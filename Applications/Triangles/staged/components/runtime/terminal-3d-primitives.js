@@ -14,6 +14,11 @@
  *   the near plane. path returns per-point projections (possibly null).
  *   face returns null if any vertex is clipped; sortFaces orders far to near.
  * These are testable experimental semantics, not evidence of production parity.
+ * Pedagogical scope: face winding, depth sorting and perspective here are
+ * geometry experiments, not authored definitions of Possibility, Choice,
+ * Necessity or any other terminal. The production renderer owns that meaning.
+ * A successful isolated projection test does not prove native camera,
+ * Gallery, reduced-motion or OBS parity.
  * Migration decision: keep the isolated experiment intact until callers and
  * tests are audited; never register it as a second native projector.
  * Production camera work belongs to native geometry.js. No production consumer
