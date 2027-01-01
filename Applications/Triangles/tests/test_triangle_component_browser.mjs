@@ -121,6 +121,36 @@ window.runCatalogue=async(records)=>{
  }
  return {counts,failures};
 };
+// Optional, private Pedagogy evidence: same native glyph across camera and time.
+// This captures reproducible pixel fingerprints, not a subjective 3D quality grade.
+window.runTerminalPedagogyEvidence=async(identities)=>{
+ const evidence=[];
+ for(const identity of identities){
+  const view=mount('glyph:'+identity,REVISION,'isolated');
+  try{
+   await until(()=>ready.has(view.frame.contentWindow),'glyph ready: '+identity);
+   const samples=[];
+   for(const sample of [
+    {name:'front',yaw:0,pitch:0,time:0},
+    {name:'oblique',yaw:.65,pitch:.35,time:0},
+    {name:'animated',yaw:.65,pitch:.35,time:2},
+   ]){
+    view.controller.pause();
+    view.controller.setState({yaw:sample.yaw,pitch:sample.pitch,roll:0,zoom:1,panX:0,panY:0});
+    view.controller.seek(sample.time);
+    await sleep(100);
+    const state=await snapshot(view);
+    samples.push({...sample,hash:state.hash,visible:state.visible,
+     actualTime:state.isolated?.time,painted:state.terminals.includes(identity)});
+   }
+   evidence.push({identity,samples,cameraChanged:samples[0].hash!==samples[1].hash,
+    phaseChanged:samples[1].hash!==samples[2].hash});
+  }finally{ready.delete(view.frame.contentWindow);view.controller.dispose();view.element.remove();}
+ }
+ return {schema:1,sourceRevision:REVISION,method:'native-browser-pixel-fingerprints',
+  caveat:'Camera/phase changes and visibility do not establish true volumetric geometry or instructional quality',
+  evidence};
+};
 window.runIsolated=async()=>{
  for(const section of document.querySelectorAll('section'))section.remove();
  ready.clear();errors.length=0;
@@ -205,6 +235,18 @@ try{
   assert.deepEqual(report.failures,[],'Catalogue native view failures');
   assert.equal(Object.values(report.counts).reduce((a,b)=>a+b,0),catalogue.records.length);
   console.log('PASS All '+catalogue.records.length+' catalogue identities boot and paint in native viewers');
+ }
+ if(process.env.TRIANGLE_PEDAGOGY_EVIDENCE){
+  const identities=['Be','Do','Reason','Actuality','Possibility','Necessity','Desire','Goal','Value',
+   'Pleasant','Unpleasant','Neutral','Neural','Bodily','Felt','Self','Situation','Others','Choice',
+   'Planning','Execution','Context','Repetition','Automaticity','Orienting','Approach','Defence'];
+  const result=await call('Runtime.evaluate',{expression:'window.runTerminalPedagogyEvidence('+JSON.stringify(identities)+')',awaitPromise:true,returnByValue:true});
+  if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
+  const evidence=result.result.value;
+  assert.equal(evidence.evidence.length,27,'Missing canonical terminal evidence');
+  assert(evidence.evidence.every(item=>item.samples.length===3&&item.samples.every(s=>s.painted&&s.visible>0)),'Missing native terminal paint evidence');
+  fs.writeFileSync(process.env.TRIANGLE_PEDAGOGY_EVIDENCE,JSON.stringify(evidence,null,2)+'\\n');
+  console.log('PASS 27 canonical terminals: native camera/phase pixel evidence written');
  }
  if(gallery){
   const result=await call('Runtime.evaluate',{expression:'window.runIsolated()',awaitPromise:true,returnByValue:true});
