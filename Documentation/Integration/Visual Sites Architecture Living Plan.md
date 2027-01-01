@@ -93,6 +93,6 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ## 5. Maintenance contract
 
-After each merged and verified milestone, update **only** the dated current position, next action, affected job state and evidence. Recalculate 36/19/17 from the linked manifests; do not assume these counts remain true. Never treat documentation as stronger evidence than source, consumer graph, checks or live deployment. Keep implementation history in PRs and detailed release procedures in their owning READMEs.
+After each merged and verified milestone, update **only** the dated current position, next action, affected job state and evidence. Recalculate the owned/admitted/staged counts from the linked manifests; do not assume these counts remain true. Never treat documentation as stronger evidence than source, consumer graph, checks or live deployment. Keep implementation history in PRs and detailed release procedures in their owning READMEs.
 
 Use existing local/self-hosted Windows execution where required; no paid hosted minutes without task-specific authorisation. Keep public and private release systems isolated. Preserve private datasets, saved learner state, public asset URLs, OBS and verified rollback. If a job cannot meet its exit evidence, name the exact blocker and leave it open.
