@@ -491,7 +491,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  case 'Self':{
   const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
   shell(o,.69,.24);agent(o,.21);
-  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],cyc(v+i*.23),c,.06);});
+  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],reduced?1:cyc(v+i*.23),c,.06);});
   lab([0,.82],'Self-directed responses');break;}
  case 'Situation':{
   const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
