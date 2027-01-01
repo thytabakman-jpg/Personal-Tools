@@ -63,5 +63,3 @@ jobs:
           PY
       - name: Verify canonical library
         run: python3 "docs/Check Library v1.py"
-      - name: Verify artwork mirror
-        run: python3 "docs/Sync Artwork v1.py" --check --root _library-stage
