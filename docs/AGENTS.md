@@ -12,7 +12,9 @@
 
 **Dedicated navigation index:** [Drawing Library Knowledge Web v1](Drawing%20Library%20Knowledge%20Web%20v1.md) maps task owners, canonical sources, typed relationships, consumers, verification evidence and wrong-entry recovery cases. This index does not replace any job plan.
 
-## Knowledge Web navigation model
+## Navigation
+
+### Knowledge Web navigation model
 
 Use the existing [Personal Tools Knowledge Web](../Documentation/Knowledge%20Web.md) as the architectural pattern, not as a replacement for the Drawing Library's task-specific authorities. Its route is **question → authoritative file → relevant relationship → verification evidence**. Distinguish runtime, specification, verification, governance, navigation, semantic and provenance links. A linked file is not automatically an editing source or proof of completion.
 
@@ -27,7 +29,7 @@ Use the existing [Personal Tools Knowledge Web](../Documentation/Knowledge%20Web
 
 **Change-impact test:** Before editing, identify the canonical owner, direct consumers, generated mirrors, verification evidence and publication destination. Follow only relationships relevant to the assignment; do not turn this index into a second job plan. If any of those identities is unknown, navigate to its authority before changing files. Historical provenance is not current implementation authority.
 
-## Wrong-entry recovery: find the right level before editing
+### Wrong-entry recovery: find the right level before editing
 
 **Use this route even when the session starts inside a deep folder, a mirrored file, a historical job document, or a live website.** Do not assume the current directory, open tab or first search result is the editing authority.
 
@@ -43,29 +45,33 @@ These instructions apply to the Drawing Library in this directory. Follow the us
 
 **Assigned Git completion:** If the user assigned merging or integration into `main`, that is already authorization for the Git operation. Complete the change, checks, conflict resolution and merge; verify the resulting `main` commit before reporting completion. Do not return merely to ask for merge permission again. Check workflow triggers and costs before writes; Use an authorized free runner after checking workflow triggers and costs. Website publication and any protected publication approval remain separate from Git integration. If an actual protected-rule or safety blocker exists, report its exact cause.
 
-## Execution environment handoff
+## Operating Instructions
+
+### Execution environment handoff
 
 After identifying the authoritative source, use [the knowledge web execution-route recovery](Drawing%20Library%20Knowledge%20Web%20v1.md#execution-route-recovery-after-navigation) before editing. First distinguish an available local checkout from GitHub connector-only access. A failed clone is not proof that the connector is unavailable; a connector edit is not proof that Python/Node validation ran. Select a permitted execution route capable of preparing generated mirrors and rendering the specific asset. If none is accessible, preserve the source and identify the exact missing capability; do not silently skip preparation or claim the task complete. The current approved computing authorization in root `CLAUDE.md` governs conflicting historical wording.
 
-## Job 6 dinosaur anatomy route
+### Job 6 dinosaur anatomy route
 
 Use the [eight-task Job 6 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist), [Job 6 Evidence](Job%206%20Evidence%20v1.md) and [Job 6 Extended Context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). Inventory actual SVGs before claiming Microraptor, Wendiceratops or Daspletosaurus assets are editable. Keep source-supported bone/landmark IDs, fossil versus inferred distinctions, original art and reversible corrections. Preserve unrelated Library tabs. Job 6 owns dinosaur implementation; shared release owns publication.
 
-## Job 5 interactive Triangle route
+### Job 5 interactive Triangle route
 
 Use the [eleven-task Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist), [Job 5 Evidence](Job%205%20Evidence%20v1.md) and [Job 5 Extended Context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md). Preserve source-linked identity, semantic Triangle colours, actual Canvas/3D interaction, experimental isolation and existing Library tabs. Interactive previews must use a verified shared renderer/adapter; static captures must be labelled. Job 4 owns production choreography; shared release owns publication. Keep verified boxes and revision-bound evidence.
 
-## Job 2 composition route
+### Job 2 composition route
 
 For composition work, use the [20-task Job 2 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md#assignment-and-checklist), [Job 2 Evidence](Job%202%20Evidence%20v1.md) and [Job 2 Extended Context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md). Current stages are **2A Combined People, 2B All Answers, 2C Standards, 2D Pedagogy/visual QA, 2E GitHub alignment and handoff**. Older `2A.x` headings are reference material, not task status. Source compositions belong in canonical `docs/Drawings/` with root-level catalogue and question-map entries as applicable; organised mirrors are synchronized outputs. Distinguish candidate, reviewed, owner-approved and released compositions. [Job 3](../Documentation/Claude%20Jobs/CLAUDE%20Job%203.md) owns native Study Guide integration and adaptive width. Record evidence and retain checked Job 2 boxes.
 
-## Job 1 card-production route
+### Job 1 card-production route
 
 For a Job 1 assignment, begin with the [19-item execution checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md#assignment-and-checklist), [completion rules](../Documentation/Claude%20Jobs/CLAUDE%20Job%201.md#completion-and-handoff), [evidence register](Job%201%20Evidence%20v1.md), [Card Standards](Card%20Standards%20v1.md) and [make-cards skill](../.claude/skills/make-cards/SKILL.md). **1A = Theory & Concepts, 1B = People, 1C = Feedback, 1D = cross-family Pedagogy, 1E = source/Study Guide alignment.** Older headings in the extended context use legacy numbers; consult its current task-to-procedure routing table rather than treating those headings as new assignments.
 
 Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical catalogues directly under `docs/`, and `docs/Question Card Map v1.json` where applicable. Those URL families are generated by the isolated Pages build, not tracked compatibility files. The source checkout contains only entry-point guides in those directories. Record actual source paths, test evidence and commit SHA in Job 1 Evidence. The native `docs/Check Library v1.py` checks catalogue source paths, SVG syntax and composed slot references; it **does not** establish factual correctness, original-answer identity, actual browser legibility or live deployment. Use the corresponding independent checks before marking those items complete.
 
-## Find only what the task needs
+## Navigation
+
+### Find only what the task needs
 
 - Open the [canonical artwork index](Artwork%20Index/README.md) first for browsing, or its [numeric Feedback index](Artwork%20Index/Feedback/README.md) for an original Purple Book question. The index links to the editable source, not `Artwork/`. The normal Prepare Library command refreshes and validates the index after SVG path changes. For targeted navigation checks, use `python3 "docs/Artwork Index/Refresh Index.py" --check`.
 
@@ -75,7 +81,7 @@ Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical c
 - For a whole-library audit, use scripts or focused searches to collect counts and exceptions. Inspect representative content, and report the actual scope of inspection.
 - This repository contains other tools and a separate exposure workshop. Open those only when relevant to the task.
 
-## Map
+### Map
 
 - [SVG Repair](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) is a private ChatGPT plugin for inspecting, grouping and repairing individually editable SVG components. It may not be available to Claude. Its approach is also described here: inspect source and live slots, preserve transforms and references, use meaningful groups where supported, and compare rendered before/after output. It is not an automatic component extractor.
 - `docs/README.md`: library overview, source rules, naming guidance and local checks. For Q3 All Answers, the current source is `docs/Drawings/all-answers-q3-find-common-therapeutic-ground.svg`; the old `index.html` panel identifiers are not current.
@@ -90,7 +96,9 @@ Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical c
 - `docs/Card Links v1.py`: find where a card is used, rename it or replace it. The Study Guide links to card paths, so do not rename or delete a card by hand. A small SVG with `data-moved="true"` is a forwarding file for an old path; do not delete it or draw in it.
 - `docs/Prepare Library v1.py`: current source index preparation and validation; `docs/Build Library Site.py` generates isolated publishing mirrors (`--write` before commit; `--check` for read-only verification). `docs/Check Library v1.py`: underlying local reference and SVG syntax checks; run with Python and Node from a complete checkout when relevant.
 
-## Editing and verification
+## Verification and Completion
+
+### Editing and verification
 
 - The committed files in `docs/` are the permanent source. Browser-local SVG edits are previews, not repository changes.
 - For People cards, inspect the target and an appropriate existing People card before changing artwork or data. Preserve existing facts and design unless the task calls for a change; do not invent missing information.
@@ -101,7 +109,9 @@ Edit canonical source SVGs in `docs/Drawings/` and `docs/Feedback/`, canonical c
 - Runner options: use suitable local checks or a verified self-hosted runner, including the owner's computer when available. Standard GitHub-hosted runners in public repositories are free for Actions compute; private hosted runners draw from included usage and may incur charges, while larger runners and storage may cost extra. Use an authorized free runner after checking workflow triggers and costs. Before a push, pull request or dispatch, inspect workflow triggers, `runs-on`, permissions, side effects and applicable costs. For an authorized manual run, open Actions, select a workflow with `workflow_dispatch`, choose the branch and inputs, run it, then inspect the actual job and logs. Do not expose private files or secrets to public repositories. See https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow.
 
 
-## Removing catalogue drawings without broken cards
+## Operating Instructions
+
+### Removing catalogue drawings without broken cards
 
 A drawing has **two independent resources**: a catalogue record in `docs/Library Catalogue v1.js` and an SVG in `docs/Drawings/`. The page loads the catalogue through the versioned `<script src="Library%20Catalogue%20v1.js?v=...">` in `docs/index.html`. Deleting SVGs before confirming that the deployed browser receives the new catalogue leaves empty cards with titles and broken previews. A fresh query string on the **page URL** alone does not invalidate an unchanged script URL.
 
@@ -109,12 +119,12 @@ For an owner-authorised removal: (1) identify the exact records and distinguish 
 
 If the browser still shows deleted titles or blank previews, compare the **served** `index.html`, catalogue script URL, catalogue contents and SVG HTTP responses to current `main`. Distinguish stale HTML, stale catalogue JavaScript, a failed Pages build and stale browser data. Diagnose the publication trigger and runner costs before rerunning Actions; Use an authorized free runner after checking workflow triggers and costs. Never delete additional assets to fix a stale catalogue. For Question 1 Combined People, the sole intended visible entry is `combined-people-q1-question.svg` (Combined Front Runner); the V1, V2, V3, V6 and Pick: Timeline to Scale variants were removed. Do not confuse V6 True Time Scale with the distinct Pick: Timeline to Scale.
 
-## Feedback visibility
+### Feedback visibility
 
 The application intentionally excludes `LIBRARY_BLANK_FEEDBACK` from the visible card list. The generated Option A-D SVG frames remain unfinished scaffolds in source and are not evidence of completed artwork. Do not restore the blank catalogue to the displayed ITEMS merely to increase coverage counts; consult the root CLAUDE.md for the established stop-sign, paired-concept and combined-option rules.
 
 
-## Drawing Library asset replacement and cache regression (2026-12-28)
+### Drawing Library asset replacement and cache regression (2026-12-28)
 
 When modifying catalogue, application, or SVG files, preserve the following cache and asset-replacement behaviour:
 
@@ -127,10 +137,12 @@ When modifying catalogue, application, or SVG files, preserve the following cach
 
 This is a preventive regression procedure, not proof that every future cache or deployment problem is impossible.
 
-## Drawing Library repository layout and source ownership
+## Ownership and Authority
+
+### Drawing Library repository layout and source ownership
 
 For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](Organized%20Folders%20v1.md) and [the current dependency checks](README.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets. For normal edits run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check`; use the separate `docs/Sync Library v1.py`, `docs/Sync Artwork v1.py` and `docs/Check Library v1.py` scripts for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
 
-## Library dependency reference
+### Library dependency reference
 
 See [dependency audit procedure](../Documentation/Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
