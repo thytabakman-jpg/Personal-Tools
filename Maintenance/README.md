@@ -8,6 +8,7 @@ Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime
 
 ## Ownership and Authority
 
+
 ### Choose the existing maintenance owner
 
 | Task | Existing section |
@@ -21,6 +22,7 @@ Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime
 These utilities have different owners and safety boundaries. Selecting a section does not authorize execution, publication or destructive changes.
 
 ## Operating Instructions
+
 
 ### Personal Tools Library release publishing
 
@@ -83,6 +85,7 @@ Remove redundant branches and prevent recurrence without discarding unique work,
 6. On residual unique work or uncertain ancestry, integrate separately with appropriate review and tests; no automated merge, force rewrite, or delete of unique commits.
 
 ## Verification and Completion
+
 
 ### Verification and refresh
 
