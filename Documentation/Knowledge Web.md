@@ -10,6 +10,8 @@ The [repository goal](../README.md) and [Tool Documentation Standard](Tool%20Doc
 
 ## 2. Find what you need
 
+For public visual systems, the [Triangles README](../Applications/Triangles/README.md) and [Drawing Library Knowledge Web](../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) provide task-specific paths; this repository-wide registry does not replace their implementation links.
+
 | Task | Start here |
 |---|---|
 | Review educational transitions and distinguish related visual symbols | [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110); existing tool owners retain their distinct jobs. |
