@@ -1,5 +1,7 @@
 # Etymology
 
+**For agents entering through this document:**
+
 [Back to artwork index](../README.md)
 
 37 canonical SVG paths. Links open editing sources, not mirrors.
