@@ -4,7 +4,7 @@
  * OWNERSHIP
  * - Canonical camera, projection and scene assembly for standalone Triangles
  *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
- * - Concatenated in staged/manifest.json order; shares state, animation,
+ * - Concatenated in src/manifest.json order; shares state, animation,
  *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
  * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
