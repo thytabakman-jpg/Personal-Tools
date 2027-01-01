@@ -16,13 +16,13 @@
 | Shared native Gallery component transport | [component-gallery-adapter.js](../staged/component-gallery-adapter.js) |
 | Hierarchical detail objects (different registry) | [object-registry.js](../staged/components/model/object-registry.js) |
 
-`reviewedTerminalGlyph()` accepts **27** terminal identities. This accepted-name dispatch is the effective reviewed-terminal registry. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
+`REVIEWED_TERMINAL_IDENTITIES` explicitly lists the **27** reviewed terminal identities; `reviewedTerminalGlyph()` dispatches them using `terminalCompositionHelpers()` for common scene operations. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
 
 ## Existing engine first: architecture invariant
 
 The application already has a native 3D camera and perspective projection in [geometry.js](../staged/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Current geometry contract:** `terminalSpatialPainter()` uses the existing host camera through `terminalCoordinateContract()`. Every reviewed identity supplies its own XYZ structures, with shaded beams, depth-dependent nodes, surfaces and spatial motion. `oughtPeerWorld()` supplies four equal peer anchors for Ought groups; `oughtTerminalModel()` supplies concept-specific scenes for the sixteen research details. Neither owns a second camera or introduces a fifth concept.
+**Current geometry contract:** `terminalSpatialPainter()` uses the existing host camera through `terminalCoordinateContract()`. Every reviewed identity supplies its own XYZ structures, with camera-projected luminous strokes, depth-dependent translucent nodes, selective surfaces and spatial motion. `terminalCompositionHelpers()` owns the shared routes, markers, labels and agent compositions; it does not introduce another renderer. `oughtPeerWorld()` supplies four equal peer anchors for Ought groups; `oughtTerminalModel()` supplies concept-specific scenes for the sixteen research details. Neither owns a second camera or introduces a fifth concept.
 
 ## Reviewed terminal inventory
 
@@ -66,7 +66,7 @@ Read the current implementation, apply the five-part design contract to the high
 ## Repair ownership
 
 - `geometry.js`: canonical camera, projection and scene composition.
-- `terminal-objects.js`: 27 reviewed glyphs, shared spatial painter and terminal fallback.
+- `terminal-objects.js`: explicit 27-identity registry, semantic models, shared spatial painter, `terminalCompositionHelpers()`, reviewed glyph compositions and compatibility fallback.
 - `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations.
 - `animation.js`: native phase and frame timing.
 - `component-gallery-adapter.js`: Gallery camera, timeline and identity forwarding.
