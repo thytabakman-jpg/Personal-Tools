@@ -88,15 +88,7 @@ Use the [canonical standalone Triangles release guide](../Applications/Triangles
 
 ## Repeatable dependency and publication verification
 
-Run from the repository root against the latest checked-out `main`:
-
-```sh
-python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json
-python3 "docs/Prepare Library v1.py" --check
-python3 "docs/Regression Library v1.py" --local
-```
-
-For a full release, also use `Maintenance/Browser Library v1.py` for browser-based Drawing Library checks and `Maintenance/Study Guide Library Link v1.py` for the separate Study Guide integration. `docs/Regression Library v1.py --live` compares deployed bytes and is meaningful only after the corresponding GitHub Pages deployment finishes. Verify the exact deployed revision, not merely a successful commit or queued workflow. Browser smoke tests use isolated storage and do not prove the owner's saved edits or every artwork mapping. Check cross-repository consumers before changing SVG paths, catalogue identities or stored browser keys. Refer to [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for the complete release contract.
+See [Drawing Library publication and verification](Publication%20and%20Verification.md#repeatable-dependency-and-publication-verification).
 
 ## Folder authority quick map
 
@@ -146,7 +138,7 @@ See [Drawing Library publication and verification](Publication%20and%20Verificat
 
 ## Local checks
 
-From a complete repository checkout, run `python3 "docs/Check Library v1.py"` to check catalogue references, duplicate filenames, and SVG syntax. Node.js is required to read the catalogue. Run the site through a local web server when testing changes because the browser loads SVG files separately.
+See [Drawing Library publication and verification](Publication%20and%20Verification.md#local-checks).
 
 ## Feedback source and scaffold reference
 
@@ -166,10 +158,5 @@ Commit canonical files and refreshed browse indexes only; the workflow generates
 
 ## Reference: one-command edit preparation and regression gates
 
-For any change to canonical artwork, application code, catalogues, mappings, templates or workshop files, run `python3 "docs/Prepare Library v1.py" --write` before committing. This one command refreshes the canonical browse index and verifies catalogue references; the isolated site builder verifies mirror byte parity, and checks the syntax of the five JavaScript source files. To verify without modifying files, use `python3 "docs/Prepare Library v1.py" --check`. The command never stages, commits, pushes or deploys changes. Review the resulting diff, commit the canonical and mirror edits together, then merge and verify GitHub Pages.
+See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-onecommand-edit-preparation-and-regression-gates).
 
-The Verify canonical library sources workflow rejects tracked generated copies, builds a clean isolated site and deliberately corrupts one support copy and one artwork copy to prove the staged validators reject stale content.
-
-### Mirror verification limits
-
-`Build Library Site.py` generates compatibility copies into a new staging directory, validates them, and leaves the source checkout untouched. In source preparation, never recreate or commit mirrors. The staged copies are generated from exactly one canonical source each.
