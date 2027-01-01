@@ -2,9 +2,9 @@
 
 **Mission:** Give every visual application one verified editing authority without breaking its existing website, consumers, private data, OBS use or rollback.
 
-**Current position (audited 2026-12-31):** Drawing Library, Gallery, Workshop and standalone Triangles source transfers are recorded complete in their application contracts. The combined Study Guide is **not** migrated or live-verified. Its 36 public-reviewed files are already copied to Personal-Tools: 19 are confirmed pinned in ICC-System; public PR #72 moved archive model 09 into the 20-file public admission list, leaving 16 staged. ICC-System PR #82 is the pending private pin update.
+**Current position (verified 2027-01-01):** All 36 previously reviewed public Study Guide source files are listed in the public admission inventory, with 0 staged. Public PRs #72 and #73 merged; ICC-System PR #82 admitted archive model 09, and private PR #84 proposes the final 16 exact-blob pins. Self-hosted staged audit run 53085526934 verified all 16 identical and passed private ownership/build checks. **Private PR #84 qualification and live Study Guide publication remain separate exit gates.**
 
-**Next action: Job 2, finish the first private pin-admission qualification.** Begin with [archive model 09](../../Applications/Study%20Guide/Resources/purple-book/scripts/09-modules-archive-model.js). The private [source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py) already treats this as a canonical resource, and the [build manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/purple-book/manifest.json) consumes it. The current public and private Git blobs match (`b1087459213e80c92090f09ba0acfb33fe23d8b4`). Inspect the [private pin/mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), qualify the change and admit only if checks pass. **Do not copy the 17 files again, change the live publisher or publish private data.**
+**Next action:** Verify [private PR #84](https://github.com/thytabakman-jpg/ICC-System/pull/84) source qualification; merge only on success. The private staged-audit workflow now runs the public invented-data fixtures and checks the 36-entry boundary at the exact public revision. Then verify release eligibility and the existing private publication contract. Do not recopy public sources or change live publication without the established reconciliation and rollback evidence.
 
 **Stop rule:** A job counts as complete only when its specific exit evidence exists. If blocked, record the blocker and leave the job open; do not label a commit, a passing test or a queued workflow as a live release. Recheck source manifests and PR state before trusting the dated snapshot below.
 
@@ -38,7 +38,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 1. Reconcile public source ownership
 
-**State: Repair merged; fixture execution outstanding.**
+**State: Public inventory merged (36 admitted, 0 staged); invented-data fixture qualification queued through private self-hosted workflow.**
 
 - **Already delivered:** 36 = 20 public-listed for admission + 16 staged (private pin remains 19 until PR #82 merges); disjoint manifests, public/private blob comparison and new fixture assertions in [PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69).
 - **Outstanding check:** Execute `node "Applications/Study Guide/test-integrated-fixture.mjs"` on the merged revision; record the result. This is a test confirmation, **not** a reason to repeat the source transfer.
@@ -47,7 +47,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 2. Admit the remaining public-safe modules
 
-**State: In progress. First evidence-backed candidate: `Resources/purple-book/scripts/09-modules-archive-model.js` (one-file group). This is a candidate for qualification, not an approved pin change.**
+**State: Archive model 09 privately pinned via PR #82. The final 16 files are public-listed via PR #73; private pin PR #84 is under qualification.**
 
 **Open first:** [staged paths](../../Applications/Study%20Guide/staged-source.json), [private source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [Purple Book build manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/purple-book/manifest.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [source mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), [private ownership tests](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_source_ownership.py).
 
