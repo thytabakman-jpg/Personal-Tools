@@ -3,6 +3,8 @@
 Historical case studies and superseded policies have been relocated to [archived README evidence](../../Documentation/History/Readme Evidence/Applications__Triangles__README.md). The archive is not current operating authority.
 
 
+**Task decision:** For a flat-looking terminal glyph, start with the terminal registry and native geometry, then inspect the semantic layout and projection before changing any Gallery presentation. For a Gallery-only layout problem, use the [Gallery owner](../Triangle%20Gallery/README.md). For an OBS-only problem, inspect the presentation layer and verify the standalone display separately. These are navigation routes, not new release requirements.
+
 **Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
 
