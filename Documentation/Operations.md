@@ -2,6 +2,22 @@
 
 Current execution and release procedures. [Root task router](../README.md).
 
+## Choose an operation
+
+This document is a reference, not a mandatory sequence. Begin with the [root task router](../README.md) and open only the relevant procedure.
+
+| Need | Route |
+|---|---|
+| Compute and cost | [Cost-first execution](#cost-first-execution-default) |
+| Public or private jobs | [Private batches](#private-mixed-batches), [Public batches](#public-mixed-batches) |
+| Tool selection | [Native tool routes](#personal-tools-native-reasoning-tool-routes), [Select a tool](#select-a-tool) |
+| Collaboration | [Current policy](#current-full-collaboration-policy-v2) |
+| Portable release | [Release synchronization](#portable-release-synchronization) |
+| Educational review | [Pedagogy review](#pedagogy-operational-review) |
+| GitHub continuity | [Integration handoff](#github-first-continuity) |
+
+These are task alternatives, not additional approval gates. The linked tool specifications and release authorities govern their respective work. Historical receipts do not establish current release status.
+
 ## Cost-first execution default
 
 Prefer the least expensive adequate result. Use existing evidence first. For scoped, independent read-only jobs use the local ICC entry point below before considering external reasoning. Stop when the requested outcome is adequate, the next step needs interpretation beyond the local tools, or execution reaches a limit. Never automatically retry, raise the budget, route to a model or use paid compute. When GitHub Actions execution is authorized, inspect the actual workflow's `runs-on` selector and current billing eligibility before choosing an eligible runner. A public repository or hosted-runner label alone is not proof of zero cost. Respect task-specific restrictions against hosted minutes. Do not launch a runner without checking the actual workflow selector, triggers, trust boundary, cost and authorization. For scoped tests without browser control, use the [independent connector validation routes](../.github/validation-requests/README.md). Return a compact limitation and request explicit task-specific authorization before additional ChatGPT reasoning or paid work. Keep safety, evidence, privacy and accuracy constraints intact. Leave unsupported conclusions open.
