@@ -40,6 +40,8 @@ The cutover passed [Pages publication](https://github.com/thytabakman-jpg/Person
 
 **Observed design limitation:** most reviewed glyphs use screen-space `[x,y]` points and Canvas lines/circles even though `project()` already supports 3D world coordinates, camera rotation and perspective. An animated 2D icon is not a 3D object. A 3D redesign must preserve the concept's semantic distinction and legibility at small size.
 
+See [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) for the 29-object source inventory, visual capture protocol, pilot candidates and open verification gates. The isolated P1 helper is at `staged/components/runtime/terminal-3d-primitives.js` with Node tests at `tests/terminal-3d-primitives.test.cjs`; it is deliberately not loaded by the production manifest.
+
 **P0, visual inventory:** enumerate every effective terminal identity, capture actual output in standalone Triangles and Gallery at front/oblique/side angles and at compact/expanded sizes, and record: depth evidence, occlusion, silhouette, motion semantics, interaction, readability, reduced motion and OBS. Separate source-level findings from browser-verified findings. Do not assign visual grades to unrendered objects.
 
 **P1, shared 3D primitives:** add reusable, camera-aware 3D point/path/surface projection and depth-order helpers as an additive module with isolated tests. Keep world, camera and screen spaces explicit. Do not switch production glyphs or publish until a pilot is reviewed. Use the existing Canvas, camera, animation and native component transport; do not create a second renderer or Gallery-specific copy.
