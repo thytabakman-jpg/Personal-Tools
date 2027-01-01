@@ -2,7 +2,7 @@
 
 **Purpose:** Explain how terminal glyphs are authored, why many still look flat, and how to make their geometry, motion and interaction teach the underlying concepts. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
 
-**Direct code route:** [camera rotation](../staged/components/runtime/geometry.js) → [perspective projection](../staged/components/runtime/geometry.js) → [terminal glyph dispatcher](../staged/components/runtime/geometry.js) → [Gallery camera forwarding](../staged/component-gallery-adapter.js). The [Triangles README](../README.md) owns the release process.
+**Direct code route (search these exact symbols):** [`cameraVector()`](../staged/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../staged/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../staged/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../staged/components/runtime/geometry.js) paints the 27 reviewed identities → [`terminalGlyph()`](../staged/components/runtime/geometry.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../staged/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
 
 ## Authoritative implementation
 
