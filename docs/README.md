@@ -221,7 +221,7 @@ The generated 3,920 Option A-D placeholders use only the established Feedback ca
 
 ## Reusable All Answers composition (design target)
 
-The reuse method now exists: live source slots, filled by the library page when it loads. Technical details, test results and limitations are in [Job 2 extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
+The reuse method now exists: live source slots, filled by the library page when it loads. Technical details and current limitations are in [Job 2 extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.
 
 The six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.
 
