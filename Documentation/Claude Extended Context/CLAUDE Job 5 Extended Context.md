@@ -1,5 +1,7 @@
 # Job 5 extended context: Interactive Triangle objects
 
+**For agents entering through this document:**
+
 [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
