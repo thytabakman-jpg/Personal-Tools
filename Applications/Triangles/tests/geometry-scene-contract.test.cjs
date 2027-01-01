@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const source=fs.readFileSync(path.join(__dirname,'../staged/components/runtime/geometry.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../src/components/runtime/geometry.js'),'utf8');
 function extract(start,end){
  const a=source.indexOf(start),b=source.indexOf(end,a+start.length);
  assert.ok(a>=0&&b>a,'source boundaries exist: '+start);

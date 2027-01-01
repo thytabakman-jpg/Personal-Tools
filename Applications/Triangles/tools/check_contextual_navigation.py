@@ -20,14 +20,14 @@ DOCS = (
     "Applications/Triangle Gallery/README.md",
 )
 SYMBOLS = {
-    "Applications/Triangles/staged/components/runtime/geometry.js":
+    "Applications/Triangles/src/components/runtime/geometry.js":
         ("cameraVector", "project", "drawScene"),
-    "Applications/Triangles/staged/components/runtime/terminal-objects.js":
+    "Applications/Triangles/src/components/runtime/terminal-objects.js":
         ("terminalSpatialPainter", "reviewedTerminalGlyph", "terminalGlyph"),
-    "Applications/Triangles/staged/components/runtime/semantic-geometry.js":
+    "Applications/Triangles/src/components/runtime/semantic-geometry.js":
         ("semanticSpec", "semanticProject"),
-    "Applications/Triangles/staged/components/runtime/animation.js": ("drawZoom", "draw"),
-    "Applications/Triangles/staged/component-gallery-adapter.js": ("mount", "nativeId"),
+    "Applications/Triangles/src/components/runtime/animation.js": ("drawZoom", "draw"),
+    "Applications/Triangles/src/component-gallery-adapter.js": ("mount", "nativeId"),
 }
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 DECL = r"\b(?:function\s+{name}\s*\(|(?:const|let|var)\s+{name}\s*=)"
@@ -59,7 +59,7 @@ for path, names in SYMBOLS.items():
         if not re.search(DECL.format(name=re.escape(name)), content):
             errors.append(f"{path}: missing declared symbol {name}")
 # Confirm that documented native owners are actually included in the production bundle.
-manifest = json.loads((ROOT / "Applications/Triangles/staged/manifest.json").read_text(encoding="utf-8"))
+manifest = json.loads((ROOT / "Applications/Triangles/src/manifest.json").read_text(encoding="utf-8"))
 loaded = set(manifest.get("js", ()))
 for path in (
     "components/runtime/geometry.js",
@@ -70,10 +70,10 @@ for path in (
 ):
     checked += 1
     if path not in loaded:
-        errors.append(f"Applications/Triangles/staged/manifest.json: missing production owner {path}")
+        errors.append(f"Applications/Triangles/src/manifest.json: missing production owner {path}")
 checked += 1
 if "components/runtime/terminal-3d-primitives.js" in loaded:
-    errors.append("Applications/Triangles/staged/manifest.json: experimental duplicate projector entered production bundle")
+    errors.append("Applications/Triangles/src/manifest.json: experimental duplicate projector entered production bundle")
 
 for problem in errors:
     print("FAIL:", problem)

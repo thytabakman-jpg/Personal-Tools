@@ -2,9 +2,9 @@
 
 **For agents entering through this document:**
 
-**Task decision:** For application behaviour, start with [staged source](staged/) and the [renderer map](#renderer-responsibility-map). For a flat-looking terminal glyph, inspect the terminal registry, native geometry, semantic layout and projection. For Gallery-only presentation, use the [Gallery owner](../Triangle%20Gallery/README.md). For OBS-only behaviour, inspect the presentation layer and verify the standalone display separately. For build, release or tests, use the [folder map](#folder-ownership).
+**Task decision:** For application behaviour, start with [source directory](src/) and the [renderer map](#renderer-responsibility-map). For a flat-looking terminal glyph, inspect the terminal registry, native geometry, semantic layout and projection. For Gallery-only presentation, use the [Gallery owner](../Triangle%20Gallery/README.md). For OBS-only behaviour, inspect the presentation layer and verify the standalone display separately. For build, release or tests, use the [folder map](#folder-ownership).
 
-**Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
+**Owner:** [Applications/Triangles/src/](src/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
 
 **AI navigation:** [Change to live website](#start-here-change--live-website) · [Stalled release recovery](#execution-recovery-when-a-release-stalls) · [3D terminal navigation](#function-level-navigation-3d-terminal-change) · [Renderer responsibilities](#renderer-responsibility-map) · [Editable sources](#where-to-edit) · [Preserved boundaries](#boundaries-to-preserve). Use the relevant route; acceptance examples are not additional steps.
@@ -16,7 +16,7 @@
 
 For a request to grade, improve or repair all terminal objects, distinguish **assessment** from **implementation**. Start with the [Terminal Object Architecture and Pedagogy](Documentation/Terminal%20Object%20Audit.md) for the 27-identity inventory, five-part design contract and close conceptual contrasts. Use the [native Pedagogy specification](../../Reasoning/Documentation/Tool%20Specifications/Pedagogy%20Specification.md) and [native tool-selection route](../../Reasoning/Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) for the actual assessment method and availability. Do not represent a manual review as execution of a native tool. If the user requests “RTC”, identify and verify its exact current specification before claiming an RTC grade; there is no verified `RTC Specification.md` at the standard Tool Specifications path.
 
-Inspect each identity in [the canonical glyph registry](staged/components/runtime/terminal-objects.js) through [the native camera](staged/components/runtime/geometry.js) and [Gallery adapter](staged/component-gallery-adapter.js). Record conceptual distinctions, meaningful XYZ depth, semantic motion, reduced-motion legibility and the rendered result separately. Source code that constructs 3D points does **not** alone prove the object looks or teaches in 3D. Repair only demonstrated weaknesses in the existing shared renderer, then use [the existing release procedure](#start-here-change--live-website) when publication is part of the request. Do not add a second camera, a new workflow or a separate Gallery glyph implementation.
+Inspect each identity in [the canonical glyph registry](src/components/runtime/terminal-objects.js) through [the native camera](src/components/runtime/geometry.js) and [Gallery adapter](src/component-gallery-adapter.js). Record conceptual distinctions, meaningful XYZ depth, semantic motion, reduced-motion legibility and the rendered result separately. Source code that constructs 3D points does **not** alone prove the object looks or teaches in 3D. Repair only demonstrated weaknesses in the existing shared renderer, then use [the existing release procedure](#start-here-change--live-website) when publication is part of the request. Do not add a second camera, a new workflow or a separate Gallery glyph implementation.
 
 ### Repair work versus publication: no artificial gate
 
@@ -33,7 +33,7 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 
 | Entry | Responsibility |
 | --- | --- |
-| [staged/](staged/) | Editable standalone application, including the manifest, shell, components, data, markup and Gallery transport. The name is a source location, not a deployment candidate. |
+| [src/](src/) | Editable standalone application, including the manifest, shell, components, data, markup and Gallery transport. This is the canonical editable source, not generated output. |
 | [tools/](tools/) | Application build, release preparation, output checks and navigation validation. |
 | [tests/](tests/) | Focused model, geometry, Gallery lifecycle and browser regression tests. |
 | [Documentation/](Documentation/) | Application design references, including terminal semantics. |
@@ -44,13 +44,13 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 | Location | Contents and first route |
 | --- | --- |
 | [Documentation/](Documentation/) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) explains terminal identities and their teaching distinctions. |
-| [staged/components/](staged/components/) | Runtime, model, education, map and styles assembled in [manifest order](staged/manifest.json). |
-| [staged/data/](staged/data/) and [markup/](staged/markup/) | Visual data and HTML fragments used by the builder. |
-| [staged/](staged/) root files | The manifest and shell define assembly; the component bridge, transport, isolated view and Gallery adapter connect consumers; diagram and companion files provide shared data and behaviour. |
+| [src/components/](src/components/) | Runtime, model, education, map and styles assembled in [manifest order](src/manifest.json). |
+| [src/data/](src/data/) and [markup/](src/markup/) | Visual data and HTML fragments used by the builder. |
+| [src/](src/) root files | The manifest and shell define assembly; the component bridge, transport, isolated view and Gallery adapter connect consumers; diagram and companion files provide shared data and behaviour. |
 | [tests/](tests/) | Focused model and geometry tests plus Gallery lifecycle and browser component tests. Inspect the relevant test before changing behaviour. |
 | [tools/](tools/) | [build.py](tools/build.py) builds locally; [prepare_release.py](tools/prepare_release.py) qualifies a candidate; the remaining scripts support Gallery preview, release source and catalogue, public export, output and navigation checks. |
 
-The name `staged` identifies the editable source, not a temporary release candidate. [build.py](tools/build.py) resolves it by path, and the manifest lists its component inputs. Trace these references and downstream consumers before moving files.
+The `src/` directory is the canonical editable application source. [build.py](tools/build.py) resolves it by path, and the manifest lists its component inputs. Trace these references and downstream consumers before moving files.
 
 The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
 
@@ -58,49 +58,49 @@ Hand Gesture Control is a separate project; use its [project entry point](https:
 
 ### Renderer responsibility map
 
-The runtime is assembled in [manifest order](staged/manifest.json), so functions in different files share the application context. The renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
+The runtime is assembled in [manifest order](src/manifest.json), so functions in different files share the application context. The renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
 
 | Change | Entry point and responsibility | Connected consumer |
 | --- | --- | --- |
-| Camera rotation or perspective | [`cameraVector()` and `project()`](staged/components/runtime/geometry.js): world coordinates to camera/screen | [Gallery camera forwarding](staged/component-gallery-adapter.js) |
-| Reviewed terminal identity or 3D artwork | [`reviewedTerminalGlyph()` and `terminalCompositionHelpers()`](staged/components/runtime/terminal-objects.js) and [terminal pedagogy](Documentation/Terminal%20Object%20Audit.md) | [`terminalGlyph()` fallback](staged/components/runtime/terminal-objects.js) |
-| Relationship paths and animation | [`RELATION_MOTION` and `relationGlyphFrame()`](staged/components/runtime/animation.js), [`RELATION_GLYPH_PATHS`](staged/components/model/visual-definitions.js) and [`drawRelationGlyph()`](staged/components/runtime/geometry.js) | [`drawScene()`](staged/components/runtime/geometry.js) |
-| Semantic dive navigation and camera transitions | [`semanticDiveCamera()`, `semanticDiveSource()` and `semanticZoom()`](staged/components/runtime/navigation.js) | [semantic scene layout](staged/components/runtime/semantic-geometry.js) |
-| Semantic coordinate systems | [`semanticSpec()` and `semanticProject()`](staged/components/runtime/semantic-geometry.js) | [`semanticScene()`](staged/components/runtime/semantic-geometry.js) |
-| Affect and valence | [`affectStageLayout()`, `valenceBLayout()`](staged/components/runtime/semantic-geometry.js) | [`drawAffectModelB()`](staged/components/runtime/semantic-geometry.js) |
-| Is-space gyroscope | [`isGyroRings()`, `drawIsGyroscope()`](staged/components/runtime/semantic-geometry.js) | [`semanticDraw()`](staged/components/runtime/semantic-geometry.js) |
-| Ought topology and navigation | [`oughtGroupSpec()`, `oughtRootLayout()`](staged/components/runtime/semantic-geometry.js) | [`drawOughtNativeStage()`](staged/components/runtime/semantic-geometry.js) |
-| Scene composition and interaction | [`drawCurrent()`, `drawScene()`](staged/components/runtime/geometry.js) and [`semanticScene()`](staged/components/runtime/semantic-geometry.js) | [animation frame orchestration](staged/components/runtime/animation.js) |
+| Camera rotation or perspective | [`cameraVector()` and `project()`](src/components/runtime/geometry.js): world coordinates to camera/screen | [Gallery camera forwarding](src/component-gallery-adapter.js) |
+| Reviewed terminal identity or 3D artwork | [`reviewedTerminalGlyph()` and `terminalCompositionHelpers()`](src/components/runtime/terminal-objects.js) and [terminal pedagogy](Documentation/Terminal%20Object%20Audit.md) | [`terminalGlyph()` fallback](src/components/runtime/terminal-objects.js) |
+| Relationship paths and animation | [`RELATION_MOTION` and `relationGlyphFrame()`](src/components/runtime/animation.js), [`RELATION_GLYPH_PATHS`](src/components/model/visual-definitions.js) and [`drawRelationGlyph()`](src/components/runtime/geometry.js) | [`drawScene()`](src/components/runtime/geometry.js) |
+| Semantic dive navigation and camera transitions | [`semanticDiveCamera()`, `semanticDiveSource()` and `semanticZoom()`](src/components/runtime/navigation.js) | [semantic scene layout](src/components/runtime/semantic-geometry.js) |
+| Semantic coordinate systems | [`semanticSpec()` and `semanticProject()`](src/components/runtime/semantic-geometry.js) | [`semanticScene()`](src/components/runtime/semantic-geometry.js) |
+| Affect and valence | [`affectStageLayout()`, `valenceBLayout()`](src/components/runtime/semantic-geometry.js) | [`drawAffectModelB()`](src/components/runtime/semantic-geometry.js) |
+| Is-space gyroscope | [`isGyroRings()`, `drawIsGyroscope()`](src/components/runtime/semantic-geometry.js) | [`semanticDraw()`](src/components/runtime/semantic-geometry.js) |
+| Ought topology and navigation | [`oughtGroupSpec()`, `oughtRootLayout()`](src/components/runtime/semantic-geometry.js) | [`drawOughtNativeStage()`](src/components/runtime/semantic-geometry.js) |
+| Scene composition and interaction | [`drawCurrent()`, `drawScene()`](src/components/runtime/geometry.js) and [`semanticScene()`](src/components/runtime/semantic-geometry.js) | [animation frame orchestration](src/components/runtime/animation.js) |
 
-The two runtime files are now separate in [manifest order](staged/manifest.json), with `terminal-objects.js` immediately after `geometry.js`. They share the same application bindings and camera. Any further split must preserve load order and be verified against native browser, Gallery and OBS behaviour. The table is an internal navigation map, not a new implementation layer.
+The two runtime files are now separate in [manifest order](src/manifest.json), with `terminal-objects.js` immediately after `geometry.js`. They share the same application bindings and camera. Any further split must preserve load order and be verified against native browser, Gallery and OBS behaviour. The table is an internal navigation map, not a new implementation layer.
 
 ### Where to edit
 
 | Concern | Canonical path |
 | --- | --- |
-| Application shell, resources and manifest | [staged source](staged/) |
-| Terminal glyph artwork and spatial painter | [terminal-objects.js](staged/components/runtime/terminal-objects.js) |
-| Native Canvas projection and scene geometry | [geometry.js](staged/components/runtime/geometry.js) |
-| Semantic layouts | [semantic-geometry.js](staged/components/runtime/semantic-geometry.js) |
-| Animation clocks, relationship motion profiles and frame choreography | [animation.js](staged/components/runtime/animation.js) |
-| Authored relationship glyph silhouettes | [visual-definitions.js](staged/components/model/visual-definitions.js) |
-| OBS presentation layer | [presentation-display.js](staged/components/runtime/presentation-display.js) |
-| Native Gallery transport | [component-gallery-adapter.js](staged/component-gallery-adapter.js) |
+| Application shell, resources and manifest | [source directory](src/) |
+| Terminal glyph artwork and spatial painter | [terminal-objects.js](src/components/runtime/terminal-objects.js) |
+| Native Canvas projection and scene geometry | [geometry.js](src/components/runtime/geometry.js) |
+| Semantic layouts | [semantic-geometry.js](src/components/runtime/semantic-geometry.js) |
+| Animation clocks, relationship motion profiles and frame choreography | [animation.js](src/components/runtime/animation.js) |
+| Authored relationship glyph silhouettes | [visual-definitions.js](src/components/model/visual-definitions.js) |
+| OBS presentation layer | [presentation-display.js](src/components/runtime/presentation-display.js) |
+| Native Gallery transport | [component-gallery-adapter.js](src/component-gallery-adapter.js) |
 | Terminal inventory, semantics and remaining repairs | [Terminal Object Architecture](Documentation/Terminal%20Object%20Audit.md) |
 | Release preparation and regression tests | [prepare_release.py](tools/prepare_release.py), [tests](tests/) |
 | Qualified Pages output (generated, not editable source) | [generated Triangles artifacts](../../docs/Triangles/) |
 | Broader ownership and private Study Guide boundaries | [Visual Sites Living Plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) |
 
-**Permanent capabilities, not migration tasks:** the native 3D camera ([`cameraVector()` and `project(v,camera)`](staged/components/runtime/geometry.js)), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The reviewed terminal painter passes the host camera through native `projectCameraVector()`; release and Gallery camera regression evidence remain required. The experimental `terminal-3d-primitives.js` (removed from the current tree) is not production authority.
+**Permanent capabilities, not migration tasks:** the native 3D camera ([`cameraVector()` and `project(v,camera)`](src/components/runtime/geometry.js)), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The reviewed terminal painter passes the host camera through native `projectCameraVector()`; release and Gallery camera regression evidence remain required. The experimental `terminal-3d-primitives.js` (removed from the current tree) is not production authority.
 
-`REVIEWED_TERMINAL_IDENTITIES` in `terminal-objects.js` is the explicit reviewed-terminal registry; `reviewedTerminalGlyph()` dispatches those identities and `terminalCompositionHelpers()` owns shared scene operations. [object-registry.js](staged/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
+`REVIEWED_TERMINAL_IDENTITIES` in `terminal-objects.js` is the explicit reviewed-terminal registry; `reviewedTerminalGlyph()` dispatches those identities and `terminalCompositionHelpers()` owns shared scene operations. [object-registry.js](src/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
 
 ## Navigation
 
 
 ### Function-level navigation: 3D terminal change
 
-Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/terminal-objects.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `terminalSpatialPainter()` provides camera-projected XYZ strokes, luminous nodes, shells, arrows, lightly filled faces and selective solids; `terminalCompositionHelpers()` supplies scene-level routes, labels, agents and markers; Ought peer groups and research details consume it in [semantic-geometry.js](staged/components/runtime/semantic-geometry.js). This is a navigational chain, not an additional release process.
+Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](src/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](src/components/runtime/terminal-objects.js) → [Gallery adapter camera-state forwarding](src/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `terminalSpatialPainter()` provides camera-projected XYZ strokes, luminous nodes, shells, arrows, lightly filled faces and selective solids; `terminalCompositionHelpers()` supplies scene-level routes, labels, agents and markers; Ought peer groups and research details consume it in [semantic-geometry.js](src/components/runtime/semantic-geometry.js). This is a navigational chain, not an additional release process.
 
 **Runtime split:** `geometry.js` owns camera, projection, relationship path sampling/Canvas painting and scene composition; `animation.js` owns relationship motion profiles, timing and frame choreography; `visual-definitions.js` owns authored relationship glyph silhouettes; `navigation.js` owns semantic dive transitions; `terminal-objects.js` owns the reviewed terminal registry, spatial painter, shared composition helpers, identity choreography and fallback. The manifest loads terminal objects immediately after geometry in the same shared runtime. Keep a single camera and renderer.
 
@@ -112,11 +112,11 @@ Use these examples to verify that contextual navigation reaches the existing own
 
 | Request | First implementation to inspect | Meaning and consumer | Avoid |
 | --- | --- | --- | --- |
-| Make a terminal object genuinely three-dimensional | [native camera in geometry.js](staged/components/runtime/geometry.js) and [reviewed glyphs in terminal-objects.js](staged/components/runtime/terminal-objects.js) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) and [Gallery adapter](staged/component-gallery-adapter.js) | Introducing a second camera or promoting the retired `terminal-3d-primitives.js` implementation without consolidation |
-| Change semantic position or depth | [`semanticSpec()` and `semanticProject()` in semantic-geometry.js](staged/components/runtime/semantic-geometry.js) | [Native camera/projector](staged/components/runtime/geometry.js) and [manifest](staged/manifest.json) | Treating semantic coordinates as screen pixels |
-| Repair motion or transitions | [animation.js](staged/components/runtime/animation.js) | [Native renderer](staged/components/runtime/geometry.js) and [state](staged/components/runtime/state.js) | Adding an independent frame clock |
-| Change Gallery camera behaviour | [Gallery adapter](staged/component-gallery-adapter.js) | [Native component transport](staged/) and [Gallery README](../Triangle%20Gallery/README.md) | Copying glyph painting into Gallery |
-| Change OBS glow | [presentation-display.js](staged/components/runtime/presentation-display.js) | [Native renderer](staged/components/runtime/geometry.js) | Replacing foreground pixels with a second renderer |
+| Make a terminal object genuinely three-dimensional | [native camera in geometry.js](src/components/runtime/geometry.js) and [reviewed glyphs in terminal-objects.js](src/components/runtime/terminal-objects.js) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) and [Gallery adapter](src/component-gallery-adapter.js) | Introducing a second camera or promoting the retired `terminal-3d-primitives.js` implementation without consolidation |
+| Change semantic position or depth | [`semanticSpec()` and `semanticProject()` in semantic-geometry.js](src/components/runtime/semantic-geometry.js) | [Native camera/projector](src/components/runtime/geometry.js) and [manifest](src/manifest.json) | Treating semantic coordinates as screen pixels |
+| Repair motion or transitions | [animation.js](src/components/runtime/animation.js) | [Native renderer](src/components/runtime/geometry.js) and [state](src/components/runtime/state.js) | Adding an independent frame clock |
+| Change Gallery camera behaviour | [Gallery adapter](src/component-gallery-adapter.js) | [Native component transport](src/) and [Gallery README](../Triangle%20Gallery/README.md) | Copying glyph painting into Gallery |
+| Change OBS glow | [presentation-display.js](src/components/runtime/presentation-display.js) | [Native renderer](src/components/runtime/geometry.js) | Replacing foreground pixels with a second renderer |
 
 **Navigation pass criterion:** starting from the [root task router](../../README.md), [Claude guide](../../CLAUDE.md), [repository Knowledge Web](../../Reasoning/Documentation/Knowledge%20Web.md), [Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) or this README, the first concrete implementation route for a terminal 3D repair must lead to the production geometry functions above. If it leads to an experimental helper, historical plan or generated page as the editing authority, repair the route at its entry point. This is a documentation check, not a substitute for browser or release verification.
 
@@ -127,7 +127,7 @@ Use these examples to verify that contextual navigation reaches the existing own
 
 A request explicitly including **live publication** includes both implementation and publication. Work on source repairs continues independently when publication capability is unavailable; do not conflate source completion with a live release.
 
-1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical [staged source](staged/) files. Gallery uses the shared renderer, not a second artwork implementation.
+1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical [source directory](src/) files. Gallery uses the shared renderer, not a second artwork implementation.
 2. Run the focused tests and repair failures. For a complete standalone release, prepare the existing release candidate on authorised Windows with Python, Node 22 and Edge:
 
    ```powershell
@@ -159,7 +159,7 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 ### Standalone release acceptance test
 
-Given a terminal-symbol or geometry repair, locate the actual editable source under [`staged/`](staged/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
+Given a terminal-symbol or geometry repair, locate the actual editable source under [`src/`](src/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
 
 ## Exceptions and Boundaries
 

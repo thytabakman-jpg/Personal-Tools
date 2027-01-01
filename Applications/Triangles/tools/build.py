@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, non-publishing Triangle standalone/component builder from reviewed staging."""
+"""Local, non-publishing Triangle standalone/component builder from canonical source."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGED = ROOT / "staged"
+SOURCE = ROOT / "src"
 FRAGMENTS = {
  "TRIANGLE_BRAND":"markup/brand.html",
  "TRIANGLE_TOOLBAR_NAV":"markup/toolbar-navigation.html",
@@ -21,7 +21,7 @@ FRAGMENTS = {
  "TRIANGLE_DIALOGS":"markup/dialogs.html",
 }
 def read(path):
-    return (STAGED/path).read_text(encoding="utf-8")
+    return (SOURCE/path).read_text(encoding="utf-8")
 
 def build(component=False):
     manifest=json.loads(read("manifest.json"))

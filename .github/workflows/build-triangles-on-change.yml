@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Applications/Triangles/staged/**'
+      - 'Applications/Triangles/src/**'
       - 'Applications/Triangles/tools/**'
       - 'Applications/Triangles/tests/**'
       - 'Applications/Triangle Gallery/Triangle Gallery.template'
