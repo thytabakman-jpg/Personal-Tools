@@ -2,7 +2,7 @@
 
 ## Start here: current task routes
 
-This document combines active tool guidance and historical research/implementation notes. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
+This document routes current tool guidance and implementation references. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
 
 | Task | Current authority | Evidence or execution |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Current implementations and boundaries are defined by the [Question specificatio
 
 ## Purpose and navigation
 
-This README is the current navigation index and also retains clearly labelled historical research, receipts and status snapshots. The task router and current implementation are authoritative for navigation; historical snapshots are not evidence of current runtime status. It is not a second tool specification. The [root README](../README.md) owns the system goal and execution/distribution procedure; the [Tool Documentation Standard](Tool%20Documentation%20Standard.md) owns cross-tool boundary rules and information architecture; the [Knowledge Web](Knowledge%20Web.md) owns typed relationship and file navigation. Individual specifications own exact semantics, evidence obligations and implementation correspondence.
+This README is the current navigation index. The task router and current implementation are authoritative for navigation; historical snapshots are not evidence of current runtime status. It is not a second tool specification. The [root README](../README.md) owns the system goal and execution/distribution procedure; the [Tool Documentation Standard](Tool%20Documentation%20Standard.md) owns cross-tool boundary rules and information architecture; the [Knowledge Web](Knowledge%20Web.md) owns typed relationship and file navigation. Individual specifications own exact semantics, evidence obligations and implementation correspondence.
 
 Host-side operations: [Repository Maintenance](../Maintenance/README.md), including the read-only Local YAML Inventory and GitHub Maintenance utilities (separate from the portable reasoning tools).
 
@@ -118,10 +118,6 @@ The [root execution boundary](../README.md#persistent-execution-boundary) and [C
 
 [ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. See [implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py). Historical version and test receipts are retained in the [README evidence archive](History/Readme%20Evidence/README.md); current qualification requires fresh evidence.
 
-## Archived runtime status snapshot (not current release qualification)
-
-Archived as [historical Documentation README evidence](History/Readme%20Evidence/Documentation__README.md). This is not current runtime or release authority.
-
 ## Development priorities
 
 1. Preserve the system goal, independent tool ownership and optional composition. Resolve material cross-tool semantic collisions before expanding implementation.
@@ -132,11 +128,7 @@ Archived as [historical Documentation README evidence](History/Readme%20Evidence
 
 ## Recovery and migration constraints
 
-Historical recovery counted 272 labelled passages and 57 verified retirements at an earlier checkpoint; a later supplementary recovery added 61 passages. These are historical, non-unique counts, not a current exhaustive inventory. Do not infer retirement of the remaining material. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
-
-## Historical evidence
-
-Archived as [historical Documentation README evidence](History/Readme%20Evidence/Documentation__README.md). This is not current runtime or release authority.
+Past recovery counts are not evidence of a complete current inventory. Do not infer retirement of unverified material. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
 
 ## Shared collaboration and mathematical optimization
 
