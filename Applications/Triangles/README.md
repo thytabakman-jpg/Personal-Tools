@@ -56,6 +56,16 @@ The [Gallery application](../Triangle%20Gallery/README.md) owns its interface an
 
 Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
 
+### Test maintenance: preserve signal, avoid test accumulation
+
+The [tests directory](tests/) contains seven focused Node contract files and one Chromium integration harness. They serve different purposes: the focused files check geometry, semantic distinctions and Gallery source lifecycle; the browser harness checks assembled rendering and transport. A test count is not a quality target.
+
+**Find and repair before adding:** For each defect, identify the observable failure and its existing test owner. Prefer correcting a misleading assertion, extending a relevant existing case or deleting a redundant or obsolete test over creating another file. Add a new test only when a distinct, important regression would otherwise remain unprotected. Do not create a test merely because source code changed.
+
+**Known test limitation:** Several focused Node tests extract production functions using source-text boundaries and execute slices in a VM. They can fail when a function is moved or renamed without a behaviour change, and passing them does not prove the full application renders correctly. Treat them as narrow contracts, not independent evidence of visual quality. When refactoring, repair their extraction boundary or replace it with an existing executable public interface where practical; do not add parallel tests for the same invariant.
+
+**Pruning rule:** Before removing a test, establish whether another retained test covers the same failure mode, and confirm it is not an active release requirement. Keep meaningful semantic contrasts (such as Choice versus Possibility, Orienting versus Approach, and Necessity across contexts) even when their fixtures look similar. Prefer fewer trustworthy assertions over more shallow checks. Use the existing browser harness for integration; do not spawn another browser framework.
+
 ### Component ownership at four levels
 
 The source tree uses one assembly manifest, [src/manifest.json](src/manifest.json), as the authoritative load-order list. Navigate by responsibility rather than adding another wrapper directory:
