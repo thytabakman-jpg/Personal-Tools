@@ -1,5 +1,9 @@
 # Personal Tools and My Drawing Library
 
+## Reading map
+
+**Fast route:** [Task ownership](#start-here-task-ownership-and-navigation) → canonical source → its tests and release. For a broad inventory use [Root directory map](#root-directory-map); for tool semantics use [Tools documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md); for historical material use the relevant later section only after confirming the current owner. The remainder of this long README contains distinct tool contracts and historical context, not a single sequential onboarding procedure.
+
 ## Start here: task ownership and navigation
 
 This repository contains two independently maintained systems: the [My Drawing Library](docs/README.md), which owns educational SVG artwork and its public site, and [Personal Tools](Documentation/README.md), which owns Python utilities and supporting code. **Choose the system by the task, not by the current folder or a similar-looking filename.** The current [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the inventory; the links below identify the editing authority.
