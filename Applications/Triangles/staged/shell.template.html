@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <!-- === Document Metadata === -->
+  <meta charset="utf-8"/>
+  <meta name="website-release-witness" content="study-guide-v1.1-integration-candidate"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#080f1c" name="theme-color"/>
+  <title>Tzvi’s Study Guide v1.1</title>
+  <!-- === Triangle Stylesheet Slot === -->
+  <style>{{TRIANGLE_CSS}}</style>
+  <meta name="pb-hosted" content="false"/>
+  <!-- === Host Style Integration Slot === -->
+  {{STYLES_GLUE}}
+</head>
+<body>
+  <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
+  <script>if (document.documentElement.dataset.obsOutput !== "true" && new URLSearchParams(location.search).get("obs") !== "1") document.body.classList.add("study-mode");</script>
+  <!-- === Application Shell === -->
+  <main data-app-version="11.24">
+    <!-- === Brand, Title & Study Mode === -->
+    <header>
+      {{TRIANGLE_BRAND}}
+      <div>
+        <h1 data-triangle-title="Tzvi's Triangles">Tzvi's Study Guide</h1>
+        <p data-triangle-subtitle="Explore thoughts, feelings and behaviours">Counselling practice and interactive learning</p>
+      </div>
+      <button type="button" id="studyModeSwitch" class="study-mode-switch">Explore Triangles</button>
+    </header>
+    <!-- === Workspace: Triangle Stage & Learning Companion === -->
+    <div class="workspace">
+      <section class="visual" id="triangleVisual">
+        <!-- === Toolbar Navigation, Controls & Settings Slots === -->
+        <div class="toolbar">
+          <div class="toolbar-scroll" id="toolbarScroll">
+            {{TRIANGLE_TOOLBAR_NAV}}{{PB_NAV}}{{TRIANGLE_TOOLBAR_CONTROLS}}
+          </div>
+          {{TRIANGLE_SETTINGS}}
+        </div>
+        <!-- === Triangle Map, Canvas & Stage Controls Slots === -->
+        <div class="stage" id="stage">
+          {{TRIANGLE_MAP}}
+          <canvas aria-label="Rotating triangular psychological space; select a glowing portal to enter its own space." id="space"></canvas>
+          <section id="dimensionPanel" aria-label="Interactive conceptual model" hidden></section>
+          {{TRIANGLE_STAGE_CONTROLS}}
+        </div>
+        <!-- === Purple Book Root Slot === -->
+        {{PB_ROOT}}
+      </section>
+      <!-- === Learning Companion Slots === -->
+      <aside aria-label="Learning companion" id="companion">
+        {{TRIANGLE_COMPANION}}{{PB_COMPANION}}
+      </aside>
+    </div>
+    <!-- === Footer, Accessible Status & Dialog Slots === -->
+    {{TRIANGLE_FOOTER}}
+    <div aria-live="polite" class="sr" id="status"></div>
+    {{TRIANGLE_DIALOGS}}
+  </main>
+  <!-- === Runtime and host integration: renderer first, host adapters second === -->
+  <!-- === Triangle Runtime Script Slot === -->
+  <script>{{TRIANGLE_JS}}</script>
+  <!-- === Study Guide Integration Scripts: Keep Sentinel and Slot Order Intact === -->
+  <!--SG-OBS-STUDY-START-->{{PB_SCRIPTS}}{{BRIDGE}}{{HOST_CLIENTS}}<!--SG-OBS-STUDY-END-->
+</body>
+</html>

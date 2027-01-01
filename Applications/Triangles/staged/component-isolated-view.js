@@ -1,0 +1,87 @@
+/* Private native object-view adapter. No artwork, geometry paths or independent
+ * painter definitions live here. It selects the existing canonical painters,
+ * projects the viewing camera and drives the existing phase variables.
+ * Installed only for an explicit isolated component request.
+ */
+function installTriangleIsolatedView(spec) {
+  const {kind,space,name,record}=spec;
+  const planar=kind==='glyph'||kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
+  let time=0,rate=1,roll=0,orbitPitch=0;
+  const canonicalRings=isGyroRings;
+  // Camera offsets belong to this instance; the same native ring projection
+  // applies them, including the disc, orbit, label and bead geometry.
+  isGyroRings=radius=>canonicalRings(radius).map(r=>({...r,tilt:r.tilt+orbitPitch,yaw:r.yaw+yaw}));
+  function applyTime(){
+    const t=time;
+    padPhase=t*AFFECT_DEMO_SPEED;
+    isGyroPhase=t*SEMANTIC_PHASE_RATE;
+    isGyroPrecession=t*.30;
+    parentSpinAngle=motionAdvanceAngle(0,t,rotationSpeed);
+    parentRockPhase=t*(.25+tumbleSpeed*.10)%(2*Math.PI);
+    parentTumbleAngle=(20+8*motionRock())*Math.PI/180;
+    childPhase=motionAdvanceAngle(0,t,childRotation);
+    feelingsGyroSpinAngle=motionAdvanceAngle(0,t,-rotationSpeed*.80);
+    feelingsGyroPrecessionAngle=t*.30%(2*Math.PI);
+  }
+  // The canonical frame loop still paints each frame; replace only its local
+  // phase source so pause, seek and frame stepping cover every motion phase.
+  advanceScenePhases=(dt)=>{if(spin)time+=dt/1000*rate;applyTime();};
+  function paint(){
+    hit=[];edgeHit=[];
+    const centre={x:W/2,y:H/2};
+    const r=Math.min(W,H)*.33;
+    const camera={yaw,pitch:.91+orbitPitch,zoom:1,panX:0,panY:0};
+    ctx.save();
+    ctx.translate(centre.x+panX,centre.y+panY);
+    ctx.scale(zoom,zoom);
+    ctx.rotate(roll);
+    if(planar){
+      // Project the actual artwork plane; do not manufacture thickness.
+      const project=v=>motionRotateVector(motionRotateVector(v,[0,1,0],yaw),[1,0,0],orbitPitch);
+      const x=project([1,0,0]),y=project([0,1,0]);
+      ctx.transform(x[0],x[1],y[0],y[1],0,0);
+    }
+    ctx.translate(-centre.x,-centre.y);
+    try{
+      if(kind==='glyph'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name))){
+        if(!reviewedTerminalGlyph(name,centre,r,1,ctx))throw Error('No native terminal painter: '+name);
+      }else if(kind==='edge'){
+        const a={x:W*.12,y:centre.y,n:record.a},b={x:W*.88,y:centre.y,n:record.b};
+        line(a,b,displayConceptColour(a.n),displayConceptColour(b.n),2,.92);
+        if(space==='Thoughts'&&record.label==='Discrepancy')drawThoughtsProductTile(a,b,false,2.5);
+        else if(space!=='root')drawRelationGlyph(space,record,a,b,false,2.5);
+        text(a.n,a.x+12,a.y-24,11,displayConceptColour(a.n),600);
+        text(b.n,b.x-12,b.y-24,11,displayConceptColour(b.n),600);
+      }else if(kind==='axis'){
+        const direction=semanticSpec('Feelings').axes.find(a=>a.n===name).v;
+        const frame=padFrame({yaw,pitch:orbitPitch,zoom:1.5,panX:0,panY:0},centre);
+        const project=affectAttachSpatial(u=>frame(direction.map(x=>x*u)),name,frame);
+        const queue=[];
+        affectAxisPulse(project,name,affectAxisLineState(name,padPhase),1,1.5,true,queue);
+        affectPaintList(queue);
+      }else if(kind==='detail'){
+        oughtTerminalModel(name,centre,r,camera);
+      }else if(kind==='group'||(kind==='node'&&space==='Ought'&&isNativeOughtGroup(name))){
+        oughtExpandedGroup(name,{...centre,r:r*.9},camera,1,false);
+      }else{
+        const key=kind==='node'?name:space;
+        if(key==='Is')drawIsGyroscope(v=>({x:centre.x+v[0]*r,y:centre.y+v[1]*r,z:v[2]}));
+        else if(key==='Feelings'&&feelingsMode==='pad')drawPAD({yaw,pitch:orbitPitch,zoom:1.3,panX:0,panY:0},false,1,centre);
+        else drawAny(key,camera,{interactive:false,at:centre});
+      }
+    }finally{ctx.restore();}
+  }
+  drawCurrent=paint;
+  function setState(value){
+    if(Number.isFinite(value.pitch))orbitPitch=clamp(value.pitch,-Math.PI,Math.PI);
+    if(Number.isFinite(value.roll))roll=clamp(value.roll,-Math.PI,Math.PI);
+    if(Number.isFinite(value.rate))rate=clamp(value.rate,.05,4);
+    if(Number.isFinite(value.yaw))yaw=value.yaw;
+    if(Number.isFinite(value.zoom))zoom=clamp(value.zoom,.25,4);
+    if(Number.isFinite(value.panX))panX=clamp(value.panX,-W,W);
+    if(Number.isFinite(value.panY))panY=clamp(value.panY,-H,H);
+  }
+  applyTime();
+  return {setState,seek(seconds){time=Math.max(0,seconds);applyTime();},step(frames){spin=false;time=Math.max(0,time+frames/30);applyTime();},
+    state(){return {time,rate,roll,orbitPitch};}};
+}

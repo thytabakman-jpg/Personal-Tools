@@ -1,0 +1,51 @@
+/* Drawing Library consumer adapter. The UI owns its existing review IDs,
+ * notes, filters, camera controls and timeline. Native renderers own painting.
+ * No dependency on Study Guide HTML or private repository credentials.
+ */
+(function(root){
+  'use strict';
+  const views=new WeakMap();
+  function nativeId(r){
+    switch(r.kind){
+      case 'triangle':return 'space:'+r.key;
+      case 'gyro':return 'space:Is';
+      case 'tetra':return 'group:Ought:Four';
+      case 'pad':return 'space:Feelings';
+      case 'axis':return 'axis:Feelings:'+r.key;
+      case 'glyph':return 'glyph:'+r.key;
+      case 'relation':return 'edge:'+r.space+':'+r.edge.a+':'+r.edge.b;
+      default:throw Error('No canonical viewer identity: '+r.kind);
+    }
+  }
+  function mount(host,record,options){
+    const id=nativeId(record);
+    const controller=root.TriangleComponentTransport.mount({element:host,componentId:id,
+      sourceUrl:options.sourceUrl,sourceRevision:options.sourceRevision,mode:'isolated'});
+    const frame=host.querySelector('iframe');
+    frame.loading='eager';
+    frame.style.pointerEvents='none';
+    frame.tabIndex=-1;
+    let lastState='',lastTime=null;
+    function render(r,t){
+      const error=controller.getError();
+      if(error)throw Error(error);
+      if(!controller.isReady())return;
+      const state={yaw:r.yaw||0,pitch:r.pitch||0,roll:r.roll||0,zoom:r.zoom||1,panX:r.panX||0,panY:r.panY||0};
+      const key=JSON.stringify(state);
+      if(key!==lastState){controller.setState(state);lastState=key;}
+      // Use the existing gallery's shared timeline, including global speed,
+      // per-object playback rate, pause, restart and exact frame stepping.
+      if(t!==lastTime){controller.seek(t);lastTime=t;}
+    }
+    return {id,controller,render,dispose(){controller.dispose();}};
+  }
+  function render(record,time,options){
+    const host=record.canvas,id=nativeId(record);
+    let view=views.get(host);
+    if(view&&view.id!==id){view.dispose();view=null;}
+    if(!view){view=mount(host,record,options);views.set(host,view);}
+    view.render(record,time);
+  }
+  function dispose(host){const view=views.get(host);if(view){view.dispose();views.delete(host);}}
+  root.NativeTriangleGallery=Object.freeze({nativeId,mount,render,dispose});
+})(window);
