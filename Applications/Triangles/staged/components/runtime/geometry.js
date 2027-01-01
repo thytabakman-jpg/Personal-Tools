@@ -692,16 +692,20 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const radius=.011*w;
   const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
   const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
-  const near=offsets.map(offset=>spatial(shift(a,offset)));
-  const far=offsets.map(offset=>spatial(shift(b,offset)));
+  // Cache each beam corner's camera projection and depth once. Neural and
+  // Bodily draw hundreds of beams per frame; recomputing corners for every
+  // adjacent face needlessly multiplies camera transforms.
+  const corners=offsets.map(offset=>{
+   const start=shift(a,offset),end=shift(b,offset);
+   return {near:spatial(start),far:spatial(end),
+    nearDepth:coordinates.depth(start),farDepth:coordinates.depth(end)};
+  });
   // Draw distant faces first using the existing host-camera depth.
-  const faces=offsets.map((_,i)=>{
-   const next=(i+1)%offsets.length;
-   const vertices=[near[i],far[i],far[next],near[next]];
-   const depth=(coordinates.depth(shift(a,offsets[i]))+
-    coordinates.depth(shift(b,offsets[i]))+
-    coordinates.depth(shift(a,offsets[next]))+
-    coordinates.depth(shift(b,offsets[next])))/4;
+  const faces=corners.map((corner,i)=>{
+   const next=corners[(i+1)%corners.length];
+   const vertices=[corner.near,corner.far,next.far,next.near];
+   const depth=(corner.nearDepth+corner.farDepth+
+    next.nearDepth+next.farDepth)/4;
    return {vertices,depth,i};
   }).sort((x,y)=>y.depth-x.depth);
   paint.save();
