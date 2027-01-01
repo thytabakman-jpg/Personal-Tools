@@ -526,6 +526,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // The caller owns screen anchor/radius; never apply global pan/zoom twice.
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
  const spatial=(v3)=>projectCameraVector(v3,hostCamera,at,r);
+ // Shared topology: Possibility displays all alternatives, Choice selects one.
+ // Keep these coordinates identical so the visual comparison teaches a
+ // change in commitment rather than an accidental change in available worlds.
+ const modalAlternatives=()=>({
+  origin:[-.82,0,0],
+  fork:[-.28,0,0],
+  endpoints:[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]]
+ });
+
  const spatialLine=(a,b,opacity=.8,w=1)=>{
   const aa=spatial(a),bb=spatial(b);
   line(aa,bb,c,c,width(w),opacity,paint);
@@ -608,13 +617,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    case 'Possibility': {
     // Three simultaneously accessible futures, separated in actual depth.
     // No branch is privileged: equal stroke weight encodes equal availability.
-    const origin = [-.82, 0, 0];
-    const fork = [-.28, 0, 0];
-    const alternatives = [
-     [.69, -.44, -.48],
-     [.84, 0, .05],
-     [.69, .44, .48]
-    ];
+    const {origin, fork, endpoints: alternatives} = modalAlternatives();
     spatialLine(origin, fork, .8, 1.3);
     spatialNode(origin, .055);
     spatialNode(fork, .055);
@@ -772,13 +775,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // A choice is a commitment, not the disappearance of other possibilities.
     // All three depth-separated options remain visible; one route is emphasised
     // and receives a moving marker. This contrasts with Possibility above.
-    const origin = [-.82, 0, 0];
-    const fork = [-.28, 0, 0];
-    const alternatives = [
-     [.69, -.44, -.48],
-     [.84, 0, .05],
-     [.69, .44, .48]
-    ];
+    const {origin, fork, endpoints: alternatives} = modalAlternatives();
     const selectedIndex = 1;
     const phase = cyc(t * .13);
     spatialLine(origin, fork, .82, 1.2);
