@@ -467,7 +467,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  case 'Do':{
   const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
   box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);arrow(gateAt,b,.88,1.6);
-  beamPath(route,.55,1.2);seek(route,cyc(t*.16));lab([0,.77],'Obligation to act');break;}
+  beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
  // A stable value provides an orientation in a field of possible directions.
  case 'Value':{
   const o=[0,0,0],tip=[.49,-.45,.35];shell(o,.60,.24);
@@ -475,7 +475,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   arrow(o,tip,.96,2.1);spatialNode(o,.14);lab([0,.79],'Guiding direction');break;}
  // Bodily activation propagates through spatial physiological channels.
  case 'Bodily':{
-  const phase=cyc(t*.22),amp=.10+.25*f;
+  const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
   const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
    const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
    return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
@@ -497,7 +497,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
   box([0,0,0],[1.54,.95,1.02],.12,c,true);
   for(const z of [-.39,.39])box([wall[0],wall[1],z],[.15,.82,.32],.40);
-  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],v);
+  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],reduced?1:v);
   lab([0,.83],'External affordance');break;}
  case 'Context':{
   const o=[0,0,0],cue=[-.30,.16,.29];
