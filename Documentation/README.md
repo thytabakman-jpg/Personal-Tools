@@ -132,7 +132,7 @@ Past recovery counts are not evidence of a complete current inventory. Do not in
 
 ## Shared collaboration and mathematical optimization
 
-[Collaboration and optimization background (v1)](Tool%20Collaboration%20and%20Optimization%20v1.md): shared SCC, indexed Plan comparisons, reconstructable dependency witnesses, optional JSON evidence index and nested invocation transport. 507 local regression tests passed on the candidate; fresh-chat qualification remains open.
+For current collaboration and optimization behaviour, use the [current collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) and the applicable tool specifications. [Version 1 background](Tool%20Collaboration%20and%20Optimization%20v1.md) is provenance only, not operating guidance.
 
 
 ## Tool continuity and terminology
