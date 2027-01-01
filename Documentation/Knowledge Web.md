@@ -2,6 +2,13 @@
 
 Version: 1.27 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
 
+## Navigation layers
+
+1. **Choose the task:** use [Find what you need](#2-find-what-you-need) for a direct owner and implementation route.
+2. **Trace dependencies:** use [Explicit local source relationships](#5-explicit-local-source-relationships) and [Change-impact guide](#6-change-impact-guide) before moving code or editing consumers.
+3. **Browse exhaustively only when needed:** [File registry](#4-file-registry) is an inventory, not a prerequisite to every task.
+4. **Read historical and specialised notes last:** later research sections preserve evidence but do not override the current owner, tests or live deployment.
+
 ## 1. Purpose and scope
 
 Find the maintained file that owns a job, understand its relationships and identify what may be affected by a change. This is the repository's architectural navigation index, not a second specification, research archive, execution controller or proof of tool qualification.
