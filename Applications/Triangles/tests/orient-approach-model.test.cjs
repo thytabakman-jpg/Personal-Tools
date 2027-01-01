@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../staged/components/runtime/geometry.js'),'utf8');
-const start=source.indexOf('function orientApproachModel(');
+const start=source.indexOf('function terminalProgress(');
 const end=source.indexOf('function reviewedTerminalGlyph(',start);
 assert.ok(start>=0&&end>start,'production orient/approach model exists');
 const context=vm.createContext({Math});
@@ -35,3 +35,4 @@ test('progress is bounded and unsupported concepts return null',()=>{
  assert.deepEqual(model('Approach',2),model('Approach',1));
  assert.equal(model('Defence',.5),null);
 });
+

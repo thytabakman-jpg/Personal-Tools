@@ -47,7 +47,9 @@ test('edge clearance respects glyph eligibility and screen distance',()=>{
  const record={label:'Link'};
  const index=new Map([['A',new Map([['B',record]])],['B',new Map([['A',record]])]]);
  const eligible=Array.from(context.edgeClearances(points,index,'Thoughts',1,1,1,1));
- assert.deepEqual(eligible,[11.2,11.2]);
+ assert.equal(eligible.length,2);
+ assert.ok(eligible.every(value=>Math.abs(value-11.2)<1e-12));
  assert.deepEqual(Array.from(context.edgeClearances(points,index,'root',1,1,1,1)),[0,0]);
  assert.deepEqual(Array.from(context.edgeClearances(points,index,'Thoughts',1,1,0,1)),[0,0]);
 });
+

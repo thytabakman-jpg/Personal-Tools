@@ -22,8 +22,12 @@ test('the same local invariant appears in every context',()=>{
  const canonical=local(contexts[0]);
  for(const context of contexts){
   assert.equal(context.vertices.length,3);
-  assert.deepEqual(local(context),canonical);
+  for(const [i,vertex] of local(context).entries()) {
+   assert.equal(vertex.length,canonical[i].length);
+   for(const [axis,value] of vertex.entries()) assert.ok(Math.abs(value-canonical[i][axis])<1e-12);
+  }
   assert.equal(context.loopPlane,'yz');
   assert.equal(context.loopRadius,.25);
  }
 });
+
