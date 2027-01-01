@@ -4,6 +4,8 @@
 
 262 canonical SVG paths. Links open editing sources, not mirrors.
 
+**Finding the right person:** Search this alphabetical list by name, then confirm the intended concept, catalogue entry and actual consuming view before editing. These are source paths, not proof that a card is published, complete or pedagogically approved. Preserve distinct versions until their consumers have been traced.
+
 - [People - Aaron Beck v1.svg](../../Drawings/People%20-%20Aaron%20Beck%20v1.svg)
 - [People - Abraham Arden Brill v1.svg](../../Drawings/People%20-%20Abraham%20Arden%20Brill%20v1.svg)
 - [People - Abraham Maslow v1.svg](../../Drawings/People%20-%20Abraham%20Maslow%20v1.svg)
