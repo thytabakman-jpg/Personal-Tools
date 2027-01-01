@@ -928,7 +928,11 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;}
    // Terminal Context | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Context': {
-    poly([[-.77, -.50], [.77, -.50], [.77, .50], [-.77, .50]], c, .53, 1, true);
+    // Context is a surrounding setting, not a flat rectangular label.
+    // Three native XYZ surfaces form a shallow room around its cue.
+    spatialFace([[-.77,-.50,-.24],[.77,-.50,-.24],[.77,.50,-.24],[-.77,.50,-.24]],.09,.42,.8);
+    spatialFace([[-.77,-.50,-.24],[-.77,-.50,.24],[-.77,.50,.24],[-.77,.50,-.24]],.14,.40,.8);
+    spatialFace([[-.77,.50,-.24],[.77,.50,-.24],[.77,.50,.24],[-.77,.50,.24]],.12,.40,.8);
     poly([[-.58, -.32], [-.35, -.32], [-.35, -.13], [-.58, -.13]], c, .35, 1, true);
     poly([[.35, -.32], [.57, -.32], [.57, -.13], [.35, -.13]], c, .35, 1, true);
     stroke([.30, .29], [.57, .29], c, .36, 2);
