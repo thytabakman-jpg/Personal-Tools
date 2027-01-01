@@ -607,19 +607,21 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
  const actionSpatialRoute=()=>actionRouteModel().points.map(([x,y],index)=>[x,y,[.12,-.20,.22,-.16,.10][index]]);
+ // One XYZ interpolation contract for animated routes and dashed geometry.
+ // Keep every coordinate in world space until the shared camera projects it.
+ const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
  const actionSpatialPoint=(points,distances,u)=>{
   const segment=Math.max(0,distances.findIndex((d,i)=>i>0&&u<=d)-1);
   const i=segment>=0?segment:points.length-2;
   const fraction=unit((u-distances[i])/(distances[i+1]-distances[i]));
-  return points[i].map((value,axis)=>value+(points[i+1][axis]-value)*fraction);
+  return spatialMix(points[i],points[i+1],fraction);
  };
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   for(let i=0;i<points.length-1;i++){
    const a=points[i],b=points[i+1];
    if(!dashed){spatialLine(a,b,opacity,1.25);continue;}
    for(let j=0;j<5;j++){
-    const interpolate=u=>a.map((value,axis)=>value+(b[axis]-value)*u);
-    spatialLine(interpolate(j/5),interpolate((j+.55)/5),opacity);
+    spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
    }
   }
  };
@@ -634,15 +636,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Faces are local XYZ polygons; far faces paint before near faces.
  const spatialSurface=(faces,opacity=.22)=>{
   if(opacity<=0)return;
-  const ordered=faces.map(vertices=>({
-   vertices,
-   depth:vertices.reduce((sum,v)=>sum+spatial(v).z,0)/vertices.length
-  })).sort((a,b)=>b.depth-a.depth);
-  for(const {vertices} of ordered){
-   if(vertices.length<3)continue;
+  const ordered=faces.filter(vertices=>vertices.length>=3).map(vertices=>{
+   const projected=vertices.map(spatial);
+   return {projected,depth:projected.reduce((sum,q)=>sum+q.z,0)/projected.length};
+  }).sort((a,b)=>b.depth-a.depth);
+  for(const {projected} of ordered){
    paint.save();paint.globalAlpha*=opacity;paint.fillStyle=c;
    paint.beginPath();
-   vertices.forEach((v,i)=>{const q=spatial(v);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
    paint.closePath();paint.fill();paint.restore();
   }
  };
