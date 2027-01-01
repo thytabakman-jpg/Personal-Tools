@@ -80,3 +80,18 @@ For every new or revised terminal object, record these five decisions in the imp
 Read the current implementation, apply the five-part design contract to the highest-value weak concept, repair the canonical glyph, run focused and native integration tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
 
 **Current known work:** The 27-object source inventory is complete; the three-object pilot is committed; isolated geometry tests exist; the pilot's production qualification and live publication have not been established in this audit. Recheck Git commits, generated release hashes and the actual website rather than treating this paragraph as an evergreen status.
+
+## Source-confirmed 3D repair triage (2027-01-01)
+
+This table distinguishes **code inspection** from browser visual QA. It is not a claim that the current live Pages release contains the latest staged source. The canonical reviewed-name dispatch in `geometry.js` is the inventory; no additional registry is needed.
+
+| Source implementation | Reviewed identities | Confirmed geometry path | Next independently useful repair |
+| --- | --- | --- | --- |
+| Modal pilot | Possibility, Choice, Necessity | `spatialLine`, `spatialLoop`, `spatialNode` via native `projectCameraVector` | Verify host-camera rotation in native and Gallery; then add depth-aware overlap and surface cues without changing modal semantics. |
+| Flat reviewed glyphs | Be, Do, Reason, Actuality, Desire, Goal, Value, Pleasant, Unpleasant, Neutral, Neural, Bodily, Felt, Self, Situation, Others, Planning, Execution, Context, Repetition, Automaticity, Orienting, Approach, Defence | Reviewed painter's `p([x,y])` screen-space transform and 2D `stroke/dot/ring/poly/agent` helpers | Convert by semantic family, preserving existing identities and fallback behaviour; do not merely extrude decorative outlines. |
+
+**Meaningful distinction:** 3D world coordinates alone are insufficient for volume. The native pilot currently paints projected lines, loops and filled circles; these can remain visually wireframe-like. A shared surface painter, if justified, must reuse `cameraVector`/`projectCameraVector`, support far-to-near ordering and meaningful occlusion, and respect small Gallery previews. It must not introduce a separate camera, animation clock or Gallery renderer.
+
+**Source-level acceptance checks:** (1) Rotate the host camera and verify actual projected depth changes; (2) verify an object's foreground/background order across viewpoints; (3) verify a static/reduced-motion pose communicates the intended concept; (4) verify native/Gallery identity and camera parity; (5) verify OBS does not modify foreground pixels. Browser captures and the live release receipt are required before claiming visual-quality or deployed-state verification.
+
+**Repair ownership:** `geometry.js` owns terminal shapes and native projection; `animation.js` owns shared phase/frame timing; `semantic-geometry.js` owns other semantic stages, not the reviewed terminal registry; `component-gallery-adapter.js` forwards Gallery camera/timeline state; `presentation-display.js` owns optional OBS glow; `object-registry.js` owns hierarchical detail records, not reviewed glyphs; `terminal-3d-primitives.js` remains an unmanifested experiment. Do not expand its duplicate projector.
