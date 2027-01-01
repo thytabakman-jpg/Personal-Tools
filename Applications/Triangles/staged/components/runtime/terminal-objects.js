@@ -274,9 +274,8 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   const length=Math.min(.16,n*.34),base=b.map((x,i)=>x-axis[i]*length);
   spatialLine(a,base,opacity,w,col);
   const corners=Array.from({length:6},(_,i)=>{const t=i*pi/3;return base.map((x,j)=>x+length*.44*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));});
-  const faces=corners.map((q,i)=>[q,corners[(i+1)%6],b]);
-  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((v,i)=>v+q[i]/3),[0,0,0]))
-    .forEach(f=>spatialFace(f,opacity*.74,opacity*.35,.65,col));
+  // Open wireframe arrowhead: retain world-space direction without a solid cone.
+  for(let i=0;i<corners.length;i+=2)spatialLine(corners[i],b,opacity*.72,w*.8,col);
  };
  // Light spatial enclosure, with optional open front to express accessible space.
  const box=(centre,size,opacity=.22,col=c,open=false)=>{
@@ -284,7 +283,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
   const faces=ids.filter((_,i)=>!open||i!==0).map(f=>f.map(i=>v[i]));
   spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((x,i)=>x+q[i]/4),[0,0,0]))
-    .forEach((f,i)=>spatialFace(f,opacity*(.62+i*.07),opacity+.22,.85,col));
+    .forEach((f,i)=>spatialFace(f,0,opacity*.72,.85,col));
   return v;
  };
  // A shaped body has its own three world-space dimensions; the orientation
@@ -297,7 +296,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
    faces.push({v:[ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i)],shade:.48+.46*(.5+.5*Math.cos(i*pi/4+j*.35))});
   }
   spatialFarToNear(faces,f=>f.v.reduce((a,q)=>a.map((v,i)=>v+q[i]/4),[0,0,0]))
-   .forEach(f=>spatialFace(f.v,opacity*f.shade,0,1,col));
+   .forEach(f=>spatialFace(f.v,0,opacity*(.35+.35*f.shade),.8,col));
  };
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
