@@ -168,7 +168,7 @@ function clearMapRootFold(){
 }
 // === Native branch geometry ===
 // The native scene supplies the corresponding identities. A semantic
-// representation can have axes, rings or tetrahedra instead of triangle edges;
+// representation can have axes or rings instead of triangle edges;
 // those retain their own topology and crossfade from the matched anchor frame.
 function mapNativeBranchPoints(key,camera){
  const nodes=data[key].nodes,at=origin(camera);
@@ -179,27 +179,25 @@ function mapNativeBranchPoints(key,camera){
  const pts=coords(key,camera);return nodes.map(n=>pts.find(p=>p.n===n));
 }
 // === Ought fold meshes ===
-// Ought has four tetrahedra, not three planar control points. Follow their
-// six edges until the authored map outline takes over, in either direction.
+// The native four-peer layout supplies the same projected anchors as the
+// stage. Only neighbouring peers are connected; no apex or diagonals.
+// Detail illustrations transition from their centre, not an invented mesh.
 function oughtFoldMeshes(camera){
  const full=oughtExpandedLayout(camera),key=selected;
  const detail=isNativeOughtDetail(activeDetail());
  const expanded=isNativeOughtGroup(key);
  const layout=oughtRootLayout(semanticProject('Ought',camera,origin(camera),1));
  const meshes=[];
- function terminal(id,at,r,corner){
-  const seed=[...String(id)].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)*.019;
-  const breathe=reduced?1:1+.035*(2*motionWave(motionSeconds()*1.45+seed)-1);
+ function terminal(id,at,corner){
   const c=detailRecord(id)?.colour||color('Ought');
-  meshes.push({points:oughtDetailPoints(at,r,camera,breathe),colours:[c,c,c,c],corner});
+  meshes.push({points:[at],colours:[c],corner});
  }
- if(detail){terminal(key,full,full.r*1.22,-1);return meshes;}
+ if(detail){terminal(key,full,-1);return meshes;}
  for(const g of expanded?[key]:oughtGroups){
-  const at=expanded?full:layout.groups[g];
-  const pose=expanded?oughtGroupPose(g,camera,1):{angle:oughtGroupPhase(g),tilt:oughtGroupSpec(g).tilt};
-  const points=thoughtsTetraPoints(at,at.r,pose.angle,pose.tilt*Math.PI/180);
+  const at=expanded?full:layout.groups[g],pose=oughtGroupPose(g);
+  const points=oughtPeerPoints(at,at.r,pose.angle,pose.tilt,camera);
   meshes.push({points,colours:oughtGroupColours(g),corner:expanded?-1:data.Ought.nodes.indexOf(g)});
-  if(expanded)oughtGroupIds(g).forEach((id,i)=>terminal(id,points[i],at.r*.24,i===0?3:i-1));
+  if(expanded)oughtGroupIds(g).forEach((id,i)=>terminal(id,points[i],i===0?3:i-1));
  }
  return meshes;
 }
@@ -217,9 +215,14 @@ function drawOughtFold(fold,toMap,u){
  const collapse=motionSmooth((u-.5)/.4);
  for(const mesh of oughtFoldMeshes(view())){
   const pts=oughtFoldPose(mesh.points.map(toMap),triangle,mesh.corner,u);
-  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
-   const [x1,y1]=pts[i],[x2,y2]=pts[j];
-   const interior=mesh.corner>=0||i===0;
+  if(pts.length===1){
+   const [cx,cy]=pts[0];
+   mapEl('circle',{cx,cy,r:3,fill:mesh.colours[0],opacity:reveal*(1-collapse)},layer);
+   continue;
+  }
+  for(let i=0;i<pts.length;i++){
+   const j=(i+1)%pts.length,[x1,y1]=pts[i],[x2,y2]=pts[j];
+   const interior=mesh.corner>=0||i===0||j===0;
    mapEl('line',{x1,y1,x2,y2,stroke:mesh.colours[j],'stroke-width':1.8,
     'vector-effect':'non-scaling-stroke','stroke-linecap':'round',
     opacity:reveal*(1-(interior?collapse:finish))},layer);
@@ -377,9 +380,9 @@ function foldChildPreviews(fold,points,toMap,a,u){
    const layout=oughtRootLayout(semanticPreviewFrame(n,p));
    for(const g of oughtGroups){
     const at=layout.groups[g],colours=oughtGroupColours(g);
-    const pts=thoughtsTetraPoints(at,at.r,oughtGroupPhase(g),oughtGroupSpec(g).tilt*Math.PI/180);
+    const pose=oughtGroupPose(g),pts=oughtPeerPoints(at,at.r,pose.angle,pose.tilt,semanticPreviewFrame(n,p).camera||view());
     const mesh=oughtFoldPose(pts.map(toMap),triangle,data.Ought.nodes.indexOf(g),u);
-    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)stroke([mesh[i],mesh[j]],colours[j],i===0?alpha*(1-q):alpha);
+    for(let i=0;i<mesh.length;i++){const j=(i+1)%mesh.length;stroke([mesh[i],mesh[j]],colours[j],i===0||j===0?alpha*(1-q):alpha);}
    }
   }else if(n==='Is'){
    const frame=semanticPreviewFrame(n,p),c=frame([0,0,0]),v=frame([1,0,0]);

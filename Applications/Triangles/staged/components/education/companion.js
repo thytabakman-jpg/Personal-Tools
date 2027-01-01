@@ -5,8 +5,8 @@ function thoughtsOughtLegend(){
   card.append(
     make('h3','','Ought: two research families'),
     make('p','','The Four: root-normative grammar, equivalence closure, fresh-root invariance and quotient image.'),
-    make('p','','The Twelve: SDL, G3sdl, Horty–STIT and Watkins, represented for each of three target categories (ought to be, ought to do, reason-sensitive). Each framework keeps its colour across all three pyramids.'),
-    make('p','small-muted','The tetrahedra are an illustrative organization. They do not establish logical equivalence, independent axes or a proved relationship between the two research families. The framework–target cases include different levels of formal support.'),
+    make('p','','The Twelve: SDL, G3sdl, Horty–STIT and Watkins, represented for each of three target categories (ought to be, ought to do, reason-sensitive). Each framework keeps its colour across all three peer groups.'),
+    make('p','small-muted','The peer groups are an illustrative organization. They do not establish logical equivalence, independent axes or a proved relationship between the two research families. The framework–target cases include different levels of formal support.'),
     make('p','example','Start with a familiar judgment: I regard being reliable as important; I regard keeping a promise as required; I offer respect for commitments as a reason. Be concerns a normative judgment about a person or state, Do concerns an action, and Reason concerns its support. The formal research families examine more specific questions.'),
     make('p','small-muted','Select a group or framework in the 3D stage. This Companion supplies the explanations and teaching diagrams; it is not a second navigation system.')
   );
