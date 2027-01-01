@@ -37,6 +37,17 @@ Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplie
 ## Navigation
 
 
+
+### Relevant links
+
+- [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md).
+- **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
+- **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
+- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](../Integration/CLAUDE%20Release.md).
+
+## Operating Instructions
+
+
 ### 4A. Runtime graph and navigation
 
 - [ ] **4A.1 Enumerate all valid transitions**
@@ -48,15 +59,6 @@ Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplie
   - **Deliver:** Input/state matrix with expected/observed transitions, reproducible defects and actual environment/revision.
   - **Complete when:** All applicable input contracts are verified, including reverse/wraparound and no stuck or stale state; unresolved failures remain open.
 
-
-### Relevant links
-
-- [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md).
-- **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
-- **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
-- **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](../Integration/CLAUDE%20Release.md).
-
-## Operating Instructions
 
 
 ### 4B. Element correspondence and visual contract
