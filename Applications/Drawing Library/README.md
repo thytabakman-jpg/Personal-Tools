@@ -13,7 +13,9 @@ This folder owns the editable Drawing Library site build entry point. The canoni
 
 Use `python3 "docs/Build Library Site.py" --output _library-stage` from repository root. Do not edit generated `docs/App/`, `docs/Catalogues/` or `docs/Artwork/` copies as competing sources.
 
-## Source ownership and publication boundary
+## Ownership and Authority
+
+### Source ownership and publication boundary
 
 The Library runtime and catalogue originals still live at the root of `docs/` because `docs/Prepare Library v1.py`, `docs/Check Library v1.py`, `docs/Regression Library v1.py`, the pre-commit hook and the mirror synchroniser resolve those original paths directly. Moving only the files, without changing those consumers and the staged-site contract atomically, would create competing authorities or break preparation. The published `App/`, `Catalogues/` and `Mappings/` paths are generated compatibility copies, not editable originals.
 
