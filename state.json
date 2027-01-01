@@ -24,7 +24,7 @@
       "document_blob": "df62740016e3b3b4e64f97d082e599824642df33",
       "source_files": {
         ".github/workflows/Public Batch v1.yml": "7e0c58f1645875669d468473a1a6987e7995d82b",
-        ".github/workflows/audit-library-dependencies.yml": "6290b7419e931ec865acef208d4af60916fed2a6",
+        ".github/workflows/audit-library-dependencies.yml": "4bd5f170b4d1c70639f8b78918d154d700f98382",
         ".github/workflows/browser-library.yml": "f19430b5eba1c948f3340a44a01361de20b6f9a3",
         ".github/workflows/clean-integrated-branches.yml": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
         ".github/workflows/drawing-library-integrity.yml": "abc85c5fae33d2df1f7b446315db9549dfb78c1f",
@@ -1882,6 +1882,14 @@
         "kind": "source_files",
         "source_commit": "7d3842c7e8b859b0f608384fe214705843255e62"
       },
+      "ee752c4c9e5ca7b17e94ee80c709c25f46946baf": {
+        "after": "4bd5f170b4d1c70639f8b78918d154d700f98382",
+        "before": "6290b7419e931ec865acef208d4af60916fed2a6",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/audit-library-dependencies.yml",
+        "kind": "source_files",
+        "source_commit": "c0c0a6edd0962b744253232a8f02d75f4df7d5ca"
+      },
       "efc8ffa9ba067943af19b31c0e1ed39e0179bcd3": {
         "after": "958f9b6ee295de5fbafb2b029f9b433c65b4b531",
         "before": "70a97d19ed8432679a819164bc724a9aaa4d877e",
@@ -2013,15 +2021,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "b8746aa38dcc9617a30dccf64828c58293afc066",
+    "source_commit": "c0c0a6edd0962b744253232a8f02d75f4df7d5ca",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "77eb1e466c8472c3501cc48db19b2dbf968e383792fab45aed127b77fa3cb219",
-      "run_id": "53088941129",
-      "source_commit": "2798945892aab0fbb05358320820d789f8217b7a",
+      "fingerprint": "2782ea33fd21bbbdd3b349a7c0e1a2ce4c8dfd5268bc288591d1c07325816dde",
+      "run_id": "53099252699",
+      "source_commit": "c0c0a6edd0962b744253232a8f02d75f4df7d5ca",
       "status": "PASS"
     },
     "project-exporter": {
@@ -2040,9 +2048,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "63d683644dd5a98d56d581f731d7997a522c0231d570d5511683c174dc70136f",
-      "run_id": "53089826380",
-      "source_commit": "b8746aa38dcc9617a30dccf64828c58293afc066",
+      "fingerprint": "c5b92f192d23ec4e38b0bee0604db8db39ecf98e848cb0d7b14d9852c96938ea",
+      "run_id": "53099252699",
+      "source_commit": "c0c0a6edd0962b744253232a8f02d75f4df7d5ca",
       "status": "PASS"
     }
   },
