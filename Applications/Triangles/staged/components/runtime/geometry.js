@@ -693,34 +693,6 @@ const RELATION_GLYPH_PATHS = {
   "M0.25 0Q0.45 -0.22 0.65 0T0.95 0"
  ]
 };
-// === Relationship frame data (phase and envelope live in animation.js) ===
-// Motion describes the relation, not a physiological measurement or a causal claim.
-// One shared semantic clock; bounded local transforms and continuous periodic envelopes.
-// A glyph is a small event, evaluated from the existing pause-aware semantic clock.
-// Periods are illustrative choreography, never physiological measurements.
-const RELATION_MOTION = {
- 'Discrepancy':['compare',3.4], 'Unfulfilled desire':['reach',3.2],
- 'Tension':['strain',3.2], 'Affective agency':['radiate',2.8],
- 'Activated agency':['activate',2.6], 'Affective activation':['wave',2.8],
- 'Readjustment':['adjust',3.6], 'Automatic responding':['respond',2.2],
- 'Modulation':['dampen',3.0], 'Normative agency':['apply',3.2],
- 'Justification':['support',3.4], 'Grounding':['foundation',3.8],
- 'Contingency':['alternatives',3.4], 'Constraint':['filter',3.2],
- 'Necessary truth':['invariant',5.4], 'Goal formation':['arrive',3.0],
- 'Self-concordance':['fit',3.6], 'Preference':['choose',3.2],
- 'Ambivalence':['coexist',3.8], 'Negative contrast':['lower',3.2],
- 'Positive contrast':['higher',3.2], 'Mastery':['master',3.4],
- 'Influence':['responding-wave',3.6], 'Interpersonal agency':['exchange',3.8],
- 'Autonomic regulation':['feedback',3.6], 'Interoception':['sense',2.8],
- 'Conscious activation':['related',3.4], 'Strategizing':['consider',3.8],
- 'Implementation':['steps',3.4], 'Volition':['commit-action',3.2],
- 'Consistent practice':['repeat',2.6], 'Habit formation':['learn',6.4],
- 'Triggering':['cue-response',2.4], 'Opportunity recognition':['orient',3.0],
- 'Competition':['compete',3.4], 'Threat detection':['detect',3.2],
- 'Striving':['climb',3.4], 'Self-determination':['initiate',3.2],
- 'Commitment':['persist',5.2], 'Monitoring':['read',3.2],
- 'Valuation':['weigh',3.6], 'Impulse management':['hold-release',3.4]
-};
 // === Relationship path sampling ===
 // Flatten authored normalized SVG paths once; disconnected strokes remain disconnected.
 // The sampler supports every command in this glyph family, including reflected Q/T
