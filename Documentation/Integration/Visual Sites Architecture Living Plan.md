@@ -16,7 +16,7 @@
 | [Triangle Gallery](../../Applications/Triangle%20Gallery/README.md) | `Applications/Triangle Gallery/` | [Gallery Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) | Source transfer complete |
 | [Exposure Therapy Workshop](../../Applications/Exposure%20Therapy%20Workshop/) | `Applications/Exposure Therapy Workshop/` | [Workshop Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) | Source transfer complete |
 | [Standalone Triangles](../../Applications/Triangles/README.md) | `Applications/Triangles/` | [Standalone Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) | Source transfer complete; physical OBS Interact unverified |
-| [Combined Study Guide](../../Applications/Study%20Guide/README.md) | Public-reviewed code in Personal-Tools; private code, datasets and build in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Existing private publisher](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) at [existing site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | **In progress; no verified cutover** |
+| [Combined Study Guide](../../Applications/Study%20Guide/README.md) | Public-reviewed code in Personal-Tools; private code, datasets and build in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Existing private publisher](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) at [existing site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | **Source transfer complete; live publication independently unverified** |
 
 **Non-negotiable boundaries:** Public Pages and the private Study Guide publisher are different release systems. Keep private question banks, learner records, component IDs, browser-saved state, OBS navigation, existing URLs, overrides, rollback and verified compatibility consumers intact. Never remove a mirror solely because it looks duplicated.
 
@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | Public reviewed inventory | 36 files; all 36 listed for admission; 0 staged | [owned](../../Applications/Study%20Guide/owned-source.json), [modules](../../Applications/Study%20Guide/modules.json), [staged](../../Applications/Study%20Guide/staged-source.json) |
 | Private exact source pin | 36 entries at public revision `e396855ab3ecdbda6a4a8e72e496d0af88bf1f35` | [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [PR #84](https://github.com/thytabakman-jpg/ICC-System/pull/84) |
-| Qualification | Final 16-file source qualification passed; post-merge checks pending | [qualification run](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) |
+| Qualification | Final 16-file qualification and post-merge public fixtures, private build and full source qualification all passed | [qualification run](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) |
 | Private integrated live release | Not established as current; live publisher separate from source pin | [private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
 
 **Three distinct states:** physical build ownership in ICC-System, exact public source pin authority, and live ChatGPT Sites publication. The first two are verified for this 36-file reviewed group. The third requires independent live reconciliation. The private datasets and release host remain private. No application source bytes changed in the pin-admission operation.
@@ -37,12 +37,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 1. Reconcile public source ownership
 
-**State: 36-file public inventory merged; private exact pins merged. Post-merge public fixture check queued.**
-
-- **Already delivered:** 36 = 20 public-listed for admission + 16 staged (private pin remains 19 until PR #82 merges); disjoint manifests, public/private blob comparison and new fixture assertions in [PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69).
-- **Outstanding check:** Execute `node "Applications/Study Guide/test-integrated-fixture.mjs"` on the merged revision; record the result. This is a test confirmation, **not** a reason to repeat the source transfer.
-- **Independent value:** Future agents can identify exact owners and avoid duplicate work.
-- **Close when:** The updated fixture passes and the private production build remains unchanged. Until then, mark **repair merged, test unverified**, not fully complete.
+**State: Complete for the reviewed 36-file inventory.** The 36 = 36 admitted + 0 staged partition is enforced by the public synthetic fixture. Both public invented-data fixtures and private ownership/build/artifact checks passed in [post-merge run 53086408674](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53086408674). The private full source qualification passed in [run 53086281545](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53086281545). These checks verify source admission, not live publication.
 
 ### Job 2. Admit the remaining public-safe modules
 
