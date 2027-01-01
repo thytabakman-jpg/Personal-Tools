@@ -7,6 +7,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Goal:** Finish the three existing educational card families, then evaluate shared teaching design and verify Study Guide integration. **Work in order.**
@@ -23,27 +24,20 @@
 
 **Primary links:** [Make Cards procedure](../../.claude/skills/make-cards/SKILL.md) · [Evidence/output register](../../docs/Job%201%20Evidence%20v1.md) · [Card Standards](../../docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
-## Verification and Completion
-
-### Completion and handoff
-
-**This section controls how Claude marks Job 1 finished.** Do not equate a commit, a generated report or a handoff with completed work.
-
-1. **Close each task:** Produce the linked **Deliver** output, verify **Complete when**, and record the relevant paths, source revisions, tests and any exceptions in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md). Change that task's `- [ ]` to `- [x]` **in this document** only after verification. If no edits were necessary, record the inspected revision and verified no-change result.
-2. **Close each family:** After every 1A item is checked, record **1A DONE** in the [completion register](../../docs/Job%201%20Evidence%20v1.md#completion-register); repeat for 1B and 1C. An unfinished task or unresolved required exception means the family remains **IN PROGRESS** or **BLOCKED**, not DONE.
-3. **Close the gates:** Check **1D** only after cross-family repairs and rechecks are recorded. Check **1E** only after reconciliation and any explicit Job 3 handoff are documented. Handed-off tasks remain owned by Job 3; do not count unfinished Job 1 work as completed merely because it was handed off.
-4. **Declare Job 1 DONE:** Confirm **all 19 boxes checked** (17 production plus 1D and 1E), all five stage statuses DONE, and the completion register contains the source revision, evidence links and verification results. Set **Job 1 status: DONE** in that register and commit both files together or in sequential traceable commits.
-5. **If incomplete:** Set **Job 1 status: IN PROGRESS** or **BLOCKED**, list each unchecked ID and its exact blocker, keep the boxes unchecked and report a verified completion count (checked/19), not an unsupported percentage. Continue independent work according to the six-job execution rules.
-
-**Completion authority:** This document owns the checkboxes; the [evidence register](../../docs/Job%201%20Evidence%20v1.md#completion-register) owns the recorded stage and overall status. Neither replaces the other. Publication is handled separately through the [shared release process](../Integration/CLAUDE%20Release.md); never label a release live without verifying it, and never use paid or limited Actions allowances without explicit task-specific permission.
-
 ## Ownership and Authority
+
 
 ### Drawing Library connection: individual card ownership
 
 As part of the existing individual-card coverage, registration and rendering tasks, verify that each in-scope People, Feedback and Theory & Concepts card has an accurate stable catalogue identity, question/answer association where applicable, canonical SVG path and relevant catalogue/mapping references. Correct errors in Job 1's owned files and record the source revision and evidence in the existing Job 1 register. Provide these verified identities and references to the Job 5 connection; do not create a competing card registry. When the owner requests a change to an individual card, Job 1 owns the content and artwork repair, relevant source checks and rendered verification; Job 5 owns the connection used to request or retrieve it. The shared release process owns publication and live verification. Existing Job 1 checkboxes and completion requirements remain in force.
 
+
+### Reference: Drawing Library repository layout and source ownership
+
+For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](../../docs/Artwork/), [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/), and [docs/Workshops/](../../docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](../../docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
 ## Operating Instructions
+
 
 ### Assignment and checklist
 
@@ -152,6 +146,20 @@ As part of the existing individual-card coverage, registration and rendering tas
 
 ## Verification and Completion
 
+
+### Completion and handoff
+
+**This section controls how Claude marks Job 1 finished.** Do not equate a commit, a generated report or a handoff with completed work.
+
+1. **Close each task:** Produce the linked **Deliver** output, verify **Complete when**, and record the relevant paths, source revisions, tests and any exceptions in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md). Change that task's `- [ ]` to `- [x]` **in this document** only after verification. If no edits were necessary, record the inspected revision and verified no-change result.
+2. **Close each family:** After every 1A item is checked, record **1A DONE** in the [completion register](../../docs/Job%201%20Evidence%20v1.md#completion-register); repeat for 1B and 1C. An unfinished task or unresolved required exception means the family remains **IN PROGRESS** or **BLOCKED**, not DONE.
+3. **Close the gates:** Check **1D** only after cross-family repairs and rechecks are recorded. Check **1E** only after reconciliation and any explicit Job 3 handoff are documented. Handed-off tasks remain owned by Job 3; do not count unfinished Job 1 work as completed merely because it was handed off.
+4. **Declare Job 1 DONE:** Confirm **all 19 boxes checked** (17 production plus 1D and 1E), all five stage statuses DONE, and the completion register contains the source revision, evidence links and verification results. Set **Job 1 status: DONE** in that register and commit both files together or in sequential traceable commits.
+5. **If incomplete:** Set **Job 1 status: IN PROGRESS** or **BLOCKED**, list each unchecked ID and its exact blocker, keep the boxes unchecked and report a verified completion count (checked/19), not an unsupported percentage. Continue independent work according to the six-job execution rules.
+
+**Completion authority:** This document owns the checkboxes; the [evidence register](../../docs/Job%201%20Evidence%20v1.md#completion-register) owns the recorded stage and overall status. Neither replaces the other. Publication is handled separately through the [shared release process](../Integration/CLAUDE%20Release.md); never label a release live without verifying it, and never use paid or limited Actions allowances without explicit task-specific permission.
+
+
 ### Reference: execution, documentation and handoff
 
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed work. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
@@ -163,6 +171,7 @@ The current job assignment and numbering in this document take precedence over h
 [Detailed card procedures and sources](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Composition job](CLAUDE%20Job%202.md) · [Shared release process](../Integration/CLAUDE%20Release.md)
 
 ## Exceptions and Boundaries
+
 
 ### Reference: shared standards and operating rules
 
@@ -179,9 +188,3 @@ The [master card standards](../../docs/Card%20Standards%20v1.md) define each car
 
 
 [Job 1](CLAUDE%20Job%201.md) owns the educational quality of individual cards. [Job 2](CLAUDE%20Job%202.md) owns arrangements; [Job 3](CLAUDE%20Job%203.md) owns Study Guide integration. Each verified scope can be released independently.
-
-## Ownership and Authority
-
-### Reference: Drawing Library repository layout and source ownership
-
-For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](../../docs/Artwork/), [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/), and [docs/Workshops/](../../docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](../../docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
