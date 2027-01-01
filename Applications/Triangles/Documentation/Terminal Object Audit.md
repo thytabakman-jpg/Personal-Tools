@@ -2,13 +2,14 @@
 
 **Purpose:** Explain how terminal glyphs are authored, why many still look flat, and how to make their geometry, motion and interaction teach the underlying concepts. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
 
-**Direct code route (search these exact symbols):** [`cameraVector()`](../staged/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../staged/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../staged/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../staged/components/runtime/geometry.js) paints the 27 reviewed identities → [`terminalGlyph()`](../staged/components/runtime/geometry.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../staged/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
+**Direct code route (search these exact symbols):** [`cameraVector()`](../staged/components/runtime/geometry.js) rotates 3D coordinates → [`projectCameraVector()`](../staged/components/runtime/geometry.js) projects at a caller-owned anchor and scale → [`project()`](../staged/components/runtime/geometry.js) supplies viewport anchoring → [`reviewedTerminalGlyph()`](../staged/components/runtime/terminal-objects.js) paints the 27 reviewed identities → [`terminalGlyph()`](../staged/components/runtime/terminal-objects.js) provides the caller/fallback boundary → [`NativeTriangleGallery.mount()`](../staged/component-gallery-adapter.js) forwards Gallery state. The [Triangles README](../README.md) owns the release process.
 
 ## Authoritative implementation
 
 | Concern | Source |
 | --- | --- |
-| Reviewed terminal identity dispatch, glyph artwork and Canvas projection | [geometry.js](../staged/components/runtime/geometry.js) |
+| Reviewed terminal identity dispatch and glyph artwork | [terminal-objects.js](../staged/components/runtime/terminal-objects.js) |
+| Camera and Canvas projection | [geometry.js](../staged/components/runtime/geometry.js) |
 | Semantic layouts and special dimensional models | [semantic-geometry.js](../staged/components/runtime/semantic-geometry.js) |
 | Animation clocks and transitions | [animation.js](../staged/components/runtime/animation.js) |
 | OBS output | [presentation-display.js](../staged/components/runtime/presentation-display.js) |
@@ -35,7 +36,7 @@ The application already has a native 3D camera and perspective projection in [ge
 | Action process | Choice, Planning, Execution, Repetition, Automaticity | Show selecting, anticipating, acting, repeating and cue-driven automatic action |
 | Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
-The inventory describes **conceptual families**, not a current visual-quality score. Inspect [geometry.js](../staged/components/runtime/geometry.js) for the current implementation before deciding an object is still flat.
+The inventory describes **conceptual families**, not a current visual-quality score. Inspect [terminal-objects.js](../staged/components/runtime/terminal-objects.js) for the current implementation before deciding an object is still flat.
 
 ## Five-part object design contract
 
@@ -64,7 +65,8 @@ Read the current implementation, apply the five-part design contract to the high
 
 ## Repair ownership
 
-- `geometry.js`: canonical camera, 27 reviewed glyphs and shared spatial painter.
+- `geometry.js`: canonical camera, projection and scene composition.
+- `terminal-objects.js`: 27 reviewed glyphs, shared spatial painter and terminal fallback.
 - `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations.
 - `animation.js`: native phase and frame timing.
 - `component-gallery-adapter.js`: Gallery camera, timeline and identity forwarding.
