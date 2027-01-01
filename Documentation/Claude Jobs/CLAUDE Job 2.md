@@ -7,6 +7,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Learning outcome:** A learner can identify the relevant people or answer concepts, explain their supported relationships, and distinguish the correct idea from plausible alternatives using the composition rather than merely recognising familiar artwork.
@@ -29,23 +30,33 @@
 
 **Primary links:** [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md) · [Detailed context](../Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md) · [Historical composition design decisions](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
-## Verification and Completion
 
-### Completion and handoff
+### Reference: direct task routes
 
-1. **Close a task only on evidence.** Verify its exact deliverable and acceptance condition, record canonical path, source revision, relevant question/variation identity, test results and owner-review state in [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md), then tick its box. Verified no-change work needs an inspected SHA and test result.
-2. **Close a stage** when all its boxes are checked and its evidence row says DONE. A pending owner choice remains REVIEW REQUIRED and does not become approval by inference; complete all independent tasks while waiting.
-3. **Close Job 2** when **all 20 boxes are checked**, all five stages are DONE, the first-six milestone is accounted for in both families, all required owner decisions are documented and the Job 3/release handoffs are revision-pinned. Record **Job 2 status: DONE** in the evidence register.
-4. **If incomplete**, retain unchecked IDs and blockers, record the verified completed count out of 20 and proceed to other independent work. The priority 120 and full 1,100 are **subsequent explicitly bounded expansion batches**, not silently required for closing the first-six design milestone; track their scope separately when assigned.
-5. **Boundaries:** [Job 1](CLAUDE%20Job%201.md) owns original People, Feedback and Theory & Concepts cards. Job 2 owns their educational arrangement and composition approval. [Job 3](CLAUDE%20Job%203.md) owns native Study Guide selection, responsive width and integration. [Shared release](../Integration/CLAUDE%20Release.md) owns publication. Source commits, published Library assets and deployed Study Guide revisions are distinct states.
+| Task | Source and instructions | Completion evidence |
+|---|---|---|
+| All Answers | [Composition procedures](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [Feedback SVGs](../../docs/Feedback/), [Drawings](../../docs/Drawings/), [question map](../../docs/Question%20Card%20Map%20v1.json) | Accurate question/variation associations, supported conceptual relationships, readable rendered result |
+| Combined People | [Owner-led design sequence](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence), [People catalogue](../../docs/People%20Catalogue%20v1.js), [People drawings](../../docs/Drawings/), [Q1 example](../../docs/Drawings/professional-boundaries-people.svg) | Correct identities, chronology, supported relationships, owner-reviewed layout |
+| Composition standards | [Design criteria and reference examples](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [Kinds of Information](../../docs/Drawings/all-answers-q4-kinds-of-information.svg), [Parenting Styles](../../docs/Drawings/all-answers-q5-parenting-styles.svg), [colour contract](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) | Tested design alternatives and intentional variants, readable at target sizes |
+| Pedagogy evaluation | [Pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md), [implementation](../../Tools/pedagogy.py), [evaluation procedure](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2) | Objective-to-visual alignment, comparison of alternatives, independent rendering and factual review |
+| GitHub alignment | [Library App](../../docs/Library%20App%20v1.js), [catalogues](../../docs/Catalogues/), [Study Guide project](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide), [Job 3](CLAUDE%20Job%203.md) | Revision-pinned source IDs, slot dependencies, variation mappings and integration handoff |
+
+The [Job 2 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md) explains source-slot technology and integration boundaries. Detailed composition decisions remain in [Job 1 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md), where they were originally recorded; [Job 2](CLAUDE%20Job%202.md) is their active owner.
 
 ## Ownership and Authority
+
 
 ### Drawing Library connection: composition ownership
 
 As part of the existing Combined People and All Answers identity, source-link, registration and verification tasks, verify each in-scope composition's stable catalogue identity, original question and variation where applicable, canonical SVG path, source-card slots and relevant catalogue/mapping references. Correct errors in Job 2's owned files and record source revision and evidence in the existing Job 2 register. Provide verified identities and dependencies to the Job 5 connection; do not create a competing composition registry. When the owner requests a composition change, Job 2 owns its design and source repair, relevant checks and rendered verification; Job 5 owns the connection used to request or retrieve it. Preserve accepted versions and owner choices. The shared release process owns publication and live verification. Existing Job 2 checkboxes and completion requirements remain in force.
 
+
+### Drawing Library repository layout and source ownership
+
+For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](../../docs/Artwork/), [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/), and [docs/Workshops/](../../docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](../../docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
 ## Operating Instructions
+
 
 ### Assignment and checklist
 
@@ -156,21 +167,6 @@ As part of the existing Combined People and All Answers identity, source-link, r
 
 Build and improve educational compositions in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) that help learners understand **relationships between concepts, answers and people**. [All Answers](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#1b-educational-composition-procedures-and-standards) combines relevant [Feedback](../../docs/Feedback/) and [Theory & Concepts artwork](../../docs/Drawings/); Combined People arranges approved [People cards](../../docs/People%20Catalogue%20v1.js) to explain accurate historical and conceptual relationships. [Job 1](CLAUDE%20Job%201.md) owns individual cards; [Job 3](CLAUDE%20Job%203.md) owns technical Study Guide integration and adaptive width. Use [shared release](../Integration/CLAUDE%20Release.md) for publication.
 
-## Starting Point
-
-### Reference: direct task routes
-
-| Task | Source and instructions | Completion evidence |
-|---|---|---|
-| All Answers | [Composition procedures](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [Feedback SVGs](../../docs/Feedback/), [Drawings](../../docs/Drawings/), [question map](../../docs/Question%20Card%20Map%20v1.json) | Accurate question/variation associations, supported conceptual relationships, readable rendered result |
-| Combined People | [Owner-led design sequence](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence), [People catalogue](../../docs/People%20Catalogue%20v1.js), [People drawings](../../docs/Drawings/), [Q1 example](../../docs/Drawings/professional-boundaries-people.svg) | Correct identities, chronology, supported relationships, owner-reviewed layout |
-| Composition standards | [Design criteria and reference examples](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [Kinds of Information](../../docs/Drawings/all-answers-q4-kinds-of-information.svg), [Parenting Styles](../../docs/Drawings/all-answers-q5-parenting-styles.svg), [colour contract](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) | Tested design alternatives and intentional variants, readable at target sizes |
-| Pedagogy evaluation | [Pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md), [implementation](../../Tools/pedagogy.py), [evaluation procedure](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2) | Objective-to-visual alignment, comparison of alternatives, independent rendering and factual review |
-| GitHub alignment | [Library App](../../docs/Library%20App%20v1.js), [catalogues](../../docs/Catalogues/), [Study Guide project](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide), [Job 3](CLAUDE%20Job%203.md) | Revision-pinned source IDs, slot dependencies, variation mappings and integration handoff |
-
-The [Job 2 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md) explains source-slot technology and integration boundaries. Detailed composition decisions remain in [Job 1 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md), where they were originally recorded; [Job 2](CLAUDE%20Job%202.md) is their active owner.
-
-## Operating Instructions
 
 ### Reference: pedagogy-led design sequence
 
@@ -191,19 +187,29 @@ The current job assignment and numbering in this document take precedence over h
 
 [Detailed composition procedures and owner decisions](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Individual cards](CLAUDE%20Job%201.md) · [Study Guide integration](CLAUDE%20Job%203.md) · [Release process](../Integration/CLAUDE%20Release.md)
 
-## Exceptions and Boundaries
-
-### Legacy task labels and detailed reference
-
-Older notes refer to `2A.1 All Answers`, `2A.2 Combined People`, `2A.3 Standards`, `2A.4 Evaluation` and `2A.5 Alignment`. These labels are **historical only**. The authoritative 20-task tracker above uses **2A Combined People**, **2B All Answers**, **2C Standards**, **2D Pedagogy/QA**, and **2E Alignment/handoff**. Preserve historical design procedures in the [extended context](../Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md); do not maintain a competing active table here.
-
-## Operating Instructions
 
 ### Latest owner direction
 
 For Combined People, group options by question and refine the first six with the owner before extending to 120 and the full bank. For Question 1 preserve the meaningful distinction between Freud and Lazarus, including Lazarus's disagreement. Explore a central timeline with people connected to it, drawing on the legibility and larger cards of the timeline-to-scale option. The owner's current choice and source revisions require verification; do not assume a candidate is approved. Apply the same owner-led first-six, guidance, then expansion process to All Answers.
 
+## Verification and Completion
+
+
+### Completion and handoff
+
+1. **Close a task only on evidence.** Verify its exact deliverable and acceptance condition, record canonical path, source revision, relevant question/variation identity, test results and owner-review state in [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md), then tick its box. Verified no-change work needs an inspected SHA and test result.
+2. **Close a stage** when all its boxes are checked and its evidence row says DONE. A pending owner choice remains REVIEW REQUIRED and does not become approval by inference; complete all independent tasks while waiting.
+3. **Close Job 2** when **all 20 boxes are checked**, all five stages are DONE, the first-six milestone is accounted for in both families, all required owner decisions are documented and the Job 3/release handoffs are revision-pinned. Record **Job 2 status: DONE** in the evidence register.
+4. **If incomplete**, retain unchecked IDs and blockers, record the verified completed count out of 20 and proceed to other independent work. The priority 120 and full 1,100 are **subsequent explicitly bounded expansion batches**, not silently required for closing the first-six design milestone; track their scope separately when assigned.
+5. **Boundaries:** [Job 1](CLAUDE%20Job%201.md) owns original People, Feedback and Theory & Concepts cards. Job 2 owns their educational arrangement and composition approval. [Job 3](CLAUDE%20Job%203.md) owns native Study Guide selection, responsive width and integration. [Shared release](../Integration/CLAUDE%20Release.md) owns publication. Source commits, published Library assets and deployed Study Guide revisions are distinct states.
+
 ## Exceptions and Boundaries
+
+
+### Legacy task labels and detailed reference
+
+Older notes refer to `2A.1 All Answers`, `2A.2 Combined People`, `2A.3 Standards`, `2A.4 Evaluation` and `2A.5 Alignment`. These labels are **historical only**. The authoritative 20-task tracker above uses **2A Combined People**, **2B All Answers**, **2C Standards**, **2D Pedagogy/QA**, and **2E Alignment/handoff**. Preserve historical design procedures in the [extended context](../Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md); do not maintain a competing active table here.
+
 
 ### Shared standards and operating rules
 
@@ -218,9 +224,3 @@ For Combined People, group options by question and refine the first six with the
 
 
 The educational layout is Job 2; technical mapping and width are Job 3. Keep accepted individual source artwork intact.
-
-## Ownership and Authority
-
-### Drawing Library repository layout and source ownership
-
-For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](../../docs/Artwork/), [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/), and [docs/Workshops/](../../docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](../../docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
