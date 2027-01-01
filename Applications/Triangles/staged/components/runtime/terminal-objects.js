@@ -571,7 +571,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   // One action recurs in three successive depth-separated episodes.
   // Unlike Automaticity, no cue triggers a single response; each orbit
   // completes before the next begins. Earlier episodes remain as traces.
-  const depths=[-.34,0,.34],cycle=cyc(t*.10),episode=cycle*3;
+  const depths=[-.34,0,.34],cycle=reduced?1:cyc(t*.10),episode=cycle*3;
   depths.forEach((z,index)=>{
    const progress=unit(episode-index),active=episode>=index;
    spatialLoop([0,0,z],.46,'xy',active?.30+.22*progress:.16);
