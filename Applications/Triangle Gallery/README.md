@@ -2,6 +2,8 @@
 
 **For agents entering through this document:**
 
+## Ownership and Authority
+
 This directory owns the **editable public Gallery presentation source**, not the canonical Triangle renderer or educational SVG artwork. The [Triangles README](../Triangles/README.md) owns public native renderer and standalone publication. The [Visual Sites Living Plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) owns migration state.
 
 **Choose the repair owner:** If the object geometry or motion is wrong in both standalone Triangles and Gallery, repair the [Triangles renderer](../Triangles/README.md). If only Gallery controls, layout or inspection are wrong, repair this directory's template or CSS. Verify the shared renderer's output before assuming a Gallery-only fix can change native 3D behaviour.
