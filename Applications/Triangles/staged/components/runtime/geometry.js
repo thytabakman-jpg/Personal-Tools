@@ -9,10 +9,15 @@
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
  * TERMINAL REVIEW CONTRACT
- * - reviewedTerminalGlyph has two distinct geometry paths: planar p([x,y])
- *   helpers for legacy symbols and spatial([x,y,z]) for modal pilot symbols.
- * - A projected 3D line is not a volumetric surface: inspect occlusion,
- *   silhouette and depth cues before describing a terminal as fully 3D.
+ * - All 27 canonical identities use reviewedTerminalGlyph; terminalGlyph
+ *   retains only a generic fallback for identities outside that registry.
+ * - terminalCoordinateContract owns XYZ projection, camera-space depth and
+ *   intentional screen-aligned overlays. Shared helpers own faces, paths,
+ *   loops and route painting; do not reintroduce independent projectors.
+ * - The canonical cases mix true XYZ geometry and screen-space illustration.
+ *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
+ *   A projected line alone does not establish volumetric form: evaluate
+ *   silhouette, occlusion, lighting and conceptual legibility in motion.
  * - Semantic source of truth: modalAlternativesModel and necessityContextsModel;
  *   visual changes must retain alternative/commitment/invariant distinctions.
  * - Paint order and Gallery camera forwarding are integration contracts;
@@ -25,22 +30,31 @@
  *    Projected occupancy and common Canvas drawing primitives.
  * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
  *    Scene shapes, child portals and terminal transitions.
- * 4. TERMINAL_MOTION_SCALE -> modalAlternativesModel ->
- *    necessityContextsModel -> actionRouteModel -> orientApproachModel ->
+ * 4. TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
+ *    modalAlternativesModel -> necessityContextsModel -> actionRouteModel ->
+ *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
  *    reviewedTerminalGlyph -> terminalGlyph
- *    Semantic geometry, 27 reviewed identities and fallback artwork.
- * 5. relationGlyphFrame -> relationGlyphPaths -> drawRelationGlyph
- *    Relationship geometry, directed signals and painting.
- * 6. drawCurrent -> drawScene -> registerSceneLabelHits
- *    Navigation state, composition and interactive hit registration.
+ *    Semantic models, 27 canonical painters, and generic fallback.
+ *    Inside reviewedTerminalGlyph, search terminalCoordinateContract,
+ *    spatialPath, spatialFace, spatialLoop and drawModalAlternatives.
+ * 5. drawCurrent -> node -> drawScene
+ *    State-driven rendering dispatch, terminal presentation and scene assembly.
+ * 6. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
+ *    drawRelationGlyph -> sceneRelationshipIndex -> sceneEdgeClearances
+ *    Relationship semantics, animation, depth presentation and clearances.
+ * 7. registerSceneLabelHits -> layoutSceneLabels -> renderSceneLabel
+ *    Label placement, visibility and hit registration.
  *
  * COORDINATE CONTRACT
  * - WorldXYZ: [x,y,z] before camera rotation.
  * - cameraVector(worldXYZ,camera) -> rotated XYZ, including parent spin/tumble.
  * - projectCameraVector(localXYZ,camera,screenAnchor,pixelScale) -> {x,y,z,f}.
  * - project(worldXYZ,camera) -> viewport-anchored projected point.
+ * - terminalCoordinateContract(camera,screenAnchor,pixelRadius) returns
+ *   project([x,y,z]), depth([x,y,z]) and overlay([x,y]).
  * - reviewedTerminalGlyph(identity,screenAnchor,pixelRadius,detail,paint,camera)
- *   -> true if rendered; false delegates to terminalGlyph's fallback.
+ *   -> true for the 27 canonical identities; false for other identities.
+ *   terminalGlyph delegates to the generic fallback only on false.
  * - Scene project() applies viewport pan and zoom once. Glyph-local spatial()
  *   calls projectCameraVector() with its caller-owned screen anchor/radius:
  *   do not apply sceneScale(), camera.zoom or pan again inside the glyph.
