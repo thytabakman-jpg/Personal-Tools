@@ -2045,7 +2045,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "d4ad894075b5118aaa1d7aa87ec9c02da1f4d4da",
+    "source_commit": "6f7e6831ed786fa573c6291060c921643905bd7d",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -2072,9 +2072,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "234bb2ef37dd548196cf0202d2e926b17541386561c47549a182e1b7033fc81e",
-      "run_id": "53177809336",
-      "source_commit": "d4ad894075b5118aaa1d7aa87ec9c02da1f4d4da",
+      "fingerprint": "933aaff8ac6370db198fbb390dcd6c68da271f30cb289d0937a4fadf2456703e",
+      "run_id": "53177834087",
+      "source_commit": "6f7e6831ed786fa573c6291060c921643905bd7d",
       "status": "PASS"
     }
   },
