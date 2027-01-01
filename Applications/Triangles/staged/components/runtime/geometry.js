@@ -1226,7 +1226,17 @@ function relationMotion(label,seconds){
 const relationPolylineCache=new Map();
 function relationPolylines(d){
  if(relationPolylineCache.has(d))return relationPolylineCache.get(d);
- const tokens=d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi)||[];
+ // Reject unparsed characters rather than silently altering authored geometry.
+ // SVG permits comma/whitespace separators and adjacent signed numbers.
+ const tokenPattern=/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi;
+ const tokens=[];
+ let cursor=0,match;
+ while((match=tokenPattern.exec(d))!==null){
+  if(/[^,\s]/.test(d.slice(cursor,match.index)))throw Error('Invalid relation path: unexpected token');
+  tokens.push(match[0]);
+  cursor=tokenPattern.lastIndex;
+ }
+ if(/[^,\s]/.test(d.slice(cursor)))throw Error('Invalid relation path: trailing token');
  const lines=[];let line=[],i=0,cmd='',x=0,y=0,start=[0,0],control=null,previous='';
  const number = () => {
   const token = tokens[i++];
@@ -1245,7 +1255,11 @@ function relationPolylines(d){
   if(/^[a-z]$/i.test(tokens[i]))cmd=tokens[i++];
   if(!cmd)throw Error('Invalid relation path: expected command');
   const relative=cmd===cmd.toLowerCase(),op=cmd.toUpperCase(),ox=x,oy=y;
-  if(op==='Z'){point(...start);control=null;previous=op;cmd='';continue;}
+  if(op==='Z'){
+   // Closing a path is a segment back to its subpath start. A subsequent
+   // relative command starts at that start point, per SVG path semantics.
+   point(...start);control=null;previous=op;cmd='';continue;
+  }
 
   if(op==='M'||op==='L'){
    let xx=number(),yy=number();if(relative){xx+=ox;yy+=oy;}
