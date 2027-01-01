@@ -114,7 +114,7 @@ For proposed tool identities and unresolved overlaps, consult the [source relati
 
 ## Persistent system navigation
 
-The [root execution boundary](../README.md#persistent-execution-boundary) and [Capability Knowledge Base](Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) distinguish ChatGPT's bounded semantic supervision from a separately qualified persistent execution engine. [Project Manager](Tool%20Specifications/Project%20Manager%20Specification.md) supplies a declared frontier; [ICC](../ICC/ICC%20Specification.md) coordinates bounded calls; neither owns the continuous external queue. [Plan](Tool%20Specifications/Plan%20Specification.md) has a recovered bounded native implementation for strategy assessment; host semantic and operational qualification remain OPEN. This index does not certify an integrated persistent host.
+The [root execution boundary](Operations.md#persistent-execution-boundary) and [Capability Knowledge Base](Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) distinguish ChatGPT's bounded semantic supervision from a separately qualified persistent execution engine. [Project Manager](Tool%20Specifications/Project%20Manager%20Specification.md) supplies a declared frontier; [ICC](../ICC/ICC%20Specification.md) coordinates bounded calls; neither owns the continuous external queue. [Plan](Tool%20Specifications/Plan%20Specification.md) has a recovered bounded native implementation for strategy assessment; host semantic and operational qualification remain OPEN. This index does not certify an integrated persistent host.
 
 ## Optional controller
 
