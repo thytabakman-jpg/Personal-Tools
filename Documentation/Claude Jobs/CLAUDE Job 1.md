@@ -5,7 +5,9 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
-## Start here
+## Starting Point
+
+### Start here
 
 **Goal:** Finish the three existing educational card families, then evaluate shared teaching design and verify Study Guide integration. **Work in order.**
 
@@ -21,7 +23,9 @@
 
 **Primary links:** [Make Cards procedure](../../.claude/skills/make-cards/SKILL.md) · [Evidence/output register](../../docs/Job%201%20Evidence%20v1.md) · [Card Standards](../../docs/Card%20Standards%20v1.md) · [Educational Specification](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Learning%20Companion%20Educational%20Specification%20v1.md) · [Detailed context](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/)
 
-## Completion and handoff
+## Verification and Completion
+
+### Completion and handoff
 
 **This section controls how Claude marks Job 1 finished.** Do not equate a commit, a generated report or a handoff with completed work.
 
@@ -33,15 +37,19 @@
 
 **Completion authority:** This document owns the checkboxes; the [evidence register](../../docs/Job%201%20Evidence%20v1.md#completion-register) owns the recorded stage and overall status. Neither replaces the other. Publication is handled separately through the [shared release process](../Integration/CLAUDE%20Release.md); never label a release live without verifying it, and never use paid or limited Actions allowances without explicit task-specific permission.
 
-## Drawing Library connection: individual card ownership
+## Ownership and Authority
+
+### Drawing Library connection: individual card ownership
 
 As part of the existing individual-card coverage, registration and rendering tasks, verify that each in-scope People, Feedback and Theory & Concepts card has an accurate stable catalogue identity, question/answer association where applicable, canonical SVG path and relevant catalogue/mapping references. Correct errors in Job 1's owned files and record the source revision and evidence in the existing Job 1 register. Provide these verified identities and references to the Job 5 connection; do not create a competing card registry. When the owner requests a change to an individual card, Job 1 owns the content and artwork repair, relevant source checks and rendered verification; Job 5 owns the connection used to request or retrieve it. The shared release process owns publication and live verification. Existing Job 1 checkboxes and completion requirements remain in force.
 
-## Assignment and checklist
+## Operating Instructions
+
+### Assignment and checklist
 
 **Production order:** Theory & Concepts → People → Feedback. Use existing catalogues and SVGs; check the 1,100-question source for omissions. Run individual Pedagogy reviews within each family. Cross-family Pedagogy and integration remain later gates.
 
-### Phase 1. Produce and verify the three card families
+#### Phase 1. Produce and verify the three card families
 
 **Scope:** 17 production tasks (7 Theory & Concepts, 5 People, 5 Feedback), followed by 2 system gates. These checkboxes track workflow, not individual cards. Existing catalogues and mappings remain the card-level inventory.
 
@@ -122,14 +130,14 @@ As part of the existing individual-card coverage, registration and rendering tas
   - **Deliver:** Complete `1C.5 Feedback closure` in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md) with totals, unresolved exceptions and source evidence; tick the 1C boxes.
   - **Complete when:** prior 1C boxes complete; mark **1C DONE**.
 
-### Phase 2. System-wide improvement gate
+#### Phase 2. System-wide improvement gate
 
 - [ ] **1D Cross-family Pedagogy (method, not card family):**
   - **Do:** Once 1A–1C are verified, evaluate the three families **together** using the [Pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md) and [implementation](../../Tools/pedagogy.py). Compare semantic colours, hierarchy, terminology, accessibility, consistent teaching patterns and appropriate exceptions. **Implement** useful recommendations in affected cards and shared standards; repeat family-specific checks where changes occurred. Deliver a revision-linked cross-family decisions and repairs record.
   - **Deliver:** Complete `1D Cross-family decisions and implementation` in [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md), update [Card Standards](../../docs/Card%20Standards%20v1.md) where warranted, commit actual cross-family SVG fixes and record before/after Pedagogy evidence.
   - **Complete when:** **Check only after all cross-family recommendations selected for implementation are applied and rechecked.**
 
-### Phase 3. Integration and verification gate
+#### Phase 3. Integration and verification gate
 
 - [ ] **1E GitHub and Study Guide alignment (verification, not card family):**
   - **Do:** After 1D, reconcile the final [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools) cards, catalogues and [question mappings](../../docs/Question%20Card%20Map%20v1.json) with [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide). Fix discrepancies within Job 1's ownership; hand native destination changes to [Job 3](CLAUDE%20Job%203.md). Deliver verified IDs, source/target revisions, resolved discrepancies and exact remaining integration tasks.
@@ -142,7 +150,9 @@ As part of the existing individual-card coverage, registration and rendering tas
 
 **Technical destinations and source contracts:** Follow [master card standards](../../docs/Card%20Standards%20v1.md), [card-making skill](../../.claude/skills/make-cards/SKILL.md) and [Drawing Library instructions](../../docs/AGENTS.md). Commit editable cards to [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/), update the canonical root-level [Library](../../docs/Library%20Catalogue%20v1.js), [People](../../docs/People%20Catalogue%20v1.js) and [Feedback](../../docs/Feedback%20Catalogue%20v1.js) catalogues as applicable and [question map](../../docs/Question%20Card%20Map%20v1.json), synchronise [published mirrors](../../docs/Artwork/) using [Sync Library](../../docs/Sync%20Library%20v1.py) and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py), verify with [Check Library](../../docs/Check%20Library%20v1.py) and browser rendering, and use [shared release](../Integration/CLAUDE%20Release.md) for publication.
 
-## Reference: execution, documentation and handoff
+## Verification and Completion
+
+### Reference: execution, documentation and handoff
 
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed work. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
@@ -152,7 +162,9 @@ The current job assignment and numbering in this document take precedence over h
 
 [Detailed card procedures and sources](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md) · [Composition job](CLAUDE%20Job%202.md) · [Shared release process](../Integration/CLAUDE%20Release.md)
 
-## Reference: shared standards and operating rules
+## Exceptions and Boundaries
+
+### Reference: shared standards and operating rules
 
 The [master card standards](../../docs/Card%20Standards%20v1.md) define each card family and its Pedagogy and DONE requirements. The [assignment](#assignment-and-checklist) governs sequence and measurable outputs.
 
@@ -168,6 +180,8 @@ The [master card standards](../../docs/Card%20Standards%20v1.md) define each car
 
 [Job 1](CLAUDE%20Job%201.md) owns the educational quality of individual cards. [Job 2](CLAUDE%20Job%202.md) owns arrangements; [Job 3](CLAUDE%20Job%203.md) owns Study Guide integration. Each verified scope can be released independently.
 
-## Reference: Drawing Library repository layout and source ownership
+## Ownership and Authority
+
+### Reference: Drawing Library repository layout and source ownership
 
 For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/), and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized [docs/Artwork/](../../docs/Artwork/), [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/), and [docs/Workshops/](../../docs/Workshops/) are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and [Check Library](../../docs/Check%20Library%20v1.py): `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
