@@ -11,19 +11,8 @@ This is the continuity handoff for every Personal Tools runtime ZIP. GitHub main
 
 **AI navigation:** [Runtime discovery](#runtime-discovery-acceptance-test) · [Source integration](#source-integration-when-a-tool-improvement-is-requested) · [ZIP retirement](#before-replacing-or-retiring-a-zip) · [Tool discovery](#optional-reader-oriented-tool-discovery) · [Economical execution](#economical-execution-and-delivery). Select the existing contract from the decision path above.
 
-## Verification and Completion
-
-### Runtime discovery acceptance test
-
-Given a request to execute a native tool, enter from the stable Library Operations Map, enumerate the runtime folder it currently identifies, inspect the selected ZIP manifest, compare its source identity with current GitHub `main`, and invoke the declared module through `Core/activation.py`. Record separately **archive identity**, **verified source equivalence**, **module invocation**, and **actual tool result**. A higher archive version is not sufficient evidence of equivalence; a successful activation is not evidence that the requested module completed. If a route fails, identify the failed hop and recover using the documented refresh path without substituting a prose simulation.
-
-## Operating Instructions
-
-### Portable README generation contract
-
-Generate a short, system-wide `README.md` at the archive root, distinct from the tracked repository README. It identifies the package's own exact release and source commit for provenance only, tells ordinary ChatGPT to verify the manifest against the live canonical source/tree, and offers the generic command `python -I -B Core/activation.py --root . --expected-commit <independently-verified-commit> --verify-only --compact`. For targeted discovery use the same activation command with `--module <requested-module> --describe --learn --compact` instead of `--verify-only`; the host resolves the requested module using the Knowledge Web/specifications, for example `Tools.pedagogy` or `Tools.plan`. It explicitly says native invocation is independent of Work Mode, external plugins, and ICC unless requested or genuinely necessary. Link to the pinned specifications and exact tracked `Documentation/Integration/README GitHub Integration.md`; never replace the generic opening with the tool improved by the last commit. Retain exact manifest identity and scope limits. Before publication, inspect the generated README for this contract and exercise activation for the requested tool and an unrelated family; a task-specific default or static external navigation pin fails the routing check. Historical version/digest data belong only in manifest and release receipts.
-
 ## Ownership and Authority
+
 
 ### Source integration when a tool improvement is requested
 
@@ -33,7 +22,39 @@ Generate a short, system-wide `README.md` at the archive root, distinct from the
 4. Test the integrated result, verify the canonical commit and read back its actual source hashes. Record the commit, tests, file dispositions and any limitations. Never replace newer canonical files with stale ZIP bytes.
 5. Only then refresh the portable runtime from the canonical source. Retain this exact tracked README in every successor ZIP, together with its Git blob identity in the support-file manifest. Refresh is not a substitute for source integration.
 
+## Navigation
+
+
+### Optional reader-oriented tool discovery
+
+For task-oriented tool selection, evidence interpretation, and verified runtime learning commands, use [Personal Tools operations](../Operations.md#optional-reader-oriented-tool-discovery). The [tool-selection index](../README.md#tool-selection-and-boundaries) identifies each tool's distinct governing job.
+
+
+### Conversational Goal referent discovery
+
+The host referent-discovery contract is maintained with [Goal Applications](../Goal%20Applications%20v1.md#conversational-goal-referent-discovery).
+
+## Operating Instructions
+
+
+### Portable README generation contract
+
+Generate a short, system-wide `README.md` at the archive root, distinct from the tracked repository README. It identifies the package's own exact release and source commit for provenance only, tells ordinary ChatGPT to verify the manifest against the live canonical source/tree, and offers the generic command `python -I -B Core/activation.py --root . --expected-commit <independently-verified-commit> --verify-only --compact`. For targeted discovery use the same activation command with `--module <requested-module> --describe --learn --compact` instead of `--verify-only`; the host resolves the requested module using the Knowledge Web/specifications, for example `Tools.pedagogy` or `Tools.plan`. It explicitly says native invocation is independent of Work Mode, external plugins, and ICC unless requested or genuinely necessary. Link to the pinned specifications and exact tracked `Documentation/Integration/README GitHub Integration.md`; never replace the generic opening with the tool improved by the last commit. Retain exact manifest identity and scope limits. Before publication, inspect the generated README for this contract and exercise activation for the requested tool and an unrelated family; a task-specific default or static external navigation pin fails the routing check. Historical version/digest data belong only in manifest and release receipts.
+
+
+### Economical execution and delivery
+
+Current execution, evidence handoff, finding policy and resource-cost rules are maintained in [Personal Tools operations](../Operations.md#economical-execution-and-delivery).
+
+## Verification and Completion
+
+
+### Runtime discovery acceptance test
+
+Given a request to execute a native tool, enter from the stable Library Operations Map, enumerate the runtime folder it currently identifies, inspect the selected ZIP manifest, compare its source identity with current GitHub `main`, and invoke the declared module through `Core/activation.py`. Record separately **archive identity**, **verified source equivalence**, **module invocation**, and **actual tool result**. A higher archive version is not sufficient evidence of equivalence; a successful activation is not evidence that the requested module completed. If a route fails, identify the failed hop and recover using the documented refresh path without substituting a prose simulation.
+
 ## Exceptions and Boundaries
+
 
 ### Before replacing or retiring a ZIP
 
@@ -43,21 +64,3 @@ Follow the live change-triggered refresh protocol in the repository README, incl
 
 A ZIP refresh is complete only to the extent independently verified. Canonical source integration, runtime publication, persistent retrieval and fresh-chat discovery are separate facts. If access, testing, merge or verification fails, preserve the last usable release and the pending candidate rather than claiming completion.
 
-
-## Navigation
-
-### Optional reader-oriented tool discovery
-
-For task-oriented tool selection, evidence interpretation, and verified runtime learning commands, use [Personal Tools operations](../Operations.md#optional-reader-oriented-tool-discovery). The [tool-selection index](../README.md#tool-selection-and-boundaries) identifies each tool's distinct governing job.
-
-## Operating Instructions
-
-### Economical execution and delivery
-
-Current execution, evidence handoff, finding policy and resource-cost rules are maintained in [Personal Tools operations](../Operations.md#economical-execution-and-delivery).
-
-## Navigation
-
-### Conversational Goal referent discovery
-
-The host referent-discovery contract is maintained with [Goal Applications](../Goal%20Applications%20v1.md#conversational-goal-referent-discovery).
