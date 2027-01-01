@@ -44,8 +44,8 @@ Inspect each identity in [the canonical glyph registry](src/components/runtime/t
 | Location | Contents and first route |
 | --- | --- |
 | [Documentation/](Documentation/) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) explains terminal identities and their teaching distinctions. |
-| [staged/components/](src/components/) | Runtime, model, education, map and styles assembled in [manifest order](src/manifest.json). |
-| [staged/data/](src/data/) and [markup/](src/markup/) | Visual data and HTML fragments used by the builder. |
+| [src/components/](src/components/) | Runtime, model, education, map and styles assembled in [manifest order](src/manifest.json). |
+| [src/data/](src/data/) and [markup/](src/markup/) | Visual data and HTML fragments used by the builder. |
 | [src/](src/) root files | The manifest and shell define assembly; the component bridge, transport, isolated view and Gallery adapter connect consumers; diagram and companion files provide shared data and behaviour. |
 | [tests/](tests/) | Focused model and geometry tests plus Gallery lifecycle and browser component tests. Inspect the relevant test before changing behaviour. |
 | [tools/](tools/) | [build.py](tools/build.py) builds locally; [prepare_release.py](tools/prepare_release.py) qualifies a candidate; the remaining scripts support Gallery preview, release source and catalogue, public export, output and navigation checks. |
@@ -159,7 +159,7 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 ### Standalone release acceptance test
 
-Given a terminal-symbol or geometry repair, locate the actual editable source under [`staged/`](src/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
+Given a terminal-symbol or geometry repair, locate the actual editable source under [`src/`](src/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
 
 ## Exceptions and Boundaries
 
