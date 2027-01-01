@@ -9,6 +9,15 @@
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 /*
+ * SEMANTIC VS TERMINAL BOUNDARY
+ * This file maps named concepts into spatial stages (e.g. affect axes,
+ * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
+ * If a terminal appears flat, inspect reviewedTerminalGlyph in geometry.js
+ * before changing these semantic layouts. If a stage axis appears wrong,
+ * inspect semanticSpec/semanticProject and the matching hit-test conversion.
+ * Pedagogical invariant: axis direction and concept identity survive camera
+ * motion; decorative perspective must not reverse meaning or selection.
+ *
  * Responsibility zones (source order): semantic identities and projection;
  * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
  * Thoughts product space; semantic scene dispatch; affect alternatives;
