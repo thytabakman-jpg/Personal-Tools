@@ -1,5 +1,8 @@
 # Personal Tools and My Drawing Library
 
+Historical case studies and superseded policies have been relocated to [archived README evidence](Documentation/History/Readme Evidence/README.md). The archive is not current operating authority.
+
+
 
 ## Reader verification exercise
 
@@ -389,11 +392,6 @@ See [Population Opportunity Extensions](Documentation/Population%20Opportunity%2
 [GitHub-first tool integration and refresh](Documentation/Integration/README%20GitHub%20Integration.md) is the exact tracked handoff included in each successor runtime ZIP. Integrate authorized improvements in GitHub before refreshing or retiring their candidate. Do not allow a ZIP-only implementation to disappear on refresh.
 
 
-## Historical collaboration policy (v1, superseded)
-
-[Tool Collaboration and Optimization v1](Documentation/Tool%20Collaboration%20and%20Optimization%20v1.md) records the earlier four-family and ten-call ICC defaults. **Do not use these as current defaults.** The active [v2 full collaboration policy](#current-full-collaboration-policy-v2) governs full ICC; scoped operations retain their own explicit contracts. The v1 document remains available for historical comparison, not as a competing execution authority.
-
-<!-- REPOSITORY-DIRECTORY:START -->
 ## Repository directory
 
 This directory is synchronized from a private registry. Follow each repository's own instructions for its authoritative source and release process.
