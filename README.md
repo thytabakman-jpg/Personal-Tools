@@ -184,7 +184,7 @@ The user-authorized fixed-frame native PD and PDAudit reference operations are i
 
 ## Root Cause application extension
 
-[Root Cause Applications v1](Documentation/Root%20Cause%20Applications%20v1.md) describes twelve diagnostic applications and four additive native audits for rival discrimination, recurrence, intervention evidence and mechanism sets. Core strategy guidance now contains 185 opportunities across the portable families. The local portable suite passed 561 tests. Causal assurance and fresh-chat activation remain open.
+[Root Cause Applications v1](Documentation/Root%20Cause%20Applications%20v1.md) describes twelve diagnostic applications and four additive native audits for rival discrimination, recurrence, intervention evidence and mechanism sets. Consult the current Core strategy source for available opportunities; verify causal assurance and activation against current evidence.
 
 
 ## Startup and continuity
@@ -193,7 +193,7 @@ Use the [tool continuity and terminology protocol](Documentation/Tool%20Continui
 
 ## Goal application extension
 
-[Goal Applications v1](Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Core now has 181 job-relative collaboration suggestions. 536 scoped tests passed locally, including the concurrent Architect improvement. Prior release counts are historical; semantic interpretation remains OPEN.
+[Goal Applications v1](Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Consult the current Core source for job-relative collaboration suggestions; semantic interpretation requires independent evidence.
 
 
 ## Individualized collaboration strategies
