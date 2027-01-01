@@ -6,25 +6,25 @@
 
 | Concern | Source |
 | --- | --- |
-| Reviewed terminal identity dispatch, glyph artwork and Canvas projection | `../staged/components/runtime/geometry.js` |
-| Semantic layouts and special dimensional models | `../staged/components/runtime/semantic-geometry.js` |
-| Animation clocks and transitions | `../staged/components/runtime/animation.js` |
-| OBS output | `../staged/components/runtime/presentation-display.js` |
-| Shared native Gallery component transport | `../staged/component-gallery-adapter.js` |
-| Hierarchical detail objects (different registry) | `../staged/components/model/object-registry.js` |
-| Isolated experimental 3D helper (not loaded by production manifest) | `../staged/components/runtime/terminal-3d-primitives.js` |
+| Reviewed terminal identity dispatch, glyph artwork and Canvas projection | [geometry.js](../staged/components/runtime/geometry.js) |
+| Semantic layouts and special dimensional models | [semantic-geometry.js](../staged/components/runtime/semantic-geometry.js) |
+| Animation clocks and transitions | [animation.js](../staged/components/runtime/animation.js) |
+| OBS output | [presentation-display.js](../staged/components/runtime/presentation-display.js) |
+| Shared native Gallery component transport | [component-gallery-adapter.js](../staged/component-gallery-adapter.js) |
+| Hierarchical detail objects (different registry) | [object-registry.js](../staged/components/model/object-registry.js) |
+| Isolated experimental 3D helper (not loaded by production manifest) | [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) |
 
 `reviewedTerminalGlyph()` accepts **27** terminal identities. This accepted-name dispatch is the effective reviewed-terminal registry. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
 
 ## Existing engine first: architecture invariant
 
-The application already has a native 3D camera and perspective projection in `geometry.js`: `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
+The application already has a native 3D camera and perspective projection in [geometry.js](../staged/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Known architectural violation to remove:** the three-object pilot's local `spatial()` hardcodes animated yaw/pitch and its own perspective. It is not a sanctioned alternative camera. The isolated `terminal-3d-primitives.js` is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
+**Known architectural violation to remove:** the three-object pilot's local `spatial()` hardcodes animated yaw/pitch and its own perspective. It is not a sanctioned alternative camera. The isolated [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
 
 ## Why many objects look 2D
 
-The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinates (`at.x + r*x`, `at.y + r*y`). Its lines, circles and motion remain planar. The existing `project(v,camera)` already handles world coordinates, camera rotation and perspective. Reuse that camera convention rather than introducing a second production projector. **Depth-bearing coordinates alone are not sufficient for good 3D**: visible depth changes, silhouette, overlap, material hierarchy and useful camera motion matter.
+The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinates (`at.x + r*x`, `at.y + r*y`). Its lines, circles and motion remain planar. The existing [`project(v,camera)`](../staged/components/runtime/geometry.js) already handles world coordinates, camera rotation and perspective. Reuse that camera convention rather than introducing a second production projector. **Depth-bearing coordinates alone are not sufficient for good 3D**: visible depth changes, silhouette, overlap, material hierarchy and useful camera motion matter.
 
 ## Reviewed terminal inventory
 
@@ -38,11 +38,11 @@ The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinate
 | Action process | Choice, Planning, Execution, Repetition, Automaticity | Show selecting, anticipating, acting, repeating and cue-driven automatic action |
 | Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
-The inventory describes **conceptual families**, not a current visual-quality score. Inspect `geometry.js` for the current implementation before deciding an object is still flat.
+The inventory describes **conceptual families**, not a current visual-quality score. Inspect [geometry.js](../staged/components/runtime/geometry.js) for the current implementation before deciding an object is still flat.
 
 ## Three-object implementation: code committed, publication unverified
 
-The first code pilot changed `Possibility`, `Choice` and `Necessity` in `reviewedTerminalGlyph()` ([commit 8805dcc8](https://github.com/thytabakman-jpg/Personal-Tools/commit/8805dcc8f454945b529db82ba0efd5389b025586)).
+The first code pilot changed `Possibility`, `Choice` and `Necessity` in [`reviewedTerminalGlyph()`](../staged/components/runtime/geometry.js) ([commit 8805dcc8](https://github.com/thytabakman-jpg/Personal-Tools/commit/8805dcc8f454945b529db82ba0efd5389b025586)).
 
 | Object | Intended spatial semantics | Review question |
 | --- | --- | --- |
