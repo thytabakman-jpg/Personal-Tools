@@ -1,5 +1,10 @@
 # Personal Tools and My Drawing Library
 
+
+## Reader verification exercise
+
+For a new task, start with [task ownership](#start-here-task-ownership-and-navigation), open the named owner, then verify its actual editable file and one consumer or publication destination. A successful route identifies the current owner, an executable verification step and whether release is separate. If an older receipt conflicts with a current owner, retain it as history rather than treating it as an instruction. For a source move, check both the new canonical path and any generated compatibility mirror before editing.
+
 ## Document structure and reading order
 
 **Current instructions live in the task router and the linked subsystem owners.** Later sections retain tool contracts, point-in-time evidence and release history. When two instructions conflict, use the more specific current owner and verify its implementation; do not silently adopt an older numerical policy or release claim.
