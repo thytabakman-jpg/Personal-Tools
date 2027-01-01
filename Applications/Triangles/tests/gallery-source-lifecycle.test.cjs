@@ -21,7 +21,7 @@ test('Gallery remounts when canonical component source changes, not for camera f
       }
     }
   };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../staged/component-gallery-adapter.js'), 'utf8'), { window: root });
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/component-gallery-adapter.js'), 'utf8'), { window: root });
   const host = { querySelector: () => ({ style: {} }) };
   const record = { kind: 'glyph', key: 'Choice', canvas: host, yaw: 0 };
   const source = (revision, url = '/component.html') => ({ sourceUrl: url, sourceRevision: revision });

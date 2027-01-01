@@ -3,7 +3,7 @@
 Entry point: main() via ``python Applications/Triangles/tools/prepare_release.py
 --output <new-directory>`` (pass the command on one line).
 
-Inputs: canonical staged renderer, qualified Gallery template and catalogue.
+Inputs: canonical source renderer, qualified Gallery template and catalogue.
 Outputs: candidate HTML pages, catalogue, hashes and release receipt.
 Verification: native component browser suite, public-data audit and rollback data.
 Boundary: never writes into docs/Triangles or publishes a live release.

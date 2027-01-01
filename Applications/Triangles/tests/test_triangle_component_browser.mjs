@@ -20,7 +20,7 @@ if(catalogue)assert.equal(catalogue.source_revision,revision);
 // Test-only error capture, using the same early head injection as the component harness.
 const standalone=standalonePath?fs.readFileSync(standalonePath,'utf8').replace('</head>',"<script>window.__triangleErrors=[];addEventListener('error',e=>window.__triangleErrors.push(e.message));addEventListener('unhandledrejection',e=>window.__triangleErrors.push(String(e.reason)));</script></head>"):null;
 const gallery=galleryPath?fs.readFileSync(galleryPath,'utf8'):null;
-const transport=fs.readFileSync(path.join(root,'staged/component-transport.js'),'utf8');
+const transport=fs.readFileSync(path.join(root,'src/component-transport.js'),'utf8');
 const marker='/* Native Triangle component bridge.';
 assert.equal(original.split(marker).length,2,'Expected one canonical bridge injection point');
 const probe=String.raw`

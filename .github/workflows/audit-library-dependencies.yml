@@ -7,7 +7,7 @@ on:
       - 'Applications/Triangles/tools/check_contextual_navigation.py'
       - 'Applications/Triangles/README.md'
       - 'Applications/Triangle Gallery/README.md'
-      - 'Applications/Triangles/staged/manifest.json'
+      - 'Applications/Triangles/src/manifest.json'
   workflow_dispatch:
 permissions:
   contents: read
