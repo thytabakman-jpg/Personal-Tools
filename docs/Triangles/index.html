@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="47563d7445613d2920e528012ab7b9982d2eed7d"/>
+<meta name="triangle-standalone-source" content="cf69bac9dcf57b5936043b67178267a7f2eb1193"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -4905,7 +4905,7 @@ function renderDetailCompanion(d,viewName){
  * OWNERSHIP
  * - Canonical camera, projection and scene assembly for standalone Triangles
  *   and the shared Gallery; terminal artwork lives in terminal-objects.js.
- * - Concatenated in staged/manifest.json order; shares state, animation,
+ * - Concatenated in src/manifest.json order; shares state, animation,
  *   semantic geometry and input/pad runtime bindings. No independent Gallery painter.
  * - Terminal artwork: components/runtime/terminal-objects.js (loaded next).
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
@@ -5809,7 +5809,7 @@ function drawScene(k, camera, opts = {}) {
 
 /*
  * terminal-objects.js | Canonical terminal artwork and spatial primitives.
- * Loaded after geometry.js in staged/manifest.json; shares the native
+ * Loaded after geometry.js in src/manifest.json; shares the native
  * Canvas, projection, camera and motion runtime. No second renderer.
  *
  * FILE GOAL AND BOUNDARY
