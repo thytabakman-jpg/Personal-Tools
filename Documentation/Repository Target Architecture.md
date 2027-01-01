@@ -79,6 +79,23 @@ Classify by **responsibility and consumer**, not file extension, old path or fil
 
 Each completed level is a useful stopping point. No bulk renaming for appearance alone, but visual cleanliness and predictable naming are explicit benefits. Avoid permanent compatibility scaffolding, extra workflows and paid runner minutes.
 
+## Industry practice comparison and adopted distinctions
+
+This target uses a grouped monorepo layout because the repository contains several applications and many independently usable reasoning capabilities. Nx documents flat and grouped layouts as conventions rather than universal requirements; the choice here is based on owner discovery, not adopting Nx itself.
+
+- **Adopt:** group by independently owned product/capability and keep local tests and documentation with that owner. This applies to applications and reasoning tools alike. A tool-specific benchmark also belongs with its tool.
+- **Adopt:** maintain explicit dependency direction: applications may consume public reasoning interfaces; shared foundations must not import their consumers; repository infrastructure may orchestrate but not become an alternate owner of application logic. Verify actual dependency edges before any move.
+- **Adapt:** Python's `src/` packaging layout offers stronger import isolation but adds installation steps. Apply it only to components that are intentionally installable/importable packages, not every one-file tool or HTML application.
+- **Adapt:** preserve `docs/` as the current GitHub Pages publication location. GitHub supports both branch-folder publishing and Actions deployment. A later source/output separation may improve cleanliness, but never break live paths or misclassify currently authored SVGs as disposable output.
+- **Reject as automatic requirements:** Nx installation, a new workspace manager, generated folder scaffolds, global test gates, forced `src/` directories and mandatory `Research/`. They add operational burden without established benefit here.
+- **Qualification:** a clean hierarchy improves discoverability as a design hypothesis. Measure real AI task retrieval before claiming proven navigation gains.
+
+References:
+- [Nx monorepo folder structure](https://nx.dev/docs/kb/folder-structure)
+- [Nx module boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
+- [Python Packaging User Guide: src versus flat](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
+- [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
 ## Required safeguards
 
 - Existing canonical Drawing Library SVGs under `docs/` are not disposable build output. Move them only after verifying a lossless source and publication path.
