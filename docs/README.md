@@ -101,6 +101,8 @@ This is a path-ownership map, not a migration instruction. The two template pair
 
 ## Generated runtime and artwork compatibility URLs
 
+**Source synchronization diagnostics:** `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references. The `Card Links v1.py` rename/replace operation invokes source preparation after a successful change; other edit routes use the preparation commands below. Commit canonical sources and refreshed browse indexes, not generated mirrors. Preserve legacy SVG URLs until Study Guide consumers and saved browser edits have been verified.
+
 The application loads `App/` and `Catalogues/` URLs; the full generated site also serves `Artwork/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/`. These are produced by the isolated build, not tracked duplicate files. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` for source preparation. Run `python3 "docs/Build Library Site.py" --output _library-stage` to generate a clean local preview and verify mirror parity. Reinstall the managed Git pre-commit hook using `--install-hook` in existing clones; it stages only canonical browse indexes. No GitHub mirror URLs are used as editing sources.
 
 ## Artwork navigation
@@ -144,14 +146,6 @@ Detailed Feedback coverage, placeholder geometry and catalogue rules are maintai
 ## All Answers composition reference
 
 The reusable composition design and its implementation status are documented in the [All Answers index](Artwork%20Index/All%20Answers/README.md#reusable-all-answers-composition-design-target).
-
-## One-source editing and synchronization
-
-For canonical edit locations and generated-mirror boundaries, use [authority and publishing](#authority-publishing-and-safety-in-brief) and the [folder map](#folder-authority-quick-map). A canonical source edit becomes live only after the existing build and deployment; public asset URLs remain stable.
-
-For the standard path, use `python3 "docs/Prepare Library v1.py" --write` and then `python3 "docs/Prepare Library v1.py" --check`, as specified below. For targeted diagnostics, `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references.
-
-Commit canonical files and refreshed browse indexes only; the workflow generates compatibility copies. The `Verify canonical library sources` pull-request workflow rejects stale copies and missing catalogue links. The `Card Links v1.py` rename/replace operation invokes source preparation automatically after a successful change. Other edit routes require the commands above; there is no claim of automatic GitHub-to-Pages propagation without a commit and deployment. Do not move or rename the legacy SVG URLs until external Study Guide consumers and saved browser edits have passed integration testing.
 
 ## Reference: one-command edit preparation and regression gates
 
