@@ -427,6 +427,29 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
  const stimulus=b=>{ring(b,.085,c,.70);dot(b,.035,c,.85);};
  const cueGlyph=(a,rad=.11,opacity=1)=>{poly([[a[0]-rad,a[1]],[a[0],a[1]-rad],[a[0]+rad,a[1]],[a[0],a[1]+rad]],c,opacity,1.5,true);dot(a,.035,c,.8*opacity);};
  const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=p(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ // Native Canvas 3D terminal pilot: world coordinates stay separate from screen pixels.
+ // Use the same camera-vector/perspective convention as project(), centred on this glyph.
+ const spatial=(v3)=>{
+  const yaw=.38+(reduced?0:.24*Math.sin(t*.17)),pitch=.28+(reduced?0:.12*Math.cos(t*.13));
+  const [x,y,z]=v3,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const xx=x*cy+z*sy,zz=-x*sy+z*cy,yy=y*cp-zz*sp,depth=y*sp+zz*cp;
+  const f3=4.8/(4.8+depth);
+  return {x:at.x+r*xx*f3,y:at.y+r*yy*f3,z:depth,f:f3};
+ };
+ const spatialLine=(a,b,opacity=.8,w=1)=>{
+  const aa=spatial(a),bb=spatial(b);
+  line(aa,bb,c,c,width(w),opacity,paint);
+ };
+ const spatialNode=(v3,size=.045,opacity=.85)=>{
+  const q=spatial(v3);paint.save();paint.globalAlpha*=opacity;
+  paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*size*q.f),0,2*pi);
+  paint.fillStyle=c;paint.fill();paint.restore();
+ };
+ const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
+  const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
+   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:[centre[0]+u,centre[1]+v,centre[2]];});
+  for(let i=1;i<pts.length;i++)spatialLine(pts[i-1],pts[i],opacity);
+ };
  paint.save();
  try{
   switch(k){
@@ -489,23 +512,25 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
     stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
    case 'Actuality':
     ring([0,0],.35,c,.36);ring([0,0],.12+.23*f,c,.65*(1-f));dot([0,0],.17,c,.15);bulb([0,0],.095);break;
-   case 'Possibility':{const a=[-.84,0],j=[-.29,0],ends=[[.73,-.49],[.86,0],[.73,.49]];stroke(a,j,c,.72);bulb(a,.045);bulb(j,.035);
-    ends.forEach((b,i)=>{stroke(j,b,c,.55);ring(b,.085,c,.70);ring(b,.09+.045*f,c,.50*f);});lab([0,.78],'Available alternatives');break;}
+   case 'Possibility': {
+    // Three real depth-separated futures remain simultaneously accessible.
+    const start=[-.82,0,0],junction=[-.28,0,0];
+    const ends=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+    spatialLine(start,junction,.8,1.3);spatialNode(start,.055);spatialNode(junction,.055);
+    ends.forEach((end,i)=>{spatialLine(junction,end,.70,1.2);spatialLoop(end,.105,'yz',.52);
+      spatialNode(end,.052,.92);});
+    lab([0,.82],'Available alternatives');break;
+   }
    case 'Necessity': {
-    const positions = [[-.58, -.02], [0, -.02], [.58, -.02]];
-    positions.forEach((position, index) => {
-     ring(position, .255, c, .67);
-     const radius = .12;
-     poly([
-      [position[0], position[1] - radius],
-      [position[0] - radius * .87, position[1] + radius * .55],
-      [position[0] + radius * .87, position[1] + radius * .55]
-     ], c, .78 + .18 * f, 1.25, true);
-     dot([position[0] + [-.16, .14, 0][index], position[1] + [.10, .12, -.19][index]], .035, c, .35);
-     dot(position, .045, c, .30 + .55 * f);
+    // Different spatial contexts, one unchanged invariant through all of them.
+    const contexts=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+    contexts.forEach((q,i)=>{
+     spatialLoop(q,.25,'yz',.48);
+     const a=[q[0],q[1]-.115,q[2]],b=[q[0],q[1]+.07,q[2]-.105],d=[q[0],q[1]+.07,q[2]+.105];
+     spatialLine(a,b,.91,1.3);spatialLine(b,d,.91,1.3);spatialLine(d,a,.91,1.3);
+     spatialNode(q,.025,.58);
     });
-    lab([0, .51], 'Same invariant in every context');
-    break;
+    lab([0,.70],'Same invariant in every context');break;
    }
    case 'Desire':{
     const source = [-.67, 0], destination = [.67, 0];
@@ -629,25 +654,22 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
    case 'Choice': {
-     const start = [-.82, 0], junction = [-.25, 0];
-     const options = [[.76, -.46], [.85, 0], [.76, .46]];
-     const phase = cyc(t * .13);
-     stroke(start, junction);
-     bulb(start);
-     bulb(junction, .035);
-     options.forEach((end, index) => {
-       const selected = index === 1;
-       const opacity = selected ? .95 : .40;
-       stroke(junction, end, c, opacity, selected ? 1.8 : 1);
-       ring(end, .075, c, opacity);
-       if (selected) {
-         ring(end, .105, c, .48 + .23 * f);
-         if (phase < .55) forward(junction, end, phase / .55);
-         else dot(end, .045, c, .9);
-       }
-     });
-     lab([0, .76], 'One selected option');
-     break;
+    // Alternatives remain visible; a single path becomes committed.
+    const start=[-.82,0,0],junction=[-.28,0,0];
+    const ends=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+    const phase=cyc(t*.13);
+    spatialLine(start,junction,.82,1.2);spatialNode(start,.052);spatialNode(junction,.052);
+    ends.forEach((end,i)=>{
+     const chosen=i===1,opacity=chosen?.98:.34;
+     spatialLine(junction,end,opacity,chosen?2.1:1);
+     spatialLoop(end,chosen?.12:.085,'yz',opacity*.75);
+     spatialNode(end,.05,opacity);
+     if(chosen){const progress=unit(phase/.57);
+      const q=junction.map((v,j)=>v+(end[j]-v)*progress);
+      spatialNode(q,.055,phase<.57?.94:.25);
+     }
+    });
+    lab([0,.82],'One selected option');break;
    }
    case 'Planning': {
      const points = [[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
