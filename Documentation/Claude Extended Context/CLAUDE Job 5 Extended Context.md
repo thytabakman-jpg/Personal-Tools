@@ -46,6 +46,10 @@ The existing Library may separately catalogue SVG artwork; **do not conflate tho
 Preserve all existing 5A–5I implementation requirements: real Triangle renderer/adapter, inspection and slow-motion tools, object catalogue, and performance; dinosaur anatomy belongs to Job 6. **Job 5 completes on integrated source plus implementation evidence. the shared release process owns publication and live verification of the existing Drawing Library or ChatGPT Sites destination, as applicable.** Any historical sentence assigning production Triangle publication to Job 4 or requiring live deployment for Job 5 completion is superseded. Do not interpret the transfer as deleting tests, artwork, anatomical QA, or renderer parity.
 
 
+### Shared infrastructure boundary (2026-12-28)
+Job 5 shared renderer owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, excluding dinosaur anatomy, now owned by Job 6. Independent library tasks can proceed while Job 3 integration is pending. The shared release process owns publication and live verification.
+
+
 ## Navigation
 
 
@@ -112,8 +116,3 @@ Assignment of Job 5 authorizes routine in-scope catalogue implementation, testin
 7. Repeat repair and verification until all applicable criteria pass. Update catalogue inventory and documentation, mark verified subjobs complete, and return one consolidated report (5H) with object counts, interactive/static/blocked counts, source revisions, compatibility results, performance evidence, remaining limitations and deployment status. Do not report all clear if required coverage remains unverified. No routine approval gate; no unauthorized deployment or runner execution.
 
 
-## Exceptions and Boundaries
-
-
-### Shared infrastructure boundary (2026-12-28)
-Job 5 shared renderer owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve every functional acceptance criterion, excluding dinosaur anatomy, now owned by Job 6. Independent library tasks can proceed while Job 3 integration is pending. The shared release process owns publication and live verification.
