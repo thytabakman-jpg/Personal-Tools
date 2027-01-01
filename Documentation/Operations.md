@@ -4,7 +4,9 @@
 
 Current execution and release procedures. [Root task router](../README.md).
 
-## Choose an operation
+## Starting Point
+
+### Choose an operation
 
 This document is a reference, not a mandatory sequence. Begin with the [root task router](../README.md) and open only the relevant procedure.
 
@@ -20,7 +22,9 @@ This document is a reference, not a mandatory sequence. Begin with the [root tas
 
 These are task alternatives, not additional approval gates. The linked tool specifications and release authorities govern their respective work. Historical receipts do not establish current release status.
 
-## Cost-first execution default
+## Operating Instructions
+
+### Cost-first execution default
 
 Prefer the least expensive adequate result. Use existing evidence first. For scoped, independent read-only jobs use the local ICC entry point below before considering external reasoning. Stop when the requested outcome is adequate, the next step needs interpretation beyond the local tools, or execution reaches a limit. Never automatically retry, raise the budget, route to a model or use paid compute. When GitHub Actions execution is authorized, inspect the actual workflow's `runs-on` selector and current billing eligibility before choosing an eligible runner. A public repository or hosted-runner label alone is not proof of zero cost. Respect task-specific restrictions against hosted minutes. Do not launch a runner without checking the actual workflow selector, triggers, trust boundary, cost and authorization. For scoped tests without browser control, use the [independent connector validation routes](../.github/validation-requests/README.md). Return a compact limitation and request explicit task-specific authorization before additional ChatGPT reasoning or paid work. Keep safety, evidence, privacy and accuracy constraints intact. Leave unsupported conclusions open.
 
@@ -31,25 +35,25 @@ This entry point requires the repository worker and its pinned sources. The stan
 
 **Routine execution is separate from tool development.** Answer ordinary information requests directly. For a relevant native operation, verify the pinned package once per unchanged isolated copy using compact verification; reuse that copy, and discover only the relevant module when orientation is needed. Do not run Personal Tools regression suites, benchmarks, whole-repository audits, package rebuilds or full learning-index dumps during routine use. Retain those for deliberate development, diagnosis and release qualification. Project outcome tests and explicitly requested full ICC remain available. See [economical execution and delivery](../Documentation/Integration/README%20GitHub%20Integration.md#economical-execution-and-delivery).
 
-## Private mixed batches
+### Private mixed batches
 
 Prefer local processing for private or already-local inputs. From a clean [verified source checkout](https://github.com/thytabakman-jpg/Personal-Tools/tree/6d0ae9f7ac8efed06a10c93502549fc1d4ccbd0d) with original LF line endings, run `python -I -B "Private Batch v1.py" "/private/New Results" < "/private/Jobs v1.json"` in a shell with input redirection. Use a new directory outside the repository in a private location. This uses the same jobs format and pins as public mixed batches. Keep the compact report, receipts and input private. No service, model or network is required. The standalone script needs the checkout, including [`Batch Execution v1.1.py`](../Batch%20Execution%20v1.1.py). Never run untrusted Python from job input.
 
 These are scoped operations. PD groups supplied cases by equality. Goal checks declared coverage. Verify aggregates supplied witnesses. They do not supply semantic reviews, full ICC, or a local AI service. Check skipped work and error counts and inspect receipts when the index omits relevant details.
 
-## Public mixed batches
+### Public mixed batches
 
 Use the same owner-only public workflow and request file described below. Choose either the document format or a single `jobs` array of 1 to 100 pairs, each containing an operation name and a JSON argument object. Limit the serialized request to 64 KiB. Example: `{"jobs":[["pedagogy.contrast",{"a":[0,0,0],"b":[1,1,1]}]]}`. Never commit private inputs. All reports, logs and receipts here are public.
 
 Supported operations include `architect.cycles`, `currentness.assess`, `integrity.reopen`, `pedagogy.hues`, `pedagogy.contrast`, `project_manager.frontier`, `prose.assess`, `prose.voice`, `question.decision`, `raise_the_ceiling.dominates`, `raise_the_ceiling.compare`, `repair.patch`, `transfer.assess`, `consolidate.units`, `goal.coverage`, `knowledge_web_explorer.audit`, `multiobject.hierarchy`, `name.select`, `observe.sample`, `pd.partition`, `plan.readiness`, `reconcile.assertions`, `requirements.recover`, `root_cause.recurrence`, `search.corpus`, `show_me_the_math.closure`, `solve.candidates`, `verify.witnesses`. See [all 28 tested argument examples](https://github.com/thytabakman-jpg/Personal-Tools/blob/b02c874f6bbbffab13be00c7acda473ca12d4643/Public%20Batch%20v1.json). Each mixed run checks module hashes before importing. The report includes a bounded preview of up to six results without status. Use receipts for exact evidence. A successful run confirms execution only. Preserve grounded ICC review for questions of meaning, quality and completion.
 
-## Public document execution
+### Public document execution
 
 For an explicitly requested public repository run, [Public Batch v1.json](../Public%20Batch%20v1.json) selects an existing public document, a one-based starting paragraph and 1 to 50 paragraphs. The owner can update just that file on main or manually rerun the [workflow](../.github/workflows/Public%20Batch%20v1.yml) on main. Only [`README.md`](../README.md), [GitHub Integration README](../Documentation/Integration/README%20GitHub%20Integration.md) and [ICC Specification](../ICC/ICC%20Specification.md) are eligible. Keep all private data out of this route, including commit messages. Check public visibility and free standard runner availability before invoking.
 
 Look up the push run by commit SHA. Read the compact JSON line in the verified batch step or the public-report artifact first. Retrieve public-receipts only for evidence and verify its JSON file against the reported SHA-256. Artifact retention is set to one day. The workflow pins four Python files by digest, executes Prose and voice diagnostics, and leaves semantic review open. Requalify changed code before updating pins. For private work use the isolated local route below.
 
-## Private batch execution
+### Private batch execution
 
 For repeated read-only work on an already local data set, use [Batch Execution v1.1.py](../Batch%20Execution%20v1.1.py) outside the extracted Personal Tools v1.64 directory. This adapter pins that release only. Use a clean trusted extraction, without bytecode caches. From its root run once per batch, substituting actual absolute paths:
 
@@ -69,7 +73,7 @@ Pass 1 to 100 JSON argument objects as an array on stdin. Example: `[{"text":"On
 
 Read the compact index first. Exit 2 indicates a transport exception, open transport or skipped work. Exit 0 can include FAIL or OPEN findings. Inspect the exact evidence for material decisions with detail and the printed SHA-256. The index is partial. For existing trusted hosts, execute accepts a fresh scoped session and local jobs. Use report on an existing ICC session after normal grounded execution, preserving all support, review and verification requirements. Never substitute a batch for full ICC. No runner or background service is installed.
 
-## Source-grounded user-intent execution
+### Source-grounded user-intent execution
 
 **Continuing an existing project:** recover the prior decisions, verified project state, reusable resources and existing execution routes before generating a new plan. Bind Goal's `context_provider` for accessible continuation context and classify it as `STATE`, `RESOURCE` or `PREFERENCE` rather than another outcome. Grounded Plan checks source-bound outcome, constraint and context dispositions and exposes `existing_route_options`; `REPLAN` calls for reviewing an eligible alternative before escalation. Reuse does not imply availability or authorization. See [operational continuity](../Documentation/Tool%20Continuity.md#operational-continuity-for-existing-projects). No new controller or routine full-suite run is required.
 
@@ -86,51 +90,57 @@ The source-grounded routes include executable regressions for incomplete coverag
 
 Use normal collaborative ICC `run_full` with ten primary families, four other-family assistants per primary, and shared default 100-call ceiling.  Prose now supports `audit_sense_links` for declared cross-occurrence semantic identity; structural checks and semantic correctness remain distinct.
 
-## Personal Tools: native reasoning tool routes
+### Personal Tools: native reasoning tool routes
 
 For current execution policy use [Current full collaboration policy (v2)](#current-full-collaboration-policy-v2), [tool selection](#select-a-tool), and the linked specifications. For the current distribution, resolve the [stable Library discovery contract](#portable-release-synchronization) rather than treating a version number below as current.
 
 For economical full or scoped collaboration, use the [execution and delivery guidance](../Documentation/Integration/README%20GitHub%20Integration.md#economical-execution-and-delivery): a compact first view, exact receipt retrieval, evidence-revision-aware intermediate review reuse, and a single optional private timing sink. Capacity, modularity and independent final verification remain intact.
 
-## PD and PDAudit portable restoration
+### PD and PDAudit portable restoration
 
 The user-authorized fixed-frame native PD and PDAudit reference operations are included in portable synchronization, with their exact existing source and regression tests. Use [`Tools.pd.run_pd` and `Tools.pd.run_pd_audit`](../Tools/pd.py); Prose owns occurrence-level linguistic assessment. See [restoration and repository audit](../Documentation/PD%20Portable%20Restoration%20v1.md). This does not certify historical equivalence, universal semantic qualification, or autonomous activation.
 
-## Root Cause application extension
+### Root Cause application extension
 
 [Root Cause Applications v1](../Documentation/Root%20Cause%20Applications%20v1.md) describes twelve diagnostic applications and four additive native audits for rival discrimination, recurrence, intervention evidence and mechanism sets. Consult the current Core strategy source for available opportunities; verify causal assurance and activation against current evidence.
 
 
-## Startup and continuity
+### Startup and continuity
 
 Use the [tool continuity and terminology protocol](../Documentation/Tool%20Continuity.md). The isolated portable startup check verifies the declared release inventory and discovers native operations. Fresh-chat dispatch and semantic qualification remain separate OPEN gates. Repair now exposes a source-grounded load-bearing terminology audit. Preserve the last independently verified archive until the successor is qualified.
 
-## Goal application extension
+### Goal application extension
 
 [Goal Applications v1](../Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Consult the current Core source for job-relative collaboration suggestions; semantic interpretation requires independent evidence.
 
 
-## Individualized collaboration strategies
+### Individualized collaboration strategies
 
 For a full specialist analysis, use the result-sensitive [`Core.strategies.strategy_application`](../Core/strategies.py) adapter with a genuine need selector, admitted application binding, integration callback and support review. [Tool Collaboration Strategies v1](../Documentation/Tool%20Collaboration%20Strategies%20v1.md) documents 177 job-relative opportunities across the 25 portable specialists. This is guidance, not a fixed sequence or a substitute for actual capability discovery. Use ICC's existing full ten-primary policy; four admitted other families per primary remain the minimum. All 25 families have native transport fixture coverage; real-world semantic qualification remains OPEN.
 
 
-## Current full collaboration policy (v2)
+### Current full collaboration policy (v2)
 
 Use [`ICC.icc.run_full`](../ICC/icc.py) for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). [`Core.collaboration.collaborative_application`](../Core/collaboration.py) supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason.  517 local regression tests passed; semantic host discovery remains OPEN.
 
 
-## Goal
+## Role and Scope
+
+### Goal
 
 Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.
 
 Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
 
-## Persistent execution boundary
+## Ownership and Authority
+
+### Persistent execution boundary
 
 ChatGPT is the semantic designer, planner, supervisor and exception resolver for a persistent system; it can also perform bounded compatible tasks when invoked. It is not the always-running engine. A separately qualified persistent execution host owns durable queues, scheduling, dispatch, worker monitoring, recovery and receipts. Native reasoning tools and ICC remain independently callable and bounded; they neither require an always-running service for ordinary use nor establish one by being invoked. See the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) and [ICC specification](../ICC/ICC%20Specification.md) for the evidence and controller boundaries. Continuous operation requires a demonstrated host integration, not repeated prompts alone.
 
-## Architecture and operating principles
+## Operating Instructions
+
+### Architecture and operating principles
 
 - One distinct governing job per tool family. Shared operations and overlapping applicability do not imply shared semantic authority.
 - Each tool accepts its own admitted inputs; they may come from the user, host, another tool, or another valid provider. No named tool, controller, sequence or recursive cycle is a universal prerequisite.
@@ -140,7 +150,7 @@ ChatGPT is the semantic designer, planner, supervisor and exception resolver for
 - GitHub is the source authority. Ordinary ChatGPT Python remains a first-class bounded execution environment. Every previously valid direct native invocation remains available without Work Mode, Codex, GitHub Actions, an external network or the personal computer. Qualified GitHub and desktop routes add execution options for compatible operations; they do not replace ChatGPT or become mandatory dependencies. See [additive cross-host routing](../Documentation/Capability%20Knowledge%20Base.md#additive-cross-host-routing).
 - Preferred routine use is by tool name with native execution when available, using a verified reusable local package without repeated API requests or credentials. Distinguish pinned-version execution from verified latest-version execution; establish package integrity, supported environment, adapter coverage and applicable validity policy, and disclose stale or unknown status. Neither unlimited host execution nor automatic fresh-chat availability follows. Preserve native mathematics, semantic contracts, verified algorithms, exact identities, protected constraints, regression evidence, lineage and execution-claim integrity across packaging, routing, distribution, certification and adapter changes. Do not replace a required configured gate (including historical MT where applicable) without an approved preserving equivalent, or substitute informal reasoning for native execution. If an architectural replacement is materially needed, compare minimal repair, independent portable capsules and relevant successor designs against the same acceptance criteria; select the smallest preserving solution, not a presumed whole-system rewrite. The historical Take-5 repair / capsule / Take-6 comparison is a research candidate, not a completed benchmark or a required migration. [Recovered objective](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#execution-memo-objective) and [decision criteria](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#execution-memo-decision).
 
-## Structure
+### Structure
 
 | Location | Responsibility |
 |---|---|
@@ -158,11 +168,11 @@ ChatGPT is the semantic designer, planner, supervisor and exception resolver for
 <a id="initial-scope"></a>
 <a id="design-standard"></a>
 
-## Select a tool
+### Select a tool
 
 Use the [tool boundary and selection map](../Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. For consequential multi-step execution, freeze the governing goal and distinguish actual outcomes, constraints and intermediate work; challenge route complexity and user burden before selecting actions; use guarded ICC where it fits, or equivalent direct checks, and require independent actual-outcome evidence before claiming completion. A plan is not execution, and a boundary is not success. Do not invoke a second tool simply because it is listed as a potential collaborator.
 
-## Development and use
+### Development and use
 
 1. Develop recursively when beneficial, using existing tools as optional aids; establish bounded contracts, implement and verify them, then extend. Full recovery is not a prerequisite for justified bounded development.
 2. Preserve protected functionality or obtain authority for a changed job. Keep source provenance and unresolved mathematical distinctions explicit.
@@ -172,13 +182,13 @@ Use the [tool boundary and selection map](../Documentation/README.md#tool-select
 
 Every material repository change invokes the [change-triggered system refresh](../Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](../Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
 
-## Qualification status: verify current evidence
+### Qualification status: verify current evidence
 
 Historical test counts and release receipts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
 Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](../Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
 
-## Bounded execution and integration
+### Bounded execution and integration
 
 No installation, external package or central controller is required for the current native functions. For complex ICC tasks with material completion uncertainty, use the current optional independent completion challenge (`CompletionReview`, `challenge=...`) and Verify's `verify_completion` to check residual coverage, licensed routes and genuine boundaries. Admit or reopen necessary work before closure. Do not equate exhausted proposals or a certified boundary with successful completion. Use actual host evidence and the current verified runtime; ICC is not required for direct independent tools. ICC is optional and independently callable. Normal full ICC uses [`ICC.icc.run_full`](../ICC/icc.py), at least ten distinct primary families, at least four admitted other-family assistants for each full primary, a shared default ceiling of 100 registered calls and a direct primary attempt ceiling of 20. Scoped `run` requires a justified scope when using a narrower analysis. A returned invocation is not semantic verification. Run from the repository/package root. For the current scope including PD/PDAudit, run:
 
@@ -190,11 +200,15 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 
 The [cross-tool tests](../Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
 
-## Adaptive Plan implementation
+## Verification and Completion
+
+### Adaptive Plan implementation
 
 A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](../ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](../ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
 
-## Portable release synchronization
+## Operating Instructions
+
+### Portable release synchronization
 
 Version: 1.7 | Governing source: this section on live main. The [first synchronization receipt](../Documentation/README.md) records the actual tested method.
 
@@ -202,7 +216,7 @@ This section owns repository-to-Library distribution. The ChatGPT maintenance co
 
 **Stable Library discovery and refresh contract.** Start at the stable Library Operations Map and enumerate the versioned `Personal Tools vX.Y.zip` candidates at its current discovery location (resolve the current folder from the Operations Map). Do not direct a user or agent to a fixed version, archive ID, digest or commit in a navigation guide. Resolve the current source from live GitHub main and the active archive from its manifest, independently verified Git blob inventory and persistent readback. Select the highest numeric release among verified source-equivalent candidates; a higher version, timestamp or name alone is not proof. If no candidate matches the current scoped source and runtime instructions, use the existing refresh procedure; when that cannot be completed, use the best verified prior release only with its actual basis and explicit stale/unknown status. A failed direct download or absent plugin registration is not proof of unavailable native tools. No tool-specific README or hard-coded default module is permitted. A refresh (including NO_CHANGE_VERIFIED) checks the stable Library Operations Map, launcher/consumer routing if accessible, and currentness claims in documentation; update stale references and verify readback before reporting routing complete. Historical release identities remain in receipts, never as current navigation. Fresh-chat discovery remains independently OPEN until witnessed.
 
-### Knowledge-web reconciliation (every synchronization)
+#### Knowledge-web reconciliation (every synchronization)
 
 The same nightly and manual synchronization has two independently verified outcomes: current portable tools and current knowledge-web navigation. Run this reconciliation on every invocation, even if the portable runtime is unchanged, and continue the navigation work independently when a runtime transfer is blocked.
 
@@ -212,14 +226,14 @@ The same nightly and manual synchronization has two independently verified outco
 - Integrate repairs using guarded current-head writes, then independently read back updated maps and recheck their inventory/link coverage and cross-web routes. Record each discovered web's authoritative location, inspected source basis, VERIFIED_UNCHANGED / UPDATED_VERIFIED / OPEN disposition and outstanding gaps in the existing synchronization receipt. A runtime no-change result does not excuse stale knowledge webs. Do not churn version labels, generate a new ZIP, or make commits for unchanged navigation. A documentation-only web repair outside portable scope does not require a new archive; reconcile any actual portable-scope change before publication.
 - Report the portable runtime and knowledge-web outcomes separately; overall synchronization cannot be called complete if a required web remains OPEN. Avoid duplicate schedules, registries, map copies or redundant success notifications. Preserve the user's existing independent fresh-conversation qualification requirement.
 
-### 1. Freeze the source and discover the active distribution
+#### 1. Freeze the source and discover the active distribution
 
 - Read the live main branch head using [branch metadata](https://api.github.com/repos/thytabakman-jpg/Personal-Tools/branches/main). Freeze its full commit SHA H and enumerate its [Git tree](https://api.github.com/repos/thytabakman-jpg/Personal-Tools/git/trees/main?recursive=1) using H rather than main for the actual request. Reject a truncated inventory; enumerate subtrees if necessary. Use the connected GitHub tools, not a public web-search result or cached file list.
 - Runtime scope is every tracked Python file under Benchmarks/, Core/, Tools/, ICC/ and Tests/, including the separately authorized Tools/pd.py and Tests/test_pd.py reference candidate. Derive the inventory dynamically; do not hard-code the first release's count. Include the generated runtime README and manifest and the exact tracked support files needed by the scoped tests. The admitted support inventory contains the exact Pedagogy specification required by [`Tests/test_pedagogy_package.py`](../Tests/test_pedagogy_package.py), Population Opportunity Extensions, Goal Applications v1, Root Cause Applications v1, Tool Collaboration Strategies v1, Tool Collaboration and Optimization v1 and v2, Tool Continuity, PD Portable Restoration v1, and the tracked Documentation/Integration/README GitHub Integration.md. Existing historical guidance remains historical. Verify each support file against the same pinned Git tree; record its blob hash separately as `support_files_git_blob_sha1` (absent in older releases means no declared support files). Exclude caches, temporary files, research archives and development-only machinery.
 - Follow the Library Operations Map to the current runtime folder (follow pagination until the relevant inventory is complete). Find Personal Tools versioned ZIPs by their actual Library metadata, not just name or modification time; materialize the exact backing file ID of the best verified prior runtime. Inspect the ZIP member list and manifest. A same-name skeleton, a filename suffix such as (1), an attachment in this chat, or a generated-file notice is not proof of a usable persistent release.
 - Validate all archived Python and declared support-file bytes against their manifest and the historical pinned Git tree. Reject missing, duplicate, unexpected or unsafe archive paths and malformed manifests. Preserve the last usable release if validation fails; recover verified files independently from GitHub instead. Never send stale Library bytes back to GitHub. Before discarding or replacing any candidate ZIP, follow [GitHub-first integration](../Documentation/Integration/README%20GitHub%20Integration.md): compare all archive members to their admitted base and current main, reconcile unique authorized tool improvements into canonical source, and preserve historical evidence durably. Unresolved unique work blocks retirement of that candidate, not unrelated work.
 
-### 2. Compare first, transfer only the necessary source
+#### 2. Compare first, transfer only the necessary source
 
 Let B be the verified prior release's path-to-Git-blob map and T the frozen target runtime map. Classify each path as unchanged (same hash), changed, added or removed. Reuse verified unchanged bytes directly from the prior ZIP, omit removed paths from the candidate only, and retrieve changed and added bytes from H. Unchanged tool source and tests are not downloaded or transcribed again. Compare the separately declared support inventory and blob hashes by the same method. If B and T and the support map are identical and runtime instructions/scope have not materially changed, verify the persistent release and finish without creating another ZIP; a documentation-only commit or a verification receipt does not itself invalidate the runtime. Record the verified source commit and separately the current main against which equivalence was established. Never rewrite an archive's historical source identity to pretend it originated at the newer commit.
 
@@ -256,7 +270,7 @@ def reconstruct(old: bytes, edits, expected_sha: str) -> bytes:
 
 Use the exact verified prior bytes and check the full final path/hash inventory, including reused files. A mismatch blocks release; recover only the mismatched file by the fallback route. Do not repeat already successful transfers.
 
-### 3. Verify, package and verify again
+#### 3. Verify, package and verify again
 
 <a id="routine-native-execution-qualification"></a>
 
@@ -266,7 +280,7 @@ Run the complete scoped unit and integration suite in a new ordinary ChatGPT Pyt
 
 Use the stable name Personal Tools vX.Y.zip (initial v1; minor increment for compatible improvements; major increment for a breaking change). Keep only scoped source, tests, explicitly admitted test support, generated README and manifest; avoid nesting them in an extra directory. The README is a system-wide entry point following the [portable README generation contract](../Documentation/Integration/README%20GitHub%20Integration.md#portable-readme-generation-contract), including generic activation, request-relative discovery, links to pinned specifications and this live protocol, and scope limits. For ICC include its optional invocation interface and link to the pinned ICC specification; controller availability is not automatic host activation. Maintain the existing manifest keys artifact, source_repository, source_commit, python, scope, python_files_git_blob_sha1, generated_readme_sha256, test_methods_passed, qualification, previous_release and source_verification. Include `support_files_git_blob_sha1` for verified test support and a concise record of prior source basis and test results, not old source copies. Compute SHA-256 of the generated archive externally; a ZIP cannot contain its own final digest without self-reference. Verify the ZIP has exactly the expected member set and no unsafe paths; extract to a different clean directory, recheck hashes and rerun all tests. Validate an actual native entry point, not a narrative substitute.
 
-### 4. Publish once and verify persistent retrieval
+#### 4. Publish once and verify persistent retrieval
 
 **One publisher, one release identity.** A release identity is the canonical versioned filename, pinned source commit, source-map manifest and whole-archive SHA-256. The GitHub export workflow creates one commit-pinned Actions artifact; it does not write to the ChatGPT Library. The Library upload action has no idempotency key, and repeated upload calls can create separately identified duplicate-suffix objects. Do not treat upload as a retry-safe operation.
 
@@ -287,7 +301,7 @@ The helper does not establish cross-conversation locking. If the host cannot exc
 - A genuinely separate conversation must discover the current Library release without relying on this chat's attachment, path or Python state and execute a requested native tool with its actual inputs and result. Record that witness separately. Until it exists, report fresh-chat qualification OPEN; do not manufacture it from clean-process tests. A manual cross-chat check may be needed if the automation cannot create and verify an independent conversation.
 
 
-### 5. Retire redundant distributions and record the outcome
+#### 5. Retire redundant distributions and record the outcome
 
 Keep one active verified runtime release after the successor's persistent and fresh-chat retrieval are verified. Inventory all relevant prior Library copies, including exact duplicate names and obsolete skeletons. Inspect content and prove that unique information is preserved in GitHub history, current authoritative files or the successor. Match whole-file bytes for exact duplicates. Delete only explicitly authorized superseded distribution copies by their verified Library IDs, then relist to confirm removal. Preserve unrelated files, original research, Git history, and the last usable runtime on failure. A name or older version alone does not establish redundancy. Do not add ZIPs to GitHub main merely to distribute them.
 
@@ -296,23 +310,27 @@ Record source commit, current main at final check, scoped hash map, transfer cou
 For explicit requests to run a Personal-Tools tool, retrieve the current verified release and invoke the actual Python entry point with a recorded source basis, inputs, output and limits. ChatGPT owns semantic reasoning and candidate generation; Python owns admitted formal computations; Core owns demonstrably shared operations. Repository inspection and semantic reasoning alone are not native execution receipts.
 
 
-## Pedagogy operational review
+### Pedagogy operational review
 
 For an unqualified Pedagogy request, use [`Tools.pedagogy.review_task`](../Tools/pedagogy.py) with the actual artifact and current evidence basis. Full review accounts for the atlas, requests missing evidence, runs relevant native operations, and exposes collaboration needs; use the existing collaboration session and actual artifact verification. See [operational review and preservation](../Documentation/Tool%20Specifications/Pedagogy%20Specification.md#18-operational-review-and-preservation). Targeted calculations retain their direct entry points. Host rendering and independent fresh-chat dispatch remain separate qualifications.
 
-## Optional population-level Pedagogy review
+## Verification and Completion
+
+### Optional population-level Pedagogy review
 
 [`Tools.pedagogy.review_population`](../Tools/pedagogy.py) reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
 
-## Optional population opportunity extensions
+## Operating Instructions
+
+### Optional population opportunity extensions
 
 See [Population Opportunity Extensions](../Documentation/Population%20Opportunity%20Extensions.md) for the six additive capabilities, their bounded interfaces and historical evidence. The source and tests are tracked without reverting concurrent ICC changes.
 
-## GitHub-first continuity
+### GitHub-first continuity
 
 [GitHub-first tool integration and refresh](../Documentation/Integration/README%20GitHub%20Integration.md) is the exact tracked handoff included in each successor runtime ZIP. Integrate authorized improvements in GitHub before refreshing or retiring their candidate. Do not allow a ZIP-only implementation to disappear on refresh.
 
-## Economical execution and delivery
+### Economical execution and delivery
 
 **Separate use from development.** Ordinary questions do not activate Personal Tools unless useful or requested. Ordinary tool execution uses the relevant admitted operation from the already verified package. Do not run repository-wide regression suites, benchmarks, full-tree audits, rebuilds or release qualification as part of normal tool startup or every invocation. Those remain available for explicit development, diagnostic or release work. Project-specific checks needed to establish the actual requested outcome remain in scope; they are not the Personal Tools development suite. Select the smallest relevant operation or collaboration depth; full ICC remains unchanged when requested. Do not load all tool specifications or print the complete operation-learning index merely to invoke one tool. Use targeted orientation or exact source when needed. Never claim a fresh-chat speed improvement without actual host evidence.
 
@@ -328,7 +346,9 @@ For grounded ICC, `outcome_revision` is an optional callback returning a reliabl
 
 The existing shared collaboration layer owns timing via `Core.performance.Metrics`; a persistent execution host may set one private absolute `PERSONAL_TOOLS_STATE_DIR` and use the sole `performance.sqlite3` destination. Never put diagnostic data into project files, public repositories, user-facing artifacts, separate ad hoc logs or Library uploads. With no authorized persistent destination, no fallback file is created. Full ICC flushes quietly. Other bound phases can use the same session metrics; no new logging gate or user-facing report is required. This does not establish persistent host configuration, full ChatGPT latency instrumentation or website publication.
 
-## Optional reader-oriented tool discovery
+## Navigation
+
+### Optional reader-oriented tool discovery
 
 Start from the question or work you need to accomplish, rather than from a list of all callable functions. The following are orientation aids, not mandatory chains or proof that a particular tool is bound in a host.
 
@@ -350,13 +370,13 @@ python -I -B Core/activation.py --root . --describe
 
 The ordinary activation command remains unchanged. The extra `operation_details` report is an orientation aid: absent docstrings remain null, non-top-level declarations remain OPEN, and no callable is run merely to describe it. Its status is SOURCE_RELATIVE, not a judgment of instructional quality or semantic host dispatch. Use `Tools.pedagogy.capability_guide()` for the richer task-oriented Pedagogy-specific inventory.
 
-### Interpreting evidence across tools
+#### Interpreting evidence across tools
 
 Keep the evaluated object, basis and evidence visible. For example, Currentness may report CURRENT for an admitted revision while Verify remains OPEN for a missing witness. Pedagogy may report COVERED_RELATIVE for selected dimensions while actual learner outcomes remain unknown. An ICC call returning successfully does not establish completion of the obligation. These labels are not interchangeable; preserve the original status and tool-specific meaning when presenting them together. Use colour, labels, shape or line styles to make distinctions readable without relying on colour alone. A diagram of dependencies is a different representation from a chronology, outcome interval or comparison frontier; choose the representation by the relationship being communicated.
 
 When giving a result to a reader, consider an optional short explanation of what was checked, the evidence basis, what remains unknown and a useful next action. Preserve exact detailed receipts for retrieval; do not require a fixed presentation template for every task.
 
-### Worked example: current source, unverified outcome
+#### Worked example: current source, unverified outcome
 
 Suppose an instructional diagram has been rebuilt at revision r2. The r1 review says the diagram is legible, but nobody has inspected r2. It is tempting to label the task complete because the file is current. These claims answer different questions:
 
@@ -393,15 +413,15 @@ assert affected_learning_objects(
 
 An actual independent r2 legibility witness may discharge that particular obligation. It does not establish comprehension, retention or overall learning success. To check understanding, ask the reader why both CURRENT and OPEN are simultaneously correct and what new evidence would change each label. The companion regression exercises the same case under ICC and verifies that a successful tool call without admitted proof leaves an obligation open. This is a teaching fixture, not a report of an actual diagram review or authorization to publish.
 
-### Reading ICC progress
+#### Reading ICC progress
 
 For a scoped `ICC.icc.Result`, call `ICC.icc.explain_result(result)` to retrieve three independent axes (declared obligations, distinct family participation, and direct call budget), residual IDs, observed transitions and the latest challenge. Display the disposition separately. Never treat the budget fraction as percent of work completed, or combine nested session and direct receipt counts. The current direct defaults are 20 attempts and 10 distinct successful families. Full collaboration and adaptive phase execution have separate contracts. The [ICC specification](../ICC/ICC%20Specification.md) includes an orientation example.
 
-### Reading Plan readiness
+#### Reading Plan readiness
 
 Use `Tools.plan.review_work_readiness` for declared dependency readiness on a named evidence basis. Separate the proposed work graph, current reported completion, unresolved predecessor IDs and actual host actionability. Stale completion evidence and contradictory dependency reports remain visible. See the [Plan specification](Tool%20Specifications/Plan%20Specification.md) for a worked example.
 
-### Learn any native tool
+#### Learn any native tool
 
 For routine use, verify the trusted pinned archive once per unchanged, isolated working copy and retain the successful receipt. Use the trusted commit or manifest digest obtained independently of the archive:
 
