@@ -1,5 +1,8 @@
 # Triangles: canonical standalone source and publishing
 
+Historical case studies and superseded policies have been relocated to [archived README evidence](../../../Documentation/History/Readme Evidence/Applications__Triangles__README.md). The archive is not current operating authority.
+
+
 **Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
 
@@ -101,6 +104,3 @@ The `reviewedTerminalGlyph()` accepted-name dispatch in `geometry.js` is the cur
 - Preserve existing URLs, component IDs, camera/navigation, animations, reduced-motion behaviour, OBS query output and rollback. The native transport and existing Canvas projector remain authoritative.
 - Use authorised local/self-hosted Windows execution when required; do not consume paid hosted runner minutes without explicit permission.
 
-## Historical evidence (reference, not current task status)
-
-The standalone cutover was qualified through [independent release run 53071056378](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53071056378), [Pages publication 53072941330](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53072941330), [live asset verification 53073139918](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073139918) and [browser regression 53073140020](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073140020). These establish a previous successful release, **not** that later source edits are live. Physical OBS Interact was not verified in that release. Check the actual release receipt and deployment for the current revision.
