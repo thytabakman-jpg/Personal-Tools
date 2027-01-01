@@ -1,6 +1,7 @@
 // Experimental helper tests only. These assertions do not exercise the production
 // reviewedTerminalGlyph() painter, host camera integration, Gallery transport,
-// or the published Triangles application. See ../Documentation/Terminal Object Audit.md.
+// or the published Triangles application. See
+// ../Documentation/Terminal Object Audit.md for the production boundary.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const g = require('../staged/components/runtime/terminal-3d-primitives.js');
