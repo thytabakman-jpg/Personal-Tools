@@ -13,6 +13,7 @@ on:
       - 'Maintenance/Check Root Navigation v1.py'
       - 'docs/AGENTS.md'
       - 'docs/README.md'
+      - 'Applications/Triangles/README.md'
       - 'docs/Drawing Library Knowledge Web v1.md'
       - 'docs/Job * Evidence v1.md'
       - 'docs/Card Standards v1.md'
