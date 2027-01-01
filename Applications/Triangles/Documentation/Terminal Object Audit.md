@@ -61,7 +61,7 @@ For every new or revised terminal object, record these five decisions in the imp
 
 ## Practical repair sequence
 
-Read the current implementation, apply the five-part design contract to the highest-value weak concept, repair the canonical glyph, run focused and native integration tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
+Read the current implementation, apply the five-part design contract to the highest-value weak concept, repair the canonical glyph, run available focused checks and commit the improvement; then continue to the next independent weak concept. A missing browser session, unavailable native integration runner or unpublished release does not block further source repairs. Distinguish source evidence from rendered visual evidence, and record unavailable checks accurately. When publication is requested, use the [README's separate qualified source-to-live workflow](../README.md#start-here-change--live-website) after source repairs, without bypassing its existing safeguards. Report a blocked test or release step precisely, rather than treating it as a blocker for unrelated repairs.
 
 ## Repair ownership
 
