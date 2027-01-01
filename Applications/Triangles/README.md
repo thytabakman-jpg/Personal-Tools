@@ -1,5 +1,6 @@
 # Triangles: canonical standalone source and publishing
 
+**For agents entering through this document:**
 
 **Task decision:** For a flat-looking terminal glyph, start with the terminal registry and native geometry, then inspect the semantic layout and projection before changing any Gallery presentation. For a Gallery-only layout problem, use the [Gallery owner](../Triangle%20Gallery/README.md). For an OBS-only problem, inspect the presentation layer and verify the standalone display separately. These are navigation routes, not new release requirements.
 
