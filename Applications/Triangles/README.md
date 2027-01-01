@@ -35,7 +35,7 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 ## Function-level navigation: 3D terminal change
 
-Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js#L34-L67) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js#L364) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js#L18-L37). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
+Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js#L37-L70) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js#L367) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js#L23-L38). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
 
 ## Where to edit
 
