@@ -549,7 +549,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   spatialNode(p,.17,.98,col);shell(p,.23+.03*f,.33,col);
   lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
  case 'Neural':{
-  const soma=[-.33,0,0],q=cyc(t*.17);
+  const soma=[-.33,0,0],q=reduced?.80:cyc(t*.17);
   // Radial dendrites receive signals across three axes, then a single axon
   // conducts activity to terminal branches. The soma is a visible volume.
   const branches=Array.from({length:6},(_,i)=>{const a=i*pi/3;return [
@@ -562,10 +562,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
   lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
  case 'Others':{
-  const a=[-.49,0,-.36],b=[.49,0,.36],q=cyc(t*.17);
+  const a=[-.49,0,-.36],b=[.49,0,.36],q=reduced?.54:cyc(t*.17);
   agent(a,.19);agent(b,.19);
   const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
-  for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,cyc(q+i*.46),c,.085);}
+  for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,reduced?.54:cyc(q+i*.46),c,.085);}
   lab([0,.80],'Reciprocal influence');break;}
  case 'Repetition':{
   // One action recurs in three successive depth-separated episodes.
