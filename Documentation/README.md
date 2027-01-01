@@ -52,7 +52,7 @@ The [resource-monitor evaluation and safety boundaries](Resource%20Monitor%20Eva
 
 ## Research-derived capabilities
 
-Current implementations and boundaries are defined by the [Question specification](Tool%20Specifications/Question%20Specification.md), [Verify specification](Tool%20Specifications/Verify%20Specification.md), [ICC specification](../ICC/ICC%20Specification.md), [Root Cause specification](Tool%20Specifications/Root%20Cause%20Specification.md) and [Prose specification](Tool%20Specifications/Prose%20Specification.md). Decision-footprint comparison, selection-trial review and source-grounded semantic audits are optional capabilities, not mandatory preflight steps. Historical research provenance and past test receipts are retained in the [README evidence archive](History/Readme%20Evidence/README.md).
+Current implementations and boundaries are defined by the [Question specification](Tool%20Specifications/Question%20Specification.md), [Verify specification](Tool%20Specifications/Verify%20Specification.md), [ICC specification](../ICC/ICC%20Specification.md), [Root Cause specification](Tool%20Specifications/Root%20Cause%20Specification.md) and [Prose specification](Tool%20Specifications/Prose%20Specification.md). Decision-footprint comparison, selection-trial review and source-grounded semantic audits are optional capabilities, not mandatory preflight steps. Historical research and test receipts are available from Git history and source-specific evidence.
 
 ## AI research discovery
 
@@ -144,7 +144,7 @@ The [root execution boundary](Operations.md#persistent-execution-boundary) and [
 
 ## Optional controller
 
-[ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. See [implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py). Historical version and test receipts are retained in the [README evidence archive](History/Readme%20Evidence/README.md); current qualification requires fresh evidence.
+[ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. See [implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py). Historical version and test receipts remain in Git history; current qualification requires fresh evidence.
 
 ## Recovery and migration constraints
 
