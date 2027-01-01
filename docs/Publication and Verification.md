@@ -2,6 +2,19 @@
 
 Operational reference for the [Drawing Library task router](README.md). Use the relevant procedure, not every section as an additional gate.
 
+## Start with the one-pass contract
+
+For an artwork or Library source change, use the [one-pass edit-to-live verification contract](#one-pass-edit--live-verification-contract). It is the primary workflow. The preparation notes and Pages diagnostics below explain individual steps; they are not additional gates or separate publishing mechanisms.
+
+| Question | Relevant section |
+|---|---|
+| How do I prepare a canonical edit? | [Detailed edit-to-live reference](#reference-detailed-edit-to-live-workflow-not-an-additional-gate) |
+| How do I integrate, publish and verify? | [One-pass contract](#one-pass-edit--live-verification-contract) |
+| What if Pages is queued, cancelled or mismatched? | [Pages publication and diagnosis](#reference-live-page-and-github-pages-publication) |
+| What verifies Combined People? | [Combined People verification](#combined-people-verification) |
+
+**Evidence:** A source commit, a completed test and a live verified release are distinct states. Preserve canonical SVG paths, catalogue identities, browser-saved data and cross-site consumers.
+
 ## Reference: detailed edit-to-live workflow (not an additional gate)
 
 **Single entry point for preparation:** `python3 "docs/Prepare Library v1.py" --write` refreshes the browse indexes and runs source checks. Follow with `python3 "docs/Prepare Library v1.py" --check` for a read-only parity check. Optionally install the local pre-commit guard once per clone using `--install-hook`; it does not install remotely. Review the generated diff and stage canonical and index files together. The [one-pass contract below](#one-pass-edit--live-verification-contract) governs integration and release; there is no second publishing mechanism.
