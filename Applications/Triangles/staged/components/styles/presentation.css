@@ -1,0 +1,62 @@
+/*
+ * OBS presentation stylesheet: AI navigation and cascade contract.
+ * Owner: Triangle stage presentation surfaces, not the OBS/CEF application.
+ * Consumers: presentation-display.js, input.js, and the worker's /?obs=1 page.
+ * Activation modes:
+ *   [data-presentation-display="true"] retains the live page and hides stage controls.
+ *   [data-obs-output="true"] isolates the audience-only full-viewport surface.
+ *   [data-obs-background="opaque"] restores the optional solid stage background.
+ * Order matters: OBS-only resets precede direct-window capture overrides.
+ * Preserve selector specificity, !important rules, custom properties, and
+ * transparent backgrounds; ordinary Study Guide pages are opt-in unaffected.
+ */
+
+/* 01. Shared readability-glow canvas (noninteractive, behind foreground). */
+/* Presentation opt-in only: no normal-site background, glow or layout changes. */
+#obsReadabilityGlow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(var(--obs-feather,16px));
+    cursor: default;
+}
+/* 02. Live-site clean-display mode: retain the interactive stage. */
+body[data-presentation-display="true"] #space{position:relative;z-index:1}
+body[data-presentation-display="true"] #stage{--triangle-map-panel-background:transparent}
+body[data-presentation-display="true"] #dimensionPanel .triangle-hotspot{display:block!important;background:transparent;border:0;box-shadow:none}
+/* 03. Audience-only OBS route: viewport geometry and transparency. */
+body[data-obs-output="true"],body[data-obs-output="true"] main,
+body[data-obs-output="true"] main>.workspace,body[data-obs-output="true"] #triangleVisual,
+body[data-obs-output="true"] #stage{
+    box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;
+    margin:0;padding:0;border:0;border-radius:0;overflow:hidden
+}
+body[data-obs-output="true"],body[data-obs-output="true"] main,body[data-obs-output="true"] main>.workspace,body[data-obs-output="true"] #triangleVisual{background:transparent!important}
+html:has(body[data-obs-output="true"]){width:100%;height:100%;margin:0;background:transparent!important;overflow:hidden}
+/* 04. Audience-only layout, control suppression, map and dimensional surfaces. */
+body[data-obs-output="true"] main>.workspace{display:block!important}
+body[data-obs-output="true"] #stage{position:relative;--triangle-stage-background:transparent;--triangle-map-panel-background:transparent;--triangle-map-scroll-background:transparent}
+body[data-obs-output="true"] :is(main>header,main>.foot,#companion,.toolbar,#pbRoot,#pbNav,#pbSyncDiagnostics,.hint,.zoom,.overlay,main>dialog){display:none!important}
+body[data-obs-output="true"] #space{width:100%;height:100%}
+body[data-obs-output="true"] #mapPanel,body[data-obs-output="true"] #mapScroll,body[data-obs-output="true"] #mapSvg{border:0;box-shadow:none}
+body[data-obs-output="true"] #mapSvg{background:transparent!important}
+body[data-obs-output="true"] #mapScroll{width:100%;height:100%;padding:0}
+body[data-obs-output="true"] #dimensionPanel:not([hidden]){inset:0;padding:0;background:transparent!important;align-content:center!important;overflow:hidden}
+/* 05. Explicit opaque-background exception for audience output. */
+body[data-obs-output="true"][data-obs-background="opaque"] #stage{--triangle-stage-background:#080f1c;background:var(--triangle-stage-background)!important}
+
+/* 06. OBS direct-window capture: keep the live Study Guide renderer and controls,
+   but make the stage itself a clean, control-free visual surface. */
+body[data-presentation-display="true"] #stage .overlay,
+body[data-presentation-display="true"] #stage .hint,
+body[data-presentation-display="true"] #stage .zoom { display:none!important; }
+body[data-presentation-display="true"] #dimensionPanel button,
+body[data-presentation-display="true"] #dimensionPanel label,
+body[data-presentation-display="true"] #dimensionPanel .lens-buttons { display:none!important; }
+body[data-presentation-display="true"] #dimensionPanel,
+body[data-presentation-display="true"] #dimensionPanel .detail-stage-visual,
+body[data-presentation-display="true"] #dimensionPanel .dimension-model,
+body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { background:transparent!important; border:0; box-shadow:none; }
