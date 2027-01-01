@@ -229,7 +229,7 @@ Use the [tool boundary and selection map](Documentation/README.md#tool-selection
 4. Use the appropriate scoped suite in ordinary Python. Python 3.10+ is the initial target; predecessor SMTM defaults to 3.12+, and cross-version compatibility remains open. Validate representative real tasks and failure cases; do not bypass configured gates or invent evidence.
 5. Distribute only verified runtime versions via the procedure below. Keep external file access in a separately authorized service. Optional external execution workflows belong to the host-side maintenance boundary, not the native runtime. The [bounded persistent execution adapter](Maintenance/Persistent%20Native%20Execution.md) is an example; qualify further routes independently and retain direct native invocation.
 
-Every material repository change invokes the [change-triggered system refresh](Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [responsibility map](Documentation/Knowledge%20Web.md#9-tool-responsibility-map-and-candidate-dispositions) is a derived architectural index, not a runtime prerequisite or fixed tool list.
+Every material repository change invokes the [change-triggered system refresh](Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
 
 ## Status
 
