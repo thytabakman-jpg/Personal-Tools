@@ -10,7 +10,7 @@ Status: **source inventory complete; browser visual inspection outstanding**. Do
 - `staged/component-gallery-adapter.js`: Gallery uses the native shared component transport.
 - `staged/components/model/object-registry.js`: hierarchical detail objects, not glyph registration.
 
-## P0: effective reviewed terminal identities (29)
+## P0: effective reviewed terminal identities (27)
 | Family | Identities | Source-level finding |
 | --- | --- | --- |
 | Normative/action | Be, Do, Reason, Desire, Goal, Value | Predominantly 2D arrows, rings and paths |
@@ -21,13 +21,13 @@ Status: **source inventory complete; browser visual inspection outstanding**. Do
 | Action process | Choice, Planning, Execution, Repetition, Automaticity | 2D branches, trajectories and moving cues |
 | Reactive | Orienting, Approach, Defence | 2D stimulus/agent trajectories |
 
-The fallback renderer contains additional generic branches, but the 29 names above are intercepted by the reviewed dispatch. Its generic branches are not evidence that those 29 are still rendered there.
+The fallback renderer contains additional generic branches, but the 27 names above are intercepted by the reviewed dispatch. Its generic branches are not evidence that those 27 are still rendered there.
 
 ## Why they appear flat
 `reviewedTerminalGlyph` defines `p=([x,y])=>({x:at.x+r*x,y:at.y+r*y})`; the shared drawing helpers accept 2D coordinates. Rotation and animation of these paths do not produce camera-dependent occlusion or 3D volume. The main `project(v,camera)` function, by contrast, accepts 3D world coordinates and perspective. This is a local terminal-glyph implementation gap, not a reason to replace the entire Canvas renderer.
 
 ## Browser visual audit still required
-For each of 29 identities, capture the same canonical native component in Triangles and Gallery at front, 45-degree oblique and side camera poses, compact and expanded sizes, static and moving, plus reduced motion. Grade (0–5): depth evidence, silhouette, occlusion, material consistency, motion meaning, conceptual distinction, interaction affordance, legibility. Compare actual frame captures before selecting redesigns. Also test OBS glow and pointer hit regions. **No visual grade assigned yet.**
+For each of 27 identities, capture the same canonical native component in Triangles and Gallery at front, 45-degree oblique and side camera poses, compact and expanded sizes, static and moving, plus reduced motion. Grade (0–5): depth evidence, silhouette, occlusion, material consistency, motion meaning, conceptual distinction, interaction affordance, legibility. Compare actual frame captures before selecting redesigns. Also test OBS glow and pointer hit regions. **No visual grade assigned yet.**
 
 ## Priority pilot
 1. **Possibility:** 3D branching alternatives, simultaneously visible; no selection implied.
