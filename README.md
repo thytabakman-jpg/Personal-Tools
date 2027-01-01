@@ -1,5 +1,6 @@
 # Personal Tools and My Drawing Library
 
+**For agents entering through this document:**
 
 **Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
 
