@@ -9,6 +9,10 @@
 
 **AI navigation:** [Change to live website](#start-here-change--live-website) · [Stalled release recovery](#execution-recovery-when-a-release-stalls) · [3D terminal navigation](#function-level-navigation-3d-terminal-change) · [Renderer responsibilities](#renderer-responsibility-map) · [Editable sources](#where-to-edit) · [Preserved boundaries](#boundaries-to-preserve). Use the relevant route; acceptance examples are not additional steps.
 
+### Fast terminal artwork preview (no production release)
+
+From a local checkout, run `python Applications/Triangles/tools/preview_terminal.py --object Value`. This builds the canonical native component and pinned Gallery adapter into a temporary directory and opens a localhost Gallery view filtered to Value. Rotate and inspect it before merging or triggering the full release. Stop with Ctrl+C; rerun after source edits. The preview neither modifies `docs/` nor publishes to GitHub Pages. It is available only on the machine running the command, not as a public phone link. Full production qualification and Pages verification remain separate.
+
 ## Starting Point
 
 
