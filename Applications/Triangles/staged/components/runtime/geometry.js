@@ -638,10 +638,34 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // The caller owns screen anchor/radius; never apply global pan/zoom twice.
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
  const spatial=coordinates.project;
+ // Camera-facing cylindrical beam: unlike a projected centreline, this has
+ // a real world-space radius and a shaded side surface. All four side vertices
+ // use the same canonical projector as the terminal's other XYZ geometry.
+ // The silhouette changes with host rotation without introducing a 3D engine.
  const spatialLine=(a,b,opacity=.8,w=1)=>{
   if(opacity<=0)return;
-  const aa=spatial(a),bb=spatial(b);
-  line(aa,bb,c,c,width(w),opacity,paint);
+  const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+  const length=Math.hypot(...delta);
+  if(length<1e-6){spatialNode(a,.022*w,opacity);return;}
+  // A camera-independent reference axis gives the beam actual thickness.
+  // Select a nonparallel axis to keep near-vertical beams well-conditioned.
+  const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
+  const cross=[delta[1]*reference[2]-delta[2]*reference[1],
+   delta[2]*reference[0]-delta[0]*reference[2],
+   delta[0]*reference[1]-delta[1]*reference[0]];
+  const norm=Math.hypot(...cross),radius=.011*w;
+  const offset=cross.map(v=>radius*v/norm);
+  const shift=(p,sign)=>p.map((v,i)=>v+sign*offset[i]);
+  const qa=spatial(shift(a,1)),qb=spatial(shift(b,1));
+  const ra=spatial(shift(a,-1)),rb=spatial(shift(b,-1));
+  paint.save();paint.globalAlpha*=opacity;
+  paint.beginPath();paint.moveTo(qa.x,qa.y);paint.lineTo(qb.x,qb.y);
+  paint.lineTo(rb.x,rb.y);paint.lineTo(ra.x,ra.y);paint.closePath();
+  paint.fillStyle=c;paint.globalAlpha*=.34;paint.fill();
+  paint.restore();
+  // A narrow highlight follows the projected beam centre. The side surface
+  // remains visible when the camera rotates; this is not a screen-space stroke.
+  line(spatial(a),spatial(b),c,c,width(w)*.65,opacity,paint);
  };
  // Native camera depth controls apparent radius. A local highlight gives
  // projected junctions a readable spherical volume without another projector.
