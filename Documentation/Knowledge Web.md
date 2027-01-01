@@ -34,7 +34,7 @@ For public visual systems, the [Triangles README](../Applications/Triangles/READ
 | Find public Triangles 3D terminal implementation | [Triangles README](../Applications/Triangles/README.md) → [native camera and projector](../Applications/Triangles/staged/components/runtime/geometry.js) → [terminal dispatch](../Applications/Triangles/staged/components/runtime/terminal-objects.js) → [Gallery camera adapter](../Applications/Triangles/staged/component-gallery-adapter.js) → [terminal semantics](../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md); private Study Guide publication remains separate. |
 | Understand the system's purpose | [Repository README](../README.md) |
 | Find a tool's governing contract | [Tool specifications](#tool-specifications-26) or [documentation index](README.md) |
-| Locate the current portable runtime | [Stable Library discovery and refresh](../README.md#1-freeze-the-source-and-discover-the-active-distribution); use the Operations Map's current runtime folder and source-equivalent manifests, not a numbered release pointer. |
+| Locate the current portable runtime | [Stable Library discovery and refresh](Operations.md#portable-release-synchronization); use the Operations Map's current runtime folder and source-equivalent manifests, not a numbered release pointer. |
 | Find executable code | [Tools directory](../Tools/) and [file registry](#4-file-registry) |
 | Discover available native operations and package scope | [Activation](../Core/activation.py), [Tool Continuity](Tool%20Continuity.md) and [GitHub integration](Integration/README%20GitHub%20Integration.md) |
 | Find verification or test evidence | [Tests directory](../Tests/), the governing specification and actual receipts |
