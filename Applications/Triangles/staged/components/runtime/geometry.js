@@ -439,6 +439,20 @@ function defenceMotionFrame(t,index,still=false){
  }
  return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
 }
+// AI CONTRACT: terminal painter, NOT a concept classifier.
+// Input k is an exact canonical identity; at is a screen-space anchor, r is
+// its pixel radius, detail gates text, paint is the target Canvas context,
+// hostCamera owns 3D orientation. Return true only when this function painted
+// the identity; false delegates to terminalGlyph's legacy fallback.
+// Semantic grouping for edit routing (not a replacement for canonical names):
+// - Modal: Actuality / Possibility / Necessity / Choice.
+// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
+// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
+//   Neutral / Orienting / Approach / Defence / Automaticity.
+// - Context and agency: Be / Reason / Self / Situation / Others / Context /
+//   Repetition. Do not assume these groups imply identical visual semantics.
+// Visual constraints: glyphs use one concept colour, support small radii,
+// reduced motion and the same host camera as the standalone and Gallery.
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -1316,6 +1330,13 @@ function relationWave(amplitude,crest,gate=null,from=-1,to=1){
  }return points.map((p,i)=>(i?'L':'M')+p.map(x=>x.toFixed(4)).join(' ')).join(' ');
 }
 // === Relationship frame evaluation ===
+// AI CONTRACT: a relationship is a directed semantic connection, not just
+// decorative motion. The canonical label selects its path silhouettes;
+// relationMotion supplies time; traces and lights are frame-local overlays.
+// Return an array of layer records. An unknown label returns [] and is not
+// evidence that the relationship itself is absent from the semantic model.
+// staticOnly disables motion while retaining the base silhouettes; never
+// substitute a frozen intermediate frame for the static teaching state.
 function relationGlyphFrame(label,seconds,staticOnly=false){
  const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
  const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
@@ -1473,6 +1494,14 @@ function sceneRelationshipIndex(relationships){
  sceneRelationshipIndexCache.set(relationships,byNode);
  return byNode;
 }
+// AI CONTRACT: top-level scene compositor and hit-registration owner.
+// k selects a semantic space; camera is the production camera object.
+// opts.override supplies already projected points; otherwise coords(k,camera)
+// projects the canonical geometry. opts.scale/at are screen-space composition
+// transforms, not additional world-space camera rotations.
+// interactive controls hit registration; alpha/labelAlpha control visibility.
+// Keep visible geometry and registered hit targets aligned across camera
+// motion, reduced-motion output, Gallery transport and OBS presentation.
 function drawScene(k, camera, opts = {}) {
     const {
         alpha = 1,
