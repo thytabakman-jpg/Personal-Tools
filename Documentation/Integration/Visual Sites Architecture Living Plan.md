@@ -1,8 +1,8 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Status:** Stages 1 and 2 complete. Stage 3 active: the standalone Triangle public ownership cutover is operationally complete; the only remaining source-transfer phase is the Study Guide application transfer; ICC tools are explicitly outside this migration. Physical OBS Interact acceptance remains an explicitly unverified device-level check.
+**Status:** Stages 1 and 2 complete. Stage 3 active: the standalone Triangle public ownership cutover is operationally complete; the only remaining source-transfer phase is the Study Guide application transfer. Physical OBS Interact acceptance remains an explicitly unverified device-level check.
 **Last updated:** 2027-01-01.  
-**Next action:** Continue the approved Study Guide application transfer from the already merged public-safe source slice (Personal-Tools PR #68) and private assembly boundary (ICC PR #76). Review remaining source and synthetic fixture integration; do not migrate ICC tools.
+**Next action:** Continue the approved Study Guide application transfer from the already merged public-safe source slice (Personal-Tools PR #68) and private assembly boundary (ICC PR #76). Review remaining source and synthetic fixture integration.
 **Rule:** This document describes **what exists now, the intended end state, and only unfinished work**. After a phase completes, update the current hierarchy and ownership links, remove its active-phase instructions, renumber the remaining phases from 1, and revise the next action. Git commits and workflow logs hold historical detail; this document is not a migration diary.
 
 ## Navigation and architectural goal
@@ -137,12 +137,11 @@ Personal-Tools/
 ICC-System/
 ├── README.md; CLAUDE.md                   [CLEAR TRANSITION / PRIVATE STATUS]
 ├── Migration/                             [TRANSFER LEDGER + PRIVACY DECISIONS]
-├── ...retained ICC runtime/tool sources (not in migration scope)
 ├── ...retained history/rollback evidence where legally and operationally needed
 └── ...existing Study Guide/Triangle sources ONLY UNTIL EACH CUTOVER IS VERIFIED
 ```
 
-**Target disposition:** ICC-System remains the private owner of its tools, runtime, infrastructure, governance, private data and historical evidence. This project transfers only explicitly approved visual application source. Retire a duplicate editable source or cross-repository publication handoff only when it belongs to an approved application and its cutover is verified. Archiving ICC-System, moving ICC tools, or consolidating general-purpose infrastructure is not part of this plan.
+**Target disposition:** After an approved visual application cutover is verified, retire only its redundant editable source and superseded publication handoffs. Preserve the private Study Guide data and publisher.
 
 
 
@@ -152,7 +151,7 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 **Three stages, in order:** **Stage 1: Personal-Tools internal architecture**, **Stage 2: ICC-System internal architecture**, **Stage 3: cross-repository source migration**. Phases are independently useful units within a stage; stage boundaries are not individual phases. Stages 1 and 2 are closed; Stage 3 is active. Each justified physical change must include its consumers, tests, documentation, merge and relevant publication verification. If a proposed movement has no demonstrated benefit, record a definite keep decision and close that candidate rather than inventing churn.
 
-**Two-horizon value gate (mandatory for Stage 3 changes):** A proposed move or in-place repair must deliver a concrete, independently verifiable benefit **now** and remain a coherent ownership decision in the **final target architecture after Stage 3**. Trace only the approved Triangles and Study Guide application ownership boundaries before approving placement. ICC tools remain in ICC-System and are not migration candidates. Reject temporary staging folders, speculative shared abstractions, cosmetic relocations, and changes that would predictably be reversed during cross-repository migration. For each MOVE or REPAIR IN PLACE decision, record the present defect, immediate measurable benefit, final owner/location, future consumers, migration compatibility, and tests. If either horizon fails, KEEP the current structure and document why. Do not delay a justified, durable repair merely because later stages are unfinished.
+**Two-horizon value gate (mandatory for Stage 3 changes):** A proposed move or in-place repair must deliver a concrete, independently verifiable benefit **now** and remain a coherent ownership decision in the **final target architecture after Stage 3**. Trace only the approved Triangles and Study Guide application ownership boundaries before approving placement. Reject temporary staging folders, speculative shared abstractions, cosmetic relocations, and changes that would predictably be reversed during cross-repository migration. For each MOVE or REPAIR IN PLACE decision, record the present defect, immediate measurable benefit, final owner/location, future consumers, migration compatibility, and tests. If either horizon fails, KEEP the current structure and document why. Do not delay a justified, durable repair merely because later stages are unfinished.
 
 **Stage 1 disposition, verified against the current source and final target (2026-12-31):** No internal source relocation was warranted. The separate ownership boundaries remain useful after public-eligible applications migrate into `Applications/`; they do not imply an invented `Shared/` layer. Final group decisions:
 
@@ -172,7 +171,7 @@ The target tree is **not** the current tree. Update the current tree immediately
 
 ## Stage 3 cross-repository source migration (active)
 
-Stages 1 and 2 are complete. Stage 3 is active solely for the Study Guide application transfer and its application-specific ownership closure. The completed Triangle cutover is not reopened. ICC tools and general ICC infrastructure are excluded, not deferred to a later phase.
+Stages 1 and 2 are complete. Stage 3 is active solely for the Study Guide application transfer and its application-specific ownership closure. The completed Triangle cutover is not reopened.
 
 **Completed standalone Triangle transfer:** [Personal-Tools application](../../Applications/Triangles/README.md) is now the canonical public source. [PR #66](https://github.com/thytabakman-jpg/Personal-Tools/pull/66) promoted the four exact qualified assets from [run 53071056378](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53071056378); [Pages publication](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53072941330), [live asset verification](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073139918), and [browser regression](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073140020) passed. Live Gallery showed source revision `a6d6fb870aad89bb8d9ee9167ac04f2d67df8906`; normal navigation, object inspector and OBS query smoke checks passed. Study Guide opened directly and Companion opened; exact live release/component vector and study Companion defaults matched before and after. No learner answer was entered. ICC standalone and temporary transfer workflow triggers were retired at [private commit 252b652](https://github.com/thytabakman-jpg/ICC-System/commit/252b6522798ef45fc8dab889a30226d217bf9d35). Private compatibility source and Study Guide publisher remain intact; [post-retirement Study Guide source qualification](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53073385338) passed the full existing build, worker syntax, ownership, focused regression and navigation checks. Rollback is the exact prior Git release at `2fe960f3c51f8d3a02857347bffe39d3feaa8780`; its artifact hashes passed qualification. Physical OBS Interact was not tested; the device-level check is retained as an acceptance limitation, not an additional source migration.
 
@@ -197,8 +196,6 @@ Stages 1 and 2 are complete. Stage 3 is active solely for the Study Guide applic
 **Independent benefit:** Study Guide and all visual applications have adjacent source ownership without forcing simultaneous deployment.
 
 **Confirmation:** [artwork map](../../docs/Question%20Card%20Map%20v1.json), [linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py), [Companion editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md), variation/conflict/idempotency tests, Study Guide startup, actual live site publication and learner-data/override preservation. Do not consume ChatGPT Sites publication merely to exercise an unrelated Triangle release.
-
-**Explicit scope exclusion (owner correction):** No ICC tools migration, ICC infrastructure consolidation, or ICC repository retirement is authorised or planned. Do not present any of these as a recommendation, candidate phase, dependency, or completion criterion. ICC tools remain in ICC-System. Finish only the approved visual-application transfer and its direct integration, verification, documentation and release work.
 
 
 
