@@ -192,49 +192,13 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
  const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
+ // Spatial meaning comes from authored XYZ coordinates and camera parallax.
+ // A luminous projected stroke is the default; physical beams made simple
+ // conceptual relationships appear heavy and competed with their labels.
  const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
   if(opacity<=0)return;
-  const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
-  const length=Math.hypot(...delta);
-  if(length<1e-6){spatialNode(a,.022*w,opacity,col);return;}
-  // A four-sided world-space beam: two independent cross-section axes
-  // provide volume from oblique cameras, not merely one flat ribbon.
-  const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
-  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],
-   u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  const normalise=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);};
-  const axis=normalise(cross(delta,reference));
-  const second=normalise(cross(delta,axis));
-  const radius=.023*w;
-  const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
-  const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
-  // Cache each beam corner's camera projection and depth once. Neural and
-  // Bodily draw hundreds of beams per frame; recomputing corners for every
-  // adjacent face needlessly multiplies camera transforms.
-  const corners=offsets.map(offset=>{
-   const start=shift(a,offset),end=shift(b,offset);
-   return {near:spatial(start),far:spatial(end),
-    nearDepth:coordinates.depth(start),farDepth:coordinates.depth(end)};
-  });
-  // Draw distant faces first using the existing host-camera depth.
-  const faces=corners.map((corner,i)=>{
-   const next=corners[(i+1)%corners.length];
-   const vertices=[corner.near,corner.far,next.far,next.near];
-   const depth=(corner.nearDepth+corner.farDepth+
-    next.nearDepth+next.farDepth)/4;
-   return {vertices,depth,i};
-  }).sort((x,y)=>y.depth-x.depth);
-  const baseAlpha=paint.globalAlpha;
-  paint.save();
-  for(const {vertices,i} of faces){
-   paint.globalAlpha=baseAlpha*opacity*(i===0?.90:i===1?.67:i===2?.38:.54);
-   paint.fillStyle=col;
-   paint.beginPath();
-   vertices.forEach((q,j)=>{if(j)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
-   paint.closePath();paint.fill();
-  }
-  paint.restore();
-  line(spatial(a),spatial(b),col,col,width(w)*.48,opacity*.82,paint);
+  const qa=spatial(a),qb=spatial(b);
+  line(qa,qb,col,col,width(w)*.82,opacity,paint);
  };
  // Native camera depth controls apparent radius. A local highlight gives
  // projected junctions a readable spherical volume without another projector.
@@ -244,10 +208,11 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   paint.save();paint.globalAlpha*=opacity;
   paint.beginPath();paint.arc(q.x,q.y,radius,0,2*pi);
   if(radius>=2.2){
-   const light=paint.createRadialGradient(q.x-radius*.28,q.y-radius*.30,radius*.08,q.x,q.y,radius);
+   // Keep nodes translucent and luminous rather than shaded as opaque balls.
+   const light=paint.createRadialGradient(q.x,q.y,0,q.x,q.y,radius);
    light.addColorStop(0,'#ffffff');
-   light.addColorStop(.25,col);
-   light.addColorStop(1,'#101b31');
+   light.addColorStop(.28,col);
+   light.addColorStop(1,'rgba(16,27,49,0)');
    paint.fillStyle=light;
   }else paint.fillStyle=col;
   paint.fill();paint.restore();
@@ -259,7 +224,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
   const projected=vertices.map(spatial);
   if(fillOpacity>0){
-   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=col;
+   paint.save();paint.globalAlpha*=Math.min(fillOpacity,.12);paint.fillStyle=col;
    paint.beginPath();
    projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
    paint.closePath();paint.fill();paint.restore();
@@ -277,14 +242,12 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
-  // Reuse the same four-faced native world-space beam as other terminals.
-  // This removes the old single-ribbon loop surface and keeps camera depth,
-  // thickness and material treatment consistent at every orientation.
+  // Retain world-space loops without turning each edge into a solid tube.
   for(let i=0;i<pts.length;i++)
    spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.8,col);
 
  };
- // Paths have authored XYZ vertices and share the same shaded beam.
+ // Paths retain authored XYZ vertices and use the same restrained stroke.
  const path=(points,opacity=.8,w=1,col=c,closed=false)=>{
   for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w,col);
   if(closed&&points.length>2)spatialLine(points.at(-1),points[0],opacity,w,col);
