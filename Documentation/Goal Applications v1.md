@@ -37,3 +37,9 @@ These operations support Goal's evaluation frame; they do not transfer independe
 ## Verification
 
 `Tests/test_goal_applications.py` independently enumerates 256 coordinate/authority configurations, 16 bipartite incidences, 8 witness patterns and 64 three-goal pair classifications (344 finite combinations). It also checks invalid declarations and strategy discoverability. Twelve scoped native application demonstrations ran on host-authored examples; a separate registered full Goal transport call received four distinct supporting families (Architect, Show Me the Math, Raise the Ceiling and Verify). Neither these finite checks nor transport receipts establish autonomous natural-language extraction, general semantic equivalence, independent evidence truth or global goal completeness. Prior functions remain unchanged. No paid runner minutes are authorized.
+
+## Conversational Goal referent discovery
+
+### Host connection for referent discovery
+
+For a conversational request, use the host's actual authorized file search, file read, repository lookup, calendar, task or other relevant connector. First identify required referents from the recovered goal; discover candidates, inspect evidence, and continue search where ambiguity matters. Pass the real observations to `Core.goal_host.make_discovery(search_host)` for an in-process provider, or run `python -m Core.goal_host < observations.json` in the portable runtime for a native assessment of a host's connector findings. The JSON keys are needs, candidates, searched, scope and coverage, with field names from GoalReferentNeed and GoalReferentMatch. Keep data local to the authorized host; never post private search receipts to the public Personal-Tools repository. A chat host lacking connector access reports OPEN and does not manufacture an observation. The bridge does not itself grant connector access or automate the host's semantic judgments.
