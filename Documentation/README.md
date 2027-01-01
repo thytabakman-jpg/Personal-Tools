@@ -26,7 +26,7 @@ The [resource-monitor evaluation and safety boundaries](Resource%20Monitor%20Eva
 
 [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110) introduces two optional native audits and scoped cross-tool guidance for instructional transitions, symbol families, narrative discovery and representation ownership. Synthetic tests do not establish learner performance.
 
-## Historical relevance research adaptation
+## Recorded research adaptation (historical evidence)
 
 The current Personal Tools system is the governing architecture. Legacy Reaserch is evidence and candidate mathematical research, not a runtime migration authority. [Decision footprint](Tool%20Specifications/Question%20Specification.md#decision-footprint--finite-alternative-comparison) and [selection trial](Tool%20Specifications/Verify%20Specification.md#selection-trial-evidence-and-descriptive-measures) are two additive native adaptations, with six focused regressions and 681 local suite tests passing. The following source-to-receiver dispositions are bounded, not a claim of exhaustive legacy recovery.
 
@@ -135,7 +135,7 @@ The [root execution boundary](../README.md#persistent-execution-boundary) and [C
 
 [ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. [Implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py) are in source. The initial bounded candidate passed 90 tests; published v1.10 passed 167 tests. Source revision ICC 1.2 adds optional goal-relative obligation admission; 174 scoped tests passed locally on CPython 3.13.5, including seven new controller tests. See [historical mathematical recovery disposition](../ICC/ICC%20Specification.md#historical-mathematical-recovery-disposition). Portable distribution v1.11 was verified through persistent retrieval; independent fresh-chat discovery remains OPEN. ICC 1.3 and Verify 1.2 now implement bounded completion challenge and residual certification in source; 187 tests passed locally including 13 new methods. Portable v1.12 is now verified by independent persistent retrieval; fresh-chat discovery and automatic host integration remain OPEN. Full historical and semantic qualification and automatic host integration remain OPEN.
 
-## Historical runtime status snapshot (not current release qualification)
+## Archived runtime status snapshot (not current release qualification)
 
 Archived as [historical Documentation README evidence](History/Readme%20Evidence/Documentation__README.md). This is not current runtime or release authority.
 
