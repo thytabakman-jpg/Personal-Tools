@@ -16,10 +16,11 @@
  *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint) -> Canvas glyph.
  *   drawScene(space, camera, options) -> scene composition and hit registrations.
  * Camera controls enter via the native component transport; Gallery does not paint
- * terminal artwork independently. The reviewed glyph painter currently receives
- * screen anchor/radius rather than a camera parameter, so its local spatial()
- * pilot is not host-camera equivalent. Repair requires tracing that call boundary
- * and proving camera-responsive output before extending the pilot.
+ * terminal artwork independently. The reviewed glyph painter receives the host camera alongside its screen
+ * anchor/radius. The three-object pilot calls cameraVector() through spatial(),
+ * but still applies glyph-local scale and perspective rather than project().
+ * Verify camera-responsive output, zoom/pan parity and Gallery behaviour before
+ * extending the pilot.
  *
  * Responsibility zones (source order; use symbols instead of fixed line numbers):
  * 1. cameraVector/project/coords: coordinate conversion and camera projection.
