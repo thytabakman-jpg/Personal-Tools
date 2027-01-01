@@ -1,5 +1,7 @@
 # Tool documentation
 
+**For agents entering through this document:**
+
 **AI navigation:** [Current task routes](#start-here-current-task-routes) · [Tool selection](#tool-selection-and-boundaries) · [Persistent navigation](#persistent-system-navigation) · [Optional controller](#optional-controller) · [Continuity protocol](#tool-continuity-and-terminology). Follow the task owner first; the other sections are reference material.
 
 ## Section locator
