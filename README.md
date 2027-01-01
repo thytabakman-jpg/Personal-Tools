@@ -262,9 +262,7 @@ Every material repository change invokes the [change-triggered system refresh](D
 
 The following recorded counts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
-Current continuity capabilities and qualification are determined from source, specifications and fresh test evidence. The combined ICC and continuity changes are included in verified portable v1.23. See the [individual refinement receipt](Documentation/README.md).
-
-Tool availability and portable distribution scope must be determined from the current source inventory and verified runtime manifest, not a recorded release version. The 64 scoped Python files and exact Pedagogy support specification match pinned GitHub source. All 478 tests passed after independent persistent Library retrieval, including the adaptive Plan phase lifecycle and earlier dependency handoff. Compared with v1.24, 61 Python files are unchanged, two modified and one added. Plan returns dependency-ready phases and supports authorized adaptive implementation through ICC; autonomous semantic generation and production host integration remain OPEN. Local AI live inference, resource-monitor production qualification, deferred PD/PDAudit and independent fresh-chat discovery remain OPEN. See [current status and release evidence](Documentation/README.md).
+Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
 
 ## Bounded execution and integration
 
