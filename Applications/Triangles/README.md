@@ -35,7 +35,7 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 ## Function-level navigation: 3D terminal change
 
-Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js#L37-L70) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js#L367) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js#L23-L38). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
+Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
 
 ## Renderer responsibility map
 
@@ -43,9 +43,9 @@ The runtime is assembled in [manifest order](staged/manifest.json), so functions
 
 | Change | Entry point and responsibility | Connected consumer |
 | --- | --- | --- |
-| Camera rotation or perspective | [`cameraVector()` and `project()`](staged/components/runtime/geometry.js#L58-L90): world coordinates to camera/screen | [Gallery camera forwarding](staged/component-gallery-adapter.js) |
-| Reviewed terminal identity or 3D artwork | [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js#L388) and [terminal pedagogy](Documentation/Terminal%20Object%20Audit.md) | [`terminalGlyph()` fallback](staged/components/runtime/geometry.js#L769) |
-| Relationship paths and animation | [`relationGlyphFrame()`](staged/components/runtime/geometry.js#L1227) and [`drawRelationGlyph()`](staged/components/runtime/geometry.js#L1310) | [`drawScene()`](staged/components/runtime/geometry.js#L1384) |
+| Camera rotation or perspective | [`cameraVector()` and `project()`](staged/components/runtime/geometry.js): world coordinates to camera/screen | [Gallery camera forwarding](staged/component-gallery-adapter.js) |
+| Reviewed terminal identity or 3D artwork | [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js) and [terminal pedagogy](Documentation/Terminal%20Object%20Audit.md) | [`terminalGlyph()` fallback](staged/components/runtime/geometry.js) |
+| Relationship paths and animation | [`relationGlyphFrame()`](staged/components/runtime/geometry.js) and [`drawRelationGlyph()`](staged/components/runtime/geometry.js) | [`drawScene()`](staged/components/runtime/geometry.js) |
 | Semantic coordinate systems | [`semanticSpec()` and `semanticProject()`](staged/components/runtime/semantic-geometry.js) | [`semanticScene()`](staged/components/runtime/semantic-geometry.js) |
 | Affect and valence | [`affectStageLayout()`, `valenceBLayout()`](staged/components/runtime/semantic-geometry.js) | [`drawAffectModelB()`](staged/components/runtime/semantic-geometry.js) |
 | Is-space gyroscope | [`isGyroRings()`, `drawIsGyroscope()`](staged/components/runtime/semantic-geometry.js) | [`semanticDraw()`](staged/components/runtime/semantic-geometry.js) |
