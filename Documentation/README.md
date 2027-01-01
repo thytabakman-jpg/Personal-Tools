@@ -4,7 +4,9 @@
 
 **AI navigation:** [Current task routes](#start-here-current-task-routes) · [Tool selection](#tool-selection-and-boundaries) · [Persistent navigation](#persistent-system-navigation) · [Optional controller](#optional-controller) · [Continuity protocol](#tool-continuity-and-terminology). Follow the task owner first; the other sections are reference material.
 
-## Section locator
+## Navigation
+
+### Section locator
 
 Use [current task routes](#start-here-current-task-routes) for action ownership. The following headings are reference locations, not additional required steps.
 
@@ -26,7 +28,7 @@ Use [current task routes](#start-here-current-task-routes) for action ownership.
 - [Recovery and migration constraints](#recovery-and-migration-constraints)
 - [Tool continuity and terminology](#tool-continuity-and-terminology)
 
-## Start here: current task routes
+### Start here: current task routes
 
 This document routes current tool guidance and implementation references. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
 
@@ -42,59 +44,65 @@ This document routes current tool guidance and implementation references. **For 
 
 **Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](Operations.md#4-publish-once-and-verify-persistent-retrieval). Versioned release receipts are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
-## Resource-monitoring and host-execution ownership
+## Ownership and Authority
+
+### Resource-monitoring and host-execution ownership
 
 The [resource-monitor evaluation and safety boundaries](Resource%20Monitor%20Evaluation%20v1.md) govern the Windows telemetry experiments. Their current implementations are in [Tools](../Tools/): [read-only PowerShell evaluation](../Tools/Resource%20Monitor%20Evaluation%20v1.ps1), [native Win32 sampler](../Tools/Resource%20Monitor%20Native%20Core%20v1.py), [pure admission policy](../Tools/Resource%20Monitor%20Policy%20v1.py), [cross-tool review](../Tools/Resource%20Monitor%20Review%20v1.py) and [quiet-window qualification](../Tools/Quiet%20Window%20Qualification%20v1.ps1). The quiet-window script uses [local AI](../Tools/local_ai.py) by a fixed relative path. The review and portable export also reference current Tools paths. These are evaluation and bounded policy components, not an installed persistent scheduler.
 
 [Maintenance](../Maintenance/README.md) owns separate host-side operational utilities, not an alternative copy of these experimental Tools modules. [Root batch entrypoints](Execution/README.md) retain their distinct active paths. Before relocating any of these files, reconcile actual consumers, portable-export inclusion and Windows invocation paths; do not infer ownership from PowerShell/Python file types alone.
 
-## Educational representation and journey review
+## Operating Instructions
+
+### Educational representation and journey review
 
 [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110) introduces two optional native audits and scoped cross-tool guidance for instructional transitions, symbol families, narrative discovery and representation ownership. Synthetic tests do not establish learner performance.
 
-## Research-derived capabilities
+### Research-derived capabilities
 
 Current implementations and boundaries are defined by the [Question specification](Tool%20Specifications/Question%20Specification.md), [Verify specification](Tool%20Specifications/Verify%20Specification.md), [ICC specification](../ICC/ICC%20Specification.md), [Root Cause specification](Tool%20Specifications/Root%20Cause%20Specification.md) and [Prose specification](Tool%20Specifications/Prose%20Specification.md). Decision-footprint comparison, selection-trial review and source-grounded semantic audits are optional capabilities, not mandatory preflight steps. Historical research and test receipts are available from Git history and source-specific evidence.
 
-## AI research discovery
+### AI research discovery
 
 [AI Research Discovery v1](AI%20Research%20Discovery%20v1.md) describes the optional scoped composition of Pedagogy, Show Me The Math, Multi-Object, Architect, Raise the Ceiling and ICC.
 
-## PD and PDAudit restoration
+### PD and PDAudit restoration
 
 [PD Portable Restoration v1](PD%20Portable%20Restoration%20v1.md) documents the authorized native reference scope, terminology audit routing and remaining qualification boundaries. The current release manifest governs package identity; older exclusion records below are historical.
 
-## Root Cause application extension
+### Root Cause application extension
 
 [Root Cause Applications v1](Root%20Cause%20Applications%20v1.md) records twelve native demonstrations, four new operations and finite qualification. Root Cause retains diagnostic ownership, not repair execution or intervention authorization.
 
 
-## Goal application extension
+### Goal application extension
 
 [Goal Applications v1](Goal%20Applications%20v1.md) documents twelve investigated Goal uses, four new independent native audits and finite regression evidence. Goal retains its semantic job and the four-assistant full-analysis policy.
 
 
-## Goal semantic evaluation
+### Goal semantic evaluation
 
 [Goal AI Evaluation Protocol v1](Goal%20AI%20Evaluation%20Protocol%20v1.md) defines six frozen semantic scenarios and a paired WITH_GOAL / WITHOUT_GOAL comparison. The evaluator reports exact, equally counted checks and preserves the distinction between native regression evidence and actual model trials. No real AI performance gain is claimed until paired outputs receive independent source-aware review.
 
-## Individualized collaboration strategies
+### Individualized collaboration strategies
 
 [Tool Collaboration Strategies v1](Tool%20Collaboration%20Strategies%20v1.md) introduces the result-sensitive guidance map and host adapter in `Core/strategies.py`, with finite tests covering all 25 portable specialist families and a ten-primary ICC campaign. Each tool keeps its original semantic job.
 
 
-## Current full collaboration policy
+### Current full collaboration policy
 
 Current collaboration and optimization behaviour is governed by the [v2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) and applicable tool specifications. [Version 1](Tool%20Collaboration%20and%20Optimization%20v1.md) is historical provenance, not operating guidance.
 
 [Version 2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier 4/4 and 4/10 profiles. Full specialist analyses require four distinct admitted other-family assistants; normal ICC requires ten full primaries. Scoped operations remain independent.
 
 
-## Explicit visual output and SVG rendering
+### Explicit visual output and SVG rendering
 
 [Visual Output Specification v1.0](Visual%20Output%20Specification%20v1.0.md) governs explicit presentation-format requests, including actual inline SVG rendering. Pedagogy evaluates instructional and representational fitness; it does not override a user's selected medium. The specification distinguishes requested SVG from optional graphics, image generation, source-code blocks and downloadable HTML artifacts.
 
-## Purpose and navigation
+## Role and Scope
+
+### Purpose and navigation
 
 **Development and recovery:** Preserve independent tool ownership, reconcile recovered specification material with provenance, trace each obligation to implementation or an explicit unresolved disposition, and verify bounded tools before claiming composition success. The [Tool Documentation Standard](Tool%20Documentation%20Standard.md) governs document boundaries; [Operations](Operations.md) governs release synchronization; the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md) is optional where applicable.
 
@@ -104,7 +112,7 @@ Host-side operations: [Repository Maintenance](../Maintenance/README.md), includ
 
 Cross-system execution knowledge: the [Capability Knowledge Base](Capability%20Knowledge%20Base.md) on main is the canonical source for observed capabilities, route selection, cost, resource constraints and execution evidence. Hosts for Plan, Architect, ICC and Mission Control consult the current source as relevant and pin its revision in decisions; automated retrieval and dispatch remain separately qualified capabilities. The host owns durable job and receipt handoff; ICC remains bounded. Do not treat development-branch snapshots as competing authority.
 
-## Tool selection and boundaries
+### Tool selection and boundaries
 
 Select by the judgment or result needed, not by a prescribed sequence. A tool may receive equivalent admissible evidence from any valid provider. The following summaries index the authoritative §§1 and 9 of each linked specification; overlap in domain or method is not authority to replace another tool.
 
@@ -140,18 +148,22 @@ Select by the judgment or result needed, not by a prescribed sequence. A tool ma
 
 For proposed tool identities and unresolved overlaps, consult the [source relationship map](Knowledge%20Web.md#5-explicit-local-source-relationships). Maintain it using the [change-triggered system refresh](Tool%20Documentation%20Standard.md#change-triggered-system-refresh); source relationships do not change the current tool inventory.
 
-## Persistent system navigation
+## Navigation
+
+### Persistent system navigation
 
 The [root execution boundary](Operations.md#persistent-execution-boundary) and [Capability Knowledge Base](Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) distinguish ChatGPT's bounded semantic supervision from a separately qualified persistent execution engine. [Project Manager](Tool%20Specifications/Project%20Manager%20Specification.md) supplies a declared frontier; [ICC](../ICC/ICC%20Specification.md) coordinates bounded calls; neither owns the continuous external queue. [Plan](Tool%20Specifications/Plan%20Specification.md) has a recovered bounded native implementation for strategy assessment; host semantic and operational qualification remain OPEN. This index does not certify an integrated persistent host.
 
-## Optional controller
+### Optional controller
 
 [ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. See [implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py). Historical version and test receipts remain in Git history; current qualification requires fresh evidence.
 
-## Recovery and migration constraints
+## Exceptions and Boundaries
+
+### Recovery and migration constraints
 
 Do not infer retirement of unverified material from historical recovery counts. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
 
-## Tool continuity and terminology
+### Tool continuity and terminology
 
 [Startup and terminology protocol](Tool%20Continuity.md). Consult verified current release evidence rather than treating historical release receipts as current.
