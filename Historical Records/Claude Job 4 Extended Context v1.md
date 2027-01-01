@@ -12,7 +12,9 @@ Read `Owner answers and binding execution direction` in Job 4 first. It override
 
 Read only the sections needed for an assigned task. Historical findings are not approval or a current audit; refresh the affected records before changing them.
 
-## Preserved transition requirements
+## Exceptions and Boundaries
+
+### Preserved transition requirements
 
 **Goal:** Systematically verify the transition experience for every valid combination of Triangle states and navigation actions, then repair defects without destroying the intentional animation, visual character or interaction model. This is an **assigned-workstream description, not permission to start a scan, edit, deploy or test on entry**.
 
@@ -25,15 +27,19 @@ Read only the sections needed for an assigned task. Historical findings are not 
 **Optional reference pointers:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md), and [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md).
 
 
-## Audit record
+## Verification and Completion
+
+### Audit record
 
 Track origin, action, target, reverse action, expected/observed state, repeat/rapid input behaviour, visual continuity, renderer version, test result and repair status. Separate functional failures from aesthetic concerns and intentional restrictions. Verify known arrow and alternate keyboard behaviour against current authoritative source; do not treat a previous fix as proof of current live behaviour.
 
-## Execution checklist and evidence
+### Execution checklist and evidence
 
 Begin with the actual authoritative ICC-System Triangle runtime and current deployed version. Enumerate states and transitions, including Thoughts/Feelings/Behaviours, Is/Ought/Want, Intentional/Reactive/Habitual, depth changes, reverse traversal, wraparound, rapid repeated keys, and alternative hotkeys. Record expected versus observed results; distinguish a design choice from a defect. Preserve Canvas rendering and per-object holographic glow, transparent OBS presentation and the existing visual character. Verify keyboard controls in the real application rather than inferring behaviour from test names. Fix only reproduced defects, then recheck the same transition and adjacent/reverse transitions. Complete GitHub integration and verification, document the exact deployable revision and release issue, then request ChatGPT Sites deployment only.
 
-## Conversation reconciliation: distinctive behaviour to preserve
+## Operating Instructions
+
+### Conversation reconciliation: distinctive behaviour to preserve
 
 The Triangle's holographic, transparent, per-object glow is a desired feature, not a technical defect to remove. Avoid full-screen blur, opaque backgrounds and unwanted boxes. For OBS, preserve the possibility of a transparent Browser Source and a mirror/navigation view without replacing the primary Browser Source + Interact workflow.
 
@@ -42,7 +48,9 @@ Arrow keys work and are settled: Left and Right go around the triangle in a full
 A separate transition review requested avoiding fade-in/fade-out, preserving line continuity, morphing Valence→Energy and Dominance→Tension, bringing Neural/Felt from underneath and rotating about a moving midpoint where required to preserve line length. Treat these as design requirements to reconcile with the current renderer, not proof they have been implemented. Record reverse and rapid-transition behaviour and do not casually simplify the animation.
 
 
-## Binding transition acceptance contract
+## Verification and Completion
+
+### Binding transition acceptance contract
 
 When Job 4 is assigned, the following requirements are acceptance criteria, not requests for individual owner approval. Use current authoritative source and known-good rendered transitions to resolve exact geometry and timing; record the reference and measured values rather than inventing them.
 
@@ -64,16 +72,18 @@ When Job 4 is assigned, the following requirements are acceptance criteria, not 
 
 Maintain line continuity and correct orientation, camera staging, readable labels, Canvas rendering, transparency and per-object holographic glow. Do not substitute fade-in/fade-out, abrupt swaps, full-screen blur or opaque panels for the intended spatial motion. Verify line geometry at intermediate frames as well as endpoints. Preserve intentional differences between transitions rather than forcing a single generic animation.
 
-## Autonomous repair loop
+## Operating Instructions
+
+### Autonomous repair loop
 
 For each valid edge, record origin, destination, input, reference behaviour, expected geometry and timing, observed behaviour, pass/fail, repair and retest evidence. Include both directions and repeated cycles for every ring, especially Thoughts/Feelings/Behaviours and Intentional/Reactive/Habitual. Check actual keyboard input and renderer frames. Resolve ordinary implementation decisions using the existing design and reference transitions without requesting approval. Repeat the repair/test loop until the full applicable matrix passes. Mark completed steps in the job documentation and return one consolidated report; explicitly disclose unresolved or untested cases. The owner answers in Job 4 govern assignment, runner and deployment permissions.
 
 
-## Mandatory element-level choreography specification (supersedes generic smoothness criteria)
+### Mandatory element-level choreography specification (supersedes generic smoothness criteria)
 
 The animation is a persistent geometric transformation, combining gyroscope-like rotation, Transformer-like rearrangement and recursive zoom. A smooth animation that loses element identity fails. Before repairs, build a directed element correspondence matrix for EVERY valid transition, including terminal dives, Ought, Discrepancy, Full Triangle and all reverse paths. For each source line, vertex, marker, label and other semantic element, record its stable identity, source anchors, destination identity and anchors, path, pivot, length constraint, colour/label handoff, timing and reverse correspondence. Also account for every destination element: persistent, grown from a specified existing anchor, or entering via an explicitly documented spatial path. No unaccounted elements, arbitrary pairing by array index, teleportation, line fading, or renderer swaps that break continuity. Lines grow from existing lines or intentional origins; never fade in or out. Distinguish visual handoff from semantic equivalence.
 
-### Previously agreed choreography
+#### Previously agreed choreography
 - Arousal dive: Valence travels to Energy; Dominance travels to Tension. Neural and Felt enter from underneath. These are visual handoffs only: destination chart labels, colours and values remain independent. Back reverses the same paths.
 - Pleasant, Unpleasant and Neutral each travel to their corresponding destination positions, retaining identity; never fade or replace them.
 - Where independently interpolated endpoints collapse a line, rotate around its moving midpoint. Preserve fixed-length bipolar axes where specified, including intermediate frames, and check endpoint anchors.
@@ -82,17 +92,17 @@ The animation is a persistent geometric transformation, combining gyroscope-like
 - Preserve distinct line identities and expressive line geometry; do not replace the line animation with a generic effect. Maintain semantic colours, readable labels, transparent OBS and per-object glow.
 - Apply the same continuity rules to every terminal dive, Ought, Discrepancy and Full Triangle transition, not only the Arousal example. Reverse paths must use the same correspondence and geometry.
 
-### Verification protocol
+#### Verification protocol
 Use a persistent geometric model or equivalent demonstrably continuous implementation, synchronized transition timing, stable anchors and coherent interruption handling. Inspect actual renderer frames at start, intermediate samples and end, plus reverse and rapid input. Verify every element's trajectory, anchor coincidence, line length where constrained, centre drift, label attachment/readability, clipping, colour semantics and absence of line fades or swaps. Record numeric tolerances justified by geometry and actual rendering; For undocumented edges, independently derive intentional mappings from the current geometry, semantic identities, established choreography and known-good transitions. Select and document a coherent mapping using these principles; ordinary design decisions are delegated to the implementer. Escalate only irreconcilable conflicts with explicit requirements, not the absence of a historical specification. Perform an independent analysis of the current renderer, runtime graph and geometry; use the Triangle visual editing/source documentation as context. No historical review document is required. Earlier implementation reports are not proof of current correctness. A passing destination state or subjective smoothness alone is insufficient. Completion requires the element-level matrix and evidence for all valid directed edges, with every mapping explicitly accounted for and verified against the established principles.
 
 
-## 4F: Performance optimization without visual compromise
+### 4F: Performance optimization without visual compromise
 
-### Purpose and decision context
+#### Purpose and decision context
 
 The owner experiences occasional computationally heavy animations on an older Windows desktop (Intel i7-6700, Intel HD 530, 16 GB RAM). The purpose is to make the existing experience smoother by doing less unnecessary work, not to redesign it or qualify a particular machine. These specifications explain why efficiency matters; they are not test targets or acceptance requirements. OBS transparency and per-object glow explain the visual environment that existing behaviour must preserve.
 
-### Work to perform
+#### Work to perform
 
 1. Inspect the actual animation/rendering implementation and identify avoidable work. Consider redundant geometry and trigonometry, repeated projections and matrix calculations, expensive shadows/glow/blur, overdraw, unchanged layers, redundant Canvas state changes, allocations and garbage collection, competing animation loops, layout reads and idle redraws. These are investigative leads, not a checklist of presumed defects.
 2. Determine which opportunities offer meaningful benefit with low risk. Consider mathematically equivalent algorithms, cached invariant geometry and transforms, reusable buffers, compatible draw batching, cached glow or static layers where equivalent, and synchronized requestAnimationFrame scheduling. Choose techniques based on the actual implementation; no particular optimization is mandatory.
