@@ -5,7 +5,9 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
-## Start here
+## Starting Point
+
+### Start here
 
 **Outcome:** The Triangle's valid controls navigate to the intended concept with continuous, meaningful 3D choreography. Every semantic line, vertex, marker and label has a documented identity through forward, reverse and interrupted transitions. Existing holographic transparency, Canvas geometry and per-object glow remain intact. Performance repairs reduce verified avoidable work without changing what the learner sees.
 
@@ -24,7 +26,9 @@
 
 **Primary links:** [Job 4 Evidence](../../docs/Job%204%20Evidence%20v1.md) · [Extended Context](../Claude%20Extended%20Context/CLAUDE%20Job%204%20Extended%20Context.md) · [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) · [Navigation runtime](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js) · [Existing transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
-## 4A. Runtime graph and navigation
+## Navigation
+
+### 4A. Runtime graph and navigation
 
 - [ ] **4A.1 Enumerate all valid transitions**
   - **Do:** Inspect the authoritative runtime graph, navigation, depth levels, direct selection and intentional invalid edges. Enumerate every valid directed edge, reverse, ring boundary and state identity. Compare with existing 108 sampled transitions without assuming they cover the graph.
@@ -35,7 +39,9 @@
   - **Deliver:** Input/state matrix with expected/observed transitions, reproducible defects and actual environment/revision.
   - **Complete when:** All applicable input contracts are verified, including reverse/wraparound and no stuck or stale state; unresolved failures remain open.
 
-## 4B. Element correspondence and visual contract
+## Operating Instructions
+
+### 4B. Element correspondence and visual contract
 
 - [ ] **4B.1 Derive complete element-level mapping**
   - **Do:** For each valid directed edge, map every semantic line, vertex, marker and label from source to destination with stable identity, anchors, pivots, path, length constraints, colour/label handoff and reverse correspondence. Account for every destination element and explicit entrances/exits.
@@ -46,7 +52,9 @@
   - **Deliver:** Revision-bound visual/choreography matrix and defect list with actual renderer frames.
   - **Complete when:** Every directed edge is accounted for with element-level verification, and each distinct choreography has intermediate/reverse evidence; defects are routed to repairs, not declared passing.
 
-## 4D. Full matrix acceptance
+## Verification and Completion
+
+### 4D. Full matrix acceptance
 
 - [ ] **4D.1 Execute complete transition regression**
   - **Do:** After repairs, run the complete valid directed-edge matrix, reverse and wraparound cycles, rapid/repeated/interrupt tests, and relevant automated checks against the exact integrated source revision. Record actual pass/fail/untested counts.
@@ -57,13 +65,13 @@
   - **Deliver:** Pedagogy/visual review with source revisions, actual observations, repaired issues, before/after evidence and native-tool limitations.
   - **Complete when:** The final rendered transitions preserve instructional meaning and visual identity, with actionable findings repaired and rechecked. A native Pedagogy result alone cannot establish browser parity.
 
-## Completion and handoff
+### Completion and handoff
 
 **Close a task** only when its own acceptance evidence and exact source SHA are recorded; an already-implemented repair may be credited after verification without redoing it. **Close a stage** only when every applicable task mapped to it is verified and its stage register says DONE. **Close Job 4** only when **29/29 checkboxes are verified**, all five work stages and the release handoff have evidence, the exhaustive valid-edge and element correspondence matrices are qualified, practical 4F performance evidence and visual parity are recorded, and the integrated source revision plus release handoff are available. Record **Job 4 status: DONE** in the evidence register. If incomplete, report verified count/29, unchecked IDs, blockers, tested coverage and exact source SHA; never equate a blocker or a sampled matrix with completion.
 
 **Release boundary:** Job 4 owns Triangle implementation and qualification in ICC-System; the standalone release procedure owns GitHub Pages deployment and live verification; Study Guide ChatGPT Sites publication is separate. The optional release issue is a handoff artefact, not proof of live publication. No paid or limited Actions allowances without explicit task-specific permission.
 
-## Execution, documentation and handoff
+### Execution, documentation and handoff
 
 **Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
@@ -90,14 +98,18 @@ This workstream is activated by an explicit standalone Job 4 assignment or by ap
 | 4E | Retest complete relevant transition matrix and add regressions |
 | 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
 
-## Relevant links
+## Navigation
+
+### Relevant links
 
 - [Live Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) · [Study Guide source instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md) · [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md).
 - **States and inputs:** [Triangle graph](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/model/graph.js) and [navigation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/navigation.js).
 - **Transitions and visuals:** [map camera](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/map/camera.js), [animation](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/animation.js), [Feelings PAD renderer](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/components/runtime/pad.js) and [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md).
 - **Tests and handoff:** [transition checks](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_transition_handoff_fixes.mjs), [transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [shared release process](../Integration/CLAUDE%20Release.md).
 
-## Autonomous execution and exit criteria
+## Operating Instructions
+
+### Autonomous execution and exit criteria
 
 1. Enumerate the authoritative runtime graph and establish the expected transition contract from the extended context and working reference transitions.
 2. Test every valid directed edge in the actual renderer, including reverse, repeated and rapid input.
@@ -113,13 +125,13 @@ Existing tests are a starting point, not evidence of complete transition coverag
 **Mandatory element-level gate:** The transition matrix must include a complete source-to-destination correspondence for every line, vertex, marker and label, with intentional paths, anchors, pivots, length constraints and reverse mappings. Apply the extended context's mandatory choreography specification to every valid directed edge. Smoothness and correct destination alone do not pass. No line fades or identity-breaking swaps. Verify intermediate renderer frames and include the element-level evidence in the final report.
 
 
-## 4F: Performance optimization without visual compromise
+### 4F: Performance optimization without visual compromise
 
-### Purpose and decision context
+#### Purpose and decision context
 
 The owner experiences occasional computationally heavy animations on an older Windows desktop (Intel i7-6700, Intel HD 530, 16 GB RAM). The purpose is to make the existing experience smoother by doing less unnecessary work, not to redesign it or qualify a particular machine. These specifications explain why efficiency matters; they are not test targets or acceptance requirements. OBS transparency and per-object glow explain the visual environment that existing behaviour must preserve.
 
-### Work to perform
+#### Work to perform
 
 1. Inspect the actual animation/rendering implementation and identify avoidable work. Consider redundant geometry and trigonometry, repeated projections and matrix calculations, expensive shadows/glow/blur, overdraw, unchanged layers, redundant Canvas state changes, allocations and garbage collection, competing animation loops, layout reads and idle redraws. These are investigative leads, not a checklist of presumed defects.
 2. Determine which opportunities offer meaningful benefit with low risk. Consider mathematically equivalent algorithms, cached invariant geometry and transforms, reusable buffers, compatible draw batching, cached glow or static layers where equivalent, and synchronized requestAnimationFrame scheduling. Choose techniques based on the actual implementation; no particular optimization is mandatory.
@@ -130,13 +142,13 @@ The owner experiences occasional computationally heavy animations on an older Wi
 Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
 
 
-## Transferred Triangle Transition Plan tasks (2026-12-28)
+### Transferred Triangle Transition Plan tasks (2026-12-28)
 
 **Existing progress:** Some transition repairs and performance changes are already integrated. Historical sampled recordings cover 108 directed transitions, but do not establish element-level acceptance. See [Job 4 transition evidence](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Job%204%20Transition%20Evidence.md) and [issue #50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Reconcile each task against current source and evidence before repeating work; open means acceptance remains unverified, not that no work has been done. The historical Feelings child-group repair also changes opacity: assess it against the no line-fade and continuous-identity contract before declaring that handoff accepted.
 
 **Primary ownership: production Triangle runtime, repairs and qualification.** These executable tasks were transferred from [Feelings Triangle Transition Plan](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md). Original task IDs, deliverables, acceptance criteria and dependencies are preserved. Transfer is **not completion evidence**. Reconcile existing repairs and tests before assigning work. Job 5I offers inspection tooling; the shared release process handles publication and live verification.
 
-### Transferred task 1B: Capture Feelings transition defects (Job 4C/4D)
+#### Transferred task 1B: Capture Feelings transition defects (Job 4C/4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -145,7 +157,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Every owner-reported Feelings fault has reproducible steps or a recorded inability to reproduce.
 - **Dependencies:** source identity from the shared release process task 1A; use the documented source branch to continue independent implementation and tests while live reconciliation is pending.
 
-### Transferred task 1C: Compare affected views and OBS (Job 4C/4E)
+#### Transferred task 1C: Compare affected views and OBS (Job 4C/4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -154,7 +166,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Each checked view has an outcome; unavailable OBS access is stated.
 - **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
-### Transferred task 1D: Define geometry and object correspondence (Job 4A/4C)
+#### Transferred task 1D: Define geometry and object correspondence (Job 4A/4C)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -163,7 +175,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Every moving element has a named identity, start, destination and anchor; no invented semantic connections.
 - **Dependencies:** 1B.
 
-### Transferred task 2A: Identify redundant pointer strokes (Job 4C)
+#### Transferred task 2A: Identify redundant pointer strokes (Job 4C)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -172,7 +184,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Redundant strokes are distinguished from structural edges, PAD axes and meaningful connecting lines.
 - **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
-### Transferred task 2B: Remove redundant strokes (Job 4D)
+#### Transferred task 2B: Remove redundant strokes (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -181,7 +193,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Pointers are absent across Thoughts, Feelings and Behaviours Full Triangle levels; meaningful lines remain.
 - **Dependencies:** 2A.
 
-### Transferred task 2C: Verify pointer cleanup (Job 4E)
+#### Transferred task 2C: Verify pointer cleanup (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -190,7 +202,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** No unintended line loss or detached endpoints.
 - **Dependencies:** 2B.
 
-### Transferred task 3A: Preserve identity through Feelings handoff (Job 4C/4D)
+#### Transferred task 3A: Preserve identity through Feelings handoff (Job 4C/4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -199,7 +211,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Every axis reaches its defined destination and retains identity in intermediate frames.
 - **Dependencies:** 1D.
 
-### Transferred task 3B: Keep moving line endpoints attached (Job 4D)
+#### Transferred task 3B: Keep moving line endpoints attached (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -208,7 +220,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** No line detaches or points to a stale location in either direction.
 - **Dependencies:** 3A.
 
-### Transferred task 3C: Anchor the Feelings label (Job 4D)
+#### Transferred task 3C: Anchor the Feelings label (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -217,7 +229,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Label never drifts independently across tested angles and directions.
 - **Dependencies:** 1D, 3A.
 
-### Transferred task 3D: Complete reverse handoff (Job 4D)
+#### Transferred task 3D: Complete reverse handoff (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -226,7 +238,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Reverse path has continuous identity, endpoints and labels without replacement-like swaps.
 - **Dependencies:** 3A, 3B, 3C.
 
-### Transferred task 4A: Reproduce heartbeat inversion (Job 4C)
+#### Transferred task 4A: Reproduce heartbeat inversion (Job 4C)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -235,7 +247,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Inversion is reproducible or explicitly unconfirmed with tested angles listed.
 - **Dependencies:** 1B.
 
-### Transferred task 4B: Correct orientation and attachment (Job 4D)
+#### Transferred task 4B: Correct orientation and attachment (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -244,7 +256,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** No upside-down waveform in reproduced cases or tested angle sweep.
 - **Dependencies:** 4A, 3A.
 
-### Transferred task 4C: Validate shared PAD artwork (Job 4E)
+#### Transferred task 4C: Validate shared PAD artwork (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -253,7 +265,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Orientation remains correct and no shared-artwork regression appears.
 - **Dependencies:** 4B.
 
-### Transferred task 5A: Isolate midpoint swamp (Job 4C)
+#### Transferred task 5A: Isolate midpoint swamp (Job 4C)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -262,7 +274,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** Midpoint fault is pinned to a concrete frame/state/code path.
 - **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
-### Transferred task 5B: Remove unintended intermediate motion (Job 4D)
+#### Transferred task 5B: Remove unintended intermediate motion (Job 4D)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -271,7 +283,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** No swamp, pause or unintended detour at the previously failing midpoint.
 - **Dependencies:** 5A.
 
-### Transferred task 5C: Validate reverse and interruptions (Job 4E)
+#### Transferred task 5C: Validate reverse and interruptions (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -280,7 +292,7 @@ Use judgment about the depth of investigation and testing. No owner-hardware acc
 - **Done when:** All listed cases pass or remaining failures are explicitly documented.
 - **Dependencies:** 5B.
 
-### Phase 3 owner acceptance gate: continuous transformation without added rendering cost or glitches (2026-12-29)
+#### Phase 3 owner acceptance gate: continuous transformation without added rendering cost or glitches (2026-12-29)
 
 The owner prioritises visibly continuous, identity-preserving transformation over fade-and-replace, **without increased rendering cost or animation glitches**. This is a mandatory acceptance gate for the proposed architecture, not a claim that it has already passed.
 
@@ -290,7 +302,7 @@ The owner prioritises visibly continuous, identity-preserving transformation ove
 - Prefer lightweight 2D interpolation and reuse of existing render surfaces; avoid per-frame Canvas creation, redundant DOM nodes and heavyweight 3D work. Verify behaviour in the slower desktop/OBS environment when available; explicitly record unavailable environments rather than claiming a pass.
 - Keep the gate **OPEN** until both visual correspondence and comparable computational evidence are recorded. This gate tightens tasks 5A–5C, 6A–6D and 7A–7C; it does not replace them or relax their existing requirements.
 
-### Phase 3 implementation programme: every valid transition, not just Behaviours (2026-12-29)
+#### Phase 3 implementation programme: every valid transition, not just Behaviours (2026-12-29)
 
 **Owner's desired experience:** A viewer follows a single semantic object as it *becomes* its next representation. Do not disguise a replacement by delaying a fade. The existing map/Canvas handoff currently paints separate surfaces, and the branch preview has a separate geometry/fade clock; those are interim repairs, not evidence that continuous morphing is complete. Keep the existing published design and established geometry until the replacement proves equivalent.
 
@@ -317,7 +329,7 @@ The owner prioritises visibly continuous, identity-preserving transformation ove
 
 **Release strategy:** A small, qualified source subset may go through the [shared release process](../Integration/CLAUDE%20Release.md) before all 29 Job 4 tasks finish. The current `ICC-System/main` self-hosted `study-guide-main-qualification.yml` is **manual and build/test-only**, not a publisher. Follow [Study Guide Deployment](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) to identify the actual live release pointer and authorized publication mechanism. Never claim that a `main` commit automatically changed the ChatGPT Sites URL. No paid or limited compute without explicit task-specific authorization.
 
-### Transferred task 6A: Capture comparable performance baseline (Job 4F)
+#### Transferred task 6A: Capture comparable performance baseline (Job 4F)
 
 The owner selected practical evidence of improvement and visual parity. Detailed profiling, physical desktop access and OBS benchmarks are not mandatory; use the smallest evidence that supports the actual change.
 
@@ -328,7 +340,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** The relevant cost and test conditions are recorded; stutter is not mislabelled as a geometry defect.
 - **Dependencies:** source identity from the shared release process task 1A; continue independent implementation and tests while live reconciliation is pending.
 
-### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
+#### Transferred task 6B: Implement proven low-cost optimisations (Job 4F)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -337,7 +349,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** Each optimisation names its measured or inspected cost and preserves visual behaviour.
 - **Dependencies:** 6A.
 
-### Transferred task 6C: Compare before and after (Job 4F)
+#### Transferred task 6C: Compare before and after (Job 4F)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -346,7 +358,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** The practical benefit and visual parity are supported by appropriate evidence, or lack of benefit is recorded and the change reverted; visual regressions are rejected.
 - **Dependencies:** 6B.
 
-### Transferred task 6D: Check target environments (Job 4F)
+#### Transferred task 6D: Check target environments (Job 4F)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -355,7 +367,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** No unverified claim of desktop or OBS improvement is made.
 - **Dependencies:** 6C.
 
-### Transferred task 7A: Run focused automated checks (Job 4E)
+#### Transferred task 7A: Run focused automated checks (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -364,7 +376,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** Relevant tests pass or failures are recorded with owners and next actions.
 - **Dependencies:** 2C, 3A–3D, 4C, 5C, 6C. The original 3E reference had no corresponding task; the Feelings handoff work is 3A–3D.
 
-### Transferred task 7B: Inspect visual and interaction matrix (Job 4E)
+#### Transferred task 7B: Inspect visual and interaction matrix (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -373,7 +385,7 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Done when:** Each scenario has pass/fail evidence, including intermediate frames.
 - **Dependencies:** 7A.
 
-### Transferred task 7C: Reconcile exceptions and limitations (Job 4E)
+#### Transferred task 7C: Reconcile exceptions and limitations (Job 4E)
 
 - **Status:** OPEN / RECONCILE with existing evidence; do not recreate previously verified work.
 
@@ -383,16 +395,20 @@ The owner selected practical evidence of improvement and visual parity. Detailed
 - **Dependencies:** 7B.
 
 
-## Shared release process deployment separation (2026-12-28)
+### Shared release process deployment separation (2026-12-28)
 
 Job 4's 23 transferred production Triangle tasks remain in Job 4. Finish implementation, verify the applicable complete transition matrix, integrate into the **documented authoritative Study Guide source branch** (`main` is canonical after retirement of the recovery branch; reverify before integration), and record exact source SHA, test results and outstanding qualification limits. Then mark **IMPLEMENTATION COMPLETE — AWAITING SHARED RELEASE** and hand the release package to [shared release process](../Integration/CLAUDE%20Release.md). Job 4 does **not** require a live deployment, live FPS measurement, or the shared release process completion to close its own documented implementation scope.
 
 Any historical wording about publishing, release issues or live acceptance is a **shared release process handoff**, not a Job 4 completion gate. The shared release process can deploy a qualified subset early without waiting for all Job 4 tasks; this does not prematurely complete Job 4.
 
-## Drawing Library repository layout and source ownership
+## Ownership and Authority
+
+### Drawing Library repository layout and source ownership
 
 Job 4's Triangle implementation is owned by `ICC-System`; Personal-Tools supplies the job instructions and the separate Drawing Library. For artwork dependencies, use [Personal-Tools CLAUDE.md](../../CLAUDE.md) and [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) as current source-of-truth entry points. Canonical artwork is edited under `docs/Drawings/`, `docs/Feedback/` or the original source path identified by those guides. The categorized `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility trees are **generated at site-build time**, not synchronized Git mirrors. Use `docs/Prepare Library v1.py --write` and `--check`; the `Publish Drawing Library` workflow builds isolated site output with `docs/Build Library Site.py`. Do not reintroduce obsolete sync scripts or generated files into source control. Preserve public artwork URLs and IDs. Job 4 task IDs and acceptance criteria are unchanged.
 
-## Library dependency reference
+## Operating Instructions
+
+### Library dependency reference
 
 See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](../../docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
