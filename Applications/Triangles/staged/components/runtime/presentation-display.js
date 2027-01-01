@@ -6,7 +6,13 @@
  * Invariant: Glow sampling and overlays are optional; do not modify foreground renderer pixels or block native drawing.
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
-/* OBS presentation only. The normal renderer and its foreground pixels are never modified. */
+/* OBS presentation only. The normal renderer and its foreground pixels are never modified.
+ * Diagnostic boundary: apparent terminal flatness is a geometry.js concern;
+ * this optional layer samples visible occupancy and adds glow only.
+ * The semantic silhouette and foreground paint order must remain legible
+ * with the overlay disabled. Never fix terminal depth by blurring the scene.
+ * Source of truth for reviewed identities: geometry.js and Terminal Object Audit.
+ */
 // === Raster occupancy sampling ===
 function obsAlphaBounds(rgba, w, h, rect) {
     const result = [];
