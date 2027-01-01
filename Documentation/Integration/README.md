@@ -1,5 +1,7 @@
 # Integration and release entry points
 
+**For agents entering through this document:**
+
 Use this page to select the existing operating guide; it is a navigation index, not an additional release procedure:
 
 - [Drawing Library release](CLAUDE%20Release.md): integration, publication and verification.
