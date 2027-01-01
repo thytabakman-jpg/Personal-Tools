@@ -1,0 +1,21 @@
+[
+  "Resources/purple-book/scripts/02-modules-dom.js",
+  "Deployment/src/purple-book/scripts/03-modules-navigation.js",
+  "Resources/purple-book/scripts/05-modules-crpo-competencies.js",
+  "Resources/purple-book/scripts/06-modules-crpo-knowledge.js",
+  "Resources/purple-book/scripts/07-modules-knowledge.js",
+  "Deployment/src/purple-book/scripts/14-modules-exams.js",
+  "Resources/purple-book/scripts/15-modules-clinical.js",
+  "Deployment/src/purple-book/scripts/16-modules-clinical-validation.js",
+  "Resources/purple-book/scripts/22-modules-objectives.js",
+  "Resources/purple-book/scripts/23-modules-scoring.js",
+  "Resources/purple-book/scripts/24-modules-mastery.js",
+  "Resources/purple-book/scripts/25-modules-coverage.js",
+  "Resources/purple-book/scripts/26-modules-retry.js",
+  "Resources/purple-book/scripts/28-modules-crpo-practice.js",
+  "Resources/purple-book/scripts/29-modules-clinical-selection.js",
+  "Resources/purple-book/scripts/30-modules-forms.js",
+  "Resources/purple-book/scripts/32-modules-crpo-library.js",
+  "Resources/purple-book/scripts/33-modules-shared-knowledge-index.js",
+  "Resources/purple-book/scripts/34-modules-reasoning.js"
+]
