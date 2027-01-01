@@ -4,7 +4,7 @@
 <body>
 <!--
   AI navigation map
-  #librarySidebar: drawing filters, 3D categories, review status and display settings.
+  #librarySidebar: drawing filters, Triangle Gallery links, review status and display settings.
   #g: main drawing workspace; #pt and #pf: progress indicators.
   Catalogue scripts: register drawing, people, feedback and Triangle records.
   Library App: main educational SVG workspace; 3D object inspection links to the
@@ -16,7 +16,7 @@
 <!-- === Sidebar and drawing workspace === -->
 <div class="library-layout"><aside id="librarySidebar" class="library-sidebar" aria-label="Library controls">
 <details open><summary>Drawing views</summary><nav class="sidebar-nav" id="fl" aria-label="Drawing library tabs"></nav></details>
-<details><summary>3D Objects</summary><p class="view-help"><a href="Triangle%20Gallery.html?category=Terminal+Objects">Open Triangle Gallery to inspect animated objects</a> · <a href="Triangles/">Interactive Triangles presentation</a></p><nav class="sidebar-nav" id="object3dFilters" aria-label="3D object categories"></nav><p class="view-help">Canonical Triangle graph objects and relationships are indexed here. Production geometry and transitions remain in ICC-System.</p></details>
+<details open><summary>Triangle Gallery</summary><p class="view-help"><a href="Triangle%20Gallery.html">All Triangle objects</a> · <a href="Triangles/">Interactive Triangles</a></p><nav class="sidebar-nav" id="object3dFilters" aria-label="Triangle Gallery categories"><a class="filter-btn" href="Triangle%20Gallery.html?category=Terminal%20Objects">Terminal Objects</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Lines%20%26%20Artwork">Lines &amp; Artwork</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Ends">Ends</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Transitions">Transitions</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Shapes%20%26%20Layers">Shapes &amp; Layers</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Labels%20%26%20Colours">Labels &amp; Colours</a></nav></details>
 <details><summary>Status</summary><div class="choice-list" id="statusChoices"><button type="button" data-value="">All status</button><button type="button" data-value="none">Unmarked</button><button type="button" data-value="fix">Needs fixing</button><button type="button" data-value="ok">Looks good</button><button type="button" data-value="del">Deleted</button></div></details>
 <details><summary>Jump to drawing</summary><label class="visually-hidden" for="jumpSearch">Find a drawing</label><input type="search" id="jumpSearch" placeholder="Find a drawing"><div id="jumpResults" class="jump-results" aria-live="polite"></div></details>
 <details><summary>Display</summary><div class="choice-heading">Drawing background</div><div class="choice-list" id="backgroundChoices"><button type="button" data-value="checker">Transparency checkerboard</button><button type="button" data-value="#111d2e">Study Guide navy</button><button type="button" data-value="#ffffff">White</button><button type="button" data-value="#000000">Black</button><button type="button" data-value="#808080">Grey</button></div><div class="choice-heading">Layout</div><div class="choice-list" id="layoutChoices"><button type="button" data-layout="grid">Grid</button><button type="button" data-layout="compact">Compact grid</button><button type="button" data-layout="list">List</button></div><div class="choice-heading">Theme</div><button class="btn" id="th">Light / Dark</button></details>
@@ -28,7 +28,7 @@
 <script src="Catalogues/People%20Catalogue%20v1.js"></script>
 <script src="Catalogues/Feedback%20Catalogue%20v1.js"></script>
 <script src="Catalogues/Blank%20Feedback%20Catalogue%20v1.js"></script>
-<script src="App/Library%20App%20v1.js?v=3d-gallery-navigation-20261231"></script>
+<script src="App/Library%20App%20v1.js?v=gallery-category-links-20270101"></script>
 
 </body>
 </html>

@@ -27,7 +27,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 
 **Responsibility:** [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) is the parent *presentation application*, not the editing source for Study Guide SVGs. [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) is the inspection and review workspace for educational SVG artwork across **all** learning guides, including Triangle Learn, Explore, Compare, Etymology and People SVGs. Those educational SVG categories belong in the Library; they are not redundant with the 3D viewer. [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) is an alternate inspection interface for the **same canonical Triangle renderer and artwork** presented by Interactive Triangles, not a separate 3D asset collection. Public Triangle geometry, animation and visual object edits occur in Personal-Tools, then reach both views through a qualified, revision-consistent release. Do not create or preserve inferior 3D recreations as alternate authorities. Audit obsolete Library 3D duplicates and their references before removing them; preserve educational SVGs and saved data. Preserve all three sites and their URLs.
 
-**Current versus intended navigation (do not confuse them):** **Source implementation committed; live verification pending:** [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) now links directly to the [Triangle Gallery](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) instead of loading [the former embed](App/Triangle%20Animated%20Gallery.js) from [index.html](index.html). The [Gallery builder](../Applications/Triangle%20Gallery/Build%20Triangle%20Gallery.py) injects links back to the Library and onward to [Interactive Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) without changing qualified renderer bytes. These changes are **not confirmed live** until Pages publication and browser verification. Keep the [Interactive Triangles site](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) and [OBS view](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1) unchanged. A README edit does not deploy this navigation change.
+**Navigation:** The Library's Drawing views are for educational SVGs, including Triangle Learn, Explore, Etymology and People. The separate Triangle Gallery sidebar section links to the full Gallery and each of its six native categories: Terminal Objects, Lines & Artwork, Ends, Transitions, Shapes & Layers, and Labels & Colours. The former provisional SVG filters for these six categories are removed; all canonical SVG catalogue records, public URLs and saved review data remain intact. The Gallery builder supplies return navigation to the Library and Interactive Triangles without changing the qualified renderer bytes. Verify the published Library and Gallery routes after each navigation change.
 
 ## Task router: where to go next
 
@@ -54,7 +54,7 @@ The sections below retain their detailed commands, checks and historical evidenc
 
 **Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) (also callable through the [legacy command path](Build%20Library%20Site.py)) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
-## Native Gallery presentation: current implementation and pending navigation change
+## Native Gallery presentation and navigation
 
 The native Triangle renderer release in `docs/Triangles/` is immutable and qualified from Personal-Tools source.
 `Applications/Triangle Gallery/Build Triangle Gallery.py` validates the original release receipt and all three
@@ -62,12 +62,12 @@ artifact hashes **before** installing the public Gallery. The public `Triangle G
 then links `Applications/Triangle Gallery/Triangle Gallery Presentation.css` for layout-only adjustments.
 This stylesheet is owned by Personal-Tools and does not alter the qualified
 `docs/Triangles/gallery.html` or `release.json`. The existing pinned
-`Applications/Triangle Gallery/Triangle Gallery.template` remains part of the private renderer build;
+`Applications/Triangle Gallery/Triangle Gallery.template` is qualified by the public renderer build;
 changes to its script or structural contract still require a new qualified release.
 
 **Historical embed implementation (no longer loaded by the Library index):** [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js) previously
 marks its same-origin Gallery frame `embedded-gallery` on narrow screens to
-hide duplicated internal navigation. The Library remains the educational SVG inspection workspace; the dedicated Gallery provides its own Triangle object navigation and search. Verify the Library-to-Gallery link, Gallery-to-Library return link and standalone mobile Gallery after publication. **Replacement navigation is committed in source but not live-verified.** The embed code remains as an unused compatibility file; do not delete it without a dependency audit.
+hide duplicated internal navigation. The Library remains the educational SVG inspection workspace; the dedicated Gallery provides its own Triangle object navigation and search. Verify the Library-to-Gallery link, Gallery-to-Library return link and standalone mobile Gallery after publication. The current Library uses direct category links instead of embedded or provisional object views. The embed code remains as an unused compatibility file; do not delete it without a dependency audit.
 
 ## Standalone Triangles publication route
 

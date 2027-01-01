@@ -30,22 +30,7 @@ const TABS=[
   {id:'triangle-learn',label:'Triangle Learn'},
   {id:'triangle-explore',label:'Triangle Explore'},
   {id:'triangle-etymology',label:'Triangle Etymology'},
-  {id:'triangle-people',label:'Triangle People'},
-  {id:'triangle-terminal',label:'Triangle · Terminal Objects'},
-  {id:'triangle-lines',label:'Triangle · Lines & Artwork'},
-  {id:'triangle-ends',label:'Triangle · Ends'},
-  {id:'triangle-transitions',label:'Triangle · Transitions'},
-  {id:'triangle-layers',label:'Triangle · Shapes & Layers'},
-  {id:'triangle-labels',label:'Triangle · Labels & Colours'}
-];
-// 3D objects have their own navigation namespace. SVG exports remain in Drawing views.
-const OBJECT3D_TABS=[
-  {id:'3d-terminal',label:'Terminal Objects'},
-  {id:'3d-lines',label:'Lines & Artwork'},
-  {id:'3d-ends',label:'Ends'},
-  {id:'3d-transitions',label:'Transitions'},
-  {id:'3d-layers',label:'Shapes & Layers'},
-  {id:'3d-labels',label:'Labels & Colours'}
+  {id:'triangle-people',label:'Triangle People'}
 ];
 let active='combined-people';
 const SOURCE_ID_RENAMES= {
@@ -865,23 +850,6 @@ function questionNumber(item){
 }
 function triangleView(item){const mapped=TRIANGLE_VIEW_BY_ID[item.file];if(mapped)return mapped;const match=item.file.match(/^triangle-(learn|explore)-/i);return match?'triangle-'+match[1].toLowerCase():null}
 function isTriangle(item){return Boolean(triangleView(item))}
-// Component categories are many-to-many: every view references the same item identity.
-// This registry currently covers *existing Library records only*. It does not claim
-// to enumerate the native Canvas/3D terminal, endpoint or transition components.
-const TRIANGLE_CATEGORY_RULES=Object.freeze({
-  'triangle-terminal': /terminal|intentional|habitual|reactive|object/i,
-  'triangle-lines': /line|relation|connection|axis|arousal|dominance|valence/i,
-  'triangle-ends': /end|endpoint|terminal|tip/i,
-  'triangle-transitions': /transition|morph|animation|rotate|motion/i,
-  'triangle-layers': /triangle|shape|layer|outline|geometry/i,
-  'triangle-labels': /label|colour|color|semantic|etymology|people/i
-});
-const triangleCategoriesById=new Map(ITEMS.filter(item=>triangleView(item)).map(item=>{
-  if(Array.isArray(item.categories))return [item.file,item.categories.filter(id=>Object.hasOwn(TRIANGLE_CATEGORY_RULES,id))];
-  const searchable=item.file+' '+item.title;
-  return [item.file,Object.entries(TRIANGLE_CATEGORY_RULES).filter(([,rule])=>rule.test(searchable)).map(([id])=>id)];
-}));
-function triangleCategories(item){return triangleCategoriesById.get(item.file)||[]}
 
 function groupFor(item){
   const f=item.file.toLowerCase();
@@ -916,10 +884,9 @@ function matches(item,tab){
   if(tab==='triangle-explore')return triangleView(item)==='triangle-explore'&&!/compare|comparison candidate/i.test(f+' '+item.title);
   if(tab==='triangle-etymology')return isTriangle(item)&&/etymology/i.test(f+' '+item.title);
   if(tab==='triangle-people')return isTriangle(item)&&/people/i.test(f+' '+item.title);
-  if(Object.hasOwn(TRIANGLE_CATEGORY_RULES,tab))return triangleCategories(item).includes(tab);
   return false;
 }
-// Canonical Triangles palette: ICC-System / Resources/triangle/components/model/palettes.js.
+// Public canonical Triangles palette: Applications/Triangles/staged/components/model/palettes.js.
 // These approved concept identities are distinct from the feedback correct/incorrect status colours.
 const TRIANGLE_CONCEPT_COLOURS=Object.freeze({
 Thoughts:'#B38FE5',Feelings:'#00BCAA',Behaviours:'#DB9046',
@@ -1080,12 +1047,6 @@ for(const item of ITEMS){
 }
 jump.prepend(new Option('Jump to drawing...',''));jump.value='';
 for(const tab of TABS){const b=el('button','filter-btn',tab.label);b.type='button';b.setAttribute('role','tab');b.dataset.tab=tab.id;b.onclick=()=>{active=tab.id;render()};(tab.id.startsWith('q')?document.getElementById('questionFilters'):fl).append(b)}
-for(const tab of OBJECT3D_TABS){
-  // 3D categories belong to the native Triangle Gallery, not the SVG card filters.
-  const link=el('a','filter-btn',tab.label);
-  link.href='Triangle%20Gallery.html?category='+encodeURIComponent(tab.label);
-  document.getElementById('object3dFilters').append(link);
-}
 function tabItems(){return ITEMS.filter(item=>matches(item,active))}
 function render(){
   const t=q.value.toLowerCase();let shown=0,good=0,total=0;
@@ -1106,10 +1067,10 @@ function render(){
     for(const [button,key] of [[item.ok,'ok'],[item.fix,'fix'],[item.del,'del']]){button.classList.toggle('active',p===key);if(key==='del')button.textContent=p==='del'?'Restore':'Delete'}
     if(matches(item,active)&&p!=='del'){total++;if(p==='ok')good++}
   }
-  for(const b of document.querySelectorAll('.sidebar-nav .filter-btn')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
+  for(const b of document.querySelectorAll('.sidebar-nav button[data-tab]')){const selected=b.dataset.tab===active;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')}
   pt.textContent=good+' / '+total+' look good';pf.style.width=(total?100*good/total:0)+'%';
-  const label=[...TABS,...OBJECT3D_TABS].find(t=>t.id===active)?.label||'';
-  const hint=Object.hasOwn(TRIANGLE_CATEGORY_RULES,active)?'Existing SVG records matching this category are shown provisionally. Native Triangle Canvas/3D component extraction and shared source-linked previews are not yet available; these are not a complete inventory.':active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
+  const label=TABS.find(t=>t.id===active)?.label||'';
+  const hint=active==='combined-people'?'These layouts use the existing People cards as live source slots. The note on each layout says what position and lines mean. Changes to source cards appear on reload.':active.startsWith('q')?'Every SVG identified for this question appears here. The same SVG is shared with its subject tab; saved edits follow it across both views.':active.startsWith('triangle-')?'Triangle materials are grouped here. Triangle Etymology and Triangle People will show any matching triangle SVGs included in this file.':'This tab collects SVGs by subject. Blank Feedback cards are linked to original Purple Book answer positions and can be edited or downloaded.';
   viewHelp.textContent=label+' · '+shown+' visible SVG'+(shown===1?'':'s')+'. '+hint+(active==='feedback'?' · Source version: Feedback clean v4':'');
   let empty=g.querySelector('.empty-state');if(!shown){if(!empty){empty=el('div','empty-state');empty.className='empty-state';g.append(empty)}empty.textContent='No SVGs match this tab and the current search or status filter.'}else if(empty)empty.remove();
 }
