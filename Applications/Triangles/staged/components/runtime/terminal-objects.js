@@ -210,8 +210,8 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   const qa=spatial(a),qb=spatial(b);
   line(qa,qb,col,col,width(w)*.82,opacity,paint);
  };
- // Native camera depth controls apparent radius. A local highlight gives
- // projected junctions a readable spherical volume without another projector.
+ // Native camera depth controls apparent radius. A soft transparent highlight
+ // keeps junctions legible without implying a solid material.
  const spatialNode=(v3,size=.045,opacity=.85,col=c)=>{
   if(opacity<=0)return;
   const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
@@ -278,7 +278,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((v,i)=>v+q[i]/3),[0,0,0]))
     .forEach(f=>spatialFace(f,opacity*.74,opacity*.35,.65,col));
  };
- // Rectangular volume, with optional open front to express accessible space.
+ // Light spatial enclosure, with optional open front to express accessible space.
  const box=(centre,size,opacity=.22,col=c,open=false)=>{
   const v=Array.from({length:8},(_,i)=>centre.map((x,j)=>x+size[j]*(((i>>j)&1) ? .5 : -.5)));
   const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
@@ -303,6 +303,10 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
 }
 // === Canonical reviewed terminal glyph artwork ===
+// This dispatcher composes identity-specific scenes from the semantic models
+// and shared painter. Keep a case here only when its meaning needs a distinct
+// composition; avoid separate per-identity rendering engines.
+// Internal case order is not a taxonomy. Use the identity registry for coverage.
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
@@ -321,8 +325,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   if(opacity<=0||points.length<2)return;
   if(!dashed){
-   // Action routes are physical world-space paths, not screen-space ink.
-   // Shared beam faces expose direction and depth during camera rotation.
+   // Routes retain authored world-space XYZ coordinates; the host camera
+   // supplies parallax without adding opaque beam faces.
    for(let i=1;i<points.length;i++)
     spatialLine(points[i-1],points[i],opacity,1.25);
    return;
