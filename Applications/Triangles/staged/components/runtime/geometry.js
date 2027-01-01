@@ -874,7 +874,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
    // Terminal Bodily | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Bodily':{const amp=.10+.24*f,wave=(u,j=0)=>[-.86+1.72*u,amp*Math.sin(pi*u)*Math.sin(6*pi*u-t+j*.38)];
-    for(let j=-2;j<=2;j++)poly(Array.from({length:65},(_,i)=>wave(i/64,j)),c,j===0?.92:.13+.09*(2-Math.abs(j)),j===0?1.55:1.1);
+    // Five distinct physiological channels occupy separate depth layers.
+    // Unlike subjective Felt's enclosing volume, Bodily propagates signals
+    // along a longitudinal axis. The central channel remains most salient.
+    for(let j=-2;j<=2;j++){
+     const points=Array.from({length:65},(_,i)=>{
+      const [x,y]=wave(i/64,j);return [x,y,j*.115];
+     });
+     const opacity=j===0?.92:.13+.09*(2-Math.abs(j));
+     for(let i=1;i<points.length;i++)
+      spatialLine(points[i-1],points[i],opacity,j===0?1.55:1.1);
+    }
     if(r>=18){const q=cyc(t*.22);dot(wave(q),.065,c,.25*gate(q));}lab([0,.60],'Bodily activation');break;}
    // Terminal Felt | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Felt':{ring([0,0],.55,c,.45,1.1);const intensity=.26+.69*f;
