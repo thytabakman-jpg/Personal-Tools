@@ -45,6 +45,93 @@ const RELATION_MOTION = {
  'Commitment':['persist',5.2], 'Monitoring':['read',3.2],
  'Valuation':['weigh',3.6], 'Impulse management':['hold-release',3.4]
 };
+// === Relationship frame evaluation ===
+// AI CONTRACT: a relationship is a directed semantic connection, not just
+// decorative motion. The canonical label selects its path silhouettes;
+// relationMotion supplies time; traces and lights are frame-local overlays.
+// Return an array of layer records. An unknown label returns [] and is not
+// evidence that the relationship itself is absent from the semantic model.
+// staticOnly disables motion while retaining the base silhouettes; never
+// substitute a frozen intermediate frame for the static teaching state.
+function relationGlyphFrame(label,seconds,staticOnly=false){
+ const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
+ const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
+ if(staticOnly)return layers;
+ const p=relationMotion(label,seconds).phase;
+ const ramp=(a,b)=>motionRamp(p,a,b),env=(a,b,c,d)=>motionEnvelope(p,a,b,c,d);
+ const hold=env(.12,.28,.70,.97),recovery=1-ramp(.78,1),flow=Math.sin(Math.PI*p)**2;
+ const trace=(index,a,b,{reverse=false,head=true,tail=.24,strength=1,rangeStart=0,rangeEnd=1}={})=>{
+  if(p<a||p>b)return;const u=(p-a)/(b-a),position=rangeStart+(rangeEnd-rangeStart)*(reverse?1-u:u);
+  const alpha=Math.min(1,u*12,(1-u)*12)*strength;
+  if(alpha<=0)return;
+  const layer=layers[index],from=Math.max(rangeStart,reverse?position:position-tail),to=Math.min(rangeEnd,reverse?position+tail:position);
+  layer.traces.push({segments:relationStrokeInterval(layer.d,from,to),opacity:alpha});
+  if (head) {
+   const segments = relationStrokeInterval(
+    layer.d,
+    Math.max(rangeStart, position - .035),
+    Math.min(rangeEnd, position + .035)
+   );
+   if (segments.length) layer.lights.push({segments, opacity: alpha});
+  }
+ };
+ const draw=(index,a,b)=>{const u=ramp(a,b)*recovery;if(u>0)layers[index].traces.push({segments:relationStrokeInterval(layers[index].d,0,u),opacity:hold});};
+ const beat=env(.16,.20,.24,.33)-.55*env(.30,.34,.38,.48);
+ switch(label){
+ case 'Discrepancy':trace(0,.05,.32);draw(1,.30,.48);trace(1,.48,.78,{head:false,tail:.5});break;
+ case 'Unfulfilled desire':layers[1].sx=1+.22*hold;trace(1,.08,.60);break;
+ case 'Tension':{
+  const bow=.44*hold;
+  layers[0].d=`M-1 0Q-.65 ${-bow} -.2 0L-.46 -.26 M-.2 0L-.46 .26`;
+  layers[1].d=`M1 0Q.65 ${bow} .2 0L.46 -.26 M.2 0L.46 .26`;
+  trace(0,.06,.40);trace(1,.06,.40);break;}
+ case 'Affective agency':layers[1].sx=layers[1].sy=.72+.50*hold;trace(0,.02,.25);trace(1,.22,.77,{head:false,tail:.22});break;
+ case 'Activated agency':layers[0].d=relationWave(.42*flow,-1.5+3*ramp(.02,.45));trace(1,.38,.80);break;
+ case 'Affective activation':layers[0].d=relationWave(.65*flow,-1.5+3*p);layers[1].d=relationWave(-.32*flow,-1.8+3*p);trace(0,.10,.84,{head:false,tail:.20});break;
+ case 'Readjustment':trace(0,.02,.45);layers[1].d=`M-.2 0Q.2 ${.42*hold} .95 -.65 M.64 -.6L.95 -.65L.91 -.32`;draw(1,.42,.66);break;
+ case 'Automatic responding':layers[0].d=`M-1 0H-.55L-.32 ${-.18-.68*beat}L.03 ${.18+.68*beat}L.28 0H1`;trace(0,.02,.19);trace(1,.33,.65);break;
+ case 'Modulation':layers[0].d=relationWave(.78*flow,-1.5+3*p,.23);draw(1,.20,.36);trace(0,.08,.86,{head:false,tail:.17});break;
+ case 'Normative agency':trace(0,.03,.30);draw(1,.29,.72);trace(1,.35,.77);break;
+ case 'Justification':trace(0,.04,.45,{reverse:true,head:false,tail:.30});draw(1,.40,.70);break;
+ case 'Grounding':trace(0,.04,.52,{head:false,tail:.32});trace(1,.49,.78);break;
+ case 'Contingency':trace(0,.05,.43);trace(1,.48,.86);break;
+ case 'Constraint':layers[0].sy=1-.30*hold;trace(0,.06,.40,{head:false,tail:.16});trace(1,.35,.84);break;
+ case 'Necessary truth':draw(1,.08,.25);break;
+ case 'Goal formation':layers[0].sy=1-.24*hold;trace(0,.02,.48,{head:false,tail:.35});draw(1,.43,.64);layers[1].sx=layers[1].sy=1+.16*env(.47,.54,.60,.72);break;
+ case 'Self-concordance':layers[0].x=.13*hold;layers[1].x=-.13*hold;trace(0,.05,.38,{head:false});trace(1,.35,.76,{head:false,tail:.35});break;
+ case 'Preference':trace(0,.03,.27,{head:false,tail:.14,strength:.55});draw(1,.28,.64);trace(1,.34,.77);break;
+ case 'Ambivalence':layers[0].sy=.85+.25*Math.sin(2*Math.PI*p);layers[1].sy=.85+.25*Math.sin(2*Math.PI*p+.9);trace(0,.08,.84);trace(1,.13,.89,{reverse:true});break;
+ case 'Negative contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=.16*hold;break;
+ case 'Positive contrast':trace(0,.03,.23,{head:false,tail:.1});draw(1,.26,.60);layers[1].y=-.16*hold;break;
+ case 'Mastery':trace(1,.06,.51);draw(0,.49,.78);break;
+ case 'Influence':layers[0].d=`M-.9 0H.9 M-.72 -.55Q0 ${.4+.35*env(.08,.28,.39,.55)} .72 -.55 M-.72 .55Q0 ${-.4-.22*env(.38,.53,.66,.83)} .72 .55`;trace(1,.12,.65);break;
+ case 'Interpersonal agency':trace(1,.05,.45,{tail:.14,rangeEnd:.5});trace(1,.49,.91,{tail:.14,rangeStart:.5});break;
+ case 'Autonomic regulation':layers[0].d=relationWave(.58*flow,-1.5+3*p,.52);trace(1,.29,.74,{head:false,tail:.28});break;
+ case 'Interoception':layers[0].d=`M-.85 0L-.6 ${-.16-.48*beat}L-.25 ${.16+.48*beat}L0 0 M.18 0A.4 .4 0 1 0 .98 0A.4 .4 0 1 0 .18 0`;trace(1,.36,.78);break;
+ case 'Conscious activation':trace(0,.04,.48,{tail:.30});trace(1,.35,.72);layers[0].opacity=.76+.18*env(.08,.24,.65,.92);break;
+ case 'Strategizing':trace(0,.04,.38,{tail:.15,head:false,strength:.6});trace(0,.30,.51,{reverse:true,tail:.12,strength:.5});draw(1,.54,.82);break;
+ case 'Implementation':trace(0,.04,.68,{tail:.20});draw(1,.31,.81);break;
+ case 'Volition':trace(1,.12,.78,{tail:.34});draw(1,.55,.72);break;
+ case 'Consistent practice':trace(0,.03,.45,{tail:.22});trace(0,.50,.92,{tail:.22});trace(1,.03,.92,{head:false,tail:.16,strength:.5});break;
+ case 'Habit formation':{const training=env(.04,.60,.75,.99);layers[1].sy=1-.65*training;for(let n=0;n<3;n++)trace(1,.04+n*.29,.27+n*.29,{tail:.28});break;}
+ case 'Triggering':draw(0,.04,.15);layers[1].d=`M-.58 0H-.1L.1 ${-.12-.65*env(.22,.26,.33,.44)}L.3 ${.12+.65*env(.22,.26,.33,.44)}L.5 0H1`;trace(1,.25,.76);break;
+ case 'Opportunity recognition':trace(0,.03,.38,{head:false,tail:.16});layers[1].sx=.80+.20*hold;trace(1,.34,.80);break;
+ case 'Competition':layers[0].x=.24*Math.sin(2*Math.PI*p);layers[1].x=-layers[0].x;trace(0,.06,.48);trace(1,.48,.90);break;
+ case 'Threat detection':trace(0,.03,.35,{head:false,tail:.14});draw(1,.35,.46);trace(1,.47,.68,{head:false,tail:.55});break;
+ case 'Striving':trace(0,.05,.79,{tail:.30});draw(1,.65,.80);break;
+ case 'Self-determination':trace(0,.03,.26,{head:false,tail:.28});trace(1,.28,.79,{tail:.34});break;
+ case 'Commitment':trace(0,.02,.35,{tail:.20});draw(1,.32,.48);break;
+ case 'Monitoring':trace(1,.05,.83,{tail:.22});draw(0,.48,.55);break;
+ case 'Valuation':trace(1,.10,.78,{tail:.30});layers[1].x=.12*Math.sin(2*Math.PI*p);layers[1].y=-layers[1].x;break;
+ case 'Impulse management':
+  layers[0].d = relationWave(.78 * flow, -1.5 + 1.5 * ramp(.02, .30), null, -1, 0) + ' M0 -.68V.68 M0 0H.95';
+  layers[1].d = relationWave(.20 * flow, .10 + 1.15 * ramp(.49, .90), null, .25, .95);
+  trace(1, .52, .91, {head: false, tail: .26});
+  break;
+ }
+ return layers;
+}
+
 // === Relationship motion phase and envelope ===
 function relationPhaseOffset(label){
  let h=0;for(let i=0;i<label.length;i++)h=(h*31+label.charCodeAt(i))>>>0;
