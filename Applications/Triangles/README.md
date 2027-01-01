@@ -37,7 +37,8 @@ The runtime is assembled in [manifest order](staged/manifest.json), so functions
 | --- | --- | --- |
 | Camera rotation or perspective | [`cameraVector()` and `project()`](staged/components/runtime/geometry.js): world coordinates to camera/screen | [Gallery camera forwarding](staged/component-gallery-adapter.js) |
 | Reviewed terminal identity or 3D artwork | [`reviewedTerminalGlyph()` and `terminalCompositionHelpers()`](staged/components/runtime/terminal-objects.js) and [terminal pedagogy](Documentation/Terminal%20Object%20Audit.md) | [`terminalGlyph()` fallback](staged/components/runtime/terminal-objects.js) |
-| Relationship paths and animation | [`relationGlyphFrame()`](staged/components/runtime/geometry.js) and [`drawRelationGlyph()`](staged/components/runtime/geometry.js) | [`drawScene()`](staged/components/runtime/geometry.js) |
+| Relationship paths and animation | [`RELATION_MOTION` and `relationGlyphFrame()`](staged/components/runtime/animation.js), [`RELATION_GLYPH_PATHS`](staged/components/model/visual-definitions.js) and [`drawRelationGlyph()`](staged/components/runtime/geometry.js) | [`drawScene()`](staged/components/runtime/geometry.js) |
+| Semantic dive navigation and camera transitions | [`semanticDiveCamera()`, `semanticDiveSource()` and `semanticZoom()`](staged/components/runtime/navigation.js) | [semantic scene layout](staged/components/runtime/semantic-geometry.js) |
 | Semantic coordinate systems | [`semanticSpec()` and `semanticProject()`](staged/components/runtime/semantic-geometry.js) | [`semanticScene()`](staged/components/runtime/semantic-geometry.js) |
 | Affect and valence | [`affectStageLayout()`, `valenceBLayout()`](staged/components/runtime/semantic-geometry.js) | [`drawAffectModelB()`](staged/components/runtime/semantic-geometry.js) |
 | Is-space gyroscope | [`isGyroRings()`, `drawIsGyroscope()`](staged/components/runtime/semantic-geometry.js) | [`semanticDraw()`](staged/components/runtime/semantic-geometry.js) |
@@ -54,7 +55,8 @@ The two runtime files are now separate in [manifest order](staged/manifest.json)
 | Terminal glyph artwork and spatial painter | [terminal-objects.js](staged/components/runtime/terminal-objects.js) |
 | Native Canvas projection and scene geometry | [geometry.js](staged/components/runtime/geometry.js) |
 | Semantic layouts | [semantic-geometry.js](staged/components/runtime/semantic-geometry.js) |
-| Animation clocks and transitions | [animation.js](staged/components/runtime/animation.js) |
+| Animation clocks, relationship motion profiles and frame choreography | [animation.js](staged/components/runtime/animation.js) |
+| Authored relationship glyph silhouettes | [visual-definitions.js](staged/components/model/visual-definitions.js) |
 | OBS presentation layer | [presentation-display.js](staged/components/runtime/presentation-display.js) |
 | Native Gallery transport | [component-gallery-adapter.js](staged/component-gallery-adapter.js) |
 | Terminal inventory, semantics and remaining repairs | [Terminal Object Architecture](Documentation/Terminal%20Object%20Audit.md) |
@@ -73,7 +75,7 @@ The two runtime files are now separate in [manifest order](staged/manifest.json)
 
 Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/terminal-objects.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `terminalSpatialPainter()` provides camera-projected XYZ strokes, luminous nodes, shells, arrows, lightly filled faces and selective solids; `terminalCompositionHelpers()` supplies scene-level routes, labels, agents and markers; Ought peer groups and research details consume it in [semantic-geometry.js](staged/components/runtime/semantic-geometry.js). This is a navigational chain, not an additional release process.
 
-**Runtime split:** `geometry.js` owns camera, projection, relationships and scene composition; `terminal-objects.js` owns the reviewed terminal registry, spatial painter, shared composition helpers, identity choreography and fallback. The manifest loads terminal objects immediately after geometry in the same shared runtime. Keep a single camera and renderer.
+**Runtime split:** `geometry.js` owns camera, projection, relationship path sampling/Canvas painting and scene composition; `animation.js` owns relationship motion profiles, timing and frame choreography; `visual-definitions.js` owns authored relationship glyph silhouettes; `navigation.js` owns semantic dive transitions; `terminal-objects.js` owns the reviewed terminal registry, spatial painter, shared composition helpers, identity choreography and fallback. The manifest loads terminal objects immediately after geometry in the same shared runtime. Keep a single camera and renderer.
 
 **Local reference-integrity check:** run `python3 Applications/Triangles/tools/check_contextual_navigation.py` from the repository root. The [checker](tools/check_contextual_navigation.py) detects missing local Markdown destinations, drifting line-number anchors and missing declared production symbols in the documented camera, semantic layout, animation and Gallery adapter modules. It does not validate external URLs, runtime invocation or pedagogical quality; inspect actual callers and tests for those questions. This check runs locally and does not require hosted Actions minutes.
 
