@@ -2158,16 +2158,15 @@ body[data-presentation-display="true"] #dimensionPanel .detail-stage-visual,
 body[data-presentation-display="true"] #dimensionPanel .dimension-model,
 body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { background:transparent!important; border:0; box-shadow:none; }
 
-html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
-main>header,.toolbar,#companion,#dimensionPanel,footer,#status,.stage-controls{display:none!important}
-#stage{position:relative}#space{display:block;width:100%;height:100%}
-</style>
+html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}main>header,.toolbar,#companion,#dimensionPanel,footer,#status,.stage-controls{display:none!important}#stage{position:relative}#space{display:block;width:100%;height:100%}</style>
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="8101a170783a6d0a97ece3befd620891db6c6c89"/>
+<meta name="triangle-component-source" content="a6d6fb870aad89bb8d9ee9167ac04f2d67df8906"/>
 </head>
 <body>
+  <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
+  <script>if (document.documentElement.dataset.obsOutput !== "true" && new URLSearchParams(location.search).get("obs") !== "1") void 0;</script>
   <!-- === Application Shell === -->
   <main data-app-version="11.24" data-triangle-component="true">
     <!-- === Brand, Title & Study Mode === -->
