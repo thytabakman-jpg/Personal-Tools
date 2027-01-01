@@ -10,6 +10,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Outcome:** My Drawing Library provides a discoverable dinosaur catalogue and a reversible, genuinely editable SVG anatomy workflow. Learners can identify supported bones, teeth, sutures, fenestrae and landmarks while distinguishing fossil evidence from inference; editors can correct a named structure without destroying the original artwork or adjacent anatomy.
@@ -31,7 +32,15 @@
 
 **Primary links:** [Evidence register](../../docs/Job%206%20Evidence%20v1.md) · [Extended anatomical context](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md) · [Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) · [Canonical drawings](../../docs/Drawings/) · [Library app](../../docs/Library%20App%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
+## Ownership and Authority
+
+
+### Drawing Library repository layout and source ownership
+
+For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
 ## Operating Instructions
+
 
 ### Active checklist
 
@@ -69,6 +78,7 @@
   - **Complete when:** 6A–6G have verified dispositions and a release operator can identify the exact accepted source and rollback without rediscovering undocumented work.
 
 ## Verification and Completion
+
 
 ### Completion and handoff
 
@@ -108,9 +118,3 @@ Completion requires integrated source, documented evidence and limitations. Queu
 ### Job 6 detailed source and acceptance
 
 [Detailed dinosaur requirements](../Claude%20Extended%20Context/CLAUDE%20Job%206%20Extended%20Context.md). The original Microraptor anatomy guidance, source audit, skull/skeleton segmentation, semantic IDs, uncertainty and anatomical QA are retained there. Job 6 owns dinosaur work only, not publication. Deliver a tested, usable dinosaur section independently, and hand release evidence to [shared release](../Integration/CLAUDE%20Release.md).
-
-## Ownership and Authority
-
-### Drawing Library repository layout and source ownership
-
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
