@@ -34,6 +34,22 @@ jobs:
           if ($env:RUNNER_ENVIRONMENT -ne 'self-hosted' -or $env:RUNNER_OS -ne 'Windows') { throw 'Self-hosted Windows required' }
           $python = 'C:\\Program Files\\Python312\\python.exe'\n          if (!(Test-Path -LiteralPath $python)) { throw 'Expected self-hosted Python 3.12 not found' }\n          & $python 'Applications/Triangles/tools/copy_first.py' --source '_private_triangle_source' --destination 'Applications/Triangles'
           if ($LASTEXITCODE -ne 0) { throw 'Migration qualification failed' }
+      - name: Validate JavaScript syntax and generated output
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $python = 'C:\\Program Files\\Python312\\python.exe'
+          & $python -m py_compile 'Applications/Triangles/tools/copy_first.py' 'Applications/Triangles/tools/public_export.py' 'Applications/Triangles/tools/build.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Python syntax failed' }
+          $staged = 'Applications/Triangles/staged'
+          Get-ChildItem -LiteralPath $staged -Recurse -Filter '*.js' | ForEach-Object {
+            & node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw ('JavaScript syntax failed: ' + $_.FullName) }
+          }
+          & $python 'Applications/Triangles/tools/build.py' --verify --output (Join-Path $env:RUNNER_TEMP 'triangle-copy-first-build')
+          if ($LASTEXITCODE -ne 0) { throw 'Local Triangle build failed' }
+          foreach ($name in @('index.html','component.html')) {
+            if (!(Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP ('triangle-copy-first-build/' + $name)))) { throw ('Missing build: ' + $name) }
+          }
       - name: Commit verified source to migration branch only
         run: |
           $ErrorActionPreference = 'Stop'
