@@ -99,7 +99,7 @@ Open the current job's short plan first, then the relevant extended-context sect
 
 ## Efficient file navigation
 
-Use targeted searches and line ranges for these large resources: the canonical catalogues directly under [docs](docs/) (76 to 200 KB), [Library App v1.js](docs/Library%20App%20v1.js), [Exposure Therapy Workshop v1.2.html](docs/Exposure%20Therapy%20Workshop%20v1.2.html) (canonical; organised mirror in [Workshops](docs/Workshops/)), [README.md](README.md), [Documentation/README.md](Documentation/README.md), [Knowledge Web](Documentation/Knowledge%20Web.md), or anything in [Tool Specifications](Documentation/Tool%20Specifications/). Search first, then read a line range. Filter listings of [docs/Feedback/](docs/Feedback/): it has more than 4,400 files.
+Use targeted searches and line ranges for these large resources: the canonical catalogues directly under [docs](docs/) (76 to 200 KB), [Library App v1.js](docs/Library%20App%20v1.js), [Exposure Therapy Workshop v1.2.html](Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html) (canonical application source; generated public compatibility route under [Workshops](docs/Workshops/)), [README.md](README.md), [Documentation/README.md](Documentation/README.md), [Knowledge Web](Documentation/Knowledge%20Web.md), or anything in [Tool Specifications](Documentation/Tool%20Specifications/). Search first, then read a line range. Filter listings of [docs/Feedback/](docs/Feedback/): it has more than 4,400 files.
 
 ```bash
 # Files for a Purple Book question (keep the space after the number)
