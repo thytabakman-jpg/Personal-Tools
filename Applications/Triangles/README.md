@@ -29,6 +29,18 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 ## Ownership and Authority
 
 
+### Folder ownership
+
+| Entry | Responsibility |
+| --- | --- |
+| [staged/](staged/) | Editable standalone application, including the manifest, shell, components, data, markup and Gallery transport. The name is a source location, not a deployment candidate. |
+| [tools/](tools/) | Application build, release preparation, output checks and navigation validation. |
+| [tests/](tests/) | Focused model, geometry, Gallery lifecycle and browser regression tests. |
+| [Documentation/](Documentation/) | Application design references, including terminal semantics and a separate exploratory gesture-control proposal. The latter is not implemented Triangles functionality. |
+| [README.md](README.md) | This application entry point and release route. |
+
+The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
+
 ### Renderer responsibility map
 
 The runtime is assembled in [manifest order](staged/manifest.json), so functions in different files share the application context. The renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
