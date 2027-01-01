@@ -16,7 +16,7 @@ This document routes current tool guidance and implementation references. **For 
 | Investigate past work | [Repository Knowledge Web](Knowledge%20Web.md) | Verify against current code and tests before applying historical claims |
 
 
-**Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). Versioned release receipts are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
+**Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](Operations.md#4-publish-once-and-verify-persistent-retrieval). Versioned release receipts are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
 ## Resource-monitoring and host-execution ownership
 
@@ -123,14 +123,14 @@ The [root execution boundary](../README.md#persistent-execution-boundary) and [C
 ## Development priorities
 
 1. Preserve the system goal, independent tool ownership and optional composition. Resolve material cross-tool semantic collisions before expanding implementation.
-2. Maintain the two READMEs as concise current authorities; use commit-pinned evidence for history.
+2. Keep the root README as the task router and [Operations](Operations.md) as the execution reference; use commit-pinned evidence for history.
 3. Reconcile each specification's recovered material into its numbered sections, distinguishing duplicates, variants, unresolved claims and source-specific research. Preserve provenance and protected behaviour; use the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md) where applicable, not as a mandatory runtime chain.
 4. Trace obligations to local realization, admitted Core, host responsibility or explicit unresolved disposition. Compare independently callable operations with their evidence and tests. Improve bounded operations incrementally; verify individual tools before claiming composition success.
-5. Synchronize only when required by the [root release procedure](../README.md#portable-release-synchronization).
+5. Synchronize only when required by the [root release procedure](Operations.md#portable-release-synchronization).
 
 ## Recovery and migration constraints
 
-Past recovery counts are not evidence of a complete current inventory. Do not infer retirement of unverified material. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
+Do not infer retirement of unverified material from historical recovery counts. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
 
 ## Shared collaboration and mathematical optimization
 
