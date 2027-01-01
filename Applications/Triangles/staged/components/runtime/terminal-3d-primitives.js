@@ -4,6 +4,11 @@
  * native cameraVector/project in staged/components/runtime/geometry.js; do not wire
  * this module into production without consolidating with that authoritative projector.
  * See Applications/Triangles/Documentation/Terminal Object Audit.md for the pilot disposition.
+ * API contract: rotate/project/path/face/sortFaces are isolated experiment utilities;
+ * callers must not assume equivalence with host camera roll, parent tumble, pan or
+ * viewport scaling. This module is intentionally NOT the canonical runtime API.
+ * Geometry-only consumers may use sortFaces, but production camera work belongs
+ * to native geometry.js. Retain until experimental tests/consumers are audited.
  */
 (function(root,factory){
   const api=factory();
