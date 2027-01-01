@@ -1,0 +1,46 @@
+name: Build Triangles on source changes
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Applications/Triangles/staged/**'
+      - 'Applications/Triangles/tools/**'
+      - 'Applications/Triangles/tests/**'
+      - 'Applications/Triangle Gallery/Triangle Gallery.template'
+      - '.github/workflows/build-triangles-on-change.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: triangles-source-build
+  cancel-in-progress: false
+jobs:
+  qualify-and-update:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+      - name: Qualify Triangles and Gallery together
+        shell: pwsh
+        run: |
+          python Applications/Triangles/tools/prepare_release.py --output triangle-release-candidate
+      - name: Publish qualified files into canonical Pages source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $names = @('index.html', 'component.html', 'gallery.html', 'release.json')
+          foreach ($name in $names) {
+            Copy-Item -LiteralPath "triangle-release-candidate/$name" -Destination "docs/Triangles/$name" -Force
+          }
+          git add -- docs/Triangles/index.html docs/Triangles/component.html docs/Triangles/gallery.html docs/Triangles/release.json
+          if (git diff --cached --quiet) {
+            Write-Host 'Qualified artifacts unchanged.'
+            exit 0
+          }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish qualified Triangles source build [skip ci]'
+          git push origin HEAD:main
