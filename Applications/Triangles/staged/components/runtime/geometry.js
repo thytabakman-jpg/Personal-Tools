@@ -431,6 +431,11 @@ function defenceMotionFrame(t,index,still=false){
 //   Repetition. Do not assume these groups imply identical visual semantics.
 // Visual constraints: glyphs use one concept colour, support small radii,
 // reduced motion and the same host camera as the standalone and Gallery.
+// Shared progress normalization for pure terminal semantic models.
+// Keeps model evaluation independent of Canvas, camera and frame clocks.
+function terminalProgress(progress) {
+ return Math.max(0,Math.min(1,progress));
+}
 // Semantic model for the two modal branch glyphs. This returns world-space
 // geometry and a commitment state, with no Canvas, camera or animation access.
 // Contract: both concepts expose the same alternatives; Choice differs only
@@ -441,7 +446,7 @@ function modalAlternativesModel(identity,progress=0){
  const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
  const selectedIndex=identity==='Choice'?1:null;
  const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
- const clamped=Math.max(0,Math.min(1,progress));
+ const clamped=terminalProgress(progress);
  const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
  return {origin,fork,endpoints,selectedIndex,marker};
 }
@@ -474,7 +479,7 @@ function actionRouteModel(){
 function orientApproachModel(identity,progress=0){
  if(identity!=='Orienting'&&identity!=='Approach')return null;
  const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
- const u=Math.max(0,Math.min(1,progress));
+ const u=terminalProgress(progress);
  const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
  return {
   agentStart,stimulus,focusStart,
@@ -494,10 +499,15 @@ const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
 ]);
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI,cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-   mix=motionMix,f=osc(t*.7),v=cyc(t*.19),
-   p=([x,y])=>({x:at.x+r*x,y:at.y+r*y}),
-   width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
+ const c=displayConceptColour(k);
+ const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
+ const pi=Math.PI;
+ const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate;
+ const mix=motionMix,f=osc(t*.7),v=cyc(t*.19);
+ // Local 2D painter coordinates use the terminal's existing screen anchor.
+ // Depth-bearing artwork below instead uses projectCameraVector via spatial().
+ const p=([x,y])=>({x:at.x+r*x,y:at.y+r*y});
+ const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
  const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;line(p(a),p(b),col,col2,width(w),opacity,paint);};
  const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
    if(opacity<=0)return;const q=p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad),0,2*pi);
@@ -559,6 +569,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
  const spatial=(v3)=>projectCameraVector(v3,hostCamera,at,r);
  const spatialLine=(a,b,opacity=.8,w=1)=>{
+  if(opacity<=0)return;
   const aa=spatial(a),bb=spatial(b);
   line(aa,bb,c,c,width(w),opacity,paint);
  };
