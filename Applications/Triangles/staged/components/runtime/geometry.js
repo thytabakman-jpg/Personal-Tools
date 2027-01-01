@@ -610,7 +610,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
  const spatialFarToNear=(items,position)=>items.map((item,index)=>({
-  item,index,depth:spatial(position(item)).z
+  item,index,depth:cameraVector(position(item),hostCamera)[2]
  })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
