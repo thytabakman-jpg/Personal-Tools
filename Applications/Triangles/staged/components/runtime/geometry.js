@@ -594,15 +594,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   return [x,y,z];
  };
  const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
- const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;if(relief){spatialLine(lift(a),lift(b),opacity,w,col);return;}line(p(a),p(b),col,col2,width(w),opacity,paint);};
+ const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;if(relief){const segments=8;for(let i=0;i<segments;i++){const u=i/segments,v=(i+1)/segments;spatialLine(lift(mix(a,b,u)),lift(mix(a,b,v)),opacity,w,col);}return;}line(p(a),p(b),col,col2,width(w),opacity,paint);};
  const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
    if(opacity<=0)return;if(relief&&!outline){spatialNode(lift(a),rad,opacity,col);return;}const q=relief?spatial(lift(a)):p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad*(relief?q.f:1)),0,2*pi);
    if(outline){paint.strokeStyle=col;paint.lineWidth=width(w);paint.stroke();}else{paint.fillStyle=col;paint.fill();}paint.restore();
  };
  const bulb=(a,rad=.045,col=c)=>{dot(a,rad*1.7,col,.15);dot(a,rad,col,.95);};
- const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){const centre=lift(a);const pts=Array.from({length:32},(_,i)=>{const angle=i*2*pi/32;return [centre[0]+rad*Math.cos(angle),centre[1]+rad*Math.sin(angle),centre[2]+.035*Math.sin(angle)];});for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);return;}dot(a,rad,col,opacity,true,w);};
+ const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){const centre=lift(a);const pts=Array.from({length:32},(_,i)=>{const angle=i*2*pi/32;return [centre[0]+rad*Math.cos(angle),centre[1]+rad*Math.sin(angle),centre[2]+rad*.45*Math.sin(angle)];});for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);return;}dot(a,rad,col,opacity,true,w);};
  const poly=(pts,col=c,opacity=.75,w=1,close=false)=>{
-   if(relief){for(let i=1;i<pts.length;i++)spatialLine(lift(pts[i-1]),lift(pts[i]),opacity,w,col);if(close&&pts.length>2)spatialLine(lift(pts[pts.length-1]),lift(pts[0]),opacity,w,col);return;}
+   if(relief){for(let i=1;i<pts.length;i++)stroke(pts[i-1],pts[i],col,opacity,w);if(close&&pts.length>2)stroke(pts[pts.length-1],pts[0],col,opacity,w);return;}
    paint.save();paint.globalAlpha*=opacity;paint.strokeStyle=col;paint.lineWidth=width(w);paint.lineCap='round';paint.lineJoin='round';paint.beginPath();
    pts.forEach((a,i)=>{const q=p(a);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});if(close)paint.closePath();paint.stroke();paint.restore();
  };
