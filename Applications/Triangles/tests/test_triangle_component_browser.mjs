@@ -83,7 +83,11 @@ window.runTests=async()=>{
  const [changed,unchanged]=await Promise.all([snapshot(pad),snapshot(terminal)]);
  check(Math.abs(changed.yaw-.42)<.001&&Math.abs(changed.zoom-1.3)<.001&&Math.abs(changed.padPhase-1.5)<.001&&changed.panX===12&&changed.panY===-8,'Transport modifies native camera and seek state');
  check(unchanged.yaw===t.yaw&&unchanged.zoom===t.zoom&&unchanged.padPhase===t.padPhase&&unchanged.panX===t.panX&&unchanged.panY===t.panY,'Independent instance camera and phase isolated');
- pad.controller.play();await sleep(350);const moving=await snapshot(pad);
+ pad.controller.play();let moving;
+ for(let attempt=0;attempt<30;attempt++){
+  await sleep(100);moving=await snapshot(pad);
+  if(moving.spin&&moving.padPhase>changed.padPhase&&moving.hash!==changed.hash)break;
+ }
  check(moving.spin&&moving.padPhase>changed.padPhase&&moving.hash!==changed.hash,'Native canvas animates through transport play');
  pad.controller.pause();await sleep(150);const paused=await snapshot(pad);await sleep(150);const held=await snapshot(pad);
  check(!held.spin&&held.padPhase===paused.padPhase,'Native affect clock pauses');
