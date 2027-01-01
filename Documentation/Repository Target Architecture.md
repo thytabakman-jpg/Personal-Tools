@@ -16,7 +16,7 @@ Make the repository cleaner to browse and easier for AI agents to understand. Re
 - `Maintenance/`: release, monitoring, GitHub operations and maintenance tests.
 - `Benchmarks/`: Goal evaluation.
 - `ICC/`: ICC implementation and specification.
-- `Historical Records/`: retained history.
+- `Archive/`: retained history (two former `Historical Records/` files relocated and content-verified on this branch).
 - `docs/`: GitHub Pages content, Drawing Library SVGs, Triangles output, and currently mixed editable scripts and documentation.
 - `.github/`, `.claude/`: platform-specific automation and agent configuration.
 - Root files: README, CLAUDE, gitignore, batch and private/public batch entry points.
@@ -62,7 +62,7 @@ Classify by **responsibility and consumer**, not file extension, old path or fil
 | Tools, Core, ICC | Reasoning | Group by real tool/component ownership, not a blind bulk move |
 | Maintenance, root batch files | Infrastructure | Trace imports, workflow paths and CLI callers before moving |
 | Benchmarks and active research material | Owning tool or provisional Research | Research exists only for independently scoped cross-owner work |
-| Historical Records and historical documentation | Archive | Keep only history with continuing value |
+| Historical Records and historical documentation | Archive | Two root historical records moved and verified; other historical material still requires ownership review |
 | Documentation | Distributed to actual owners | Avoid a replacement catch-all documentation folder |
 | Tests | Distributed to actual owners | Preserve cross-component integration tests under their real owner |
 | docs | docs | GitHub Pages stays functional; source/output separation is a later dedicated migration |
@@ -96,7 +96,7 @@ References:
 - [Python Packaging User Guide: src versus flat](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
 - [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## Required safeguards
+## Implemented root slice\n\nTwo files formerly in `Historical Records/` were copied to `Archive/`, compared byte-for-byte as UTF-8 content through GitHub, and then removed from their old locations. This is a real root-level consolidation; all other category moves remain proposed. No runtime, Pages or import paths were changed by this slice.\n\n## Required safeguards
 
 - Existing canonical Drawing Library SVGs under `docs/` are not disposable build output. Move them only after verifying a lossless source and publication path.
 - Preserve published URLs, OBS, native Triangles geometry, Gallery and Study Guide boundaries.
