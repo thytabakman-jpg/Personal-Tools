@@ -13,6 +13,7 @@ The [repository goal](../README.md) and [Tool Documentation Standard](Tool%20Doc
 | Task | Start here |
 |---|---|
 | Review educational transitions and distinguish related visual symbols | [Learning journeys and visual distinctions](Tool%20Specifications/Pedagogy%20Specification.md#learning-journeys-and-visual-distinctions-v110); existing tool owners retain their distinct jobs. |
+| Find public Triangles 3D terminal implementation | [Triangles README](../Applications/Triangles/README.md) → [native camera and projector](../Applications/Triangles/staged/components/runtime/geometry.js#L34-L67) → [terminal dispatch](../Applications/Triangles/staged/components/runtime/geometry.js#L364) → [Gallery camera adapter](../Applications/Triangles/staged/component-gallery-adapter.js#L18-L37) → [terminal semantics](../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md); private Study Guide publication remains separate. |
 | Understand the system's purpose | [Repository README](../README.md) |
 | Find a tool's governing contract | [Tool specifications](#tool-specifications-26) or [documentation index](README.md) |
 | Locate the current portable runtime | [Stable Library discovery and refresh](../README.md#1-freeze-the-source-and-discover-the-active-distribution); use the Operations Map's current runtime folder and source-equivalent manifests, not a numbered release pointer. |
