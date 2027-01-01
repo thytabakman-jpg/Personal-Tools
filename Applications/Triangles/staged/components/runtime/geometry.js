@@ -116,6 +116,14 @@ function projectCameraVector(v, camera, anchor, scale) {
 // Terminal coordinate contract: XYZ geometry uses the host camera exactly once.
 // Screen-aligned annotations are a separate, explicit overlay space.
 // Keep depth queries and projected geometry on the same camera transform.
+// Stable depth ordering is independent of Canvas and the terminal identity.
+// Depth is supplied by the caller's canonical camera coordinate contract.
+// Equal-depth items retain authored order, avoiding animation flicker.
+function terminalFarToNear(items, position, depth) {
+ return items.map((item,index)=>({item,index,depth:depth(position(item))}))
+  .sort((a,b)=>b.depth-a.depth||a.index-b.index)
+  .map(entry=>entry.item);
+}
 function terminalCoordinateContract(camera, anchor, radius) {
     return {
         project: (xyz) => projectCameraVector(xyz, camera, anchor, radius),
@@ -653,9 +661,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  };
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
- const spatialFarToNear=(items,position)=>items.map((item,index)=>({
-  item,index,depth:coordinates.depth(position(item))
- })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
+ const spatialFarToNear=(items,position)=>terminalFarToNear(items,position,coordinates.depth);
  // Responsibility boundary: model functions above define what the objects
  // mean. The following sampler consumes their world-space routes without
  // projecting or painting; subsequent helpers alone own camera and Canvas.
