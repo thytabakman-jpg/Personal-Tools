@@ -68,6 +68,12 @@ Use the [canonical standalone Triangles release guide](../Applications/Triangles
 
 ## Source editing and operational safeguards
 
+**Permanent edits:** Update the canonical source files named in the [folder authority map](#folder-authority-quick-map), not generated mirrors or browser-local previews. Commit the source changes, publish through the existing Pages workflow, then verify the live result. Browser local storage is not a source-of-truth replacement.
+
+**SVG naming convention**
+
+Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
+
 Use the [task router](#task-router-where-to-go-next) to select the owner, [authority and publishing boundaries](#authority-publishing-and-safety-in-brief) for source identity, and [folder authority](#folder-authority-quick-map) for generated mirrors. For artwork discovery, open the [canonical Artwork Index](Artwork%20Index/README.md). This section adds execution safeguards, not a second source or release procedure.
 
 **Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
@@ -112,16 +118,6 @@ The application loads `App/` and `Catalogues/` URLs; the full generated site als
 **Project orientation:** [Claude Code repository guide](../CLAUDE.md) is the single repository-level Claude entry point, including NCE People, Feedback, All Answers and People by Question context. [Drawing Library AGENTS.md](AGENTS.md) contains task-specific navigation and editing guidance. These are reference files, not a request to load all linked resources at startup.
 
 This directory contains the live page and the canonical source for the drawing library.
-
-## Permanent repair rule
-
-Permanent changes must be made to the relevant files in this directory and committed to GitHub. The page structure lives in [index.html](index.html), styles in [Library Styles v1.css](Library%20Styles%20v1.css), catalogue records in [Library Catalogue v1.js](Library%20Catalogue%20v1.js), [People Catalogue v1.js](People%20Catalogue%20v1.js), and [Feedback Catalogue v1.js](Feedback%20Catalogue%20v1.js), and site behaviour in [Library App v1.js](Library%20App%20v1.js). SVG artwork lives in Drawings and Feedback. Do not treat edits stored in browser local storage as permanent source changes. Browser-local edits are local previews only.
-
-After a repair is committed, refresh the live page after GitHub Pages has finished publishing the commit.
-
-### SVG filenames
-
-Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
 
 ## Reference: detailed edit-to-live workflow (not an additional gate)
 
