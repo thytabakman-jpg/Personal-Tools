@@ -8,6 +8,8 @@
 
 **Stop rule:** A job counts as complete only when its specific exit evidence exists. If blocked, record the blocker and leave the job open; do not label a commit, a passing test or a queued workflow as a live release. Recheck source manifests and PR state before trusting the dated snapshot below.
 
+**Current navigation:** [Public Triangles renderer, camera and release](../../Applications/Triangles/README.md) · [Terminal-object architecture](../../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md) · [Gallery presentation](../../Applications/Triangle%20Gallery/README.md) · [Drawing Library Knowledge Web](../../docs/Drawing%20Library%20Knowledge%20Web%20v1.md). This living plan owns cross-application migration and private Study Guide reconciliation, not the public renderer's internal API or standalone release commands. Historical job evidence below is not a substitute for current source or live verification.
+
 ## 1. Architecture at a glance
 
 | Application | Edit here | Release authority | Transfer state |
