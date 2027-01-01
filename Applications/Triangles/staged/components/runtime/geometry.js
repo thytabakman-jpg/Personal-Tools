@@ -665,25 +665,39 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
   const length=Math.hypot(...delta);
   if(length<1e-6){spatialNode(a,.022*w,opacity);return;}
-  // A camera-independent reference axis gives the beam actual thickness.
-  // Select a nonparallel axis to keep near-vertical beams well-conditioned.
+  // A four-sided world-space beam: two independent cross-section axes
+  // provide volume from oblique cameras, not merely one flat ribbon.
   const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
-  const cross=[delta[1]*reference[2]-delta[2]*reference[1],
-   delta[2]*reference[0]-delta[0]*reference[2],
-   delta[0]*reference[1]-delta[1]*reference[0]];
-  const norm=Math.hypot(...cross),radius=.011*w;
-  const offset=cross.map(v=>radius*v/norm);
-  const shift=(p,sign)=>p.map((v,i)=>v+sign*offset[i]);
-  const qa=spatial(shift(a,1)),qb=spatial(shift(b,1));
-  const ra=spatial(shift(a,-1)),rb=spatial(shift(b,-1));
-  paint.save();paint.globalAlpha*=opacity;
-  paint.beginPath();paint.moveTo(qa.x,qa.y);paint.lineTo(qb.x,qb.y);
-  paint.lineTo(rb.x,rb.y);paint.lineTo(ra.x,ra.y);paint.closePath();
-  paint.fillStyle=col;paint.globalAlpha*=.34;paint.fill();
+  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],
+   u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const normalise=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);};
+  const axis=normalise(cross(delta,reference));
+  const second=normalise(cross(delta,axis));
+  const radius=.011*w;
+  const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
+  const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
+  const near=offsets.map(offset=>spatial(shift(a,offset)));
+  const far=offsets.map(offset=>spatial(shift(b,offset)));
+  // Draw distant faces first using the existing host-camera depth.
+  const faces=offsets.map((_,i)=>{
+   const next=(i+1)%offsets.length;
+   const vertices=[near[i],far[i],far[next],near[next]];
+   const depth=(coordinates.depth(shift(a,offsets[i]))+
+    coordinates.depth(shift(b,offsets[i]))+
+    coordinates.depth(shift(a,offsets[next]))+
+    coordinates.depth(shift(b,offsets[next])))/4;
+   return {vertices,depth,i};
+  }).sort((x,y)=>y.depth-x.depth);
+  paint.save();
+  for(const {vertices,i} of faces){
+   paint.globalAlpha=opacity*(i===0?.43:i===1?.30:i===2?.17:.24);
+   paint.fillStyle=col;
+   paint.beginPath();
+   vertices.forEach((q,j)=>{if(j)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();
+  }
   paint.restore();
-  // A narrow highlight follows the projected beam centre. The side surface
-  // remains visible when the camera rotates; this is not a screen-space stroke.
-  line(spatial(a),spatial(b),col,col,width(w)*.65,opacity,paint);
+  line(spatial(a),spatial(b),col,col,width(w)*.48,opacity*.82,paint);
  };
  // Native camera depth controls apparent radius. A local highlight gives
  // projected junctions a readable spherical volume without another projector.
