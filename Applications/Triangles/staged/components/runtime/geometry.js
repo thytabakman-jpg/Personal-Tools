@@ -1070,40 +1070,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  }finally{paint.restore();}
  return true;
 }
+// The 27 canonical identities are handled above. This generic fallback
+// is only for unreviewed identities; removed legacy per-identity branches were
+// unreachable because reviewedTerminalGlyph returns first for all 27.
 function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
  if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
- const c=displayConceptColour(k),t=isGyroPhase*3,osc=(v)=>.5+.5*Math.sin(v),f=osc(t),
-   angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle),
-   pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)}),
-   seg=(a,b)=>line(pos(...a),pos(...b),c,c,detail?2:1.3,.72),
-   bead=(p,size=3)=>{const q=pos(...p);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,detail?size:Math.max(1,size*.43),0,Math.PI*2);ctx.fill();},
-   ring=(p,rx,ry=rx)=>{const q=pos(...p);ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;ctx.beginPath();ctx.ellipse(q.x,q.y,r*rx,r*ry,angle,0,2*Math.PI);ctx.stroke();},
-   flow=(a,b,z=f)=>bead([a[0]+(b[0]-a[0])*z,a[1]+(b[1]-a[1])*z],4),
-   lab=(p,word)=>{if(detail>.6){const q=pos(...p);text(word,q.x,q.y,W<500?11:14,c,600);}};
+ const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
+ const angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle);
+ const pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)});
+ const centre=pos(0,0),moving=pos(.46*Math.cos(t),.36*Math.sin(t));
  ctx.save();
- if(['Do','Desire','Goal','Execution','Approach','Automaticity'].includes(k)){
-  const a=[-.76,0],b=[.76,0];seg(a,b);bead(a);ring(b,.12+.08*f);if(k==='Goal')ring(b,.24);if(k==='Desire')ring(b,.20+.07*f);flow(a,b);lab([-.76,.23],k==='Automaticity'?'Cue':k==='Desire'?'Current':'Start');lab([.76,.23],k==='Do'?'Action':k==='Goal'?'Target':k==='Desire'?'Desired':k==='Automaticity'?'Response':'Outcome');
- }else if(['Reason','Possibility','Choice','Neural'].includes(k)){
-  const a=[-.75,-.40],b=[-.75,.40],j=[-.05,0],z=[.75,0];
-  if(k==='Reason'||k==='Neural'){for(const p of [a,b]){seg(p,j);bead(p);flow(p,j,p===a?f:osc(t+.9));}seg(j,z);flow(j,z,osc(t+1.8));bead(z);lab([-.75,-.58],'Input A');lab([-.75,.60],'Input B');lab([.75,.23],k==='Reason'?'Judgment':'Output');}
-  else {const from=[-.76,0];seg(from,j);bead(from);flow(from,j);for(const [i,p] of [[.72,-.48],[.82,0],[.72,.48]].entries()){seg(j,p);bead(p);flow(j,p,osc(t+i*1.4));}}
- }else if(k==='Value'||k==='Be'){
-  const ps=[[0,-.72],[-.62,.40],[.62,.40]];for(let i=0;i<ps.length;i++){seg(ps[i],ps[(i+1)%ps.length]);bead(ps[i]);}flow([0,0],ps[0]);if(k==='Value')lab([0,-.88],'Orientation');
- }else if(k==='Planning'||k==='Repetition'||k==='Bodily'){
-  const points = Array.from({length: 41}, (_, i) => [
-   -.82 + 1.64 * i / 40,
-   k === 'Bodily' ? .23 * Math.sin(i * .38 + t) : .22 * Math.sin(i * .16)
-  ]);
-  for (let i = 1; i < points.length; i++) seg(points[i - 1], points[i]);
-  bead(points[Math.round(f * (points.length - 1))], 4);
- }else if(k==='Necessity'){
-  ring([0,0],.60,.42+.12*f);bead([0,0],6);for(let i=0;i<3;i++){const a=t*.35+i*2*Math.PI/3,p=[.53*Math.cos(a),.40*Math.sin(a)];seg([0,0],p);bead(p);flow([0,0],p);}
-  lab([0,-.83],'Every accessible world');lab([0,.82],'Proposition holds in all');
- }else if(k==='Others'){
-  ring([-.5,0],.23);ring([.5,0],.23);seg([-.27,0],[.27,0]);flow([-.27,0],[.27,0]);
- }else if(['Pleasant','Unpleasant','Neutral','Self','Situation','Felt','Context','Actuality','Orienting','Defence'].includes(k)){
-  ring([0,0],.48,.36+.08*f);ring([0,0],.13+.29*f);bead([.35*Math.cos(t),.25*Math.sin(t)],4);bead([0,0],5);
- }else{ring([0,0],.52,.40+.10*f);bead([.46*Math.cos(t),.36*Math.sin(t)],4);}
+ ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;
+ ctx.beginPath();ctx.ellipse(centre.x,centre.y,r*.52,r*(.40+.10*f),angle,0,2*Math.PI);ctx.stroke();
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(moving.x,moving.y,detail?4:Math.max(1,4*.43),0,2*Math.PI);ctx.fill();
  ctx.restore();
 }
 // === Return emphasis ===
