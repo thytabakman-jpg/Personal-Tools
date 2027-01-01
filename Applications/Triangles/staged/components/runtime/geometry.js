@@ -211,7 +211,9 @@ function portalGeometry(p,k,camera=cameraFor(k)){
     };
 }
 function portalGeometryForMode(p, k, camera, mode) {
-    const a = coords(k, {...camera,panX:0,panY:0}), c = origin(), r = Math.max(...a.map(q => Math.hypot(q.x - c.x, q.y - c.y)), 1);
+    const a = coords(k, {...camera,panX:0,panY:0});
+    const c = origin();
+    const r = Math.max(...a.map(q => Math.hypot(q.x - c.x, q.y - c.y)), 1);
     const scale = (p.sceneCamera?.zoom??1) * clamp(24 * p.f, 17, 29) / r;
     if (mode === 'perpendicular' && p.world) {
         // Local plane: tangent to the parent radial direction, and perpendicular to its surface.
@@ -1480,6 +1482,8 @@ function drawRelationGlyph(owner,record,a,b,hot=false,zoomFactor=a.sceneCamera?.
  ctx.rotate(angle);ctx.scale(r,r);
  const inherited=ctx.globalAlpha;
  ctx.lineCap='round';ctx.lineJoin='round';
+ // Frame evaluation owns animation semantics; this function only paints the
+ // resulting paths and traces into the current transformed Canvas space.
  const frame=relationGlyphFrame(record.label,motionSeconds(),reduced);
  for(let i=0;i<frame.length;i++){
   const m=frame[i];ctx.save();ctx.translate(m.x,m.y);ctx.scale(m.sx,m.sy);
@@ -1542,7 +1546,7 @@ function sceneRelationshipIndex(relationships){
 // Relationship clearance is a geometry concern shared by triangle faces,
 // the coloured core and the relationship highlight. Compute it once per edge
 // so these three painters cannot disagree about the reserved glyph space.
-// Pure scene geometry preparation: do not paint or register interactions here.
+// Scene geometry preparation: compute projections, but do not paint or register hits.
 // The compositor consumes one consistent set of projected vertices and apex.
 function prepareSceneGeometry(space,camera,scale,anchor,override){
  const points=override||coords(space,camera).map(point=>transform(point,scale,anchor));
@@ -1602,6 +1606,7 @@ function drawScene(k, camera, opts = {}) {
     const localEdgeHits = [], labelItems = [];
     const relationshipsByNode = sceneRelationshipIndex(data[k].relationships);
     const edgeClearances=sceneEdgeClearances(pts,relationshipsByNode,k,camera.zoom,scale,detail,coreAlpha);
+    // The geometry clip is balanced below before label layout and hit targets.
     ctx.save();clipVisualGeometry();
     // The same three coloured edges are present in the miniature portal and in the expanded scene.
     if (!camera.xray && detail > 0) {
