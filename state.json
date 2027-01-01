@@ -27,7 +27,7 @@
         ".github/workflows/audit-library-dependencies.yml": "4bd5f170b4d1c70639f8b78918d154d700f98382",
         ".github/workflows/browser-library.yml": "f19430b5eba1c948f3340a44a01361de20b6f9a3",
         ".github/workflows/clean-integrated-branches.yml": "59a7c3e8d567b41f521dc41ef7d45f15486303f7",
-        ".github/workflows/drawing-library-integrity.yml": "abc85c5fae33d2df1f7b446315db9549dfb78c1f",
+        ".github/workflows/drawing-library-integrity.yml": "e94c8e744f3f4df7519a910e0581fdf6406504ab",
         ".github/workflows/goal-frame-tests.yml": "5de258c76d5cd723a5cc473ac5965b3b722956b8",
         ".github/workflows/persistent-native-execution.yml": "9ddc83cd59993a3a874a779081e2e0cd7b95c1d6",
         ".github/workflows/portable-source-export.yml": "0964420c02975cd7f2d3c4acc54f3f37a346ed23",
@@ -35,7 +35,7 @@
         ".github/workflows/regression-library.yml": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
         ".github/workflows/verify-library-docs.yml": "3ee5f697945339e92abee395608bc7ea7f727cbe",
-        ".github/workflows/verify-library-layout.yml": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
+        ".github/workflows/verify-library-layout.yml": "3099dcd46e7f3741d5481ad618d4ff5a7a599b55",
         ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
         ".github/workflows/verify-library-sources.yml": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
         "Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
@@ -497,6 +497,14 @@
         "key": "Tools/goal.py",
         "kind": "source_files",
         "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
+      },
+      "31ca361d9e6604be1c8fba253d4426b3a5de9897": {
+        "after": "3099dcd46e7f3741d5481ad618d4ff5a7a599b55",
+        "before": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-layout.yml",
+        "kind": "source_files",
+        "source_commit": "586effe4eaba885fe63fc1a356d2911eb0c93493"
       },
       "3243d8f0fb286d33f4cdce8d111855bc36b2757f": {
         "after": "6835ef4d315a1948c970155279db4d397bd77e53",
@@ -1490,6 +1498,14 @@
         "kind": "source_files",
         "source_commit": "c982e905fcd95cd60a2fe666cd14796efc64917a"
       },
+      "b4109668882deb53f12194021195f83f1fb803dd": {
+        "after": "e94c8e744f3f4df7519a910e0581fdf6406504ab",
+        "before": "abc85c5fae33d2df1f7b446315db9549dfb78c1f",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/drawing-library-integrity.yml",
+        "kind": "source_files",
+        "source_commit": "586effe4eaba885fe63fc1a356d2911eb0c93493"
+      },
       "b4da7b03b32285cb2e0210c484053b7ac7ac36bc": {
         "after": "ca0b35546fff2c6474ec3d1d5a70baf8054dadbb",
         "before": "591009529eb54a25017b312a987a977a9569cc0c",
@@ -2029,7 +2045,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "64fff97bbaed91987eb670ab0c734ccf0628c843",
+    "source_commit": "586effe4eaba885fe63fc1a356d2911eb0c93493",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -2056,9 +2072,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "11b523768c841361b9e887c352eb82eb3e941819b784abc9e5ce1e42bc4dc5ea",
-      "run_id": "53175741847",
-      "source_commit": "64fff97bbaed91987eb670ab0c734ccf0628c843",
+      "fingerprint": "01fd144e64f4fc880f73fccabc786c827ccc96a1e8d4e8173e7a71ce84a0a0b7",
+      "run_id": "53176876929",
+      "source_commit": "586effe4eaba885fe63fc1a356d2911eb0c93493",
       "status": "PASS"
     }
   },
