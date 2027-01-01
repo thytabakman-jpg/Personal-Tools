@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 import shutil
+from public_export import prepare
 import subprocess
 from pathlib import Path
 
@@ -61,6 +62,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
         copied += 1
+    prepare(source, destination)
     # No commit until a destination-owned builder and actual smoke tests exist.
     # An incomplete staged copy is not a finished migration.
     build = destination / "tools" / "build.py"
