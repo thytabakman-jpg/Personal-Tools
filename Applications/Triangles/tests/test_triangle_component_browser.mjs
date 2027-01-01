@@ -47,7 +47,9 @@ window.addEventListener('message',event=>{
 });
 `;
 const reportErrors="<script>window.addEventListener('error',e=>window.parent.postMessage({type:'triangle-test-error',message:e.message},'*'));window.addEventListener('unhandledrejection',e=>window.parent.postMessage({type:'triangle-test-error',message:String(e.reason)},'*'));</script>";
-const candidate=original.replace('</head>',reportErrors+'</head>').replace(marker,probe+'\n'+marker);
+const normalMotion="<script>{const nativeMatchMedia=window.matchMedia.bind(window);window.matchMedia=q=>q==='(prefers-reduced-motion: reduce)'?{matches:false,media:q,addEventListener(){},removeEventListener(){}}:nativeMatchMedia(q);}</script>";
+// Set normal motion in the test-only component frame before its runtime initializes.
+const candidate=original.replace('</head>',normalMotion+reportErrors+'</head>').replace(marker,probe+'\n'+marker);
 const harness=String.raw`<!doctype html><html><body>
 <style>body{margin:0;display:grid;grid-template-columns:repeat(2,460px);gap:5px}section{width:460px;height:420px}</style>
 <script src="/transport.js"></script>
