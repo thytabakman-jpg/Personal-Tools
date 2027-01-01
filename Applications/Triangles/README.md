@@ -18,7 +18,7 @@ Independent release preparation (Windows, Python, Node 22 and installed Edge):
 python Applications/Triangles/tools/prepare_release.py --output triangle-release-candidate
 ```
 
-The release command uses local source, the canonical Gallery template, public-data checks, the native browser regression suite and existing release hashes for rollback. It does not publish. Its first complete qualification is [run 53069328708](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53069328708), pending at this update; exact tested candidate `347767ef27d61037e51a149a2d33fd7694752628`. ICC provides the self-hosted execution environment only.
+The release command uses local source, the canonical Gallery template, public-data checks, the native browser regression suite and existing release hashes for rollback. It does not publish. Complete qualification passed in [run 53070129807](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53070129807) at `070b808d36ddf220356d3897a4f83455943ab714`. All 108 native identities and 71 Gallery cards passed; rollback Git bytes matched all three original hashes. ICC provides the self-hosted execution environment only.
 
 ## Verified boundary
 
