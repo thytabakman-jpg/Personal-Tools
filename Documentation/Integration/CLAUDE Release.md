@@ -7,7 +7,37 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
+## Ownership and Authority
+
+
+### Cross-repository source and publication boundaries
+
+- Drawing Library canonical source: `Personal-Tools` `main:/docs`. Edit original SVGs in `docs/Drawings/` and `docs/Feedback/`, plus canonical application and catalogue sources under `docs/`; organized folders are generated mirrors.
+- Study Guide canonical source: `ICC-System` `main:/Projects/Study Guide/`, including its `Resources` and `Deployment/src` source layout. Its release pointer and ChatGPT Sites publication are separate from Personal-Tools GitHub Pages.
+- Updating a Drawing Library SVG, syncing its mirrors or publishing GitHub Pages does **not** automatically update a separately bundled Study Guide answer diagram. Verify the exact question-to-card mapping, the consumer's source selection and both live publications before claiming cross-site parity.
+- Connector or GitHub website edits do not install or invoke an optional local pre-commit hook. After editing canonical library sources, refresh source browse indexes with `python3 "docs/Prepare Library v1.py" --write` and verify with `--check`; the custom Pages build generates compatibility paths. Check the revision deployed to Pages rather than relying on queued workflow status.
+- For branch retirement, inspect the *current* branch ref and merge base, unique commits, PRs, protections and workflow consumers. Historical branch counts are not deletion authorization.
+
+
+### Drawing Library repository layout and source ownership
+
+For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the current dependency checks](../../docs/README.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets. For normal edits run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check`; use the separate `docs/Sync Library v1.py`, `docs/Sync Artwork v1.py` and `docs/Check Library v1.py` scripts for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
+### Library dependency reference
+
+See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](../../docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
+
+## Navigation
+
+
+### Relevant links
+
+- **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
+- **Drawing Library:** [repository](https://github.com/thytabakman-jpg/Personal-Tools), [library publishing guidance](../../docs/README.md) and [existing live site](https://thytabakman-jpg.github.io/Personal-Tools/).
+- **Workstream handoffs:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md), [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) and [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md).
+
 ## Operating Instructions
+
 
 ### GitHub Actions execution rule
 
@@ -21,25 +51,40 @@
 
 **Mission:** Publish integrated and qualified changes to their **existing** websites, with a safe **DEPLOY EARLY** option. Never make publication a prerequisite for implementation completion in Jobs 2, 4 or 5.
 
-## Ownership and Authority
 
-### Cross-repository source and publication boundaries
+### Drawing Library publishing-speed investigation
 
-- Drawing Library canonical source: `Personal-Tools` `main:/docs`. Edit original SVGs in `docs/Drawings/` and `docs/Feedback/`, plus canonical application and catalogue sources under `docs/`; organized folders are generated mirrors.
-- Study Guide canonical source: `ICC-System` `main:/Projects/Study Guide/`, including its `Resources` and `Deployment/src` source layout. Its release pointer and ChatGPT Sites publication are separate from Personal-Tools GitHub Pages.
-- Updating a Drawing Library SVG, syncing its mirrors or publishing GitHub Pages does **not** automatically update a separately bundled Study Guide answer diagram. Verify the exact question-to-card mapping, the consumer's source selection and both live publications before claiming cross-site parity.
-- Connector or GitHub website edits do not install or invoke an optional local pre-commit hook. After editing canonical library sources, refresh source browse indexes with `python3 "docs/Prepare Library v1.py" --write` and verify with `--check`; the custom Pages build generates compatibility paths. Check the revision deployed to Pages rather than relying on queued workflow status.
-- For branch retirement, inspect the *current* branch ref and merge base, unique commits, PRs, protections and workflow consumers. Historical branch counts are not deletion authorization.
+Measure the current Drawing Library path from source integration through GitHub Pages build, deployment and live readback, including queueing, build steps, overlapping deployments and relevant cache behavior. Use actual run and revision evidence; distinguish GitHub processing from editing, validation and verification time. Investigate whether the existing Jekyll build is required for the current site, and compare feasible faster approaches using permitted free computing. Preserve the existing site, routes, canonical assets, deployment integrity and live verification; measure before and after and record trade-offs and remaining delays. Coordinate any implementation with the existing Drawing Library release contract. A backend connection alone does not prove faster publication. Do not treat this investigation as complete without observed evidence.
 
-## Navigation
+### Subjobs
 
-### Relevant links
+| Subjob | Deliverable | Status |
+|---|---|---|
+| **RA Intake and ledger** | Receive exact integrated handoffs from Jobs 1–6; group compatible changes by destination and dependencies | OPEN |
+| **RB Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
+| **RC Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
+| **RD Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
+| **RE Live verification** | Inspect published revision and behaviour; record results, limits and rollback availability | OPEN |
+| **RF Early deployment** | Publish an independently qualified subset before all upstream jobs are complete | AVAILABLE WHEN AUTHORISED |
 
-- **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
-- **Drawing Library:** [repository](https://github.com/thytabakman-jpg/Personal-Tools), [library publishing guidance](../../docs/README.md) and [existing live site](https://thytabakman-jpg.github.io/Personal-Tools/).
-- **Workstream handoffs:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md), [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) and [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md).
+### Normal path
+
+1. Each upstream job or independently qualified subset completes and integrates its implementation, then sends a precise handoff to the shared release process; no other job must finish first.
+2. the shared release process assembles compatible release candidates for the appropriate existing site. Prefer a consolidated release when practical, but never impose an all-jobs completion lock.
+3. Inspect current live state, reconcile overrides, verify candidate dependencies, build, test, prepare preview and rollback.
+4. For Drawing Library GitHub Pages, publish through the authorised `main` integration and verified Pages route without a separate routine approval request; for Study Guide ChatGPT Sites, obtain any exact native-site publication approval required by that platform.
+5. Verify the actual live revision and key behaviours, then record per-job publication and live status.
+
+### DEPLOY EARLY: no global completion lock
+
+An owner-authorised early release may contain a **completed, independently testable subset** from any upstream job even while other subjobs or jobs remain unfinished. Require a pinned SHA, correct integration, relevant passing tests, compatible dependencies, source/live reconciliation, a defined destination, rollback plan and applicable publication authorisation. Do not wait for all jobs to finish. Record included and excluded changes. An early release does **not** mark unfinished upstream implementation complete.
+
+### Transferred Feelings Triangle tasks
+
+The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to the shared release process (RB–RE). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
 
 ## Verification and Completion
+
 
 ### Independent completion and handoff
 
@@ -76,40 +121,6 @@
 
 For Drawing Library GitHub Pages, source integration, Pages publication and live asset freshness are **distinct**. Inspect the published catalogue script version, SVG URL version, served SVG bytes and actual normal library view before recording LIVE VERIFIED. A successful source commit is not evidence that the page has updated. Use authorized free compute for qualification and report any publication blockers accurately.
 
-## Operating Instructions
-
-### Drawing Library publishing-speed investigation
-
-Measure the current Drawing Library path from source integration through GitHub Pages build, deployment and live readback, including queueing, build steps, overlapping deployments and relevant cache behavior. Use actual run and revision evidence; distinguish GitHub processing from editing, validation and verification time. Investigate whether the existing Jekyll build is required for the current site, and compare feasible faster approaches using permitted free computing. Preserve the existing site, routes, canonical assets, deployment integrity and live verification; measure before and after and record trade-offs and remaining delays. Coordinate any implementation with the existing Drawing Library release contract. A backend connection alone does not prove faster publication. Do not treat this investigation as complete without observed evidence.
-
-### Subjobs
-
-| Subjob | Deliverable | Status |
-|---|---|---|
-| **RA Intake and ledger** | Receive exact integrated handoffs from Jobs 1–6; group compatible changes by destination and dependencies | OPEN |
-| **RB Source/live reconciliation** | Fresh live inspection, authoritative source/base, overrides and dependency reconciliation | OPEN |
-| **RC Release qualification** | Scoped build/tests, preview, compatibility and rollback plan; no silent unrelated changes | OPEN |
-| **RD Publication** | Obtain exact required publication authorisation, use existing-site route, record release identity and source commit | OPEN |
-| **RE Live verification** | Inspect published revision and behaviour; record results, limits and rollback availability | OPEN |
-| **RF Early deployment** | Publish an independently qualified subset before all upstream jobs are complete | AVAILABLE WHEN AUTHORISED |
-
-### Normal path
-
-1. Each upstream job or independently qualified subset completes and integrates its implementation, then sends a precise handoff to the shared release process; no other job must finish first.
-2. the shared release process assembles compatible release candidates for the appropriate existing site. Prefer a consolidated release when practical, but never impose an all-jobs completion lock.
-3. Inspect current live state, reconcile overrides, verify candidate dependencies, build, test, prepare preview and rollback.
-4. For Drawing Library GitHub Pages, publish through the authorised `main` integration and verified Pages route without a separate routine approval request; for Study Guide ChatGPT Sites, obtain any exact native-site publication approval required by that platform.
-5. Verify the actual live revision and key behaviours, then record per-job publication and live status.
-
-### DEPLOY EARLY: no global completion lock
-
-An owner-authorised early release may contain a **completed, independently testable subset** from any upstream job even while other subjobs or jobs remain unfinished. Require a pinned SHA, correct integration, relevant passing tests, compatible dependencies, source/live reconciliation, a defined destination, rollback plan and applicable publication authorisation. Do not wait for all jobs to finish. Record included and excluded changes. An early release does **not** mark unfinished upstream implementation complete.
-
-### Transferred Feelings Triangle tasks
-
-The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to the shared release process (RB–RE). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
-
-## Verification and Completion
 
 ### Boundaries and completion
 
@@ -166,13 +177,3 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 6. If the live view differs from GitHub, inspect HTML, catalogue, application script, SVG URL and browser cache separately before modifying artwork or adding rendering exceptions. Preserve unrelated working code.
 
 These are local release-entry instructions, not an additional gate or a competing publication workflow. [Drawing Library agent instructions](../../docs/AGENTS.md#drawing-library-asset-replacement-and-cache-regression-2026-12-28) provide the corresponding editing-level procedure. Historical incident receipts do not establish current publication status.
-
-## Ownership and Authority
-
-### Drawing Library repository layout and source ownership
-
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the current dependency checks](../../docs/README.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets. For normal edits run `python3 "docs/Prepare Library v1.py" --write` followed by `python3 "docs/Prepare Library v1.py" --check`; use the separate `docs/Sync Library v1.py`, `docs/Sync Artwork v1.py` and `docs/Check Library v1.py` scripts for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
-
-### Library dependency reference
-
-See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.0.md) and [organized folders](../../docs/Organized%20Folders%20v1.md). Canonical artwork: `docs/Drawings/` and `docs/Feedback/`; generated public artwork: `docs/Artwork/`. Targeted staging diagnostics: `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py`. Standalone Triangles and Drawing Library use GitHub Pages; Study Guide publication is separate.
