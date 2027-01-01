@@ -10,6 +10,7 @@
 ## Ownership and Authority
 
 
+
 ### Cross-repository source and publication boundaries
 
 - Drawing Library canonical source: `Personal-Tools` `main:/docs`. Edit original SVGs in `docs/Drawings/` and `docs/Feedback/`, plus canonical application and catalogue sources under `docs/`; organized folders are generated mirrors.
@@ -30,6 +31,7 @@ See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.
 ## Navigation
 
 
+
 ### Relevant links
 
 - **Study Guide:** [authoritative source and project instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md), [deployment instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [existing live site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/).
@@ -37,6 +39,7 @@ See [dependency audit procedure](../Drawing%20Library%20Dependency%20Audit%20v1.
 - **Workstream handoffs:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md), [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md), [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) and [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md).
 
 ## Operating Instructions
+
 
 
 ### GitHub Actions execution rule
@@ -84,6 +87,7 @@ An owner-authorised early release may contain a **completed, independently testa
 The original plan's **1A** source/live baseline, **8A** source reconciliation, **8B** publish and **8C** live verification now belong to the shared release process (RB–RE). The other **23** transition tasks remain Job 4 implementation/qualification work. Job 5I provides optional inspector tooling without production ownership. Job 2 no longer owns these four deployment tasks.
 
 ## Verification and Completion
+
 
 
 ### Independent completion and handoff
