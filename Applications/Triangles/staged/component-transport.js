@@ -1,0 +1,90 @@
+/* Triangle component viewer transport, independent of the production stage.
+ * The renderer page is built from ICC-System's canonical Triangle runtime.
+ * This adapter never draws substitute geometry and never embeds Study Guide.
+ * Contract version 1. A renderer page must explicitly implement this protocol.
+ */
+(function (root) {
+  'use strict';
+  const PROTOCOL = 'triangle-component-v1';
+  const METHODS = new Set(['setState', 'play', 'pause', 'seek', 'resize', 'step']);
+  let serial = 0;
+
+  function mount({ element, componentId, sourceUrl, sourceRevision, initialState = {}, mode = 'object' }) {
+    if (!(element instanceof HTMLElement)) throw new TypeError('mount.element must be an HTMLElement');
+    if (typeof componentId !== 'string' || !componentId.trim()) throw new TypeError('componentId is required');
+    if (typeof sourceRevision !== 'string' || !/^[a-f0-9]{40,64}$/i.test(sourceRevision)) {
+      throw new TypeError('A pinned source revision is required');
+    }
+    const url = new URL(sourceUrl, root.location.href);
+    if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 'localhost')) {
+      throw new TypeError('Only HTTPS or local development renderer URLs are allowed');
+    }
+    const token = 'triangle-view-' + (++serial);
+    url.searchParams.set('componentId', componentId);
+    url.searchParams.set('revision', sourceRevision);
+    url.searchParams.set('mode', mode);
+    const frame = root.document.createElement('iframe');
+    frame.title = 'Triangle component: ' + componentId;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
+    let ready = false;
+    let disposed = false;
+    const pending = [];
+    let lastError = null;
+    const onMessage = event => {
+      if (disposed || event.source !== frame.contentWindow || event.origin !== 'null') return;
+      const data = event.data;
+      if (!data || data.protocol !== PROTOCOL || data.token !== token) return;
+      if (data.type === 'error') {
+        lastError = data.message || 'Native component renderer failed';
+        frame.dataset.componentError = lastError;
+        frame.dispatchEvent(new CustomEvent('triangle-component-error', {detail: {componentId, message: lastError}}));
+        return;
+      }
+      if (data.type === 'ready' && data.revision !== sourceRevision) {
+        lastError = 'Renderer source revision mismatch';
+        frame.dataset.componentError = lastError;
+        return;
+      }
+      if (data.type === 'ready' && data.revision === sourceRevision) {
+        ready = true;
+        send('setState', initialState);
+        while (pending.length) {
+          const [method, payload] = pending.shift();
+          send(method, payload);
+        }
+      }
+    };
+    function send(method, payload = {}) {
+      if (disposed) return;
+      if (!METHODS.has(method)) throw new TypeError('Unsupported renderer method: ' + method);
+      if (!ready) { pending.push([method, payload]); return; }
+      frame.contentWindow.postMessage({protocol: PROTOCOL, token, method, payload}, '*');
+    }
+    root.addEventListener('message', onMessage);
+    url.searchParams.set('token', token);
+    frame.src = url.href;
+    element.appendChild(frame);
+    return Object.freeze({
+      setState: state => send('setState', state),
+      play: () => send('play'),
+      pause: () => send('pause'),
+      seek: time => send('seek', {time}),
+      step: frames => send('step', {frames}),
+      isReady: () => ready && !disposed,
+      resize: dimensions => send('resize', dimensions),
+      getRevision: () => sourceRevision,
+      getError: () => lastError,
+      dispose: () => {
+        if (disposed) return;
+        disposed = true;
+        pending.length = 0;
+        root.removeEventListener('message', onMessage);
+        frame.remove();
+      }
+    });
+  }
+  root.TriangleComponentTransport = Object.freeze({protocol: PROTOCOL, mount});
+})(window);
