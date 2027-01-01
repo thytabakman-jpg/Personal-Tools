@@ -1,5 +1,7 @@
 # Job 6 extended context: Dinosaur visual library
 
+**For agents entering through this document:**
+
 [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Release](../Integration/CLAUDE%20Release.md)
 
 
