@@ -1043,7 +1043,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      const [x,y]=f.agent,body=local(x,y);
      // Keep the same organic boundary and centre grammar at every radius.
      // Freeze locks the body in its local frame, not the shared orbit.
-     const outline=Array.from({length:25},(_,j)=>{
+     // poly() closes this contour; sample 24 distinct points, not a repeated endpoint.
+     const outline=Array.from({length:24},(_,j)=>{
       const theta=j*2*pi/24,wobble=1+(1-f.rigidity)*.045*Math.sin(3*theta+t*.75+index);
       return local(x+f.rx*wobble*Math.cos(theta),y+f.ry*wobble*Math.sin(theta));
      });
