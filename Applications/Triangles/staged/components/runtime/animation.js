@@ -1,7 +1,8 @@
 /*
  * AI architecture map: runtime/animation.js
- * Purpose: Canvas frame orchestration and portal transitions.
- * Entry points: interpolatePortalVertices, drawZoom, advanceScenePhases and draw.
+ * Purpose: Canvas frame orchestration, portal transitions and relationship motion timing.
+ * Entry points: RELATION_MOTION, relationMotion, interpolatePortalVertices,
+ * drawZoom, advanceScenePhases and draw.
  * Dependencies: geometry.js paints scenes; state.js supplies phase and transition records; navigation.js initiates motion.
  * Invariant: Keep the requestAnimationFrame clock and reduced-motion/phase semantics intact.
  * This module is concatenated into the shared Triangle runtime in manifest order.
