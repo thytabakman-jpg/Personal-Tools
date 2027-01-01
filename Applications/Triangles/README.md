@@ -31,3 +31,9 @@ Job 1 requires the complete public-cleared source, an independently runnable loc
 ## Direct source transfer status
 
 The 51 manifest-listed Triangle CSS/JS files, nine markup fragments, manifest, shell, both component adapters, shared diagram validator, public-only Companion renderer, Triangle-only Companion data and sanitised visual data have been copied directly into `staged/` on this branch. This avoids a new private checkout credential for the initial transfer. The copy is **not yet a verified independent runtime**: local build and browser qualification remain outstanding. Do not deploy or cut over based on file presence alone.
+
+## Verification record: 2026-12-31
+
+GitHub-source static audit: **passed**. All 51 manifest-listed CSS/JS paths, all nine markup fragments, and the manifest, shell, component adapters, visual data, public Companion data, read-only Companion renderer and diagram validator were fetched and inspected on this migration branch. No checked file contained `publisher-mcp`, `edit-content` or `Limits-of-Justification`; JavaScript and inline JSON did not contain a closing `</script` boundary; visual data contained no `github.com/` research link. The shell has exactly one occurrence of each of the 11 Triangle template slots, and the builder's expected shell replacement boundaries exist.
+
+**Not verified:** execution of `tools/build.py`, JavaScript parsing, actual browser rendering, navigation, animations, OBS behaviour, component embedding and regression tests. No Actions run was observed for the previous execution-request commit. Static inspection is not a substitute for a successful independent build or browser smoke test. Do not merge or deploy until these remaining checks pass.
