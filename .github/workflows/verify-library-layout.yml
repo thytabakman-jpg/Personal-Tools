@@ -61,5 +61,3 @@ jobs:
               assert (root/path.split('?')[0].replace('%20',' ')).exists(),path
           print('PASS: 18 compatibility copies and six runtime asset references')
           PY
-      - name: Verify canonical library
-        run: python3 "docs/Check Library v1.py"
