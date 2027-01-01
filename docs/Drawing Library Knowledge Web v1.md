@@ -21,6 +21,10 @@ Recover the correct work location from any entry point. This is a **navigation a
 | Dinosaur anatomy and editable fossil-informed artwork | [Job 6](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md), [Job 6 Evidence](Job%206%20Evidence%20v1.md) | Canonical artwork, source-linked anatomy and scientific/editability constraints; confirm current checklist before implementation | Actual editable SVGs, source evidence, rendering checks and explicit acceptance |
 | Publication and live availability | [Shared release](../Documentation/Integration/CLAUDE%20Release.md), [Drawing Library README](README.md) | GitHub Pages and separately managed Study Guide site | Published SHA, served assets and live readback |
 
+## Public Triangle function navigation
+
+For a 3D terminal or Gallery rendering issue: [native camera](../Applications/Triangles/staged/components/runtime/geometry.js#L34) → [projection](../Applications/Triangles/staged/components/runtime/geometry.js#L56) → [terminal dispatch](../Applications/Triangles/staged/components/runtime/geometry.js#L364) → [Gallery transport and camera forwarding](../Applications/Triangles/staged/component-gallery-adapter.js#L18-L37). [Terminal semantics](../Applications/Triangles/Documentation/Terminal%20Object%20Audit.md) and [standalone release](../Applications/Triangles/README.md) are separate authorities. The [Gallery presentation owner](../Applications/Triangle%20Gallery/README.md) does not own native geometry.
+
 ## Find a canonical artwork file
 
 Use the [Artwork Index](Artwork%20Index/README.md) for direct canonical links, [Feedback by original question number](Artwork%20Index/Feedback/README.md) for the largest folder, or [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md) for a narrower search. Verify the matching catalogue record before editing. The normal Prepare Library command refreshes and checks browse-only indexes along with mirror preparation. For targeted navigation work, use `python3 "docs/Artwork Index/Refresh Index.py" --write` or `--check`.
