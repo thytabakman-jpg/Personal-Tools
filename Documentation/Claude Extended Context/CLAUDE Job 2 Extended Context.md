@@ -4,7 +4,17 @@
 
 [Job 2 main](../Claude%20Jobs/CLAUDE%20Job%202.md) · [Composition design and owner decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Shared context](CLAUDE%20Extended%20Context.md) · [Job 3 technical integration](../Claude%20Jobs/CLAUDE%20Job%203.md) · [Release](../Integration/CLAUDE%20Release.md)
 
+## Role and Scope
+
+
+### Purpose and ownership
+
+[Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) owns **All Answers, Combined People, composition standards, educational evaluation and composition-source alignment**. Its task is to turn approved individual [People](../../docs/People%20Catalogue%20v1.js), [Feedback](../../docs/Feedback%20Catalogue%20v1.js) and [Theory & Concepts](../../docs/Drawings/) assets into meaningful teaching arrangements. The detailed [composition procedures](CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [owner-led first-six decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) and [Pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md) guide this work.
+
+The technical material retained below documents dependencies and handoff requirements. **[Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md)** owns variation-aware target selection, Study Guide adaptive width, native transfer, revision reconciliation and cross-repository integration. **[Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md)** owns interactive library and inspector capabilities. **[Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md)** owns production Triangle behaviour. This file is a technical reference for Job 2 and its downstream handoffs, rather than an additional implementation queue.
+
 ## Starting Point
+
 
 ### Current task routing and evidence
 
@@ -24,15 +34,6 @@ Derive the eventual approved standards from first-six rendered examples and owne
 
 For each separately assigned batch, record question IDs, original/variation scope, candidate/approved/released state, source IDs and SHAs, learning goal, rendered review, owner decisions, QA, canonical files, handoff and a distinct completion denominator. Preserve first-six evidence as its own milestone; never infer that approval or completion automatically extends to other questions.
 
-## Role and Scope
-
-### Purpose and ownership
-
-[Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) owns **All Answers, Combined People, composition standards, educational evaluation and composition-source alignment**. Its task is to turn approved individual [People](../../docs/People%20Catalogue%20v1.js), [Feedback](../../docs/Feedback%20Catalogue%20v1.js) and [Theory & Concepts](../../docs/Drawings/) assets into meaningful teaching arrangements. The detailed [composition procedures](CLAUDE%20Job%201%20Extended%20Context.md#composition-reference-procedures-owned-by-job-2), [owner-led first-six decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) and [Pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md) guide this work.
-
-The technical material retained below documents dependencies and handoff requirements. **[Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md)** owns variation-aware target selection, Study Guide adaptive width, native transfer, revision reconciliation and cross-repository integration. **[Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md)** owns interactive library and inspector capabilities. **[Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md)** owns production Triangle behaviour. This file is a technical reference for Job 2 and its downstream handoffs, rather than an additional implementation queue.
-
-## Starting Point
 
 ### Task-to-source navigation
 
@@ -46,6 +47,7 @@ The technical material retained below documents dependencies and handoff require
 | Publishing and verification | [Shared release](../Integration/CLAUDE%20Release.md), [Drawing Library README](../../docs/README.md), [source layout guide](../../docs/Organized%20Folders%20v1.md) |
 
 ## Ownership and Authority
+
 
 ### Operational source map
 
@@ -77,6 +79,7 @@ Resolve rename/deletion dependencies, repeated slots, ID collisions, nested refe
 
 ## Navigation
 
+
 ### Variation-aware composition selection (technical reference for [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md))
 
 Inspect actual original/variation question data, stable question and answer IDs, existing destination mapping and available composition source slots. Implement deterministic selection of the appropriate **approved** composition or reusable parts for the current original or variation context; preserve identity when answers are shuffled and do not map by A/B/C/D. Distinguish technical selection from [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md)'s educational decision about what a variation teaches. If a variant has no approved composition, use an explicit documented missing/unavailable state rather than unrelated artwork. Test all six flagship original families (1046, 169, 361, 679, 1051, 1095) and representative available variations, including reordered answers, missing assets, tab switching, reload and source revisions. Verify both Library and Study Guide display where supported. Record mappings, exceptions, tested revisions, live state and regression evidence.
@@ -89,7 +92,13 @@ Inspect actual Study Guide panel CSS, container dimensions, SVG sizing, selected
 
 Inventory authoritative ICC-System runtime dependencies with [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md); establish a shared renderer or thin versioned adapter, stable object identity, source revisions, dependency/version requirements, update/invalidation and compatibility contract. Verify actual source-update propagation, rendering fidelity, geometry, semantic colours, transparency, glow, labels, state, supported input and revision consistency. Preserve private/public boundaries; no private source or credentials in public artifacts. Where runtime reuse is infeasible, document the exact constraint and supported fallback. Test shared renderer compatibility, resource lifecycle and regressions; do not create a parallel drifting engine. [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) owns production choreography; [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) owns catalogue, preview UI, inspector, library-specific profiling and end-user acceptance. Provide Job 5 with a tested interface and limitations. Reuse existing verified static SVG infrastructure and preserve its contracts.
 
+
+### Repository layout cross-reference (current)
+
+For Drawing Library assets, the canonical editable files are under [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/) and the original files in `docs/`. The categorised [docs/Artwork/](../../docs/Artwork/) and organized [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/) and [docs/Workshops/](../../docs/Workshops/) folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
+
 ## Operating Instructions
+
 
 ### Technical contracts and regression checks
 
@@ -110,12 +119,7 @@ Keep canonical artwork in the Drawing Library and question/answer data in the pr
 
 ## Verification and Completion
 
+
 ### Completion and release handoff
 
 For each applicable task record the source and integration SHA, affected identities, source and target revisions, test results, rendered checks, failures, recovery and known limits. Preserve approved cards, established behaviours and the single-source-of-truth boundary. Hand a qualified implementation or independently testable subset to [shared release](../Integration/CLAUDE%20Release.md); [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) owns Study Guide integration and revision reconciliation. Do not treat a source commit as a live release.
-
-## Navigation
-
-### Repository layout cross-reference (current)
-
-For Drawing Library assets, the canonical editable files are under [docs/Drawings/](../../docs/Drawings/), [docs/Feedback/](../../docs/Feedback/) and the original files in `docs/`. The categorised [docs/Artwork/](../../docs/Artwork/) and organized [docs/App/](../../docs/App/), [docs/Catalogues/](../../docs/Catalogues/), [docs/Mappings/](../../docs/Mappings/), [docs/Scripts/](../../docs/Scripts/), [docs/Templates/](../../docs/Templates/) and [docs/Workshops/](../../docs/Workshops/) folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run [Sync Library](../../docs/Sync%20Library%20v1.py): `python3 "docs/Sync Library v1.py" --write` and [Sync Artwork](../../docs/Sync%20Artwork%20v1.py): `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
