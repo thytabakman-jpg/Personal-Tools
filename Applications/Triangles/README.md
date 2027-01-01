@@ -56,6 +56,22 @@ The [Gallery application](../Triangle%20Gallery/README.md) owns its interface an
 
 Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
 
+### Component ownership at four levels
+
+The source tree uses one assembly manifest, [src/manifest.json](src/manifest.json), as the authoritative load-order list. Navigate by responsibility rather than adding another wrapper directory:
+
+| Directory | Owner and edit boundary |
+| --- | --- |
+| [src/components/education/](src/components/education/) | Learner-facing curriculum, teaching panels, activities, research and companion interactions; consumes model and runtime rather than owning projection. |
+| [src/components/model/](src/components/model/) | Concept graph, semantics, palettes, topology, visual definitions and object registry; data/identity authority rather than rendering. |
+| [src/components/runtime/](src/components/runtime/) | Canvas geometry, terminal glyphs, animation, state, navigation, hit testing, input and OBS presentation; owns renderer behaviour. |
+| [src/components/map/](src/components/map/) | Map-specific camera, occupancy and map interaction; distinct from the main 3D projection camera. |
+| [src/components/styles/](src/components/styles/) | CSS presentation; not the owner of Canvas-drawn geometry. |
+| [src/markup/](src/markup/) | HTML shell fragments assembled by the build. |
+| [src/data/](src/data/) | Authored visual JSON data; verify its consumers before editing. |
+
+**Dependency rule:** A file's physical directory does not grant ownership of another subsystem. For example, the map camera is not a replacement for the terminal object's native projection, and the Gallery adapter at the source root is a transport consumer, not a second glyph renderer. Before relocating a component, check the manifest order, builder references, tests, Gallery adapter and published output. The existing separation is intentional; do not move files solely to make directory counts uniform.
+
 ### Renderer responsibility map
 
 The runtime is assembled in [manifest order](src/manifest.json), so functions in different files share the application context. The renderer modules contain distinct regions, not interchangeable cameras or duplicate owners. Use these direct routes before modifying a region:
