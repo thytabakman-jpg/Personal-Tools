@@ -85,4 +85,101 @@ The user-authorized fixed-frame native PD and PDAudit reference operations are i
 
 ## Startup and continuity
 
-Use the [tool continuity and terminology protocol](../Documentation/Tool%20Continuity.md). The isolated portable startup check verifies the declared release inventory and discovers native operations. Fresh-chat dispatch and semantic qualification remain separate OPEN gates. Repair now exposes a source-grounded load-bearing term
+Use the [tool continuity and terminology protocol](../Documentation/Tool%20Continuity.md). The isolated portable startup check verifies the declared release inventory and discovers native operations. Fresh-chat dispatch and semantic qualification remain separate OPEN gates. Repair now exposes a source-grounded load-bearing terminology audit. Preserve the last independently verified archive until the successor is qualified.
+
+## Goal application extension
+
+[Goal Applications v1](../Documentation/Goal%20Applications%20v1.md) describes twelve native applications and four additive audits for goal drift, outcome traceability, evidence fitness and portfolio conflicts. Consult the current Core source for job-relative collaboration suggestions; semantic interpretation requires independent evidence.
+
+
+## Individualized collaboration strategies
+
+For a full specialist analysis, use the result-sensitive [`Core.strategies.strategy_application`](../Core/strategies.py) adapter with a genuine need selector, admitted application binding, integration callback and support review. [Tool Collaboration Strategies v1](../Documentation/Tool%20Collaboration%20Strategies%20v1.md) documents 177 job-relative opportunities across the 25 portable specialists. This is guidance, not a fixed sequence or a substitute for actual capability discovery. Use ICC's existing full ten-primary policy; four admitted other families per primary remain the minimum. All 25 families have native transport fixture coverage; real-world semantic qualification remains OPEN.
+
+
+## Current full collaboration policy (v2)
+
+Use [`ICC.icc.run_full`](../ICC/icc.py) for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). [`Core.collaboration.collaborative_application`](../Core/collaboration.py) supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason.  517 local regression tests passed; semantic host discovery remains OPEN.
+
+
+## Goal
+
+Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.
+
+Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
+
+## Persistent execution boundary
+
+ChatGPT is the semantic designer, planner, supervisor and exception resolver for a persistent system; it can also perform bounded compatible tasks when invoked. It is not the always-running engine. A separately qualified persistent execution host owns durable queues, scheduling, dispatch, worker monitoring, recovery and receipts. Native reasoning tools and ICC remain independently callable and bounded; they neither require an always-running service for ordinary use nor establish one by being invoked. See the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) and [ICC specification](../ICC/ICC%20Specification.md) for the evidence and controller boundaries. Continuous operation requires a demonstrated host integration, not repeated prompts alone.
+
+## Architecture and operating principles
+
+- One distinct governing job per tool family. Shared operations and overlapping applicability do not imply shared semantic authority.
+- Each tool accepts its own admitted inputs; they may come from the user, host, another tool, or another valid provider. No named tool, controller, sequence or recursive cycle is a universal prerequisite.
+- Select no tool, one tool or a combination as the task warrants. A combination is an invocation decision, not a permanent architecture. Respect any genuinely necessary, operation-specific mathematical prerequisites and existing configured-execution gates.
+- Distinguish semantic ownership, evidence provision, review, code reuse, runtime dependence and mutation authority. A provider does not inherit the receiving tool's governing job.
+- Core owns only demonstrated common contracts meeting its admission criteria; do not centralize tool-specific semantics or create speculative abstractions.
+- GitHub is the source authority. Ordinary ChatGPT Python remains a first-class bounded execution environment. Every previously valid direct native invocation remains available without Work Mode, Codex, GitHub Actions, an external network or the personal computer. Qualified GitHub and desktop routes add execution options for compatible operations; they do not replace ChatGPT or become mandatory dependencies. See [additive cross-host routing](../Documentation/Capability%20Knowledge%20Base.md#additive-cross-host-routing).
+- Preferred routine use is by tool name with native execution when available, using a verified reusable local package without repeated API requests or credentials. Distinguish pinned-version execution from verified latest-version execution; establish package integrity, supported environment, adapter coverage and applicable validity policy, and disclose stale or unknown status. Neither unlimited host execution nor automatic fresh-chat availability follows. Preserve native mathematics, semantic contracts, verified algorithms, exact identities, protected constraints, regression evidence, lineage and execution-claim integrity across packaging, routing, distribution, certification and adapter changes. Do not replace a required configured gate (including historical MT where applicable) without an approved preserving equivalent, or substitute informal reasoning for native execution. If an architectural replacement is materially needed, compare minimal repair, independent portable capsules and relevant successor designs against the same acceptance criteria; select the smallest preserving solution, not a presumed whole-system rewrite. The historical Take-5 repair / capsule / Take-6 comparison is a research candidate, not a completed benchmark or a required migration. [Recovered objective](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#execution-memo-objective) and [decision criteria](https://github.com/thytabakman-jpg/Reaserch/blob/de66da7b1603b43a90fb3007a7082d40351e6506/Tool%20Research%20Transfer%20v1.md#execution-memo-decision).
+
+## Structure
+
+| Location | Responsibility |
+|---|---|
+| [Documentation index](../Documentation/README.md) | Navigation, current status, outstanding development obligations and release evidence |
+| [Tool Documentation Standard](../Documentation/Tool%20Documentation%20Standard.md) | Documentation, responsibility boundaries and verification standards |
+| [Knowledge Web](../Documentation/Knowledge%20Web.md) | Typed relationships, file registry and change impacts |
+| [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) | Canonical resource capabilities, workload routing, measured evidence and execution limitations |
+| [Tool Specifications](../Documentation/Tool%20Specifications/) | Individual governing tool contracts |
+| [Core specification](../Documentation/Core.md) and [Core](../Core/) | Admitted shared contracts and realizations |
+| [Tools](../Tools/) | Independently callable implementations |
+| [ICC](../ICC/) | Optional repertoire-independent controller; [specification](../ICC/ICC%20Specification.md) and [Python implementation](../ICC/icc.py) |
+| [Tests](../Tests/) | Independent verification of tools and selected compositions |
+| [Maintenance](../Maintenance/README.md) | Host-side local repository inventory and GitHub maintenance utilities; separate from reasoning runtime |
+
+<a id="initial-scope"></a>
+<a id="design-standard"></a>
+
+## Select a tool
+
+Use the [tool boundary and selection map](../Documentation/README.md#tool-selection-and-boundaries). The individual specification governs exact inputs, outputs, protection, limitations and authority. Use the smallest sufficient set of tools for the requested result. For consequential multi-step execution, freeze the governing goal and distinguish actual outcomes, constraints and intermediate work; challenge route complexity and user burden before selecting actions; use guarded ICC where it fits, or equivalent direct checks, and require independent actual-outcome evidence before claiming completion. A plan is not execution, and a boundary is not success. Do not invoke a second tool simply because it is listed as a potential collaborator.
+
+## Development and use
+
+1. Develop recursively when beneficial, using existing tools as optional aids; establish bounded contracts, implement and verify them, then extend. Full recovery is not a prerequisite for justified bounded development.
+2. Preserve protected functionality or obtain authority for a changed job. Keep source provenance and unresolved mathematical distinctions explicit.
+3. Apply the [documentation standard](../Documentation/Tool%20Documentation%20Standard.md), including unique semantic ownership, implementation correspondence and independent tests. Keep development machinery out of the runtime package.
+4. Use the appropriate scoped suite in ordinary Python. Python 3.10+ is the initial target; predecessor SMTM defaults to 3.12+, and cross-version compatibility remains open. Validate representative real tasks and failure cases; do not bypass configured gates or invent evidence.
+5. Distribute only verified runtime versions via the procedure below. Keep external file access in a separately authorized service. Optional external execution workflows belong to the host-side maintenance boundary, not the native runtime. The [bounded persistent execution adapter](../Maintenance/Persistent%20Native%20Execution.md) is an example; qualify further routes independently and retain direct native invocation.
+
+Every material repository change invokes the [change-triggered system refresh](../Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](../Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
+
+## Qualification status: verify current evidence
+
+The following recorded counts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
+
+Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](../Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
+
+## Bounded execution and integration
+
+No installation, external package or central controller is required for the current native functions. For complex ICC tasks with material completion uncertainty, use the current optional independent completion challenge (`CompletionReview`, `challenge=...`) and Verify's `verify_completion` to check residual coverage, licensed routes and genuine boundaries. Admit or reopen necessary work before closure. Do not equate exhausted proposals or a certified boundary with successful completion. Use actual host evidence and the current verified runtime; ICC is not required for direct independent tools. ICC is optional and independently callable. Normal full ICC uses [`ICC.icc.run_full`](../ICC/icc.py), at least ten distinct primary families, at least four admitted other-family assistants for each full primary, a shared default ceiling of 100 registered calls and a direct primary attempt ceiling of 20. Scoped `run` requires a justified scope when using a narrower analysis. A returned invocation is not semantic verification. Run from the repository/package root. For the current scope including PD/PDAudit, run:
+
+```python
+import unittest
+suite = unittest.TestLoader().discover('Tests')
+assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+```
+
+The [cross-tool tests](../Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
+
+## Adaptive Plan implementation
+
+A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](../ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](../ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
+
+## Portable release synchronization
+
+Version: 1.7 | Governing source: this section on live main. The [first synchronization receipt](../Documentation/README.md) records the actual tested method.
+
+This section owns repository-to-Library distribution. The ChatGPT maintenance consumer executes it under user authorization; the documentation standard governs verification, each specification owns its tool contract, and the [documentation index](../Documentation/README.md) owns release evidence. Core and native reasoning tools do not own retrieval, publishing or Library mutation. GitHub main is authoritative; a ZIP is a verified distribution, not a competing research repository. Nightly **Synchronize Personal Tools** (approximately 02:00 America/Toronto) and the manual command **Synchronize Personal Tools** invoke this same live section. Ordinary ChatGPT Python and Library access remain the independent verification and publication route. Source retrieval, archive preparation, and other suitable bounded work may use direct connectors or verified, authorized self-hosted runners on the user's computer as the preferred Actions route, including for private repositories. Genuinely free public-repository GitHub-hosted runners remain an optional qualified fallback. Private repository visibility does not establish which runner is selected. No paid or quota-consuming GitHub-hosted runner minutes without explicit task-specific permission. Confirm actual repository visibility, runner selector, workflow triggers, cost and trust before dispatch; never expose private inputs to public runners. No particular host is mandatory. See the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) for the canonical runner authorization rule.
+
+**Stable Library discovery and refresh contract.** Start at the stable Library Operations Map and enumerate the versioned `Personal Tools vX.Y.zip` candidates at its current discovery location 
