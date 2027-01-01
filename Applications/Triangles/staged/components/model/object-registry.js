@@ -1,5 +1,13 @@
-/* Shared pure detail-object registry. Existing graph spaces own anchors.
-   Detail content owns descendants; parent validation is iterative, not depth-limited. */
+/* AI architecture map: model/object-registry.js
+ * Purpose: Validate and index hierarchical detail objects, not terminal glyph identities.
+ * Entry point: tdObjectIndex(records, anchors).
+ * Inputs: keyed detail records and graph-owned anchor identities.
+ * Outputs: validated detail-object lookup and parent/child relationships.
+ * Invariants: Graph spaces own anchors; detail content owns descendants;
+ * parent validation is iterative rather than depth-limited.
+ * Terminal identity dispatch lives in runtime/geometry.js: reviewedTerminalGlyph().
+ * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ */
 function tdObjectIndex(records,anchors){
     const fail=m=>{throw Error('invalid_triangle_object_registry: '+m);};
     if(!records||typeof records!=='object'||Array.isArray(records))fail('records');
