@@ -473,15 +473,25 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
  // A stable value provides an orientation in a field of possible directions.
  case 'Value':{
-  const o=[0,0,0],tip=[.49,-.45,.35];
-  // A value is a stable reference orientation across changing actions,
-  // unlike Desire's pull toward a particular target.
-  spatialLoop(o,.48,'xz',.32);spatialNode(o,.12,.90);
-  for(const q of [[-.50,-.27,-.26],[.42,.31,-.29],[-.18,.48,.35]]){
-   spatialLine(o,q,.23,1);spatialNode(q,.06,.45);
+  // Value is a stable internal compass, not a goal or an attractive target.
+  // The fixed reference axis remains visible as three different choices
+  // rotate around it. Only the aligned choice receives a clear emphasis.
+  const o=[0,0,0],north=[0,.60,.16],south=[0,-.46,-.12];
+  const options=[[-.54,-.16,-.28],[.55,-.16,.27],[0,.51,.35]];
+  const phase=reduced?.65:cyc(t*.12),chosen=phase<.33?0:phase<.66?1:2;
+  spatialLoop(o,.45,'xz',.28);
+  spatialLine(south,north,.84,1.65);
+  spatialNode(north,.10,.93);spatialNode(o,.10,.88);
+  for(let i=0;i<options.length;i++){
+   const q=options[i],active=i===chosen;
+   spatialLine(o,q,active?.73:.24,active?1.7:1);
+   spatialNode(q,active?.105:.055,active?.92:.43);
+   if(active)seek([o,q],reduced?1:unit((phase-i/3)*3),c,.075);
   }
-  arrow(o,tip,.96,2.0);shell(tip,.15,.44);
-  lab([0,.79],'Stable guiding value');break;}
+  // A compass needle points to the same reference regardless of the
+  // selected action. It is not an arrow toward any of the choices.
+  arrow([0,-.12,0],north,.95,2.0);
+  lab([0,.79],'Stable principle · changing choices');break;}
  // Bodily activation propagates through spatial physiological channels.
  case 'Bodily':{
   const phase=reduced?.72:cyc(t*.22),amp=.10+.25*f;
