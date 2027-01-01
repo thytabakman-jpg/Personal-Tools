@@ -17,7 +17,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 1. **Locate a task:** use [task router](#task-router-where-to-go-next) and [site roles](#site-roles-and-direct-links).
 2. **Trace editable sources:** use [folder authority](#folder-authority-quick-map) and the [Drawing Library Knowledge Web](Drawing%20Library%20Knowledge%20Web%20v1.md); public Triangles 3D edits belong to the [Triangles source](../Applications/Triangles/README.md), not an SVG mirror.
 3. **Verify a change:** use [one-pass edit-to-live verification](#one-pass-edit--live-verification-contract) and the [Pages workflow](../.github/workflows/publish-drawing-library.yml). Source commit and live publication are different states.
-4. **Consult historical cases only for diagnosis:** [Defence delivery](#historical-case-study-triangle-defence-delivery-gate-2026-12-30) and [cache regression](#historical-case-study-drawing-library-asset-replacement-and-cache-regression-2026-12-28) are evidence, not live incident reports.
+4. **Consult historical cases only for diagnosis:** [Defence delivery](../Documentation/History/Readme%20Evidence/docs__README.md#historical-case-study-triangle-defence-delivery-gate-2026-12-30) and [cache regression](../Documentation/History/Readme%20Evidence/docs__README.md#historical-case-study-drawing-library-asset-replacement-and-cache-regression-2026-12-28) are evidence, not live incident reports.
 
 ## Site roles and direct links
 
