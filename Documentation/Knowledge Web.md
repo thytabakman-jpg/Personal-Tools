@@ -2,6 +2,11 @@
 
 Version: 1.27 | The registry and its counts are a historical bounded snapshot, not a verified inventory of current `main`. Relationship, inventory-currentness and semantic qualification remain OPEN.
 
+
+## Navigation acceptance test
+
+For a real change request, identify the owning README from [Find what you need](#2-find-what-you-need), locate the exact editable source, and follow one downstream consumer or deployment boundary. Record separately: **verified current source**, **historical registry claim**, and **not yet checked**. A reachable link is not evidence that a file is the canonical owner. If a registry row conflicts with a current subsystem README, use the owner and investigate the registry entry before editing. A successful navigation test ends with the right source, a concrete verification method and the correct publication destination, not merely an opened document.
+
 ## Registry versus task route
 
 **Navigation rule:** use the short task route to select the correct owner; inspect the registry only to trace a specific dependency or locate an unfamiliar file. The registry is not a mandate to read every file before editing. Relationship entries describe potential change impact, not proof of runtime invocation. Check actual source, manifest, callers and tests before claiming a dependency is active. Current public visual ownership is defined by the [Triangles](../Applications/Triangles/README.md), [Gallery](../Applications/Triangle%20Gallery/README.md) and [Library](../docs/README.md) entry points.
