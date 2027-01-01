@@ -480,6 +480,17 @@ function necessityContextsModel(){
   loopPlane:'yz'
  }));
 }
+// Planning and Execution share one ordered route. The former displays
+// anticipated steps; the latter traverses that exact route by arc length.
+// This model has no Canvas or animation dependencies.
+function actionRouteModel(){
+ const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+ const lengths=points.slice(1).map((point,i)=>Math.hypot(point[0]-points[i][0],point[1]-points[i][1]));
+ const total=lengths.reduce((sum,length)=>sum+length,0);
+ const distances=[0];
+ lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
+ return {points,distances};
+}
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -628,10 +639,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     agent(a,.12,.12);arrow([-.30,0],b,c,.62);forward([-.30,0],b,v);ring(b,.075,c,.65);
     lab([0,.77],'External affordance');
     break;}
-   case 'Execution':{const pts=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]],q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
-    const lengths=pts.slice(1).map((b,i)=>Math.hypot(b[0]-pts[i][0],b[1]-pts[i][1])),total=lengths.reduce((a,b)=>a+b,0),dist=[0];
-    lengths.forEach(l=>dist.push(dist[dist.length-1]+l/total));
-    poly(pts,c,.40);for(let i=0;i<lengths.length;i++){const part=unit((u-dist[i])/(dist[i+1]-dist[i]));if(part>0)stroke(pts[i],mix(pts[i],pts[i+1],part),c,.90*fade,1.9);}
+   case 'Execution':{const {points:pts,distances:dist}=actionRouteModel(),q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
+    poly(pts,c,.40);for(let i=0;i<pts.length-1;i++){const part=unit((u-dist[i])/(dist[i+1]-dist[i]));if(part>0)stroke(pts[i],mix(pts[i],pts[i+1],part),c,.90*fade,1.9);}
     pts.forEach((p,i)=>{ring(p,.069,c,.56);if(u+1e-9>=dist[i])dot(p,.049,c,fade);});trace(pts,u,c,fade*gate(u));lab([0,.65],'Action in progress');
     break;}
    case 'Context': {
@@ -801,7 +810,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;
    }
    case 'Planning': {
-     const points = [[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+     const {points}=actionRouteModel();
      const phase = cyc(t * .15), progress = unit(phase / .82);
      for (let i = 0; i < points.length - 1; i++) {
        for (let j = 0; j < 5; j++) {
