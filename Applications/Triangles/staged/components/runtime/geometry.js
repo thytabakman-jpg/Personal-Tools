@@ -35,7 +35,8 @@
  *    Scene shapes, child portals and terminal transitions.
  * 4. drawCurrent -> node -> drawScene
  *    State-driven rendering dispatch, terminal presentation and scene assembly.
- * 5. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
+ * 5. visual-definitions.js: RELATION_GLYPH_PATHS -> animation.js:
+ *    RELATION_MOTION -> relationGlyphFrame ->
  *    drawRelationGlyph -> sceneRelationshipIndex -> sceneEdgeClearances
  *    Relationship semantics, animation, depth presentation and clearances.
  * 6. registerSceneLabelHits -> sceneRelationshipIndex -> drawScene
