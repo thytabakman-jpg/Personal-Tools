@@ -623,12 +623,35 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
   }
  };
+ // World-space paths retain the host camera for every vertex. Use for
+ // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>{
+  if(opacity<=0||points.length<2)return;
+  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w);
+  if(close)spatialLine(points[points.length-1],points[0],opacity,w);
+ };
+ // Depth-sorted solid faces supply occlusion, not just perspective wireframes.
+ // Faces are local XYZ polygons; far faces paint before near faces.
+ const spatialSurface=(faces,opacity=.22)=>{
+  if(opacity<=0)return;
+  const ordered=faces.map(vertices=>({
+   vertices,
+   depth:vertices.reduce((sum,v)=>sum+spatial(v).z,0)/vertices.length
+  })).sort((a,b)=>b.depth-a.depth);
+  for(const {vertices} of ordered){
+   if(vertices.length<3)continue;
+   paint.save();paint.globalAlpha*=opacity;paint.fillStyle=c;
+   paint.beginPath();
+   vertices.forEach((v,i)=>{const q=spatial(v);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();paint.restore();
+  }
+ };
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
   const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
-  for(let i=1;i<pts.length;i++)spatialLine(pts[i-1],pts[i],opacity);
+  spatialPath(pts,opacity);
  };
  // Shared branch renderer is the executable semantic invariant: Choice and
  // Possibility use identical world-space routes. Selection only changes visual
@@ -665,9 +688,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  paint.save();
  try{
   switch(k){
-   case 'Be':{const a=[-.48,.08],b=[.48,.08];ring(a,.23,c,.72);ring(b,.23,c,.95);bulb(a,.075);bulb(b,.075);
-    const y=-.31;stroke([a[0],y],[b[0],y],c,.45+.45*f,1.3);stroke([a[0],y-.07],[a[0],y+.07]);stroke([b[0],y-.07],[b[0],y+.07]);ring(a,.25+.035*f,c,.26);ring(b,.25+.035*f,c,.26);
-    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;}
+   case 'Be':{
+    // Current and ideal are distinct positions in one shared 3D frame.
+    // The connecting distance is the discrepancy; camera rotation reveals
+    // the separation without altering its meaning or the screen-space labels.
+    const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
+    spatialLoop(a,.23,'yz',.72);spatialLoop(b,.23,'yz',.95);
+    spatialNode(a,.075);spatialNode(b,.075);
+    spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
+    spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
+    spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
+    spatialLoop(a,.25+.035*f,'yz',.26);spatialLoop(b,.25+.035*f,'yz',.26);
+    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
+   }
    case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
     const q=cyc(t*.16),u=unit((q-.23)/.55),o=gate(u);if(q<.27)ring(a,.14+.045*osc(t*2),c,.75);trace(pts,u,c,o);ring(b,.12,c,.65+.22*o);
     lab([-.60,.53],'Obligation');lab([.52,.40],'Possible action');break;}
