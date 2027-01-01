@@ -693,7 +693,7 @@ const RELATION_GLYPH_PATHS = {
   "M0.25 0Q0.45 -0.22 0.65 0T0.95 0"
  ]
 };
-// === Relationship motion profiles (see animation.js for phase and envelope) ===
+// === Relationship frame data (phase and envelope live in animation.js) ===
 // Motion describes the relation, not a physiological measurement or a causal claim.
 // One shared semantic clock; bounded local transforms and continuous periodic envelopes.
 // A glyph is a small event, evaluated from the existing pause-aware semantic clock.
