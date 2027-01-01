@@ -1,5 +1,7 @@
 # Root execution files
 
+**Choose by caller and input contract, not by version number.** Confirm the invoking workflow or local command before replacing an entry point; this index does not authorize a migration.
+
 The files below are retained at the root as **active execution paths**, not documentation clutter. Moving them without a complete consumer audit can break pinned scripts, command examples and GitHub workflows.
 
 | File | Role |
