@@ -7,6 +7,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Learning and technical outcome:** A learner or editor can locate each real Triangle object, distinguish an interactive scene from a static illustration, explore the correct concepts and relationships using faithful source-linked controls, and inspect actual transitions without mistaking experimental edits for accepted production behaviour.
@@ -27,7 +28,33 @@
 
 **Key links:** [Job 5 Evidence](../../docs/Job%205%20Evidence%20v1.md) · [Extended Context](../Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md) · [Library App](../../docs/Library%20App%20v1.js) · [Library Catalogue](../../docs/Library%20Catalogue%20v1.js) · [Library instructions](../../docs/AGENTS.md) · [Triangle source](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md) · [Job 4 choreography](CLAUDE%20Job%204.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
+## Ownership and Authority
+
+
+### Drawing Library connection: identity, source information and requested changes
+
+Build the connection so ChatGPT can read an exact card's stable identity, category, question and variation where applicable, including the status the owner selected; resolve the canonical SVG, relevant catalogue/mapping records, generated mirrors and known composition consumers from existing authoritative sources. Distinguish unavailable or ambiguous information from verified identity; do not create an independent competing source of truth. Provide a backend route for explicitly requested card changes, preserving concurrent edits and existing choices, using the existing preparation and validation procedures and reporting actual results. Job 1 owns individual People, Feedback and Theory & Concepts card identity and content; Job 2 owns Combined People and All Answers composition identity, source slots and design. The shared release process owns publication and live verification. This extends 5K–5L and does not claim the connection is already implemented.
+
+**Acceptance:** Demonstrate identification and source/dependency retrieval for at least one individual card and one composition, including an ambiguous or missing identity case. Demonstrate a requested, reversible change through the supported backend route, canonical and mirror checks, and accurate reporting of source and release status while the owner retains control of the screen. Record exact revisions and actual tests in Job 5 Evidence. Do not equate local preview, source commit or a selected Delete status with a published change or authorization to delete source.
+
+
+### Drawing Library repository layout and source ownership
+
+For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+
+## Navigation
+
+
+### Relevant links
+
+- **Anatomical SVG work (the separate dinosaur job):** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) describes component-level source editing and visual review. Claude may not have access; use the equivalent practices in [Library instructions](../../docs/AGENTS.md). Group bones and landmarks only when supported by source evidence; this is not an automatic anatomy-separation tool.
+- **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](../../docs/Library%20App%20v1.js), [catalogue](../../docs/Library%20Catalogue%20v1.js), [drawings](../../docs/Drawings/) and [Library instructions](../../docs/AGENTS.md).
+- **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [shared runtime specification](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md#2c-shared-interactive-visual-infrastructure) and [Job 4 transitions](CLAUDE%20Job%204.md).
+- **Job 6 dinosaur inventory and checks (cross-reference only):** [drawings](../../docs/Drawings/) and [Library validator](../../docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
+- **Release:** [the shared release process](../Integration/CLAUDE%20Release.md).
+
 ## Operating Instructions
+
 
 ### Owner decision: component-level Triangle Library with multi-tab membership (2026-12-29)
 
@@ -105,15 +132,39 @@
   - **Complete when:** The owner can continue using the Library while ChatGPT reads a newly changed card status without taking control of the screen, with observed end-to-end evidence and clear limitations.
 
 
-## Ownership and Authority
 
-### Drawing Library connection: identity, source information and requested changes
+### Approved scope expansion: Triangle inspection and anatomical SVGs
 
-Build the connection so ChatGPT can read an exact card's stable identity, category, question and variation where applicable, including the status the owner selected; resolve the canonical SVG, relevant catalogue/mapping records, generated mirrors and known composition consumers from existing authoritative sources. Distinguish unavailable or ambiguous information from verified identity; do not create an independent competing source of truth. Provide a backend route for explicitly requested card changes, preserving concurrent edits and existing choices, using the existing preparation and validation procedures and reporting actual results. Job 1 owns individual People, Feedback and Theory & Concepts card identity and content; Job 2 owns Combined People and All Answers composition identity, source slots and design. The shared release process owns publication and live verification. This extends 5K–5L and does not claim the connection is already implemented.
+These requirements extend Job 5's existing 5A–5H workstream; preserve its original inventory, preview, reuse, performance and regression obligations. Do not rename or repurpose existing subjob identifiers.
 
-**Acceptance:** Demonstrate identification and source/dependency retrieval for at least one individual card and one composition, including an ambiguous or missing identity case. Demonstrate a requested, reversible change through the supported backend route, canonical and mirror checks, and accurate reporting of source and release status while the owner retains control of the screen. Record exact revisions and actual tests in Job 5 Evidence. Do not equate local preview, source commit or a selected Delete status with a published change or authorization to delete source.
+#### 5I — Triangle transition inspector and comparison
+
+- Catalogue the **actual** production Triangle transitions and their source states, destination states, variants, element IDs, runtime dependencies and authoritative source revisions. Discover them from the ICC-System implementation; do not invent transition names or treat a hand-written sample list as complete.
+- Embed the authoritative renderer or verified thin adapter in My Drawing Library v2. Preserve existing colours, glow, transparency, geometry, labels, navigation, animations, timings and keyboard behaviour. Avoid an independent, drifting reimplementation.
+- Provide transition selection, playback at 0.1× / 0.25× / 0.5× / 1× / 2×, pause/resume, restart, timeline scrubbing, frame stepping and exact start/end inspection. Scale the animation clock rather than merely skipping or delaying frames; test deterministic seeking and restore state correctly.
+- Provide synchronized **Original vs Modified** side-by-side views with independent or linked playback where useful, a clearly identified baseline source revision, and isolated experimental edits. Do not imply that an unmodified baseline is a separately deployed version.
+- Enable inspection of per-object position, scale, rotation, orientation, anchors, line endpoints, semantic state and visibility; highlight disconnected endpoints, floating labels, inverted orientation and other element-level defects. Include frame time, dropped-frame and resource measurements, explicitly separating genuine rendering faults from animation-design faults.
+- Distinguish Preview and Edit modes; experiments never change the live Study Guide. Changes to production Triangle choreography belong to Job 4; release and publication controls belong to the shared release process. Preserve unrelated live edits and avoid claiming publication based on a GitHub commit.
+- Acceptance: demonstrate actual Triangle transitions (including Feelings regular/full) at multiple playback rates, seek/frame-step correctness, synchronized comparisons, source-revision parity, no leaked animation loops, and no regressions to existing Drawing Library tabs. Report unsupported transitions and evidence rather than claiming blanket parity.
+
+**Execution boundaries:** This addition documents the requested features; it does not claim they are implemented. No paid or limited compute, deployment, production edits, or publication are authorized by this documentation change alone. Keep stable filenames and increment versions only when creating a separately versioned artifact.
+
+
+### Support for transferred Triangle tasks (2026-12-28)
+
+**Job 5I supplies optional inspection tools, not primary ownership of the transferred Job 4 transition tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
+
+
+### Shared release deployment separation (2026-12-28)
+
+Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector workflow. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [the shared release process](../Integration/CLAUDE%20Release.md). Job 5 does not own website publication or post-publication verification; the shared release process may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
+
+
+### Shared infrastructure boundary (2026-12-28)
+Job 5 shared infrastructure owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve all functional acceptance criteria. Independent library tasks can proceed while the shared runtime is being built. the shared release process owns publication and live verification.
 
 ## Verification and Completion
+
 
 ### Completion and handoff
 
@@ -153,17 +204,6 @@ This workstream is activated by the owner's approval of the six-job sequence or 
 Four Triangle-related library tabs were reported in the earlier inspection; inventory their actual current content and behaviour before adding more. Job 4 owns production Triangle transitions, Job 5 owns library discovery/preview. Completion requires source-linked discoverability, documented preview limitations and verified interaction without a parallel drifting runtime. See [Job 5 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md).
 
 
-## Navigation
-
-### Relevant links
-
-- **Anatomical SVG work (the separate dinosaur job):** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) describes component-level source editing and visual review. Claude may not have access; use the equivalent practices in [Library instructions](../../docs/AGENTS.md). Group bones and landmarks only when supported by source evidence; this is not an automatic anatomy-separation tool.
-- **Library:** [live Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/), [Library app](../../docs/Library%20App%20v1.js), [catalogue](../../docs/Library%20Catalogue%20v1.js), [drawings](../../docs/Drawings/) and [Library instructions](../../docs/AGENTS.md).
-- **Interactive previews and inspector:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md), [shared runtime specification](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md#2c-shared-interactive-visual-infrastructure) and [Job 4 transitions](CLAUDE%20Job%204.md).
-- **Job 6 dinosaur inventory and checks (cross-reference only):** [drawings](../../docs/Drawings/) and [Library validator](../../docs/Check%20Library%20v1.py). Inspect actual assets and references before diagnosing anatomy.
-- **Release:** [the shared release process](../Integration/CLAUDE%20Release.md).
-
-## Verification and Completion
 
 ### Autonomous execution and binding acceptance criteria
 
@@ -177,41 +217,3 @@ Assignment of Job 5 authorizes routine in-scope catalogue implementation, testin
 6. Profile preview performance (5G). Measure representative frame times, dropped frames, CPU/render cost and memory where available. Avoid starting a full active renderer for every catalogue thumbnail; use lazy initialization, visibility-aware scheduling, resource reuse, disposal and idle suspension where compatible with behaviour. Prevent duplicate animation loops and leaked listeners/contexts. Benchmark before/after and compare equivalent rendered frames; preserve visual quality and interaction. Target the owner's Intel i7-6700 / Intel HD 530 desktop where accessible; disclose if target hardware is untested.
 7. Repeat repair and verification until all applicable criteria pass. Update catalogue inventory and documentation, mark verified subjobs complete, and return one consolidated report (5H) with object counts, interactive/static/blocked counts, source revisions, compatibility results, performance evidence, remaining limitations and deployment status. Do not report all clear if required coverage remains unverified. No routine approval gate; no unauthorized deployment or runner execution.
 
-
-## Operating Instructions
-
-### Approved scope expansion: Triangle inspection and anatomical SVGs
-
-These requirements extend Job 5's existing 5A–5H workstream; preserve its original inventory, preview, reuse, performance and regression obligations. Do not rename or repurpose existing subjob identifiers.
-
-#### 5I — Triangle transition inspector and comparison
-
-- Catalogue the **actual** production Triangle transitions and their source states, destination states, variants, element IDs, runtime dependencies and authoritative source revisions. Discover them from the ICC-System implementation; do not invent transition names or treat a hand-written sample list as complete.
-- Embed the authoritative renderer or verified thin adapter in My Drawing Library v2. Preserve existing colours, glow, transparency, geometry, labels, navigation, animations, timings and keyboard behaviour. Avoid an independent, drifting reimplementation.
-- Provide transition selection, playback at 0.1× / 0.25× / 0.5× / 1× / 2×, pause/resume, restart, timeline scrubbing, frame stepping and exact start/end inspection. Scale the animation clock rather than merely skipping or delaying frames; test deterministic seeking and restore state correctly.
-- Provide synchronized **Original vs Modified** side-by-side views with independent or linked playback where useful, a clearly identified baseline source revision, and isolated experimental edits. Do not imply that an unmodified baseline is a separately deployed version.
-- Enable inspection of per-object position, scale, rotation, orientation, anchors, line endpoints, semantic state and visibility; highlight disconnected endpoints, floating labels, inverted orientation and other element-level defects. Include frame time, dropped-frame and resource measurements, explicitly separating genuine rendering faults from animation-design faults.
-- Distinguish Preview and Edit modes; experiments never change the live Study Guide. Changes to production Triangle choreography belong to Job 4; release and publication controls belong to the shared release process. Preserve unrelated live edits and avoid claiming publication based on a GitHub commit.
-- Acceptance: demonstrate actual Triangle transitions (including Feelings regular/full) at multiple playback rates, seek/frame-step correctness, synchronized comparisons, source-revision parity, no leaked animation loops, and no regressions to existing Drawing Library tabs. Report unsupported transitions and evidence rather than claiming blanket parity.
-
-**Execution boundaries:** This addition documents the requested features; it does not claim they are implemented. No paid or limited compute, deployment, production edits, or publication are authorized by this documentation change alone. Keep stable filenames and increment versions only when creating a separately versioned artifact.
-
-
-### Support for transferred Triangle tasks (2026-12-28)
-
-**Job 5I supplies optional inspection tools, not primary ownership of the transferred Job 4 transition tasks.** Its playback, frame stepping, source comparison, anchor inspection and profiling can support Job 4's diagnosis and acceptance evidence. Production fixes belong to Job 4; baseline reconciliation, publication and live verification belong to the shared release process. An inspector demonstration does not close a production acceptance task. [Source routing index](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Feelings%20Triangle%20Transition%20Plan%20v1.2.md).
-
-
-### Shared release deployment separation (2026-12-28)
-
-Job 5 owns implementation and tests for the Drawing Library catalogue, previews, inspector workflow. Integrate verified changes into the repository's documented authoritative target (normally `main` for Personal-Tools), record exact SHA and evidence, and mark **IMPLEMENTATION COMPLETE — AWAITING RELEASE** when its implementation acceptance is met. Hand changed paths, preview/source dependencies, target destination, checks and limitations to [the shared release process](../Integration/CLAUDE%20Release.md). Job 5 does not own website publication or post-publication verification; the shared release process may publish independently qualified early subsets before Job 5 is wholly complete. Job 5I remains a support tool for Job 4, not a second production runtime.
-
-
-### Shared infrastructure boundary (2026-12-28)
-Job 5 shared infrastructure owns shared runtime/adapter implementation, stable identity, dependency and revision contracts, synchronization and cross-system compatibility. Job 5D/5E/5F and 5I consume that interface and own library preview UI, catalogue integration, inspector controls, user-facing fidelity and library regression tests. Job 5A/5B provide the inventory; 5G retains library-specific profiling. Preserve all functional acceptance criteria. Independent library tasks can proceed while the shared runtime is being built. the shared release process owns publication and live verification.
-
-## Ownership and Authority
-
-### Drawing Library repository layout and source ownership
-
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
