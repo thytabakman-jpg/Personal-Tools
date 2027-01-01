@@ -1,86 +1,53 @@
 /*
- * AI architecture map: runtime/geometry.js
- * Purpose: Production Canvas projection, geometry and scene painter.
- * Entry points (search exact symbols): resize, cameraVector, projectCameraVector, project, reviewedTerminalGlyph, terminalGlyph, drawScene.
- * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md owns terminal semantics;
- * Applications/Triangles/README.md owns the release. Gallery forwards camera state via staged/component-gallery-adapter.js.
- * Terminal 3D pilot has glyph-local spatial() scaling; native cameraVector remains the rotation authority.
- * Dependencies: state.js supplies camera and selection; semantic-geometry.js and pad.js provide specialised shapes; animation.js invokes drawing.
- * Invariant: World coordinates, camera vectors and screen pixels use distinct spaces; preserve projection handedness and visual occupancy.
- * This module is concatenated into the shared Triangle runtime in manifest order.
- */
-/*
- * Coordinate-space contract:
- *   cameraVector(worldXYZ, camera) -> rotatedXYZ (no viewport scaling).
- *   projectCameraVector(localXYZ, camera, screenAnchor, pixelScale) -> screenXY, depth and perspective factor.
- *   project(worldXYZ, camera) -> viewport-anchored screenXY, depth and perspective factor.
- *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint, hostCamera) -> Canvas glyph.
- *   drawScene(space, camera, options) -> scene composition and hit registrations.
- * Camera controls enter via the native component transport; Gallery does not paint
- * terminal artwork independently. The reviewed glyph painter receives the host camera alongside its screen
- * anchor/radius. The three-object pilot uses spatial() to call the shared
- * projectCameraVector() projector with its caller-owned anchor and scale.
- * Verify camera-responsive output, zoom/pan parity and Gallery behaviour before
- * extending the pilot.
+ * geometry.js | Native Canvas geometry and scene renderer
  *
- * Responsibility zones (source order; use symbols instead of fixed line numbers):
- * 1. cameraVector/projectCameraVector/project/coords: coordinate conversion and camera projection.
- * 2. projectedHull/forEachAlphaSpan and polygon/line/text: shared drawing utilities.
- * 3. portalGeometry/triangleCore/drawLeafDive: scene shapes and transitions.
- * 4. reviewedTerminalGlyph/terminalGlyph: terminal identity and glyph painting.
- * 5. relationGlyphFrame/drawRelationGlyph: relationship animation and painting.
- * 6. drawCurrent/drawScene: scene dispatch, hit registrations and composition.
- * These zones share manifest-scoped runtime bindings; do not split or reorder
- * without validating the manifest, camera behaviour, Gallery and OBS.
- * AI function index (search these exact symbols; source locations move as code evolves):
- * cameraVector / projectCameraVector / project: authoritative camera rotation and shared perspective.
- * reviewedTerminalGlyph / terminalGlyph: 27 reviewed terminal identities and fallback.
- * drawCurrent / drawScene: navigation state to painted scene.
- * relationGlyphFrame / drawRelationGlyph: relationship semantics and painting.
- * See Applications/Triangles/Documentation/Terminal Object Audit.md for teaching contracts.
- * Glyph-local spatial() uses the shared projector with caller-owned screen anchor/radius.
- * Keep this source as the native renderer shared by standalone Triangles and Gallery.
- */
-/*
- * AI EDIT CONTRACT (source of truth: implementations below; verify before editing)
+ * OWNERSHIP
+ * - Canonical renderer for standalone Triangles and the shared Gallery.
+ * - Concatenated in staged/manifest.json order; relies on state.js, animation.js,
+ *   semantic-geometry.js and pad.js runtime bindings. No independent Gallery painter.
+ * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ * - Build, tests and publication: Applications/Triangles/README.md.
  *
- * ROUTE: camera/zoom/projection -> cameraVector -> projectCameraVector -> project.
- *   Glyph-local 3D: reviewedTerminalGlyph -> spatial -> projectCameraVector.
- *   Invariant: scene project() owns viewport pan/zoom; glyph caller owns screen
- *   anchor/radius. Never multiply glyph scale by sceneScale() or camera.zoom.
- * ROUTE: terminal teaching artwork -> reviewedTerminalGlyph -> terminalGlyph.
- *   Identity contract: accepted list in reviewedTerminalGlyph is the reviewed
- *   set; return false delegates unknown identities to terminalGlyph fallback.
- *   Pedagogical distinction: Possibility = accessible branches without
- *   commitment; Choice = selected branch with others retained; Necessity =
- *   unchanged invariant repeated across distinct contexts. The three cases
- *   share depth semantics but are NOT interchangeable glyphs.
- * ROUTE: relationship teaching artwork -> relationGlyphFrame ->
- *   relationGlyphPaths -> drawRelationGlyph; relationSignalPath carries motion.
- * ROUTE: visual hit/navigation -> drawScene -> registerSceneLabelHits.
- * ROUTE: display/OBS -> drawScene; runtime/presentation-display.js samples
- *   the painted output. Keep render and occupancy semantics consistent.
+ * AI NAVIGATION (search exact symbols; never rely on fixed line numbers)
+ * 1. resize -> cameraVector -> projectCameraVector -> project -> coords
+ *    Camera rotation, perspective, viewport scale and screen coordinates.
+ * 2. projectedHull -> forEachAlphaSpan -> polygon -> line -> text
+ *    Projected occupancy and common Canvas drawing primitives.
+ * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
+ *    Scene shapes, child portals and terminal transitions.
+ * 4. TERMINAL_MOTION_SCALE -> modalAlternativesModel ->
+ *    necessityContextsModel -> actionRouteModel -> orientApproachModel ->
+ *    reviewedTerminalGlyph -> terminalGlyph
+ *    Semantic geometry, 27 reviewed identities and fallback artwork.
+ * 5. relationGlyphFrame -> relationGlyphPaths -> drawRelationGlyph
+ *    Relationship geometry, directed signals and painting.
+ * 6. drawCurrent -> drawScene -> registerSceneLabelHits
+ *    Navigation state, composition and interactive hit registration.
  *
- * COORDINATE TYPES (conceptual; this concatenated script has no TS types):
- *   WorldXYZ = [number, number, number] before camera rotation.
- *   RotatedXYZ = [number, number, number] after cameraVector.
- *   ScreenPoint = {x:number, y:number} in Canvas CSS pixels.
- *   ProjectedPoint = {x:number, y:number, z:number, f:number}.
- *   Camera = {yaw:number, pitch:number, zoom:number, panX?:number,
- *             panY?:number}; parent spin/tumble also affect rotation.
+ * COORDINATE CONTRACT
+ * - WorldXYZ: [x,y,z] before camera rotation.
+ * - cameraVector(worldXYZ,camera) -> rotated XYZ, including parent spin/tumble.
+ * - projectCameraVector(localXYZ,camera,screenAnchor,pixelScale) -> {x,y,z,f}.
+ * - project(worldXYZ,camera) -> viewport-anchored projected point.
+ * - reviewedTerminalGlyph(identity,screenAnchor,pixelRadius,detail,paint,camera)
+ *   -> true if rendered; false delegates to terminalGlyph's fallback.
+ * - Scene project() applies viewport pan and zoom once. Glyph-local spatial()
+ *   calls projectCameraVector() with its caller-owned screen anchor/radius:
+ *   do not apply sceneScale(), camera.zoom or pan again inside the glyph.
  *
- * EDIT/TEST MAP:
- *   Projection changes -> tests/geometry-projection.test.cjs AND native
- *   browser qualification (camera, Gallery, OBS, zoom/pan).
- *   Terminal identity changes -> Documentation/Terminal Object Audit.md,
- *   native browser qualification; inspect reduced-motion and small radius.
- *   Scene/occupancy changes -> native browser qualification and OBS review.
- *   The Node projection test isolates exact production function bodies; it
- *   does not replace integrated browser verification.
- *
- * AVOID: independent camera maths in glyphs; copying terminal renderer into
- * Gallery; reordering manifest-bound functions without dependency review;
- * interpreting 2D screen overlap as proof of 3D semantic geometry.
+ * EDITING / PEDAGOGY CONTRACT
+ * - Preserve camera handedness, parent motion, reduced-motion semantics,
+ *   visual occupancy, hit registration, Gallery and OBS integration.
+ * - Possibility: all alternatives accessible, none selected.
+ * - Choice: the same alternatives, with one committed route.
+ * - Necessity: the same invariant across distinct contexts.
+ * - Do not mistake depth coordinates for a visually legible 3D object.
+ * - No parallel camera/projector or Gallery renderer.
+ * - Projection edits: tests/geometry-projection.test.cjs and native browser
+ *   camera/zoom/pan checks. Terminal edits: focused semantic tests, native
+ *   Triangles and Gallery checks, reduced-motion and OBS checks.
+ * - Publication uses the documented qualified release, not manual edits to
+ *   generated docs/Triangles assets.
  */
 /* === Production Canvas geometry and scene renderer === */
 /* AI navigation: section headings delimit projection, raster occupancy, drawing primitives, portal geometry, and later scene rendering. Preserve the coordinate-space assumptions at each call site; screen coordinates, world vectors, and camera transforms are not interchangeable. */
@@ -390,8 +357,9 @@ function drawLeafDive(k,interactive=true){
  if(raw>=1&&motion)leafTransition=null;
 }
 // === Terminal glyph registry and choreography ===
-// Terminal Symbol Registry: 16 owner-authorized reviewed design adaptations.
-// Same renderer for miniature and expanded leaf; remaining 11 fall through unchanged.
+// All 27 canonical terminal identities are reviewed by this painter.
+// One renderer serves miniature and expanded leaves; unknown identities retain
+// the legacy terminalGlyph() fallback for compatibility.
 // Semantic pacing is per glyph, not tied to camera speed or radius.
 // Stationary meanings breathe; directed actions have a readable onset, travel and hold.
 const TERMINAL_MOTION_SCALE=Object.freeze({
@@ -504,15 +472,18 @@ function orientApproachModel(identity,progress=0){
   agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
  };
 }
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- const accepted = [
+// Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
+// The array is intentionally separate from the painter so AI tools can audit
+// coverage without entering the Canvas drawing implementation.
+const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
   'Neural', 'Bodily', 'Felt', 'Self', 'Situation', 'Others',
   'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
   'Automaticity', 'Orienting', 'Approach', 'Defence'
- ];
- if(!accepted.includes(k))return false;
+]);
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI,cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
    mix=motionMix,f=osc(t*.7),v=cyc(t*.19),
    p=([x,y])=>({x:at.x+r*x,y:at.y+r*y}),
