@@ -1,45 +1,62 @@
-# Terminal Object Audit: P0 inventory and P1 contract
+# Terminal Object Architecture and Pedagogy
 
-Status: **source inventory complete; initial three-object code implementation committed; publication not verified**. Browser visual grading is optional and does not block code repairs. Do not infer a visual grade from code alone.
+**Purpose:** Explain how terminal glyphs are authored, why many still look flat, and how to make their geometry, motion and interaction teach the underlying concepts. For build, publishing and live verification, use the [Triangles README](../README.md). This file is a technical reference, **not** a second release checklist.
 
-## Source-of-truth paths
-- `staged/components/runtime/geometry.js`: `reviewedTerminalGlyph` accepted dispatch and legacy `terminalGlyph` fallback.
-- `staged/components/runtime/semantic-geometry.js`: semantic layout and special dimensional geometry.
-- `staged/components/runtime/animation.js`: frame clocks, transition rendering and reduced-motion integration.
-- `staged/components/runtime/presentation-display.js`: optional OBS glow.
-- `staged/component-gallery-adapter.js`: Gallery uses the native shared component transport.
-- `staged/components/model/object-registry.js`: hierarchical detail objects, not glyph registration.
+## Authoritative implementation
 
-## P0: effective reviewed terminal identities (27)
-| Family | Identities | Source-level finding |
+| Concern | Source |
+| --- | --- |
+| Reviewed terminal identity dispatch, glyph artwork and Canvas projection | `../staged/components/runtime/geometry.js` |
+| Semantic layouts and special dimensional models | `../staged/components/runtime/semantic-geometry.js` |
+| Animation clocks and transitions | `../staged/components/runtime/animation.js` |
+| OBS output | `../staged/components/runtime/presentation-display.js` |
+| Shared native Gallery component transport | `../staged/component-gallery-adapter.js` |
+| Hierarchical detail objects (different registry) | `../staged/components/model/object-registry.js` |
+| Isolated experimental 3D helper (not loaded by production manifest) | `../staged/components/runtime/terminal-3d-primitives.js` |
+
+`reviewedTerminalGlyph()` accepts **27** terminal identities. This accepted-name dispatch is the effective reviewed-terminal registry. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
+
+## Why many objects look 2D
+
+The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinates (`at.x + r*x`, `at.y + r*y`). Its lines, circles and motion remain planar. The existing `project(v,camera)` already handles world coordinates, camera rotation and perspective. Reuse that camera convention rather than introducing a second production projector. **Depth-bearing coordinates alone are not sufficient for good 3D**: visible depth changes, silhouette, overlap, material hierarchy and useful camera motion matter.
+
+## Reviewed terminal inventory
+
+| Family | Identities | Teaching opportunity |
 | --- | --- | --- |
-| Normative/action | Be, Do, Reason, Desire, Goal, Value | Predominantly 2D arrows, rings and paths |
-| Modal | Actuality, Possibility, Necessity | Screen-space circles/branches; limited depth differentiation |
-| Valence | Pleasant, Unpleasant, Neutral | 2D continuum with highlighted marker |
-| Affect/body | Neural, Bodily, Felt | 2D waveform, neuron branches and intensity rings |
-| Social/context | Self, Situation, Others, Context | 2D agents, boundaries and directed influence |
-| Action process | Choice, Planning, Execution, Repetition, Automaticity | 2D branches, trajectories and moving cues |
-| Reactive | Orienting, Approach, Defence | 2D stimulus/agent trajectories |
+| Normative/action | Be, Do, Reason, Desire, Goal, Value | Distinguish states, obligations, reasons, attraction, targets and values |
+| Modal | Actuality, Possibility, Necessity | Distinguish what obtains, what can obtain and what holds across accessible contexts |
+| Valence | Pleasant, Unpleasant, Neutral | Show direction and intensity without conflating neutrality with absence |
+| Affect/body | Neural, Bodily, Felt | Separate neural signalling, bodily change and subjective feeling |
+| Social/context | Self, Situation, Others, Context | Show agents, environment, relationships and causal direction |
+| Action process | Choice, Planning, Execution, Repetition, Automaticity | Show selecting, anticipating, acting, repeating and cue-driven automatic action |
+| Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
-The fallback renderer contains additional generic branches, but the 27 names above are intercepted by the reviewed dispatch. Its generic branches are not evidence that those 27 are still rendered there.
+The inventory describes **conceptual families**, not a current visual-quality score. Inspect `geometry.js` for the current implementation before deciding an object is still flat.
 
-## Why they appear flat
-`reviewedTerminalGlyph` defines `p=([x,y])=>({x:at.x+r*x,y:at.y+r*y})`; the shared drawing helpers accept 2D coordinates. Rotation and animation of these paths do not produce camera-dependent occlusion or 3D volume. The main `project(v,camera)` function, by contrast, accepts 3D world coordinates and perspective. This is a local terminal-glyph implementation gap, not a reason to replace the entire Canvas renderer.
+## Three-object implementation: code committed, publication unverified
 
-## Optional browser visual review
-For each of 27 identities, capture the same canonical native component in Triangles and Gallery at front, 45-degree oblique and side camera poses, compact and expanded sizes, static and moving, plus reduced motion. Grade (0–5): depth evidence, silhouette, occlusion, material consistency, motion meaning, conceptual distinction, interaction affordance, legibility. Compare actual frame captures before selecting redesigns. Also test OBS glow and pointer hit regions. **No visual grade assigned yet; this is not a release prerequisite.**
+The first code pilot changed `Possibility`, `Choice` and `Necessity` in `reviewedTerminalGlyph()` ([commit 8805dcc8](https://github.com/thytabakman-jpg/Personal-Tools/commit/8805dcc8f454945b529db82ba0efd5389b025586)).
 
-## Priority pilot
-1. **Possibility:** 3D branching alternatives, simultaneously visible; no selection implied.
-2. **Choice:** same branching grammar, but selected path and alternatives remain distinguishable.
-3. **Necessity:** invariant present in multiple spatially separated contexts, not simply three copies of a triangle.
+| Object | Intended spatial semantics | Review question |
+| --- | --- | --- |
+| Possibility | Multiple distinct 3D branches remain available | Are alternatives legible without implying a selected one? |
+| Choice | The same alternatives remain visible, with one committed path | Does selection read as an action, not merely a brighter option? |
+| Necessity | A stable invariant appears across spatially different contexts | Can the viewer recognise the same proposition in each context? |
 
-## P1 contract
-Build pure reusable primitives for camera-aware 3D projection, polyline depth ordering, and surface visibility. Keep projection mathematics independent of DOM/Canvas, with isolated tests. Integrate into production only after the pilot passes visual and functional qualification; do not change Gallery adapters, native IDs, existing clocks, or published release artifacts as part of the isolated primitive job.
+**Known limitation:** This pilot uses a local spatial projection within the glyph painter; it is not yet proven to share all of the application's camera behaviour. The isolated `terminal-3d-primitives.js` helper is not wired into the production manifest. Reconcile these with the existing native projection before expanding the family. The code commit alone does **not** prove a published release.
 
-## Practical completion status
-- Source inventory: complete.
-- Initial Possibility/Choice/Necessity code: committed to the canonical renderer.
-- Isolated 3D primitives: committed; avoid maintaining competing production projection implementations.
-- Full production release: **not verified or published from this work**. Build and test, publish generated artifacts, and verify the live Pages result before declaring the user request complete.
-- Browser visual grading: optional quality follow-up, not a blocker.
+## Pedagogical design rules
+
+1. **Meaning first:** State what the concept means, what it is *not*, and what the viewer is expected to notice before choosing geometry.
+2. **Use depth for meaning:** Put relationships, alternative outcomes, context or causal direction into spatial structure. Do not add depth merely as decoration.
+3. **Make motion explanatory:** Use change over time to reveal selection, persistence, feedback, sequence or causality. Avoid generic perpetual spinning that teaches nothing.
+4. **Distinguish near-neighbours:** Possibility is not Choice; Necessity is not Actuality; Neural is not Felt; Repetition is not Automaticity. Shared style is fine, but semantics must differ.
+5. **Remain readable:** Preserve the concept at small Gallery size, with reduced motion and OBS presentation. Depth, glow and animation cannot replace a clear silhouette.
+6. **Preserve integration:** Keep native identities, existing renderer, navigation, hit-testing, animation clocks, Gallery transport and public/private release boundaries.
+
+## Practical repair sequence
+
+Read the current implementation, choose the highest-value weak concept, repair the canonical glyph, run focused tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
+
+**Current known work:** The 27-object source inventory is complete; the three-object pilot is committed; isolated geometry tests exist; the pilot's production qualification and live publication have not been established in this audit. Recheck Git commits, generated release hashes and the actual website rather than treating this paragraph as an evergreen status.
