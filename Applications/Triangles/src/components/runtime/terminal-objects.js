@@ -473,24 +473,26 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
  // A stable value provides an orientation in a field of possible directions.
  case 'Value':{
-  // Value is a stable internal compass, not a goal or an attractive target.
-  // The fixed reference axis remains visible as three different choices
-  // rotate around it. Only the aligned choice receives a clear emphasis.
-  const o=[0,0,0],north=[0,.60,.16],south=[0,-.46,-.12];
-  const options=[[-.54,-.16,-.28],[.55,-.16,.27],[0,.51,.35]];
-  const phase=reduced?.65:cyc(t*.12),chosen=phase<.33?0:phase<.66?1:2;
-  spatialLoop(o,.45,'xz',.28);
-  spatialLine(south,north,.84,1.65);
-  spatialNode(north,.10,.93);spatialNode(o,.10,.88);
+  // Volumetric reference compass: three perpendicular great circles make
+  // the body legible at edge-on camera angles. The long reference axis
+  // remains fixed while choices change; unlike Desire it has no target.
+  const o=[0,0,0],north=[0,.63,.18],south=[0,-.63,-.18];
+  const options=[[-.54,-.15,-.32],[.55,-.15,.30],[.04,.34,.53]];
+  const phase=reduced?.70:cyc(t*.12),chosen=Math.min(2,Math.floor(phase*3));
+  shell(o,.43,.34);
+  // Offset interior ribs occupy genuinely different depth planes.
+  spatialLoop([0,.16,0],.30,'xz',.26);
+  spatialLoop([0,-.16,0],.30,'yz',.26);
+  spatialLine(south,north,.78,1.6);
+  spatialNode(north,.11,.96);spatialNode(south,.07,.58);
+  spatialNode(o,.13,.93);
   for(let i=0;i<options.length;i++){
    const q=options[i],active=i===chosen;
-   spatialLine(o,q,active?.73:.24,active?1.7:1);
-   spatialNode(q,active?.105:.055,active?.92:.43);
+   spatialLine(o,q,active?.77:.27,active?1.7:1);
+   spatialNode(q,active?.11:.065,active?.94:.47);
    if(active)seek([o,q],reduced?1:unit((phase-i/3)*3),c,.075);
   }
-  // A compass needle points to the same reference regardless of the
-  // selected action. It is not an arrow toward any of the choices.
-  arrow([0,-.12,0],north,.95,2.0);
+  arrow([0,-.18,-.05],north,.95,2.0);
   lab([0,.79],'Stable principle · changing choices');break;}
  // Bodily activation propagates through spatial physiological channels.
  case 'Bodily':{
