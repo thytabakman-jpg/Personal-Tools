@@ -639,10 +639,13 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const span=distances[i+1]-distances[i];
   return spatialMix(points[i],points[i+1],span>0?unit((progress-distances[i])/span):0);
  };
+ // Solid routes share the path projector: every waypoint is transformed once.
+ // Dashed routes interpolate in XYZ before projection to preserve perspective.
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
+  if(opacity<=0||points.length<2)return;
+  if(!dashed){spatialPath(points,opacity,1.25);return;}
   for(let i=0;i<points.length-1;i++){
    const a=points[i],b=points[i+1];
-   if(!dashed){spatialLine(a,b,opacity,1.25);continue;}
    for(let j=0;j<5;j++){
     spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
    }
