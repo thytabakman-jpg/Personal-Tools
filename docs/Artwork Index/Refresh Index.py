@@ -10,7 +10,8 @@ from urllib.parse import quote
 # Curated pedagogical guidance is owned here so regeneration preserves it.
 PEOPLE_GUIDE = "**Finding the right person:** Search this alphabetical list by name, then confirm the intended concept, catalogue entry and actual consuming view before editing. These are source paths, not proof that a card is published, complete or pedagogically approved. Preserve distinct versions until their consumers have been traced."
 COMBINED_PEOPLE_GUIDE = "**Selection guide:** These filenames include questions, candidate picks and versioned variants. A higher `v` number is not evidence of approval or current publication. Identify the intended question and catalogue record, inspect the actual SVG and its consuming page, and verify which version is selected before editing or replacing anything. Do not delete alternate versions merely because they have similar names."
-ALL_ANSWERS_GUIDE = "\n## Reusable All Answers composition (design target)\n\nThe reuse method now exists: live source slots, filled by the library page when it loads. Technical details and current limitations are in [Job 2 extended context](../../../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map), operational source map. [Job 2](../../../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) is the short plan. The six existing All Answers SVGs do not use it yet.\n\nThe six existing All Answers SVGs are standalone, not live embeddings. The goal is to compose unchanged canonical SVGs from Feedback, Theory & Concepts and People, with separate relationships and labels, so editing a source asset updates its presentations. Test Q4 Kinds of Information without reshaping source cards and Q5 Parenting Styles using a Theory & Concepts visual. Preserve the flagship first-six NCE learning sequence as a portfolio demonstration. Use the Study Guide Knowledge Web, pedagogy profile and Triangle Colour System before implementing. Do not claim this design is already implemented.\n"
+
+ALL_ANSWERS_GUIDE = "\n## Operating Instructions\n\n### Reusable All Answers composition (design target)\n\nThe six indexed SVGs are standalone canonical drawings, not live embedded compositions. The Library has a source-slot reuse mechanism, but these six drawings have not been converted to use it. The [Job 2 extended context](../../../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%202%20Extended%20Context.md#operational-source-map) owns the technical implementation and limitations; the [Job 2 plan](../../../Documentation/Claude%20Jobs/CLAUDE%20Job%202.md) owns the proposed Q4 and Q5 demonstrations, source reuse, relationships and learning-sequence acceptance. Do not infer completion from the existence of the reuse mechanism.\n"
 
 INDEX = Path(__file__).resolve().parent
 DOCS = INDEX.parent
@@ -74,6 +75,30 @@ def build():
         out["Feedback/"+fname] = page(title, "README.md", files, "../../Feedback/")
     menu += "\nAll original public SVG addresses remain unchanged.\n"
     out["Feedback/README.md"] = menu
+    # These seven entry pages carry curated navigation. Generate it so that
+    # refreshing filename indexes preserves the current documentation.
+    for path in ("README.md", "Feedback/README.md", "Other/README.md",
+                 "Combined People/README.md", "Etymology/README.md"):
+        title, body = out[path].split("\n\n", 1)
+        out[path] = title + "\n\n**For agents entering through this document:**\n\n## Navigation\n\n" + body
+    for path in ("All Answers/README.md", "People/README.md"):
+        title, body = out[path].split("\n\n", 1)
+        out[path] = title + "\n\n**For agents entering through this document:**\n\n" + body
+    people = cats["People"]
+    groups_by_initial = {}
+    for person in people:
+        initial = person.name.removeprefix("People - ")[:1].upper() or "#"
+        groups_by_initial.setdefault(initial, []).append(person)
+    letters = " · ".join(f"[{initial}](#{initial.lower()})" for initial in groups_by_initial)
+    nav = f"**Alphabetical navigation:** {letters}. Use the headings to jump to a surname or first-name initial; this index remains filename-based, not a catalogue of concepts.\n\n"
+    text = out["People/README.md"].replace(PEOPLE_GUIDE, nav + PEOPLE_GUIDE, 1)
+    text = text.replace(PEOPLE_GUIDE + "\n\n", PEOPLE_GUIDE + "\n\n\n## Navigation\n\n", 1)
+    for initial, members in groups_by_initial.items():
+        first = link(members[0].name, "../../Drawings/" + members[0].name)
+        text = text.replace(first, f"### {initial}\n\n" + first, 1)
+        if initial != next(iter(groups_by_initial)):
+            text = text.replace(f"\n### {initial}\n", f"\n\n### {initial}\n", 1)
+    out["People/README.md"] = text
     return out
 
 def main():

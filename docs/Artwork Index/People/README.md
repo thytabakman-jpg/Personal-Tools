@@ -6,7 +6,7 @@
 
 262 canonical SVG paths. Links open editing sources, not mirrors.
 
-**Alphabetical navigation:** [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w). Use the headings to jump to a surname or first-name initial; this index remains filename-based, not a catalogue of concepts.
+**Alphabetical navigation:** [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [É](#é). Use the headings to jump to a surname or first-name initial; this index remains filename-based, not a catalogue of concepts.
 
 **Finding the right person:** Search this alphabetical list by name, then confirm the intended concept, catalogue entry and actual consuming view before editing. These are source paths, not proof that a card is published, complete or pedagogically approved. Preserve distinct versions until their consumers have been traced.
 
@@ -339,4 +339,7 @@
 - [People - William Proctor v1.svg](../../Drawings/People%20-%20William%20Proctor%20v1.svg)
 - [People - William Stern v1.svg](../../Drawings/People%20-%20William%20Stern%20v1.svg)
 - [People - Wolfgang Köhler v1.svg](../../Drawings/People%20-%20Wolfgang%20K%C3%B6hler%20v1.svg)
+
+### É
+
 - [People - Émile Durkheim v1.svg](../../Drawings/People%20-%20%C3%89mile%20Durkheim%20v1.svg)
