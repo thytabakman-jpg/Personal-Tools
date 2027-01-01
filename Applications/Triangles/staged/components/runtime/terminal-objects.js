@@ -530,7 +530,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.13);spatialNode(b,.16);shell(b,.23,.36);
   for(let j=0;j<5;j++){const theta=j*2*pi/5,pts=Array.from({length:18},(_,i)=>{
    const u=i/17,rad=.31*Math.sin(pi*u);return [-.68+1.34*u,rad*Math.cos(theta),-.32+.64*u+rad*Math.sin(theta)];});
-   beamPath(pts,.38,1);seek(pts,cyc(v+j*.12),c,.06);}
+   beamPath(pts,.38,1);seek(pts,reduced?1:cyc(v+j*.12),c,.06);}
   lab([0,.79],'Attraction');break;}
  case 'Goal':{
   const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
