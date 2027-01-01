@@ -1,5 +1,7 @@
 # GitHub-first tool integration and refresh
 
+**For agents entering through this document:**
+
 This is the continuity handoff for every Personal Tools runtime ZIP. GitHub main is the canonical source: https://github.com/thytabakman-jpg/Personal-Tools. A ZIP is a portable runtime, not an alternate source of truth.
 
 **Decision path:** (1) Find the stable Library Operations Map and its current runtime folder. (2) Enumerate candidate archives and inspect manifests. (3) Compare archive source identity with current GitHub `main`; never select by filename or version alone. (4) Reuse an equivalent verified runtime, or follow the existing refresh procedure. (5) Verify persistent readback before reporting completion. If a step cannot be verified, record it as OPEN rather than assuming success. The detailed contracts below govern each step; this paragraph adds no separate gate.
