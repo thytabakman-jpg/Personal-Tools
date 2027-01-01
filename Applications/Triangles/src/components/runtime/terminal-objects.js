@@ -522,6 +522,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   // Felt is an embodied inner signal: outer awareness, an internal
   // fluctuating sensation and a clear path between them.
   shell(o,.50,.20);
+  // A depth-separated inner ring makes the distinction between awareness
+  // and sensation legible even from the side.
+  spatialLoop([0,-.10,.22],.31,'yz',.22);
   const sensation=[0,-.10,.22],awareness=[0,.46,-.22];
   spatialNode(sensation,.13+.10*intensity,.92);
   spatialLoop(sensation,.21+.09*intensity,'xz',.30);
@@ -600,7 +603,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
   spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
   spatialNode(a,.09,.95,lo);spatialNode(b,.09,.95,hi);
+  // A spatial balance frame remains volumetric when the valence axis turns edge-on.
   spatialLoop(m,.16,'yz',.40,mid);
+  spatialLoop(m,.16,'xz',.25,mid);
   const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
   spatialNode(p,.15,.98,col);
   if(k==='Neutral'){
@@ -608,6 +613,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    arrow([-.39,.25,-.16],[-.11,.25,0],.62,1.35,lo);
    arrow([.39,-.25,.16],[.11,-.25,0],.62,1.35,hi);
    spatialLoop(m,.29,'xz',.48,mid);
+   spatialLoop(m,.29,'yz',.35,mid);
   }else if(k==='Pleasant'){
    arrow(m,p,.74,1.65,hi);shell(p,.25+.04*f,.35,hi);
   }else{
@@ -644,7 +650,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    // Separate each episode in screen space as well as depth: three
    // coincident circles collapse into one from the default camera.
    const radius=.26;
+   // A second orthogonal arc reveals the episode's volume at edge-on yaw.
    spatialLoop([cx,cy,z],radius,'xy',active?.32+.26*progress:.14);
+   spatialLoop([cx,cy,z],radius*.72,'yz',active?.19+.16*progress:.10);
    if(active){
     const angle=-pi/2+2*pi*progress;
     spatialNode([cx+radius*Math.cos(angle),cy+radius*Math.sin(angle),z],
