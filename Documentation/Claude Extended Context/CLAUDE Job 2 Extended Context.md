@@ -1,5 +1,7 @@
 # Job 2 extended context: Educational compositions and integration references
 
+**For agents entering through this document:**
+
 [Job 2 main](../Claude%20Jobs/CLAUDE%20Job%202.md) · [Composition design and owner decisions](CLAUDE%20Job%201%20Extended%20Context.md#owner-led-composition-design-sequence) · [Shared context](CLAUDE%20Extended%20Context.md) · [Job 3 technical integration](../Claude%20Jobs/CLAUDE%20Job%203.md) · [Release](../Integration/CLAUDE%20Release.md)
 
 ## Current task routing and evidence
