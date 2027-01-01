@@ -68,12 +68,7 @@ Use the [canonical standalone Triangles release guide](../Applications/Triangles
 
 ## Source editing and operational safeguards
 
-The [task router](#task-router-where-to-go-next) determines the owner. This section supplies source locations and safeguards after that choice; it is not a second starting procedure.
-
-- **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md), including [Feedback by original question number](Artwork%20Index/Feedback/README.md) and [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md). All index links open canonical SVGs, not mirrors.
-- **Edit artwork:** Change the original SVG in `Drawings/` or `Feedback/`. [Build Library Site.py](Build%20Library%20Site.py) generates the organized Pages copies.
-- **Edit the library:** The original app and catalogue files are directly in `docs/`; `App/` and `Catalogues/` contain published copies. See the folder map below.
-- **Study Guide and Triangles:** The private [Study Guide](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide) stays in ICC-System; standalone [Triangles](../Applications/Triangles/) is owned and released here.
+Use the [task router](#task-router-where-to-go-next) to select the owner, [authority and publishing boundaries](#authority-publishing-and-safety-in-brief) for source identity, and [folder authority](#folder-authority-quick-map) for generated mirrors. For artwork discovery, open the [canonical Artwork Index](Artwork%20Index/README.md). This section adds execution safeguards, not a second source or release procedure.
 
 **Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
@@ -152,7 +147,7 @@ The reusable composition design and its implementation status are documented in 
 
 ## One-source editing and synchronization
 
-**Canonical editing sources:** existing `docs/Drawings/`, `docs/Feedback/`, and the original Library files directly under `docs/` (catalogues, app, CSS, mappings, utilities and templates), plus the [canonical Library builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) and [canonical Workshop application source](../Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html). These remain the only files to edit. `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` are generated organizational mirrors. The site loads generated runtime copies; canonical source becomes live only after the workflow builds and deploys them. The original public asset URLs remain valid.
+For canonical edit locations and generated-mirror boundaries, use [authority and publishing](#authority-publishing-and-safety-in-brief) and the [folder map](#folder-authority-quick-map). A canonical source edit becomes live only after the existing build and deployment; public asset URLs remain stable.
 
 For the standard path, use `python3 "docs/Prepare Library v1.py" --write` and then `python3 "docs/Prepare Library v1.py" --check`, as specified below. For targeted diagnostics, `Sync Library v1.py` and `Sync Artwork v1.py` accept `--check --root _library-stage`; `Check Library v1.py` validates canonical references.
 
