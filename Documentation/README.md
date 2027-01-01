@@ -1,5 +1,19 @@
 # Tool documentation
 
+## Start here: current task routes
+
+This document combines active tool guidance and historical research/implementation notes. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
+
+| Task | Current authority | Evidence or execution |
+| --- | --- | --- |
+| Choose a tool or locate its governing semantics | [Tool specifications](Tool%20Specifications/) and [Knowledge Web](Knowledge%20Web.md#2-find-what-you-need) | [Tests](../Tests/) and relevant specification |
+| Find executable Python implementation | [Core](../Core/), [Tools](../Tools/) | [Tool selection and boundaries](#tool-selection-and-boundaries) |
+| Find host-side maintenance | [Maintenance README](../Maintenance/README.md) | [Execution README](Execution/README.md) |
+| Change public 3D Triangles | [Triangles source guide](../Applications/Triangles/README.md) | [Native projection](../Applications/Triangles/staged/components/runtime/geometry.js) |
+| Change educational SVGs | [Drawing Library task router](../docs/README.md) | [Library Knowledge Web](../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) |
+| Investigate past work | [Repository Knowledge Web](Knowledge%20Web.md) | Verify against current code and tests before applying historical claims |
+
+
 **Current runtime discovery:** use the stable Library root `/`, the manifest and the [live synchronization procedure](../README.md#4-publish-once-and-verify-persistent-retrieval). All versioned release receipts below are historical evidence, not active navigation or currentness claims. Reconcile actual source equivalence at use time.
 
 ## Resource-monitoring and host-execution ownership
