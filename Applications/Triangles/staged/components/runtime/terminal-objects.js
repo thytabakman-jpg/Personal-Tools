@@ -521,7 +521,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   lab([0,.80],'Distance closes');break;}
  case 'Reason':{
   const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
-    ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=cyc(t*.15);
+    ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=reduced?.86:cyc(t*.15);
   spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
   arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);arrow(j,z,.78,1.5);
   shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
