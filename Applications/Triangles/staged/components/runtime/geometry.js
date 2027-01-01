@@ -693,7 +693,7 @@ const RELATION_GLYPH_PATHS = {
   "M0.25 0Q0.45 -0.22 0.65 0T0.95 0"
  ]
 };
-// === Relationship motion profiles ===
+// === Relationship motion profiles (see animation.js for phase and envelope) ===
 // Motion describes the relation, not a physiological measurement or a causal claim.
 // One shared semantic clock; bounded local transforms and continuous periodic envelopes.
 // A glyph is a small event, evaluated from the existing pause-aware semantic clock.
@@ -721,15 +721,6 @@ const RELATION_MOTION = {
  'Commitment':['persist',5.2], 'Monitoring':['read',3.2],
  'Valuation':['weigh',3.6], 'Impulse management':['hold-release',3.4]
 };
-function relationPhaseOffset(label){
- let h=0;for(let i=0;i<label.length;i++)h=(h*31+label.charCodeAt(i))>>>0;
- return (h%997)/997;
-}
-function relationMotion(label,seconds){
- const period=(RELATION_MOTION[label]||['',3.2])[1];
- const phase=motionCycle(seconds/period+relationPhaseOffset(label));
- return {phase,power:motionEnvelope(phase,.08,.22,.66,.94),opacity:.9};
-}
 // === Relationship path sampling ===
 // Flatten authored normalized SVG paths once; disconnected strokes remain disconnected.
 // The sampler supports every command in this glyph family, including reflected Q/T
