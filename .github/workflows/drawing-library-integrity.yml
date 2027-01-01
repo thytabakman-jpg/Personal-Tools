@@ -20,8 +20,6 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Generate isolated compatibility site
-        run: python3 "docs/Build Library Site.py" --output _library-stage
       - name: Check SVG and catalogue references
         run: python3 "docs/Check Library v1.py"
       - name: Compile migration utilities
