@@ -6,7 +6,9 @@ Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime
 
 **AI navigation:** [Choose task owner](#choose-the-existing-maintenance-owner) · [Library publishing](#personal-tools-library-release-publishing) · [Persistent execution](#persistent-native-execution) · [YAML inventory](#local-yaml-inventory) · [GitHub maintenance](#github-maintenance) · [Verification](#verification-and-refresh). Select only the relevant existing procedure.
 
-## Choose the existing maintenance owner
+## Ownership and Authority
+
+### Choose the existing maintenance owner
 
 | Task | Existing section |
 |---|---|
@@ -18,7 +20,9 @@ Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime
 
 These utilities have different owners and safety boundaries. Selecting a section does not authorize execution, publication or destructive changes.
 
-## Personal Tools Library release publishing
+## Operating Instructions
+
+### Personal Tools Library release publishing
 
 [Decision helper](library_release.py) · [Tests](test_library_release.py)
 
@@ -30,13 +34,13 @@ Do not attach a materialized Library ZIP as a sandbox download. Such an attachme
 
 Run the focused tests with `python -m unittest discover -s Maintenance -p "test_library_release.py" -v`.
 
-## Persistent native execution
+### Persistent native execution
 
 [Host-side execution adapter](Persistent%20Native%20Execution.md) · [Implementation](portfolio_runner.py) · [Tests](test_portfolio_runner.py) · [Durable execution state](https://github.com/thytabakman-jpg/Personal-Tools/tree/execution-state).
 
 This is the bounded existing persistent-host implementation, not a reasoning tool or a ChatGPT scheduler. It provides public-repository native work reconciliation and receipts; the private/Windows host, cross-repository queue and semantic-supervision handoff remain separately qualified or OPEN. Consult the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md#persistent-engine-and-semantic-supervision) for actual evidence. Keep ChatGPT as designer, supervisor and exception resolver when invoked.
 
-## Local YAML Inventory
+### Local YAML Inventory
 
 [Specification](YAML%20Inventory%20Specification.md) · [Implementation](yaml_inventory.py) · [Tests](test_yaml_inventory.py)
 
@@ -59,17 +63,17 @@ py -3 "C:\path\to\Personal-Tools\Maintenance\yaml_inventory.py" --repo "C:\path\
 
 The inventory check compares tracked paths against the maintenance tool's configured reference; inspect its current implementation before treating a mismatch as a defect. Local commit and tree identity are included in the output.
 
-## GitHub Maintenance
+### GitHub Maintenance
 
 **Decision boundary:** Inventory and plan first. Delete a branch only when ancestry, open-PR usage, protection status and explicit authorization all permit it. Unknown or nonintegrated work stays intact. This section governs branch cleanup, not application release publishing.
 
 [Implementation](github_maintenance.py) and [focused tests](test_github_maintenance.py).
 
-### Job and authority
+#### Job and authority
 
 Remove redundant branches and prevent recurrence without discarding unique work, bypassing protections, or spending private runner allowance. GitHub owns automatic merged-head deletion; the host owns live evidence, explicit authorization and choice of execution route; the adapter classifies evidence and renders a bounded workflow; the authorized executor owns mutation and verification. Personal Tools synchronization retains its existing independent authority.
 
-### Procedure
+#### Procedure
 
 1. Enumerate owned repositories, following pagination. Read the full repository REST response, not the reduced repository summary: inspect delete_branch_on_merge, visibility, private, default_branch, archived and permissions. Offer settings links for false values; missing values are unknown. Enable automatic head deletion via authorized repository settings or administrative API (no runner needed). Verify by rereading REST metadata.
 2. Freeze the actual default branch SHA. Enumerate branches and all relevant open PRs, including PRs targeting a candidate branch as base. Exclude the default, protected, active or unknown branches. Compare candidate SHA to frozen default SHA: require ahead_by == 0. Content equality or a closed/squashed PR alone is not ancestry evidence. Retain nonintegrated work for separate reconciliation and verification.
@@ -78,6 +82,8 @@ Remove redundant branches and prevent recurrence without discarding unique work,
 5. The generated workflow rechecks public visibility, default identity and SHA, head and base use, protection, ancestry and expected branch tips before lease-guarded deletion. The host also verifies open PR head and base use immediately before dispatch; a PR could race the checks. The temporary branch is removed only when unchanged and exactly one workflow file is its sole difference. Stop on errors; retain unique work and changed refs. Main movement blocks further deletions. Lease protects branch tip, not an atomic multi-ref/PR transaction. Recheck all refs and open PRs after execution, report per-ref outcomes, and never infer success from workflow submission.
 6. On residual unique work or uncertain ancestry, integrate separately with appropriate review and tests; no automated merge, force rewrite, or delete of unique commits.
 
-## Verification and refresh
+## Verification and Completion
+
+### Verification and refresh
 
 Run `python -m unittest discover -s Maintenance -v` from the repository root. Refresh actual host capability, repository settings and branch inventory for each task; do not rely on a pinned historical receipt. The maintenance adapter and tests are outside the portable reasoning-tool distribution.
