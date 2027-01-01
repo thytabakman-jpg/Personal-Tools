@@ -4,7 +4,7 @@ Preserved from `Documentation/README.md` on 2027-01-01. These release receipts a
 
 ## Archive navigation
 
-These links locate preserved evidence, not active instructions. For current tool ownership and procedures, use [Documentation/README.md](../README.md).
+These links locate preserved evidence, not active instructions. For current tool ownership and procedures, use [Documentation/README.md](../../README.md).
 
 - [Historical runtime status snapshot (not current release qualification)](#historical-runtime-status-snapshot-not-current-release-qualification)
 - [Historical evidence](#historical-evidence)
