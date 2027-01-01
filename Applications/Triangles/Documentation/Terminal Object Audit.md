@@ -16,7 +16,7 @@
 | Shared native Gallery component transport | [component-gallery-adapter.js](../staged/component-gallery-adapter.js) |
 | Hierarchical detail objects (different registry) | [object-registry.js](../staged/components/model/object-registry.js) |
 
-`REVIEWED_TERMINAL_IDENTITIES` explicitly lists the **27** reviewed terminal identities; `reviewedTerminalGlyph()` dispatches them using `terminalCompositionHelpers()` for common scene operations. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
+`REVIEWED_TERMINAL_IDENTITIES` explicitly lists the **27** reviewed terminal identities; `reviewedTerminalGlyph()` dispatches them using `terminalCompositionHelpers()` for common scene operations. `terminalGlyph()` provides one generic compatibility fallback for identities outside that registry, not competing per-identity artwork. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
 
 ## Existing engine first: architecture invariant
 
