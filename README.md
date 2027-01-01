@@ -10,6 +10,7 @@
 
 ## Starting Point
 
+
 ### Start here: choose the canonical owner
 
 Choose the task's canonical owner in the table below; [the detailed task router](#start-here-choose-the-canonical-owner) covers exceptional paths and evidence boundaries. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
@@ -31,15 +32,8 @@ Choose the task's canonical owner in the table below; [the detailed task router]
 
 **Other entry points (reference, not additional steps):** [Root directory map](#root-directory-map) for inventory; [Documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation.
 
-## Navigation
-
-### Root file placement and wrong-entry recovery
-
-The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Historical Records/`](Historical%20Records/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
-
-For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-choose-the-canonical-owner) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
-
 ## Ownership and Authority
+
 
 ### Ownership boundaries and verification rules
 
@@ -53,17 +47,6 @@ The [canonical-owner table](#start-here-choose-the-canonical-owner) is the singl
 
 **Structural migration rule:** Move or delete files only after tracing actual imports, generated paths, workflow references, catalogue references and external URLs. Repair consumers in the same change. Keep compatibility paths only where an identified live consumer requires them; avoid permanent forwarding layers for unverified hypothetical consumers. Later phases update their affected navigation in place, rather than accumulating addenda.
 
-## Operating Instructions
-
-### Direct route: Exposure Therapy Workshop
-
-Edit the [canonical Workshop source](Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html), not the generated [root public Workshop URL](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) or [Workshops compatibility URL](https://thytabakman-jpg.github.io/Personal-Tools/Workshops/Exposure%20Therapy%20Workshop%20v1.2.html). [Build Library Site](docs/Build%20Library%20Site.py) stages both byte-identical URLs using the existing [Sync Library](docs/Sync%20Library%20v1.py) mirror contract. The embedded renderer is preserved during the internal move; future renderer deduplication is a separate verified phase.
-
-### Direct route: standalone Triangles
-
-For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or OBS clean display, go to the [independent release procedure](Applications/Triangles/README.md#start-here-change--live-website). Personal-Tools owns the canonical public application and reviewed generated artifacts under `docs/Triangles/`; the existing Pages workflow publishes them. The private Study Guide compatibility copy in ICC-System is not an independent standalone release authority. Do not modify or deploy the Study Guide as part of standalone publication.
-
-## Ownership and Authority
 
 ### Cross-system ownership boundaries
 
@@ -72,6 +55,14 @@ This repository owns its canonical Drawing Library artwork, website source and P
 These links are routing guidance only; they do not transfer ownership, approve source migration, or authorize deployment. Confirm the destination's current authority and live state before changing downstream consumers.
 
 ## Navigation
+
+
+### Root file placement and wrong-entry recovery
+
+The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Historical Records/`](Historical%20Records/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
+
+For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-choose-the-canonical-owner) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
+
 
 ### Task-oriented documentation shelves
 
@@ -113,13 +104,6 @@ The folders below are the current top-level layout. This map describes **existin
 ---
 
 
-## Operating Instructions
-
-### Operations reference
-
-For execution, tool selection, collaboration, release and verification, use the [canonical Personal Tools operations guide](Documentation/Operations.md). It owns the detailed procedures; this README is the repository entry point.
-
-## Navigation
 
 ### Repository directory
 
@@ -137,3 +121,19 @@ This directory is synchronized from a private registry. Follow each repository's
 | [`Take-5`](https://github.com/thytabakman-jpg/Take-5) | Working ICC controller |
 
 <!-- REPOSITORY-DIRECTORY:END -->
+
+## Operating Instructions
+
+
+### Direct route: Exposure Therapy Workshop
+
+Edit the [canonical Workshop source](Applications/Exposure%20Therapy%20Workshop/Exposure%20Therapy%20Workshop%20v1.2.html), not the generated [root public Workshop URL](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) or [Workshops compatibility URL](https://thytabakman-jpg.github.io/Personal-Tools/Workshops/Exposure%20Therapy%20Workshop%20v1.2.html). [Build Library Site](docs/Build%20Library%20Site.py) stages both byte-identical URLs using the existing [Sync Library](docs/Sync%20Library%20v1.py) mirror contract. The embedded renderer is preserved during the internal move; future renderer deduplication is a separate verified phase.
+
+### Direct route: standalone Triangles
+
+For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or OBS clean display, go to the [independent release procedure](Applications/Triangles/README.md#start-here-change--live-website). Personal-Tools owns the canonical public application and reviewed generated artifacts under `docs/Triangles/`; the existing Pages workflow publishes them. The private Study Guide compatibility copy in ICC-System is not an independent standalone release authority. Do not modify or deploy the Study Guide as part of standalone publication.
+
+
+### Operations reference
+
+For execution, tool selection, collaboration, release and verification, use the [canonical Personal Tools operations guide](Documentation/Operations.md). It owns the detailed procedures; this README is the repository entry point.
