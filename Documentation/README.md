@@ -23,7 +23,6 @@ Use [current task routes](#start-here-current-task-routes) for action ownership.
 - [Optional controller](#optional-controller)
 - [Development priorities](#development-priorities)
 - [Recovery and migration constraints](#recovery-and-migration-constraints)
-- [Shared collaboration and mathematical optimization](#shared-collaboration-and-mathematical-optimization)
 - [Tool continuity and terminology](#tool-continuity-and-terminology)
 
 ## Start here: current task routes
