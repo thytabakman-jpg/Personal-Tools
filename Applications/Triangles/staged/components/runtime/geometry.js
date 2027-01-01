@@ -317,7 +317,7 @@ function drawLeafDive(k,interactive=true){
  const portal=terminalPortal(k,camera);
  const frame=terminalDiveFrame(portal,base,dest,Math.max(6,sceneScale()*.93)*camera.zoom,p);
  if(frame.outerAlpha>.001)drawAny(current(),camera,{alpha:frame.outerAlpha,scale:frame.outerScale,at:frame.outerAt,exclude:k,labelAlpha:1-ease(clamp(p/.38,0,1))});
- terminalGlyph(k,frame.at,frame.radius,p);
+ terminalGlyph(k,frame.at,frame.radius,p,camera);
  // The parent lens renderer excludes the selected lens and its label during
  // the dive. Restore that label continuously at the portal before the
  // settled parent renderer takes over on the reverse terminal frame.
@@ -385,7 +385,7 @@ function defenceMotionFrame(t,index,still=false){
  }
  return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
 }
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
@@ -451,12 +451,11 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
  const stimulus=b=>{ring(b,.085,c,.70);dot(b,.035,c,.85);};
  const cueGlyph=(a,rad=.11,opacity=1)=>{poly([[a[0]-rad,a[1]],[a[0],a[1]-rad],[a[0]+rad,a[1]],[a[0],a[1]+rad]],c,opacity,1.5,true);dot(a,.035,c,.8*opacity);};
  const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=p(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
- // Native Canvas 3D terminal pilot: world coordinates stay separate from screen pixels.
- // Use the same camera-vector/perspective convention as project(), centred on this glyph.
+ // Native camera projection in glyph-local screen coordinates. cameraVector()
+ // preserves the host's handedness, parent motion, yaw and pitch. The glyph
+ // anchor/radius remain controlled by the terminal portal's existing layout.
  const spatial=(v3)=>{
-  const yaw=.38+(reduced?0:.24*Math.sin(t*.17)),pitch=.28+(reduced?0:.12*Math.cos(t*.13));
-  const [x,y,z]=v3,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-  const xx=x*cy+z*sy,zz=-x*sy+z*cy,yy=y*cp-zz*sp,depth=y*sp+zz*cp;
+  const [xx,yy,depth]=cameraVector(v3,hostCamera);
   const f3=4.8/(4.8+depth);
   return {x:at.x+r*xx*f3,y:at.y+r*yy*f3,z:depth,f:f3};
  };
@@ -767,8 +766,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
  }finally{paint.restore();}
  return true;
 }
-function terminalGlyph(k,at,r,detail=0){
- if(reviewedTerminalGlyph(k,at,r,detail))return;
+function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
+ if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
  const c=displayConceptColour(k),t=isGyroPhase*3,osc=(v)=>.5+.5*Math.sin(v),f=osc(t),
    angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle),
    pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)}),
@@ -912,7 +911,7 @@ function node(p, k, hot, detail = 1) {
     }
     const at=semanticAnchor(p),radius=terminalPortalRadius(p);
     p.terminalHit={x:at.x,y:at.y,r:radius};
-    terminalGlyph(k,at,radius,0);
+    terminalGlyph(k,at,radius,0,p.sceneCamera||cameraFor(k));
 }
 // === Relationship glyph path registry ===
 // Relationship line symbols: shared normalized paths, one semantic design per authored
