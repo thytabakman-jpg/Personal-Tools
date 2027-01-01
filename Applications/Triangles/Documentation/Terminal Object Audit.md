@@ -14,7 +14,6 @@
 | OBS output | [presentation-display.js](../staged/components/runtime/presentation-display.js) |
 | Shared native Gallery component transport | [component-gallery-adapter.js](../staged/component-gallery-adapter.js) |
 | Hierarchical detail objects (different registry) | [object-registry.js](../staged/components/model/object-registry.js) |
-| Isolated experimental 3D helper (not loaded by production manifest) | [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) |
 
 `reviewedTerminalGlyph()` accepts **27** terminal identities. This accepted-name dispatch is the effective reviewed-terminal registry. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
 
@@ -22,7 +21,7 @@
 
 The application already has a native 3D camera and perspective projection in [geometry.js](../staged/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Current integration:** the three-object pilot's local `spatial()` now receives the host camera through the terminal painter and calls native `projectCameraVector()` for rotation and projection. It retains a glyph-local screen anchor/radius through the shared projection function; browser and Gallery camera regressions remain to be executed. The isolated [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
+**Current integration:** the three-object pilot's local `spatial()` now receives the host camera through the terminal painter and calls native `projectCameraVector()` for rotation and projection. It retains a glyph-local screen anchor/radius through the shared projection function; browser and Gallery camera regressions remain to be executed. The retired experimental projector is not part of the production renderer; keep all terminal projection in native geometry.js.
 
 ## Why many objects look 2D
 
@@ -52,7 +51,7 @@ The first code pilot changed `Possibility`, `Choice` and `Necessity` in [`review
 | Choice | The same alternatives remain visible, with one committed path | Does selection read as an action, not merely a brighter option? |
 | Necessity | A stable invariant appears across spatially different contexts | Can the viewer recognise the same proposition in each context? |
 
-**Known limitation:** This pilot now uses the host camera vector, but its glyph-local screen scaling and full browser behaviour have not been independently verified. The isolated `terminal-3d-primitives.js` helper is not wired into the production manifest. Reconcile these with the existing native projection before expanding the family. The code commit alone does **not** prove a published release.
+**Known limitation:** This pilot now uses the host camera vector, but its glyph-local screen scaling and full browser behaviour have not been independently verified. The production manifest uses native geometry.js for projection; validate that path before expanding the family. The code commit alone does **not** prove a published release.
 
 ## Five-part object design contract
 
@@ -64,7 +63,7 @@ For every new or revised terminal object, record these five decisions in the imp
 4. **Motion:** The semantic event over time, with a meaningful static or reduced-motion state; avoid movement solely for decoration.
 5. **Evidence:** A focused executable assertion for geometry/selection/animation and a native integration check in both standalone Triangles and Gallery. Aesthetic screenshots may refine quality, but are not a universal prerequisite.
 
-**Camera integration status:** The pilot's glyph-local `spatial()` now uses native `projectCameraVector(v3,hostCamera,anchor,scale)` instead of an independent yaw/pitch or perspective equation. This is a source integration repair, not yet a verified production release. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. Keep the experimental `terminal-3d-primitives.js` out of the production manifest unless it is reconciled into the single canonical projection implementation.
+**Camera integration status:** The pilot's glyph-local `spatial()` now uses native `projectCameraVector(v3,hostCamera,anchor,scale)` instead of an independent yaw/pitch or perspective equation. This is a source integration repair, not yet a verified production release. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. The obsolete experimental projector and its isolated test were retired; use the single canonical projection implementation.
 
 ## Pedagogical design rules
 
@@ -83,6 +82,8 @@ Read the current implementation, apply the five-part design contract to the high
 
 ## Source-confirmed 3D repair triage (2027-01-01)
 
+**Cleanup decision:** The unused `staged/components/runtime/terminal-3d-primitives.js` experiment and its sole dedicated test `tests/terminal-3d-primitives.test.cjs` were removed after verifying the production manifest excludes the helper. Their standalone geometric assertions were not production renderer tests; retain canonical camera tests and native Gallery integration checks.
+
 This table distinguishes **code inspection** from browser visual QA. It is not a claim that the current live Pages release contains the latest staged source. The canonical reviewed-name dispatch in `geometry.js` is the inventory; no additional registry is needed.
 
 | Source implementation | Reviewed identities | Confirmed geometry path | Next independently useful repair |
@@ -94,4 +95,4 @@ This table distinguishes **code inspection** from browser visual QA. It is not a
 
 **Source-level acceptance checks:** (1) Rotate the host camera and verify actual projected depth changes; (2) verify an object's foreground/background order across viewpoints; (3) verify a static/reduced-motion pose communicates the intended concept; (4) verify native/Gallery identity and camera parity; (5) verify OBS does not modify foreground pixels. Browser captures and the live release receipt are required before claiming visual-quality or deployed-state verification.
 
-**Repair ownership:** `geometry.js` owns terminal shapes and native projection; `animation.js` owns shared phase/frame timing; `semantic-geometry.js` owns other semantic stages, not the reviewed terminal registry; `component-gallery-adapter.js` forwards Gallery camera/timeline state; `presentation-display.js` owns optional OBS glow; `object-registry.js` owns hierarchical detail records, not reviewed glyphs; `terminal-3d-primitives.js` remains an unmanifested experiment. Do not expand its duplicate projector.
+**Repair ownership:** `geometry.js` owns terminal shapes and native projection; `animation.js` owns shared phase/frame timing; `semantic-geometry.js` owns other semantic stages, not the reviewed terminal registry; `component-gallery-adapter.js` forwards Gallery camera/timeline state; `presentation-display.js` owns optional OBS glow; `object-registry.js` owns hierarchical detail records, not reviewed glyphs; the redundant experimental projector was retired. Do not reintroduce a duplicate camera.
