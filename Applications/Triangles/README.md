@@ -14,13 +14,21 @@ For a request to grade, improve or repair all terminal objects, distinguish **as
 
 Inspect each identity in [the canonical glyph registry](staged/components/runtime/terminal-objects.js) through [the native camera](staged/components/runtime/geometry.js) and [Gallery adapter](staged/component-gallery-adapter.js). Record conceptual distinctions, meaningful XYZ depth, semantic motion, reduced-motion legibility and the rendered result separately. Source code that constructs 3D points does **not** alone prove the object looks or teaches in 3D. Repair only demonstrated weaknesses in the existing shared renderer, then use [the existing release procedure](#start-here-change--live-website) when publication is part of the request. Do not add a second camera, a new workflow or a separate Gallery glyph implementation.
 
+## Repair work versus publication: no artificial gate
+
+**Source repair is independently executable.** For a request to inspect, grade, fix or improve terminal objects, continue the source-level find → repair → focused check (when executable) → commit cycle across remaining objects. Browser screenshots, owner interaction, complete release preparation and Pages read-back are **not prerequisites for the next independent source repair**. An unavailable browser or workflow dispatcher blocks only the verification or publication step that actually needs it; do not stop unrelated repairs or ask the owner to change devices merely to continue source work.
+
+**Verification is proportional to the change.** Use available source inspection, focused assertions and existing tests as appropriate. Record what was actually run; never describe source inspection as a passing browser test or an unviewed image as visually graded. If a particular repair depends on a missing capability, identify that narrow dependency and continue other independent repairs.
+
+**Publication remains a separate completion milestone.** When the request includes live publication, retain the existing qualified four-artifact release process below, and attempt the authorised execution route when available. Never hand-edit generated Pages HTML or claim that a source commit is live. An unavailable publication capability does not undo completed source improvements or create a new approval gate. Report source completion and publication status separately, without repeatedly rechecking the same known unavailable capability during each object repair.
+
 ## Standalone release acceptance test
 
 Given a terminal-symbol or geometry repair, locate the actual editable source under [`staged/`](staged/), trace its renderer consumer and Gallery relationship, then run the documented focused checks. Verify the published GitHub Pages result independently after an authorised release. The ICC-System compatibility mirror is not the primary editing location, and a successful public release does not publish the combined Study Guide. A passing test records source identity, affected consumer, test evidence and actual live destination.
 
 ## Start here: change → live website
 
-A request to fix or improve the **public Triangles website** includes implementation **and publication**, not merely a source commit.
+A request explicitly including **live publication** includes both implementation and publication. Work on source repairs continues independently when publication capability is unavailable; do not conflate source completion with a live release.
 
 1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical [staged source](staged/) files. Gallery uses the shared renderer, not a second artwork implementation.
 2. Run the focused tests and repair failures. For a complete standalone release, prepare the existing release candidate on authorised local/self-hosted Windows with Python, Node 22 and Edge:
