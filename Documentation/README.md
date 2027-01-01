@@ -96,7 +96,7 @@ This document routes current tool guidance and implementation references. **For 
 | Choose a tool or locate its governing semantics | [Tool specifications](Tool%20Specifications/) and [Knowledge Web](Knowledge%20Web.md#2-find-what-you-need) | [Tests](../Tests/) and relevant specification |
 | Find executable Python implementation | [Core](../Core/), [Tools](../Tools/) | [Tool selection and boundaries](#tool-selection-and-boundaries) |
 | Find host-side maintenance | [Maintenance README](../Maintenance/README.md) | [Execution README](Execution/README.md) |
-| Change public 3D Triangles | [Triangles source guide](../Applications/Triangles/README.md) | [Native projection](../Applications/Triangles/staged/components/runtime/geometry.js) and [terminal artwork](../Applications/Triangles/staged/components/runtime/terminal-objects.js) |
+| Change public 3D Triangles | [Triangles source guide](../Applications/Triangles/README.md) | [Native projection and Canvas painter](../Applications/Triangles/staged/components/runtime/geometry.js), [terminal artwork](../Applications/Triangles/staged/components/runtime/terminal-objects.js), [relationship silhouettes](../Applications/Triangles/staged/components/model/visual-definitions.js), [relationship animation](../Applications/Triangles/staged/components/runtime/animation.js) and [semantic dive navigation](../Applications/Triangles/staged/components/runtime/navigation.js) |
 | Change educational SVGs | [Drawing Library task router](../docs/README.md) | [Library Knowledge Web](../docs/Drawing%20Library%20Knowledge%20Web%20v1.md) |
 | Investigate past work | [Repository Knowledge Web](Knowledge%20Web.md) | Verify against current code and tests before applying historical claims |
 
