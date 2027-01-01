@@ -10,7 +10,7 @@ The dependency direction is **Personal-Tools canonical Triangle renderer -> qual
 
 Completion evidence requires all of the following, recorded with exact source and deployed revisions: (1) six distinct Fight, Flight, Freeze, Submission, Avoidance and Guarding animations pass full integrated application qualification; (2) authorised standalone Triangles release is live and its public geometry includes the six-response renderer, with Study Guide regression preserved; (3) regenerated Triangle Gallery selects the matching revision-pinned native component; (4) Drawing Library Pages is published; (5) a live browser check opens **Triangle Gallery > Terminal Objects > Defence**, confirms all six are simultaneously visible, independently moving locally within the shared floating frame, and verifies rotation, pause, reset and reduced-motion behaviour. A successful commit, unit test, build, queued workflow or stale gallery is not a substitute for the final live check.
 
-If publication or verification is blocked, record the specific blocker and keep status **NOT DELIVERED**. This cross-repository delivery gate supplements the shared release ledger in [Shared release instructions](../Documentation/Integration/CLAUDE%20Release.md).
+If publication or verification is blocked, record the specific blocker and keep status **NOT DELIVERED**. This cross-repository delivery gate supplements the shared release ledger in [Shared release instructions](../../Integration/CLAUDE%20Release.md).
 
 ---
 
