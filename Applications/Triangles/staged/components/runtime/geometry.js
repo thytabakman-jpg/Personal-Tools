@@ -1,7 +1,7 @@
 /*
  * AI architecture map: runtime/geometry.js
  * Purpose: Production Canvas projection, geometry and scene painter.
- * Entry points (search exact symbols): resize, cameraVector, project, reviewedTerminalGlyph, terminalGlyph, drawScene.
+ * Entry points (search exact symbols): resize, cameraVector, projectCameraVector, project, reviewedTerminalGlyph, terminalGlyph, drawScene.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md owns terminal semantics;
  * Applications/Triangles/README.md owns the release. Gallery forwards camera state via staged/component-gallery-adapter.js.
  * Terminal 3D pilot has glyph-local spatial() scaling; native cameraVector remains the rotation authority.
@@ -18,7 +18,7 @@
  * Camera controls enter via the native component transport; Gallery does not paint
  * terminal artwork independently. The reviewed glyph painter receives the host camera alongside its screen
  * anchor/radius. The three-object pilot calls cameraVector() through spatial(),
- * but still applies glyph-local scale and perspective rather than project().
+ * and shares projectCameraVector() with project(), using its caller-owned anchor/scale.
  * Verify camera-responsive output, zoom/pan parity and Gallery behaviour before
  * extending the pilot.
  *
@@ -37,7 +37,7 @@
  * drawCurrent / drawScene: navigation state to painted scene.
  * relationGlyphFrame / drawRelationGlyph: relationship semantics and painting.
  * See Applications/Triangles/Documentation/Terminal Object Audit.md for teaching contracts.
- * A glyph-local spatial() pilot is transitional and does not own the host camera.
+ * Glyph-local spatial() uses the shared projector with caller-owned screen anchor/radius.
  * Keep this source as the native renderer shared by standalone Triangles and Gallery.
  */
 /* === Production Canvas geometry and scene renderer === */
@@ -72,6 +72,14 @@ function cameraVector(v, camera) {
     q=motionRotateVector(q,[0,1,0],-camera.yaw);
     return motionRotateVector(q,[1,0,0],camera.pitch);
 }
+// Shared perspective for world-space scenes and local terminal glyphs.
+// anchor is a screen-space point; scale is pixels per local/world unit.
+// cameraVector owns rotation, so projection must not rotate a second time.
+function projectCameraVector(v, camera, anchor, scale) {
+    const [xx, yy, depth] = cameraVector(v, camera);
+    const f = 4.8 / (4.8 + depth);
+    return {x: anchor.x + xx * scale * f, y: anchor.y + yy * scale * f, z: depth, f};
+}
 function labelBands() {
     return {top: 76, bottom: H - 65, clipTop: 64, clipBottom: H - 48};
 }
@@ -88,15 +96,9 @@ function clipVisualGeometry() {
 }
 // True scale: high zoom intentionally allows geometry outside the viewport.
 function project(v, camera) {
-    const [xx, yy, depth] = cameraVector(v, camera);
-    const scale = sceneScale() * camera.zoom;
-    const perspective = 4.8 / (4.8 + depth);
-    return {
-        x: W * .5 + (camera.panX || 0) + xx * scale * perspective,
-        y: stageCentreY() + (camera.panY || 0) + yy * scale * perspective,
-        z: depth,
-        f: perspective
-    };
+    return projectCameraVector(v, camera,
+        {x: W * .5 + (camera.panX || 0), y: stageCentreY() + (camera.panY || 0)},
+        sceneScale() * camera.zoom);
 }
 function coords(k, camera) {
     const nodes = data[k].nodes, count = nodes.length;
@@ -464,15 +466,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Native camera projection in glyph-local screen coordinates. cameraVector()
  // preserves the host's handedness, parent motion, yaw and pitch. The glyph
  // anchor/radius remain controlled by the terminal portal's existing layout.
- // Glyph-local world coordinates use the same rigid camera rotation and
- // perspective constant as project(). The screen anchor/radius are supplied by
- // the caller; do not apply sceneScale(), pan or zoom again at this boundary.
+ // Glyph-local world coordinates share the production camera projector.
+ // The caller owns screen anchor/radius; never apply global pan/zoom twice.
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
- const spatial=(v3)=>{
-  const [xx,yy,depth]=cameraVector(v3,hostCamera);
-  const f3=4.8/(4.8+depth);
-  return {x:at.x+r*xx*f3,y:at.y+r*yy*f3,z:depth,f:f3};
- };
+ const spatial=(v3)=>projectCameraVector(v3,hostCamera,at,r);
  const spatialLine=(a,b,opacity=.8,w=1)=>{
   const aa=spatial(a),bb=spatial(b);
   line(aa,bb,c,c,width(w),opacity,paint);
