@@ -43,4 +43,6 @@ jobs:
             $html = Get-Content -LiteralPath $file -Raw
             if (!$html.Contains('triangleVisualData') -or !$html.Contains('<canvas')) { throw ('Invalid output: ' + $name) }
           }
+          & $python 'Applications/Triangles/tools/verify_outputs.py' $output
+          if ($LASTEXITCODE -ne 0) { throw 'Generated-page structural verification failed' }
           Write-Host 'Static build qualification passed; browser interaction qualification remains separate.'
