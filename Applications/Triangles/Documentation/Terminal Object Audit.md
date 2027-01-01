@@ -21,11 +21,7 @@
 
 The application already has a native 3D camera and perspective projection in [geometry.js](../staged/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Current integration:** the three-object pilot's local `spatial()` now receives the host camera through the terminal painter and calls native `projectCameraVector()` for rotation and projection. It retains a glyph-local screen anchor/radius through the shared projection function; browser and Gallery camera regressions remain to be executed. The retired experimental projector is not part of the production renderer; keep all terminal projection in native geometry.js.
-
-## Why many objects look 2D
-
-The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinates (`at.x + r*x`, `at.y + r*y`). Its lines, circles and motion remain planar. The existing [`project(v,camera)`](../staged/components/runtime/geometry.js) already handles world coordinates, camera rotation and perspective. Reuse that camera convention rather than introducing a second production projector. **Depth-bearing coordinates alone are not sufficient for good 3D**: visible depth changes, silhouette, overlap, material hierarchy and useful camera motion matter.
+**Current geometry contract:** `terminalSpatialPainter()` uses the existing host camera through `terminalCoordinateContract()`. Every reviewed identity supplies its own XYZ structures, with shaded beams, depth-dependent nodes, surfaces and spatial motion. `oughtPeerWorld()` supplies four equal peer anchors for Ought groups; `oughtTerminalModel()` supplies concept-specific scenes for the sixteen research details. Neither owns a second camera or introduces a fifth concept.
 
 ## Reviewed terminal inventory
 
@@ -40,18 +36,6 @@ The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinate
 | Reactive | Orienting, Approach, Defence | Show attention, movement toward and distinct threat responses |
 
 The inventory describes **conceptual families**, not a current visual-quality score. Inspect [geometry.js](../staged/components/runtime/geometry.js) for the current implementation before deciding an object is still flat.
-
-## Three-object implementation: code committed, publication unverified
-
-The first code pilot changed `Possibility`, `Choice` and `Necessity` in [`reviewedTerminalGlyph()`](../staged/components/runtime/geometry.js) ([commit 8805dcc8](https://github.com/thytabakman-jpg/Personal-Tools/commit/8805dcc8f454945b529db82ba0efd5389b025586)).
-
-| Object | Intended spatial semantics | Review question |
-| --- | --- | --- |
-| Possibility | Multiple distinct 3D branches remain available | Are alternatives legible without implying a selected one? |
-| Choice | The same alternatives remain visible, with one committed path | Does selection read as an action, not merely a brighter option? |
-| Necessity | A stable invariant appears across spatially different contexts | Can the viewer recognise the same proposition in each context? |
-
-**Known limitation:** This pilot now uses the host camera vector, but its glyph-local screen scaling and full browser behaviour have not been independently verified. The production manifest uses native geometry.js for projection; validate that path before expanding the family. The code commit alone does **not** prove a published release.
 
 ## Five-part object design contract
 
@@ -78,21 +62,13 @@ For every new or revised terminal object, record these five decisions in the imp
 
 Read the current implementation, apply the five-part design contract to the highest-value weak concept, repair the canonical glyph, run focused and native integration tests, and complete the [README's source-to-live workflow](../README.md). Use browser captures for appearance review when available, but do not block a demonstrated code fix solely because a browser session is unavailable. If a real test or release step fails, fix the failure or report the exact blocker.
 
-**Current known work:** The 27-object source inventory is complete; the three-object pilot is committed; isolated geometry tests exist; the pilot's production qualification and live publication have not been established in this audit. Recheck Git commits, generated release hashes and the actual website rather than treating this paragraph as an evergreen status.
+## Repair ownership
 
-## Source-confirmed 3D repair triage (2027-01-01)
+- `geometry.js`: canonical camera, 27 reviewed glyphs and shared spatial painter.
+- `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations.
+- `animation.js`: native phase and frame timing.
+- `component-gallery-adapter.js`: Gallery camera, timeline and identity forwarding.
+- `presentation-display.js`: optional OBS glow.
+- `object-registry.js`: existing hierarchical detail records and source companions.
 
-**Cleanup decision:** The unused `staged/components/runtime/terminal-3d-primitives.js` experiment and its sole dedicated test `tests/terminal-3d-primitives.test.cjs` were removed after verifying the production manifest excludes the helper. Their standalone geometric assertions were not production renderer tests; retain canonical camera tests and native Gallery integration checks.
-
-This table distinguishes **code inspection** from browser visual QA. It is not a claim that the current live Pages release contains the latest staged source. The canonical reviewed-name dispatch in `geometry.js` is the inventory; no additional registry is needed.
-
-| Source implementation | Reviewed identities | Confirmed geometry path | Next independently useful repair |
-| --- | --- | --- | --- |
-| Modal pilot | Possibility, Choice, Necessity | `spatialLine`, `spatialLoop`, `spatialNode` via native `projectCameraVector` | Verify host-camera rotation in native and Gallery; then add depth-aware overlap and surface cues without changing modal semantics. |
-| Flat reviewed glyphs | Be, Do, Reason, Actuality, Desire, Goal, Value, Pleasant, Unpleasant, Neutral, Neural, Bodily, Felt, Self, Situation, Others, Planning, Execution, Context, Repetition, Automaticity, Orienting, Approach, Defence | Reviewed painter's `p([x,y])` screen-space transform and 2D `stroke/dot/ring/poly/agent` helpers | Convert by semantic family, preserving existing identities and fallback behaviour; do not merely extrude decorative outlines. |
-
-**Meaningful distinction:** 3D world coordinates alone are insufficient for volume. The native pilot currently paints projected lines, loops and filled circles; these can remain visually wireframe-like. A shared surface painter, if justified, must reuse `cameraVector`/`projectCameraVector`, support far-to-near ordering and meaningful occlusion, and respect small Gallery previews. It must not introduce a separate camera, animation clock or Gallery renderer.
-
-**Source-level acceptance checks:** (1) Rotate the host camera and verify actual projected depth changes; (2) verify an object's foreground/background order across viewpoints; (3) verify a static/reduced-motion pose communicates the intended concept; (4) verify native/Gallery identity and camera parity; (5) verify OBS does not modify foreground pixels. Browser captures and the live release receipt are required before claiming visual-quality or deployed-state verification.
-
-**Repair ownership:** `geometry.js` owns terminal shapes and native projection; `animation.js` owns shared phase/frame timing; `semantic-geometry.js` owns other semantic stages, not the reviewed terminal registry; `component-gallery-adapter.js` forwards Gallery camera/timeline state; `presentation-display.js` owns optional OBS glow; `object-registry.js` owns hierarchical detail records, not reviewed glyphs; the redundant experimental projector was retired. Do not reintroduce a duplicate camera.
+Inspect front and oblique poses, motion and reduced-motion state using the native component. Pixel changes establish rendering activity, not instructional quality; actual appearance must be reviewed in the deployed application. The release receipt identifies the qualified source.

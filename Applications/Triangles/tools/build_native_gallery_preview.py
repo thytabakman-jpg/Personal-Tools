@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from release_source import S, source_revision
 
-TEMPLATE_BLOB = "2667b1eb0abbd786eac365e217dc5805a9037139"
+TEMPLATE_BLOB = "ac4457117b7ed3da1fb5dde9b1249f6d36f57d13"
 
 
 def replace_once(text, old, new):
@@ -65,10 +65,6 @@ def build(template):
     start = template.index("function draw(r,t){")
     end = template.index("\nfunction drawCard(r)", start)
     template = template[:start] + "function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}\n" + template[end:]
-    # Legacy projection helper is unused after the isolated native handoff.
-    start = template.index("function orientArtwork(r,centre){")
-    end = template.index("\nconst sourceName", start)
-    template = template[:start] + template[end:]
     for forbidden in ("reviewedTerminalGlyph(", "drawRelationGlyph(", "drawIsGyroscope(", "affectAxisPulse("):
         if forbidden in template:
             raise ValueError("A duplicate painter remains in the gallery UI: " + forbidden)

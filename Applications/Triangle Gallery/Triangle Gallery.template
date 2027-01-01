@@ -293,7 +293,7 @@ nav button {
 <!-- === Main Gallery Grid === -->
 <main><p class="meta" id="count"></p><div class="grid" id="grid"></div></main>
 <!-- === Inspector Dialog === -->
-<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><canvas class="inspector-view" id="inspectCanvas" width="400" height="300" tabindex="0" aria-label="Interactive object viewport"></canvas><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Flat artwork rotates as a plane, without artificial thickness. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
+<dialog id="inspector"><div class="inspector-head"><div><h2 id="inspectTitle"></h2><p class="meta" id="inspectSubtitle"></p></div><button id="closeInspector">Close</button></div><canvas class="inspector-view" id="inspectCanvas" width="400" height="300" tabindex="0" aria-label="Interactive object viewport"></canvas><div class="inspector-controls"><div class="toolbar wide"><button id="prevObject">Previous</button><button id="nextObject">Next</button><button id="inspectPause">Pause</button><button id="restartObject">Restart</button><button id="framePrev">−1 frame</button><button id="frameNext">+1 frame</button><button id="resetView">Reset view</button><button id="fullScreen">Full screen</button></div><label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05"></label><label>Animation speed<select id="inspectSpeed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label id="yawLabel">Camera rotation<input id="yawControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label id="pitchLabel">Camera tilt<input id="pitchControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Camera roll<input id="rollControl" type="range" min="-3.14159" max="3.14159" value="0" step="0.01"></label><label>Pan horizontal<input id="panXControl" type="range" min="-90" max="90" value="0" step="1"></label><label>Pan vertical<input id="panYControl" type="range" min="-65" max="65" value="0" step="1"></label><label class="wide">Motion time <span id="timeReadout"></span><input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0"></label><label>Status<select id="inspectStatus"><option value="none">Unmarked</option><option value="good">Looks good</option><option value="fix">Needs fixing</option><option value="hide">Hidden from review</option></select></label><label class="wide">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object"></textarea></label><p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p></div><div class="inspector-meta" id="sourceInfo"></div></dialog>
 <!-- === Footer === -->
 <footer>Source-derived gallery. Review choices stay in this browser and can be exported. Native transition playback remains pending. <span id="buildIdentity">Public Triangle renderer: __SOURCE_DIGEST__</span></footer>
 <script>
@@ -318,10 +318,8 @@ const recs=[
 const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
 const $=id=>document.getElementById(id);
 const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
-const kindNames={triangle:'Native triangle geometry',gyro:'Native gyroscope',tetra:'Native tetrahedron',pad:'Native three-axis geometry',axis:'Native axis artwork',glyph:'Native animated terminal glyph · planar artwork',relation:'Native animated relationship artwork · planar artwork'};
-// Native spatial geometry retains its renderer; planar glyphs orbit as zero-thickness artwork.
+const kindNames={triangle:'Native triangle geometry',gyro:'Native gyroscope',tetra:'Native four-peer research group',pad:'Native three-axis geometry',axis:'Native axis artwork',glyph:'Native animated spatial terminal artwork',relation:'Native animated relationship artwork · planar artwork'};
 // === Utility Functions ===
-const planar=r=>r.kind==='glyph'||r.kind==='relation';
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
 function rotateKey(r,key){
@@ -330,13 +328,6 @@ function rotateKey(r,key){
  else if(key.toLowerCase()==='q'||key.toLowerCase()==='e')r.roll=wrapAngle(r.roll+(key.toLowerCase()==='e'?.1:-.1));
  else return false;
  return true;
-}
-// Orthographic projection of the two basis vectors of the original artwork plane.
-// All source paths, labels, colours and animation remain unmodified; no invented depth.
-function orientArtwork(r,centre){
- const project=v=>motionRotateVector(motionRotateVector(v,[0,1,0],r.yaw),[1,0,0],r.pitch);
- const x=project([1,0,0]),y=project([0,1,0]);
- ctx.translate(centre.x,centre.y);ctx.transform(x[0],x[1],y[0],y[1],0,0);ctx.translate(-centre.x,-centre.y);
 }
 const sourceName=r=>r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
 const defaults=()=>({yaw:0,pitch:0,roll:0,zoom:1,panX:0,panY:0,speed:1,time:0,paused:false});
@@ -391,7 +382,7 @@ function syncInspector(){
  $('inspectPause').textContent=r.paused?'Play':'Pause';
  for(const [id,k] of [['zoomControl','zoom'],['yawControl','yaw'],['pitchControl','pitch'],['rollControl','roll'],['panXControl','panX'],['panYControl','panY'],['inspectSpeed','speed']])$(id).value=String(r[k]);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
- $('sourceInfo').textContent='Source: ICC-System / Projects/Study Guide/Resources/triangle/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
+ $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/staged/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ');
  refreshTime();
 }
 function refreshTime(){if(!selected)return;const t=selected.time;const range=$('timeControl');range.max=String(Math.max(30,Math.ceil(t/30)*30));range.value=String(t);$('timeReadout').textContent=t.toFixed(2)+' s'}
@@ -421,30 +412,8 @@ inspectCanvas.addEventListener('keydown',e=>{if(!selected)return;const r=selecte
 // drawCard(r): renders an individual gallery preview.
 // drawInspector(): renders the selected object in the enlarged inspector.
 // tick(now): advances animation and refreshes visible previews.
-// Camera orientation is assembled in draw(); planar artwork orientation is
-// prepared by orientArtwork(). Source geometry comes from the injected
-// PUBLIC_TRIANGLE_RENDERER block above.
-// The gallery previews are independent canvases, not the Study Guide stage.
-// === Rendering ===
-function draw(r,t){
- ctx=r.ctx;W=r.canvas.width;H=r.canvas.height;
- ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(W/2+(r.panX||0),H/2+(r.panY||0));ctx.scale(r.zoom||1,r.zoom||1);ctx.rotate(r.roll||0);ctx.translate(-W/2,-H/2);try{isGyroPhase=t*SEMANTIC_PHASE_RATE;isGyroPrecession=t*.30;
- previewGyroYaw=r.yaw||0;previewGyroPitch=r.pitch||0;parentSpinAngle=t*8*Math.PI/180;parentRockPhase=t*.55;parentTumbleAngle=(20+8*Math.sin(parentRockPhase))*Math.PI/180;
- padPhase=t*.75;feelingsGyroSpinAngle=-t*6.4*Math.PI/180;feelingsGyroPrecessionAngle=t*.30;
- const centre={x:W/2,y:H/2},camera={yaw:r.yaw,pitch:.91+r.pitch,zoom:1.43,panX:0,panY:-8};
- if(planar(r))orientArtwork(r,centre);
- switch(r.kind){
- case 'triangle': {const pts=coords(r.key,{...camera,yaw:camera.yaw+parentSpinAngle,pitch:camera.pitch+.08*Math.sin(parentRockPhase)});triangleCore(pts,displayConceptColour(r.key),{glow:.7});for(const p of pts){ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;text(p.n,p.x,p.y-14,12,p.color,600)}break;}
- case 'gyro':drawIsGyroscope(v=>({x:centre.x+v[0]*115,y:centre.y+v[1]*115,z:v[2]}));break;
- case 'tetra':{const v=triangleVisualDefinitions['Thoughts.Ought.Four'];drawThoughtsTetra(centre,84,parentSpinAngle+r.yaw+v.phaseOffset,v.colors,['G','Q','I','C'],1,v.tilt+r.pitch*180/Math.PI+8*Math.sin(parentRockPhase));break;}
- case 'pad':
- case 'axis':{const cam={...camera,zoom:1.85,pitch:r.pitch},frame=padFrame(cam,centre),list=[],axes=[['Valence',[1,0,0]],['Arousal',[0,1,0]],['Dominance',[0,0,1]]];for(const [name,v] of axes){if(r.kind==='axis'&&r.key!==name)continue;const fn=affectAttachSpatial(u=>frame(v.map(x=>x*u)),name,frame);affectAxisPulse(fn,name,affectAxisLineState(name,padPhase),1,cam.zoom,true,list)}affectPaintList(list);if(r.kind==='pad')affectCentre(centre,100,padPhase,cam.zoom);break;}
- case 'glyph':reviewedTerminalGlyph(r.key,centre,104,1,ctx);break;
- case 'relation':{const a={x:44,y:150,n:r.edge.a},b={x:356,y:150,n:r.edge.b};line(a,b,displayConceptColour(a.n),displayConceptColour(b.n),2,.92);drawRelationGlyph(r.space,r.edge,a,b,false,3);text(a.n,a.x+12,a.y-24,11,displayConceptColour(a.n),600);text(b.n,b.x-12,b.y-24,11,displayConceptColour(b.n),600);break;}
- }
-}finally{ctx.restore();}
-}
-
+// The canonical renderer is injected by build_native_gallery_preview.py.
+function draw(r,t){throw new Error('Native Triangle adapter is not installed');}
 function drawCard(r){draw(r,r.time)}
 function drawInspector(){if(!selected||!dialog.open)return;draw({...selected,canvas:inspectCanvas,ctx:inspectCtx},selected.time)}
 let last=0,previous=null;window.galleryStats={frames:0,errors:[]};

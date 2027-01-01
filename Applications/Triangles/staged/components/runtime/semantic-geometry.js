@@ -1,7 +1,7 @@
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
- * Ought tetrahedron, Thoughts product space, scene dispatch and navigation zoom.
+ * Ought peer groups, Thoughts product space, scene dispatch and navigation zoom.
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
  * Boundary: runtime/geometry.js owns production cameraVector/project and
@@ -19,7 +19,7 @@
  * motion; decorative perspective must not reverse meaning or selection.
  *
  * Responsibility zones (source order): semantic identities and projection;
- * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
+ * affect and valence coordinates; Is gyroscope; Ought geometry;
  * Thoughts product space; semantic scene dispatch; affect alternatives;
  * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
  * Do not split or reorder without checking manifest order, hit registration,
@@ -143,12 +143,13 @@ function semanticProject(k, camera, at, scale) {
     const centre = semanticNames.includes(k)
         ? affectStageLayout(at, scale * camera.zoom).axis
         : at;
-    return ([x, y, z]) => ({
+    const frame=([x, y, z]) => ({
         x: centre.x + x * radius,
         y: centre.y + y * radius,
         z: 0,
         f: 1
     });
+    frame.camera=camera;return frame;
 }
 function semanticAnchor(point) {
     if (!point.world || !point.sceneCamera) return point;
@@ -180,7 +181,8 @@ function semanticPreviewFrame(k,p){
   }
  }
  if(k==='Feelings')return semanticProject(k,{...defaultCamera(),zoom:1},p,r/padReferenceRadius());
- return ([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
+ const frame=([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
+ frame.camera=p.sceneCamera||view();return frame;
 }
 // === Is gyroscope geometry and rendering ===
 function isGyroRings(radius){
@@ -374,59 +376,33 @@ function drawIsGyroscope(frame,{detail=1,alpha=1,interactive=false,exclude=null,
  return pts;
 }
 
-// === Shared tetrahedron geometry ===
-/* Thoughts: a shared regular tetrahedron for the Four and all three
-   target-specific members of the Twelve. Coordinates are local, then projected. */
-const thoughtsTetraFaces=[[0,1,2],[0,2,3],[0,3,1],[1,2,3]];
-function thoughtsTetraPoints(at,r,angle,tilt=22*Math.PI/180){
-  // Unit base circumradius gives edge length sqrt(3) and apex height sqrt(2).
-  // Subtract one quarter of the apex height to centre all four vertices.
-  const height=Math.SQRT2;
-  return [0,1,2,3].map(i=>{
-    const phase=angle+(i-1)*Math.PI*2/3;
-    const base=i===0?[0,0,height*3/4]:[0,1,-height/4];
-    const local=motionRotateVector(base,[0,0,1],-phase);
-    const [x,y,z]=motionRotateVector(local,[1,0,0],Math.PI/2-tilt);
-    return {x:at.x+r*x,y:at.y+r*y,z};
-  });
+// === Shared Ought peer-group geometry ===
+// Four equally ranked research concepts share an orbital grouping. The ring
+// is a navigation envelope, not a logical relation or a fifth concept.
+// There are no faces, diagonals, or apex. Both hit targets and painting use
+// the same native camera and four authored peer anchors.
+function oughtPeerWorld(angle,tilt){
+ return Array.from({length:4},(_,i)=>{
+  const phase=angle-Math.PI/2+i*Math.PI/2;
+  return motionRotateVector([.78*Math.cos(phase),.78*Math.sin(phase),0],[1,0,0],tilt);
+ });
 }
-function drawThoughtsTetra(at,r,angle,colours,labels,detail,tilt,drawVertices=true){
-  const pts=thoughtsTetraPoints(at,r,angle,tilt*Math.PI/180).map((p,i)=>({...p,color:colours[i]}));
-  const pulse=reduced?.48:motionWave(motionSeconds()*1.25);
-  const faces = thoughtsTetraFaces.map(face => face.map(index => pts[index]));
-  faces.sort((left, right) =>
-   right.reduce((sum, point) => sum + point.z, 0) - left.reduce((sum, point) => sum + point.z, 0)
-  );
-  for(const f of faces){
-    ctx.save();polygon(f);ctx.fillStyle=f[0].color;ctx.globalAlpha*=.085+.035*pulse;ctx.fill();ctx.restore();
-  }
-  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
-    const a=pts[i],b=pts[j],width=Math.max(.7,Math.min(1.7,r/12));
-    ctx.save();ctx.globalAlpha*=.13+.10*pulse;ctx.shadowColor=a.color;ctx.shadowBlur=3+5*pulse;
-    line(a,b,a.color,b.color,width*1.8,.58);ctx.restore();
-    line(a,b,a.color,b.color,width,.92);
-  }
-  if(drawVertices){
-   ctx.save();
-   ctx.globalAlpha*=typeof drawVertices==='number'?drawVertices:1;
-   for(const i of [0,1,2,3].sort((a,b)=>pts[b].z-pts[a].z)){
-    const p=pts[i],dotR=detail>.7?Math.min(9,Math.max(3,r*.19)):Math.max(1.1,Math.min(3,r*.14));
-    const haloR=Math.max(4,dotR*(2.5+.55*pulse));
-    ctx.save();const halo=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,haloR);
-    halo.addColorStop(0,p.color);halo.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.globalAlpha*=.13+.10*pulse;
-    ctx.fillStyle=halo;
-    ctx.beginPath();ctx.arc(p.x,p.y,haloR,0,Math.PI*2);
-    ctx.fill();ctx.restore();
-    ctx.save();ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=4+5*pulse;
-    ctx.beginPath();ctx.arc(p.x,p.y,dotR,0,Math.PI*2);ctx.fill();
-    if(detail>.7&&dotR>=5&&labels&&labels[i]){
-      ctx.shadowBlur=0;ctx.fillStyle='#101827';ctx.font='700 '+Math.min(10,dotR*1.25)+'px system-ui';
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[i],p.x,p.y);
-    }
-    ctx.restore();
-  }ctx.restore();}
-  return pts;
+function oughtPeerPoints(at,r,angle,tilt,camera){
+ const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ return oughtPeerWorld(angle,tilt).map(art.project);
+}
+function drawOughtPeers(at,r,angle,colours,detail,tilt,camera,drawVertices=true){
+ const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ const world=oughtPeerWorld(angle,tilt),pts=world.map((v,i)=>({...art.project(v),color:colours[i]}));
+ const ring=Array.from({length:24},(_,i)=>{const t=i*2*Math.PI/24;
+  return motionRotateVector([.78*Math.cos(t),.78*Math.sin(t),0],[1,0,0],tilt);});
+ art.path(ring,.28,.8,color('Ought'),true);
+ if(drawVertices){
+  const opacity=typeof drawVertices==='number'?drawVertices:1;
+  art.farToNear(world.map((v,i)=>({v,i})),p=>p.v).forEach(({v,i})=>
+   art.node(v,detail>.7?.115:.14,opacity,colours[i]));
+ }
+ return pts;
 }
 // === Ought group identities and root layout ===
 /* Ought research: native geometry. Stable research record IDs and companions remain
@@ -448,17 +424,9 @@ function oughtGroupColours(g){
  const palette=thoughtsVisual.framework;
  return oughtFrameworkIds.map(id=>palette[oughtFrameworkColourIndex[id]]);
 }
-function oughtGroupPhase(g,detail=0){
- const offset=oughtGroupSpec(g).phaseOffset;
- if(reduced)return offset;
- if(detail<=0)return childPhase+offset;
- if(detail>=1)return parentSpinAngle+offset;
- return motionBlendAngle(childPhase,parentSpinAngle,detail,oughtNativeMotion?.rotationDelta??null)+offset;
-}
-function oughtGroupPose(g,camera,detail){
- const spec=oughtGroupSpec(g),rock=(parentTumbleAngle-20*Math.PI/180)*180/Math.PI;
- return {angle:oughtGroupPhase(g,detail)+camera.yaw*detail,
-  tilt:clamp(spec.tilt+((camera.pitch-.91)*180/Math.PI+rock)*detail,12,70)};
+function oughtGroupPose(g){
+ const spec=oughtGroupSpec(g);
+ return {angle:spec.phaseOffset,tilt:spec.tilt*Math.PI/180};
 }
 function oughtRootLayout(frame){
  const at=frame([0,0,0]),u=frame([1,0,0]),r=Math.max(1,Math.hypot(u.x-at.x,u.y-at.y));
@@ -477,7 +445,7 @@ function oughtRootLayout(frame){
  // A fixed title clears the entire orbit; labels follow their own anchor.
  // On compact stages, short labels sit on the lower part of the object
  // rather than occupying the narrow gap to the next rotating object.
- const bound=Math.sqrt(9/8),fs=Math.min(W<500?10:13,Math.max(8,r*.11)),titleFs=Math.min(W<500?11:15,Math.max(9,r*.13));
+ const bound=1.05,fs=Math.min(W<500?10:13,Math.max(8,r*.11)),titleFs=Math.min(W<500?11:15,Math.max(9,r*.13));
  const gap=Math.max(2,Math.min(5,r*.025)),labelY={};
  const outside=motionSmooth((r-140)/20);
  for(const [g,a] of Object.entries(out)){
@@ -486,8 +454,9 @@ function oughtRootLayout(frame){
  }
  return {at,r,groups:out,labelY,fs,titleFs,twelveTitle:{x,y:y-R-r*t.radius*bound-gap-titleFs*.6}};
 }
-function tetraFocusPaths(points){
- return points.flatMap((a,i)=>points.slice(i+1).map(b=>({points:[a,b],color:a.color,closed:false})));
+function oughtFocusPaths(points){
+ const hull=projectedHull(points);
+ return hull.length>1?[{points:hull,color:points[0].color||color('Ought'),closed:hull.length>2}]:[];
 }
 function oughtRootNames(layout){
  const names=Object.fromEntries(oughtGroups.map(g=>[g,oughtGroupName(g)]));
@@ -510,10 +479,10 @@ function drawThoughtsOught(frame,{detail=1,interactive=false,exclude=null,portal
  }
  for(const g of oughtGroups){
   if(g===exclude)continue;
-  const a=layout.groups[g],s=oughtGroupSpec(g);
-  const geom=drawThoughtsTetra(a,a.r,oughtGroupPhase(g),oughtGroupColours(g),[],detail,s.tilt);
+  const a=layout.groups[g],pose=oughtGroupPose(g);
+  const geom=drawOughtPeers(a,a.r,pose.angle,oughtGroupColours(g),detail,pose.tilt,frame.camera||view());
   if(portalVertices)portalVertices.push(...geom);
-  const focusPaths=tetraFocusPaths(geom);
+  const focusPaths=oughtFocusPaths(geom);
   if(focusGeometry)focusGeometry.paths.push(...focusPaths);
   const label=names[g],fs=layout.fs,labelY=layout.labelY[g];
   const col=g==='Four'?'#eef5ff':color(g),p={...a,n:g,color:col,portalPoints:projectedHull(geom),focusPaths};
@@ -531,75 +500,53 @@ function drawThoughtsOught(frame,{detail=1,interactive=false,exclude=null,portal
 }
 
 // === Ought detail geometry ===
-/* Concept-specific world-space primitives; the normal Triangle camera, shared
-   OKLab line renderer, palette and stage bounds own all main-stage paint. */
-/* Main-stage Ought geometry is intentionally independent of pedagogical content.
-   The 3D stage draws a tetrahedron from the object's colour; main/companion SVGs,
-   explanatory text and theory-specific diagrams remain in the Learning Companion. */
-function oughtDetailPoints(at,r,camera,breathe){
- const local=[[0,-.78,0],[-.76,.48,.44],[.76,.48,.44],[0,.48,-.86]];
- const projectLocal=v=>{
-  const [cx,cy,cz]=cameraVector(v.map(x=>x*breathe),camera),f=4.8/(4.8+cz);
-  return {x:at.x+cx*r*f,y:at.y+cy*r*f,z:cz,f};
- };
- return local.map(projectLocal);
-}
+// All sixteen records retain their canonical identities and
+// companion diagrams. Each native illustration expresses its authored kind
+// (syntax, quotient, invariance, closure, modal, proof, choice or reason model).
+// These are illustrative relationships, not new logical proof claims.
 function oughtTerminalModel(key,at,r,camera){
  const d=detailRecord(key);if(!d||r<=0)return;
- const c=d.colour||color('Ought'),hi=gradientStops(c,'#eef5ff')[2];
- // The tetrahedron is geometry, not its own motion system. Expanded details
- // use the identical parent spin/rock and camera projection as regular geometry.
- // Keep the semantic light and breathing, with no extra local spin or bob.
- const now=motionSeconds();
- const seed=[...String(key)].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)*.019;
- const pulse=reduced?.48:motionWave(now*1.65+seed);
- const breathe=reduced?1:1+.035*(2*motionWave(now*1.45+seed)-1);
- const vertices=oughtDetailPoints(at,r,camera,breathe),edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
- const faces = thoughtsTetraFaces.map(face => face.map(index => vertices[index]));
- faces.sort((left, right) =>
-  right.reduce((sum, point) => sum + point.z, 0) - left.reduce((sum, point) => sum + point.z, 0)
- );
- for(const face of faces){
-  ctx.save();polygon(face);ctx.fillStyle=c;ctx.globalAlpha*=.11+.035*pulse;ctx.fill();ctx.restore();
+ const c=d.colour||color('Ought'),art=terminalSpatialPainter(at,r,camera,ctx,c);
+ const phase=reduced?.62:motionCycle(motionSeconds()*.23),nodes=[];
+ const node=(p,size=.12,opacity=1,col=c)=>{nodes.push(art.project(p));art.node(p,size,opacity,col);};
+ const chamber=(p,size=.29,opacity=.31)=>{art.shell(p,size,opacity);nodes.push(art.project([p[0]-size,p[1],p[2]]),art.project([p[0]+size,p[1],p[2]]));};
+ const link=(a,b,opacity=.73)=>art.arrow(a,b,opacity,1.5);
+ const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
+ const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
+ switch(d.kind){
+ case 'syntax': // Root-normative formula: atoms inside O vs an atom outside.
+  chamber([-.38,0,-.15],.35);node([-.48,-.10,-.25]);node([-.28,.10,.01]);node([.49,0,.27],.13,.94,'#80B7F0');break;
+ case 'quotient': // Distinct formulations map to the same equivalence class.
+  for(const p of [[-.61,-.27,-.35],[-.61,.27,.35]]){node(p);link(p,b);pulse(p,b);}
+  chamber(b,.29);node(b,.15);break;
+ case 'invariance': // Root facts change; both copied successor profiles stay fixed.
+  for(const [i,p] of [a,b].entries()){node(p,.15,i===0?.54+.44*phase:1-.45*phase);for(const q of [[p[0],-.34,p[2]+.27],[p[0],.34,p[2]-.27]]){link(p,q);node(q,.10);}}
+  break;
+ case 'closure': // Tautology added without changing the class of truth conditions.
+  chamber(o,.64,.28);chamber([-.22,0,-.12],.28,.57);node([-.22,0,-.12],.13);node([.34,-.21,.22],.11,.65);node([.34,.22,-.20],.11,.65);break;
+ case 'modal': // Universal accessible worlds, not agent choice/ability.
+  node(a,.14);for(const q of [[.56,-.39,-.35],[.69,0,.12],[.56,.39,.38]]){link(a,q);chamber(q,.18);node(q,.09);pulse(a,q);}break;
+ case 'proof': // Premises and normative proof target as a proof tree.
+  for(const p of [[-.55,-.35,-.30],[-.55,.35,.28]]){art.box(p,[.24,.19,.24],.32);link(p,o);}
+  art.box(o,[.27,.23,.26],.40);link(o,b);art.box(b,[.29,.26,.26],.50);nodes.push(art.project(a),art.project(o),art.project(b));break;
+ case 'nogap': // Same reduct; incompatible reason rankings remain possible.
+  node(a,.14);for(const [i,q] of [[.48,-.29,-.32],[.48,.29,.35]].entries()){link(a,q,.48);art.box(q,[.39,.23,.30],.28);node([q[0]+.16,q[1]+(i?-.10:.10),q[2]],.09);node([q[0]-.16,q[1]-(i?-.10:.10),q[2]],.12);nodes.push(art.project(q));}
+  break;
+ case 'choice': // Alternative choice cells with the same guaranteed outcome.
+  node(a,.13);for(const q of [[-.05,-.37,-.32],[-.05,.37,.32]]){link(a,q);art.box(q,[.38,.33,.33],.22);node(q,.10);link(q,b);}
+  chamber(b,.22);node(b,.12);break;
+ case 'rankchoice': // Two available actions at different reason ranks.
+  node(a,.13);for(const [i,q] of [[.38,-.31,.31],[.38,.31,-.31]].entries()){link(a,q);art.box(q,[.31,i?.20:.45,.31],i?.24:.58);node(q,i?.09:.15,i?.57:1);}
+  break;
+ case 'threshold': // All actions meeting the baseline threshold entail target.
+  art.face([[-.70,.15,-.52],[.32,.15,-.52],[.32,.15,.52],[-.70,.15,.52]],.18,.6);
+  for(const q of [[-.56,-.31,-.36],[-.10,-.08,.35]]){node(q,.13);link(q,b);pulse(q,b);}
+  node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);break;
+ default: // Future authored kind: preserve identity and learning companion.
+  node(o,.18);break;
  }
- for(const [i,j] of edges){
-  const a=vertices[i],b=vertices[j];
-  ctx.save();ctx.globalAlpha*=.13+.12*pulse;ctx.shadowColor=c;ctx.shadowBlur=4+7*pulse;
-  line(a,b,c,hi,Math.max(1.1,r*.028),.62);ctx.restore();
-  line(a,b,c,hi,Math.max(.8,r*.016),.94);
- }
- for(const p of vertices){
-  const rad=Math.max(1.8,r*.034),haloR=Math.max(5,r*(.12+.018*pulse));
-  ctx.save();const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,haloR*2.4);
-  g.addColorStop(0,hi);g.addColorStop(.36,c);g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.globalAlpha*=.13+.13*pulse;
-  ctx.fillStyle=g;
-  ctx.beginPath();ctx.arc(p.x,p.y,haloR*2.4,0,Math.PI*2);
-  ctx.fill();ctx.restore();
-  ctx.save();ctx.shadowColor=c;ctx.shadowBlur=5+7*pulse;ctx.fillStyle=hi;
-  ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fill();ctx.restore();
- }
- // A single luminous pulse travels around the tetrahedron's edges. Reduced-motion
- // mode keeps the geometric object and its soft glow static.
- if(!reduced){
-  // A closed walk covers all six edges without jumping between nonadjacent edges.
-  const walk=[0,1,2,0,3,1,3,2,0],u=motionCycle((now*.95+seed)/(walk.length-1));
-  const sample=motionPathSampler(walk.map(i=>[vertices[i].x,vertices[i].y]));
-  const point=q=>{const [x,y]=sample(motionCycle(q));return {x,y};};
-  const p=point(u);
-  ctx.save();ctx.shadowColor=hi;ctx.shadowBlur=12;
-  for (let j = 0; j < 7; j++) {
-   const a = point(u - .028 + j * .004);
-   const b = point(u - .028 + (j + 1) * .004);
-   line(a, b, hi, hi, Math.max(1.4, r * .032), .10 + .06 * j);
-  }
-  ctx.restore();
-  const pr=Math.max(2.6,r*.05);ctx.save();
-  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,pr*2.3);
-  g.addColorStop(0,'#ffffff');g.addColorStop(.24,hi);g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.globalAlpha*=.85;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,pr*2.3,0,Math.PI*2);ctx.fill();ctx.restore();
- }
- return vertices;
+ if(r>=95&&d.kind==='nogap'){text('Same information',at.x-r*.49,at.y+r*.62,11,c,600);text('Different reasons',at.x+r*.45,at.y+r*.62,11,c,600);}
+ return nodes.map(v=>({...v,color:c}));
 }
 
 // === Expanded Ought layout and transitions ===
@@ -608,10 +555,10 @@ function oughtExpandedLayout(camera){
  return {...at,r};
 }
 function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
- const {angle:phase,tilt}=oughtGroupPose(g,camera,detail);
+ const {angle:phase,tilt}=oughtGroupPose(g);
  const keys=oughtGroupIds(g),colours=oughtGroupColours(g);
  const vertexAlpha=1-ease(clamp((detail-.15)/.60,0,1));
- const points=drawThoughtsTetra(at,at.r,phase,colours,[],1,tilt,vertexAlpha);
+ const points=drawOughtPeers(at,at.r,phase,colours,1,tilt,camera,vertexAlpha);
  if(detail>.15){
   ctx.save();ctx.globalAlpha*=ease(clamp((detail-.15)/.60,0,1));
   const fs=W<500?10:13;
@@ -620,7 +567,7 @@ function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
   for(let i=0;i<4;i++){
    const p=points[i],key=keys[i];if(key===exclude)continue;
    const vertices=oughtTerminalModel(key,p,at.r*.24,camera);
-   if(vertices)p.focusPaths=tetraFocusPaths(vertices.map(v=>({...v,color:colours[i]})));
+   if(vertices)p.focusPaths=oughtFocusPaths(vertices.map(v=>({...v,color:colours[i]})));
    labels.push({id:key,kind:'node',label:short[i],fs,weight:600,ax:p.x,ay:p.y,p,color:colours[i],visible:true});
   }
   for(const a of layoutSceneLabels('Ought',labels)){
@@ -637,8 +584,8 @@ function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
  return points;
 }
 function oughtTerminalAnchor(g,key,at,camera,detail=1){
- const {angle,tilt}=oughtGroupPose(g,camera,detail);
- const p=thoughtsTetraPoints(at,at.r,angle,tilt*Math.PI/180)[oughtGroupIds(g).indexOf(key)];
+ const {angle,tilt}=oughtGroupPose(g);
+ const p=oughtPeerPoints(at,at.r,angle,tilt,camera)[oughtGroupIds(g).indexOf(key)];
  return {...p,r:Math.max(4,at.r*(detail>.25?.24:.10))};
 }
 function syncOughtNativeMotion() {
@@ -890,7 +837,7 @@ function semanticDraw(k, frame, {
     const aPoint=pts.find(q=>q.n===aName),bPoint=pts.find(q=>q.n===bName);
     if(!aPoint||!bPoint)continue;
     line(aPoint,bPoint,color(aName),color(bName),detail>.2?2.1:1.6,.95);
-    // Only actual authored edges, not dimensional axes, rings or tetrahedron topology.
+    // Only actual authored edges, not dimensional axes or grouping rings.
     if(detail>.7){
      const relation=data[k].relationships.find(r=>(r.a===aName&&r.b===bName)||(r.a===bName&&r.b===aName));
      if(relation){
