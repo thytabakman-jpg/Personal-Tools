@@ -45,7 +45,7 @@ function installTriangleIsolatedView(spec) {
     }
     ctx.translate(-centre.x,-centre.y);
     try{
-      if(kind==='glyph'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name))){
+      if(kind==='glyph'||(kind==='node'&&!isNativeOughtGroup(name))){
         if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
       }else if(kind==='edge'){
         const a={x:W*.12,y:centre.y,n:record.a},b={x:W*.88,y:centre.y,n:record.b};
