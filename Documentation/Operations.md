@@ -4,7 +4,17 @@
 
 Current execution and release procedures. [Root task router](../README.md).
 
+## Role and Scope
+
+
+### Goal
+
+Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.
+
+Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
+
 ## Starting Point
+
 
 ### Choose an operation
 
@@ -22,7 +32,111 @@ This document is a reference, not a mandatory sequence. Begin with the [root tas
 
 These are task alternatives, not additional approval gates. The linked tool specifications and release authorities govern their respective work. Historical receipts do not establish current release status.
 
+## Ownership and Authority
+
+
+### Persistent execution boundary
+
+ChatGPT is the semantic designer, planner, supervisor and exception resolver for a persistent system; it can also perform bounded compatible tasks when invoked. It is not the always-running engine. A separately qualified persistent execution host owns durable queues, scheduling, dispatch, worker monitoring, recovery and receipts. Native reasoning tools and ICC remain independently callable and bounded; they neither require an always-running service for ordinary use nor establish one by being invoked. See the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) and [ICC specification](../ICC/ICC%20Specification.md) for the evidence and controller boundaries. Continuous operation requires a demonstrated host integration, not repeated prompts alone.
+
+## Navigation
+
+
+### Optional reader-oriented tool discovery
+
+Start from the question or work you need to accomplish, rather than from a list of all callable functions. The following are orientation aids, not mandatory chains or proof that a particular tool is bound in a host.
+
+| Job | Relevant starting points | Distinction |
+|---|---|---|
+| Clarify what matters and choose a route | Goal, Requirements, Question, Plan | The target, constraints, missing information and execution route are different objects. |
+| Understand structure and relationships | Architect, Multi-Object, Knowledge Web Explorer, Integrity | A graph relationship is not automatically semantic correctness. |
+| Understand differences and mechanisms | PD/PDAudit, Show Me the Math, Root Cause, Observe | Observations, result-changing distinctions, formal closure and causal hypotheses require different witnesses. |
+| Improve the instructional experience | Pedagogy, Prose, Raise the Ceiling | Communication, wording and comparative opportunity remain distinct. |
+| Repair and reconcile changes | Repair, Reconcile, Consolidate, Currentness | Repair is not publication; a stale basis is not automatically a failed design. |
+| Execute, check and hand off | ICC, Verify, Project Manager, Solve, Transfer | A returned call is not a discharged obligation. |
+| Retrieve or identify resources | Search, Name, Local AI | Availability, identification, retrieval and actual model quality are separate claims. |
+
+After verifying the pinned portable archive, a fresh isolated Python process can optionally display source-relative signatures, first-line docstrings and source lines for all discovered public operations:
+
+```bash
+python -I -B Core/activation.py --root . --describe
+```
+
+The ordinary activation command remains unchanged. The extra `operation_details` report is an orientation aid: absent docstrings remain null, non-top-level declarations remain OPEN, and no callable is run merely to describe it. Its status is SOURCE_RELATIVE, not a judgment of instructional quality or semantic host dispatch. Use `Tools.pedagogy.capability_guide()` for the richer task-oriented Pedagogy-specific inventory.
+
+#### Interpreting evidence across tools
+
+Keep the evaluated object, basis and evidence visible. For example, Currentness may report CURRENT for an admitted revision while Verify remains OPEN for a missing witness. Pedagogy may report COVERED_RELATIVE for selected dimensions while actual learner outcomes remain unknown. An ICC call returning successfully does not establish completion of the obligation. These labels are not interchangeable; preserve the original status and tool-specific meaning when presenting them together. Use colour, labels, shape or line styles to make distinctions readable without relying on colour alone. A diagram of dependencies is a different representation from a chronology, outcome interval or comparison frontier; choose the representation by the relationship being communicated.
+
+When giving a result to a reader, consider an optional short explanation of what was checked, the evidence basis, what remains unknown and a useful next action. Preserve exact detailed receipts for retrieval; do not require a fixed presentation template for every task.
+
+#### Worked example: current source, unverified outcome
+
+Suppose an instructional diagram has been rebuilt at revision r2. The r1 review says the diagram is legible, but nobody has inspected r2. It is tempting to label the task complete because the file is current. These claims answer different questions:
+
+| Question | Native result in this case | What remains |
+|---|---|---|
+| Does the built identity match r2? | Currentness: CURRENT | Quality is not implied. |
+| Is the declared review sequence acyclic? | Plan: VALID_RELATIVE | The review has not yet executed. |
+| Is there a current witness for legibility? | Verify: OPEN | The r1 witness is stale. |
+| Which objects depend on this diagram? | Pedagogy: declared reverse dependency closure | Check the affected objects; unseen links remain open. |
+| Has the legibility obligation been discharged? | ICC: OPEN | Admit a real current witness, not the fact a tool returned. |
+
+The following minimal example is runnable from a qualified portable checkout:
+
+```python
+from Tools.currentness import Basis, assess
+from Tools.verify import Witness, verify
+from Tools.plan import WorkPackage, validate_work_graph
+from Tools.pedagogy import affected_learning_objects
+
+current = Basis("diagram", "r2", "digest-r2", "readback")
+assert assess(current, current)["status"] == "CURRENT"
+assert validate_work_graph((
+    WorkPackage("review"),
+    WorkPackage("publish", ("review",)),
+)).status == "VALID_RELATIVE"
+assert verify("r2", ("legibility",), (
+    Witness("legibility", "r1", "old review", "PASS"),
+))["status"] == "OPEN"
+assert affected_learning_objects(
+    dependencies={"diagram": (), "lesson": ("diagram",), "unrelated": ()},
+    changed=("diagram",),
+)["affected"] == ("diagram", "lesson")
+```
+
+An actual independent r2 legibility witness may discharge that particular obligation. It does not establish comprehension, retention or overall learning success. To check understanding, ask the reader why both CURRENT and OPEN are simultaneously correct and what new evidence would change each label. The companion regression exercises the same case under ICC and verifies that a successful tool call without admitted proof leaves an obligation open. This is a teaching fixture, not a report of an actual diagram review or authorization to publish.
+
+#### Reading ICC progress
+
+For a scoped `ICC.icc.Result`, call `ICC.icc.explain_result(result)` to retrieve three independent axes (declared obligations, distinct family participation, and direct call budget), residual IDs, observed transitions and the latest challenge. Display the disposition separately. Never treat the budget fraction as percent of work completed, or combine nested session and direct receipt counts. The current direct defaults are 20 attempts and 10 distinct successful families. Full collaboration and adaptive phase execution have separate contracts. The [ICC specification](../ICC/ICC%20Specification.md) includes an orientation example.
+
+#### Reading Plan readiness
+
+Use `Tools.plan.review_work_readiness` for declared dependency readiness on a named evidence basis. Separate the proposed work graph, current reported completion, unresolved predecessor IDs and actual host actionability. Stale completion evidence and contradictory dependency reports remain visible. See the [Plan specification](Tool%20Specifications/Plan%20Specification.md) for a worked example.
+
+#### Learn any native tool
+
+For routine use, verify the trusted pinned archive once per unchanged, isolated working copy and retain the successful receipt. Use the trusted commit or manifest digest obtained independently of the archive:
+
+```bash
+python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --verify-only --compact
+```
+
+For targeted orientation, discover the relevant module, for example:
+
+```bash
+python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --module Tools.goal --describe --learn --compact
+```
+
+Full `--describe --learn` remains available for deliberate whole-system learning or development, not routine startup. A compact receipt omits only the printed file inventories; integrity verification is unchanged. Reuse the verified copy only while its identity and isolation remain reliable; reverify after a change, uncertain state or new extraction. Do not treat a prior verification as proof of a different copy.
+
+The optional learning index loads the practical orientation from each admitted tool specification. Each newly oriented package distinguishes the question it addresses, a worked conceptual example, native entry points, input evidence, result interpretation, an independent transfer prompt and related tools. ICC, Plan and Pedagogy retain their more detailed Start here guides. The source-relative index reports unknown or missing specifications explicitly and does not dispatch the operations it describes.
+
+The portable support-file manifest identifies the tracked tool specifications included with the runtime; use that manifest to establish the actual package contents. This changes the portable support inventory, not the executable tool set or authority. The full specifications remain available for deeper formal review. The entry guides are optional navigation, not a mandatory structure for future documentation or a verified learner outcome.
+
 ## Operating Instructions
+
 
 ### Cost-first execution default
 
@@ -124,21 +238,6 @@ For a full specialist analysis, use the result-sensitive [`Core.strategies.strat
 Use [`ICC.icc.run_full`](../ICC/icc.py) for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](../Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). [`Core.collaboration.collaborative_application`](../Core/collaboration.py) supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason.  517 local regression tests passed; semantic host discovery remains OPEN.
 
 
-## Role and Scope
-
-### Goal
-
-Develop and maintain mathematically rigorous, independently usable reasoning and analysis tools that execute in ordinary ChatGPT Python for admitted tasks. Select tools according to the actual task, not a fixed workflow. Preserve each tool's governing job, evidence qualifications and protected behaviour while improving its mathematics, implementation, verification and availability.
-
-Success is evidenced independently for each tool and for any explicitly selected composition. Full semantic qualification, source recovery and fresh-conversation availability remain separate obligations. Bounded execution is useful without implying full qualification.
-
-## Ownership and Authority
-
-### Persistent execution boundary
-
-ChatGPT is the semantic designer, planner, supervisor and exception resolver for a persistent system; it can also perform bounded compatible tasks when invoked. It is not the always-running engine. A separately qualified persistent execution host owns durable queues, scheduling, dispatch, worker monitoring, recovery and receipts. Native reasoning tools and ICC remain independently callable and bounded; they neither require an always-running service for ordinary use nor establish one by being invoked. See the [Capability Knowledge Base](../Documentation/Capability%20Knowledge%20Base.md) and [ICC specification](../ICC/ICC%20Specification.md) for the evidence and controller boundaries. Continuous operation requires a demonstrated host integration, not repeated prompts alone.
-
-## Operating Instructions
 
 ### Architecture and operating principles
 
@@ -200,13 +299,6 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 
 The [cross-tool tests](../Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
 
-## Verification and Completion
-
-### Adaptive Plan implementation
-
-A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](../ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](../ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
-
-## Operating Instructions
 
 ### Portable release synchronization
 
@@ -314,13 +406,6 @@ For explicit requests to run a Personal-Tools tool, retrieve the current verifie
 
 For an unqualified Pedagogy request, use [`Tools.pedagogy.review_task`](../Tools/pedagogy.py) with the actual artifact and current evidence basis. Full review accounts for the atlas, requests missing evidence, runs relevant native operations, and exposes collaboration needs; use the existing collaboration session and actual artifact verification. See [operational review and preservation](../Documentation/Tool%20Specifications/Pedagogy%20Specification.md#18-operational-review-and-preservation). Targeted calculations retain their direct entry points. Host rendering and independent fresh-chat dispatch remain separate qualifications.
 
-## Verification and Completion
-
-### Optional population-level Pedagogy review
-
-[`Tools.pedagogy.review_population`](../Tools/pedagogy.py) reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
-
-## Operating Instructions
 
 ### Optional population opportunity extensions
 
@@ -346,97 +431,14 @@ For grounded ICC, `outcome_revision` is an optional callback returning a reliabl
 
 The existing shared collaboration layer owns timing via `Core.performance.Metrics`; a persistent execution host may set one private absolute `PERSONAL_TOOLS_STATE_DIR` and use the sole `performance.sqlite3` destination. Never put diagnostic data into project files, public repositories, user-facing artifacts, separate ad hoc logs or Library uploads. With no authorized persistent destination, no fallback file is created. Full ICC flushes quietly. Other bound phases can use the same session metrics; no new logging gate or user-facing report is required. This does not establish persistent host configuration, full ChatGPT latency instrumentation or website publication.
 
-## Navigation
+## Verification and Completion
 
-### Optional reader-oriented tool discovery
 
-Start from the question or work you need to accomplish, rather than from a list of all callable functions. The following are orientation aids, not mandatory chains or proof that a particular tool is bound in a host.
+### Adaptive Plan implementation
 
-| Job | Relevant starting points | Distinction |
-|---|---|---|
-| Clarify what matters and choose a route | Goal, Requirements, Question, Plan | The target, constraints, missing information and execution route are different objects. |
-| Understand structure and relationships | Architect, Multi-Object, Knowledge Web Explorer, Integrity | A graph relationship is not automatically semantic correctness. |
-| Understand differences and mechanisms | PD/PDAudit, Show Me the Math, Root Cause, Observe | Observations, result-changing distinctions, formal closure and causal hypotheses require different witnesses. |
-| Improve the instructional experience | Pedagogy, Prose, Raise the Ceiling | Communication, wording and comparative opportunity remain distinct. |
-| Repair and reconcile changes | Repair, Reconcile, Consolidate, Currentness | Repair is not publication; a stale basis is not automatically a failed design. |
-| Execute, check and hand off | ICC, Verify, Project Manager, Solve, Transfer | A returned call is not a discharged obligation. |
-| Retrieve or identify resources | Search, Name, Local AI | Availability, identification, retrieval and actual model quality are separate claims. |
+A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](../ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](../Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](../ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
 
-After verifying the pinned portable archive, a fresh isolated Python process can optionally display source-relative signatures, first-line docstrings and source lines for all discovered public operations:
 
-```bash
-python -I -B Core/activation.py --root . --describe
-```
+### Optional population-level Pedagogy review
 
-The ordinary activation command remains unchanged. The extra `operation_details` report is an orientation aid: absent docstrings remain null, non-top-level declarations remain OPEN, and no callable is run merely to describe it. Its status is SOURCE_RELATIVE, not a judgment of instructional quality or semantic host dispatch. Use `Tools.pedagogy.capability_guide()` for the richer task-oriented Pedagogy-specific inventory.
-
-#### Interpreting evidence across tools
-
-Keep the evaluated object, basis and evidence visible. For example, Currentness may report CURRENT for an admitted revision while Verify remains OPEN for a missing witness. Pedagogy may report COVERED_RELATIVE for selected dimensions while actual learner outcomes remain unknown. An ICC call returning successfully does not establish completion of the obligation. These labels are not interchangeable; preserve the original status and tool-specific meaning when presenting them together. Use colour, labels, shape or line styles to make distinctions readable without relying on colour alone. A diagram of dependencies is a different representation from a chronology, outcome interval or comparison frontier; choose the representation by the relationship being communicated.
-
-When giving a result to a reader, consider an optional short explanation of what was checked, the evidence basis, what remains unknown and a useful next action. Preserve exact detailed receipts for retrieval; do not require a fixed presentation template for every task.
-
-#### Worked example: current source, unverified outcome
-
-Suppose an instructional diagram has been rebuilt at revision r2. The r1 review says the diagram is legible, but nobody has inspected r2. It is tempting to label the task complete because the file is current. These claims answer different questions:
-
-| Question | Native result in this case | What remains |
-|---|---|---|
-| Does the built identity match r2? | Currentness: CURRENT | Quality is not implied. |
-| Is the declared review sequence acyclic? | Plan: VALID_RELATIVE | The review has not yet executed. |
-| Is there a current witness for legibility? | Verify: OPEN | The r1 witness is stale. |
-| Which objects depend on this diagram? | Pedagogy: declared reverse dependency closure | Check the affected objects; unseen links remain open. |
-| Has the legibility obligation been discharged? | ICC: OPEN | Admit a real current witness, not the fact a tool returned. |
-
-The following minimal example is runnable from a qualified portable checkout:
-
-```python
-from Tools.currentness import Basis, assess
-from Tools.verify import Witness, verify
-from Tools.plan import WorkPackage, validate_work_graph
-from Tools.pedagogy import affected_learning_objects
-
-current = Basis("diagram", "r2", "digest-r2", "readback")
-assert assess(current, current)["status"] == "CURRENT"
-assert validate_work_graph((
-    WorkPackage("review"),
-    WorkPackage("publish", ("review",)),
-)).status == "VALID_RELATIVE"
-assert verify("r2", ("legibility",), (
-    Witness("legibility", "r1", "old review", "PASS"),
-))["status"] == "OPEN"
-assert affected_learning_objects(
-    dependencies={"diagram": (), "lesson": ("diagram",), "unrelated": ()},
-    changed=("diagram",),
-)["affected"] == ("diagram", "lesson")
-```
-
-An actual independent r2 legibility witness may discharge that particular obligation. It does not establish comprehension, retention or overall learning success. To check understanding, ask the reader why both CURRENT and OPEN are simultaneously correct and what new evidence would change each label. The companion regression exercises the same case under ICC and verifies that a successful tool call without admitted proof leaves an obligation open. This is a teaching fixture, not a report of an actual diagram review or authorization to publish.
-
-#### Reading ICC progress
-
-For a scoped `ICC.icc.Result`, call `ICC.icc.explain_result(result)` to retrieve three independent axes (declared obligations, distinct family participation, and direct call budget), residual IDs, observed transitions and the latest challenge. Display the disposition separately. Never treat the budget fraction as percent of work completed, or combine nested session and direct receipt counts. The current direct defaults are 20 attempts and 10 distinct successful families. Full collaboration and adaptive phase execution have separate contracts. The [ICC specification](../ICC/ICC%20Specification.md) includes an orientation example.
-
-#### Reading Plan readiness
-
-Use `Tools.plan.review_work_readiness` for declared dependency readiness on a named evidence basis. Separate the proposed work graph, current reported completion, unresolved predecessor IDs and actual host actionability. Stale completion evidence and contradictory dependency reports remain visible. See the [Plan specification](Tool%20Specifications/Plan%20Specification.md) for a worked example.
-
-#### Learn any native tool
-
-For routine use, verify the trusted pinned archive once per unchanged, isolated working copy and retain the successful receipt. Use the trusted commit or manifest digest obtained independently of the archive:
-
-```bash
-python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --verify-only --compact
-```
-
-For targeted orientation, discover the relevant module, for example:
-
-```bash
-python -I -B Core/activation.py --root . --expected-commit <trusted-commit> --module Tools.goal --describe --learn --compact
-```
-
-Full `--describe --learn` remains available for deliberate whole-system learning or development, not routine startup. A compact receipt omits only the printed file inventories; integrity verification is unchanged. Reuse the verified copy only while its identity and isolation remain reliable; reverify after a change, uncertain state or new extraction. Do not treat a prior verification as proof of a different copy.
-
-The optional learning index loads the practical orientation from each admitted tool specification. Each newly oriented package distinguishes the question it addresses, a worked conceptual example, native entry points, input evidence, result interpretation, an independent transfer prompt and related tools. ICC, Plan and Pedagogy retain their more detailed Start here guides. The source-relative index reports unknown or missing specifications explicitly and does not dispatch the operations it describes.
-
-The portable support-file manifest identifies the tracked tool specifications included with the runtime; use that manifest to establish the actual package contents. This changes the portable support inventory, not the executable tool set or authority. The full specifications remain available for deeper formal review. The entry guides are optional navigation, not a mandatory structure for future documentation or a verified learner outcome.
+[`Tools.pedagogy.review_population`](../Tools/pedagogy.py) reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
