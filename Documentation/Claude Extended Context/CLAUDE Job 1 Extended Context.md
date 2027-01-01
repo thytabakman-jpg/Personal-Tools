@@ -1,5 +1,7 @@
 # Job 1 extended context: Individual educational cards and composition references
 
+**For agents entering through this document:**
+
 [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Composition design](#composition-design)
 
 ## Operating scope and distinct kinds of work
