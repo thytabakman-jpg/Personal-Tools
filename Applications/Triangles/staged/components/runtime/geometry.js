@@ -1070,7 +1070,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
         const weight=j/points.length;
         return [x+.018*weight*Math.sin(t*.38+index*1.31+j*.82),y+.035*weight*Math.cos(t*.31+index*1.07+j*.63)];
       });
-      poly(path,c,.78,1.25);
+      // Dendrites converge on the soma from distinct depth planes.
+      // Unlike Felt's enclosing intensity, Neural has directional inputs.
+      const depth=(index-3)*.075;
+      for(let segment=1;segment<path.length;segment++){
+       const a=path[segment-1],b=path[segment];
+       const za=segment===1?0:depth*(segment-1)/(path.length-1);
+       const zb=depth*segment/(path.length-1);
+       spatialLine([a[0],a[1],za],[b[0],b[1],zb],.78,1.25);
+      }
       return path;
     });
     let somaEnergy=0;
