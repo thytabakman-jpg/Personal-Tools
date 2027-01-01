@@ -600,7 +600,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    if(outline){paint.strokeStyle=col;paint.lineWidth=width(w);paint.stroke();}else{paint.fillStyle=col;paint.fill();}paint.restore();
  };
  const bulb=(a,rad=.045,col=c)=>{dot(a,rad*1.7,col,.15);dot(a,rad,col,.95);};
- const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){const centre=lift(a);const pts=Array.from({length:32},(_,i)=>{const angle=i*2*pi/32;return [centre[0]+rad*Math.cos(angle),centre[1]+rad*Math.sin(angle),centre[2]+rad*.45*Math.sin(angle)];});for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);return;}dot(a,rad,col,opacity,true,w);};
+ const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){
+   const centre=lift(a),radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
+   // Radial concepts enclose an experience/agent in depth; action concepts
+   // keep their directed, tilted orbital plane. Both rotate with the host.
+   const pts=Array.from({length:32},(_,i)=>{
+    const angle=i*2*pi/32,co=Math.cos(angle),si=Math.sin(angle);
+    return radial
+     ?[centre[0]+rad*co,centre[1]+rad*.78*si,centre[2]+rad*.62*si]
+     :[centre[0]+rad*co,centre[1]+rad*si,centre[2]+rad*.45*si];
+   });
+   for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);
+   return;
+  }dot(a,rad,col,opacity,true,w);};
  const poly=(pts,col=c,opacity=.75,w=1,close=false)=>{
    if(relief){for(let i=1;i<pts.length;i++)stroke(pts[i-1],pts[i],col,opacity,w);if(close&&pts.length>2)stroke(pts[pts.length-1],pts[0],col,opacity,w);return;}
    paint.save();paint.globalAlpha*=opacity;paint.strokeStyle=col;paint.lineWidth=width(w);paint.lineCap='round';paint.lineJoin='round';paint.beginPath();
