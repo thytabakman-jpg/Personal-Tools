@@ -5,6 +5,13 @@
 **Owner-approved execution decisions:** Follow [the five current decisions](../../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
 
+## Role and Scope
+
+### Reference: purpose and learning outcome
+
+Build and improve educational compositions in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) that help learners understand **relationships between concepts, answers and people**. [All Answers](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#1b-educational-composition-procedures-and-standards) combines relevant [Feedback](../../docs/Feedback/) and [Theory & Concepts artwork](../../docs/Drawings/); Combined People arranges approved [People cards](../../docs/People%20Catalogue%20v1.js) to explain accurate historical and conceptual relationships. [Job 1](CLAUDE%20Job%201.md) owns individual cards; [Job 3](CLAUDE%20Job%203.md) owns technical Study Guide integration and adaptive width. Use [shared release](../Integration/CLAUDE%20Release.md) for publication.
+
+
 ## Starting Point
 
 
@@ -162,10 +169,6 @@ For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/
   - **Do:** Supply [Job 3](CLAUDE%20Job%203.md) with approved composition IDs, original/variation identity, answer IDs, source-slot dependencies, intended destinations, unresolved technical constraints and source revisions. Supply [shared release](../Integration/CLAUDE%20Release.md) with qualified subset, tests, rollback and publication requirements.
   - **Deliver:** Revision-pinned handoff entries in [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md).
   - **Complete when:** Job 3 and release can act without rediscovering source identity; unfinished native integration or deployment is not falsely counted as Job 2 work.
-
-### Reference: purpose and learning outcome
-
-Build and improve educational compositions in [My Drawing Library](https://thytabakman-jpg.github.io/Personal-Tools/) that help learners understand **relationships between concepts, answers and people**. [All Answers](../Claude%20Extended%20Context/CLAUDE%20Job%201%20Extended%20Context.md#1b-educational-composition-procedures-and-standards) combines relevant [Feedback](../../docs/Feedback/) and [Theory & Concepts artwork](../../docs/Drawings/); Combined People arranges approved [People cards](../../docs/People%20Catalogue%20v1.js) to explain accurate historical and conceptual relationships. [Job 1](CLAUDE%20Job%201.md) owns individual cards; [Job 3](CLAUDE%20Job%203.md) owns technical Study Guide integration and adaptive width. Use [shared release](../Integration/CLAUDE%20Release.md) for publication.
 
 
 ### Reference: pedagogy-led design sequence
