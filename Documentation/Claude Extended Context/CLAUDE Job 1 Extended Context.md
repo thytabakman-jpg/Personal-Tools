@@ -4,17 +4,19 @@
 
 [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) · [Shared context](CLAUDE%20Extended%20Context.md) · [Composition design](#composition-design)
 
-## Operating scope and distinct kinds of work
+## Role and Scope
+
+### Operating scope and distinct kinds of work
 
 The [Job 1 output register](../../docs/Job%201%20Evidence%20v1.md) records the concrete deliverable and evidence for every 1A.1–1C.5, 1D and 1E task. The [Job 1 checklist](../Claude%20Jobs/CLAUDE%20Job%201.md#phase-1-produce-and-verify-the-three-card-families) is the authoritative **17-checkbox execution tracker** (1A: seven, 1B: five, 1C: five). Check a box only after its own evidence-backed acceptance condition is met; retain checked boxes as the completion record. The [Job 1 assignment](../Claude%20Jobs/CLAUDE%20Job%201.md#assignment-and-checklist) defines **three card deliverables**: [1A Theory & Concepts](#1a3-theory--concepts-card-review), [1B People](#1a1-people-card-review) and [1C Feedback](#1a2-feedback-card-review), in that order. Each includes individual Pedagogy review and repairs. **1D cross-family Pedagogy** is a later system-wide improvement gate, not a fourth card type. **1E GitHub/Study Guide alignment** is a final verification and integration gate, not a fifth card type. [Master card standards](../../docs/Card%20Standards%20v1.md) define the three families. The legacy review-section anchors below remain for link compatibility; their numbers do not determine the current execution order.
 
 Composition procedures are preserved as technical reference material owned by [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md), not part of Job 1's card-production queue.
 
-### Individual card procedures and source references
+#### Individual card procedures and source references
 
 Use the family-specific QA procedures, label checks, pedagogy tools, evidence ledger and source references below.
 
-### Composition reference procedures (owned by [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md))
+#### Composition reference procedures (owned by [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md))
 
 **All Answers ([Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md)):** Inventory current compositions and destinations. Identify the teaching objective, correct original answer identities and relevant variations. Select and reuse canonical Feedback and Theory & Concepts visuals, grouping by meaningful conceptual relationships. Do not force A/B/C/D panels, a one-card-per-answer grid or fixed generic Key Context/Deciding Distinction blocks. Preserve independent Feedback explanations. Audit titles, subtitles, concept labels, relationship annotations, sources, layout, readability and rendered output. Compare design alternatives before expansion.
 
@@ -26,18 +28,20 @@ Use the family-specific QA procedures, label checks, pedagogy tools, evidence le
 
 **Composition GitHub Alignment ([Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md)):** Compare composition manifests, source-slot references, labels, question/answer/person/concept mappings, variations and intended destinations between `thytabakman-jpg/Personal-Tools` and `thytabakman-jpg/ICC-System`. Resolve current authoritative branches and revisions before comparison. Use Job 3's technical reference/sync mechanisms, including Job 3A for variation selection and Job 3B for adaptive width. The [shared release process](../Integration/CLAUDE%20Release.md) owns live publication. Do not transfer private question text into the public Library repository.
 
-### Composition reference examples and decisions (not approved templates)
+#### Composition reference examples and decisions (not approved templates)
 
 Keep these as **case studies** to investigate, not mandatory queues or gold standards: Kinds of Information (Purple Book 679), Parenting Styles (1051), Eric Berne/transactional analysis (361), DBT/REBT/Reality Therapy (1095), Emic/Etic (169), and Professional Boundaries and Related Theorists. Existing examples are candidates and regression cases; the owner-led first-six sequence above determines the starting scope. Relevant sources include [Kinds of Information composition](../../docs/Drawings/all-answers-q4-kinds-of-information.svg), [Parenting Styles composition](../../docs/Drawings/all-answers-q5-parenting-styles.svg), [Parenting Styles matrix](../../docs/Drawings/parenting-styles-matrix-knowledge.svg), [Professional Boundaries People](../../docs/Drawings/professional-boundaries-people.svg), [People catalogue](../../docs/People%20Catalogue%20v1.js), [Library App](../../docs/Library%20App%20v1.js), and [composition design](#composition-design).
 
-### Evidence ledger for both divisions
+#### Evidence ledger for both divisions
 
 Record: subjob; audit scope and canonical inventory; source/destination SHA; question/variation and teaching objective where relevant; source IDs; approved template or candidate composition standard; content and factual findings; every applicable label and metadata check; rendered screenshot or test reference; Pedagogy output with limitations; exact defect and severity; repair SHA; recheck; owner feedback and approval; outstanding exception and responsible job. Use evidence to close a bounded scope; new changes trigger a new scope.
 
 ---
 
 
-## Current task-to-procedure routing
+## Starting Point
+
+### Current task-to-procedure routing
 
 The following headings preserve their **historical numbers for inbound links only**. They are reference sections, not an alternate work queue. Claude must use the current [Job 1 checklist](../Claude%20Jobs/CLAUDE%20Job%201.md#assignment-and-checklist) and [Job 1 Evidence](../../docs/Job%201%20Evidence%20v1.md) for tasks and deliverables.
 
@@ -51,9 +55,11 @@ The following headings preserve their **historical numbers for inbound links onl
 
 Do not interpret the legacy `1A.1 People` heading as the current `1A.1 Corpus coverage` task. Do not interpret the legacy `1A.4 Educational system evaluation` as the current `1A.4 Finish artwork` task. **Job 2 owns composition design and Job 3 owns native Study Guide integration.** The shared release process owns publication.
 
-## Individual card review
+## Verification and Completion
 
-### 1A.1 People card review
+### Individual card review
+
+#### 1A.1 People card review
 
 - Enumerate all canonical People cards and their catalogue entries, aliases, person IDs and relevant question/concept associations. Resolve duplicates, missing or mislinked identities based on current source evidence.
 - Confirm name spelling, dates where displayed, historical and counselling claims, defining contributions, concepts and their distinctions. Review portraits for educational appropriateness and fidelity without assuming an SVG portrait is historically accurate.
@@ -62,7 +68,7 @@ Do not interpret the legacy `1A.1 People` heading as the current `1A.1 Corpus co
 - Run relevant Pedagogy learning-object, instructional-alignment, representation and SVG/layout reviews; independently assess educational accuracy and learner clarity.
 - Repair only evidenced problems; verify the resulting card and record exceptions.
 
-### 1A.2 Feedback card review
+#### 1A.2 Feedback card review
 
 - Enumerate all canonical Feedback cards and catalogue records, including question families, answer options, variations and approved paired/always-wrong patterns. Distinguish intentionally pending material from incorrect or missing coverage.
 - Check the exact question/answer association and whether the feedback teaches *why* an answer is correct or incorrect, not merely whether it is marked correct.
@@ -71,7 +77,7 @@ Do not interpret the legacy `1A.1 People` heading as the current `1A.1 Corpus co
 - Apply Pedagogy reviews for instructional alignment, visual representation and distinctions; verify facts and rendered artwork independently.
 - Repair only demonstrated defects, then recheck associations, artwork and labels.
 
-### 1A.3 Theory & Concepts card review
+#### 1A.3 Theory & Concepts card review
 
 - Enumerate canonical concept cards and their relationships to question mappings, concept catalogue, reusable assets and study destinations. Separate a reused concept from an accidental duplicate or coverage gap.
 - Validate conceptual definitions, examples, contrasts, application, terminology and relevant evidence; confirm that diagrams explain rather than merely decorate.
@@ -80,13 +86,13 @@ Do not interpret the legacy `1A.1 People` heading as the current `1A.1 Corpus co
 - Run Pedagogy reviews for learning objects, instructional alignment, representation and conceptual relationships; independently fact-check.
 - Repair verified defects and document rechecks.
 
-### 1A.4 Educational system evaluation
+#### 1A.4 Educational system evaluation
 
 Use the existing [Pedagogy Specification](../Tool%20Specifications/Pedagogy%20Specification.md) and implementation entry points in [Pedagogy implementation](../../Tools/pedagogy.py). Applicable operations include `review_task`, `review_learning_object`, `review_instructional_alignment`, `representation_candidates`, `review_palette_roles`, `inspect_svg`, `review_svg_layout`, `review_learning_collection`, `review_representation_bridges`, `recommend_design`, `affected_learning_objects`, and `review_population`. Use only operations relevant to the audited card and available evidence. [Pedagogy campaign](../../Maintenance/pedagogy_campaign.py) provides read-only, revision-pinned source review; it **does not certify** semantic accuracy, visual rendering or actual learning.
 
 Evaluate individual-card effectiveness and system-level consistency across families: learning objectives, useful distinctions, cognitive load, visual hierarchy, accessibility, conceptual bridges, redundancy and mismatches between stated and illustrated content. Prioritise repeatable systemic defects, propose bounded repairs and rerun the relevant evaluation after changes. Distinguish automated findings, expert judgement and measured learner outcomes.
 
-### 1A.5 Cross-repository GitHub alignment
+#### 1A.5 Cross-repository GitHub alignment
 
 - Canonical Library: `thytabakman-jpg/Personal-Tools`, including [Drawings](../../docs/Drawings/), [Feedback](../../docs/Feedback/), People/Feedback catalogues, concept assets and [Question Card Map](../../docs/Question%20Card%20Map%20v1.json). Inspect actual tree and references rather than relying on these examples as an exhaustive list.
 - Study Guide: `thytabakman-jpg/ICC-System`; resolve its authoritative branch and consult `Projects/Study Guide/AGENTS.md`, current source mappings and deployment guidance before changing anything. Historical branch names and SHAs are not assumed current.
@@ -95,7 +101,9 @@ Evaluate individual-card effectiveness and system-level consistency across famil
 - Record source revision, destination revision, live revision where inspectable, affected asset IDs, exact differences, resolution and verification. Avoid moving private question text into public repositories.
 
 
-## Theory & Concepts visual standards
+## Operating Instructions
+
+### Theory & Concepts visual standards
 
 A card is not complete simply because it has a title, a frame or artwork. The visual needs to help someone understand the concept.
 
@@ -166,7 +174,9 @@ Record whether a card is unfinished, ready for review, or reviewed and approved.
 
 
 
-## Feedback card design decisions
+## Exceptions and Boundaries
+
+### Feedback card design decisions
 
 These are existing design decisions to preserve when the user later assigns Feedback work; **do not start creating or modifying cards on startup**.
 
@@ -180,7 +190,9 @@ These are existing design decisions to preserve when the user later assigns Feed
 
 
 
-## Operational handoff: from question to approved canonical card
+## Verification and Completion
+
+### Operational handoff: from question to approved canonical card
 
 For an assigned question, start with its **original Purple Book number** (not position in the priority queue). Read the exact question and original answers from the private [book.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/book.json), then inspect the existing question/People mappings in [bookMappings.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json) and [peopleData.json](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/peopleData.json). These private files are references, not data to copy into the public repository. Next inspect the [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [People catalogue](../../docs/People%20Catalogue%20v1.js), [Drawings](../../docs/Drawings/) and [Feedback](../../docs/Feedback/) before deciding anything is missing.
 
@@ -193,13 +205,17 @@ For an assigned question, start with its **original Purple Book number** (not po
 **1100-family continuation ledger:** use a single question-keyed audit with columns `question_id | people_ids | feedback_asset_ids | concept_asset_ids | mapping_verified | artwork_verified | pedagogical_review | gaps | next_action | source_revision`. Distinguish *no relevant person* from *not yet mapped*. Mark the priority 120 complete only with per-card evidence, then map all 1,100 before bulk art expansion. When an assigned batch finishes with spare time/tokens, resume the earliest unresolved family and leave an exact continuation pointer; never silently launch another batch.
 
 
-## Priority question reference
+## Starting Point
+
+### Priority question reference
 
 **Priority 120 Purple Book question families (working order when assigned):** These are the 120 selected for Feedback artwork, not printed Purple Book questions 1–120. This list supports priority work and does not limit the full applicable inventory. The list was derived from the first occurrence of each `bookQuestion` in the [authored Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), excluding blank placeholders. IDs:
 
 1046, 679, 1051, 361, 1095, 169, 707, 721, 845, 863, 448, 811, 813, 816, 832, 1034, 1036, 825, 826, 827, 838, 857, 886, 451, 862, 140, 408, 423, 610, 619, 621, 631, 634, 660, 667, 676, 687, 692, 498, 696, 985, 866, 1054, 12, 15, 25, 70, 78, 72, 87, 108, 191, 901, 139, 567, 572, 585, 1026, 1029, 1085, 1094, 1027, 115, 116, 455, 1100, 425, 450, 480, 481, 499, 434, 557, 580, 1078, 828, 835, 887, 1037, 1043, 1049, 209, 213, 223, 289, 305, 306, 341, 348, 1097, 369, 978, 1055, 312, 483, 485, 1077, 920, 961, 112, 165, 182, 193, 588, 593, 1039, 290, 291, 313, 319, 385, 328, 394, 396, 935, 435, 500, 666, 355, 398.
 
-## Owner-led composition design sequence
+## Ownership and Authority
+
+### Owner-led composition design sequence
 
 **Question 1 Combined People, owner feedback:** The owner prefers V1 Original Tidied to the former Question 1 Professional Boundaries composition and likes elements of V2, V3 and the timeline-to-scale pick. The current front runner combines these: use a central timeline as a boundary between roles, connect each person to their birth year, show proportional 46-year and 30-year gaps and larger People cards, and explicitly retain Lazarus's challenge to rigid boundaries associated with Freud's analytic tradition without claiming personal influence. Remove the supervisor-to-counsellor referral panel. V4 Lanes and V5 Question First are rejected and removed from the visible catalogue. The front runner remains a proposal awaiting the owner's review.
 
@@ -210,15 +226,17 @@ Use those decisions to develop practical composition guidance: reusable elements
 
 Use the same sequence for All Answers: review and refine first-six examples with the owner, record one preferred composition per question and the reasons behind each choice, develop guidance, then extend it through the 120 and full bank. Combined People is the current starting point; no design is approved simply because it exists. Job 2 owns reusable source-slot infrastructure and Job 6 owns release. Avoid copying private question text into the public repository.
 
-## Composition design
+## Operating Instructions
 
-## Design layouts using reusable components
+### Composition design
+
+### Design layouts using reusable components
 
 **Outcome:** Develop and test visual structures that arrange existing source pieces into clear, useful teaching presentations. Start with Combined People for the first six questions, then apply the same owner-led process to All Answers.
 
 The Drawing Library and existing drawings already exist. Inspect them, preserve useful ideas and improve what is weak. There is no approved ideal model yet: use representative examples and iterative review to discover effective layouts rather than assume the existing compositions are final templates. The shared source-slot infrastructure and the design work here support each other; a working embedding method alone does not establish an effective educational layout.
 
-### All Answers layouts
+#### All Answers layouts
 
 **Outcome:** Create question-specific visual teaching presentations that group relevant concepts in a useful and flexible way.
 
@@ -234,7 +252,7 @@ The Drawing Library and existing drawings already exist. Inspect them, preserve 
 
 **Parenting Styles, Purple Book 1051:** Explore a composition with a parenting styles matrix and a discipline methods visual sourced from appropriate Theory & Concepts artwork. Individual Feedback cards remain available when an answer is selected; they do not all need to appear in All Answers. Review existing source boundaries before selecting or splitting artwork.
 
-### People by Question layouts
+#### People by Question layouts
 
 **Outcome:** Create question-specific teaching layouts that assemble relevant canonical People cards and communicate useful relationships, contrasts or context.
 
@@ -245,11 +263,13 @@ The Drawing Library and existing drawings already exist. Inspect them, preserve 
 - Examine [Professional Boundaries and Related Theorists](../../docs/Drawings/professional-boundaries-people.svg) for useful ideas, without treating it as an ideal template. The current Question 3, 4 and 5 people examples also contain ideas worth examining, but the owner considers the current results poor overall. Identify useful elements and opportunities to improve them.
 - Demonstrate the design on representative questions and record where a People card is missing or unfinished.
 
-### Adaptive Learning Companion width: Job 3B
+#### Adaptive Learning Companion width: Job 3B
 
 The owner wants wide educational compositions, particularly Combined People, to have enough horizontal space for readable cards, chronology and relationships. A fixed narrow panel can undermine the teaching design even when the SVG itself is correct. Allow the Learning Companion to occupy more of the available screen when needed and less when it is not needed, while retaining usable question space. Inspect the actual Study Guide CSS, tab selection and SVG sizing before choosing an implementation. Prefer a small, inexpensive layout change; tab-aware sizing is one possible approach, not a mandated solution. Avoid unnecessary measurement loops or redesigns. Preserve canonical artwork, other tabs, narrow-screen behaviour and existing functionality. Check representative first-six questions, switching between People and ordinary tabs, and wide versus narrow compositions for clipping, distortion and readability. Job 2A owns this educational outcome; coordinate shared layout infrastructure with Job 3 as necessary. The exact current split and implementation remain to be investigated.
 
-## Reference points
+## Navigation
+
+### Reference points
 
 - [Kinds of Information All Answers](../../docs/Drawings/all-answers-q4-kinds-of-information.svg)
 - [Parenting Styles All Answers](../../docs/Drawings/all-answers-q5-parenting-styles.svg)
@@ -261,15 +281,19 @@ The owner wants wide educational compositions, particularly Combined People, to 
 - [Library application](../../docs/Library%20App%20v1.js)
 - [Study Guide Knowledge Web](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Knowledge%20Web.md)
 
-## Open decisions
+## Exceptions and Boundaries
+
+### Open decisions
 
 The composition formats, People-by-question teaching layouts, and variation selection requirements remain to be decided and tested. Update propagation to the Study Guide belongs to Job 2. Do not equate this design document with a completed implementation.
 
-## Relationship and variation review
+## Verification and Completion
+
+### Relationship and variation review
 
 For each question, state what the learner needs to distinguish, compare, order or apply. Make that relationship visible using actual position, proximity, chronology, connection or a shared relevant concept; labels explain a relationship only when needed. For Combined People, preserve the original canonical cards and edit the composition around them. Chronological location needs to convey year meaningfully without implying unsupported influence. Review whether Q3 uses People and theory slots to teach a supported shared concept. Review first-six questions and meaningful variation contexts before expanding. Use the [pedagogy specification](../Tool%20Specifications/Pedagogy%20Specification.md), [card colour system](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md), and shared visual design authority.
 
-## Composition handoff and visual acceptance
+### Composition handoff and visual acceptance
 
 For each assigned question, identify the **teaching objective** first: distinguish alternatives, compare theories, show chronology, map relationships or explain an application. Select canonical source cards from Job 1, verify their status, and reference them through Job 2's supported slots. Use a composition manifest or documented source-slot list containing question ID, asset IDs, intended relationship, placement, source revision and reviewer status. Preserve individual card content unchanged; route incomplete or incorrect cards back to Job 1.
 
@@ -279,7 +303,9 @@ For each assigned question, identify the **teaching objective** first: distingui
 
 **Acceptance:** inspect the rendered Drawing Library composition at the intended viewport; compare it to the teaching objective and original Purple Book question; inspect sources and labels; record owner review separately from renderer pass. Study Guide integration, cross-repo synchronization and variation-specific automatic selection remain Job 2/Study Guide verification tasks. Do not mark compositions complete because the SVG file exists.
 
-## Educational design decisions
+## Exceptions and Boundaries
+
+### Educational design decisions
 
 **Separate tab ownership:** individual People cards stay in the People tab. The new Combined People / People by Question tab holds compositions referencing those cards, and may also reuse Theory & Concepts and relevant All Answers/Feedback assets. Do not move or duplicate the originals.
 
@@ -293,7 +319,9 @@ For each assigned question, identify the **teaching objective** first: distingui
 
 **Approval evidence:** for each composition record original question, educational purpose, sources, meaningful relationships, layout rationale, rendered preview, missing dependencies, owner feedback and status. Keep educational approval separate from slot validation, live Study Guide integration and publication.
 
-## Canonical People cards in compositions
+## Operating Instructions
+
+### Canonical People cards in compositions
 
 
 The owner explicitly rejected changing individual People cards inside Combined People. **Embed canonical People cards unchanged**, including their internal text, artwork, colours, borders and proportions. Adjust only the **surrounding composition**: placement, scale of the whole card without distortion, chronological positioning, connectors/arrows, relationship labels, groupings, supporting reusable visuals, canvas dimensions and composition-level framing. Do not edit the canonical source to make the group layout work; Job 1 handles separately approved card corrections.
@@ -301,6 +329,8 @@ The owner explicitly rejected changing individual People cards inside Combined P
 **The educational goal is a visual history of ideas, not a gallery of biographies.** Position communicates chronology. Relationships communicate influence, disagreement, development or contrast **only where historically supported**. Question relevance determines which people appear. The relationship is the lesson; the person card is a reusable component. A row of cards or arbitrary arrows fails this goal even when technically correct.
 
 
-## Repository layout cross-reference (current)
+## Navigation
+
+### Repository layout cross-reference (current)
 
 For Drawing Library assets, the canonical editable files are under [Drawings](../../docs/Drawings/), [Feedback](../../docs/Feedback/) and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
