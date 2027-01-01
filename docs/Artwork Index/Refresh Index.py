@@ -36,7 +36,7 @@ def build():
                     "Etymology" if "etymology" in n else "Other")
         cats[category].append(p)
     out = {}
-    root = "# Artwork navigation\n\nFind the canonical SVG to edit. These generated indexes link to `Drawings/` and `Feedback/`, never to the byte-identical `Artwork/` mirror. File counts describe paths, not completed teaching cards.\n\n"
+    root = "# Artwork navigation\n\nFind the canonical SVG to edit. These generated indexes link to `Drawings/` and `Feedback/`, never to the byte-identical `Artwork/` mirror. File counts describe paths, not completed teaching cards. To choose between similarly named or versioned SVGs, inspect the catalogue record and actual consuming page; filename order alone does not establish which version is active.\n\n"
     for category in ("People", "All Answers", "Combined People", "Etymology", "Other"):
         files = cats[category]
         if category == "Other":
