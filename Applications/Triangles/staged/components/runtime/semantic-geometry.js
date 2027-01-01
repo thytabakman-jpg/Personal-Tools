@@ -1,4 +1,16 @@
 /* AI navigation: semantic classification and layout precede model-specific geometry and painting. Keep authored semantic identities separate from projected screen positions; the same coordinate conversions are consumed by rendering and interaction. */
+/*
+ * Function navigation (search symbols rather than fixed line numbers):
+ * semanticSpec: semantic topology and identity; semanticProject: camera-aware placement;
+ * affectStageLayout / valenceBLayout: affect/valence coordinate systems;
+ * isGyro* functions: Is-space rings and projection;
+ * drawAffectLenses: affect display; animation.js: frame sequencing.
+ * The native cameraVector/project authority lives in geometry.js, not here.
+ * Conceptual terminal object distinctions: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ * Source ownership and publication: Applications/Triangles/README.md.
+ * Coordinate contract: semantic coordinates are not Canvas pixels; keep selection
+ * and hit-testing aligned with rendered projection when changing a layout.
+ */
 /* ===== runtime/semantic-geometry.js ===== */
 /* Semantic and dimensional geometry, including PAD, Valence and Is renderers. */
 /* ===== Design 58: continuous model geometry ===== */
