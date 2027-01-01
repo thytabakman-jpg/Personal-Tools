@@ -203,7 +203,7 @@ For a full specialist analysis, use the result-sensitive [`Core.strategies.strat
 
 ## Current full collaboration policy (v2)
 
-Use [`ICC.icc.run_full`](ICC/icc.py) for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). [`Core.collaboration.collaborative_application`](Core/collaboration.py) supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason. The v1 policy and prior release receipts below are historical. 517 local regression tests passed; semantic host discovery remains OPEN.
+Use [`ICC.icc.run_full`](ICC/icc.py) for normal collaborative ICC. Each full specialist analysis uses at least four admitted distinct other-family assistants; ICC uses at least ten such primary specialists. The minimal registered campaign is 50 calls, with a shared default ceiling of 100 and a direct ICC attempt ceiling of 20. Scoped supporting operations terminate without mandatory further recursion. See [current collaboration contract](Documentation/Tool%20Collaboration%20and%20Optimization%20v2.md). [[`Core.collaboration.collaborative_application`](Core/collaboration.py)](Core/collaboration.py) supplies a generic result-sensitive adapter for any registered native operation. Raw `run` is explicitly scoped; a ten-family raw run needs a scope reason. The v1 policy and prior release receipts below are historical. 517 local regression tests passed; semantic host discovery remains OPEN.
 
 
 ## Goal
@@ -280,7 +280,7 @@ The [cross-tool tests](Tests/test_integration.py) demonstrate two real execution
 
 ## Adaptive Plan implementation
 
-A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use `ICC.icc.run_adaptive_plan` with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
+A normal Plan invocation returns dependency-ready phases. When implementation is authorized, use [`ICC.icc.run_adaptive_plan`](ICC/icc.py) with the current `Tools.plan` module and host callbacks for observation, semantic requests, admission, execution and independent review. Reassess after every phase rather than blindly following the original route. Ask once for implementation authorization if absent; do not repeatedly ask for in-scope changes. Preserve the original goal and authority, block uncertain replay, and verify closure independently. See the [Plan contract](Documentation/Tool%20Specifications/Plan%20Specification.md#adaptive-phase-planning-and-implementation-handoff) and [ICC composition](ICC/ICC%20Specification.md#adaptive-plan-implementation). Standalone planning and general ICC invocations remain available.
 
 ## Portable release synchronization
 
@@ -386,11 +386,11 @@ For explicit requests to run a Personal-Tools tool, retrieve the current verifie
 
 ## Pedagogy operational review
 
-For an unqualified Pedagogy request, use `Tools.pedagogy.review_task` with the actual artifact and current evidence basis. Full review accounts for the atlas, requests missing evidence, runs relevant native operations, and exposes collaboration needs; use the existing collaboration session and actual artifact verification. See [operational review and preservation](Documentation/Tool%20Specifications/Pedagogy%20Specification.md#18-operational-review-and-preservation). Targeted calculations retain their direct entry points. Host rendering and independent fresh-chat dispatch remain separate qualifications.
+For an unqualified Pedagogy request, use [`Tools.pedagogy.review_task`](Tools/pedagogy.py) with the actual artifact and current evidence basis. Full review accounts for the atlas, requests missing evidence, runs relevant native operations, and exposes collaboration needs; use the existing collaboration session and actual artifact verification. See [operational review and preservation](Documentation/Tool%20Specifications/Pedagogy%20Specification.md#18-operational-review-and-preservation). Targeted calculations retain their direct entry points. Host rendering and independent fresh-chat dispatch remain separate qualifications.
 
 ## Optional population-level Pedagogy review
 
-`Tools.pedagogy.review_population` reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
+[`Tools.pedagogy.review_population`](Tools/pedagogy.py) reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
 
 ## Optional population opportunity extensions
 
