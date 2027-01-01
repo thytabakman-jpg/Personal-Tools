@@ -706,12 +706,14 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // The connecting distance is the discrepancy; camera rotation reveals
     // the separation without altering its meaning or the screen-space labels.
     const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
-    spatialLoop(a,.23,'yz',.72);spatialLoop(b,.23,'yz',.95);
+    // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
+    // The two centres retain distinct Z positions for perspective/parallax.
+    spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
     spatialNode(a,.075);spatialNode(b,.075);
     spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
     spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
     spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
-    spatialLoop(a,.25+.035*f,'yz',.26);spatialLoop(b,.25+.035*f,'yz',.26);
+    spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
     lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
    }
    case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
@@ -806,9 +808,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
      spatialLoop(centre,loopRadius,loopPlane,.48);
-     for(let index=0;index<vertices.length;index++){
-      spatialLine(vertices[index],vertices[(index+1)%vertices.length],.91,1.3);
-     }
+     spatialPath(vertices,.91,1.3,true);
      spatialNode(centre,.025,.58);
     });
     lab([0,.70],'Same invariant in every context');
