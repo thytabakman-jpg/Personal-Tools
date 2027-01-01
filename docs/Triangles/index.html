@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="758b85c57105fe81ba20e27f9807284409fd612c"/>
+<meta name="triangle-standalone-source" content="5a11cd4ba0421b3a013d0446c0cb89bdbd82af0c"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -4738,7 +4738,7 @@ function renderDetailCompanion(d,viewName){
  * - terminalCoordinateContract owns XYZ projection, camera-space depth and
  *   intentional screen-aligned overlays. Shared helpers own faces, paths,
  *   loops and route painting; do not reintroduce independent projectors.
- * - The canonical cases mix true XYZ geometry and screen-space illustration.
+ * - The canonical cases use authored XYZ geometry with screen-aligned labels.
  *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
  *   A projected line alone does not establish volumetric form: evaluate
  *   silhouette, occlusion, lighting and conceptual legibility in motion.
@@ -4759,7 +4759,7 @@ function renderDetailCompanion(d,viewName){
  *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
  *    reviewedTerminalGlyph -> terminalGlyph
  *    Semantic models, 27 canonical painters, and generic fallback.
- *    Inside reviewedTerminalGlyph, search terminalCoordinateContract,
+ *    Inside terminalSpatialPainter, search terminalCoordinateContract,
  *    spatialPath, spatialFace, spatialLoop and drawModalAlternatives.
  * 5. drawCurrent -> node -> drawScene
  *    State-driven rendering dispatch, terminal presentation and scene assembly.
@@ -5289,122 +5289,18 @@ function actionSpatialPoint(points,distances,u){
  return spatialMix(points[i],points[i+1],span>0?motionUnit((progress-distances[i])/span):0);
 }
 
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k);
- const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
- const pi=Math.PI;
- const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate;
- const mix=motionMix,f=osc(t*.7),v=cyc(t*.19);
- // Local 2D painter coordinates use the terminal's existing screen anchor.
- // Depth-bearing artwork below instead uses projectCameraVector via spatial().
- const coordinates=terminalCoordinateContract(hostCamera,at,r);
- const p=coordinates.overlay;
- // The remaining screen-authored concepts retain their original XY semantics,
- // but their marks now occupy a gently curved XYZ relief. The canonical camera
- // owns projection; only labels stay in the screen-aligned overlay.
- const reliefIdentities=new Set(['Do','Value','Bodily','Felt','Self','Situation',
-  'Context','Orienting','Approach','Reason','Desire','Goal','Pleasant',
-  'Unpleasant','Neutral','Neural','Others','Repetition','Automaticity','Defence']);
- const relief=reliefIdentities.has(k);
- const lift=(a)=>{
-  const x=a[0],y=a[1];
-  // Distinct conceptual depth: action travels forward, experience expands,
-  // relational/defensive structures distribute around the observer.
-  const radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
-  const z=radial?.20*(1-Math.min(1,x*x+y*y)):
-   ['Do','Reason','Desire','Goal','Approach','Automaticity','Situation'].includes(k)? .25*x+.07*y:
-   .17*Math.sin(Math.PI*x)*Math.cos(Math.PI*y*.6);
-  return [x,y,z];
- };
- const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
- const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;if(relief){const segments=8;for(let i=0;i<segments;i++){const u=i/segments,v=(i+1)/segments;spatialLine(lift(mix(a,b,u)),lift(mix(a,b,v)),opacity,w,col);}return;}line(p(a),p(b),col,col2,width(w),opacity,paint);};
- const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
-   if(opacity<=0)return;if(relief&&!outline){spatialNode(lift(a),rad,opacity,col);return;}const q=relief?spatial(lift(a)):p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad*(relief?q.f:1)),0,2*pi);
-   if(outline){paint.strokeStyle=col;paint.lineWidth=width(w);paint.stroke();}else{paint.fillStyle=col;paint.fill();}paint.restore();
- };
- const bulb=(a,rad=.045,col=c)=>{dot(a,rad*1.7,col,.15);dot(a,rad,col,.95);};
- const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){
-   const centre=lift(a),radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
-   // Radial concepts enclose an experience/agent in depth; action concepts
-   // keep their directed, tilted orbital plane. Both rotate with the host.
-   const pts=Array.from({length:32},(_,i)=>{
-    const angle=i*2*pi/32,co=Math.cos(angle),si=Math.sin(angle);
-    return radial
-     ?[centre[0]+rad*co,centre[1]+rad*.78*si,centre[2]+rad*.62*si]
-     :[centre[0]+rad*co,centre[1]+rad*si,centre[2]+rad*.45*si];
-   });
-   for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);
-   return;
-  }dot(a,rad,col,opacity,true,w);};
- const poly=(pts,col=c,opacity=.75,w=1,close=false)=>{
-   if(relief){for(let i=1;i<pts.length;i++)stroke(pts[i-1],pts[i],col,opacity,w);if(close&&pts.length>2)stroke(pts[pts.length-1],pts[0],col,opacity,w);return;}
-   paint.save();paint.globalAlpha*=opacity;paint.strokeStyle=col;paint.lineWidth=width(w);paint.lineCap='round';paint.lineJoin='round';paint.beginPath();
-   pts.forEach((a,i)=>{const q=p(a);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});if(close)paint.closePath();paint.stroke();paint.restore();
- };
- const arrow = (a, b, col = c, opacity = .86) => {
-  stroke(a, b, col, opacity);
-  const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  const length = .105;
-  poly([
-   [b[0] - length * Math.cos(angle - .5), b[1] - length * Math.sin(angle - .5)],
-   b,
-   [b[0] - length * Math.cos(angle + .5), b[1] - length * Math.sin(angle + .5)]
-  ], col, opacity);
- };
- // A soft light, not a travelling mechanical bead. Hidden restart for directed signals.
- const pulse=(a,b,u,col=c,opacity=1)=>{
-   if(opacity<=0)return;
-   const centre=mix(a,b,unit(u));if(r<18){dot(centre,.065,col,opacity);return;}
-   for(let j=-3;j<=3;j++){const x=u+j*.028;if(x<0||x>1)continue;const end=Math.min(1,x+.03);stroke(mix(a,b,x),mix(a,b,end),col,opacity*Math.exp(-j*j/5),1.5+1.8*Math.exp(-j*j/4));}
- };
- const forward=(a,b,u,col=c)=>pulse(a,b,u,col,gate(u));
- // Shared arc-length traversal for constant path speed and soft light.
- const trace=(pts,u,col=c,opacity=1)=>{
-   if(opacity<=0||pts.length<2)return;
-   const atU=motionPathSampler(pts);
-   if(r<18){dot(atU(u),.065,col,opacity);return;}
-   for(let j=-3;j<=3;j++){const x=u+j*.018;if(x<0||x>1)continue;stroke(atU(x),atU(Math.min(1,x+.017)),col,opacity*Math.exp(-j*j/5),1.4+1.8*Math.exp(-j*j/4));}
- };
- const fadeCycle=motionFadeCycle,smooth=motionSmooth;
- const agent=(a,rx=.13,ry=rx,opacity=1,angle=0,phase=0)=>{
-   if(opacity<=0)return;
-   // The outline is explicitly closed by poly(); do not repeat its first vertex.
-   const pts = Array.from({length: 36}, (_, i) => {
-    const theta = i * 2 * pi / 36;
-    const wobble = 1 + .075 * Math.sin(3 * theta + (t + phase) * .75);
-    const x = rx * wobble * Math.cos(theta);
-    const y = ry * wobble * Math.sin(theta);
-    return [
-     a[0] + x * Math.cos(angle) - y * Math.sin(angle),
-     a[1] + x * Math.sin(angle) + y * Math.cos(angle)
-    ];
-   });
-   // A depth-scaled body conveys the agent as a volume; the surrounding
-   // contour still communicates orientation and response motion.
-   if(relief)spatialNode(lift(a),Math.min(rx,ry)*.76,.48*opacity);
-   else dot(a,Math.min(rx,ry)*.72,c,.14*opacity);
-   poly(pts,c,.82*opacity,1.4,true);dot(a,.055,c,.95*opacity);
- };
- const stimulus=b=>{ring(b,.085,c,.70);dot(b,.035,c,.85);};
- const cueGlyph=(a,rad=.11,opacity=1)=>{poly([[a[0]-rad,a[1]],[a[0],a[1]-rad],[a[0]+rad,a[1]],[a[0],a[1]+rad]],c,opacity,1.5,true);dot(a,.035,c,.8*opacity);};
- const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=p(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
- // Native camera projection in glyph-local screen coordinates. cameraVector()
- // preserves the host's handedness, parent motion, yaw and pitch. The glyph
- // anchor/radius remain controlled by the terminal portal's existing layout.
- // Glyph-local world coordinates share the production camera projector.
- // The caller owns screen anchor/radius; never apply global pan/zoom twice.
- // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
+// Shared spatial artwork primitives for canonical leaves and Ought details.
+// Real XYZ tube faces, shaded junctions and surfaces. Screen space is reserved
+// for text; no automatic XY relief, duplicate camera or generic shape fallback.
+function terminalSpatialPainter(at,r,hostCamera,paint,c){
+ const pi=Math.PI,coordinates=terminalCoordinateContract(hostCamera,at,r);
  const spatial=coordinates.project;
- // Camera-facing cylindrical beam: unlike a projected centreline, this has
- // a real world-space radius and a shaded side surface. All four side vertices
- // use the same canonical projector as the terminal's other XYZ geometry.
- // The silhouette changes with host rotation without introducing a 3D engine.
+ const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
  const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
   if(opacity<=0)return;
   const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
   const length=Math.hypot(...delta);
-  if(length<1e-6){spatialNode(a,.022*w,opacity);return;}
+  if(length<1e-6){spatialNode(a,.022*w,opacity,col);return;}
   // A four-sided world-space beam: two independent cross-section axes
   // provide volume from oblique cameras, not merely one flat ribbon.
   const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
@@ -5413,7 +5309,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const normalise=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);};
   const axis=normalise(cross(delta,reference));
   const second=normalise(cross(delta,axis));
-  const radius=.011*w;
+  const radius=.023*w;
   const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
   const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
   // Cache each beam corner's camera projection and depth once. Neural and
@@ -5432,9 +5328,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     next.nearDepth+next.farDepth)/4;
    return {vertices,depth,i};
   }).sort((x,y)=>y.depth-x.depth);
+  const baseAlpha=paint.globalAlpha;
   paint.save();
   for(const {vertices,i} of faces){
-   paint.globalAlpha=opacity*(i===0?.43:i===1?.30:i===2?.17:.24);
+   paint.globalAlpha=baseAlpha*opacity*(i===0?.90:i===1?.67:i===2?.38:.54);
    paint.fillStyle=col;
    paint.beginPath();
    vertices.forEach((q,j)=>{if(j)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
@@ -5462,26 +5359,95 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
  const spatialFarToNear=(items,position)=>terminalFarToNear(items,position,coordinates.depth);
- // Responsibility boundary: model functions above define what the objects
- // mean. The following sampler consumes their world-space routes without
- // projecting or painting; subsequent helpers alone own camera and Canvas.
- // Planning and Execution share the exact same authored route and progress
- // distances. Only its spatial presentation changes; do not fork the model.
- // One XYZ interpolation contract for animated routes and dashed geometry.
- // Keep every coordinate in world space until the shared camera projects it.
- // World-space paths retain the host camera for every vertex. Use for
- // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
- const spatialPath=(points,opacity=.75,w=1,close=false)=>{
-  if(opacity<=0||points.length<2)return;
-  // Project each world-space vertex once; adjoining segments share the exact
-  // same camera-space result, including their perspective and screen position.
-  const projected=points.map(spatial);
-  for(let i=1;i<projected.length;i++)
-   line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
-  if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
+ const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1,col=c)=>{
+  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
+  const projected=vertices.map(spatial);
+  if(fillOpacity>0){
+   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=col;
+   paint.beginPath();
+   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();paint.restore();
+  }
+  if(edgeOpacity>0){
+   for(let i=0;i<projected.length;i++)
+    line(projected[i],projected[(i+1)%projected.length],col,col,width(edgeWidth),edgeOpacity,paint);
+  }
  };
- // Solid routes share the path projector: every waypoint is transformed once.
- // Dashed routes interpolate in XYZ before projection to preserve perspective.
+ // A loop has 24 distinct world-space vertices. The shared path renderer
+ // closes it with the original projected first vertex, avoiding a redundant
+ // 25th projection and guaranteeing an identical seam under camera motion.
+ const spatialLoop=(centre,rad,plane='yz',opacity=.48,col=c)=>{
+  const pts=Array.from({length:24},(_,i)=>{const a=i*2*pi/24,u=rad*Math.cos(a),v=rad*Math.sin(a);
+   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
+    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
+    [centre[0]+u,centre[1]+v,centre[2]];});
+  // Reuse the same four-faced native world-space beam as other terminals.
+  // This removes the old single-ribbon loop surface and keeps camera depth,
+  // thickness and material treatment consistent at every orientation.
+  for(let i=0;i<pts.length;i++)
+   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.8,col);
+
+ };
+ // Paths have authored XYZ vertices and share the same shaded beam.
+ const path=(points,opacity=.8,w=1,col=c,closed=false)=>{
+  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w,col);
+  if(closed&&points.length>2)spatialLine(points.at(-1),points[0],opacity,w,col);
+ };
+ const shell=(centre,rad,opacity=.35,col=c)=>{
+  for(const plane of ['xy','yz','xz'])spatialLoop(centre,rad,plane,opacity,col);
+ };
+ const arrow=(a,b,opacity=.8,w=1,col=c)=>{
+  const delta=b.map((v,i)=>v-a[i]),n=Math.hypot(...delta);if(n<1e-5)return;
+  const axis=delta.map(v=>v/n),ref=Math.abs(axis[1])<.9?[0,1,0]:[1,0,0];
+  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const norm=u=>{const l=Math.hypot(...u);return u.map(v=>v/l);};
+  const u=norm(cross(axis,ref)),v=norm(cross(axis,u));
+  const length=Math.min(.16,n*.34),base=b.map((x,i)=>x-axis[i]*length);
+  spatialLine(a,base,opacity,w,col);
+  const corners=Array.from({length:6},(_,i)=>{const t=i*pi/3;return base.map((x,j)=>x+length*.44*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));});
+  const faces=corners.map((q,i)=>[q,corners[(i+1)%6],b]);
+  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((v,i)=>v+q[i]/3),[0,0,0]))
+    .forEach(f=>spatialFace(f,opacity*.74,opacity*.35,.65,col));
+ };
+ // Rectangular volume, with optional open front to express accessible space.
+ const box=(centre,size,opacity=.22,col=c,open=false)=>{
+  const v=Array.from({length:8},(_,i)=>centre.map((x,j)=>x+size[j]*(((i>>j)&1) ? .5 : -.5)));
+  const ids=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+  const faces=ids.filter((_,i)=>!open||i!==0).map(f=>f.map(i=>v[i]));
+  spatialFarToNear(faces,f=>f.reduce((a,q)=>a.map((x,i)=>x+q[i]/4),[0,0,0]))
+    .forEach((f,i)=>spatialFace(f,opacity*(.62+i*.07),opacity+.22,.85,col));
+  return v;
+ };
+ // A shaped body has its own three world-space dimensions; the orientation
+ // transform is supplied by the authored scene rather than the screen.
+ const ellipsoid=(centre,radii,transform=v=>v,opacity=.95,col=c)=>{
+  const ring=(lat,i)=>{const lon=i*pi/4;return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);};
+  const faces=[];
+  for(let j=0;j<4;j++)for(let i=0;i<8;i++){
+   const a=-pi/2+j*pi/4,b=a+pi/4;
+   faces.push({v:[ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i)],shade:.48+.46*(.5+.5*Math.cos(i*pi/4+j*.35))});
+  }
+  spatialFarToNear(faces,f=>f.v.reduce((a,q)=>a.map((v,i)=>v+q[i]/4),[0,0,0]))
+   .forEach(f=>spatialFace(f.v,opacity*f.shade,0,1,col));
+ };
+ return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
+  line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
+}
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
+ const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
+  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
+ const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
+  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
+ const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ const seek=(pts,u,col=c,size=.09,opacity=1)=>{
+  const a=unit(u)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(a));
+  spatialNode(spatialMix(pts[i],pts[i+1],a-i),size,opacity,col);
+ };
+ const agent=(p,size=.15,opacity=1)=>{spatialNode(p,size,opacity);shell(p,size*1.25,.20*opacity);};
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   if(opacity<=0||points.length<2)return;
   if(!dashed){
@@ -5498,44 +5464,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
   }
  };
- // A filled face and its outline share one set of projected XYZ vertices.
- // This prevents duplicate camera work and eliminates fill/outline drift.
- // Multiple faces are ordered by the caller using spatialFarToNear.
- const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1)=>{
-  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
-  const projected=vertices.map(spatial);
-  if(fillOpacity>0){
-   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=c;
-   paint.beginPath();
-   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
-   paint.closePath();paint.fill();paint.restore();
-  }
-  if(edgeOpacity>0){
-   for(let i=0;i<projected.length;i++)
-    line(projected[i],projected[(i+1)%projected.length],c,c,width(edgeWidth),edgeOpacity,paint);
-  }
- };
- // A loop has 40 distinct world-space vertices. The shared path renderer
- // closes it with the original projected first vertex, avoiding a redundant
- // 41st projection and guaranteeing an identical seam under camera motion.
- const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
-  const pts=Array.from({length:40},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
-   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
-    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
-    [centre[0]+u,centre[1]+v,centre[2]];});
-  // Reuse the same four-faced native world-space beam as other terminals.
-  // This removes the old single-ribbon loop surface and keeps camera depth,
-  // thickness and material treatment consistent at every orientation.
-  for(let i=0;i<pts.length;i++)
-   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.9);
-
- };
- // Responsibility boundary: the model supplies routes and commitment state;
- // this painter only applies depth order, perspective and visual emphasis.
- // Shared branch renderer is the executable semantic invariant: Choice and
- // Possibility use identical world-space routes. Selection only changes visual
- // emphasis and introduces a moving commitment marker.
- // Renderer consumes semantic world-space model; it never selects a route.
  const drawModalAlternatives=(identity,phase=0)=>{
   const progress=unit(phase/.57);
   const model=modalAlternativesModel(identity,progress);
@@ -5555,27 +5483,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
  };
 
- // Painter case map (canonical identities; search the exact case label):
- // Ontology and action: Be, Do, Reason, Desire, Goal, Value.
- // Modal: Actuality, Possibility, Necessity; Choice reuses the same
- //   modalAlternativesModel() geometry with a committed route.
- // Experience: Pleasant, Unpleasant, Neutral, Neural, Bodily, Felt.
- // Agency and context: Self, Situation, Others, Context.
- // Action process: Planning, Execution, Repetition, Automaticity.
- // Reactive: Orienting, Approach, Defence.
- // Per-identity implementation contract (27 canonical cases):
- // 1. Identity and semantics come from k and the shared semantic models.
- // 2. Authored coordinates remain local; XYZ uses coordinates.project/depth.
- // 3. Screen-space illustration and labels use coordinates.overlay only.
- // 4. Motion uses shared phase/timing; appearance uses shared colour and paint.
- // 5. Each case paints and exits; shared helpers own projection and primitives.
- // Case headings below expose the coordinate mode for architectural auditing.
- // Modes include delegated helper calls; they describe implementation, not approval of flat art.
- // Model functions above own semantic structure; helpers above own painting.
  paint.save();
- try{
-  switch(k){
-   // Terminal Be | XYZ + screen overlay | shared motion, colour and coordinate contract.
+ try{switch(k){
    case 'Be':{
     // Current and ideal are distinct positions in one shared 3D frame.
     // The connecting distance is the discrepancy; camera rotation reveals
@@ -5591,55 +5500,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
     lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
    }
-   // Terminal Do | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
-    const q=cyc(t*.16),u=unit((q-.23)/.55),o=gate(u);if(q<.27)ring(a,.14+.045*osc(t*2),c,.75);trace(pts,u,c,o);ring(b,.12,c,.65+.22*o);
-    lab([-.60,.53],'Obligation');lab([.52,.40],'Possible action');break;}
-   // Terminal Value | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Value':{
-    ring([0,0],.58,c,.42);const a=-Math.PI/2+.22*Math.sin(t*.6),tip=[.62*Math.cos(a),.62*Math.sin(a)],back=[-.24*Math.cos(a),-.24*Math.sin(a)];
-    arrow(back,tip,c,.95);bulb([0,0],.07);lab([0,.83],'Direction');break;
-   }
-   // Terminal Bodily | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Bodily':{const amp=.10+.24*f,wave=(u,j=0)=>[-.86+1.72*u,amp*Math.sin(pi*u)*Math.sin(6*pi*u-t+j*.38)];
-    // Five distinct physiological channels occupy separate depth layers.
-    // Unlike subjective Felt's enclosing volume, Bodily propagates signals
-    // along a longitudinal axis. The central channel remains most salient.
-    for(let j=-2;j<=2;j++){
-     const points=Array.from({length:65},(_,i)=>{
-      const [x,y]=wave(i/64,j);return [x,y,j*.115];
-     });
-     const opacity=j===0?.92:.13+.09*(2-Math.abs(j));
-     for(let i=1;i<points.length;i++)
-      spatialLine(points[i-1],points[i],opacity,j===0?1.55:1.1);
-    }
-    if(r>=18){const q=cyc(t*.22);dot(wave(q),.065,c,.25*gate(q));}lab([0,.60],'Bodily activation');break;}
-   // Terminal Felt | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Felt':{ring([0,0],.55,c,.45,1.1);const intensity=.26+.69*f;
-    for(let j=5;j>=1;j--)dot([0,0],.08+j*.075*intensity,c,.055+.025*(6-j));bulb([0,0],.06+.07*intensity);ring([0,0],.34*intensity,c,.55,1.2);lab([0,.80],'Felt intensity');break;}
-   // Terminal Self | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Self': {
-    const centre = [0, 0];
-    ring(centre, .66, c, .40);
-    agent(centre, .135, .135);
-    for (let i = 0; i < 3; i++) {
-     const angle = -pi / 2 + i * 2 * pi / 3;
-     const destination = [.52 * Math.cos(angle), .52 * Math.sin(angle)];
-     const source = [.19 * Math.cos(angle), .19 * Math.sin(angle)];
-     arrow(source, destination, c, .68);
-     forward(source, destination, cyc(v + i * .23));
-     ring(destination, .063, c, .55);
-    }
-    lab([0,.83],'Self-directed responses');
-    break;}
-   // Terminal Situation | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Situation':{const a=[-.48,0],b=[.65,0],g=.12+.22*f;
-    poly([[-.78,-.55],[.78,-.55],[.78,.55],[-.78,.55]],c,.42,1,true);
-    stroke([.20,-.55],[.20,-g],c,.87,2.8);stroke([.20,g],[.20,.55],c,.87,2.8);
-    agent(a,.12,.12);arrow([-.30,0],b,c,.62);forward([-.30,0],b,v);ring(b,.075,c,.65);
-    lab([0,.77],'External affordance');
-    break;}
-   // Terminal Execution | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Execution':{
     const {distances:dist,spatialPoints:points}=actionRouteModel();
     const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
@@ -5654,33 +5514,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
     lab([0,.65],'Action in progress');
     break;}
-   // Terminal Context | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Context': {
-    // Context is a surrounding setting, not a flat rectangular label.
-    // Three native XYZ surfaces form a shallow room around its cue.
-    spatialFace([[-.77,-.50,-.24],[.77,-.50,-.24],[.77,.50,-.24],[-.77,.50,-.24]],.09,.42,.8);
-    spatialFace([[-.77,-.50,-.24],[-.77,-.50,.24],[-.77,.50,.24],[-.77,.50,-.24]],.14,.40,.8);
-    spatialFace([[-.77,.50,-.24],[.77,.50,-.24],[.77,.50,.24],[-.77,.50,.24]],.12,.40,.8);
-    poly([[-.58, -.32], [-.35, -.32], [-.35, -.13], [-.58, -.13]], c, .35, 1, true);
-    poly([[.35, -.32], [.57, -.32], [.57, -.13], [.35, -.13]], c, .35, 1, true);
-    stroke([.30, .29], [.57, .29], c, .36, 2);
-    const cue=[-.24,.15];cueGlyph(cue);ring(cue,.15+.09*f,c,.55*(1-f));lab([0,.77],'Stable setting · cue');break;}
-   // Terminal Orienting | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Orienting':{const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
-    const {agentStart,stimulus:target,focusStart,attention}=orientApproachModel('Orienting',u);
-    agent(agentStart);stimulus(target);stroke(focusStart,[.56,0],c,.20);
-    ring(attention,.12,c,.72*o,1.4);ring(attention,.17,c,.20*o);lab([0,.62],'Attention shifts');
-    break;}
-   // Terminal Approach | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Approach':{const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
-    const {agentStart,stimulus:target,agentPosition}=orientApproachModel('Approach',u);
-    stimulus(target);stroke(agentStart,target,c,.20);ring(agentStart,.13,c,.20);agent(agentPosition,.13,.13,o);arrow([agentPosition[0]-.18,0],[agentPosition[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
-    break;}
-   // Terminal Reason | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Reason':{const a=[-.78,-.35],b=[-.78,.35],j=[-.08,0],z=[.76,0],q=cyc(t*.15),weight=.3+.45*f,ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility');
-    stroke(a,j,ca,.75,1+weight);stroke(b,j,cb,.75,1.75-weight);bulb(a,.05,ca);bulb(b,.05,cb);ring(j,.12,c,.76);forward(a,j,unit(q/.43),ca);forward(b,j,unit((q-.07)/.43),cb);
-    stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
-   // Terminal Actuality | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Actuality': {
     // Actuality is one realised state, not a menu of alternatives.
     // The enclosing world-space meridians convey a bounded 3D state;
@@ -5696,17 +5529,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0,.70],'Realised state');
     break;
    }
-   // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
-   // across contexts. The third related concept, Choice, is drawn below in
-   // the action-process family: it commits to one of the same alternatives.
-   // Terminal Possibility | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
    case 'Possibility': {
     // Unselected branch set: accessibility without commitment.
     drawModalAlternatives('Possibility');
     lab([0,.82],'Available alternatives');
     break;
    }
-   // Terminal Necessity | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Necessity': {
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
@@ -5720,150 +5548,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0,.70],'Same invariant in every context');
     break;
    }
-   // Terminal Desire | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Desire':{
-    const source = [-.67, 0], destination = [.67, 0];
-    bulb(source, .08);
-    ring(destination, .20, c, .74);
-    bulb(destination, .055);
-    for (let j = -2; j <= 2; j++) {
-     const points = Array.from({length: 25}, (_, i) => {
-      const u = i / 24;
-      return [-.59 + 1.18 * u, j * .12 * Math.sin(pi * u) * (.75 + .25 * f)];
-     });
-     poly(points, c, .19 + .10 * (2 - Math.abs(j)), 1.1);
-     const phase = cyc(v + j * .09);
-     trace(points, phase, c, .55 * gate(phase));
-    }
-    lab([0, .56], 'Attraction');
-    break;
-   }
-   // Terminal Goal | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Goal':{
-    const target = [.34, 0], source = [-.78, 0];
-    // Formation, travel and arrival share the host's pause-aware semantic clock.
-    const phase = reduced ? .85 : v;
-    const form = reduced ? 1 : smooth(phase / .28);
-    const travel = reduced ? 1 : smooth((phase - .30) / .42);
-    const arrival = reduced ? .45 : smooth((phase - .70) / .08) * (1 - smooth((phase - .88) / .12));
-    const settle = reduced ? 1 : 1 - smooth((phase - .91) / .09);
-    const path = Array.from({length: 33}, (_, i) => {
-     const u = i / 32;
-     return [source[0] + (target[0] - source[0]) * u, -.16 * Math.sin(pi * u)];
-    });
-    // Separate sparks converge into a stable, legible target.
-    for (let i = 0; i < 8; i++) {
-     const a = 2 * pi * i / 8 + .4;
-     const radius = .48 - .28 * form;
-     dot([target[0] + radius * Math.cos(a), target[1] + radius * Math.sin(a)],
-         .025, c, .40 * (1 - form) * settle);
-    }
-    ring(target, .33, c, .56 * form * settle);
-    ring(target, .18, c, .90 * form * settle);
-    for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-     stroke([target[0] + .24 * x, target[1] + .24 * y],
-            [target[0] + .40 * x, target[1] + .40 * y], c, .65 * form * settle);
-    }
-    dot(target, .055, c, (.45 + .50 * form) * settle);
-    poly(path, c, .48 * form * settle, 1);
-    dot(source, .045, c, .9 * settle);
-    if (!reduced && phase >= .30 && phase < .77) {
-     trace(path, travel, c, form * settle);
-    }
-    ring(target, .35 + .025 * arrival, c, .32 * arrival * settle, 1.5);
-    dot(target, .11, c, .22 * arrival * settle);
-    lab([.24, .58], 'Intended outcome');
-    break;
-   }
-   // Terminal Pleasant | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Pleasant':
-   // Terminal Unpleasant | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Unpleasant':
-   // Terminal Neutral | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Neutral':{
-    const a=[-.82,0],m=[0,0],b=[.82,0],lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
-    stroke(a,m,lo,.8,1.3,mid);stroke(m,b,mid,.8,1.3,hi);bulb(a,.045,lo);bulb(b,.045,hi);stroke([0,-.065],[0,.065],mid,.8);const x=k==='Neutral'?0:k==='Pleasant'?.56:-.56,col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
-    dot([x,0],.10+.045*f,col,.12+.07*f);ring([x,0],.095,col,.52+.28*f);dot([x,0],.052,col,.96);lab([-.55,.28],'Unpleasant',lo);lab([.55,.28],'Pleasant',hi);break;
-   }
-   // Terminal Neural | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Neural':{
-    const soma=[-.35,0],branches=[
-      [[-.52,-.10],[-.68,-.24],[-.84,-.40]],
-      [[-.68,-.24],[-.62,-.48]],
-      [[-.50,.12],[-.70,.26],[-.87,.39]],
-      [[-.70,.26],[-.62,.48]],
-      [[-.53,0],[-.86,-.05]],
-      [[-.32,-.19],[-.28,-.46]],
-      [[-.33,.18],[-.22,.46]]
-    ],q=cyc(t*.17),inputStarts=[.02,.14,.26],inputBranches=[0,2,4];
-    const flexed=branches.map((points,index)=>{
-      const path=[soma,...points].map(([x,y],j)=>{
-        if(j===0)return [x,y];
-        const weight=j/points.length;
-        return [x+.018*weight*Math.sin(t*.38+index*1.31+j*.82),y+.035*weight*Math.cos(t*.31+index*1.07+j*.63)];
-      });
-      // Dendrites converge on the soma from distinct depth planes.
-      // Unlike Felt's enclosing intensity, Neural has directional inputs.
-      const depth=(index-3)*.075;
-      for(let segment=1;segment<path.length;segment++){
-       const a=path[segment-1],b=path[segment];
-       const za=segment===1?0:depth*(segment-1)/(path.length-1);
-       const zb=depth*segment/(path.length-1);
-       spatialLine([a[0],a[1],za],[b[0],b[1],zb],.78,1.25);
-      }
-      return path;
-    });
-    let somaEnergy=0;
-    inputBranches.forEach((branchIndex,i)=>{
-      const u=(q-inputStarts[i])/.34,progress=unit(u),arrival=Math.exp(-Math.pow((u-.90)/.18,2));
-      somaEnergy=Math.max(somaEnergy,arrival);
-      trace([...flexed[branchIndex]].reverse(),progress,c,(u>0&&u<1)?gate(progress):0);
-    });
-    const somaPulse=.28+.72*somaEnergy+.08*osc(t*.72);
-    dot(soma,.19+.025*somaEnergy,c,.12+.13*somaPulse);
-    ring(soma,.19+.045*somaEnergy,c,.72+.20*somaPulse,1.4);
-    ring(soma,.26+.06*somaEnergy,c,.12+.20*somaPulse,1);
-    dot(soma,.062+.012*somaEnergy,c,.84);
-    const ax=[[-.16,0],[.04,.04],[.30,-.02],[.51,0]],tips=[[[.51,0],[.66,-.18],[.85,-.32]],[[.51,0],[.86,0]],[[.51,0],[.66,.18],[.85,.32]]];
-    poly(ax,c,.82,1.35);
-    const sheaths=[[-.06,.02],[.12,.02],[.30,-.02],[.43,-.01]];
-    sheaths.forEach(([x,y])=>poly([[x-.055,y-.045],[x+.055,y-.045],[x+.073,y],[x+.055,y+.045],[x-.055,y+.045],[x-.073,y]],c,.28,1,true));
-    const axonU=unit((q-.36)/.40);
-    if(q>=.36&&q<.76)trace([soma,...ax],axonU,c,gate(axonU));
-    const nodes=[[.03,.03],[.21,.01],[.39,-.01],[.51,0]];
-    nodes.forEach(([x,y],i)=>{
-      const hit=Math.max(0,1-Math.abs(q-(.42+i*.085))/.055);
-      ring([x,y],.025+.045*hit,c,.16+.72*hit,1);
-      dot([x,y],.018+.018*hit,c,.28+.72*hit);
-    });
-    tips.forEach((path,i)=>{
-      const flex=path.map(([x,y],j)=>j===0?[x,y]:[x+.012*Math.sin(t*.42+i*1.4+j*.7),y+.018*Math.cos(t*.35+i*1.1+j*.6)]);
-      poly(flex,c,.75,1.15);
-      const u=(q-.68-i*.03)/.26,progress=unit(u);
-      trace(flex,progress,c,(u>0&&u<1)?gate(progress):0);
-      const end=flex[flex.length-1],flare=Math.max(0,1-Math.abs(u-.94)/.20);
-      bulb(end,.04+.018*flare);
-      const releaseU=(q-(.79+i*.025))/.16;
-      if(releaseU>0&&releaseU<1){
-        const release=unit(releaseU),dest=[end[0]+.12,end[1]+(i-1)*.065];
-        dot(mix(end,dest,release),.022,c,.72*gate(release));
-      }
-    });
-    lab([-.36,.74],'Neuron');lab([.54,.54],'Signal');break;}
-   // Terminal Others | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Others':{const a=[-.51,0],b=[.51,0],q=cyc(t*.17),w=.3+.65*osc(t*.53),w2=.3+.65*osc(t*.73+1.8);
-    ring(a,.26+.08*w2,c,.36+.30*w2);ring(b,.26+.08*w,c,.36+.30*w);
-    agent(a,.10,.10);agent(b,.10,.10);const l=[-.32,-.14],h=[.32,-.14],l2=[-.32,.14],h2=[.32,.14];
-    arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
-    break;}
-   // Terminal Choice | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
    case 'Choice': {
     // Same branch set; one committed option retains visible alternatives.
     drawModalAlternatives('Choice',cyc(t*.13));
     lab([0,.82],'One selected option');
     break;
    }
-   // Terminal Planning | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Planning': {
      const {distances,spatialPoints:points}=actionRouteModel();
      const phase=cyc(t*.15),progress=unit(phase/.82);
@@ -5875,63 +5565,137 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      lab([0,.65],'Anticipated steps');
      break;
    }
-   // Terminal Repetition | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Repetition':{
-    const radius=.48,a=t*.83;ring([0,0],radius,c,.73,1.2);
-    arrow([radius*Math.cos(-.43),radius*Math.sin(-.43)],[radius,0],c,.9);
-    bulb([radius*Math.cos(a),radius*Math.sin(a)],.06);break;
-   }
-   // Terminal Automaticity | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Automaticity': {
-     const cue = [-.72, 0], response = [.72, 0];
-     const phase = cyc(t * .19);
-     const activation = Math.exp(-((phase - .82) ** 2) / .012);
-     stroke([-.64, -.04], [.60, -.04], c, .17, 3.2);
-     stroke([-.64, .04], [.60, .04], c, .17, 3.2);
-     arrow(cue, response, c, .86);
-     cueGlyph(cue, .11);
-     ring(response, .10, c, .76);
-     dot(response, .044, c, .55 + .44 * activation);
-     ring(cue, .09 + .06 * gate(phase), c, .65 * gate(phase));
-     if (phase < .80) forward(cue, response, phase / .80);
-     ring(response, .10 + .12 * activation, c, .65 * activation);
-     lab([-.62, .31], 'Cue');
-     lab([.62, .31], 'Response');
-     break;
-   }
-   // Terminal Defence | screen-space illustration | shared motion, colour and coordinate contract.
-   case 'Defence':{
-    DEFENCE_RESPONSES.forEach((_,index)=>{
-     const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle);
-     const local=(x,y)=>[f.origin[0]+x*cs-y*sn,f.origin[1]+x*sn+y*cs];
-     const [x,y]=f.agent,body=local(x,y);
-     // Keep the same organic boundary and centre grammar at every radius.
-     // Freeze locks the body in its local frame, not the shared orbit.
-     // poly() closes this contour; sample 24 distinct points, not a repeated endpoint.
-     const outline=Array.from({length:24},(_,j)=>{
-      const theta=j*2*pi/24,wobble=1+(1-f.rigidity)*.045*Math.sin(3*theta+t*.75+index);
-      return local(x+f.rx*wobble*Math.cos(theta),y+f.ry*wobble*Math.sin(theta));
-     });
-     dot(body,Math.min(f.rx,f.ry)*.72,c,.16);
-     poly(outline,c,.90,1.05,true);
-     dot(body,.027,c,.96);
-     // A matching angular cue makes threat relative motion readable without
-     // inventing a new palette or drawing unrelated connections.
-     const q=f.cue,d=.034;
-     poly([local(q-d,0),local(q,-d),local(q+d,0),local(q,d)],c,.82,.85,true);
-     if(f.name==='Guarding'){
-      const reach=.104+.040*f.guard;
-      const arc=Array.from({length:17},(_,j)=>{
-       const theta=-1.19+j*2.38/16;
-       return local(x+reach*Math.cos(theta),y+reach*Math.sin(theta));
-      });
-      poly(arc,c,.20+.70*f.guard,1.25);
-     }
-    });
-    break;}
 
-  }
- }finally{paint.restore();}
+ // Obligation is a gate between a subject and an action, not a flat arrow.
+ case 'Do':{
+  const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
+  box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);arrow(gateAt,b,.88,1.6);
+  beamPath(route,.55,1.2);seek(route,cyc(t*.16));lab([0,.77],'Obligation to act');break;}
+ // A stable value provides an orientation in a field of possible directions.
+ case 'Value':{
+  const o=[0,0,0],tip=[.49,-.45,.35];shell(o,.60,.24);
+  for(const q of [[.52,.32,-.31],[-.51,-.19,.28],[-.25,.50,-.36]])arrow(o,q,.23,.8);
+  arrow(o,tip,.96,2.1);spatialNode(o,.14);lab([0,.79],'Guiding direction');break;}
+ // Bodily activation propagates through spatial physiological channels.
+ case 'Bodily':{
+  const phase=cyc(t*.22),amp=.10+.25*f;
+  const channels=Array.from({length:5},(_,j)=>Array.from({length:25},(_,i)=>{
+   const u=i/24,theta=j*2*pi/5,rad=.24+amp*Math.sin(pi*u)*Math.sin(5*pi*u-t);
+   return [-.82+1.64*u,rad*Math.cos(theta),rad*Math.sin(theta)];
+  }));
+  channels.forEach((p,j)=>{beamPath(p,j===0?.95:.38,j===0?1.6:1.1);seek(p,phase,c,.085,j===0?.95:.45);});
+  for(const x of [-.63,0,.63])spatialLoop([x,0,0],.28,'yz',.22);
+  lab([0,.79],'Bodily activation');break;}
+ // Felt intensity is one subjective experience, not another physiological path.
+ case 'Felt':{
+  const o=[0,0,0],intensity=.26+.69*f;
+  shell(o,.49,.34);shell(o,.24+.21*intensity,.38);
+  spatialNode(o,.14+.15*intensity,.97);lab([0,.78],'Felt intensity');break;}
+ case 'Self':{
+  const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
+  shell(o,.69,.24);agent(o,.21);
+  spatialFarToNear(ends,p=>p).forEach((q,i)=>{arrow(spatialMix(o,q,.36),q,.70,1.3);spatialNode(q,.075);seek([o,q],cyc(v+i*.23),c,.06);});
+  lab([0,.82],'Self-directed responses');break;}
+ case 'Situation':{
+  const a=[-.63,.12,-.27],b=[.59,.12,.29],wall=[.08,0,0];
+  box([0,0,0],[1.54,.95,1.02],.12,c,true);
+  for(const z of [-.39,.39])box([wall[0],wall[1],z],[.15,.82,.32],.40);
+  agent(a,.14);spatialNode(b,.10);arrow(a,b,.76,1.6);seek([a,b],v);
+  lab([0,.83],'External affordance');break;}
+ case 'Context':{
+  const o=[0,0,0],cue=[-.30,.16,.29];
+  box(o,[1.45,1.08,1.12],.18,c,true);
+  box([-.47,-.21,-.36],[.31,.28,.25],.33);box([.44,.20,-.35],[.31,.41,.26],.33);
+  spatialNode(cue,.14);shell(cue,.20+.07*f,.45*(1-f));
+  lab([0,.82],'Stable setting · cue');break;}
+ case 'Orienting':{
+  const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
+  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
+  const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
+  agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
+  arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
+  lab([0,.80],'Attention shifts');break;}
+ case 'Approach':{
+  const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
+  const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
+  const p=[model.agentPosition[0],0,-.30+.63*.72*u];
+  shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
+  agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
+  lab([0,.80],'Distance closes');break;}
+ case 'Reason':{
+  const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
+    ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=cyc(t*.15);
+  spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
+  arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);arrow(j,z,.78,1.5);
+  shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
+  if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
+ case 'Desire':{
+  const a=[-.68,0,-.32],b=[.66,0,.32];agent(a,.13);spatialNode(b,.16);shell(b,.23,.36);
+  for(let j=0;j<5;j++){const theta=j*2*pi/5,pts=Array.from({length:18},(_,i)=>{
+   const u=i/17,rad=.31*Math.sin(pi*u);return [-.68+1.34*u,rad*Math.cos(theta),-.32+.64*u+rad*Math.sin(theta)];});
+   beamPath(pts,.38,1);seek(pts,cyc(v+j*.12),c,.06);}
+  lab([0,.79],'Attraction');break;}
+ case 'Goal':{
+  const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
+   form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
+  const points=[a,[-.37,-.18,-.17],[-.05,-.18,.10],b];
+  spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);spatialNode(b,.09+.06*form);
+  beamPath(points,.62,1.4);seek(points,travel,c,.085);
+  lab([0,.80],'Intended outcome');break;}
+ case 'Pleasant': case 'Unpleasant': case 'Neutral':{
+  const a=[-.75,0,-.38],m=[0,0,0],b=[.75,0,.38],
+   lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
+  spatialLine(a,m,.78,1.8,lo);spatialLine(m,b,.78,1.8,hi);
+  spatialNode(a,.09,.95,lo);spatialNode(b,.09,.95,hi);
+  spatialLoop(m,.16,'yz',.52,mid);
+  const p=k==='Neutral'?m:spatialMix(m,k==='Pleasant'?b:a,.71),col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
+  spatialNode(p,.17,.98,col);shell(p,.23+.03*f,.33,col);
+  lab([-.49,.63],'Unpleasant',lo);lab([.49,.63],'Pleasant',hi);break;}
+ case 'Neural':{
+  const soma=[-.33,0,0],q=cyc(t*.17);
+  // Radial dendrites receive signals across three axes, then a single axon
+  // conducts activity to terminal branches. The soma is a visible volume.
+  const branches=Array.from({length:6},(_,i)=>{const a=i*pi/3;return [
+   [-.83,.42*Math.cos(a),.42*Math.sin(a)],[-.61,.27*Math.cos(a),.27*Math.sin(a)],soma];});
+  branches.forEach((p,i)=>{beamPath(p,.78,1.4);spatialNode(p[0],.045);seek(p,unit((q-i*.035)/.40),c,.055,gate(unit((q-i*.035)/.40)));});
+  spatialNode(soma,.20+.035*f);shell(soma,.25,.35);
+  const ax=[soma,[-.10,0,0],[.17,.02,.09],[.39,-.02,.14],[.57,0,.20]];
+  beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
+  for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
+  for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
+  lab([-.32,.78],'Neuron');lab([.55,.78],'Signal');break;}
+ case 'Others':{
+  const a=[-.49,0,-.36],b=[.49,0,.36],q=cyc(t*.17);
+  agent(a,.19);agent(b,.19);
+  const path1=[a,[-.15,-.26,-.10],[.18,-.26,.12],b],path2=[b,[.18,.26,.12],[-.15,.26,-.10],a];
+  for(const [i,p] of [path1,path2].entries()){beamPath(p,.45,1.3);arrow(p[2],p[3],.78,1.4);seek(p,cyc(q+i*.46),c,.085);}
+  lab([0,.80],'Reciprocal influence');break;}
+ case 'Repetition':{
+  // Successive repetitions accumulate in depth, rather than spinning one icon.
+  const rings=[-.34,0,.34];for(const z of rings)spatialLoop([0,0,z],.46,'xy',.48);
+  const a=t*.83,points=rings.map(z=>[.46*Math.cos(a),.46*Math.sin(a),z]);
+  spatialFarToNear(points,p=>p).forEach(p=>spatialNode(p,.105));
+  spatialLine(points[0],points[2],.38,1.2);lab([0,.79],'Repeated action');break;}
+ case 'Automaticity':{
+  const a=[-.70,.12,-.35],b=[.70,-.10,.35],route=[a,[-.18,0,-.07],[.28,-.02,.16],b],phase=cyc(t*.19);
+  box(a,[.20,.20,.20],.58);spatialNode(b,.13);
+  beamPath(route,.85,2.4);arrow(route[2],b,.94,2.1);
+  seek(route,unit(phase/.80),c,.095);lab([-.51,.74],'Cue');lab([.52,.74],'Response');break;}
+ case 'Defence':{
+  // Six independently clocked organism–threat relations retain their
+  // existing response frames, now placed on a spatial ring with a real body.
+  DEFENCE_RESPONSES.forEach((_,index)=>{
+   const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle),z=.27*Math.sin(f.angle);
+   const local=(x,y)=>[f.origin[0]+x*cs-y*sn,f.origin[1]+x*sn+y*cs,z+x*.40];
+   const [x,y]=f.agent,body=local(x,y),threat=local(f.cue,0);
+   art.ellipsoid(body,[f.rx*1.12,f.ry*1.12,Math.max(.055,f.rx*.82)],v=>motionRotateVector(v,[0,0,1],f.angle),.98);
+   if(f.rigidity)art.shell(body,.103,.43);
+   // Threat is a separate angular solid, not a second organism.
+   box(threat,[.072,.072,.072],.60);
+   if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
+   if(detail>.65&&r>=70){const q=art.project(local(.05,-.17));text(f.name,q.x,q.y,Math.max(8,Math.min(11,r*.085)),c,600);}
+  });break;}
+ }}finally{paint.restore();}
  return true;
 }
 // The 27 canonical identities are handled above. This generic fallback
@@ -7552,7 +7316,7 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
- * Ought tetrahedron, Thoughts product space, scene dispatch and navigation zoom.
+ * Ought peer groups, Thoughts product space, scene dispatch and navigation zoom.
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
  * Boundary: runtime/geometry.js owns production cameraVector/project and
@@ -7570,7 +7334,7 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
  * motion; decorative perspective must not reverse meaning or selection.
  *
  * Responsibility zones (source order): semantic identities and projection;
- * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
+ * affect and valence coordinates; Is gyroscope; Ought geometry;
  * Thoughts product space; semantic scene dispatch; affect alternatives;
  * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
  * Do not split or reorder without checking manifest order, hit registration,
@@ -7694,12 +7458,13 @@ function semanticProject(k, camera, at, scale) {
     const centre = semanticNames.includes(k)
         ? affectStageLayout(at, scale * camera.zoom).axis
         : at;
-    return ([x, y, z]) => ({
+    const frame=([x, y, z]) => ({
         x: centre.x + x * radius,
         y: centre.y + y * radius,
         z: 0,
         f: 1
     });
+    frame.camera=camera;return frame;
 }
 function semanticAnchor(point) {
     if (!point.world || !point.sceneCamera) return point;
@@ -7731,7 +7496,8 @@ function semanticPreviewFrame(k,p){
   }
  }
  if(k==='Feelings')return semanticProject(k,{...defaultCamera(),zoom:1},p,r/padReferenceRadius());
- return ([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
+ const frame=([x,y,z])=>({x:p.x+x*r,y:p.y+y*r,z:0,f:1});
+ frame.camera=p.sceneCamera||view();return frame;
 }
 // === Is gyroscope geometry and rendering ===
 function isGyroRings(radius){
@@ -7925,59 +7691,33 @@ function drawIsGyroscope(frame,{detail=1,alpha=1,interactive=false,exclude=null,
  return pts;
 }
 
-// === Shared tetrahedron geometry ===
-/* Thoughts: a shared regular tetrahedron for the Four and all three
-   target-specific members of the Twelve. Coordinates are local, then projected. */
-const thoughtsTetraFaces=[[0,1,2],[0,2,3],[0,3,1],[1,2,3]];
-function thoughtsTetraPoints(at,r,angle,tilt=22*Math.PI/180){
-  // Unit base circumradius gives edge length sqrt(3) and apex height sqrt(2).
-  // Subtract one quarter of the apex height to centre all four vertices.
-  const height=Math.SQRT2;
-  return [0,1,2,3].map(i=>{
-    const phase=angle+(i-1)*Math.PI*2/3;
-    const base=i===0?[0,0,height*3/4]:[0,1,-height/4];
-    const local=motionRotateVector(base,[0,0,1],-phase);
-    const [x,y,z]=motionRotateVector(local,[1,0,0],Math.PI/2-tilt);
-    return {x:at.x+r*x,y:at.y+r*y,z};
-  });
+// === Shared Ought peer-group geometry ===
+// Four equally ranked research concepts share an orbital grouping. The ring
+// is a navigation envelope, not a logical relation or a fifth concept.
+// There are no faces, diagonals, or apex. Both hit targets and painting use
+// the same native camera and four authored peer anchors.
+function oughtPeerWorld(angle,tilt){
+ return Array.from({length:4},(_,i)=>{
+  const phase=angle-Math.PI/2+i*Math.PI/2;
+  return motionRotateVector([.78*Math.cos(phase),.78*Math.sin(phase),0],[1,0,0],tilt);
+ });
 }
-function drawThoughtsTetra(at,r,angle,colours,labels,detail,tilt,drawVertices=true){
-  const pts=thoughtsTetraPoints(at,r,angle,tilt*Math.PI/180).map((p,i)=>({...p,color:colours[i]}));
-  const pulse=reduced?.48:motionWave(motionSeconds()*1.25);
-  const faces = thoughtsTetraFaces.map(face => face.map(index => pts[index]));
-  faces.sort((left, right) =>
-   right.reduce((sum, point) => sum + point.z, 0) - left.reduce((sum, point) => sum + point.z, 0)
-  );
-  for(const f of faces){
-    ctx.save();polygon(f);ctx.fillStyle=f[0].color;ctx.globalAlpha*=.085+.035*pulse;ctx.fill();ctx.restore();
-  }
-  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
-    const a=pts[i],b=pts[j],width=Math.max(.7,Math.min(1.7,r/12));
-    ctx.save();ctx.globalAlpha*=.13+.10*pulse;ctx.shadowColor=a.color;ctx.shadowBlur=3+5*pulse;
-    line(a,b,a.color,b.color,width*1.8,.58);ctx.restore();
-    line(a,b,a.color,b.color,width,.92);
-  }
-  if(drawVertices){
-   ctx.save();
-   ctx.globalAlpha*=typeof drawVertices==='number'?drawVertices:1;
-   for(const i of [0,1,2,3].sort((a,b)=>pts[b].z-pts[a].z)){
-    const p=pts[i],dotR=detail>.7?Math.min(9,Math.max(3,r*.19)):Math.max(1.1,Math.min(3,r*.14));
-    const haloR=Math.max(4,dotR*(2.5+.55*pulse));
-    ctx.save();const halo=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,haloR);
-    halo.addColorStop(0,p.color);halo.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.globalAlpha*=.13+.10*pulse;
-    ctx.fillStyle=halo;
-    ctx.beginPath();ctx.arc(p.x,p.y,haloR,0,Math.PI*2);
-    ctx.fill();ctx.restore();
-    ctx.save();ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=4+5*pulse;
-    ctx.beginPath();ctx.arc(p.x,p.y,dotR,0,Math.PI*2);ctx.fill();
-    if(detail>.7&&dotR>=5&&labels&&labels[i]){
-      ctx.shadowBlur=0;ctx.fillStyle='#101827';ctx.font='700 '+Math.min(10,dotR*1.25)+'px system-ui';
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[i],p.x,p.y);
-    }
-    ctx.restore();
-  }ctx.restore();}
-  return pts;
+function oughtPeerPoints(at,r,angle,tilt,camera){
+ const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ return oughtPeerWorld(angle,tilt).map(art.project);
+}
+function drawOughtPeers(at,r,angle,colours,detail,tilt,camera,drawVertices=true){
+ const art=terminalSpatialPainter(at,r,camera,ctx,color('Ought'));
+ const world=oughtPeerWorld(angle,tilt),pts=world.map((v,i)=>({...art.project(v),color:colours[i]}));
+ const ring=Array.from({length:24},(_,i)=>{const t=i*2*Math.PI/24;
+  return motionRotateVector([.78*Math.cos(t),.78*Math.sin(t),0],[1,0,0],tilt);});
+ art.path(ring,.28,.8,color('Ought'),true);
+ if(drawVertices){
+  const opacity=typeof drawVertices==='number'?drawVertices:1;
+  art.farToNear(world.map((v,i)=>({v,i})),p=>p.v).forEach(({v,i})=>
+   art.node(v,detail>.7?.115:.14,opacity,colours[i]));
+ }
+ return pts;
 }
 // === Ought group identities and root layout ===
 /* Ought research: native geometry. Stable research record IDs and companions remain
@@ -7999,17 +7739,9 @@ function oughtGroupColours(g){
  const palette=thoughtsVisual.framework;
  return oughtFrameworkIds.map(id=>palette[oughtFrameworkColourIndex[id]]);
 }
-function oughtGroupPhase(g,detail=0){
- const offset=oughtGroupSpec(g).phaseOffset;
- if(reduced)return offset;
- if(detail<=0)return childPhase+offset;
- if(detail>=1)return parentSpinAngle+offset;
- return motionBlendAngle(childPhase,parentSpinAngle,detail,oughtNativeMotion?.rotationDelta??null)+offset;
-}
-function oughtGroupPose(g,camera,detail){
- const spec=oughtGroupSpec(g),rock=(parentTumbleAngle-20*Math.PI/180)*180/Math.PI;
- return {angle:oughtGroupPhase(g,detail)+camera.yaw*detail,
-  tilt:clamp(spec.tilt+((camera.pitch-.91)*180/Math.PI+rock)*detail,12,70)};
+function oughtGroupPose(g){
+ const spec=oughtGroupSpec(g);
+ return {angle:spec.phaseOffset,tilt:spec.tilt*Math.PI/180};
 }
 function oughtRootLayout(frame){
  const at=frame([0,0,0]),u=frame([1,0,0]),r=Math.max(1,Math.hypot(u.x-at.x,u.y-at.y));
@@ -8028,7 +7760,7 @@ function oughtRootLayout(frame){
  // A fixed title clears the entire orbit; labels follow their own anchor.
  // On compact stages, short labels sit on the lower part of the object
  // rather than occupying the narrow gap to the next rotating object.
- const bound=Math.sqrt(9/8),fs=Math.min(W<500?10:13,Math.max(8,r*.11)),titleFs=Math.min(W<500?11:15,Math.max(9,r*.13));
+ const bound=1.05,fs=Math.min(W<500?10:13,Math.max(8,r*.11)),titleFs=Math.min(W<500?11:15,Math.max(9,r*.13));
  const gap=Math.max(2,Math.min(5,r*.025)),labelY={};
  const outside=motionSmooth((r-140)/20);
  for(const [g,a] of Object.entries(out)){
@@ -8037,8 +7769,9 @@ function oughtRootLayout(frame){
  }
  return {at,r,groups:out,labelY,fs,titleFs,twelveTitle:{x,y:y-R-r*t.radius*bound-gap-titleFs*.6}};
 }
-function tetraFocusPaths(points){
- return points.flatMap((a,i)=>points.slice(i+1).map(b=>({points:[a,b],color:a.color,closed:false})));
+function oughtFocusPaths(points){
+ const hull=projectedHull(points);
+ return hull.length>1?[{points:hull,color:points[0].color||color('Ought'),closed:hull.length>2}]:[];
 }
 function oughtRootNames(layout){
  const names=Object.fromEntries(oughtGroups.map(g=>[g,oughtGroupName(g)]));
@@ -8061,10 +7794,10 @@ function drawThoughtsOught(frame,{detail=1,interactive=false,exclude=null,portal
  }
  for(const g of oughtGroups){
   if(g===exclude)continue;
-  const a=layout.groups[g],s=oughtGroupSpec(g);
-  const geom=drawThoughtsTetra(a,a.r,oughtGroupPhase(g),oughtGroupColours(g),[],detail,s.tilt);
+  const a=layout.groups[g],pose=oughtGroupPose(g);
+  const geom=drawOughtPeers(a,a.r,pose.angle,oughtGroupColours(g),detail,pose.tilt,frame.camera||view());
   if(portalVertices)portalVertices.push(...geom);
-  const focusPaths=tetraFocusPaths(geom);
+  const focusPaths=oughtFocusPaths(geom);
   if(focusGeometry)focusGeometry.paths.push(...focusPaths);
   const label=names[g],fs=layout.fs,labelY=layout.labelY[g];
   const col=g==='Four'?'#eef5ff':color(g),p={...a,n:g,color:col,portalPoints:projectedHull(geom),focusPaths};
@@ -8082,75 +7815,53 @@ function drawThoughtsOught(frame,{detail=1,interactive=false,exclude=null,portal
 }
 
 // === Ought detail geometry ===
-/* Concept-specific world-space primitives; the normal Triangle camera, shared
-   OKLab line renderer, palette and stage bounds own all main-stage paint. */
-/* Main-stage Ought geometry is intentionally independent of pedagogical content.
-   The 3D stage draws a tetrahedron from the object's colour; main/companion SVGs,
-   explanatory text and theory-specific diagrams remain in the Learning Companion. */
-function oughtDetailPoints(at,r,camera,breathe){
- const local=[[0,-.78,0],[-.76,.48,.44],[.76,.48,.44],[0,.48,-.86]];
- const projectLocal=v=>{
-  const [cx,cy,cz]=cameraVector(v.map(x=>x*breathe),camera),f=4.8/(4.8+cz);
-  return {x:at.x+cx*r*f,y:at.y+cy*r*f,z:cz,f};
- };
- return local.map(projectLocal);
-}
+// All sixteen records retain their canonical identities and
+// companion diagrams. Each native illustration expresses its authored kind
+// (syntax, quotient, invariance, closure, modal, proof, choice or reason model).
+// These are illustrative relationships, not new logical proof claims.
 function oughtTerminalModel(key,at,r,camera){
  const d=detailRecord(key);if(!d||r<=0)return;
- const c=d.colour||color('Ought'),hi=gradientStops(c,'#eef5ff')[2];
- // The tetrahedron is geometry, not its own motion system. Expanded details
- // use the identical parent spin/rock and camera projection as regular geometry.
- // Keep the semantic light and breathing, with no extra local spin or bob.
- const now=motionSeconds();
- const seed=[...String(key)].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)*.019;
- const pulse=reduced?.48:motionWave(now*1.65+seed);
- const breathe=reduced?1:1+.035*(2*motionWave(now*1.45+seed)-1);
- const vertices=oughtDetailPoints(at,r,camera,breathe),edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
- const faces = thoughtsTetraFaces.map(face => face.map(index => vertices[index]));
- faces.sort((left, right) =>
-  right.reduce((sum, point) => sum + point.z, 0) - left.reduce((sum, point) => sum + point.z, 0)
- );
- for(const face of faces){
-  ctx.save();polygon(face);ctx.fillStyle=c;ctx.globalAlpha*=.11+.035*pulse;ctx.fill();ctx.restore();
+ const c=d.colour||color('Ought'),art=terminalSpatialPainter(at,r,camera,ctx,c);
+ const phase=reduced?.62:motionCycle(motionSeconds()*.23),nodes=[];
+ const node=(p,size=.12,opacity=1,col=c)=>{nodes.push(art.project(p));art.node(p,size,opacity,col);};
+ const chamber=(p,size=.29,opacity=.31)=>{art.shell(p,size,opacity);nodes.push(art.project([p[0]-size,p[1],p[2]]),art.project([p[0]+size,p[1],p[2]]));};
+ const link=(a,b,opacity=.73)=>art.arrow(a,b,opacity,1.5);
+ const pulse=(a,b)=>node(spatialMix(a,b,phase),.065,.87);
+ const a=[-.68,0,-.27],b=[.68,0,.27],o=[0,0,0];
+ switch(d.kind){
+ case 'syntax': // Root-normative formula: atoms inside O vs an atom outside.
+  chamber([-.38,0,-.15],.35);node([-.48,-.10,-.25]);node([-.28,.10,.01]);node([.49,0,.27],.13,.94,'#80B7F0');break;
+ case 'quotient': // Distinct formulations map to the same equivalence class.
+  for(const p of [[-.61,-.27,-.35],[-.61,.27,.35]]){node(p);link(p,b);pulse(p,b);}
+  chamber(b,.29);node(b,.15);break;
+ case 'invariance': // Root facts change; both copied successor profiles stay fixed.
+  for(const [i,p] of [a,b].entries()){node(p,.15,i===0?.54+.44*phase:1-.45*phase);for(const q of [[p[0],-.34,p[2]+.27],[p[0],.34,p[2]-.27]]){link(p,q);node(q,.10);}}
+  break;
+ case 'closure': // Tautology added without changing the class of truth conditions.
+  chamber(o,.64,.28);chamber([-.22,0,-.12],.28,.57);node([-.22,0,-.12],.13);node([.34,-.21,.22],.11,.65);node([.34,.22,-.20],.11,.65);break;
+ case 'modal': // Universal accessible worlds, not agent choice/ability.
+  node(a,.14);for(const q of [[.56,-.39,-.35],[.69,0,.12],[.56,.39,.38]]){link(a,q);chamber(q,.18);node(q,.09);pulse(a,q);}break;
+ case 'proof': // Premises and normative proof target as a proof tree.
+  for(const p of [[-.55,-.35,-.30],[-.55,.35,.28]]){art.box(p,[.24,.19,.24],.32);link(p,o);}
+  art.box(o,[.27,.23,.26],.40);link(o,b);art.box(b,[.29,.26,.26],.50);nodes.push(art.project(a),art.project(o),art.project(b));break;
+ case 'nogap': // Same reduct; incompatible reason rankings remain possible.
+  node(a,.14);for(const [i,q] of [[.48,-.29,-.32],[.48,.29,.35]].entries()){link(a,q,.48);art.box(q,[.39,.23,.30],.28);node([q[0]+.16,q[1]+(i?-.10:.10),q[2]],.09);node([q[0]-.16,q[1]-(i?-.10:.10),q[2]],.12);nodes.push(art.project(q));}
+  break;
+ case 'choice': // Alternative choice cells with the same guaranteed outcome.
+  node(a,.13);for(const q of [[-.05,-.37,-.32],[-.05,.37,.32]]){link(a,q);art.box(q,[.38,.33,.33],.22);node(q,.10);link(q,b);}
+  chamber(b,.22);node(b,.12);break;
+ case 'rankchoice': // Two available actions at different reason ranks.
+  node(a,.13);for(const [i,q] of [[.38,-.31,.31],[.38,.31,-.31]].entries()){link(a,q);art.box(q,[.31,i?.20:.45,.31],i?.24:.58);node(q,i?.09:.15,i?.57:1);}
+  break;
+ case 'threshold': // All actions meeting the baseline threshold entail target.
+  art.face([[-.70,.15,-.52],[.32,.15,-.52],[.32,.15,.52],[-.70,.15,.52]],.18,.6);
+  for(const q of [[-.56,-.31,-.36],[-.10,-.08,.35]]){node(q,.13);link(q,b);pulse(q,b);}
+  node([-.35,.43,.12],.09,.38);chamber(b,.23);node(b,.12);break;
+ default: // Future authored kind: preserve identity and learning companion.
+  node(o,.18);break;
  }
- for(const [i,j] of edges){
-  const a=vertices[i],b=vertices[j];
-  ctx.save();ctx.globalAlpha*=.13+.12*pulse;ctx.shadowColor=c;ctx.shadowBlur=4+7*pulse;
-  line(a,b,c,hi,Math.max(1.1,r*.028),.62);ctx.restore();
-  line(a,b,c,hi,Math.max(.8,r*.016),.94);
- }
- for(const p of vertices){
-  const rad=Math.max(1.8,r*.034),haloR=Math.max(5,r*(.12+.018*pulse));
-  ctx.save();const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,haloR*2.4);
-  g.addColorStop(0,hi);g.addColorStop(.36,c);g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.globalAlpha*=.13+.13*pulse;
-  ctx.fillStyle=g;
-  ctx.beginPath();ctx.arc(p.x,p.y,haloR*2.4,0,Math.PI*2);
-  ctx.fill();ctx.restore();
-  ctx.save();ctx.shadowColor=c;ctx.shadowBlur=5+7*pulse;ctx.fillStyle=hi;
-  ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fill();ctx.restore();
- }
- // A single luminous pulse travels around the tetrahedron's edges. Reduced-motion
- // mode keeps the geometric object and its soft glow static.
- if(!reduced){
-  // A closed walk covers all six edges without jumping between nonadjacent edges.
-  const walk=[0,1,2,0,3,1,3,2,0],u=motionCycle((now*.95+seed)/(walk.length-1));
-  const sample=motionPathSampler(walk.map(i=>[vertices[i].x,vertices[i].y]));
-  const point=q=>{const [x,y]=sample(motionCycle(q));return {x,y};};
-  const p=point(u);
-  ctx.save();ctx.shadowColor=hi;ctx.shadowBlur=12;
-  for (let j = 0; j < 7; j++) {
-   const a = point(u - .028 + j * .004);
-   const b = point(u - .028 + (j + 1) * .004);
-   line(a, b, hi, hi, Math.max(1.4, r * .032), .10 + .06 * j);
-  }
-  ctx.restore();
-  const pr=Math.max(2.6,r*.05);ctx.save();
-  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,pr*2.3);
-  g.addColorStop(0,'#ffffff');g.addColorStop(.24,hi);g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.globalAlpha*=.85;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,pr*2.3,0,Math.PI*2);ctx.fill();ctx.restore();
- }
- return vertices;
+ if(r>=95&&d.kind==='nogap'){text('Same information',at.x-r*.49,at.y+r*.62,11,c,600);text('Different reasons',at.x+r*.45,at.y+r*.62,11,c,600);}
+ return nodes.map(v=>({...v,color:c}));
 }
 
 // === Expanded Ought layout and transitions ===
@@ -8159,10 +7870,10 @@ function oughtExpandedLayout(camera){
  return {...at,r};
 }
 function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
- const {angle:phase,tilt}=oughtGroupPose(g,camera,detail);
+ const {angle:phase,tilt}=oughtGroupPose(g);
  const keys=oughtGroupIds(g),colours=oughtGroupColours(g);
  const vertexAlpha=1-ease(clamp((detail-.15)/.60,0,1));
- const points=drawThoughtsTetra(at,at.r,phase,colours,[],1,tilt,vertexAlpha);
+ const points=drawOughtPeers(at,at.r,phase,colours,1,tilt,camera,vertexAlpha);
  if(detail>.15){
   ctx.save();ctx.globalAlpha*=ease(clamp((detail-.15)/.60,0,1));
   const fs=W<500?10:13;
@@ -8171,7 +7882,7 @@ function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
   for(let i=0;i<4;i++){
    const p=points[i],key=keys[i];if(key===exclude)continue;
    const vertices=oughtTerminalModel(key,p,at.r*.24,camera);
-   if(vertices)p.focusPaths=tetraFocusPaths(vertices.map(v=>({...v,color:colours[i]})));
+   if(vertices)p.focusPaths=oughtFocusPaths(vertices.map(v=>({...v,color:colours[i]})));
    labels.push({id:key,kind:'node',label:short[i],fs,weight:600,ax:p.x,ay:p.y,p,color:colours[i],visible:true});
   }
   for(const a of layoutSceneLabels('Ought',labels)){
@@ -8188,8 +7899,8 @@ function oughtExpandedGroup(g,at,camera,detail,interactive=false,exclude=null){
  return points;
 }
 function oughtTerminalAnchor(g,key,at,camera,detail=1){
- const {angle,tilt}=oughtGroupPose(g,camera,detail);
- const p=thoughtsTetraPoints(at,at.r,angle,tilt*Math.PI/180)[oughtGroupIds(g).indexOf(key)];
+ const {angle,tilt}=oughtGroupPose(g);
+ const p=oughtPeerPoints(at,at.r,angle,tilt,camera)[oughtGroupIds(g).indexOf(key)];
  return {...p,r:Math.max(4,at.r*(detail>.25?.24:.10))};
 }
 function syncOughtNativeMotion() {
@@ -8441,7 +8152,7 @@ function semanticDraw(k, frame, {
     const aPoint=pts.find(q=>q.n===aName),bPoint=pts.find(q=>q.n===bName);
     if(!aPoint||!bPoint)continue;
     line(aPoint,bPoint,color(aName),color(bName),detail>.2?2.1:1.6,.95);
-    // Only actual authored edges, not dimensional axes, rings or tetrahedron topology.
+    // Only actual authored edges, not dimensional axes or grouping rings.
     if(detail>.7){
      const relation=data[k].relationships.find(r=>(r.a===aName&&r.b===bName)||(r.a===bName&&r.b===aName));
      if(relation){
