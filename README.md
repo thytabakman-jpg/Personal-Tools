@@ -2,6 +2,8 @@
 
 Historical case studies and superseded policies are kept in [archived README evidence](Documentation/History/Readme%20Evidence/README.md), not in the active operating instructions.
 
+**Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
+
 ## Start here: choose the canonical owner
 
 Choose the task's canonical owner in the table below; [the detailed task router](#start-here-task-ownership-and-navigation) covers exceptional paths and evidence boundaries. Open its local guide, inspect the editable implementation and at least one real consumer, then use its existing verification and publication route. A passing source test, merged commit and live deployment are different outcomes; report each accurately.
