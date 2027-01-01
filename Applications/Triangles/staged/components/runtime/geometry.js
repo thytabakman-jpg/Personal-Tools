@@ -99,6 +99,16 @@ function projectCameraVector(v, camera, anchor, scale) {
     const f = 4.8 / (4.8 + depth);
     return {x: anchor.x + xx * scale * f, y: anchor.y + yy * scale * f, z: depth, f};
 }
+// Terminal coordinate contract: XYZ geometry uses the host camera exactly once.
+// Screen-aligned annotations are a separate, explicit overlay space.
+// Keep depth queries and projected geometry on the same camera transform.
+function terminalCoordinateContract(camera, anchor, radius) {
+    return {
+        project: (xyz) => projectCameraVector(xyz, camera, anchor, radius),
+        depth: (xyz) => cameraVector(xyz, camera)[2],
+        overlay: ([x, y]) => ({x: anchor.x + radius * x, y: anchor.y + radius * y}),
+    };
+}
 function labelBands() {
     return {top: 76, bottom: H - 65, clipTop: 64, clipBottom: H - 48};
 }
@@ -524,7 +534,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const mix=motionMix,f=osc(t*.7),v=cyc(t*.19);
  // Local 2D painter coordinates use the terminal's existing screen anchor.
  // Depth-bearing artwork below instead uses projectCameraVector via spatial().
- const p=([x,y])=>({x:at.x+r*x,y:at.y+r*y});
+ const coordinates=terminalCoordinateContract(hostCamera,at,r);
+ const p=coordinates.overlay;
  const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
  const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;line(p(a),p(b),col,col2,width(w),opacity,paint);};
  const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
@@ -585,7 +596,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Glyph-local world coordinates share the production camera projector.
  // The caller owns screen anchor/radius; never apply global pan/zoom twice.
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
- const spatial=(v3)=>projectCameraVector(v3,hostCamera,at,r);
+ const spatial=coordinates.project;
  const spatialLine=(a,b,opacity=.8,w=1)=>{
   if(opacity<=0)return;
   const aa=spatial(a),bb=spatial(b);
@@ -610,7 +621,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
  const spatialFarToNear=(items,position)=>items.map((item,index)=>({
-  item,index,depth:cameraVector(position(item),hostCamera)[2]
+  item,index,depth:coordinates.depth(position(item))
  })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
