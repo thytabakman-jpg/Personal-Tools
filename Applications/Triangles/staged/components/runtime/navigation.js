@@ -266,3 +266,208 @@ function selectRelation(label) {
 }
 
 
+
+// === Semantic containment navigation and camera transition ===
+// Pure camera choreography for a semantic dive. The existing easing and
+// camera offsets are shared by the parent and child render paths.
+function semanticDiveCamera(progress, base, outerBase, anchor) {
+    const travel = ease(clamp(progress / .88, 0, 1));
+    const outerScale = 1 + 1.35 * travel;
+    const diveAt = {
+        x: base.x - (anchor.x - outerBase.x) * outerScale,
+        y: base.y - (anchor.y - outerBase.y) * outerScale
+    };
+    const outerAt = {
+        x: outerBase.x + (diveAt.x - outerBase.x) * travel,
+        y: outerBase.y + (diveAt.y - outerBase.y) * travel
+    };
+    const outerAlpha = 1 - ease(clamp((progress - .68) / .32, 0, 1));
+    return {outerScale, outerAt, outerAlpha};
+}
+
+// Resolve the source geometry for a semantic dive before camera interpolation.
+// The PAD, Is, and ordinary parent scenes have distinct authored anchors.
+function semanticDiveSource(navigation) {
+    if (navigation.outer === 'Feelings' && feelingsMode === 'pad') {
+        const sourceFrame = semanticProject('Feelings', navigation.outerCamera, origin(navigation.outerCamera), 1);
+        const axis = semanticSpec('Feelings').axes.find(item => item.n === navigation.inner);
+        const direction = axis?.v || [1, 0, 0];
+        return {
+            anchor: sourceFrame([0, 0, 0]),
+            startFrame: ([x, y, z]) => sourceFrame(direction.map(value => value * x)),
+            startNative: sourceFrame
+        };
+    }
+    if (navigation.outer === 'Is') {
+        const outerFrame = semanticProject('Is', navigation.outerCamera, origin(navigation.outerCamera), 1);
+        const anchor = isGyroAnchor(navigation.inner, outerFrame);
+        return {anchor, startFrame: anchor ? semanticPreviewFrame(navigation.inner, anchor) : undefined};
+    }
+    const source = coords(navigation.outer, navigation.outerCamera)
+        .find(point => point.n === navigation.inner);
+    return {
+        anchor: source ? semanticAnchor(source) : undefined,
+        startFrame: source ? semanticPreviewFrame(navigation.inner, source) : undefined
+    };
+}
+
+function semanticZoom(navigation, time) {
+    // Terminal frame uses the same renderer as the following idle frame.
+    if (motionTransitionProgress(navigation, time) >= 1) {
+        completeNavigation();
+        drawCurrent(true);
+        return;
+    }
+    const a = navigation;
+    const {raw, p} = motionContainmentProgress(a, time);
+    const base = origin(a.innerCamera);
+    const outerBase = origin(a.outerCamera);
+    const {anchor, startFrame, startNative} = semanticDiveSource(a);
+    if (!anchor) {
+        completeNavigation();
+        return;
+    }
+    const dest = semanticProject(a.inner, a.innerCamera, base, 1);
+ // Move the camera toward the selected object while the same geometry expands from its anchor.
+ const {outerScale,outerAt,outerAlpha}=semanticDiveCamera(p,base,outerBase,anchor);
+ if(outerAlpha>.001){
+  if(semanticSpace(a.outer)&&!(a.outer==='Feelings'&&feelingsMode==='triangle')){
+   const outerFrame=semanticProject(a.outer,a.outerCamera,outerAt,outerScale);
+   semanticDraw(a.outer, outerFrame, {
+    detail: 1,
+    alpha: outerAlpha,
+    exclude: a.inner,
+    excludeAxes: a.outer === 'Feelings' && semanticNames.includes(a.inner) ? semanticNames : null,
+    zoomFactor: a.outerCamera.zoom
+   });
+   if (semanticNames.includes(a.outer)) {
+    const scale = outerScale * a.outerCamera.zoom;
+    drawAffectModelB(a.outer, outerAlpha, outerAt, scale, outerAlpha);
+    drawAffectLenses(a.outer, {at: outerAt, scale, alpha: outerAlpha, labelAlpha: outerAlpha});
+   }
+  } else {
+   drawScene(a.outer, a.outerCamera, {
+    alpha: outerAlpha,
+    scale: outerScale,
+    at: {
+     x: outerAt.x - (a.outerCamera.panX || 0) * outerScale,
+     y: outerAt.y - (a.outerCamera.panY || 0) * outerScale
+    },
+    exclude: a.inner,
+    labelAlpha: outerAlpha,
+    departAlpha: 1 - ease(clamp(p / .22, 0, 1))
+   });
+  }
+ }
+ const morph=ease(clamp((p-.04)/.96,0,1));
+ const frame=v=>{
+  const q=startFrame(v),r=dest(v);
+  // The selected geometry travels with the expanding parent camera until its own scale takes over.
+  const moved={x:outerAt.x+(q.x-outerBase.x)*outerScale,y:outerAt.y+(q.y-outerBase.y)*outerScale};
+  return {x:moved.x+(r.x-moved.x)*morph,y:moved.y+(r.y-moved.y)*morph,z:(q.z||0)*(1-morph)+(r.z||0)*morph,f:1};
+ };
+ const fromPad=a.outer==='Feelings'&&feelingsMode==='pad';
+ if (startNative) {
+  frame.affectNative = (name, projectAxis) => affectAttachSpatial(
+   projectAxis,
+   name,
+   vertex => {
+    const projected = startNative(vertex);
+    return {
+     x: outerAt.x + (projected.x - outerBase.x) * outerScale,
+     y: outerAt.y + (projected.y - outerBase.y) * outerScale,
+     z: projected.z || 0
+    };
+   },
+   1 - morph
+  );
+ }
+ // The parent renderer excludes the selected portal. Its replacement must
+ // therefore already be visible at the first frame, including on Back.
+ const innerAlpha=1;
+ const detail=fromPad?1:ease(clamp((p-.12)/.88,0,1));
+ const sourceZoom=a.outerCamera.zoom*outerScale;
+ const zoomFactor=sourceZoom+(a.innerCamera.zoom-sourceZoom)*morph;
+ if (semanticSpace(a.inner)) {
+  semanticDraw(a.inner, frame, {
+   detail,
+   alpha: innerAlpha,
+   zoomFactor,
+   drawAxisLines: true,
+   axisCaptionAlpha: fromPad ? motionRamp(p, .12, 1) : null,
+   axisSourceLabelAlpha: fromPad ? 1 - motionRamp(p, 0, .65) : 0
+  });
+ }
+ if(semanticNames.includes(a.inner)){
+  // Assemble the auxiliary model and semantic lenses from the selected
+  // parent's portal instead of revealing a stationary, completed scene.
+  // One shared transform carries every label, glyph and Model B axis.
+  // Use the same interpolated semantic frame as the primary geometry.
+  // Independent interpolation of the auxiliary scene made Model B and the
+  // related lenses appear to fade in at a different position and speed.
+  const sourceCentre=frame([0,0,0]);
+  const sourceUnit=frame([1,0,0]);
+  const targetCentre=dest([0,0,0]);
+  const targetUnit=dest([1,0,0]);
+  const sourceRadius=Math.hypot(sourceUnit.x-sourceCentre.x,sourceUnit.y-sourceCentre.y);
+  const targetRadius=Math.max(1e-6,Math.hypot(targetUnit.x-targetCentre.x,targetUnit.y-targetCentre.y));
+  const at={x:base.x+sourceCentre.x-targetCentre.x,
+            y:base.y+sourceCentre.y-targetCentre.y};
+  const scale=a.innerCamera.zoom*Math.max(.02,sourceRadius/targetRadius);
+  const alpha=ease(clamp(p/.32,0,1));
+  const assembly=morph; // Keep auxiliary unfolding on the same clock as endpoint travel.
+  drawAffectModelB(a.inner,alpha,at,scale,alpha,assembly,!fromPad);
+  if(fromPad){
+   // The two unselected PAD axes are the actual source geometry for the
+   // auxiliary model axes. Interpolate their endpoints, not their opacity.
+   const parentFrame=semanticProject('Feelings',a.outerCamera,outerAt,outerScale);
+   const layout=affectStageLayout(base,1),bounds=layout.b;
+   const low=valenceBPoint(bounds,0,0),right=valenceBPoint(bounds,1,0),top=valenceBPoint(bounds,0,1);
+   const unfold=Math.max(1e-6,clamp(assembly,0,1));
+   const targetPoint=point=>({
+    x:at.x+scale*(point.x-base.x),
+    y:at.y+scale*(layout.axis.y+unfold*(point.y-layout.axis.y)-base.y)
+   });
+   const axesByName=Object.fromEntries(semanticSpec('Feelings').axes.map(axis=>[axis.n,axis]));
+   // Explicit source identities for each destination. Keep the established visual
+   // mapping, but make it independent of the source array's incidental order.
+   const axisRoutes={
+    Valence:{x:'Arousal',y:'Dominance'},
+    Arousal:{x:'Valence',y:'Dominance'},
+    Dominance:{x:'Valence',y:'Arousal'}
+   };
+   const destinations={x:[low,right],y:[low,top]};
+   const colours=affectModelBAxisColours(a.inner);
+   const blend=(source,target)=>({x:source.x+(target.x-source.x)*morph,y:source.y+(target.y-source.y)*morph});
+   const sourceCentre=parentFrame([0,0,0]);
+   ctx.save();
+   ctx.globalAlpha *= 1 - morph;
+   const radius = Math.max(...Object.values(axesByName).map(axis => {
+    const point = parentFrame(axis.v);
+    return Math.hypot(point.x - sourceCentre.x, point.y - sourceCentre.y);
+   }));
+   affectCentre(sourceCentre, radius, padPhase, zoomFactor);
+   ctx.restore();
+   Object.entries(axisRoutes[a.inner]).forEach(([destination,sourceName])=>{
+    const axis=axesByName[sourceName];
+    const sourceLo=parentFrame(axis.v.map(v=>-v)),sourceHi=parentFrame(axis.v);
+    const [targetLo,targetHi]=destinations[destination].map(targetPoint);
+    const c=colours[destination];
+    const lo=blend(sourceLo,targetLo),hi=blend(sourceHi,targetHi);
+    const midpoint=blend(sourceCentre,targetLo);
+    const project=u=>{
+     const a=u<0?lo:midpoint,b=u<0?midpoint:hi,t=u<0?u+1:u;
+     return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+    };
+    affectAttachSpatial(project,sourceName,parentFrame,1-morph);
+    ctx.save();
+    ctx.globalAlpha*=1-morph;
+    affectAxisPulse(project,sourceName,affectAxisLineState(sourceName),1,zoomFactor);
+    ctx.restore();
+    ctx.save();ctx.globalAlpha*=morph;line(lo,hi,c,c,1.7,.85);affectAxisBulb(hi,c,2);ctx.restore();
+   });
+  }
+  drawAffectLenses(a.inner,{at,scale,alpha,labelAlpha:alpha});
+ }
+ if(raw>=1)completeNavigation();
+}
