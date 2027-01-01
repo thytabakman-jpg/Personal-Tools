@@ -6,6 +6,8 @@
  *   admit a depth transition.
  * - Selection handlers maintain the current path, relation and return context.
  * - Motion initializers set transition records; animation.js paints the frames.
+ * - semanticDiveCamera(), semanticDiveSource() and semanticZoom() own the
+ *   semantic containment transition and its camera choreography.
  *
  * Runtime dependencies: state.js owns shared selection/camera records;
  * geometry.js and object-hit.js render and hit-test the selected identity;
