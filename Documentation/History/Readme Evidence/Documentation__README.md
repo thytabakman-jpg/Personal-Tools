@@ -2,6 +2,25 @@
 
 Preserved from `Documentation/README.md` on 2027-01-01. These release receipts and snapshots are historical evidence, not current operating instructions.
 
+## Archive navigation
+
+These links locate preserved evidence, not active instructions. For current tool ownership and procedures, use [Documentation/README.md](../README.md).
+
+- [Historical runtime status snapshot (not current release qualification)](#historical-runtime-status-snapshot-not-current-release-qualification)
+- [Historical evidence](#historical-evidence)
+- [Personal Tools v1.8 portable release receipt](#personal-tools-v18-portable-release-receipt)
+- [Personal Tools v1.9 portable release receipt](#personal-tools-v19-portable-release-receipt)
+- [Architect bounded hierarchy and closure refinement](#architect-bounded-hierarchy-and-closure-refinement)
+- [Personal Tools v1.10 portable release receipt](#personal-tools-v110-portable-release-receipt)
+- [Personal Tools v1.11 portable release receipt](#personal-tools-v111-portable-release-receipt)
+- [Personal Tools v1.12 portable release receipt](#personal-tools-v112-portable-release-receipt)
+- [Personal Tools v1.13 portable release receipt](#personal-tools-v113-portable-release-receipt)
+- [Personal Tools v1.14 portable release receipt](#personal-tools-v114-portable-release-receipt)
+- [Personal Tools v1.15 portable release receipt](#personal-tools-v115-portable-release-receipt)
+- [Personal Tools v1.17 portable release receipt](#personal-tools-v117-portable-release-receipt)
+- [Personal Tools v1.18 portable release receipt](#personal-tools-v118-portable-release-receipt)
+- [Personal Tools v1.19 portable release receipt](#personal-tools-v119-portable-release-receipt)
+
 ## Historical runtime status snapshot (not current release qualification)
 
 **Historical verified Library runtime: Personal Tools v1.41.zip.** Pinned source [d5b2788](https://github.com/thytabakman-jpg/Personal-Tools/commit/d5b278892f87887a178701efadb2564204990c97). SHA-256 `c842be92f0d042481f0d2cf9d113dd1a8c4b6ed4160f226076df236cd94c0f63`; Library path `/Personal Tools v1.41.zip`, Library ID `libfile_a257a03621f08191b53ab94a31a85f3d`, backing ID `file_0000000068ac820c99bfb163eb2dfb5e`. 86 Python and 11 support blobs verified against the commit; 598 local tests passed in the clean extracted runtime. One upload and exact persistent readback verified. Performance repair preserves 100-call capacity, exact receipt retrieval, modular interfaces, and independent final review; a controlled 100-call repeated-large-payload fixture reduced the model-facing projection from 2,033,582 characters to 1,474, and a controlled unchanged-evidence fixture used 2 actual outcome inspections instead of 11, retaining 50 native calls. These are bounded fixtures, not measured production latency. The single private SQLite timing sink is implemented but persistent host configuration, actual semantic adapter adoption, live website iteration speed, and fresh-chat discovery remain OPEN. No runner dispatch. Status RUNTIME_PUBLISHED_FRESH_CHAT_OPEN.
