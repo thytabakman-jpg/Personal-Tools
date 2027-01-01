@@ -1542,10 +1542,30 @@ function sceneRelationshipIndex(relationships){
 // Relationship clearance is a geometry concern shared by triangle faces,
 // the coloured core and the relationship highlight. Compute it once per edge
 // so these three painters cannot disagree about the reserved glyph space.
+// Pure scene geometry preparation: do not paint or register interactions here.
+// The compositor consumes one consistent set of projected vertices and apex.
+function prepareSceneGeometry(space,camera,scale,anchor,override){
+ const points=override||coords(space,camera).map(point=>transform(point,scale,anchor));
+ const centre={
+  x:points.reduce((sum,point)=>sum+point.x,0)/Math.max(1,points.length),
+  y:points.reduce((sum,point)=>sum+point.y,0)/Math.max(1,points.length)
+ };
+ const apex=transform(project([0,-1.33,0],camera),scale,anchor);
+ if(points[0]?.centreShift){
+  apex.x+=points[0].centreShift.x*scale;
+  apex.y+=points[0].centreShift.y*scale;
+ }
+ return {points,centre,apex};
+}
+// Lookup ownership is independent of the Canvas painter. Keep the undirected
+// first-authored-record semantics from sceneRelationshipIndex().
+function sceneRelationship(relationshipsByNode,a,b){
+ return relationshipsByNode.get(a.n)?.get(b.n);
+}
 function sceneEdgeClearances(points,relationshipsByNode,space,cameraZoom,scale,detail,coreAlpha){
  return points.map((a,index)=>{
   const b=points[(index+1)%points.length];
-  const record=relationshipsByNode.get(a.n)?.get(b.n);
+  const record=sceneRelationship(relationshipsByNode,a,b);
   if(!record||!links||detail<=0||coreAlpha<=0||space==='root'||typeof Path2D==='undefined')return 0;
   const length=Math.hypot(b.x-a.x,b.y-a.y);
   if(length<48||!relationGlyphPaths(record.label))return 0;
@@ -1576,13 +1596,7 @@ function drawScene(k, camera, opts = {}) {
         coreAlpha = 1,
         departAlpha = 0
     } = opts;
-    const pts = override || coords(k, camera).map(p => transform(p, scale, at));
-    const centre = {
-        x: pts.reduce((s, p) => s + p.x, 0) / Math.max(1, pts.length),
-        y: pts.reduce((s, p) => s + p.y, 0) / Math.max(1, pts.length)
-    };
-    const apex = transform(project([0, -1.33, 0], camera), scale, at);
-    if(pts[0]?.centreShift){apex.x+=pts[0].centreShift.x*scale;apex.y+=pts[0].centreShift.y*scale;}
+    const {points:pts,centre,apex}=prepareSceneGeometry(k,camera,scale,at,override);
     ctx.save();
     ctx.globalAlpha *= alpha;
     const localEdgeHits = [], labelItems = [];
@@ -1621,7 +1635,7 @@ function drawScene(k, camera, opts = {}) {
         ctx.globalAlpha *= detail;
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
-            const record=relationshipsByNode.get(a.n)?.get(b.n);
+            const record=sceneRelationship(relationshipsByNode,a,b);
             if(!record)continue;
             const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
             const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
