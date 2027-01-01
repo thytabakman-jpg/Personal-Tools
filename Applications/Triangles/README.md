@@ -1,0 +1,29 @@
+# Triangles: copy-first migration (not live)
+
+This directory is a migration candidate on the `stage3-triangles-copy-first` branch, **not** the current canonical published Triangle application.
+
+## Source and execution
+
+The private source remains in [ICC-System](https://github.com/thytabakman-jpg/ICC-System), under `Projects/Study Guide/Resources/triangle/` and `Projects/Study Guide/Deployment/src/triangle/`. The public repository owns a candidate source copier, read-only data exporter and local builder:
+
+- `tools/copy_first.py`: reads only manifest-listed Triangle resources, plus explicit public export inputs.
+- `tools/public_export.py`: removes private research URLs and privileged Companion editing pathways; exports Triangle-scoped Companion data.
+- `tools/build.py`: assembles and verifies local `index.html` and `component.html` outputs from staged source.
+- [Manual Windows workflow](../../.github/workflows/triangle-copy-first-migration.yml): runs on a self-hosted Windows X64 runner, using repository secret `ICC_SOURCE_READ_TOKEN` with read-only access to the private source. It commits only after verification and only to this migration branch.
+
+The workflow does not publish Pages, update ICC-System, deploy the Study Guide, or change live OBS URLs. It does not merge into `main`. The workflow has not yet been run successfully.
+
+## Local invocation
+
+On a trusted machine with both repositories accessible:
+
+```powershell
+python Applications/Triangles/tools/copy_first.py --source path/to/ICC-System --destination Applications/Triangles
+python Applications/Triangles/tools/build.py --verify --output path/to/local-output
+```
+
+Generated `staged/` data is only public after the exporter and builder pass; review source changes before any merge. **Do not treat this candidate as canonical or published** until the independent browser/regression tests pass and the planned controlled cutover is complete.
+
+## Completion boundary
+
+Job 1 requires the complete public-cleared source, an independently runnable local build, verified standalone and component behaviour, and qualified regression coverage. Job 2 prepares a release; Job 3 performs the separately approved cutover. Existing live Triangle, Gallery, Drawing Library and Study Guide sites retain their current ownership until then.
