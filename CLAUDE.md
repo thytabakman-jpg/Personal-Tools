@@ -203,6 +203,10 @@ Before changing Drawing Library files, establish whether this session has a comp
 - Ordinary cards keep the 163 × 204 frame and the title, subtitle and footer style.
 
 
+### Upkeep
+
+Keep this file concise because every session loads it. Put job-specific details and queues in each linked job extended-context file, shared details in [CLAUDE Extended Context.md](Documentation/Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md), and reserve additions here for guidance relevant to every session.
+
 ### Continuous documentation maintenance
 
 Keep documentation accurate **as part of the work**, not only at the end of a job. Whenever you discover, diagnose or resolve a problem, or change a source path, workflow, ownership boundary, dependency, test, deployment method or accepted standard, update the relevant authoritative instructions, job checklist, extended context, evidence register and affected cross-links in the same task. Preserve useful existing details and links; correct outdated or contradictory guidance rather than adding a competing set of instructions. Record the actual fix, source revision and verification evidence, and remove obsolete directions only after confirming they are no longer used. A repaired issue is not fully closed until the instructions that would cause it to recur are repaired too. Do not delay independent work for documentation-only blockers; record them and continue under the documented recovery rules.
@@ -222,10 +226,6 @@ Keep documentation accurate **as part of the work**, not only at the end of a jo
 **Blockers remain unfinished work.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Count only verified completed tasks toward the percentage. Continue independent work without mid-run questions and revisit unresolved tasks after all six jobs.
 
 For every assigned job, maintain its short plan and extended context as living instructions. After each verified subtask, update its owning tracker and supporting evidence; retain durable technical guidance and links, but do not leave completed work presented as pending. **Jobs 1 and 2 are explicit exceptions to removal:** keep all 19 checkboxes in [Job 1](Documentation/Claude%20Jobs/CLAUDE%20Job%201.md), mark completed boxes `[x]`, and record matching stage/overall status in [Job 1 Evidence](docs/Job%201%20Evidence%20v1.md#completion-register). For Job 2, keep its 20 boxes checked as verified and record matching status in [Job 2 Evidence](docs/Job%202%20Evidence%20v1.md). Do not create a second task checklist. Record only genuine remaining blockers, dependencies and necessary evidence. Reconcile the master guide, shared context, job cross-links and release status. At the end of each job, record its task inventory, verified completed count, defensible completion percentage, remaining tasks, exact blockers, unresolved questions and information needed to resolve them in that job's files. Then automatically proceed to the next job even if the current one is incomplete, without asking the owner. After Job 6, revisit blocked tasks across all six jobs using context gained later, without repeating broad investigations. Update all six reports and leave one concise overall summary. Never label blocked work complete. Release and live verification follow the shared release procedure and runner-cost restrictions.
-
-### Upkeep
-
-Keep this file concise because every session loads it. Put job-specific details and queues in each linked job extended-context file, shared details in [CLAUDE Extended Context.md](Documentation/Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md), and reserve additions here for guidance relevant to every session.
 
 
 ## Exceptions and Boundaries
