@@ -12,6 +12,7 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 ## Ownership and Authority
 
+
 ### Owner answers and binding execution direction
 
 1. Job 4 remains necessary. Independently identify defective transitions; the owner does not need to name each one.
@@ -31,33 +32,8 @@ This is a workstream plan, not a startup instruction. Execute only the work expl
 
 Investigate all transitions autonomously, repair clear defects and independently resolve ordinary geometric decisions using the established contract. Preserve working animation and keyboard mappings. Escalate only genuinely irreconcilable design conflicts or blockers. The owner is not required to supply a list of defective transitions before work begins.
 
-## Verification and Completion
-
-### Status
-
-Merged into ICC-System `study-guide-source-recovery` at `fd85a5f`. Not published. Release steps: [ICC-System issue 50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Evidence: `Projects/Study Guide/Job 4 Transition Evidence.md` in ICC-System.
-
-- **Done:** 108 directed transitions recorded in Chromium with no page errors. Repaired: names vanishing on the first frame (graph zooms and Ought groups), a dim half-drawn branch fold, Feelings child triangles appearing from empty space. Faster point rotation. Node tests pass.
-- **Open:** element-by-element matrix with numeric tolerances (4A, 4C, 4E); check on the owner's computer and in OBS; other window sizes; Tzvi to confirm the Ought to Full Triangle mapping; more speed work (4F); four Python tests that fail with and without this change; Python browser tests not run.
-
-**Identity:** The existing Triangle navigation, spatial transitions and animation experience.
-
-**Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.
-
-**Vision:** Every valid navigation action behaves consistently in both directions and at every level.
-
-**Goal:** Audit the complete valid transition matrix, repair actual defects and verify the result without flattening the intended visual design.
-
-| Subjob | Deliverable |
-|---|---|
-| 4A | Enumerate runtime states and valid transitions |
-| 4B | Verify keys, alternate controls, repeated input, depth and wraparound |
-| 4C | Review spatial orientation, continuity, timing, easing and glow |
-| 4D | Fix verified functional and visual defects |
-| 4E | Retest complete relevant transition matrix and add regressions |
-| 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
-
 ## Operating Instructions
+
 
 ### Autonomous execution and exit criteria
 
@@ -90,3 +66,30 @@ The owner experiences occasional computationally heavy animations on an older Wi
 5. Integrate the improvements into the overall Job 4 repair and verification loop. Briefly summarize what was changed, why it is cheaper and how equivalence was verified in the consolidated completion report.
 
 Use judgment about the depth of investigation and testing. No owner-hardware access, device qualification, FPS target, OBS benchmark, exhaustive performance metrics or separate performance report is part of this assignment.
+
+## Verification and Completion
+
+
+### Status
+
+Merged into ICC-System `study-guide-source-recovery` at `fd85a5f`. Not published. Release steps: [ICC-System issue 50](https://github.com/thytabakman-jpg/ICC-System/issues/50). Evidence: `Projects/Study Guide/Job 4 Transition Evidence.md` in ICC-System.
+
+- **Done:** 108 directed transitions recorded in Chromium with no page errors. Repaired: names vanishing on the first frame (graph zooms and Ought groups), a dim half-drawn branch fold, Feelings child triangles appearing from empty space. Faster point rotation. Node tests pass.
+- **Open:** element-by-element matrix with numeric tolerances (4A, 4C, 4E); check on the owner's computer and in OBS; other window sizes; Tzvi to confirm the Ought to Full Triangle mapping; more speed work (4F); four Python tests that fail with and without this change; Python browser tests not run.
+
+**Identity:** The existing Triangle navigation, spatial transitions and animation experience.
+
+**Mission:** Enable smooth, meaningful exploration of related knowledge while preserving the distinctive existing interaction and aesthetic.
+
+**Vision:** Every valid navigation action behaves consistently in both directions and at every level.
+
+**Goal:** Audit the complete valid transition matrix, repair actual defects and verify the result without flattening the intended visual design.
+
+| Subjob | Deliverable |
+|---|---|
+| 4A | Enumerate runtime states and valid transitions |
+| 4B | Verify keys, alternate controls, repeated input, depth and wraparound |
+| 4C | Review spatial orientation, continuity, timing, easing and glow |
+| 4D | Fix verified functional and visual defects |
+| 4E | Retest complete relevant transition matrix and add regressions |
+| 4F | Profile and optimize animation/rendering cost without visual compromise; rerun the complete acceptance matrix |
