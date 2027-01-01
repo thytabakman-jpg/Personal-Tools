@@ -8,6 +8,9 @@ on:
       - 'Applications/Triangle Gallery/**'
       - 'Applications/Exposure Therapy Workshop/**'
       - '.github/workflows/publish-drawing-library.yml'
+  workflow_run:
+    workflows: ['Build Triangles on source changes']
+    types: [completed]
   workflow_dispatch:
     inputs:
       publish:
@@ -50,13 +53,13 @@ jobs:
           print("PASS: all", len(files), "static resource URLs preserved byte-for-byte")
           PY
       - name: Upload Pages artifact
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        if: github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.publish)
         uses: actions/upload-pages-artifact@v4
         with:
           path: _library-site
           retention-days: 1
   deploy:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    if: github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
