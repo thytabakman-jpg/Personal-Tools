@@ -641,8 +641,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
  const spatialPath=(points,opacity=.75,w=1,close=false)=>{
   if(opacity<=0||points.length<2)return;
-  for(let i=1;i<points.length;i++)spatialLine(points[i-1],points[i],opacity,w);
-  if(close)spatialLine(points[points.length-1],points[0],opacity,w);
+  // Project each world-space vertex once; adjoining segments share the exact
+  // same camera-space result, including their perspective and screen position.
+  const projected=points.map(spatial);
+  for(let i=1;i<projected.length;i++)
+   line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
+  if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
  };
  // Depth-sorted solid faces supply occlusion, not just perspective wireframes.
  // Faces are local XYZ polygons; far faces paint before near faces.
