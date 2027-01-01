@@ -67,7 +67,7 @@ def build(component=False):
     shell=shell.replace("<script>{{TRIANGLE_JS}}</script>",shared+"<script>"+script+"</script>")
     if "</script" in script.lower() or "</script" in visuals.lower():
         raise ValueError("Unsafe script or unresolved placeholder")
-    for forbidden in ("publisher-mcp","edit-content","Limits-of-Justification"):
+    if any(("{{"+marker+"}}") in shell for marker in ("TRIANGLE_CSS","TRIANGLE_JS",*FRAGMENTS)):\n        raise ValueError("Unresolved Triangle template placeholder")\n    for forbidden in ("publisher-mcp","edit-content","Limits-of-Justification"):
         if forbidden.lower() in shell.lower(): raise ValueError("Private functionality in output")
     return shell
 
