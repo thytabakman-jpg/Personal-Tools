@@ -360,6 +360,9 @@ function terminalCompositionHelpers(art,c,r,detail){
    const opacity=selectedMode?(selected?.98:.34):.70;
    spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
    spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   // Possibility and Choice share genuinely spatial alternatives, including
+   // edge-on views; commitment is expressed by emphasis, not new geometry.
+   spatialLoop(endpoint,selected?.095:.075,'xz',opacity*.23);
    spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
   });
   if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
@@ -412,7 +415,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
      if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
     }
-    spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
+    spatialFarToNear(points,p=>p).forEach(point=>{
+     spatialLoop(point,.10,'yz',.15);
+     spatialNode(point,.057,.55);
+    });
     spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
     lab([0,.65],'Action in progress');
     break;}
@@ -443,6 +449,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // One invariant across distinct contexts, not one selected alternative.
     spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
      spatialLoop(centre,loopRadius,loopPlane,.48);
+     // An orthogonal context contour keeps the shared invariant in a
+     // spatial frame when its first portal is viewed edge-on.
+     spatialLoop(centre,loopRadius*.78,'xz',.19);
      // The same invariant has a genuine face in every context, rather
      // than only a wire outline. Draw the translucent face first so its
      // edges and centre remain readable at small portal sizes.
@@ -463,7 +472,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
      // Dashed 3D segments indicate an anticipated route, not completed action.
      actionSpatialRoutePaint(points,.68,true);
-     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
+     spatialFarToNear(points,p=>p).forEach(point=>{
+      spatialLoop(point,.105,'yz',.16);
+      spatialNode(point,.065,.8);
+     });
      const cursor=actionSpatialPoint(points,distances,progress);
      spatialNode(cursor,.052,.82*gate(phase));
      lab([0,.65],'Anticipated steps');
@@ -473,7 +485,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Obligation is a gate between a subject and an action, not a flat arrow.
  case 'Do':{
   const a=[-.73,.17,-.29],gateAt=[-.14,.03,.13],b=[.70,-.14,.38],route=[a,[-.4,.17,-.29],gateAt,b];
-  box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);arrow(gateAt,b,.88,1.6);
+  box(gateAt,[.24,.68,.56],.20,c,true);agent(a,.12);shell(b,.18,.28);
+  // The obligation gate occupies space between actor and outcome.
+  spatialLoop(gateAt,.30,'yz',.20);arrow(gateAt,b,.88,1.6);
   beamPath(route,.55,1.2);seek(route,reduced?1:cyc(t*.16));lab([0,.77],'Obligation to act');break;}
  // A stable value provides an orientation in a field of possible directions.
  case 'Value':{
@@ -501,6 +515,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   // The centre-to-pole needle is three-dimensional and never follows a choice.
   spatialLine(south,north,.86,1.9);
   spatialNode(north,.105,.97);spatialNode(south,.065,.58);
+  // A quiet transverse compass reference gives the crystal a legible
+  // orientation from oblique views without thickening its surfaces.
+  spatialLoop([0,0,0],.50,'xz',.16);
   const choices=[[-.62,-.22,-.27],[.59,-.24,-.31],[.03,-.28,.66]];
   const phase=reduced?.70:cyc(t*.12),chosen=Math.min(2,Math.floor(phase*3));
   for(let i=0;i<choices.length;i++){
@@ -589,7 +606,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.67,-.39,-.42],b=[-.67,.39,.42],j=[-.08,0,0],z=[.74,0,.12],
     ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility'),q=reduced?.86:cyc(t*.15);
   spatialNode(a,.13,.95,ca);spatialNode(b,.13,.95,cb);
-  arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);arrow(j,z,.78,1.5);
+  arrow(a,j,.83,1.3+f,ca);arrow(b,j,.83,1.8-f,cb);spatialNode(j,.13);spatialLoop(j,.20,'yz',.22);arrow(j,z,.78,1.5);
   shell(z,.18,.5);seek([a,j],unit(q/.45),ca,.075);seek([b,j],unit((q-.07)/.45),cb,.075);
   if(q>.5)seek([j,z],unit((q-.5)/.45));lab([.12,.77],'Reasons converge on judgment');break;}
  case 'Desire':{
@@ -597,6 +614,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   // One strong attraction with two faint alternative impulses avoids
   // five overlapping paths that read as a tangled cable.
   const primary=[a,[-.25,.18,-.18],[.22,.12,.13],b];
+  spatialLoop(b,.28,'yz',.22);
   beamPath(primary,.86,1.65);seek(primary,reduced?1:cyc(v),c,.09);
   for(const y of [-.35,.35]){
    const q=[-.12,y,.05];spatialLine(a,q,.23,1);arrow(q,b,.25,1);
@@ -641,6 +659,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   branches.forEach((p,i)=>{beamPath(p,.78,1.4);spatialNode(p[0],.045);seek(p,unit((q-i*.035)/.40),c,.055,gate(unit((q-i*.035)/.40)));});
   spatialNode(soma,.20+.035*f);shell(soma,.25,.35);
   const ax=[soma,[-.10,0,0],[.17,.02,.09],[.39,-.02,.14],[.57,0,.20]];
+  // Axon remains a directional 3D conduit, distinct from radial dendrites.
+  spatialLoop(soma,.24,'yz',.18);
   beamPath(ax,.94,2);seek(ax,unit((q-.36)/.40),c,.10,gate(unit((q-.36)/.40)));
   for(const a of ax.slice(1,-1))spatialLoop(a,.10,'yz',.40);
   for(let i=0;i<3;i++){const theta=i*2*pi/3,b=[.81,.30*Math.cos(theta),.20+.30*Math.sin(theta)];arrow(ax.at(-1),b,.72,1.2);spatialNode(b,.075);}
@@ -696,6 +716,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    const [x,y]=f.agent,body=local(x,y),threat=local(f.cue,0);
    art.ellipsoid(body,[f.rx*1.12,f.ry*1.12,Math.max(.055,f.rx*.82)],v=>motionRotateVector(v,[0,0,1],f.angle),.98);
    if(f.rigidity)art.shell(body,.103,.43);
+   // A faint body-centred depth ring distinguishes organism volume from
+   // the separately projected threat across the six response positions.
+   spatialLoop(body,Math.max(.065,f.rx*.85),'yz',.16);
    // Threat is a separate angular solid, not a second organism.
    box(threat,[.072,.072,.072],.60);
    if(f.name==='Guarding'){const reach=.12+.04*f.guard;const path=Array.from({length:9},(_,i)=>{const a=-1.19+i*2.38/8;return local(x+reach*Math.cos(a),y+reach*Math.sin(a));});beamPath(path,.35+.55*f.guard,1.4);}
