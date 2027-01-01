@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, non-publishing Triangle standalone/component builder from reviewed staging."""
+"""Local, non-publishing Triangle standalone/component builder from canonical source."""
 import argparse
 import hashlib
 import json
