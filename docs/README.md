@@ -1,5 +1,6 @@
 # My Drawing Library
 
+**For agents entering through this document:**
 
 > **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
