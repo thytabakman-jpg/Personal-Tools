@@ -1,5 +1,7 @@
 # Artwork navigation
 
+**For agents entering through this document:**
+
 Find the canonical SVG to edit. These generated indexes link to `Drawings/` and `Feedback/`, never to the byte-identical `Artwork/` mirror. File counts describe paths, not completed teaching cards. To choose between similarly named or versioned SVGs, inspect the catalogue record and actual consuming page; filename order alone does not establish which version is active.
 
 - [People (262)](People/README.md)
