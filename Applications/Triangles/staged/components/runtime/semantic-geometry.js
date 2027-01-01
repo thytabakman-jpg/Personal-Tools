@@ -1,5 +1,11 @@
 /* AI navigation: semantic classification and layout precede model-specific geometry and painting. Keep authored semantic identities separate from projected screen positions; the same coordinate conversions are consumed by rendering and interaction. */
 /*
+ * Responsibility zones (source order): semantic identities and projection;
+ * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
+ * Thoughts product space; semantic scene dispatch; affect alternatives;
+ * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
+ * Do not split or reorder without checking manifest order, hit registration,
+ * camera projection, animation, Gallery and OBS consumers.
  * Function navigation (search symbols rather than fixed line numbers):
  * semanticSpec: semantic topology and identity; semanticProject: camera-aware placement;
  * affectStageLayout / valenceBLayout: affect/valence coordinate systems;
