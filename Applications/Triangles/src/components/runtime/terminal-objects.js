@@ -1,6 +1,6 @@
 /*
  * terminal-objects.js | Canonical terminal artwork and spatial primitives.
- * Loaded after geometry.js in staged/manifest.json; shares the native
+ * Loaded after geometry.js in src/manifest.json; shares the native
  * Canvas, projection, camera and motion runtime. No second renderer.
  *
  * FILE GOAL AND BOUNDARY
