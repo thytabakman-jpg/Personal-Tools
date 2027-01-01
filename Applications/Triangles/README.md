@@ -1,12 +1,12 @@
 # Triangles: canonical standalone source and publishing
 
-**Owner:** `Applications/Triangles/staged/` in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
+**Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
 ## Start here: change → live website
 
 A request to fix or improve the **public Triangles website** includes implementation **and publication**, not merely a source commit.
 
-1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical `staged/` files. Gallery uses the shared renderer, not a second artwork implementation.
+1. **Inspect before implementing:** identify the existing canonical subsystem, its entry point, camera/projection, animation, component identities, tests and all consumers. **Reuse the installed subsystem first; do not introduce parallel projection, rendering, camera, transport or publication infrastructure for a local artwork repair.** Then edit the canonical [staged source](staged/) files. Gallery uses the shared renderer, not a second artwork implementation.
 2. Run the focused tests and repair failures. For a complete standalone release, prepare the existing release candidate on authorised local/self-hosted Windows with Python, Node 22 and Edge:
 
    ```powershell
@@ -37,20 +37,20 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 | Concern | Canonical path |
 | --- | --- |
-| Application shell, resources and manifest | `staged/` |
-| Terminal glyph geometry and native Canvas projection | `staged/components/runtime/geometry.js` |
-| Semantic layouts | `staged/components/runtime/semantic-geometry.js` |
-| Animation clocks and transitions | `staged/components/runtime/animation.js` |
-| OBS presentation layer | `staged/components/runtime/presentation-display.js` |
-| Native Gallery transport | `staged/component-gallery-adapter.js` |
+| Application shell, resources and manifest | [staged source](staged/) |
+| Terminal glyph geometry and native Canvas projection | [geometry.js](staged/components/runtime/geometry.js) |
+| Semantic layouts | [semantic-geometry.js](staged/components/runtime/semantic-geometry.js) |
+| Animation clocks and transitions | [animation.js](staged/components/runtime/animation.js) |
+| OBS presentation layer | [presentation-display.js](staged/components/runtime/presentation-display.js) |
+| Native Gallery transport | [component-gallery-adapter.js](staged/component-gallery-adapter.js) |
 | Terminal inventory, semantics and remaining repairs | [Terminal Object Architecture](Documentation/Terminal%20Object%20Audit.md) |
-| Release preparation and regression tests | `tools/prepare_release.py`, `tests/` |
-| Qualified Pages output (generated, not editable source) | `../../docs/Triangles/` |
+| Release preparation and regression tests | [prepare_release.py](tools/prepare_release.py), [tests](tests/) |
+| Qualified Pages output (generated, not editable source) | [generated Triangles artifacts](../../docs/Triangles/) |
 | Broader ownership and private Study Guide boundaries | [Visual Sites Living Plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) |
 
-**Permanent capabilities, not migration tasks:** the native 3D camera (`cameraVector()` and `project(v,camera)`), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The experimental `terminal-3d-primitives.js` is not production authority.
+**Permanent capabilities, not migration tasks:** the native 3D camera ([`cameraVector()` and `project(v,camera)`](staged/components/runtime/geometry.js)), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The experimental [terminal-3d-primitives.js](staged/components/runtime/terminal-3d-primitives.js) is not production authority.
 
-The `reviewedTerminalGlyph()` accepted-name dispatch in `geometry.js` is the current effective reviewed-terminal registry. `model/object-registry.js` registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
+The `reviewedTerminalGlyph()` accepted-name dispatch in `geometry.js` is the current effective reviewed-terminal registry. [object-registry.js](staged/components/model/object-registry.js) registers detail objects, not these terminal glyphs. Do not create a second glyph registry or a separate Gallery renderer.
 
 ## Boundaries to preserve
 
