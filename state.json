@@ -2013,15 +2013,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "34978d1292f42d6c9dacb61b4e7acac69f8c8d97",
+    "source_commit": "2798945892aab0fbb05358320820d789f8217b7a",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "d6722c1f2e2c81999dd6d0adbada0d8af362d36793d5c5a237cca37e221e3b0b",
-      "run_id": "53081273269",
-      "source_commit": "f3c5f5bf06199d77d26f745edff56fe8212184a3",
+      "fingerprint": "77eb1e466c8472c3501cc48db19b2dbf968e383792fab45aed127b77fa3cb219",
+      "run_id": "53088941129",
+      "source_commit": "2798945892aab0fbb05358320820d789f8217b7a",
       "status": "PASS"
     },
     "project-exporter": {
@@ -2040,9 +2040,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "ed9f6eea94c21bc7155f8e161511e46e5b3646cdd5ce46081fba33e8696ac15f",
-      "run_id": "53088475652",
-      "source_commit": "34978d1292f42d6c9dacb61b4e7acac69f8c8d97",
+      "fingerprint": "026c757436989755404b9d31769e97a771e063b0c56c1892d7766b948b5866da",
+      "run_id": "53088941129",
+      "source_commit": "2798945892aab0fbb05358320820d789f8217b7a",
       "status": "PASS"
     }
   },
