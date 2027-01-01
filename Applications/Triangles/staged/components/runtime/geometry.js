@@ -611,10 +611,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Keep every coordinate in world space until the shared camera projects it.
  const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
  const actionSpatialPoint=(points,distances,u)=>{
-  const segment=Math.max(0,distances.findIndex((d,i)=>i>0&&u<=d)-1);
-  const i=segment>=0?segment:points.length-2;
-  const fraction=unit((u-distances[i])/(distances[i+1]-distances[i]));
-  return spatialMix(points[i],points[i+1],fraction);
+  // At or beyond the final waypoint, remain at the destination rather than
+  // wrapping to the first segment. Planning and Execution share this sampler.
+  if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
+  const progress=unit(u);
+  if(progress>=distances[distances.length-1])return points[points.length-1].slice();
+  let i=0;
+  while(i<points.length-2&&progress>distances[i+1])i++;
+  const span=distances[i+1]-distances[i];
+  return spatialMix(points[i],points[i+1],span>0?unit((progress-distances[i])/span):0);
  };
  const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
   for(let i=0;i<points.length-1;i++){
@@ -742,7 +747,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     // uncommitted dashes. Progress uses the same model arc-length fractions.
     for(let i=0;i<points.length-1;i++){
      const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
-     if(part>0)spatialLine(points[i],points[i].map((value,axis)=>value+(points[i+1][axis]-value)*part),.93*fade,2);
+     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
     }
     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
     spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
