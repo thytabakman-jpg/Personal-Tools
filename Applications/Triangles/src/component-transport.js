@@ -1,5 +1,7 @@
 /* Triangle component viewer transport, independent of the production stage.
- * The renderer page is built from ICC-System's canonical Triangle runtime.
+ * The renderer page uses the canonical standalone Triangles runtime in
+ * Applications/Triangles/src/components/, assembled by src/manifest.json.
+ * ICC-System owns separate private Study Guide compatibility inputs.
  * This adapter never draws substitute geometry and never embeds Study Guide.
  * Contract version 1. A renderer page must explicitly implement this protocol.
  */
