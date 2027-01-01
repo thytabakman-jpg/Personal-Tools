@@ -59,7 +59,7 @@ Current implementations and boundaries are defined by the [Question specificatio
 
 ## Current full collaboration policy
 
-[Version 2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier 4/4 and 4/10 profiles. Full specialist analyses require four distinct admitted other-family assistants; normal ICC requires ten full primaries. Native fixture: 50 registered calls, 517 regression tests passed. Scoped operations remain independent.
+[Version 2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier 4/4 and 4/10 profiles. Full specialist analyses require four distinct admitted other-family assistants; normal ICC requires ten full primaries. Scoped operations remain independent.
 
 
 ## Explicit visual output and SVG rendering
