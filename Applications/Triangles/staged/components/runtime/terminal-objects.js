@@ -399,7 +399,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
    case 'Execution':{
     const {distances:dist,spatialPoints:points}=actionRouteModel();
-    const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
+    const q=reduced?.78:cyc(t*.15),u=smooth(q/.78),fade=reduced?1:1-smooth((q-.82)/.18);
     actionSpatialRoutePaint(points,.28);
     // Completed sections form a continuous 3D trail, unlike Planning's
     // uncommitted dashes. Progress uses the same model arc-length fractions.
@@ -447,13 +447,13 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
    case 'Choice': {
     // Same branch set; one committed option retains visible alternatives.
-    drawModalAlternatives('Choice',cyc(t*.13));
+    drawModalAlternatives('Choice',reduced?1:cyc(t*.13));
     lab([0,.82],'One selected option');
     break;
    }
    case 'Planning': {
      const {distances,spatialPoints:points}=actionRouteModel();
-     const phase=cyc(t*.15),progress=unit(phase/.82);
+     const phase=reduced?.82:cyc(t*.15),progress=unit(phase/.82);
      // Dashed 3D segments indicate an anticipated route, not completed action.
      actionSpatialRoutePaint(points,.68,true);
      spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
