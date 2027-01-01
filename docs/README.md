@@ -2,8 +2,7 @@
 
 **For agents entering through this document:**
 
-> **Agent entry point:** Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
-
+Identify the task and canonical owner here first. Follow only the relevant linked procedure; do not load the entire repository or treat historical incident notes as instructions for unrelated work. **Source committed is not live verified.**
 
 **Fast path:** Identify the task in [Task router](#task-router-where-to-go-next), edit its canonical source, follow the existing [edit-to-live verification contract](#one-pass-edit--live-verification-contract), and verify the actual consumer. A source commit, passing test and published site are distinct outcomes. For standalone 3D objects, use the [Triangles owner](../Applications/Triangles/README.md); for private Study Guide publication, use the [ICC-System deployment authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). This fast path is navigation, not a new release process.
 
@@ -13,13 +12,11 @@
 
 ## Starting Point
 
-
 ### Reader acceptance test
 
 For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
 
 ## Ownership and Authority
-
 
 ### Reading order and authority
 
@@ -36,7 +33,6 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 - **Protection:** Preserve public SVG URLs, catalogue IDs, browser-saved edits, learner data, the [Study Guide](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) boundary and [OBS display](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/?obs=1). Follow [shared release instructions](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md). For public Personal-Tools Actions, default to suitable standard GitHub-hosted runners with free compute. Local checks remain available; self-hosted runners require explicit task-specific authorization.
 
 ## Navigation
-
 
 ### Site roles and direct links
 
@@ -68,7 +64,6 @@ The sections below contain task-specific commands and checks. Use the task route
 
 **Current publishing contract:** GitHub Pages uses the [Publish Drawing Library workflow](../.github/workflows/publish-drawing-library.yml). Git tracks canonical SVGs, support originals, navigation indexes and entry-point guides. The [canonical site builder](../Applications/Drawing%20Library/Build%20Library%20Site.py) (also callable through the [legacy command path](Build%20Library%20Site.py)) generates compatibility files into an isolated site directory. The public Pages URLs are preserved; generated copies are not Git editing locations. Run `python3 "docs/Prepare Library v1.py" --write` and `--check` on source; commit only canonical edits and updated browse indexes.
 
-
 ### Folder authority quick map
 
 | Location | Responsibility | Edit authority |
@@ -97,7 +92,6 @@ This directory contains the live page and the canonical source for the drawing l
 
 ## Operating Instructions
 
-
 ### Native Gallery presentation and navigation
 
 Gallery presentation, qualified build inputs and navigation verification are owned by the [Triangle Gallery application guide](../Applications/Triangle%20Gallery/README.md).
@@ -118,7 +112,6 @@ Use the [task router](#task-router-where-to-go-next) to select the owner, [autho
 
 **Owner-approved execution decisions:** Follow [the five current decisions](../CLAUDE.md#owner-approved-execution-decisions-2026-12-28) for instruction precedence, autonomous repair, completion evidence, verified removal of unused generated mirrors, and permitted local/self-hosted compute fallback. This reference supplements, rather than replaces, the detailed task and safety contracts below.
 
-
 **Computing authorization:** For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task. References: [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners), [Self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners). Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
 
 **Drawing Library Knowledge Web:** [Task-to-source and change-impact index](Drawing%20Library%20Knowledge%20Web%20v1.md). Use it to recover from a wrong starting directory before editing.
@@ -128,7 +121,6 @@ Use the [task router](#task-router-where-to-go-next) to select the owner, [autho
 **Organized folder guide:** [Organized Folders v1](Organized%20Folders%20v1.md) lists all supporting-file directories, their canonical editing locations, synchronization commands and deployment checks.
 
 **Current dependency checks:** Run `python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json` from the repository root to generate a fresh candidate-reference inventory for the checked-out revision. This scanner excludes large SVG directories and generated artwork indexes; its matches are not proof of active use, and it cannot identify every external Study Guide or browser-storage consumer. Preserve `docs/Drawings/` and `docs/Feedback/` public URL identities, catalogue `sourceUrl` references, composition `data-source` references, browser saved edits/status and legacy script entrypoints unless a separately verified migration covers every consumer. Use [Organized Folders](Organized%20Folders%20v1.md) for source/mirror ownership and [Shared release instructions](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md) for cross-site verification. Historical audit snapshots are evidence, not the current source of truth.
-
 
 ### Reference: detailed edit-to-live workflow (not an additional gate)
 
@@ -158,9 +150,7 @@ The reusable composition design and its implementation status are documented in 
 
 See [Drawing Library publication and verification](Publication%20and%20Verification.md#reference-one-command-edit-preparation-and-regression-gates).
 
-
 ## Verification and Completion
-
 
 ### Repeatable dependency and publication verification
 
