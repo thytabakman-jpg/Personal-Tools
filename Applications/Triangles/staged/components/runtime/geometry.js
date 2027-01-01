@@ -539,6 +539,24 @@ const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
   'Automaticity', 'Orienting', 'Approach', 'Defence'
 ]);
+// Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
+// camera, screen anchor or terminal state is read here. Keep it independently
+// testable and avoid rebuilding these closures for every terminal paint.
+function spatialMix(a,b,u){
+ return a.map((value,axis)=>value+(b[axis]-value)*u);
+}
+function actionSpatialPoint(points,distances,u){
+ // At or beyond the final waypoint, remain at the destination rather than
+ // wrapping to the first segment. Both action identities use this sampler.
+ if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
+ const progress=motionUnit(u);
+ if(progress>=distances[distances.length-1])return points[points.length-1].slice();
+ let i=0;
+ while(i<points.length-2&&progress>distances[i+1])i++;
+ const span=distances[i+1]-distances[i];
+ return spatialMix(points[i],points[i+1],span>0?motionUnit((progress-distances[i])/span):0);
+}
+
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
  const c=displayConceptColour(k);
@@ -645,18 +663,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // distances. Only its spatial presentation changes; do not fork the model.
  // One XYZ interpolation contract for animated routes and dashed geometry.
  // Keep every coordinate in world space until the shared camera projects it.
- const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
- const actionSpatialPoint=(points,distances,u)=>{
-  // At or beyond the final waypoint, remain at the destination rather than
-  // wrapping to the first segment. Planning and Execution share this sampler.
-  if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
-  const progress=unit(u);
-  if(progress>=distances[distances.length-1])return points[points.length-1].slice();
-  let i=0;
-  while(i<points.length-2&&progress>distances[i+1])i++;
-  const span=distances[i+1]-distances[i];
-  return spatialMix(points[i],points[i+1],span>0?unit((progress-distances[i])/span):0);
- };
  // World-space paths retain the host camera for every vertex. Use for
  // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
  const spatialPath=(points,opacity=.75,w=1,close=false)=>{
