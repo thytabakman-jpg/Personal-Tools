@@ -1,70 +1,46 @@
-name: Triangle copy-first migration (manual, self-hosted)
+name: Triangle candidate verification (self-hosted)
 on:
   workflow_dispatch:
   push:
     branches: [stage3-triangles-copy-first]
-    paths: ['.github/triangle-copy-first-run-request.json']
+    paths:
+      - 'Applications/Triangles/**'
+      - '.github/workflows/triangle-copy-first-migration.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: triangle-copy-first-migration
+  group: triangle-candidate-verification
   cancel-in-progress: false
 jobs:
-  copy-and-qualify:
-    if: github.repository == 'thytabakman-jpg/Personal-Tools' && github.ref == 'refs/heads/stage3-triangles-copy-first'
+  verify:
+    if: github.repository == 'thytabakman-jpg/Personal-Tools'
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 20
-    defaults:
-      run:
-        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
     steps:
-      - name: Check out destination migration branch
+      - name: Check out transferred candidate
         uses: actions/checkout@v4
         with:
-          ref: stage3-triangles-copy-first
-          persist-credentials: true
-      - name: Check out private source (read-only)
-        uses: actions/checkout@v4
-        with:
-          repository: thytabakman-jpg/ICC-System
-          ref: main
-          path: _private_triangle_source
-          token: ${{ secrets.ICC_SOURCE_READ_TOKEN }}
           persist-credentials: false
-      - name: Copy approved sources and build locally
+      - name: Verify Python, JavaScript and standalone/component build
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_ENVIRONMENT -ne 'self-hosted' -or $env:RUNNER_OS -ne 'Windows') { throw 'Self-hosted Windows required' }
-          $python = 'C:\\Program Files\\Python312\\python.exe'
-          if (!(Test-Path -LiteralPath $python)) { throw 'Expected self-hosted Python 3.12 not found' }
-          & $python 'Applications/Triangles/tools/copy_first.py' --source '_private_triangle_source' --destination 'Applications/Triangles'
-          if ($LASTEXITCODE -ne 0) { throw 'Migration qualification failed' }
-      - name: Validate JavaScript syntax and generated output
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $python = 'C:\\Program Files\\Python312\\python.exe'
-          & $python -m py_compile 'Applications/Triangles/tools/copy_first.py' 'Applications/Triangles/tools/public_export.py' 'Applications/Triangles/tools/build.py'
-          if ($LASTEXITCODE -ne 0) { throw 'Python syntax failed' }
-          $staged = 'Applications/Triangles/staged'
-          Get-ChildItem -LiteralPath $staged -Recurse -Filter '*.js' | ForEach-Object {
+          $python = (Get-Command python -ErrorAction SilentlyContinue).Source
+          if (!$python) { throw 'Python not installed on runner' }
+          & $python -m py_compile 'Applications/Triangles/tools/build.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Python compilation failed' }
+          Get-ChildItem 'Applications/Triangles/staged' -Recurse -Filter '*.js' | ForEach-Object {
             & node --check $_.FullName
             if ($LASTEXITCODE -ne 0) { throw ('JavaScript syntax failed: ' + $_.FullName) }
           }
-          & $python 'Applications/Triangles/tools/build.py' --verify --output (Join-Path $env:RUNNER_TEMP 'triangle-copy-first-build')
-          if ($LASTEXITCODE -ne 0) { throw 'Local Triangle build failed' }
+          $output = Join-Path $env:RUNNER_TEMP 'triangle-candidate-build'
+          & $python 'Applications/Triangles/tools/build.py' --verify --output $output
+          if ($LASTEXITCODE -ne 0) { throw 'Triangle build failed' }
           foreach ($name in @('index.html','component.html')) {
-            if (!(Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP ('triangle-copy-first-build/' + $name)))) { throw ('Missing build: ' + $name) }
+            $file = Join-Path $output $name
+            if (!(Test-Path -LiteralPath $file)) { throw ('Missing output: ' + $name) }
+            $html = Get-Content -LiteralPath $file -Raw
+            if (!$html.Contains('triangleVisualData') -or !$html.Contains('<canvas')) { throw ('Invalid output: ' + $name) }
           }
-      - name: Commit verified source to migration branch only
-        run: |
-          $ErrorActionPreference = 'Stop'
-          git add -- 'Applications/Triangles'
-          if (git diff --cached --quiet) { Write-Host 'No changes'; exit 0 }
-          git -c user.name='Triangle migration bot' -c user.email='triangle-migration@users.noreply.github.com' commit -m 'Copy and qualify public-cleared Triangle application'
-          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
-          git push origin HEAD:refs/heads/stage3-triangles-copy-first
-          if ($LASTEXITCODE -ne 0) { throw 'Migration branch push failed' }
-      - name: Remove private checkout
-        if: always()
-        run: |
-          if (Test-Path '_private_triangle_source') { Remove-Item '_private_triangle_source' -Recurse -Force }
+          Write-Host 'Static build qualification passed; browser interaction qualification remains separate.'
