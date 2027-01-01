@@ -1,6 +1,6 @@
 # Job 3 Evidence v1
 
-The authoritative [Job 3 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) owns the three task checkboxes. This file records observed implementation and target evidence, not a second work queue.
+The authoritative [Job 3 checklist](../Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) owns the three task checkboxes. This file records observed implementation and target evidence, not a second work queue.
 
 ## Completion register
 
@@ -68,4 +68,4 @@ If native Pedagogy is executed, record its exact revision-bound input, `review_t
 
 **Job 2:** Record missing or unapproved compositions and route design decisions to [Job 2 Evidence](Job%202%20Evidence%20v1.md).  
 **Job 5:** Route shared interactive runtime/adapter changes to Job 5, preserving Job 3 interface expectations.  
-**Shared release:** Provide exact qualified source/target SHAs, observed tests, independent rollback, publication needs and live verification plan to [CLAUDE Release](../Documentation/Integration/CLAUDE%20Release.md). No GitHub-hosted runner minutes without explicit task-specific permission.
+**Shared release:** Provide exact qualified source/target SHAs, observed tests, independent rollback, publication needs and live verification plan to [CLAUDE Release](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md). No GitHub-hosted runner minutes without explicit task-specific permission.

@@ -2,7 +2,7 @@ name: Public document batch
 on:
   push:
     branches: [main]
-    paths: ['Public Batch v1.json']
+    paths: ['Infrastructure/Execution/Public Batch v1.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           python3 -I -B - <<'PY'
           import hashlib, json, os, pathlib, runpy, sys, tempfile, re
           from pathlib import Path
-          request = json.loads(Path("Public Batch v1.json").read_text())
+          request = json.loads(Path("Infrastructure/Execution/Public Batch v1.json").read_text())
           if set(request)=={"jobs"}:
               jobs=request["jobs"]
               if type(jobs)!=list or not 1<=len(jobs)<=100 or len(json.dumps(jobs))>65536:
@@ -32,7 +32,7 @@ jobs:
                   "Tools/multiobject.py":"f131dd756b339887320662fa19a28de3083fb3ccbfdac1fe06fc83969ee74200",
                   "Tools/name.py":"cfc661f9b9200ed05cb74d4f6000b349186cb777bb217cb36c689d93c2741305",
                   "Tools/observe.py":"9deefe833980dcbb2051cb545eea09b3baf933bed70de9a507b29927b1a229de",
-                  "Tools/pd.py":"6b9262ea48d0090f0995dc8f67db6419a412bcdc71242000796a2aeeaae2e502",
+                  "Tools/pd.py":"84e42b07d1e1ad44f738e3ed6305d083da3e18113122a829eed64a096dce29f6",
                   "Tools/plan.py":"6c7dda73ebce1d49df02f2e3eb795dece29f9362b87b0ad8b5e655870a4a7b06",
                   "Tools/reconcile.py":"4e03f8a5015ccd483b621979318ac0a46fe18867730548621f2d726814c36b5b",
                   "Tools/requirements.py":"32186eb1a22685612774f58b1fcbf860b497d37a99c5fb045f757265778ec222",
@@ -58,7 +58,7 @@ jobs:
               }
               with tempfile.TemporaryDirectory() as tmp:
                   for name,digest in pins.items():
-                      data=Path(name).read_bytes()
+                      data=(Path("Infrastructure/Execution" if name == "Batch Execution v1.1.py" else "Reasoning") / name).read_bytes()
                       if hashlib.sha256(data).hexdigest()!=digest:
                           raise ValueError("Runtime changed: "+name)
                       dest=Path(tmp)/name
@@ -123,7 +123,7 @@ jobs:
           if set(request) != {"source","start","count"}:
               raise ValueError("Expected source, start and count")
           source, start, count = (request[k] for k in ("source","start","count"))
-          if source not in ("README.md","Documentation/Integration/README GitHub Integration.md","ICC/ICC Specification.md"):
+          if source not in ("README.md","Reasoning/Documentation/Integration/README GitHub Integration.md","Reasoning/ICC/ICC Specification.md"):
               raise ValueError("Select an approved public document")
           if type(start)!=int or type(count)!=int or start<1 or not 1<=count<=50:
               raise ValueError("Invalid paragraph range")
@@ -140,7 +140,7 @@ jobs:
                   "Tools/prose.py":"153d1f46cfbd3d8d1950395d5e1cc85e8564a469892cc74d757d2c5726d50802",
                   "Batch Execution v1.1.py":"8038cf3318594fab1bbc4f998523dec2151639072b0f2fca4a8b323a0551b677"
               }.items():
-                  data=Path(name).read_bytes()
+                  data=(Path("Infrastructure/Execution" if name == "Batch Execution v1.1.py" else "Reasoning") / name).read_bytes()
                   if hashlib.sha256(data).hexdigest()!=digest:
                       raise ValueError("Runtime changed: "+name)
                   (root/name).parent.mkdir(exist_ok=True)

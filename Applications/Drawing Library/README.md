@@ -7,7 +7,7 @@ This folder owns the editable Drawing Library site build entry point. The canoni
 - [Build Library Site.py](Build%20Library%20Site.py) builds the complete site into a new isolated output directory. It does not modify canonical artwork or the source checkout.
 - [docs/Build Library Site.py](../../docs/Build%20Library%20Site.py) is a compatibility command wrapper for existing workflows, tests and local commands; it is not a second editable builder.
 - [Publish Drawing Library](../../.github/workflows/publish-drawing-library.yml) retains the existing public URLs and publication pipeline.
-- [Living architecture plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) records the remaining source grouping and release-isolation work.
+- [Living architecture plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) records the remaining source grouping and release-isolation work.
 
 **Before editing:** Decide whether the request concerns the site builder, canonical SVG artwork, runtime/catalogue source, or Gallery presentation. Follow the owner links above. A successful staged build verifies generated output, not that GitHub Pages is live; use the existing publisher and read back the affected public URL when publication is part of the task.
 

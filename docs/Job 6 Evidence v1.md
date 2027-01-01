@@ -1,6 +1,6 @@
 # Job 6 Evidence v1
 
-The [Job 6 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) owns eight task checkboxes. This file records source-linked scientific, editability, browser and completion evidence, not a second checklist. Existing assets and previous work must be inspected before receiving credit.
+The [Job 6 checklist](../Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) owns eight task checkboxes. This file records source-linked scientific, editability, browser and completion evidence, not a second checklist. Existing assets and previous work must be inspected before receiving credit.
 
 ## Completion register
 
@@ -63,7 +63,7 @@ For each case record the actual original path/structure, exact operation, expect
 
 **Review order:** (1) specimen attribution and provenance; (2) scientifically defensible structure boundaries and naming; (3) exact label/element alignment; (4) visual relationship and hierarchy; (5) evidence/inference/uncertainty legibility; (6) reversible editing and source fidelity; (7) browser rendering and learner-facing clarity. A native Pedagogy result is not a substitute for anatomical source review.
 
-If native [Pedagogy](../Tools/pedagogy.py) `review_task` executes, record `basis`, `kind`, `full`, coverage, results, missing evidence and revisions. Otherwise label the review manual/editorial and do not claim a native run.
+If native [Pedagogy](../Reasoning/Tools/pedagogy.py) `review_task` executes, record `basis`, `kind`, `full`, coverage, results, missing evidence and revisions. Otherwise label the review manual/editorial and do not claim a native run.
 
 ## 6G. Real Library regression and editability
 
@@ -88,6 +88,6 @@ If native [Pedagogy](../Tools/pedagogy.py) `review_task` executes, record `basis
 **Canonical Library source SHA, mirrors and catalogue checks:** __.  
 **Browser/scientific review results and limitations:** __.  
 **Rollback and independently qualified release subset:** __.  
-**Live publication:** Separately owned and verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md), not inferred from a GitHub commit.
+**Live publication:** Separately owned and verified by [shared release](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md), not inferred from a GitHub commit.
 
 No GitHub-hosted Actions runner minutes without explicit task-specific permission. Preserve original assets and public IDs; never copy unsupported scientific assertions into the teaching catalogue.

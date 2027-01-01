@@ -75,9 +75,9 @@ GitHub offers two Pages source modes: **Deploy from a branch** (choose branch an
 
 The current first-three question compositions include [Q1](Drawings/combined-people-q1-question.svg), the [Q2 Combined Front Runner](Drawings/combined-people-q2-v3.svg), and the retained Q3 options: [V1 Original Tidied](Drawings/combined-people-q3-v1.svg), [V5 Question First](Drawings/combined-people-q3-v5.svg), [V6 True Time Scale](Drawings/combined-people-q3-v6.svg), and [Pick: Shared Method](Drawings/combined-people-q3-pick-a.svg). The superseded `combined-people-q2-question.svg` was deleted; never restore its catalogue entry as the default. Verify all three appear under Combined People, retain their linked source People cards and conceptual relationships, and match the latest accepted `main` content. The older `review/combined-people-three-compositions` branch diverges from `main`; do not merge its older SVGs wholesale or reintroduce the Q1 referral panel. If Pages is delayed or blocked, label the live state **UNVERIFIED**, not published.
 
-**Release ownership:** [Shared release process](../Documentation/Integration/CLAUDE%20Release.md) owns publication and live verification across sites. Job 6 owns dinosaur artwork and catalogue work, not deployment. Drawing Library publication uses GitHub Pages; Dot's native ChatGPT Sites procedure applies only to the Study Guide.
+**Release ownership:** [Shared release process](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md) owns publication and live verification across sites. Job 6 owns dinosaur artwork and catalogue work, not deployment. Drawing Library publication uses GitHub Pages; Dot's native ChatGPT Sites procedure applies only to the Study Guide.
 
-Legacy All Answers component history is preserved in [the archive](../Documentation/History/Readme%20Evidence/Legacy%20All%20Answers%20Components.md).
+Legacy All Answers component history is preserved in [the archive](../Archive/Documentation%20History/Readme%20Evidence/Legacy%20All%20Answers%20Components.md).
 
 ## Repeatable dependency and publication verification
 
@@ -89,7 +89,7 @@ python3 "docs/Prepare Library v1.py" --check
 python3 "docs/Regression Library v1.py" --local
 ```
 
-For a full release, also use `Maintenance/Browser Library v1.py` for browser-based Drawing Library checks and `Maintenance/Study Guide Library Link v1.py` for the separate Study Guide integration. `docs/Regression Library v1.py --live` compares deployed bytes and is meaningful only after the corresponding GitHub Pages deployment finishes. Verify the exact deployed revision, not merely a successful commit or queued workflow. Browser smoke tests use isolated storage and do not prove the owner's saved edits or every artwork mapping. Check cross-repository consumers before changing SVG paths, catalogue identities or stored browser keys. Refer to [shared release instructions](../Documentation/Integration/CLAUDE%20Release.md) for the complete release contract.
+For a full release, also use `Infrastructure/Maintenance/Browser Library v1.py` for browser-based Drawing Library checks and `Infrastructure/Maintenance/Study Guide Library Link v1.py` for the separate Study Guide integration. `docs/Regression Library v1.py --live` compares deployed bytes and is meaningful only after the corresponding GitHub Pages deployment finishes. Verify the exact deployed revision, not merely a successful commit or queued workflow. Browser smoke tests use isolated storage and do not prove the owner's saved edits or every artwork mapping. Check cross-repository consumers before changing SVG paths, catalogue identities or stored browser keys. Refer to [shared release instructions](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md) for the complete release contract.
 
 ## Local checks
 

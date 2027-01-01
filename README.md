@@ -2,9 +2,11 @@
 
 **For agents entering through this document:**
 
-**Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
+**Root structure:** Applications own user-facing products; Reasoning owns the native tool system; Infrastructure owns repository operations and batch entry points; Archive retains non-authoritative evidence; `docs/` remains the Pages publication tree and contains canonical Drawing Library assets.
 
-**AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
+**Fast navigation:** Choose the task owner below, edit its canonical source, inspect a real consumer and run existing relevant verification. Publication is separate from a source change.
+
+**AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Reasoning/Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Reasoning/Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
 
 **Terminal-object pedagogy and 3D repair:** go directly to the [Triangles assessment and repair route](Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first). It identifies the 27-object semantic audit, native Pedagogy specification, renderer and Gallery consumer. This is the same canonical Triangles owner as the table below, not a separate workflow.
 
@@ -17,27 +19,27 @@ Choose the task's canonical owner in the table below; [the detailed task router]
 
 | Request | First owner | Verification or release |
 |---|---|---|
-| Educational SVG, Feedback, People or catalogue | [Drawing Library task router](docs/README.md) | [Library release guide](Documentation/Integration/CLAUDE%20Release.md) |
+| Educational SVG, Feedback, People or catalogue | [Drawing Library task router](docs/README.md) | [Library release guide](Infrastructure/Visual%20Operations/CLAUDE%20Release.md) |
 | Native 3D geometry, motion, OBS or Triangle endpoints | [Standalone Triangles](Applications/Triangles/README.md) | [Triangles release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
 | Gallery interface, rotation or object inspection | [Triangle Gallery](Applications/Triangle%20Gallery/README.md) | [Existing Pages publisher](.github/workflows/publish-drawing-library.yml) |
 | Combined Study Guide and learner-facing deployment | [Private Study Guide authority](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
 | Public-safe Study Guide modules in this repository | [Reviewed source group](Applications/Study%20Guide/README.md) | [Study Guide verification contract](Applications/Study%20Guide/README.md); not a live deployment |
-| Python tools and tool selection | [Tool documentation](Documentation/README.md) | [Specifications](Documentation/Tool%20Specifications/) and [Tests](Tests/) |
-| Portable runtime and ChatGPT Library refresh | [GitHub integration](Documentation/Integration/README%20GitHub%20Integration.md) | [Portable README generation contract](Documentation/Integration/README%20GitHub%20Integration.md#portable-readme-generation-contract) |
-| Existing root batch commands | [Execution index](Documentation/Execution/README.md) | [Execution contracts](Documentation/Execution/README.md) and exact caller |
+| Python tools and tool selection | [Tool documentation](Reasoning/Documentation/README.md) | [Specifications](Reasoning/Documentation/Tool%20Specifications/) and [Tests](Reasoning/Tests/) |
+| Portable runtime and ChatGPT Library refresh | [GitHub integration](Reasoning/Documentation/Integration/README%20GitHub%20Integration.md) | [Portable README generation contract](Reasoning/Documentation/Integration/README%20GitHub%20Integration.md#portable-readme-generation-contract) |
+| Existing root batch commands | [Execution index](Infrastructure/Execution/README.md) | [Execution contracts](Infrastructure/Execution/README.md) and exact caller |
 
 **Authority:** Each asset has one editable owner. Generated pages, mirrors, indexes and historical receipts are not alternate sources. Follow the more specific current owner when descriptions differ, and confirm actual code and consumers rather than trusting documentation alone.
 
 **Execution:** Make a scoped repair, verify the affected behaviour using existing checks, integrate and publish only where the task requires publication. Do not introduce extra gates, workflows or paid compute. Before moving or deleting a file, trace actual imports, references, generated paths and live URLs.
 
-**Other entry points (reference, not additional steps):** [Root directory map](#root-directory-map) for inventory; [Documentation](Documentation/README.md) and [Knowledge Web](Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation.
+**Other entry points (reference, not additional steps):** [Root directory map](#root-directory-map) for inventory; [Documentation](Reasoning/Documentation/README.md) and [Knowledge Web](Reasoning/Documentation/Knowledge%20Web.md) for tool semantics; [agent instructions](CLAUDE.md) for AI-specific operation.
 
 ## Ownership and Authority
 
 
 ### Ownership boundaries and verification rules
 
-The [canonical-owner table](#start-here-choose-the-canonical-owner) is the single task-selection route. The [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the file inventory, not an alternative editing authority. Visual applications and educational artwork have separate owners; Python tools live under [`Core/`](Core/) and [`Tools/`](Tools/). For agent-specific instructions use [`CLAUDE.md`](CLAUDE.md) and [`docs/AGENTS.md`](docs/AGENTS.md); for wrong-entry recovery use the [Drawing Library recovery guide](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
+The [canonical-owner table](#start-here-choose-the-canonical-owner) is the single task-selection route. The [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the file inventory, not an alternative editing authority. Visual applications and educational artwork have separate owners; Python tools live under [`Core/`](Reasoning/Core/) and [`Tools/`](Reasoning/Tools/). For agent-specific instructions use [`CLAUDE.md`](CLAUDE.md) and [`docs/AGENTS.md`](docs/AGENTS.md); for wrong-entry recovery use the [Drawing Library recovery guide](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
 
 **Evidence rule:** A documented release procedure is not evidence that a release ran. For Triangles, verify separately: (1) source merged, (2) [`prepare_release.py`](Applications/Triangles/tools/prepare_release.py) qualification passed, (3) the four generated `docs/Triangles/` artifacts and receipt match the qualified output, and (4) GitHub Pages deployed and live URLs were read back. The committed [`release.json`](docs/Triangles/release.json) records a specific source revision; compare it to the current implementation before claiming recent repairs are live. The [Pages workflow](.github/workflows/publish-drawing-library.yml) currently specifies `ubuntu-latest`; check actual runner access, cost and deployment evidence rather than assuming self-hosted publication.
 
@@ -57,53 +59,28 @@ These links are routing guidance only; they do not transfer ownership, approve s
 ## Navigation
 
 
-### Root file placement and wrong-entry recovery
-
-The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Historical Records/`](Historical%20Records/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
-
-For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-choose-the-canonical-owner) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
-
-
-### Task-oriented documentation shelves
-
-- [Claude jobs](Documentation/Claude%20Jobs/README.md): six active job plans and their evidence.
-- [Claude technical context](Documentation/Claude%20Extended%20Context/README.md): shared and job-specific references.
-- [Integration and release](Documentation/Integration/README.md): publishing and integration contracts.
-- [Execution files](Documentation/Execution/README.md): root scripts and their path dependencies.
-- [Design proposals](Documentation/Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md): proposed card colour treatment, not an approved blanket rule.
-
-The Claude job plans, technical contexts and integration contracts are physically located in these Documentation shelves. The execution shelf indexes the still-rooted batch files; none of the shelves duplicates a canonical file.
-
 ### Root directory map
 
-The folders below are the current top-level layout. This map describes **existing locations**, not proposed moves.
-
-| Directory | Role | First stop |
+| Directory | Responsibility | First stop |
 |---|---|---|
-| [`.claude/`](.claude/) | Claude-specific agent support and configuration. | [`CLAUDE.md`](CLAUDE.md) |
-| [`.github/`](.github/) | GitHub configuration, automation and workflow definitions. | [`.github/workflows/`](.github/workflows/) |
-| [`Applications/`](Applications/) | Canonical source for public visual applications, including the reviewed Study Guide code group. | [`Applications/Study Guide/README.md`](Applications/Study%20Guide/README.md) |
-| [`Benchmarks/`](Benchmarks/) | Performance and comparison fixtures. | [`Benchmarks/`](Benchmarks/) |
-| [`Core/`](Core/) | Personal Tools Python implementation. | [Python tool selection and boundaries](Documentation/README.md#tool-selection-and-boundaries) |
-| [`Documentation/`](Documentation/) | Personal Tools specifications and supporting documentation. | [`Documentation/README.md`](Documentation/README.md) |
-| [`ICC/`](ICC/) | ICC execution entry point and its contract. | [`ICC/`](ICC/) |
-| [`Historical Records/`](Historical%20Records/) | Retained historical material, not current operating instructions. | [`Historical Records/`](Historical%20Records/) |
-| [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
-| [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
-| [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |
-| [`docs/`](docs/) | Published Drawing Library, canonical SVGs, application, catalogues and compatibility mirrors. | [`docs/README.md`](docs/README.md) |
+| [`Applications/`](Applications/) | User-facing applications, local source, tests and guidance | [Drawing Library](Applications/Drawing%20Library/README.md), [Triangles](Applications/Triangles/README.md), [Gallery](Applications/Triangle%20Gallery/README.md), [Study Guide](Applications/Study%20Guide/README.md) |
+| [`Reasoning/`](Reasoning/) | Tools, shared foundations, ICC, reasoning specifications and regression suite | [Reasoning guide](Reasoning/README.md) |
+| [`Infrastructure/`](Infrastructure/) | Repository-wide automation, execution entry points and integration | [Infrastructure guide](Infrastructure/README.md) |
+| [`Archive/`](Archive/) | Retained evidence, not current operating instructions | Locate current owner before using evidence |
+| [`docs/`](docs/) | GitHub Pages and canonical Drawing Library artwork | [Drawing Library guide](docs/README.md) |
+| [`.github/`](.github/) | GitHub configuration and workflows | [Workflows](.github/workflows/) |
+| [`.claude/`](.claude/) | Agent-specific configuration | [Claude guide](CLAUDE.md) |
 
-**Root-level file groups:** [`README.md`](README.md) and [`CLAUDE.md`](CLAUDE.md) are orientation entry points; the four batch files remain executable inputs and entry points. The six job plans, seven technical contexts and two integration contracts now live in their respective Documentation shelves. The colour-system proposal lives in [`Documentation/Design Proposals/`](Documentation/Design%20Proposals/).
+Repository-wide entry files are README, CLAUDE and .gitignore. Use [the architecture contract](Infrastructure/Repository%20Target%20Architecture.md) for ownership rules. No central repository-wide Documentation or Tests folder remains. The reasoning runtime preserves its established package-relative module names and archive layout: from a repository checkout use `cd Reasoning` for native imports and tests. From a portable archive use the archive root.
 
-**Safe-cleanup gate:** Before relocating a root file, verify its exact-path consumers in workflows, scripts, documentation, external links and published pages. Update and validate consumers before deleting the old path. A navigation-only cleanup is preferable to an unverified move.
+### Task-oriented documentation
 
-**Root file placement:** The root-level batch scripts ([`Batch Execution v1.py`](Batch%20Execution%20v1.py), [`Batch Execution v1.1.py`](Batch%20Execution%20v1.1.py), [`Private Batch v1.py`](Private%20Batch%20v1.py)) and [`Public Batch v1.json`](Public%20Batch%20v1.json) are operational entry points or supporting inputs. Do not relocate them merely for visual tidiness: inspect their callers, workflow paths and documentation references first. The [Study Guide Card Colour System v1.1](Documentation/Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) is a working design proposal, not an approved global recolouring rule. The [Claude Extended Context index](Documentation/Claude%20Extended%20Context/README.md) files are companions to the numbered job plans, not separate jobs.
+- [Visual job plans](Infrastructure/Visual%20Operations/Claude%20Jobs/README.md) and [technical context](Infrastructure/Visual%20Operations/Claude%20Extended%20Context/README.md).
+- [Integration and release](Infrastructure/Visual%20Operations/README.md).
+- [Batch execution](Infrastructure/Execution/README.md).
+- [Reasoning source and documentation](Reasoning/Documentation/README.md).
 
-**Change rule:** Preserve existing links and working commands. Before moving a file, search its references, update consumers, verify the new path and published behavior, then remove the old path only when safe.
-
----
-
-
+Before moving any source, identify its consumer and publication boundary. Archive evidence is not current guidance; the active owner and its tests govern.
 
 ### Repository directory
 
@@ -136,4 +113,4 @@ For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Too
 
 ### Operations reference
 
-For execution, tool selection, collaboration, release and verification, use the [canonical Personal Tools operations guide](Documentation/Operations.md). It owns the detailed procedures; this README is the repository entry point.
+For execution, tool selection, collaboration, release and verification, use the [canonical Personal Tools operations guide](Reasoning/Documentation/Operations.md). It owns the detailed procedures; this README is the repository entry point.

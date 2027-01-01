@@ -51,10 +51,10 @@ jobs:
               git fetch --no-tags --depth=1 origin "$main"
               file=$(mktemp)
               git show "$main:.github/workflows/portable-source-export.yml" > "$file"
-              grep -Fq -- "'Benchmarks/**'" "$file"
-              grep -Fq -- "'Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
+              grep -Fq -- "'Reasoning/Benchmarks/**'" "$file"
+              grep -Fq -- "'Reasoning/Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
               grep -Fq -- "'Benchmarks','Core','Tools','ICC','Tests'" "$file"
-              grep -Fq -- "'Documentation/Goal Applications v1.md', 'Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
+              grep -Fq -- "'Reasoning/Documentation/Goal Applications v1.md', 'Reasoning/Documentation/Goal AI Evaluation Protocol v1.md'" "$file"
               rm -f "$file"
             elif [[ "$branch" == "cleanup/feedback-obsolete-filenames" ]]; then
               # Reviewed exact branch commit: only removes 24 obsolete filename aliases.
@@ -107,12 +107,12 @@ jobs:
                 [[ "$actual" == "cef627dfe4a63cd70b639e6f115132d463625008" && "$ahead" == 5 ]] || { echo "Unexpected runner-policy branch history"; exit 1; }
               fi
               git fetch --no-tags --depth=1 origin "$main"
-              for required in "CLAUDE.md" "docs/AGENTS.md" "docs/README.md" "Documentation/Integration/CLAUDE Release.md"; do
+              for required in "CLAUDE.md" "docs/AGENTS.md" "docs/README.md" "Infrastructure/Visual Operations/CLAUDE Release.md"; do
                 git cat-file -e "$main:$required" || { echo "Missing current guide: $required"; exit 1; }
               done
               policy=$(mktemp); release=$(mktemp); library=$(mktemp)
               git show "$main:CLAUDE.md" > "$policy"
-              git show "$main:Documentation/Integration/CLAUDE Release.md" > "$release"
+              git show "$main:Infrastructure/Visual Operations/CLAUDE Release.md" > "$release"
               git show "$main:docs/README.md" > "$library"
               grep -Fq 'For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task.' "$policy"
               grep -Fq "For the Study Guide's ChatGPT Sites releases, Dot owns only ChatGPT-side actions" "$release"
@@ -145,10 +145,10 @@ jobs:
               git fetch --no-tags --depth=1 origin "$actual"
               git fetch --no-tags --depth=1 origin "$main"
               [[ "$(git rev-parse "$actual:docs/Card Review 2026-12-28.md")" == "$(git rev-parse "$main:docs/Card Review 2026-12-28.md")" ]] || { echo "Missing preserved review"; exit 1; }
-              git cat-file -e "$main:Documentation/Claude Jobs/CLAUDE Job 1.md"
+              git cat-file -e "$main:Infrastructure/Visual Operations/Claude Jobs/CLAUDE Job 1.md"
               job1=$(mktemp)
               git show "$main:docs/Job 1 Evidence v1.md" > "$job1"
-              grep -Fq 'Documentation/Claude%20Jobs/CLAUDE%20Job%201.md' "$job1" || { echo "Missing corrected Job 1 link"; exit 1; }
+              grep -Fq 'Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%201.md' "$job1" || { echo "Missing corrected Job 1 link"; exit 1; }
               rm -f "$job1"
             else
               [[ "$ahead" == 0 ]] || { echo "Unmerged commits: $branch"; exit 1; }

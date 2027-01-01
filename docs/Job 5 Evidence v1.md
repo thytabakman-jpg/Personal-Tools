@@ -78,11 +78,11 @@ Each mounted card owns Canvas/context, camera, selected component, animation clo
 
 # Job 5 Evidence v1
 
-The [Job 5 checklist](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the eleven task checkboxes (5A–5I, 5K and 5L). This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
+The [Job 5 checklist](../Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) owns the eleven task checkboxes (5A–5I, 5K and 5L). This file records evidence, not a second task queue. Existing Triangle tabs, preview features and runtime integrations must be inspected before any completion claim.
 
 ## Owner-approved shared Display PAD contract (2026-12-29)
 
-**Decision recorded, implementation not yet verified.** The Triangle section uses interactive Display PAD objects, **not canonical standalone SVG cards**. Both My Drawing Library and Study Guide/Triangle must use **the identical canonical renderer and Triangle imagery/assets** from ICC-System. A change to a canonical image, geometry, label, colour, glow or transition is authored once and propagated to both viewers through a single versioned shared runtime/asset pipeline. Cross-site cache invalidation, version identity and release steps must be tested; do not imply a GitHub commit automatically updates both live sites. See [Job 5 specification](../Documentation/Claude%20Jobs/CLAUDE%20Job%205.md#owner-decision-one-authoritative-triangle-display-pad-and-identical-imagery-2026-12-29) and [extended context](../Documentation/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md#current-owner-decision-identical-triangle-display-pad-in-both-locations-2026-12-29).
+**Decision recorded, implementation not yet verified.** The Triangle section uses interactive Display PAD objects, **not canonical standalone SVG cards**. Both My Drawing Library and Study Guide/Triangle must use **the identical canonical renderer and Triangle imagery/assets** from ICC-System. A change to a canonical image, geometry, label, colour, glow or transition is authored once and propagated to both viewers through a single versioned shared runtime/asset pipeline. Cross-site cache invalidation, version identity and release steps must be tested; do not imply a GitHub commit automatically updates both live sites. See [Job 5 specification](../Infrastructure/Visual%20Operations/Claude%20Jobs/CLAUDE%20Job%205.md#owner-decision-one-authoritative-triangle-display-pad-and-identical-imagery-2026-12-29) and [extended context](../Infrastructure/Visual%20Operations/Claude%20Extended%20Context/CLAUDE%20Job%205%20Extended%20Context.md#current-owner-decision-identical-triangle-display-pad-in-both-locations-2026-12-29).
 
 **Verification required:** canonical PAD source path/SHA; object ID and state contract; image/asset provenance; Library embedding and focus isolation; before/after same-image comparison in both viewers; release/cache propagation; no duplicate editable image or renderer; Original/Modified inspector isolation. Status: **OPEN**, no browser test or deployment claim.
 
@@ -157,7 +157,7 @@ Record how source updates reach previews, source ID conflicts, private/public co
 
 **Pedagogy dimensions:** (1) learner objective and relevant Triangle concept, (2) relationship/axis/label meaning, (3) preview versus source semantic fidelity, (4) interaction affordance and cognitive load, (5) risk of mistaking a static capture or experiment for production, and (6) observable correction/retest. Record actual intermediate frames and source revisions. A technically functioning renderer can still misrepresent an educational relationship.
 
-If native [Pedagogy](../Tools/pedagogy.py) `review_task` runs, record exact `basis`, `kind`, `full`, coverage, results and missing evidence. Otherwise label the review editorial/manual; do not claim a native pass or inferred learner comprehension.
+If native [Pedagogy](../Reasoning/Tools/pedagogy.py) `review_task` runs, record exact `basis`, `kind`, `full`, coverage, results and missing evidence. Otherwise label the review editorial/manual; do not claim a native pass or inferred learner comprehension.
 
 ## 5G. Performance and lifecycle
 
@@ -183,7 +183,7 @@ Record tests for 0.1×, 0.25×, 0.5×, 1×, 2×, pause/resume, restart, start/en
 **Browser tests, source parity, performance and rollback:** __.  
 **Mirror synchronization and catalogue checks:** __.  
 **Release candidate and destination:** __.  
-**Live publication/readback:** Owned and independently verified by [shared release](../Documentation/Integration/CLAUDE%20Release.md), not inferred from a source commit.
+**Live publication/readback:** Owned and independently verified by [shared release](../Infrastructure/Visual%20Operations/CLAUDE%20Release.md), not inferred from a source commit.
 
 No GitHub-hosted Actions runner minutes without explicit task-specific permission. Do not copy private runtime source or credentials into public evidence.
 
