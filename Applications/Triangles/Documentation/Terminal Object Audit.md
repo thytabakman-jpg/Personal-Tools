@@ -38,6 +38,23 @@ The application already has a native 3D camera and perspective projection in [ge
 
 The inventory describes **conceptual families**, not a current visual-quality score. Inspect [terminal-objects.js](../src/components/runtime/terminal-objects.js) for the current implementation before deciding an object is still flat.
 
+## Terminal object visual quality standard
+
+**Scope:** All 27 `REVIEWED_TERMINAL_IDENTITIES` in the canonical renderer, in the standalone site and in the Gallery's individual-object inspector. **Value** and **Felt** are useful reference examples, not interchangeable shape templates or automatic A grades. Meaningful spatial construction is mandatory; a solid crystal is not mandatory for every concept.
+
+**Acceptance criteria for each identity:**
+
+1. **Meaning and contrast:** Its visual structure identifies the concept and distinguishes the nearest misleading neighbour without relying on the caption alone.
+2. **Real spatial structure:** World-space XYZ coordinates encode meaningful relationships. A full 360° yaw inspection, including edge-on and rear views, preserves a readable, non-accidentally-flat silhouette. A deliberate planar feature may remain planar when the *whole object* still communicates its depth honestly.
+3. **One native camera:** The Gallery's isolated glyph uses `installTriangleIsolatedView()` in [component-isolated-view.js](../src/component-isolated-view.js), passes its camera to `reviewedTerminalGlyph()`, and does **not** apply the planar canvas transform to glyphs. The [component bridge](../src/component-native-bridge.js) selects `glyph:<identity>` in isolated mode; [component-gallery-adapter.js](../src/component-gallery-adapter.js) forwards camera, timeline and identity. No duplicate Gallery painter.
+4. **Holographic readability:** Thin luminous strokes, controlled transparency, selective faces, legible near/far overlap and restrained glow. Do not inflate geometry into heavy opaque solids merely to claim 3D.
+5. **Explanatory motion:** Animation reveals the intended psychological process; pause, restart, reduced motion and a static frame preserve the core meaning.
+6. **Individual inspection and publication:** The card and Inspect view display the named object, not its enclosing Triangle; drag, yaw, pitch and time controls act on that object. Verify the actual qualified live Gallery and standalone renderer after publication. A green workflow proves build success, not a human-observed 360° appearance.
+
+**Apply to the full inventory:** Use the existing inventory above as the exact coverage list. For each identity, inspect its current `case` and closest contrast, exercise front/side/rear yaw and a tilted view in the *individual* Gallery inspector, inspect reduced motion and the native standalone renderer, and repair only evidenced failures in the owning canonical source. Distinguish code inspection, executable checks and observed live visuals in the final report. Reuse existing tests; do not add a test for every glyph or create a separate status ledger. A common camera fix applies to all glyphs, but it does not certify every glyph's geometry. No blanket A grade without actual visual evidence.
+
+**Reference behaviour:** Value's faceted directional crystal demonstrates a stable guiding principle amid changing choices. Felt's inner sensation, surrounding awareness and connecting direction demonstrate depth without a faceted solid. Both use the shared camera and individual-object renderer. Other concepts require their own semantic geometry, not copies of either reference.
+
 ## Five-part object design contract
 
 For every new or revised terminal object, record these five decisions in the implementation or focused tests, not a new tracking document:
@@ -48,7 +65,7 @@ For every new or revised terminal object, record these five decisions in the imp
 4. **Motion:** The semantic event over time, with a meaningful static or reduced-motion state; avoid movement solely for decoration.
 5. **Evidence:** A focused executable assertion for geometry/selection/animation and a native integration check in both standalone Triangles and Gallery. Aesthetic screenshots may refine quality, but are not a universal prerequisite.
 
-**Camera integration status:** The pilot's glyph-local `spatial()` now uses native `projectCameraVector(v3,hostCamera,anchor,scale)` instead of an independent yaw/pitch or perspective equation. This is a source integration repair, not yet a verified production release. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. The obsolete experimental projector and its isolated test were retired; use the single canonical projection implementation.
+**Camera integration status:** The published native Gallery camera repair removes the glyph-only planar transform and forwards the isolated camera to the canonical painter. This is confirmed at the source, qualified-build and publication-workflow levels; full live visual inspection of all 27 identities remains separate. The glyph-local `spatial()` now uses native `projectCameraVector(v3,hostCamera,anchor,scale)` instead of an independent yaw/pitch or perspective equation. This integration is part of the qualified public source; visual acceptance remains an individual-object review. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. The obsolete experimental projector and its isolated test were retired; use the single canonical projection implementation.
 
 ## Pedagogical design rules
 
