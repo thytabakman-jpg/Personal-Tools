@@ -4,8 +4,8 @@
  * Ought peer groups, Thoughts product space and semantic scene dispatch.
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
- * Boundary: runtime/geometry.js owns production cameraVector/project and
- * reviewedTerminalGlyph; this module does not own the 27 terminal glyph registry.
+ * Boundary: runtime/geometry.js owns production cameraVector/project;
+ * runtime/terminal-objects.js owns reviewedTerminalGlyph and the 27 glyph identities.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
  */
 /*
@@ -13,8 +13,8 @@
  * This file maps named concepts into spatial stages (e.g. affect axes,
  * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
  * If a terminal appears flat, inspect reviewedTerminalGlyph() and
- * terminalSpatialPainter() in terminal-objects.js; geometry.js owns the camera.
- * before changing these semantic layouts. If a stage axis appears wrong,
+ * terminalSpatialPainter() in terminal-objects.js before changing these
+ * semantic layouts; geometry.js owns the camera. If a stage axis appears wrong,
  * inspect semanticSpec/semanticProject and the matching hit-test conversion.
  * Pedagogical invariant: axis direction and concept identity survive camera
  * motion; decorative perspective must not reverse meaning or selection.
