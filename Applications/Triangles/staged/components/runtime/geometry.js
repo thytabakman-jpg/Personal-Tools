@@ -480,11 +480,17 @@ function necessityContextsModel(){
 // This model has no Canvas or animation dependencies.
 function actionRouteModel(){
  const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
- const lengths=points.slice(1).map((point,i)=>Math.hypot(point[0]-points[i][0],point[1]-points[i][1]));
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const lengths=spatialPoints.slice(1).map((point,i)=>
+  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
  const total=lengths.reduce((sum,length)=>sum+length,0);
  const distances=[0];
  lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
- return {points,distances};
+ return {points,spatialPoints,distances};
 }
 // Orienting changes the location of attention; Approach changes the agent's
 // location. Both share a fixed agent/stimulus frame, without Canvas coupling.
@@ -606,7 +612,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
- const actionSpatialRoute=()=>actionRouteModel().points.map(([x,y],index)=>[x,y,[.12,-.20,.22,-.16,.10][index]]);
+ const actionSpatialRoute=()=>actionRouteModel().spatialPoints;
  // One XYZ interpolation contract for animated routes and dashed geometry.
  // Keep every coordinate in world space until the shared camera projects it.
  const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
