@@ -503,7 +503,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const o=[0,0,0],cue=[-.30,.16,.29];
   box(o,[1.45,1.08,1.12],.18,c,true);
   box([-.47,-.21,-.36],[.31,.28,.25],.33);box([.44,.20,-.35],[.31,.41,.26],.33);
-  spatialNode(cue,.14);shell(cue,.20+.07*f,.45*(1-f));
+  spatialNode(cue,.14);shell(cue,.20+.07*f,reduced?.42:.18+.27*(1-f));
   lab([0,.82],'Stable setting · cue');break;}
  case 'Orienting':{
   const q=reduced?.62:cyc(t*.16),u=smooth(q/.62),o=reduced?1:fadeCycle(q,.12,.68,.94);
