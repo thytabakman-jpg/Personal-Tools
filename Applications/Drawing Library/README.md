@@ -7,6 +7,8 @@ This folder owns the editable Drawing Library site build entry point. The canoni
 - [Publish Drawing Library](../../.github/workflows/publish-drawing-library.yml) retains the existing public URLs and publication pipeline.
 - [Living architecture plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) records the remaining source grouping and release-isolation work.
 
+**Before editing:** Decide whether the request concerns the site builder, canonical SVG artwork, runtime/catalogue source, or Gallery presentation. Follow the owner links above. A successful staged build verifies generated output, not that GitHub Pages is live; use the existing publisher and read back the affected public URL when publication is part of the task.
+
 Use `python3 "docs/Build Library Site.py" --output _library-stage` from repository root. Do not edit generated `docs/App/`, `docs/Catalogues/` or `docs/Artwork/` copies as competing sources.
 
 ## Source ownership and publication boundary
