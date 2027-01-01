@@ -8,6 +8,16 @@
  * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
  * - Build, tests and publication: Applications/Triangles/README.md.
  *
+ * TERMINAL REVIEW CONTRACT
+ * - reviewedTerminalGlyph has two distinct geometry paths: planar p([x,y])
+ *   helpers for legacy symbols and spatial([x,y,z]) for modal pilot symbols.
+ * - A projected 3D line is not a volumetric surface: inspect occlusion,
+ *   silhouette and depth cues before describing a terminal as fully 3D.
+ * - Semantic source of truth: modalAlternativesModel and necessityContextsModel;
+ *   visual changes must retain alternative/commitment/invariant distinctions.
+ * - Paint order and Gallery camera forwarding are integration contracts;
+ *   changing the glyph projector alone cannot establish Gallery parity.
+ *
  * AI NAVIGATION (search exact symbols; never rely on fixed line numbers)
  * 1. resize -> cameraVector -> projectCameraVector -> project -> coords
  *    Camera rotation, perspective, viewport scale and screen coordinates.
