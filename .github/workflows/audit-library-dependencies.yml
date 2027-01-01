@@ -4,6 +4,10 @@ on:
     paths:
       - 'docs/Audit Dependencies v1.py'
       - '.github/workflows/audit-library-dependencies.yml'
+      - 'Applications/Triangles/tools/check_contextual_navigation.py'
+      - 'Applications/Triangles/README.md'
+      - 'Applications/Triangle Gallery/README.md'
+      - 'Applications/Triangles/staged/manifest.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Validate contextual navigation and production ownership
+        run: python3 Applications/Triangles/tools/check_contextual_navigation.py
       - name: Run full dependency audit
         run: python3 "docs/Audit Dependencies v1.py" --json dependency-audit.json
       - name: Publish full audit report
