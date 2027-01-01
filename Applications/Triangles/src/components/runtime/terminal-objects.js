@@ -421,6 +421,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     const centre=[0,0,0],radius=.37;
     spatialLoop(centre,radius,'yz',.40);
     spatialLoop(centre,radius,'xy',.30);
+    // Orthogonal meridian keeps the realised state legible at side-on yaw.
+    spatialLoop(centre,radius,'xz',.25);
     for(const latitude of [-.19,.19]){
      const section=Math.sqrt(radius*radius-latitude*latitude);
      spatialLoop([0,latitude,0],section,'xz',.26);
@@ -535,7 +537,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const o=[0,0,0],ends=[[.53,-.24,-.39],[-.50,-.28,.34],[0,.59,.24]];
   // A stable agent evaluates several possible directions; the self is
   // the common origin, not an anonymous sphere of outgoing arrows.
-  agent(o,.24);spatialLoop(o,.39,'xz',.40);
+  agent(o,.24);spatialLoop(o,.39,'xz',.40);spatialLoop(o,.29,'yz',.24);
   spatialFarToNear(ends,p=>p).forEach((q,i)=>{
    spatialLine(o,q,.22,1);spatialNode(q,.065,.44);
    if(i===2){arrow(o,q,.92,1.8);seek([o,q],reduced?1:cyc(v),c,.075);}
@@ -545,7 +547,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.63,.05,-.27],b=[.59,.05,.29],barrier=[.02,0,.02];
   // A situation is a particular obstacle and available route, unlike
   // Context's distributed background conditions.
-  agent(a,.17);spatialNode(b,.13,.88);
+  agent(a,.17);spatialNode(b,.13,.88);spatialLoop(b,.19,'yz',.28);
   box(barrier,[.12,.53,.37],.45);
   const detour=[a,[-.28,-.38,-.20],[.25,-.38,.10],b];
   beamPath(detour,.62,1.5);seek(detour,reduced?1:v,c,.08);
@@ -558,6 +560,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const anchors=[[-.65,.49,-.42],[.61,.49,-.40],[-.58,-.44,-.32],[.60,-.42,.36]];
   anchors.forEach(p=>{spatialNode(p,.07,.48);spatialLine(p,cue,.20,1);});
   spatialNode(cue,.14,.93);shell(cue,.22+.04*f,.34);
+  // Context spans foreground and background rather than a flat cue line.
+  spatialLoop([-.02,0,-.12],.48,'yz',.17);
   arrow(cue,response,.80,1.7);spatialNode(response,.12,.84);
   lab([0,.82],'Surroundings shape response');break;}
  case 'Orienting':{
@@ -565,6 +569,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
   const attention=spatialMix([model.focusStart[0],0,-.19],b,u);
   agent(a,.18);shell(b,.16,.46);spatialNode(b,.09);
+  spatialLoop(a,.24,'yz',.22);
   arrow(a,attention,.70*o,1.2);shell(attention,.15,.62*o);
   lab([0,.80],'Attention shifts');break;}
  case 'Approach':{
@@ -572,6 +577,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const model=orientApproachModel(k,u),a=[model.agentStart[0],0,-.30],b=[model.stimulus[0],0,.33];
   const p=[model.agentPosition[0],0,-.30+.63*.72*u];
   shell(b,.16,.47);spatialNode(b,.09);spatialLine(a,b,.35,1.25);
+  spatialLoop(b,.23,'yz',.24);
   agent(a,.13,.22);agent(p,.18,Math.max(.30,o));arrow(p,spatialMix(p,b,.65),.78*o,1.2);
   lab([0,.80],'Distance closes');break;}
  case 'Reason':{
@@ -595,7 +601,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const a=[-.77,.12,-.36],b=[.44,-.04,.30],phase=reduced?.85:v,
    form=smooth(phase/.28),travel=smooth((phase-.30)/.42);
   const points=[a,[-.37,-.18,-.17],[-.05,-.18,.10],b];
-  spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);spatialNode(b,.09+.06*form);
+  spatialNode(a,.10);shell(b,.29,.58);shell(b,.16,.63);
+  spatialLoop(b,.34,'yz',.23);spatialNode(b,.09+.06*form);
   beamPath(points,.62,1.4);seek(points,travel,c,.085);
   lab([0,.80],'Intended outcome');break;}
  case 'Pleasant': case 'Unpleasant': case 'Neutral':{
