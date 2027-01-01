@@ -2,6 +2,10 @@
 
 Version: 1.27 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
 
+## Registry versus task route
+
+**Navigation rule:** use the short task route to select the correct owner; inspect the registry only to trace a specific dependency or locate an unfamiliar file. The registry is not a mandate to read every file before editing. Relationship entries describe potential change impact, not proof of runtime invocation. Check actual source, manifest, callers and tests before claiming a dependency is active. Current public visual ownership is defined by the [Triangles](../Applications/Triangles/README.md), [Gallery](../Applications/Triangle%20Gallery/README.md) and [Library](../docs/README.md) entry points.
+
 ## Navigation layers
 
 1. **Choose the task:** use [Find what you need](#2-find-what-you-need) for a direct owner and implementation route.
