@@ -12,7 +12,8 @@
  * SEMANTIC VS TERMINAL BOUNDARY
  * This file maps named concepts into spatial stages (e.g. affect axes,
  * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
- * If a terminal appears flat, inspect reviewedTerminalGlyph in geometry.js
+ * If a terminal appears flat, inspect reviewedTerminalGlyph() and
+ * terminalSpatialPainter() in terminal-objects.js; geometry.js owns the camera.
  * before changing these semantic layouts. If a stage axis appears wrong,
  * inspect semanticSpec/semanticProject and the matching hit-test conversion.
  * Pedagogical invariant: axis direction and concept identity survive camera
