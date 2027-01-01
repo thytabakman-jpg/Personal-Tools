@@ -34,7 +34,7 @@
         ".github/workflows/publish-drawing-library.yml": "2664b59c7a4eb73b7da0ac89f592926ac7a0cf00",
         ".github/workflows/regression-library.yml": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
-        ".github/workflows/verify-library-docs.yml": "fd0bfe3c707855e7a6296d7c8ed12205e3dda3eb",
+        ".github/workflows/verify-library-docs.yml": "3ee5f697945339e92abee395608bc7ea7f727cbe",
         ".github/workflows/verify-library-layout.yml": "3eed88b215e0cc24ddb76b00253bf61bb286cb19",
         ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
         ".github/workflows/verify-library-sources.yml": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
@@ -1642,6 +1642,14 @@
         "kind": "source_files",
         "source_commit": "1346e2212c621ba7e77c5f71e41b0a2d8b42c2af"
       },
+      "c495624480423213cab0157d6aa2f6525a70809c": {
+        "after": "3ee5f697945339e92abee395608bc7ea7f727cbe",
+        "before": "fd0bfe3c707855e7a6296d7c8ed12205e3dda3eb",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-docs.yml",
+        "kind": "source_files",
+        "source_commit": "0623917d983abe0f0dcd82373b9aa0bffcdf02a3"
+      },
       "c4e93548354498f741721fbfad6445685c696e86": {
         "after": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
         "before": "4578e7fb08c0d9040b7c5954216fc196ad2ecf0f",
@@ -2021,7 +2029,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "1e53634f2e1ca3ee5ca121fd9d85ea40413fdbd7",
+    "source_commit": "0623917d983abe0f0dcd82373b9aa0bffcdf02a3",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -2048,9 +2056,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "cead14989de0c1a502fe298ef6466712f3779c8cdb7f922f74c54ca2df86e2b5",
-      "run_id": "53100910132",
-      "source_commit": "1e53634f2e1ca3ee5ca121fd9d85ea40413fdbd7",
+      "fingerprint": "eda426f08f1a300131b6e6f545ac852eb41dcf0acfbe0e95c647d9c39e51c9f2",
+      "run_id": "53141869925",
+      "source_commit": "0623917d983abe0f0dcd82373b9aa0bffcdf02a3",
       "status": "PASS"
     }
   },
