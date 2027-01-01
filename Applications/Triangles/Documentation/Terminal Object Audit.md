@@ -16,6 +16,12 @@
 
 `reviewedTerminalGlyph()` accepts **27** terminal identities. This accepted-name dispatch is the effective reviewed-terminal registry. `terminalGlyph()` also has fallback drawing branches, but those are not a competing editable registry. The Gallery consumes native components via `TriangleComponentTransport`; do not duplicate glyph artwork there.
 
+## Existing engine first: architecture invariant
+
+The application already has a native 3D camera and perspective projection in `geometry.js`: `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
+
+**Known architectural violation to remove:** the three-object pilot's local `spatial()` hardcodes animated yaw/pitch and its own perspective. It is not a sanctioned alternative camera. The isolated `terminal-3d-primitives.js` is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
+
 ## Why many objects look 2D
 
 The reviewed glyph painter frequently maps `[x,y]` directly to screen coordinates (`at.x + r*x`, `at.y + r*y`). Its lines, circles and motion remain planar. The existing `project(v,camera)` already handles world coordinates, camera rotation and perspective. Reuse that camera convention rather than introducing a second production projector. **Depth-bearing coordinates alone are not sufficient for good 3D**: visible depth changes, silhouette, overlap, material hierarchy and useful camera motion matter.
