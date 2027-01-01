@@ -2,7 +2,7 @@
 
 **For agents entering through this document:**
 
-**Task decision:** For a flat-looking terminal glyph, start with the terminal registry and native geometry, then inspect the semantic layout and projection before changing any Gallery presentation. For a Gallery-only layout problem, use the [Gallery owner](../Triangle%20Gallery/README.md). For an OBS-only problem, inspect the presentation layer and verify the standalone display separately. These are navigation routes, not new release requirements.
+**Task decision:** For application behaviour, start with [staged source](staged/) and the [renderer map](#renderer-responsibility-map). For a flat-looking terminal glyph, inspect the terminal registry, native geometry, semantic layout and projection. For Gallery-only presentation, use the [Gallery owner](../Triangle%20Gallery/README.md). For OBS-only behaviour, inspect the presentation layer and verify the standalone display separately. For build, release or tests, use the [folder map](#folder-ownership).
 
 **Owner:** [Applications/Triangles/staged/](staged/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
@@ -38,6 +38,19 @@ Inspect each identity in [the canonical glyph registry](staged/components/runtim
 | [tests/](tests/) | Focused model, geometry, Gallery lifecycle and browser regression tests. |
 | [Documentation/](Documentation/) | Application design references, including terminal semantics. |
 | [README.md](README.md) | This application entry point and release route. |
+
+### One level inside the folders
+
+| Location | Contents and first route |
+| --- | --- |
+| [Documentation/](Documentation/) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) explains terminal identities and their teaching distinctions. |
+| [staged/components/](staged/components/) | Runtime, model, education, map and styles assembled in [manifest order](staged/manifest.json). |
+| [staged/data/](staged/data/) and [markup/](staged/markup/) | Visual data and HTML fragments used by the builder. |
+| [staged/](staged/) root files | The manifest and shell define assembly; the component bridge, transport, isolated view and Gallery adapter connect consumers; diagram and companion files provide shared data and behaviour. |
+| [tests/](tests/) | Focused model and geometry tests plus Gallery lifecycle and browser component tests. Inspect the relevant test before changing behaviour. |
+| [tools/](tools/) | [build.py](tools/build.py) builds locally; [prepare_release.py](tools/prepare_release.py) qualifies a candidate; the remaining scripts support Gallery preview, release source and catalogue, public export, output and navigation checks. |
+
+The name `staged` identifies the editable source, not a temporary release candidate. [build.py](tools/build.py) resolves it by path, and the manifest lists its component inputs. Trace these references and downstream consumers before moving files.
 
 The [Gallery application](../Triangle%20Gallery/README.md) owns its interface and consumes the shared renderer. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
 
