@@ -26,6 +26,7 @@ To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_E
 
 ## Ownership and Authority
 
+
 ### Navigation and source authority
 - [README.md](../../README.md) describes repository purpose, source status, and operational guidance; open it when repository-wide source ownership is relevant.
 - [Documentation/Knowledge Web.md](../Knowledge%20Web.md) maps file ownership and relationships. Verify relevant relationships against the current source before changing dependencies.
@@ -41,18 +42,6 @@ To find what one linked file is for, search for its name: `grep -n -F 'CONTENT_E
 5. Do not deploy or publish merely because code was changed. Check the actual source and release path first.
 6. Follow the GitHub Actions execution rule above. Inspect workflow triggers before committing, pushing, or opening PRs; use permitted free computing.
 
-## Operating Instructions
-
-### Continuity and privacy
-Use tracked decisions and project documentation for previous work. When a required decision is absent, request a handoff. Keep private [ICC-System](https://github.com/thytabakman-jpg/ICC-System) material within its authorised repository and publication boundaries.
-
-### SVG systems: direct documentation
-- **My Drawing Library v2:** [docs/AGENTS.md](../../docs/AGENTS.md), [docs/README.md](../../docs/README.md), [library app](../../docs/Library%20App%20v1.js), [catalogue](../../docs/Library%20Catalogue%20v1.js), [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [SVG drawings](../../docs/Drawings/) and [Feedback SVGs](../../docs/Feedback/). Individual SVG files and catalogue records are committed source; browser-local edits are not publication.
-- **Study Guide SVGs:** [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md), [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md). These have distinct storage and editing paths; library assets do not automatically synchronize to the Study Guide.
-- **Triangles visuals:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
-- **Ma Tovu Teleprompter:** [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/). Its revisioned SVG document/block editor is a separate live system; no verified GitHub source or renderer contract was located in this repository. Do not treat Drawing Library SVG files as teleprompter source or claim automatic synchronization. For edits, inspect the live teleprompter's document/block IDs and revisioned editing interface first.
-
-## Ownership and Authority
 
 ### Source contracts by task
 
@@ -91,56 +80,19 @@ Follow the exact source and editing contract before changing anything. Separate 
 
 ---
 
-## Operating Instructions
 
-### Educational design and workstream relationships
+### Release ownership
 
-This section connects the educational visual systems to their source documentation, design conventions and current workstreams. Use task-relevant references.
-
-#### Six-job workstream map
-
-**Job 1 authoritative execution:** [19-item task checklist and completion rules](../Claude%20Jobs/CLAUDE%20Job%201.md) · [task outputs and completion register](../../docs/Job%201%20Evidence%20v1.md) · [detailed procedure routing](CLAUDE%20Job%201%20Extended%20Context.md#current-task-to-procedure-routing). The active sequence is 1A Theory & Concepts, 1B People, 1C Feedback, 1D cross-family Pedagogy and 1E source/Study Guide alignment. Historical 1A.x headings in extended context are not current task IDs. Keep checked boxes and evidence; do not erase completed Job 1 items.
-
-**Job 2 authoritative execution:** [20-task checklist](../Claude%20Jobs/CLAUDE%20Job%202.md#assignment-and-checklist) · [evidence and owner-decision register](../../docs/Job%202%20Evidence%20v1.md) · [technical context and standards](CLAUDE%20Job%202%20Extended%20Context.md#current-task-routing-and-evidence). Current stages are 2A Combined People, 2B All Answers, 2C Standards, 2D Pedagogy/visual QA and 2E alignment/handoff. Earlier 2A.x references are legacy labels, not active task IDs.
-
-**Job 3 authoritative execution:** [3-task integration checklist](../Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) · [revision-bound evidence](../../docs/Job%203%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%203%20Extended%20Context.md). Tasks: 3A variation-aware selection, 3B adaptive Companion width, 3C accepted-card updates. Job 2 owns composition approval; Job 5 owns shared interactive runtime.
-
-**Job 4 execution:** [29-task Triangle checklist](../Claude%20Jobs/CLAUDE%20Job%204.md#start-here) · [transition/element/performance evidence](../../docs/Job%204%20Evidence%20v1.md) · [extended choreography](CLAUDE%20Job%204%20Extended%20Context.md). Historical sampled transitions and transferred tasks require current verification; original 4F remains performance. Release publication is separate.
-
-**Job 5 execution:** [nine-task Library/inspector checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) · [source-linked evidence](../../docs/Job%205%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%205%20Extended%20Context.md). Job 4 owns production Triangle choreography; Job 5 owns Library adapter/previews/inspector; shared release owns publication.
-
-**Job 6 execution:** [eight-task dinosaur anatomy checklist](../Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](../../docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
-
-**Current ownership:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) creates canonical educational cards; [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) composes teaching layouts; [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) integrates accepted visuals and adaptive layout into the Study Guide; [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) improves production Triangle transitions; [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) develops interactive library objects and inspection; [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) develops dinosaur anatomy visuals. [Shared release](../Integration/CLAUDE%20Release.md) coordinates publication and verification.
-
-| Job | Workstream | Detailed context |
-|---|---|---|
-| [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
-| [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) | Educational compositions | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
-| [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
-| [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
-| [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
-| [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) | Dinosaur anatomy and catalogue | [Job 6 detailed context](CLAUDE%20Job%206%20Extended%20Context.md) |
-| [Shared release](../Integration/CLAUDE%20Release.md) | Release and live verification | [Shared release process](../Integration/CLAUDE%20Release.md) |
+[Shared release and deployment](../Integration/CLAUDE%20Release.md) is the publication and live-verification process for implementation handoffs from Jobs 1–6, where publication is needed. Existing authorised direct content and card rollout routes remain available. Upstream jobs close on verified implementation and authoritative source integration, not publication. Qualified subsets can deploy early with applicable publication approval. For the Study Guide, verify the current authoritative source branch before any merge or site release; do not equate Git integration with publication.
 
 
 
-#### Shared visual design authority
+### Drawing Library source layout
 
-- [Study Guide Card Colour System v1.1.md](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) — proposed colour guidance for People, Feedback, and Theory and Concepts cards, including border and bullet treatment, neutral and mixed-concept cases, and the stop-sign exception. Review the guidance with the owner; it does not authorise a blanket recolouring.
-
-Consult only when the assigned task involves educational content or visual design:
-- [Pedagogy Specification](../Tool%20Specifications/Pedagogy%20Specification.md)
-- [Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)
-- [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md)
-
-The first six Study Guide questions are particularly important polished teaching examples. Preserve canonical art and established semantic colours.
-
-#### Feedback card design decisions
-
-Preserved in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) under Feedback card design decisions.
+For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
 
 ## Navigation
+
 
 ### Task-based reference directory
 
@@ -208,7 +160,80 @@ Use the owning source for a task. These links are navigation, while the source f
 - [Visual Output Specification](../Visual%20Output%20Specification%20v1.0.md): Visual output requirements and verification criteria.
 - [Knowledge Web Explorer Specification](../Tool%20Specifications/Knowledge%20Web%20Explorer%20Specification.md): It identifies maintained owners and relationships rather than serving as an implementation file. Use it to locate the authoritative document when a task crosses components.
 
+
+### Job navigation
+
+The current plans own tasks and acceptance criteria; use these links to open the relevant plan directly.
+
+1. [Job 1 — Individual study cards](../Claude%20Jobs/CLAUDE%20Job%201.md)
+2. [Job 2 — Study compositions](../Claude%20Jobs/CLAUDE%20Job%202.md)
+3. [Job 3 — Study Guide integration and accepted-card updates](../Claude%20Jobs/CLAUDE%20Job%203.md)
+4. [Job 4 — Triangle experience](../Claude%20Jobs/CLAUDE%20Job%204.md)
+5. [Job 5 — Interactive visual library](../Claude%20Jobs/CLAUDE%20Job%205.md)
+6. [Job 6 — Dinosaur visual library](../Claude%20Jobs/CLAUDE%20Job%206.md)
+
+[Shared release and deployment](../Integration/CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
+
 ## Operating Instructions
+
+
+### Continuity and privacy
+Use tracked decisions and project documentation for previous work. When a required decision is absent, request a handoff. Keep private [ICC-System](https://github.com/thytabakman-jpg/ICC-System) material within its authorised repository and publication boundaries.
+
+### SVG systems: direct documentation
+- **My Drawing Library v2:** [docs/AGENTS.md](../../docs/AGENTS.md), [docs/README.md](../../docs/README.md), [library app](../../docs/Library%20App%20v1.js), [catalogue](../../docs/Library%20Catalogue%20v1.js), [Feedback catalogue](../../docs/Feedback%20Catalogue%20v1.js), [SVG drawings](../../docs/Drawings/) and [Feedback SVGs](../../docs/Feedback/). Individual SVG files and catalogue records are committed source; browser-local edits are not publication.
+- **Study Guide SVGs:** [Companion tab editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md), [answer and question content editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [static SVG resource authoring](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md). These have distinct storage and editing paths; library assets do not automatically synchronize to the Study Guide.
+- **Triangles visuals:** [Triangle visual editing](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Deployment/src/triangle/README.md).
+- **Ma Tovu Teleprompter:** [live application](https://ma-tovu-teleprompter.victoriouslarch1.chatgpt.site/). Its revisioned SVG document/block editor is a separate live system; no verified GitHub source or renderer contract was located in this repository. Do not treat Drawing Library SVG files as teleprompter source or claim automatic synchronization. For edits, inspect the live teleprompter's document/block IDs and revisioned editing interface first.
+
+
+### Educational design and workstream relationships
+
+This section connects the educational visual systems to their source documentation, design conventions and current workstreams. Use task-relevant references.
+
+#### Six-job workstream map
+
+**Job 1 authoritative execution:** [19-item task checklist and completion rules](../Claude%20Jobs/CLAUDE%20Job%201.md) · [task outputs and completion register](../../docs/Job%201%20Evidence%20v1.md) · [detailed procedure routing](CLAUDE%20Job%201%20Extended%20Context.md#current-task-to-procedure-routing). The active sequence is 1A Theory & Concepts, 1B People, 1C Feedback, 1D cross-family Pedagogy and 1E source/Study Guide alignment. Historical 1A.x headings in extended context are not current task IDs. Keep checked boxes and evidence; do not erase completed Job 1 items.
+
+**Job 2 authoritative execution:** [20-task checklist](../Claude%20Jobs/CLAUDE%20Job%202.md#assignment-and-checklist) · [evidence and owner-decision register](../../docs/Job%202%20Evidence%20v1.md) · [technical context and standards](CLAUDE%20Job%202%20Extended%20Context.md#current-task-routing-and-evidence). Current stages are 2A Combined People, 2B All Answers, 2C Standards, 2D Pedagogy/visual QA and 2E alignment/handoff. Earlier 2A.x references are legacy labels, not active task IDs.
+
+**Job 3 authoritative execution:** [3-task integration checklist](../Claude%20Jobs/CLAUDE%20Job%203.md#active-checklist) · [revision-bound evidence](../../docs/Job%203%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%203%20Extended%20Context.md). Tasks: 3A variation-aware selection, 3B adaptive Companion width, 3C accepted-card updates. Job 2 owns composition approval; Job 5 owns shared interactive runtime.
+
+**Job 4 execution:** [29-task Triangle checklist](../Claude%20Jobs/CLAUDE%20Job%204.md#start-here) · [transition/element/performance evidence](../../docs/Job%204%20Evidence%20v1.md) · [extended choreography](CLAUDE%20Job%204%20Extended%20Context.md). Historical sampled transitions and transferred tasks require current verification; original 4F remains performance. Release publication is separate.
+
+**Job 5 execution:** [nine-task Library/inspector checklist](../Claude%20Jobs/CLAUDE%20Job%205.md#active-checklist) · [source-linked evidence](../../docs/Job%205%20Evidence%20v1.md) · [technical context](CLAUDE%20Job%205%20Extended%20Context.md). Job 4 owns production Triangle choreography; Job 5 owns Library adapter/previews/inspector; shared release owns publication.
+
+**Job 6 execution:** [eight-task dinosaur anatomy checklist](../Claude%20Jobs/CLAUDE%20Job%206.md#active-checklist) · [scientific/editability evidence](../../docs/Job%206%20Evidence%20v1.md) · [extended anatomy context](CLAUDE%20Job%206%20Extended%20Context.md). Historical 5J and original 6A details remain references; shared release owns publication.
+
+**Current ownership:** [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) creates canonical educational cards; [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) composes teaching layouts; [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) integrates accepted visuals and adaptive layout into the Study Guide; [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) improves production Triangle transitions; [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) develops interactive library objects and inspection; [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) develops dinosaur anatomy visuals. [Shared release](../Integration/CLAUDE%20Release.md) coordinates publication and verification.
+
+| Job | Workstream | Detailed context |
+|---|---|---|
+| [Job 1](../Claude%20Jobs/CLAUDE%20Job%201.md) | Educational content | [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) |
+| [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) | Educational compositions | [Job 2 extended context](CLAUDE%20Job%202%20Extended%20Context.md) |
+| [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) | Study Guide integration, variation-aware selection, adaptive width and accepted-card refresh | [Job 3](../Claude%20Jobs/CLAUDE%20Job%203.md) and [Job 3 extended context](CLAUDE%20Job%203%20Extended%20Context.md) |
+| [Job 4](../Claude%20Jobs/CLAUDE%20Job%204.md) | Triangle experience | [Job 4 extended context](CLAUDE%20Job%204%20Extended%20Context.md) |
+| [Job 5](../Claude%20Jobs/CLAUDE%20Job%205.md) | Interactive visual library | [Job 5 extended context](CLAUDE%20Job%205%20Extended%20Context.md) |
+| [Job 6](../Claude%20Jobs/CLAUDE%20Job%206.md) | Dinosaur anatomy and catalogue | [Job 6 detailed context](CLAUDE%20Job%206%20Extended%20Context.md) |
+| [Shared release](../Integration/CLAUDE%20Release.md) | Release and live verification | [Shared release process](../Integration/CLAUDE%20Release.md) |
+
+
+
+#### Shared visual design authority
+
+- [Study Guide Card Colour System v1.1.md](../Design%20Proposals/Study%20Guide%20Card%20Colour%20System%20v1.1.md) — proposed colour guidance for People, Feedback, and Theory and Concepts cards, including border and bullet treatment, neutral and mixed-concept cases, and the stop-sign exception. Review the guidance with the owner; it does not authorise a blanket recolouring.
+
+Consult only when the assigned task involves educational content or visual design:
+- [Pedagogy Specification](../Tool%20Specifications/Pedagogy%20Specification.md)
+- [Study Guide pedagogy profile](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/pedagogy-profile.md)
+- [Triangle Colour System](https://github.com/thytabakman-jpg/ICC-System/blob/study-guide-source-recovery/Projects/Study%20Guide/Resources/triangle/components/model/Triangle%20Colour%20System%20v1.md)
+
+The first six Study Guide questions are particularly important polished teaching examples. Preserve canonical art and established semantic colours.
+
+#### Feedback card design decisions
+
+Preserved in [Job 1 extended context](CLAUDE%20Job%201%20Extended%20Context.md) under Feedback card design decisions.
+
 
 ### Related repository directory
 
@@ -263,14 +288,8 @@ This public repository develops a local desktop PDF editor with document-managem
 This public repository maintains a local-first browser extension for exporting and transferring AI conversations. It may help preserve discussion context or handoffs when you explicitly request that workflow, but CLAUDE.md itself provides the shared project orientation for new chats. It is not required for either SVG job and must not be run automatically.
 
 
-## Ownership and Authority
-
-### Release ownership
-
-[Shared release and deployment](../Integration/CLAUDE%20Release.md) is the publication and live-verification process for implementation handoffs from Jobs 1–6, where publication is needed. Existing authorised direct content and card rollout routes remain available. Upstream jobs close on verified implementation and authoritative source integration, not publication. Qualified subsets can deploy early with applicable publication approval. For the Study Guide, verify the current authoritative source branch before any merge or site release; do not equate Git integration with publication.
-
-
 ## Exceptions and Boundaries
+
 
 ### Current workstream and release boundary
 
@@ -280,24 +299,3 @@ The active job files govern current work: Job 1 individual educational source ca
 
 
 
-
-## Navigation
-
-### Job navigation
-
-The current plans own tasks and acceptance criteria; use these links to open the relevant plan directly.
-
-1. [Job 1 — Individual study cards](../Claude%20Jobs/CLAUDE%20Job%201.md)
-2. [Job 2 — Study compositions](../Claude%20Jobs/CLAUDE%20Job%202.md)
-3. [Job 3 — Study Guide integration and accepted-card updates](../Claude%20Jobs/CLAUDE%20Job%203.md)
-4. [Job 4 — Triangle experience](../Claude%20Jobs/CLAUDE%20Job%204.md)
-5. [Job 5 — Interactive visual library](../Claude%20Jobs/CLAUDE%20Job%205.md)
-6. [Job 6 — Dinosaur visual library](../Claude%20Jobs/CLAUDE%20Job%206.md)
-
-[Shared release and deployment](../Integration/CLAUDE%20Release.md) is a process, not a numbered job. Each job has an independent implementation completion and may be released alone or batched. Historical numbering and cross-references in preserved extended context are provenance, not current ownership. Job 2's composition details remain in the preserved Job 1 extended context; Job 3's technical details originate in the former Job 2 context; Job 6 anatomy details originate in former Job 5J. No automatic promotion of experimental library artwork into the Study Guide.
-
-## Ownership and Authority
-
-### Drawing Library source layout
-
-For Drawing Library work in [Personal-Tools](https://github.com/thytabakman-jpg/Personal-Tools), use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`; verify with both `--check` commands and `python3 "docs/Check Library v1.py"`. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
