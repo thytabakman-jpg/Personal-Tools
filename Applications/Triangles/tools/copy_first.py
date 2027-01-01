@@ -10,6 +10,7 @@ import re
 import shutil
 from public_export import prepare
 import subprocess
+import sys
 from pathlib import Path
 
 def main():
@@ -71,7 +72,7 @@ def main():
             f"Copied {copied} reviewed files to local staging, but independent "
             "builder is not installed. Refusing to commit or declare Job 1 complete."
         )
-    subprocess.run(["python", str(build), "--verify"], check=True)
+    subprocess.run([sys.executable, str(build), "--verify"], check=True)
     print(f"Qualified {copied} public Triangle sources")
 
 if __name__ == "__main__":
