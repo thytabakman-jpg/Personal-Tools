@@ -5,7 +5,7 @@
  */
 function installTriangleIsolatedView(spec) {
   const {kind,space,name,record}=spec;
-  const planar=kind==='glyph'||kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
+  const planar=kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
   let time=0,rate=1,roll=0,orbitPitch=0;
   const canonicalRings=isGyroRings;
   // Camera offsets belong to this instance; the same native ring projection
@@ -44,7 +44,7 @@ function installTriangleIsolatedView(spec) {
     ctx.translate(-centre.x,-centre.y);
     try{
       if(kind==='glyph'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name))){
-        if(!reviewedTerminalGlyph(name,centre,r,1,ctx))throw Error('No native terminal painter: '+name);
+        if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
       }else if(kind==='edge'){
         const a={x:W*.12,y:centre.y,n:record.a},b={x:W*.88,y:centre.y,n:record.b};
         line(a,b,displayConceptColour(a.n),displayConceptColour(b.n),2,.92);
