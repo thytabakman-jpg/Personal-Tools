@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Verify and install a qualified ICC-System native gallery release.
+"""Build the public Gallery from a qualified Personal-Tools Triangles release.
 
-The public Triangles site owns the renderer endpoint. The Gallery is generated
-from its canonical component and the pinned public UI template in ICC-System.
+Authority: Applications/Triangles/README.md owns the canonical public renderer;
+Applications/Triangle Gallery/README.md owns Gallery presentation. This builder
+reads docs/Triangles/release.json, verifies the native component and template
+hash, and emits the Gallery page. Historical ICC-System release provenance does
+not make private Study Guide resources the public renderer authority.
 No Study Guide HTML, private repository access or geometry extraction is needed.
 """
 import argparse
