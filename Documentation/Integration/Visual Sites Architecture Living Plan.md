@@ -2,9 +2,9 @@
 
 **Mission:** Give every visual application one verified editing authority without breaking its existing website, consumers, private data, OBS use or rollback.
 
-**Current position (verified 2027-01-01):** All 36 previously reviewed public Study Guide source files are listed in the public admission inventory, with 0 staged. Public PRs #72 and #73 merged; ICC-System PR #82 admitted archive model 09, and private PR #84 proposes the final 16 exact-blob pins. Self-hosted staged audit run 53085526934 verified all 16 identical and passed private ownership/build checks. **Private PR #84 qualification and live Study Guide publication remain separate exit gates.**
+**Current position (verified 2027-01-01):** All 36 previously public-reviewed Study Guide files are now explicitly pinned by Git blob in ICC-System. Public PRs #72 and #73 and private PRs #82 and #84 are merged. The final 16-file qualification [run 53085866823](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) passed. The public staged inventory is empty. The merged private pin points to public revision `e396855ab3ecdbda6a4a8e72e496d0af88bf1f35`. Post-merge public synthetic fixture and private build checks are queued. This source-pin migration changed no application source bytes and is not itself a production publication.
 
-**Next action:** Verify [private PR #84](https://github.com/thytabakman-jpg/ICC-System/pull/84) source qualification; merge only on success. The private staged-audit workflow now runs the public invented-data fixtures and checks the 36-entry boundary at the exact public revision. Then verify release eligibility and the existing private publication contract. Do not recopy public sources or change live publication without the established reconciliation and rollback evidence.
+**Next action:** Confirm post-merge checks, then close the source ownership and admission work. Job 4 remains a distinct live-release reconciliation task: inspect the actual deployed predecessor and source delta, select no-op or the existing private publisher as warranted, and verify exact live identity. Do not manufacture a new release for a pin-only change or assume unrelated unreleased source is already live.
 
 **Stop rule:** A job counts as complete only when its specific exit evidence exists. If blocked, record the blocker and leave the job open; do not label a commit, a passing test or a queued workflow as a live release. Recheck source manifests and PR state before trusting the dated snapshot below.
 
@@ -38,7 +38,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 1. Reconcile public source ownership
 
-**State: Public inventory merged (36 admitted, 0 staged); invented-data fixture qualification queued through private self-hosted workflow.**
+**State: 36-file public inventory merged; private exact pins merged. Post-merge public fixture check queued.**
 
 - **Already delivered:** 36 = 20 public-listed for admission + 16 staged (private pin remains 19 until PR #82 merges); disjoint manifests, public/private blob comparison and new fixture assertions in [PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69).
 - **Outstanding check:** Execute `node "Applications/Study Guide/test-integrated-fixture.mjs"` on the merged revision; record the result. This is a test confirmation, **not** a reason to repeat the source transfer.
@@ -47,7 +47,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 2. Admit the remaining public-safe modules
 
-**State: Archive model 09 privately pinned via PR #82. The final 16 files are public-listed via PR #73; private pin PR #84 is under qualification.**
+**State: Complete for the 36 previously reviewed paths. Public PRs #72/#73 and private PRs #82/#84 merged; final 16-file private qualification passed in run 53085866823.**
 
 **Open first:** [staged paths](../../Applications/Study%20Guide/staged-source.json), [private source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [Purple Book build manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/purple-book/manifest.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [source mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), [private ownership tests](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_source_ownership.py).
 
