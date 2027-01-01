@@ -1,7 +1,7 @@
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
- * Ought peer groups, Thoughts product space, scene dispatch and navigation zoom.
+ * Ought peer groups, Thoughts product space and semantic scene dispatch.
  * Contract: authored semantic identities are not projected screen coordinates;
  * shared coordinate conversions support both painting and interaction.
  * Boundary: runtime/geometry.js owns production cameraVector/project and
@@ -21,8 +21,8 @@
  *
  * Responsibility zones (source order): semantic identities and projection;
  * affect and valence coordinates; Is gyroscope; Ought geometry;
- * Thoughts product space; semantic scene dispatch; affect alternatives;
- * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
+ * Thoughts product space; semantic scene dispatch; affect alternatives.
+ * Semantic dive navigation now belongs to runtime/navigation.js. These zones share manifest-scoped bindings with geometry.js.
  * Do not split or reorder without checking manifest order, hit registration,
  * camera projection, animation, Gallery and OBS consumers.
  * Function navigation (search symbols rather than fixed line numbers):
