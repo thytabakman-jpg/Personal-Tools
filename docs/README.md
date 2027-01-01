@@ -67,9 +67,7 @@ This stylesheet is owned by Personal-Tools and does not alter the qualified
 `Applications/Triangle Gallery/Triangle Gallery.template` is qualified by the public renderer build;
 changes to its script or structural contract still require a new qualified release.
 
-**Historical embed implementation (no longer loaded by the Library index):** [Triangle Animated Gallery.js](App/Triangle%20Animated%20Gallery.js) previously
-marks its same-origin Gallery frame `embedded-gallery` on narrow screens to
-hide duplicated internal navigation. The Library remains the educational SVG inspection workspace; the dedicated Gallery provides its own Triangle object navigation and search. Verify the Library-to-Gallery link, Gallery-to-Library return link and standalone mobile Gallery after publication. The current Library uses direct category links instead of embedded or provisional object views. The embed code remains as an unused compatibility file; do not delete it without a dependency audit.
+**Current navigation:** The Library uses direct category links to the dedicated Gallery, not an embedded object view. Verify Library-to-Gallery navigation, Gallery-to-Library return navigation and standalone mobile Gallery after publication. The unused compatibility file [`Triangle Animated Gallery.js`](App/Triangle%20Animated%20Gallery.js) is not an active entry point; retain it until its consumers have been checked.
 
 ## Standalone Triangles publication route
 
