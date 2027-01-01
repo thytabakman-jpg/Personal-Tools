@@ -1621,9 +1621,9 @@ function drawScene(k, camera, opts = {}) {
             ctx.lineWidth = 1;
             // The face's base is also a relationship edge: respect its glyph
             // clearance rather than redrawing a continuous line over the art.
-            const edgeIndex=pts.findIndex((p,i)=>
-                (p===f[1]&&pts[(i+1)%pts.length]===f[2])||
-                (p===f[2]&&pts[(i+1)%pts.length]===f[1]));
+            // Each face is constructed from an adjacent authored edge.
+            // Resolve its clearance using the same edge order as triangleCore().
+            const edgeIndex=pts.indexOf(f[1]);
             ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[1].x,f[1].y);
             ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[2].x,f[2].y);
             for(const [from,to] of relationshipEdgeSegments(f[1],f[2],edgeClearances[edgeIndex]||0)){
