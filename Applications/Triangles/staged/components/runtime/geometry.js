@@ -659,19 +659,21 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
   if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
  };
- // Depth-sorted solid faces supply occlusion, not just perspective wireframes.
- // Faces are local XYZ polygons; far faces paint before near faces.
- const spatialSurface=(faces,opacity=.22)=>{
-  if(opacity<=0)return;
-  const ordered=faces.filter(vertices=>vertices.length>=3).map((vertices,index)=>{
-   const projected=vertices.map(spatial);
-   return {projected,index,depth:projected.reduce((sum,q)=>sum+q.z,0)/projected.length};
-  }).sort((a,b)=>b.depth-a.depth||a.index-b.index);
-  for(const {projected} of ordered){
-   paint.save();paint.globalAlpha*=opacity;paint.fillStyle=c;
+ // A filled face and its outline share one set of projected XYZ vertices.
+ // This prevents duplicate camera work and eliminates fill/outline drift.
+ // Multiple faces are ordered by the caller using spatialFarToNear.
+ const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1)=>{
+  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
+  const projected=vertices.map(spatial);
+  if(fillOpacity>0){
+   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=c;
    paint.beginPath();
    projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
    paint.closePath();paint.fill();paint.restore();
+  }
+  if(edgeOpacity>0){
+   for(let i=0;i<projected.length;i++)
+    line(projected[i],projected[(i+1)%projected.length],c,c,width(edgeWidth),edgeOpacity,paint);
   }
  };
  // A loop has 40 distinct world-space vertices. The shared path renderer
@@ -852,8 +854,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      // The same invariant has a genuine face in every context, rather
      // than only a wire outline. Draw the translucent face first so its
      // edges and centre remain readable at small portal sizes.
-     spatialSurface([vertices],.13);
-     spatialPath(vertices,.91,1.3,true);
+     spatialFace(vertices,.13,.91,1.3);
      spatialNode(centre,.025,.58);
     });
     lab([0,.70],'Same invariant in every context');
