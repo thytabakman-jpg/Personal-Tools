@@ -1,0 +1,19 @@
+[
+  "Deployment/src/purple-book/scripts/00-host-mode.js",
+  "Deployment/src/purple-book/scripts/01-bootstrap.js",
+  "Resources/glue/bridge.js",
+  "Resources/glue/merge.css",
+  "Resources/glue/study-configuration-bar.css",
+  "Resources/purple-book/markup/companion-archive.html",
+  "Resources/purple-book/markup/companion-learn.html",
+  "Resources/purple-book/markup/header-controls.html",
+  "Resources/purple-book/markup/main-areas.html",
+  "Resources/purple-book/markup/nav.html",
+  "Resources/purple-book/scripts/09-modules-archive-model.js",
+  "Resources/purple-book/scripts/17-modules-exam-cpce.js",
+  "Resources/purple-book/scripts/18-modules-exam-nce.js",
+  "Resources/purple-book/scripts/19-modules-exam-crpo.js",
+  "Resources/purple-book/scripts/21-modules-repository.js",
+  "Resources/purple-book/scripts/27-modules-learning.js",
+  "Resources/purple-book/styles.css"
+]

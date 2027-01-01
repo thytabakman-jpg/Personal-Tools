@@ -2,7 +2,7 @@
 
 **Status:** Standalone Triangles transfer complete. Study Guide application transfer in progress. Drawing Library, Gallery and Workshop source ownership repairs complete.
 
-**Next action:** Continue the reviewed Study Guide source transfer from [Personal-Tools PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68) and [ICC PR #76](https://github.com/thytabakman-jpg/ICC-System/pull/76). Identify the next public-cleared source group, qualify it with synthetic fixtures, then establish the private integrated build without changing the live publisher.
+**Next action:** Qualify the 17 already-transferred, public-reviewed but not-yet-private-pinned Study Guide files by dependency group; do not copy them again. The 19-module private pin and synthetic integration fixture already exist. Background: [Personal-Tools PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68) and [ICC PR #76](https://github.com/thytabakman-jpg/ICC-System/pull/76). Identify the next public-cleared source group, qualify it with synthetic fixtures, then establish the private integrated build without changing the live publisher.
 
 **Purpose:** This is the current execution plan, not a history of every completed repair. Completed work lives in linked repository instructions, PRs and workflow runs. Update this page when the active boundary or next action changes.
 
@@ -40,16 +40,16 @@ The application folder is not automatically a deployment owner. Preserve the dis
 
 ## 3. Remaining work: Study Guide application transfer
 
-The [public source inventory](../../Applications/Study%20Guide/owned-source.json) and [private assembly boundary](https://github.com/thytabakman-jpg/ICC-System/pull/76) are the starting point. [PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68) already merged the first reviewed source group and synthetic integration tests. Do not restart that work.
+The [public source inventory](../../Applications/Study%20Guide/owned-source.json) has 36 reviewed files: [19 admitted modules](../../Applications/Study%20Guide/modules.json) and [17 staged public-reviewed files](../../Applications/Study%20Guide/staged-source.json). All 17 staged public copies matched their private counterparts by Git blob identity in the 2026-12-31 audit; they are not yet admitted into the private source pin. The [private assembly boundary](https://github.com/thytabakman-jpg/ICC-System/pull/76) are the starting point. [PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68) already merged the first reviewed source group and synthetic integration tests. Do not restart that work.
 
-### Job 1: Finish the reviewed public-safe source and fixture boundary
+### Job 1: Establish the reviewed public-safe source and fixture boundary (ownership inventory repaired; admission pending)
 
-1. Compare the actual public inventory, private source graph and module consumers at pinned revisions.
+1. The public inventory and private counterpart bytes have been reconciled for the 17 staged files. Continue by tracing private consumers and source graph at pinned revisions before expanding admission.
 2. Review remaining candidate application code individually for disclosure, dependencies and data coupling. Keep unreviewed or mixed private modules behind the private boundary.
-3. Transfer only cleared application source while preserving logical module paths, contracts, browser behaviour and source ownership. Extend the existing synthetic fixture, using invented questions, cases and learner state.
+3. The 36 reviewed files are already in the public tree. Do not retransfer them. Admit staged files into the private pin only in independently qualified dependency groups, preserving logical paths and extending the existing synthetic fixture with invented questions, cases and learner state.
 4. Run the public fixture tests and affected source/navigation checks on the existing self-hosted Windows infrastructure where GitHub Actions are needed. Verify no real educational or learner data entered the public tree.
 
-**Exit:** Public-reviewed source and synthetic tests pass, ownership is explicit, and the current private production build remains unchanged.
+**Exit:** The reviewed public ownership inventory is explicit and disjoint, synthetic tests pass, and the private production build remains unchanged. Subsequent private admission belongs to Job 2.
 
 ### Job 2: Qualify the private integrated build
 
