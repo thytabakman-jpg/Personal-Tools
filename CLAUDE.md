@@ -74,7 +74,7 @@ For current job scope and remaining deliverables, each `Documentation/Claude Job
 
 ### Contextual navigation and complete-repair rule
 
-Begin at the [root task router](README.md#start-here-task-ownership-and-navigation). Determine the task's **canonical editing owner** before selecting files: [Drawing Library SVGs and interface](docs/README.md), [Personal-Tools interactive Triangle source](Applications/Triangles/), or [Personal Tools Python implementation](Documentation/README.md). Do not infer ownership from the current folder, a generated public mirror, a gallery, or a similarly named file. For a deep or wrong entry point, use [Drawing Library recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
+Begin at the [root task router](README.md#start-here-choose-the-canonical-owner). Determine the task's **canonical editing owner** before selecting files: [Drawing Library SVGs and interface](docs/README.md), [Personal-Tools interactive Triangle source](Applications/Triangles/), or [Personal Tools Python implementation](Documentation/README.md). Do not infer ownership from the current folder, a generated public mirror, a gallery, or a similarly named file. For a deep or wrong entry point, use [Drawing Library recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
 
 For every actionable reference to a source file, procedure, test, owner, or evidence register, link directly to its canonical file or exact section. Repeated verified links are welcome; duplicated governing rules are not. Validate links and anchors before declaring navigation complete.
 
