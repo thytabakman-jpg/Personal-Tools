@@ -2,6 +2,30 @@
 
 **AI navigation:** [Current task routes](#start-here-current-task-routes) · [Tool selection](#tool-selection-and-boundaries) · [Persistent navigation](#persistent-system-navigation) · [Optional controller](#optional-controller) · [Continuity protocol](#tool-continuity-and-terminology). Follow the task owner first; the other sections are reference material.
 
+## Section locator
+
+Use [current task routes](#start-here-current-task-routes) for action ownership. The following headings are reference locations, not additional required steps.
+
+- [Resource-monitoring and host-execution ownership](#resource-monitoring-and-host-execution-ownership)
+- [Educational representation and journey review](#educational-representation-and-journey-review)
+- [Research-derived capabilities](#research-derived-capabilities)
+- [AI research discovery](#ai-research-discovery)
+- [PD and PDAudit restoration](#pd-and-pdaudit-restoration)
+- [Root Cause application extension](#root-cause-application-extension)
+- [Goal application extension](#goal-application-extension)
+- [Goal semantic evaluation](#goal-semantic-evaluation)
+- [Individualized collaboration strategies](#individualized-collaboration-strategies)
+- [Current full collaboration policy](#current-full-collaboration-policy)
+- [Explicit visual output and SVG rendering](#explicit-visual-output-and-svg-rendering)
+- [Purpose and navigation](#purpose-and-navigation)
+- [Tool selection and boundaries](#tool-selection-and-boundaries)
+- [Persistent system navigation](#persistent-system-navigation)
+- [Optional controller](#optional-controller)
+- [Development priorities](#development-priorities)
+- [Recovery and migration constraints](#recovery-and-migration-constraints)
+- [Shared collaboration and mathematical optimization](#shared-collaboration-and-mathematical-optimization)
+- [Tool continuity and terminology](#tool-continuity-and-terminology)
+
 ## Start here: current task routes
 
 This document routes current tool guidance and implementation references. **For an action, use the current task routes immediately below.** Treat research adaptations, old run counts and historical status snapshots as evidence only; they do not override a linked current specification, implementation or release contract. Use the linked current owner for a task; later case studies are evidence, not instructions to repeat a migration.
