@@ -79,7 +79,7 @@ hide duplicated internal navigation. The Library remains the educational SVG ins
 
 **Independence contract:** Editing, building, testing, hosting and OBS operation for standalone Triangles must not depend on ChatGPT Sites, ChatGPT Library, ChatGPT APIs, or a ChatGPT publication approval. Keep Study Guide source, website and learner data unchanged during standalone publication.
 
-## Start here
+## Quick routes by asset (same owners as the task router)
 
 - **Find artwork:** Browse the [Artwork Index](Artwork%20Index/README.md), including [Feedback by original question number](Artwork%20Index/Feedback/README.md) and [knowledge-prefixed concepts](Artwork%20Index/Other/Knowledge.md). All index links open canonical SVGs, not mirrors.
 - **Edit artwork:** Change the original SVG in `Drawings/` or `Feedback/`. [Build Library Site.py](Build%20Library%20Site.py) generates the organized Pages copies.
@@ -145,7 +145,7 @@ After a repair is committed, refresh the live page after GitHub Pages has finish
 
 Feedback filenames include the Purple Book question number and concept. All Answers filenames may include a question number. Name other SVGs for their subject, such as the theory or concept, etymology word, or people/topic shown. Keep an asset-type suffix only when it helps distinguish the SVG, such as `-etymology`, `-knowledge`, `-people`, or `-feedback`. Question placement in the app comes from separate metadata, not the filename.
 
-## Reference: repeatable edit-to-live workflow
+## Reference: detailed edit-to-live workflow (not an additional gate)
 
 **Single entry point for preparation:** `python3 "docs/Prepare Library v1.py" --write` refreshes the browse indexes and runs source checks. Follow with `python3 "docs/Prepare Library v1.py" --check` for a read-only parity check. Optionally install the local pre-commit guard once per clone using `--install-hook`; it does not install remotely. Review the generated diff and stage canonical and index files together. The [one-pass contract below](#one-pass-edit--live-verification-contract) governs integration and release; there is no second publishing mechanism.
 
