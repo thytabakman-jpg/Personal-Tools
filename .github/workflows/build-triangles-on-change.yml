@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: triangles-source-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   qualify-and-update:
     runs-on: windows-2022
