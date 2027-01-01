@@ -1,5 +1,7 @@
 # Claude job plans
 
+**For agents entering through this document:**
+
 The six active job plans are canonical documents in this folder. Their original task ownership, headings and evidence registers remain unchanged.
 
 | Job | Active plan | Technical context | Evidence |
