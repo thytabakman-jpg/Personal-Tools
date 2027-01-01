@@ -27,3 +27,7 @@ Generated `staged/` data is only public after the exporter and builder pass; rev
 ## Completion boundary
 
 Job 1 requires the complete public-cleared source, an independently runnable local build, verified standalone and component behaviour, and qualified regression coverage. Job 2 prepares a release; Job 3 performs the separately approved cutover. Existing live Triangle, Gallery, Drawing Library and Study Guide sites retain their current ownership until then.
+
+## Direct source transfer status
+
+The 51 manifest-listed Triangle CSS/JS files, nine markup fragments, manifest, shell, both component adapters, shared diagram validator, public-only Companion renderer, Triangle-only Companion data and sanitised visual data have been copied directly into `staged/` on this branch. This avoids a new private checkout credential for the initial transfer. The copy is **not yet a verified independent runtime**: local build and browser qualification remain outstanding. Do not deploy or cut over based on file presence alone.
