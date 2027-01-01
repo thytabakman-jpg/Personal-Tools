@@ -4,7 +4,7 @@ Historical case studies and superseded policies are kept in [archived README evi
 
 **Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
 
-**AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Detailed task routes](#start-here-task-ownership-and-navigation) · [Root inventory](#root-directory-map) · [Native tool routes](Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
+**AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
 
 ## Start here: choose the canonical owner
 
@@ -33,18 +33,9 @@ The root is an entry point, not a default storage location. Keep application imp
 
 For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-task-ownership-and-navigation) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
 
-## Start here: task ownership and navigation
+## Ownership boundaries and verification rules
 
-This repository contains two major ownership domains: the [visual applications and Drawing Library](Applications/), with canonical educational artwork and the public Library site under [docs/](docs/README.md), and [Personal Tools Python utilities](Documentation/README.md), with implementation under [Core/](Core/) and [Tools/](Tools/). Within the visual domain, standalone [Triangles](Applications/Triangles/README.md), [Triangle Gallery](Applications/Triangle%20Gallery/README.md), [Exposure Therapy Workshop](Applications/Exposure%20Therapy%20Workshop/) and the reviewed [Study Guide source group](Applications/Study%20Guide/README.md) have distinct source and publication boundaries. **Choose the owner by task, not by the current folder or a similar-looking filename.** The current [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the inventory; the links below identify the editing authority.
-
-| Task | Canonical starting point | Publication or verification |
-|---|---|---|
-| Find, create, or edit educational SVGs | [Drawing Library task router](docs/README.md), [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) | [Library release procedure](Documentation/Integration/CLAUDE%20Release.md) |
-| Inspect Triangle 3D artwork or change geometry and animation | [Canonical Triangles application](Applications/Triangles/) | [Independent release procedure](Applications/Triangles/README.md#start-here-change--live-website) |
-| Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md); [canonical Gallery application](Applications/Triangle%20Gallery/) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
-| Change Python tools | [Core](Core/), [Tools](Tools/), [Personal Tools documentation](Documentation/README.md) | [Tests](Tests/) and task-specific verification |
-| Find an agent's task-specific instructions | [Agent entry point](CLAUDE.md), [Drawing Library agent instructions](docs/AGENTS.md) | The relevant source-specific release procedure |
-| Recover from an unfamiliar or generated path | [Drawing Library wrong-entry recovery](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing) | Verify canonical source and actual consumer before editing |
+The [canonical-owner table](#start-here-choose-the-canonical-owner) is the single task-selection route. The [repository tree](https://github.com/thytabakman-jpg/Personal-Tools/tree/main) is the file inventory, not an alternative editing authority. Visual applications and educational artwork have separate owners; Python tools live under [`Core/`](Core/) and [`Tools/`](Tools/). For agent-specific instructions use [`CLAUDE.md`](CLAUDE.md) and [`docs/AGENTS.md`](docs/AGENTS.md); for wrong-entry recovery use the [Drawing Library recovery guide](docs/AGENTS.md#wrong-entry-recovery-find-the-right-level-before-editing).
 
 **Evidence rule:** A documented release procedure is not evidence that a release ran. For Triangles, verify separately: (1) source merged, (2) [`prepare_release.py`](Applications/Triangles/tools/prepare_release.py) qualification passed, (3) the four generated `docs/Triangles/` artifacts and receipt match the qualified output, and (4) GitHub Pages deployed and live URLs were read back. The committed [`release.json`](docs/Triangles/release.json) records a specific source revision; compare it to the current implementation before claiming recent repairs are live. The [Pages workflow](.github/workflows/publish-drawing-library.yml) currently specifies `ubuntu-latest`; check actual runner access, cost and deployment evidence rather than assuming self-hosted publication.
 
