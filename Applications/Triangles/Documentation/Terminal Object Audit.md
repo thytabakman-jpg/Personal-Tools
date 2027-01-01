@@ -65,10 +65,12 @@ Read the current implementation, apply the five-part design contract to the high
 
 ## Repair ownership
 
-- `geometry.js`: canonical camera, projection and scene composition.
+- `geometry.js`: canonical camera, projection, relationship path sampling/Canvas painting and scene composition.
 - `terminal-objects.js`: explicit 27-identity registry, semantic models, shared spatial painter, `terminalCompositionHelpers()`, reviewed glyph compositions and compatibility fallback.
-- `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations.
-- `animation.js`: native phase and frame timing.
+- `semantic-geometry.js`: four-peer Ought group layout, hit targets and sixteen research illustrations; semantic dive transitions live in `navigation.js`.
+- `animation.js`: native phase and frame timing, `RELATION_MOTION`, `relationMotion()` and `relationGlyphFrame()` choreography.
+- `visual-definitions.js`: authored `RELATION_GLYPH_PATHS` silhouettes consumed by animation and geometry.
+- `navigation.js`: `semanticDiveCamera()`, `semanticDiveSource()` and `semanticZoom()` transition ownership.
 - `component-gallery-adapter.js`: Gallery camera, timeline and identity forwarding.
 - `presentation-display.js`: optional OBS glow.
 - `object-registry.js`: existing hierarchical detail records and source companions.
