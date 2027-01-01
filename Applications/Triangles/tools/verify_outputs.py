@@ -32,7 +32,68 @@ def verify(folder: Path) -> None:
         raise AssertionError("standalone: embedded bridge leaked")
     print("Generated Triangle page structure verified (not browser interaction).")
 
+
+
+def release_status(folder: Path, live_url: str) -> int:
+    """Compare editable source, committed Pages release, and live Pages receipt."""
+    import json
+    import subprocess
+    from urllib.error import HTTPError, URLError
+    from urllib.request import Request, urlopen
+
+    root = Path(__file__).resolve().parents[3]
+    source = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    print(f"Current repository commit: {source}")
+    local = json.loads((folder / "release.json").read_text(encoding="utf-8"))
+    published = local.get("source_revision")
+    print(f"Committed Pages release source: {published or 'missing'}")
+    # A source revision can precede subsequent documentation-only commits.
+    # Compare ancestry, not just string equality, and label this distinction.
+    if not published or not re.fullmatch(r"[a-f0-9]{40}", published):
+        print("STATUS: INVALID committed release receipt")
+        return 2
+    try:
+        subprocess.run(["git", "merge-base", "--is-ancestor", published, source],
+                       cwd=root, check=True, capture_output=True)
+    except subprocess.CalledProcessError:
+        print("STATUS: Committed release is not an ancestor of current source")
+        return 2
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", published, source, "--",
+         "Applications/Triangles/src", "Applications/Triangles/tools",
+         "Applications/Triangles/tests",
+         "Applications/Triangle Gallery/Triangle Gallery.template"],
+        cwd=root, text=True
+    ).strip()
+    print("Source since release: " + ("changed; qualification/publication pending" if changed else "unchanged"))
+    try:
+        request = Request(live_url.rstrip("/") + "/release.json",
+                          headers={"Cache-Control": "no-cache", "User-Agent": "Triangles-release-status"})
+        with urlopen(request, timeout=15) as response:
+            live = json.load(response)
+    except (HTTPError, URLError, TimeoutError, ValueError) as error:
+        print(f"Live Pages receipt unavailable: {error}")
+        print("STATUS: Cannot verify live publication")
+        return 2
+    live_source = live.get("source_revision")
+    print(f"Live Pages release source: {live_source or 'missing'}")
+    if live != local:
+        print("STATUS: Live Pages release differs from committed Pages release")
+        return 1
+    if changed:
+        print("STATUS: Live Pages matches committed release; newer source is not published")
+        return 1
+    print("STATUS: Live receipt matches committed release; source unchanged since release")
+    return 0
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    verify(parser.parse_args().folder)
+    parser.add_argument("--status", action="store_true", help="Compare source, committed release and live Pages receipt")
+    parser.add_argument("--live-url", default="https://thytabakman-jpg.github.io/Personal-Tools/Triangles")
+    args = parser.parse_args()
+    if args.status:
+        raise SystemExit(release_status(args.folder, args.live_url))
+    verify(args.folder)
