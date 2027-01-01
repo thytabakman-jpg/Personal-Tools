@@ -1,5 +1,7 @@
 /* ===== model/visual-definitions.js ===== */
 // Load the shared visual model once, before colour and runtime consumers.
+// Also owns RELATION_GLYPH_PATHS: authored relationship silhouettes consumed
+// by animation.js for frame choreography and geometry.js for Canvas painting.
 const triangleVisualDefinitions=JSON.parse(document.getElementById('triangleVisualData').textContent);
 
 // === Relationship glyph path registry ===
