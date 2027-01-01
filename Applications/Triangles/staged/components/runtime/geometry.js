@@ -10,6 +10,17 @@
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
 /*
+ * Coordinate-space contract:
+ *   cameraVector(worldXYZ, camera) -> rotatedXYZ (no viewport scaling).
+ *   project(worldXYZ, camera) -> screenXY, depth and perspective factor.
+ *   reviewedTerminalGlyph(identity, screenAnchor, screenRadius, detail, paint) -> Canvas glyph.
+ *   drawScene(space, camera, options) -> scene composition and hit registrations.
+ * Camera controls enter via the native component transport; Gallery does not paint
+ * terminal artwork independently. The reviewed glyph painter currently receives
+ * screen anchor/radius rather than a camera parameter, so its local spatial()
+ * pilot is not host-camera equivalent. Repair requires tracing that call boundary
+ * and proving camera-responsive output before extending the pilot.
+ *
  * AI function index (search these exact symbols; source locations move as code evolves):
  * cameraVector / project: authoritative world-to-screen camera and perspective.
  * reviewedTerminalGlyph / terminalGlyph: 27 reviewed terminal identities and fallback.
