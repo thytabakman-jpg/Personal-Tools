@@ -1,0 +1,118 @@
+
+/* ===== Purple Book merged into the Triangle shell (no iframe) ===== */
+.pbs{--bg:#08121f;--panel:#101f32;--line:#29445f;--text:#e7f1fc;--muted:#91a9be;--blue:#67c4ef;--gold:#e5bb7c;--green:#77d7b5;--red:#ffadac;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pbs *{box-sizing:border-box}
+#pbRoot,#pbCompanionHost{display:none}
+body.study-mode #pbRoot{display:block}
+body.study-mode #pbCompanionHost{display:block}
+body.study-mode #stage,body.study-mode .foot,body.study-mode #conceptPanel,body.study-mode #companion .crumb{display:none!important}
+header .brand-link{cursor:pointer}
+header .brand-link:focus-visible{outline:2px solid #ad6eec;outline-offset:4px;border-radius:8px}
+/* the question area takes exactly the place of the floating triangle */
+#pbRoot{height:clamp(470px,72vh,850px);overflow:hidden;background:#08121f;min-width:0}
+#pbRoot main.layout{display:block;height:100%;max-width:none;margin:0;padding:12px;min-width:0}
+#pbRoot main.layout[hidden]{display:none!important}
+#pbRoot main.layout>.quiz{height:100%;min-height:0;margin:0}
+#pbRoot main.layout>.quiz:not(.pb-results-view){display:flex;flex-direction:column;overflow:hidden;padding:16px 20px}
+#pbRoot .quiz-content{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
+#pbRoot .quiz-footer{flex:none;max-height:45%;overflow:auto;border-top:1px solid var(--line);margin-top:8px}
+#pbRoot main.layout>.pb-results-view{height:100%;overflow:auto}
+/* the Purple Book companion lives in the Triangle companion aside */
+#pbCompanionHost{min-width:0;font-size:14px;overflow-wrap:anywhere}
+#pbCompanionHost>div[hidden]{display:none!important}
+#pbCompanionHost aside{display:block;border:0;border-radius:0;background:none;box-shadow:none;padding:0;margin:0;max-height:none;overflow:visible;min-height:0;min-width:0;opacity:1;visibility:visible;transform:none;position:static;width:auto;height:auto}
+#pbCompanionHost aside[hidden]{display:block!important}
+#pbCompanionHost #companionBody{overflow:visible;padding:14px 4px}
+#pbCompanionHost .companion-head{position:sticky;top:0;z-index:4;margin:0 0 10px;padding:6px 0 10px;background:var(--pane);border-bottom:1px solid var(--line)}
+#pbCompanionHost aside p{font-size:14px;color:inherit}
+#pbCompanionHost .tabs{flex-wrap:wrap;min-width:0}
+#pbCompanionHost .tabs button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#pbCompanionHost .pb-learning-body,#pbCompanionHost #companionBody{min-width:0;overflow-wrap:anywhere}
+#pbCompanionHost :is(img,svg,canvas,table,select,input,textarea){max-width:100%}
+#pbCompanionHost :is(.row,.concept-tile,.concept-compare,.concept-list){min-width:0}
+#pbCompanionHost .row>*{min-width:0}
+#pbCompanionHost :is(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}
+#pbCompanionHost #pb3comp>.eyebrow,#pbCompanionHost #pbArchiveAside .companion-head .eyebrow{display:none}
+#pbCompanionHost h1,#pbCompanionHost h2,#pbCompanionHost h3,#pbCompanionHost h4,#pbRoot h1,#pbRoot h2,#pbRoot h3,#pbRoot h4{text-transform:none;letter-spacing:normal}
+#pbRoot h1{font-size:25px;font-weight:560;margin:14px 0;color:var(--text)}
+#pbRoot h2{font-size:19px;margin:0;color:var(--text)}
+#pbCompanionHost h2{font-size:19px;color:var(--text);margin:0}
+#pbRoot h3,#pbCompanionHost h3{font-size:14px;color:#badcf1;margin:0 0 6px}
+@media(max-width:800px){
+ #pbRoot{height:auto;overflow:visible}
+ #pbRoot main.layout{height:auto}
+ #pbRoot main.layout>.quiz:not(.pb-results-view){display:block;overflow:visible;height:auto}
+ #pbRoot .quiz-content,#pbRoot .quiz-footer{overflow:visible;max-height:none}
+}
+/* Hosted indicators and owner-controlled sharing appear only in the Study workspace. */
+#pbChatContextControls{display:none!important}
+body.study-mode #pbChatContextControls{display:flex!important;margin-left:auto}
+#pbRoot dialog{max-width:min(900px,94vw);max-height:90vh;overflow:auto;color:var(--ink)}
+#pbCompanionHost{overflow:visible}
+body.study-mode #companion{overflow:auto}
+body.study-mode #pbRoot{background:var(--bg)}
+
+#triangleWorkspace:fullscreen,#triangleWorkspace.pb-expanded{display:grid;width:100vw;height:100dvh;max-height:none;background:var(--bg);overflow:hidden;border:0;border-radius:0}
+#triangleWorkspace:fullscreen #triangleVisual,#triangleWorkspace.pb-expanded #triangleVisual{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#triangleWorkspace:fullscreen #companion,#triangleWorkspace.pb-expanded #companion{min-height:0;max-height:100%;overflow:auto}
+@media(max-width:800px){#triangleWorkspace:fullscreen:not(.companion-closed),#triangleWorkspace.pb-expanded:not(.companion-closed){grid-template-rows:minmax(0,1fr) minmax(0,40%)}#triangleWorkspace:fullscreen.companion-closed,#triangleWorkspace.pb-expanded.companion-closed{grid-template-rows:minmax(0,1fr)}}
+#triangleWorkspace.pb-expanded{position:fixed;inset:0;z-index:10000}
+#triangleWorkspace:fullscreen #stage,#triangleWorkspace.pb-expanded #stage{height:auto;min-height:0;max-height:none;flex:1 1 auto;width:100%}
+
+/* Showcase polish: compact, consistent tab grids and readable option diagrams. */
+#pbCompanionHost .pb-learning-companion .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:5px}
+#pbCompanionHost .pb-learning-companion .tabs button{min-width:0;min-height:36px;padding:6px 8px;line-height:1.2;font-size:12px}
+#pbCompanionHost .pb-learning-companion .tabs button[aria-pressed=true]{color:var(--ink);background:#29435e;border-color:#7896b4}
+#pbCompanionHost .pb-learning-body>.concept-list{display:grid;gap:10px}
+#pbCompanionHost .pb-option-visual{width:100%;min-width:0;margin:10px 0 0;overflow:hidden;border-radius:8px;background:transparent}
+#pbCompanionHost .pb-option-visual iframe{display:block;width:100%;max-width:100%;background:transparent}
+#pbCompanionHost .pb-learning-body .concept-tile{min-width:0;overflow-wrap:anywhere}
+#pbCompanionHost .pb-learning-body .concept-compare{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#pbCompanionHost .pb-learning-body select{width:100%;min-width:0}
+#pbCompanionHost .pb-learning-body .row:has(>select){display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+
+#pbCompanionHost .pb-compare-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#pbCompanionHost .pb-compare-switches button{min-width:0;min-height:36px;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.3}
+#pbCompanionHost .pb-compare-switches button[aria-pressed=true]{border-color:#79c4de;background:#214a69;color:#eef8ff}
+#pbCompanionHost .pb-compare-switches button[aria-pressed=true]:disabled{opacity:.85;cursor:default}
+#pbCompanionHost .pb-compare-switches button:focus-visible{outline:2px solid #8bd2d9;outline-offset:2px}
+
+/* The two workspaces have an explicit, discoverable switch alongside the existing logo. */
+body>main>header{gap:12px;align-items:center;flex-wrap:wrap}
+body>main>header>div{flex:1 1 180px;min-width:0}
+body>main>header h1{font-size:clamp(20px,3vw,25px);line-height:1.2}
+body>main>header p{line-height:1.4;margin-top:4px}
+.study-mode-switch{margin-left:auto;min-height:38px;padding:8px 14px;background:#1b3046;border-color:#54728c;white-space:nowrap}
+.study-mode-switch:hover{background:#29435e}
+.study-mode-switch:focus-visible{outline:2px solid #8bd2d9;outline-offset:3px}
+@media(max-width:480px){body>main>header{gap:8px}body>main>header>div{flex-basis:150px}.study-mode-switch{width:100%;margin-left:0}}
+/* Leave the fullscreen exit available even while a registered detail is open. */
+#stage.dimension-active .zoom{display:flex;z-index:3}
+#stage.dimension-active .zoom button:not(#stageFullscreen){display:none}
+#stage.dimension-active #dimensionPanel{bottom:54px}
+
+/* Source-linked theorist concept diagrams, not substitute portraits. */
+#pbCompanionHost .pb-theorist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:8px 0}
+#pbCompanionHost .pb-theorist-card{min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:transparent}
+#pbCompanionHost .pb-theorist-card>button{width:100%;white-space:normal;line-height:1.35}
+#pbCompanionHost .pb-theorist-card svg{display:block;width:100%;height:auto;margin:8px 0;color:var(--text)}
+#pbCompanionHost .pb-theorist-card p{margin:5px 0;font-size:12px;line-height:1.45}
+
+
+/* NCE Learning Companion: one compact section selector replaces the wide tab strip. */
+:is(#pb3app,#pbCompanionHost) .pb-nce-learning-companion .companion-head{padding:4px 0 8px;margin:0 0 8px}
+:is(#pb3app,#pbCompanionHost) .pb-nce-learning-companion .tabs{display:flex;flex-wrap:nowrap;gap:0;margin:0}
+:is(#pb3app,#pbCompanionHost) .pb-nce-learning-companion .pb-companion-view-select{display:block;width:min(100%,320px);max-width:100%;min-height:34px;padding:6px 10px;border:1px solid rgba(160,190,215,.42);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px}
+:is(#pb3app,#pbCompanionHost) .pb-nce-learning-companion .pb-companion-view-select option{background:#142b41;color:#e7f1fc}
+body.study-mode .study-mode-switch{display:none!important}
+
+/* NCE Questions & variations. Keep the select as the internal change event target. */
+#pb3comp.pb-nce-learning-companion .tabs .pb-companion-view-select[hidden]{display:none}
+#pb3comp .tabs .pb-section-icons{display:flex;gap:2px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:thin}
+#pb3comp .tabs .pb-section-icons button{display:grid;place-items:center;flex:1 0 26px;max-width:52px;height:36px;min-width:0;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:#cfacf9;box-shadow:none;font-size:12px}
+#pb3comp .tabs .pb-section-icons button:hover{background:#42345e}
+#pb3comp .tabs .pb-section-icons button[aria-pressed=true]{background:#7042a0;color:white}
+#pb3comp .tabs .pb-section-icons button:focus-visible{outline:2px solid #eddbff;outline-offset:-2px}
+#pb3comp .pb-section-icons svg{display:block;width:23px;height:23px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+#pb3comp .pb-section-title{color:#dec5ff;font-weight:700;font-size:15px;line-height:1.3;margin-top:5px}
+#pb3comp .pb-section-title:empty{display:none}

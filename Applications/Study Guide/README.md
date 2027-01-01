@@ -2,12 +2,13 @@
 
 [Repository task router](../../README.md) · [Architecture plan](../../Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md)
 
-This folder owns the reviewed assessment, navigation, competency, learning-state logic and presentation modules listed in [modules.json](modules.json). The files retain their established logical `Deployment/src` or `Resources` relative paths. The list defines the exact first source group; it is not an instruction to disclose any other source.
+This folder owns the reviewed assessment, navigation, competency, learning-state logic and presentation modules and UI assets listed in [owned-source.json](owned-source.json). The files retain their established logical `Deployment/src` or `Resources` relative paths. The inventory defines the exact reviewed source group; it is not an instruction to disclose any other source.
 
-The isolated fixture exercises these modules with invented shape questions, a fictional case and in-memory state. From this folder run:
+The isolated fixtures exercise these modules with invented shape questions, a fictional case and in-memory state. The integrated fixture runs the real bootstrap/data decoder, repository, original/variation selection, cohort and scoring contracts on 20 invented inputs. From this folder run:
 
 ```
 node test-fixture.mjs
+node test-integrated-fixture.mjs
 python build-fixture.py
 ```
 

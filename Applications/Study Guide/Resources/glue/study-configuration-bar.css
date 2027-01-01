@@ -1,0 +1,60 @@
+/* Integrated Purple Book configuration bar. Single owner of study-only layout.
+   Triangle toolbar and standalone Purple Book defaults remain unchanged. */
+#pbNav { display:none; }
+body.study-mode #pbNav { display:flex; }
+body.study-mode .toolbar > button:not(#companionToggle),
+body.study-mode .toolbar > .spacer,
+body.study-mode .toolbar > .settings-panel,
+body.study-mode #toolbarScroll > button:not(#companionToggle),
+body.study-mode #toolbarScroll > .spacer { display:none!important; }
+body.study-mode #triangleVisual > .toolbar {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  height:auto; min-height:56px; max-height:none;
+  overflow:visible; padding:8px 12px;
+}
+body.study-mode #toolbarScroll {
+  display:flex; flex:1 1 auto; height:auto; min-width:0; flex-wrap:wrap;
+  align-items:center; gap:8px; overflow:visible; position:relative;
+}
+body.study-mode #toolbarScroll #pbNav {
+  /* A transparent wrapper lets status and Companion share the same wrapping row. */
+  display:contents;
+}
+body.study-mode #pbNav #pb3bar {
+  display:flex; flex:0 1 auto; min-width:0; max-width:100%;
+  flex-wrap:wrap; align-items:center; gap:8px; padding:0; margin:0;
+  border:0; background:none;
+}
+body.study-mode #pb3bar .pb-config-field {
+  display:flex; flex:0 1 auto; min-width:0; max-width:100%;
+  align-items:center; gap:6px;
+}
+body.study-mode #pb3bar .eyebrow { margin:0; white-space:nowrap; }
+body.study-mode #pb3bar select {
+  min-width:0; max-width:100%; padding:6px 9px;
+}
+body.study-mode #pb3bar #pbStudyTools { position:static; flex:0 1 auto; max-width:100%; }
+body.study-mode #pb3bar #pbStudyTools[open] .pb-study-tools-panel {
+  position:absolute; top:calc(100% + 6px); right:0; z-index:20;
+  width:min(400px,100%); max-width:100%; margin:0;
+  max-height:min(50dvh,400px); overflow:auto;
+  box-shadow:0 8px 24px #0007;
+}
+#pbMirrorStatus { display:none; }
+body.study-mode #pbMirrorStatus {
+  display:flex; flex:0 1 auto; min-width:0; max-width:100%;
+  flex-wrap:wrap; align-items:center; gap:6px; font-size:11px;
+}
+body.study-mode #pbMirrorLabel { min-width:0; overflow-wrap:anywhere; }
+body.study-mode #pbMirrorStatus .dot { background:#d4ad64; }
+body.study-mode #pbMirrorStatus .dot.online { background:#77d7b5; }
+body.study-mode #toolbarScroll #companionToggle {
+  flex:0 0 auto; margin-left:auto; order:50;
+}
+
+#pbSyncDiagnostics { display:none; }
+body.study-mode #pbSyncDiagnostics[data-alert="true"], #pbSyncDiagnostics[data-alert="true"][open] {
+  display:block; position:fixed; bottom:12px; left:12px; z-index:30;
+  max-width:min(420px, calc(100% - 24px)); padding:8px 12px;
+  background:#171c2a; color:#fff; border-radius:6px;
+}
