@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="6234ab2afd7bd9a65190509bd61b8e1d5a4ff260"/>
+<meta name="triangle-component-source" content="8f33b458aaae2c4813d515f2ac9e5c6929c43654"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -13270,7 +13270,7 @@ obsRefreshGlow();
  */
 function installTriangleIsolatedView(spec) {
   const {kind,space,name,record}=spec;
-  const planar=kind==='glyph'||kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
+  const planar=kind==='edge'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name));
   let time=0,rate=1,roll=0,orbitPitch=0;
   const canonicalRings=isGyroRings;
   // Camera offsets belong to this instance; the same native ring projection
@@ -13309,7 +13309,7 @@ function installTriangleIsolatedView(spec) {
     ctx.translate(-centre.x,-centre.y);
     try{
       if(kind==='glyph'||(kind==='node'&&!data[name]&&!isNativeOughtGroup(name))){
-        if(!reviewedTerminalGlyph(name,centre,r,1,ctx))throw Error('No native terminal painter: '+name);
+        if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
       }else if(kind==='edge'){
         const a={x:W*.12,y:centre.y,n:record.a},b={x:W*.88,y:centre.y,n:record.b};
         line(a,b,displayConceptColour(a.n),displayConceptColour(b.n),2,.92);
