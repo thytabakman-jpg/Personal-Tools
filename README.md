@@ -2,7 +2,9 @@
 
 **For agents entering through this document:**
 
-**Root structure (migration in progress):** Applications own user-facing products; Tools/Core/ICC currently own reasoning capabilities; Maintenance and root batch files currently own repository operations; `docs/` is the live Pages tree and also contains canonical Drawing Library assets. The historical root folder has moved to [Archive](Archive/). See the [target root architecture](Documentation/Repository%20Target%20Architecture.md) for the proposed destination structure; it is not yet the active filesystem.\n\n**Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
+**Root structure (migration in progress):** Applications own user-facing products; Tools/Core/ICC currently own reasoning capabilities; Maintenance and root batch files currently own repository operations; `docs/` is the live Pages tree and also contains canonical Drawing Library assets. The historical root folder has moved to [Archive](Archive/). See the [target root architecture](Documentation/Repository%20Target%20Architecture.md) for the proposed destination structure; it is not yet the active filesystem.
+
+**Fast navigation:** Choose the task owner in the table below. Edit that owner's canonical source, inspect a real consumer, use the existing focused verification, then verify publication separately if the task requires a live change. The later sections are detailed reference material, not additional mandatory stages. If guidance appears inconsistent, use the current, task-specific owner and verify against code and consumers.
 
 **AI section map:** [Canonical owner](#start-here-choose-the-canonical-owner) · [Ownership and verification](#ownership-boundaries-and-verification-rules) · [Root inventory](#root-directory-map) · [Native tool routes](Documentation/Operations.md#personal-tools-native-reasoning-tool-routes) · [Portable release procedure](Documentation/Operations.md#portable-release-synchronization). Select one route for the task; the others are references, not additional steps.
 
@@ -59,7 +61,7 @@ These links are routing guidance only; they do not transfer ownership, approve s
 
 ### Root file placement and wrong-entry recovery
 
-The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Historical Records/`](Historical%20Records/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
+The root is an entry point, not a default storage location. Keep application implementation under [`Applications/`](Applications/), educational canonical artwork and its publishing instructions under [`docs/`](docs/README.md), general Python utilities under [`Core/`](Core/) or [`Tools/`](Tools/), verification under [`Tests/`](Tests/), and historical evidence under [`Archive/`](Archive/). Root-level batch executables remain at their current paths until their actual callers, workflows and external consumers have been traced; their presence is not permission to relocate them.
 
 For an unfamiliar file, first decide whether it is **canonical source, generated publication, navigation index, or historical evidence**. Then follow [task ownership](#start-here-choose-the-canonical-owner) and the relevant local README. Confirm imports, build scripts, consumers and current published behaviour before editing or moving anything. A documentation link alone does not establish that its target is the active implementation.
 
@@ -87,7 +89,7 @@ The folders below are the current top-level layout. This map describes **existin
 | [`Core/`](Core/) | Personal Tools Python implementation. | [Python tool selection and boundaries](Documentation/README.md#tool-selection-and-boundaries) |
 | [`Documentation/`](Documentation/) | Personal Tools specifications and supporting documentation. | [`Documentation/README.md`](Documentation/README.md) |
 | [`ICC/`](ICC/) | ICC execution entry point and its contract. | [`ICC/`](ICC/) |
-| [`Historical Records/`](Historical%20Records/) | Retained historical material, not current operating instructions. | [`Historical Records/`](Historical%20Records/) |
+| [`Archive/`](Archive/) | Retained historical material, not current operating instructions. | [`Archive/`](Archive/) |
 | [`Maintenance/`](Maintenance/) | Maintenance and repository repair utilities. | [`Maintenance/`](Maintenance/) |
 | [`Tests/`](Tests/) | Personal Tools regression and validation tests. | [`Tests/`](Tests/) |
 | [`Tools/`](Tools/) | Personal Tools modules and tool implementations. | [`Tools/`](Tools/) |

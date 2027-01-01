@@ -26,7 +26,7 @@ For an artwork request, use the [task router](#task-router-where-to-go-next) to 
 1. **Locate a task:** use [task router](#task-router-where-to-go-next) and [site roles](#site-roles-and-direct-links).
 2. **Trace editable sources:** use [folder authority](#folder-authority-quick-map) and the [Drawing Library Knowledge Web](Drawing%20Library%20Knowledge%20Web%20v1.md); public Triangles 3D edits belong to the [Triangles source](../Applications/Triangles/README.md), not an SVG mirror.
 3. **Verify a change:** use [one-pass edit-to-live verification](#one-pass-edit--live-verification-contract) and the [Pages workflow](../.github/workflows/publish-drawing-library.yml). Source commit and live publication are different states.
-4. **Diagnose only when necessary:** use [archived incident evidence](../Documentation/History/Readme%20Evidence/docs__README.md) for relevant regressions, never as current publication instructions.
+4. **Diagnose only when necessary:** use [archived incident evidence](../Archive/Documentation%20History/Readme%20Evidence/docs__README.md) for relevant regressions, never as current publication instructions.
 
 ### Authority, publishing and safety in brief
 
