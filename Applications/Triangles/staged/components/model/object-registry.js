@@ -52,3 +52,26 @@ function tdObjectIndex(records,anchors){
     }
     return {byId,children,lineage};
 }
+
+/*
+ * Stable relationship identities. Edges remain semantic records, not
+ * navigable detail objects; the native Canvas renderer remains authoritative.
+ * Encoding each component prevents collisions from punctuation in labels.
+ */
+function tdRelationshipIndex(spaces){
+    const byId=new Map(),bySpace=new Map();
+    const token=value=>encodeURIComponent(value);
+    for(const [space,record] of Object.entries(spaces)){
+        const edges=[];
+        for(const edge of record.relationships||[]){
+            if(!edge||typeof edge.label!=='string'||typeof edge.a!=='string'||typeof edge.b!=='string')
+                throw Error('invalid_triangle_relationship: '+space);
+            const id='relationship:'+token(space)+':'+token(edge.a)+':'+token(edge.b)+':'+token(edge.label);
+            if(byId.has(id))throw Error('duplicate_triangle_relationship: '+id);
+            const identity={id,type:'relationship',parent:space,navigable:false,...edge};
+            byId.set(id,identity);edges.push(identity);
+        }
+        bySpace.set(space,edges);
+    }
+    return {byId,bySpace};
+}
