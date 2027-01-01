@@ -9,6 +9,16 @@
  * Invariant: World coordinates, camera vectors and screen pixels use distinct spaces; preserve projection handedness and visual occupancy.
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
+/*
+ * AI function index (search these exact symbols; source locations move as code evolves):
+ * cameraVector / project: authoritative world-to-screen camera and perspective.
+ * reviewedTerminalGlyph / terminalGlyph: 27 reviewed terminal identities and fallback.
+ * drawCurrent / drawScene: navigation state to painted scene.
+ * relationGlyphFrame / drawRelationGlyph: relationship semantics and painting.
+ * See Applications/Triangles/Documentation/Terminal Object Audit.md for teaching contracts.
+ * A glyph-local spatial() pilot is transitional and does not own the host camera.
+ * Keep this source as the native renderer shared by standalone Triangles and Gallery.
+ */
 /* === Production Canvas geometry and scene renderer === */
 /* AI navigation: section headings delimit projection, raster occupancy, drawing primitives, portal geometry, and later scene rendering. Preserve the coordinate-space assumptions at each call site; screen coordinates, world vectors, and camera transforms are not interchangeable. */
 /* ===== runtime/geometry.js ===== */
