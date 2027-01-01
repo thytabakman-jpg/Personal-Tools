@@ -220,7 +220,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
   if(radius>=2.2){
    // Keep nodes translucent and luminous rather than shaded as opaque balls.
    const light=paint.createRadialGradient(q.x,q.y,0,q.x,q.y,radius);
-   light.addColorStop(0,'#ffffff');
+   light.addColorStop(0,col);
    light.addColorStop(.28,col);
    light.addColorStop(1,'rgba(16,27,49,0)');
    paint.fillStyle=light;
@@ -426,7 +426,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
      // The same invariant has a genuine face in every context, rather
      // than only a wire outline. Draw the translucent face first so its
      // edges and centre remain readable at small portal sizes.
-     spatialFace(vertices,.13,.91,1.3);
+     spatialFace(vertices,.035,.78,1.05);
      spatialNode(centre,.025,.58);
     });
     lab([0,.70],'Same invariant in every context');
