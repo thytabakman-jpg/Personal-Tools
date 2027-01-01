@@ -1,6 +1,6 @@
 # Personal Tools Knowledge Web
 
-Version: 1.27 | File inventory: reconciled on the inspected main tree. Relationship and semantic qualification remain OPEN.
+Version: 1.27 | The registry and its counts are a historical bounded snapshot, not a verified inventory of current `main`. Relationship, inventory-currentness and semantic qualification remain OPEN.
 
 ## Registry versus task route
 
@@ -365,7 +365,7 @@ Closed  ⇔ Missing = ∅ and Stale = ∅ and number of rows = |R|
 Coverage = |T ∩ R| / |T|, when |T| > 0
 ```
 
-| Inventory measure | Before | This revision |
+| Historical inventory measure (pinned snapshot, not current `main`) | Before | Recorded revision |
 |---|---:|---:|
 | Tracked paths on inspected tree | 200 | 200 |
 | Registry paths | 195 | 200 |
@@ -374,7 +374,7 @@ Coverage = |T ∩ R| / |T|, when |T| > 0
 | Duplicate identities | 0 | 0 |
 | Exact-path coverage | 97.50% | 100% |
 
-The current correction adds five batch paths and removes no existing path. The actual path-set equality, row uniqueness and registry target paths were checked against the pinned Git tree. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
+The recorded correction added five batch paths and removed no existing path in its pinned-tree snapshot. Those counts document that historical verification only; no current-tree equality or live runtime readiness is implied. Re-run the tracked-path comparison before claiming current inventory closure. Inventory closure is distinct from semantic completeness, current runtime readiness and relationship verification.
 
 Maintenance protocol:
 
