@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="a6d6fb870aad89bb8d9ee9167ac04f2d67df8906"/>
+<meta name="triangle-component-source" content="758b85c57105fe81ba20e27f9807284409fd612c"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -3360,8 +3360,16 @@ function pathTo(k) {
     return path.reverse();
 }
 
-/* Shared pure detail-object registry. Existing graph spaces own anchors.
-   Detail content owns descendants; parent validation is iterative, not depth-limited. */
+/* AI architecture map: model/object-registry.js
+ * Purpose: Validate and index hierarchical detail objects, not terminal glyph identities.
+ * Entry point: tdObjectIndex(records, anchors).
+ * Inputs: keyed detail records and graph-owned anchor identities.
+ * Outputs: validated detail-object lookup and parent/child relationships.
+ * Invariants: Graph spaces own anchors; detail content owns descendants;
+ * parent validation is iterative rather than depth-limited.
+ * Terminal identity dispatch lives in runtime/geometry.js: reviewedTerminalGlyph().
+ * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ */
 function tdObjectIndex(records,anchors){
     const fail=m=>{throw Error('invalid_triangle_object_registry: '+m);};
     if(!records||typeof records!=='object'||Array.isArray(records))fail('records');
@@ -4716,12 +4724,79 @@ function renderDetailCompanion(d,viewName){
 }
 
 /*
- * AI architecture map: runtime/geometry.js
- * Purpose: Production Canvas projection, geometry and scene painter.
- * Entry points: resize, cameraVector, project, portalGeometry, drawing primitives and scene rendering.
- * Dependencies: state.js supplies camera and selection; semantic-geometry.js and pad.js provide specialised shapes; animation.js invokes drawing.
- * Invariant: World coordinates, camera vectors and screen pixels use distinct spaces; preserve projection handedness and visual occupancy.
- * This module is concatenated into the shared Triangle runtime in manifest order.
+ * geometry.js | Native Canvas geometry and scene renderer
+ *
+ * OWNERSHIP
+ * - Canonical renderer for standalone Triangles and the shared Gallery.
+ * - Concatenated in staged/manifest.json order; relies on state.js, animation.js,
+ *   semantic-geometry.js and pad.js runtime bindings. No independent Gallery painter.
+ * - Terminal pedagogy: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ * - Build, tests and publication: Applications/Triangles/README.md.
+ *
+ * TERMINAL REVIEW CONTRACT
+ * - All 27 canonical identities use reviewedTerminalGlyph; terminalGlyph
+ *   retains only a generic fallback for identities outside that registry.
+ * - terminalCoordinateContract owns XYZ projection, camera-space depth and
+ *   intentional screen-aligned overlays. Shared helpers own faces, paths,
+ *   loops and route painting; do not reintroduce independent projectors.
+ * - The canonical cases mix true XYZ geometry and screen-space illustration.
+ *   Possibility and Choice render XYZ indirectly through drawModalAlternatives.
+ *   A projected line alone does not establish volumetric form: evaluate
+ *   silhouette, occlusion, lighting and conceptual legibility in motion.
+ * - Semantic source of truth: modalAlternativesModel and necessityContextsModel;
+ *   visual changes must retain alternative/commitment/invariant distinctions.
+ * - Paint order and Gallery camera forwarding are integration contracts;
+ *   changing the glyph projector alone cannot establish Gallery parity.
+ *
+ * AI NAVIGATION (search exact symbols; never rely on fixed line numbers)
+ * 1. resize -> cameraVector -> projectCameraVector -> project -> coords
+ *    Camera rotation, perspective, viewport scale and screen coordinates.
+ * 2. projectedHull -> forEachAlphaSpan -> polygon -> line -> text
+ *    Projected occupancy and common Canvas drawing primitives.
+ * 3. portalGeometry -> triangleCore -> terminalPortal -> drawLeafDive
+ *    Scene shapes, child portals and terminal transitions.
+ * 4. TERMINAL_MOTION_SCALE -> defenceMotionFrame ->
+ *    modalAlternativesModel -> necessityContextsModel -> actionRouteModel ->
+ *    orientApproachModel -> REVIEWED_TERMINAL_IDENTITIES ->
+ *    reviewedTerminalGlyph -> terminalGlyph
+ *    Semantic models, 27 canonical painters, and generic fallback.
+ *    Inside reviewedTerminalGlyph, search terminalCoordinateContract,
+ *    spatialPath, spatialFace, spatialLoop and drawModalAlternatives.
+ * 5. drawCurrent -> node -> drawScene
+ *    State-driven rendering dispatch, terminal presentation and scene assembly.
+ * 6. RELATION_GLYPH_PATHS -> RELATION_MOTION -> relationGlyphFrame ->
+ *    drawRelationGlyph -> sceneRelationshipIndex -> sceneEdgeClearances
+ *    Relationship semantics, animation, depth presentation and clearances.
+ * 7. registerSceneLabelHits -> layoutSceneLabels -> renderSceneLabel
+ *    Label placement, visibility and hit registration.
+ *
+ * COORDINATE CONTRACT
+ * - WorldXYZ: [x,y,z] before camera rotation.
+ * - cameraVector(worldXYZ,camera) -> rotated XYZ, including parent spin/tumble.
+ * - projectCameraVector(localXYZ,camera,screenAnchor,pixelScale) -> {x,y,z,f}.
+ * - project(worldXYZ,camera) -> viewport-anchored projected point.
+ * - terminalCoordinateContract(camera,screenAnchor,pixelRadius) returns
+ *   project([x,y,z]), depth([x,y,z]) and overlay([x,y]).
+ * - reviewedTerminalGlyph(identity,screenAnchor,pixelRadius,detail,paint,camera)
+ *   -> true for the 27 canonical identities; false for other identities.
+ *   terminalGlyph delegates to the generic fallback only on false.
+ * - Scene project() applies viewport pan and zoom once. Glyph-local spatial()
+ *   calls projectCameraVector() with its caller-owned screen anchor/radius:
+ *   do not apply sceneScale(), camera.zoom or pan again inside the glyph.
+ *
+ * EDITING / PEDAGOGY CONTRACT
+ * - Preserve camera handedness, parent motion, reduced-motion semantics,
+ *   visual occupancy, hit registration, Gallery and OBS integration.
+ * - Possibility: all alternatives accessible, none selected.
+ * - Choice: the same alternatives, with one committed route.
+ * - Necessity: the same invariant across distinct contexts.
+ * - Do not mistake depth coordinates for a visually legible 3D object.
+ * - No parallel camera/projector or Gallery renderer.
+ * - Projection edits: tests/geometry-projection.test.cjs and native browser
+ *   camera/zoom/pan checks. Terminal edits: focused semantic tests, native
+ *   Triangles and Gallery checks, reduced-motion and OBS checks.
+ * - Publication uses the documented qualified release, not manual edits to
+ *   generated docs/Triangles assets.
  */
 /* === Production Canvas geometry and scene renderer === */
 /* AI navigation: section headings delimit projection, raster occupancy, drawing primitives, portal geometry, and later scene rendering. Preserve the coordinate-space assumptions at each call site; screen coordinates, world vectors, and camera transforms are not interchangeable. */
@@ -4755,6 +4830,32 @@ function cameraVector(v, camera) {
     q=motionRotateVector(q,[0,1,0],-camera.yaw);
     return motionRotateVector(q,[1,0,0],camera.pitch);
 }
+// Shared perspective for world-space scenes and local terminal glyphs.
+// anchor is a screen-space point; scale is pixels per local/world unit.
+// cameraVector owns rotation, so projection must not rotate a second time.
+function projectCameraVector(v, camera, anchor, scale) {
+    const [xx, yy, depth] = cameraVector(v, camera);
+    const f = 4.8 / (4.8 + depth);
+    return {x: anchor.x + xx * scale * f, y: anchor.y + yy * scale * f, z: depth, f};
+}
+// Terminal coordinate contract: XYZ geometry uses the host camera exactly once.
+// Screen-aligned annotations are a separate, explicit overlay space.
+// Keep depth queries and projected geometry on the same camera transform.
+// Stable depth ordering is independent of Canvas and the terminal identity.
+// Depth is supplied by the caller's canonical camera coordinate contract.
+// Equal-depth items retain authored order, avoiding animation flicker.
+function terminalFarToNear(items, position, depth) {
+ return items.map((item,index)=>({item,index,depth:depth(position(item))}))
+  .sort((a,b)=>b.depth-a.depth||a.index-b.index)
+  .map(entry=>entry.item);
+}
+function terminalCoordinateContract(camera, anchor, radius) {
+    return {
+        project: (xyz) => projectCameraVector(xyz, camera, anchor, radius),
+        depth: (xyz) => cameraVector(xyz, camera)[2],
+        overlay: ([x, y]) => ({x: anchor.x + radius * x, y: anchor.y + radius * y}),
+    };
+}
 function labelBands() {
     return {top: 76, bottom: H - 65, clipTop: 64, clipBottom: H - 48};
 }
@@ -4762,7 +4863,14 @@ function stageCentreY() {
     const bands = labelBands();
     return (bands.clipTop + bands.clipBottom) / 2;
 }
-function sceneScale(){const b=labelBands(),nominal=W<500?Math.min(W*.275,H*.28):Math.min(W*.34,H*.37);return Math.max(1,Math.min(nominal,(b.clipBottom-b.clipTop)/(2*1.32)));}
+function sceneScale() {
+    const bands = labelBands();
+    const nominal = W < 500
+        ? Math.min(W * .275, H * .28)
+        : Math.min(W * .34, H * .37);
+    const available = (bands.clipBottom - bands.clipTop) / (2 * 1.32);
+    return Math.max(1, Math.min(nominal, available));
+}
 function clipVisualGeometry() {
     const bands = labelBands();
     ctx.beginPath();
@@ -4771,15 +4879,9 @@ function clipVisualGeometry() {
 }
 // True scale: high zoom intentionally allows geometry outside the viewport.
 function project(v, camera) {
-    const [xx, yy, depth] = cameraVector(v, camera);
-    const scale = sceneScale() * camera.zoom;
-    const perspective = 4.8 / (4.8 + depth);
-    return {
-        x: W * .5 + (camera.panX || 0) + xx * scale * perspective,
-        y: stageCentreY() + (camera.panY || 0) + yy * scale * perspective,
-        z: depth,
-        f: perspective
-    };
+    return projectCameraVector(v, camera,
+        {x: W * .5 + (camera.panX || 0), y: stageCentreY() + (camera.panY || 0)},
+        sceneScale() * camera.zoom);
 }
 function coords(k, camera) {
     const nodes = data[k].nodes, count = nodes.length;
@@ -4876,7 +4978,9 @@ function portalGeometry(p,k,camera=cameraFor(k)){
     };
 }
 function portalGeometryForMode(p, k, camera, mode) {
-    const a = coords(k, {...camera,panX:0,panY:0}), c = origin(), r = Math.max(...a.map(q => Math.hypot(q.x - c.x, q.y - c.y)), 1);
+    const a = coords(k, {...camera,panX:0,panY:0});
+    const c = origin();
+    const r = Math.max(...a.map(q => Math.hypot(q.x - c.x, q.y - c.y)), 1);
     const scale = (p.sceneCamera?.zoom??1) * clamp(24 * p.f, 17, 29) / r;
     if (mode === 'perpendicular' && p.world) {
         // Local plane: tangent to the parent radial direction, and perpendicular to its surface.
@@ -4982,7 +5086,10 @@ function triangleCore(pts, accent, {glow=0,hot=false,width=2.1,surface=null,edge
 // The portal radius is the same one used by node(), not an arbitrary
 // foreground starting size. One camera interpolation serves every graph leaf.
 // Model-space limits scale with the camera, not against it.
-function terminalPortalRadius(p,zoomFactor=p.sceneCamera?.zoom??1){return zoomFactor*Math.max(5,sceneScale()*childSize/100*(p.f||1));}
+function terminalPortalRadius(p, zoomFactor = p.sceneCamera?.zoom ?? 1) {
+    const baseRadius = sceneScale() * childSize / 100 * (p.f || 1);
+    return zoomFactor * Math.max(5, baseRadius);
+}
 function terminalPortal(k,camera){
  if(dimensionalSpaces.has(current())){const lens=affectLensAnchors(current(),origin(camera),camera.zoom).find(q=>q.n===k);if(lens)return {at:lens,r:lens.r};}
  if(current()==='Is'){
@@ -5010,7 +5117,7 @@ function drawLeafDive(k,interactive=true){
  const portal=terminalPortal(k,camera);
  const frame=terminalDiveFrame(portal,base,dest,Math.max(6,sceneScale()*.93)*camera.zoom,p);
  if(frame.outerAlpha>.001)drawAny(current(),camera,{alpha:frame.outerAlpha,scale:frame.outerScale,at:frame.outerAt,exclude:k,labelAlpha:1-ease(clamp(p/.38,0,1))});
- terminalGlyph(k,frame.at,frame.radius,p);
+ terminalGlyph(k,frame.at,frame.radius,p,camera);
  // The parent lens renderer excludes the selected lens and its label during
  // the dive. Restore that label continuously at the portal before the
  // settled parent renderer takes over on the reverse terminal frame.
@@ -5029,8 +5136,9 @@ function drawLeafDive(k,interactive=true){
  if(raw>=1&&motion)leafTransition=null;
 }
 // === Terminal glyph registry and choreography ===
-// Terminal Symbol Registry: 16 owner-authorized reviewed design adaptations.
-// Same renderer for miniature and expanded leaf; remaining 11 fall through unchanged.
+// All 27 canonical terminal identities are reviewed by this painter.
+// One renderer serves miniature and expanded leaves; unknown identities retain
+// the legacy terminalGlyph() fallback for compatibility.
 // Semantic pacing is per glyph, not tied to camera speed or radius.
 // Stationary meanings breathe; directed actions have a readable onset, travel and hold.
 const TERMINAL_MOTION_SCALE=Object.freeze({
@@ -5078,27 +5186,160 @@ function defenceMotionFrame(t,index,still=false){
  }
  return {name,cycle,origin,angle,agent:[x,y],rx,ry,cue,guard,rigidity,response};
 }
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
- const accepted = [
+// AI CONTRACT: terminal painter, NOT a concept classifier.
+// Input k is an exact canonical identity; at is a screen-space anchor, r is
+// its pixel radius, detail gates text, paint is the target Canvas context,
+// hostCamera owns 3D orientation. Return true only when this function painted
+// the identity; false delegates to terminalGlyph's legacy fallback.
+// Semantic grouping for edit routing (not a replacement for canonical names):
+// - Modal: Actuality / Possibility / Necessity / Choice.
+// - Motivation and action: Desire / Goal / Value / Planning / Execution / Do.
+// - Experience and regulation: Neural / Bodily / Felt / Pleasant / Unpleasant /
+//   Neutral / Orienting / Approach / Defence / Automaticity.
+// - Context and agency: Be / Reason / Self / Situation / Others / Context /
+//   Repetition. Do not assume these groups imply identical visual semantics.
+// Visual constraints: glyphs use one concept colour, support small radii,
+// reduced motion and the same host camera as the standalone and Gallery.
+// Shared progress normalization for pure terminal semantic models.
+// Keeps model evaluation independent of Canvas, camera and frame clocks.
+function terminalProgress(progress) {
+ return Math.max(0,Math.min(1,progress));
+}
+// Semantic model for the two modal branch glyphs. This returns world-space
+// geometry and a commitment state, with no Canvas, camera or animation access.
+// Contract: both concepts expose the same alternatives; Choice differs only
+// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
+function modalAlternativesModel(identity,progress=0){
+ if(identity!=='Possibility'&&identity!=='Choice')return null;
+ const origin=[-.82,0,0],fork=[-.28,0,0];
+ const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+ const selectedIndex=identity==='Choice'?1:null;
+ const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
+ const clamped=terminalProgress(progress);
+ const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
+ return {origin,fork,endpoints,selectedIndex,marker};
+}
+// Necessity encodes one identical invariant in several distinct contexts.
+// Context placement is world-space; local vertices are relative to each centre.
+// This model is independent of Canvas, camera, animation and screen scale.
+function necessityContextsModel(){
+ const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+ const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
+ return centres.map(centre=>({
+  centre,
+  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
+  loopRadius:.25,
+  loopPlane:'yz'
+ }));
+}
+// Planning and Execution share one ordered route. The former displays
+// anticipated steps; the latter traverses that exact route by arc length.
+// This model has no Canvas or animation dependencies.
+function actionRouteModel(){
+ const points=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
+ // One authored route owns both its 2D semantic plan and its 3D rendering.
+ // Arc-length progress must use the actual XYZ path, not a flattened XY path:
+ // otherwise the cursor visibly accelerates through depth-bearing segments.
+ const depths=[.12,-.20,.22,-.16,.10];
+ const spatialPoints=points.map(([x,y],index)=>[x,y,depths[index]]);
+ const lengths=spatialPoints.slice(1).map((point,i)=>
+  Math.hypot(...point.map((value,axis)=>value-spatialPoints[i][axis])));
+ const total=lengths.reduce((sum,length)=>sum+length,0);
+ const distances=[0];
+ lengths.forEach(length=>distances.push(distances[distances.length-1]+length/total));
+ return {points,spatialPoints,distances};
+}
+// Orienting changes the location of attention; Approach changes the agent's
+// location. Both share a fixed agent/stimulus frame, without Canvas coupling.
+function orientApproachModel(identity,progress=0){
+ if(identity!=='Orienting'&&identity!=='Approach')return null;
+ const agentStart=[-.40,0],stimulus=[.67,0],focusStart=[-.22,0];
+ const u=terminalProgress(progress);
+ const lerp=(a,b,f)=>a.map((value,i)=>value+(b[i]-value)*f);
+ return {
+  agentStart,stimulus,focusStart,
+  attention:identity==='Orienting'?lerp(focusStart,stimulus,u):null,
+  agentPosition:identity==='Approach'?lerp(agentStart,stimulus,.72*u):agentStart
+ };
+}
+// Canonical reviewed-terminal dispatch; keep this list aligned with the graph identities.
+// The array is intentionally separate from the painter so AI tools can audit
+// coverage without entering the Canvas drawing implementation.
+const REVIEWED_TERMINAL_IDENTITIES=Object.freeze([
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
   'Desire', 'Goal', 'Value', 'Pleasant', 'Unpleasant', 'Neutral',
   'Neural', 'Bodily', 'Felt', 'Self', 'Situation', 'Others',
   'Choice', 'Planning', 'Execution', 'Context', 'Repetition',
   'Automaticity', 'Orienting', 'Approach', 'Defence'
- ];
- if(!accepted.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI,cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-   mix=motionMix,f=osc(t*.7),v=cyc(t*.19),
-   p=([x,y])=>({x:at.x+r*x,y:at.y+r*y}),
-   width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
- const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;line(p(a),p(b),col,col2,width(w),opacity,paint);};
+]);
+// Pure world-space route sampling. Shared by Planning and Execution; no Canvas,
+// camera, screen anchor or terminal state is read here. Keep it independently
+// testable and avoid rebuilding these closures for every terminal paint.
+function spatialMix(a,b,u){
+ return a.map((value,axis)=>value+(b[axis]-value)*u);
+}
+function actionSpatialPoint(points,distances,u){
+ // At or beyond the final waypoint, remain at the destination rather than
+ // wrapping to the first segment. Both action identities use this sampler.
+ if(points.length<2||distances.length!==points.length)throw Error('Invalid action spatial route');
+ const progress=motionUnit(u);
+ if(progress>=distances[distances.length-1])return points[points.length-1].slice();
+ let i=0;
+ while(i<points.length-2&&progress>distances[i+1])i++;
+ const span=distances[i+1]-distances[i];
+ return spatialMix(points[i],points[i+1],span>0?motionUnit((progress-distances[i])/span):0);
+}
+
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const c=displayConceptColour(k);
+ const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
+ const pi=Math.PI;
+ const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate;
+ const mix=motionMix,f=osc(t*.7),v=cyc(t*.19);
+ // Local 2D painter coordinates use the terminal's existing screen anchor.
+ // Depth-bearing artwork below instead uses projectCameraVector via spatial().
+ const coordinates=terminalCoordinateContract(hostCamera,at,r);
+ const p=coordinates.overlay;
+ // The remaining screen-authored concepts retain their original XY semantics,
+ // but their marks now occupy a gently curved XYZ relief. The canonical camera
+ // owns projection; only labels stay in the screen-aligned overlay.
+ const reliefIdentities=new Set(['Do','Value','Bodily','Felt','Self','Situation',
+  'Context','Orienting','Approach','Reason','Desire','Goal','Pleasant',
+  'Unpleasant','Neutral','Neural','Others','Repetition','Automaticity','Defence']);
+ const relief=reliefIdentities.has(k);
+ const lift=(a)=>{
+  const x=a[0],y=a[1];
+  // Distinct conceptual depth: action travels forward, experience expands,
+  // relational/defensive structures distribute around the observer.
+  const radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
+  const z=radial?.20*(1-Math.min(1,x*x+y*y)):
+   ['Do','Reason','Desire','Goal','Approach','Automaticity','Situation'].includes(k)? .25*x+.07*y:
+   .17*Math.sin(Math.PI*x)*Math.cos(Math.PI*y*.6);
+  return [x,y,z];
+ };
+ const width=(w=1)=>Math.max(.65,Math.min(2.8,r*.027))*w;
+ const stroke=(a,b,col=c,opacity=.86,w=1,col2=col)=>{if(opacity<=0)return;if(relief){const segments=8;for(let i=0;i<segments;i++){const u=i/segments,v=(i+1)/segments;spatialLine(lift(mix(a,b,u)),lift(mix(a,b,v)),opacity,w,col);}return;}line(p(a),p(b),col,col2,width(w),opacity,paint);};
  const dot=(a,rad=.045,col=c,opacity=1,outline=false,w=1)=>{
-   if(opacity<=0)return;const q=p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad),0,2*pi);
+   if(opacity<=0)return;if(relief&&!outline){spatialNode(lift(a),rad,opacity,col);return;}const q=relief?spatial(lift(a)):p(a);paint.save();paint.globalAlpha*=opacity;paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*rad*(relief?q.f:1)),0,2*pi);
    if(outline){paint.strokeStyle=col;paint.lineWidth=width(w);paint.stroke();}else{paint.fillStyle=col;paint.fill();}paint.restore();
  };
  const bulb=(a,rad=.045,col=c)=>{dot(a,rad*1.7,col,.15);dot(a,rad,col,.95);};
- const ring=(a,rad,col=c,opacity=.55,w=1)=>dot(a,rad,col,opacity,true,w);
+ const ring=(a,rad,col=c,opacity=.55,w=1)=>{if(relief){
+   const centre=lift(a),radial=['Felt','Self','Others','Defence','Pleasant','Unpleasant','Neutral'].includes(k);
+   // Radial concepts enclose an experience/agent in depth; action concepts
+   // keep their directed, tilted orbital plane. Both rotate with the host.
+   const pts=Array.from({length:32},(_,i)=>{
+    const angle=i*2*pi/32,co=Math.cos(angle),si=Math.sin(angle);
+    return radial
+     ?[centre[0]+rad*co,centre[1]+rad*.78*si,centre[2]+rad*.62*si]
+     :[centre[0]+rad*co,centre[1]+rad*si,centre[2]+rad*.45*si];
+   });
+   for(let i=0;i<pts.length;i++)spatialLine(pts[i],pts[(i+1)%pts.length],opacity,w,col);
+   return;
+  }dot(a,rad,col,opacity,true,w);};
  const poly=(pts,col=c,opacity=.75,w=1,close=false)=>{
+   if(relief){for(let i=1;i<pts.length;i++)stroke(pts[i-1],pts[i],col,opacity,w);if(close&&pts.length>2)stroke(pts[pts.length-1],pts[0],col,opacity,w);return;}
    paint.save();paint.globalAlpha*=opacity;paint.strokeStyle=col;paint.lineWidth=width(w);paint.lineCap='round';paint.lineJoin='round';paint.beginPath();
    pts.forEach((a,i)=>{const q=p(a);if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});if(close)paint.closePath();paint.stroke();paint.restore();
  };
@@ -5129,7 +5370,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
  const fadeCycle=motionFadeCycle,smooth=motionSmooth;
  const agent=(a,rx=.13,ry=rx,opacity=1,angle=0,phase=0)=>{
    if(opacity<=0)return;
-   const pts = Array.from({length: 37}, (_, i) => {
+   // The outline is explicitly closed by poly(); do not repeat its first vertex.
+   const pts = Array.from({length: 36}, (_, i) => {
     const theta = i * 2 * pi / 36;
     const wobble = 1 + .075 * Math.sin(3 * theta + (t + phase) * .75);
     const x = rx * wobble * Math.cos(theta);
@@ -5139,29 +5381,244 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
      a[1] + x * Math.sin(angle) + y * Math.cos(angle)
     ];
    });
-   dot(a,Math.min(rx,ry)*.72,c,.14*opacity);poly(pts,c,.82*opacity,1.4,true);dot(a,.055,c,.95*opacity);
+   // A depth-scaled body conveys the agent as a volume; the surrounding
+   // contour still communicates orientation and response motion.
+   if(relief)spatialNode(lift(a),Math.min(rx,ry)*.76,.48*opacity);
+   else dot(a,Math.min(rx,ry)*.72,c,.14*opacity);
+   poly(pts,c,.82*opacity,1.4,true);dot(a,.055,c,.95*opacity);
  };
  const stimulus=b=>{ring(b,.085,c,.70);dot(b,.035,c,.85);};
  const cueGlyph=(a,rad=.11,opacity=1)=>{poly([[a[0]-rad,a[1]],[a[0],a[1]-rad],[a[0]+rad,a[1]],[a[0],a[1]+rad]],c,opacity,1.5,true);dot(a,.035,c,.8*opacity);};
  const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=p(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
+ // Native camera projection in glyph-local screen coordinates. cameraVector()
+ // preserves the host's handedness, parent motion, yaw and pitch. The glyph
+ // anchor/radius remain controlled by the terminal portal's existing layout.
+ // Glyph-local world coordinates share the production camera projector.
+ // The caller owns screen anchor/radius; never apply global pan/zoom twice.
+ // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
+ const spatial=coordinates.project;
+ // Camera-facing cylindrical beam: unlike a projected centreline, this has
+ // a real world-space radius and a shaded side surface. All four side vertices
+ // use the same canonical projector as the terminal's other XYZ geometry.
+ // The silhouette changes with host rotation without introducing a 3D engine.
+ const spatialLine=(a,b,opacity=.8,w=1,col=c)=>{
+  if(opacity<=0)return;
+  const delta=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+  const length=Math.hypot(...delta);
+  if(length<1e-6){spatialNode(a,.022*w,opacity);return;}
+  // A four-sided world-space beam: two independent cross-section axes
+  // provide volume from oblique cameras, not merely one flat ribbon.
+  const reference=Math.abs(delta[1]/length)<.88?[0,1,0]:[1,0,0];
+  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],
+   u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const normalise=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);};
+  const axis=normalise(cross(delta,reference));
+  const second=normalise(cross(delta,axis));
+  const radius=.011*w;
+  const offsets=[axis,second,axis.map(x=>-x),second.map(x=>-x)];
+  const shift=(point,offset)=>point.map((v,i)=>v+radius*offset[i]);
+  // Cache each beam corner's camera projection and depth once. Neural and
+  // Bodily draw hundreds of beams per frame; recomputing corners for every
+  // adjacent face needlessly multiplies camera transforms.
+  const corners=offsets.map(offset=>{
+   const start=shift(a,offset),end=shift(b,offset);
+   return {near:spatial(start),far:spatial(end),
+    nearDepth:coordinates.depth(start),farDepth:coordinates.depth(end)};
+  });
+  // Draw distant faces first using the existing host-camera depth.
+  const faces=corners.map((corner,i)=>{
+   const next=corners[(i+1)%corners.length];
+   const vertices=[corner.near,corner.far,next.far,next.near];
+   const depth=(corner.nearDepth+corner.farDepth+
+    next.nearDepth+next.farDepth)/4;
+   return {vertices,depth,i};
+  }).sort((x,y)=>y.depth-x.depth);
+  paint.save();
+  for(const {vertices,i} of faces){
+   paint.globalAlpha=opacity*(i===0?.43:i===1?.30:i===2?.17:.24);
+   paint.fillStyle=col;
+   paint.beginPath();
+   vertices.forEach((q,j)=>{if(j)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();
+  }
+  paint.restore();
+  line(spatial(a),spatial(b),col,col,width(w)*.48,opacity*.82,paint);
+ };
+ // Native camera depth controls apparent radius. A local highlight gives
+ // projected junctions a readable spherical volume without another projector.
+ const spatialNode=(v3,size=.045,opacity=.85,col=c)=>{
+  if(opacity<=0)return;
+  const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
+  paint.save();paint.globalAlpha*=opacity;
+  paint.beginPath();paint.arc(q.x,q.y,radius,0,2*pi);
+  if(radius>=2.2){
+   const light=paint.createRadialGradient(q.x-radius*.28,q.y-radius*.30,radius*.08,q.x,q.y,radius);
+   light.addColorStop(0,'#ffffff');
+   light.addColorStop(.25,col);
+   light.addColorStop(1,'#101b31');
+   paint.fillStyle=light;
+  }else paint.fillStyle=col;
+  paint.fill();paint.restore();
+ };
+ // Camera-space positive z is farther away. Stable far-to-near order keeps
+ // near branches and repeated context markers legible during host rotation.
+ const spatialFarToNear=(items,position)=>terminalFarToNear(items,position,coordinates.depth);
+ // Responsibility boundary: model functions above define what the objects
+ // mean. The following sampler consumes their world-space routes without
+ // projecting or painting; subsequent helpers alone own camera and Canvas.
+ // Planning and Execution share the exact same authored route and progress
+ // distances. Only its spatial presentation changes; do not fork the model.
+ // One XYZ interpolation contract for animated routes and dashed geometry.
+ // Keep every coordinate in world space until the shared camera projects it.
+ // World-space paths retain the host camera for every vertex. Use for
+ // terminal geometry; keep p()/poly() for labels and intentional 2D overlays.
+ const spatialPath=(points,opacity=.75,w=1,close=false)=>{
+  if(opacity<=0||points.length<2)return;
+  // Project each world-space vertex once; adjoining segments share the exact
+  // same camera-space result, including their perspective and screen position.
+  const projected=points.map(spatial);
+  for(let i=1;i<projected.length;i++)
+   line(projected[i-1],projected[i],c,c,width(w),opacity,paint);
+  if(close)line(projected[projected.length-1],projected[0],c,c,width(w),opacity,paint);
+ };
+ // Solid routes share the path projector: every waypoint is transformed once.
+ // Dashed routes interpolate in XYZ before projection to preserve perspective.
+ const actionSpatialRoutePaint=(points,opacity=.5,dashed=false)=>{
+  if(opacity<=0||points.length<2)return;
+  if(!dashed){
+   // Action routes are physical world-space paths, not screen-space ink.
+   // Shared beam faces expose direction and depth during camera rotation.
+   for(let i=1;i<points.length;i++)
+    spatialLine(points[i-1],points[i],opacity,1.25);
+   return;
+  }
+  for(let i=0;i<points.length-1;i++){
+   const a=points[i],b=points[i+1];
+   for(let j=0;j<5;j++){
+    spatialLine(spatialMix(a,b,j/5),spatialMix(a,b,(j+.55)/5),opacity);
+   }
+  }
+ };
+ // A filled face and its outline share one set of projected XYZ vertices.
+ // This prevents duplicate camera work and eliminates fill/outline drift.
+ // Multiple faces are ordered by the caller using spatialFarToNear.
+ const spatialFace=(vertices,fillOpacity=.22,edgeOpacity=.9,edgeWidth=1)=>{
+  if(vertices.length<3||(fillOpacity<=0&&edgeOpacity<=0))return;
+  const projected=vertices.map(spatial);
+  if(fillOpacity>0){
+   paint.save();paint.globalAlpha*=fillOpacity;paint.fillStyle=c;
+   paint.beginPath();
+   projected.forEach((q,i)=>{if(i)paint.lineTo(q.x,q.y);else paint.moveTo(q.x,q.y);});
+   paint.closePath();paint.fill();paint.restore();
+  }
+  if(edgeOpacity>0){
+   for(let i=0;i<projected.length;i++)
+    line(projected[i],projected[(i+1)%projected.length],c,c,width(edgeWidth),edgeOpacity,paint);
+  }
+ };
+ // A loop has 40 distinct world-space vertices. The shared path renderer
+ // closes it with the original projected first vertex, avoiding a redundant
+ // 41st projection and guaranteeing an identical seam under camera motion.
+ const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
+  const pts=Array.from({length:40},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
+   return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
+    plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
+    [centre[0]+u,centre[1]+v,centre[2]];});
+  // Reuse the same four-faced native world-space beam as other terminals.
+  // This removes the old single-ribbon loop surface and keeps camera depth,
+  // thickness and material treatment consistent at every orientation.
+  for(let i=0;i<pts.length;i++)
+   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.9);
+
+ };
+ // Responsibility boundary: the model supplies routes and commitment state;
+ // this painter only applies depth order, perspective and visual emphasis.
+ // Shared branch renderer is the executable semantic invariant: Choice and
+ // Possibility use identical world-space routes. Selection only changes visual
+ // emphasis and introduces a moving commitment marker.
+ // Renderer consumes semantic world-space model; it never selects a route.
+ const drawModalAlternatives=(identity,phase=0)=>{
+  const progress=unit(phase/.57);
+  const model=modalAlternativesModel(identity,progress);
+  if(!model)return;
+  const {origin,fork,endpoints,selectedIndex,marker}=model;
+  const selectedMode=selectedIndex!==null;
+  spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
+  spatialNode(origin,selectedMode?.052:.055);
+  spatialNode(fork,selectedMode?.052:.055);
+  spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
+   const selected=selectedMode&&index===selectedIndex;
+   const opacity=selectedMode?(selected?.98:.34):.70;
+   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
+   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
+  });
+  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
+ };
+
+ // Painter case map (canonical identities; search the exact case label):
+ // Ontology and action: Be, Do, Reason, Desire, Goal, Value.
+ // Modal: Actuality, Possibility, Necessity; Choice reuses the same
+ //   modalAlternativesModel() geometry with a committed route.
+ // Experience: Pleasant, Unpleasant, Neutral, Neural, Bodily, Felt.
+ // Agency and context: Self, Situation, Others, Context.
+ // Action process: Planning, Execution, Repetition, Automaticity.
+ // Reactive: Orienting, Approach, Defence.
+ // Per-identity implementation contract (27 canonical cases):
+ // 1. Identity and semantics come from k and the shared semantic models.
+ // 2. Authored coordinates remain local; XYZ uses coordinates.project/depth.
+ // 3. Screen-space illustration and labels use coordinates.overlay only.
+ // 4. Motion uses shared phase/timing; appearance uses shared colour and paint.
+ // 5. Each case paints and exits; shared helpers own projection and primitives.
+ // Case headings below expose the coordinate mode for architectural auditing.
+ // Modes include delegated helper calls; they describe implementation, not approval of flat art.
+ // Model functions above own semantic structure; helpers above own painting.
  paint.save();
  try{
   switch(k){
-   case 'Be':{const a=[-.48,.08],b=[.48,.08];ring(a,.23,c,.72);ring(b,.23,c,.95);bulb(a,.075);bulb(b,.075);
-    const y=-.31;stroke([a[0],y],[b[0],y],c,.45+.45*f,1.3);stroke([a[0],y-.07],[a[0],y+.07]);stroke([b[0],y-.07],[b[0],y+.07]);ring(a,.25+.035*f,c,.26);ring(b,.25+.035*f,c,.26);
-    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;}
+   // Terminal Be | XYZ + screen overlay | shared motion, colour and coordinate contract.
+   case 'Be':{
+    // Current and ideal are distinct positions in one shared 3D frame.
+    // The connecting distance is the discrepancy; camera rotation reveals
+    // the separation without altering its meaning or the screen-space labels.
+    const a=[-.48,.08,-.20],b=[.48,.08,.20],y=-.31;
+    // Front-readable XY rings preserve a recognisable silhouette at zero yaw.
+    // The two centres retain distinct Z positions for perspective/parallax.
+    spatialLoop(a,.23,'xy',.72);spatialLoop(b,.23,'xy',.95);
+    spatialNode(a,.075);spatialNode(b,.075);
+    spatialLine([a[0],y,a[2]],[b[0],y,b[2]],.45+.45*f,1.3);
+    spatialPath([[a[0],y-.07,a[2]],[a[0],y+.07,a[2]]],.86);
+    spatialPath([[b[0],y-.07,b[2]],[b[0],y+.07,b[2]]],.86);
+    spatialLoop(a,.25+.035*f,'xy',.26);spatialLoop(b,.25+.035*f,'xy',.26);
+    lab([-.48,.52],'Current');lab([.48,.52],'Ideal');lab([0,-.53],'Discrepancy');break;
+   }
+   // Terminal Do | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Do':{const a=[-.72,.18],b=[.71,-.15],pts=[a,[-.32,.18],[-.32,-.15],b];ring(a,.13,c,.9);bulb(a,.045);poly(pts,c,.36);arrow(pts[2],b,c,.48);ring(b,.12,c,.65);
     const q=cyc(t*.16),u=unit((q-.23)/.55),o=gate(u);if(q<.27)ring(a,.14+.045*osc(t*2),c,.75);trace(pts,u,c,o);ring(b,.12,c,.65+.22*o);
     lab([-.60,.53],'Obligation');lab([.52,.40],'Possible action');break;}
+   // Terminal Value | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Value':{
     ring([0,0],.58,c,.42);const a=-Math.PI/2+.22*Math.sin(t*.6),tip=[.62*Math.cos(a),.62*Math.sin(a)],back=[-.24*Math.cos(a),-.24*Math.sin(a)];
     arrow(back,tip,c,.95);bulb([0,0],.07);lab([0,.83],'Direction');break;
    }
+   // Terminal Bodily | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Bodily':{const amp=.10+.24*f,wave=(u,j=0)=>[-.86+1.72*u,amp*Math.sin(pi*u)*Math.sin(6*pi*u-t+j*.38)];
-    for(let j=-2;j<=2;j++)poly(Array.from({length:65},(_,i)=>wave(i/64,j)),c,j===0?.92:.13+.09*(2-Math.abs(j)),j===0?1.55:1.1);
+    // Five distinct physiological channels occupy separate depth layers.
+    // Unlike subjective Felt's enclosing volume, Bodily propagates signals
+    // along a longitudinal axis. The central channel remains most salient.
+    for(let j=-2;j<=2;j++){
+     const points=Array.from({length:65},(_,i)=>{
+      const [x,y]=wave(i/64,j);return [x,y,j*.115];
+     });
+     const opacity=j===0?.92:.13+.09*(2-Math.abs(j));
+     for(let i=1;i<points.length;i++)
+      spatialLine(points[i-1],points[i],opacity,j===0?1.55:1.1);
+    }
     if(r>=18){const q=cyc(t*.22);dot(wave(q),.065,c,.25*gate(q));}lab([0,.60],'Bodily activation');break;}
+   // Terminal Felt | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Felt':{ring([0,0],.55,c,.45,1.1);const intensity=.26+.69*f;
     for(let j=5;j>=1;j--)dot([0,0],.08+j*.075*intensity,c,.055+.025*(6-j));bulb([0,0],.06+.07*intensity);ring([0,0],.34*intensity,c,.55,1.2);lab([0,.80],'Felt intensity');break;}
+   // Terminal Self | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Self': {
     const centre = [0, 0];
     ring(centre, .66, c, .40);
@@ -5176,54 +5633,95 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
     }
     lab([0,.83],'Self-directed responses');
     break;}
+   // Terminal Situation | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Situation':{const a=[-.48,0],b=[.65,0],g=.12+.22*f;
     poly([[-.78,-.55],[.78,-.55],[.78,.55],[-.78,.55]],c,.42,1,true);
     stroke([.20,-.55],[.20,-g],c,.87,2.8);stroke([.20,g],[.20,.55],c,.87,2.8);
     agent(a,.12,.12);arrow([-.30,0],b,c,.62);forward([-.30,0],b,v);ring(b,.075,c,.65);
     lab([0,.77],'External affordance');
     break;}
-   case 'Execution':{const pts=[[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]],q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
-    const lengths=pts.slice(1).map((b,i)=>Math.hypot(b[0]-pts[i][0],b[1]-pts[i][1])),total=lengths.reduce((a,b)=>a+b,0),dist=[0];
-    lengths.forEach(l=>dist.push(dist[dist.length-1]+l/total));
-    poly(pts,c,.40);for(let i=0;i<lengths.length;i++){const part=unit((u-dist[i])/(dist[i+1]-dist[i]));if(part>0)stroke(pts[i],mix(pts[i],pts[i+1],part),c,.90*fade,1.9);}
-    pts.forEach((p,i)=>{ring(p,.069,c,.56);if(u+1e-9>=dist[i])dot(p,.049,c,fade);});trace(pts,u,c,fade*gate(u));lab([0,.65],'Action in progress');
+   // Terminal Execution | XYZ + screen overlay | shared motion, colour and coordinate contract.
+   case 'Execution':{
+    const {distances:dist,spatialPoints:points}=actionRouteModel();
+    const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
+    actionSpatialRoutePaint(points,.28);
+    // Completed sections form a continuous 3D trail, unlike Planning's
+    // uncommitted dashes. Progress uses the same model arc-length fractions.
+    for(let i=0;i<points.length-1;i++){
+     const part=unit((u-dist[i])/(dist[i+1]-dist[i]));
+     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.93*fade,2);
+    }
+    spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.057,.55));
+    spatialNode(actionSpatialPoint(points,dist,u),.085,fade);
+    lab([0,.65],'Action in progress');
     break;}
+   // Terminal Context | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Context': {
-    poly([[-.77, -.50], [.77, -.50], [.77, .50], [-.77, .50]], c, .53, 1, true);
+    // Context is a surrounding setting, not a flat rectangular label.
+    // Three native XYZ surfaces form a shallow room around its cue.
+    spatialFace([[-.77,-.50,-.24],[.77,-.50,-.24],[.77,.50,-.24],[-.77,.50,-.24]],.09,.42,.8);
+    spatialFace([[-.77,-.50,-.24],[-.77,-.50,.24],[-.77,.50,.24],[-.77,.50,-.24]],.14,.40,.8);
+    spatialFace([[-.77,.50,-.24],[.77,.50,-.24],[.77,.50,.24],[-.77,.50,.24]],.12,.40,.8);
     poly([[-.58, -.32], [-.35, -.32], [-.35, -.13], [-.58, -.13]], c, .35, 1, true);
     poly([[.35, -.32], [.57, -.32], [.57, -.13], [.35, -.13]], c, .35, 1, true);
     stroke([.30, .29], [.57, .29], c, .36, 2);
     const cue=[-.24,.15];cueGlyph(cue);ring(cue,.15+.09*f,c,.55*(1-f));lab([0,.77],'Stable setting · cue');break;}
-   case 'Orienting':{const a=[-.40,0],b=[.67,0],q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
-    agent(a);stimulus(b);stroke([-.22,0],[.56,0],c,.20);
-    const focus=mix([-.22,0],b,u);ring(focus,.12,c,.72*o,1.4);ring(focus,.17,c,.20*o);lab([0,.62],'Attention shifts');
+   // Terminal Orienting | screen-space illustration | shared motion, colour and coordinate contract.
+   case 'Orienting':{const q=cyc(t*.16),u=smooth(q/.62),o=fadeCycle(q,.12,.68,.94);
+    const {agentStart,stimulus:target,focusStart,attention}=orientApproachModel('Orienting',u);
+    agent(agentStart);stimulus(target);stroke(focusStart,[.56,0],c,.20);
+    ring(attention,.12,c,.72*o,1.4);ring(attention,.17,c,.20*o);lab([0,.62],'Attention shifts');
     break;}
-   case 'Approach':{const a=[-.40,0],b=[.67,0],q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94),pos=mix(a,b,.72*u);
-    stimulus(b);stroke(a,b,c,.20);ring(a,.13,c,.20);agent(pos,.13,.13,o);arrow([pos[0]-.18,0],[pos[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
+   // Terminal Approach | screen-space illustration | shared motion, colour and coordinate contract.
+   case 'Approach':{const q=cyc(t*.16),u=smooth((q-.09)/.68),o=fadeCycle(q,.09,.77,.94);
+    const {agentStart,stimulus:target,agentPosition}=orientApproachModel('Approach',u);
+    stimulus(target);stroke(agentStart,target,c,.20);ring(agentStart,.13,c,.20);agent(agentPosition,.13,.13,o);arrow([agentPosition[0]-.18,0],[agentPosition[0]+.17,0],c,.65*o);lab([0,.62],'Distance closes');
     break;}
+   // Terminal Reason | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Reason':{const a=[-.78,-.35],b=[-.78,.35],j=[-.08,0],z=[.76,0],q=cyc(t*.15),weight=.3+.45*f,ca=displayConceptColour('Actuality'),cb=displayConceptColour('Possibility');
     stroke(a,j,ca,.75,1+weight);stroke(b,j,cb,.75,1.75-weight);bulb(a,.05,ca);bulb(b,.05,cb);ring(j,.12,c,.76);forward(a,j,unit(q/.43),ca);forward(b,j,unit((q-.07)/.43),cb);
     stroke(j,z,c,.46);ring(z,.13,c,.6);if(q>.50&&q<.92)pulse(j,z,(q-.50)/.42,c,.75*gate((q-.50)/.42));lab([-.70,-.57],'Reason A',ca);lab([-.70,.58],'Reason B',cb);lab([.62,.33],'Judgment');break;}
-   case 'Actuality':
-    ring([0,0],.35,c,.36);ring([0,0],.12+.23*f,c,.65*(1-f));dot([0,0],.17,c,.15);bulb([0,0],.095);break;
-   case 'Possibility':{const a=[-.84,0],j=[-.29,0],ends=[[.73,-.49],[.86,0],[.73,.49]];stroke(a,j,c,.72);bulb(a,.045);bulb(j,.035);
-    ends.forEach((b,i)=>{stroke(j,b,c,.55);ring(b,.085,c,.70);ring(b,.09+.045*f,c,.50*f);});lab([0,.78],'Available alternatives');break;}
-   case 'Necessity': {
-    const positions = [[-.58, -.02], [0, -.02], [.58, -.02]];
-    positions.forEach((position, index) => {
-     ring(position, .255, c, .67);
-     const radius = .12;
-     poly([
-      [position[0], position[1] - radius],
-      [position[0] - radius * .87, position[1] + radius * .55],
-      [position[0] + radius * .87, position[1] + radius * .55]
-     ], c, .78 + .18 * f, 1.25, true);
-     dot([position[0] + [-.16, .14, 0][index], position[1] + [.10, .12, -.19][index]], .035, c, .35);
-     dot(position, .045, c, .30 + .55 * f);
-    });
-    lab([0, .51], 'Same invariant in every context');
+   // Terminal Actuality | XYZ + screen overlay | shared motion, colour and coordinate contract.
+   case 'Actuality': {
+    // Actuality is one realised state, not a menu of alternatives.
+    // The enclosing world-space meridians convey a bounded 3D state;
+    // the solid, depth-scaled centre distinguishes it from Possibility.
+    const centre=[0,0,0],radius=.37;
+    spatialLoop(centre,radius,'yz',.40);
+    spatialLoop(centre,radius,'xy',.30);
+    for(const latitude of [-.19,.19]){
+     const section=Math.sqrt(radius*radius-latitude*latitude);
+     spatialLoop([0,latitude,0],section,'xz',.26);
+    }
+    spatialNode(centre,.16,.96);
+    lab([0,.70],'Realised state');
     break;
    }
+   // MODALITY: Possibility = accessible alternatives; Necessity = an invariant
+   // across contexts. The third related concept, Choice, is drawn below in
+   // the action-process family: it commits to one of the same alternatives.
+   // Terminal Possibility | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
+   case 'Possibility': {
+    // Unselected branch set: accessibility without commitment.
+    drawModalAlternatives('Possibility');
+    lab([0,.82],'Available alternatives');
+    break;
+   }
+   // Terminal Necessity | XYZ + screen overlay | shared motion, colour and coordinate contract.
+   case 'Necessity': {
+    // One invariant across distinct contexts, not one selected alternative.
+    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
+     spatialLoop(centre,loopRadius,loopPlane,.48);
+     // The same invariant has a genuine face in every context, rather
+     // than only a wire outline. Draw the translucent face first so its
+     // edges and centre remain readable at small portal sizes.
+     spatialFace(vertices,.13,.91,1.3);
+     spatialNode(centre,.025,.58);
+    });
+    lab([0,.70],'Same invariant in every context');
+    break;
+   }
+   // Terminal Desire | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Desire':{
     const source = [-.67, 0], destination = [.67, 0];
     bulb(source, .08);
@@ -5241,6 +5739,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
     lab([0, .56], 'Attraction');
     break;
    }
+   // Terminal Goal | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Goal':{
     const target = [.34, 0], source = [-.78, 0];
     // Formation, travel and arrival share the host's pause-aware semantic clock.
@@ -5277,13 +5776,17 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
     lab([.24, .58], 'Intended outcome');
     break;
    }
+   // Terminal Pleasant | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Pleasant':
+   // Terminal Unpleasant | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Unpleasant':
+   // Terminal Neutral | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Neutral':{
     const a=[-.82,0],m=[0,0],b=[.82,0],lo=valencePolarityColour('unpleasant'),hi=valencePolarityColour('pleasant'),mid=valencePolarityColour('neutral');
     stroke(a,m,lo,.8,1.3,mid);stroke(m,b,mid,.8,1.3,hi);bulb(a,.045,lo);bulb(b,.045,hi);stroke([0,-.065],[0,.065],mid,.8);const x=k==='Neutral'?0:k==='Pleasant'?.56:-.56,col=k==='Neutral'?mid:k==='Pleasant'?hi:lo;
     dot([x,0],.10+.045*f,col,.12+.07*f);ring([x,0],.095,col,.52+.28*f);dot([x,0],.052,col,.96);lab([-.55,.28],'Unpleasant',lo);lab([.55,.28],'Pleasant',hi);break;
    }
+   // Terminal Neural | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Neural':{
     const soma=[-.35,0],branches=[
       [[-.52,-.10],[-.68,-.24],[-.84,-.40]],
@@ -5300,7 +5803,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
         const weight=j/points.length;
         return [x+.018*weight*Math.sin(t*.38+index*1.31+j*.82),y+.035*weight*Math.cos(t*.31+index*1.07+j*.63)];
       });
-      poly(path,c,.78,1.25);
+      // Dendrites converge on the soma from distinct depth planes.
+      // Unlike Felt's enclosing intensity, Neural has directional inputs.
+      const depth=(index-3)*.075;
+      for(let segment=1;segment<path.length;segment++){
+       const a=path[segment-1],b=path[segment];
+       const za=segment===1?0:depth*(segment-1)/(path.length-1);
+       const zb=depth*segment/(path.length-1);
+       spatialLine([a[0],a[1],za],[b[0],b[1],zb],.78,1.25);
+      }
       return path;
     });
     let somaEnergy=0;
@@ -5340,54 +5851,38 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
       }
     });
     lab([-.36,.74],'Neuron');lab([.54,.54],'Signal');break;}
+   // Terminal Others | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Others':{const a=[-.51,0],b=[.51,0],q=cyc(t*.17),w=.3+.65*osc(t*.53),w2=.3+.65*osc(t*.73+1.8);
     ring(a,.26+.08*w2,c,.36+.30*w2);ring(b,.26+.08*w,c,.36+.30*w);
     agent(a,.10,.10);agent(b,.10,.10);const l=[-.32,-.14],h=[.32,-.14],l2=[-.32,.14],h2=[.32,.14];
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
+   // Terminal Choice | XYZ via drawModalAlternatives + screen overlay | shared motion, colour and coordinate contract.
    case 'Choice': {
-     const start = [-.82, 0], junction = [-.25, 0];
-     const options = [[.76, -.46], [.85, 0], [.76, .46]];
-     const phase = cyc(t * .13);
-     stroke(start, junction);
-     bulb(start);
-     bulb(junction, .035);
-     options.forEach((end, index) => {
-       const selected = index === 1;
-       const opacity = selected ? .95 : .40;
-       stroke(junction, end, c, opacity, selected ? 1.8 : 1);
-       ring(end, .075, c, opacity);
-       if (selected) {
-         ring(end, .105, c, .48 + .23 * f);
-         if (phase < .55) forward(junction, end, phase / .55);
-         else dot(end, .045, c, .9);
-       }
-     });
-     lab([0, .76], 'One selected option');
-     break;
+    // Same branch set; one committed option retains visible alternatives.
+    drawModalAlternatives('Choice',cyc(t*.13));
+    lab([0,.82],'One selected option');
+    break;
    }
+   // Terminal Planning | XYZ + screen overlay | shared motion, colour and coordinate contract.
    case 'Planning': {
-     const points = [[-.83,.24],[-.42,-.13],[-.04,.14],[.36,-.32],[.80,-.16]];
-     const phase = cyc(t * .15), progress = unit(phase / .82);
-     for (let i = 0; i < points.length - 1; i++) {
-       for (let j = 0; j < 5; j++) {
-         stroke(mix(points[i], points[i + 1], j / 5),
-                mix(points[i], points[i + 1], (j + .55) / 5), c, .65);
-       }
-     }
-     points.forEach((point, index) => {
-       ring(point, .077, c, .77);
-       lab([point[0], point[1] + .19], String(index + 1));
-     });
-     trace(points, progress, c, gate(phase));
-     lab([0, .65], 'Anticipated steps');
+     const {distances,spatialPoints:points}=actionRouteModel();
+     const phase=cyc(t*.15),progress=unit(phase/.82);
+     // Dashed 3D segments indicate an anticipated route, not completed action.
+     actionSpatialRoutePaint(points,.68,true);
+     spatialFarToNear(points,p=>p).forEach(point=>spatialNode(point,.065,.8));
+     const cursor=actionSpatialPoint(points,distances,progress);
+     spatialNode(cursor,.052,.82*gate(phase));
+     lab([0,.65],'Anticipated steps');
      break;
    }
+   // Terminal Repetition | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Repetition':{
     const radius=.48,a=t*.83;ring([0,0],radius,c,.73,1.2);
     arrow([radius*Math.cos(-.43),radius*Math.sin(-.43)],[radius,0],c,.9);
     bulb([radius*Math.cos(a),radius*Math.sin(a)],.06);break;
    }
+   // Terminal Automaticity | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Automaticity': {
      const cue = [-.72, 0], response = [.72, 0];
      const phase = cyc(t * .19);
@@ -5405,6 +5900,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
      lab([.62, .31], 'Response');
      break;
    }
+   // Terminal Defence | screen-space illustration | shared motion, colour and coordinate contract.
    case 'Defence':{
     DEFENCE_RESPONSES.forEach((_,index)=>{
      const f=defenceMotionFrame(t,index,reduced),cs=Math.cos(f.angle),sn=Math.sin(f.angle);
@@ -5412,7 +5908,8 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
      const [x,y]=f.agent,body=local(x,y);
      // Keep the same organic boundary and centre grammar at every radius.
      // Freeze locks the body in its local frame, not the shared orbit.
-     const outline=Array.from({length:25},(_,j)=>{
+     // poly() closes this contour; sample 24 distinct points, not a repeated endpoint.
+     const outline=Array.from({length:24},(_,j)=>{
       const theta=j*2*pi/24,wobble=1+(1-f.rigidity)*.045*Math.sin(3*theta+t*.75+index);
       return local(x+f.rx*wobble*Math.cos(theta),y+f.ry*wobble*Math.sin(theta));
      });
@@ -5438,40 +5935,19 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx){
  }finally{paint.restore();}
  return true;
 }
-function terminalGlyph(k,at,r,detail=0){
- if(reviewedTerminalGlyph(k,at,r,detail))return;
- const c=displayConceptColour(k),t=isGyroPhase*3,osc=(v)=>.5+.5*Math.sin(v),f=osc(t),
-   angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle),
-   pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)}),
-   seg=(a,b)=>line(pos(...a),pos(...b),c,c,detail?2:1.3,.72),
-   bead=(p,size=3)=>{const q=pos(...p);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,detail?size:Math.max(1,size*.43),0,Math.PI*2);ctx.fill();},
-   ring=(p,rx,ry=rx)=>{const q=pos(...p);ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;ctx.beginPath();ctx.ellipse(q.x,q.y,r*rx,r*ry,angle,0,2*Math.PI);ctx.stroke();},
-   flow=(a,b,z=f)=>bead([a[0]+(b[0]-a[0])*z,a[1]+(b[1]-a[1])*z],4),
-   lab=(p,word)=>{if(detail>.6){const q=pos(...p);text(word,q.x,q.y,W<500?11:14,c,600);}};
+// The 27 canonical identities are handled above. This generic fallback
+// is only for unreviewed identities; removed legacy per-identity branches were
+// unreachable because reviewedTerminalGlyph returns first for all 27.
+function terminalGlyph(k,at,r,detail=0,hostCamera=view()){
+ if(reviewedTerminalGlyph(k,at,r,detail,ctx,hostCamera))return;
+ const c=displayConceptColour(k),t=isGyroPhase*3,f=.5+.5*Math.sin(t);
+ const angle=.14*Math.sin(t*.55),co=Math.cos(angle),si=Math.sin(angle);
+ const pos=(x,y)=>({x:at.x+r*(x*co-y*si),y:at.y+r*(x*si+y*co)});
+ const centre=pos(0,0),moving=pos(.46*Math.cos(t),.36*Math.sin(t));
  ctx.save();
- if(['Do','Desire','Goal','Execution','Approach','Automaticity'].includes(k)){
-  const a=[-.76,0],b=[.76,0];seg(a,b);bead(a);ring(b,.12+.08*f);if(k==='Goal')ring(b,.24);if(k==='Desire')ring(b,.20+.07*f);flow(a,b);lab([-.76,.23],k==='Automaticity'?'Cue':k==='Desire'?'Current':'Start');lab([.76,.23],k==='Do'?'Action':k==='Goal'?'Target':k==='Desire'?'Desired':k==='Automaticity'?'Response':'Outcome');
- }else if(['Reason','Possibility','Choice','Neural'].includes(k)){
-  const a=[-.75,-.40],b=[-.75,.40],j=[-.05,0],z=[.75,0];
-  if(k==='Reason'||k==='Neural'){for(const p of [a,b]){seg(p,j);bead(p);flow(p,j,p===a?f:osc(t+.9));}seg(j,z);flow(j,z,osc(t+1.8));bead(z);lab([-.75,-.58],'Input A');lab([-.75,.60],'Input B');lab([.75,.23],k==='Reason'?'Judgment':'Output');}
-  else {const from=[-.76,0];seg(from,j);bead(from);flow(from,j);for(const [i,p] of [[.72,-.48],[.82,0],[.72,.48]].entries()){seg(j,p);bead(p);flow(j,p,osc(t+i*1.4));}}
- }else if(k==='Value'||k==='Be'){
-  const ps=[[0,-.72],[-.62,.40],[.62,.40]];for(let i=0;i<ps.length;i++){seg(ps[i],ps[(i+1)%ps.length]);bead(ps[i]);}flow([0,0],ps[0]);if(k==='Value')lab([0,-.88],'Orientation');
- }else if(k==='Planning'||k==='Repetition'||k==='Bodily'){
-  const points = Array.from({length: 41}, (_, i) => [
-   -.82 + 1.64 * i / 40,
-   k === 'Bodily' ? .23 * Math.sin(i * .38 + t) : .22 * Math.sin(i * .16)
-  ]);
-  for (let i = 1; i < points.length; i++) seg(points[i - 1], points[i]);
-  bead(points[Math.round(f * (points.length - 1))], 4);
- }else if(k==='Necessity'){
-  ring([0,0],.60,.42+.12*f);bead([0,0],6);for(let i=0;i<3;i++){const a=t*.35+i*2*Math.PI/3,p=[.53*Math.cos(a),.40*Math.sin(a)];seg([0,0],p);bead(p);flow([0,0],p);}
-  lab([0,-.83],'Every accessible world');lab([0,.82],'Proposition holds in all');
- }else if(k==='Others'){
-  ring([-.5,0],.23);ring([.5,0],.23);seg([-.27,0],[.27,0]);flow([-.27,0],[.27,0]);
- }else if(['Pleasant','Unpleasant','Neutral','Self','Situation','Felt','Context','Actuality','Orienting','Defence'].includes(k)){
-  ring([0,0],.48,.36+.08*f);ring([0,0],.13+.29*f);bead([.35*Math.cos(t),.25*Math.sin(t)],4);bead([0,0],5);
- }else{ring([0,0],.52,.40+.10*f);bead([.46*Math.cos(t),.36*Math.sin(t)],4);}
+ ctx.strokeStyle=c;ctx.lineWidth=detail?1.8:1.2;
+ ctx.beginPath();ctx.ellipse(centre.x,centre.y,r*.52,r*(.40+.10*f),angle,0,2*Math.PI);ctx.stroke();
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(moving.x,moving.y,detail?4:Math.max(1,4*.43),0,2*Math.PI);ctx.fill();
  ctx.restore();
 }
 // === Return emphasis ===
@@ -5583,7 +6059,7 @@ function node(p, k, hot, detail = 1) {
     }
     const at=semanticAnchor(p),radius=terminalPortalRadius(p);
     p.terminalHit={x:at.x,y:at.y,r:radius};
-    terminalGlyph(k,at,radius,0);
+    terminalGlyph(k,at,radius,0,p.sceneCamera||cameraFor(k));
 }
 // === Relationship glyph path registry ===
 // Relationship line symbols: shared normalized paths, one semantic design per authored
@@ -5802,7 +6278,17 @@ function relationMotion(label,seconds){
 const relationPolylineCache=new Map();
 function relationPolylines(d){
  if(relationPolylineCache.has(d))return relationPolylineCache.get(d);
- const tokens=d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi)||[];
+ // Reject unparsed characters rather than silently altering authored geometry.
+ // SVG permits comma/whitespace separators and adjacent signed numbers.
+ const tokenPattern=/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi;
+ const tokens=[];
+ let cursor=0,match;
+ while((match=tokenPattern.exec(d))!==null){
+  if(/[^,\s]/.test(d.slice(cursor,match.index)))throw Error('Invalid relation path: unexpected token');
+  tokens.push(match[0]);
+  cursor=tokenPattern.lastIndex;
+ }
+ if(/[^,\s]/.test(d.slice(cursor)))throw Error('Invalid relation path: trailing token');
  const lines=[];let line=[],i=0,cmd='',x=0,y=0,start=[0,0],control=null,previous='';
  const number = () => {
   const token = tokens[i++];
@@ -5821,7 +6307,11 @@ function relationPolylines(d){
   if(/^[a-z]$/i.test(tokens[i]))cmd=tokens[i++];
   if(!cmd)throw Error('Invalid relation path: expected command');
   const relative=cmd===cmd.toLowerCase(),op=cmd.toUpperCase(),ox=x,oy=y;
-  if(op==='Z'){point(...start);control=null;previous=op;cmd='';continue;}
+  if(op==='Z'){
+   // Closing a path is a segment back to its subpath start. A subsequent
+   // relative command starts at that start point, per SVG path semantics.
+   point(...start);control=null;previous=op;cmd='';continue;
+  }
 
   if(op==='M'||op==='L'){
    let xx=number(),yy=number();if(relative){xx+=ox;yy+=oy;}
@@ -5888,7 +6378,12 @@ function relationPathPoint(d,unit){
  const s=path.segments[Math.min(relationSegmentIndex(path.segments,at),path.segments.length-1)];
  const t=motionUnit((at-s.start)/s.size);return [s.a[0]+(s.b[0]-s.a[0])*t,s.a[1]+(s.b[1]-s.a[1])*t];
 }
-function relationSignalPath(points){return points.map(p=>p.map((q,i)=>(i?'L':'M')+q.map(x=>x.toFixed(4)).join(' ')).join(' ')).join(' ');}
+function relationSignalPath(points) {
+    return points.map(path => path.map((point, index) => {
+        const command = index ? 'L' : 'M';
+        return command + point.map(value => value.toFixed(4)).join(' ');
+    }).join(' ')).join(' ');
+}
 function relationWave(amplitude,crest,gate=null,from=-1,to=1){
  const points=[];for(let n=0;n<=40;n++){
   const x=from+(to-from)*n/40;const envelope=Math.exp(-Math.pow((x-crest)/.27,2));
@@ -5896,6 +6391,13 @@ function relationWave(amplitude,crest,gate=null,from=-1,to=1){
  }return points.map((p,i)=>(i?'L':'M')+p.map(x=>x.toFixed(4)).join(' ')).join(' ');
 }
 // === Relationship frame evaluation ===
+// AI CONTRACT: a relationship is a directed semantic connection, not just
+// decorative motion. The canonical label selects its path silhouettes;
+// relationMotion supplies time; traces and lights are frame-local overlays.
+// Return an array of layer records. An unknown label returns [] and is not
+// evidence that the relationship itself is absent from the semantic model.
+// staticOnly disables motion while retaining the base silhouettes; never
+// substitute a frozen intermediate frame for the static teaching state.
 function relationGlyphFrame(label,seconds,staticOnly=false){
  const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
  const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
@@ -5994,6 +6496,8 @@ function drawRelationGlyph(owner,record,a,b,hot=false,zoomFactor=a.sceneCamera?.
  ctx.rotate(angle);ctx.scale(r,r);
  const inherited=ctx.globalAlpha;
  ctx.lineCap='round';ctx.lineJoin='round';
+ // Frame evaluation owns animation semantics; this function only paints the
+ // resulting paths and traces into the current transformed Canvas space.
  const frame=relationGlyphFrame(record.label,motionSeconds(),reduced);
  for(let i=0;i<frame.length;i++){
   const m=frame[i];ctx.save();ctx.translate(m.x,m.y);ctx.scale(m.sx,m.sy);
@@ -6053,6 +6557,47 @@ function sceneRelationshipIndex(relationships){
  sceneRelationshipIndexCache.set(relationships,byNode);
  return byNode;
 }
+// Relationship clearance is a geometry concern shared by triangle faces,
+// the coloured core and the relationship highlight. Compute it once per edge
+// so these three painters cannot disagree about the reserved glyph space.
+// Scene geometry preparation: compute projections, but do not paint or register hits.
+// The compositor consumes one consistent set of projected vertices and apex.
+function prepareSceneGeometry(space,camera,scale,anchor,override){
+ const points=override||coords(space,camera).map(point=>transform(point,scale,anchor));
+ const centre={
+  x:points.reduce((sum,point)=>sum+point.x,0)/Math.max(1,points.length),
+  y:points.reduce((sum,point)=>sum+point.y,0)/Math.max(1,points.length)
+ };
+ const apex=transform(project([0,-1.33,0],camera),scale,anchor);
+ if(points[0]?.centreShift){
+  apex.x+=points[0].centreShift.x*scale;
+  apex.y+=points[0].centreShift.y*scale;
+ }
+ return {points,centre,apex};
+}
+// Lookup ownership is independent of the Canvas painter. Keep the undirected
+// first-authored-record semantics from sceneRelationshipIndex().
+function sceneRelationship(relationshipsByNode,a,b){
+ return relationshipsByNode.get(a.n)?.get(b.n);
+}
+function sceneEdgeClearances(points,relationshipsByNode,space,cameraZoom,scale,detail,coreAlpha){
+ return points.map((a,index)=>{
+  const b=points[(index+1)%points.length];
+  const record=sceneRelationship(relationshipsByNode,a,b);
+  if(!record||!links||detail<=0||coreAlpha<=0||space==='root'||typeof Path2D==='undefined')return 0;
+  const length=Math.hypot(b.x-a.x,b.y-a.y);
+  if(length<48||!relationGlyphPaths(record.label))return 0;
+  return relationGlyphRadius(length,cameraZoom*scale)*1.12;
+ });
+}
+// AI CONTRACT: top-level scene compositor and hit-registration owner.
+// k selects a semantic space; camera is the production camera object.
+// opts.override supplies already projected points; otherwise coords(k,camera)
+// projects the canonical geometry. opts.scale/at are screen-space composition
+// transforms, not additional world-space camera rotations.
+// interactive controls hit registration; alpha/labelAlpha control visibility.
+// Keep visible geometry and registered hit targets aligned across camera
+// motion, reduced-motion output, Gallery transport and OBS presentation.
 function drawScene(k, camera, opts = {}) {
     const {
         alpha = 1,
@@ -6069,18 +6614,13 @@ function drawScene(k, camera, opts = {}) {
         coreAlpha = 1,
         departAlpha = 0
     } = opts;
-    const pts = override || coords(k, camera).map(p => transform(p, scale, at));
-    const centre = {
-        x: pts.reduce((s, p) => s + p.x, 0) / Math.max(1, pts.length),
-        y: pts.reduce((s, p) => s + p.y, 0) / Math.max(1, pts.length)
-    };
-    const apex = transform(project([0, -1.33, 0], camera), scale, at);
-    if(pts[0]?.centreShift){apex.x+=pts[0].centreShift.x*scale;apex.y+=pts[0].centreShift.y*scale;}
+    const {points:pts,centre,apex}=prepareSceneGeometry(k,camera,scale,at,override);
     ctx.save();
     ctx.globalAlpha *= alpha;
     const localEdgeHits = [], labelItems = [];
     const relationshipsByNode = sceneRelationshipIndex(data[k].relationships);
-    const edgeClearances=pts.map((a,i)=>{const b=pts[(i+1)%pts.length],record=relationshipsByNode.get(a.n)?.get(b.n);if(!record||!links)return 0;const length=Math.hypot(b.x-a.x,b.y-a.y);return detail>0&&coreAlpha>0&&k!=='root'&&typeof Path2D!=='undefined'&&length>=48&&relationGlyphPaths(record.label)?relationGlyphRadius(length,camera.zoom*scale)*1.12:0;});
+    const edgeClearances=sceneEdgeClearances(pts,relationshipsByNode,k,camera.zoom,scale,detail,coreAlpha);
+    // The geometry clip is balanced below before label layout and hit targets.
     ctx.save();clipVisualGeometry();
     // The same three coloured edges are present in the miniature portal and in the expanded scene.
     if (!camera.xray && detail > 0) {
@@ -6095,9 +6635,9 @@ function drawScene(k, camera, opts = {}) {
             ctx.lineWidth = 1;
             // The face's base is also a relationship edge: respect its glyph
             // clearance rather than redrawing a continuous line over the art.
-            const edgeIndex=pts.findIndex((p,i)=>
-                (p===f[1]&&pts[(i+1)%pts.length]===f[2])||
-                (p===f[2]&&pts[(i+1)%pts.length]===f[1]));
+            // Each face is constructed from an adjacent authored edge.
+            // Resolve its clearance using the same edge order as triangleCore().
+            const edgeIndex=pts.indexOf(f[1]);
             ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[1].x,f[1].y);
             ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[2].x,f[2].y);
             for(const [from,to] of relationshipEdgeSegments(f[1],f[2],edgeClearances[edgeIndex]||0)){
@@ -6114,7 +6654,7 @@ function drawScene(k, camera, opts = {}) {
         ctx.globalAlpha *= detail;
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
-            const record=relationshipsByNode.get(a.n)?.get(b.n);
+            const record=sceneRelationship(relationshipsByNode,a,b);
             if(!record)continue;
             const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
             const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
@@ -7010,7 +7550,43 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
  ctx.restore();if(interactive){hit=pts;edgeHit=[];}return pts;
 }
 
-/* AI navigation: semantic classification and layout precede model-specific geometry and painting. Keep authored semantic identities separate from projected screen positions; the same coordinate conversions are consumed by rendering and interaction. */
+/* AI architecture map: runtime/semantic-geometry.js
+ * Purpose: Convert semantic identities into model-specific spatial layouts.
+ * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
+ * Ought tetrahedron, Thoughts product space, scene dispatch and navigation zoom.
+ * Contract: authored semantic identities are not projected screen coordinates;
+ * shared coordinate conversions support both painting and interaction.
+ * Boundary: runtime/geometry.js owns production cameraVector/project and
+ * reviewedTerminalGlyph; this module does not own the 27 terminal glyph registry.
+ * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ */
+/*
+ * SEMANTIC VS TERMINAL BOUNDARY
+ * This file maps named concepts into spatial stages (e.g. affect axes,
+ * Is/Ought and Thoughts). It does not author the reviewed terminal glyphs.
+ * If a terminal appears flat, inspect reviewedTerminalGlyph in geometry.js
+ * before changing these semantic layouts. If a stage axis appears wrong,
+ * inspect semanticSpec/semanticProject and the matching hit-test conversion.
+ * Pedagogical invariant: axis direction and concept identity survive camera
+ * motion; decorative perspective must not reverse meaning or selection.
+ *
+ * Responsibility zones (source order): semantic identities and projection;
+ * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
+ * Thoughts product space; semantic scene dispatch; affect alternatives;
+ * navigation zoom. These zones share manifest-scoped bindings with geometry.js.
+ * Do not split or reorder without checking manifest order, hit registration,
+ * camera projection, animation, Gallery and OBS consumers.
+ * Function navigation (search symbols rather than fixed line numbers):
+ * semanticSpec: semantic topology and identity; semanticProject: camera-aware placement;
+ * affectStageLayout / valenceBLayout: affect/valence coordinate systems;
+ * isGyro* functions: Is-space rings and projection;
+ * drawAffectLenses: affect display; animation.js: frame sequencing.
+ * The native cameraVector/project authority lives in geometry.js, not here.
+ * Conceptual terminal object distinctions: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ * Source ownership and publication: Applications/Triangles/README.md.
+ * Coordinate contract: semantic coordinates are not Canvas pixels; keep selection
+ * and hit-testing aligned with rendered projection when changing a layout.
+ */
 /* ===== runtime/semantic-geometry.js ===== */
 /* Semantic and dimensional geometry, including PAD, Valence and Is renderers. */
 /* ===== Design 58: continuous model geometry ===== */
@@ -8204,6 +8780,14 @@ function semanticZoom(navigation, time) {
  * Dependencies: geometry.js paints scenes; state.js supplies phase and transition records; navigation.js initiates motion.
  * Invariant: Keep the requestAnimationFrame clock and reduced-motion/phase semantics intact.
  * This module is concatenated into the shared Triangle runtime in manifest order.
+ */
+/* MOTION / PEDAGOGY CONTRACT
+ * The clock here drives shared scenes and navigation, not a separate terminal
+ * animation system. A terminal's motion must clarify its semantic change:
+ * alternatives remain alternatives; a chosen route becomes committed;
+ * an invariant persists across contexts. Verify the same meaning in a
+ * stationary frame and under reduced motion. Preserve final-frame navigation
+ * completion and Gallery timeline seeking when adjusting interpolation.
  */
 /* === Frame orchestration and transition rendering === */
 /* Triangle frame orchestration. Uses shared navigation, camera, phase, and Canvas state. */
@@ -12597,7 +13181,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mapMode&&!e.default
  * Invariant: Glow sampling and overlays are optional; do not modify foreground renderer pixels or block native drawing.
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
-/* OBS presentation only. The normal renderer and its foreground pixels are never modified. */
+/* OBS presentation only. The normal renderer and its foreground pixels are never modified.
+ * Diagnostic boundary: apparent terminal flatness is a geometry.js concern;
+ * this optional layer samples visible occupancy and adds glow only.
+ * The semantic silhouette and foreground paint order must remain legible
+ * with the overlay disabled. Never fix terminal depth by blurring the scene.
+ * Source of truth for reviewed identities: geometry.js and Terminal Object Audit.
+ */
 // === Raster occupancy sampling ===
 function obsAlphaBounds(rgba, w, h, rect) {
     const result = [];
