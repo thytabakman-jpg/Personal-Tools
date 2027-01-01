@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../staged/components/model/object-registry.js'), 'utf8');
-const index = vm.runInNewContext(source + '\\n tdRelationshipIndex');
+const index = vm.runInNewContext(source + '\n tdRelationshipIndex');
 
 test('relationship identity is stable, typed and non-navigable', () => {
   const spaces = { Thoughts: { relationships: [
