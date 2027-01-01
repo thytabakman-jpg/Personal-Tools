@@ -142,7 +142,16 @@ the shared release process records exact compatible Job 3 integration and Job 5 
 
 **Execution owner:** [Drawing Library README: required sequence](../../docs/README.md#live-page-and-github-pages-publication) and [one-command preparation](../../docs/README.md#phase-5-one-command-edit-preparation-and-regression-gates) are the canonical, detailed instructions. The checklist below preserves the known cache regression without creating a competing release route.
 
-For cache-safe SVG replacement, catalogue changes, script versioning and live asset diagnostics, follow the [Drawing Library agent's asset-replacement procedure](../../docs/AGENTS.md#drawing-library-asset-replacement-and-cache-regression-2026-12-28). That file owns the six preventive regression steps; this release guide owns publication and handoff boundaries. Do not treat a past incident receipt as current publication evidence.
+**Local cache and asset-replacement procedure (self-contained release entry point):**
+
+1. `docs/index.html` loads the versioned catalogue and application scripts in that order. Keep stable, explicit version query strings; avoid runtime `document.write` cache busting or special-case visibility overrides.
+2. When replacing an SVG at the same path, update that card's `sourceUrl` in `docs/Library Catalogue v1.js` with a new stable version query. Changing SVG bytes alone may leave an old cached preview.
+3. For catalogue changes, verify unique numeric IDs, category and question mapping, source URLs, search/status behaviour and the normal Combined People view. Preserve user filters and localStorage deletion state.
+4. Update the static catalogue script version when catalogue content changes, and the application script version when application code changes. Validate JavaScript syntax and referenced SVG paths.
+5. Verify the actual GitHub Pages build for the merged `main` revision, compare published page, scripts and SVG bytes with the revision, and inspect the normal UI. A merge is not proof of publication. Use only authorised free computing.
+6. If the live view differs from GitHub, inspect HTML, catalogue, application script, SVG URL and browser cache separately before modifying artwork or adding rendering exceptions. Preserve unrelated working code.
+
+These are local release-entry instructions, not an additional gate or a competing publication workflow. [Drawing Library agent instructions](../../docs/AGENTS.md#drawing-library-asset-replacement-and-cache-regression-2026-12-28) provide the corresponding editing-level procedure. Historical incident receipts do not establish current publication status.
 
 ## Drawing Library repository layout and source ownership
 
