@@ -1,5 +1,7 @@
 # Claude technical context
 
+**For agents entering through this document:**
+
 This index links to the seven canonical context documents in this folder. Their headings and task relationships are preserved.
 
 - [Shared context](CLAUDE%20Extended%20Context.md)
