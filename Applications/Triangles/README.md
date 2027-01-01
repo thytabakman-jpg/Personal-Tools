@@ -37,6 +37,8 @@ python Applications/Triangles/tools/build.py --verify --output triangle-local-bu
 
 Follow [native `cameraVector()` and `project()`](staged/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](staged/components/runtime/geometry.js) → [Gallery adapter camera-state forwarding](staged/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The [experimental helper](staged/components/runtime/terminal-3d-primitives.js) is not part of the production manifest. This is a navigational chain, not an additional release process.
 
+**Local reference-integrity check:** run `python3 Applications/Triangles/tools/check_contextual_navigation.py` from the repository root. The [checker](tools/check_contextual_navigation.py) detects missing local Markdown destinations, drifting line-number anchors and missing declared production symbols in the documented camera, semantic layout, animation and Gallery adapter modules. It does not validate external URLs, runtime invocation or pedagogical quality; inspect actual callers and tests for those questions. This check runs locally and does not require hosted Actions minutes.
+
 ## Navigation acceptance examples
 
 Use these examples to verify that contextual navigation reaches the existing owner **before** proposing new code. Each route names a stable function or responsibility; search the linked file for the symbol, then inspect its actual callers and manifest membership. A file link alone is not evidence that a function is invoked.
