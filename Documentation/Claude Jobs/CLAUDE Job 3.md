@@ -7,6 +7,7 @@
 
 ## Starting Point
 
+
 ### Start here
 
 **Learning and technical outcome:** Learners see the **correct approved composition for the original question or variation**, can interpret its intended educational relationship alongside readable question text, and receive verified updates to accepted cards without silently substituting experimental Library artwork. **Success evidence:** stable answer identity, correct composition-to-question alignment, readable visual meaning in the actual target, and source-to-target revision fidelity.
@@ -21,28 +22,27 @@
 
 **Primary references:** [Extended technical context](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md) · [Evidence register](../../docs/Job%203%20Evidence%20v1.md) · [Job 2 compositions](CLAUDE%20Job%202.md) · [Study Guide source map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Knowledge%20Web.md) · [Shared release](../Integration/CLAUDE%20Release.md).
 
-## Verification and Completion
+## Ownership and Authority
 
-### Completion and handoff rules
 
-1. **Close 3A, 3B or 3C** only after its named deliverable, original/variation identity coverage, revision-pinned implementation, negative-path checks and observed target rendering are documented. Record a verified no-change outcome with inspected source and target SHAs.
-2. **Declare Job 3 DONE** only when all **3 boxes** are checked, the evidence register shows each stage DONE, and source-to-target mappings, fallback, width and accepted-update behaviour have passed relevant regressions. Commit the evidence and checklist.
-3. **If incomplete**, retain unchecked IDs, record the verified completion count out of 3, actual blockers and unaffected completed work. Do not treat missing Job 2 approval as permission to install a candidate; test selection logic with fixtures until approved inputs are available.
-4. **Ownership:** Job 1 owns individual card content, Job 2 owns composition design and owner approval, Job 3 owns native Study Guide mapping, selection, layout and accepted-card updates, Job 5 owns shared interactive runtime. Shared release owns publication and live verification. No paid or limited Actions allowances without explicit task-specific permission.
+### Drawing Library repository layout and source ownership
 
-## Exceptions and Boundaries
+For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Prepare Library v1.py" --write`; verify with `python3 "docs/Prepare Library v1.py" --check`, which runs the underlying library, artwork and reference checks. Keep `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` available for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
 
-### Reference: six-job orchestration rules
+## Navigation
 
-**Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
 
-Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain checked Job 3 boxes and their revision-pinned evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 4 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. Use authorized free compute; paid or limited allowances require explicit task-specific permission.
+### Relevant links
 
-[Shared context](../Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md) · [Job 3 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md)
-
-Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset updates and integration. [Job 2](CLAUDE%20Job%202.md) owns educational composition decisions and records approved composition IDs, source revisions, dependencies and owner review in [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md); Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and the shared release process owns release. Execute only assigned work and follow [CLAUDE.md](../../CLAUDE.md).
+- **SVG component reference:** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) is useful for source-level grouping and visual review when qualifying reusable SVG slots. Claude may not have access to the plugin; follow [Library instructions](../../docs/AGENTS.md) and preserve source references, transforms and definitions. This does not replace runtime integration tests.
+- **Library source slots:** [Library app](../../docs/Library%20App%20v1.js), [Library guidance](../../docs/README.md), [card link and dependency tool](../../docs/Card%20Links%20v1.py), [reuse example](../../docs/Composition%20Templates/Reuse%20Example%20v1.svg) and [Library validator](../../docs/Check%20Library%20v1.py).
+- **3A:** [question and answer data](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/book.json), [question mappings](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json), [content editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [Companion rendering](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/scripts/39-modules-companion-development.js).
+- **3B:** [Companion editing and layout contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) and [Study Guide source map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Knowledge%20Web.md).
+- **Related interactive visuals:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Job 5](CLAUDE%20Job%205.md).
+- **Source boundary:** [Study Guide instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md); keep private question data and source out of the public repository.
 
 ## Operating Instructions
+
 
 ### Active checklist
 
@@ -61,31 +61,35 @@ Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset upda
 
 Detailed work, safeguards and acceptance tests are in [Job 3 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md). Use existing verified static SVG infrastructure and do not repeat completed work unless a regression or changed contract requires it.
 
-## Navigation
-
-### Relevant links
-
-- **SVG component reference:** [SVG Repair (private ChatGPT plugin)](https://chatgpt.com/plugins/plugins_6b29dc412f688191804590d5f22d908b) is useful for source-level grouping and visual review when qualifying reusable SVG slots. Claude may not have access to the plugin; follow [Library instructions](../../docs/AGENTS.md) and preserve source references, transforms and definitions. This does not replace runtime integration tests.
-- **Library source slots:** [Library app](../../docs/Library%20App%20v1.js), [Library guidance](../../docs/README.md), [card link and dependency tool](../../docs/Card%20Links%20v1.py), [reuse example](../../docs/Composition%20Templates/Reuse%20Example%20v1.svg) and [Library validator](../../docs/Check%20Library%20v1.py).
-- **3A:** [question and answer data](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/book.json), [question mappings](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/data/bookMappings.json), [content editing](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/CONTENT_EDITING.md) and [Companion rendering](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/purple-book/scripts/39-modules-companion-development.js).
-- **3B:** [Companion editing and layout contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) and [Study Guide source map](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Knowledge%20Web.md).
-- **Related interactive visuals:** [Triangle source overview](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/triangle/README.md), [Triangle editing contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/TRIANGLE_VISUAL_EDITING.md) and [Job 5](CLAUDE%20Job%205.md).
-- **Source boundary:** [Study Guide instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/AGENTS.md); keep private question data and source out of the public repository.
-
-## Verification and Completion
-
-### Reference: implementation and release handoff
-
-For each active task record the exact source and integration SHA, changes, mapping or interface contract, tests and limitations. Check actual rendering and preserve existing behaviour, safe conflict handling and recoverable fallback. Job 2 owns educational approval. Hand verified implementation to [the shared release process](../Integration/CLAUDE%20Release.md); publication and live verification are separate. No unauthorised paid or limited compute or publication.
-
-## Operating Instructions
 
 ### Interactive visuals boundary
 
 Shared interactive Triangle renderer and adapter work now belongs to Job 5, including its source identity and compatibility contract. Job 3 focuses on Study Guide educational content, accepted card updates, selection and width. The linked extended context retains the former 2C specification for use by Job 5.
 
-## Ownership and Authority
+## Verification and Completion
 
-### Drawing Library repository layout and source ownership
 
-For Drawing Library work in `thytabakman-jpg/Personal-Tools`, use [the organized folder guide](../../docs/Organized%20Folders%20v1.md) and [the dependency audit](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). Canonical editing sources remain `docs/Drawings/`, `docs/Feedback/`, and original application, catalogue, script, mapping, template and workshop files directly under `docs/`. Organized `docs/Artwork/`, `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/`, and `docs/Workshops/` are published/navigation mirrors, not separate editing sources. The website loads organized runtime assets, so update both mirrors after editing canonical files using `python3 "docs/Prepare Library v1.py" --write`; verify with `python3 "docs/Prepare Library v1.py" --check`, which runs the underlying library, artwork and reference checks. Keep `docs/Sync Library v1.py` and `docs/Sync Artwork v1.py` available for targeted diagnosis. Preserve existing `Drawings/` and `Feedback/` public URLs, composed SVG `data-source` references, catalogue IDs and browser-saved edits. Changes are not live until the relevant deployment is verified. This repository-layout guidance is separate from Claude Job 1–6 scope and does not renumber, retire or replace any job.
+### Completion and handoff rules
+
+1. **Close 3A, 3B or 3C** only after its named deliverable, original/variation identity coverage, revision-pinned implementation, negative-path checks and observed target rendering are documented. Record a verified no-change outcome with inspected source and target SHAs.
+2. **Declare Job 3 DONE** only when all **3 boxes** are checked, the evidence register shows each stage DONE, and source-to-target mappings, fallback, width and accepted-update behaviour have passed relevant regressions. Commit the evidence and checklist.
+3. **If incomplete**, retain unchecked IDs, record the verified completion count out of 3, actual blockers and unaffected completed work. Do not treat missing Job 2 approval as permission to install a candidate; test selection logic with fixtures until approved inputs are available.
+4. **Ownership:** Job 1 owns individual card content, Job 2 owns composition design and owner approval, Job 3 owns native Study Guide mapping, selection, layout and accepted-card updates, Job 5 owns shared interactive runtime. Shared release owns publication and live verification. No paid or limited Actions allowances without explicit task-specific permission.
+
+
+### Reference: implementation and release handoff
+
+For each active task record the exact source and integration SHA, changes, mapping or interface contract, tests and limitations. Check actual rendering and preserve existing behaviour, safe conflict handling and recoverable fallback. Job 2 owns educational approval. Hand verified implementation to [the shared release process](../Integration/CLAUDE%20Release.md); publication and live verification are separate. No unauthorised paid or limited compute or publication.
+
+## Exceptions and Boundaries
+
+
+### Reference: six-job orchestration rules
+
+**Blockers are costly incomplete work, not successful outcomes.** Prioritise a justified, reversible path to finishing the task. Defer only when proceeding requires an unsupported consequential assumption or unacceptable risk. A deferred task stays unfinished, reduces the reported completion percentage, and remains in the active job queue with the precise missing decision or evidence. Recording a blocker never counts as completing the task. Do not ask the owner mid-run; continue independent work and revisit after all six jobs.
+
+Once the owner approves the six-job sequence, execute this job autonomously, including in-scope edits, moves, refactors, tests, integration and applicable release steps. Check only directly relevant files, linked instructions and obvious references. Make reasonable reversible choices. For a decision that cannot responsibly be made, document the exact question and missing information in this job's files, defer only dependent tasks and finish all independent work without asking the owner. Keep this plan, its extended context, shared indexes and cross-job references accurate as tasks close; retain checked Job 3 boxes and their revision-pinned evidence; remove only obsolete duplicate queues without erasing durable procedures or essential links. At this job's end, record an explicit task inventory, verified completed count, defensible completion percentage, unfinished tasks, exact blockers and information needed to resolve them. Continue automatically to Job 4 even if this job remains partially incomplete. After all six jobs, revisit its blockers using later findings, update its report and leave unresolved questions in this job's files. Unresolved questions belong only in this job's documentation, never as questions in the owner's chat. Send no intermediate chat messages; after the six-job sequence and retry pass, send only one concise final chat message containing the verified completion percentage for each of Jobs 1–6; keep all detailed explanations and questions in the job files. Do not request routine approval. Use authorized free compute; paid or limited allowances require explicit task-specific permission.
+
+[Shared context](../Claude%20Extended%20Context/CLAUDE%20Extended%20Context.md) · [Job 3 extended context](../Claude%20Extended%20Context/CLAUDE%20Job%203%20Extended%20Context.md)
+
+Job 3 owns Study Guide selection, layout, identity, mapping, accepted-asset updates and integration. [Job 2](CLAUDE%20Job%202.md) owns educational composition decisions and records approved composition IDs, source revisions, dependencies and owner review in [Job 2 Evidence](../../docs/Job%202%20Evidence%20v1.md); Job 4 owns production Triangle choreography, Job 5 owns Drawing Library features, and the shared release process owns release. Execute only assigned work and follow [CLAUDE.md](../../CLAUDE.md).
