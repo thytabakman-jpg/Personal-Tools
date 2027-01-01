@@ -21,7 +21,6 @@ Use [current task routes](#start-here-current-task-routes) for action ownership.
 - [Tool selection and boundaries](#tool-selection-and-boundaries)
 - [Persistent system navigation](#persistent-system-navigation)
 - [Optional controller](#optional-controller)
-- [Development priorities](#development-priorities)
 - [Recovery and migration constraints](#recovery-and-migration-constraints)
 - [Tool continuity and terminology](#tool-continuity-and-terminology)
 
@@ -95,6 +94,8 @@ Current collaboration and optimization behaviour is governed by the [v2 collabor
 
 ## Purpose and navigation
 
+**Development and recovery:** Preserve independent tool ownership, reconcile recovered specification material with provenance, trace each obligation to implementation or an explicit unresolved disposition, and verify bounded tools before claiming composition success. The [Tool Documentation Standard](Tool%20Documentation%20Standard.md) governs document boundaries; [Operations](Operations.md) governs release synchronization; the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md) is optional where applicable.
+
 This README is the current navigation index. The task router and current implementation are authoritative for navigation; historical snapshots are not evidence of current runtime status. It is not a second tool specification. The [root README](../README.md) owns the system goal and execution/distribution procedure; the [Tool Documentation Standard](Tool%20Documentation%20Standard.md) owns cross-tool boundary rules and information architecture; the [Knowledge Web](Knowledge%20Web.md) owns typed relationship and file navigation. Individual specifications own exact semantics, evidence obligations and implementation correspondence.
 
 Host-side operations: [Repository Maintenance](../Maintenance/README.md), including the read-only Local YAML Inventory and GitHub Maintenance utilities (separate from the portable reasoning tools).
@@ -144,14 +145,6 @@ The [root execution boundary](Operations.md#persistent-execution-boundary) and [
 ## Optional controller
 
 [ICC](../ICC/ICC%20Specification.md) coordinates available tools through admitted host callbacks and actual receipts, without mandatory named tools or altering their governing jobs. It is not an additional tool family. See [implementation](../ICC/icc.py) and [controller tests](../Tests/test_icc.py). Historical version and test receipts are retained in the [README evidence archive](History/Readme%20Evidence/README.md); current qualification requires fresh evidence.
-
-## Development priorities
-
-1. Preserve the system goal, independent tool ownership and optional composition. Resolve material cross-tool semantic collisions before expanding implementation.
-2. Keep the root README as the task router and [Operations](Operations.md) as the execution reference; use commit-pinned evidence for history.
-3. Reconcile each specification's recovered material into its numbered sections, distinguishing duplicates, variants, unresolved claims and source-specific research. Preserve provenance and protected behaviour; use the [Compile protocol](https://github.com/thytabakman-jpg/Take-5/blob/main/Compile%20Prompt.md) where applicable, not as a mandatory runtime chain.
-4. Trace obligations to local realization, admitted Core, host responsibility or explicit unresolved disposition. Compare independently callable operations with their evidence and tests. Improve bounded operations incrementally; verify individual tools before claiming composition success.
-5. Synchronize only when required by the [root release procedure](Operations.md#portable-release-synchronization).
 
 ## Recovery and migration constraints
 
