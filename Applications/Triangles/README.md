@@ -1,10 +1,10 @@
 # Triangles — independent application and release source
 
-**Status:** Stage 3 Phase 1 Jobs 1 and 2 qualified and merged. Job 3 release merged in [PR #66](https://github.com/thytabakman-jpg/Personal-Tools/pull/66); [Pages publication](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53072941330) and live verification are pending. Follow the [authoritative living plan](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md).
+**Status:** Canonical standalone public Triangle source; release published and live-verified. The old ICC standalone export trigger is retired. The combined Study Guide has a private compatibility source until its own migration.
 
 ## Source and execution
 
-The reviewed public Triangle source is in `staged/`: manifest, 51 CSS/JS resources, nine markup fragments, shell, public-only Companion renderer/data, sanitised visuals and native component adapters. Private originals and production ownership remain in ICC-System until controlled cutover.
+The reviewed public Triangle source is in `staged/`: manifest, 51 CSS/JS resources, nine markup fragments, shell, public-only Companion renderer/data, sanitised visuals and native component adapters. Private originals remain the Study Guide compatibility source; Personal-Tools is the owner of the public application.
 
 Local build:
 
@@ -22,6 +22,12 @@ The release command uses local source, the canonical Gallery template, public-da
 
 ## Verified boundary
 
-Job 1 passed [run 53068173084](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53068173084) at `f7626fc6703573bee3cd311d2f0b152548e538f4`: independent checkout/build, generated HTML validation, 12 component browser tests, normal standalone rendering and transparent OBS query mode. Source-level review removed private research links and owner-only editing functionality. Physical OBS and live release verification remain outstanding.
+Job 1 passed [run 53068173084](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53068173084) at `f7626fc6703573bee3cd311d2f0b152548e538f4`: independent checkout/build, generated HTML validation, 12 component browser tests, normal standalone rendering and transparent OBS query mode. Source-level review removed private research links and owner-only editing functionality. Physical OBS Interact remains untested; browser OBS mode and live public release checks passed.
 
-Job 2 retained exact candidate/rollback evidence. Job 3 promotes the byte-identical four artifacts through the existing GitHub Pages workflow and verifies live routes before retiring the old export. No Study Guide source or publication was changed. No paid runners or private checkout credentials are required for the public candidate build.
+The cutover passed [Pages publication](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53072941330), [live asset verification](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073139918) and [browser regression](https://github.com/thytabakman-jpg/Personal-Tools/actions/runs/53073140020). No Study Guide source or publication was changed.
+
+## Publish a standalone release
+
+1. Pin and cleanly check out the intended Personal-Tools source revision. Run `prepare_release.py` as above on authorized local/private self-hosted Windows; retain the generated receipt and the rollback directory. ICC repository source is not required.
+2. On a review branch copy only `index.html`, `component.html`, `gallery.html`, `release.json` into `docs/Triangles/` using binary-safe copying; verify SHA-256 and byte lengths against the receipt and ensure the Git bytes match. Open a PR; merge only the qualified artifacts.
+3. Existing [Pages publication](../../.github/workflows/publish-drawing-library.yml) publishes the generated output. Verify the live receipt and exact file hashes, Gallery inspection, navigation/animation and OBS query; test physical OBS Interact on the owner's equipment when available. Roll back by restoring the prior verified four Git blobs and republishing if necessary. Never publish the Study Guide for a standalone Triangle release.

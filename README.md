@@ -7,9 +7,7 @@ This repository contains two independently maintained systems: the [My Drawing L
 | Task | Canonical starting point | Publication or verification |
 |---|---|---|
 | Find, create, or edit educational SVGs | [Drawing Library task router](docs/README.md), [Drawings](docs/Drawings/), [Feedback](docs/Feedback/) | [Library release procedure](Documentation/Integration/CLAUDE%20Release.md) |
-| Inspect Triangle 3D artwork or change geometry and animation | [ICC-System Triangle source](https://github.com/thytabakman-jpg/ICC-System/tree/main/Projects/Study%20Guide/Resources/triangle) | [Standalone Triangle release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure) |
-
-For the active source transfer (distinct from production release instructions), follow the [Visual Sites Architecture Living Plan](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md). The public candidate has passed its independent build and initial browser qualification; production ownership remains in ICC-System until controlled cutover.
+| Inspect Triangle 3D artwork or change geometry and animation | [Canonical Triangles application](Applications/Triangles/) | [Independent release procedure](Applications/Triangles/README.md#publish-a-standalone-release) |
 | Change Library or Triangle Gallery interface | [Drawing Library source and task router](docs/README.md); [canonical Gallery application](Applications/Triangle%20Gallery/) | [Pages publishing workflow](.github/workflows/publish-drawing-library.yml) |
 | Change Python tools | [Core](Core/), [Tools](Tools/), [Personal Tools documentation](Documentation/README.md) | [Tests](Tests/) and task-specific verification |
 | Find an agent's task-specific instructions | [Agent entry point](CLAUDE.md), [Drawing Library agent instructions](docs/AGENTS.md) | The relevant source-specific release procedure |
@@ -27,7 +25,7 @@ Edit the [canonical Workshop source](Applications/Exposure%20Therapy%20Workshop/
 
 ## Direct route: standalone Triangles
 
-For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or its OBS clean display, go directly to the [ICC-System standalone release procedure](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/triangle/README.md#standalone-release-procedure). ICC-System owns the canonical Triangle source and private qualification; this repository owns the reviewed public release files under [`docs/Triangles/`](docs/Triangles/) and the existing GitHub Pages publication route. This does **not** use ChatGPT Sites and does **not** retire or modify the combined Study Guide website. A source commit, qualified export, public release commit and verified live Pages result are separate evidence.
+For standalone [Tzvi's Triangles](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) or OBS clean display, go to the [independent release procedure](Applications/Triangles/README.md#publish-a-standalone-release). Personal-Tools owns the canonical public application and reviewed generated artifacts under `docs/Triangles/`; the existing Pages workflow publishes them. The private Study Guide compatibility copy in ICC-System is not an independent standalone release authority. Do not modify or deploy the Study Guide as part of standalone publication.
 
 ## Cross-system ownership boundaries
 
