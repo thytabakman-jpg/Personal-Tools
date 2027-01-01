@@ -585,12 +585,25 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   const aa=spatial(a),bb=spatial(b);
   line(aa,bb,c,c,width(w),opacity,paint);
  };
+ // Native camera depth controls apparent radius. A local highlight gives
+ // projected junctions a readable spherical volume without another projector.
  const spatialNode=(v3,size=.045,opacity=.85)=>{
   if(opacity<=0)return;
-  const q=spatial(v3);paint.save();paint.globalAlpha*=opacity;
-  paint.beginPath();paint.arc(q.x,q.y,Math.max(.7,r*size*q.f),0,2*pi);
-  paint.fillStyle=c;paint.fill();paint.restore();
+  const q=spatial(v3),radius=Math.max(.7,r*size*q.f);
+  paint.save();paint.globalAlpha*=opacity;
+  paint.beginPath();paint.arc(q.x,q.y,radius,0,2*pi);
+  if(radius>=2.2){
+   const light=paint.createRadialGradient(q.x-radius*.28,q.y-radius*.30,radius*.08,q.x,q.y,radius);
+   light.addColorStop(0,'#ffffff');
+   light.addColorStop(.25,c);
+   light.addColorStop(1,'#101b31');
+   paint.fillStyle=light;
+  }else paint.fillStyle=c;
+  paint.fill();paint.restore();
  };
+ // Camera-space positive z is farther away. Stable far-to-near order keeps
+ // near branches and repeated context markers legible during host rotation.
+ const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
  const spatialLoop=(centre,rad,plane='yz',opacity=.48)=>{
   const pts=Array.from({length:41},(_,i)=>{const a=i*2*pi/40,u=rad*Math.cos(a),v=rad*Math.sin(a);
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:[centre[0]+u,centre[1]+v,centre[2]];});
@@ -609,7 +622,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
   spatialNode(origin,selectedMode?.052:.055);
   spatialNode(fork,selectedMode?.052:.055);
-  endpoints.forEach((endpoint,index)=>{
+  spatialFarToNear(endpoints.map((endpoint,index)=>({endpoint,index})),item=>item.endpoint).forEach(({endpoint,index})=>{
    const selected=selectedMode&&index===selectedIndex;
    const opacity=selectedMode?(selected?.98:.34):.70;
    spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
@@ -701,7 +714,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    }
    case 'Necessity': {
     // One invariant across distinct contexts, not one selected alternative.
-    necessityContextsModel().forEach(({centre,vertices,loopRadius,loopPlane})=>{
+    spatialFarToNear(necessityContextsModel(),context=>context.centre).forEach(({centre,vertices,loopRadius,loopPlane})=>{
      spatialLoop(centre,loopRadius,loopPlane,.48);
      for(let index=0;index<vertices.length;index++){
       spatialLine(vertices[index],vertices[(index+1)%vertices.length],.91,1.3);
