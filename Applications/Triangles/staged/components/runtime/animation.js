@@ -16,6 +16,17 @@
  */
 /* === Frame orchestration and transition rendering === */
 /* Triangle frame orchestration. Uses shared navigation, camera, phase, and Canvas state. */
+// === Relationship motion phase and envelope ===
+function relationPhaseOffset(label){
+ let h=0;for(let i=0;i<label.length;i++)h=(h*31+label.charCodeAt(i))>>>0;
+ return (h%997)/997;
+}
+function relationMotion(label,seconds){
+ const period=(RELATION_MOTION[label]||['',3.2])[1];
+ const phase=motionCycle(seconds/period+relationPhaseOffset(label));
+ return {phase,power:motionEnvelope(phase,.08,.22,.66,.94),opacity:.9};
+}
+
 // Portal interpolation is pure; drawZoom and draw retain renderer side effects.
 // Blend matching portal vertices in destination coordinates without changing their identities.
 function interpolatePortalVertices(target, portalPoints, anchor, destination, at, scale, ratio, morph) {
