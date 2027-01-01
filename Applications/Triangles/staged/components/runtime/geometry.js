@@ -1539,6 +1539,19 @@ function sceneRelationshipIndex(relationships){
  sceneRelationshipIndexCache.set(relationships,byNode);
  return byNode;
 }
+// Relationship clearance is a geometry concern shared by triangle faces,
+// the coloured core and the relationship highlight. Compute it once per edge
+// so these three painters cannot disagree about the reserved glyph space.
+function sceneEdgeClearances(points,relationshipsByNode,space,cameraZoom,scale,detail,coreAlpha){
+ return points.map((a,index)=>{
+  const b=points[(index+1)%points.length];
+  const record=relationshipsByNode.get(a.n)?.get(b.n);
+  if(!record||!links||detail<=0||coreAlpha<=0||space==='root'||typeof Path2D==='undefined')return 0;
+  const length=Math.hypot(b.x-a.x,b.y-a.y);
+  if(length<48||!relationGlyphPaths(record.label))return 0;
+  return relationGlyphRadius(length,cameraZoom*scale)*1.12;
+ });
+}
 // AI CONTRACT: top-level scene compositor and hit-registration owner.
 // k selects a semantic space; camera is the production camera object.
 // opts.override supplies already projected points; otherwise coords(k,camera)
@@ -1574,7 +1587,7 @@ function drawScene(k, camera, opts = {}) {
     ctx.globalAlpha *= alpha;
     const localEdgeHits = [], labelItems = [];
     const relationshipsByNode = sceneRelationshipIndex(data[k].relationships);
-    const edgeClearances=pts.map((a,i)=>{const b=pts[(i+1)%pts.length],record=relationshipsByNode.get(a.n)?.get(b.n);if(!record||!links)return 0;const length=Math.hypot(b.x-a.x,b.y-a.y);return detail>0&&coreAlpha>0&&k!=='root'&&typeof Path2D!=='undefined'&&length>=48&&relationGlyphPaths(record.label)?relationGlyphRadius(length,camera.zoom*scale)*1.12:0;});
+    const edgeClearances=sceneEdgeClearances(pts,relationshipsByNode,k,camera.zoom,scale,detail,coreAlpha);
     ctx.save();clipVisualGeometry();
     // The same three coloured edges are present in the miniature portal and in the expanded scene.
     if (!camera.xray && detail > 0) {
