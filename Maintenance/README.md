@@ -2,6 +2,18 @@
 
 Version: 1.3 | Host-side utilities, separate from the portable reasoning runtime.
 
+## Choose the existing maintenance owner
+
+| Task | Existing section |
+|---|---|
+| Classify a portable Library upload or reconciliation | [Personal Tools Library release publishing](#personal-tools-library-release-publishing) |
+| Inspect bounded persistent host execution | [Persistent native execution](#persistent-native-execution) |
+| Inventory YAML responsibilities without changing files | [Local YAML Inventory](#local-yaml-inventory) |
+| Plan safe GitHub branch cleanup | [GitHub Maintenance](#github-maintenance) |
+| Check evidence and refresh requirements | [Verification and refresh](#verification-and-refresh) |
+
+These utilities have different owners and safety boundaries. Selecting a section does not authorize execution, publication or destructive changes.
+
 ## Personal Tools Library release publishing
 
 [Decision helper](library_release.py) · [Tests](test_library_release.py)
