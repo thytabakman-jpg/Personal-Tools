@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const manifest=JSON.parse(readFileSync(path.join(root,'modules.json'),'utf8'));
+const context=vm.createContext({console,window:{}});
+const read=p=>readFileSync(path.join(root,p),'utf8');
+vm.runInContext(read('fixture.js'),context);
+for(const module of manifest)vm.runInContext(read(module),context,{filename:module});
+console.log(vm.runInContext('fixtureVerify()',context));

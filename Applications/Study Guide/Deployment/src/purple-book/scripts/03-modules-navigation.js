@@ -1,0 +1,1 @@
+(function(PB){'use strict';let handler;PB.navigation=Object.freeze({bind(value){if(handler)throw Error('Navigation already bound');handler=value;},invoke(name,...args){if(!handler||typeof handler[name]!=='function')throw Error('Navigation unavailable '+name);return handler[name](...args);}});})(PB_MODULE("modules/navigation.js",[],["navigation"]));
