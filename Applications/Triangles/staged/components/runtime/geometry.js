@@ -467,6 +467,19 @@ function modalAlternativesModel(identity,progress=0){
  const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
  return {origin,fork,endpoints,selectedIndex,marker};
 }
+// Necessity encodes one identical invariant in several distinct contexts.
+// Context placement is world-space; local vertices are relative to each centre.
+// This model is independent of Canvas, camera, animation and screen scale.
+function necessityContextsModel(){
+ const centres=[[-.57,0,-.46],[0,0,.34],[.57,0,-.26]];
+ const invariant=[[0,-.115,0],[0,.07,-.105],[0,.07,.105]];
+ return centres.map(centre=>({
+  centre,
+  vertices:invariant.map(offset=>offset.map((value,axis)=>centre[axis]+value)),
+  loopRadius:.25,
+  loopPlane:'yz'
+ }));
+}
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -649,24 +662,15 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;
    }
    case 'Necessity': {
-    // The contexts differ in 3D location, while the same triangular invariant
-    // appears inside each one. Necessity is not a single selected alternative.
-    const contexts = [
-     [-.57, 0, -.46],
-     [0, 0, .34],
-     [.57, 0, -.26]
-    ];
-    contexts.forEach(centre => {
-     spatialLoop(centre, .25, 'yz', .48);
-     const lower = [centre[0], centre[1] - .115, centre[2]];
-     const upperNear = [centre[0], centre[1] + .07, centre[2] - .105];
-     const upperFar = [centre[0], centre[1] + .07, centre[2] + .105];
-     spatialLine(lower, upperNear, .91, 1.3);
-     spatialLine(upperNear, upperFar, .91, 1.3);
-     spatialLine(upperFar, lower, .91, 1.3);
-     spatialNode(centre, .025, .58);
+    // One invariant across distinct contexts, not one selected alternative.
+    necessityContextsModel().forEach(({centre,vertices,loopRadius,loopPlane})=>{
+     spatialLoop(centre,loopRadius,loopPlane,.48);
+     for(let index=0;index<vertices.length;index++){
+      spatialLine(vertices[index],vertices[(index+1)%vertices.length],.91,1.3);
+     }
+     spatialNode(centre,.025,.58);
     });
-    lab([0, .70], 'Same invariant in every context');
+    lab([0,.70],'Same invariant in every context');
     break;
    }
    case 'Desire':{
