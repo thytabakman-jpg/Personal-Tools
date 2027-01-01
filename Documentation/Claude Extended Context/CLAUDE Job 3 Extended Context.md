@@ -6,11 +6,15 @@ The current job assignment and numbering in this document take precedence over h
 
 **Current routing:** 3A selection, 3B adaptive width and 3C accepted-card updates. The former 2C runtime contract belongs to Job 5. Source-slot lifecycle, transfer records, regression checks and safeguards below remain applicable to Job 3 where relevant. For accepted existing assets investigate immediate, refresh and deployment paths without treating Library experiments as accepted content.
 
-## Historical technical reference: shared infrastructure
+## Navigation
+
+### Historical technical reference: shared infrastructure
 
 [Job 2](../Claude%20Jobs/CLAUDE%20Job%202.md) · [Shared context](CLAUDE%20Extended%20Context.md)
 
-## Operational source map
+## Ownership and Authority
+
+### Operational source map
 
 | Source or owner | Purpose | Edit boundary |
 |---|---|---|
@@ -25,7 +29,7 @@ The current job assignment and numbering in this document take precedence over h
 | [Companion source](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Resources/shared/data/companion-tabs.json) | Deployable Companion default/override state | Reconcile exact target, never overwrite unrelated entries |
 | [Static resources](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/SVG_RESOURCES.md) | Static SVG literals owned by modules | Staging/export path, not native Companion or Feedback editor |
 
-## System lifecycle and ownership
+### System lifecycle and ownership
 
 | Object | Authority | Minimum traceability |
 |---|---|---|
@@ -38,25 +42,31 @@ The current job assignment and numbering in this document take precedence over h
 Resolve rename/deletion dependencies, repeated slots, ID collisions, nested references (currently unsupported), accessibility, colour/fidelity, viewBox and clipping before promising generality. Test local browser source edits separately from published revisions. A downloadable flattened SVG can be a valid transport but is not a live dependency; record it as materialised and regenerate deterministically on approved source changes.
 
 
-## 3A. Variation-aware composition selection
+## Operating Instructions
+
+### 3A. Variation-aware composition selection
 
 Inspect actual original/variation question data, stable question and answer IDs, existing destination mapping and available composition source slots. Implement deterministic selection of the appropriate **approved** composition or reusable parts for the current original or variation context; preserve identity when answers are shuffled and do not map by A/B/C/D. Distinguish technical selection from Job 2's educational decision about what a variation teaches. If a variant has no approved composition, use an explicit documented missing/unavailable state rather than unrelated artwork. Test all six flagship original families (1046, 169, 361, 679, 1051, 1095) and representative available variations, including reordered answers, missing assets, tab switching, reload and source revisions. Verify both Library and Study Guide display where supported. Record mappings, exceptions, tested revisions, live state and regression evidence.
 
-## 3B. Adaptive Learning Companion layout
+### 3B. Adaptive Learning Companion layout
 
 Inspect actual Study Guide panel CSS, container dimensions, SVG sizing, selected-tab state and breakpoints before editing. Provide additional usable width when a wide educational composition needs it, especially Combined People; restore normal width for ordinary tabs. Preserve readable question area, keyboard/tab behaviour, narrow-screen layout, aspect ratios and existing visuals. Prefer simple tab/content-aware sizing without continuous measurement loops. Test representative first-six questions, switching People/Combined People and ordinary tabs, wide and narrow compositions, desktop/mobile viewports, clipping, distortion, scroll and resize. Coordinate composition-specific width needs with Job 2, but retain implementation and regression ownership here. Record source revision, screenshots or measured evidence, deployment status and unresolved limits. Do not treat documentation as implementation or authorization to publish.
 
-## Historical 2C: Shared interactive visual infrastructure (Job 5 reference only)
+## Navigation
+
+### Historical 2C: Shared interactive visual infrastructure (Job 5 reference only)
 
 **Historical 2C requirements, executed by Job 5:** Job 5A–5B inventories authoritative ICC-System runtime dependencies; Job 5E establishes the shared renderer or thin versioned adapter, stable object identity, source revisions, dependency/version requirements, update/invalidation and compatibility contract. Job 5 verifies source-update propagation, rendering fidelity, geometry, semantic colours, transparency, glow, labels, state, input, resource lifecycle and revision consistency, while preserving private/public boundaries and preventing a parallel drifting engine. Where reuse is infeasible, Job 5 records the constraint and accurate fallback. **Job 3 consumes the versioned interface and verifies native Study Guide compatibility**, supplying its target-side requirements and regression results to Job 5; it does not own or reimplement the shared renderer. Job 4 owns production choreography. Preserve existing verified static SVG contracts.
 
-## 3C. Accepted-card update propagation
+## Operating Instructions
+
+### 3C. Accepted-card update propagation
 
 An update must preserve the accepted teaching meaning, stable question/answer identity and owner-approved arrangement. A newer Library revision is not automatically accepted Study Guide content. Inspect live-slot, materialised snapshot and native-edit routes; document the actual immediate/refresh/deploy trigger, cache invalidation, source and target revision precedence, conflict detection, rollback and readback. Test source edits, reload, unsaved experiments, target overrides, missing assets and redeploy. Prevent unapproved changes and stale fallback from overwriting accepted content.
 
 **Pedagogy review:** Check that the right approved teaching representation reaches the right learner context, width preserves visual meaning, and accepted updates retain instructional identity. Record real target screenshots and revision-bound observations. Native Pedagogy output, when available, supplements but does not replace factual and target-runtime verification.
 
-## Technical contracts and regression checks
+### Technical contracts and regression checks
 
 **Architecture boundary:** Job 1 owns the original card; Job 2 owns composition arrangement and approval; Job 3 owns IDs, source-slot resolution, target mapping, transfer, revision checks and reconciliation. Source-slot SVG composition in `docs/Library App v1.js` is a library runtime feature, **not** native SVG nesting, and not automatic cross-repository synchronization. An exported/flattened SVG is a snapshot. Keep these three states separate in the UI, ledger and tests.
 
@@ -73,10 +83,14 @@ An update must preserve the accepted teaching meaning, stable question/answer id
 
 Keep canonical artwork in the Drawing Library and question/answer data in the private Study Guide. Library source slots, flattened snapshots and native target content are different representations; verify their actual update and reconciliation paths. Prevent stale fallbacks from overwriting newer content. Confirm reverse dependencies before removal or renaming. Avoid copying private source, question data or credentials into the public repository.
 
-## Completion and release handoff
+## Verification and Completion
+
+### Completion and release handoff
 
 For each applicable task record the source and integration SHA, affected identities, source and target revisions, test results, rendered checks, failures, recovery and known limits. Preserve approved cards, established behaviours and the single-source-of-truth boundary. Hand a qualified implementation or independently testable subset to [shared release process](../Integration/CLAUDE%20Release.md); publication and live verification are separate. Do not treat a source commit as a live release.
 
-## Repository layout cross-reference (current)
+## Navigation
+
+### Repository layout cross-reference (current)
 
 For Drawing Library assets, the canonical editable files are under `docs/Drawings/`, `docs/Feedback/` and the original files in `docs/`. The categorized `docs/Artwork/` and organized `docs/App/`, `docs/Catalogues/`, `docs/Mappings/`, `docs/Scripts/`, `docs/Templates/` and `docs/Workshops/` folders are synchronized copies, not alternative editing sources. Consult [Organized Folders v1](../../docs/Organized%20Folders%20v1.md) and [Drawing Library Dependency Audit v1.0](../Drawing%20Library%20Dependency%20Audit%20v1.0.md). After canonical edits, run `python3 "docs/Sync Library v1.py" --write` and `python3 "docs/Sync Artwork v1.py" --write`, then check both mirrors and catalogue integrity. Preserve legacy public artwork URLs and saved browser edits. This cross-reference supplements, rather than supersedes, the task-specific requirements and links above.
