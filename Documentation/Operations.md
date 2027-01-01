@@ -172,7 +172,7 @@ Every material repository change invokes the [change-triggered system refresh](.
 
 ## Qualification status: verify current evidence
 
-The following recorded counts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
+Historical test counts and release receipts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
 
 Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](../Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
 
