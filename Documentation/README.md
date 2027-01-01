@@ -85,6 +85,8 @@ Current implementations and boundaries are defined by the [Question specificatio
 
 ## Current full collaboration policy
 
+Current collaboration and optimization behaviour is governed by the [v2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) and applicable tool specifications. [Version 1](Tool%20Collaboration%20and%20Optimization%20v1.md) is historical provenance, not operating guidance.
+
 [Version 2 collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) supersedes earlier 4/4 and 4/10 profiles. Full specialist analyses require four distinct admitted other-family assistants; normal ICC requires ten full primaries. Scoped operations remain independent.
 
 
@@ -155,11 +157,6 @@ The [root execution boundary](Operations.md#persistent-execution-boundary) and [
 ## Recovery and migration constraints
 
 Do not infer retirement of unverified material from historical recovery counts. Active legacy tool registries, PD runtime manifests, mathematical atlas adapters and CTIR/hash-pinned evidence impose preservation constraints. Verify redirection and dependencies before source retirement; retain source-specific configured execution evidence, unrelated projects, ICC and private material in their proper homes. Do not publish private material without explicit authorization. PD's research-programme/tool distinction remains a separate identity gate. Complete content screening of predecessor repositories remains OPEN. See [the full pinned recovery record](https://github.com/thytabakman-jpg/Personal-Tools/blob/f6fe4016f84a41085a972b17d20c44de16f954dd/Documentation/README.md#phase-1--information-recovery-and-transfer).
-
-## Shared collaboration and mathematical optimization
-
-For current collaboration and optimization behaviour, use the [current collaboration contract](Tool%20Collaboration%20and%20Optimization%20v2.md) and the applicable tool specifications. [Version 1 background](Tool%20Collaboration%20and%20Optimization%20v1.md) is provenance only, not operating guidance.
-
 
 ## Tool continuity and terminology
 
