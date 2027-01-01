@@ -148,7 +148,7 @@ See [Drawing Library publication and verification](Publication%20and%20Verificat
 
 ### Feedback source and scaffold reference
 
-Detailed Feedback coverage, placeholder geometry and catalogue rules are maintained in [the canonical Feedback guide](Feedback/README.md#blank-feedback-coverage).
+Detailed Feedback coverage, placeholder geometry and catalogue rules are maintained in [the canonical Feedback guide](Feedback/README.md#authored-artwork-versus-blank-scaffolds).
 
 ### All Answers composition reference
 
