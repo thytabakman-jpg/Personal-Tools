@@ -549,6 +549,28 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:[centre[0]+u,centre[1]+v,centre[2]];});
   for(let i=1;i<pts.length;i++)spatialLine(pts[i-1],pts[i],opacity);
  };
+ // Shared branch renderer is the executable semantic invariant: Choice and
+ // Possibility use identical world-space routes. Selection only changes visual
+ // emphasis and introduces a moving commitment marker.
+ const drawModalAlternatives=(selectedIndex=null,phase=0)=>{
+  const {origin,fork,endpoints}=modalAlternatives();
+  const selectedMode=selectedIndex!==null;
+  spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
+  spatialNode(origin,selectedMode?.052:.055);
+  spatialNode(fork,selectedMode?.052:.055);
+  endpoints.forEach((endpoint,index)=>{
+   const selected=selectedMode&&index===selectedIndex;
+   const opacity=selectedMode?(selected?.98:.34):.70;
+   spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
+   spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
+   spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
+   if(selected){
+    const progress=unit(phase/.57);
+    const marker=fork.map((coordinate,axis)=>coordinate+(endpoint[axis]-coordinate)*progress);
+    spatialNode(marker,.055,phase<.57?.94:.25);
+   }
+  });
+ };
  paint.save();
  try{
   switch(k){
@@ -615,18 +637,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    // across contexts. The third related concept, Choice, is drawn below in
    // the action-process family: it commits to one of the same alternatives.
    case 'Possibility': {
-    // Three simultaneously accessible futures, separated in actual depth.
-    // No branch is privileged: equal stroke weight encodes equal availability.
-    const {origin, fork, endpoints: alternatives} = modalAlternatives();
-    spatialLine(origin, fork, .8, 1.3);
-    spatialNode(origin, .055);
-    spatialNode(fork, .055);
-    alternatives.forEach(endpoint => {
-     spatialLine(fork, endpoint, .70, 1.2);
-     spatialLoop(endpoint, .105, 'yz', .52);
-     spatialNode(endpoint, .052, .92);
-    });
-    lab([0, .82], 'Available alternatives');
+    // Unselected branch set: accessibility without commitment.
+    drawModalAlternatives();
+    lab([0,.82],'Available alternatives');
     break;
    }
    case 'Necessity': {
@@ -772,29 +785,9 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     arrow(l,h,c,.40+.5*w);arrow(h2,l2,c,.40+.5*w2);pulse(l,h,q,c,w*gate(q));const z=cyc(q+.41);pulse(h2,l2,z,c,w2*gate(z));lab([0,.60],'Reciprocal influence');
     break;}
    case 'Choice': {
-    // A choice is a commitment, not the disappearance of other possibilities.
-    // All three depth-separated options remain visible; one route is emphasised
-    // and receives a moving marker. This contrasts with Possibility above.
-    const {origin, fork, endpoints: alternatives} = modalAlternatives();
-    const selectedIndex = 1;
-    const phase = cyc(t * .13);
-    spatialLine(origin, fork, .82, 1.2);
-    spatialNode(origin, .052);
-    spatialNode(fork, .052);
-    alternatives.forEach((endpoint, index) => {
-     const selected = index === selectedIndex;
-     const opacity = selected ? .98 : .34;
-     spatialLine(fork, endpoint, opacity, selected ? 2.1 : 1);
-     spatialLoop(endpoint, selected ? .12 : .085, 'yz', opacity * .75);
-     spatialNode(endpoint, .05, opacity);
-     if (selected) {
-      const progress = unit(phase / .57);
-      const marker = fork.map((coordinate, axis) =>
-       coordinate + (endpoint[axis] - coordinate) * progress);
-      spatialNode(marker, .055, phase < .57 ? .94 : .25);
-     }
-    });
-    lab([0, .82], 'One selected option');
+    // Same branch set; one committed option retains visible alternatives.
+    drawModalAlternatives(1,cyc(t*.13));
+    lab([0,.82],'One selected option');
     break;
    }
    case 'Planning': {
