@@ -22,15 +22,14 @@
 
 ## 2. Current Study Guide evidence
 
-| Question | Verified answer | Source to recheck |
+| Layer | Verified state | Evidence |
 | --- | --- | --- |
-| Has the public source been copied? | **Yes. 36 reviewed files.** | [Inventory](../../Applications/Study%20Guide/owned-source.json) |
-| What does the private build pin? | **19 modules at the previous private pin; 20 listed in the updated public manifest**, pinned to public revision `bfab32f8bf7d3bbdeba733973fedc249538572fc` at audit time. | [Admitted modules](../../Applications/Study%20Guide/modules.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json) |
-| What remains? | **16 staged public-reviewed files**, not yet pinned. All 17 matched the corresponding ICC-System Git blobs in the audit. | [Staged paths](../../Applications/Study%20Guide/staged-source.json) |
-| What has merged? | [Public source/fixture PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68), [private boundary PR #76](https://github.com/thytabakman-jpg/ICC-System/pull/76), [private pin PR #77](https://github.com/thytabakman-jpg/ICC-System/pull/77), [workflow repair PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78), [public inventory PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69), [navigation repair PR #70](https://github.com/thytabakman-jpg/Personal-Tools/pull/70). | Each linked PR and its check history |
-| Is the private integrated release live? | **Not established.** | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and actual live read-back |
+| Public reviewed inventory | 36 files; all 36 listed for admission; 0 staged | [owned](../../Applications/Study%20Guide/owned-source.json), [modules](../../Applications/Study%20Guide/modules.json), [staged](../../Applications/Study%20Guide/staged-source.json) |
+| Private exact source pin | 36 entries at public revision `e396855ab3ecdbda6a4a8e72e496d0af88bf1f35` | [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [PR #84](https://github.com/thytabakman-jpg/ICC-System/pull/84) |
+| Qualification | Final 16-file source qualification passed; post-merge checks pending | [qualification run](https://github.com/thytabakman-jpg/ICC-System/actions/runs/53085866823) |
+| Private integrated live release | Not established as current; live publisher separate from source pin | [private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
 
-The original 17 staged files spanned bootstrap/host code, glue, HTML/CSS and archive/exam/repository/learning modules. **Important distinction verified against private `source_layout.py` and the Purple Book build manifest:** several staged scripts and markup/styles are **already physically admitted as canonical ICC-System resources and consumed by the existing build**, but they are **not yet admitted to the 19-entry public-source pin**. Physical build admission, public-source authority, and production publication are three different states. Their public copies are **not** proof of public-pin admission. The synthetic fixture uses invented data and cannot certify real private inputs. ICC-System remains the owner of private datasets, mixed modules, assembly and publication. Its intentional Triangle compatibility paths remain protected until their consumers are independently verified.
+**Three distinct states:** physical build ownership in ICC-System, exact public source pin authority, and live ChatGPT Sites publication. The first two are verified for this 36-file reviewed group. The third requires independent live reconciliation. The private datasets and release host remain private. No application source bytes changed in the pin-admission operation.
 
 ## 3. Jobs: each leaves a usable improvement
 
@@ -47,19 +46,7 @@ Jobs are **ordered by migration dependency**, not by the value of their outcomes
 
 ### Job 2. Admit the remaining public-safe modules
 
-**State: Complete for the 36 previously reviewed paths. Public PRs #72/#73 and private PRs #82/#84 merged; final 16-file private qualification passed in run 53085866823.**
-
-**Open first:** [staged paths](../../Applications/Study%20Guide/staged-source.json), [private source resolver](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/source_layout.py), [Purple Book build manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/src/purple-book/manifest.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [source mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), [private ownership tests](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_source_ownership.py).
-
-1. For archive model 09 (public inventory PR #72 merged; private pin PR #82 pending), confirm the existing manifest consumer, `PB.raw`/`PB.util`/`PB.storage` dependencies, exact public/private blob match and private data boundary. The module has no direct browser globals, and the invented-data fixture already exercises `PB.archiveModel`; these facts narrow the test scope but do not replace private qualification. Then classify the remaining 16 by actual imports, private host assumptions, source resolver ownership and output paths.
-2. Select the smallest coherent dependency group with an identifiable private consumer. Classify every candidate as **admit**, **retain private** (with reason), or **defer** (with named blocker). A file being public does not automatically mean it is safe to pin.
-3. For an admitted group, update the existing pin/mirror mechanism and affected consumer wiring, preserving original logical paths. Keep mixed private inputs in ICC-System.
-4. Extend synthetic tests for that group; run relevant source, ownership, privacy and private build checks using authorised local/self-hosted Windows execution.
-5. Merge the qualified group and update inventories to reflect the **actual** private pin. Repeat for remaining safe groups without recopying public files.
-
-**Independent value:** Each merged pin-admission group establishes public source authority for code that the private build already consumes, while keeping the existing private assembly functional.
-
-**Close when:** Every one of the original 17 staged paths has a verified **public-pinned / intentionally private / deferred** disposition, admitted groups pass private integration, and no private educational data enters the public repository. Do not confuse the private source resolver's resource admission with public-pin admission. A deferred path with a real blocker is reported, not silently counted as transferred.
+**State: Complete for the 36 reviewed files.** Public inventory PRs #72/#73 and private pin PRs #82/#84 merged. The final 16-file exact-byte, ownership and private build audit passed in run 53085526934; the expanded 36-file private source qualification passed in run 53085866823. No staged paths remain. Public source is admitted through the existing explicit mirror pin, while the physical private build paths remain unchanged. This is source ownership completion, not live publication.
 
 ### Job 3. Make qualification and release gates proportionate
 
