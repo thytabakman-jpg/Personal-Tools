@@ -290,13 +290,19 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  // transform is supplied by the authored scene rather than the screen.
  const ellipsoid=(centre,radii,transform=v=>v,opacity=.95,col=c)=>{
   const ring=(lat,i)=>{const lon=i*pi/4;return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);};
-  const faces=[];
-  for(let j=0;j<4;j++)for(let i=0;i<8;i++){
-   const a=-pi/2+j*pi/4,b=a+pi/4;
-   faces.push({v:[ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i)],shade:.48+.46*(.5+.5*Math.cos(i*pi/4+j*.35))});
+  // Sparse latitude and longitude contours read as a light hologram,
+  // without the repeated polygon edges of a faceted solid.
+  for(const lat of [-pi/4,0,pi/4]){
+   const contour=Array.from({length:16},(_,i)=>{
+    const lon=i*2*pi/16;
+    return transform([radii[0]*Math.cos(lat)*Math.cos(lon),radii[1]*Math.sin(lat),radii[2]*Math.cos(lat)*Math.sin(lon)]).map((x,j)=>x+centre[j]);
+   });
+   path(contour,opacity*(lat===0?.55:.34),.8,col,true);
   }
-  spatialFarToNear(faces,f=>f.v.reduce((a,q)=>a.map((v,i)=>v+q[i]/4),[0,0,0]))
-   .forEach(f=>spatialFace(f.v,0,opacity*(.35+.35*f.shade),.8,col));
+  for(const i of [0,2,4,6]){
+   const meridian=Array.from({length:13},(_,j)=>ring(-pi/2+j*pi/12,i));
+   path(meridian,opacity*.32,.75,col);
+  }
  };
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
