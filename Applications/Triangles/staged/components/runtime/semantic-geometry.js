@@ -1,4 +1,13 @@
-/* AI navigation: semantic classification and layout precede model-specific geometry and painting. Keep authored semantic identities separate from projected screen positions; the same coordinate conversions are consumed by rendering and interaction. */
+/* AI architecture map: runtime/semantic-geometry.js
+ * Purpose: Convert semantic identities into model-specific spatial layouts.
+ * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
+ * Ought tetrahedron, Thoughts product space, scene dispatch and navigation zoom.
+ * Contract: authored semantic identities are not projected screen coordinates;
+ * shared coordinate conversions support both painting and interaction.
+ * Boundary: runtime/geometry.js owns production cameraVector/project and
+ * reviewedTerminalGlyph; this module does not own the 27 terminal glyph registry.
+ * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md.
+ */
 /*
  * Responsibility zones (source order): semantic identities and projection;
  * affect and valence coordinates; Is gyroscope; tetrahedron/Ought geometry;
