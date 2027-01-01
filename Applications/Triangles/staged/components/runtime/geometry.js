@@ -609,10 +609,11 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  };
  // Camera-space positive z is farther away. Stable far-to-near order keeps
  // near branches and repeated context markers legible during host rotation.
- const spatialFarToNear=(items,position)=>[...items].sort((a,b)=>spatial(position(b)).z-spatial(position(a)).z);
+ const spatialFarToNear=(items,position)=>items.map((item,index)=>({
+  item,index,depth:spatial(position(item)).z
+ })).sort((a,b)=>b.depth-a.depth||a.index-b.index).map(entry=>entry.item);
  // Planning and Execution share the exact same authored route and progress
  // distances. Only its spatial presentation changes; do not fork the model.
- const actionSpatialRoute=()=>actionRouteModel().spatialPoints;
  // One XYZ interpolation contract for animated routes and dashed geometry.
  // Keep every coordinate in world space until the shared camera projects it.
  const spatialMix=(a,b,u)=>a.map((value,axis)=>value+(b[axis]-value)*u);
@@ -746,7 +747,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     lab([0,.77],'External affordance');
     break;}
    case 'Execution':{
-    const {distances:dist}=actionRouteModel(),points=actionSpatialRoute();
+    const {distances:dist,spatialPoints:points}=actionRouteModel();
     const q=cyc(t*.15),u=smooth(q/.78),fade=1-smooth((q-.82)/.18);
     actionSpatialRoutePaint(points,.28);
     // Completed sections form a continuous 3D trail, unlike Planning's
@@ -941,7 +942,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;
    }
    case 'Planning': {
-     const {distances}=actionRouteModel(),points=actionSpatialRoute();
+     const {distances,spatialPoints:points}=actionRouteModel();
      const phase=cyc(t*.15),progress=unit(phase/.82);
      // Dashed 3D segments indicate an anticipated route, not completed action.
      actionSpatialRoutePaint(points,.68,true);
