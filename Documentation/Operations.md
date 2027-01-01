@@ -281,11 +281,6 @@ Use the [tool boundary and selection map](../Documentation/README.md#tool-select
 
 Every material repository change invokes the [change-triggered system refresh](../Documentation/Tool%20Documentation%20Standard.md#change-triggered-system-refresh). The [source relationship map](../Documentation/Knowledge%20Web.md#5-explicit-local-source-relationships) is a derived architectural index, not a runtime prerequisite or fixed tool list.
 
-### Qualification status: verify current evidence
-
-Historical test counts and release receipts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
-
-Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](../Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
 
 ### Bounded execution and integration
 
@@ -300,6 +295,11 @@ assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 The [cross-tool tests](../Tests/test_integration.py) demonstrate two real execution paths on the local Python source inventory. Host-supplied semantic evidence, candidates and predicates remain explicit; direct native calls do not establish configured legacy execution. The repository is the authoritative source for specifications and research. A runtime distribution contains the scoped Python modules and tests, with provenance; it is a bounded bootstrap, not a full specification migration or qualified semantic release.
 
 
+### Qualification status: verify current evidence
+
+Historical test counts and release receipts are not current release evidence. Confirm current test results, source inventory and release evidence through [Documentation index](../Documentation/README.md) and the [portable synchronization contract](#portable-release-synchronization) before making a present-tense claim.
+
+Current continuity capabilities, tool availability and portable distribution scope are determined from the canonical source inventory, runtime manifest, specifications and fresh qualification evidence. Do not treat version labels, past test counts or old Library receipts as current proof. See the [Documentation index](../Documentation/README.md) for tool routes and the [portable release procedure](#portable-release-synchronization) for verification.
 ### Portable release synchronization
 
 Version: 1.7 | Governing source: this section on live main. The [first synchronization receipt](../Documentation/README.md) records the actual tested method.
