@@ -453,6 +453,20 @@ function defenceMotionFrame(t,index,still=false){
 //   Repetition. Do not assume these groups imply identical visual semantics.
 // Visual constraints: glyphs use one concept colour, support small radii,
 // reduced motion and the same host camera as the standalone and Gallery.
+// Semantic model for the two modal branch glyphs. This returns world-space
+// geometry and a commitment state, with no Canvas, camera or animation access.
+// Contract: both concepts expose the same alternatives; Choice differs only
+// by selectedIndex. Callers provide progress in [0,1] when animating Choice.
+function modalAlternativesModel(identity,progress=0){
+ if(identity!=='Possibility'&&identity!=='Choice')return null;
+ const origin=[-.82,0,0],fork=[-.28,0,0];
+ const endpoints=[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]];
+ const selectedIndex=identity==='Choice'?1:null;
+ const endpoint=selectedIndex===null?null:endpoints[selectedIndex];
+ const clamped=Math.max(0,Math.min(1,progress));
+ const marker=endpoint===null?null:fork.map((v,axis)=>v+(endpoint[axis]-v)*clamped);
+ return {origin,fork,endpoints,selectedIndex,marker};
+}
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const accepted = [
   'Be', 'Do', 'Reason', 'Actuality', 'Possibility', 'Necessity',
@@ -526,15 +540,6 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // The caller owns screen anchor/radius; never apply global pan/zoom twice.
  // Contract: v3 is a local [x,y,z] vector; output is screen x/y and depth/f.
  const spatial=(v3)=>projectCameraVector(v3,hostCamera,at,r);
- // Shared topology: Possibility displays all alternatives, Choice selects one.
- // Keep these coordinates identical so the visual comparison teaches a
- // change in commitment rather than an accidental change in available worlds.
- const modalAlternatives=()=>({
-  origin:[-.82,0,0],
-  fork:[-.28,0,0],
-  endpoints:[[.69,-.44,-.48],[.84,0,.05],[.69,.44,.48]]
- });
-
  const spatialLine=(a,b,opacity=.8,w=1)=>{
   const aa=spatial(a),bb=spatial(b);
   line(aa,bb,c,c,width(w),opacity,paint);
@@ -552,8 +557,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  // Shared branch renderer is the executable semantic invariant: Choice and
  // Possibility use identical world-space routes. Selection only changes visual
  // emphasis and introduces a moving commitment marker.
- const drawModalAlternatives=(selectedIndex=null,phase=0)=>{
-  const {origin,fork,endpoints}=modalAlternatives();
+ // Renderer consumes semantic world-space model; it never selects a route.
+ const drawModalAlternatives=(identity,phase=0)=>{
+  const progress=unit(phase/.57);
+  const model=modalAlternativesModel(identity,progress);
+  if(!model)return;
+  const {origin,fork,endpoints,selectedIndex,marker}=model;
   const selectedMode=selectedIndex!==null;
   spatialLine(origin,fork,selectedMode?.82:.8,selectedMode?1.2:1.3);
   spatialNode(origin,selectedMode?.052:.055);
@@ -564,13 +573,10 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    spatialLine(fork,endpoint,opacity,selected?2.1:selectedMode?1:1.2);
    spatialLoop(endpoint,selected?.12:selectedMode?.085:.105,'yz',selectedMode?opacity*.75:.52);
    spatialNode(endpoint,selectedMode?.05:.052,selectedMode?opacity:.92);
-   if(selected){
-    const progress=unit(phase/.57);
-    const marker=fork.map((coordinate,axis)=>coordinate+(endpoint[axis]-coordinate)*progress);
-    spatialNode(marker,.055,phase<.57?.94:.25);
-   }
   });
+  if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
  };
+
  paint.save();
  try{
   switch(k){
@@ -638,7 +644,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    // the action-process family: it commits to one of the same alternatives.
    case 'Possibility': {
     // Unselected branch set: accessibility without commitment.
-    drawModalAlternatives();
+    drawModalAlternatives('Possibility');
     lab([0,.82],'Available alternatives');
     break;
    }
@@ -786,7 +792,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
     break;}
    case 'Choice': {
     // Same branch set; one committed option retains visible alternatives.
-    drawModalAlternatives(1,cyc(t*.13));
+    drawModalAlternatives('Choice',cyc(t*.13));
     lab([0,.82],'One selected option');
     break;
    }
