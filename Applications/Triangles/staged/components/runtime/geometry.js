@@ -789,24 +789,12 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
    return plane==='yz'?[centre[0],centre[1]+u,centre[2]+v]:
     plane==='xz'?[centre[0]+u,centre[1],centre[2]+v]:
     [centre[0]+u,centre[1]+v,centre[2]];});
-  // The loop is a physical tube in XYZ, not a flat camera-facing circle.
-  // Its world-space cross-section is projected by the canonical host camera.
-  // Preserve the original 40 unique loop samples and use adjacent segments
-  // for tangent direction, so perspective changes the visible thickness.
-  const tubeRadius=.010;
-  for(let i=0;i<pts.length;i++){
-   const a=pts[i],b=pts[(i+1)%pts.length];
-   const tangent=b.map((v,j)=>v-a[j]);
-   const reference=plane==='yz'?[1,0,0]:plane==='xz'?[0,1,0]:[0,0,1];
-   const offset=reference.map(v=>v*tubeRadius);
-   const shift=(p,sign)=>p.map((v,j)=>v+sign*offset[j]);
-   const q=[spatial(shift(a,1)),spatial(shift(b,1)),
-    spatial(shift(b,-1)),spatial(shift(a,-1))];
-   paint.save();paint.globalAlpha*=opacity*.36;paint.fillStyle=c;
-   paint.beginPath();q.forEach((v,j)=>{if(j)paint.lineTo(v.x,v.y);else paint.moveTo(v.x,v.y);});
-   paint.closePath();paint.fill();paint.restore();
-  }
-  spatialPath(pts,opacity*.85,.7,true);
+  // Reuse the same four-faced native world-space beam as other terminals.
+  // This removes the old single-ribbon loop surface and keeps camera depth,
+  // thickness and material treatment consistent at every orientation.
+  for(let i=0;i<pts.length;i++)
+   spatialLine(pts[i],pts[(i+1)%pts.length],opacity,.9);
+
  };
  // Responsibility boundary: the model supplies routes and commitment state;
  // this painter only applies depth order, perspective and visual emphasis.
