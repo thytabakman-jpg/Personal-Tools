@@ -302,19 +302,12 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
  return {project:spatial,overlay:coordinates.overlay,farToNear:spatialFarToNear,
   line:spatialLine,node:spatialNode,face:spatialFace,loop:spatialLoop,path,shell,arrow,box,ellipsoid};
 }
-// === Canonical reviewed terminal glyph artwork ===
-// This dispatcher composes identity-specific scenes from the semantic models
-// and shared painter. Keep a case here only when its meaning needs a distinct
-// composition; avoid separate per-identity rendering engines.
-// Internal case order is not a taxonomy. Use the identity registry for coverage.
-function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
- if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
- const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
- const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
- const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
-  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
+// Shared scene-composition operations. These consume the existing painter;
+// they do not own camera projection, semantic models or Canvas lifecycle.
+function terminalCompositionHelpers(art,c,r,detail,paint){
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,
+  farToNear:spatialFarToNear,path:beamPath,shell}=art;
+ const unit=motionUnit;
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
  const lab=(a,s,col=c)=>{if(detail>.65&&r>=42){const q=art.overlay(a);text(s,q.x,q.y,Math.min(W<500?11:14,Math.max(8,r*.14)),col,600);}};
  const seek=(pts,u,col=c,size=.09,opacity=1)=>{
@@ -356,6 +349,24 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
   });
   if(marker)spatialNode(marker,.055,phase<.57?.94:.25);
  };
+
+ return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
+}
+// === Canonical reviewed terminal glyph artwork ===
+// This dispatcher composes identity-specific scenes from the semantic models
+// and shared painter. Keep a case here only when its meaning needs a distinct
+// composition; avoid separate per-identity rendering engines.
+// Internal case order is not a taxonomy. Use the identity registry for coverage.
+function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
+ if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
+ const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
+ const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
+  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
+ const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
+ const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
+  project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
+ const {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=
+  terminalCompositionHelpers(art,c,r,detail,paint);
 
  paint.save();
  try{switch(k){
