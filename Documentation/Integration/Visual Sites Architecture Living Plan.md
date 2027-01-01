@@ -1,112 +1,116 @@
 # Visual Sites Architecture: Living Execution Plan
 
-**Verified baseline:** 2026-12-31 repository audit. **Status:** Standalone Triangles, Triangle Gallery, Drawing Library and Exposure Therapy Workshop source-ownership transfers are complete according to their linked application contracts; Study Guide public-source transfer is partially admitted into the private build. Production Study Guide migration is **not** complete or live-verified.
+**Mission:** Give every visual application one verified editing authority without breaking its existing website, consumers, private data, OBS use or rollback.
 
-**Current next job:** Job 2, admit the 17 already-public-reviewed Study Guide files into the private pinned build by dependency group. Do **not** copy them again. First trace their private consumers, source graph, host coupling and disclosure boundaries. Use the current Git revisions rather than trusting this status sentence after future changes.
+**Current position (audited 2026-12-31):** Drawing Library, Gallery, Workshop and standalone Triangles source transfers are recorded complete in their application contracts. The combined Study Guide is **not** migrated or live-verified. Its 36 public-reviewed files are already copied to Personal-Tools: 19 are pinned into ICC-System and 17 are staged but not pinned.
 
-**Purpose:** A short execution router with independently useful jobs, verified ownership and completion gates. Completed implementation detail belongs in the linked PRs and source contracts, not a second migration diary.
+**Next action: Job 2, first safe dependency group.** Start with [the 17 staged paths](../../Applications/Study%20Guide/staged-source.json), [the 19-file private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json) and [the private assembly instructions](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md). Trace actual consumers before selecting a group. **Do not copy those 17 files again, change the live publisher or publish private data.** The first deliverable is one qualified, merged dependency group, not a new migration plan.
 
-## 1. Target and protected boundaries
+**Stop rule:** A job counts as complete only when its specific exit evidence exists. If blocked, record the blocker and leave the job open; do not label a commit, a passing test or a queued workflow as a live release. Recheck source manifests and PR state before trusting the dated snapshot below.
 
-One canonical editable owner for each public-safe application component; keep the existing production routes and compatibility consumers until verified replacement.
+## 1. Architecture at a glance
 
-| Application | Canonical source | Publication authority | Current assessment |
+| Application | Edit here | Release authority | Transfer state |
 | --- | --- | --- | --- |
-| [Drawing Library](../../Applications/Drawing%20Library/README.md) | Public site builder in `Applications/Drawing Library/`, SVG originals in `docs/Drawings/` and `docs/Feedback/`, Library runtime originals in `docs/` | [Public Pages](https://thytabakman-jpg.github.io/Personal-Tools/) | Source ownership repaired; individual live behaviour requires release-specific verification |
-| [Triangle Gallery](../../Applications/Triangle%20Gallery/README.md) | `Applications/Triangle Gallery/` | [Gallery Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) | Source transfer complete; preserve legacy URL consumers |
+| [Drawing Library](../../Applications/Drawing%20Library/README.md) | `Applications/Drawing Library/` builder; canonical SVGs in `docs/Drawings/` and `docs/Feedback/`; Library runtime originals in `docs/` | [Public Pages](https://thytabakman-jpg.github.io/Personal-Tools/) | Source ownership complete |
+| [Triangle Gallery](../../Applications/Triangle%20Gallery/README.md) | `Applications/Triangle Gallery/` | [Gallery Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Triangle%20Gallery.html) | Source transfer complete |
 | [Exposure Therapy Workshop](../../Applications/Exposure%20Therapy%20Workshop/) | `Applications/Exposure Therapy Workshop/` | [Workshop Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Exposure%20Therapy%20Workshop%20v1.2.html) | Source transfer complete |
 | [Standalone Triangles](../../Applications/Triangles/README.md) | `Applications/Triangles/` | [Standalone Pages route](https://thytabakman-jpg.github.io/Personal-Tools/Triangles/) | Source transfer complete; physical OBS Interact unverified |
-| [Combined Study Guide](../../Applications/Study%20Guide/README.md) | Reviewed public-safe source in Personal-Tools; private datasets, mixed modules and assembly in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Existing private Study Guide publisher](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and [live URL](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | **In progress; no verified production cutover** |
+| [Combined Study Guide](../../Applications/Study%20Guide/README.md) | Public-reviewed code in Personal-Tools; private code, datasets and build in [ICC-System](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [Existing private publisher](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) at [existing site](https://tzvis-study-guide.victoriouslarch1.chatgpt.site/) | **In progress; no verified cutover** |
 
-Public Pages publishing is not private Study Guide publishing. Preserve private question banks, learner records, component IDs, saved state, existing URLs, browser/OBS behaviour, overrides, rollback, historical source identities and required protections. Do not delete an apparent mirror without tracing its consumers.
+**Non-negotiable boundaries:** Public Pages and the private Study Guide publisher are different release systems. Keep private question banks, learner records, component IDs, browser-saved state, OBS navigation, existing URLs, overrides, rollback and verified compatibility consumers intact. Never remove a mirror solely because it looks duplicated.
 
-## 2. Verified Study Guide source boundary
+## 2. Current Study Guide evidence
 
-- [Public reviewed inventory](../../Applications/Study%20Guide/owned-source.json): **36** files, already present in Personal-Tools.
-- [Public admitted module list](../../Applications/Study%20Guide/modules.json): **19** files; [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json) confirms **19** source entries pinned to public revision `bfab32f8bf7d3bbdeba733973fedc249538572fc`.
-- [Public staged source list](../../Applications/Study%20Guide/staged-source.json): **17** reviewed public files not yet admitted into that private pin. At the 2026-12-31 audit, all 17 matched their ICC-System counterparts by Git blob identity. This is historical comparison evidence, **not** a live synchronisation guarantee.
-- The 17 include bootstrap/host, shell glue, HTML/CSS, archive/exam, repository and learning modules. A synthetic fixture consuming one of them does not imply the production private build consumes the public copy.
-- [Public PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68) established reviewed source and invented-data fixtures. [Private PR #76](https://github.com/thytabakman-jpg/ICC-System/pull/76) established the assembly boundary; [private PR #77](https://github.com/thytabakman-jpg/ICC-System/pull/77) merged the 19-module pin and qualification; [private PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78) reduced qualification workflow friction. [Public PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69) merged the 36 = 19 + 17 inventory and its assertions.
-- [Public PR #70](https://github.com/thytabakman-jpg/Personal-Tools/pull/70) repaired six stale root/navigation references and passed its checks. These are documentation repairs, **not** Study Guide release evidence.
-- ICC-System `Projects/Study Guide/Resources/` retains authored private data and compatibility resources; `Deployment/` owns assembly, tests, hosting and release. The intentional Triangle `Resources/triangle/` and `Deployment/src/triangle/` split and its pinned compatibility consumers remain out of scope for deletion. The enumerated private educational input boundary remains private.
+| Question | Verified answer | Source to recheck |
+| --- | --- | --- |
+| Has the public source been copied? | **Yes. 36 reviewed files.** | [Inventory](../../Applications/Study%20Guide/owned-source.json) |
+| What does the private build pin? | **19 modules**, pinned to public revision `bfab32f8bf7d3bbdeba733973fedc249538572fc` at audit time. | [Admitted modules](../../Applications/Study%20Guide/modules.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json) |
+| What remains? | **17 staged public-reviewed files**, not yet pinned. All 17 matched the corresponding ICC-System Git blobs in the audit. | [Staged paths](../../Applications/Study%20Guide/staged-source.json) |
+| What has merged? | [Public source/fixture PR #68](https://github.com/thytabakman-jpg/Personal-Tools/pull/68), [private boundary PR #76](https://github.com/thytabakman-jpg/ICC-System/pull/76), [private pin PR #77](https://github.com/thytabakman-jpg/ICC-System/pull/77), [workflow repair PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78), [public inventory PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69), [navigation repair PR #70](https://github.com/thytabakman-jpg/Personal-Tools/pull/70). | Each linked PR and its check history |
+| Is the private integrated release live? | **Not established.** | [Private deployment contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) and actual live read-back |
 
-**Evidence rule:** A merged PR, passing source test, completed workflow, published Pages artifact and verified live Study Guide release are distinct states. Reinspect exact refs and live release before claiming the last two.
+The 17 staged files span bootstrap/host code, glue, HTML/CSS and archive/exam/repository/learning modules. Their public copies are **not** proof of production admission. The synthetic fixture uses invented data and cannot certify real private inputs. ICC-System remains the owner of private datasets, mixed modules, assembly and publication. Its intentional Triangle compatibility paths remain protected until their consumers are independently verified.
 
-## 3. Five independently valuable jobs
+## 3. Jobs: each leaves a usable improvement
 
-### Job 1: Reconcile reviewed public source ownership
+Jobs are **ordered by migration dependency**, not by the value of their outcomes. Job 3's workflow simplification can be performed independently of full Job 2 admission. Job 5's administrative cleanup can remove demonstrably obsolete material before publication, but final migration closure waits for Job 4.
 
-**Status: Ownership inventory repair merged; full fixture execution not independently verified in this audit.**
+### Job 1. Reconcile public source ownership
 
-- [x] Compare the reviewed inventory with the admitted group and staged group.
-- [x] Verify the 17 staged public file blobs against their private counterparts at audit time.
-- [x] Record the 36 = 19 + 17 nonoverlapping ownership boundary and update application navigation.
-- [x] Add manifest-partition and file-existence assertions to the invented-data integrated fixture.
-- [ ] Confirm the updated fixture assertions actually pass on the merged revision.
+**State: Repair merged; fixture execution outstanding.**
 
-**Independent benefit:** No duplicate transfer work, explicit ownership and a mechanically checked inventory. **Exit:** Verify the updated synthetic fixture passes; the existing private production build remains unchanged. Fixture confirmation can accompany Job 2 without reopening the completed ownership repair.
+- **Already delivered:** 36 = 19 admitted + 17 staged; disjoint manifests, public/private blob comparison and new fixture assertions in [PR #69](https://github.com/thytabakman-jpg/Personal-Tools/pull/69).
+- **Outstanding check:** Execute `node "Applications/Study Guide/test-integrated-fixture.mjs"` on the merged revision; record the result. This is a test confirmation, **not** a reason to repeat the source transfer.
+- **Independent value:** Future agents can identify exact owners and avoid duplicate work.
+- **Close when:** The updated fixture passes and the private production build remains unchanged. Until then, mark **repair merged, test unverified**, not fully complete.
 
-### Job 2: Admit staged source into the private build
+### Job 2. Admit the remaining public-safe modules
 
-**Status: Not complete.** The 17 staged files are already public; admission, not copying, is the remaining work.
+**State: In progress; first group not yet selected from verified dependency evidence.**
 
-1. Trace the actual private source graph, host/worker coupling, consumers, disclosure status and exact revisions of each staged file.
-2. Group by safe dependency boundaries (for example exam/repository/learning logic versus markup, styles and combined shell glue); retain mixed/private integrations behind ICC-System ownership.
-3. Extend the existing private pin and compatibility mirror mechanism only for approved groups; preserve logical paths and historical lookup.
-4. Extend invented-data tests for affected modules; run scoped tests and the complete private build on authorised local/self-hosted Windows execution.
-5. Merge each independently qualified group; update the ownership lists only when the actual private pin changes.
+**Open first:** [staged paths](../../Applications/Study%20Guide/staged-source.json), [private pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [source mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), [private ownership tests](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_source_ownership.py).
 
-**Independent benefit:** Each admitted group eliminates another competing editable private copy while preserving a functioning build. **Exit:** All approved public-safe files are pinned or explicitly excluded with a verified private-owner rationale; no unreviewed private data is exposed.
+1. Trace the **actual** imports, private host assumptions, consumers, output paths and source revisions for the 17 staged files. Compare source to current private counterparts again.
+2. Select the smallest coherent dependency group with an identifiable private consumer. Classify every candidate as **admit**, **retain private** (with reason), or **defer** (with named blocker). A file being public does not automatically mean it is safe to pin.
+3. For an admitted group, update the existing pin/mirror mechanism and affected consumer wiring, preserving original logical paths. Keep mixed private inputs in ICC-System.
+4. Extend synthetic tests for that group; run relevant source, ownership, privacy and private build checks using authorised local/self-hosted Windows execution.
+5. Merge the qualified group and update inventories to reflect the **actual** private pin. Repeat for remaining safe groups without recopying public files.
 
-### Job 3: Simplify qualification and release gates
+**Independent value:** Each merged group removes one conflicting editable source boundary while leaving the existing private build functional.
 
-**Status: Partially complete; private PR #78 already removed two workflow frictions. Do not redo that work.**
+**Close when:** Every one of the 17 staged paths has a verified admitted/private/deferred disposition, all admitted groups pass private integration, and no private educational data enters the public repository. A deferred path with a real blocker is reported, not silently counted as transferred.
 
-1. Inspect the actual current required checks, workflow triggers and release-specific safety gates.
-2. Remove only verified redundant gates or unrelated blockers; keep source integrity, private data, build reproducibility and release safety.
-3. Run targeted tests for routine changes and integrated qualification for changes that cross the build boundary.
-4. Confirm a single documented route to qualify a candidate without altering branch protections or paid-runner policy.
+### Job 3. Make qualification and release gates proportionate
 
-**Independent benefit:** Less repeat testing and a clearer release route even if no publication follows. **Exit:** Current workflow passes for a representative relevant change, and essential protections remain intact.
+**State: Partially repaired by [private PR #78](https://github.com/thytabakman-jpg/ICC-System/pull/78).**
 
-### Job 4: Publish and verify the integrated Study Guide
+1. Inspect the current workflow, required checks and release conditions. **Do not repeat** PR #78's Markdown-only trigger and superseded-run fixes.
+2. Identify only demonstrably redundant checks. Preserve source integrity, privacy, reproducibility and release approvals.
+3. Distinguish targeted development tests from full integrated release qualification.
+4. Prove the relevant workflow path works on an authorised runner; document one unambiguous candidate-to-release route.
 
-**Status: Not verified complete.**
+**Independent value:** Faster, clearer validation even if migration stops here.
 
-1. Record exact private target commit, public source pin, candidate digest, current live predecessor and rollback.
-2. Qualify the complete integrated application with original private inputs. Compare component identities and justified output differences, artwork/variation mapping, Companion/learning state, navigation and OBS behaviour.
-3. Use the **existing private Study Guide publisher**, not public Pages or a new site. Follow the required owner approval and preview/reconciliation process.
-4. Read back the live release and confirm the existing URL, startup, changed components, unaffected learner state and rollback.
+**Close when:** A representative relevant change passes the intended checks and the required release protections remain intact.
 
-**Independent benefit:** The actual production Study Guide runs the qualified migrated source. **Exit:** Live read-back confirms the candidate and protected behaviours; a successful build alone is insufficient.
+### Job 4. Qualify, publish and verify the combined Study Guide
 
-### Job 5: Close migration and retire obsolete administration
+**State: Not verified complete. Depends on a qualified integrated build.**
 
-**Status: Not complete.**
+1. Record exact public pin, private commit, candidate digest, live predecessor and rollback.
+2. Compare the candidate to the predecessor: component IDs, educational artwork, 120-question/variation mappings, Companion and learner state, navigation, mirroring and OBS.
+3. Use the **existing private publisher** and its required approval/reconciliation steps. Do not deploy through Personal-Tools Pages.
+4. Read back the existing live URL; verify startup, intended changes, unaffected state and rollback.
 
-1. Compare source, deployed release, manifests, consumer graph and navigation against actual repository state.
-2. Retire only verified unused *Study Guide application* editable duplicates and superseded migration-only instructions. Keep compatibility routes with real consumers.
-3. Preserve reusable Git migration and history-handling techniques in the existing GitHub operations documentation rather than duplicating them here.
-4. Update root README, local AGENTS/README contracts and this living plan; record the final owner, source revision, release identity and rollback path.
+**Independent value:** A functioning production Study Guide using the qualified source arrangement.
 
-**Independent benefit:** Future agents have one accurate operating map and less obsolete migration administration. **Exit:** No conflicting canonical source or active stale navigation; current live and rollback identities are recorded.
+**Close when:** Exact live release identity and protected behaviour are verified. A build, PR or queued workflow alone does not close this job.
 
-## 4. Where to verify the work
+### Job 5. Remove obsolete migration administration
 
-| Need | Source of evidence |
+**State: Not complete. Scoped cleanup can happen earlier; final closure follows Job 4.**
+
+1. Compare actual owners, pins, deployed release, consumers and navigation before editing instructions.
+2. Remove or archive **verified obsolete** migration-only notes and unused editable copies; retain consumed compatibility routes.
+3. Keep reusable Git migration and file-history techniques in the existing GitHub operations documentation, not duplicated in this plan.
+4. Update local README/AGENTS instructions and this page with exact canonical owners, release identity and rollback.
+
+**Independent value:** Less misleading documentation and fewer competing editing locations.
+
+**Close when:** No known active navigation contradicts verified ownership, and the final release and rollback are documented. Never claim final closure before Job 4.
+
+## 4. Technical entry points
+
+| Task | Read this |
 | --- | --- |
-| Public application ownership and invented-data tests | [Study Guide application README](../../Applications/Study%20Guide/README.md), [AGENTS](../../Applications/Study%20Guide/AGENTS.md), [integrated fixture](../../Applications/Study%20Guide/test-integrated-fixture.mjs) |
-| Private pin and source verification | [Source pin](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [mirror tool](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_mirror.py), [ownership tests](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tests/test_source_ownership.py) |
-| Private build and release instructions | [Deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md), [qualification workflow](https://github.com/thytabakman-jpg/ICC-System/blob/main/.github/workflows/study-guide-main-qualification.yml) |
-| Artwork, question variations and Companion edits | [Question Card Map](../../docs/Question%20Card%20Map%20v1.json), [library source linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py), [Companion contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) |
-| Public visual app ownership and releases | [Triangles](../../Applications/Triangles/README.md), [Gallery](../../Applications/Triangle%20Gallery/README.md), [Drawing Library](../../Applications/Drawing%20Library/README.md) |
+| Public application contract and invented-data tests | [Study Guide README](../../Applications/Study%20Guide/README.md), [AGENTS](../../Applications/Study%20Guide/AGENTS.md), [fixture](../../Applications/Study%20Guide/test-integrated-fixture.mjs) |
+| Private pin, build and release | [Pin manifest](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/study_guide_source_pin.json), [deployment README](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md), [qualification workflow](https://github.com/thytabakman-jpg/ICC-System/blob/main/.github/workflows/study-guide-main-qualification.yml) |
+| Artwork, variations and Companion | [Question Card Map](../../docs/Question%20Card%20Map%20v1.json), [source linker](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/link_library_sources.py), [Companion contract](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/tools/COMPANION_TAB_EDITING.md) |
+| Public visual application contracts | [Triangles](../../Applications/Triangles/README.md), [Gallery](../../Applications/Triangle%20Gallery/README.md), [Drawing Library](../../Applications/Drawing%20Library/README.md) |
 
-## 5. Rules for keeping this plan alive
+## 5. Maintenance contract
 
-- **Evidence before prose:** Compare manifests, Git revisions, consumers, workflow runs and live state before changing any status.
-- **One job, one useful outcome:** Do not create preparation-only phases or reperform a completed migration. Close each job with merged changes, relevant tests and exact evidence.
-- **No automatic disclosure:** Public-safe code is individually reviewed; private educational records, credentials, learner data and mixed content stay private.
-- **No speculative cleanup:** Distinguish canonical editable source, pinned compatibility mirrors, generated output and private assembly.
-- **Release isolation:** Public Pages releases never imply a private Study Guide release. Preserve the existing live predecessor and rollback until verified cutover.
-- **Compute:** Prefer local and existing self-hosted Windows runners; never use paid GitHub-hosted minutes without task-specific authorisation.
-- **Maintain this page at each milestone:** Change the status, exact next action and evidence links; avoid appending historical logs or repeating detailed deployment procedures.
+After each merged and verified milestone, update **only** the dated current position, next action, affected job state and evidence. Recalculate 36/19/17 from the linked manifests; do not assume these counts remain true. Never treat documentation as stronger evidence than source, consumer graph, checks or live deployment. Keep implementation history in PRs and detailed release procedures in their owning READMEs.
+
+Use existing local/self-hosted Windows execution where required; no paid hosted minutes without task-specific authorisation. Keep public and private release systems isolated. Preserve private datasets, saved learner state, public asset URLs, OBS and verified rollback. If a job cannot meet its exit evidence, name the exact blocker and leave it open.
