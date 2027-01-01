@@ -7,6 +7,6 @@ Find the canonical SVG to edit. These generated indexes link to `Drawings/` and 
 - [Combined People (17)](Combined%20People/README.md)
 - [Etymology (37)](Etymology/README.md)
 - [Other (445)](Other/README.md)
-- [Feedback by Purple Book question (1000)](Feedback/README.md)
+- [Feedback by Purple Book question (5520)](Feedback/README.md)
 
 Refresh after adding, removing or renaming artwork: `python3 "docs/Artwork Index/Refresh Index.py" --write`. Verify with `--check`. See the [folder guide](../Organized%20Folders%20v1.md).
