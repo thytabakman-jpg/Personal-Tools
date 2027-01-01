@@ -1,10 +1,10 @@
 /*
  * AI architecture map: runtime/geometry.js
  * Purpose: Production Canvas projection, geometry and scene painter.
- * Entry points: resize, cameraVector (line ~34), project (~56), reviewedTerminalGlyph (~364), terminalGlyph fallback (~746), drawScene (~1361).
+ * Entry points (search exact symbols): resize, cameraVector, project, reviewedTerminalGlyph, terminalGlyph, drawScene.
  * Navigation: Applications/Triangles/Documentation/Terminal Object Audit.md owns terminal semantics;
  * Applications/Triangles/README.md owns the release. Gallery forwards camera state via staged/component-gallery-adapter.js.
- * Terminal 3D pilot currently contains a glyph-local spatial() projector: do not treat it as native camera authority.
+ * Terminal 3D pilot has glyph-local spatial() scaling; native cameraVector remains the rotation authority.
  * Dependencies: state.js supplies camera and selection; semantic-geometry.js and pad.js provide specialised shapes; animation.js invokes drawing.
  * Invariant: World coordinates, camera vectors and screen pixels use distinct spaces; preserve projection handedness and visual occupancy.
  * This module is concatenated into the shared Triangle runtime in manifest order.
