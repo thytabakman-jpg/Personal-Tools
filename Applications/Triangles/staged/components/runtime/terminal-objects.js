@@ -304,7 +304,7 @@ function terminalSpatialPainter(at,r,hostCamera,paint,c){
 }
 // Shared scene-composition operations. These consume the existing painter;
 // they do not own camera projection, semantic models or Canvas lifecycle.
-function terminalCompositionHelpers(art,c,r,detail,paint){
+function terminalCompositionHelpers(art,c,r,detail){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
  const unit=motionUnit;
@@ -366,7 +366,7 @@ function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
   project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
  const {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives}=
-  terminalCompositionHelpers(art,c,r,detail,paint);
+  terminalCompositionHelpers(art,c,r,detail);
 
  paint.save();
  try{switch(k){
