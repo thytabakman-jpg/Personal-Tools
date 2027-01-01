@@ -10,7 +10,7 @@ Historical case studies and superseded policies have been relocated to [archived
 
 **AI navigation:** [Task router](#task-router-where-to-go-next) · [Site ownership](#site-roles-and-direct-links) · [Folder authority](#folder-authority-quick-map) · [Artwork navigation](#artwork-navigation) · [Edit-to-live verification](#one-pass-edit--live-verification-contract). The task router is the entry point; use only the relevant existing procedure.
 
-## Reader acceptance test
+**Native 3D terminal-object assessment:** use the [Triangles assessment and repair route](../Applications/Triangles/README.md#terminal-object-assessment-find-the-right-tools-first), not this SVG catalogue's artwork or Gallery presentation instructions. That route connects semantic evaluation, the native Pedagogy specification and the canonical renderer without creating another process.\n\n## Reader acceptance test
 
 For an artwork request, use the [task router](#task-router-where-to-go-next) to identify the editable SVG and its canonical owner, then trace its consuming gallery or website route. Confirm that the edited file is the source actually loaded by the destination, not a historical duplicate. For a standalone Triangle object, switch to the [public Triangle owner](../Applications/Triangles/README.md) rather than editing a rendered gallery copy. A passing test records source identity, consumer identity, actual rendered verification and whether a separate publication action remains.
 
