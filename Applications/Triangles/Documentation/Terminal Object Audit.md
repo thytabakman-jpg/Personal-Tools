@@ -22,7 +22,7 @@
 
 The application already has a native 3D camera and perspective projection in [geometry.js](../staged/components/runtime/geometry.js): `cameraVector(v,camera)` and `project(v,camera)`. These are permanent runtime capabilities, not proposed features. Terminal artwork must consume the actual component camera and the existing Canvas pipeline. The Gallery already shares native rendering via `TriangleComponentTransport`. A new terminal geometry helper may organise shapes, but must not own an independent yaw/pitch, perspective equation, renderer or Gallery artwork source. Before implementing any 3D terminal object, trace the actual camera passed into the terminal painter and its host projection; if that path is missing, repair the integration rather than inventing a second camera.
 
-**Known architectural violation to remove:** the three-object pilot's local `spatial()` hardcodes animated yaw/pitch and its own perspective. It is not a sanctioned alternative camera. The isolated [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
+**Current integration:** the three-object pilot's local `spatial()` now receives the host camera through the terminal painter and calls native `cameraVector()` for rotation. It retains a glyph-local screen anchor/radius and native perspective factor; browser and Gallery camera regressions remain to be executed. The isolated [terminal-3d-primitives.js](../staged/components/runtime/terminal-3d-primitives.js) is experimental and not the canonical production projector. Do not expand that pattern to other terminal identities.
 
 ## Why many objects look 2D
 
@@ -52,7 +52,7 @@ The first code pilot changed `Possibility`, `Choice` and `Necessity` in [`review
 | Choice | The same alternatives remain visible, with one committed path | Does selection read as an action, not merely a brighter option? |
 | Necessity | A stable invariant appears across spatially different contexts | Can the viewer recognise the same proposition in each context? |
 
-**Known limitation:** This pilot uses a local spatial projection within the glyph painter; it is not yet proven to share all of the application's camera behaviour. The isolated `terminal-3d-primitives.js` helper is not wired into the production manifest. Reconcile these with the existing native projection before expanding the family. The code commit alone does **not** prove a published release.
+**Known limitation:** This pilot now uses the host camera vector, but its glyph-local screen scaling and full browser behaviour have not been independently verified. The isolated `terminal-3d-primitives.js` helper is not wired into the production manifest. Reconcile these with the existing native projection before expanding the family. The code commit alone does **not** prove a published release.
 
 ## Five-part object design contract
 
@@ -64,7 +64,7 @@ For every new or revised terminal object, record these five decisions in the imp
 4. **Motion:** The semantic event over time, with a meaningful static or reduced-motion state; avoid movement solely for decoration.
 5. **Evidence:** A focused executable assertion for geometry/selection/animation and a native integration check in both standalone Triangles and Gallery. Aesthetic screenshots may refine quality, but are not a universal prerequisite.
 
-**Camera integration requirement:** The pilot's glyph-local `spatial()` currently rotates and projects with its own yaw/pitch, independent of the host camera. That is transitional code, not the desired final architecture. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. Keep the experimental `terminal-3d-primitives.js` out of the production manifest unless it is reconciled into the single canonical projection implementation.
+**Camera integration status:** The pilot's glyph-local `spatial()` now uses native `cameraVector(v3,hostCamera)` instead of an independent yaw/pitch. This is a source integration repair, not yet a verified production release. Route world-space terminal points through the application's authoritative camera convention and native Canvas projection, using the component's actual camera state. Preserve the component's screen-space anchor and scale without creating a second camera model. Validate that changing host camera orientation changes projected terminal geometry consistently in standalone and Gallery. Keep the experimental `terminal-3d-primitives.js` out of the production manifest unless it is reconciled into the single canonical projection implementation.
 
 ## Pedagogical design rules
 
