@@ -1,5 +1,17 @@
 # Claude Code repository guide
 
+## Fast task router (read this first)
+
+| Request | Direct authority | Implementation and evidence |
+| --- | --- | --- |
+| Public 3D terminal glyph, camera, animation | [Triangles README](Applications/Triangles/README.md), [terminal semantics](Applications/Triangles/Documentation/Terminal%20Object%20Audit.md) | [native camera and glyph painter](Applications/Triangles/staged/components/runtime/geometry.js#L37-L70), [terminal dispatch](Applications/Triangles/staged/components/runtime/geometry.js#L367) |
+| Public Gallery rendering or controls | [Gallery README](Applications/Triangle%20Gallery/README.md) | [shared native transport](Applications/Triangles/staged/component-gallery-adapter.js), [Gallery build](Applications/Triangle%20Gallery/Build%20Triangle%20Gallery.py) |
+| Drawing Library artwork and site | [Library Knowledge Web](docs/Drawing%20Library%20Knowledge%20Web%20v1.md) | [Library README](docs/README.md) |
+| Private Study Guide or its live deployment | [ICC-System Study Guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/README.md) | [private deployment guide](https://github.com/thytabakman-jpg/ICC-System/blob/main/Projects/Study%20Guide/Deployment/README.md) |
+| Cross-application migration or authority | [Visual Sites Living Plan](Documentation/Integration/Visual%20Sites%20Architecture%20Living%20Plan.md) | [repository Knowledge Web](Documentation/Knowledge%20Web.md) |
+
+The sections below contain detailed job-specific and historical guidance. Select the task route above before interpreting older job plans as current source ownership. Follow linked implementation rather than treating this document as a second technical specification.
+
 **Current publishing contract:** GitHub Pages uses the `Publish Drawing Library` GitHub Actions workflow. Git tracks only canonical SVGs, support originals, navigation indexes and entry-point guides. `Artwork/`, `App/`, `Catalogues/`, `Mappings/`, `Scripts/`, `Templates/` and `Workshops/` compatibility files are generated into an isolated site directory by `python3 "docs/Build Library Site.py" --output <new-directory>`. The public Pages URLs are preserved; generated copies are no longer Git editing locations. Run [Prepare Library v1.py](docs/Prepare%20Library%20v1.py) `--write` and `--check` on canonical source; commit only canonical edits and updated browse indexes.
 
 **Computing authorization:** For assigned work, freely use my computer or GitHub Actions on public repositories when execution is free. Never use paid computing or consume limited computing allowances without my explicit permission for that specific task. References: [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners), [Self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners). Complete assigned source edits, integration into `main`, deployment and verification without repeated merge permission requests.
