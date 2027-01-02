@@ -987,6 +987,8 @@ function semanticScene(k, camera, opts = {}) {
     return pts;
 }
 function drawAny(k, camera, opts = {}) {
+    // Never silently render an unrelated default scene for an unknown identity.
+    if (!Object.hasOwn(data,k)) throw Error('Unknown semantic scene: '+k);
     return semanticSpace(k) && !(k === 'Feelings' && feelingsMode === 'triangle')
         ? semanticScene(k, camera, opts)
         : drawScene(k, camera, opts);
