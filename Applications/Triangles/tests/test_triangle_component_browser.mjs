@@ -331,6 +331,10 @@ try{
        frame.contentWindow.postMessage({type:'triangle-test-snapshot',id:9001},'*');
       });
       if(!state.isolated||state.visible<=100)failures.push({id:v.r.id,visible:state.visible});
+      // Gallery identity must reach its specific native painter, not just a
+      // nonempty fallback canvas. This probes the actual card/inspector path.
+      if(v.r.kind==='glyph'&&!state.terminals.includes(v.r.key))
+       failures.push({id:v.r.id,error:'Wrong terminal painter',painted:state.terminals});
      }
     }finally{for(const v of views){v.view.dispose();v.element.remove();}}
    }
