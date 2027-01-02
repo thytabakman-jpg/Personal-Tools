@@ -6,6 +6,9 @@ function terminalCompositionHelpers(art,c,r,detail){
   farToNear:spatialFarToNear,path:beamPath,shell}=art;
  const unit=motionUnit;
  const spatialPath=(points,opacity=.75,w=1,close=false)=>beamPath(points,opacity,w,c,close);
+ // Captions use screen-aligned coordinates relative to the object centre and
+ // radius. Artwork supplies text and anchors; small or low-detail objects omit
+ // these captions. Scene labels use labels.js instead.
  const lab=(a,s,col=c)=>{
   if(detail>.65&&r>=42){
    const q=art.overlay(a);

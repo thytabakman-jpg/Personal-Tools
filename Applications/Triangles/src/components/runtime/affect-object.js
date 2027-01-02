@@ -45,6 +45,8 @@ function valenceBRatings(bounds, point) {
     };
 }
 // === Affect lens anchors and drawing ===
+// Lens names and model captions are positioned here, separately from the
+// shared scene labels in labels.js.
 function affectLensAnchors(k,at=origin(view()),scale=1){
  const layout=affectStageLayout(at,scale);
  return data[k].nodes.map((n,j)=>({...layout.lenses[j],n,color:displayConceptColour(n)}));

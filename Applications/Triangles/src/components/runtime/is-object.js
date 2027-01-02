@@ -36,6 +36,8 @@ function isGyroAnchor(name,frame){
  return ring?{...isGyroProject({...ring,radius:ring.radius+13},ring.labelU,centre),n:name,color:ring.color}:null;
 }
 // === Orbit and disc painting ===
+// Possibility and Actuality use glyph-by-glyph arc labels here; Necessity is
+// painted at the centre below. These do not use labels.js scene layout.
 function drawIsArcLabel(label,ring,centre){
  const fs=W<500?10.5:12,chars=[...label];
  ctx.save();ctx.font=`600 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
