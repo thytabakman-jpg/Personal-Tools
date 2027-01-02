@@ -26,19 +26,19 @@
         ".github/workflows/Public Batch v1.yml": "6945a120ab6a825d598bceacf3546d856b848e4a",
         ".github/workflows/audit-library-dependencies.yml": "290459d071e4aa4ec06eca307e90cf96389f672d",
         ".github/workflows/browser-library.yml": "a9ef6216a4349d1a22810e534e58d13aae56dedd",
-        ".github/workflows/build-triangles-on-change.yml": "9dbad34b52bf0684faf64286900f234475e12c22",
-        ".github/workflows/clean-integrated-branches.yml": "115ab2d87cca330a7e7211b58e6c6ef0b9fc6de6",
-        ".github/workflows/drawing-library-integrity.yml": "e94c8e744f3f4df7519a910e0581fdf6406504ab",
+        ".github/workflows/build-triangles-on-change.yml": "a982c3c7f739309efed5aa7382da93013f521eed",
+        ".github/workflows/clean-integrated-branches.yml": "37eb1b4c22ba9e8ba18856c8d24ec41e911206ec",
+        ".github/workflows/drawing-library-integrity.yml": "b38e4875ada807b92f7bea2b08f1a4e0e2b039bc",
         ".github/workflows/goal-frame-tests.yml": "ac5349ed298b645e3c7957c74e88228d1c6b2543",
         ".github/workflows/persistent-native-execution.yml": "c2d506ec74f5e7414d281d04124cc84daa0f8d6a",
         ".github/workflows/portable-source-export.yml": "cdae655a1c3d1292f417f8adb84dbe3b6872f596",
         ".github/workflows/publish-drawing-library.yml": "2dbbfe7a6f4844095c5be16ece9ed9cf059e0b99",
-        ".github/workflows/regression-library.yml": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
+        ".github/workflows/regression-library.yml": "4f72ede75d341c5315d5325220728a075b9c9233",
         ".github/workflows/verify-artwork-mirror.yml": "b8607e16fc4efe91eaf5dbbef57615208d6b9c4c",
         ".github/workflows/verify-library-docs.yml": "817483cbb6a2c61db92c09331b6c0fb46a91deed",
         ".github/workflows/verify-library-layout.yml": "3099dcd46e7f3741d5481ad618d4ff5a7a599b55",
         ".github/workflows/verify-library-live.yml": "dff49bb00ef3a30ee182d00563d9e131672fb066",
-        ".github/workflows/verify-library-sources.yml": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
+        ".github/workflows/verify-library-sources.yml": "1018088a59d7922d06ffbc26cfb9420278a75b60",
         "Reasoning/Documentation/Tool Specifications/Architect Specification.md": "35699a4691a0268bd110a2a4e35c861111cacbcc",
         "Reasoning/Documentation/Tool Specifications/Consolidate Specification.md": "ac105a8e2855bc59a9b55b6ff3467af3cf601703",
         "Reasoning/Documentation/Tool Specifications/Currentness Specification.md": "48831ea3bcd813294261de2e00d69ee882a3ef03",
@@ -1139,6 +1139,14 @@
         "kind": "source_files",
         "source_commit": "9a7b1d044b107cba70eee9b3792beba829f69af0"
       },
+      "596f3792e985195f1bf4e886d73442c623e41eab": {
+        "after": "b38e4875ada807b92f7bea2b08f1a4e0e2b039bc",
+        "before": "e94c8e744f3f4df7519a910e0581fdf6406504ab",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/drawing-library-integrity.yml",
+        "kind": "source_files",
+        "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7"
+      },
       "5b37ee5631b331a922bd9184785ead78b8fb2388": {
         "after": "3f172d884bfb93cea2d8e8a205cc563f20b093e7",
         "before": "94014ee7e1d73ee84eadbb609a9da1fef2119b9f",
@@ -1891,6 +1899,22 @@
         "kind": "source_files",
         "source_commit": "74f7efc1711069e005357b3bf96f488924321193"
       },
+      "9ce1b94bd409a6682aa0388d9b543a15e5de8e9d": {
+        "after": "a982c3c7f739309efed5aa7382da93013f521eed",
+        "before": "9dbad34b52bf0684faf64286900f234475e12c22",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/build-triangles-on-change.yml",
+        "kind": "source_files",
+        "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7"
+      },
+      "9d57070c62ebfadeae01a26d1153b4f64cdcb801": {
+        "after": "1018088a59d7922d06ffbc26cfb9420278a75b60",
+        "before": "4b9d2a2c25922876851d15a8821ad56d5dfd44a0",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/verify-library-sources.yml",
+        "kind": "source_files",
+        "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7"
+      },
       "9dd65b9a1bdb6c67069f958b87265fd96b97f437": {
         "after": "8e7c0c37e86cda8231c670ad2d16b6b882e2d49a",
         "before": "266319292f170ec61d420a7dfd760314e914d74b",
@@ -2154,6 +2178,14 @@
         "key": "Tools/root_cause.py",
         "kind": "source_files",
         "source_commit": "2e654be6deb56378d20c66924a4ba2ade512979b"
+      },
+      "b0f810544a356a49983d12ffcb28ed8453175cde": {
+        "after": "4f72ede75d341c5315d5325220728a075b9c9233",
+        "before": "3b2c4b7d19bdc184286107f9ee8e5544dd8b57d7",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/regression-library.yml",
+        "kind": "source_files",
+        "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7"
       },
       "b13eb10ee3e2464bf70347ea7d9ef79cdec02f7e": {
         "after": "ac5349ed298b645e3c7957c74e88228d1c6b2543",
@@ -2514,6 +2546,14 @@
         "key": "Reasoning/Tools/solve.py",
         "kind": "source_files",
         "source_commit": "74f7efc1711069e005357b3bf96f488924321193"
+      },
+      "cb2b5fe4f2bd59562ce2afc11f075849d082234e": {
+        "after": "37eb1b4c22ba9e8ba18856c8d24ec41e911206ec",
+        "before": "115ab2d87cca330a7e7211b58e6c6ef0b9fc6de6",
+        "disposition": "CHANGED",
+        "key": ".github/workflows/clean-integrated-branches.yml",
+        "kind": "source_files",
+        "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7"
       },
       "cb2d0fc939826c730924ce9250096372d3770878": {
         "after": "e024061265b1c9946f8724e2a448c7d32e200582",
@@ -3062,15 +3102,15 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "b42cb844c3f417015c93a7e2bfc99c9a70e0286a",
+    "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
     "native-integration": {
       "attempts": 1,
-      "fingerprint": "577458e1a17424136c390105a4a96b6a2080910096066e0ad26927041a57f5b4",
-      "run_id": "53201286364",
-      "source_commit": "47563d7445613d2920e528012ab7b9982d2eed7d",
+      "fingerprint": "9c2810b868b5a91aa5b30056aac5cba6e90a6572f34a797c82aaba9b4e337567",
+      "run_id": "53233287269",
+      "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7",
       "status": "PASS"
     },
     "project-exporter": {
@@ -3089,9 +3129,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "e543ed0a5114bb3e97f725bf570c02834f8b0fda3d5da831ee46a167dec9d563",
-      "run_id": "53203627304",
-      "source_commit": "b42cb844c3f417015c93a7e2bfc99c9a70e0286a",
+      "fingerprint": "b61d1e13725ae247347058045711fcb52f2192f15c5fa35ef3032b5133533293",
+      "run_id": "53233287269",
+      "source_commit": "e7732f5666dc0d9f705d443729ae9de082c863a7",
       "status": "PASS"
     }
   },
