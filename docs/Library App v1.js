@@ -1,5 +1,16 @@
 
 
+/*
+ * AI OWNERSHIP MAP: Drawing Library runtime (canonical source).
+ * TABS / active: learning-view labels and selection.
+ * questionNumber / triangleView / groupFor / matches: classification.
+ * currentSvg / previewSvg / fillSlots: artwork composition.
+ * render / sidebarToggle / connectChoices / renderJumpResults: sidebar and workspace UI.
+ * openEditor / save.onclick: browser-local SVG editing.
+ * Dependencies: catalogues and Library Identity Registry v1.js load first in index.html.
+ * Do not edit generated App/Library App v1.js; preserve localStorage keys.
+ */
+// Catalogue assembly and learning-view configuration.
 const QUESTION_BY_SG={1046:1,169:2,361:3,679:4,1051:5,1095:6};
 const LIBRARY_DRAWINGS = [...LIBRARY_OTHER_DRAWINGS, ...LIBRARY_PEOPLE_DRAWINGS, ...LIBRARY_FEEDBACK_DRAWINGS]
   .sort((a, b) => a[0] - b[0]).map(([, item]) => item);
@@ -34,12 +45,14 @@ const TABS=[
 ];
 let active='combined-people';
 // Stable filename and view migrations are owned by Library Identity Registry v1.js.
+// Preserve legacy browser-local statuses and edits across filename changes.
 function loadRenamedStorage(key){let stored={};try{stored=JSON.parse(localStorage.getItem(key))||{}}catch(e){}const migrated={};let changed=false;for(const [id,value] of Object.entries(stored)){const nextId=ID_RENAMES[id]||id;migrated[nextId]=value;if(nextId!==id)changed=true}if(changed)try{localStorage.setItem(key,JSON.stringify(migrated))}catch(e){}return migrated}
 let status=loadRenamedStorage('drawings');
 let edits=loadRenamedStorage('drawing-svg-edits-v2');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const escapeText=s=>String(s||'');
 function isOriginalKnowledge(item){return /^(?:clinical-supervision|standard-error-of-measurement|sem-family-tree|parenting-styles-matrix|shared-therapeutic-contracting|dialectical-behavior-therapy|emic-and-etic-distinction)-knowledge\.svg$/i.test(item.file)}
+// Classification: map authored artwork to questions and subject views.
 function questionNumber(item){
   if(isOriginalKnowledge(item))return null;
   if(Array.isArray(item.questions)&&item.questions.length===1)return Number(item.questions[0]);
@@ -114,6 +127,7 @@ const FEEDBACK_CONCEPT_LABELS=Object.freeze({
 }
 });
 const colouredFeedbackCache=new Map();
+// SVG presentation transformations. Keep original artwork source unchanged.
 function applyFeedbackConceptColours(file,source){
  const labels=FEEDBACK_CONCEPT_LABELS[file];
  if(!labels||!source)return source;
@@ -225,6 +239,7 @@ function previewSvg(item){
 }
 function persistStatus(){try{localStorage.setItem('drawings',JSON.stringify(status))}catch(e){}}
 function persistEdits(){try{localStorage.setItem('drawing-svg-edits-v2',JSON.stringify(edits));return true}catch(e){alert('The browser could not save this SVG edit. The edit has not been saved.');return false}}
+// Workspace construction, navigation controls, and rendering.
 const g=document.getElementById('g'),fl=document.getElementById('fl'),q=document.getElementById('q'),st=document.getElementById('st'),jump=document.getElementById('jump'),pt=document.getElementById('pt'),pf=document.getElementById('pf'),bk=document.getElementById('bk'),viewHelp=document.getElementById('viewHelp');
 const cardByFile=new Map();
 for(const item of ITEMS){
@@ -291,6 +306,7 @@ jump.onchange=()=>{if(!jump.value)return;const item=ITEMS.find(i=>i.file===jump.
 const layoutButtons=[...document.querySelectorAll('#layoutChoices button')];function setLayout(layout){g.classList.toggle('list',layout==='list');g.classList.toggle('compact-grid',layout==='compact');layoutButtons.forEach(button=>{const selected=button.dataset.layout===layout;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})}layoutButtons.forEach(button=>button.onclick=()=>setLayout(button.dataset.layout));setLayout('grid');
 bk.onchange=()=>{const checker=bk.value==='checker';g.style.setProperty('--preview-bg',checker?'#fff':bk.value);g.style.setProperty('--bk',checker?'transparent':bk.value);g.classList.toggle('checker-preview',checker);render()};
 document.getElementById('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+// Browser-local SVG editor. Save keys are shared across all learning views.
 const panel=el('div','edit-panel'),box=el('section','edit-box'),editorTitle=el('h2','', 'Edit SVG');editorTitle.style.margin='0';editorTitle.style.fontSize='16px';
 const editorHint=el('p','view-help','Edits are saved in this browser and shared by every tab that shows this SVG.');editorHint.style.margin='0';
 const textarea=el('textarea');textarea.setAttribute('aria-label','SVG markup');const editorActions=el('div','edit-actions');
