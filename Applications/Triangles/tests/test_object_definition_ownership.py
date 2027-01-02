@@ -37,7 +37,8 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
         self.assertLess(self.manifest.index(owner), self.manifest.index(helpers))
         self.assertLess(self.manifest.index(helpers), self.manifest.index(painter))
         for symbol in ("TERMINAL_GEOMETRY", "spatialMix",
-                       "terminalArcDistances", "actionSpatialPoint"):
+                       "terminalArcDistances", "actionSpatialPoint",
+                       "objectSpatialPainter"):
             self.assertIn(symbol, self.geometry)
             self.assertNotRegex(self.terminal, r"(?m)^(?:const|function)\\s+" + symbol + r"\\b")
 
@@ -71,6 +72,7 @@ class ObjectDefinitionOwnershipTests(unittest.TestCase):
 
     def test_visual_dispatch_unchanged_during_contract_migration(self):
         self.assertIn("function reviewedTerminalGlyph(", self.terminal)
+        self.assertIn("objectSpatialPainter(", self.terminal)
         self.assertIn("function terminalGlyph(", self.terminal)
         self.assertIn("function semanticScene(", self.semantic)
         self.assertIn("function drawAny(", self.semantic)
