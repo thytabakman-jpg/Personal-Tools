@@ -1,0 +1,1 @@
+../Applications/Drawing Library/src/Library Sidebar v1.js

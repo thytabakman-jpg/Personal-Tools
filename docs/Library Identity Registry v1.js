@@ -1,0 +1,1 @@
+../Applications/Drawing Library/src/Library Identity Registry v1.js
