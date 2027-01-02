@@ -76,7 +76,11 @@ def main():
             "People Catalogue v1.js", "Feedback Catalogue v1.js",
             "Blank Feedback Catalogue v1.js",
         ]:
-            run("node", "--check", str(ROOT / path))
+            canonical = ROOT / path
+            if not canonical.is_file():
+                owner = "catalogues" if "Catalogue" in path else "src"
+                canonical = REPO / "Applications" / "Drawing Library" / owner / path
+            run("node", "--check", str(canonical))
         print("PASS: source artwork navigation, catalogue references and JS syntax")
         return 0
     except (subprocess.CalledProcessError, FileNotFoundError, RuntimeError, OSError) as error:

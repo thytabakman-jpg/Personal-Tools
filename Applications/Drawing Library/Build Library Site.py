@@ -35,10 +35,13 @@ def source_locations():
         if not path.is_relative_to(REPO) or not path.exists():
             raise SystemExit(f"Invalid canonical source for {key}: {path}")
         return path
-    docs = resolve("library-runtime")
-    for key in ("catalogues-and-mappings", "templates"):
-        if resolve(key) != docs:
-            raise SystemExit(f"Unsupported source move: {key}")
+    docs = REPO / "docs"
+    runtime = resolve("library-runtime")
+    catalogues = resolve("catalogues-and-mappings")
+    if resolve("templates") != docs:
+        raise SystemExit("Templates remain canonical in docs until Step 5")
+    if not (runtime / "index.html").is_file() or not (catalogues / "Question Card Map v1.json").is_file():
+        raise SystemExit("Incomplete application-owned runtime or catalogues")
     if resolve("library-scripts") != pathlib.Path(__file__).resolve().parent / "tools":
         raise SystemExit("Library tools ownership mismatch")
     if resolve("artwork-drawings") != docs / "Drawings":
@@ -47,9 +50,9 @@ def source_locations():
         raise SystemExit("Feedback source relocation requires staging support")
     if resolve("builder") != pathlib.Path(__file__).resolve():
         raise SystemExit("Builder ownership mismatch")
-    return docs, resolve("workshop"), resolve("triangle-gallery")
+    return docs, runtime, catalogues, resolve("workshop"), resolve("triangle-gallery")
 
-DOCS, WORKSHOP_SOURCE, GALLERY_APP = source_locations()
+DOCS, RUNTIME_SOURCE, CATALOGUE_SOURCE, WORKSHOP_SOURCE, GALLERY_APP = source_locations()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -74,6 +77,12 @@ def main():
                 skipped.append(path)
         return omit
     shutil.copytree(DOCS, output, ignore=ignore)
+    # Application-owned editable files become the legacy public URLs in staging.
+    # Browser URLs, script order, IDs and localStorage keys are unchanged.
+    for name in ["index.html","Library App v1.js","Library Sidebar v1.js","Library Styles v1.css","Library Identity Registry v1.js"]:
+        shutil.copyfile(RUNTIME_SOURCE / name, output / name)
+    for name in ["Library Catalogue v1.js","People Catalogue v1.js","Feedback Catalogue v1.js","Blank Feedback Catalogue v1.js","Question Card Map v1.json"]:
+        shutil.copyfile(CATALOGUE_SOURCE / name, output / name)
     # Publish the Workshop from its one canonical application source.
     # Keep both legacy URLs; Sync Library regenerates Workshops/ from this staged original.
     workshop_source = WORKSHOP_SOURCE

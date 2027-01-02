@@ -52,14 +52,14 @@ for name in PREPARATION_GUIDES:
         errors.append(f"{name}: missing standard preparation and verification commands")
     if "Sync Library v1.py" not in content or "Sync Artwork v1.py" not in content:
         errors.append(f"{name}: missing targeted diagnostic utilities")
-prepare = DOCS / "Prepare Library v1.py"
+prepare = ROOT / "Applications" / "Drawing Library" / "tools" / "Prepare Library v1.py"
 if not prepare.is_file():
-    errors.append("Missing executable preparation entry point")
+    errors.append("Missing canonical preparation implementation")
 else:
     source = prepare.read_text(encoding="utf-8")
     for token in ['"Sync Library v1.py"', '"Sync Artwork v1.py"', '"Check Library v1.py"', '"--write"', '"--check"']:
         if token not in source:
-            errors.append(f"Preparation entry point missing {token}")
+            errors.append(f"Canonical preparation implementation missing {token}")
 for error in errors:
     print("FAIL:", error, file=sys.stderr)
 print(f"Instruction files checked: {len(CORE)}; errors: {len(errors)}")

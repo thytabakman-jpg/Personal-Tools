@@ -9,6 +9,9 @@ on:
       - 'docs/Drawings/**'
       - 'docs/Feedback/**'
       - 'docs/Sync Artwork v1.py'
+      - 'Applications/Drawing Library/src/**'
+      - 'Applications/Drawing Library/catalogues/**'
+      - 'Applications/Drawing Library/tools/Check Library v1.py'
       - 'docs/Inventory Library v1.py'
       - '.github/workflows/drawing-library-integrity.yml'
   workflow_dispatch:

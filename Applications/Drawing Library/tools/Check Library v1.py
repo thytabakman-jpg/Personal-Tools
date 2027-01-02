@@ -8,7 +8,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 root = pathlib.Path(os.environ.get('DRAWING_LIBRARY_DOCS_ROOT', str(pathlib.Path(__file__).resolve().parents[3] / 'docs'))).resolve()
-catalogues = [root / name for name in ('Library Catalogue v1.js', 'People Catalogue v1.js', 'Feedback Catalogue v1.js')]
+catalogue_root = root if (root / 'Library Catalogue v1.js').exists() else root.parent / 'Applications' / 'Drawing Library' / 'catalogues'
+catalogues = [catalogue_root / name for name in ('Library Catalogue v1.js', 'People Catalogue v1.js', 'Feedback Catalogue v1.js')]
 code = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});for(const p of process.argv.slice(1))vm.runInContext(fs.readFileSync(p,'utf8'),c);vm.runInContext('globalThis.records=[...LIBRARY_OTHER_DRAWINGS,...LIBRARY_PEOPLE_DRAWINGS,...LIBRARY_FEEDBACK_DRAWINGS].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).concat(LIBRARY_FEEDBACK)',c);console.log(JSON.stringify(c.records));"
 records = json.loads(subprocess.check_output(['node', '-e', code, *map(str, catalogues)], text=True))
 errors = []

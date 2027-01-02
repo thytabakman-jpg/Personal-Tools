@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "thytabakman-jpg/Personal-Tools",
   "scope": "Drawing Library source and GitHub Pages publication",
-  "status": "development tools migrated; runtime, catalogues, templates and artwork pending",
+  "status": "runtime and catalogues migrated; templates and artwork pending",
   "rules": [
     "Canonical source is edited only at source_path.",
     "Published paths are output contracts, not independent editing authorities.",
@@ -34,10 +34,11 @@
     },
     {
       "id": "library-runtime",
-      "source_path": "docs/",
+      "source_path": "Applications/Drawing Library/src/",
       "source_files": [
         "index.html",
         "Library App v1.js",
+        "Library Sidebar v1.js",
         "Library Styles v1.css",
         "Library Identity Registry v1.js"
       ],
@@ -50,11 +51,11 @@
         "App/"
       ],
       "target_source_path": "Applications/Drawing Library/src/",
-      "migration_status": "pending"
+      "migration_status": "migrated-with-published-compatibility-paths"
     },
     {
       "id": "catalogues-and-mappings",
-      "source_path": "docs/",
+      "source_path": "Applications/Drawing Library/catalogues/",
       "source_patterns": [
         "*Catalogue v1.js",
         "Question Card Map v1.json"
@@ -65,7 +66,7 @@
         "Mappings/"
       ],
       "target_source_path": "Applications/Drawing Library/catalogues/",
-      "migration_status": "pending"
+      "migration_status": "migrated-with-published-compatibility-paths"
     },
     {
       "id": "library-scripts",

@@ -26,3 +26,7 @@ The Gallery is a **separate qualified consumer**, not Library source. The builde
 ## Development tools (Step 3)
 
 All canonical Drawing Library development scripts, including the artwork index generator, are owned by [`tools/`](tools/). The established `docs/*.py` and `docs/Artwork Index/Refresh Index.py` command paths remain compatibility entry points for existing workflows and isolated site staging. The builder is owned separately by `Build Library Site.py`. These tools still operate on the current canonical `docs/` runtime, catalogue, template and artwork sources until their respective migrations.
+
+## Step 4: runtime and catalogue source ownership
+
+Canonical editable HTML, JS and CSS, including `Library Sidebar v1.js`, live in [`src/`](src/). Canonical catalogue and mapping data live in [`catalogues/`](catalogues/). The isolated builder stages these files at their unchanged public root paths, then regenerates `App/`, `Catalogues/` and `Mappings/` compatibility mirrors. Never edit generated URLs as a second source. `docs/Drawings/`, `docs/Feedback/` and the two template source folders remain canonical until their own migration steps. Preserve HTML script order, catalogue identities, localStorage keys and Gallery boundaries. Use the existing Pages, integrity, regression and browser workflows to qualify and verify the published result.
