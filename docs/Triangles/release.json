@@ -1,11 +1,11 @@
 {
   "schema": "triangle-native-library-release-v1",
-  "source_revision": "7ed7aaa05f88b892c86e63fb69d1afd660e3e82e",
+  "source_revision": "34091ec6520c4e6d23501df28ae2d2117f1fae94",
   "template_git_blob": "7fbf19ecbe48139002457f4c2efbfbfbc56fdb29",
   "public_data_gate": "passed",
   "files": {
     "index.html": {
-      "sha256": "1edc023555df1ea8c8392aae43768e559e6880d9b23b816416983945fc37f8eb",
+      "sha256": "9f30e8acc4ee25992262ca7d14ed1170c5607b86afa75c9a53c69c5e7e2e53d1",
       "bytes": 1207246,
       "url_hosts": [
         "cancercontrol.cancer.gov",
@@ -22,7 +22,7 @@
       ]
     },
     "component.html": {
-      "sha256": "222e7b61684305af4c8b640836a85a2756538dc82b011100a2b6164348826fb4",
+      "sha256": "728020cb0d79fd061dbb2cd586a56c9d43fe2ef2602543b7eb182663bf8b5fd1",
       "bytes": 1221297,
       "url_hosts": [
         "cancercontrol.cancer.gov",
@@ -39,7 +39,7 @@
       ]
     },
     "gallery.html": {
-      "sha256": "63aa0065c4c4ae9b1f5d31731aa5bb027cd0906af661c3943ea98230f435a780",
+      "sha256": "ee325bbdb9e237bebee2633ba8ad14955642bbccf037717c0f7e452cb19c996c",
       "bytes": 44867,
       "url_hosts": []
     }
