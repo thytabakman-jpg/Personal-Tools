@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="507b61d7eeff5a08ffc2d26d73f703537caa0d92"/>
+<meta name="triangle-component-source" content="73f3ef6711d913377451574f61b2a60789a5291c"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -2296,13 +2296,19 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
 <button id="presentationDisplay" type="button" aria-pressed="false">Clean display for OBS</button>
 </div>
 <div class="settings-group">OBS readability (only in presentation mode)</div>
+<label class="setting">Shadow preset <select id="obsGlowPreset" aria-label="OBS shadow preset">
+<option value="subtle">Subtle</option><option value="balanced" selected>Balanced</option><option value="strong">Strong</option><option value="custom">Custom</option>
+</select></label>
 <label class="setting">Glow opacity <input id="obsGlowOpacity" type="range" min="0" max="100" value="94" step="1" aria-label="OBS glow opacity"/>
 </label>
 <label class="setting">Glow spread <input id="obsGlowSpread" type="range" min="8" max="90" value="34" step="1" aria-label="OBS glow spread"/>
 </label>
+<label class="setting">Shadow softness <input id="obsGlowSoftness" type="range" min="0" max="60" value="16" step="1" aria-label="OBS shadow softness"/>
+</label>
 <div class="settings-actions">
 </div>
 </div>
+
         </div>
         <!-- === Triangle Map, Canvas & Stage Controls Slots === -->
         <div class="stage" id="stage">
@@ -15845,11 +15851,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mapMode&&!e.default
  * AI architecture map: runtime/presentation-display.js
  * Purpose: Optional OBS visual presentation layer.
  * Change routes: opacity (obsStrength / glow), spread (obsPadding / spread),
- * colour and silhouette (obsDrawGlow), feathering (obsRefreshGlow and
+ * colour and silhouette (obsDrawGlow), independent softness (obsFeather and
  * ../styles/presentation.css #obsReadabilityGlow), and controls (bottom of file).
  * Flow: obsRefreshGlow checks obsActive and schedules obsGlowTick; the tick
- * calls obsDrawGlow -> obsCollectVisiblePoints -> canvas or SVG sampling.
- * Dependencies: geometry.js supplies shared raster occupancy; stage canvas and Full Map SVG supply visible geometry.
+ * calls obsDrawGlow -> obsCollectVisiblePoints -> canvas runs or SVG primitives.
+ * Dependencies: stage canvas and Full Map SVG supply visible geometry.
  * Invariant: Glow sampling and overlays are optional; do not modify foreground renderer pixels or block native drawing.
  * This module is concatenated into the shared Triangle runtime in manifest order.
  */
@@ -15861,18 +15867,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mapMode&&!e.default
  * Source of truth for reviewed identities: geometry.js and Terminal Object Audit.
  */
 // === Raster occupancy sampling ===
-function obsAlphaBounds(rgba, w, h, rect) {
-    const result = [];
-    forEachAlphaSpan(rgba, w, h, 5, (y, left, right) => {
-        // Include the whole sampled pixel, including faint antialiased label edges.
-        const top = rect.y + y * rect.h / h;
-        const bottom = rect.y + (y + 1) * rect.h / h;
-        for (const x of [left, right]) {
-            const px = rect.x + x * rect.w / w;
-            result.push({x: px, y: top}, {x: px, y: bottom});
+// Keep separate alpha runs separate so empty space between objects stays clear.
+function obsAlphaRuns(rgba, w, h, rect) {
+    const runs = [];
+    for (let y = 0; y < h; y++) {
+        let start = -1;
+        for (let x = 0; x <= w; x++) {
+            const visible = x < w && rgba[(y * w + x) * 4 + 3] >= 5;
+            if (visible && start < 0) start = x;
+            if (!visible && start >= 0) {
+                const cy = rect.y + (y + .5) * rect.h / h;
+                runs.push([{x: rect.x + start * rect.w / w, y: cy},
+                    {x: rect.x + x * rect.w / w, y: cy}]);
+                start = -1;
+            }
         }
-    });
-    return result;
+    }
+    return runs;
 }
 // === Presentation settings and state ===
 // Module-load configuration is intentional: the script is loaded after stage markup.
@@ -15887,12 +15898,16 @@ function obsNumber(key, fallback, min, max) {
     return Number.isFinite(value) ? clamp(value, min, max) : fallback;
 }
 const obsOpacity = $('obsGlowOpacity'), obsSpread = $('obsGlowSpread');
+const obsSoftness = $('obsGlowSoftness'), obsPreset = $('obsGlowPreset');
 // Opacity is a 0-1 fraction; the on-screen control displays it as a percentage.
 let obsStrength = obsNumber('glow', .94, 0, 1);
 // Spread is stage-space padding in pixels around the visible silhouette.
 let obsPadding = obsNumber('spread', 34, 8, 90);
+// Softness is independent of spread and may also be set on the OBS URL.
+let obsFeather = obsNumber('softness', 16, 0, 60);
+const obsPresets = {subtle: [.65, 20, 20], balanced: [.94, 34, 16], strong: [1, 52, 25]};
 // Mutable presentation lifecycle: overlay, raster sampler, and frame scheduling.
-let obsLayer = null, obsSampler = null, obsSampleContext = null;
+let obsLayer = null, obsSampler = null, obsSampleContext = null, obsPrevious = null;
 let obsFrame = 0, obsLast = -Infinity;
 // === Presentation lifecycle ===
 function obsActive() {
@@ -15904,6 +15919,7 @@ function obsRemoveLayer() {
     obsLayer?.remove();
     obsLayer = null;
     obsSampler = null;
+    obsPrevious = null;
     obsSampleContext = null;
     obsLast = -Infinity;
 }
@@ -15949,20 +15965,21 @@ function obsElementPoints(el, stage) {
 
 // Traverse only visible presentation primitives, caching ancestor visibility.
 function obsSvgPoints(root, stage) {
-    const points = [];
+    const shapes = [];
     const visibilityCache = new Map();
     for (const el of root.querySelectorAll('polygon,polyline,line,path,circle,ellipse,rect,text,iframe,img,h3,p')) {
         if (el.closest('defs,mask,clipPath,marker,pattern,symbol') || !obsVisible(el, root, visibilityCache)) continue;
-        points.push(...obsElementPoints(el, stage));
+        const points = obsElementPoints(el, stage);
+        if (points.length) shapes.push(points);
     }
-    return points;
+    return shapes;
 }
 function obsCanvasPoints(stage) {
     const r = C.getBoundingClientRect();
     if (!C.width || !C.height || !r.width || !r.height || !obsVisible(C, obsStage)) return [];
     // Read only a small independent alpha mask; no full-resolution readback or renderer changes.
-    // Sample at 144 pixels on the longest side to keep readback bounded; small sources are enlarged.
-    const factor = 144 / Math.max(r.width, r.height);
+    // Sample at 256 pixels on the longest side to keep readback bounded; small sources are enlarged.
+    const factor = 256 / Math.max(r.width, r.height);
     const w = Math.max(1, Math.round(r.width * factor));
     const h = Math.max(1, Math.round(r.height * factor));
     if (obsSampler.width !== w || obsSampler.height !== h) {
@@ -15971,7 +15988,7 @@ function obsCanvasPoints(stage) {
     }
     obsSampleContext.clearRect(0, 0, w, h);
     obsSampleContext.drawImage(C, 0, 0, w, h);
-    return obsAlphaBounds(obsSampleContext.getImageData(0, 0, w, h).data, w, h, {
+    return obsAlphaRuns(obsSampleContext.getImageData(0, 0, w, h).data, w, h, {
         x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height
     });
 }
@@ -15980,55 +15997,88 @@ function obsCanvasPoints(stage) {
 function obsCollectVisiblePoints(stage) {
     const map = $('mapPanel'), detail = $('dimensionPanel');
     if (!map.hidden) return obsSvgPoints($('mapSvg'), stage);
-    let points = [];
+    let shapes = [];
     try {
-        points = obsCanvasPoints(stage);
+        shapes = obsCanvasPoints(stage);
     } catch {
         // A restricted canvas never interrupts the native renderer.
     }
-    if (!detail.hidden) points.push(...obsSvgPoints(detail, stage));
-    return points;
+    if (!detail.hidden) shapes.push(...obsSvgPoints(detail, stage));
+    return shapes;
 }
 function obsDrawGlow() {
     const stage = obsStage.getBoundingClientRect();
     if (!stage.width || !stage.height) return;
-    // Cap the overlay's longest side at 320 pixels; CSS feathering softens it.
-    const ratio = Math.min(1, 320 / Math.max(stage.width, stage.height));
+    // Render a bounded mask with enough detail for small labels and thin lines.
+    const ratio = Math.min(1, 640 / Math.max(stage.width, stage.height));
     const w = Math.max(1, Math.round(stage.width * ratio));
     const h = Math.max(1, Math.round(stage.height * ratio));
-    if (obsLayer.width !== w || obsLayer.height !== h) {
-        obsLayer.width = w;
-        obsLayer.height = h;
+    const resized = obsLayer.width !== w || obsLayer.height !== h;
+    if (resized) {
+        obsLayer.width = obsPrevious.width = w;
+        obsLayer.height = obsPrevious.height = h;
     }
     const g = obsLayer.getContext('2d');
+    const previous = obsPrevious.getContext('2d');
+    // Keep a short fading history to soften changes without delaying the foreground.
+    if (!resized) {
+        previous.setTransform(1, 0, 0, 1, 0, 0);
+        previous.clearRect(0, 0, w, h);
+        previous.drawImage(obsLayer, 0, 0);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, w, h);
+    if (!resized) {
+        g.globalAlpha = .25;
+        g.drawImage(obsPrevious, 0, 0);
+        g.globalAlpha = 1;
+    }
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
-    g.clearRect(0, 0, stage.width, stage.height);
-    const points = obsCollectVisiblePoints(stage);
-    const hull = projectedHull(points.map(point => ({
-        x: clamp(point.x, 0, stage.width),
-        y: clamp(point.y, 0, stage.height)
-    })));
-    if (!hull.length) return;
-    // Dark blue-black keeps the foreground legible against an OBS scene.
-    g.fillStyle = '#080f1c';
-    g.strokeStyle = '#080f1c';
+    g.fillStyle = g.strokeStyle = '#080f1c';
     g.lineWidth = 2 * obsPadding;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
+    g.lineCap = g.lineJoin = 'round';
+    // Each visible run or SVG primitive gets its own outline. Nearby outlines
+    // naturally merge; distant objects no longer create one enormous hull.
+    const shapes = obsCollectVisiblePoints(stage);
+    // Batch the many raster runs into one stroke to keep updates inexpensive.
     g.beginPath();
-    g.moveTo(hull[0].x, hull[0].y);
-    for (const point of hull.slice(1)) g.lineTo(point.x, point.y);
-    if (hull.length > 2) {
-        g.closePath();
-        g.fill();
+    for (const shape of shapes) {
+        if (shape.length !== 2) continue;
+        g.moveTo(shape[0].x, shape[0].y);
+        g.lineTo(shape[1].x, shape[1].y);
     }
-    if (hull.length > 1) {
-        g.stroke();
-    } else {
+    g.stroke();
+    for (const shape of shapes) {
+        if (!shape.length || shape.length === 2) continue;
         g.beginPath();
-        g.arc(hull[0].x, hull[0].y, obsPadding, 0, 2 * Math.PI);
-        g.fill();
+        g.moveTo(shape[0].x, shape[0].y);
+        for (const point of shape.slice(1)) g.lineTo(point.x, point.y);
+        if (shape.length > 2) {
+            g.closePath();
+            g.fill();
+        }
+        if (shape.length > 1) g.stroke();
+        else {
+            g.beginPath();
+            g.arc(shape[0].x, shape[0].y, obsPadding, 0, 2 * Math.PI);
+            g.fill();
+        }
     }
+    // Fade only the shadow near the capture boundary. The capture itself still
+    // clips anything outside the stage, so keep the foreground inside the frame.
+    g.globalCompositeOperation = 'destination-in';
+    for (const horizontal of [true, false]) {
+        const length = horizontal ? stage.width : stage.height;
+        const edge = Math.min(.2, 18 / length);
+        const fade = g.createLinearGradient(0, 0, horizontal ? length : 0, horizontal ? 0 : length);
+        fade.addColorStop(0, 'rgba(0,0,0,.55)');
+        fade.addColorStop(edge, 'black');
+        fade.addColorStop(1 - edge, 'black');
+        fade.addColorStop(1, 'rgba(0,0,0,.55)');
+        g.fillStyle = fade;
+        g.fillRect(0, 0, stage.width, stage.height);
+    }
+    g.globalCompositeOperation = 'source-over';
 }
 // === Frame scheduling and refresh ===
 function obsGlowTick(t) {
@@ -16060,10 +16110,11 @@ function obsRefreshGlow() {
         obsLayer.setAttribute('aria-hidden', 'true');
         obsStage.prepend(obsLayer);
         obsSampler = document.createElement('canvas');
+        obsPrevious = document.createElement('canvas');
         obsSampleContext = obsSampler.getContext('2d', {willReadFrequently: true});
     }
     obsLayer.style.opacity = String(obsStrength);
-    obsLayer.style.setProperty('--obs-feather', Math.max(8, obsPadding * .46) + 'px');
+    obsLayer.style.setProperty('--obs-feather', obsFeather + 'px');
     if (!obsFrame) obsFrame = requestAnimationFrame(obsGlowTick);
 }
 // === Presentation control bindings ===
@@ -16079,6 +16130,29 @@ if (obsSpread) {
     obsSpread.value = String(obsPadding);
     obsSpread.addEventListener('input', () => {
         obsPadding = Number(obsSpread.value);
+        obsRefreshGlow();
+    });
+}
+if (obsSoftness) {
+    obsSoftness.value = String(obsFeather);
+    obsSoftness.addEventListener('input', () => {
+        obsFeather = Number(obsSoftness.value);
+        if (obsPreset) obsPreset.value = 'custom';
+        obsRefreshGlow();
+    });
+}
+for (const control of [obsOpacity, obsSpread]) {
+    control?.addEventListener('input', () => { if (obsPreset) obsPreset.value = 'custom'; });
+}
+if (obsPreset) {
+    obsPreset.value = obsStrength === .94 && obsPadding === 34 && obsFeather === 16 ? 'balanced' : 'custom';
+    obsPreset.addEventListener('change', () => {
+        const preset = obsPresets[obsPreset.value];
+        if (!preset) return;
+        [obsStrength, obsPadding, obsFeather] = preset;
+        if (obsOpacity) obsOpacity.value = String(Math.round(obsStrength * 100));
+        if (obsSpread) obsSpread.value = String(obsPadding);
+        if (obsSoftness) obsSoftness.value = String(obsFeather);
         obsRefreshGlow();
     });
 }
