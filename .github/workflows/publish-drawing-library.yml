@@ -10,7 +10,11 @@ on:
     paths:
       - 'docs/**'
       - 'Applications/Drawing Library/**'
-      - 'Applications/Triangle Gallery/**'
+      # Native Gallery interface/template/base CSS are qualified upstream by
+      # build-triangles-on-change.yml. Its workflow_run event deploys the
+      # qualified output; a direct push here would build the same site twice.
+      - 'Applications/Triangle Gallery/Triangle Gallery Presentation.css'
+      - 'Applications/Triangle Gallery/Build Triangle Gallery.py'
       - 'Applications/Exposure Therapy Workshop/**'
       - '.github/workflows/publish-drawing-library.yml'
   workflow_run:
