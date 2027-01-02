@@ -312,3 +312,8 @@ Both operations are optional in `review_task` via journey and distinctions mappi
 - A nested explanation: descend from a familiar system into a part; return with that part briefly identifiable in its original context. Compare return recognition and transfer, not merely animation smoothness.
 
 These are anonymized constructed examples, not original user artifacts or measured learner results. Use the relevant [Visual Output Specification](../Visual%20Output%20Specification%20v1.0.md) for delivery. Other tool owners retain their contracts.
+
+
+## Current JavaScript and scene intake status (2027-01-02)
+
+Native Architect now consumes bounded lexical JavaScript references from Core/source_intake.py. Native Pedagogy review_task accepts kind rendered_scene with externally supplied frame metrics, evaluated through Show Me The Math assess_render_trace. Neither capability captures a browser scene or certifies instructional quality. Multi-Object provider auto-selection and JavaScript mathematical extraction remain pending. See [integration details](../Integration/Source%20Intake%20and%20Render%20Evidence.md).

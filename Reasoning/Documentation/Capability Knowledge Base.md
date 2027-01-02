@@ -774,3 +774,8 @@ This is an initial evidence-bounded baseline. It is not an exhaustive capability
 ## Optional nested application transport
 
 Core now exposes a bounded, read-only callback session with explicit application identity, parent receipts, recursion protection and a shared default 100-call ceiling. ICC can bind the session. Ordinary direct ICC uses a 4/10 policy. Local regression evidence and limits are recorded in [collaboration and optimization](Tool%20Collaboration%20and%20Optimization%20v1.md). These facts do not establish fresh-chat discovery, unrestricted semantic capability, actual cost savings on every workload, or a persistent service.
+
+
+## Current JavaScript and scene intake status (2027-01-02)
+
+Native Architect now consumes bounded lexical JavaScript references from Core/source_intake.py. Native Pedagogy review_task accepts kind rendered_scene with externally supplied frame metrics, evaluated through Show Me The Math assess_render_trace. Neither capability captures a browser scene or certifies instructional quality. Multi-Object provider auto-selection and JavaScript mathematical extraction remain pending. See [integration details](Integration/Source%20Intake%20and%20Render%20Evidence.md).

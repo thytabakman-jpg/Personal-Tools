@@ -381,6 +381,15 @@ def static_source_relationships(sources):
                         unresolved.append(row)
         else:
             unresolved.append({'source':path,'reason':'UNSUPPORTED_SOURCE_FORMAT'})
+    # Reuse the shared bounded JavaScript intake rather than claiming that
+    # JavaScript source is categorically unsupported.
+    from Core.source_intake import extract_javascript_references
+    js = extract_javascript_references(sources)
+    references.extend(js['references'])
+    unresolved.extend(js['unresolved'])
+    unresolved = [row for row in unresolved if not (
+        row.get('reason') == 'UNSUPPORTED_SOURCE_FORMAT'
+        and row.get('source', '').endswith(('.js','.mjs','.cjs','.jsx','.ts','.tsx')))]
     return {'references':sorted(references,key=lambda r:(r['source'],r['line'],r['target'],r['kind'])),
             'unresolved':unresolved,'scope':'EXPLICIT_STATIC_REFERENCES_ONLY'}
 
