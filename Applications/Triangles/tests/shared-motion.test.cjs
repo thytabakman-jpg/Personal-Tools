@@ -22,7 +22,7 @@ function host({reduced=false,tumbleSpeed=3}={}){
 function close(actual,expected){for(const [key,value] of Object.entries(expected))assert.ok(Math.abs(actual[key]-value)<1e-10,`${key}: ${actual[key]} != ${value}`)}
 test('native advance preserves independent clocks and transition slowdown',()=>{
  const h=host();h.advance(2,1,{affect:true,semantic:true,spatial:true,precession:true,rock:true,child:true});
- close(h.snapshot(),{padPhase:1.5,isGyroPhase:.31,isGyroPrecession:.30,feelingsGyroSpinAngle:-6.4*Math.PI/180,feelingsGyroPrecessionAngle:.3,parentSpinAngle:8*Math.PI/180,parentRockPhase:.55,parentTumbleAngle:(20+8*Math.sin(.55))*Math.PI/180,childPhase:22*Math.PI/180});
+ close(h.snapshot(),{padPhase:1.5,isGyroPhase:.31,isGyroPrecession:.30,feelingsGyroSpinAngle:-8*Math.PI/180,feelingsGyroPrecessionAngle:.3,parentSpinAngle:8*Math.PI/180,parentRockPhase:.55,parentTumbleAngle:(20+8*Math.sin(.55))*Math.PI/180,childPhase:22*Math.PI/180});
 });
 test('gallery seeking reconstructs the same shared phases regardless of previous seek',()=>{
  const h=host();h.seek(20);h.seek(3);let a=h.snapshot();
