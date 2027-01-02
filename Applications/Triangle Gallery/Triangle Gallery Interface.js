@@ -73,6 +73,21 @@ const inspectorStateControls = [
  ['rollControl','roll'], ['panXControl','panX'], ['panYControl','panY'],
  ['inspectSpeed','speed']
 ];
+// Keep the mapping and state synchronization in one place. Renderer state
+// belongs to each record; the inspector only edits the selected record.
+function syncInspectorControls(record){
+ for(const [id,key] of inspectorStateControls)$(id).value=String(record[key]);
+}
+function bindInspectorControls(){
+ for(const [id,key] of inspectorStateControls){
+  $(id).oninput=()=>{
+   if(!selected)return;
+   selected[key]=Number($(id).value);
+   drawInspector();
+   drawCard(selected);
+  };
+ }
+}
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
 function rotateKey(r,key){
@@ -153,7 +168,7 @@ function syncInspector(){
  if(!selected)return;const r=selected;
  $('inspectTitle').textContent=r.name;$('inspectSubtitle').textContent=kindNames[r.kind];
  $('inspectPause').textContent=r.paused?'Play':'Pause';
- for(const [id,k] of inspectorStateControls)$(id).value=String(r[k]);
+ syncInspectorControls(r);
  $('inspectStatus').value=r.status;$('inspectNotes').value=r.notes;
  $('sourceInfo').textContent='Source: Personal-Tools / Applications/Triangles/src/components/runtime/'+sourceName(r)+' · identity: '+r.id+' · '+r.cats.join(' / ')+' · roles: '+(r.roles||[]).join(', ');
  refreshTime();
@@ -171,7 +186,7 @@ function stepFrame(n){if(!selected)return;selected.paused=true;selected.time=Mat
 $('framePrev').onclick=()=>stepFrame(-1);$('frameNext').onclick=()=>stepFrame(1);
 $('resetView').onclick=()=>{if(!selected)return;for(const k of ['yaw','pitch','roll','zoom','panX','panY'])selected[k]=defaults()[k];syncInspector();drawInspector();drawCard(selected)};
 $('fullScreen').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.()}else if(inspectCanvas.requestFullscreen){inspectCanvas.requestFullscreen().catch(()=>{})}};
-for(const [id,k] of inspectorStateControls)$(id).oninput=()=>{if(selected){selected[k]=Number($(id).value);drawInspector();drawCard(selected)}};
+bindInspectorControls();
 $('timeControl').oninput=()=>{if(selected){selected.time=Number($('timeControl').value);selected.paused=true;syncCard(selected);$('inspectPause').textContent='Play';refreshTime();drawInspector();drawCard(selected)}};
 $('inspectStatus').onchange=()=>{if(selected)reviewStatus(selected,$('inspectStatus').value)};
 $('inspectNotes').oninput=()=>{if(!selected)return;selected.notes=$('inspectNotes').value;review[selected.id]={status:selected.status,notes:selected.notes};syncCard(selected);persist()};
