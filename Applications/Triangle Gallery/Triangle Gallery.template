@@ -4,7 +4,7 @@
   build_native_gallery_preview.py assembles the qualified page, and
   Build Triangle Gallery.py attaches public-only presentation.
   Preserve the style, interface and source identity assembly markers.
-  Page order: header and toolbar, grid, inspector, footer, script.
+  Page order: header and toolbar, grid, inspector, footer, script.\n  Inspector ownership: title and viewport -> navigation/playback toolbar ->\n  camera/speed controls -> motion timeline -> optional review controls -> source.\n  Each input ID is bound by Triangle Gallery Interface.js; preserve IDs.
 -->
 <!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triangle Object Gallery</title><style>
 /*__GALLERY_BASE_STYLES__*/
@@ -58,6 +58,7 @@
 <button id="closeInspector">Close</button>
 </div>
 <div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div>
+<!-- Inspector controls: transport-facing view and playback state; review controls are optional. -->
 <div class="inspector-controls">
 <div class="toolbar wide">
 <button id="prevObject">Previous</button>
