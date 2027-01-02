@@ -60,18 +60,21 @@
 <div class="inspector-view" id="inspectCanvas" tabindex="0" aria-label="Interactive object viewport"></div>
 <!-- Inspector controls: transport-facing view and playback state; review controls are optional. -->
 <div class="inspector-controls">
-<div class="toolbar wide">
+<div class="toolbar wide inspector-primary-actions">
 <button id="prevObject">Previous</button>
 <button id="nextObject">Next</button>
-<button id="inspectPause">Pause</button>
-<button id="restartObject">Restart</button>
-<button id="framePrev">−1 frame</button>
-<button id="frameNext">+1 frame</button>
 <button id="resetView">Reset view</button>
-<button id="fullScreen">Full screen</button>
 </div>
+<p class="inspector-gesture-hint">Drag to rotate · Scroll or pinch to zoom</p>
 <label>Zoom <input id="zoomControl" type="range" min="0.5" max="2.5" value="1" step="0.05">
 </label>
+<details class="inspector-advanced wide"><summary>Advanced controls</summary><div class="inspector-advanced-grid">
+<div class="toolbar wide">
+<button id="restartObject">Restart animation</button>
+<button id="framePrev">−1 frame</button>
+<button id="frameNext">+1 frame</button>
+<button id="fullScreen">Full screen</button>
+</div>
 <label>Animation speed<select id="inspectSpeed">
 <option value="0.1">0.1×</option>
 <option value="0.25">0.25×</option>
@@ -94,6 +97,7 @@
 </span>
 <input id="timeControl" type="range" min="0" max="30" step="0.033333" value="0">
 </label>
+</div></details>
 <label class="review-only">Status<select id="inspectStatus">
 <option value="none">Unmarked</option>
 <option value="good">Looks good</option>
@@ -104,7 +108,7 @@
 <label class="wide review-only">Repair or editing notes<textarea id="inspectNotes" placeholder="Describe the change you want for this object">
 </textarea>
 </label>
-<p class="note wide">Drag to rotate any object; on touch, open Inspect for unrestricted rotation. Shift-drag to pan, scroll to zoom, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p>
+<p class="note wide">Drag to rotate; pinch or scroll to zoom. Shift-drag to pan, arrows to rotate, Q/E to roll, +/− to zoom, Space to pause. Terminal objects use the native spatial camera; relationship artwork retains its own teaching geometry. Camera controls and notes affect this preview; source artwork remains unchanged.</p>
 </div>
 <div class="inspector-meta" id="sourceInfo">
 </div>

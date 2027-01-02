@@ -243,6 +243,13 @@ dialog::backdrop {
   outline:2px solid #c3dfff
 }
 body:not(.review-mode) .review-only {display:none!important}
+.inspector-primary-actions { justify-content:space-between; }
+.inspector-gesture-hint { grid-column:1/-1; margin:0; color:#a9c1d8; font-size:12px; }
+.inspector-advanced { border:1px solid #40566f; border-radius:8px; }
+.inspector-advanced summary { cursor:pointer; padding:12px; font-weight:600; }
+.inspector-advanced summary:focus-visible { outline:2px solid #c3dfff; }
+.inspector-advanced-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; padding:12px; border-top:1px solid #29415b; }
+.inspector-advanced-grid .wide { grid-column:1/-1; }
 /* === Footer === */
 footer {
   padding:20px;
