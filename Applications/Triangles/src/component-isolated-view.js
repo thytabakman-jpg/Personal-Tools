@@ -25,6 +25,7 @@ function installTriangleIsolatedView(spec) {
   // applies them, including the disc, orbit, label and bead geometry.
   isGyroRings=radius=>canonicalRings(radius).map(r=>({...r,tilt:r.tilt+orbitPitch,yaw:r.yaw+yaw}));
   // === Timeline and shared phase bindings (components/runtime/animation.js) ===
+  // Every isolated iframe owns its runtime globals; no gallery card shares this state.
   function applyTime(){
     const t=time;
     padPhase=t*AFFECT_DEMO_SPEED;
@@ -66,6 +67,7 @@ function installTriangleIsolatedView(spec) {
   }
 
   // === Component dispatch: canonical painters remain the sole artwork owners ===
+  // Dispatch by native identity, never by a generic default scene.
   function paintComponent(centre,r,camera){
     if(kind==='glyph'||(kind==='node'&&!isNativeOughtGroup(name))){
       if(!reviewedTerminalGlyph(name,centre,r,1,ctx,camera))throw Error('No native terminal painter: '+name);
@@ -108,6 +110,7 @@ function installTriangleIsolatedView(spec) {
   drawCurrent=paint;
   // === External state and playback controls (component bridge) ===
   function setState(value){
+    if (!value || typeof value !== 'object') throw TypeError('Isolated camera state must be an object');
     if(Number.isFinite(value.pitch))orbitPitch=clamp(value.pitch,-Math.PI,Math.PI);
     if(Number.isFinite(value.roll))roll=clamp(value.roll,-Math.PI,Math.PI);
     if(Number.isFinite(value.rate))rate=clamp(value.rate,.05,4);
@@ -116,7 +119,18 @@ function installTriangleIsolatedView(spec) {
     if(Number.isFinite(value.panX))panX=clamp(value.panX,-W,W);
     if(Number.isFinite(value.panY))panY=clamp(value.panY,-H,H);
   }
+  function seek(seconds){
+    if (!Number.isFinite(seconds) || seconds < 0) throw RangeError('Invalid isolated seek time');
+    time=seconds;
+    applyTime();
+  }
+  function step(frames){
+    if (!Number.isInteger(frames)) throw TypeError('Frame step must be an integer');
+    spin=false;
+    time=Math.max(0,time+frames/30);
+    applyTime();
+  }
+  function state(){return {time,rate,roll,orbitPitch};}
   applyTime();
-  return {setState,seek(seconds){time=Math.max(0,seconds);applyTime();},step(frames){spin=false;time=Math.max(0,time+frames/30);applyTime();},
-    state(){return {time,rate,roll,orbitPitch};}};
+  return {setState,seek,step,state};
 }
