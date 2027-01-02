@@ -965,3 +965,12 @@ Native regression evidence: [continuity resource tests](../../Tests/test_continu
 ## Optional application: educational representation ownership
 
 Distinguish conceptual identity and relationships, symbolic recognition, model geometry and motion, explanatory content, interaction/navigation, and presentation/export. These are responsibility boundaries, not mandatory separate files or services. Find the authoritative owner and actual consumers before changing an implementation; a static teaching diagram may be replaceable independently without becoming the runtime model. Keep representation identity across renderers and avoid competing navigation paths or duplicate sources of meaning. Use existing declared ownership, hierarchy, handoff and dependency audits as appropriate; Pedagogy owns the learning-purpose and continuity review.
+
+
+## JavaScript source intake (bounded)
+
+The shared `Core/source_intake.py` module classifies source paths and extracts
+explicit relative JavaScript/TypeScript module references. Native Architect
+`static_source_relationships` consumes this evidence for selected sources.
+This is lexical evidence, not parser-complete module resolution or runtime
+verification. See [Source Intake and Render Evidence]( ../Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.
