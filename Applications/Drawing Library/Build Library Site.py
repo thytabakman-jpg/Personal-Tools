@@ -8,6 +8,7 @@ The source checkout is never modified.
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import runpy
 import shutil
@@ -88,9 +89,10 @@ def main():
     # The staged site is generated output: regenerate its browse index after
     # adding/removing canonical artwork, then validate the resulting pages.
     # This never modifies the tracked docs source or the original SVGs.
-    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--write"], check=True)
-    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--check"], check=True)
-    subprocess.run([sys.executable, str(output / "Check Artwork Mirror v1.py")], check=True)
+    tools_env = dict(os.environ, DRAWING_LIBRARY_TOOLS_ROOT=str(pathlib.Path(__file__).resolve().parent / "tools"))
+    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--write"], check=True, env=tools_env)
+    subprocess.run([sys.executable, str(output / "Prepare Library v1.py"), "--check"], check=True, env=tools_env)
+    subprocess.run([sys.executable, str(output / "Check Artwork Mirror v1.py")], check=True, env=tools_env)
     # When pre-migration copies are available, prove each generated file is
     # byte-identical to the existing URL, including every artwork mirror.
     for path in skipped:

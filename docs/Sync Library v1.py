@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import runpy
 
-_SOURCE = Path(__file__).resolve().parents[1] / "Applications" / "Drawing Library" / "tools" / "Sync Library v1.py"
+_SOURCE = Path(os.environ.get("DRAWING_LIBRARY_TOOLS_ROOT", str(Path(__file__).resolve().parents[1] / "Applications" / "Drawing Library" / "tools"))) / "Sync Library v1.py"
 _ROOT = str(Path(__file__).resolve().parent)
 if __name__ == "__main__":
     os.environ["DRAWING_LIBRARY_DOCS_ROOT"] = _ROOT
