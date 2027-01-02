@@ -24,6 +24,7 @@ The bundle prefix/suffix files at this level are assembly boundaries. Keep them 
 | --- | --- | --- |
 | Change an individual 3D object | [Runtime artwork index](runtime/README.md#artwork-ownership-index) | [Object contracts and dispatch](runtime/object-definitions.js), shared rendering and the actual scene consumer |
 | Change identity, ancestry or concept relationships | [Model guide](model/README.md), [detail topology](model/detail-topology.js) | [Runtime inventory](runtime/object-definitions.js) and actual callers |
+| Change floating words or label placement | [Runtime label route](runtime/README.md#floating-words-and-labels) | [Graph content](model/graph.js), special scenes and [map labels](map/map.js) |
 | Change camera or scene | [Main geometry](runtime/geometry.js) or [map camera](map/camera.js) | [Runtime boundaries](runtime/README.md#assembly-and-boundaries) and the affected consumer |
 | Change selection or navigation | [Navigation](runtime/navigation.js) and [input](runtime/input.js) | [State](runtime/state.js), [hit testing](runtime/object-hit.js) and [focus rendering](runtime/focus-rendering.js) |
 | Change learning content or activities | [Education guide](education/README.md) | Its referenced model and runtime consumers |

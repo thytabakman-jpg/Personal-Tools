@@ -838,7 +838,7 @@ function updateMapTextOrientation(angle=mapAngle){
    e.setAttribute('text-anchor','middle');e.setAttribute('x',String((w||0)*.5*sx));
   }
  }
- // Rotation alone can hide an edge label while focus is on it.
+ // Reconcile focus when map target availability changes.
  syncMapTargetFocus();
 }
 const mapFitBoxes=new Map();

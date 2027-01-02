@@ -1,6 +1,6 @@
 /*
  * AI architecture map: runtime/labels.js
- * Purpose: Shared projected relationship label layout.
+ * Purpose: Shared projected vertex and relationship label layout.
  * Entry points: uprightEdgeLabel, sceneLabelHalfWidth, layoutSceneLabels and renderSceneLabel.
  * Dependencies: Geometry supplies projected edges; canvas text metrics and the Full Map use label placement and orientation.
  * Invariant: Keep text upright, font-cache invalidation correct and label visibility independent of ordinary camera rotation.
@@ -38,6 +38,38 @@ function rotatedLabelExtent(a){
     const co=Math.abs(Math.cos(a.angle||0)),si=Math.abs(Math.sin(a.angle||0));
     return {extentX:co*a.tw+si*a.hh,extentY:si*a.tw+co*a.hh};
 }
+// Keep edge labels outside the projected portal envelope when possible.
+function avoidSceneLabelPortal(a){
+    if(a.avoidPortal?.length){
+        const {extentX,extentY}=rotatedLabelExtent(a); 
+        const portalXs=a.avoidPortal.map(p=>p.x),portalYs=a.avoidPortal.map(p=>p.y);
+        const x0=Math.min(...portalXs)-6-extentX;
+        const x1=Math.max(...portalXs)+6+extentX;
+        const y0=Math.min(...portalYs)-6-extentY;
+        const y1=Math.max(...portalYs)+6+extentY;
+        // Find the nearest available centre in the viewport outside the
+        // expanded portal envelope; preserve edge orientation and avoid
+        // trading an overlap for an offscreen relationship label.
+        const left=extentX+3,right=W-extentX-3;
+        const top=extentY+3,bottom=H-extentY-3;
+        if(left<=right&&top<=bottom){
+            const x=a.x,y=a.y,candidates=[];
+            const offer=(loX,hiX,loY,hiY)=>{
+                if(loX>hiX||loY>hiY)return;
+                const cx=clamp(x,loX,hiX),cy=clamp(y,loY,hiY);
+                candidates.push({x:cx,y:cy,d:(cx-x)**2+(cy-y)**2});
+            };
+            offer(left,Math.min(right,x0),top,bottom);
+            offer(Math.max(left,x1),right,top,bottom);
+            offer(left,right,top,Math.min(bottom,y0));
+            offer(left,right,Math.max(top,y1),bottom);
+            if(candidates.length){
+                candidates.sort((p,q)=>p.d-q.d);
+                a.x=candidates[0].x;a.y=candidates[0].y;
+            }else{a.x=clamp(x,left,right);a.y=clamp(y,top,bottom);}
+        }
+    }
+}
 function layoutSceneLabels(k,items){
     const visible=items.filter(a=>a.visible);
     const initiallyVisible=new Set(visible);
@@ -66,35 +98,7 @@ function layoutSceneLabels(k,items){
             a.opacity=orientation.opacity;
             // Keep the Normative relation label attached to its edge while
             // respecting the actual projected Four/Twelve portal envelope.
-            if(a.avoidPortal?.length){
-                const {extentX,extentY}=rotatedLabelExtent(a); 
-                const portalXs=a.avoidPortal.map(p=>p.x),portalYs=a.avoidPortal.map(p=>p.y);
-                const x0=Math.min(...portalXs)-6-extentX;
-                const x1=Math.max(...portalXs)+6+extentX;
-                const y0=Math.min(...portalYs)-6-extentY;
-                const y1=Math.max(...portalYs)+6+extentY;
-                // Find the nearest available centre in the viewport outside the
-                // expanded portal envelope; preserve edge orientation and avoid
-                // trading an overlap for an offscreen relationship label.
-                const left=extentX+3,right=W-extentX-3;
-                const top=extentY+3,bottom=H-extentY-3;
-                if(left<=right&&top<=bottom){
-                    const x=a.x,y=a.y,candidates=[];
-                    const offer=(loX,hiX,loY,hiY)=>{
-                        if(loX>hiX||loY>hiY)return;
-                        const cx=clamp(x,loX,hiX),cy=clamp(y,loY,hiY);
-                        candidates.push({x:cx,y:cy,d:(cx-x)**2+(cy-y)**2});
-                    };
-                    offer(left,Math.min(right,x0),top,bottom);
-                    offer(Math.max(left,x1),right,top,bottom);
-                    offer(left,right,top,Math.min(bottom,y0));
-                    offer(left,right,Math.max(top,y1),bottom);
-                    if(candidates.length){
-                        candidates.sort((p,q)=>p.d-q.d);
-                        a.x=candidates[0].x;a.y=candidates[0].y;
-                    }else{a.x=clamp(x,left,right);a.y=clamp(y,top,bottom);}
-                }
-            }
+            avoidSceneLabelPortal(a);
             // Preserve the requested visibility; angle is not a hiding condition.
             continue;
         }

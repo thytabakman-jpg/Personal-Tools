@@ -28,6 +28,15 @@ The editable runtime is assembled in the exact order specified by [../../manifes
 
 This table covers shared runtime responsibilities. The artwork index below covers the remaining manifest-listed runtime inputs. The [manifest](../../manifest.json) is the authoritative complete ordering; entries from model, education and map are interleaved.
 
+
+## Floating words and labels
+
+- [labels.js](labels.js) measures, positions and paints shared scene labels: vertex names remain horizontal; relationship words follow their projected edge and stay upright. It also handles viewport and portal clearance.
+- [geometry.js](geometry.js) collects ordinary scene labels and their anchors. [semantic-geometry.js](semantic-geometry.js) and [pad.js](pad.js) supply special-scene and PAD labels. [graph.js](../model/graph.js) supplies many names and relationship words.
+- [is-object.js](is-object.js) draws the Is gyroscope's arc words and central word directly. [affect-object.js](affect-object.js) positions affect lens and model captions directly.
+- [object-rendering.js](object-rendering.js) provides the screen-aligned `lab` helper. Individual object painters supply its caption and local anchor; [defence-object.js](defence-object.js) paints response names directly. [thoughts-product-object.js](thoughts-product-object.js) owns the Is × Ought display's text.
+- For the Full Triangle map, [map.js](../map/map.js) creates SVG text and [map/camera.js](../map/camera.js) updates its position and orientation, sharing the upright edge rule from labels.js.
+
 ## Artwork ownership index
 
 These links identify starting points, not standalone modules. Confirm the paint path and shared dependencies before editing.
