@@ -12,3 +12,12 @@
 From a checkout, run native imports and `python -m unittest discover -s Tests -q` from this directory. The portable distribution retains this directory's relative paths and module names; no root-level compatibility copy is needed. See [portable refresh](Documentation/Integration/README%20GitHub%20Integration.md).
 
 Repository automation is owned by [Infrastructure](../Infrastructure/README.md).
+
+
+## JavaScript source intake (bounded)
+
+The shared `Core/source_intake.py` module classifies source paths and extracts
+explicit relative JavaScript/TypeScript module references. Native Architect
+`static_source_relationships` consumes this evidence for selected sources.
+This is lexical evidence, not parser-complete module resolution or runtime
+verification. See [Source Intake and Render Evidence]( Documentation/Integration/Source%20Intake%20and%20Render%20Evidence.md). Interactive 3D capture and cross-tool adapters remain open.
