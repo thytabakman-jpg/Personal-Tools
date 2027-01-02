@@ -3,10 +3,13 @@
  * No dependency on Study Guide HTML or private repository credentials.
  * Canonical geometry: src/components/runtime/geometry.js (cameraVector, project); src/components/runtime/terminal-objects.js (reviewedTerminalGlyph).
  * Navigation: Applications/Triangles/README.md and Documentation/Terminal Object Audit.md.
- * This adapter forwards camera and timeline state; it is not a second glyph renderer.\n * API: nativeId maps identities; mount owns transport; render reuses by host;\n * dispose releases the host. UI controls and native painter geometry live elsewhere.
+ * This adapter forwards camera and timeline state; it is not a second glyph renderer.
+ * API: nativeId maps identities; mount owns transport; render reuses by host;
+ * dispose releases the host. UI controls and native painter geometry live elsewhere.
  */
 (function(root){
   'use strict';
+  // Host identity is the lifecycle key: one isolated transport per DOM viewport.
   const views=new WeakMap();
 
   // === Identity mapping ===
