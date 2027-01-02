@@ -12,7 +12,6 @@ function paintExecutionObject(state){
     if(part>0)spatialLine(points[i],spatialMix(points[i],points[i+1],part),.98*fade,2.7);
    }
    spatialFarToNear(points,p=>p).forEach(point=>{
-    spatialLoop(point,.10,'yz',.15);
     spatialNode(point,.057,.55);
    });
    spatialNode(actionSpatialPoint(points,dist,u),.12,fade);
