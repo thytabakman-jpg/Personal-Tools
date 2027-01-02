@@ -42,7 +42,7 @@ function rotatedLabelExtent(a){
 // not an alternate scene-specific positioning engine.
 function applySceneLabelPortalClearance(a){
     if(a.avoidPortal?.length){
-                const {extentX,extentY}=rotatedLabelExtent(a); 
+        const {extentX,extentY}=rotatedLabelExtent(a); 
                 const portalXs=a.avoidPortal.map(p=>p.x),portalYs=a.avoidPortal.map(p=>p.y);
                 const x0=Math.min(...portalXs)-6-extentX;
                 const x1=Math.max(...portalXs)+6+extentX;
@@ -71,12 +71,7 @@ function applySceneLabelPortalClearance(a){
                 }
     }
 }
-// A scene may supply a clip band; ordinary scenes use the full viewport.
-function sceneLabelClipBounds(k){
-    return k==='PAD'?labelBands():{clipTop:0,clipBottom:H};
-}
-
-function layoutSceneLabels(k,items){
+function layoutSceneLabels(k,items,clipBounds={clipTop:0,clipBottom:H}){
     const visible=items.filter(a=>a.visible);
     const initiallyVisible=new Set(visible);
     const nodes=visible.filter(a=>a.kind==='node');
@@ -124,7 +119,7 @@ function layoutSceneLabels(k,items){
         if(a.avoidPortal?.length||a.ax<0||a.ax>W||a.ay<0||a.ay>H)continue;
         const {extentX:ex,extentY:ey}=rotatedLabelExtent(a);
         if(W>2*ex+6)a.x=clamp(a.x,ex+3,W-ex-3);
-        const band=sceneLabelClipBounds(k);
+        const band=clipBounds;
         if(band.clipBottom-band.clipTop>2*ey+6)a.y=clamp(a.y,band.clipTop+ey+3,band.clipBottom-ey-3);
     }
     return [...visible,...items.filter(a=>!initiallyVisible.has(a)).map(a=>({...a,tw:0,hh:0,angle:0,opacity:0}))];
