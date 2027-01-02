@@ -2162,7 +2162,7 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-component-source" content="df5aedadcdeb71d9ecd513c34cee11c807e9c6c2"/>
+<meta name="triangle-component-source" content="e00336f58cd4da05943f649c796f6fb9876ea1bb"/>
 </head>
 <body>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -2184,22 +2184,124 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
         <!-- === Toolbar Navigation, Controls & Settings Slots === -->
         <div class="toolbar">
           <div class="toolbar-scroll" id="toolbarScroll">
-            <button disabled="" id="back">← Back</button><button id="home">Overview</button><button id="fullMap">Full triangle</button><button aria-controls="companion" aria-expanded="true" id="companionToggle">Companion −</button><span class="spacer"></span><button aria-pressed="true" id="spin">Parent motion on</button><button hidden id="visualGallery" type="button">All visuals</button><button id="feelingsMode" hidden type="button">Triangle view</button><button hidden aria-pressed="true" id="xray">X-ray on</button><button aria-pressed="true" id="links">Relationships</button><button hidden aria-pressed="false" id="geometry" title="Switch between edge-on rotation and classic triangle portals">Geometry: edge-on</button>
+            <!-- toolbar-navigation.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<button disabled="" id="back">← Back</button>
+<button id="home">Overview</button>
+<button id="fullMap">Full triangle</button><!-- toolbar-controls.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<button aria-controls="companion" aria-expanded="true" id="companionToggle">Companion −</button>
+<span class="spacer">
+</span>
+<button aria-pressed="true" id="spin">Parent motion on</button>
+<button hidden id="visualGallery" type="button">All visuals</button>
+<button id="feelingsMode" hidden type="button">Triangle view</button>
+<button hidden aria-pressed="true" id="xray">X-ray on</button>
+<button aria-pressed="true" id="links">Relationships</button>
+<button hidden aria-pressed="false" id="geometry" title="Switch between edge-on rotation and classic triangle portals">Geometry: edge-on</button>
           </div>
-          <button aria-controls="settingsPanel" aria-expanded="false" id="settings"><svg aria-hidden="true" class="settings-icon" fill="none" height="14" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="14"><path d="M4 7h16M4 12h16M4 17h16"></path><circle cx="8" cy="7" fill="#1b3046" r="2"></circle><circle cx="16" cy="12" fill="#1b3046" r="2"></circle><circle cx="10" cy="17" fill="#1b3046" r="2"></circle></svg>Settings</button><div aria-label="Model and motion settings" class="settings-panel" hidden="" id="settingsPanel" role="region">
-<div class="settings-head"><strong>Model and motion settings</strong><button aria-label="Close settings" id="closeSettings">×</button></div>
+          <!-- settings.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<button aria-controls="settingsPanel" aria-expanded="false" id="settings">
+<svg aria-hidden="true" class="settings-icon" fill="none" height="14" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="14">
+<path d="M4 7h16M4 12h16M4 17h16">
+</path>
+<circle cx="8" cy="7" fill="#1b3046" r="2">
+</circle>
+<circle cx="16" cy="12" fill="#1b3046" r="2">
+</circle>
+<circle cx="10" cy="17" fill="#1b3046" r="2">
+</circle>
+</svg>Settings</button>
+<div aria-label="Model and motion settings" class="settings-panel" hidden="" id="settingsPanel" role="region">
+<div class="settings-head">
+<strong>Model and motion settings</strong>
+<button aria-label="Close settings" id="closeSettings">×</button>
+</div>
 <div class="settings-group">Parent motion</div>
-<label class="setting"><span class="setting-label"><span>Circular spin speed</span><output for="rotationSpeed" id="rotationValue"></output></span><input id="rotationSpeed" max="20" min="0" step="0.5" type="range" value="6"/><small>Rotation around the triangle's own axis.</small></label>
-<label class="setting"><span class="setting-label"><span>Rocking pace</span><output for="tumbleSpeed" id="tumbleValue"></output></span><input id="tumbleSpeed" max="20" min="0" step="0.5" type="range" value="4.5"/><small>Gentle bounded rocking. The triangle never tumbles upside down.</small></label>
+<label class="setting">
+<span class="setting-label">
+<span>Circular spin speed</span>
+<output for="rotationSpeed" id="rotationValue">
+</output>
+</span>
+<input id="rotationSpeed" max="20" min="0" step="0.5" type="range" value="6"/>
+<small>Rotation around the triangle's own axis.</small>
+</label>
+<label class="setting">
+<span class="setting-label">
+<span>Rocking pace</span>
+<output for="tumbleSpeed" id="tumbleValue">
+</output>
+</span>
+<input id="tumbleSpeed" max="20" min="0" step="0.5" type="range" value="4.5"/>
+<small>Gentle bounded rocking. The triangle never tumbles upside down.</small>
+</label>
 <div class="settings-group">Child triangles</div>
-<label class="setting"><span class="setting-label"><span>Child rotation speed</span><output for="childRotation" id="childRotationValue"></output></span><input id="childRotation" max="30" min="0" step="0.5" type="range" value="30"/><small>Shared edge-on spin; children remain attached to their parent.</small></label>
-<label class="setting"><span class="setting-label"><span>Child triangle size</span><output for="childSize" id="childSizeValue"></output></span><input id="childSize" max="18" min="2" step="0.5" type="range" value="12"/><small>Percentage of the parent triangle's radius.</small></label>
-<label class="setting"><span class="setting-label"><span>Inset from parent vertex</span><output for="childInset" id="childInsetValue"></output></span><input id="childInset" max="18" min="0" step="0.5" type="range" value="10.5"/><small>Percentage of the parent triangle's radius.</small></label>
-<label class="setting"><span class="setting-label"><span>Soft glow</span><output for="childGlow" id="childGlowValue"></output></span><input id="childGlow" max="100" min="0" step="1" type="range" value="0"/><small>Glow intensity around the child triangles.</small></label>
-<label class="setting"><span class="setting-label"><span>Surface colour</span><output for="childSurface" id="childSurfaceValue"></output></span><input id="childSurface" max="30" min="0" step="1" type="range" value="0"/><small>Opacity of the child's interpolated colour surface.</small></label>
+<label class="setting">
+<span class="setting-label">
+<span>Child rotation speed</span>
+<output for="childRotation" id="childRotationValue">
+</output>
+</span>
+<input id="childRotation" max="30" min="0" step="0.5" type="range" value="30"/>
+<small>Shared edge-on spin; children remain attached to their parent.</small>
+</label>
+<label class="setting">
+<span class="setting-label">
+<span>Child triangle size</span>
+<output for="childSize" id="childSizeValue">
+</output>
+</span>
+<input id="childSize" max="18" min="2" step="0.5" type="range" value="12"/>
+<small>Percentage of the parent triangle's radius.</small>
+</label>
+<label class="setting">
+<span class="setting-label">
+<span>Inset from parent vertex</span>
+<output for="childInset" id="childInsetValue">
+</output>
+</span>
+<input id="childInset" max="18" min="0" step="0.5" type="range" value="10.5"/>
+<small>Percentage of the parent triangle's radius.</small>
+</label>
+<label class="setting">
+<span class="setting-label">
+<span>Soft glow</span>
+<output for="childGlow" id="childGlowValue">
+</output>
+</span>
+<input id="childGlow" max="100" min="0" step="1" type="range" value="0"/>
+<small>Glow intensity around the child triangles.</small>
+</label>
+<label class="setting">
+<span class="setting-label">
+<span>Surface colour</span>
+<output for="childSurface" id="childSurfaceValue">
+</output>
+</span>
+<input id="childSurface" max="30" min="0" step="1" type="range" value="0"/>
+<small>Opacity of the child's interpolated colour surface.</small>
+</label>
 <div class="settings-group">Navigation</div>
-<label class="setting"><span class="setting-label"><span>Entry animation duration</span><output for="entryDuration" id="durationValue"></output></span><input id="entryDuration" max="2600" min="400" step="100" type="range" value="1300"/><small>Higher values give a slower, more gradual zoom.</small></label>
-<div class="settings-actions"><button id="motionLab" type="button">Compare child rotation</button><button id="resetSettings">Restore approved defaults</button><button id="presentationDisplay" type="button" aria-pressed="false">Clean display for OBS</button></div><div class="settings-group">OBS readability (only in presentation mode)</div><label class="setting">Glow opacity <input id="obsGlowOpacity" type="range" min="0" max="100" value="94" step="1" aria-label="OBS glow opacity"/></label><label class="setting">Glow spread <input id="obsGlowSpread" type="range" min="8" max="90" value="34" step="1" aria-label="OBS glow spread"/></label><div class="settings-actions"></div>
+<label class="setting">
+<span class="setting-label">
+<span>Entry animation duration</span>
+<output for="entryDuration" id="durationValue">
+</output>
+</span>
+<input id="entryDuration" max="2600" min="400" step="100" type="range" value="1300"/>
+<small>Higher values give a slower, more gradual zoom.</small>
+</label>
+<div class="settings-actions">
+<button id="motionLab" type="button">Compare child rotation</button>
+<button id="resetSettings">Restore approved defaults</button>
+<button id="presentationDisplay" type="button" aria-pressed="false">Clean display for OBS</button>
+</div>
+<div class="settings-group">OBS readability (only in presentation mode)</div>
+<label class="setting">Glow opacity <input id="obsGlowOpacity" type="range" min="0" max="100" value="94" step="1" aria-label="OBS glow opacity"/>
+</label>
+<label class="setting">Glow spread <input id="obsGlowSpread" type="range" min="8" max="90" value="34" step="1" aria-label="OBS glow spread"/>
+</label>
+<div class="settings-actions">
+</div>
 </div>
         </div>
         <!-- === Triangle Map, Canvas & Stage Controls Slots === -->
@@ -2217,30 +2319,85 @@ html,body,main,.workspace,#triangleVisual,#stage{width:100%;height:100%;min-heig
 </section>
           <canvas aria-label="Rotating triangular psychological space; select a glowing portal to enter its own space." id="space"></canvas>
           <section id="dimensionPanel" aria-label="Interactive conceptual model" hidden></section>
-          <div class="overlay"><div class="eyebrow" id="depth">Layer 01</div><div class="scene-name" id="sceneName">Psychology</div></div><div class="hint">Tap to enter · drag to rotate · pinch or scroll to zoom</div><div class="zoom"><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button aria-label="Reset camera" id="reset">↺</button><button id="stageFullscreen" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen">⛶</button></div>
+          <!-- stage-controls.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<div class="overlay">
+<div class="eyebrow" id="depth">Layer 01</div>
+<div class="scene-name" id="sceneName">Psychology</div>
+</div>
+<div class="hint">Tap to enter · drag to rotate · pinch or scroll to zoom</div>
+<div class="zoom">
+<button aria-label="Zoom out" id="minus">−</button>
+<button aria-label="Zoom in" id="plus">+</button>
+<button aria-label="Reset camera" id="reset">↺</button>
+<button id="stageFullscreen" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen">⛶</button>
+</div>
         </div>
         <!-- === Purple Book Root Slot === -->
         
       </section>
       <!-- === Learning Companion Slots === -->
       <aside aria-label="Learning companion" id="companion">
-        <div class="companion-head"><div class="companion-title"><div class="eyebrow">Learning companion</div><button aria-label="Collapse learning companion" id="closeCompanion">×</button></div><div class="companion-reading-zoom" role="group" aria-label="Learning companion zoom"><span>Reading size</span><button type="button" id="companionZoomOut" aria-label="Decrease companion reading size">A−</button><button type="button" id="companionZoomReset" aria-label="Reset companion reading size to 100 percent" title="Reset reading size"><span id="companionZoomValue" aria-live="polite">100%</span></button><button type="button" id="companionZoomIn" aria-label="Increase companion reading size">A+</button></div><div class="crumb" id="crumb"></div></div><div class="companion-body" id="conceptPanel">
+        <!-- companion.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<div class="companion-head">
+<div class="companion-title">
+<div class="eyebrow">Learning companion</div>
+<button aria-label="Collapse learning companion" id="closeCompanion">×</button>
+</div>
+<div class="companion-reading-zoom" role="group" aria-label="Learning companion zoom">
+<span>Reading size</span>
+<button type="button" id="companionZoomOut" aria-label="Decrease companion reading size">A−</button>
+<button type="button" id="companionZoomReset" aria-label="Reset companion reading size to 100 percent" title="Reset reading size">
+<span id="companionZoomValue" aria-live="polite">100%</span>
+</button>
+<button type="button" id="companionZoomIn" aria-label="Increase companion reading size">A+</button>
+</div>
+<div class="crumb" id="crumb">
+</div>
+</div>
+<div class="companion-body" id="conceptPanel">
 <div aria-label="Learning companion views" class="companion-tabs" role="tablist">
 </div>
-<div class="companion-view" id="learnView"></div>
-<div class="companion-view" hidden="" id="exploreView"></div>
-<div class="companion-view" hidden="" id="compareView"></div>
-<div class="companion-view" hidden="" id="etymologyView"></div>
-<div class="companion-view" hidden="" id="peopleView"></div>
-<div class="companion-view" hidden="" id="sourcesView"></div>
-<div class="companion-view" hidden="" id="customCompanionView"></div>
+<div class="companion-view" id="learnView">
+</div>
+<div class="companion-view" hidden="" id="exploreView">
+</div>
+<div class="companion-view" hidden="" id="compareView">
+</div>
+<div class="companion-view" hidden="" id="etymologyView">
+</div>
+<div class="companion-view" hidden="" id="peopleView">
+</div>
+<div class="companion-view" hidden="" id="sourcesView">
+</div>
+<div class="companion-view" hidden="" id="customCompanionView">
+</div>
 </div>
       </aside>
     </div>
     <!-- === Footer, Accessible Status & Dialog Slots === -->
-    <div class="foot"><span>Triangles and dimensional models · conceptual model, not a physical solid</span><span>Integrated learning model · Triangles v11.24</span></div>
+    <!-- footer.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<div class="foot">
+<span>Triangles and dimensional models · conceptual model, not a physical solid</span>
+<span>Integrated learning model · Triangles v11.24</span>
+</div>
     <div aria-live="polite" class="sr" id="status"></div>
-    <dialog id="visualGalleryDialog" aria-label="All animated visual models"><div class="gallery-head"><strong>All 45 visual models</strong><button id="closeVisualGallery">Close ×</button></div><iframe id="visualGalleryFrame" title="Animated visual model gallery"></iframe></dialog><dialog id="motionLabDialog" aria-label="Fixed-tip child rotation comparison"><div class="settings-head"><strong>Fixed-tip rotation laboratory</strong><button id="closeMotionLab" aria-label="Close rotation laboratory">×</button></div><div id="motionLabBody"></div></dialog>
+    <!-- dialogs.html: authored markup only; interaction and state belong to manifest-listed runtime/education modules. -->
+<dialog id="visualGalleryDialog" aria-label="All animated visual models">
+<div class="gallery-head">
+<strong>All 45 visual models</strong>
+<button id="closeVisualGallery">Close ×</button>
+</div>
+<iframe id="visualGalleryFrame" title="Animated visual model gallery">
+</iframe>
+</dialog>
+<dialog id="motionLabDialog" aria-label="Fixed-tip child rotation comparison">
+<div class="settings-head">
+<strong>Fixed-tip rotation laboratory</strong>
+<button id="closeMotionLab" aria-label="Close rotation laboratory">×</button>
+</div>
+<div id="motionLabBody">
+</div>
+</dialog>
   </main>
   <!-- === Runtime and host integration: renderer first, host adapters second === -->
   <!-- === Triangle Runtime Script Slot === -->
