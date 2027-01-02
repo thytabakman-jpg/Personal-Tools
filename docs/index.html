@@ -1,6 +1,12 @@
 <!doctype html>
 <html data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Drawing Library v2</title><meta name="claude:search" content="A searchable library of SVG study drawings in a card layout. Search, filter by section, jump to a drawing and mark it fixed or needing repair."><link rel="stylesheet" href="App/Library%20Styles%20v1.css?v=sidebar-pedagogy-20270101"></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Drawing Library v2</title>
+<meta name="claude:search" content="A searchable library of SVG study drawings in a card layout. Search, filter by section, jump to a drawing and mark it fixed or needing repair.">
+<link rel="stylesheet" href="App/Library%20Styles%20v1.css?v=sidebar-pedagogy-20270101">
+</head>
 <body>
 <!--
   AI navigation map
@@ -13,43 +19,139 @@
 -->
 <!-- === Library navigation and view controls === -->
 <header class="library-header">
-<div class="topbar"><button class="btn sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="librarySidebar">◀ Hide sidebar</button><h1>My Drawing Library v2</h1><input type="search" id="q" placeholder="Search words in your drawings" aria-label="Search words in your drawings"></div></header>
+<div class="topbar">
+<button class="btn sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="librarySidebar">◀ Hide sidebar</button>
+<h1>My Drawing Library v2</h1>
+<input type="search" id="q" placeholder="Search words in your drawings" aria-label="Search words in your drawings">
+</div>
+</header>
 <!-- === Sidebar and drawing workspace === -->
 
-<div class="library-layout"><aside id="librarySidebar" class="library-sidebar" aria-label="Library controls">
+<div class="library-layout">
+<aside id="librarySidebar" class="library-sidebar" aria-label="Library controls">
 
-  <details open><summary>Drawing views</summary><p class="sidebar-section-hint">Browse artwork by subject or learning resource.</p><nav class="sidebar-nav" id="fl" aria-label="Drawing library tabs"></nav></details>
+  <details open>
+<summary>Drawing views</summary>
+<p class="sidebar-section-hint">Browse artwork by subject or learning resource.</p>
+<nav class="sidebar-nav" id="fl" aria-label="Drawing views">
+</nav>
+</details>
 
+  <details open>
+<summary>Triangle Gallery</summary>
+<p class="sidebar-section-hint">Explore interactive 3D Triangle objects.</p>
+<p class="view-help">
+<a href="Triangle%20Gallery.html">All Triangle objects</a> · <a href="Triangles/">Interactive Triangles</a>
+</p>
+<nav class="sidebar-nav" id="object3dFilters" aria-label="Triangle Gallery categories">
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Terminal%20Objects">Terminal Objects</a>
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Lines%20%26%20Artwork">Lines &amp; Artwork</a>
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Ends">Ends</a>
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Transitions">Transitions</a>
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Shapes%20%26%20Layers">Shapes &amp; Layers</a>
+<a class="filter-btn" href="Triangle%20Gallery.html?category=Labels%20%26%20Colours">Labels &amp; Colours</a>
+</nav>
+</details>
 
-  <details open><summary>Triangle Gallery</summary><p class="sidebar-section-hint">Explore interactive 3D Triangle objects.</p><p class="view-help"><a href="Triangle%20Gallery.html">All Triangle objects</a> · <a href="Triangles/">Interactive Triangles</a></p><nav class="sidebar-nav" id="object3dFilters" aria-label="Triangle Gallery categories"><a class="filter-btn" href="Triangle%20Gallery.html?category=Terminal%20Objects">Terminal Objects</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Lines%20%26%20Artwork">Lines &amp; Artwork</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Ends">Ends</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Transitions">Transitions</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Shapes%20%26%20Layers">Shapes &amp; Layers</a><a class="filter-btn" href="Triangle%20Gallery.html?category=Labels%20%26%20Colours">Labels &amp; Colours</a></nav></details>
+  <details>
+<summary>Status</summary>
+<div class="choice-list" id="statusChoices">
+<button type="button" data-value="">All status</button>
+<button type="button" data-value="none">Unmarked</button>
+<button type="button" data-value="fix">Needs fixing</button>
+<button type="button" data-value="ok">Looks good</button>
+<button type="button" data-value="del">Deleted</button>
+</div>
+</details>
 
+  <details>
+<summary>Jump to drawing</summary>
+<label class="visually-hidden" for="jumpSearch">Find a drawing</label>
+<input type="search" id="jumpSearch" placeholder="Find a drawing">
+<div id="jumpResults" class="jump-results" aria-live="polite">
+</div>
+</details>
 
-  <details><summary>Status</summary><div class="choice-list" id="statusChoices"><button type="button" data-value="">All status</button><button type="button" data-value="none">Unmarked</button><button type="button" data-value="fix">Needs fixing</button><button type="button" data-value="ok">Looks good</button><button type="button" data-value="del">Deleted</button></div></details>
+  <details>
+<summary>Display</summary>
+<div class="choice-heading">Drawing background</div>
+<div class="choice-list" id="backgroundChoices">
+<button type="button" data-value="checker">Transparency checkerboard</button>
+<button type="button" data-value="#111d2e">Study Guide navy</button>
+<button type="button" data-value="#ffffff">White</button>
+<button type="button" data-value="#000000">Black</button>
+<button type="button" data-value="#808080">Grey</button>
+</div>
+<div class="choice-heading">Layout</div>
+<div class="choice-list" id="layoutChoices">
+<button type="button" data-layout="grid">Grid</button>
+<button type="button" data-layout="compact">Compact grid</button>
+<button type="button" data-layout="list">List</button>
+</div>
+<div class="choice-heading">Theme</div>
+<button class="btn" id="th">Light / Dark</button>
+</details>
 
+  <details id="questionsSection">
+<summary>Questions 1–6</summary>
+<p class="sidebar-section-hint">See all artwork linked to one Study Guide question.</p>
+<nav class="sidebar-nav" id="questionFilters" aria-label="Question views">
+</nav>
+</details>
 
-  <details><summary>Jump to drawing</summary><label class="visually-hidden" for="jumpSearch">Find a drawing</label><input type="search" id="jumpSearch" placeholder="Find a drawing"><div id="jumpResults" class="jump-results" aria-live="polite"></div></details>
-
-
-  <details><summary>Display</summary><div class="choice-heading">Drawing background</div><div class="choice-list" id="backgroundChoices"><button type="button" data-value="checker">Transparency checkerboard</button><button type="button" data-value="#111d2e">Study Guide navy</button><button type="button" data-value="#ffffff">White</button><button type="button" data-value="#000000">Black</button><button type="button" data-value="#808080">Grey</button></div><div class="choice-heading">Layout</div><div class="choice-list" id="layoutChoices"><button type="button" data-layout="grid">Grid</button><button type="button" data-layout="compact">Compact grid</button><button type="button" data-layout="list">List</button></div><div class="choice-heading">Theme</div><button class="btn" id="th">Light / Dark</button></details>
-
-
-  <details id="questionsSection"><summary>Questions 1–6</summary><p class="sidebar-section-hint">See all artwork linked to one Study Guide question.</p><nav class="sidebar-nav" id="questionFilters" aria-label="Question views"></nav></details>
-
-<select id="st" hidden aria-label="Status"><option value="">All status</option><option value="none">Unmarked</option><option value="fix">Needs fixing</option><option value="ok">Looks good</option><option value="del">Deleted</option></select><select id="bk" hidden aria-label="Drawing background"><option value="checker">Transparency checkerboard</option><option value="#111d2e">Study Guide navy</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="#808080">Grey</option></select><select id="jump" hidden aria-label="Jump to drawing"></select>
-</aside><div class="library-content"><div class="library-info"><div class="progress-wrap"><span id="pt"></span><div class="progress-bar"><div class="progress-fill" id="pf"></div></div></div><p class="view-help" id="viewHelp" aria-live="polite"></p></div><main id="g"></main></div></div>
+<select id="st" hidden aria-label="Status">
+<option value="">All status</option>
+<option value="none">Unmarked</option>
+<option value="fix">Needs fixing</option>
+<option value="ok">Looks good</option>
+<option value="del">Deleted</option>
+</select>
+<select id="bk" hidden aria-label="Drawing background">
+<option value="checker">Transparency checkerboard</option>
+<option value="#111d2e">Study Guide navy</option>
+<option value="#ffffff">White</option>
+<option value="#000000">Black</option>
+<option value="#808080">Grey</option>
+</select>
+<select id="jump" hidden aria-label="Jump to drawing">
+</select>
+</aside>
+<div class="library-content">
+<div class="library-info">
+<div class="progress-wrap">
+<span id="pt">
+</span>
+<div class="progress-bar">
+<div class="progress-fill" id="pf">
+</div>
+</div>
+</div>
+<p class="view-help" id="viewHelp" aria-live="polite">
+</p>
+</div>
+<main id="g">
+</main>
+</div>
+</div>
 <!-- === Catalogues and application entry points (load order matters) === -->
 
-<script src="Catalogues/Library%20Catalogue%20v1.js?v=q3-retained-options-1"></script>
+<script src="Catalogues/Library%20Catalogue%20v1.js?v=q3-retained-options-1">
+</script>
 
-<script src="Catalogues/People%20Catalogue%20v1.js"></script>
+<script src="Catalogues/People%20Catalogue%20v1.js">
+</script>
 
-<script src="Catalogues/Feedback%20Catalogue%20v1.js"></script>
+<script src="Catalogues/Feedback%20Catalogue%20v1.js">
+</script>
 
-<script src="Catalogues/Blank%20Feedback%20Catalogue%20v1.js"></script>
+<script src="Catalogues/Blank%20Feedback%20Catalogue%20v1.js">
+</script>
 
-<script src="App/Library%20Identity%20Registry%20v1.js?v=identity-extraction-1"></script>
+<script src="App/Library%20Identity%20Registry%20v1.js?v=identity-extraction-1">
+</script>
 
-<script src="App/Library%20App%20v1.js?v=identity-extraction-1"></script>
+<script src="App/Library%20App%20v1.js?v=identity-extraction-1">
+</script>
 
 </body>
 </html>
