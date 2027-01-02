@@ -41,6 +41,24 @@ assert.deepEqual(point(0),[0,0,0]);
 assert.deepEqual(point(1),[3,4,0]);
 assert.ok(Math.abs(point(3/7)[0]-3)<1e-12);
 assert.ok(Math.abs(point(3/7)[1])<1e-12);
+// Degenerate paths must fail early rather than producing NaN or unstable frames.
+for(const bad of [
+ [],[[0,0,0]],[[0,0,0],[0,0,0]],
+ [[0,0,0],[1,0,0],[1,0,0]],
+ [[0,0],[1,0,0]],[[0,0,0],[Infinity,0,0]],
+ [[0,0,0],[NaN,0,0]],[[0,0,0],[1,0]]
+]){
+ assert.throws(()=>t.arc(bad),/Terminal path/);
+}
+for(const invalid of [NaN,Infinity,-Infinity])assert.throws(()=>t.point([[0,0,0],[3,0,0],[3,4,0]],arc,invalid),/Invalid action spatial route/);
+assert.deepEqual(point(-3),[0,0,0]);
+assert.deepEqual(point(4),[3,4,0]);
+for(let i=0;i<=100;i++){
+ const p=point(i/100);
+ assert.ok(p.every(Number.isFinite));
+ assert.ok(i===0||Math.hypot(...p.map((v,j)=>v-point((i-1)/100)[j]))<=.071);
+}
+assert.throws(()=>t.point([[0,0,0],[3,0,0],[3,4,0]],[0,.5,.5],.75),/Invalid action spatial route/);
 const route=t.route();
 assert.equal(route.spatialPoints.length,route.distances.length);
 assert.ok(route.distances.every(Number.isFinite));
