@@ -2,12 +2,10 @@
 
 **For agents entering through this document:**
 
-**Task decision:** For application behaviour, start with [source directory](src/) and the [renderer map](#renderer-responsibility-map). For a flat-looking terminal glyph, inspect the terminal registry, native geometry, semantic layout and projection. For Gallery-only presentation, use the [Gallery owner](../Triangle%20Gallery/README.md). For OBS-only behaviour, inspect the presentation layer and verify the standalone display separately. For build, release or tests, use the [folder map](#folder-ownership).
+**Start with your task:** [All 3D objects](#all-3d-objects-ownership-and-scope) · [Terminal-object assessment](#terminal-object-assessment-find-the-right-tools-first) · [Renderer responsibilities](#renderer-responsibility-map) · [Gallery interface](../Triangle%20Gallery/README.md) · [Release and verification](Documentation/Release%20and%20Verification.md) · [Source folders](#folder-ownership).
 
 **Owner:** [Applications/Triangles/src/](src/) in Personal-Tools is the editable public application source. **Live site:** https://thytabakman-jpg.github.io/Personal-Tools/Triangles/ . The Study Guide retains separate private compatibility inputs and publication in ICC-System. Never publish the Study Guide as part of a standalone Triangles change.
 
-
-**AI navigation:** [Change to live website](#start-here-change--live-website) · [Stalled release recovery](#execution-recovery-when-a-release-stalls) · [3D terminal navigation](#function-level-navigation-3d-terminal-change) · [Renderer responsibilities](#renderer-responsibility-map) · [Editable sources](#where-to-edit) · [Preserved boundaries](#boundaries-to-preserve). Use the relevant route; acceptance examples are not additional steps.
 
 ### Source-to-live release status
 
@@ -24,6 +22,13 @@ From a local checkout, run `python Applications/Triangles/tools/preview_terminal
 For a request about **all 3D objects**, cover the full individual object collection, including terminal identities, Is, Ought, Thoughts artwork, affect objects and Ought details. The 27 reviewed terminal identities are only one subset. Inspect [object-definitions.js](src/components/runtime/object-definitions.js), including `object3DInventory()` and `object3DRecord()`, and trace actual renderers, graph data and consumers. The inventory also includes graph or scene identities; it is a discovery index, not proof that every entry has individual artwork or a complete reviewed contract.
 
 The 27 terminal identities have named artwork files; other objects may have named files, share artwork or be drawn within scene code. [object-rendering.js](src/components/runtime/object-rendering.js), [object-geometry.js](src/components/runtime/object-geometry.js), [geometry.js](src/components/runtime/geometry.js) and [semantic-geometry.js](src/components/runtime/semantic-geometry.js) supply shared rendering, camera or scene context. For sharing code for improvement or execution, include the relevant dependencies and application context; individual artwork files are not standalone. Do not describe the terminal subset as the full object collection. The [terminal audit](Documentation/Terminal%20Object%20Audit.md) applies to that subset only.
+
+| Part | Where to begin |
+| --- | --- |
+| Full collection and contracts | [object-definitions.js](src/components/runtime/object-definitions.js): inventory and identity lookup; inspect actual callers and artwork owners. |
+| Terminal subset | The 27 named `*-object.js` artwork files in [runtime](src/components/runtime/), selected by the terminal dispatcher. |
+| Other individual artwork | [Is](src/components/runtime/is-object.js), [Ought](src/components/runtime/ought-object.js), [Thoughts](src/components/runtime/thoughts-product-object.js), [affect](src/components/runtime/affect-object.js) and [Ought detail files](src/components/runtime/); some artwork is shared. |
+| Shared rendering and scene | [object-rendering.js](src/components/runtime/object-rendering.js), [object-geometry.js](src/components/runtime/object-geometry.js), [geometry.js](src/components/runtime/geometry.js) and [semantic-geometry.js](src/components/runtime/semantic-geometry.js). |
 
 ### Terminal-object assessment: find the right tools first
 
@@ -51,30 +56,9 @@ Inspect each identity in [the canonical glyph registry](src/components/runtime/o
 | [Documentation/](Documentation/) | Application design references, including terminal semantics. |
 | [README.md](README.md) | This application entry point and release route. |
 
-### One level inside the folders
-
-| Location | Contents and first route |
-| --- | --- |
-| [Documentation/](Documentation/) | [Terminal Object Audit](Documentation/Terminal%20Object%20Audit.md) explains terminal identities; [Release and Verification](Documentation/Release%20and%20Verification.md) owns qualification, publication and recovery. |
-| [src/components/](src/components/) | Runtime, model, education, map and styles assembled in [manifest order](src/manifest.json). |
-| [src/data/](src/data/) and [markup/](src/markup/) | Visual data and HTML fragments used by the builder. |
-| [src/](src/) root files | The manifest and shell define assembly; the component bridge, transport, isolated view and Gallery adapter connect consumers; diagram and companion files provide shared data and behaviour. |
-| [tests/](tests/) | Focused model and geometry tests plus Gallery lifecycle and browser component tests. Inspect the relevant test before changing behaviour. |
-| [tools/](tools/) | [build.py](tools/build.py) builds locally; [prepare_release.py](tools/prepare_release.py) qualifies a candidate; the remaining scripts support Gallery preview, release source and catalogue, public export, output and navigation checks. |
-
-The `src/` directory is the canonical editable application source. [build.py](tools/build.py) resolves it by path, and the manifest lists its component inputs. Trace these references and downstream consumers before moving files.
-
-Inspector source navigation: the [Gallery README](../Triangle%20Gallery/README.md) owns the inspector DOM/control mapping and CSS boundaries; the native adapter and isolated view own transport and projection respectively.
-
-The [Gallery application](../Triangle%20Gallery/README.md) owns its interface, geometric form categories and independent semantic role filters; it consumes the shared renderer without defining new native identities. Triangle frames, other standalone 3D compositions and standalone line/relationship objects are Gallery presentation categories, not renderer type contracts. [docs/Triangles/](../../docs/Triangles/) holds qualified generated Pages artifacts. ICC-System retains separate private Study Guide compatibility inputs and deployment. Before changing paths, trace those consumers, the build scripts, manifests and workflows; preserve their existing contracts.
-
-The [Gallery catalogue](../Triangle%20Gallery/Triangle%20Gallery%20Catalogue.js) owns the visible order and category membership. The native Gallery preview builder embeds it into the interface.
-
-Hand Gesture Control is a separate project; use its [project entry point](https://chatgpt.com/library?file_id=libfile_319727c26a908191af4f56577bb5aeb9&account_id=personal) for its current plan and OBS integration. Triangle keyboard and OBS presentation code remain in this application.
-
 ### Test maintenance: preserve signal, avoid test accumulation
 
-The [tests directory](tests/) contains seven focused Node contract files and one Chromium integration harness. They serve different purposes: the focused files check geometry, semantic distinctions and Gallery source lifecycle; the browser harness checks assembled rendering and transport. A test count is not a quality target.
+The [tests directory](tests/) contains focused contracts and a browser integration harness. Focused tests check geometry, semantic distinctions and Gallery lifecycle; browser checks cover assembled rendering and transport.
 
 **Find and repair before adding:** For each defect, identify the observable failure and its existing test owner. Prefer correcting a misleading assertion, extending a relevant existing case or deleting a redundant or obsolete test over creating another file. Add a new test only when a distinct, important regression would otherwise remain unprotected. Do not create a test merely because source code changed.
 
@@ -135,17 +119,13 @@ For component interfaces, follow [Gallery adapter](src/component-gallery-adapter
 | Qualified Pages output (generated, not editable source) | [generated Triangles artifacts](../../docs/Triangles/) |
 | Broader ownership and private Study Guide boundaries | [Visual Sites Living Plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) |
 
-**Permanent capabilities, not migration tasks:** the native 3D camera ([`cameraVector()` and `project(v,camera)`](src/components/runtime/geometry.js)), Canvas renderer, animation/navigation, OBS presentation, Gallery transport and established Pages release pipeline already exist. A flat terminal glyph is an artwork/renderer-integration defect, not evidence that a new 3D engine, camera or publishing platform is needed. Before adding a helper, demonstrate why the existing API cannot meet the requirement and integrate with its real camera state. The reviewed terminal painter passes the host camera through native `projectCameraVector()`; release and Gallery camera regression evidence remain required. The experimental `terminal-3d-primitives.js` (removed from the current tree) is not production authority.
-
-[object-definitions.js](src/components/runtime/object-definitions.js) lists the 27 reviewed terminal identities. [object-rendering.js](src/components/runtime/object-rendering.js) composes the paint state for each named artwork file; [Pleasant](src/components/runtime/pleasant-object.js), [Unpleasant](src/components/runtime/unpleasant-object.js) and [Neutral](src/components/runtime/neutral-object.js) own their distinct markers and share the axis frame in [valence-object.js](src/components/runtime/valence-object.js). The shared camera and spatial painter remain in [geometry.js](src/components/runtime/geometry.js) and [object-geometry.js](src/components/runtime/object-geometry.js).
-
 ## Navigation
 
 ### Function-level navigation: 3D terminal change
 
 Follow [native `cameraVector()`, `projectCameraVector()` and `project()`](src/components/runtime/geometry.js) → [`reviewedTerminalGlyph()`](src/components/runtime/object-rendering.js) → [Gallery adapter camera-state forwarding](src/component-gallery-adapter.js). For meaning and object identity use the [terminal pedagogy reference](Documentation/Terminal%20Object%20Audit.md); for publication use [release preparation](tools/prepare_release.py) and the [Pages workflow](../../.github/workflows/publish-drawing-library.yml). The shared `objectSpatialPainter()` in [object-geometry.js](src/components/runtime/object-geometry.js) provides camera-projected XYZ strokes, luminous nodes, shells, arrows, lightly filled faces and selective solids; `terminalCompositionHelpers()` supplies scene-level routes, labels, agents and markers; Ought peer groups and research details consume it in [ought-object.js](src/components/runtime/ought-object.js) and the [Ought detail files](src/components/runtime/). This is a navigational chain, not an additional release process.
 
-**Runtime split:** [geometry.js](src/components/runtime/geometry.js) owns camera and scene composition; [object-geometry.js](src/components/runtime/object-geometry.js) owns shared spatial drawing; [object-rendering.js](src/components/runtime/object-rendering.js) owns terminal shared composition; object-definitions.js owns artwork dispatch. Artwork is in named object files, loaded through the [manifest](src/manifest.json).
+**Runtime split:** [geometry.js](src/components/runtime/geometry.js) owns camera and scene composition; [object-geometry.js](src/components/runtime/object-geometry.js) owns shared spatial drawing; [object-rendering.js](src/components/runtime/object-rendering.js) owns terminal shared composition; object-definitions.js owns artwork dispatch. Terminal artwork has named files; other artwork can be shared or remain in scene code. The [manifest](src/manifest.json) specifies load order.
 
 **Local reference-integrity check:** run `python3 Applications/Triangles/tools/check_contextual_navigation.py` from the repository root. The [checker](tools/check_contextual_navigation.py) detects missing local Markdown destinations, drifting line-number anchors and missing declared production symbols in the documented camera, semantic layout, animation and Gallery adapter modules. It does not validate external URLs, runtime invocation or pedagogical quality; inspect actual callers and tests for those questions. This check runs locally and does not require hosted Actions minutes.
 
@@ -187,11 +167,7 @@ Every authored individual 3D object belongs to **one conceptual object collectio
 
 **Target contract:** A canonical inventory and uniform object-definition contract must cover *all* authored individual 3D objects, not just the 27 reviewed leaves. Each definition identifies its concept, semantic invariants, world-space geometry, motion, paint/labels, and miniature/expanded behaviour where applicable. Each authored terminal or Ought detail identity has a named file; shared mathematical shapes remain in their common owner. Shared rendering capabilities and the camera must be reused, while conceptual geometry remains distinct.
 
-**Safe migration order:**
-1. Inventory every authored individual 3D object across semantic and terminal paths; distinguish scene/stage infrastructure from object artwork and preserve identities and graph topology.
-2. Introduce one authoritative object registry/contract and parity tests that cover semantic and terminal objects, including non-clickable objects.
-3. Move object-specific artwork behind the common contract in small, independently testable batches. Keep scene composition, hit registration and education panels in their existing ownership domains until their consumers are verified.
-4. Remove superseded dispatch and duplicated painting logic **only after** source, standalone, Gallery, OBS, hit-test, reduced-motion and visual parity checks pass. Preserve native camera and publication contracts.
+**Current status:** The inventory and terminal dispatch exist in [object-definitions.js](src/components/runtime/object-definitions.js), and named artwork files exist for the terminal and Ought detail identities. The inventory also includes scene and graph identities, some without reviewed contracts; inspect actual render paths and current source before declaring the wider migration complete. The target above is an ownership goal, not proof of visual parity or publication.
 
 **Acceptance:** No 3D object is excluded for being non-clickable; no second camera or Gallery-only renderer is introduced; Is/Ought and terminal artwork use the same technical 3D capabilities without being forced into identical shapes; semantic invariants, interaction, labels and release behaviour remain intact. Documentation of this target does **not** imply that the code migration or publication is complete.
 
