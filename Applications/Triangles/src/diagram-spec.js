@@ -1,4 +1,14 @@
-// Shared pure validator for the owner editor and browser renderer. No DOM or storage dependency.
+/* Diagram and SVG ownership map
+ * 1. sgDiagramSpec: validate structured diagram records and path geometry.
+ * 2. sgSvgDimensions, sgSvgActiveTag, sgSvgAttributeAllowed: shared passive-SVG guards.
+ * 3. sgNativeSvg: validate native SVG source without rewriting geometry.
+ * 4. sgStoredDiagram: choose the structured or native validation contract.
+ * 5. sgLibraryFile, sgLibrarySvg: load and compose published library artwork.
+ * 6. sgNativeSvgFrame: display a validated SVG in an isolated frame.
+ * Boundary: preserve SVG sanitisation, source bytes, ID rewriting and fallback semantics.
+ * The first four sections are validation; the last two are browser/library integration.
+ */
+// === Structured diagram validation: record, attributes, paths ===
 function sgDiagramSpec(value){
  const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const exact=(x,k)=>record(x)&&Object.keys(x).sort().join(',')===k.slice().sort().join(',');
@@ -62,6 +72,7 @@ function sgDiagramSpec(value){
  return value;
 }
 
+// === Shared passive-SVG dimension and attribute guards ===
 function sgSvgDimensions(viewBox,width,height){
  const numeric=/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/;
  const length=v=>{const m=String(v??'').trim().match(/^(\d+(?:\.\d*)?|\.\d+)(px|in|cm|mm|pt|pc)?$/i);return m?Number(m[1])*({px:1,in:96,cm:96/2.54,mm:96/25.4,pt:96/72,pc:16}[m[2]?.toLowerCase()||'px']):0;};
@@ -84,6 +95,7 @@ function sgSvgAttributeAllowed(name,value){
  return !local.startsWith('on')&&local!=='base'&&(local!=='href'||/^\s*(?:#[^\s]*|data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+)\s*$/i.test(value));
 }
 
+// === Native SVG source validation and XML namespace contract ===
 function sgNativeSvg(raw){
  // Native SVG source is the data. No geometry conversion or element/style reconstruction.
  // The envelope guard protects the JSON-in-HTML boundary and checks passive XML structure.
@@ -156,12 +168,14 @@ function sgNativeSvg(raw){
  return raw;
 }
 
+// === Stored-diagram dispatch ===
 function sgStoredDiagram(value){return typeof value==='string'?sgNativeSvg(value):sgDiagramSpec(value);}
 
 // Live library cards. A stored SVG whose root has data-library-source="Drawings/Card.svg"
 // (or "Feedback/Card.svg") shows its stored copy at once, then the current card from the
 // published Drawing Library. If the library card cannot be loaded or is not a valid passive
 // SVG, the stored copy stays. Each file is requested once per page load.
+// === Published Library retrieval and validated SVG composition ===
 const sgLibraryBase='https://thytabakman-jpg.github.io/Personal-Tools/';
 const sgLibraryFiles=new Map();
 const sgLibraryRendered=new Map();
@@ -197,6 +211,7 @@ async function sgLibrarySvg(path){
  return new XMLSerializer().serializeToString(doc.documentElement);
 }
 
+// === Isolated browser rendering of validated native SVG ===
 const sgFrameSource=new WeakMap();
 function sgNativeSvgFrame(raw,section,frame=document.createElement('iframe')){
  // Use browser XML parsing and native SVG rendering in a separate, non-scriptable document.
