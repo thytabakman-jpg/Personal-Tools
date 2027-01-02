@@ -1,4 +1,13 @@
 /* ===== education/companion.js ===== */
+/* AI navigation and ownership
+ * Teaching content: thoughtsOughtLegend, terminalTeachingCases, companionFocusCase.
+ * Focused lesson rendering: renderTerminalCompanion, renderRelationshipCompanion,
+ * renderOughtGroupCompanion, renderCompanion.
+ * Interactive teaching labs: jointSpecs, jointLab, jointCrossLab and their state.
+ * Reading magnification: final companion controls, independent of Canvas camera.
+ * Boundary: this file owns learner presentation, not semantic graph identity,
+ * native terminal geometry, Gallery transport or the OBS stage.
+ */
 
 function thoughtsOughtLegend(){
   const card=make('div','lesson-card');
@@ -14,6 +23,7 @@ function thoughtsOughtLegend(){
 }
 
 // Context-specific teaching: retain the original visual assets and stage navigation.
+// === Authored teaching cases and focused source selection ===
 const terminalTeachingCases={
  Actuality:['The booking record confirms the room is booked at 2 p.m.','Truth here is distinct from whether it could have been otherwise.'],
  Possibility:['The meeting is booked for Thursday, but Friday is an accessible alternative.','An accessible alternative suffices; actuality and necessity are stronger in a reflexive frame.'],
@@ -50,6 +60,7 @@ function companionFocusedSources(view,k,title){
  for(const id of ids){const r=referencesById.get(id);if(!r)continue;const a=make('a','curriculum-source-link',r.authors+' ('+r.year+') · '+r.title);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';card.append(a,make('p','',r.supports),make('p','small-muted',r.caution));}
  view.append(card);
 }
+// === Companion lessons: terminal, relationship and Ought group ===
 function renderTerminalCompanion(k,leaf,tab){
  if(tab==='Explore'){renderExplore(k);const view=$('exploreView'),card=make('section','lesson-card'),[example,boundary]=companionFocusCase(leaf);card.append(make('h3','','Test the distinction'),make('p','',example));appendCompanionReveal(card,'What makes this an example of '+leaf+' rather than its neighbouring concepts?',boundary);view.append(card);const motion=jointMotionMeaning(leaf);if(motion)view.append(motion);return;}
  if(tab==='Compare'){renderCompare(k,leaf);return;}
@@ -80,6 +91,7 @@ function renderOughtGroupCompanion(group,tab){
 }
 
 // The four existing paths below are copied verbatim from purple-book/scripts/36-modules-view.js.
+// === Companion icon primitives and main tab renderer ===
 const triangleCompanionIconPaths={
   "Learn": "M3 5h7a3 3 0 0 1 3 3v13c-2-2-5-3-10-2V5Zm18 0h-5a3 3 0 0 0-3 3v13c2-2 5-3 8-2V5ZM6 9h4m-4 4h4",
   "Explore": "M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5M7 10.5h7m-3.5-3.5v7",
@@ -136,6 +148,7 @@ function renderCompanion() {
 
 }
 // Multi-Object relationship laboratories: teaching only; existing geometry and selection remain owners.
+// === Interactive joint labs: definitions, state, diagrams and cross-lab ===
 const jointSpecs={
   "root": {
     "title": "A reciprocal psychological episode",
