@@ -73,7 +73,6 @@ def build(template):
     if not base_styles.strip() or re.search(r"</style", base_styles, re.I):
         raise ValueError("Invalid Gallery base stylesheet")
     template = replace_once(template, "\n/*__GALLERY_BASE_STYLES__*/\n", base_styles)
-    template = replace_once(template, "</style>", ".viewport,.inspector-view{position:relative;aspect-ratio:4/3;overflow:hidden}.inspector-view{height:min(46vh,540px)}\n</style>")
     start = template.index("function draw(r,t){")
     end = template.index("\nfunction drawCard(r)", start)
     template = template[:start] + "function draw(r,t){NativeTriangleGallery.render(r,t,nativeOptions);}\n" + template[end:]

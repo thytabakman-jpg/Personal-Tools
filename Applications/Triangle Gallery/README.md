@@ -6,11 +6,11 @@
 
 This directory owns the **editable public Gallery presentation source**, not the canonical Triangle renderer or educational SVG artwork. The [Triangles README](../Triangles/README.md) owns public native renderer and standalone publication. The [Visual Sites Living Plan](../../Infrastructure/Visual%20Operations/Visual%20Sites%20Architecture%20Living%20Plan.md) owns migration state.
 
-**Choose the repair owner:** If the object geometry or motion is wrong in both standalone Triangles and Gallery, repair the [Triangles renderer](../Triangles/README.md). If only Gallery controls, layout or inspection are wrong, repair this directory's template or CSS. Verify the shared renderer's output before assuming a Gallery-only fix can change native 3D behaviour.
+**Choose the repair owner:** If the object geometry or motion is wrong in both standalone Triangles and Gallery, repair the [Triangles renderer](../Triangles/README.md). If only Gallery controls, layout or inspection are wrong, repair this directory's template, interface script or CSS. Verify the shared renderer's output before assuming a Gallery-only fix can change native 3D behaviour.
 
 - [Triangle Gallery.template](Triangle%20Gallery.template): page markup and assembly markers. Its pinned Git blob is checked against the qualified Triangle release receipt.
 - [Triangle Gallery Interface.js](Triangle%20Gallery%20Interface.js): catalogue, review state, cards, filters, inspector and animation loop. The native preview builder embeds it into the template before connecting the shared renderer. UI changes trigger Triangles qualification.
-- [Triangle Gallery Base.css](Triangle%20Gallery%20Base.css): shared base styles embedded into each qualified native Gallery page by the native preview builder. Changes trigger Triangles qualification.
+- [Triangle Gallery Base.css](Triangle%20Gallery%20Base.css): shared base styles and native component host sizing, embedded into each qualified native Gallery page by the native preview builder. Changes trigger Triangles qualification.
 - [Triangle Gallery Presentation.css](Triangle%20Gallery%20Presentation.css): Gallery-only presentation CSS, copied unchanged to the existing public root URL by the [site builder](../../docs/Build%20Library%20Site.py).
 - [Build Triangle Gallery.py](Build%20Triangle%20Gallery.py): validates `docs/Triangles/release.json`, the three qualified Triangle artifacts, template hash and component endpoint, then produces the existing `Triangle Gallery.html` public route.
 
