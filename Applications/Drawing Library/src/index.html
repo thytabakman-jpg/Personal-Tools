@@ -13,10 +13,10 @@
   Ownership: this file defines DOM structure and load order only.
   Edit sidebar groups here; edit tab labels in Library App v1.js and interactions in Library Sidebar v1.js;
   edit sidebar presentation in Library Styles v1.css.
-  Stable selectors: #librarySidebar #fl #questionFilters #object3dFilters
+  Stable selectors: #librarySidebar #fl #questionFilters
   #statusChoices #jumpSearch #jumpResults #backgroundChoices #layoutChoices.
   Published App/ and Catalogues/ files are generated mirrors, not source.
-  #librarySidebar: drawing filters, Triangle Gallery links, review status and display settings.
+  #librarySidebar: drawing filters, Triangle Gallery link, review status and display settings.
   #g: main drawing workspace; #pt and #pf: progress indicators.
   Catalogue scripts: register drawing, people, feedback and Triangle records.
   Library App: main educational SVG workspace; 3D object inspection links to the
@@ -43,21 +43,7 @@
 </nav>
 </details>
 
-  <details open>
-<summary>Triangle Gallery</summary>
-<p class="sidebar-section-hint">Explore interactive 3D Triangle objects.</p>
-<p class="view-help">
-<a href="Triangle%20Gallery.html">All Triangle objects</a> · <a href="Triangles/">Interactive Triangles</a>
-</p>
-<nav class="sidebar-nav" id="object3dFilters" aria-label="Triangle Gallery categories">
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Terminal%20Objects">Terminal Objects</a>
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Lines%20%26%20Artwork">Lines &amp; Artwork</a>
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Ends">Ends</a>
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Transitions">Transitions</a>
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Shapes%20%26%20Layers">Shapes &amp; Layers</a>
-<a class="filter-btn" href="Triangle%20Gallery.html?category=Labels%20%26%20Colours">Labels &amp; Colours</a>
-</nav>
-</details>
+  <a class="sidebar-gallery-link" href="Triangle%20Gallery.html">Triangle Gallery</a>
 
   <details id="questionsSection">
 <summary>Questions 1–6</summary>

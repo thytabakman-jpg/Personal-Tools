@@ -418,10 +418,15 @@ header{top:env(safe-area-inset-top,0px)}
   background:var(--accent-soft);
   color:var(--accent);
   border:1px solid var(--accent)}
-.sidebar-nav a.filter-btn{
-  text-decoration:none;
-  display:block}
-.sidebar-nav a.filter-btn:hover,.sidebar-nav button:hover,.choice-list button:hover,.jump-result:hover{
+.sidebar-gallery-link{
+  display:block;
+  border-bottom:1px solid var(--border);
+  padding:13px 4px;
+  color:var(--text);
+  font-size:13px;
+  font-weight:650;
+  text-decoration:none}
+.sidebar-gallery-link:hover,.sidebar-nav button:hover,.choice-list button:hover,.jump-result:hover{
   background:var(--surface-elev)}
 .choice-heading{
   color:var(--muted);

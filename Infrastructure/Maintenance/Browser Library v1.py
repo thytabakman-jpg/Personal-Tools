@@ -7,7 +7,6 @@ Requires pip install playwright and a local Chromium/Chrome executable.
 import os
 import shutil
 import sys
-from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
 URL = os.environ.get("LIBRARY_URL", "https://thytabakman-jpg.github.io/Personal-Tools/")
@@ -117,21 +116,17 @@ with sync_playwright() as playwright:
     check(page.locator(".library-header").evaluate(
         "(el) => getComputedStyle(el).position") == "static",
         "Mobile Library header scrolls with page")
-    page.locator("#object3dFilters").evaluate("(el) => { el.closest('details').open = true; }")
-    # The six 3D categories are direct links to the existing native Gallery.
-    categories = ("Terminal Objects", "Lines & Artwork", "Ends",
-                  "Transitions", "Shapes & Layers", "Labels & Colours")
-    for category in categories:
-        link = page.locator("#object3dFilters a.filter-btn", has_text=category)
-        check(link.count() == 1, f"Mobile {category} Gallery link exists")
-        check(link.get_attribute("href") ==
-              "Triangle%20Gallery.html?category=" + quote(category),
-              f"{category} links to the correct Gallery category")
-    terminal = page.locator("#object3dFilters a.filter-btn", has_text="Terminal Objects")
-    terminal.click()
-    page.wait_for_url("**/Triangle%20Gallery.html?category=Terminal%20Objects", timeout=60000)
+    gallery = page.locator("#librarySidebar > a.sidebar-gallery-link")
+    check(gallery.count() == 1 and gallery.inner_text() == "Triangle Gallery",
+          "Mobile sidebar has one direct Triangle Gallery link")
+    check(gallery.get_attribute("href") == "Triangle%20Gallery.html",
+          "Triangle Gallery links directly to the Gallery")
+    check(page.locator("#object3dFilters").count() == 0,
+          "Gallery category dropdown is absent")
+    gallery.click()
+    page.wait_for_url("**/Triangle%20Gallery.html", timeout=60000)
     check(page.locator("body").count() == 1,
-          "Mobile Terminal Objects opens the standalone Gallery without an embedded iframe")
+          "Mobile Triangle Gallery opens directly")
     mobile.close()
     browser.close()
 print("BROWSER REGRESSION PASSED", flush=True)
