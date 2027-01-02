@@ -5,21 +5,12 @@
 // === Constants & Initial State ===
 /*__PUBLIC_TRIANGLE_RENDERER__*/
 // === Category & Record Definitions ===
-const categories = [
-  'All', 'Shapes & Layers', 'Terminal Objects', 'Lines & Artwork',
-  'Ends', 'Labels & Colours', 'Transitions'
-];
-const recs=[
- {name:'Psychology',kind:'triangle',key:'root',cats:['Shapes & Layers','Labels & Colours']},
- {name:'Thoughts',kind:'triangle',key:'Thoughts',cats:['Shapes & Layers','Labels & Colours']},
- {name:'Is',kind:'gyro',cats:['Shapes & Layers','Terminal Objects','Labels & Colours']},
- {name:'The Four',kind:'tetra',cats:['Shapes & Layers','Terminal Objects']},
- {name:'Feelings · PAD',kind:'pad',cats:['Shapes & Layers','Lines & Artwork']},
- ...['Valence','Arousal','Dominance'].map(name=>({name,kind:'axis',key:name,cats:['Lines & Artwork','Ends','Terminal Objects']})),
- ...terminalIdentities.map(name=>({name,kind:'glyph',key:name,cats:['Terminal Objects','Ends']})),
- ...Object.entries(data).flatMap(([space,d])=>d.relationships.filter(e=>galleryRelationshipLabels[e.label]&&space!=='root').map(edge=>({name:thoughtsVisual.relationLabels[edge.label]||edge.label,kind:'relation',edge,space,cats:['Lines & Artwork','Labels & Colours']})))
-];
-const visible=new Set(),cards=[],grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),query=document.querySelector('#query');
+/*__GALLERY_CATALOGUE__*/
+const visible = new Set();
+const cards = [];
+const grid = document.querySelector('#grid');
+const nav = document.querySelector('#filters');
+const query = document.querySelector('#query');
 const $=id=>document.getElementById(id);
 const statusOptions=[['none','Unmarked'],['good','Looks good'],['fix','Needs fixing'],['hide','Hidden from review']];
 const kindNames = {
@@ -32,8 +23,11 @@ const kindNames = {
   relation: 'Native animated relationship artwork · planar artwork'
 };
 // === Camera input and record defaults ===
-const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function orbit(r,dx,dy){r.yaw=wrapAngle(r.yaw+dx);r.pitch=wrapAngle(r.pitch+dy)}
+const wrapAngle = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
+function orbit(record, deltaYaw, deltaPitch) {
+  record.yaw = wrapAngle(record.yaw + deltaYaw);
+  record.pitch = wrapAngle(record.pitch + deltaPitch);
+}
 function rotateKey(r,key){
  if(key==='ArrowLeft'||key==='ArrowRight')orbit(r,key==='ArrowRight'?.1:-.1,0);
  else if(key==='ArrowUp'||key==='ArrowDown')orbit(r,0,key==='ArrowDown'?.1:-.1);
@@ -41,7 +35,12 @@ function rotateKey(r,key){
  else return false;
  return true;
 }
-const sourceName=r=>r.kind==='glyph'?'terminal-objects.js':r.kind==='gyro'||r.kind==='tetra'?'semantic-geometry.js':r.kind==='pad'||r.kind==='axis'?'pad.js':'geometry.js';
+function sourceName(record) {
+  if (record.kind === 'glyph') return 'terminal-objects.js';
+  if (record.kind === 'gyro' || record.kind === 'tetra') return 'semantic-geometry.js';
+  if (record.kind === 'pad' || record.kind === 'axis') return 'pad.js';
+  return 'geometry.js';
+}
 const defaults = () => ({
   yaw: 0, pitch: 0, roll: 0, zoom: 1, panX: 0, panY: 0,
   speed: 1, time: 0, paused: false
