@@ -42,33 +42,33 @@ function rotatedLabelExtent(a){
 // not an alternate scene-specific positioning engine.
 function applySceneLabelPortalClearance(a){
     if(a.avoidPortal?.length){
-        const {extentX,extentY}=rotatedLabelExtent(a); 
-                const portalXs=a.avoidPortal.map(p=>p.x),portalYs=a.avoidPortal.map(p=>p.y);
-                const x0=Math.min(...portalXs)-6-extentX;
-                const x1=Math.max(...portalXs)+6+extentX;
-                const y0=Math.min(...portalYs)-6-extentY;
-                const y1=Math.max(...portalYs)+6+extentY;
-                // Find the nearest available centre in the viewport outside the
-                // expanded portal envelope; preserve edge orientation and avoid
-                // trading an overlap for an offscreen relationship label.
-                const left=extentX+3,right=W-extentX-3;
-                const top=extentY+3,bottom=H-extentY-3;
-                if(left<=right&&top<=bottom){
-                    const x=a.x,y=a.y,candidates=[];
-                    const offer=(loX,hiX,loY,hiY)=>{
-                        if(loX>hiX||loY>hiY)return;
-                        const cx=clamp(x,loX,hiX),cy=clamp(y,loY,hiY);
-                        candidates.push({x:cx,y:cy,d:(cx-x)**2+(cy-y)**2});
-                    };
-                    offer(left,Math.min(right,x0),top,bottom);
-                    offer(Math.max(left,x1),right,top,bottom);
-                    offer(left,right,top,Math.min(bottom,y0));
-                    offer(left,right,Math.max(top,y1),bottom);
-                    if(candidates.length){
-                        candidates.sort((p,q)=>p.d-q.d);
-                        a.x=candidates[0].x;a.y=candidates[0].y;
-                    }else{a.x=clamp(x,left,right);a.y=clamp(y,top,bottom);}
-                }
+        const {extentX,extentY}=rotatedLabelExtent(a);
+        const portalXs=a.avoidPortal.map(p=>p.x),portalYs=a.avoidPortal.map(p=>p.y);
+        const x0=Math.min(...portalXs)-6-extentX;
+        const x1=Math.max(...portalXs)+6+extentX;
+        const y0=Math.min(...portalYs)-6-extentY;
+        const y1=Math.max(...portalYs)+6+extentY;
+        // Find the nearest available centre in the viewport outside the
+        // expanded portal envelope; preserve edge orientation and avoid
+        // trading an overlap for an offscreen relationship label.
+        const left=extentX+3,right=W-extentX-3;
+        const top=extentY+3,bottom=H-extentY-3;
+        if(left<=right&&top<=bottom){
+            const x=a.x,y=a.y,candidates=[];
+            const offer=(loX,hiX,loY,hiY)=>{
+                if(loX>hiX||loY>hiY)return;
+                const cx=clamp(x,loX,hiX),cy=clamp(y,loY,hiY);
+                candidates.push({x:cx,y:cy,d:(cx-x)**2+(cy-y)**2});
+            };
+            offer(left,Math.min(right,x0),top,bottom);
+            offer(Math.max(left,x1),right,top,bottom);
+            offer(left,right,top,Math.min(bottom,y0));
+            offer(left,right,Math.max(top,y1),bottom);
+            if(candidates.length){
+                candidates.sort((p,q)=>p.d-q.d);
+                a.x=candidates[0].x;a.y=candidates[0].y;
+            }else{a.x=clamp(x,left,right);a.y=clamp(y,top,bottom);}
+        }
     }
 }
 function layoutSceneLabels(k,items,clipBounds={clipTop:0,clipBottom:H}){
