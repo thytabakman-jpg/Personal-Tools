@@ -1,0 +1,60 @@
+/* Zero-dependency source contract checks. Run: node Applications/Triangles/tests/test_terminal_object_contract.js */
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const source=fs.readFileSync(path.resolve(__dirname,'../src/components/runtime/terminal-objects.js'),'utf8');
+const sandbox={Math,motionUnit:u=>Math.max(0,Math.min(1,u)),motionSmooth:u=>{const x=Math.max(0,Math.min(1,u));return x*x*(3-2*x);}};
+vm.createContext(sandbox);
+vm.runInContext(source+`
+ globalThis.__terminalTest={
+  names:REVIEWED_TERMINAL_IDENTITIES,
+  scale:TERMINAL_MOTION_SCALE,
+  arc:terminalArcDistances,
+  point:actionSpatialPoint,
+  route:actionRouteModel,
+  modal:modalAlternativesModel,
+  necessity:necessityContextsModel,
+  defence:DEFENCE_RESPONSES,
+  frame:defenceMotionFrame
+ };`,sandbox);
+const t=sandbox.__terminalTest;
+const identities=Array.from(t.names);
+assert.equal(identities.length,27);
+assert.equal(new Set(identities).size,27);
+assert.deepEqual(Object.keys(t.scale).sort(),identities.slice().sort());
+for(const name of identities){
+ assert.match(source,new RegExp("case '"+name+"':"));
+}
+const arc=Array.from(t.arc([[0,0,0],[3,0,0],[3,4,0]]));
+assert.ok(Math.abs(arc[1]-3/7)<1e-12);
+const point=(u)=>Array.from(t.point([[0,0,0],[3,0,0],[3,4,0]],arc,u));
+assert.deepEqual(point(0),[0,0,0]);
+assert.deepEqual(point(1),[3,4,0]);
+assert.ok(Math.abs(point(3/7)[0]-3)<1e-12);
+assert.ok(Math.abs(point(3/7)[1])<1e-12);
+const route=t.route();
+assert.equal(route.spatialPoints.length,route.distances.length);
+assert.ok(route.distances.every(Number.isFinite));
+for(let i=1;i<route.distances.length;i++)assert.ok(route.distances[i]>route.distances[i-1]);
+for(const name of ['Possibility','Choice']){
+ const m=t.modal(name,.5);
+ assert.equal(m.endpoints.length,3);
+ assert.equal(m.selectedIndex,name==='Choice'?1:null);
+}
+const contexts=t.necessity();
+assert.equal(contexts.length,3);
+for(const context of contexts){
+ for(let i=0;i<context.vertices.length;i++){
+  const offset=Array.from(context.vertices[i]).map((v,j)=>v-context.centre[j]);
+  assert.ok(offset.every(Number.isFinite));
+ }
+}
+assert.equal(t.defence.length,6);
+for(let i=0;i<6;i++){
+ const frame=t.frame(1.75,i,true);
+ assert.ok(frame.origin.every(Number.isFinite));
+ assert.ok(frame.agent.every(Number.isFinite));
+}
+console.log('Terminal contract checks passed: 27 identities, XYZ arc length, modal, contexts, defence.');
