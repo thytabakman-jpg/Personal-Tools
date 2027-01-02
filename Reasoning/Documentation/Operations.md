@@ -439,3 +439,8 @@ A normal Plan invocation returns dependency-ready phases. When implementation is
 ### Optional population-level Pedagogy review
 
 [`Tools.pedagogy.review_population`](../Tools/pedagogy.py) reports declared system-wide coverage and evidence freshness without certifying semantic quality or changing the existing per-unit interface. See the Pedagogy specification v1.3.
+
+
+## Current JavaScript and scene intake status (2027-01-02)
+
+Native Architect now consumes bounded lexical JavaScript references from Core/source_intake.py. Native Pedagogy review_task accepts kind rendered_scene with externally supplied frame metrics, evaluated through Show Me The Math assess_render_trace. Neither capability captures a browser scene or certifies instructional quality. Multi-Object provider auto-selection and JavaScript mathematical extraction remain pending. See [integration details](Integration/Source%20Intake%20and%20Render%20Evidence.md).
