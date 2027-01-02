@@ -843,40 +843,8 @@ function drawThoughtsProductSpace(camera){
   hit=[];edgeHit=[];
 }
 
-// === Semantic scene drawing and hit registration ===
-function semanticDraw(k, frame, {
- detail = 1,
- alpha = 1,
- interactive = false,
- extra = false,
- exclude = null,
- portalVertices = null,
- axisProjection = null,
- drawAxisLines = true,
- zoomFactor = 1,
- focusGeometry = null,
- axisCaptionAlpha = null,
- axisSourceLabelAlpha = 0,
- excludeAxes = null
-} = {}) {
- const spec=semanticSpec(k),centre=frame([0,0,0]),pts=[],labels=[],localEdgeHits=[];
- ctx.save();ctx.globalAlpha*=alpha;
- const dot=(p,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();};
- if (k === 'Is') {
-  const isPoints = drawIsGyroscope(frame, {detail, alpha: 1, interactive, exclude, zoomFactor, focusGeometry});
-  ctx.restore();
-  if (interactive) {
-   hit = isPoints;
-   edgeHit = [];
-  }
-  return isPoints;
- }
- if (k === 'Ought') {
-  const result = drawThoughtsOught(frame, {detail, interactive, exclude, portalVertices, focusGeometry});
-  ctx.restore();
-  return result;
- }
- if(spec.axes){
+// Dimensional semantic spaces: axes, caption fades, spatial attachment and hit geometry.
+function paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes}){
   const queue=k==='Feelings'?[]:null;
   for(const {n,v} of spec.axes){
    if(n===exclude||excludeAxes?.includes(n))continue;
@@ -916,7 +884,10 @@ function semanticDraw(k, frame, {
     ends: point.axisEnds, color: point.color
    }));
   }
- }else{
+}
+// Discrete semantic spaces: authored rings/edges, relationship glyphs and labels.
+function paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,zoomFactor}){
+ const dot=(p,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();};
   const entries=spec.points.filter(([n])=>n!==exclude);
   for(const [n,v] of entries)pts.push({...frame(v),n,color:color(n)});
   if(spec.rings){
@@ -949,7 +920,42 @@ function semanticDraw(k, frame, {
    if(!spec.rings)dot(q,q.color,(2+2*detail)*zoomFactor);
    labels.push({id:q.n,kind:'node',label:q.n,fs:W<500?12:16,weight:600,ax:q.x,ay:q.y,p:q,color:q.color,visible:true});
   }
+}
+
+// === Semantic scene drawing and hit registration ===
+function semanticDraw(k, frame, {
+ detail = 1,
+ alpha = 1,
+ interactive = false,
+ extra = false,
+ exclude = null,
+ portalVertices = null,
+ axisProjection = null,
+ drawAxisLines = true,
+ zoomFactor = 1,
+ focusGeometry = null,
+ axisCaptionAlpha = null,
+ axisSourceLabelAlpha = 0,
+ excludeAxes = null
+} = {}) {
+ const spec=semanticSpec(k),centre=frame([0,0,0]),pts=[],labels=[],localEdgeHits=[];
+ ctx.save();ctx.globalAlpha*=alpha;
+ if (k === 'Is') {
+  const isPoints = drawIsGyroscope(frame, {detail, alpha: 1, interactive, exclude, zoomFactor, focusGeometry});
+  ctx.restore();
+  if (interactive) {
+   hit = isPoints;
+   edgeHit = [];
+  }
+  return isPoints;
  }
+ if (k === 'Ought') {
+  const result = drawThoughtsOught(frame, {detail, interactive, exclude, portalVertices, focusGeometry});
+  ctx.restore();
+  return result;
+ }
+ if(spec.axes)paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes});
+ else paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,zoomFactor});
  if(detail>.2){
   ctx.save();ctx.globalAlpha*=ease(clamp((detail-.2)/.5,0,1));
   for(const a of layoutSceneLabels(k==='Feelings'?'PAD':'semantic',labels)){
