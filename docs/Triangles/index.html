@@ -2161,7 +2161,7 @@ body[data-presentation-display="true"] #dimensionPanel .ought-object-svg { backg
   
   <!-- === Host Style Integration Slot === -->
   
-<meta name="triangle-standalone-source" content="42a6f3650cf1b2ecd37247b612baf27df7a55301"/>
+<meta name="triangle-standalone-source" content="68b9f2ba14a302f0339188d29bb78b68da2bc219"/>
 </head>
 <body><script>if(new URLSearchParams(location.search).get("obs")==="1")document.body.dataset.obsOutput="true";</script>
   <!-- Set the initial workspace before rendering; OBS retains the Triangle surface. -->
@@ -4925,6 +4925,18 @@ function renderDetailCompanion(d,viewName){
     if(anchor!=='Ought'&&!isNativeOughtDetail(d)){appendDetailPicker(card,d.key);appendDetailPicker(card,d.parent,d.key,'Choose a sibling object');}view.append(card);
 }
 
+/* AI navigation: production renderer ownership map
+ * 1. Canvas sizing, native camera, perspective and terminal coordinate contract.
+ * 2. Shared hull, alpha occupancy and drawing primitives.
+ * 3. Portal geometry and triangle surface painting.
+ * 4. Relationship glyph painting and stage scene composition.
+ * 5. drawCurrent(): top-level scene/transition dispatch.
+ *
+ * Ownership boundary: semantic stage coordinates live in semantic-geometry.js;
+ * reviewed terminal identities live in terminal-objects.js; animation timing
+ * lives in animation.js. Keep the single cameraVector/project authority here.
+ * When changing an output, inspect the manifest order and Gallery/OBS consumers.
+ */
 /*
  * geometry.js | Native Canvas camera, geometry and scene renderer
  *
@@ -5638,6 +5650,98 @@ function sceneEdgeClearances(points,relationshipsByNode,space,cameraZoom,scale,d
   return relationGlyphRadius(length,cameraZoom*scale)*1.12;
  });
 }
+// Single responsibility: paintSceneNodes (scene composition helper).
+function paintSceneNodes(pts,exclude,scale,interactive){
+        const sorted = [...pts].sort((a, b) => b.z - a.z);
+        for (const p of sorted)
+            if (p.n !== exclude) {
+                ctx.save();
+                if (scale < .55 || scale > 1) {
+                    const r = scale > 1 ? scale : clamp(scale / .55, .2, 1);
+                    ctx.translate(p.x, p.y);
+                    ctx.scale(r, r);
+                    ctx.translate(-p.x, -p.y);
+                }
+                node(p, p.n, interactive && (p.n === hover || p.n === selected));
+                ctx.restore();
+            }
+}
+
+// Single responsibility: collectSceneNodeLabels (scene composition helper).
+function collectSceneNodeLabels(pts,centre,exclude,departAlpha,labelItems){
+        for (const p of pts) {
+            // The entered concept's name leaves with the other names instead of vanishing on the first frame.
+            const departing=p.n===exclude;
+            if(departing&&departAlpha<=.001)continue;
+            const dx=p.x-centre.x,dy=p.y-centre.y,d=Math.max(Math.hypot(dx,dy),1);
+            const fs=W<500?15:19;
+            // Smooth radial offset: no sign branch at the horizontal axis.
+            labelItems.push({
+                id: 'node:' + p.n,
+                kind: 'node',
+                departing,
+                label: p.n,
+                fs,
+                weight: 600,
+                x: p.x + dx / Math.sqrt(dx * dx + dy * dy + 16) * 24,
+                y: p.y + dy / Math.sqrt(dx * dx + dy * dy + 16) * 44,
+                ux: dx / d,
+                uy: dy / d,
+                ax: p.x,
+                ay: p.y,
+                color: p.color,
+                visible: true,
+                p
+            });
+        }
+}
+
+// Single responsibility: paintSceneLabels (scene composition helper).
+function paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha,labelAlpha){
+        // Place stable labels and retain their exact hit boxes.
+        if(k==='Thoughts'){
+            const portal=pts.find(p=>p.n==='Ought')?.portalPoints;
+            const relation=labelItems.find(a=>a.id==='edge:Discrepancy');
+            if(portal?.length&&relation)relation.avoidPortal=portal;
+        }
+        const placed=layoutSceneLabels(k,labelItems);
+        if (interactive) registerSceneLabelHits(placed, localEdgeHits);
+        for(const a of placed)if(a.visible){
+            if(!a.departing){renderSceneLabel(a);continue;}
+            ctx.save();ctx.globalAlpha*=Math.min(1,departAlpha/Math.max(labelAlpha,1e-6));renderSceneLabel(a);ctx.restore();
+        }
+}
+// Relationship painter owns edge highlights, glyphs and relationship-label candidates.
+// Hit boxes and labels share the same projected endpoints as the coloured core.
+function paintSceneRelationships(k,pts,centre,relationshipsByNode,edgeClearances,camera,scale,interactive,localEdgeHits,labelItems){
+        for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
+            const record=sceneRelationship(relationshipsByNode,a,b);
+            if(!record)continue;
+            const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
+            const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
+            // Paint selection underneath the glyph so no highlight crosses its strokes.
+            if (selectedRelation === label || hoverRelation === label) {
+                ctx.save();
+                ctx.globalAlpha *= selectedRelation === label ? .92 : .58;
+                ctx.strokeStyle = selectedRelation === label ? '#f4fbff' : '#9ddcf5';
+                ctx.lineWidth = selectedRelation === label ? 4.2 : 3.2;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = '#b7e7ff';
+                ctx.shadowBlur = selectedRelation === label ? 13 : 8;
+                for(const [from,to] of relationshipEdgeSegments(a,b,edgeClearances[i])){ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();}
+                ctx.restore();
+            }
+            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
+            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
+            // Continuous outward displacement, including edge-on orientations.
+            const norm=Math.sqrt(dx*dx+dy*dy+16);
+            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
+            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
+
+        }
+}
+
 // AI CONTRACT: top-level scene compositor and hit-registration owner.
 // k selects a semantic space; camera is the production camera object.
 // opts.override supplies already projected points; otherwise coords(k,camera)
@@ -5675,85 +5779,13 @@ function drawScene(k, camera, opts = {}) {
     if (detail > 0) {
         ctx.save();
         ctx.globalAlpha *= detail;
-        for (let i = 0; i < pts.length; i++) {
-            const a = pts[i], b = pts[(i + 1) % pts.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = mx - centre.x, dy = my - centre.y, d = Math.hypot(dx, dy) || 1;
-            const record=sceneRelationship(relationshipsByNode,a,b);
-            if(!record)continue;
-            const label=record.label,displayLabel=k==='Thoughts'?(thoughtsVisual.relationLabels[label]||label):label,fs=W<500?10:12;
-            const hot=hoverRelation===label||selectedRelation===label||triangleKeySelection==='relation:'+label;
-            // Paint selection underneath the glyph so no highlight crosses its strokes.
-            if (selectedRelation === label || hoverRelation === label) {
-                ctx.save();
-                ctx.globalAlpha *= selectedRelation === label ? .92 : .58;
-                ctx.strokeStyle = selectedRelation === label ? '#f4fbff' : '#9ddcf5';
-                ctx.lineWidth = selectedRelation === label ? 4.2 : 3.2;
-                ctx.lineCap = 'round';
-                ctx.shadowColor = '#b7e7ff';
-                ctx.shadowBlur = selectedRelation === label ? 13 : 8;
-                for(const [from,to] of relationshipEdgeSegments(a,b,edgeClearances[i])){ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();}
-                ctx.restore();
-            }
-            const tile=k==='Thoughts'&&label==='Discrepancy'?drawThoughtsProductTile(a,b,hot,camera.zoom*scale):drawRelationGlyph(k,record,a,b,hot,camera.zoom*scale);
-            if(interactive&&tile)localEdgeHits.push({...tile,label,a:record.a,b:record.b,p1:a,p2:b,keyboardVisible:true});
-            // Continuous outward displacement, including edge-on orientations.
-            const norm=Math.sqrt(dx*dx+dy*dy+16);
-            const lx=mx+dx/norm*24,ly=my+dy/norm*24;
-            labelItems.push({id:'edge:'+label,kind:'edge',label:displayLabel,offset:tile?tile.hh+13:13,fs,weight:500,x:lx,y:ly,ax:mx,ay:my,color:'#a2bbd2',visible:links,record,p1:a,p2:b});
-
-        }
-        const sorted = [...pts].sort((a, b) => b.z - a.z);
-        for (const p of sorted)
-            if (p.n !== exclude) {
-                ctx.save();
-                if (scale < .55 || scale > 1) {
-                    const r = scale > 1 ? scale : clamp(scale / .55, .2, 1);
-                    ctx.translate(p.x, p.y);
-                    ctx.scale(r, r);
-                    ctx.translate(-p.x, -p.y);
-                }
-                node(p, p.n, interactive && (p.n === hover || p.n === selected));
-                ctx.restore();
-            }
-        for (const p of pts) {
-            // The entered concept's name leaves with the other names instead of vanishing on the first frame.
-            const departing=p.n===exclude;
-            if(departing&&departAlpha<=.001)continue;
-            const dx=p.x-centre.x,dy=p.y-centre.y,d=Math.max(Math.hypot(dx,dy),1);
-            const fs=W<500?15:19;
-            // Smooth radial offset: no sign branch at the horizontal axis.
-            labelItems.push({
-                id: 'node:' + p.n,
-                kind: 'node',
-                departing,
-                label: p.n,
-                fs,
-                weight: 600,
-                x: p.x + dx / Math.sqrt(dx * dx + dy * dy + 16) * 24,
-                y: p.y + dy / Math.sqrt(dx * dx + dy * dy + 16) * 44,
-                ux: dx / d,
-                uy: dy / d,
-                ax: p.x,
-                ay: p.y,
-                color: p.color,
-                visible: true,
-                p
-            });
-        }
+        paintSceneRelationships(k,pts,centre,relationshipsByNode,edgeClearances,camera,scale,interactive,localEdgeHits,labelItems);
+        paintSceneNodes(pts,exclude,scale,interactive);
+        collectSceneNodeLabels(pts,centre,exclude,departAlpha,labelItems);
         ctx.restore(); // detail geometry
         ctx.restore(); // geometry clip
         ctx.save();ctx.globalAlpha *= detail*labelAlpha;
-        // Place stable labels and retain their exact hit boxes.
-        if(k==='Thoughts'){
-            const portal=pts.find(p=>p.n==='Ought')?.portalPoints;
-            const relation=labelItems.find(a=>a.id==='edge:Discrepancy');
-            if(portal?.length&&relation)relation.avoidPortal=portal;
-        }
-        const placed=layoutSceneLabels(k,labelItems);
-        if (interactive) registerSceneLabelHits(placed, localEdgeHits);
-        for(const a of placed)if(a.visible){
-            if(!a.departing){renderSceneLabel(a);continue;}
-            ctx.save();ctx.globalAlpha*=Math.min(1,departAlpha/Math.max(labelAlpha,1e-6));renderSceneLabel(a);ctx.restore();
-        }
+        paintSceneLabels(k,pts,labelItems,interactive,localEdgeHits,departAlpha,labelAlpha);
         ctx.restore();
     } else ctx.restore();
     ctx.restore();
@@ -5762,6 +5794,29 @@ function drawScene(k, camera, opts = {}) {
         edgeHit = localEdgeHits;
     }
     return pts;
+}
+
+// === Thoughts discrepancy transition: owns its expansion and return frames ===
+// Returns true only when this transition has painted the current frame.
+function drawThoughtsDiscrepancyTransition(){
+ if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
+  const camera=view(),o=origin(camera),a=leafTransition;
+  const {raw,p:progress}=motionContainmentProgress(a);
+  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return true;}
+  if(progress<1){
+   drawAny(current(),camera,{alpha:1-progress});
+   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
+   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
+   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
+   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
+   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
+   const scale=initial+(1-initial)*progress;
+   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
+   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
+  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
+  return true;
+ }
+ return false;
 }
 
 // === Scene rendering dispatch (transition selection) ===
@@ -5778,28 +5833,26 @@ function drawCurrent(interactive=true){
  }
  if(drawOughtNativeStage(interactive)){if(interactive&&!oughtNativeMotion)drawReturnContext();return;}
  if(activeDetail()){if(interactive){hit=[];edgeHit=[];}return;}
- if(current()==='Thoughts'&&(selectedRelation==='Discrepancy'||leafTransition?.key==='Discrepancy')){
-  const camera=view(),o=origin(camera),a=leafTransition;
-  const {raw,p:progress}=motionContainmentProgress(a);
-  if(a?.direction==='out'&&raw>=1){leafTransition=null;drawAny(current(),camera,{interactive});return;}
-  if(progress<1){
-   drawAny(current(),camera,{alpha:1-progress});
-   const points=coords('Thoughts',camera),v=points.find(q=>q.n==='Ought'),w=points.find(q=>q.n==='Is');
-   const at=v&&w?{x:(v.x+w.x)/2,y:(v.y+w.y)/2}:a.at;
-   const length=v&&w?Math.hypot(v.x-w.x,v.y-w.y):null;
-   const radius=length===null?null:thoughtsProductTileRadius(length,camera.zoom);
-   const initial=radius===null?a.initialScale:clamp(radius/(2*thoughtsProductRadius()*camera.zoom),.04,1);
-   const scale=initial+(1-initial)*progress;
-   ctx.save();ctx.translate(at.x+(o.x-at.x)*progress,at.y+(o.y-at.y)*progress);ctx.scale(scale,scale);ctx.translate(-o.x,-o.y);
-   ctx.globalAlpha*=ease(clamp(progress/.18,0,1));drawThoughtsProductSpace(camera);ctx.restore();
-  }else{leafTransition=null;drawThoughtsProductSpace(camera);}
-  return;
- }
+ if(drawThoughtsDiscrepancyTransition())return;
  if(leafTransition?.key&&graphLeaf(leafTransition.key)){drawLeafDive(leafTransition.key,interactive);return;}
  if(graphLeaf(selected)){drawLeafDive(selected,interactive);return;}
  drawAny(current(),view(),{interactive});if(interactive)drawReturnContext();
 }
 
+/* AI navigation: reviewed terminal-object lifecycle
+ * TERMINAL_MOTION_SCALE / defenceMotionFrame: semantic pacing.
+ * Pure semantic models: modalAlternativesModel, necessityContextsModel,
+ * actionRouteModel, orientApproachModel.
+ * REVIEWED_TERMINAL_IDENTITIES: canonical audit/dispatch inventory.
+ * terminalSpatialPainter: shared world-space XYZ primitives, projected using
+ * the host camera. terminalCompositionHelpers: shared scene composition.
+ * reviewedTerminalGlyph: identity-specific authored motion and painting.
+ * terminalGlyph: compatibility fallback for identities not reviewed here.
+ *
+ * Identity edit checklist: meaning -> world-space model -> motion -> geometry
+ * -> label -> small/expanded rendering. Reuse the existing camera and registry.
+ * Do not duplicate this painter in the Gallery adapter or isolated view.
+ */
 /*
  * terminal-objects.js | Canonical terminal artwork and spatial primitives.
  * Loaded after geometry.js in src/manifest.json; shares the native
@@ -6172,6 +6225,15 @@ function terminalCompositionHelpers(art,c,r,detail){
 
  return {spatialPath,lab,seek,agent,actionSpatialRoutePaint,drawModalAlternatives};
 }
+// Shared animation clock and easing aliases for all reviewed terminal identities.
+// This is timing only; geometry and canonical identity selection stay separate.
+function terminalMotionContext(k){
+ const t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1);
+ const cyc=motionCycle,osc=motionWave;
+ return {t,pi:Math.PI,cyc,osc,unit:motionUnit,gate:motionGate,
+  smooth:motionSmooth,fadeCycle:motionFadeCycle,f:osc(t*.7),v:cyc(t*.19)};
+}
+
 // === Canonical reviewed terminal glyph artwork ===
 // This dispatcher composes identity-specific scenes from the semantic models
 // and shared painter. Keep a case here only when its meaning needs a distinct
@@ -6181,9 +6243,8 @@ function terminalCompositionHelpers(art,c,r,detail){
 // and labels in that sequence as dependencies permit. Shared models stay above the dispatcher.
 function reviewedTerminalGlyph(k,at,r,detail=0,paint=ctx,hostCamera=view()){
  if(!REVIEWED_TERMINAL_IDENTITIES.includes(k))return false;
- const c=displayConceptColour(k),t=reduced?1.75:isGyroPhase*3*(TERMINAL_MOTION_SCALE[k]||1),pi=Math.PI;
- const cyc=motionCycle,osc=motionWave,unit=motionUnit,gate=motionGate,
-  smooth=motionSmooth,fadeCycle=motionFadeCycle,f=osc(t*.7),v=cyc(t*.19);
+ const {t,pi,cyc,osc,unit,gate,smooth,fadeCycle,f,v}=terminalMotionContext(k);
+ const c=displayConceptColour(k);
  const art=terminalSpatialPainter(at,r,hostCamera,paint,c);
  const {line:spatialLine,node:spatialNode,loop:spatialLoop,face:spatialFace,
   project:spatial,farToNear:spatialFarToNear,path:beamPath,shell,arrow,box}=art;
@@ -7379,6 +7440,20 @@ function drawPAD(camera,interactive=false,alpha=1,at=origin(),scale=1,labelAlpha
  ctx.restore();if(interactive){hit=pts;edgeHit=[];}return pts;
 }
 
+/* AI navigation: semantic renderer responsibility index
+ * semanticSpec: identity classification and semantic topology.
+ * affectStageLayout / valenceBLayout: affect coordinates shared by paint and input.
+ * drawAffectLenses / drawAffectModelB: affect presentation.
+ * semanticProject: camera-aware semantic projection (not the native camera).
+ * isGyro*: Is-space geometry and painting.
+ * ought*: Ought group, root, details and transitions.
+ * thoughts*: Thoughts product-space geometry.
+ * semanticDraw / semanticScene / drawAny: scene and hit registration.
+ *
+ * Editing invariant: preserve each concept's semantic meaning and the matching
+ * pointer/hit-test conversion. Camera projection belongs to geometry.js;
+ * reviewed terminal artwork belongs to terminal-objects.js.
+ */
 /* AI architecture map: runtime/semantic-geometry.js
  * Purpose: Convert semantic identities into model-specific spatial layouts.
  * Responsibility: semantic classification/layout, affect and valence, Is gyroscope,
@@ -8210,40 +8285,8 @@ function drawThoughtsProductSpace(camera){
   hit=[];edgeHit=[];
 }
 
-// === Semantic scene drawing and hit registration ===
-function semanticDraw(k, frame, {
- detail = 1,
- alpha = 1,
- interactive = false,
- extra = false,
- exclude = null,
- portalVertices = null,
- axisProjection = null,
- drawAxisLines = true,
- zoomFactor = 1,
- focusGeometry = null,
- axisCaptionAlpha = null,
- axisSourceLabelAlpha = 0,
- excludeAxes = null
-} = {}) {
- const spec=semanticSpec(k),centre=frame([0,0,0]),pts=[],labels=[],localEdgeHits=[];
- ctx.save();ctx.globalAlpha*=alpha;
- const dot=(p,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();};
- if (k === 'Is') {
-  const isPoints = drawIsGyroscope(frame, {detail, alpha: 1, interactive, exclude, zoomFactor, focusGeometry});
-  ctx.restore();
-  if (interactive) {
-   hit = isPoints;
-   edgeHit = [];
-  }
-  return isPoints;
- }
- if (k === 'Ought') {
-  const result = drawThoughtsOught(frame, {detail, interactive, exclude, portalVertices, focusGeometry});
-  ctx.restore();
-  return result;
- }
- if(spec.axes){
+// Dimensional semantic spaces: axes, caption fades, spatial attachment and hit geometry.
+function paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes}){
   const queue=k==='Feelings'?[]:null;
   for(const {n,v} of spec.axes){
    if(n===exclude||excludeAxes?.includes(n))continue;
@@ -8283,7 +8326,10 @@ function semanticDraw(k, frame, {
     ends: point.axisEnds, color: point.color
    }));
   }
- }else{
+}
+// Discrete semantic spaces: authored rings/edges, relationship glyphs and labels.
+function paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,zoomFactor}){
+ const dot=(p,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();};
   const entries=spec.points.filter(([n])=>n!==exclude);
   for(const [n,v] of entries)pts.push({...frame(v),n,color:color(n)});
   if(spec.rings){
@@ -8316,7 +8362,10 @@ function semanticDraw(k, frame, {
    if(!spec.rings)dot(q,q.color,(2+2*detail)*zoomFactor);
    labels.push({id:q.n,kind:'node',label:q.n,fs:W<500?12:16,weight:600,ax:q.x,ay:q.y,p:q,color:q.color,visible:true});
   }
- }
+}
+
+// Labels share the same projected semantic points as the hit geometry.
+function paintSemanticLabels(k,labels,detail){
  if(detail>.2){
   ctx.save();ctx.globalAlpha*=ease(clamp((detail-.2)/.5,0,1));
   for(const a of layoutSceneLabels(k==='Feelings'?'PAD':'semantic',labels)){
@@ -8324,6 +8373,43 @@ function semanticDraw(k, frame, {
   }
   ctx.restore();
  }
+}
+
+// === Semantic scene drawing and hit registration ===
+function semanticDraw(k, frame, {
+ detail = 1,
+ alpha = 1,
+ interactive = false,
+ extra = false,
+ exclude = null,
+ portalVertices = null,
+ axisProjection = null,
+ drawAxisLines = true,
+ zoomFactor = 1,
+ focusGeometry = null,
+ axisCaptionAlpha = null,
+ axisSourceLabelAlpha = 0,
+ excludeAxes = null
+} = {}) {
+ const spec=semanticSpec(k),centre=frame([0,0,0]),pts=[],labels=[],localEdgeHits=[];
+ ctx.save();ctx.globalAlpha*=alpha;
+ if (k === 'Is') {
+  const isPoints = drawIsGyroscope(frame, {detail, alpha: 1, interactive, exclude, zoomFactor, focusGeometry});
+  ctx.restore();
+  if (interactive) {
+   hit = isPoints;
+   edgeHit = [];
+  }
+  return isPoints;
+ }
+ if (k === 'Ought') {
+  const result = drawThoughtsOught(frame, {detail, interactive, exclude, portalVertices, focusGeometry});
+  ctx.restore();
+  return result;
+ }
+ if(spec.axes)paintSemanticAxes(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,axisProjection,drawAxisLines,zoomFactor,focusGeometry,axisCaptionAlpha,axisSourceLabelAlpha,excludeAxes});
+ else paintSemanticPoints(k,spec,frame,centre,pts,labels,localEdgeHits,{detail,interactive,exclude,zoomFactor});
+ paintSemanticLabels(k,labels,detail);
  ctx.restore();if(interactive){hit=pts;edgeHit=localEdgeHits;}return pts;
 }
 // === Semantic scene dispatch and zoom ===
