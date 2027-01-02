@@ -55,12 +55,16 @@ const RELATION_MOTION = {
 // staticOnly disables motion while retaining the base silhouettes; never
 // substitute a frozen intermediate frame for the static teaching state.
 function relationGlyphFrame(label,seconds,staticOnly=false){
- const original=RELATION_GLYPH_PATHS[label];if(!original)return [];
- const layers=original.map(d=>({d,x:0,y:0,sx:1,sy:1,opacity:.86,traces:[],lights:[]}));
- if(staticOnly)return layers;
- const p=relationMotion(label,seconds).phase;
- const ramp=(a,b)=>motionRamp(p,a,b),env=(a,b,c,d)=>motionEnvelope(p,a,b,c,d);
- const hold=env(.12,.28,.70,.97),recovery=1-ramp(.78,1),flow=Math.sin(Math.PI*p)**2;
+ const original = RELATION_GLYPH_PATHS[label];
+ if (!original) return [];
+ const layers = original.map(d => ({d, x:0, y:0, sx:1, sy:1, opacity:.86, traces:[], lights:[]}));
+ if (staticOnly) return layers;
+ const p = relationMotion(label, seconds).phase;
+ const ramp = (a,b) => motionRamp(p,a,b);
+ const env = (a,b,c,d) => motionEnvelope(p,a,b,c,d);
+ const hold = env(.12,.28,.70,.97);
+ const recovery = 1 - ramp(.78,1);
+ const flow = Math.sin(Math.PI*p)**2;
  const trace=(index,a,b,{reverse=false,head=true,tail=.24,strength=1,rangeStart=0,rangeEnd=1}={})=>{
   if(p<a||p>b)return;const u=(p-a)/(b-a),position=rangeStart+(rangeEnd-rangeStart)*(reverse?1-u:u);
   const alpha=Math.min(1,u*12,(1-u)*12)*strength;
@@ -312,5 +316,6 @@ function draw(t) {
 }
 visualReady = true;
 requestAnimationFrame(draw);
+
 
 

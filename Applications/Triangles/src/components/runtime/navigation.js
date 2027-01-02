@@ -19,7 +19,10 @@
  */
 /* ===== runtime/navigation.js ===== */
 // === Selection eligibility and motion initialization ===
-function graphLeaf(k,space=current()){return !!k&&!data[k]&&parent[k]===space&&!detailRecord(k)&&!(space==='Ought'&&isNativeOughtGroup(k));}
+function graphLeaf(k, space = current()) {
+    return !!k && !data[k] && parent[k] === space && !detailRecord(k) &&
+        !(space === 'Ought' && isNativeOughtGroup(k));
+}
 // Depth navigation uses the same semantic eligibility as selection, not visual shape.
 function triangleNodeHasDepth(k,space=current()){
     if(!k||k===space||k===selected)return false;
@@ -29,7 +32,11 @@ function triangleNodeHasDepth(k,space=current()){
 }
 function triangleRelationHasDepth(space,label){return space==='Thoughts'&&label==='Discrepancy';}
 function rememberReturn(parentKey,child){returnFocus={parentKey,child,start:null};}
-function beginViewModeMotion(kind,from,to){viewModeMotion=reduced?null:{kind,from,to,start:performance.now(),duration:600};hit=[];edgeHit=[];}
+function beginViewModeMotion(kind, from, to) {
+    viewModeMotion = reduced ? null : {kind, from, to, start: performance.now(), duration: 600};
+    hit = [];
+    edgeHit = [];
+}
 function beginLeafDive(k,direction){
  leafTransition=reduced?null:{key:k,direction,start:performance.now(),duration:entryDuration};
 }
@@ -69,7 +76,13 @@ function stepTo(k) {
         const inner = enter ? k : old;
         const outerCamera = enter ? oldCamera : target;
         const innerCamera = enter ? target : oldCamera;
-        transition = { outer, inner, outerCamera, innerCamera, semantic: semanticSpace(inner)&&!(inner==='Feelings'&&feelingsMode==='triangle'), direction: enter ? 'in' : 'out', start: performance.now(), duration: entryDuration };
+        transition = {
+            outer, inner, outerCamera, innerCamera,
+            semantic: semanticSpace(inner) && !(inner === 'Feelings' && feelingsMode === 'triangle'),
+            direction: enter ? 'in' : 'out',
+            start: performance.now(),
+            duration: entryDuration
+        };
     }
     update();
 }
@@ -473,3 +486,4 @@ function semanticZoom(navigation, time) {
  }
  if(raw>=1)completeNavigation();
 }
+

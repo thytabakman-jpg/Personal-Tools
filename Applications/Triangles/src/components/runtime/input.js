@@ -120,11 +120,13 @@ const STAGE_TAP_GRACE=180,STAGE_TAP_EXPIRY=250;
 let settlingCanvasPress=null,settledCanvasTap=null;
 const tapSlop=e=>e.pointerType==='touch'?10:5;
 const canvasTapScene=()=>JSON.stringify([current(),selected,selectedRelation]);
-function canvasSettlementMotion(){
- if(oughtNativeMotion||viewModeMotion||deferredTriangleAction||mapHandoffAnimation||waitingCommand||pending.length||pendingSelection||pendingRelationSelection||mapMode)return null;
- const m=transition||(leafTransition?.direction==='out'?leafTransition:null);
- if(!m||m.start+(m.duration??entryDuration)-performance.now()>STAGE_TAP_GRACE)return null;
- return m;
+function canvasSettlementMotion() {
+    // Only a finishing containment or return motion can accept a queued tap.
+    if (oughtNativeMotion || viewModeMotion || deferredTriangleAction || mapHandoffAnimation ||
+        waitingCommand || pending.length || pendingSelection || pendingRelationSelection || mapMode) return null;
+    const motion = transition || (leafTransition?.direction === 'out' ? leafTransition : null);
+    if (!motion || motion.start + (motion.duration ?? entryDuration) - performance.now() > STAGE_TAP_GRACE) return null;
+    return motion;
 }
 function flushSettledCanvasTap(){
  const q=settledCanvasTap;if(!q)return;
@@ -654,3 +656,4 @@ const triangleInputMapBridge=Object.freeze({
  syncFocus(){triangleKeySyncMapFocus();},
  restoreFocus(){triangleKeyRestoreFrame();}
 });
+
