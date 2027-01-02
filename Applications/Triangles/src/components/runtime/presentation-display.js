@@ -4,8 +4,8 @@
  * Change routes: opacity (obsStrength / glow), spread (obsPadding / spread),
  * colour and silhouette (obsDrawGlow), feathering (obsRefreshGlow and
  * ../styles/presentation.css #obsReadabilityGlow), and controls (bottom of file).
- * Flow: obsActive -> obsRefreshGlow -> obsGlowTick -> obsDrawGlow ->
- * obsCollectVisiblePoints -> canvas or SVG sampling.
+ * Flow: obsRefreshGlow checks obsActive and schedules obsGlowTick; the tick
+ * calls obsDrawGlow -> obsCollectVisiblePoints -> canvas or SVG sampling.
  * Dependencies: geometry.js supplies shared raster occupancy; stage canvas and Full Map SVG supply visible geometry.
  * Invariant: Glow sampling and overlays are optional; do not modify foreground renderer pixels or block native drawing.
  * This module is concatenated into the shared Triangle runtime in manifest order.
@@ -118,7 +118,7 @@ function obsCanvasPoints(stage) {
     const r = C.getBoundingClientRect();
     if (!C.width || !C.height || !r.width || !r.height || !obsVisible(C, obsStage)) return [];
     // Read only a small independent alpha mask; no full-resolution readback or renderer changes.
-    // Bound the sampling mask's longest side to 144 pixels to limit readback cost.
+    // Sample at 144 pixels on the longest side to keep readback bounded; small sources are enlarged.
     const factor = 144 / Math.max(r.width, r.height);
     const w = Math.max(1, Math.round(r.width * factor));
     const h = Math.max(1, Math.round(r.height * factor));
