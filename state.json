@@ -56,6 +56,7 @@
         "Reasoning/Documentation/Tool Specifications/Project Manager Specification.md": "9576d550418e869e4e15e0ccb2f6196d21826082",
         "Reasoning/Documentation/Tool Specifications/Prose Specification.md": "0c31afda9d4ef074d34c0cbca86a9cd3276d109e",
         "Reasoning/Documentation/Tool Specifications/Question Specification.md": "74f78fd76aba5fba085930ff258485025b4052c3",
+        "Reasoning/Documentation/Tool Specifications/README.md": "abee6bc55d5fffb2e442c6eba2a196825cf65f62",
         "Reasoning/Documentation/Tool Specifications/Raise the Ceiling Specification.md": "6fadc5b019f53fca371228df6d98f9c49b2c7359",
         "Reasoning/Documentation/Tool Specifications/Reconcile Specification.md": "298320a0110418ba835e07d7e8b8ad1f305429ce",
         "Reasoning/Documentation/Tool Specifications/Repair Specification.md": "25b0cefe7fd2892a5ca2c7fd0115db856e4d032f",
@@ -1549,6 +1550,14 @@
         "key": "Documentation/Tool Specifications/Architect Specification.md",
         "kind": "source_files",
         "source_commit": "99449255ec33617c6442997d93e8cbd8d7bbbe6c"
+      },
+      "7938635b542c734b0c091d765b744f62f953c788": {
+        "after": "abee6bc55d5fffb2e442c6eba2a196825cf65f62",
+        "before": null,
+        "disposition": "ADDED",
+        "key": "Reasoning/Documentation/Tool Specifications/README.md",
+        "kind": "source_files",
+        "source_commit": "711238e9ebab79853069163471653201585ac477"
       },
       "793d33660952b2fe818edbe0abe1f4a0eeb568be": {
         "after": "9576d550418e869e4e15e0ccb2f6196d21826082",
@@ -3169,7 +3178,7 @@
     },
     "reviewed": {},
     "schema": 1,
-    "source_commit": "7dcec65c5cdf25fd00937fc6befe9fc97292ef01",
+    "source_commit": "711238e9ebab79853069163471653201585ac477",
     "status": "OBSERVED_RELATIVE"
   },
   "jobs": {
@@ -3196,9 +3205,9 @@
     },
     "source-architecture": {
       "attempts": 1,
-      "fingerprint": "207e61da3e4727cce82a42e29add8b2efbdcf293771efa1329a7d787b97e6869",
-      "run_id": "53271716368",
-      "source_commit": "7dcec65c5cdf25fd00937fc6befe9fc97292ef01",
+      "fingerprint": "c218707b0004dc2fc737c4bf0f626c91b9c5370c10b29ed4dce3d0ecb9711f98",
+      "run_id": "53271745068",
+      "source_commit": "711238e9ebab79853069163471653201585ac477",
       "status": "PASS"
     }
   },
